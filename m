@@ -1,77 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p8dGZ-0005fj-U3
-	for mharc-grub-devel@gnu.org; Fri, 23 Dec 2022 03:18:56 -0500
+	id 1p8hli-00031h-Oy
+	for mharc-grub-devel@gnu.org; Fri, 23 Dec 2022 08:07:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p8dGX-0005fG-9J
- for grub-devel@gnu.org; Fri, 23 Dec 2022 03:18:53 -0500
-Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
+ (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1p8hlg-0002wb-RC
+ for grub-devel@gnu.org; Fri, 23 Dec 2022 08:07:21 -0500
+Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p8dGU-0006R6-Ms
- for grub-devel@gnu.org; Fri, 23 Dec 2022 03:18:52 -0500
-Received: by mail-pj1-x1032.google.com with SMTP id gt4so4354228pjb.1
- for <grub-devel@gnu.org>; Fri, 23 Dec 2022 00:18:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:references:cc:to
- :content-language:subject:user-agent:mime-version:date:message-id
+ (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1p8hle-0002K4-Ee
+ for grub-devel@gnu.org; Fri, 23 Dec 2022 08:07:20 -0500
+Received: by mail-wr1-x42f.google.com with SMTP id n3so3784779wrc.5
+ for <grub-devel@gnu.org>; Fri, 23 Dec 2022 05:07:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=akeo.ie; s=google;
+ h=content-transfer-encoding:in-reply-to:from:content-language
+ :references:cc:to:subject:user-agent:mime-version:date:message-id
  :from:to:cc:subject:date:message-id:reply-to;
- bh=1xvMUJn8SSJSx5eIzckGLblGGBy0R5B+DmjnYDK61ds=;
- b=K6ZiQdUZoFMDzUFVobVn6Zw2TAeFEgpN3EwphEW7GztgVzVqTneF09F+UJe0crNsUy
- 4hfe1jExOx+xNvYfYvN5ExXTa3XLRemZSBX6zyNGWF6CMOulIvnjmKZlG0riSF/3k5gz
- XB8GWgT6t+V9p2E/TwMgfhQb0U0bqusBl1VgESqmOWYtAu67L92IUjd8/OsuWgt0Jg+7
- TrJ5cXmLz4s0bYMkEdZSUZse/7NKbRPbpZwWMG2CwMjdR0ZySwzeroblvx3k5hCf5+cx
- Kbhd9lwYdnxHt3y35quo9QRTIUw2tSHxvOJcVWvaY+8GbNyZm3SMXKdT1NlEimeDWQd6
- uzLQ==
+ bh=Amp7l6zek29REsXG6LeqcUwLzr5SywLKUEjlWvbmcSc=;
+ b=YwLXhVR7fc3ptfi1pqkYOqWVJ1+lWGKNPA6SxWaVB9zwta+L2eTLBvv8IkBy3EXLHp
+ 64pEdpniAeBo4TiBLNHqfWPQ3FnishpW5IUiDgoz/FjUxf+KqJAPFzBDSqENQCVpITvv
+ DOEApt5GvV1lD74MwuuzTQV8oSz2dZUDhLICk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:references:cc:to
- :content-language:subject:user-agent:mime-version:date:message-id
+ h=content-transfer-encoding:in-reply-to:from:content-language
+ :references:cc:to:subject:user-agent:mime-version:date:message-id
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=1xvMUJn8SSJSx5eIzckGLblGGBy0R5B+DmjnYDK61ds=;
- b=VqrUO+3XxsHkLG3tTVIP11Xlll4hEPBgQWKXUkgK7gclBye8CpVmcv6n+zhoPXjfL/
- UtFBTO8oevhnGeAI49lYLSpnXw93NZFpPZRRXg6wLZku7IbwW9uOWgIZXXifRYwpwdZf
- yvMrL6DEwayh2aocxeX9CleXiyFgrHzhgdChkObWMtRNlr5MEZWp+G/busyh9zYSz714
- hgbjkOc1GmRFPejjF5Ydi3Nz4wJ3XG1DYIwinCtv3mx2fc/739RuUZms6v4tDbwok3Xq
- 26RmY6GHfejGpowLmPrYZzc2kCzWFoE2DT9pfVkDSb7Xs0/30RsbuJHvpBZcSqO+lulu
- yKgA==
-X-Gm-Message-State: AFqh2kqHHayI1UtunQYfBktr0n6KZ7fn25umBwvVaEWKPNR59tv+cLZo
- mHd62t0SOmdHQ869DNBn9UE=
-X-Google-Smtp-Source: AMrXdXuDcQD89apXheAvisDXd5VEH+uf/ZihZWPa9U/G45k4Wtbl7E3mH2sQXJGP+9L57rtC+FHngw==
-X-Received: by 2002:a17:90a:309:b0:223:7513:adfd with SMTP id
- 9-20020a17090a030900b002237513adfdmr9983501pje.3.1671783529029; 
- Fri, 23 Dec 2022 00:18:49 -0800 (PST)
-Received: from [0.0.0.0]
- (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
- by smtp.gmail.com with ESMTPSA id
- 31-20020a63145f000000b0047048c201e3sm1841413pgu.33.2022.12.23.00.18.45
+ bh=Amp7l6zek29REsXG6LeqcUwLzr5SywLKUEjlWvbmcSc=;
+ b=hGhbVCrnXbGmA3+NF09ZB6Gw8nwqJH35k63KMnMtq8kTN1dSirt+W/Z8HGRs3xLZjM
+ kRZLS6z0BLiHji91FkEw4laDhHE1Pw9zlQ8c0d+hIpgT3i3qsphdQvJoOmXO4Eh34hdu
+ vUkiR081St0Eu5V6+QMxd/4Cr4YHNsjOcj69PoujHcBLLyC8S74/HV6dJxcH3lMEHGNx
+ nd3Sx2lJ75OcHkh1XqVbDIJkkLsBDwvaXAY7T6BxgArZ13Z+YQRr3BTvy2K6go5Gbjp0
+ pYU9MvOlVIK30jdWE0YoxQAh9QOiIJNUikJTiD5h8P+kZToZCtRkpQhmEOqaGjwgj6V1
+ S7fQ==
+X-Gm-Message-State: AFqh2koNaEcwc++AhdoIq7lb0xLu2Nic+6OgUkaU6aJE0IkaOh2tK1j9
+ 1ZnVBcEI0pBf3XAKehOjZGG57w==
+X-Google-Smtp-Source: AMrXdXsNLmn6fmXYO5Es/9SVAjsQLPew1jgKBg27jQUNm+RiK9lQ1CdsnJSBnOB0SC4WqLDCuK4lHg==
+X-Received: by 2002:adf:a50c:0:b0:254:3dcb:dbbc with SMTP id
+ i12-20020adfa50c000000b002543dcbdbbcmr6785321wrb.11.1671800836000; 
+ Fri, 23 Dec 2022 05:07:16 -0800 (PST)
+Received: from [10.0.0.104] (ip-84-203-43-212.broadband.digiweb.ie.
+ [84.203.43.212]) by smtp.gmail.com with ESMTPSA id
+ t13-20020adfe44d000000b002365b759b65sm2997403wrm.86.2022.12.23.05.07.15
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 23 Dec 2022 00:18:48 -0800 (PST)
-Message-ID: <788ab27b-e708-8de4-a980-20b9e612af7a@gmail.com>
-Date: Fri, 23 Dec 2022 16:18:43 +0800
+ Fri, 23 Dec 2022 05:07:15 -0800 (PST)
+Message-ID: <c71412a1-bf61-06ed-c74a-a085d58f604f@akeo.ie>
+Date: Fri, 23 Dec 2022 13:07:14 +0000
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Gecko/20100101
  Thunderbird/102.6.1
-Subject: Re: [RFC PATCH v2 1/1] kern/dl: Add module version check
-Content-Language: en-US
-To: development@efficientek.com
-Cc: grub-devel@gnu.org, dkiper@net-space.pl, rharwood@redhat.com,
- pete@akeo.ie, scdbackup@gmx.net, didier@slint.fr
-References: <20221221121157.121707-1-zhangboyang.id@gmail.com>
- <20221222003142.7f6b96d0@crass-HP-ZBook-15-G2>
-From: Zhang Boyang <zhangboyang.id@gmail.com>
-In-Reply-To: <20221222003142.7f6b96d0@crass-HP-ZBook-15-G2>
+Subject: Re: [RFC PATCH v3 0/1] kern/dl: Add module version check
+To: Zhang Boyang <zhangboyang.id@gmail.com>, grub-devel@gnu.org
+Cc: development@efficientek.com, rharwood@redhat.com, scdbackup@gmx.net,
+ didier@slint.fr, dkiper@net-space.pl
+References: <7c0fa62f-89eb-cfb5-8e99-bd9661ef6912@gmail.com>
+ <1f92f33b-61cd-599d-a0b2-aa9824925f01@akeo.ie>
+ <89d5fa09-8294-5493-1524-22f1c084eee9@gmail.com>
+Content-Language: en-GB
+From: Pete Batard <pete@akeo.ie>
+In-Reply-To: <89d5fa09-8294-5493-1524-22f1c084eee9@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1032;
- envelope-from=zhangboyang.id@gmail.com; helo=mail-pj1-x1032.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::42f; envelope-from=pete@akeo.ie;
+ helo=mail-wr1-x42f.google.com
 X-Spam_score_int: -31
 X-Spam_score: -3.2
 X-Spam_bar: ---
 X-Spam_report: (-3.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- NICE_REPLY_A=-1.148, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-1.148,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -85,64 +80,153 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Dec 2022 08:18:53 -0000
+X-List-Received-Date: Fri, 23 Dec 2022 13:07:21 -0000
 
-Hi,
-
-On 2022/12/22 14:31, Glenn Washburn wrote:
-> On Wed, 21 Dec 2022 20:11:57 +0800
-> Zhang Boyang <zhangboyang.id@gmail.com> wrote:
->> +      grub_printf_ (N_("warning: module %.63s has incorrect version:
->> %.63s != %s\n"),
->> +		    mod->name, modver, PACKAGE_VERSION);
+On 2022.12.23 07:18, Zhang Boyang wrote:
+> This feature is implemented in kern/dl.c in core.img, which is UNDER 
+> YOUR CONTROL.
 > 
-> I don't quite like this, but I could live with it. I mostly don't like
-> it because I don't want to get spammed with a lot of these warning
-> messages. But maybe this is the best of the bad set of options.
+> Let me analyze the worst case from your perspective:
 > 
-
-I sent a V3 patch at 
-https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00280.html , in 
-which can disable this warning at build time, however I personally don't 
-like it.
-
-I think preloading modules is a good solution for you. e.g. run `insmod 
-foobar` before switching $root/$prefix. This also eliminate the 
-possibility of GRUB crashing because of mismatched modules. For a 
-comprehensive list of modules, please see $GRUB_MODULES in 
-https://salsa.debian.org/grub-team/grub/-/blob/master/debian/build-efi-images
-
-If you think this solution is good to you, I want to drop V3 and submit 
-a improved V2 as V4, because it's cleaner.
-
-> One thing to note is I believe that this will take GRUB out
-> of graphical mode and put it into text mode. This doesn't affect me
-> (right now) though.
+> 1) Every distro is enforcing version check, even in BIOS mode.
 > 
-
-I tested on i386-pc and x86_64-efi and there is no such behavior.
-
-> Another thing is that, for the use case of loading a grub.cfg from a
-> different GRUB installation, this message from version mismatched
-> modules loaded in the sourcing of the script will be displayed for a
-> fraction of a second until the menu from the sourced grub.cfg is
-> displayed. So it may not be helpful for the user.
+> 2) Because this check is in kern/dl.c, there is no such code in any 
+> module (.mod) files. However, this modules are little fatter because 
+> they have version information (.modver section), which is harmless.
 > 
-
-What about adding a 100ms sleep when the warning is displayed? By the 
-way, this can also be workaround by preloading modules.
-
-> This isn't likely an issue for loopback.cfg because usually the module
-> loading is done implicitly and all the commands are generally inside
-> the menu entries. In this case, printing to the screen seems like a
-> good idea because directly after the module loading the commands will
-> run, which might crash GRUB. So if the crash hangs the machine the user
-> will see this message and have a clue.
->
-
-Best Regards,
-Zhang Boyang
-
-> Glenn
+> 3) You can still build your own copy of core.img with this check 
+> disabled (or just revert this patch completely), then ship that core.img 
+> with Rufus.
 > 
+> 4) Since there is no check in your core.img, it will load any module 
+> happily, regardless whether it has mismatched version information.
+> 
+> Therefore, there is no problem at all. The only thing you need to do is 
+> build your core.img with this patch reverted in the future. Then things 
+> will "work" as usual.
+
+I need to properly test this, but I think that should work, yes.
+
+I should have looked a bit more closely at your proposal, because I 
+agree that it should address my concerns, though I do have a small worry 
+about the possibility of transitive checks in the future (i.e. modules 
+that perform their own loading of submodules for whatever reason, with a 
+version check being introduced there).
+
+I'm not planning to try to hold your patch on that, but I sure hope that 
+transitive version checks never become a thing.
+> Let me analyze why I want to add version check to BIOS mode:
+> 
+> 1) Because you can always remove this patch from your build for Rufus, 
+> there is no harm in having this patch in vanilla GRUB.
+
+As long as the version check remains localised inside core.img, yes.
+
+> 2) This patch can provide benefits to BIOS users, because it can 
+> diagnose improper installations. For example, user runs `grub-install 
+> /dev/sdb` to update GRUB but machine boot from `/dev/sda`.
+> 
+> So there are benefits without any harm, why not have it in BIOS mode?
+> 
+> By the way, I highly recommend you to test latest git GRUB (as a preview 
+> of upcoming 2.12 release) with Rufus and it will almost certainly break 
+> your existing Rufus build. e.g. use Rufus (with GRUB2.06) to process 
+> ISOs (with GRUB2.12); and the reverse, use Rufus (with GRUB2.12) to 
+> process ISOs (with GRUB2.06). You probably need to ship another bunch of 
+> core.img with Rufus.
+
+That's already been the case for previous releases, e.g. trying to use 
+core.img from 2.0(x) with 2.0(x-1) is usually asking for trouble, and I 
+do have a mechanism in place to address just that, where users don't 
+even need to update Rufus as we can always download a new 'core.img' 
+server from our repository. This is also the mechanism that helps us 
+address the rare case where distro maintainers have applied breaking 
+pacthes onto a dot release that affect core.img.
+
+So, once distros start using GRUB 2.12 (because I need to be able to 
+validate the core.img I build against an actual image), I'll have a 
+core.img for GRUB 2.12 that users can automatically use in Rufus.
+
+As I pointed out before, the main issue is that even when using the same 
+base version, and because GRUB releases are far and in-between, distro 
+maintainers cherry pick patches to apply on top of the dot release, and 
+(usually, which is the proper thing to do) suffix their version id, 
+which of course, would make a version check fail.
+
+But we're still working with the same dot release base in Rufus always, 
+which is why the core.img replacement (barring a few exceptions) always 
+works.
+
+> Also, I'd also like to advice you to create a patchset/proposal, which 
+> make it easy to convert the bootcode in ISO to the bootcode in USB.
+
+I considered it a long time ago, but the main issue is that it would 
+only help with future GRUB based images, and not the many many current 
+ones I needed to support.
+
+Thus, all it would accomplish then, is force me to have two different 
+methods of solving a problem, where one can most certainly do, and hope 
+that, in 10 years time (at best, because you bet some people will still 
+want to use 10-years old ISOs then, especially if they are booting old 
+BIOS-based computers) I *might* be able to remove one of them.
+
+I hope you can appreciate how this approach makes very little sense then 
+when one method can accomplish all we need.
+
+Plus, trying to reuse the files from El-Torito would be a major 
+challenge, as, even if we were to somehow force include part_msdos, 
+biosdisk, fat and ntfs always (which are completely unneeded for optical 
+boot) and recover them, we'd still need to alter the prefix directory, 
+and that resides in a part that is usually compressed.
+
+So, the only viable alternative, would be to force optical media 
+creators to generate a core.img that can work for USB boot (which means 
+silent invocation of grub-mkimage behind the scenes), and have that 
+somehow find its way on the resulting ISO media.
+
+All in all, these are fairly heavy alterations to the GRUB optical boot 
+generation process, especially again for people who (unlike what is the 
+case for our UEFI File System Transposition proposal), are not 
+guaranteed to care about ISOHybrid in the first place and will be 
+wondering why they are suddenly forced to cater for it (which I wouldn't 
+personally mind imposing on them, but I don't think it's the proper way 
+to go about it).
+
+Thus, even today, the better solution in my view is to just have a 
+mechanism where we recompile and use our own core.img, with the modules 
+and prefix we need, especially as experience shows that, if using the 
+same dot release, this is seldom an issue.
+
+> I 
+> think you are expert in this area. If that patch finally got merged 
+> (e.g. before 2.12 release window), you life will be definitely easier
+
+Again, that would only potentially make my life easier in 10 years time, 
+at best (while still probably leaving users who are trying to use a 10 
+yo ISO image stranded then, if this is when I choose to remove the old 
+way of using our own core.img).
+
+As with anything GRUB (and this is no criticism of the project), it 
+usually takes years for any new feature to make its way to the end 
+users, and I will need to support GRUB based images that have been 
+generated with older versions of GRUB for a long long time in Rufus.
+
+In short, please be mindful not to apply the perspective of a Linux 
+distro maintainer (i.e. "We can just update to latest GRUB when we 
+release our new distro and use the new feature!") to a problem that must 
+encompass older GRUB versions along with newer ones.
+
+> because you are free from shipping another bunch of core.img. However, 
+> since I'm not a expert of this area, please point out if I said 
+> something wrong.
+
+I hope that what I've clarified above makes sense.
+
+I'll be testing your proposal as soon as I get a chance, to validate 
+that there are no hidden gotchas for my usage scenario, but it will 
+probably be a few days. I'll report tot this list when I have done so.
+
+Regards,
+
+/Pete
 
