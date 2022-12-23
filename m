@@ -1,25 +1,25 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p8XBY-0004In-4n
-	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:20 -0500
+	id 1p8XBZ-0004J9-Ag
+	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <benh@kernel.crashing.org>)
- id 1p8XBU-0004IY-Ug
- for grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:17 -0500
+ id 1p8XBT-0004I5-PB
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:15 -0500
 Received: from gate.crashing.org ([63.228.1.57])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <benh@kernel.crashing.org>) id 1p8XBT-0002Go-8W
- for grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:16 -0500
+ (envelope-from <benh@kernel.crashing.org>) id 1p8XBR-0002Gc-W8
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:15 -0500
 Received: from u0f3226c756e75a.ant.amazon.com (localhost.localdomain
  [127.0.0.1])
- by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 2BN1m0pO029703;
- Thu, 22 Dec 2022 19:48:13 -0600
+ by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 2BN1m0pN029703;
+ Thu, 22 Dec 2022 19:48:12 -0600
 From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH v3 8/8] serial: Add ability to specify MMIO ports via 'serial'
-Date: Fri, 23 Dec 2022 12:47:59 +1100
-Message-Id: <20221223014759.2112747-9-benh@kernel.crashing.org>
+Subject: [PATCH v3 7/8] ns8250: Support more MMIO access sizes
+Date: Fri, 23 Dec 2022 12:47:58 +1100
+Message-Id: <20221223014759.2112747-8-benh@kernel.crashing.org>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20221223014759.2112747-1-benh@kernel.crashing.org>
 References: <20221223014759.2112747-1-benh@kernel.crashing.org>
@@ -44,155 +44,183 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Dec 2022 01:49:18 -0000
+X-List-Received-Date: Fri, 23 Dec 2022 01:49:16 -0000
 
-This adds the ability to explicitely add an MMIO based serial port
-via the 'serial' command. The syntax is:
+From: Benjamin Herrenschmidt <benh@amazon.com>
 
-serial --port=mmio,<hex_address>{.b,.w,.l,.q}
+It is common for PCI based UARTs to use larger than one byte access
+sizes. This adds support for this and uses the information present
+in SPCR accordingly.
 
 Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
-
-# Conflicts:
-#	grub-core/term/serial.c
 ---
- docs/grub.texi          | 26 +++++++++++++--
- grub-core/term/serial.c | 71 +++++++++++++++++++++++++++++++++++++++--
- 2 files changed, 93 insertions(+), 4 deletions(-)
+ grub-core/term/ns8250-spcr.c |  3 +-
+ grub-core/term/ns8250.c      | 67 ++++++++++++++++++++++++++++++------
+ include/grub/serial.h        | 10 ++++--
+ 3 files changed, 67 insertions(+), 13 deletions(-)
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index fd22a69fa..502ca2ef7 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -4168,8 +4168,24 @@ Commands usable anywhere in the menu and in the command-line.
- @deffn Command serial [@option{--unit=unit}] [@option{--port=port}] [@option{--speed=speed}] [@option{--word=word}] [@option{--parity=parity}] [@option{--stop=stop}]
- Initialize a serial device. @var{unit} is a number in the range 0-3
- specifying which serial port to use; default is 0, which corresponds to
--the port often called COM1. @var{port} is the I/O port where the UART
--is to be found; if specified it takes precedence over @var{unit}.
-+the port often called COM1.
-+
-+@var{port} is the I/O port where the UART is to be found or, if prefixed
-+with @samp{mmio,}, the MMIO address of the UART. If specified it takes
-+precedence over @var{unit}.
-+
-+Additionally, an MMIO address can be suffixed with:
-+@itemize @bullet
-+@item
-+@samp{.b} for bytes access (default)
-+@item
-+@samp{.w} for 16-bit word access
-+@item
-+@samp{.l} for 32-bit long word access or
-+@item
-+@samp{.q} for 64-bit long long word access
-+@end itemize
-+
- @var{speed} is the transmission speed; default is 9600. @var{word} and
- @var{stop} are the number of data bits and stop bits. Data bits must
- be in the range 5-8 and stop bits must be 1 or 2. Default is 8 data
-@@ -4185,6 +4201,12 @@ The serial port is not used as a communication channel unless the
- @command{terminal_input} or @command{terminal_output} command is used
- (@pxref{terminal_input}, @pxref{terminal_output}).
- 
-+Examples:
-+@example
-+serial --port=3f8 --speed=9600
-+serial --port=mmio,fefb0000.l --speed=115200
-+@end example
-+
- See also @ref{Serial terminal}.
- @end deffn
- 
-diff --git a/grub-core/term/serial.c b/grub-core/term/serial.c
-index d49261b48..d161e1d36 100644
---- a/grub-core/term/serial.c
-+++ b/grub-core/term/serial.c
-@@ -164,6 +164,70 @@ grub_serial_find (const char *name)
-         if (grub_strcmp (port->name, name) == 0)
-            break;
-     }
-+  if (!port && grub_strncmp (name, "mmio,", sizeof ("mmio,") - 1) == 0
-+      && grub_isxdigit (name [sizeof ("mmio,") - 1]))
+diff --git a/grub-core/term/ns8250-spcr.c b/grub-core/term/ns8250-spcr.c
+index 0b4417a30..f4b718833 100644
+--- a/grub-core/term/ns8250-spcr.c
++++ b/grub-core/term/ns8250-spcr.c
+@@ -74,7 +74,8 @@ grub_ns8250_spcr_init (void)
+   switch (spcr->base_addr.space_id)
+     {
+       case GRUB_ACPI_GENADDR_MEM_SPACE:
+-        return grub_serial_ns8250_add_mmio (spcr->base_addr.addr, &config);
++        return grub_serial_ns8250_add_mmio (spcr->base_addr.addr,
++                                            spcr->base_addr.access_size, &config);
+       case GRUB_ACPI_GENADDR_IO_SPACE:
+         return grub_serial_ns8250_add_port (spcr->base_addr.addr, &config);
+       default:
+diff --git a/grub-core/term/ns8250.c b/grub-core/term/ns8250.c
+index d9d93fcf8..98f0b3bc3 100644
+--- a/grub-core/term/ns8250.c
++++ b/grub-core/term/ns8250.c
+@@ -42,16 +42,59 @@ ns8250_reg_read (struct grub_serial_port *port, grub_addr_t reg)
+ {
+   asm volatile("" : : : "memory");
+   if (port->mmio)
+-    return *((volatile grub_uint8_t *) (port->mmio_base + reg));
 +    {
-+      const char *p1, *p = &name[sizeof ("mmio,") - 1];
-+      grub_addr_t addr = grub_strtoul (p, &p1, 16);
-+      unsigned int acc_size = 1;
-+      unsigned int nlen = p1 - p;
-+
 +      /*
-+       * If we reach here, we know there's a digit after "mmio,", so
-+       * all we need to check is the validity of the character following
-+       * the number, which should be a termination, or a dot followed by
-+       * an access size
++       * Note: we assume MMIO UARTs are little endian. This is not true of all
++       * embedded platforms but will do for now
 +       */
-+      if (p1[0] != '\0' && p1[0] != '.')
++      switch(port->access_size)
 +        {
-+          grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Incorrect MMIO address syntax"));
-+          return NULL;
++        default:
++          /* ACPI tables occasionally uses "0" (legacy) as equivalent to "1" (byte) */
++        case 1:
++          return *((volatile grub_uint8_t *) (port->mmio_base + reg));
++        case 2:
++          return grub_le_to_cpu16 (*((volatile grub_uint16_t *) (port->mmio_base + (reg << 1))));
++        case 3:
++          return grub_le_to_cpu32 (*((volatile grub_uint32_t *) (port->mmio_base + (reg << 2))));
++        case 4:
++          /*
++           * This will only work properly on 64-bit systems since 64-bit
++           * accessors aren't atomic on 32-bit hardware. Thankfully the
++           * case of a UART with a 64-bit register spacing on 32-bit
++           * also probably doesn't exist.
++           */
++          return grub_le_to_cpu64 (*((volatile grub_uint64_t *) (port->mmio_base + (reg << 3))));
 +        }
-+      if (p1[0] == '.')
-+        switch(p1[1])
-+          {
-+          case 'w':
-+            acc_size = 2;
-+            break;
-+          case 'l':
-+            acc_size = 3;
-+            break;
-+          case 'q':
-+            acc_size = 4;
-+            break;
-+          case 'b':
-+            acc_size = 1;
-+            break;
-+          default:
-+            /*
-+             * Should we abort for an unknown size ? Let's just default
-+             * to 1 byte, it would increase the chance that the user who
-+             * did a typo can actually see the console.
-+             */
-+            grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Incorrect MMIO access size"));
-+          }
-+
-+      /*
-+       * Specifying the access size is optional an grub_serial_ns8250_add_mmio()
-+       * will not add it to the name. So the original loop trying to match an
-+       * existing port above might have missed this one. Let's do another
-+       * search ignoring the access size part of the string. At this point
-+       * nlen contains the length of the name up to the end of the address.
-+       */
-+      FOR_SERIAL_PORTS (port)
-+        if (grub_strncmp (port->name, name, nlen) == 0) {
++    }
+   return grub_inb (port->port + reg);
+ }
+ 
+ static void
+-ns8250_reg_write (struct grub_serial_port *port, grub_uint8_t, grub_addr_t reg)
++ns8250_reg_write (struct grub_serial_port *port, grub_uint8_t value, grub_addr_t reg)
+ {
+   asm volatile("" : : : "memory");
+   if (port->mmio)
+-    *((volatile grub_uint8_t *) (port->mmio_base + reg)) = value;
++    {
++      switch(port->access_size)
++        {
++        default:
++          /* ACPI tables occasionally uses "0" (legacy) as equivalent to "1" (byte) */
++        case 1:
++          *((volatile grub_uint8_t *) (port->mmio_base + reg)) = value;
 +          break;
-+        }
-+
-+      name = grub_serial_ns8250_add_mmio (addr, acc_size, NULL);
-+      if (name == NULL)
-+        return NULL;
-+
-+      FOR_SERIAL_PORTS (port)
-+        if (grub_strcmp (port->name, name) == 0) {
++        case 2:
++          *((volatile grub_uint16_t *) (port->mmio_base + (reg << 1))) = grub_cpu_to_le16 (value);
++          break;
++        case 3:
++          *((volatile grub_uint32_t *) (port->mmio_base + (reg << 2))) = grub_cpu_to_le32 (value);
++          break;
++        case 4:
++          /* See commment in ns8250_reg_read() */
++          *((volatile grub_uint64_t *) (port->mmio_base + (reg << 3))) = grub_cpu_to_le64 (value);
 +          break;
 +        }
 +    }
-   if (!port && grub_strcmp (name, "auto") == 0)
-     {
-       /* Look for an SPCR if any. If not, default to com0 */
-@@ -212,8 +276,11 @@ grub_cmd_serial (grub_extcmd_context_t ctxt, int argc, char **args)
+   else
+     grub_outb (value, port->port + reg);
+ }
+@@ -286,6 +329,7 @@ grub_ns8250_init (void)
+ 	  grub_print_error ();
  
-   if (state[OPTION_PORT].set)
-     {
--      grub_snprintf (pname, sizeof (pname), "port%lx",
--		     grub_strtoul (state[1].arg, 0, 0));
-+      if (grub_strncmp (state[OPTION_PORT].arg, "mmio,", sizeof ("mmio,") - 1) == 0)
-+          grub_snprintf (pname, sizeof (pname), "%s", state[1].arg);
-+      else
-+          grub_snprintf (pname, sizeof (pname), "port%lx",
-+                         grub_strtoul (state[1].arg, 0, 0));
-       name = pname;
-     }
+ 	grub_serial_register (&com_ports[i]);
++	com_ports[i].access_size = 1;
+       }
+ }
  
+@@ -312,12 +356,12 @@ grub_serial_ns8250_add_port (grub_port_t port, struct grub_serial_config *config
+   for (i = 0; i < GRUB_SERIAL_PORT_NUM; i++)
+     if (com_ports[i].port == port)
+       {
+-	if (dead_ports & (1 << i))
+-	  return NULL;
+-	/* give the opportunity for SPCR to configure a default com port */
+-	if (config != NULL)
+-	  grub_serial_port_configure (&com_ports[i], config);
+-	return com_names[i];
++        if (dead_ports & (1 << i))
++          return NULL;
++        /* give the opportunity for SPCR to configure a default com port */
++        if (config != NULL)
++          grub_serial_port_configure (&com_ports[i], config);
++        return com_names[i];
+       }
+ 
+   grub_outb (0x5a, port + UART_SR);
+@@ -340,6 +384,7 @@ grub_serial_ns8250_add_port (grub_port_t port, struct grub_serial_config *config
+   p->driver = &grub_ns8250_driver;
+   p->mmio = false;
+   p->port = port;
++  p->access_size = 1;
+   if (config != NULL)
+     grub_serial_port_configure (p, config);
+   else
+@@ -350,7 +395,8 @@ grub_serial_ns8250_add_port (grub_port_t port, struct grub_serial_config *config
+ }
+ 
+ char *
+-grub_serial_ns8250_add_mmio (grub_addr_t addr, struct grub_serial_config *config)
++grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned int acc_size,
++                             struct grub_serial_config *config)
+ {
+   struct grub_serial_port *p;
+   unsigned i;
+@@ -375,6 +421,7 @@ grub_serial_ns8250_add_mmio (grub_addr_t addr, struct grub_serial_config *config
+   p->driver = &grub_ns8250_driver;
+   p->mmio = true;
+   p->mmio_base = addr;
++  p->access_size = acc_size;
+   if (config != NULL)
+     grub_serial_port_configure (p, config);
+   else
+diff --git a/include/grub/serial.h b/include/grub/serial.h
+index 8d6ed56a3..65ccab4ff 100644
+--- a/include/grub/serial.h
++++ b/include/grub/serial.h
+@@ -94,7 +94,12 @@ struct grub_serial_port
+ #if defined(__mips__) || defined (__i386__) || defined (__x86_64__)
+         grub_port_t port;
+ #endif
+-        grub_addr_t mmio_base;
++        struct
++        {
++          grub_addr_t mmio_base;
++          /* Access size uses ACPI definition */
++          grub_uint8_t access_size;
++        };
+       };
+     };
+     struct
+@@ -187,7 +192,8 @@ grub_serial_config_defaults (struct grub_serial_port *port)
+ void grub_ns8250_init (void);
+ char *grub_ns8250_spcr_init (void);
+ char *grub_serial_ns8250_add_port (grub_port_t port, struct grub_serial_config *config);
+-char *grub_serial_ns8250_add_mmio (grub_addr_t addr, struct grub_serial_config *config);
++char *grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned int acc_size,
++                                   struct grub_serial_config *config);
+ #endif
+ #ifdef GRUB_MACHINE_IEEE1275
+ void grub_ofserial_init (void);
 -- 
 2.34.1
 
