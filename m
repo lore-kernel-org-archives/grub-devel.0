@@ -1,25 +1,25 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p8XCB-0004nd-6S
-	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:59 -0500
+	id 1p8XCC-0004p1-Oe
+	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 20:50:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <benh@kernel.crashing.org>)
- id 1p8XC9-0004fw-Lj
- for grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:57 -0500
+ id 1p8XCB-0004ne-5q
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:59 -0500
 Received: from gate.crashing.org ([63.228.1.57])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <benh@kernel.crashing.org>) id 1p8XC7-0002L1-QO
- for grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:57 -0500
+ (envelope-from <benh@kernel.crashing.org>) id 1p8XC9-0002LE-7e
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:58 -0500
 Received: from u0f3226c756e75a.ant.amazon.com (localhost.localdomain
  [127.0.0.1])
- by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 2BN1moCq029793;
- Thu, 22 Dec 2022 19:48:54 -0600
+ by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 2BN1moCr029793;
+ Thu, 22 Dec 2022 19:48:55 -0600
 From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH 2/3] serial: Avoid double lookup of serial ports
-Date: Fri, 23 Dec 2022 12:48:48 +1100
-Message-Id: <20221223014849.2112927-3-benh@kernel.crashing.org>
+Subject: [PATCH 3/3] serial: Improve detection of duplicate serial ports
+Date: Fri, 23 Dec 2022 12:48:49 +1100
+Message-Id: <20221223014849.2112927-4-benh@kernel.crashing.org>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20221223014849.2112927-1-benh@kernel.crashing.org>
 References: <20221223014849.2112927-1-benh@kernel.crashing.org>
@@ -44,240 +44,212 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Dec 2022 01:49:57 -0000
+X-List-Received-Date: Fri, 23 Dec 2022 01:49:59 -0000
 
-The various functions to add a port used to return port->name, and
-the callers would immediately iterate all registered ports to "find"
-the one just created by comparing that return value with ... port->name.
-
-This is a waste of cycles and code. Instead, have those functions
-return "port" directly.
-
-Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
+We currently rely on some pretty fragile comparison by name to
+identify wether a serial port being configured is identical
 ---
- grub-core/term/arc/serial.c      |  4 ++--
- grub-core/term/ieee1275/serial.c |  6 ++---
- grub-core/term/ns8250-spcr.c     |  2 +-
- grub-core/term/ns8250.c          | 12 +++++-----
- grub-core/term/serial.c          | 41 +++++++++++---------------------
- include/grub/serial.h            | 13 +++++-----
- 6 files changed, 33 insertions(+), 45 deletions(-)
+ grub-core/term/arc/serial.c      |  4 +++
+ grub-core/term/ieee1275/serial.c |  4 +++
+ grub-core/term/ns8250.c          | 16 +++++++++
+ grub-core/term/serial.c          | 57 +++++++++++++-------------------
+ include/grub/serial.h            |  4 +++
+ 5 files changed, 51 insertions(+), 34 deletions(-)
 
 diff --git a/grub-core/term/arc/serial.c b/grub-core/term/arc/serial.c
-index 87d1ce821..651f814ee 100644
+index 651f814ee..487aa1b30 100644
 --- a/grub-core/term/arc/serial.c
 +++ b/grub-core/term/arc/serial.c
-@@ -100,7 +100,7 @@ struct grub_serial_driver grub_arcserial_driver =
-     .put = serial_hw_put
-   };
- 
--const char *
-+struct grub_serial_port *
- grub_arcserial_add_port (const char *path)
- {
+@@ -106,6 +106,10 @@ grub_arcserial_add_port (const char *path)
    struct grub_serial_port *port;
-@@ -120,7 +120,7 @@ grub_arcserial_add_port (const char *path)
+   grub_err_t err;
  
-   grub_serial_register (port);
- 
--  return port->name;
-+  return port;
- }
- 
- static int
++  FOR_SERIAL_PORTS (port)
++    if (grub_strcmp(path, port->name) == 0)
++      return port;
++
+   port = grub_zalloc (sizeof (*port));
+   if (!port)
+     return NULL;
 diff --git a/grub-core/term/ieee1275/serial.c b/grub-core/term/ieee1275/serial.c
-index 7df2bee6f..b4aa9d5c5 100644
+index b4aa9d5c5..afbe8dcda 100644
 --- a/grub-core/term/ieee1275/serial.c
 +++ b/grub-core/term/ieee1275/serial.c
-@@ -217,7 +217,7 @@ dev_iterate (struct grub_ieee1275_devalias *alias)
-   return 0;
- }
+@@ -227,6 +227,10 @@ add_port (struct ofserial_hash_ent *ent)
+   if (!ent->shortest)
+     return NULL;
  
--static const char *
-+static struct grub_serial_port *
- add_port (struct ofserial_hash_ent *ent)
- {
-   struct grub_serial_port *port;
-@@ -245,10 +245,10 @@ add_port (struct ofserial_hash_ent *ent)
- 
-   grub_serial_register (port);
- 
--  return port->name;
-+  return port;
- }
- 
--const char *
-+const struct grub_serial_port *
- grub_ofserial_add_port (const char *path)
- {
-   struct ofserial_hash_ent *ent;
-diff --git a/grub-core/term/ns8250-spcr.c b/grub-core/term/ns8250-spcr.c
-index f4b718833..9fe36733d 100644
---- a/grub-core/term/ns8250-spcr.c
-+++ b/grub-core/term/ns8250-spcr.c
-@@ -22,7 +22,7 @@
- #include <grub/dl.h>
- #include <grub/acpi.h>
- 
--char *
-+struct grub_serial_port *
- grub_ns8250_spcr_init (void)
- {
-   struct grub_acpi_spcr *spcr;
++  FOR_SERIAL_PORTS (port)
++    if (port->ent == ent)
++      return port;
++
+   port = grub_zalloc (sizeof (*port));
+   if (!port)
+     return NULL;
 diff --git a/grub-core/term/ns8250.c b/grub-core/term/ns8250.c
-index 98f0b3bc3..1eb6a30b6 100644
+index 1eb6a30b6..074bd08ca 100644
 --- a/grub-core/term/ns8250.c
 +++ b/grub-core/term/ns8250.c
-@@ -347,7 +347,7 @@ grub_ns8250_hw_get_port (const unsigned int unit)
-     return 0;
- }
- 
--char *
-+struct grub_serial_port *
- grub_serial_ns8250_add_port (grub_port_t port, struct grub_serial_config *config)
- {
-   struct grub_serial_port *p;
-@@ -361,7 +361,7 @@ grub_serial_ns8250_add_port (grub_port_t port, struct grub_serial_config *config
-         /* give the opportunity for SPCR to configure a default com port */
-         if (config != NULL)
-           grub_serial_port_configure (&com_ports[i], config);
--        return com_names[i];
-+        return &com_ports[i];
+@@ -364,6 +364,14 @@ grub_serial_ns8250_add_port (grub_port_t port, struct grub_serial_config *config
+         return &com_ports[i];
        }
  
++  FOR_SERIAL_PORTS (p)
++    if (!p->mmio && p->port == port)
++      {
++        if (config != NULL)
++          grub_serial_port_configure (p, config);
++        return p;
++      }
++
    grub_outb (0x5a, port + UART_SR);
-@@ -391,10 +391,10 @@ grub_serial_ns8250_add_port (grub_port_t port, struct grub_serial_config *config
-     grub_serial_config_defaults (p);
-   grub_serial_register (p);
- 
--  return p->name;
-+  return p;
- }
- 
--char *
-+struct grub_serial_port *
- grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned int acc_size,
-                              struct grub_serial_config *config)
- {
-@@ -406,7 +406,7 @@ grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned int acc_size,
-       {
-         if (config != NULL)
-           grub_serial_port_configure (&com_ports[i], config);
--        return com_names[i];
-+        return &com_ports[i];
+   if (grub_inb (port + UART_SR) != 0x5a)
+     return NULL;
+@@ -409,6 +417,14 @@ grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned int acc_size,
+         return &com_ports[i];
        }
  
++  FOR_SERIAL_PORTS (p)
++    if (p->mmio && p->mmio_base == addr)
++      {
++        if (config != NULL)
++          grub_serial_port_configure (p, config);
++        return p;
++      }
++
    p = grub_malloc (sizeof (*p));
-@@ -428,5 +428,5 @@ grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned int acc_size,
-     grub_serial_config_defaults (p);
-   grub_serial_register (p);
- 
--  return p->name;
-+  return p;
- }
+   if (p == NULL)
+     return NULL;
 diff --git a/grub-core/term/serial.c b/grub-core/term/serial.c
-index 88bcd4032..275dd61af 100644
+index 275dd61af..e214d773b 100644
 --- a/grub-core/term/serial.c
 +++ b/grub-core/term/serial.c
-@@ -155,14 +155,10 @@ grub_serial_find (const char *name)
-   if (!port && grub_strncmp (name, "port", sizeof ("port") - 1) == 0
+@@ -37,8 +37,6 @@
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+-#define FOR_SERIAL_PORTS(var) FOR_LIST_ELEMENTS((var), (grub_serial_ports))
+-
+ enum
+   {
+     OPTION_UNIT,
+@@ -65,7 +63,7 @@ static const struct grub_arg_option options[] =
+   {0, 0, 0, 0, 0, 0}
+ };
+ 
+-static struct grub_serial_port *grub_serial_ports;
++struct grub_serial_port *grub_serial_ports;
+ 
+ struct grub_serial_output_state
+ {
+@@ -147,26 +145,30 @@ grub_serial_find (const char *name)
+ {
+   struct grub_serial_port *port;
+ 
++  /*
++   * First look for an exact match by name, this will take care of
++   * things like "com0" which have already been created and that
++   * this function cannot re-create.
++   */
+   FOR_SERIAL_PORTS (port)
+     if (grub_strcmp (port->name, name) == 0)
+-      break;
++      return port;
+ 
+ #if (defined(__mips__) || defined (__i386__) || defined (__x86_64__)) && !defined(GRUB_MACHINE_EMU) && !defined(GRUB_MACHINE_ARC)
+-  if (!port && grub_strncmp (name, "port", sizeof ("port") - 1) == 0
++  if (grub_strncmp (name, "port", sizeof ("port") - 1) == 0
        && grub_isxdigit (name [sizeof ("port") - 1]))
      {
--      name = grub_serial_ns8250_add_port (grub_strtoul (&name[sizeof ("port") - 1],
-+      port = grub_serial_ns8250_add_port (grub_strtoul (&name[sizeof ("port") - 1],
+       port = grub_serial_ns8250_add_port (grub_strtoul (&name[sizeof ("port") - 1],
  							0, 16), NULL);
--      if (name == NULL)
-+      if (port == NULL)
-         return NULL;
--
--      FOR_SERIAL_PORTS (port)
--        if (grub_strcmp (port->name, name) == 0)
--           break;
+-      if (port == NULL)
+-        return NULL;
++      if (port != NULL)
++        return port;
      }
-   if (!port && grub_strncmp (name, "mmio,", sizeof ("mmio,") - 1) == 0
+-  if (!port && grub_strncmp (name, "mmio,", sizeof ("mmio,") - 1) == 0
++  if (grub_strncmp (name, "mmio,", sizeof ("mmio,") - 1) == 0
        && grub_isxdigit (name [sizeof ("mmio,") - 1]))
-@@ -219,38 +215,29 @@ grub_serial_find (const char *name)
-           break;
-         }
+     {
+       const char *p1, *p = &name[sizeof ("mmio,") - 1];
+       grub_addr_t addr = grub_strtoul (p, &p1, 16);
+       unsigned int acc_size = 1;
+-      unsigned int nlen = p1 - p;
  
--      name = grub_serial_ns8250_add_mmio (addr, acc_size, NULL);
--      if (name == NULL)
-+      port = grub_serial_ns8250_add_mmio (addr, acc_size, NULL);
-+      if (port == NULL)
-         return NULL;
--
+       /*
+        * If we reach here, we know there's a digit after "mmio,", so
+@@ -203,45 +205,32 @@ grub_serial_find (const char *name)
+             grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Incorrect MMIO access size"));
+           }
+ 
+-      /*
+-       * Specifying the access size is optional an grub_serial_ns8250_add_mmio()
+-       * will not add it to the name. So the original loop trying to match an
+-       * existing port above might have missed this one. Let's do another
+-       * search ignoring the access size part of the string. At this point
+-       * nlen contains the length of the name up to the end of the address.
+-       */
 -      FOR_SERIAL_PORTS (port)
--        if (grub_strcmp (port->name, name) == 0) {
+-        if (grub_strncmp (port->name, name, nlen) == 0) {
 -          break;
 -        }
+-
+       port = grub_serial_ns8250_add_mmio (addr, acc_size, NULL);
+-      if (port == NULL)
+-        return NULL;
++      if (port != NULL)
++        return port;
      }
-   if (!port && grub_strcmp (name, "auto") == 0)
+-  if (!port && grub_strcmp (name, "auto") == 0)
++  if (grub_strcmp (name, "auto") == 0)
      {
        /* Look for an SPCR if any. If not, default to com0 */
--      name = grub_ns8250_spcr_init ();
--      if (name == NULL)
--        name = "com0";
--
--      FOR_SERIAL_PORTS (port)
--        if (grub_strcmp (port->name, name) == 0)
--          break;
-+      port = grub_ns8250_spcr_init ();
-+      if (port == NULL)
-+        {
-+          FOR_SERIAL_PORTS (port)
-+            if (grub_strcmp (port->name, "com0") == 0)
-+              break;
-+	}
+       port = grub_ns8250_spcr_init ();
+-      if (port == NULL)
+-        {
+-          FOR_SERIAL_PORTS (port)
+-            if (grub_strcmp (port->name, "com0") == 0)
+-              break;
+-	}
++      if (port != NULL)
++        return port;
++      FOR_SERIAL_PORTS (port)
++        if (grub_strcmp (port->name, "com0") == 0)
++          return port;
      }
  #endif
  
  #ifdef GRUB_MACHINE_IEEE1275
-   if (!port && grub_strncmp (name, "ieee1275/", sizeof ("ieee1275/") - 1) == 0)
+-  if (!port && grub_strncmp (name, "ieee1275/", sizeof ("ieee1275/") - 1) == 0)
++  if (grub_strncmp (name, "ieee1275/", sizeof ("ieee1275/") - 1) == 0)
      {
--      name = grub_ofserial_add_port (&name[sizeof ("ieee1275/") - 1]);
--      if (!name)
--	return NULL;
--
--      FOR_SERIAL_PORTS (port)
--	if (grub_strcmp (port->name, name) == 0)
--	  break;
-+      port = grub_ofserial_add_port (&name[sizeof ("ieee1275/") - 1]);
-+      if (port == NULL)
-+        return NULL;
+       port = grub_ofserial_add_port (&name[sizeof ("ieee1275/") - 1]);
+-      if (port == NULL)
+-        return NULL;
++      if (port != NULL)
++        return port;
      }
  #endif
  
+-  return port;
++  return NULL;
+ }
+ 
+ static grub_err_t
 diff --git a/include/grub/serial.h b/include/grub/serial.h
-index 65ccab4ff..17ee0f08b 100644
+index 17ee0f08b..ce3ec10ec 100644
 --- a/include/grub/serial.h
 +++ b/include/grub/serial.h
-@@ -190,10 +190,12 @@ grub_serial_config_defaults (struct grub_serial_port *port)
- 
- #if defined(__mips__) || defined (__i386__) || defined (__x86_64__)
- void grub_ns8250_init (void);
--char *grub_ns8250_spcr_init (void);
--char *grub_serial_ns8250_add_port (grub_port_t port, struct grub_serial_config *config);
--char *grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned int acc_size,
--                                   struct grub_serial_config *config);
-+struct grub_serial_port *grub_ns8250_spcr_init (void);
-+struct grub_serial_port *grub_serial_ns8250_add_port (grub_port_t port,
-+						      struct grub_serial_config *config);
-+struct grub_serial_port *grub_serial_ns8250_add_mmio (grub_addr_t addr,
-+						      unsigned int acc_size,
-+						      struct grub_serial_config *config);
- #endif
- #ifdef GRUB_MACHINE_IEEE1275
- void grub_ofserial_init (void);
-@@ -205,8 +207,7 @@ grub_efiserial_init (void);
- #ifdef GRUB_MACHINE_ARC
- void
- grub_arcserial_init (void);
--const char *
--grub_arcserial_add_port (const char *path);
-+struct grub_serial_port *grub_arcserial_add_port (const char *path);
+@@ -219,4 +219,8 @@ extern void grub_serial_init (void);
+ extern void grub_serial_fini (void);
  #endif
  
- struct grub_serial_port *grub_serial_find (const char *name);
++extern struct grub_serial_port *grub_serial_ports;
++#define FOR_SERIAL_PORTS(var) FOR_LIST_ELEMENTS((var), (grub_serial_ports))
++
++
+ #endif
 -- 
 2.34.1
 
