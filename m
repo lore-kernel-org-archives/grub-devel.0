@@ -1,25 +1,25 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p8XBP-0004GX-Hq
+	id 1p8XBP-0004Gz-Ra
 	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <benh@kernel.crashing.org>)
- id 1p8XBM-0004F8-4A
- for grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:08 -0500
+ id 1p8XBN-0004Fs-Qd
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:09 -0500
 Received: from gate.crashing.org ([63.228.1.57])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <benh@kernel.crashing.org>) id 1p8XBK-0002FP-0g
- for grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:07 -0500
+ (envelope-from <benh@kernel.crashing.org>) id 1p8XBL-0002Fm-UE
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:09 -0500
 Received: from u0f3226c756e75a.ant.amazon.com (localhost.localdomain
  [127.0.0.1])
- by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 2BN1m0pH029703;
- Thu, 22 Dec 2022 19:48:02 -0600
+ by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 2BN1m0pJ029703;
+ Thu, 22 Dec 2022 19:48:06 -0600
 From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH v3 1/8] acpi: Export a generic grub_acpi_find_table
-Date: Fri, 23 Dec 2022 12:47:52 +1100
-Message-Id: <20221223014759.2112747-2-benh@kernel.crashing.org>
+Subject: [PATCH v3 3/8] ns8250: Add base support for MMIO UARTs
+Date: Fri, 23 Dec 2022 12:47:54 +1100
+Message-Id: <20221223014759.2112747-4-benh@kernel.crashing.org>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20221223014759.2112747-1-benh@kernel.crashing.org>
 References: <20221223014759.2112747-1-benh@kernel.crashing.org>
@@ -44,93 +44,223 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Dec 2022 01:49:08 -0000
+X-List-Received-Date: Fri, 23 Dec 2022 01:49:10 -0000
 
-And convert grub_acpi_find_fadt to use it
+From: Benjamin Herrenschmidt <benh@amazon.com>
+
+This adds the ability for the driver to access UARTs via MMIO instead
+of PIO selectively at runtime, and exposes a new function to add an
+MMIO port.
+
+In an ideal world, MMIO accessors would be generic and have architecture
+specific memory barriers. However, existing drivers don't have them and
+most of those "bare metal" drivers tend to be for x86 which doesn't need
+them. If necessary, those can be added later.
 
 Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 ---
- grub-core/kern/acpi.c | 43 +++++++++++++++++++++++++------------------
- include/grub/acpi.h   |  3 +++
- 2 files changed, 28 insertions(+), 18 deletions(-)
+ grub-core/term/ns8250.c | 80 ++++++++++++++++++++++++++++++++---------
+ include/grub/serial.h   | 11 +++++-
+ 2 files changed, 74 insertions(+), 17 deletions(-)
 
-diff --git a/grub-core/kern/acpi.c b/grub-core/kern/acpi.c
-index 70898ddcd..5d5b54b72 100644
---- a/grub-core/kern/acpi.c
-+++ b/grub-core/kern/acpi.c
-@@ -85,35 +85,42 @@ grub_acpi_xsdt_find_table (struct grub_acpi_table_header *xsdt, const char *sig)
-   return 0;
- }
- 
--struct grub_acpi_fadt *
--grub_acpi_find_fadt (void)
-+void *
-+grub_acpi_find_table (const char *sig)
- {
--  struct grub_acpi_fadt *fadt = 0;
-+  struct grub_acpi_fadt *r = 0;
-   struct grub_acpi_rsdp_v10 *rsdpv1;
-   struct grub_acpi_rsdp_v20 *rsdpv2;
-+
-   rsdpv1 = grub_machine_acpi_get_rsdpv1 ();
-   if (rsdpv1)
--    fadt = grub_acpi_rsdt_find_table ((struct grub_acpi_table_header *)
--				      (grub_addr_t) rsdpv1->rsdt_addr,
--				      GRUB_ACPI_FADT_SIGNATURE);
--  if (fadt)
--    return fadt;
-+    r = grub_acpi_rsdt_find_table ((struct grub_acpi_table_header *)
-+				   (grub_addr_t) rsdpv1->rsdt_addr,
-+				   sig);
-+  if (r)
-+    return r;
-   rsdpv2 = grub_machine_acpi_get_rsdpv2 ();
-   if (rsdpv2)
--    fadt = grub_acpi_rsdt_find_table ((struct grub_acpi_table_header *)
--				      (grub_addr_t) rsdpv2->rsdpv1.rsdt_addr,
--				      GRUB_ACPI_FADT_SIGNATURE);
--  if (fadt)
--    return fadt;
-+    r = grub_acpi_rsdt_find_table ((struct grub_acpi_table_header *)
-+				   (grub_addr_t) rsdpv2->rsdpv1.rsdt_addr,
-+				   sig);
-+  if (r)
-+    return r;
-   if (rsdpv2
- #if GRUB_CPU_SIZEOF_VOID_P != 8
-       && !(rsdpv2->xsdt_addr >> 32)
+diff --git a/grub-core/term/ns8250.c b/grub-core/term/ns8250.c
+index 83b25990c..43b9b3719 100644
+--- a/grub-core/term/ns8250.c
++++ b/grub-core/term/ns8250.c
+@@ -43,6 +43,24 @@ static int dead_ports = 0;
+ #define DEFAULT_BASE_CLOCK 115200
  #endif
-       )
--    fadt = grub_acpi_xsdt_find_table ((struct grub_acpi_table_header *)
--				      (grub_addr_t) rsdpv2->xsdt_addr,
--				      GRUB_ACPI_FADT_SIGNATURE);
--  if (fadt)
--    return fadt;
-+    r = grub_acpi_xsdt_find_table ((struct grub_acpi_table_header *)
-+				   (grub_addr_t) rsdpv2->xsdt_addr,
-+				   sig);
-+  if (r)
-+    return r;
-   return 0;
+ 
++static grub_uint8_t
++ns8250_reg_read (struct grub_serial_port *port, grub_addr_t reg)
++{
++  asm volatile("" : : : "memory");
++  if (port->mmio)
++    return *((volatile grub_uint8_t *) (port->mmio_base + reg));
++  return grub_inb (port->port + reg);
++}
++
++static void
++ns8250_reg_write (struct grub_serial_port *port, grub_uint8_t, grub_addr_t reg)
++{
++  asm volatile("" : : : "memory");
++  if (port->mmio)
++    *((volatile grub_uint8_t *) (port->mmio_base + reg)) = value;
++  else
++    grub_outb (value, port->port + reg);
++}
+ 
+ /* Convert speed to divisor.  */
+ static unsigned short
+@@ -93,43 +111,42 @@ do_real_config (struct grub_serial_port *port)
+   divisor = serial_get_divisor (port, &port->config);
+ 
+   /* Turn off the interrupt.  */
+-  grub_outb (0, port->port + UART_IER);
++  ns8250_reg_write (port, 0, UART_IER);
+ 
+   /* Set DLAB.  */
+-  grub_outb (UART_DLAB, port->port + UART_LCR);
++  ns8250_reg_write (port, UART_DLAB, UART_LCR);
+ 
+-  /* Set the baud rate.  */
+-  grub_outb (divisor & 0xFF, port->port + UART_DLL);
+-  grub_outb (divisor >> 8, port->port + UART_DLH);
++  ns8250_reg_write (port, divisor & 0xFF, UART_DLL);
++  ns8250_reg_write (port, divisor >> 8, UART_DLH);
+ 
+   /* Set the line status.  */
+   status |= (parities[port->config.parity]
+ 	     | (port->config.word_len - 5)
+ 	     | stop_bits[port->config.stop_bits]);
+-  grub_outb (status, port->port + UART_LCR);
++  ns8250_reg_write (port, status, UART_LCR);
+ 
+   if (port->config.rtscts)
+     {
+       /* Enable the FIFO.  */
+-      grub_outb (UART_ENABLE_FIFO_TRIGGER1, port->port + UART_FCR);
++      ns8250_reg_write (port, UART_ENABLE_FIFO_TRIGGER1, UART_FCR);
+ 
+       /* Turn on DTR and RTS.  */
+-      grub_outb (UART_ENABLE_DTRRTS, port->port + UART_MCR);
++      ns8250_reg_write (port, UART_ENABLE_DTRRTS, UART_MCR);
+     }
+   else
+     {
+       /* Enable the FIFO.  */
+-      grub_outb (UART_ENABLE_FIFO_TRIGGER14, port->port + UART_FCR);
++      ns8250_reg_write (port, UART_ENABLE_FIFO_TRIGGER14, UART_FCR);
+ 
+       /* Turn on DTR, RTS, and OUT2.  */
+-      grub_outb (UART_ENABLE_DTRRTS | UART_ENABLE_OUT2, port->port + UART_MCR);
++      ns8250_reg_write (port, UART_ENABLE_DTRRTS | UART_ENABLE_OUT2, UART_MCR);
+     }
+ 
+   /* Drain the input buffer.  */
+   endtime = grub_get_time_ms () + 1000;
+-  while (grub_inb (port->port + UART_LSR) & UART_DATA_READY)
++  while (ns8250_reg_read (port, UART_LSR) & UART_DATA_READY)
+     {
+-      grub_inb (port->port + UART_RX);
++      ns8250_reg_read (port, UART_RX);
+       if (grub_get_time_ms () > endtime)
+ 	{
+ 	  port->broken = 1;
+@@ -145,8 +162,8 @@ static int
+ serial_hw_fetch (struct grub_serial_port *port)
+ {
+   do_real_config (port);
+-  if (grub_inb (port->port + UART_LSR) & UART_DATA_READY)
+-    return grub_inb (port->port + UART_RX);
++  if (ns8250_reg_read (port, UART_LSR) & UART_DATA_READY)
++    return ns8250_reg_read (port, UART_RX);
+ 
+   return -1;
+ }
+@@ -166,7 +183,7 @@ serial_hw_put (struct grub_serial_port *port, const int c)
+   else
+     endtime = grub_get_time_ms () + 200;
+   /* Wait until the transmitter holding register is empty.  */
+-  while ((grub_inb (port->port + UART_LSR) & UART_EMPTY_TRANSMITTER) == 0)
++  while ((ns8250_reg_read (port, UART_LSR) & UART_EMPTY_TRANSMITTER) == 0)
+     {
+       if (grub_get_time_ms () > endtime)
+ 	{
+@@ -179,7 +196,7 @@ serial_hw_put (struct grub_serial_port *port, const int c)
+   if (port->broken)
+     port->broken--;
+ 
+-  grub_outb (c, port->port + UART_TX);
++  ns8250_reg_write (port, c, UART_TX);
+ }
+ 
+ /* Initialize a serial device. PORT is the port number for a serial device.
+@@ -262,6 +279,7 @@ grub_ns8250_init (void)
+ 	com_ports[i].name = com_names[i];
+ 	com_ports[i].driver = &grub_ns8250_driver;
+ 	com_ports[i].port = serial_hw_io_addr[i];
++	com_ports[i].mmio = false;
+ 	err = grub_serial_config_defaults (&com_ports[i]);
+ 	if (err)
+ 	  grub_print_error ();
+@@ -289,6 +307,7 @@ grub_serial_ns8250_add_port (grub_port_t port)
+ {
+   struct grub_serial_port *p;
+   unsigned i;
++
+   for (i = 0; i < GRUB_SERIAL_PORT_NUM; i++)
+     if (com_ports[i].port == port)
+       {
+@@ -316,8 +335,37 @@ grub_serial_ns8250_add_port (grub_port_t port)
+     }
+   p->driver = &grub_ns8250_driver;
+   grub_serial_config_defaults (p);
++  p->mmio = false;
+   p->port = port;
+   grub_serial_register (p);
+ 
+   return p->name;
  }
 +
-+struct grub_acpi_fadt *
-+grub_acpi_find_fadt (void)
++char *
++grub_serial_ns8250_add_mmio (grub_addr_t addr)
 +{
-+  return grub_acpi_find_table (GRUB_ACPI_FADT_SIGNATURE);
-+}
-diff --git a/include/grub/acpi.h b/include/grub/acpi.h
-index 84f49487d..8c126b2b9 100644
---- a/include/grub/acpi.h
-+++ b/include/grub/acpi.h
-@@ -244,4 +244,7 @@ enum
- struct grub_acpi_fadt *
- EXPORT_FUNC(grub_acpi_find_fadt) (void);
- 
-+void *
-+EXPORT_FUNC(grub_acpi_find_table) (const char *sig);
++  struct grub_serial_port *p;
++  unsigned i;
 +
- #endif /* ! GRUB_ACPI_HEADER */
++  for (i = 0; i < GRUB_SERIAL_PORT_NUM; i++)
++    if (com_ports[i].mmio && com_ports[i].mmio_base == addr)
++	return com_names[i];
++
++  p = grub_malloc (sizeof (*p));
++  if (p == NULL)
++    return NULL;
++  p->name = grub_xasprintf ("mmio,%llx", (unsigned long long) addr);
++  if (p->name == NULL)
++    {
++      grub_free (p);
++      return NULL;
++    }
++  p->driver = &grub_ns8250_driver;
++  grub_serial_config_defaults (p);
++  p->mmio = true;
++  p->mmio_base = addr;
++  grub_serial_register (p);
++
++  return p->name;
++}
+diff --git a/include/grub/serial.h b/include/grub/serial.h
+index 67379de45..5e008f0f5 100644
+--- a/include/grub/serial.h
++++ b/include/grub/serial.h
+@@ -86,9 +86,17 @@ struct grub_serial_port
+    */
+   union
+   {
++    struct
++    {
++      bool mmio;
++      union
++      {
+ #if defined(__mips__) || defined (__i386__) || defined (__x86_64__)
+-    grub_port_t port;
++        grub_port_t port;
+ #endif
++        grub_addr_t mmio_base;
++      };
++    };
+     struct
+     {
+       grub_usb_device_t usbdev;
+@@ -178,6 +186,7 @@ grub_serial_config_defaults (struct grub_serial_port *port)
+ #if defined(__mips__) || defined (__i386__) || defined (__x86_64__)
+ void grub_ns8250_init (void);
+ char *grub_serial_ns8250_add_port (grub_port_t port);
++char *grub_serial_ns8250_add_mmio (grub_addr_t addr);
+ #endif
+ #ifdef GRUB_MACHINE_IEEE1275
+ void grub_ofserial_init (void);
 -- 
 2.34.1
 
