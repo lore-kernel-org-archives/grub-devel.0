@@ -1,26 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p8XBP-0004GQ-Cn
+	id 1p8XBP-0004GX-Hq
 	for mharc-grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <benh@kernel.crashing.org>)
- id 1p8XBL-0004F0-Hi
- for grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:07 -0500
+ id 1p8XBM-0004F8-4A
+ for grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:08 -0500
 Received: from gate.crashing.org ([63.228.1.57])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <benh@kernel.crashing.org>) id 1p8XBJ-0002F2-N0
+ (envelope-from <benh@kernel.crashing.org>) id 1p8XBK-0002FP-0g
  for grub-devel@gnu.org; Thu, 22 Dec 2022 20:49:07 -0500
 Received: from u0f3226c756e75a.ant.amazon.com (localhost.localdomain
  [127.0.0.1])
- by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 2BN1m0pG029703;
- Thu, 22 Dec 2022 19:48:00 -0600
+ by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 2BN1m0pH029703;
+ Thu, 22 Dec 2022 19:48:02 -0600
 From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH v2 0/8] serial: Add MMIO & SPCR support
-Date: Fri, 23 Dec 2022 12:47:51 +1100
-Message-Id: <20221223014759.2112747-1-benh@kernel.crashing.org>
+Subject: [PATCH v3 1/8] acpi: Export a generic grub_acpi_find_table
+Date: Fri, 23 Dec 2022 12:47:52 +1100
+Message-Id: <20221223014759.2112747-2-benh@kernel.crashing.org>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20221223014759.2112747-1-benh@kernel.crashing.org>
+References: <20221223014759.2112747-1-benh@kernel.crashing.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=63.228.1.57;
@@ -42,39 +44,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Dec 2022 01:49:07 -0000
+X-List-Received-Date: Fri, 23 Dec 2022 01:49:08 -0000
 
-This series adds support for MMIO serial ports and auto-configuration
-via ACPI SPCR.
+And convert grub_acpi_find_fadt to use it
 
-This is necessary for the serial port to work on AWS EC2 "metal" x86
-systems.
+Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
+---
+ grub-core/kern/acpi.c | 43 +++++++++++++++++++++++++------------------
+ include/grub/acpi.h   |  3 +++
+ 2 files changed, 28 insertions(+), 18 deletions(-)
 
-An MMIO serial port can be specified explicitely using the
-"mmio," prefix for the --port argument to the 'serial' command,
-the register access size can also be specified via a suffix,
-and when 'serial' is used without arguments, it will try to use
-an ACPI SPCR entry (if any) to add the default port and configure
-it appropriately (speed, parity etc...)
-
-This was tested using SPCR on an actual c5.metal instance, and using
-explicit instanciation via serial -p mmioXXXXXXXX on a modified qemu
-hacked to create MMIO PCI serial ports and to create a SPCR ACPI table.
-
-The insipiration was an original implementation by
-Matthias Lange ! matthias.lange at kernkonzept.com
-However, the code was rewritten pretty much from scratch.
-
-v2: This version (hopefully) addresses all the review commments and
-has been rebased on the latest master branch.
-
-v3: - Remove change to grub_cmd_serial() in patch 3, it serves no
-purpose at this stage in the series.
-    - Rework string parsing so that patch 7 only affects new code
-and goes back to using sizeof (...) - 1.
-    - Fix MMIO port matching to search again without the acccess
-size prefix before creating a new port
-    - Move tentative changes to existing code to a separate series
-
+diff --git a/grub-core/kern/acpi.c b/grub-core/kern/acpi.c
+index 70898ddcd..5d5b54b72 100644
+--- a/grub-core/kern/acpi.c
++++ b/grub-core/kern/acpi.c
+@@ -85,35 +85,42 @@ grub_acpi_xsdt_find_table (struct grub_acpi_table_header *xsdt, const char *sig)
+   return 0;
+ }
+ 
+-struct grub_acpi_fadt *
+-grub_acpi_find_fadt (void)
++void *
++grub_acpi_find_table (const char *sig)
+ {
+-  struct grub_acpi_fadt *fadt = 0;
++  struct grub_acpi_fadt *r = 0;
+   struct grub_acpi_rsdp_v10 *rsdpv1;
+   struct grub_acpi_rsdp_v20 *rsdpv2;
++
+   rsdpv1 = grub_machine_acpi_get_rsdpv1 ();
+   if (rsdpv1)
+-    fadt = grub_acpi_rsdt_find_table ((struct grub_acpi_table_header *)
+-				      (grub_addr_t) rsdpv1->rsdt_addr,
+-				      GRUB_ACPI_FADT_SIGNATURE);
+-  if (fadt)
+-    return fadt;
++    r = grub_acpi_rsdt_find_table ((struct grub_acpi_table_header *)
++				   (grub_addr_t) rsdpv1->rsdt_addr,
++				   sig);
++  if (r)
++    return r;
+   rsdpv2 = grub_machine_acpi_get_rsdpv2 ();
+   if (rsdpv2)
+-    fadt = grub_acpi_rsdt_find_table ((struct grub_acpi_table_header *)
+-				      (grub_addr_t) rsdpv2->rsdpv1.rsdt_addr,
+-				      GRUB_ACPI_FADT_SIGNATURE);
+-  if (fadt)
+-    return fadt;
++    r = grub_acpi_rsdt_find_table ((struct grub_acpi_table_header *)
++				   (grub_addr_t) rsdpv2->rsdpv1.rsdt_addr,
++				   sig);
++  if (r)
++    return r;
+   if (rsdpv2
+ #if GRUB_CPU_SIZEOF_VOID_P != 8
+       && !(rsdpv2->xsdt_addr >> 32)
+ #endif
+       )
+-    fadt = grub_acpi_xsdt_find_table ((struct grub_acpi_table_header *)
+-				      (grub_addr_t) rsdpv2->xsdt_addr,
+-				      GRUB_ACPI_FADT_SIGNATURE);
+-  if (fadt)
+-    return fadt;
++    r = grub_acpi_xsdt_find_table ((struct grub_acpi_table_header *)
++				   (grub_addr_t) rsdpv2->xsdt_addr,
++				   sig);
++  if (r)
++    return r;
+   return 0;
+ }
++
++struct grub_acpi_fadt *
++grub_acpi_find_fadt (void)
++{
++  return grub_acpi_find_table (GRUB_ACPI_FADT_SIGNATURE);
++}
+diff --git a/include/grub/acpi.h b/include/grub/acpi.h
+index 84f49487d..8c126b2b9 100644
+--- a/include/grub/acpi.h
++++ b/include/grub/acpi.h
+@@ -244,4 +244,7 @@ enum
+ struct grub_acpi_fadt *
+ EXPORT_FUNC(grub_acpi_find_fadt) (void);
+ 
++void *
++EXPORT_FUNC(grub_acpi_find_table) (const char *sig);
++
+ #endif /* ! GRUB_ACPI_HEADER */
+-- 
+2.34.1
 
 
