@@ -1,68 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p8w1M-0002tI-PN
+	id 1p8w1M-0002tM-U0
 	for mharc-grub-devel@gnu.org; Fri, 23 Dec 2022 23:20:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p8w1K-0002s4-U2
- for grub-devel@gnu.org; Fri, 23 Dec 2022 23:20:26 -0500
-Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530])
+ id 1p8w1L-0002sH-Fe
+ for grub-devel@gnu.org; Fri, 23 Dec 2022 23:20:27 -0500
+Received: from mail-pg1-x52a.google.com ([2607:f8b0:4864:20::52a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p8w1H-0000Y8-3A
- for grub-devel@gnu.org; Fri, 23 Dec 2022 23:20:26 -0500
-Received: by mail-pg1-x530.google.com with SMTP id 78so4351650pgb.8
- for <grub-devel@gnu.org>; Fri, 23 Dec 2022 20:20:17 -0800 (PST)
+ id 1p8w1J-000089-Uz
+ for grub-devel@gnu.org; Fri, 23 Dec 2022 23:20:27 -0500
+Received: by mail-pg1-x52a.google.com with SMTP id v62so1378316pgd.9
+ for <grub-devel@gnu.org>; Fri, 23 Dec 2022 20:20:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=GdPRPBvD8+7pfXKeJqtydJkkpwkHP9/lQmcTve+NcyA=;
- b=MxnSIg2LCg88Xx9ZhI1gHydZZacbl5gFM75wch7mkdEr0A9npap20sRjpLnjC4Bw3O
- fyDWPLegL9uYIt7d/XaMgoOY8b00ZyWfmSr3o+pj3KphmCRNeTQeEiMzml5SsGEgRVUF
- MIEOLyT/e7o2SsrINtUThnnmb7/3UKsvlZGGDzKev6BmtTAaAiG6vJNIl0BFq+m46mGo
- x/M9FlDnJD0+fu6qtaX1Pqyt5I18uCXNtRqs2z4XlvOnQ5vGsQ8Eaol1XAP0Gizn3Vjf
- QzWXFp3JTANR821Uv9GnsAdHkUr5Rv+vEUeeBUXiWnGnDEUxE4clSyg/Wqlj7bzogkzK
- NxVA==
+ bh=dXqMPYBolaO6zRL5coBoxqUwti1fIii8dDrvxrw03DA=;
+ b=xZZBCTWnyRr0GASssUJvgU2+cnCVzCjWPhxT5mFBDJrhOXHwZ6/Bt20thqwzyBNmJR
+ PrPYVDxKbVsF44efVFKoza5we6dDa8q1xmYEg1Y+lXjVP/ltOmGSb25M1TKaRgLC8HIH
+ It85vgsA7lzTU2oZdqrerzKV4m6QlRzM0Ew2v8RYDSje3jSunQCX2vhlRgQttAC2wRdA
+ GNkDrbcRDARSiiRvolzeWvSmAC9wwSSsQm0SOB7H203dEyFawyxUwRv7zmZiaM1A2Btz
+ mTOiYINKLF3q69pZD2d5fzwLEoF9zO9PpQKoSxqIqzKW1+5SXnzWvl0Q8IZO+OlDFDwh
+ AyHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=GdPRPBvD8+7pfXKeJqtydJkkpwkHP9/lQmcTve+NcyA=;
- b=5yJyfbG2xHRtQSN4+64vZ1pcnmoypRAlsFT9NRRToYUhzXeOHITjJQmlAXy0aC7t2v
- cvMdd4xGf22XNGlDMXS1Mf4oZOK5I1aWD1r/6N4Pof/9Pl/WBDzEW4BcX9L6LrPieG8O
- yLUu/KYcz1wfOc4o8/B0m3V6WxDAIfsoH0RnEuM2YFIQhW/ohfQIBif4xG9a0puAbGRq
- ctCcFd/rtC94LbXSI8snaFq7RCqFDOqjgh974Hx/KMnRkrMMUnJ0jv3KtpNnDFcRA75j
- Mpwem84ggWcYPh+aTNl6NrWkYXDyJokyX2iF30Q2xu4nIqR40WsyUlRmTx4rh61Kjwpf
- 4k5Q==
-X-Gm-Message-State: AFqh2kq2JnreNu4BJmmGUu1HszyrqJLgd8ihCcv6tw+PpQw4WKPuVkXU
- HztGzcE3xapnX5wAscXIwznFXq6mfiEehmkm
-X-Google-Smtp-Source: AMrXdXutobefBMMhCA/LXeqnGyZulWW/4QJBeYG8CvYQxKVxg5VwgsXO1GpYK5W64W3dFazb3pzQ0w==
-X-Received: by 2002:a05:6a00:1d14:b0:580:e1e2:c555 with SMTP id
- a20-20020a056a001d1400b00580e1e2c555mr877442pfx.22.1671855616373; 
- Fri, 23 Dec 2022 20:20:16 -0800 (PST)
+ bh=dXqMPYBolaO6zRL5coBoxqUwti1fIii8dDrvxrw03DA=;
+ b=S8QrCfuxAUUis/TipwA/0/yVPmjniY6LHvJhaYcMP6S8A3DIQU8FbbmkXoc/bkR9yo
+ ZPu0Tc16UfkFfLwdeLEBZvjypXiXJURFb2lcX2z5yQUe2mguZ5UTJroIAZ9zOpNEYlVJ
+ BdmHF5GEvSQV5bn7/9jgvYRLQeQqnf4WvMF2vKUgXEJi12omkAM1wx+miGJl1yCs3yOs
+ Cyv4sDptmOO/QAvH+Z3Ul/OoZnHbJ9+n0Di972XE3tNJCdItu11l/yxumNnddaZyat3S
+ uxb1JXXRRPXy+QUdlTVFzJAVTyGv7p1xW6OnyJxnFkMdAvRP0yEIgZ4k8uKfnK/yOJVS
+ GuTg==
+X-Gm-Message-State: AFqh2krAK8LuSv70BVjxodjd/gza8aduMzH8mb+p2WJbC6iz7G7Qhb3y
+ TIDZRZTk0QqJ5AoT+D+srumMP/48+joEKbmC
+X-Google-Smtp-Source: AMrXdXuEAc9CbsbFocYz9NFrZ3QVyXUH2moDST7qogpW/LlrWfUSCTmyGO7U4M8X4tNbP2m8kKYZCA==
+X-Received: by 2002:a05:6a00:2ce:b0:578:83e2:f1bd with SMTP id
+ b14-20020a056a0002ce00b0057883e2f1bdmr10980928pft.29.1671855624800; 
+ Fri, 23 Dec 2022 20:20:24 -0800 (PST)
 Received: from localhost.localdomain ([204.13.164.84])
  by smtp.gmail.com with ESMTPSA id
- x19-20020aa79413000000b005743b5ebd7csm3324185pfo.92.2022.12.23.20.20.14
+ x19-20020aa79413000000b005743b5ebd7csm3324185pfo.92.2022.12.23.20.20.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 23 Dec 2022 20:20:15 -0800 (PST)
+ Fri, 23 Dec 2022 20:20:24 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Robbie Harwood <rharwood@redhat.com>, Peter Jones <pjones@redhat.com>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v5 09/14] gdb: Add more support for debugging on EFI platforms
-Date: Fri, 23 Dec 2022 22:19:30 -0600
-Message-Id: <20221224041935.787292-10-development@efficientek.com>
+Subject: [PATCH v5 13/14] gdb: Modify gdb prompt when running gdb_grub script
+Date: Fri, 23 Dec 2022 22:19:34 -0600
+Message-Id: <20221224041935.787292-14-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20221224041935.787292-1-development@efficientek.com>
 References: <20221224041935.787292-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::530;
- envelope-from=development@efficientek.com; helo=mail-pg1-x530.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52a;
+ envelope-from=development@efficientek.com; helo=mail-pg1-x52a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -83,251 +83,28 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Sat, 24 Dec 2022 04:20:27 -0000
 
-If the configure option --enable-efi-debug is given, then enable the
-printing early in EFI startup of the command needed to load symbols for
-the GRUB EFI kernel. This is needed because EFI firmware determines where
-to load the GRUB EFI at runtime, and so the relevant addresses are not
-known ahead of time. This is not printed when secure boot is enabled.
+This will let users know that the GDB session is using the GRUB gdb scripts.
 
-The command is a custom command defined in the gdb_grub GDB script. So
-GDB should be started with the script as an argument to the -x option or
-sourced into an active GDB session before running the outputted command.
-
-Also a command named "gdbinfo" is enabled which allows the user to print
-the gdb command string on-demand, which can be valuable as the printing
-early in EFI startup is quickly replaced by other text. So if using a
-physical screen it may appear too briefly to be registered.
-
-Co-developed-by: Peter Jones <pjones@redhat.com>
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- config.h.in                 |  3 +++
- configure.ac                | 11 ++++++++++
- grub-core/Makefile.core.def |  1 +
- grub-core/kern/efi/debug.c  | 40 ++++++++++++++++++++++++++++++++++
- grub-core/kern/efi/efi.c    |  4 ++--
- grub-core/kern/efi/init.c   |  7 +++++-
- include/grub/efi/debug.h    | 43 +++++++++++++++++++++++++++++++++++++
- include/grub/efi/efi.h      |  2 +-
- 8 files changed, 107 insertions(+), 4 deletions(-)
- create mode 100644 grub-core/kern/efi/debug.c
- create mode 100644 include/grub/efi/debug.h
+ grub-core/gdb_helper.py.in | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/config.h.in b/config.h.in
-index 4d1e50eba7..9f88be1593 100644
---- a/config.h.in
-+++ b/config.h.in
-@@ -13,6 +13,9 @@
- #define MM_DEBUG @MM_DEBUG@
- #endif
+diff --git a/grub-core/gdb_helper.py.in b/grub-core/gdb_helper.py.in
+index 8d5ee1d292..5ed9eab0f5 100644
+--- a/grub-core/gdb_helper.py.in
++++ b/grub-core/gdb_helper.py.in
+@@ -2,6 +2,10 @@ import os
+ import re
+ import subprocess
  
-+/* Define to 1 to enable printing of gdb command to load module symbols.  */
-+#define PRINT_GDB_SYM_LOAD_CMD @EFI_DEBUG@
++def prompt_hook (current_prompt):
++  return "(grub gdb) "
++gdb.prompt_hook = prompt_hook
 +
- /* Define to 1 to enable disk cache statistics.  */
- #define DISK_CACHE_STATS @DISK_CACHE_STATS@
- #define BOOT_TIME_STATS @BOOT_TIME_STATS@
-diff --git a/configure.ac b/configure.ac
-index 93626b7982..4bf477b072 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -1521,6 +1521,17 @@ else
- fi
- AC_SUBST([MM_DEBUG])
+ ##### Convenience functions #####
  
-+# EFI debugging.
-+AC_ARG_ENABLE([efi-debug],
-+	      AS_HELP_STRING([--enable-efi-debug],
-+                             [include aides for debugging the EFI binary]))
-+if test x$enable_efi_debug = xyes; then
-+  EFI_DEBUG=1
-+else
-+  EFI_DEBUG=0
-+fi
-+AC_SUBST([EFI_DEBUG])
-+
- AC_ARG_ENABLE([cache-stats],
- 	      AS_HELP_STRING([--enable-cache-stats],
-                              [enable disk cache statistics collection]))
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 4951b049ec..9891253aac 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -206,6 +206,7 @@ kernel = {
- 
-   efi = disk/efi/efidisk.c;
-   efi = kern/efi/efi.c;
-+  efi = kern/efi/debug.c;
-   efi = kern/efi/init.c;
-   efi = kern/efi/mm.c;
-   efi = term/efi/console.c;
-diff --git a/grub-core/kern/efi/debug.c b/grub-core/kern/efi/debug.c
-new file mode 100644
-index 0000000000..c4f5561587
---- /dev/null
-+++ b/grub-core/kern/efi/debug.c
-@@ -0,0 +1,40 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+/* debug.c - aides for debugging the EFI application */
-+
-+#include <grub/efi/debug.h>
-+#include <grub/command.h>
-+#include <grub/i18n.h>
-+
-+__attribute__ ((unused)) static grub_err_t
-+grub_cmd_gdbinfo (struct grub_command *cmd __attribute__ ((unused)),
-+		  int argc __attribute__ ((unused)),
-+		  char **args __attribute__ ((unused)))
-+{
-+  grub_efi_print_gdb_info ();
-+  return 0;
-+}
-+
-+void
-+grub_efi_register_debug_commands (void)
-+{
-+#if PRINT_GDB_SYM_LOAD_CMD
-+  grub_register_command_lockdown ("gdbinfo", grub_cmd_gdbinfo, 0,
-+				  N_("Print infomation useful for GDB debugging"));
-+#endif
-+}
-diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index cf49d6357e..17bd06f7e6 100644
---- a/grub-core/kern/efi/efi.c
-+++ b/grub-core/kern/efi/efi.c
-@@ -299,7 +299,7 @@ grub_efi_get_variable (const char *var, const grub_efi_guid_t *guid,
- /* Search the mods section from the PE32/PE32+ image. This code uses
-    a PE32 header, but should work with PE32+ as well.  */
- grub_addr_t
--grub_efi_modules_addr (void)
-+grub_efi_section_addr (const char *section_name)
- {
-   grub_efi_loaded_image_t *image;
-   struct grub_msdos_image_header *header;
-@@ -328,7 +328,7 @@ grub_efi_modules_addr (void)
-        i < coff_header->num_sections;
-        i++, section++)
-     {
--      if (grub_strcmp (section->name, "mods") == 0)
-+      if (grub_strcmp (section->name, section_name) == 0)
- 	break;
-     }
- 
-diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
-index b67bc73a1b..edacaddf06 100644
---- a/grub-core/kern/efi/init.c
-+++ b/grub-core/kern/efi/init.c
-@@ -19,6 +19,7 @@
- 
- #include <grub/efi/efi.h>
- #include <grub/efi/console.h>
-+#include <grub/efi/debug.h>
- #include <grub/efi/disk.h>
- #include <grub/efi/sb.h>
- #include <grub/lockdown.h>
-@@ -104,7 +105,7 @@ grub_addr_t grub_modbase;
- void
- grub_efi_init (void)
- {
--  grub_modbase = grub_efi_modules_addr ();
-+  grub_modbase = grub_efi_section_addr ("mods");
-   /* First of all, initialize the console so that GRUB can display
-      messages.  */
-   grub_console_init ();
-@@ -123,11 +124,15 @@ grub_efi_init (void)
-       grub_lockdown ();
-       grub_shim_lock_verifier_setup ();
-     }
-+  else
-+    grub_efi_print_gdb_info ();
- 
-   efi_call_4 (grub_efi_system_table->boot_services->set_watchdog_timer,
- 	      0, 0, 0, NULL);
- 
-   grub_efidisk_init ();
-+
-+  grub_efi_register_debug_commands ();
- }
- 
- void (*grub_efi_net_config) (grub_efi_handle_t hnd,
-diff --git a/include/grub/efi/debug.h b/include/grub/efi/debug.h
-new file mode 100644
-index 0000000000..dcf0bdbc4d
---- /dev/null
-+++ b/include/grub/efi/debug.h
-@@ -0,0 +1,43 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+/* debug.h - declare variables and functions for EFI debugging support */
-+
-+#ifndef GRUB_EFI_DEBUG_HEADER
-+#define GRUB_EFI_DEBUG_HEADER	1
-+
-+#include <grub/efi/efi.h>
-+#include <grub/misc.h>
-+
-+
-+void grub_efi_register_debug_commands (void);
-+
-+void
-+grub_efi_print_gdb_info (void)
-+{
-+#if PRINT_GDB_SYM_LOAD_CMD
-+  grub_addr_t text;
-+
-+  text = grub_efi_section_addr (".text");
-+  if (!text)
-+    return;
-+
-+  grub_printf ("dynamic_load_symbols %p\n", (void *)text);
-+#endif
-+}
-+
-+#endif /* ! GRUB_EFI_DEBUG_HEADER */
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index e61272de53..586ac856b5 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -109,7 +109,7 @@ grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
-                                            char *args);
- #endif
- 
--grub_addr_t grub_efi_modules_addr (void);
-+grub_addr_t grub_efi_section_addr (const char *section);
- 
- void grub_efi_mm_init (void);
- void grub_efi_mm_fini (void);
+ class IsGrubLoaded (gdb.Function):
 -- 
 2.34.1
 
