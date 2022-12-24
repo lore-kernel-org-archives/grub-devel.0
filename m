@@ -1,80 +1,79 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p8nTy-0003nO-Ns
-	for mharc-grub-devel@gnu.org; Fri, 23 Dec 2022 14:13:26 -0500
+	id 1p8tJ5-0001DL-K0
+	for mharc-grub-devel@gnu.org; Fri, 23 Dec 2022 20:26:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p8nTx-0003n8-AE
- for grub-devel@gnu.org; Fri, 23 Dec 2022 14:13:25 -0500
-Received: from mail-pg1-x534.google.com ([2607:f8b0:4864:20::534])
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1p8tJ0-0001Ce-4r
+ for grub-devel@gnu.org; Fri, 23 Dec 2022 20:26:30 -0500
+Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p8nTv-0003XK-SM
- for grub-devel@gnu.org; Fri, 23 Dec 2022 14:13:25 -0500
-Received: by mail-pg1-x534.google.com with SMTP id v3so3835323pgh.4
- for <grub-devel@gnu.org>; Fri, 23 Dec 2022 11:13:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=content-transfer-encoding:in-reply-to:content-language:references
- :cc:to:from:subject:user-agent:mime-version:date:message-id:from:to
- :cc:subject:date:message-id:reply-to;
- bh=fKB+yMXa18wBRloy2XIndEsKUuZgqHCkwi5VBvX9oZU=;
- b=jEiYH3IHt0m5L7SaV7yMFtUr0ovkeuG0T72SCMVXDKEu0aLUy9xc+UDvgCKHPLLLh3
- GvQmMdwrTQrg1R3MMDq4cv3dGBXbpDqyfOvMtCmayu/cieVHl7f92l7IYKh0WIKVaBWy
- NtA7C4pOQj8vtEJ/tl9plRddigrrU9cv7CJ8x9OMSlOVnDb1foMmXTbXBE++su9mUE/h
- WxByoSjKJvebM/7qLhQN1FBWGOgFLcAgHiNe7M/kjhURBLm0hqjmHmUpQ9hrTcFE5t+n
- FLZFTwuXHZIS0/8q73L89YGABVgBLutWs2gBFgDrBf4sQSnnYhuzCs1qLd1V1f5zyIzR
- P6kg==
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1p8tIx-0002G2-Ka
+ for grub-devel@gnu.org; Fri, 23 Dec 2022 20:26:29 -0500
+Received: by mail-pl1-x62c.google.com with SMTP id w20so6278599ply.12
+ for <grub-devel@gnu.org>; Fri, 23 Dec 2022 17:26:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=+6CfRIbdMXD3xg6+JMlA/pskSnsJr7+ByS+eniP+YJA=;
+ b=eoYM6RQ07f6mrfB8XMgnak1sYriONcuHFDrKcAhp12gesH8Lqdo64x7rWcktxAYUqh
+ Ams4kedm/FjFhPAwZU5phWAfge7245Z0oNV2Y0DwNSnODjwJKgcrzmyMgZ+vmfNOP2rP
+ qinuOZEIRIgd/pSLKkj5uhGNZLubvIcRfkvV+I0fkKnrRzzqb4V9Wj95YE3Bq5lX+d0h
+ t3rgg1H5EXoQ+rIYhRl2cYfKRTa4nkEm7K5U7iduqPg/bk9/S9eE1oF803Pc6ZQ2h/hy
+ qTxMj2DGsMYsmfVmc4/+AkuIhxOzTjHeGP8wewskzmQlQ+on3TE19FiU5SHPMKcds0gM
+ LNZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:in-reply-to:content-language:references
- :cc:to:from:subject:user-agent:mime-version:date:message-id
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=fKB+yMXa18wBRloy2XIndEsKUuZgqHCkwi5VBvX9oZU=;
- b=tTn2Y5nsiRspjkEQEVS4uBJ4uiR03cEuOwIR6hzVlqJZYuWjFqtIYPNaXkOwaDWeA2
- 3J1L3UqtA/AB2xKpHlNg9ZLJb+4UDJcL9o8Jt2vnxx5vvhJLgKwH/EWWDOxiSvYwWqB5
- fBqHo6wwlwjzI0cU5hzyBBGw//CFmWLsCO7yviWRTpHEa08rna8i/nFRx9M6g+KcWx2C
- oXDvzQHTRvXQaXDwP0OU2IQcbxvkyRDJNa7LWiZ/+6B3Lg0+Fobss3gkkSsAyfBfD2D3
- n6navGbJR0OLbRKw4Z4xUXW1L2ka2KuX15P7jkQg+k+u+yqMdq7oBYFF8vPuBaFc8Qe7
- MqkA==
-X-Gm-Message-State: AFqh2kqW9LAAp5a7GdUUCG6U/ehgVjO1zc0j0PLuR4K99g8pYg4/D0XQ
- GATbBG4DBoLFq7hrWV52ye4=
-X-Google-Smtp-Source: AMrXdXvivK0ZgPe1Flfxeth2khqJbRQtFGKHh/NQ8ON/aSy08ldV0dM4bdETuIMmfo3VqUZcQE3mKw==
-X-Received: by 2002:a05:6a00:f04:b0:56b:f127:f21f with SMTP id
- cr4-20020a056a000f0400b0056bf127f21fmr10786784pfb.13.1671822802499; 
- Fri, 23 Dec 2022 11:13:22 -0800 (PST)
-Received: from [0.0.0.0]
- (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=+6CfRIbdMXD3xg6+JMlA/pskSnsJr7+ByS+eniP+YJA=;
+ b=xf3PSX/YSlOdq5z7bYo68ZBgWji523vaKMJDBOHOysRySUj7dLa7LSJ/EX/Cfuxlo2
+ CTjwyYAkHJZS/8Nru1M0r8oNvf73DEQ+FKdtdNZNkKWVvoMvKOhk+GkRjM17W5uCl1c3
+ G7hblNSj3ccKOXXF9NX0BhFtuqqFPCqWyuJKwh2LKW+IL9yKCfNSTuCZ6A2mqMhPcEdI
+ mnNy4jPsJfipug6GMvk6V4Mufri/G1KrVRvZKAcSMw0gp0B88JSCN6twGEU3aIqdWpgm
+ TNruXUOVKu8kEE4E4acbiMEFalTGvpJZg37Pob5rAHzyCg5HQBds8AGW1tsYVUxxqS32
+ 4B1w==
+X-Gm-Message-State: AFqh2koCwLHNZoMiLLh1j8PjFhK5Xd7SDSMF5T2GFgWHeJj8jSru4wVs
+ /dLrryrmTYp4CMnYpjpfYR4jQA==
+X-Google-Smtp-Source: AMrXdXsixT9sscHzEAF9lVYQ8kIWEyaAaZwoRb+xSIi8rWqPFn33/U6DY4l9U30MQuU+g5WWkkBs5A==
+X-Received: by 2002:a17:902:6b07:b0:191:c01:f92f with SMTP id
+ o7-20020a1709026b0700b001910c01f92fmr10767581plk.51.1671845184255; 
+ Fri, 23 Dec 2022 17:26:24 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([204.13.164.84])
  by smtp.gmail.com with ESMTPSA id
- u124-20020a626082000000b0057682f44f8bsm2784679pfb.220.2022.12.23.11.13.19
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 23 Dec 2022 11:13:22 -0800 (PST)
-Message-ID: <be241a68-08ee-2282-229e-ec4a013c3c84@gmail.com>
-Date: Sat, 24 Dec 2022 03:13:17 +0800
+ w1-20020a170902a70100b001873aa85e1fsm2878647plq.305.2022.12.23.17.26.22
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 23 Dec 2022 17:26:23 -0800 (PST)
+Date: Fri, 23 Dec 2022 19:26:20 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>, Robbie Harwood
+ <rharwood@redhat.com>
+Subject: Re: [PATCH v4 08/15] gdb: If enabled, print line used to load EFI
+ kernel symbols when using gdb_grub script
+Message-ID: <20221223192620.74b3e6c6@crass-HP-ZBook-15-G2>
+In-Reply-To: <20221222181731.s2jzxghfgyi6b5yg@tomti.i.net-space.pl>
+References: <20221216052938.224564-1-development@efficientek.com>
+ <20221216052938.224564-9-development@efficientek.com>
+ <20221221152017.hkvput2nhshdgqtm@tomti.i.net-space.pl>
+ <20221221115733.2a377eb1@crass-HP-ZBook-15-G2>
+ <20221222181731.s2jzxghfgyi6b5yg@tomti.i.net-space.pl>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.6.1
-Subject: Re: [RFC PATCH v3 0/1] kern/dl: Add module version check
-From: Zhang Boyang <zhangboyang.id@gmail.com>
-To: Pete Batard <pete@akeo.ie>, grub-devel@gnu.org
-Cc: development@efficientek.com, rharwood@redhat.com, scdbackup@gmx.net,
- didier@slint.fr, dkiper@net-space.pl
-References: <7c0fa62f-89eb-cfb5-8e99-bd9661ef6912@gmail.com>
- <1f92f33b-61cd-599d-a0b2-aa9824925f01@akeo.ie>
- <89d5fa09-8294-5493-1524-22f1c084eee9@gmail.com>
- <c71412a1-bf61-06ed-c74a-a085d58f604f@akeo.ie>
- <871969b8-cc0f-1014-cc49-dd632d09a8c9@gmail.com>
-Content-Language: en-US
-In-Reply-To: <871969b8-cc0f-1014-cc49-dd632d09a8c9@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::534;
- envelope-from=zhangboyang.id@gmail.com; helo=mail-pg1-x534.google.com
-X-Spam_score_int: -31
-X-Spam_score: -3.2
-X-Spam_bar: ---
-X-Spam_report: (-3.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- NICE_REPLY_A=-1.148, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62c;
+ envelope-from=development@efficientek.com; helo=mail-pl1-x62c.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -88,17 +87,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Dec 2022 19:13:25 -0000
+X-List-Received-Date: Sat, 24 Dec 2022 01:26:30 -0000
 
-On 2022/12/24 00:44, Zhang Boyang wrote:
-> -      || grub_dl_check_version (mod, e)
-> +      || (1||grub_dl_check_version (mod, e))
+On Thu, 22 Dec 2022 19:17:31 +0100
+Daniel Kiper <dkiper@net-space.pl> wrote:
 
-Oh, there is a small error, it should be:
+> On Wed, Dec 21, 2022 at 11:57:33AM -0600, Glenn Washburn wrote:
+> > On Wed, 21 Dec 2022 16:20:17 +0100
+> > Daniel Kiper <dkiper@net-space.pl> wrote:
+> >
+> > > Adding Robbie...
+> > >
+> > > Please CC him next time when you post these patches. I would want
+> > > to hear his opinion too. Or at least he is aware what is happening
+> > > here...
+> >
+> > Sure, I CC'd him and Peter on the first couple of ones. But there
+> > was
+> 
+> Thank you!
+> 
+> > never had a response in the 4 months since then, so I figured they
+> > didn't care.
+> 
+> Until somebody ask you to not include themselves in the thread please
+> CC them. AFAICT many people read emails often, like me, but jump into
+> discussion when something really important for them is happening.
+> 
+> > > On Thu, Dec 15, 2022 at 11:29:31PM -0600, Glenn Washburn wrote:
+> > > > If the macro PRINT_GDB_SYM_LOAD_CMD is non-zero, compile code
+> > > > which
+> 
+> Why is this not a flag, like e.g. --enable-mm-debug, for the
+> configure?
 
--      || grub_dl_check_version (mod, e)
-+      || (0 && grub_dl_check_version (mod, e))
+I had thought about it, and honestly, I was hoping someone would have a
+better idea on the user interface. It feels clunky to me, so I wasn't
+really wanting to advertise it. I think I'll add it in the next version.
 
-Best Regards,
-Zhang Boyang
+> 
+> > > > will print the command needed to load symbols for the GRUB EFI
+> > > > kernel. This is needed because EFI firmware determines where to
+> > > > load the GRUB EFI at runtime, and so the relevant addresses are
+> > > > not known ahead of time.
+> > > >
+> > > > The command is a custom command defined in the gdb_grub GDB
+> > > > script. So GDB should be started with the script as an argument
+> > > > to the -x option or sourced into an active GDB session before
+> > > > running the outputted command.
+> > >
+> > > I think this functionality should be disabled when lockdown is
+> > > enforced, e.g. on UEFI platforms with Secure Boot enabled.
+> >
+> > Since this is off by default and must be enabled at build time,
+> > then if the builder enabled it, they really did want it, regardless
+> > of lockdown. What you're worried about seems highly improbable to
+> > me (but then I don't know the inner workings of the distros). The
+> > concern as I understand it, is that someone doing an official
+> > release of a distro which will be secure boot ready will
+> > accidentally have this build time macro enabled. That's almost
+> > inconceivable to me, but I'm curious what the others have to say
+> > (especially since Robbie posted a similar patch that always printed
+> > this info as a debug message[1]). Or is it more about a regular
+> > user signing with their own keys accidentally shooting themselves
+> > in the foot by forgetting to disable this (after having already
+> > enabled it) and then some physical attacker getting extra info to
+> > do an evil maid attack?
+> 
+> I can imagine that a distro builds and signs GRUB with debug embedded
+> and then somebody in the wild wants to enable this feature to debug a
+> problem. Of course them cannot rebuild the GRUB image because it is
+> signed. However, them can disable UEFI Secure Boot and enable
+> debugging. Of course this probably will not work in all cases but
+> should help solve most problems.
+
+As I understand it then, the main downside is that debugging in lockdown
+mode doesn't get any easier to debug. I guess I don't see that
+affecting me terribly, so I'm not opposed to it.
+
+Thinking about this more, I think I should add a command called
+"gdbinfo" which also prints out this info on-demand by the user. I'll
+have it disabled in lockdown mode too. I think this will make it nicer
+for someone debugging issues with GRUB on real hardware and where the
+issue is not in early boot. As it is now, I think the output would too
+quickly disappear from the physical screen for it to be useful.
+
+Glenn
 
