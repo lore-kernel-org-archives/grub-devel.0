@@ -1,72 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p8tys-0001I8-N5
-	for mharc-grub-devel@gnu.org; Fri, 23 Dec 2022 21:09:46 -0500
+	id 1p8w10-0002lB-3c
+	for mharc-grub-devel@gnu.org; Fri, 23 Dec 2022 23:20:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p8typ-0001Hs-MU
- for grub-devel@gnu.org; Fri, 23 Dec 2022 21:09:43 -0500
-Received: from mail-pg1-x52f.google.com ([2607:f8b0:4864:20::52f])
+ id 1p8w0y-0002kk-2I
+ for grub-devel@gnu.org; Fri, 23 Dec 2022 23:20:04 -0500
+Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p8tyl-0003Fc-Ja
- for grub-devel@gnu.org; Fri, 23 Dec 2022 21:09:43 -0500
-Received: by mail-pg1-x52f.google.com with SMTP id 82so4300873pgc.0
- for <grub-devel@gnu.org>; Fri, 23 Dec 2022 18:09:38 -0800 (PST)
+ id 1p8w0u-0008LY-To
+ for grub-devel@gnu.org; Fri, 23 Dec 2022 23:20:03 -0500
+Received: by mail-pf1-x431.google.com with SMTP id a14so4404481pfa.1
+ for <grub-devel@gnu.org>; Fri, 23 Dec 2022 20:20:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=lm5/nGoVb7hAH7aZ7sGbGIBar3wkBB3izB8cIoy1LOU=;
- b=5FwCLOq6r8EI48C6V8g5bf4LMDASPs552QBYXG0sJQXWh5ishE50B2sJ/3qlvoZT9L
- yQAwuw04tj/yGHQ7UJvxJH+Af2x3mU0hkRKh6nHSU/RGbJjBMDP7fWBug90RBvfF2zxU
- qbLoXJzSLfH18KPgG2laNj4PGTqRlh9Cv6YVNfADX7vM8qxa/n0pRsgCjoW9cr+Vdrp5
- oe/OZJYtnA92qkgaglYklbqVTLGXH2ew5jfPuFp8bBbKPDnusFwSxct2E6ipADIRTSNz
- 3uKv2Dk9kY6KFpglqFEAMYu4KXbwRTWPJEeeDng42mSLgHzc0EEsqmJL0KoXiszvUtVI
- Ftyg==
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=WlWeP58WuPr3Lhvj4yCM9TB57ypy8NPjZtYV8EvO79U=;
+ b=CQTmtCx5z+fjhuHV5f8+qawaqqUCJbR3mSIZyoxHtXzOgNdUBjXp8fmOIvD3r4rxwz
+ 137lXqcXJPDqM4y/0M6pAPYY+cw/uuwah9feZICKYnSLh9vjSH7rBE46C4jBV8UcIvsm
+ TG1zaXP5jXHigkzVn2wvruW5hyXFE59au9OhGT62awifxZYbLm4kSYZ7eGxN2fQSCmcc
+ 3Uf7YBzSLfJKjG6jIxvkrrVOo+tCvtnhja5Dq1mSa6S5MKk2lwDW9O967hEtSqnPb5HY
+ qg3vqzSi4hNnfY8s8UH7PmVCz4RfuxJ2JW2pnOmi6nsdY5fSa84sQu10Mo2Pv2vTm0b9
+ reCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=lm5/nGoVb7hAH7aZ7sGbGIBar3wkBB3izB8cIoy1LOU=;
- b=N0kWnJoiBje9S39B2IEE5Ev/p3Z54aYHk/LP1NKaR+lMV6G8Dz7k6WxNSZxfo+ko03
- 1xsIw77GbVaCaIk8/A1yY48kwx7+RQmBScndAGr7G5kXrW9bbQA8eJqHjHTqaTVinznR
- 24nfc2cP6k39ZwapncX5Oxq5Jm6c8JWjUmY5GmDr6hJXlO2SE+DoiwYWRztCDIV+ouDa
- A/JDBs/e7s2UKEpVxXbgw9yxLt6oyCJYB1lSMA13U/CVX809PLrW8skLaTyEa6i64mWi
- bU/FeUJ3rj7w9q0FjOzOMAVOw7NAigFD0JbqoPokySUOQ7v7yD+O3bPMHT/D0Nsy2eXQ
- U+Rw==
-X-Gm-Message-State: AFqh2kqmdLpNOZXOBPqldf8SklXLpDPZAlXYe2jFjRRKE6el3/7zv1s2
- X+o2duNthPdrZKphowPXuVjdiw2kt8hN5ynY
-X-Google-Smtp-Source: AMrXdXsNxxjIj7crrLNH/qUlO9r+TX8EU5uOZQ/DCZDFDhgyx/zk08aHbJcgZbXOOYVBRck7HZYE8g==
-X-Received: by 2002:a62:648b:0:b0:57a:a199:93e7 with SMTP id
- y133-20020a62648b000000b0057aa19993e7mr13193029pfb.28.1671847777259; 
- Fri, 23 Dec 2022 18:09:37 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([204.13.164.84])
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=WlWeP58WuPr3Lhvj4yCM9TB57ypy8NPjZtYV8EvO79U=;
+ b=JHXCK99RWcfF0OxLCBaI8dyUiGB2J4fXVVoGvpZ8Dt+O0IJJ+beXwu4st7xHNDS05L
+ RBehxcW6OT8ZfKTJAAMj69N6z6mSTvjPYyfNiPsqn0GYSZ7l/yU46s1MszryZ62uDKRo
+ bb3i/Wumf54KvGQ0B7feflL3383oeCDE/V6C5UqmEsQsW55hScTKT27uJ0dayrVlUi0v
+ ev8lY9HrOQibCIqLBO7SJ9c0SdNYKtqVFywWBIFaid/uLHs87WA/LlAcGC8ULfjVnpGM
+ uDWn1zMi9JGiNm/3nx88xyVUWb6yEfDDcWLp98WYUWP+418oMWZsY9LoTnOl5pvnZ0E3
+ nKqQ==
+X-Gm-Message-State: AFqh2kpe0EEil0la23asdyFunlithS2QXJsi+CVDGbxcnHTsraiLU29R
+ iD6Gpj3JBar0mSk/X2Bw57iF+01af53O9jym
+X-Google-Smtp-Source: AMrXdXsGByqkFVtC1YAnFj8PcCOGweO4iTAx01fSfxHEdaW9qzJZW9lS/BJ90l57gVlFd2TZZBueUw==
+X-Received: by 2002:aa7:9732:0:b0:580:d722:10e7 with SMTP id
+ k18-20020aa79732000000b00580d72210e7mr1939324pfg.24.1671855598040; 
+ Fri, 23 Dec 2022 20:19:58 -0800 (PST)
+Received: from localhost.localdomain ([204.13.164.84])
  by smtp.gmail.com with ESMTPSA id
- f66-20020a623845000000b00573a9d13e9esm3136056pfa.36.2022.12.23.18.09.35
+ x19-20020aa79413000000b005743b5ebd7csm3324185pfo.92.2022.12.23.20.19.55
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 23 Dec 2022 18:09:36 -0800 (PST)
-Date: Fri, 23 Dec 2022 20:09:33 -0600
+ Fri, 23 Dec 2022 20:19:57 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
-To: Maxim Fomin <maxim@fomin.one>
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>, "dkiper@net-space.pl"
- <dkiper@net-space.pl>
-Subject: Re: [PATCH v8 1/1] plainmount: Support plain encryption mode
-Message-ID: <20221223200933.3deeaf81@crass-HP-ZBook-15-G2>
-In-Reply-To: <20221223195447.2c340af9@crass-HP-ZBook-15-G2>
-References: <Pian8HpJegzocpJKHjWe98E1W8p1DlME3xI7znFsEdSHczFuhwxc9MpDvocwBzn7F1mFW0D2Lz3ak_Udhq7zguuw2CJ_Ntgy9Z6pVVCW7fY=@fomin.one>
- <20221201150046.093d61f4@crass-HP-ZBook-15-G2>
- <3fIZJQVSGi0Q_eyZ7CvJppLpelCcx9lgm1OeHzGjU2Va9mdeCH-J9TXdebbdgE7PN4s_qDesWKgbXHItgrnT6_HlhUvRt_wYtYEDgnmvjsY=@fomin.one>
- <20221223195447.2c340af9@crass-HP-ZBook-15-G2>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Robbie Harwood <rharwood@redhat.com>, Peter Jones <pjones@redhat.com>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v5 00/14] GDB script fixes and improvements
+Date: Fri, 23 Dec 2022 22:19:21 -0600
+Message-Id: <20221224041935.787292-1-development@efficientek.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52f;
- envelope-from=development@efficientek.com; helo=mail-pg1-x52f.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::431;
+ envelope-from=development@efficientek.com; helo=mail-pf1-x431.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -85,820 +78,327 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 24 Dec 2022 02:09:43 -0000
+X-List-Received-Date: Sat, 24 Dec 2022 04:20:04 -0000
 
-On Fri, 23 Dec 2022 19:54:47 -0600
-Glenn Washburn <development@efficientek.com> wrote:
+This series has been substantially rewritten since v4, although a large
+minority of the patches haven't changed much. The biggest change is
+that the implementation has been converted to Python instead of what was
+done in shell script. I have always felt it should be done in Python, but
+it seemed daunting to learn the Python-GDB API, so the shell script seemed
+the path of least resistance. I decided to give it a second look and was
+surprised it wasn't as bad as I thought it would be. Because the python API
+is so tightly integrated into GDB, there are things you can do with it that
+either aren't possible or which look like ugly hacks when attempting with
+the native script.
 
-> On Fri, 02 Dec 2022 17:11:23 +0000
-> Maxim Fomin <maxim@fomin.one> wrote:
-> 
-> > ------- Original Message -------
-> > On Friday, December 2nd, 2022 at 0:00, Glenn Washburn
-> > <development@efficientek.com> wrote:
-> > > I'm now compiling this patch and found a few compile issues below.
-> > > You're compile testing this right?
-> > 
-> > First versions of the patch were tested in pure grub src directory.
-> > Later I switched to directly making and installing GRUB package for
-> > my distro using its source script syntax. It seems this process was
-> > affected by environment options which hided these errors/warnings.
-> > 
-> > I test the patch on my two old laptops - one with UEFI BIOS
-> > (x86_64-efi) and one is pre-UEFI (i386-pc). I was compiling i386-pc
-> > target too, because otherwise the second laptop was unbootable.
-> > During i386-pc compilation I noticed some warnings related to
-> > 'PRIuGRUB_XXX' macros which were absent during efi target
-> > compilation. I noticed that there are similar warnings in other
-> > modules and decided that there are issues with 'PRIuGRUB_XXX' macros
-> > at i386-pc platform at global level. In any case, these issues
-> > didn't cause compilation fail in my working environment because I
-> > would not be able to compile and boot pre-UEFI lap. Do you use
-> > -Werror? 
-> 
-> I didn't see this until just now. In case you're still interested, no
-> I don't use -Werror or any special compiler flags. And I'm using gcc
-> version 10.2.1 from a Debian 11 container.
+The other big change is that there is a new --enable-efi-debug option to
+configure which enables the printing of the gdb command for loading the
+GRUB kernel symbols. This is disallowed when booting with Secure Boot on.
+There are two ways the GDB command is printed: (1) in early EFI setup and
+(2) on-demand by a user using the gdbinfo command.
 
-Correction, -Werror is being used. Perhaps that's a default compiler
-flag on Debian systems.
+There are a couple new features to the GDB script, like a trivial one that
+changes the gdb prompt and another that allows for software breakpoints to
+be set before the GRUB image is loaded.
+
+This series also incorporates suggestions given for v4 and adds more to the
+documentation.
 
 Glenn
 
-> > P.S. Also thanks for suggested fixes.
-> > 
-> > Best regards,
-> > Maxim Fomin
-> > 
-> > > > diff --git a/docs/grub.texi b/docs/grub.texi
-> > > > index 377969984..34ca6b4f1 100644
-> > > > --- a/docs/grub.texi
-> > > > +++ b/docs/grub.texi
-> > > > @@ -5138,13 +5138,13 @@ to generate password hashes.
-> > > > @xref{Security}.
-> > > > 
-> > > > Setup access to the encrypted device in plain mode. Offset of
-> > > > the encrypted -data at the device is specified in terms of 512
-> > > > byte sectors with the blocklist +data at the device is
-> > > > specified in terms of 512 byte sectors using the blocklist
-> > > > syntax and loopback device. The following example shows how to
-> > > > specify 1MiB offset:
-> > > > 
-> > > > @example
-> > > > loopback node (hd0,gpt1)2048+
-> > > > -plainmount node
-> > > > +plainmount node @var{...}
-> > > > @end example
-> > > > 
-> > > > The @command{plainmount} command can be used to open LUKS
-> > > > encrypted volume @@ -5155,13 +5155,14 @@ The keyfile path
-> > > > parameter has higher priority than the secret passphrase
-> > > > parameter and is specified with the option @option{-d}. Password
-> > > > data obtained from keyfiles is not hashed and is used directly
-> > > > as a cipher key. An optional offset of password data in the
-> > > > keyfile can be specified with the option -@option{-O} or
-> > > > directly with the option @option{-d} and GRUB blocklist syntax.
-> > > > +@option{-O} or directly with the option @option{-d} and GRUB
-> > > > blocklist syntax, +if the keyfile data can be accessed from a
-> > > > device and is 512 byte aligned. The following example shows
-> > > > both methods to specify password data in the keyfile at offset
-> > > > 1MiB:
-> > > > 
-> > > > @example
-> > > > -plainmount -d (hd0,gpt1)2048+
-> > > > -plainmount -d (hd0,gpt1)+ -O 1048576
-> > > > +plainmount -d (hd0,gpt1)2048+ @var{...}
-> > > > +plainmount -d (hd0,gpt1)+ -O 1048576 @var{...}
-> > > > @end example
-> > > > 
-> > > > If no keyfile is specified then the password is set to the
-> > > > string specified diff --git a/grub-core/disk/plainmount.c
-> > > > b/grub-core/disk/plainmount.c index 656c5d09f..85ada25bc 100644
-> > > > --- a/grub-core/disk/plainmount.c
-> > > > +++ b/grub-core/disk/plainmount.c
-> > > > @@ -146,8 +146,12 @@ plainmount_configure_password
-> > > > (grub_cryptodisk_t dev, const char *hash, dev->hash =
-> > > > grub_crypto_lookup_md_by_name (hash); len = dev->hash->mdlen;
-> > > > 
-> > > > - alloc_size = password_size >= key_size ? password_size :
-> > > > key_size;
-> > > > - p = grub_zalloc (alloc_size + (alloc_size / len));
-> > > > + alloc_size = grub_max (password_size, key_size);
-> > > > + /*
-> > > > + * Allocate buffer for the password and for an added prefix
-> > > > character
-> > > > + * for each hash round ('alloc_size' may not be a multiple of
-> > > > 'len').
-> > > > + */
-> > > > + p = grub_zalloc (alloc_size + (alloc_size / len) + 1);
-> > > > derived_hash = grub_zalloc (GRUB_CRYPTODISK_MAX_KEYLEN * 2);
-> > > > if (p == NULL || derived_hash == NULL)
-> > > > {
-> > > > @@ -170,9 +174,10 @@ plainmount_configure_password
-> > > > (grub_cryptodisk_t dev, const char *hash, if (len > size)
-> > > > len = size;
-> > > > 
-> > > > - grub_crypto_hash (dev->hash, dh, p, password_size);
-> > > > + grub_crypto_hash (dev->hash, dh, p, password_size + round);
-> > > > }
-> > > > - grub_memcpy (key_data, derived_hash,
-> > > > GRUB_CRYPTODISK_MAX_KEYLEN
-> > > > * 2);
-> > > > + grub_memcpy (key_data, derived_hash, key_size);
-> > > > +
-> > > > exit:
-> > > > grub_free (p);
-> > > > grub_free (derived_hash);
-> > > > ---
-> > > > docs/grub.texi | 81 +++++++
-> > > > grub-core/Makefile.core.def | 5 +
-> > > > grub-core/disk/plainmount.c | 462
-> > > > ++++++++++++++++++++++++++++++++++++ 3 files changed, 548
-> > > > insertions(+) create mode 100644 grub-core/disk/plainmount.c
-> > > > 
-> > > > diff --git a/docs/grub.texi b/docs/grub.texi
-> > > > index 2d6cd8358..34ca6b4f1 100644
-> > > > --- a/docs/grub.texi
-> > > > +++ b/docs/grub.texi
-> > > > @@ -4271,6 +4271,7 @@ you forget a command, you can run the
-> > > > command @command{help}
-> > > > * parttool:: Modify partition table entries
-> > > > * password:: Set a clear-text password
-> > > > * password_pbkdf2:: Set a hashed password
-> > > > +* plainmount:: Open device encrypted in plain mode
-> > > > * play:: Play a tune
-> > > > * probe:: Retrieve device info
-> > > > * rdmsr:: Read values from model-specific
-> > > > registers @@ -4558,6 +4559,14 @@ function is supported, as
-> > > > Argon2 is not yet supported.
-> > > > Also, note that, unlike filesystem UUIDs, UUIDs for encrypted
-> > > > devices must be specified without dash separators.
-> > > > +
-> > > > +Successfully decrypted disks are named as (cryptoX) and have
-> > > > increasing numeration +suffix for each new decrypted disk. If
-> > > > the encrypted disk hosts some higher level +of abstraction
-> > > > (like LVM2 or MDRAID) it will be created under a separate
-> > > > device +namespace in addition to the cryptodisk namespace. +
-> > > > +Support for plain encryption mode (plain dm-crypt) is provided
-> > > > via separate +@command{@pxref{plainmount}} command.
-> > > > @end deffn
-> > > > 
-> > > > @node cutmem
-> > > > @@ -5120,6 +5129,78 @@ to generate password hashes.
-> > > > @xref{Security}. @end deffn
-> > > > 
-> > > > +@node plainmount
-> > > > +@subsection plainmount
-> > > > +
-> > > > +@deffn Command plainmount device @option{-c} cipher @option{-s}
-> > > > key size [@option{-h} hash] +[@option{-S} sector size]
-> > > > [@option{-p} password] [@option{-u} uuid] +[[@option{-d}
-> > > > keyfile] [@option{-O} keyfile offset]] +
-> > > > +
-> > > > +Setup access to the encrypted device in plain mode. Offset of
-> > > > the encrypted +data at the device is specified in terms of 512
-> > > > byte sectors using the blocklist +syntax and loopback device.
-> > > > The following example shows how to specify 1MiB +offset:
-> > > > +
-> > > > +@example
-> > > > +loopback node (hd0,gpt1)2048+
-> > > > +plainmount node @var{...}
-> > > > +@end example
-> > > > +
-> > > > +The @command{plainmount} command can be used to open LUKS
-> > > > encrypted volume +if its master key and parameters (key size,
-> > > > cipher, offset, etc) are known. +
-> > > > +There are two ways to specify a password: a keyfile and a
-> > > > secret passphrase. +The keyfile path parameter has higher
-> > > > priority than the secret passphrase +parameter and is specified
-> > > > with the option @option{-d}. Password data obtained +from
-> > > > keyfiles is not hashed and is used directly as a cipher key. An
-> > > > optional +offset of password data in the keyfile can be
-> > > > specified with the option +@option{-O} or directly with the
-> > > > option @option{-d} and GRUB blocklist syntax, +if the keyfile
-> > > > data can be accessed from a device and is 512 byte aligned.
-> > > > +The following example shows both methods to specify password
-> > > > data in the +keyfile at offset 1MiB: + +@example
-> > > > +plainmount -d (hd0,gpt1)2048+ @var{...}
-> > > > +plainmount -d (hd0,gpt1)+ -O 1048576 @var{...}
-> > > > +@end example
-> > > > +
-> > > > +If no keyfile is specified then the password is set to the
-> > > > string specified +by option @option{-p} or is requested
-> > > > interactively from the console. In both +cases the provided
-> > > > password is hashed with the algorithm specified by the +option
-> > > > @option{-h}. This option is mandatory if no keyfile is
-> > > > specified, but +it can be set to @samp{plain} which means that
-> > > > no hashing is done and such +password is used directly as a
-> > > > key. + +Cipher @option{-c} and keysize @option{-s} options
-> > > > specify the cipher algorithm +and the key size respectively and
-> > > > are mandatory options. Cipher must be specified +with the mode
-> > > > separated by a dash (for example, @samp{aes-xts-plain64}). Key
-> > > > size +option @option{-s} is the key size of the cipher in bits,
-> > > > not to be confused with +the offset of the key data in a
-> > > > keyfile specified with the @option{-O} option. It +must not
-> > > > exceed 1024 bits, so a 32 byte key would be specified as 256
-> > > > bits + +The optional parameter @option{-S} specifies encrypted
-> > > > device sector size. It +must be at least 512 bytes long
-> > > > (default value) and a power of 2. @footnote{Current
-> > > > +implementation of cryptsetup supports only 512/1024/2048/4096
-> > > > byte sectors}. +Disk sector size is configured when creating
-> > > > the encrypted volume. Attempting +to decrypt volumes with a
-> > > > different sector size than it was created with will +not result
-> > > > in an error, but will decrypt to random bytes and thus prevent
-> > > > +accessing the volume (in some cases the filesystem driver can
-> > > > detect the presence +of a filesystem, but nevertheless will
-> > > > refuse to mount it). + +By default new plainmount devices will
-> > > > be given a UUID starting with
-> > > > +'109fea84-a6b7-34a8-4bd1-1c506305a401' where the last digits
-> > > > are incremented +by one for each plainmounted device beyond the
-> > > > first up to 2^10 devices. + +All encryption arguments (cipher,
-> > > > hash, key size, disk offset and disk sector +size) must match
-> > > > the parameters used to create the volume. If any of them does
-> > > > +not match the actual arguments used during the initial
-> > > > encryption, plainmount +will create virtual device with the
-> > > > garbage data and GRUB will report unknown +filesystem for such
-> > > > device. Writing data to such virtual device will result in +the
-> > > > data loss if the underlying partition contained desired data.
-> > > > +@end deffn + + @node play @subsection play
-> > > > 
-> > > > diff --git a/grub-core/Makefile.core.def
-> > > > b/grub-core/Makefile.core.def index 98714c68d..f4153608c 100644
-> > > > --- a/grub-core/Makefile.core.def
-> > > > +++ b/grub-core/Makefile.core.def
-> > > > @@ -1184,6 +1184,11 @@ module = {
-> > > > common = disk/cryptodisk.c;
-> > > > };
-> > > > 
-> > > > +module = {
-> > > > + name = plainmount;
-> > > > + common = disk/plainmount.c;
-> > > > +};
-> > > > +
-> > > > module = {
-> > > > name = json;
-> > > > common = lib/json/json.c;
-> > > > diff --git a/grub-core/disk/plainmount.c
-> > > > b/grub-core/disk/plainmount.c new file mode 100644
-> > > > index 000000000..85ada25bc
-> > > > --- /dev/null
-> > > > +++ b/grub-core/disk/plainmount.c
-> > > > @@ -0,0 +1,462 @@
-> > > > +/*
-> > > > + * GRUB -- GRand Unified Bootloader
-> > > > + * Copyright (C) 2022 Free Software Foundation, Inc.
-> > > > + *
-> > > > + * GRUB is free software: you can redistribute it and/or modify
-> > > > + * it under the terms of the GNU General Public License as
-> > > > published by
-> > > > + * the Free Software Foundation, either version 3 of the
-> > > > License, or
-> > > > + * (at your option) any later version.
-> > > > + *
-> > > > + * GRUB is distributed in the hope that it will be useful,
-> > > > + * but WITHOUT ANY WARRANTY; without even the implied warranty
-> > > > of
-> > > > + * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-> > > > + * GNU General Public License for more details.
-> > > > + *
-> > > > + * You should have received a copy of the GNU General Public
-> > > > License
-> > > > + * along with GRUB. If not, see http://www.gnu.org/licenses/.
-> > > > + /
-> > > > +
-> > > > +/ plaimount.c - Open device encrypted in plain mode. /
-> > > > +
-> > > > +#include <grub/cryptodisk.h>
-> > > > +#include <grub/dl.h>
-> > > > +#include <grub/err.h>
-> > > > +#include <grub/extcmd.h>
-> > > > +#include <grub/partition.h>
-> > > > +#include <grub/file.h>
-> > > > +
-> > > > +
-> > > > +GRUB_MOD_LICENSE ("GPLv3+");
-> > > > +
-> > > > +#define PLAINMOUNT_DEFAULT_SECTOR_SIZE 512
-> > > > +#define PLAINMOUNT_DEFAULT_UUID
-> > > > "109fea84-a6b7-34a8-4bd1-1c506305a400" +
-> > > > +
-> > > > +enum PLAINMOUNT_OPTION
-> > > > + {
-> > > > + OPTION_HASH,
-> > > > + OPTION_CIPHER,
-> > > > + OPTION_KEY_SIZE,
-> > > > + OPTION_SECTOR_SIZE,
-> > > > + OPTION_PASSWORD,
-> > > > + OPTION_KEYFILE,
-> > > > + OPTION_KEYFILE_OFFSET,
-> > > > + OPTION_UUID
-> > > > + };
-> > > > +
-> > > > +
-> > > > +static const struct grub_arg_option options[] =
-> > > > + {
-> > > > + / TRANSLATORS: It's still restricted to this module only. /
-> > > > + {"hash", 'h', 0, N_("Password hash"), 0, ARG_TYPE_STRING},
-> > > > + {"cipher", 'c', 0, N_("Password cipher"), 0, ARG_TYPE_STRING},
-> > > > + {"key-size", 's', 0, N_("Key size (in bits)"), 0,
-> > > > ARG_TYPE_INT},
-> > > > + {"sector-size", 'S', 0, N_("Device sector size"), 0,
-> > > > ARG_TYPE_INT},
-> > > > + {"password", 'p', 0, N_("Password (key)"), 0,
-> > > > ARG_TYPE_STRING},
-> > > > + {"keyfile", 'd', 0, N_("Keyfile path"), 0, ARG_TYPE_STRING},
-> > > > + {"keyfile-offset", 'O', 0, N_("Keyfile offset"), 0,
-> > > > ARG_TYPE_INT},
-> > > > + {"uuid", 'u', 0, N_("Set device UUID"), 0, ARG_TYPE_STRING},
-> > > > + {0, 0, 0, 0, 0, 0}
-> > > > + };
-> > > > +
-> > > > +
-> > > > +/ Cryptodisk setkey() function wrapper */
-> > > > +static grub_err_t
-> > > > +plainmount_setkey (grub_cryptodisk_t dev, grub_uint8_t key,
-> > > > + grub_size_t size)
-> > > > +{
-> > > > + gcry_err_code_t code = grub_cryptodisk_setkey (dev, key,
-> > > > size);
-> > > > + if (code != GPG_ERR_NO_ERROR)
-> > > > + {
-> > > > + grub_dprintf ("plainmount", "failed to set cipher key with
-> > > > code: %d\n", code);
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("cannot set
-> > > > specified key"));
-> > > > + }
-> > > > + return GRUB_ERR_NONE;
-> > > > +}
-> > > > +
-> > > > +
-> > > > +/ Configure cryptodisk uuid */
-> > > > +static void plainmount_set_uuid (grub_cryptodisk_t dev, const
-> > > > char user_uuid) +{
-> > > > + grub_size_t pos = 0;
-> > > > +
-> > > > + / Size of user_uuid is checked in main func /
-> > > > + if (user_uuid != NULL)
-> > > > + grub_memcpy (dev->uuid, user_uuid, grub_strlen (user_uuid));
-> > > > + else
-> > > > + {
-> > > > + /
-> > > > + * Set default UUID. Last digits start from 1 and are
-> > > > incremented for
-> > > > + * each new plainmount device by snprintf().
-> > > > + /
-> > > > + grub_snprintf (dev->uuid, sizeof (dev->uuid)-1, "%36lx",
-> > > > dev->id+1);
-> > > > + while (dev->uuid[++pos] == ' ');
-> > > > + grub_memcpy (dev->uuid, PLAINMOUNT_DEFAULT_UUID, pos);
-> > > > + }
-> > > > + COMPILE_TIME_ASSERT (sizeof (dev->uuid) >= sizeof
-> > > > (PLAINMOUNT_DEFAULT_UUID)); +}
-> > > > +
-> > > > +
-> > > > +/ Configure cryptodevice sector size (-S option) /
-> > > > +static grub_err_t
-> > > > +plainmount_configure_sectors (grub_cryptodisk_t dev,
-> > > > grub_disk_t disk,
-> > > > + grub_size_t sector_size)
-> > > > +{
-> > > > + dev->total_sectors = grub_disk_native_sectors (disk);
-> > > > + if (dev->total_sectors == GRUB_DISK_SIZE_UNKNOWN)
-> > > > + return grub_error (GRUB_ERR_BAD_DEVICE, N_("cannot determine
-> > > > disk %s size"),
-> > > > + disk->name);
-> > > > +
-> > > > + / Convert size to sectors */
-> > > > + dev->log_sector_size = grub_log2ull (sector_size);
-> > > > + dev->total_sectors = grub_convert_sector (dev->total_sectors,
-> > > > + GRUB_DISK_SECTOR_BITS,
-> > > > + dev->log_sector_size);
-> > > > + if (dev->total_sectors == 0)
-> > > > + return grub_error (GRUB_ERR_BAD_DEVICE,
-> > > > + N_("cannot set specified sector size on disk
-> > > > %s"),
-> > > > + disk->name);
-> > > > +
-> > > > + grub_dprintf ("plainmount", "log_sector_size=%d,
-> > > > total_sectors=%"
-> > > > + PRIuGRUB_SIZE"\n", dev->log_sector_size,
-> > > > dev->total_sectors);
-> > > 
-> > > 
-> > > s/PRIuGRUB_SIZE/PRIuGRUB_UINT64_T/
-> > > 
-> > > This compiles fine on x86_64 as is, but fails to compile on i386.
-> > > 
-> > > > + return GRUB_ERR_NONE;
-> > > > +}
-> > > > +
-> > > > +
-> > > > +/* Hashes a password into a key and stores it with the cipher.
-> > > > */ +static grub_err_t
-> > > > +plainmount_configure_password (grub_cryptodisk_t dev, const
-> > > > char *hash,
-> > > > + grub_uint8_t *key_data, grub_size_t
-> > > > key_size,
-> > > > + grub_size_t password_size)
-> > > > +{
-> > > > + grub_uint8_t *derived_hash, dh;
-> > > > + char p;
-> > > > + unsigned int round, i, len, size;
-> > > > + grub_size_t alloc_size;
-> > > > + grub_err_t err = GRUB_ERR_NONE;
-> > > > +
-> > > > + / Support none (plain) hash /
-> > > > + if (grub_strcmp (hash, "plain") == 0)
-> > > > + {
-> > > > + dev->hash = NULL;
-> > > > + return err;
-> > > > + }
-> > > > +
-> > > > + / Hash argument was checked at main func /
-> > > > + dev->hash = grub_crypto_lookup_md_by_name (hash);
-> > > > + len = dev->hash->mdlen;
-> > > > +
-> > > > + alloc_size = grub_max (password_size, key_size);
-> > > > + /
-> > > > + * Allocate buffer for the password and for an added prefix
-> > > > character
-> > > > + * for each hash round ('alloc_size' may not be a multiple of
-> > > > 'len').
-> > > > + /
-> > > > + p = grub_zalloc (alloc_size + (alloc_size / len) + 1);
-> > > > + derived_hash = grub_zalloc (GRUB_CRYPTODISK_MAX_KEYLEN * 2);
-> > > > + if (p == NULL || derived_hash == NULL)
-> > > > + {
-> > > > + err = grub_error (GRUB_ERR_OUT_OF_MEMORY, "out of memory");
-> > > > + goto exit;
-> > > > + }
-> > > > + dh = derived_hash;
-> > > > +
-> > > > + /
-> > > > + * Hash password. Adapted from cryptsetup.
-> > > > + *
-> > > > https://gitlab.com/cryptsetup/cryptsetup/-/blob/main/lib/crypt_plain.c
-> > > > + /
-> > > > + for (round = 0, size = alloc_size; size; round++, dh += len,
-> > > > size -= len)
-> > > > + {
-> > > > + for (i = 0; i < round; i++)
-> > > > + p[i] = 'A';
-> > > > +
-> > > > + grub_memcpy (p + i, (char) key_data, password_size);
-> > > > +
-> > > > + if (len > size)
-> > > > + len = size;
-> > > > +
-> > > > + grub_crypto_hash (dev->hash, dh, p, password_size + round);
-> > > > + }
-> > > > + grub_memcpy (key_data, derived_hash, key_size);
-> > > > +
-> > > > +exit:
-> > > > + grub_free (p);
-> > > > + grub_free (derived_hash);
-> > > > + return err;
-> > > > +}
-> > > > +
-> > > > +
-> > > > +/ Read key material from keyfile */
-> > > > +static grub_err_t
-> > > > +plainmount_configure_keyfile (char *keyfile, grub_uint8_t
-> > > > *key_data,
-> > > > + grub_size_t key_size, grub_size_t
-> > > > keyfile_offset) +{
-> > > > + grub_file_t g_keyfile = grub_file_open (keyfile,
-> > > > GRUB_FILE_TYPE_NONE);
-> > > > + if (g_keyfile == NULL)
-> > > > + return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("cannot open
-> > > > keyfile %s"),
-> > > > + keyfile);
-> > > > +
-> > > > + if (grub_file_seek (g_keyfile, keyfile_offset) ==
-> > > > (grub_off_t)-1)
-> > > > + return grub_error (GRUB_ERR_FILE_READ_ERROR,
-> > > > + N_("cannot seek keyfile at offset
-> > > > %"PRIuGRUB_SIZE),
-> > > > + keyfile_offset);
-> > > > +
-> > > > + if (key_size > (g_keyfile->size - keyfile_offset))
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Specified key
-> > > > size (%"
-> > > > + PRIuGRUB_SIZE") is too small for keyfile size
-> > > > (%"
-> > > > + PRIuGRUB_SIZE") and offset
-> > > > (%"PRIuGRUB_SIZE")"),
-> > > 
-> > > 
-> > > Also, this compiles fine on x86_64 as is, but fails to compile on
-> > > i386.
-> > > 
-> > > The format code for g_keyfile->size should be PRIuGRUB_UINT64_T.
-> > > 
-> > > > + key_size, g_keyfile->size, keyfile_offset);
-> > > > +
-> > > > + if (grub_file_read (g_keyfile, key_data, key_size) !=
-> > > > (grub_ssize_t) key_size)
-> > > > + return grub_error (GRUB_ERR_FILE_READ_ERROR, N_("error reading
-> > > > key file"));
-> > > > + return GRUB_ERR_NONE;
-> > > > +}
-> > > > +
-> > > > +
-> > > > +/* Plainmount command entry point */
-> > > > +static grub_err_t
-> > > > +grub_cmd_plainmount (grub_extcmd_context_t ctxt, int argc, char
-> > > > **args) +{
-> > > > + struct grub_arg_list *state = ctxt->state;
-> > > > + grub_cryptodisk_t dev = NULL;
-> > > > + grub_disk_t disk = NULL;
-> > > > + const gcry_md_spec_t *gcry_hash;
-> > > > + char *diskname, *disklast = NULL, *cipher, *mode, *hash,
-> > > > *keyfile, *uuid;
-> > > > + grub_size_t len, key_size, sector_size, keyfile_offset = 0,
-> > > > password_size = 0;
-> > > > + grub_err_t err;
-> > > > + const char *p;
-> > > > + grub_uint8_t key_data;
-> > > > +
-> > > > + if (argc < 1)
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("device name
-> > > > required")); +
-> > > > + / Check whether required arguments are specified /
-> > > > + if (!state[OPTION_CIPHER].set || !state[OPTION_KEY_SIZE].set)
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT, "cipher and key size
-> > > > must be set");
-> > > > + if (!state[OPTION_HASH].set && !state[OPTION_KEYFILE].set)
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT, "hash algorithm must
-> > > > be set"); +
-> > > > + / Check hash /
-> > > > + if (!state[OPTION_KEYFILE].set)
-> > > > + {
-> > > > + gcry_hash = grub_crypto_lookup_md_by_name
-> > > > (state[OPTION_HASH].arg);
-> > > > + if (!gcry_hash)
-> > > > + return grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("couldn't load
-> > > > hash %s"),
-> > > > + state[OPTION_HASH].arg);
-> > > > +
-> > > > + if (gcry_hash->mdlen > GRUB_CRYPTODISK_MAX_KEYLEN)
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> > > > + N_("hash length %"PRIuGRUB_SIZE" exceeds
-> > > > maximum %d bits"),
-> > > > + gcry_hash->mdlen * GRUB_CHAR_BIT,
-> > > > + GRUB_CRYPTODISK_MAX_KEYLEN * GRUB_CHAR_BIT);
-> > > > + }
-> > > > +
-> > > > + / Check cipher mode /
-> > > > + if (!grub_strchr (state[OPTION_CIPHER].arg,'-'))
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> > > > + N_("invalid cipher mode, must be of format
-> > > > cipher-mode")); +
-> > > > + / Check password size /
-> > > > + if (state[OPTION_PASSWORD].set && grub_strlen
-> > > > (state[OPTION_PASSWORD].arg) >
-> > > > +
-> > > > GRUB_CRYPTODISK_MAX_PASSPHRASE)
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> > > > + N_("password exceeds maximium size"));
-> > > > +
-> > > > + / Check uuid length */
-> > > > + if (state[OPTION_UUID].set && grub_strlen
-> > > > (state[OPTION_UUID].arg)
-> > > > 
-> > > > + sizeof (PLAINMOUNT_DEFAULT_UUID))
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> > > > + N_("specified UUID exceeds maximum size"));
-> > > > +
-> > > > + /* Parse plainmount arguments */
-> > > > + grub_errno = GRUB_ERR_NONE;
-> > > > + keyfile_offset = state[OPTION_KEYFILE_OFFSET].set ?
-> > > > + grub_strtoull (state[OPTION_KEYFILE_OFFSET].arg,
-> > > > &p, 0) : 0;
-> > > > + if (state[OPTION_KEYFILE_OFFSET].set &&
-> > > > + (state[OPTION_KEYFILE_OFFSET].arg[0] == '\0' || *p != '\0' ||
-> > > > + grub_errno != GRUB_ERR_NONE))
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("unrecognized
-> > > > keyfile offset")); +
-> > > > + sector_size = state[OPTION_SECTOR_SIZE].set ?
-> > > > + grub_strtoull (state[OPTION_SECTOR_SIZE].arg, &p, 0)
-> > > > :
-> > > > + PLAINMOUNT_DEFAULT_SECTOR_SIZE;
-> > > > + if (state[OPTION_SECTOR_SIZE].set &&
-> > > > (state[OPTION_SECTOR_SIZE].arg[0] == '\0' ||
-> > > > + p != '\0' || grub_errno !=
-> > > > GRUB_ERR_NONE))
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("unrecognized
-> > > > sector size")); +
-> > > > + / Check key size */
-> > > > + key_size = grub_strtoull (state[OPTION_KEY_SIZE].arg, &p, 0);
-> > > > + if (state[OPTION_KEY_SIZE].arg[0] == '\0' || p != '\0' ||
-> > > > + grub_errno != GRUB_ERR_NONE)
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("unrecognized key
-> > > > size"));
-> > > > + if ((key_size % GRUB_CHAR_BIT) != 0)
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> > > > + N_("key size is not multiple of %d bits"),
-> > > > GRUB_CHAR_BIT);
-> > > > + key_size = key_size / GRUB_CHAR_BIT;
-> > > > + if (key_size > GRUB_CRYPTODISK_MAX_KEYLEN)
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> > > > + N_("key size %"PRIuGRUB_SIZE" exceeds maximum
-> > > > %d bits"),
-> > > > + key_size * GRUB_CHAR_BIT,
-> > > > + GRUB_CRYPTODISK_MAX_KEYLEN * GRUB_CHAR_BIT);
-> > > > +
-> > > > + / Check disk sector size /
-> > > > + if (sector_size < GRUB_DISK_SECTOR_SIZE)
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> > > > + N_("sector size -S must be at least %d"),
-> > > > + GRUB_DISK_SECTOR_SIZE);
-> > > > + if ((sector_size & (sector_size - 1)) != 0)
-> > > > + return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> > > > + N_("sector size -S %"PRIuGRUB_SIZE" is not
-> > > > power of 2"),
-> > > > + sector_size);
-> > > > +
-> > > > + / Allocate all stuff here */
-> > > > + hash = state[OPTION_HASH].set ? grub_strdup
-> > > > (state[OPTION_HASH].arg) : NULL;
-> > > > + cipher = grub_strdup (state[OPTION_CIPHER].arg);
-> > > > + keyfile = state[OPTION_KEYFILE].set ?
-> > > > + grub_strdup (state[OPTION_KEYFILE].arg) : NULL;
-> > > > + dev = grub_zalloc (sizeof dev);
-> > > > + key_data = grub_zalloc (GRUB_CRYPTODISK_MAX_PASSPHRASE);
-> > > > + uuid = state[OPTION_UUID].set ? grub_strdup
-> > > > (state[OPTION_UUID].arg) : NULL;
-> > > > + if ((hash == NULL && state[OPTION_HASH].set) || cipher == NULL
-> > > > || dev == NULL ||
-> > > > + (keyfile == NULL && state[OPTION_KEYFILE].set) || key_data ==
-> > > > NULL ||
-> > > > + (uuid == NULL && state[OPTION_UUID].set))
-> > > > + {
-> > > > + err = grub_error (GRUB_ERR_OUT_OF_MEMORY, "out of memory");
-> > > > + goto exit;
-> > > > + }
-> > > > +
-> > > > + / Copy user password from -p option /
-> > > > + if (state[OPTION_PASSWORD].set)
-> > > > + {
-> > > > + /
-> > > > + * Password from the '-p' option is limited to C-string.
-> > > > + * Arbitrary data keys are supported via keyfiles.
-> > > > + /
-> > > > + password_size = grub_strlen (state[OPTION_PASSWORD].arg);
-> > > > + grub_memcpy (key_data, state[OPTION_PASSWORD].arg,
-> > > > password_size);
-> > > > + }
-> > > > +
-> > > > + / Copy user UUID from -u option /
-> > > > + if (state[OPTION_UUID].set)
-> > > > + grub_memcpy (uuid, state[OPTION_UUID].arg,
-> > > > + grub_strlen (state[OPTION_UUID].arg));
-> > > > +
-> > > > + / Set cipher mode (tested above) */
-> > > > + mode = grub_strchr (cipher,'-');
-> > > > + mode++ = '\0';
-> > > > +
-> > > > + / Check cipher /
-> > > > + if (grub_cryptodisk_setcipher (dev, cipher, mode) !=
-> > > > GRUB_ERR_NONE)
-> > > > + {
-> > > > + err = grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid cipher
-> > > > %s"), cipher);
-> > > > + goto exit;
-> > > > + }
-> > > > +
-> > > > + / Open SOURCE disk */
-> > > > + diskname = args[0];
-> > > > + len = grub_strlen (diskname);
-> > > > + if (len && diskname[0] == '(' && diskname[len - 1] == ')')
-> > > > + {
-> > > > + disklast = &diskname[len - 1];
-> > > > + *disklast = '\0';
-> > > > + diskname++;
-> > > > + }
-> > > > + disk = grub_disk_open (diskname);
-> > > > + if (disk == NULL)
-> > > > + {
-> > > > + if (disklast)
-> > > > + disklast = ')';
-> > > > + err = grub_error (GRUB_ERR_BAD_ARGUMENT, N_("cannot open disk
-> > > > %s"), diskname);
-> > > > + goto exit;
-> > > > + }
-> > > > +
-> > > > + / Get password from console */
-> > > > + if (!state[OPTION_KEYFILE].set && key_data[0] == '\0')
-> > > > + {
-> > > > + char part = grub_partition_get_name (disk->partition);
-> > > > + grub_printf_ (N_("Enter passphrase for %s%s%s: "), disk->name,
-> > > > + disk->partition != NULL ? "," : "",
-> > > > + part != NULL ? part : N_("UNKNOWN"));
-> > > > + grub_free (part);
-> > > > +
-> > > > + if (!grub_password_get ((char)key_data,
-> > > > GRUB_CRYPTODISK_MAX_PASSPHRASE-1))
-> > > 
-> > > 
-> > > Space between cast and key_data.
-> > > 
-> > > > + {
-> > > > + err = grub_error (GRUB_ERR_BAD_ARGUMENT, N_("error reading
-> > > > password"));
-> > > > + goto exit;
-> > > > + }
-> > > > + /*
-> > > > + * Password from interactive console is limited to C-string.
-> > > > + * Arbitrary data keys are supported via keyfiles.
-> > > > + */
-> > > > + password_size = grub_strlen (key_data);
-> > > 
-> > > 
-> > > This caused x86_64 to fail to compile with sign mismatch. Should
-> > > probably cast to char * as above.
-> > > 
-> > > Glenn
-> > > 
-> > > > + }
-> > > > +
-> > > > + /* Warn if hash and keyfile are both provided /
-> > > > + if (state[OPTION_KEYFILE].set && state[OPTION_HASH].arg)
-> > > > + grub_printf_ (N_("warning: hash is ignored if keyfile is
-> > > > specified\n")); +
-> > > > + / Warn if -p option is specified with keyfile /
-> > > > + if (state[OPTION_PASSWORD].set && state[OPTION_KEYFILE].set)
-> > > > + grub_printf_ (N_("warning: password specified with -p option "
-> > > > + "is ignored if keyfile is provided\n"));
-> > > > +
-> > > > + / Warn of -O is provided without keyfile /
-> > > > + if (state[OPTION_KEYFILE_OFFSET].set &&
-> > > > !state[OPTION_KEYFILE].set)
-> > > > + grub_printf_ (N_("warning: keyfile offset option -O "
-> > > > + "specified without keyfile option -d\n"));
-> > > > +
-> > > > + grub_dprintf ("plainmount", "parameters: cipher=%s, hash=%s,
-> > > > key_size=%"
-> > > > + PRIuGRUB_SIZE", keyfile=%s, keyfile
-> > > > offset=%"PRIuGRUB_SIZE"\n",
-> > > > + cipher, hash, key_size, keyfile, keyfile_offset);
-> > > > +
-> > > > + err = plainmount_configure_sectors (dev, disk, sector_size);
-> > > > + if (err != GRUB_ERR_NONE)
-> > > > + goto exit;
-> > > > +
-> > > > + / Configure keyfile or password */
-> > > > + if (state[OPTION_KEYFILE].set)
-> > > > + err = plainmount_configure_keyfile (keyfile, key_data,
-> > > > key_size, keyfile_offset);
-> > > > + else
-> > > > + err = plainmount_configure_password (dev, hash, key_data,
-> > > > key_size, password_size);
-> > > > + if (err != GRUB_ERR_NONE)
-> > > > + goto exit;
-> > > > +
-> > > > + err = plainmount_setkey (dev, key_data, key_size);
-> > > > + if (err != GRUB_ERR_NONE)
-> > > > + goto exit;
-> > > > +
-> > > > + err = grub_cryptodisk_insert (dev, diskname, disk);
-> > > > + if (err != GRUB_ERR_NONE)
-> > > > + goto exit;
-> > > > +
-> > > > + dev->modname = "plainmount";
-> > > > + dev->source_disk = disk;
-> > > > + plainmount_set_uuid (dev, uuid);
-> > > > +
-> > > > +exit:
-> > > > + grub_free (hash);
-> > > > + grub_free (cipher);
-> > > > + grub_free (keyfile);
-> > > > + grub_free (key_data);
-> > > > + grub_free (uuid);
-> > > > + if (err != GRUB_ERR_NONE && disk)
-> > > > + grub_disk_close (disk);
-> > > > + if (err != GRUB_ERR_NONE && dev)
-> > > > + grub_free (dev);
-> > > > + return err;
-> > > > +}
-> > > > +
-> > > > +static grub_extcmd_t cmd;
-> > > > +GRUB_MOD_INIT (plainmount)
-> > > > +{
-> > > > + cmd = grub_register_extcmd ("plainmount", grub_cmd_plainmount,
-> > > > 0,
-> > > > + N_("-c cipher -s key-size [-h hash]
-> > > > [-S sector-size]"
-> > > > + " [-o offset] [-p password] [-u uuid] "
-> > > > + " [[-d keyfile] [-O keyfile offset]]
-> > > > <SOURCE>"),
-> > > > + N_("Open partition encrypted in plain
-> > > > mode."),
-> > > > + options);
-> > > > +}
-> > > > +
-> > > > +GRUB_MOD_FINI (plainmount)
-> > > > +{
-> > > > + grub_unregister_extcmd (cmd);
-> > > > +}
+Glenn Washburn (14):
+  gdb: Fix redirection issue in dump_module_sections
+  gdb: Prevent wrapping when writing to .segments.tmp
+  gdb: If no modules have been loaded, do not try to load module symbols
+  gdb: Move runtime module loading into runtime_load_module
+  gdb: Conditionally run GDB script logic for dynamically or statically
+    positioned GRUB
+  gdb: Only connect to remote target once when first sourced
+  gdb: Replace module symbol loading implementation with Python one
+  gdb: Add functions to make loading from dynamically positioned targets
+    easier
+  gdb: Add more support for debugging on EFI platforms
+  gdb: Allow running user-defined commands at GRUB start
+  gdb: Fix issue with breakpoints defined before the GRUB image is
+    loaded
+  gdb: Add extra early initialization symbols for i386-pc
+  gdb: Modify gdb prompt when running gdb_grub script
+  docs: Add debugging chapter to development documentation
+
+ config.h.in                 |   3 +
+ configure.ac                |  11 ++
+ docs/grub-dev.texi          | 233 ++++++++++++++++++++++++++++++++++++
+ grub-core/Makefile.core.def |   5 +-
+ grub-core/gdb_grub.in       | 159 +++++++++++++++---------
+ grub-core/gdb_helper.py.in  | 173 ++++++++++++++++++++++++++
+ grub-core/gmodule.pl.in     |  30 -----
+ grub-core/kern/efi/debug.c  |  40 +++++++
+ grub-core/kern/efi/efi.c    |   4 +-
+ grub-core/kern/efi/init.c   |   7 +-
+ include/grub/efi/debug.h    |  43 +++++++
+ include/grub/efi/efi.h      |   2 +-
+ 12 files changed, 620 insertions(+), 90 deletions(-)
+ create mode 100644 grub-core/gdb_helper.py.in
+ delete mode 100644 grub-core/gmodule.pl.in
+ create mode 100644 grub-core/kern/efi/debug.c
+ create mode 100644 include/grub/efi/debug.h
+
+Range-diff against v4:
+ 1:  9f273b8fa5 =  1:  9f273b8fa5 gdb: Fix redirection issue in dump_module_sections
+ 2:  85f68a8369 =  2:  85f68a8369 gdb: Prevent wrapping when writing to .segments.tmp
+ 3:  88b3973cdb =  3:  88b3973cdb gdb: If no modules have been loaded, do not try to load module symbols
+ 4:  c0d7da87a8 !  4:  3037c1da91 gdb: Move runtime module loading into runtime_load_module
+    @@ Metadata
+      ## Commit message ##
+         gdb: Move runtime module loading into runtime_load_module
+     
+    +    By moving this code into a function, it can be run re-utilized while gdb is
+    +    running, not just when loading the script. This will also be useful in
+    +    some following changes which will make a separate script path for targets
+    +    which statically vs dynamically position GRUB code.
+    +
+      ## grub-core/gdb_grub.in ##
+     @@ grub-core/gdb_grub.in: document load_all_modules
+      	Load debugging information for all loaded modules.
+ 5:  4712465374 <  -:  ---------- gdb: Reliably load modules in runtime_load_module
+ 6:  283021b7b9 <  -:  ---------- gdb: Add functions to make loading from dynamically positioned targets easier
+ 7:  8f4b7c3bbd <  -:  ---------- gdb: Remove Perl dependency for GRUB GDB script
+ 8:  055e968779 <  -:  ---------- gdb: If enabled, print line used to load EFI kernel symbols when using gdb_grub script
+ 9:  64eccfc37e =  5:  f6288016f6 gdb: Conditionally run GDB script logic for dynamically or statically positioned GRUB
+10:  5064458dfd =  6:  da13fbe653 gdb: Only connect to remote target once when first sourced
+11:  c33e8f57b4 <  -:  ---------- gdb: Allow user defined "onload_<modname>" command to be run when module is loaded
+ -:  ---------- >  7:  8e6059955a gdb: Replace module symbol loading implementation with Python one
+ -:  ---------- >  8:  878900d69b gdb: Add functions to make loading from dynamically positioned targets easier
+ -:  ---------- >  9:  036549604d gdb: Add more support for debugging on EFI platforms
+12:  f8a26f3a56 ! 10:  0000959b2f gdb: Allow running user-defined commands at GRUB start
+    @@ Metadata
+      ## Commit message ##
+         gdb: Allow running user-defined commands at GRUB start
+     
+    -    A new command, run_on_start, is created which handles some complexities
+    -    of the EFI platform when breaking on GRUB start. If GRUB start is hooked,
+    -    run "onstart" command if it is defned.
+    +    A new command, run_on_start, for things to do when just before GRUB starts
+    +    executing. Currently, this is setting up the loading of module symbols as
+    +    they are loaded and allowing user-defined script to be run if a command
+    +    named "onstart" exists. A thbreak, temporary hardware breakpoint, is used
+    +    because a software breakpoint would be overwritten when the firmware loads
+    +    the GRUB image into memory. And it should be temporary in order to have as
+    +    many of the limited hardware breakpoints available to the user as possible.
+     
+      ## grub-core/gdb_grub.in ##
+    -@@ grub-core/gdb_grub.in: end
+    +@@ grub-core/gdb_grub.in: source gdb_helper.py
+      define dynamic_load_symbols
+      	dynamic_load_kernel_exec_symbols $arg0
+      
+    @@ grub-core/gdb_grub.in: document runtime_load_module
+     +define run_on_start
+     +	# TODO: Add check to see if _start symbol is defined, if not, then
+     +	# the symbols have not yet been loaded and this command will not work.
+    -+	watch *_start
+    -+	set $break_efi_start_bpnum = $bpnum
+    ++	thbreak _start
+     +	commands
+     +		silent
+    -+		delete $break_efi_start_bpnum
+    -+		break _start
+    -+		commands
+    -+			silent
+    -+			delete $break_efi_start_bpnum
+    -+			set $onstart_name = "onstart"
+    -+			is_user_command $onstart_name
+    -+			if $ret
+    -+				onstart
+    -+			end
+    -+			continue
+    ++
+    ++		runtime_load_module
+    ++
+    ++		if $is_user_command("onstart")
+    ++			onstart
+     +		end
+    -+		set $break_efi_start_bpnum = $bpnum
+     +		continue
+     +	end
+     +end
+     +document run_on_start
+     +	On some targets, such as x86_64-efi, even if you know where the
+    -+	firmware will load the grub image, you can not simply set a break
+    ++	firmware will load the GRUB image, you can not simply set a break
+     +	point before the image is loaded because loading the image
+     +	overwrites the break point in memory. So setup a hardware watch
+     +	point, which does not have that problem, and if that gets triggered,
+ -:  ---------- > 11:  ac9f52b1d9 gdb: Fix issue with breakpoints defined before the GRUB image is loaded
+13:  fbd217a89c ! 12:  eac4405ffb gdb: Add extra early initialization symbols for i386-pc
+    @@ Commit message
+         gdb: Add extra early initialization symbols for i386-pc
+     
+         Add symbols for boot.image, disk.image, and lzma_decompress.image if the
+    -    target is i386-pc.
+    +    target is i386-pc. This is only done for i386-pc because that is the only
+    +    target that uses the images. By loading the symbols for these images,
+    +    these images can be more easily debugged by allowing the setting of break-
+    +    points in that code and to see easily get the value of data symbols.
+     
+      ## grub-core/gdb_grub.in ##
+     @@ grub-core/gdb_grub.in: set confirm off
+14:  973f24a485 <  -:  ---------- gdb: Add ability to turn on shell tracing for gdb helper script
+ -:  ---------- > 13:  e58715e227 gdb: Modify gdb prompt when running gdb_grub script
+15:  d6c6947762 ! 14:  1979dc664e docs: Add debugging chapter to development documentation
+    @@ Metadata
+      ## Commit message ##
+         docs: Add debugging chapter to development documentation
+     
+    +    Debugging GRUB can be tricky and require arcane knowledge. This will
+    +    help those unfamiliar with the process to get started debugging GRUB
+    +    with less effort.
+    +
+      ## docs/grub-dev.texi ##
+     @@ docs/grub-dev.texi: This edition documents version @value{VERSION}.
+      * Contributing Changes::
+    @@ docs/grub-dev.texi: cp minilzo-2.10/*.[hc] grub-core/lib/minilzo
+     +does not have the debugging facilities normally provided by an operating
+     +system. This chapter aims to provide useful information on some ways to
+     +debug GRUB2 for some architectures. It by no means intends to be exhaustive.
+    -+The focus will be one X86_64 and i386 architectures. Luckily for some issues
+    ++The focus will be one x86_64 and i386 architectures. Luckily for some issues
+     +virtual machines have made the ability to debug GRUB2 much easier, and this
+     +chapter will focus debugging via the QEMU virtual machine. We will not be
+     +going over debugging of the userland tools (eg. grub-install), there are
+    @@ docs/grub-dev.texi: cp minilzo-2.10/*.[hc] grub-core/lib/minilzo
+     +
+     +@example
+     +qemu-system-i386 -drive file=disk.img,format=raw \
+    -+    -device virtio-scsi-pci,id=scsi0,num_queues=4 -S -s
+    ++    -device virtio-scsi-pci,id=scsi0 -S -s
+     +@end example
+     +
+     +This will start a QEMU instance booting from @file{disk.img}. It will pause
+    @@ docs/grub-dev.texi: cp minilzo-2.10/*.[hc] grub-core/lib/minilzo
+     +@section x86_64-efi
+     +
+     +Using GDB to debug GRUB2 for the x86_64-efi target has some similarities with
+    -+the i386-pc target. Please read be familiar with the @ref{x86_64-efi} section
+    ++the i386-pc target. Please read be familiar with the @ref{i386-pc} section
+     +when reading this one. Extra care must be used to run QEMU such that it boots
+     +a UEFI firmware. This usually involves either using the @samp{-bios} option
+     +with a UEFI firmware blob (eg. @file{OVMF.fd}) or loading the firmware via
+    @@ docs/grub-dev.texi: cp minilzo-2.10/*.[hc] grub-core/lib/minilzo
+     +Like all EFI implementations, on x86_64-efi the (U)EFI firmware that loads
+     +the GRUB2 EFI application determines at runtime where the application will
+     +be loaded. This means that we do not know where to tell GDB to load the
+    -+symbols for the GRUB2 core until the (U)EFI firmware determines it. There
+    ++symbols for the GRUB2 core until the (U)EFI firmware determines it. There are
+     +two good ways of figuring this out when running in QEMU: use a @ref{OVMF debug log,
+     +debug build of OVMF} and check the debug log or have GRUB2 say where it is
+     +loaded when it starts. Neither of these are ideal because they both
+    @@ docs/grub-dev.texi: cp minilzo-2.10/*.[hc] grub-core/lib/minilzo
+     +between QEMU runs. There are exceptions to this, namely that different
+     +GRUB2 EFI Applications can be run at different addresses. Also, its been
+     +observed that after running the EFI application for the first time, the
+    -+second run will many times have a different load address, but subsequent
+    ++second run will some times have a different load address, but subsequent
+     +runs of the same EFI application will have the same load address as the
+    -+second run. This predictability allows us to asume the load address on
+    -+subsequent runs and thus load the symbols before GRUB2 starts. The following
+    -+command illustrates this, assuming that QEMU is running and waiting for
+    -+a debugger connection and the current working directory is where
+    -+@file{gdb_grub} resides:
+    ++second run. And its a near certainty that if the GRUB EFI binary has changed,
+    ++eg. been recompiled, the load address will also be different.
+    ++
+    ++This ability to predict what the load address will be allows one to assume
+    ++the load address on subsequent runs and thus load the symbols before GRUB2
+    ++starts. The following command illustrates this, assuming that QEMU is
+    ++running and waiting for a debugger connection and the current working
+    ++directory is where @file{gdb_grub} resides:
+     +
+     +@example
+    -+gdb -x gdb_grub -ex 'dynamic_load_symbols @var{load address}'
+    ++gdb -x gdb_grub -ex 'dynamic_load_symbols @var{address of .text section}'
+     +@end example
+     +
+     +If you load the symbols in this manner and, after continuing execution, do
+     +not see output showing the loading of modules symbol, then its very likely
+     +that the load address was incorrect.
+     +
+    ++Another thing to be aware of is how the loading of the GRUB image by the
+    ++firmware affects previously set software breakpoints. On x86 platforms,
+    ++software breakpoints are implemented by GDB by writing a special processor
+    ++instruction at the location of the desired breakpoint. This special instruction
+    ++when executed will stop the program execution and hand control to the
+    ++debugger, GDB. GDB will first saves the instruction bytes that will be
+    ++overwritten at the breakpoint, and will put them back when the breakpoint
+    ++is hit. If GRUB is being run for the first time in QEMU, the firmware will
+    ++be loading the GRUB image into memory where every byte is already set to 0.
+    ++This means that if a breakpoint is set before GRUB is loaded, GDB will save
+    ++the 0-byte(s) where the the special instruction will go. Then when the firmware
+    ++loads the GRUB image and because it is unaware of the debugger, it will
+    ++write the GRUB image to memory, overwriting anything that was there previously,
+    ++notably in this case the instruction that implements the software breakpoint.
+    ++This will be confusing for the person using GDB because GDB will show the
+    ++breakpoint as set, but the brekapoint will never be hit. Furthermore, GDB
+    ++then become confused, such that even deleting an recreating the breakpoint
+    ++will not create usable breakpoints. The @file{gdb_grub} script takes care of
+    ++this by saving the breakpoints just before they are overwritten, and then
+    ++restores them at the start of GRUB execution. So breakpoints for GRUB can be
+    ++set before GRUB is loaded, but be mindful of this effect if you are confused
+    ++as to why breakpoints are not getting hit.
+    ++
+    ++Also note, that hardware breakpoints do not suffer this problem. They are
+    ++implemented by having the breakpoint address in special debug registers on
+    ++the CPU. So they can always be set freely without regard to whether GRUB has
+    ++been loaded or not. The reason that hardware breakpoints aren't always used
+    ++is because there are a limited number of them, usually around 4 on various
+    ++CPUs, and specifically exactly 4 for x86 CPUs. The @file{gdb_grub} script
+    ++goes out of its way to not use hardware breakpoints internally and when
+    ++needed use them as short a time as possible, thus allowing the user to have a
+    ++maximal number at their disposal.
+    ++
+     +
+     +@node OVMF debug log
+     +@subsection OVMF debug log
+    @@ docs/grub-dev.texi: cp minilzo-2.10/*.[hc] grub-core/lib/minilzo
+     +@example
+     +qemu-system-x86_64 -bios /path/to/debug/OVMF.fd \
+     +    -drive file=disk.img,format=raw \
+    -+    -device virtio-scsi-pci,id=scsi0,num_queues=4 \
+    ++    -device virtio-scsi-pci,id=scsi0 \
+     +    -debugcon file:debug.log -global isa-debugcon.iobase=0x402
+     +@end example
+     +
+     +If GRUB2 was started by the (U)EFI firmware, then in the @file{debug.log}
+     +file one of the last lines should be a log message like:
+    -+@code{Loading driver at 0x00006AEE000 EntryPoint=0x00006AEE756}. This
+    -+means that the GRUB2 EFI application was loaded at @code{0x00006AEE000} and
+    -+its .text section is at @code{0x00006AEE756}.
+    ++@samp{Loading driver at 0x00006AEE000 EntryPoint=0x00006AEE756}. This
+    ++means that the GRUB2 EFI application was loaded at @samp{0x00006AEE000} and
+    ++its .text section is at @samp{0x00006AEE756}.
+     +
+     +@node Build GRUB2 to print out the load address
+     +@subsection Build GRUB2 to print out the load address
+     +
+     +GRUB2 can be specially built to output the address of its .text section in
+    -+memory by defining @code{PRINT_GDB_SYM_LOAD_CMD} to @code{1} in @file{config.h.in}
+    -+before running @command{configure}. The benefit of this method is that it
+    -+will work on non-virtualized hardware where the (U)EFI firmware may not
+    -+be modifiable.
+    ++memory by using the @samp{--enable-efi-debug} configure option. The benefit
+    ++of this method is that it will work on non-virtualized hardware where the
+    ++(U)EFI firmware may not be modifiable. This option has no effect when booting
+    ++with Secure Boot enabled. Otherwise, GRUB will print the gdb command to use
+    ++very early in GRUB startup. The text quickly gets overwritten, perhaps even
+    ++too quickly to see when booting with a physical monitor as the only output
+    ++source. For this reason, a command named "gdbinfo" is enabled which will
+    ++print the same output. So the user can get this info at anytime. If GRUB is
+    ++crashing before the commandline can be reached, this will be of no help
+    ++unfortunately.
+     +
+      @node Porting
+      @chapter Porting
+-- 
+2.34.1
+
 
