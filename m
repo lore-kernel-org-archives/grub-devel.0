@@ -1,66 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p9LuS-0002u5-5k
-	for mharc-grub-devel@gnu.org; Sun, 25 Dec 2022 02:59:04 -0500
+	id 1p9LuT-0002uM-QO
+	for mharc-grub-devel@gnu.org; Sun, 25 Dec 2022 02:59:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p9LuO-0002td-BZ
- for grub-devel@gnu.org; Sun, 25 Dec 2022 02:59:00 -0500
-Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
+ id 1p9LuO-0002tc-FJ
+ for grub-devel@gnu.org; Sun, 25 Dec 2022 02:59:01 -0500
+Received: from mail-pf1-x432.google.com ([2607:f8b0:4864:20::432])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
- id 1p9LuL-0001tS-6B
+ id 1p9LuL-0001tp-9D
  for grub-devel@gnu.org; Sun, 25 Dec 2022 02:58:59 -0500
-Received: by mail-pj1-x1035.google.com with SMTP id
- c8-20020a17090a4d0800b00225c3614161so5275531pjg.5
- for <grub-devel@gnu.org>; Sat, 24 Dec 2022 23:58:49 -0800 (PST)
+Received: by mail-pf1-x432.google.com with SMTP id c7so5715186pfc.12
+ for <grub-devel@gnu.org>; Sat, 24 Dec 2022 23:58:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=qfytaZczsIyZPkWlncLefiVw7EWh2jYKZ6NIHL0pSk0=;
- b=KPSzqfOKwsswWjgOwh2AyUwfO/sxlGuoHRhxJLF5JGUp5fAg6CtVOZ7D47dT/k5TBz
- gWx7quOiXxvCxLcRAKoEOHJ9f24dRfP3oj95R021xtbD3Mw/jlMR2BvLrwsMmGgrpd+Y
- qAgovP4qQ7GdKa/zm4k5RlzEpJG6R6iGIqqcezQRca57GU0T+g5O2lvaVQdxHJKY+0rd
- OeUNvjF5xSR3Sc4bE4hh9Z8noe2Uh715pQPcejeZmdM5yLdkog/lNYfG37Q9gLkBwI0r
- JI9pg/gYCbioVTbBs/fXKtHSLUgbZQrs7n2xYViSBVYWVPX7NDhb/OUJowQ/RHOHPudb
- bk9Q==
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=Tkvujz3kn6/U2U17UwCoHoULYARBefY5cu8r3QnruNY=;
+ b=ZmoEkCXpK038FSIvSsK0ANpgleczTIKKNs2SsR9jR3yWkeZO3MW1a84f1KVa4bePiB
+ CZZbINYeB4hj9k5txaV039qlZvXL782ceXqthGn8Dqj+BUKF40VAPhUjACaxfgehHYE6
+ 5THg8SacfZrqYAZn9dXOKvEKVT/YYug0i62hzSfSd9hS84W1V6z50V4BvipLJVBocBl4
+ eIwCVNlg4LI+QVzVL9/oxZUvmkfJzehzWFRPCO1VfW4RGXXMI6OUdFkQTI/P88wIF9l3
+ wikkzaiK0OiAg19j/SkyhhWVDv+R7UzXFbn9aZTj4wuHf+vxwJkE+wLUA3A6z9A7qt2R
+ 1Xsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=qfytaZczsIyZPkWlncLefiVw7EWh2jYKZ6NIHL0pSk0=;
- b=j5DwfEg5fStElKCHApWpv3E7j2Zt701MVkg3ao12DuvmCzJc17mDEbph8Bp27My2UB
- mKJIGGOOYxe5ex2AngAeHZWOrOPwFU7DYNks6vDPx+i88Dcg9nbBdSRAYwkt7Eeh0AYH
- wKFGVsqB7L6z5XnsVfDD+HsftNQsPAXLJf7iTLCvNhisERd96NdjtIqzwpg7Zvo6W0U+
- /XYcAnV2aMOdm9wa6HPocAHHFmLi96CLsHb0XRjDDy+iIJeC+IWlPO4u16daHAJVPBxJ
- jXd2QeJQBe4uyFoze967+U7ef+nOufxCmvr1D1BU4oVlY4agHD4qOiKJWq87V5IaZpWD
- 06Vg==
-X-Gm-Message-State: AFqh2kptve578PY8gSfEy8MMgQEh6PG/hGdv6V0rIebRGtMZGzO0WlvC
- 2OoS4bp9p/t0q/S1SDFvN1V9hrFwV4XIDg==
-X-Google-Smtp-Source: AMrXdXuKOSvawf8L+Tq7TIaaOvmElzzTIlil8KzhZEMfRM0y9gsbk9c52R6BvawbR3U7ubbGmsZPEQ==
-X-Received: by 2002:a05:6a20:e686:b0:ac:b2a3:e39c with SMTP id
- mz6-20020a056a20e68600b000acb2a3e39cmr17599787pzb.62.1671955127058; 
- Sat, 24 Dec 2022 23:58:47 -0800 (PST)
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=Tkvujz3kn6/U2U17UwCoHoULYARBefY5cu8r3QnruNY=;
+ b=VKGvLQETMQ3m7a63PkkW4Xk5Hop4TjTAGlp+O9bUZxArizP2o8whUEV2GnC1pT7FGa
+ 6kRBiEEKb00gqfy/6NfLiOxtb+Jmb7izx+Oa1esUo/pMh/jOjqIZw29qr5+T75/nQHc1
+ 4bn0VBr4pOGVL5INf5W9+vFJJ6VPML2uwnaDfIJwvNsIeo7340UDf41EySfDyHBfEf7p
+ FLQbaYPE4yorLU0OmZYnwPQiOrnmwxNYLWmghear1E6WsmnSIoAuzAk0sEqk7kU1G9xJ
+ BwseTCZxEK9LV8vUROMvck+q9Y1dJHRSaMPkdhtgHq2369Z2gFGKLIvlhjK78azbbq8M
+ b/3w==
+X-Gm-Message-State: AFqh2krR2et+ZyBCgatf6fqSfnwcaut8KOu2lHvVAfqmp3X0hYZKq0QT
+ bo7pHLTXDjBtorN/YqBRb/f1aoJgIa6CgA==
+X-Google-Smtp-Source: AMrXdXuqhixig+gY2wgoRiGpDylbGujmrV8pw2ggfXhuFiINdRK7dntqFnIPlOzaSZRO8MF/usr22w==
+X-Received: by 2002:aa7:9e1c:0:b0:57f:2b19:1c60 with SMTP id
+ y28-20020aa79e1c000000b0057f2b191c60mr17405439pfq.33.1671955131124; 
+ Sat, 24 Dec 2022 23:58:51 -0800 (PST)
 Received: from localhost.localdomain
  (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
  by smtp.gmail.com with ESMTPSA id
- i68-20020a626d47000000b0056b4c5dde61sm5087326pfc.98.2022.12.24.23.58.43
+ i68-20020a626d47000000b0056b4c5dde61sm5087326pfc.98.2022.12.24.23.58.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 24 Dec 2022 23:58:46 -0800 (PST)
+ Sat, 24 Dec 2022 23:58:50 -0800 (PST)
 From: Zhang Boyang <zhangboyang.id@gmail.com>
 To: grub-devel@gnu.org
 Cc: development@efficientek.com, rharwood@redhat.com, pete@akeo.ie,
  scdbackup@gmx.net, didier@slint.fr, dkiper@net-space.pl,
  Zhang Boyang <zhangboyang.id@gmail.com>
-Subject: [RFC PATCH v4 0/1] kern/dl: Add module vermagic check
-Date: Sun, 25 Dec 2022 15:57:36 +0800
-Message-Id: <20221225075737.113953-1-zhangboyang.id@gmail.com>
+Subject: [RFC PATCH v4 1/1] kern/dl: Add module vermagic check
+Date: Sun, 25 Dec 2022 15:57:37 +0800
+Message-Id: <20221225075737.113953-2-zhangboyang.id@gmail.com>
 X-Mailer: git-send-email 2.30.2
+In-Reply-To: <20221225075737.113953-1-zhangboyang.id@gmail.com>
+References: <20221225075737.113953-1-zhangboyang.id@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
- envelope-from=zhangboyang.id@gmail.com; helo=mail-pj1-x1035.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::432;
+ envelope-from=zhangboyang.id@gmail.com; helo=mail-pf1-x432.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -82,87 +84,35 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Sun, 25 Dec 2022 07:59:01 -0000
 
-Hi,
+This commit add vermagic string to GRUB modules. Specifically, a unique
+but shared vermagic string is embedded in .modver section of each
+module, and it is checked at module loading time. The vermagic string is
+uniquely generated by configure script in each run (formatted like
+"{version} {target}-{platform} {random}", may be changed in future), so
+it is different for each individual build.
 
-This is the V4 of my patch.
+If GRUB is locked down, modules with mismatched vermagic will be
+rejected. This is a prerequisite for implementing external signed
+modules securely.
 
-V3 is at:
-https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00280.html
+If GRUB isn't locked down, modules can still be loaded even if they have
+mismatched vermagic. A warning message will be generated if mismatched
+vermagic is detected.
 
-V2 is at:
-https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00234.html
+For reproducible builds, the vermagic string can be overridden by
+"--with-vermagic=foobar". The value should be chosen carefully to
+achieve uniqueness for each individual build. It's recommended to
+include vendor, product, version of product, version of GRUB package in
+product repository, target of GRUB (e.g. i386, x86_64), platform of GRUB
+(e.g. pc, efi, emu) in that string.
 
-V1 is at:
-https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00213.html
+For those who want to avoid warnings about mismatched modules, it can be
+disabled by "--without-vermagic". However, this option has no effect if
+GRUB is locked down (mismatched modules will be always rejected with an
+error message in this case).
 
-
-[ TL;DR ]
-
-1) V4 use a string like "2.11 x86_64-efi Zgmcauq40DxP78CHS2fvUf" as "vermagic", unlike V3 which only has PACKAGE_VERSION in version string.
-
-2) Modules with mismatched vermagic will be always rejected if GRUB is locked down.
-
-3) If GRUB is not locked down, unlike V3, the check is never enforced.
-
-4) If GRUB is not locked down, and GRUB is built with "--without-vermagic", the warning about mismatchd modules is disabled. This option has no effect if GRUB is locked down.
-
-5) For reproducible builds, the vermagic string can be overridden by "--with-vermagic=foobar".
-
-
-[ Why use vermagic instead of PACKAGE_VERSION ]
-
-PACKAGE_VERSION is not sufficient to make each individual build unique. For example, i386-efi and i386-pc shares same PACKAGE_VERSION but they should be considered different.
-
-The vermagic approach adopted the idea of ephemeral key which can also be found in Linux kernel (suggested by Robbie), but it is much simpler. The vermagic string is uniquely generated by configure script in each run, formatted like "{version} {target}-{platform} {random}" (may be changed in future). The random part of vermagic is a string taken from a space lager than 2**128, so it can be considerd unique.
-
-For reproducible builds, the vermagic string can be overridden by "--with-vermagic=foobar". It's recommended to include vendor, product, version of product, version of GRUB package in product repository, target of GRUB (e.g. i386, x86_64), platform of GRUB (e.g. pc, efi, emu) in that string.
-
-
-[ Why this patch is useful, even for BIOS boot ]
-
-Because it helps people diagnose broken (or improper) GRUB installations.
-
-For example, if you google "452: out of range pointer", you will got a lot of results in 2022. I think the most of them are related to mismatched modules. However, these problem are often not properly diagnosed because they disappear magically, e.g. update whole system (which triggers grub reinstall). There are several people even suspect there are problems with their hard disk / BIOS. However, the root cause is 052e6068be62 ("mm: When adding a region, merge with region after as well as before") changed the layout of `struct grub_mm_region`, which is both used in main program and "relocator.mod", so the module reads the wrong field and crashes GRUB. Please note the commit did nothing wrong because there is no API/ABI compatibility guarantees in GRUB.
-
-If there are warning messages about mismatched modules, user will easily notice there are problems with their GRUB installation.
-
-
-[ Why not enforce this check to prevent crashes ]
-
-As Glenn & Pete said, most mismatched modules isn't harmful. At most times, GRUB with mismatched modules can boot Linux happily, even if these modules come from another Linux distribution. This also enables user to fix his/her GRUB installation without using a boot/rescue disk, because the user can boot the existing Linux using the existing (but improperly installed) GRUB.
-
-
-[ Why warning can be disabled ]
-
-Some tools like Rufus relies on mismatched modules. Some advanced users also doesn't like redundant warnings for their existing known-to-work configurations.
-
-However, it's highly unrecommended to disable this warning.
-
-
-[ Why this patch is a prerequisite for external signed module support ]
-
-Consider this scenario:
-
-1) GRUB 2.XX is free of vulnerabilities
-
-2) GRUB 2.YY is also free of vulnerabilities
-
-3) So GRUB 2.XX shares same SBAT numbers with GRUB 2.YY, therefore SBAT can't help in vermagic check
-
-4) If there is no vermagic check, it's possible to load GRUB 2.YY modules into GRUB 2.XX (and vice versa)
-
-5) However, due to some changes in API or ABI, although unlikely, there is possibility that there are vulnerabilities when using GRUB 2.YY modules with GRUB 2.XX (and vice versa)
-
-6) So we must enforce vermagic check to prevent this from happening
-
-
-Best Regards,
-Zhang Boyang
-
-
-Zhang Boyang (1):
-  kern/dl: Add module vermagic check
-
+Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
+---
  config.h.in                   |  3 +++
  configure.ac                  | 24 +++++++++++++++++++++
  grub-core/genmod.sh.in        | 28 +++++++++++++++----------
@@ -170,6 +120,222 @@ Zhang Boyang (1):
  util/grub-module-verifierXX.c | 10 +++++++++
  5 files changed, 93 insertions(+), 11 deletions(-)
 
+diff --git a/config.h.in b/config.h.in
+index 4d1e50eba..dc3b6dc89 100644
+--- a/config.h.in
++++ b/config.h.in
+@@ -13,6 +13,9 @@
+ #define MM_DEBUG @MM_DEBUG@
+ #endif
+ 
++#define GRUB_VERMAGIC_WARNING @vermagic_warning@
++#define GRUB_VERMAGIC_STRING "@vermagic_string@"
++
+ /* Define to 1 to enable disk cache statistics.  */
+ #define DISK_CACHE_STATS @DISK_CACHE_STATS@
+ #define BOOT_TIME_STATS @BOOT_TIME_STATS@
+diff --git a/configure.ac b/configure.ac
+index 93626b798..87cc654ad 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -316,6 +316,25 @@ AC_SUBST(grubdirname)
+ AC_DEFINE_UNQUOTED(GRUB_DIR_NAME, "$grubdirname",
+     [Default grub directory name])
+ 
++AC_ARG_WITH([vermagic],
++            AS_HELP_STRING([--with-vermagic=STRING],
++                           [set vermagic string [[auto-generated]]]),
++			   [vermagic_option="$with_vermagic"],
++			   [vermagic_option="yes"])
++if test x"$vermagic_option" = xno; then
++  vermagic_warning=0
++  vermagic_string="${PACKAGE_VERSION} ${target_cpu}-${platform}"
++elif test x"$vermagic_option" = xyes; then
++  vermagic_warning=1
++  vermagic_string="${PACKAGE_VERSION} ${target_cpu}-${platform} $(LC_ALL=C tr -d -c 0-9A-Za-z < /dev/urandom | head -c 22)"
++else
++  vermagic_warning=1
++  vermagic_string="$vermagic_option"
++fi
++
++AC_SUBST(vermagic_warning)
++AC_SUBST(vermagic_string)
++
+ #
+ # Checks for build programs.
+ #
+@@ -2107,6 +2126,11 @@ AC_OUTPUT
+ echo "*******************************************************"
+ echo GRUB2 will be compiled with following components:
+ echo Platform: "$target_cpu"-"$platform"
++if [ x"$vermagic_warning" = x1 ]; then
++echo Vermagic: "'$vermagic_string'"
++else
++echo Vermagic: "'$vermagic_string'" "(warning disabled)"
++fi
+ if [ x"$platform" = xemu ]; then
+ if [ x"$grub_emu_sdl_excuse" = x ]; then
+ echo SDL support for grub-emu: Yes
+diff --git a/grub-core/genmod.sh.in b/grub-core/genmod.sh.in
+index e57c4d920..32679bbf0 100644
+--- a/grub-core/genmod.sh.in
++++ b/grub-core/genmod.sh.in
+@@ -36,22 +36,25 @@ deps=`grep ^$modname: $moddep | sed s@^.*:@@`
+ rm -f $tmpfile $outfile
+ 
+ if test x@TARGET_APPLE_LINKER@ != x1; then
+-    # stripout .modname and .moddeps sections from input module
+-    @TARGET_OBJCOPY@ -R .modname -R .moddeps $infile $tmpfile
++    # stripout .modname and .moddeps and .modver sections from input module
++    @TARGET_OBJCOPY@ -R .modname -R .moddeps -R .modver $infile $tmpfile
+ 
+-    # Attach .modname and .moddeps sections
++    # Attach .modname and .moddeps and .modver sections
+     t1=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
+     printf "$modname\0" >$t1
+ 
+     t2=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
+     for dep in $deps; do printf "$dep\0" >> $t2; done
+ 
++    t3=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
++    printf "@vermagic_string@\0" >$t3
++
+     if test -n "$deps"; then
+-	@TARGET_OBJCOPY@ --add-section .modname=$t1 --add-section .moddeps=$t2 $tmpfile
++	@TARGET_OBJCOPY@ --add-section .modname=$t1 --add-section .moddeps=$t2 --add-section .modver=$t3 $tmpfile
+     else
+-	@TARGET_OBJCOPY@ --add-section .modname=$t1 $tmpfile
++	@TARGET_OBJCOPY@ --add-section .modname=$t1 --add-section .modver=$t3 $tmpfile
+     fi
+-    rm -f $t1 $t2
++    rm -f $t1 $t2 $t3
+ 
+ 	if test x@platform@ != xemu; then
+ 	    @TARGET_STRIP@ --strip-unneeded \
+@@ -71,23 +74,26 @@ else
+     tmpfile2=${outfile}.tmp2
+     t1=${outfile}.t1.c
+     t2=${outfile}.t2.c
++    t3=${outfile}.t3.c
+ 
+     # remove old files if any
+-    rm -f $t1 $t2
++    rm -f $t1 $t2 $t3
+ 
+     cp $infile $tmpfile
+ 
+-    # Attach .modname and .moddeps sections
++    # Attach .modname and .moddeps and .modver sections
+     echo "char modname[]  __attribute__ ((section(\"_modname, _modname\"))) = \"$modname\";" >$t1
+ 
+     for dep in $deps; do echo "char moddep_$dep[] __attribute__ ((section(\"_moddeps, _moddeps\"))) = \"$dep\";" >>$t2; done
+ 
++    echo "char modver[]  __attribute__ ((section(\"_modver, _modver\"))) = \"@vermagic_string@\";" >$t3
++
+     if test -n "$deps"; then
+-	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t2 $tmpfile -Wl,-r
++	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t2 $t3 $tmpfile -Wl,-r
+     else
+-	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $tmpfile -Wl,-r
++	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t3 $tmpfile -Wl,-r
+     fi
+-    rm -f $t1 $t2 $tmpfile
++    rm -f $t1 $t2 $t3 $tmpfile
+     mv $tmpfile2 $tmpfile
+ 
+ 	cp $tmpfile $tmpfile.bin
+diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
+index e447fd0fa..b4c5cc600 100644
+--- a/grub-core/kern/dl.c
++++ b/grub-core/kern/dl.c
+@@ -32,6 +32,9 @@
+ #include <grub/env.h>
+ #include <grub/cache.h>
+ #include <grub/i18n.h>
++#include <grub/lockdown.h>
++#include <grub/term.h>
++#include <grub/time.h>
+ 
+ /* Platforms where modules are in a readonly area of memory.  */
+ #if defined(GRUB_MACHINE_QEMU)
+@@ -475,6 +478,41 @@ grub_dl_check_license (grub_dl_t mod, Elf_Ehdr *e)
+ 		     (char *) e + s->sh_offset);
+ }
+ 
++static grub_err_t
++grub_dl_check_vermagic (grub_dl_t mod, Elf_Ehdr *e)
++{
++  Elf_Shdr *s = grub_dl_find_section (e, ".modver");
++  const char *modver;
++
++  modver = _("(no vermagic)");
++  if (s == NULL)
++    goto fail;
++
++  modver = (char *) e + s->sh_offset;
++  if (grub_strcmp (modver, GRUB_VERMAGIC_STRING) != 0)
++    goto fail;
++
++  return GRUB_ERR_NONE;
++
++fail:
++  if (grub_is_lockdown () == GRUB_LOCKDOWN_ENABLED)
++    {
++      return grub_error (GRUB_ERR_BAD_MODULE,
++			 N_("refuse to load GRUB module '%.63s' of incorrect vermagic: '%.63s' != '%s'"),
++			 mod->name, modver, GRUB_VERMAGIC_STRING);
++    }
++  else
++    {
++#if GRUB_VERMAGIC_WARNING
++      grub_printf_ (N_("warning: GRUB module '%.63s' has incorrect vermagic: '%.63s' != '%s'\n"),
++		    mod->name, modver, GRUB_VERMAGIC_STRING);
++      grub_refresh ();
++      grub_millisleep (100);
++#endif
++      return GRUB_ERR_NONE;
++    }
++}
++
+ static grub_err_t
+ grub_dl_resolve_name (grub_dl_t mod, Elf_Ehdr *e)
+ {
+@@ -650,6 +688,7 @@ grub_dl_load_core_noinit (void *addr, grub_size_t size)
+      Be sure to understand your license obligations.
+   */
+   if (grub_dl_resolve_name (mod, e)
++      || grub_dl_check_vermagic (mod, e)
+       || grub_dl_check_license (mod, e)
+       || grub_dl_resolve_dependencies (mod, e)
+       || grub_dl_load_segments (mod, e)
+diff --git a/util/grub-module-verifierXX.c b/util/grub-module-verifierXX.c
+index d5907f268..ed3c0928d 100644
+--- a/util/grub-module-verifierXX.c
++++ b/util/grub-module-verifierXX.c
+@@ -492,6 +492,7 @@ SUFFIX(grub_module_verify) (const char * const filename,
+ 
+   Elf_Shdr *s;
+   const char *modname;
++  const char *modver;
+ 
+   s = find_section (arch, e, ".modname");
+   if (!s)
+@@ -499,6 +500,15 @@ SUFFIX(grub_module_verify) (const char * const filename,
+ 
+   modname = (const char *) e + grub_target_to_host (s->sh_offset);
+ 
++  s = find_section (arch, e, ".modver");
++  if (!s)
++    grub_util_error ("%s: no module vermagic found", filename);
++
++  modver = (const char *) e + grub_target_to_host (s->sh_offset);
++
++  if (strcmp (modver, GRUB_VERMAGIC_STRING) != 0)
++    grub_util_error ("%s: bad module vermagic", filename);
++
+   check_symbols(arch, e, modname, whitelist_empty);
+   check_relocations(modname, arch, e);
+ }
 -- 
 2.30.2
 
