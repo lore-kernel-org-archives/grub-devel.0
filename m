@@ -1,74 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1p8w1R-0002uI-6S
-	for mharc-grub-devel@gnu.org; Fri, 23 Dec 2022 23:20:33 -0500
+	id 1p9LuS-0002u5-5k
+	for mharc-grub-devel@gnu.org; Sun, 25 Dec 2022 02:59:04 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p8w1P-0002u7-BP
- for grub-devel@gnu.org; Fri, 23 Dec 2022 23:20:31 -0500
-Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031])
+ (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
+ id 1p9LuO-0002td-BZ
+ for grub-devel@gnu.org; Sun, 25 Dec 2022 02:59:00 -0500
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1p8w1M-0000dD-Pl
- for grub-devel@gnu.org; Fri, 23 Dec 2022 23:20:31 -0500
-Received: by mail-pj1-x1031.google.com with SMTP id gt4so6535709pjb.1
- for <grub-devel@gnu.org>; Fri, 23 Dec 2022 20:20:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=HDhVDbGGRF2J9SNtXAB5RFHtaKBN+5lOM0iKjEcboyQ=;
- b=3j9g6/ZLQfFLgp38vuSJrVirXx7D8H07hC8AEDDz3xX7NteIYGs8X1LjnQFMP4MfFf
- D2o/hQZmKtq1Pq36mEiBQMjDyVbJkNzxszcqkxHf4xGQM2M4vi4ZHOzCmP1nTnFe5bfc
- E2l8efnDMjDKoHlPPt4x+8eOCPFXMJwPyCISdlXitcrn2vTb28SjTQ4eQ3H5HMZ88scm
- wOpwP1S5e+AusptIrt+2g1USH+TH+JqLqI/cF499tQFTtwM25GOWfqRb5Pwh2h9dtDoR
- kMMUiMsbn8dorebFSgYmEqIBGhobQLHTO1STRKN9UkQ9enQDtU9CnUdt0odkO6NZB6EB
- KZGQ==
+ (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
+ id 1p9LuL-0001tS-6B
+ for grub-devel@gnu.org; Sun, 25 Dec 2022 02:58:59 -0500
+Received: by mail-pj1-x1035.google.com with SMTP id
+ c8-20020a17090a4d0800b00225c3614161so5275531pjg.5
+ for <grub-devel@gnu.org>; Sat, 24 Dec 2022 23:58:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=qfytaZczsIyZPkWlncLefiVw7EWh2jYKZ6NIHL0pSk0=;
+ b=KPSzqfOKwsswWjgOwh2AyUwfO/sxlGuoHRhxJLF5JGUp5fAg6CtVOZ7D47dT/k5TBz
+ gWx7quOiXxvCxLcRAKoEOHJ9f24dRfP3oj95R021xtbD3Mw/jlMR2BvLrwsMmGgrpd+Y
+ qAgovP4qQ7GdKa/zm4k5RlzEpJG6R6iGIqqcezQRca57GU0T+g5O2lvaVQdxHJKY+0rd
+ OeUNvjF5xSR3Sc4bE4hh9Z8noe2Uh715pQPcejeZmdM5yLdkog/lNYfG37Q9gLkBwI0r
+ JI9pg/gYCbioVTbBs/fXKtHSLUgbZQrs7n2xYViSBVYWVPX7NDhb/OUJowQ/RHOHPudb
+ bk9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=HDhVDbGGRF2J9SNtXAB5RFHtaKBN+5lOM0iKjEcboyQ=;
- b=iRqn+6uJjY3nRUw5UZ4wc5QSHuqupO8xADPspJXmm9Q1zyKgseUVwLtRctULbN9NmW
- oYuBUC48wVzg0GS4U6GjlbG+I0dsyiGesSeyup+jhd+YpZWrtJYzeKuS6AlbMJtRE2Q/
- j9Feuv/gmaplylJhOrkQyouY/1YG/c/Kd+arnfaDVNURAZg3yO3XBVaGdVqWIZz299ih
- FuxHPCGNOVC0PCJPd6zJwkD6SwzeH6QQYjtiA9+jhZIgiXhIUJuaHlvCd/dsnLLn+csS
- j/Rq5r4FRzEpqoS/kqYffqlCikb7Z7B8j00/gI70wBBq8NYQkrlJlGWfxKAxMwc2+L8g
- awOw==
-X-Gm-Message-State: AFqh2kpwOYUsFFCm2gUnHGkFKe6jIYX0Lq/n6tWWHGu/BZi2V2Y1Acob
- vlg4smBKOe+MH4CZmMBxKNM2mDwsNxs/IuHl
-X-Google-Smtp-Source: AMrXdXupud4g6w+EswfBEttBUwjRP30SATzIaWr9NtsU/X/yu9F5mTMWk2hrsI4q486xB9o77Aq9vA==
-X-Received: by 2002:a05:6a20:13a0:b0:9d:efbe:a0f5 with SMTP id
- w32-20020a056a2013a000b0009defbea0f5mr18944055pzh.5.1671855626831; 
- Fri, 23 Dec 2022 20:20:26 -0800 (PST)
-Received: from localhost.localdomain ([204.13.164.84])
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=qfytaZczsIyZPkWlncLefiVw7EWh2jYKZ6NIHL0pSk0=;
+ b=j5DwfEg5fStElKCHApWpv3E7j2Zt701MVkg3ao12DuvmCzJc17mDEbph8Bp27My2UB
+ mKJIGGOOYxe5ex2AngAeHZWOrOPwFU7DYNks6vDPx+i88Dcg9nbBdSRAYwkt7Eeh0AYH
+ wKFGVsqB7L6z5XnsVfDD+HsftNQsPAXLJf7iTLCvNhisERd96NdjtIqzwpg7Zvo6W0U+
+ /XYcAnV2aMOdm9wa6HPocAHHFmLi96CLsHb0XRjDDy+iIJeC+IWlPO4u16daHAJVPBxJ
+ jXd2QeJQBe4uyFoze967+U7ef+nOufxCmvr1D1BU4oVlY4agHD4qOiKJWq87V5IaZpWD
+ 06Vg==
+X-Gm-Message-State: AFqh2kptve578PY8gSfEy8MMgQEh6PG/hGdv6V0rIebRGtMZGzO0WlvC
+ 2OoS4bp9p/t0q/S1SDFvN1V9hrFwV4XIDg==
+X-Google-Smtp-Source: AMrXdXuKOSvawf8L+Tq7TIaaOvmElzzTIlil8KzhZEMfRM0y9gsbk9c52R6BvawbR3U7ubbGmsZPEQ==
+X-Received: by 2002:a05:6a20:e686:b0:ac:b2a3:e39c with SMTP id
+ mz6-20020a056a20e68600b000acb2a3e39cmr17599787pzb.62.1671955127058; 
+ Sat, 24 Dec 2022 23:58:47 -0800 (PST)
+Received: from localhost.localdomain
+ (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
  by smtp.gmail.com with ESMTPSA id
- x19-20020aa79413000000b005743b5ebd7csm3324185pfo.92.2022.12.23.20.20.25
+ i68-20020a626d47000000b0056b4c5dde61sm5087326pfc.98.2022.12.24.23.58.43
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 23 Dec 2022 20:20:26 -0800 (PST)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <dkiper@net-space.pl>
-Cc: Robbie Harwood <rharwood@redhat.com>, Peter Jones <pjones@redhat.com>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v5 14/14] docs: Add debugging chapter to development
- documentation
-Date: Fri, 23 Dec 2022 22:19:35 -0600
-Message-Id: <20221224041935.787292-15-development@efficientek.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20221224041935.787292-1-development@efficientek.com>
-References: <20221224041935.787292-1-development@efficientek.com>
+ Sat, 24 Dec 2022 23:58:46 -0800 (PST)
+From: Zhang Boyang <zhangboyang.id@gmail.com>
+To: grub-devel@gnu.org
+Cc: development@efficientek.com, rharwood@redhat.com, pete@akeo.ie,
+ scdbackup@gmx.net, didier@slint.fr, dkiper@net-space.pl,
+ Zhang Boyang <zhangboyang.id@gmail.com>
+Subject: [RFC PATCH v4 0/1] kern/dl: Add module vermagic check
+Date: Sun, 25 Dec 2022 15:57:36 +0800
+Message-Id: <20221225075737.113953-1-zhangboyang.id@gmail.com>
+X-Mailer: git-send-email 2.30.2
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1031;
- envelope-from=development@efficientek.com; helo=mail-pj1-x1031.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
+ envelope-from=zhangboyang.id@gmail.com; helo=mail-pj1-x1035.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -82,269 +80,97 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 24 Dec 2022 04:20:31 -0000
+X-List-Received-Date: Sun, 25 Dec 2022 07:59:01 -0000
 
-Debugging GRUB can be tricky and require arcane knowledge. This will
-help those unfamiliar with the process to get started debugging GRUB
-with less effort.
+Hi,
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- docs/grub-dev.texi | 233 +++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 233 insertions(+)
+This is the V4 of my patch.
 
-diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
-index f76fc658bf..18f09a48e7 100644
---- a/docs/grub-dev.texi
-+++ b/docs/grub-dev.texi
-@@ -79,6 +79,7 @@ This edition documents version @value{VERSION}.
- * Contributing Changes::
- * Setting up and running test suite::
- * Updating External Code::
-+* Debugging::
- * Porting::
- * Error Handling::
- * Stack and heap size::
-@@ -595,6 +596,238 @@ cp minilzo-2.10/*.[hc] grub-core/lib/minilzo
- rm -r minilzo-2.10*
- @end example
- 
-+@node Debugging
-+@chapter Debugging
-+
-+GRUB2 can be difficult to debug because it runs on the bare-metal and thus
-+does not have the debugging facilities normally provided by an operating
-+system. This chapter aims to provide useful information on some ways to
-+debug GRUB2 for some architectures. It by no means intends to be exhaustive.
-+The focus will be one x86_64 and i386 architectures. Luckily for some issues
-+virtual machines have made the ability to debug GRUB2 much easier, and this
-+chapter will focus debugging via the QEMU virtual machine. We will not be
-+going over debugging of the userland tools (eg. grub-install), there are
-+many tutorials on debugging programs in userland.
-+
-+You will need GDB and the QEMU binaries for your system, on Debian these
-+can be installed with the @samp{gdb} and @samp{qemu-system-x86} packages.
-+Also it is assumed that you have already successfully compiled GRUB2 from
-+source for the target specified in the section below and have some
-+familiarity with GDB. When GRUB2 is built it will create many different
-+binaries. The ones of concern will be in the @file{grub-core}
-+directory of the GRUB2 build dir. To aide in debugging we will want the
-+debugging symbols generated during the build because these symbols are not
-+kept in the binaries which get installed to the boot location. The build
-+process outputs two sets of binaries, one without symbols which gets executed
-+at boot, and another set of ELF images with debugging symbols. The built
-+images with debugging symbols will have a @file{.image} suffix, and the ones
-+without a @file{.img} suffix. Similarly, loadable modules with debugging
-+symbols will have a @file{.module} suffix, and ones without a @file{.mod}
-+suffix. In the case of the kernel the binary with symbols is named
-+@file{kernel.exec}.
-+
-+In the following sections, information will be provided on debugging on
-+various targets using @command{gdb} and the @samp{gdb_grub} GDB script.
-+
-+@menu
-+* i386-pc::
-+* x86_64-efi::
-+@end menu
-+
-+@node i386-pc
-+@section i386-pc
-+
-+The i386-pc target is a good place to start when first debugging GRUB2
-+because in some respects its easier than EFI platforms. The reason being
-+that the initial load address is always known in advance. To start
-+debugging GRUB2 first QEMU must be started in GDB stub mode. The following
-+command is a simple illustration:
-+
-+@example
-+qemu-system-i386 -drive file=disk.img,format=raw \
-+    -device virtio-scsi-pci,id=scsi0 -S -s
-+@end example
-+
-+This will start a QEMU instance booting from @file{disk.img}. It will pause
-+at start waiting for a GDB instance to attach to it. You should change
-+@file{disk.img} to something more appropriate. A block device can be used,
-+but you may need to run QEMU as a privileged user.
-+
-+To connect to this QEMU instance with GDB, the @code{target remote} GDB
-+command must be used. We also need to load a binary image, preferably with
-+symbols. This can be done using the GDB command @code{file kernel.exec}, if
-+GDB is started from the @file{grub-core} directory in the GRUB2 build
-+directory. GRUB2 developers have made this more simple by including a GDB
-+script which does much of the setup. This file at @file{grub-core/gdb_grub}
-+of the build directory and is also installed via @command{make install}.
-+If not building GRUB, the distribution may have a package which installs
-+this GDB script along with debug symbol binaries, such as Debian's
-+@samp{grub-pc-dbg} package. The GDB scripts is intended to by used
-+like so, assuming:
-+
-+@example
-+cd $(dirname /path/to/script/gdb_grub)
-+gdb -x gdb_grub
-+@end example
-+
-+Once GDB has been started with the @file{gdb_grub} script it will
-+automatically connect to the QEMU instance. You can then do things you
-+normally would in GDB like set a break point on @var{grub_main}.
-+
-+Setting breakpoints in modules is trickier since they haven't been loaded
-+yet and are loaded at addresses determined at runtime. The module could be
-+loaded to different addresses in different QEMU instances. The debug symbols
-+in the modules @file{.module} binary, thus are always wrong, and GDB needs
-+to be told where to load the symbols to. But this must happen at runtime
-+after GRUB2 has determined where the module will get loaded. Luckily the
-+@file{gdb_grub} script takes care of this with the @command{runtime_load_module}
-+command, which configures GDB to watch for GRUB2 module loading and when
-+it does add the module symbols with the appropriate offset.
-+
-+@node x86_64-efi
-+@section x86_64-efi
-+
-+Using GDB to debug GRUB2 for the x86_64-efi target has some similarities with
-+the i386-pc target. Please read be familiar with the @ref{i386-pc} section
-+when reading this one. Extra care must be used to run QEMU such that it boots
-+a UEFI firmware. This usually involves either using the @samp{-bios} option
-+with a UEFI firmware blob (eg. @file{OVMF.fd}) or loading the firmware via
-+pflash. This document will not go further into how to do this as there are
-+ample resource on the web.
-+
-+Like all EFI implementations, on x86_64-efi the (U)EFI firmware that loads
-+the GRUB2 EFI application determines at runtime where the application will
-+be loaded. This means that we do not know where to tell GDB to load the
-+symbols for the GRUB2 core until the (U)EFI firmware determines it. There are
-+two good ways of figuring this out when running in QEMU: use a @ref{OVMF debug log,
-+debug build of OVMF} and check the debug log or have GRUB2 say where it is
-+loaded when it starts. Neither of these are ideal because they both
-+generally give the information after GRUB2 is already running, which makes
-+debugging early boot infeasible. Technically, the first method does give
-+the load address before GRUB2 is run, but without debugging the EFI firmware
-+with symbols, the author currently does not know how to cause the OVMF
-+firmware to pause at that point to use the load address before GRUB2 is run.
-+
-+Even after getting the application load address, the loading of core symbols
-+is complicated by the fact that the debugging symbols for the kernel are in
-+an ELF binary named @file{kernel.exec} while what is in memory are sections
-+for the PE32+ EFI binary. When @command{grub-mkimage} creates the PE32+
-+binary it condenses several segments from the ELF kernel binary into one
-+.data section in the PE32+ binary. This must be taken into account to
-+properly load the other non-text sections. Otherwise, GDB will work as
-+expected when breaking on functions, but, for instance, global variables
-+will point to the wrong address in memory and thus give incorrect values
-+(which can be difficult to debug).
-+
-+The calculating of the correct offsets for sections when loading symbol
-+files are taken care of when loading the kernel symbols via the user-defined
-+GDB command @command{dynamic_load_kernel_exec_symbols}, which takes one
-+argument, the address where the text section is loaded, as determined by
-+one of the methods above. Alternatively, the command @command{dynamic_load_symbols}
-+with the text section address as an agrument can be called to load the
-+kernel symbols and setup loading the module symbols as they are loaded at
-+runtime.
-+
-+In the author's experience, when debugging with QEMU and OVMF, to have
-+debugging symbols loaded at the start of GRUB2 execution the GRUB2 EFI
-+application must be run via QEMU at least once prior in order to get the
-+load address. Two methods for obtaining the load address are described in
-+two subsections below. Generally speaking, the load address does not change
-+between QEMU runs. There are exceptions to this, namely that different
-+GRUB2 EFI Applications can be run at different addresses. Also, its been
-+observed that after running the EFI application for the first time, the
-+second run will some times have a different load address, but subsequent
-+runs of the same EFI application will have the same load address as the
-+second run. And its a near certainty that if the GRUB EFI binary has changed,
-+eg. been recompiled, the load address will also be different.
-+
-+This ability to predict what the load address will be allows one to assume
-+the load address on subsequent runs and thus load the symbols before GRUB2
-+starts. The following command illustrates this, assuming that QEMU is
-+running and waiting for a debugger connection and the current working
-+directory is where @file{gdb_grub} resides:
-+
-+@example
-+gdb -x gdb_grub -ex 'dynamic_load_symbols @var{address of .text section}'
-+@end example
-+
-+If you load the symbols in this manner and, after continuing execution, do
-+not see output showing the loading of modules symbol, then its very likely
-+that the load address was incorrect.
-+
-+Another thing to be aware of is how the loading of the GRUB image by the
-+firmware affects previously set software breakpoints. On x86 platforms,
-+software breakpoints are implemented by GDB by writing a special processor
-+instruction at the location of the desired breakpoint. This special instruction
-+when executed will stop the program execution and hand control to the
-+debugger, GDB. GDB will first saves the instruction bytes that will be
-+overwritten at the breakpoint, and will put them back when the breakpoint
-+is hit. If GRUB is being run for the first time in QEMU, the firmware will
-+be loading the GRUB image into memory where every byte is already set to 0.
-+This means that if a breakpoint is set before GRUB is loaded, GDB will save
-+the 0-byte(s) where the the special instruction will go. Then when the firmware
-+loads the GRUB image and because it is unaware of the debugger, it will
-+write the GRUB image to memory, overwriting anything that was there previously,
-+notably in this case the instruction that implements the software breakpoint.
-+This will be confusing for the person using GDB because GDB will show the
-+breakpoint as set, but the brekapoint will never be hit. Furthermore, GDB
-+then become confused, such that even deleting an recreating the breakpoint
-+will not create usable breakpoints. The @file{gdb_grub} script takes care of
-+this by saving the breakpoints just before they are overwritten, and then
-+restores them at the start of GRUB execution. So breakpoints for GRUB can be
-+set before GRUB is loaded, but be mindful of this effect if you are confused
-+as to why breakpoints are not getting hit.
-+
-+Also note, that hardware breakpoints do not suffer this problem. They are
-+implemented by having the breakpoint address in special debug registers on
-+the CPU. So they can always be set freely without regard to whether GRUB has
-+been loaded or not. The reason that hardware breakpoints aren't always used
-+is because there are a limited number of them, usually around 4 on various
-+CPUs, and specifically exactly 4 for x86 CPUs. The @file{gdb_grub} script
-+goes out of its way to not use hardware breakpoints internally and when
-+needed use them as short a time as possible, thus allowing the user to have a
-+maximal number at their disposal.
-+
-+
-+@node OVMF debug log
-+@subsection OVMF debug log
-+
-+In order to get the GRUB2 load address from OVMF, first, a debug build
-+of OVMF must be obtained (@uref{https://github.com/retrage/edk2-nightly/raw/master/bin/DEBUGX64_OVMF.fd,
-+here is one} which is not officially recommended). OVMF will output debug
-+messages to a special serial device, which we must add to QEMU. The following
-+QEMU command will run the debug OVMF and write the debug messages to a
-+file named @file{debug.log}. It is assumed that @file{disk.img} is a disk
-+image or block device that is setup to boot GRUB2 EFI.
-+
-+@example
-+qemu-system-x86_64 -bios /path/to/debug/OVMF.fd \
-+    -drive file=disk.img,format=raw \
-+    -device virtio-scsi-pci,id=scsi0 \
-+    -debugcon file:debug.log -global isa-debugcon.iobase=0x402
-+@end example
-+
-+If GRUB2 was started by the (U)EFI firmware, then in the @file{debug.log}
-+file one of the last lines should be a log message like:
-+@samp{Loading driver at 0x00006AEE000 EntryPoint=0x00006AEE756}. This
-+means that the GRUB2 EFI application was loaded at @samp{0x00006AEE000} and
-+its .text section is at @samp{0x00006AEE756}.
-+
-+@node Build GRUB2 to print out the load address
-+@subsection Build GRUB2 to print out the load address
-+
-+GRUB2 can be specially built to output the address of its .text section in
-+memory by using the @samp{--enable-efi-debug} configure option. The benefit
-+of this method is that it will work on non-virtualized hardware where the
-+(U)EFI firmware may not be modifiable. This option has no effect when booting
-+with Secure Boot enabled. Otherwise, GRUB will print the gdb command to use
-+very early in GRUB startup. The text quickly gets overwritten, perhaps even
-+too quickly to see when booting with a physical monitor as the only output
-+source. For this reason, a command named "gdbinfo" is enabled which will
-+print the same output. So the user can get this info at anytime. If GRUB is
-+crashing before the commandline can be reached, this will be of no help
-+unfortunately.
-+
- @node Porting
- @chapter Porting
- 
+V3 is at:
+https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00280.html
+
+V2 is at:
+https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00234.html
+
+V1 is at:
+https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00213.html
+
+
+[ TL;DR ]
+
+1) V4 use a string like "2.11 x86_64-efi Zgmcauq40DxP78CHS2fvUf" as "vermagic", unlike V3 which only has PACKAGE_VERSION in version string.
+
+2) Modules with mismatched vermagic will be always rejected if GRUB is locked down.
+
+3) If GRUB is not locked down, unlike V3, the check is never enforced.
+
+4) If GRUB is not locked down, and GRUB is built with "--without-vermagic", the warning about mismatchd modules is disabled. This option has no effect if GRUB is locked down.
+
+5) For reproducible builds, the vermagic string can be overridden by "--with-vermagic=foobar".
+
+
+[ Why use vermagic instead of PACKAGE_VERSION ]
+
+PACKAGE_VERSION is not sufficient to make each individual build unique. For example, i386-efi and i386-pc shares same PACKAGE_VERSION but they should be considered different.
+
+The vermagic approach adopted the idea of ephemeral key which can also be found in Linux kernel (suggested by Robbie), but it is much simpler. The vermagic string is uniquely generated by configure script in each run, formatted like "{version} {target}-{platform} {random}" (may be changed in future). The random part of vermagic is a string taken from a space lager than 2**128, so it can be considerd unique.
+
+For reproducible builds, the vermagic string can be overridden by "--with-vermagic=foobar". It's recommended to include vendor, product, version of product, version of GRUB package in product repository, target of GRUB (e.g. i386, x86_64), platform of GRUB (e.g. pc, efi, emu) in that string.
+
+
+[ Why this patch is useful, even for BIOS boot ]
+
+Because it helps people diagnose broken (or improper) GRUB installations.
+
+For example, if you google "452: out of range pointer", you will got a lot of results in 2022. I think the most of them are related to mismatched modules. However, these problem are often not properly diagnosed because they disappear magically, e.g. update whole system (which triggers grub reinstall). There are several people even suspect there are problems with their hard disk / BIOS. However, the root cause is 052e6068be62 ("mm: When adding a region, merge with region after as well as before") changed the layout of `struct grub_mm_region`, which is both used in main program and "relocator.mod", so the module reads the wrong field and crashes GRUB. Please note the commit did nothing wrong because there is no API/ABI compatibility guarantees in GRUB.
+
+If there are warning messages about mismatched modules, user will easily notice there are problems with their GRUB installation.
+
+
+[ Why not enforce this check to prevent crashes ]
+
+As Glenn & Pete said, most mismatched modules isn't harmful. At most times, GRUB with mismatched modules can boot Linux happily, even if these modules come from another Linux distribution. This also enables user to fix his/her GRUB installation without using a boot/rescue disk, because the user can boot the existing Linux using the existing (but improperly installed) GRUB.
+
+
+[ Why warning can be disabled ]
+
+Some tools like Rufus relies on mismatched modules. Some advanced users also doesn't like redundant warnings for their existing known-to-work configurations.
+
+However, it's highly unrecommended to disable this warning.
+
+
+[ Why this patch is a prerequisite for external signed module support ]
+
+Consider this scenario:
+
+1) GRUB 2.XX is free of vulnerabilities
+
+2) GRUB 2.YY is also free of vulnerabilities
+
+3) So GRUB 2.XX shares same SBAT numbers with GRUB 2.YY, therefore SBAT can't help in vermagic check
+
+4) If there is no vermagic check, it's possible to load GRUB 2.YY modules into GRUB 2.XX (and vice versa)
+
+5) However, due to some changes in API or ABI, although unlikely, there is possibility that there are vulnerabilities when using GRUB 2.YY modules with GRUB 2.XX (and vice versa)
+
+6) So we must enforce vermagic check to prevent this from happening
+
+
+Best Regards,
+Zhang Boyang
+
+
+Zhang Boyang (1):
+  kern/dl: Add module vermagic check
+
+ config.h.in                   |  3 +++
+ configure.ac                  | 24 +++++++++++++++++++++
+ grub-core/genmod.sh.in        | 28 +++++++++++++++----------
+ grub-core/kern/dl.c           | 39 +++++++++++++++++++++++++++++++++++
+ util/grub-module-verifierXX.c | 10 +++++++++
+ 5 files changed, 93 insertions(+), 11 deletions(-)
+
 -- 
-2.34.1
+2.30.2
 
 
