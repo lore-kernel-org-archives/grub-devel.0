@@ -1,50 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pAao1-0005XY-2D
-	for mharc-grub-devel@gnu.org; Wed, 28 Dec 2022 13:05:33 -0500
+	id 1pAxWn-0001xC-R6
+	for mharc-grub-devel@gnu.org; Thu, 29 Dec 2022 13:21:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1pAanz-0005VN-8r
- for grub-devel@gnu.org; Wed, 28 Dec 2022 13:05:31 -0500
-Received: from mail-4323.proton.ch ([185.70.43.23])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1pAanv-0005Qw-3k
- for grub-devel@gnu.org; Wed, 28 Dec 2022 13:05:30 -0500
-Date: Wed, 28 Dec 2022 18:05:11 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fomin.one;
- s=protonmail2; t=1672250723; x=1672509923;
- bh=suYetbExNUWpecQUaf6V9c28evDJwyBsZFJ996P0BhE=;
- h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
- Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
- Message-ID:BIMI-Selector;
- b=iN3u+2PklZD278ccL3iI3L+Q/nNpm/o8LAgHwN6+ouN0Ojvwhoeo+ANsSh9AHnIvk
- Da/fNbXIe29TmAedRoozFeMDQvxgvXtD5JhQSn3JlhCcaevqr4oCYTYd06RMxF639F
- PJPLbid4KkZyL4nWGF11k1iRRCtSpaP0EIO9NtUYIMSQ0exMgW9YmjcNONh6YNJZxc
- H2R86UtS5t9FOBJUO6uIaKvuBDKSZMfngDNaXvuaIhLmFO+t9poJr4Bb4kVeLs7Us4
- tv1TULBooZ3zhiEs8poXGC23nGFedIwJgMCQBVmjudOr5xruRpWXVVpgOBpPkQOGo4
- Z7zpE89sESWug==
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-From: Maxim Fomin <maxim@fomin.one>
-Cc: development@efficientek.com, "dkiper@net-space.pl" <dkiper@net-space.pl>
-Subject: Re: [PATCH v8 1/1] plainmount: Support plain encryption mode
-Message-ID: <0Qcs75cDPyZfsiuxG6njat8bl8S2RLSEPOyQNBGr3vGUBziWT8GCHRUMp9nrKqqR2J9ThXBQys_UQ21Zkm61j2RNO1fDJp_LttHDm2eqjfI=@fomin.one>
-In-Reply-To: <20221223200933.3deeaf81@crass-HP-ZBook-15-G2>
-References: <Pian8HpJegzocpJKHjWe98E1W8p1DlME3xI7znFsEdSHczFuhwxc9MpDvocwBzn7F1mFW0D2Lz3ak_Udhq7zguuw2CJ_Ntgy9Z6pVVCW7fY=@fomin.one>
- <20221201150046.093d61f4@crass-HP-ZBook-15-G2>
- <3fIZJQVSGi0Q_eyZ7CvJppLpelCcx9lgm1OeHzGjU2Va9mdeCH-J9TXdebbdgE7PN4s_qDesWKgbXHItgrnT6_HlhUvRt_wYtYEDgnmvjsY=@fomin.one>
- <20221223195447.2c340af9@crass-HP-ZBook-15-G2>
- <20221223200933.3deeaf81@crass-HP-ZBook-15-G2>
-Feedback-ID: 10594471:user:proton
+ (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1pAxWh-0001vk-TV
+ for grub-devel@gnu.org; Thu, 29 Dec 2022 13:21:12 -0500
+Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1pAxWe-0005Ta-3k
+ for grub-devel@gnu.org; Thu, 29 Dec 2022 13:21:11 -0500
+Received: by mail-wm1-x32a.google.com with SMTP id
+ g25-20020a7bc4d9000000b003d97c8d4941so8243962wmk.4
+ for <grub-devel@gnu.org>; Thu, 29 Dec 2022 10:21:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=akeo.ie; s=google;
+ h=content-transfer-encoding:in-reply-to:from:references:to
+ :content-language:subject:user-agent:mime-version:date:message-id
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=c5LqGTOIoQRHTisgne+Ynuzyo6uVDSfsMewrOOvCrys=;
+ b=b/mVl6b/9FQtKaKTG2Z96conr8ErtXiP2uCndF8ioQ28rrzoeKV1ZUDp3LCM43MkSz
+ zkB1nwEHhqpDaNcu7S269XWN7ZuzptKJgAgCqH9pthLbKvomWhLCET4VWZfMBC+I6Ps3
+ TZUzo2r46UFuTlYJIN3fhxdYjFS7Lle5wOqmg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=content-transfer-encoding:in-reply-to:from:references:to
+ :content-language:subject:user-agent:mime-version:date:message-id
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=c5LqGTOIoQRHTisgne+Ynuzyo6uVDSfsMewrOOvCrys=;
+ b=PcRrxXKzahbqUtzdisj2SZc1m9JYuoRKez5/X+NJm0BzdeIey4rQFN3lHuwnSzwCyS
+ k4jIYtMMJuSHBB84Hnf2I/JN9S99Ty6B80rniY3s5DiIo7m9RXfn4RoRPFYz1y7Y5aLF
+ n3xL7CbOU3dVbOvOgZEFCDLJedxKq97svlP0n4ASAfc+EjPsAZo5vrwAjpsV8AK5ZOFC
+ 3M8uq01QALy6ur09X548u/nkDDA9qA7uS/I20E/V5bQtDqCMAwEY3hHRbALmoH3hcmBN
+ J+oT7zwcZSKkU/tyk5Py3n0qqyeq+4891+TQHuPEuF6QrnJ0JnyRKw45m+9Z31Vg0A5b
+ xmvQ==
+X-Gm-Message-State: AFqh2kpYKcXx1RsJF5Y1r5x6Ix+ToooNoOIzl/fo2rIYHMCbIVytnbvd
+ BtnkQT8MB+FxQ+v6pZRQAn9gZA==
+X-Google-Smtp-Source: AMrXdXu3d28eYRQUwSVPVZMfTdNDO3CRxtAwIAngitQTAgKKW+/+bzwqBo9z5sktcXUiSlbrJ3V+Rg==
+X-Received: by 2002:a05:600c:1da3:b0:3d2:1761:3742 with SMTP id
+ p35-20020a05600c1da300b003d217613742mr21521974wms.15.1672338064178; 
+ Thu, 29 Dec 2022 10:21:04 -0800 (PST)
+Received: from [10.0.0.104] (ip-84-203-43-212.broadband.digiweb.ie.
+ [84.203.43.212]) by smtp.gmail.com with ESMTPSA id
+ p14-20020adfe60e000000b0022584c82c80sm18741264wrm.19.2022.12.29.10.21.03
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 29 Dec 2022 10:21:03 -0800 (PST)
+Message-ID: <42cd5d87-c605-9f6a-1c21-d19d2ad11272@akeo.ie>
+Date: Thu, 29 Dec 2022 18:21:03 +0000
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=185.70.43.23; envelope-from=maxim@fomin.one;
- helo=mail-4323.proton.ch
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Gecko/20100101
+ Thunderbird/102.6.1
+Subject: Re: [RFC PATCH v4 0/1] kern/dl: Add module vermagic check
+Content-Language: en-GB
+To: Zhang Boyang <zhangboyang.id@gmail.com>, grub-devel@gnu.org
+References: <20221225075737.113953-1-zhangboyang.id@gmail.com>
+From: Pete Batard <pete@akeo.ie>
+In-Reply-To: <20221225075737.113953-1-zhangboyang.id@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::32a; envelope-from=pete@akeo.ie;
+ helo=mail-wm1-x32a.google.com
+X-Spam_score_int: -31
+X-Spam_score: -3.2
+X-Spam_bar: ---
+X-Spam_report: (-3.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-1.149,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -58,66 +77,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Dec 2022 18:05:32 -0000
+X-List-Received-Date: Thu, 29 Dec 2022 18:21:12 -0000
 
-------- Original Message -------
-On Saturday, December 24th, 2022 at 2:09 AM, Glenn Washburn <development@ef=
-ficientek.com> wrote:
->=20
-> On Fri, 23 Dec 2022 19:54:47 -0600
-> Glenn Washburn development@efficientek.com wrote:
->=20
-> > On Fri, 02 Dec 2022 17:11:23 +0000
-> > Maxim Fomin maxim@fomin.one wrote:
-> >=20
-> > > ------- Original Message -------
-> > > On Friday, December 2nd, 2022 at 0:00, Glenn Washburn
-> > > development@efficientek.com wrote:
-> > >=20
-> > > > I'm now compiling this patch and found a few compile issues below.
-> > > > You're compile testing this right?
-> > >=20
-> > > First versions of the patch were tested in pure grub src directory.
-> > > Later I switched to directly making and installing GRUB package for
-> > > my distro using its source script syntax. It seems this process was
-> > > affected by environment options which hided these errors/warnings.
-> > >=20
-> > > I test the patch on my two old laptops - one with UEFI BIOS
-> > > (x86_64-efi) and one is pre-UEFI (i386-pc). I was compiling i386-pc
-> > > target too, because otherwise the second laptop was unbootable.
-> > > During i386-pc compilation I noticed some warnings related to
-> > > 'PRIuGRUB_XXX' macros which were absent during efi target
-> > > compilation. I noticed that there are similar warnings in other
-> > > modules and decided that there are issues with 'PRIuGRUB_XXX' macros
-> > > at i386-pc platform at global level. In any case, these issues
-> > > didn't cause compilation fail in my working environment because I
-> > > would not be able to compile and boot pre-UEFI lap. Do you use
-> > > -Werror?
-> >=20
-> > I didn't see this until just now. In case you're still interested, no
-> > I don't use -Werror or any special compiler flags. And I'm using gcc
-> > version 10.2.1 from a Debian 11 container.
->=20
->=20
-> Correction, -Werror is being used. Perhaps that's a default compiler
-> flag on Debian systems.
->=20
-> Glenn
->=20
+Hi,
 
-This explains why you have found these issues. However, it does not explain
-how you can compile grub with -Werror because currently there are following
-warnings in x86_64-efi mode:
-grub-core/lib/libgcrypt-grub/mpi/mpi-internal.h:150:24: warning: variable =
-=E2=80=98_ql=E2=80=99 set but not used [-Wunused-but-set-variable]
-grub-core/lib/libgcrypt-grub/mpi/mpih-div.c:53:9: warning: variable =
-=E2=80=98dummy=E2=80=99 set but not used [-Wunused-but-set-variable]
+I finally got a chance to test this proposal (mostly in the context of 
+Rufus and for BIOS boot), and everything looks good to me.
 
-When I was working with the patch earlier this year I remember having these
-and several more warnings which prevented me from using -Werror. Back then
-I have removed the switch and have forgotten about this issue completely.
+Thanks a lot for adding an option to disable the warning when invoking 
+configure!
 
-Best regards,
-Maxim Fomin
+I also second the idea that we want a unique identifier added to the 
+version string, on account that (from my experience) a few distros do 
+apply patches to GRUB, including potentially breaking ones, without 
+altering the version, and we want to make sure that these can be detected.
+
+Regards,
+
+/Pete
+
+On 2022.12.25 07:57, Zhang Boyang wrote:
+> Hi,
+> 
+> This is the V4 of my patch.
+> 
+> V3 is at:
+> https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00280.html
+> 
+> V2 is at:
+> https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00234.html
+> 
+> V1 is at:
+> https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00213.html
+> 
+> 
+> [ TL;DR ]
+> 
+> 1) V4 use a string like "2.11 x86_64-efi Zgmcauq40DxP78CHS2fvUf" as "vermagic", unlike V3 which only has PACKAGE_VERSION in version string.
+> 
+> 2) Modules with mismatched vermagic will be always rejected if GRUB is locked down.
+> 
+> 3) If GRUB is not locked down, unlike V3, the check is never enforced.
+> 
+> 4) If GRUB is not locked down, and GRUB is built with "--without-vermagic", the warning about mismatchd modules is disabled. This option has no effect if GRUB is locked down.
+> 
+> 5) For reproducible builds, the vermagic string can be overridden by "--with-vermagic=foobar".
+> 
+> 
+> [ Why use vermagic instead of PACKAGE_VERSION ]
+> 
+> PACKAGE_VERSION is not sufficient to make each individual build unique. For example, i386-efi and i386-pc shares same PACKAGE_VERSION but they should be considered different.
+> 
+> The vermagic approach adopted the idea of ephemeral key which can also be found in Linux kernel (suggested by Robbie), but it is much simpler. The vermagic string is uniquely generated by configure script in each run, formatted like "{version} {target}-{platform} {random}" (may be changed in future). The random part of vermagic is a string taken from a space lager than 2**128, so it can be considerd unique.
+> 
+> For reproducible builds, the vermagic string can be overridden by "--with-vermagic=foobar". It's recommended to include vendor, product, version of product, version of GRUB package in product repository, target of GRUB (e.g. i386, x86_64), platform of GRUB (e.g. pc, efi, emu) in that string.
+> 
+> 
+> [ Why this patch is useful, even for BIOS boot ]
+> 
+> Because it helps people diagnose broken (or improper) GRUB installations.
+> 
+> For example, if you google "452: out of range pointer", you will got a lot of results in 2022. I think the most of them are related to mismatched modules. However, these problem are often not properly diagnosed because they disappear magically, e.g. update whole system (which triggers grub reinstall). There are several people even suspect there are problems with their hard disk / BIOS. However, the root cause is 052e6068be62 ("mm: When adding a region, merge with region after as well as before") changed the layout of `struct grub_mm_region`, which is both used in main program and "relocator.mod", so the module reads the wrong field and crashes GRUB. Please note the commit did nothing wrong because there is no API/ABI compatibility guarantees in GRUB.
+> 
+> If there are warning messages about mismatched modules, user will easily notice there are problems with their GRUB installation.
+> 
+> 
+> [ Why not enforce this check to prevent crashes ]
+> 
+> As Glenn & Pete said, most mismatched modules isn't harmful. At most times, GRUB with mismatched modules can boot Linux happily, even if these modules come from another Linux distribution. This also enables user to fix his/her GRUB installation without using a boot/rescue disk, because the user can boot the existing Linux using the existing (but improperly installed) GRUB.
+> 
+> 
+> [ Why warning can be disabled ]
+> 
+> Some tools like Rufus relies on mismatched modules. Some advanced users also doesn't like redundant warnings for their existing known-to-work configurations.
+> 
+> However, it's highly unrecommended to disable this warning.
+> 
+> 
+> [ Why this patch is a prerequisite for external signed module support ]
+> 
+> Consider this scenario:
+> 
+> 1) GRUB 2.XX is free of vulnerabilities
+> 
+> 2) GRUB 2.YY is also free of vulnerabilities
+> 
+> 3) So GRUB 2.XX shares same SBAT numbers with GRUB 2.YY, therefore SBAT can't help in vermagic check
+> 
+> 4) If there is no vermagic check, it's possible to load GRUB 2.YY modules into GRUB 2.XX (and vice versa)
+> 
+> 5) However, due to some changes in API or ABI, although unlikely, there is possibility that there are vulnerabilities when using GRUB 2.YY modules with GRUB 2.XX (and vice versa)
+> 
+> 6) So we must enforce vermagic check to prevent this from happening
+> 
+> 
+> Best Regards,
+> Zhang Boyang
+> 
+> 
+> Zhang Boyang (1):
+>    kern/dl: Add module vermagic check
+> 
+>   config.h.in                   |  3 +++
+>   configure.ac                  | 24 +++++++++++++++++++++
+>   grub-core/genmod.sh.in        | 28 +++++++++++++++----------
+>   grub-core/kern/dl.c           | 39 +++++++++++++++++++++++++++++++++++
+>   util/grub-module-verifierXX.c | 10 +++++++++
+>   5 files changed, 93 insertions(+), 11 deletions(-)
+> 
 
 
