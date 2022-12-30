@@ -1,70 +1,79 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pAxX6-00020W-Og
-	for mharc-grub-devel@gnu.org; Thu, 29 Dec 2022 13:21:43 -0500
+	id 1pBEwf-00064s-Uo
+	for mharc-grub-devel@gnu.org; Fri, 30 Dec 2022 07:57:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1pAxWy-0001zE-HI
- for grub-devel@gnu.org; Thu, 29 Dec 2022 13:21:29 -0500
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+ (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
+ id 1pBEwd-00064L-NE
+ for grub-devel@gnu.org; Fri, 30 Dec 2022 07:57:07 -0500
+Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1pAxWt-0005Zq-M9
- for grub-devel@gnu.org; Thu, 29 Dec 2022 13:21:25 -0500
-Received: by mail-wm1-x32d.google.com with SMTP id
- fm16-20020a05600c0c1000b003d96fb976efso11635844wmb.3
- for <grub-devel@gnu.org>; Thu, 29 Dec 2022 10:21:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=akeo.ie; s=google;
- h=content-transfer-encoding:in-reply-to:from:references:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to;
- bh=QeL0/ysi4o3l66fMjkHLp80U2OGc2li7uGY8sgrbz1Q=;
- b=cmGt46eLBf15Y6YcEfvyR9NLJHBQMi5AFig4QYEoPJBPacr0a+yuTsmB0VqxlnOqtq
- v8X12MLAP8nW895XfPXwPcCwVGphX9QiXkQWzzPHAoQbD2aHJMrsZCneAgte7xjMey8n
- F5dU0dO7hOl5RBQFYpu2NGp+imBF7nQkN0mEk=
+ (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
+ id 1pBEwb-00073p-IE
+ for grub-devel@gnu.org; Fri, 30 Dec 2022 07:57:07 -0500
+Received: by mail-pj1-x1031.google.com with SMTP id ge16so18570479pjb.5
+ for <grub-devel@gnu.org>; Fri, 30 Dec 2022 04:57:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=content-transfer-encoding:in-reply-to:from:content-language
+ :references:to:subject:user-agent:mime-version:date:message-id:from
+ :to:cc:subject:date:message-id:reply-to;
+ bh=Kvd/0InGhJRWGUFwLG2PqN55qZqYn1oWUTpWeUvTE+Q=;
+ b=FtghhmL1NN0OfnzKNvprpvhNoknOZ7JJ/1EYUKihwZ33T7swu8YJXIpNHdJVUp0M/x
+ 27MtPjB+V4p2iwefPygqxFw1uiYnbECw4inuRUFYhZtnshaWyCvPAw3Amt6ifCI2LixU
+ qaVFQpQIS/fQwSEkI9B3Jztn3GqloZIwlMKs6CaqtwMELzSQWIY+SnRzpsWA6wn/K4IS
+ n7eT4xN5LizJh5w8U6KccynjIXluEFwcUyTKfDFAKP2e2WTuHSjH1oq6XDid1zIW1t+u
+ Jt3TBhJ+arzKeSvPryY9Ysl00wOmkXDp7ZP/+kGI8jWKKr8yAYz+RrYSD4otPbBFXwn1
+ rvmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:in-reply-to:from:references:to
- :content-language:subject:user-agent:mime-version:date:message-id
+ h=content-transfer-encoding:in-reply-to:from:content-language
+ :references:to:subject:user-agent:mime-version:date:message-id
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=QeL0/ysi4o3l66fMjkHLp80U2OGc2li7uGY8sgrbz1Q=;
- b=GLiBGSlACBPMbJcnQBLKeH589MmGq0U+Ks1YjmTYOfrLQ2Sp6Z3JefzU1f3DBGnhSy
- ObStlmPEZ6kTe8ctbiD0bBAB92EUlhUmQej7Vu1PTcolTswU2u7aJBvREYL5/Lwqkh9I
- 3WOnS+O5yX8MZFj3B05fUO9YBBy/uKOrmw1YnZ+wLryShvGKNVeK8KbpvOHXqLWaptSm
- T4gBdksjYir47Es4ecUL8y3t703ikIed8doJV4hk4vZNKkw6VDghKijCDed4h/7rnmUu
- DMSDchcQLYwoCI5x61StTi48Sew8vYh5sgaJd+XEvM9+7w7u8bVi4dJ9riVLsq89ciP2
- p7NA==
-X-Gm-Message-State: AFqh2kryMS9yFZ5Hs0FhCMowLOdPfUnyFwaT7qZmlIZzOtyOOEcEtu3O
- UV2uh2Vr+LAZbaKxgBSj8x7ScQkZmqCBNxmo
-X-Google-Smtp-Source: AMrXdXu8vWa4QfsEwSHyUWKeylGnOGrYUHP0wzBC9CIqTojOLh7hSD9GUvnLN3N7bU90265vYNTiiQ==
-X-Received: by 2002:a05:600c:15c3:b0:3d1:c8e4:48d7 with SMTP id
- v3-20020a05600c15c300b003d1c8e448d7mr26246416wmf.40.1672338082290; 
- Thu, 29 Dec 2022 10:21:22 -0800 (PST)
-Received: from [10.0.0.104] (ip-84-203-43-212.broadband.digiweb.ie.
- [84.203.43.212]) by smtp.gmail.com with ESMTPSA id
- j5-20020adfea45000000b0024206ed539fsm18679857wrn.66.2022.12.29.10.21.21
+ bh=Kvd/0InGhJRWGUFwLG2PqN55qZqYn1oWUTpWeUvTE+Q=;
+ b=ujIFG/SaK3j0PnzLnf6d25bozWp3QtnAevxxw7rJI+DXW9f+dhKOOP/ZK+RJMazlLT
+ SIqoaaTtXRDY8Vrk6yR4ZwAMupM+J9NL5kfcGTHBtXXrqQH5uIXj5aQMcTSGsFVnspZE
+ qBcTo2WhBmTdheyxuNrDqpYvLqlMLp06Lo8Fn6akBt0jL/q8rs+RN8OxEtW5C+qdbHrA
+ xlGulxYhifHbNkLmx0bl0G5RpRvYjOvRpLrOFu5xD9jh/Raamk/UnUkas077P3N7pHwH
+ 9bEY2TxaNf1rL6L6i66PrKUNwb7vqXDDQadXjqhF/rLKhnFaRypYDhqfHFm+KTUtJyoP
+ xzpg==
+X-Gm-Message-State: AFqh2ko7+3Z/N784Ux9KvWTNBq7CtgD7qwLvwJGg8BWTS1KNOHHxPi4t
+ KmredpU6Khx6J2ZlGC8O43c=
+X-Google-Smtp-Source: AMrXdXtsyQ/g0ydObzQtuydW00zzcQPCHa93e8S8++oZxPIUUYks7rQE3/UfVGOAV+XksG5eNL2UIg==
+X-Received: by 2002:a17:90a:9e5:b0:219:f351:d55 with SMTP id
+ 92-20020a17090a09e500b00219f3510d55mr48034303pjo.44.1672405023475; 
+ Fri, 30 Dec 2022 04:57:03 -0800 (PST)
+Received: from [0.0.0.0]
+ (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
+ by smtp.gmail.com with ESMTPSA id
+ c21-20020a17090aa61500b00219463262desm12803623pjq.39.2022.12.30.04.57.01
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 29 Dec 2022 10:21:22 -0800 (PST)
-Message-ID: <f0de0176-50cb-4e11-5f08-4ee1df4b688e@akeo.ie>
-Date: Thu, 29 Dec 2022 18:21:21 +0000
+ Fri, 30 Dec 2022 04:57:03 -0800 (PST)
+Message-ID: <e96655a1-a3f0-f70e-069f-77b3caa64a0a@gmail.com>
+Date: Fri, 30 Dec 2022 20:56:59 +0800
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Gecko/20100101
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
  Thunderbird/102.6.1
-Subject: Re: [RFC PATCH v4 1/1] kern/dl: Add module vermagic check
-Content-Language: en-GB
-To: Zhang Boyang <zhangboyang.id@gmail.com>, grub-devel@gnu.org
-References: <20221225075737.113953-1-zhangboyang.id@gmail.com>
- <20221225075737.113953-2-zhangboyang.id@gmail.com>
-From: Pete Batard <pete@akeo.ie>
-In-Reply-To: <20221225075737.113953-2-zhangboyang.id@gmail.com>
+Subject: Re: [PATCH] verifiers: Don't return error for deferred image
+To: Leo Yan <leo.yan@linaro.org>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+References: <20221222111439.2653118-1-leo.yan@linaro.org>
+ <824a569a-70db-b5ca-dd8b-b6c1cef0dc67@gmail.com>
+ <Y6RMDzLQBpB9Elbc@leoy-yangtze.lan>
+ <78bbedae-e96a-4467-5906-571d07c22cc7@gmail.com>
+ <Y6lXoHd8oYBeahIF@leoy-yangtze.lan>
+Content-Language: en-US
+From: Zhang Boyang <zhangboyang.id@gmail.com>
+In-Reply-To: <Y6lXoHd8oYBeahIF@leoy-yangtze.lan>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::32d; envelope-from=pete@akeo.ie;
- helo=mail-wm1-x32d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1031;
+ envelope-from=zhangboyang.id@gmail.com; helo=mail-pj1-x1031.google.com
 X-Spam_score_int: -31
 X-Spam_score: -3.2
 X-Spam_bar: ---
 X-Spam_report: (-3.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-1.149,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ NICE_REPLY_A=-1.146, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -78,265 +87,206 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Dec 2022 18:21:30 -0000
+X-List-Received-Date: Fri, 30 Dec 2022 12:57:07 -0000
 
-On 2022.12.25 07:57, Zhang Boyang wrote:
-> This commit add vermagic string to GRUB modules. Specifically, a unique
-> but shared vermagic string is embedded in .modver section of each
-> module, and it is checked at module loading time. The vermagic string is
-> uniquely generated by configure script in each run (formatted like
-> "{version} {target}-{platform} {random}", may be changed in future), so
-> it is different for each individual build.
-> 
-> If GRUB is locked down, modules with mismatched vermagic will be
-> rejected. This is a prerequisite for implementing external signed
-> modules securely.
-> 
-> If GRUB isn't locked down, modules can still be loaded even if they have
-> mismatched vermagic. A warning message will be generated if mismatched
-> vermagic is detected.
-> 
-> For reproducible builds, the vermagic string can be overridden by
-> "--with-vermagic=foobar". The value should be chosen carefully to
-> achieve uniqueness for each individual build. It's recommended to
-> include vendor, product, version of product, version of GRUB package in
-> product repository, target of GRUB (e.g. i386, x86_64), platform of GRUB
-> (e.g. pc, efi, emu) in that string.
-> 
-> For those who want to avoid warnings about mismatched modules, it can be
-> disabled by "--without-vermagic". However, this option has no effect if
-> GRUB is locked down (mismatched modules will be always rejected with an
-> error message in this case).
-> 
-> Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
-> ---
->   config.h.in                   |  3 +++
->   configure.ac                  | 24 +++++++++++++++++++++
->   grub-core/genmod.sh.in        | 28 +++++++++++++++----------
->   grub-core/kern/dl.c           | 39 +++++++++++++++++++++++++++++++++++
->   util/grub-module-verifierXX.c | 10 +++++++++
->   5 files changed, 93 insertions(+), 11 deletions(-)
-> 
-> diff --git a/config.h.in b/config.h.in
-> index 4d1e50eba..dc3b6dc89 100644
-> --- a/config.h.in
-> +++ b/config.h.in
-> @@ -13,6 +13,9 @@
->   #define MM_DEBUG @MM_DEBUG@
->   #endif
->   
-> +#define GRUB_VERMAGIC_WARNING @vermagic_warning@
-> +#define GRUB_VERMAGIC_STRING "@vermagic_string@"
-> +
->   /* Define to 1 to enable disk cache statistics.  */
->   #define DISK_CACHE_STATS @DISK_CACHE_STATS@
->   #define BOOT_TIME_STATS @BOOT_TIME_STATS@
-> diff --git a/configure.ac b/configure.ac
-> index 93626b798..87cc654ad 100644
-> --- a/configure.ac
-> +++ b/configure.ac
-> @@ -316,6 +316,25 @@ AC_SUBST(grubdirname)
->   AC_DEFINE_UNQUOTED(GRUB_DIR_NAME, "$grubdirname",
->       [Default grub directory name])
->   
-> +AC_ARG_WITH([vermagic],
-> +            AS_HELP_STRING([--with-vermagic=STRING],
-> +                           [set vermagic string [[auto-generated]]]),
-> +			   [vermagic_option="$with_vermagic"],
-> +			   [vermagic_option="yes"])
-> +if test x"$vermagic_option" = xno; then
-> +  vermagic_warning=0
-> +  vermagic_string="${PACKAGE_VERSION} ${target_cpu}-${platform}"
-> +elif test x"$vermagic_option" = xyes; then
-> +  vermagic_warning=1
-> +  vermagic_string="${PACKAGE_VERSION} ${target_cpu}-${platform} $(LC_ALL=C tr -d -c 0-9A-Za-z < /dev/urandom | head -c 22)"
-> +else
-> +  vermagic_warning=1
-> +  vermagic_string="$vermagic_option"
-> +fi
-> +
-> +AC_SUBST(vermagic_warning)
-> +AC_SUBST(vermagic_string)
-> +
->   #
->   # Checks for build programs.
->   #
-> @@ -2107,6 +2126,11 @@ AC_OUTPUT
->   echo "*******************************************************"
->   echo GRUB2 will be compiled with following components:
->   echo Platform: "$target_cpu"-"$platform"
-> +if [ x"$vermagic_warning" = x1 ]; then
-> +echo Vermagic: "'$vermagic_string'"
-> +else
-> +echo Vermagic: "'$vermagic_string'" "(warning disabled)"
-> +fi
->   if [ x"$platform" = xemu ]; then
->   if [ x"$grub_emu_sdl_excuse" = x ]; then
->   echo SDL support for grub-emu: Yes
-> diff --git a/grub-core/genmod.sh.in b/grub-core/genmod.sh.in
-> index e57c4d920..32679bbf0 100644
-> --- a/grub-core/genmod.sh.in
-> +++ b/grub-core/genmod.sh.in
-> @@ -36,22 +36,25 @@ deps=`grep ^$modname: $moddep | sed s@^.*:@@`
->   rm -f $tmpfile $outfile
->   
->   if test x@TARGET_APPLE_LINKER@ != x1; then
-> -    # stripout .modname and .moddeps sections from input module
-> -    @TARGET_OBJCOPY@ -R .modname -R .moddeps $infile $tmpfile
-> +    # stripout .modname and .moddeps and .modver sections from input module
-> +    @TARGET_OBJCOPY@ -R .modname -R .moddeps -R .modver $infile $tmpfile
->   
-> -    # Attach .modname and .moddeps sections
-> +    # Attach .modname and .moddeps and .modver sections
->       t1=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
->       printf "$modname\0" >$t1
->   
->       t2=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
->       for dep in $deps; do printf "$dep\0" >> $t2; done
->   
-> +    t3=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 1
-> +    printf "@vermagic_string@\0" >$t3
-> +
->       if test -n "$deps"; then
-> -	@TARGET_OBJCOPY@ --add-section .modname=$t1 --add-section .moddeps=$t2 $tmpfile
-> +	@TARGET_OBJCOPY@ --add-section .modname=$t1 --add-section .moddeps=$t2 --add-section .modver=$t3 $tmpfile
->       else
-> -	@TARGET_OBJCOPY@ --add-section .modname=$t1 $tmpfile
-> +	@TARGET_OBJCOPY@ --add-section .modname=$t1 --add-section .modver=$t3 $tmpfile
->       fi
-> -    rm -f $t1 $t2
-> +    rm -f $t1 $t2 $t3
->   
->   	if test x@platform@ != xemu; then
->   	    @TARGET_STRIP@ --strip-unneeded \
-> @@ -71,23 +74,26 @@ else
->       tmpfile2=${outfile}.tmp2
->       t1=${outfile}.t1.c
->       t2=${outfile}.t2.c
-> +    t3=${outfile}.t3.c
->   
->       # remove old files if any
-> -    rm -f $t1 $t2
-> +    rm -f $t1 $t2 $t3
->   
->       cp $infile $tmpfile
->   
-> -    # Attach .modname and .moddeps sections
-> +    # Attach .modname and .moddeps and .modver sections
->       echo "char modname[]  __attribute__ ((section(\"_modname, _modname\"))) = \"$modname\";" >$t1
->   
->       for dep in $deps; do echo "char moddep_$dep[] __attribute__ ((section(\"_moddeps, _moddeps\"))) = \"$dep\";" >>$t2; done
->   
-> +    echo "char modver[]  __attribute__ ((section(\"_modver, _modver\"))) = \"@vermagic_string@\";" >$t3
-> +
->       if test -n "$deps"; then
-> -	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t2 $tmpfile -Wl,-r
-> +	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t2 $t3 $tmpfile -Wl,-r
->       else
-> -	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $tmpfile -Wl,-r
-> +	@TARGET_CC@ @TARGET_LDFLAGS@ -ffreestanding -nostdlib -o $tmpfile2 $t1 $t3 $tmpfile -Wl,-r
->       fi
-> -    rm -f $t1 $t2 $tmpfile
-> +    rm -f $t1 $t2 $t3 $tmpfile
->       mv $tmpfile2 $tmpfile
->   
->   	cp $tmpfile $tmpfile.bin
-> diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
-> index e447fd0fa..b4c5cc600 100644
-> --- a/grub-core/kern/dl.c
-> +++ b/grub-core/kern/dl.c
-> @@ -32,6 +32,9 @@
->   #include <grub/env.h>
->   #include <grub/cache.h>
->   #include <grub/i18n.h>
-> +#include <grub/lockdown.h>
-> +#include <grub/term.h>
-> +#include <grub/time.h>
->   
->   /* Platforms where modules are in a readonly area of memory.  */
->   #if defined(GRUB_MACHINE_QEMU)
-> @@ -475,6 +478,41 @@ grub_dl_check_license (grub_dl_t mod, Elf_Ehdr *e)
->   		     (char *) e + s->sh_offset);
->   }
->   
-> +static grub_err_t
-> +grub_dl_check_vermagic (grub_dl_t mod, Elf_Ehdr *e)
-> +{
-> +  Elf_Shdr *s = grub_dl_find_section (e, ".modver");
-> +  const char *modver;
-> +
-> +  modver = _("(no vermagic)");
-> +  if (s == NULL)
-> +    goto fail;
-> +
-> +  modver = (char *) e + s->sh_offset;
-> +  if (grub_strcmp (modver, GRUB_VERMAGIC_STRING) != 0)
-> +    goto fail;
-> +
-> +  return GRUB_ERR_NONE;
-> +
-> +fail:
-> +  if (grub_is_lockdown () == GRUB_LOCKDOWN_ENABLED)
-> +    {
-> +      return grub_error (GRUB_ERR_BAD_MODULE,
-> +			 N_("refuse to load GRUB module '%.63s' of incorrect vermagic: '%.63s' != '%s'"),
-> +			 mod->name, modver, GRUB_VERMAGIC_STRING);
-> +    }
-> +  else
-> +    {
-> +#if GRUB_VERMAGIC_WARNING
-> +      grub_printf_ (N_("warning: GRUB module '%.63s' has incorrect vermagic: '%.63s' != '%s'\n"),
-> +		    mod->name, modver, GRUB_VERMAGIC_STRING);
-> +      grub_refresh ();
-> +      grub_millisleep (100);
-> +#endif
-> +      return GRUB_ERR_NONE;
-> +    }
-> +}
-> +
->   static grub_err_t
->   grub_dl_resolve_name (grub_dl_t mod, Elf_Ehdr *e)
->   {
-> @@ -650,6 +688,7 @@ grub_dl_load_core_noinit (void *addr, grub_size_t size)
->        Be sure to understand your license obligations.
->     */
->     if (grub_dl_resolve_name (mod, e)
-> +      || grub_dl_check_vermagic (mod, e)
->         || grub_dl_check_license (mod, e)
->         || grub_dl_resolve_dependencies (mod, e)
->         || grub_dl_load_segments (mod, e)
-> diff --git a/util/grub-module-verifierXX.c b/util/grub-module-verifierXX.c
-> index d5907f268..ed3c0928d 100644
-> --- a/util/grub-module-verifierXX.c
-> +++ b/util/grub-module-verifierXX.c
-> @@ -492,6 +492,7 @@ SUFFIX(grub_module_verify) (const char * const filename,
->   
->     Elf_Shdr *s;
->     const char *modname;
-> +  const char *modver;
->   
->     s = find_section (arch, e, ".modname");
->     if (!s)
-> @@ -499,6 +500,15 @@ SUFFIX(grub_module_verify) (const char * const filename,
->   
->     modname = (const char *) e + grub_target_to_host (s->sh_offset);
->   
-> +  s = find_section (arch, e, ".modver");
-> +  if (!s)
-> +    grub_util_error ("%s: no module vermagic found", filename);
-> +
-> +  modver = (const char *) e + grub_target_to_host (s->sh_offset);
-> +
-> +  if (strcmp (modver, GRUB_VERMAGIC_STRING) != 0)
-> +    grub_util_error ("%s: bad module vermagic", filename);
-> +
->     check_symbols(arch, e, modname, whitelist_empty);
->     check_relocations(modname, arch, e);
->   }
+Hi,
 
-Reviewed-by: Pete Batard <pete@akeo.ie>
+On 2022/12/26 16:13, Leo Yan wrote:
+> Hi Boyang,
+> 
+> On Thu, Dec 22, 2022 at 10:37:01PM +0800, Zhang Boyang wrote:
+> 
+> [...]
+> 
+>>>> On 2022/12/22 19:14, Leo Yan wrote:
+>>>>> When boot from menu and the flag GRUB_VERIFY_FLAGS_DEFER_AUTH is set,
+>>>>> grub returns error:
+>>>>>
+>>>>>     Booting a command list
+>>>>>
+>>>>>     error: verification requested but nobody cares: (hd0,gpt1)/Image.
+>>>>>
+>>>>>     Press any key to continue...
+>>>>>
+>>>>> In this case, the image should be deferred for authentication, grub
+>>>>> should return the file handle and pass down to later firmware (e.g.
+>>>>> U-Boot, etc) for authentication.
+>>>>
+>>>> This is probably not what verification framework designed to be. It seems to
+>>>> be designed to verify files during GRUB is executing (e.g. check file
+>>>> signature if UEFI Secure Boot is enabled).
+>>>
+>>> Good point.  We expect the solution is grub can defer authentication for
+>>> an image and invokes EFI LoadImage service, then EFI loader can load
+>>> and verify the image.
+>>
+>> Since you mentioned "authentication" and "verify", I guess you are
+>> using/implementing some kind of secure boot mechanism. Is it an standard
+>> UEFI Secure Boot implementation?
+> 
+> I don't read specification for standard UEFI secure boot, but from my
+> very limited understanding, I don't think now I am using a standard
+> UEFI secure boot sequence.
+> 
+> Anyway, I will explain more in below comments.
+> 
+>> The standard UEFI Secure Boot for Linux works like this (at least on x86):
+>>
+>> 1) Firmware verifies and loads shim (shimx64.efi), which is signed by
+>> Microsoft. (https://github.com/rhboot/shim )
+>>
+>> 2) shim registers an EFI protocol, to provide an API for verifying files.
+>>
+>> 3) shim verifies and loads GRUB (grubx64.efi), using certificate embedded in
+>> itself. The certificate is generated by vendor (e.g. Debian).
+>>
+>> 4) GRUB opens kernel image file and loads and executes that file. The key
+>> point is, during grub_file_open() of the kernel image, the verifier
+>> framework will call shim lock verifier, which calls the API provided by
+>> shim, to verify the signature of kernel file. (grub-core/kern/efi/sb.c)
+>>
+>> In the above example, the kernel is loaded by GRUB, not shim, not EFI
+>> firmware. GRUB calls the API provided by shim to verify the kernel.
+>>
+>> Another example is GRUB can also chainload Windows:
+>>
+>> 1) 2) 3) is same
+>>
+>> 4) GRUB invokes EFI firmware's LoadFile() and StartImage(). The verification
+>> is completely delegated to EFI firmware. shim is not envolved.
+>>
+>> In this example, the verification is done by EFI firmware, and GRUB/shim has
+>> no control of it. You can't even chainload GRUB itself because it's not
+>> signed by Microsoft.
+> 
+> Very good summary, thanks a lot!
+> 
+>>> For more specific, now I am debugging U-boot EFI with grub, since U-boot
+>>> EFI provides functionality for loading and authentication image (see
+>>> efi_load_image() in [1]), this is my purpose to use U-boot EFI to
+>>> authenticate kernel image (and even for initrd image).
+>>>
+>>
+>> It seems efi_load_image() is just a wrapper of EFI firmware's LoadFile() and
+>> there is no implementation of verification in U-boot?
+> 
+> This isn't right.  U-boot EFI service verifies image with below flow:
+> 
+>    efi_load_image()
+>      `> efi_load_pe()
+>           `> efi_image_authenticate()
+> 
+>> I'd like to ask what kind of image you are trying to boot/execute? If it is
+>> an EFI application, I think you can "chainloader" it and forget U-boot (if
+>> U-boot have no verification in it self).
+> 
+> We want to create a trust of chian:
+> 
+>    firmware -> U-boot -> GRUB -> Linux kernel image / initrd / grub.cfg
+> 
+> Comparing against you mentioned solution which uses shim to verify and
+> load GRUB, we use U-boot to verify and load GRUB.  Therefore, in our
+> implementation we don't use shim verifier for GRUB, and not for later
+> Linux kernel image / initrd / GRUB config files.
+> 
 
-For what is worth, I also validated that `tr -d -c 0-9A-Za-z < 
-/dev/urandom | head -c 22` does work in a Windows/MinGW environment with 
-msys2.
+In my opinion, one problem that shim tries to solve is the so called 
+"anti-tivoization" problem in GPLv3 which is used by GRUB2. A user can 
+always configure his own shim to allow his own modified GRUB to be 
+executed. If your firmware/U-boot doesn't allow user to execute user's 
+modified GRUB, there might be a violation of GPLv3. IANAL but I think 
+you might want to contact your legal department (if applicable).
+
+>> Let me guess: You are using standard Secure Boot, and want to boot linux
+>> kernel image directly signed by keys in EFI firmware, and your GRUB is
+>> installed with --disable-shim-lock. If this is what you are doing, you might
+>> run into the following situation:
+>>
+>> 1) During GRUB init, grub_efi_init() detects Secure Boot is enabled, so it
+>> calls grub_lockdown(). [grub-core/kern/efi/init.c]
+>>
+>> 2) grub_lockdown() registers lockdown verifier. [grub-core/kern/lockdown.c]
+>>
+>> 3) grub_efi_init() also calls grub_shim_lock_verifier_setup(). However,
+>> grub_shim_lock_verifier_setup() does nothing because of
+>> "--disable-shim-lock" [grub-core/kern/efi/sb.c]
+>>
+>> 4) During GRUB load linux kernel, the lockdown verifier sets a flag
+>> (GRUB_VERIFY_FLAGS_DEFER_AUTH) for kernel file, and expect shim lock
+>> verifier to do the verification.
+>>
+>> 5) However, there is no shim lock verifier. As a security measure, it
+>> reports the error "verification requested but nobody cares".
+>>
+>> So the root cause seems like --disable-shim-lock is broken?
+> 
+> Excellent analysis, and it's exactly an issue I am facing.
+> 
+
+Then I think the root cause is clear now. The problem now comes to 
+solution. :)
+
+>> As a workaround, you can use shim: build shim for you platform and install
+>> GRUB with shim support.
+>>
+>> You can also submit a fix to --disable-shim-lock (recommended). However it
+>> should be done very carefully. I'm afraid you can't remove the security
+>> measure (i.e. the "verification requested but nobody cares") directly. I
+>> think it is a good idea to add an EFI verifier (like shim verifier), which
+>> use LoadImage() to do verification, and enable it if (and only if)
+>> --disable-shim-lock is specified. You can talk to GRUB maintainers about
+>> your proposal before coding.
+> 
+> Thanks a lot for the suggestion.  As you proposed to add an EFI
+> verifier, this would be a candidate solution we should consider
+> seriously, seems to me, this is a neat way to allow us to hook the
+> verifier in U-boot and GRUB.
+> 
+> However, I found actually we have another choice (though it's not neat
+> but it does work after I did some experiments).  We can enable GRUB's
+> internal verifier 'gpg', thus we can sign grub.cfg / kernel image
+> / initrd with the gpg key and GRUB will use 'gpg' verifier to load
+> these images, please note, we sign these files with detached format so
+> every file has a corresponding signature file with suffix '.sig'.
+> 
+> The tricky thing is the kernel image, since GRUB invokes EFI LoadImage()
+> to load kernel image, and the kernel image has a self-contained
+> signature, so finally the kernel image also will be authenticated by
+> U-boot's EFI service.  This means the kernel image will be
+> authenticated for twice, one is by GRUB's verifier and another is by
+> U-boot's efi_load_image().
+> 
+> At least it's a pragmatic solution for me, I will check internally if we
+> should move forward for using a central place (like U-boot) for all files
+> authentication and it also can simplify the key management.
+> 
+>> The above is what I guess about what's happening. It might be wrong. Please
+>> point out if there is something wrong.
+> 
+> I would like to step back a bit and ask a question: if GRUB doesn't
+> enable any crypto verifier and it runs into grub_verifiers_open(), in
+> current code grub_verifiers_open() prevents to load kernel image.  In
+> this case, here I am confused why we cannot proceed to load kernel
+> image?  Or I want to check with maintainers if this patch is still
+> valid :)
+> 
+
+I think you can modify your patch to only enable that change if 
+"--disable-shim-lock" is specified, thus the behavior of verifier 
+framework is only changed in this specific situation.
+
+I think another solution is to change lockdown verifier 
+(grub-core/kern/lockdown.c), make it not set the 
+GRUB_VERIFY_FLAGS_DEFER_AUTH flag if "--disable-shim-lock" is specified, 
+so there is no need to change the verifier framework.
+
+Nevertheless, both solution introduce fundamental changes, so I think 
+you might want to write to maintainers to ask their opinion. :)
+
+Best Regards,
+Zhang Boyang
+
+> Very appreciate your insight comments and suggestions!
+> 
+> Leo
 
