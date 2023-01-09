@@ -1,48 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pF1bo-0000rG-Nc
+	id 1pF1bo-0000rK-Ry
 	for mharc-grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1pF1bg-0000og-Nz
- for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:08 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ id 1pF1bh-0000pF-89
+ for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:09 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1pF1bd-0003Q3-2Q
+ id 1pF1bd-0003QH-S1
  for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:08 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1673307064;
+ s=mimecast20190719; t=1673307065;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=WimLZV5+3L15rq0hfdIRh/qcnkgWX4ss98h+Tsx2r48=;
- b=FWJnAoQ4B64bo4YY/617GDLENv+B/U6wSEQ1Q5bOmqpCS6F17w1oKB1hx+hdOmMZ4YQBtN
- ocin9urLSmjcRLSk2fMfySVAOZhDP3TGNBPoaD+84B3DkQy4fFbftabzOf4iznbTl+mNxv
- lfRKmOm46GNhZBdnQZYnCt6Pa8U59+Q=
+ bh=LWgUr9HaFT/BagJFE8nzBwUZ3ipa3Qr6lqTkQpbCfF4=;
+ b=JplPrvzXZtKI30KyjaTImBF7L4hGbXN9MCSvPVFv5emhOZx66sS3N3aSIEYWyyJWp9+dUG
+ pI7Jh9rmYSWyml34v6N5j3BOykCcMvIC6gwJWvHrJbUjoM8scJQE4lIHUY4PPUsNXychGf
+ GiXZktHr2rZgxagZDIcDOIm9MTsFHvo=
 Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
  [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-638-FoM5q69CMkmlqQvRBmfkSw-1; Mon, 09 Jan 2023 18:31:01 -0500
-X-MC-Unique: FoM5q69CMkmlqQvRBmfkSw-1
+ us-mta-287-d7Pmn75IOHeHSs1a_F8J6g-1; Mon, 09 Jan 2023 18:31:01 -0500
+X-MC-Unique: d7Pmn75IOHeHSs1a_F8J6g-1
 Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.rdu2.redhat.com
  [10.11.54.1])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id EACCF80D0E3;
- Mon,  9 Jan 2023 23:31:00 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 350DB805A2B;
+ Mon,  9 Jan 2023 23:31:01 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.9.28])
- by smtp.corp.redhat.com (Postfix) with ESMTP id BEA6440C2004;
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 08E2840C2064;
  Mon,  9 Jan 2023 23:31:00 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
-Cc: Javier Martinez Canillas <javierm@redhat.com>, dkiper@net-space.pl,
+Cc: Ian Page Hands <iphands@gmail.com>, dkiper@net-space.pl,
  Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v4 18/19] normal/main: Discover the device to read the config
- from as a fallback
-Date: Mon,  9 Jan 2023 18:30:44 -0500
-Message-Id: <20230109233045.85477-19-rharwood@redhat.com>
+Subject: [PATCH v4 19/19] efinet: Add DHCP proxy support
+Date: Mon,  9 Jan 2023 18:30:45 -0500
+Message-Id: <20230109233045.85477-20-rharwood@redhat.com>
 In-Reply-To: <20230109233045.85477-1-rharwood@redhat.com>
 References: <20230109233045.85477-1-rharwood@redhat.com>
 MIME-Version: 1.0
@@ -51,7 +50,7 @@ X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -74,128 +73,59 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 09 Jan 2023 23:31:09 -0000
 
-From: Javier Martinez Canillas <javierm@redhat.com>
+From: Ian Page Hands <iphands@gmail.com>
 
-When core.img is generated locally, the grub2-probe tool figures out the
-device and partition that needs to be read to parse the GRUB
-configuration file.
+If a proxyDHCP configuration is used, the server name, server IP and
+boot file values should be taken from the DHCP proxy offer instead of
+the DHCP server ack packet.
 
-But in some cases the core.img can't be generated on the host and
-instead has to be done at package build time.  In particular, this will
-be true when it needs to be signed with a key that's only available on
-the package building infrastructure.
-
-In that case, the prefix variable won't have a device and partition but
-only a directory path.  So there's no way for GRUB to know from which
-device has to read the configuration file.
-
-To allow GRUB to continue working on that scenario, fallback to
-iterating over all the available devices if reading the config failed
-when using the prefix and fw_path variables.
-
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+Signed-off-by: Ian Page Hands <iphands@gmail.com>
 Co-authored-by: Robbie Harwood <rharwood@redhat.com>
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
- grub-core/normal/main.c | 58 ++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 51 insertions(+), 7 deletions(-)
+ grub-core/net/drivers/efi/efinet.c | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
-index 58d3dcee8d..4d727971ea 100644
---- a/grub-core/normal/main.c
-+++ b/grub-core/normal/main.c
-@@ -311,18 +311,13 @@ grub_enter_normal_mode (const char *config)
- }
- 
- static grub_err_t
--grub_try_normal (const char *variable)
-+grub_try_normal_prefix (const char *prefix)
- {
-     char *config;
--    const char *prefix;
-     grub_err_t err = GRUB_ERR_FILE_NOT_FOUND;
-     const char *net_search_cfg;
-     int disable_net_search = 0;
- 
--    prefix = grub_env_get (variable);
--    if (!prefix)
--      return GRUB_ERR_FILE_NOT_FOUND;
--
-     net_search_cfg = grub_env_get ("feature_net_search_cfg");
-     if (net_search_cfg && net_search_cfg[0] == 'n')
-       disable_net_search = 1;
-@@ -336,7 +331,7 @@ grub_try_normal (const char *variable)
-        config = grub_malloc (config_len);
- 
-        if (! config)
--         return GRUB_ERR_FILE_NOT_FOUND;
-+         return err;
- 
-        grub_snprintf (config, config_len, "%s/grub.cfg", prefix);
-        err = grub_net_search_config_file (config);
-@@ -365,6 +360,53 @@ grub_try_normal (const char *variable)
-     return err;
- }
- 
-+static int
-+grub_try_normal_dev (const char *name, void *data)
-+{
-+  grub_err_t err;
-+  const char *prefix = grub_xasprintf ("(%s)%s", name, (char *) data);
+diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
+index d4ae865b6f..fc8d7ef196 100644
+--- a/grub-core/net/drivers/efi/efinet.c
++++ b/grub-core/net/drivers/efi/efinet.c
+@@ -863,10 +863,33 @@ grub_efi_net_config_real (grub_efi_handle_t hnd, char **device,
+     else
+       {
+ 	grub_dprintf ("efinet", "using ipv4 and dhcp\n");
 +
-+  if (!prefix)
-+    return 0;
++        struct grub_net_bootp_packet *dhcp_ack = (void *) &pxe_mode->dhcp_ack;
 +
-+  err = grub_try_normal_prefix (prefix);
-+  if (err == GRUB_ERR_NONE)
-+    return 1;
++        if (pxe_mode->proxy_offer_received)
++          {
++            grub_dprintf ("efinet", "proxy offer receive");
++            struct grub_net_bootp_packet *proxy_offer = (void *) &pxe_mode->proxy_offer;
 +
-+  return 0;
-+}
++            if (proxy_offer && dhcp_ack->boot_file[0] == '\0')
++              {
++                grub_dprintf ("efinet", "setting values from proxy offer");
++                /*
++                 * Here we got a proxy offer and the dhcp_ack has a nil
++                 * boot_file Copy the proxy DHCP offer details into the
++                 * bootp_packet we are sending forward as they are the deatils
++                 * we need.
++                 */
++                *dhcp_ack->server_name = *proxy_offer->server_name;
++                *dhcp_ack->boot_file = *proxy_offer->boot_file;
++                dhcp_ack->server_ip = proxy_offer->server_ip;
++              }
++          }
 +
-+static grub_err_t
-+grub_try_normal_discover (void)
-+{
-+  const char *prefix = grub_env_get ("prefix");
-+  grub_err_t err = GRUB_ERR_FILE_NOT_FOUND;
-+
-+  if (!prefix)
-+    return err;
-+
-+  if (grub_device_iterate (grub_try_normal_dev, (void *) prefix))
-+    return GRUB_ERR_NONE;
-+
-+  return err;
-+}
-+
-+static grub_err_t
-+grub_try_normal (const char *variable)
-+{
-+  grub_err_t err = GRUB_ERR_FILE_NOT_FOUND;
-+  const char *prefix;
-+
-+  if (!variable)
-+    return err;
-+
-+  prefix = grub_env_get (variable);
-+  if (!prefix)
-+    return err;
-+
-+  return grub_try_normal_prefix (prefix);
-+}
-+
- /* Enter normal mode from rescue mode.  */
- static grub_err_t
- grub_cmd_normal (struct grub_command *cmd __attribute__ ((unused)),
-@@ -379,6 +421,8 @@ grub_cmd_normal (struct grub_command *cmd __attribute__ ((unused)),
-       err = grub_try_normal ("fw_path");
-       if (err == GRUB_ERR_FILE_NOT_FOUND)
-         err = grub_try_normal ("prefix");
-+      if (err == GRUB_ERR_FILE_NOT_FOUND)
-+        err = grub_try_normal_discover ();
-       if (err == GRUB_ERR_FILE_NOT_FOUND)
-         grub_enter_normal_mode (0);
-     }
+ 	inter = grub_net_configure_by_dhcp_ack (card->name, card, 0,
+                                                 (struct grub_net_bootp_packet *)
+-                                                packet_buf,
+-                                                packet_bufsz,
++                                                &pxe_mode->dhcp_ack,
++                                                sizeof (pxe_mode->dhcp_ack),
+                                                 1, device, path);
+ 	grub_dprintf ("efinet", "device: `%s' path: `%s'\n", *device, *path);
+       }
 -- 
 2.39.0
 
