@@ -1,42 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pEti9-0005Ne-Ro
-	for mharc-grub-devel@gnu.org; Mon, 09 Jan 2023 10:05:17 -0500
+	id 1pF1bb-0000kK-0C
+	for mharc-grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pEti6-0005L8-Id
- for grub-devel@gnu.org; Mon, 09 Jan 2023 10:05:15 -0500
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pEti4-0004F7-RA
- for grub-devel@gnu.org; Mon, 09 Jan 2023 10:05:14 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:39880 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1930926AbjAIPEx (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 9 Jan 2023 16:04:53 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Mon, 9 Jan 2023 16:04:50 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Maxim Fomin <maxim@fomin.one>
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>,
- "development@efficientek.com" <development@efficientek.com>
-Subject: Re: [PATCH v2] Fix possible integer overflow in i386-pc mode with
- large partitions
-Message-ID: <20230109150450.gsn6ydowcjwbnooi@tomti.i.net-space.pl>
-References: <UH-J0LOPqsZuGPkRXs1I0uqLMNiQBLXmlgq5xn3pSQB3s8qMSnxJc630-Wo1uoOpegNn1i-HyK2RaSvhGEaw7x83CiRQo6gDh_E8_vCNH3o=@fomin.one>
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1pF1bZ-0000jv-JD
+ for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:01 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1pF1bX-0003MM-Hb
+ for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:01 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1673307058;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=Le9/Hn+wuhTZwdNmuSC1jwgKXLMP1bUt0hh9PIakFvs=;
+ b=cNC72O3+SyrAmLuGEuOSbHKC+IK0UhpD0jvJXDBt6WK9jd4jZ+sa4dC5dpkEPPvay4IEBE
+ ACRXktBboE5/5ZArLTJgYV9qMDYn4PBsDu1T3IJEibHaZ3wd7dct16C7wnwRDOYghfjD14
+ xEZ/wd3ReyLDrglFZxlOZtMm9mZk1o0=
+Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
+ [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-459-aP9q47GdPRqjTF4fHZzA1g-1; Mon, 09 Jan 2023 18:30:56 -0500
+X-MC-Unique: aP9q47GdPRqjTF4fHZzA1g-1
+Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.1])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 87F7E1C05146;
+ Mon,  9 Jan 2023 23:30:56 +0000 (UTC)
+Received: from eesha.redhat.com (unknown [10.22.9.28])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 670BB40C2064;
+ Mon,  9 Jan 2023 23:30:56 +0000 (UTC)
+From: Robbie Harwood <rharwood@redhat.com>
+To: grub-devel@gnu.org
+Cc: Robbie Harwood <rharwood@redhat.com>,
+	dkiper@net-space.pl
+Subject: [PATCH v4 01/19] Revert "net/http: Allow use of non-standard TCP/IP
+ ports"
+Date: Mon,  9 Jan 2023 18:30:27 -0500
+Message-Id: <20230109233045.85477-2-rharwood@redhat.com>
+In-Reply-To: <20230109233045.85477-1-rharwood@redhat.com>
+References: <20230109233045.85477-1-rharwood@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <UH-J0LOPqsZuGPkRXs1I0uqLMNiQBLXmlgq5xn3pSQB3s8qMSnxJc630-Wo1uoOpegNn1i-HyK2RaSvhGEaw7x83CiRQo6gDh_E8_vCNH3o=@fomin.one>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+X-Scanned-By: MIMEDefang 3.1 on 10.11.54.1
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"; x-default=true
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -50,38 +72,121 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Jan 2023 15:05:16 -0000
+X-List-Received-Date: Mon, 09 Jan 2023 23:31:01 -0000
 
-On Wed, Dec 28, 2022 at 05:40:06PM +0000, Maxim Fomin wrote:
-> From f9e2970e5731f13fdc506dbf5c722fd24b20a1aa Mon Sep 17 00:00:00 2001
-> From: Maxim Fomin <maxim@fomin.one>
-> Date: Wed, 28 Dec 2022 20:25:05 +0000
-> Subject: [PATCH v2] Fix possible integer overflow in i386-pc mode with large
->  partitions
->
-> The i386-pc mode supports MBR partition scheme
-> where maximum partition size is 2 TiB. In case
-> of large partitions left shift expression with
-> unsigned long int 'length' object may cause
-> integer overflow making calculated partition
-> size less than true value. This issue is fixed
-> by increasing the size of 'length' integer type.
-> ---
->  grub-core/kern/fs.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/grub-core/kern/fs.c b/grub-core/kern/fs.c
-> index b9508296d..7ad0aaf4e 100644
-> --- a/grub-core/kern/fs.c
-> +++ b/grub-core/kern/fs.c
-> @@ -130,7 +130,7 @@ grub_fs_probe (grub_device_t device)
->  struct grub_fs_block
->  {
->    grub_disk_addr_t offset;
-> -  unsigned long length;
-> +  grub_disk_addr_t length;
+This reverts commit ac8a37dda0eabdd80506bebe4fb9a5a9fd227935.
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+---
+ docs/grub.texi       | 33 ---------------------------------
+ grub-core/net/http.c | 40 ++--------------------------------------
+ 2 files changed, 2 insertions(+), 71 deletions(-)
 
-Daniel
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 50c811a88e..ed295dabd2 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -3053,39 +3053,6 @@ environment variable @samp{net_default_server} is used.
+ Before using the network drive, you must initialize the network.
+ @xref{Network}, for more information.
+ 
+-For the @samp{http} network protocol, @code{@var{server}} may specify a
+-port number other than the default value of @samp{80}. The server name
+-and port number are separated by either @samp{,} or @samp{:}.
+-For IPv6 addresses, the server name and port number may only be separated
+-by @samp{,}.
+-
+-@itemize @bullet
+-@item
+-@code{(http,@var{server},@var{port})}
+-
+-@item
+-@code{(http,@var{server}:@var{port})}
+-@end itemize
+-
+-These examples all reference an @samp{http} server at address
+-@samp{192.0.2.1} listening on the non-standard port of @samp{3000}.
+-In these examples, the DNS name @samp{grub.example.com} is resolved
+-to @samp{192.0.2.1}.
+-
+-@example
+-(http,grub.example.com,3000)
+-(http,grub.example.com:3000)
+-(http,192.0.2.1,3000)
+-(http,192.0.2.1:3000)
+-@end example
+-
+-Referencing an @samp{http} server over IPv6 on the non-standard
+-port of @samp{3000} would look like this:
+-
+-@example
+-(http,2001:db8::1,3000)
+-@end example
+-
+ If you boot GRUB from a CD-ROM, @samp{(cd)} is available. @xref{Making
+ a GRUB bootable CD-ROM}, for details.
+ 
+diff --git a/grub-core/net/http.c b/grub-core/net/http.c
+index 9291a13e2d..d67cad4829 100644
+--- a/grub-core/net/http.c
++++ b/grub-core/net/http.c
+@@ -318,10 +318,6 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
+   int i;
+   struct grub_net_buff *nb;
+   grub_err_t err;
+-  char *server_name;
+-  char *port_string;
+-  const char *port_string_end;
+-  unsigned long port_number;
+ 
+   nb = grub_netbuff_alloc (GRUB_NET_TCP_RESERVE_SIZE
+ 			   + sizeof ("GET ") - 1
+@@ -400,42 +396,10 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
+   grub_netbuff_put (nb, 2);
+   grub_memcpy (ptr, "\r\n", 2);
+ 
+-  port_string = grub_strrchr (file->device->net->server, ',');
+-  if (port_string == NULL)
+-    {
+-      /* If ",port" is not found in the http server string, look for ":port". */
+-      port_string = grub_strrchr (file->device->net->server, ':');
+-      /* For IPv6 addresses, the ":port" syntax is not supported and ",port" must be used. */
+-      if (port_string != NULL && grub_strchr (file->device->net->server, ':') != port_string)
+-	  port_string = NULL;
+-    }
+-  if (port_string != NULL)
+-    {
+-      port_number = grub_strtoul (port_string + 1, &port_string_end, 10);
+-      if (*(port_string + 1) == '\0' || *port_string_end != '\0')
+-	  return grub_error (GRUB_ERR_BAD_NUMBER, N_("non-numeric or invalid port number `%s'"), port_string + 1);
+-      if (port_number == 0 || port_number > 65535)
+-	  return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("port number `%s' not in the range of 1 to 65535"), port_string + 1);
+-
+-      server_name = grub_strdup (file->device->net->server);
+-      if (server_name == NULL)
+-	  return grub_errno;
+-      server_name[port_string - file->device->net->server] = '\0';
+-    }
+-  else
+-    {
+-      port_number = HTTP_PORT;
+-      server_name = file->device->net->server;
+-    }
+-
+-  data->sock = grub_net_tcp_open (server_name,
+-				  port_number, http_receive,
++  data->sock = grub_net_tcp_open (file->device->net->server,
++				  HTTP_PORT, http_receive,
+ 				  http_err, NULL,
+ 				  file);
+-
+-  if (server_name != file->device->net->server)
+-      grub_free (server_name);
+-
+   if (!data->sock)
+     {
+       grub_netbuff_free (nb);
+-- 
+2.39.0
+
 
