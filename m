@@ -1,46 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pF1be-0000n7-S9
-	for mharc-grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:06 -0500
+	id 1pF1bf-0000nB-0f
+	for mharc-grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1pF1ba-0000kI-TI
- for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:02 -0500
+ id 1pF1bc-0000lL-Eb
+ for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:04 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1pF1bY-0003Nv-Er
- for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:02 -0500
+ id 1pF1ba-0003OW-2a
+ for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:04 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1673307059;
+ s=mimecast20190719; t=1673307061;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=yKgU0hmmTxEyLjJHaMxjFwuEgh5KlUcGWAI4kMGI8Ps=;
- b=Maf+q7BNSVpW1Wf7FEGNKaGwbFVQT7RWAPcyRUB0vBKhnnOFz2kLUD9nfS+jec0ZlmESKj
- JN9dpQtoBorK3meICphO/zYW+IrsaXFlg8LgC5jGxJQlb+dVPbD9nQMUsjTAF/e8xM2R0j
- OVO2Vn5c1Hx22zeKk2MAMa7bgmlyMiw=
-Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
- [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=tTmQkWmIvAbrh1PgL3NEvf7S+R40xLRyHykU45SsSs8=;
+ b=hMEIm1f3YQTOZAIi+vZKriYnCZGXfG/QZAVQqZE3ODcH4I3EGkzHPsEberoNCjOZwLgqfP
+ 3Sg9AFaDL8mFZJ5ldQi/bSSUVT8+TRrtfkR/1Bc+pLSDGh0foSAhGmQ9+uzhhtLuYpErYm
+ TcctQ31fTJJV4hsmEghbEhxiFKsB/0A=
+Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
+ [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-125-gIHNMKg_Pgmd9dpDdMhYnw-1; Mon, 09 Jan 2023 18:30:56 -0500
-X-MC-Unique: gIHNMKg_Pgmd9dpDdMhYnw-1
+ us-mta-139-Q-DvqyzGMEmxHmys1SNBpg-1; Mon, 09 Jan 2023 18:31:00 -0500
+X-MC-Unique: Q-DvqyzGMEmxHmys1SNBpg-1
 Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.rdu2.redhat.com
  [10.11.54.1])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 5AFBC80234E;
- Mon,  9 Jan 2023 23:30:56 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id EEF8A3814944;
+ Mon,  9 Jan 2023 23:30:59 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.9.28])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 0B22040C2064;
- Mon,  9 Jan 2023 23:30:56 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id C045340C2064;
+ Mon,  9 Jan 2023 23:30:59 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
-Cc: Robbie Harwood <rharwood@redhat.com>,
-	dkiper@net-space.pl
-Subject: [PATCH v4 00/19] UEFI networking support including ipv6 + dhcpv6
-Date: Mon,  9 Jan 2023 18:30:26 -0500
-Message-Id: <20230109233045.85477-1-rharwood@redhat.com>
+Cc: Peter Jones <pjones@redhat.com>, dkiper@net-space.pl,
+ Robbie Harwood <rharwood@redhat.com>
+Subject: [PATCH v4 14/19] Try mac/guid/etc before grub.cfg on tftp config files
+Date: Mon,  9 Jan 2023 18:30:40 -0500
+Message-Id: <20230109233045.85477-15-rharwood@redhat.com>
+In-Reply-To: <20230109233045.85477-1-rharwood@redhat.com>
+References: <20230109233045.85477-1-rharwood@redhat.com>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.1 on 10.11.54.1
 X-Mimecast-Spam-Score: 0
@@ -68,110 +71,221 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Jan 2023 23:31:03 -0000
+X-List-Received-Date: Mon, 09 Jan 2023 23:31:04 -0000
 
-This series is an omnibus of changes we carry for networking that has
-accumulated since at least 2015.  While most of it did not receive review when
-previously posted, one did, so I'm using that as an excuse to call this v4.
+From: Peter Jones <pjones@redhat.com>
 
-At the start, this includes a proposed revert of
-ac8a37dda0eabdd80506bebe4fb9a5a9fd227935 ("net/http: Allow use of non-standard
-TCP/IP ports").  In 2016, a different approach to this more in keeping with
-the way port numbers are typically specified was posted on-list:
-https://lists.gnu.org/archive/html/grub-devel/2016-04/msg00071.html [1]
+Signed-off-by: Peter Jones <pjones@redhat.com>
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+---
+ grub-core/kern/ieee1275/init.c |  28 +++----
+ grub-core/net/net.c            |   2 +-
+ grub-core/normal/main.c        | 129 +++++++++++++++++----------------
+ 3 files changed, 82 insertions(+), 77 deletions(-)
 
-At least Debian, Red Hat, SUSE, and Ubuntu have carried it since then, which
-means that code in the wild expects this syntax, not the other syntax.
-(Others may have as well - I didn't do an exhaustive check - but hopefully
-that's enough to convey the point.)
-
-At this point, the division of code between patches is mostly organic.  I've
-folded bugfixes into their original commits and moved a few other things
-around, so while this doesn't exactly match the division in the rhboot tree,
-it does match the code.  At this version, the only code differences are style
-adjustments and rebasing around the vlan changes that merged since 2.06.
-
-Be well,
---Robbie
-
-1: For the curious, while the strtoull patch mentioned there was also not
-   taken, the issue is no longer present.
-
-Aaron Miller (1):
-  net: read bracketed ipv6 addrs and port numbers
-
-Ian Page Hands (1):
-  efinet: Add DHCP proxy support
-
-Javier Martinez Canillas (3):
-  efi/http: Enclose literal IPv6 addresses in square brackets
-  http: Prepend prefix when the HTTP path is relative
-  normal/main: Discover the device to read the config from as a fallback
-
-Mark Salter (1):
-  use fw_path prefix when fallback searching for grub config
-
-Michael Chang (6):
-  efinet: add structures for PXE messages
-  grub.texi: Add net_bootp6 doumentation
-  bootp: Process DHCPACK packet during HTTP Boot
-  efinet Configure network from UEFI device path
-  efinet: set DNS server from UEFI protocol
-  Support UEFI networking protocols
-
-Paulo Flabiano Smorigo (1):
-  Add fw_path variable to detect config file on efi
-
-Peter Jones (4):
-  efinet + bootp: add net_bootp6 command supporting dhcpv6
-  efinet: also use the firmware acceleration for http
-  efi/http: match protocol+hostname of boot url in root_url
-  Try mac/guid/etc before grub.cfg on tftp config files
-
-Robbie Harwood (1):
-  Revert "net/http: Allow use of non-standard TCP/IP ports"
-
-Stephen Benjamin (1):
-  Prepend prefix when HTTP path is relative
-
- docs/grub.texi                     |   50 +-
- grub-core/Makefile.core.def        |   12 +
- grub-core/io/bufio.c               |    2 +-
- grub-core/kern/efi/efi.c           |   96 +-
- grub-core/kern/ieee1275/init.c     |   28 +-
- grub-core/kern/main.c              |   22 +-
- grub-core/net/bootp.c              |  965 ++++++++++++++++++-
- grub-core/net/drivers/efi/efinet.c |  521 +++++++++-
- grub-core/net/efi/dhcp.c           |  357 +++++++
- grub-core/net/efi/efi_netfs.c      |   57 ++
- grub-core/net/efi/http.c           |  490 ++++++++++
- grub-core/net/efi/ip4_config.c     |  417 ++++++++
- grub-core/net/efi/ip6_config.c     |  423 +++++++++
- grub-core/net/efi/net.c            | 1416 ++++++++++++++++++++++++++++
- grub-core/net/efi/pxe.c            |  354 +++++++
- grub-core/net/http.c               |   76 +-
- grub-core/net/ip.c                 |   39 +
- grub-core/net/net.c                |  235 ++++-
- grub-core/net/tftp.c               |   10 +-
- grub-core/normal/main.c            |  149 ++-
- include/grub/efi/api.h             |  397 +++++++-
- include/grub/efi/dhcp.h            |  347 +++++++
- include/grub/efi/http.h            |  215 +++++
- include/grub/net.h                 |   81 ++
- include/grub/net/efi.h             |  144 +++
- util/grub-mknetdir.c               |   23 +-
- 26 files changed, 6736 insertions(+), 190 deletions(-)
- create mode 100644 grub-core/net/efi/dhcp.c
- create mode 100644 grub-core/net/efi/efi_netfs.c
- create mode 100644 grub-core/net/efi/http.c
- create mode 100644 grub-core/net/efi/ip4_config.c
- create mode 100644 grub-core/net/efi/ip6_config.c
- create mode 100644 grub-core/net/efi/net.c
- create mode 100644 grub-core/net/efi/pxe.c
- create mode 100644 include/grub/efi/dhcp.h
- create mode 100644 include/grub/efi/http.h
- create mode 100644 include/grub/net/efi.h
-
+diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
+index 2adf4fdfc0..f1c3dff508 100644
+--- a/grub-core/kern/ieee1275/init.c
++++ b/grub-core/kern/ieee1275/init.c
+@@ -116,23 +116,25 @@ grub_machine_get_bootlocation (char **device, char **path)
+       grub_free (canon);
+     }
+   else
+-    *device = grub_ieee1275_encode_devname (bootpath);
+-  grub_free (type);
+-
+-  filename = grub_ieee1275_get_filename (bootpath);
+-  if (filename)
+     {
+-      char *lastslash = grub_strrchr (filename, '\\');
+-
+-      /* Truncate at last directory.  */
+-      if (lastslash)
++      filename = grub_ieee1275_get_filename (bootpath);
++      if (filename)
+         {
+-	  *lastslash = '\0';
+-	  grub_translate_ieee1275_path (filename);
++          char *lastslash = grub_strrchr (filename, '\\');
+ 
+-	  *path = filename;
+-	}
++          /* Truncate at last directory.  */
++          if (lastslash)
++            {
++              *lastslash = '\0';
++              grub_translate_ieee1275_path (filename);
++
++              *path = filename;
++            }
++        }
++      *device = grub_ieee1275_encode_devname (bootpath);
+     }
++
++  grub_free (type);
+   grub_free (bootpath);
+ }
+ 
+diff --git a/grub-core/net/net.c b/grub-core/net/net.c
+index 49a94b97c9..6a1a09a1a3 100644
+--- a/grub-core/net/net.c
++++ b/grub-core/net/net.c
+@@ -2083,7 +2083,7 @@ grub_net_search_config_file (char *config)
+   /* Remove the remaining minus sign at the end. */
+   config[config_len] = '\0';
+ 
+-  return GRUB_ERR_NONE;
++  return GRUB_ERR_FILE_NOT_FOUND;
+ }
+ 
+ static struct grub_preboot *fini_hnd;
+diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
+index dfdfd56e06..58d3dcee8d 100644
+--- a/grub-core/normal/main.c
++++ b/grub-core/normal/main.c
+@@ -310,76 +310,79 @@ grub_enter_normal_mode (const char *config)
+   grub_boot_time ("Exiting normal mode");
+ }
+ 
++static grub_err_t
++grub_try_normal (const char *variable)
++{
++    char *config;
++    const char *prefix;
++    grub_err_t err = GRUB_ERR_FILE_NOT_FOUND;
++    const char *net_search_cfg;
++    int disable_net_search = 0;
++
++    prefix = grub_env_get (variable);
++    if (!prefix)
++      return GRUB_ERR_FILE_NOT_FOUND;
++
++    net_search_cfg = grub_env_get ("feature_net_search_cfg");
++    if (net_search_cfg && net_search_cfg[0] == 'n')
++      disable_net_search = 1;
++
++    if (grub_strncmp (prefix + 1, "tftp", sizeof ("tftp") - 1) == 0 &&
++        !disable_net_search)
++      {
++       grub_size_t config_len;
++       config_len = grub_strlen (prefix) +
++         sizeof ("/grub.cfg-XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX");
++       config = grub_malloc (config_len);
++
++       if (! config)
++         return GRUB_ERR_FILE_NOT_FOUND;
++
++       grub_snprintf (config, config_len, "%s/grub.cfg", prefix);
++       err = grub_net_search_config_file (config);
++      }
++
++    if (err != GRUB_ERR_NONE)
++      {
++       config = grub_xasprintf ("%s/grub.cfg", prefix);
++       if (config)
++         {
++           grub_file_t file;
++           file = grub_file_open (config, GRUB_FILE_TYPE_CONFIG);
++           if (file)
++             {
++               grub_file_close (file);
++               err = GRUB_ERR_NONE;
++             }
++         }
++      }
++
++    if (err == GRUB_ERR_NONE)
++      grub_enter_normal_mode (config);
++
++    grub_errno = 0;
++    grub_free (config);
++    return err;
++}
++
+ /* Enter normal mode from rescue mode.  */
+ static grub_err_t
+ grub_cmd_normal (struct grub_command *cmd __attribute__ ((unused)),
+ 		 int argc, char *argv[])
+ {
+-  if (argc == 0)
+-    {
+-      /* Guess the config filename. It is necessary to make CONFIG static,
+-	 so that it won't get broken by longjmp.  */
+-      char *config;
+-      const char *prefix, *fw_path;
+-
+-      prefix = fw_path = grub_env_get ("fw_path");
+-      if (fw_path)
+-	{
+-	  config = grub_xasprintf ("%s/grub.cfg", fw_path);
+-	  if (config)
+-	    {
+-	      grub_file_t file;
+-
+-	      file = grub_file_open (config, GRUB_FILE_TYPE_CONFIG);
+-	      if (file)
+-		{
+-		  grub_file_close (file);
+-		  grub_enter_normal_mode (config);
+-		}
+-              else
+-                {
+-                  /* Ignore all errors.  */
+-                  grub_errno = 0;
+-                }
+-	      grub_free (config);
+-	    }
+-	}
+-
+-      if (!prefix)
+-        prefix = grub_env_get ("prefix");
+-      if (prefix)
+-        {
+-          grub_size_t config_len;
+-          int disable_net_search = 0;
+-          const char *net_search_cfg;
+-
+-          config_len = grub_strlen (prefix) +
+-                       sizeof ("/grub.cfg-XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX");
+-          config = grub_malloc (config_len);
+-
+-          if (!config)
+-            goto quit;
+-
+-          grub_snprintf (config, config_len, "%s/grub.cfg", prefix);
+-
+-          net_search_cfg = grub_env_get ("feature_net_search_cfg");
+-          if (net_search_cfg && net_search_cfg[0] == 'n')
+-            disable_net_search = 1;
+-
+-          if (grub_strncmp (prefix + 1, "tftp", sizeof ("tftp") - 1) == 0 &&
+-              !disable_net_search)
+-            grub_net_search_config_file (config);
+-
+-	  grub_enter_normal_mode (config);
+-	  grub_free (config);
+-	}
+-      else
+-	grub_enter_normal_mode (0);
+-    }
+-  else
++  if (argc)
+     grub_enter_normal_mode (argv[0]);
++  else
++    {
++      /* Guess the config filename. */
++      grub_err_t err;
++      err = grub_try_normal ("fw_path");
++      if (err == GRUB_ERR_FILE_NOT_FOUND)
++        err = grub_try_normal ("prefix");
++      if (err == GRUB_ERR_FILE_NOT_FOUND)
++        grub_enter_normal_mode (0);
++    }
+ 
+-quit:
+   return 0;
+ }
+ 
 -- 
 2.39.0
 
