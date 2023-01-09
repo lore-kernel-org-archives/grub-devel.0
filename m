@@ -1,15 +1,15 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pF1bh-0000pV-OQ
+	id 1pF1bh-0000pj-Sw
 	for mharc-grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1pF1bf-0000oM-Tc
+ id 1pF1bf-0000oN-Tq
  for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:07 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1pF1bc-0003PV-82
+ id 1pF1bc-0003Ph-HZ
  for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:07 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
  s=mimecast20190719; t=1673307063;
@@ -17,32 +17,32 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=IIV7vgUqlLWXL0iLBk9oezEwl2M2a1fp3wrghPDKSB8=;
- b=H6jr8ImxOuRrfSWT9ivlNR9PcVJaSvvM4HheB6nGK6vK6HK+NdAHiknOTO7ZWT9+/SPsrc
- vuKzsIPHk+YhZWM+ohlMhkopJzNtydhb5Hq0s7yKrwa3MJe7xPyJMgB8pYKfiUT2d9mQPr
- g25PsBMXFh5O/7uLwxALFCi4V4Wps/Y=
-Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
- [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=+nHa96Iqj68gZ1ZQ2bota+2wWbN/nkT3ISYcbRFnWzs=;
+ b=U/E2MVOxCJFvXDCAmhl5rXFjpuSqZYkcyzddXk2a8ml0n1NolUe3QzBeUczcRSw7dRlqbf
+ AEPTCToqYjA0MUX793N6M75BrQB4coWwQVrfYzb7bvInmkwQIHyzNIzeJfpNMPvKG9IVVa
+ QHeh4XmQBjOjrszNXkRUdr4dHwyI7YQ=
+Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
+ [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-325-qAg3907WOmiDCja2OnPFSQ-1; Mon, 09 Jan 2023 18:31:00 -0500
-X-MC-Unique: qAg3907WOmiDCja2OnPFSQ-1
+ us-mta-241-OYrykMo6Pfy6WejQQG0ewQ-1; Mon, 09 Jan 2023 18:31:00 -0500
+X-MC-Unique: OYrykMo6Pfy6WejQQG0ewQ-1
 Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.rdu2.redhat.com
  [10.11.54.1])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 456D82999B26;
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 7F5E3101A52E;
  Mon,  9 Jan 2023 23:31:00 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.9.28])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 06A7640C2064;
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 5157B40C2064;
  Mon,  9 Jan 2023 23:31:00 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
-Cc: Stephen Benjamin <stephen@redhat.com>, dkiper@net-space.pl,
- Javier Martinez Canillas <javierm@redhat.com>,
- Robbie Harwood <rharwood@redhat.com>, Peter Jones <pjones@redhat.com>
-Subject: [PATCH v4 15/19] Prepend prefix when HTTP path is relative
-Date: Mon,  9 Jan 2023 18:30:41 -0500
-Message-Id: <20230109233045.85477-16-rharwood@redhat.com>
+Cc: Javier Martinez Canillas <javierm@redhat.com>, dkiper@net-space.pl,
+ Robbie Harwood <rharwood@redhat.com>
+Subject: [PATCH v4 16/19] efi/http: Enclose literal IPv6 addresses in square
+ brackets
+Date: Mon,  9 Jan 2023 18:30:42 -0500
+Message-Id: <20230109233045.85477-17-rharwood@redhat.com>
 In-Reply-To: <20230109233045.85477-1-rharwood@redhat.com>
 References: <20230109233045.85477-1-rharwood@redhat.com>
 MIME-Version: 1.0
@@ -74,162 +74,118 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 09 Jan 2023 23:31:08 -0000
 
-From: Stephen Benjamin <stephen@redhat.com>
+From: Javier Martinez Canillas <javierm@redhat.com>
 
-This sets a couple of variables.  With the url http://www.example.com/foo/bar :
-http_path: /foo/bar
-http_url: http://www.example.com/foo/bar
+According to RFC 2732 (https://www.ietf.org/rfc/rfc2732.txt), literal IPv6
+addresses must be enclosed in square brackets. But GRUB currently does not
+do this and is causing HTTP servers to send Bad Request (400) responses.
 
-Resolves: rhbz#1616395
-Co-authored-by: Javier Martinez Canillas <javierm@redhat.com>
-Co-authored-by: Robbie Harwood <rharwood@redhat.com>
-Signed-off-by: Peter Jones <pjones@redhat.com>
-Signed-off-by: Stephen Benjamin <stephen@redhat.com>
+For example, the following is the HTTP stream when fetching a config file:
+
+HEAD /EFI/BOOT/grub.cfg HTTP/1.1
+Host: 2000:dead:beef:a::1
+Accept: */*
+User-Agent: UefiHttpBoot/1.0
+
+HTTP/1.1 400 Bad Request
+Date: Thu, 05 Mar 2020 14:46:02 GMT
+Server: Apache/2.4.41 (Fedora) OpenSSL/1.1.1d
+Connection: close
+Content-Type: text/html; charset=iso-8859-1
+
+and after enclosing the IPv6 address the HTTP request is successful:
+
+HEAD /EFI/BOOT/grub.cfg HTTP/1.1
+Host: [2000:dead:beef:a::1]
+Accept: */*
+User-Agent: UefiHttpBoot/1.0
+
+HTTP/1.1 200 OK
+Date: Thu, 05 Mar 2020 14:48:04 GMT
+Server: Apache/2.4.41 (Fedora) OpenSSL/1.1.1d
+Last-Modified: Thu, 27 Feb 2020 17:45:58 GMT
+ETag: "206-59f924b24b1da"
+Accept-Ranges: bytes
+Content-Length: 518
+
+Resolves: rhbz#1732765
+
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
- grub-core/kern/main.c    | 10 ++++-
- grub-core/net/efi/http.c | 85 ++++++++++++++++++++++++++++++----------
- 2 files changed, 73 insertions(+), 22 deletions(-)
+ grub-core/net/efi/http.c | 37 ++++++++++++++++++++++++++++---------
+ 1 file changed, 28 insertions(+), 9 deletions(-)
 
-diff --git a/grub-core/kern/main.c b/grub-core/kern/main.c
-index e1e6cf7a02..353a62ef1e 100644
---- a/grub-core/kern/main.c
-+++ b/grub-core/kern/main.c
-@@ -131,12 +131,20 @@ grub_set_prefix_and_root (void)
-   if (fwdevice && fwpath)
-     {
-       char *fw_path;
-+      char separator[3] = ")";
- 
--      fw_path = grub_xasprintf ("(%s)/%s", fwdevice, fwpath);
-+      grub_dprintf ("fw_path", "\n");
-+      grub_dprintf ("fw_path", "fwdevice:\"%s\" fwpath:\"%s\"\n", fwdevice, fwpath);
-+
-+      if (!grub_strncmp(fwdevice, "http", 4) && fwpath[0] != '/')
-+	grub_strcpy(separator, ")/");
-+
-+      fw_path = grub_xasprintf ("(%s%s%s", fwdevice, separator, fwpath);
-       if (fw_path)
- 	{
- 	  grub_env_set ("fw_path", fw_path);
- 	  grub_env_export ("fw_path");
-+	  grub_dprintf ("fw_path", "fw_path:\"%s\"\n", fw_path);
- 	  grub_free (fw_path);
- 	}
-     }
 diff --git a/grub-core/net/efi/http.c b/grub-core/net/efi/http.c
-index 87fc02da20..ed0d40bee3 100644
+index ed0d40bee3..e485c27ee1 100644
 --- a/grub-core/net/efi/http.c
 +++ b/grub-core/net/efi/http.c
-@@ -8,10 +8,53 @@
- static void
- http_configure (struct grub_efi_net_device *dev, int prefer_ip6)
- {
-+  grub_efi_ipv6_address_t address;
-   grub_efi_http_config_data_t http_config;
-   grub_efi_httpv4_access_point_t httpv4_node;
-   grub_efi_httpv6_access_point_t httpv6_node;
+@@ -147,13 +147,7 @@ efihttp_request (grub_efi_http_t *http, char *server, char *name, int use_https,
    grub_efi_status_t status;
-+  int https;
-+  char *http_url;
-+  const char *rest, *http_server, *http_path = NULL;
-+
-+  http_server = grub_env_get ("root");
-+  https = (grub_strncmp (http_server, "https", 5) == 0) ? 1 : 0;
-+
-+  /* extract http server + port */
-+  if (http_server)
-+    {
-+      http_server = grub_strchr (http_server, ',');
-+      if (http_server)
-+	http_server++;
-+    }
-+
-+  /* fw_path is like (http,192.168.1.1:8000)/httpboot, extract path part */
-+  http_path = grub_env_get ("fw_path");
-+  if (http_path)
-+    {
-+      http_path = grub_strchr (http_path, ')');
-+      if (http_path)
-+	{
-+	  http_path++;
-+	  grub_env_unset ("http_path");
-+	  grub_env_set ("http_path", http_path);
-+	  grub_env_export ("http_path");
-+	}
-+    }
-+
-+  if (http_server && http_path)
-+    {
-+      if (grub_efi_string_to_ip6_address (http_server, &address, &rest) && *rest == 0)
-+	http_url = grub_xasprintf ("%s://[%s]%s", https ? "https" : "http", http_server, http_path);
-+      else
-+	http_url = grub_xasprintf ("%s://%s%s", https ? "https" : "http", http_server, http_path);
-+      if (http_url)
-+	{
-+	  grub_env_unset ("http_url");
-+	  grub_env_set ("http_url", http_url);
-+	  grub_free (http_url);
-+	}
-+    }
- 
-   grub_efi_http_t *http = dev->http;
- 
-@@ -339,32 +382,32 @@ grub_efihttp_open (struct grub_efi_net_device *dev,
-   grub_err_t err;
-   grub_off_t size = 0;
-   char *buf = NULL;
--  char *root_url;
--  grub_efi_ipv6_address_t address;
--  const char *rest;
-+  char *file_name = NULL;
-+  const char *http_path;
- 
--  if (grub_efi_string_to_ip6_address (file->device->net->server, &address, &rest) && *rest == 0)
--    root_url = grub_xasprintf ("%s://[%s]", type ? "https" : "http", file->device->net->server);
--  else
--    root_url = grub_xasprintf ("%s://%s", type ? "https" : "http", file->device->net->server);
--  if (root_url)
--    {
--      grub_env_unset ("root_url");
--      grub_env_set ("root_url", root_url);
--      grub_free (root_url);
--    }
--  else
--    {
-+  /* If path is relative, prepend http_path */
-+  http_path = grub_env_get ("http_path");
-+  if (http_path && file->device->net->name[0] != '/') {
-+    file_name = grub_xasprintf ("%s/%s", http_path, file->device->net->name);
-+    if (!file_name)
-       return grub_errno;
-+  }
-+
-+  err = efihttp_request (dev->http, file->device->net->server,
-+			 file_name ? file_name : file->device->net->name, type, 1, 0);
-+  if (err != GRUB_ERR_NONE)
-+    {
-+      grub_free (file_name);
-+      return err;
-     }
- 
--  err = efihttp_request (dev->http, file->device->net->server, file->device->net->name, type, 1, 0);
-+  err = efihttp_request (dev->http, file->device->net->server,
-+			 file_name ? file_name : file->device->net->name, type, 0, &size);
-+  grub_free (file_name);
-   if (err != GRUB_ERR_NONE)
--    return err;
+   grub_efi_boot_services_t *b = grub_efi_system_table->boot_services;
+   char *url = NULL;
 -
--  err = efihttp_request (dev->http, file->device->net->server, file->device->net->name, type, 0, &size);
--  if (err != GRUB_ERR_NONE)
--    return err;
-+    {
-+      return err;
-+    }
+-  request_headers[0].field_name = (grub_efi_char8_t *) "Host";
+-  request_headers[0].field_value = (grub_efi_char8_t *) server;
+-  request_headers[1].field_name = (grub_efi_char8_t *) "Accept";
+-  request_headers[1].field_value = (grub_efi_char8_t *) "*/*";
+-  request_headers[2].field_name = (grub_efi_char8_t *) "User-Agent";
+-  request_headers[2].field_value = (grub_efi_char8_t *) "UefiHttpBoot/1.0";
++  char *hostname = NULL;
  
-   if (size)
+   {
+     grub_efi_ipv6_address_t address;
+@@ -163,9 +157,24 @@ efihttp_request (grub_efi_http_t *http, char *server, char *name, int use_https,
+     const char *protocol = (use_https == 1) ? "https" : "http";
+ 
+     if (grub_efi_string_to_ip6_address (server, &address, &rest) && *rest == 0)
+-      url = grub_xasprintf ("%s://[%s]%s", protocol, server, name);
++      {
++        hostname = grub_xasprintf ("[%s]", server);
++        if (!hostname)
++          return GRUB_ERR_OUT_OF_MEMORY;
++
++        server = hostname;
++
++        url = grub_xasprintf ("%s://%s%s", protocol, server, name);
++        if (!url)
++          {
++            grub_free (hostname);
++            return GRUB_ERR_OUT_OF_MEMORY;
++          }
++      }
+     else
+-      url = grub_xasprintf ("%s://%s%s", protocol, server, name);
++      {
++        url = grub_xasprintf ("%s://%s%s", protocol, server, name);
++      }
+ 
+     if (!url)
+       {
+@@ -190,6 +199,13 @@ efihttp_request (grub_efi_http_t *http, char *server, char *name, int use_https,
+     request_data.url = ucs2_url;
+   }
+ 
++  request_headers[0].field_name = (grub_efi_char8_t *) "Host";
++  request_headers[0].field_value = (grub_efi_char8_t *) server;
++  request_headers[1].field_name = (grub_efi_char8_t *) "Accept";
++  request_headers[1].field_value = (grub_efi_char8_t *) "*/*";
++  request_headers[2].field_name = (grub_efi_char8_t *) "User-Agent";
++  request_headers[2].field_value = (grub_efi_char8_t *) "UefiHttpBoot/1.0";
++
+   request_data.method = (headeronly > 0) ? GRUB_EFI_HTTPMETHODHEAD : GRUB_EFI_HTTPMETHODGET;
+ 
+   request_message.data.request = &request_data;
+@@ -219,6 +235,9 @@ efihttp_request (grub_efi_http_t *http, char *server, char *name, int use_https,
+ 
+   status = efi_call_2 (http->request, http, &request_token);
+ 
++  if (hostname)
++    grub_free (hostname);
++
+   if (status != GRUB_EFI_SUCCESS)
      {
+       efi_call_1 (b->close_event, request_token.event);
 -- 
 2.39.0
 
