@@ -1,50 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pF1bd-0000m6-LD
-	for mharc-grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:05 -0500
+	id 1pF1be-0000n7-S9
+	for mharc-grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1pF1bc-0000l6-1r
- for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:04 -0500
+ id 1pF1ba-0000kI-TI
+ for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:02 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1pF1bZ-0003OD-9S
- for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:03 -0500
+ id 1pF1bY-0003Nv-Er
+ for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:02 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1673307060;
+ s=mimecast20190719; t=1673307059;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=3VwGEBdrm/9fB9ngVm/J9vU/VqCxkvjLwST/N2hrWxY=;
- b=ZXWDuu3CRq3VrCPRuh66bPRC5Nk+ZjsiJcEnsG/cLi/T0BpGqRh0nu1r8YFfJ7ITmQLXzx
- CeX5wdFu8yqOVg5Dau5YfJeS9JHiGk+lbkjloBGViTCCSB4xiTPnn81Tun4Oh70EVHuhJV
- 2Emq79Ix/8YiS/yrCf20bCMCqIyYqXY=
+ content-transfer-encoding:content-transfer-encoding;
+ bh=yKgU0hmmTxEyLjJHaMxjFwuEgh5KlUcGWAI4kMGI8Ps=;
+ b=Maf+q7BNSVpW1Wf7FEGNKaGwbFVQT7RWAPcyRUB0vBKhnnOFz2kLUD9nfS+jec0ZlmESKj
+ JN9dpQtoBorK3meICphO/zYW+IrsaXFlg8LgC5jGxJQlb+dVPbD9nQMUsjTAF/e8xM2R0j
+ OVO2Vn5c1Hx22zeKk2MAMa7bgmlyMiw=
 Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
  [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-381-sp1vpJokPM-j0rCODlPtpA-1; Mon, 09 Jan 2023 18:30:59 -0500
-X-MC-Unique: sp1vpJokPM-j0rCODlPtpA-1
+ us-mta-125-gIHNMKg_Pgmd9dpDdMhYnw-1; Mon, 09 Jan 2023 18:30:56 -0500
+X-MC-Unique: gIHNMKg_Pgmd9dpDdMhYnw-1
 Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.rdu2.redhat.com
  [10.11.54.1])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 3B6B21875042;
- Mon,  9 Jan 2023 23:30:59 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 5AFBC80234E;
+ Mon,  9 Jan 2023 23:30:56 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.9.28])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 1560240C2064;
- Mon,  9 Jan 2023 23:30:59 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 0B22040C2064;
+ Mon,  9 Jan 2023 23:30:56 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
-Cc: Peter Jones <pjones@redhat.com>, dkiper@net-space.pl,
- Robbie Harwood <rharwood@redhat.com>
-Subject: [PATCH v4 11/19] efi/http: match protocol+hostname of boot url in
- root_url
-Date: Mon,  9 Jan 2023 18:30:37 -0500
-Message-Id: <20230109233045.85477-12-rharwood@redhat.com>
-In-Reply-To: <20230109233045.85477-1-rharwood@redhat.com>
-References: <20230109233045.85477-1-rharwood@redhat.com>
+Cc: Robbie Harwood <rharwood@redhat.com>,
+	dkiper@net-space.pl
+Subject: [PATCH v4 00/19] UEFI networking support including ipv6 + dhcpv6
+Date: Mon,  9 Jan 2023 18:30:26 -0500
+Message-Id: <20230109233045.85477-1-rharwood@redhat.com>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.1 on 10.11.54.1
 X-Mimecast-Spam-Score: 0
@@ -72,55 +68,110 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Jan 2023 23:31:04 -0000
+X-List-Received-Date: Mon, 09 Jan 2023 23:31:03 -0000
 
-From: Peter Jones <pjones@redhat.com>
+This series is an omnibus of changes we carry for networking that has
+accumulated since at least 2015.  While most of it did not receive review when
+previously posted, one did, so I'm using that as an excuse to call this v4.
 
-This lets you write config files that don't know urls.
+At the start, this includes a proposed revert of
+ac8a37dda0eabdd80506bebe4fb9a5a9fd227935 ("net/http: Allow use of non-standard
+TCP/IP ports").  In 2016, a different approach to this more in keeping with
+the way port numbers are typically specified was posted on-list:
+https://lists.gnu.org/archive/html/grub-devel/2016-04/msg00071.html [1]
 
-Signed-off-by: Peter Jones <pjones@redhat.com>
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
----
- grub-core/net/efi/http.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+At least Debian, Red Hat, SUSE, and Ubuntu have carried it since then, which
+means that code in the wild expects this syntax, not the other syntax.
+(Others may have as well - I didn't do an exhaustive check - but hopefully
+that's enough to convey the point.)
 
-diff --git a/grub-core/net/efi/http.c b/grub-core/net/efi/http.c
-index 03750e37b6..87fc02da20 100644
---- a/grub-core/net/efi/http.c
-+++ b/grub-core/net/efi/http.c
-@@ -3,6 +3,7 @@
- #include <grub/misc.h>
- #include <grub/net/efi.h>
- #include <grub/charset.h>
-+#include <grub/env.h>
- 
- static void
- http_configure (struct grub_efi_net_device *dev, int prefer_ip6)
-@@ -338,6 +339,24 @@ grub_efihttp_open (struct grub_efi_net_device *dev,
-   grub_err_t err;
-   grub_off_t size = 0;
-   char *buf = NULL;
-+  char *root_url;
-+  grub_efi_ipv6_address_t address;
-+  const char *rest;
-+
-+  if (grub_efi_string_to_ip6_address (file->device->net->server, &address, &rest) && *rest == 0)
-+    root_url = grub_xasprintf ("%s://[%s]", type ? "https" : "http", file->device->net->server);
-+  else
-+    root_url = grub_xasprintf ("%s://%s", type ? "https" : "http", file->device->net->server);
-+  if (root_url)
-+    {
-+      grub_env_unset ("root_url");
-+      grub_env_set ("root_url", root_url);
-+      grub_free (root_url);
-+    }
-+  else
-+    {
-+      return grub_errno;
-+    }
- 
-   err = efihttp_request (dev->http, file->device->net->server, file->device->net->name, type, 1, 0);
-   if (err != GRUB_ERR_NONE)
+At this point, the division of code between patches is mostly organic.  I've
+folded bugfixes into their original commits and moved a few other things
+around, so while this doesn't exactly match the division in the rhboot tree,
+it does match the code.  At this version, the only code differences are style
+adjustments and rebasing around the vlan changes that merged since 2.06.
+
+Be well,
+--Robbie
+
+1: For the curious, while the strtoull patch mentioned there was also not
+   taken, the issue is no longer present.
+
+Aaron Miller (1):
+  net: read bracketed ipv6 addrs and port numbers
+
+Ian Page Hands (1):
+  efinet: Add DHCP proxy support
+
+Javier Martinez Canillas (3):
+  efi/http: Enclose literal IPv6 addresses in square brackets
+  http: Prepend prefix when the HTTP path is relative
+  normal/main: Discover the device to read the config from as a fallback
+
+Mark Salter (1):
+  use fw_path prefix when fallback searching for grub config
+
+Michael Chang (6):
+  efinet: add structures for PXE messages
+  grub.texi: Add net_bootp6 doumentation
+  bootp: Process DHCPACK packet during HTTP Boot
+  efinet Configure network from UEFI device path
+  efinet: set DNS server from UEFI protocol
+  Support UEFI networking protocols
+
+Paulo Flabiano Smorigo (1):
+  Add fw_path variable to detect config file on efi
+
+Peter Jones (4):
+  efinet + bootp: add net_bootp6 command supporting dhcpv6
+  efinet: also use the firmware acceleration for http
+  efi/http: match protocol+hostname of boot url in root_url
+  Try mac/guid/etc before grub.cfg on tftp config files
+
+Robbie Harwood (1):
+  Revert "net/http: Allow use of non-standard TCP/IP ports"
+
+Stephen Benjamin (1):
+  Prepend prefix when HTTP path is relative
+
+ docs/grub.texi                     |   50 +-
+ grub-core/Makefile.core.def        |   12 +
+ grub-core/io/bufio.c               |    2 +-
+ grub-core/kern/efi/efi.c           |   96 +-
+ grub-core/kern/ieee1275/init.c     |   28 +-
+ grub-core/kern/main.c              |   22 +-
+ grub-core/net/bootp.c              |  965 ++++++++++++++++++-
+ grub-core/net/drivers/efi/efinet.c |  521 +++++++++-
+ grub-core/net/efi/dhcp.c           |  357 +++++++
+ grub-core/net/efi/efi_netfs.c      |   57 ++
+ grub-core/net/efi/http.c           |  490 ++++++++++
+ grub-core/net/efi/ip4_config.c     |  417 ++++++++
+ grub-core/net/efi/ip6_config.c     |  423 +++++++++
+ grub-core/net/efi/net.c            | 1416 ++++++++++++++++++++++++++++
+ grub-core/net/efi/pxe.c            |  354 +++++++
+ grub-core/net/http.c               |   76 +-
+ grub-core/net/ip.c                 |   39 +
+ grub-core/net/net.c                |  235 ++++-
+ grub-core/net/tftp.c               |   10 +-
+ grub-core/normal/main.c            |  149 ++-
+ include/grub/efi/api.h             |  397 +++++++-
+ include/grub/efi/dhcp.h            |  347 +++++++
+ include/grub/efi/http.h            |  215 +++++
+ include/grub/net.h                 |   81 ++
+ include/grub/net/efi.h             |  144 +++
+ util/grub-mknetdir.c               |   23 +-
+ 26 files changed, 6736 insertions(+), 190 deletions(-)
+ create mode 100644 grub-core/net/efi/dhcp.c
+ create mode 100644 grub-core/net/efi/efi_netfs.c
+ create mode 100644 grub-core/net/efi/http.c
+ create mode 100644 grub-core/net/efi/ip4_config.c
+ create mode 100644 grub-core/net/efi/ip6_config.c
+ create mode 100644 grub-core/net/efi/net.c
+ create mode 100644 grub-core/net/efi/pxe.c
+ create mode 100644 include/grub/efi/dhcp.h
+ create mode 100644 include/grub/efi/http.h
+ create mode 100644 include/grub/net/efi.h
+
 -- 
 2.39.0
 
