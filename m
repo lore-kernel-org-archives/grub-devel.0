@@ -1,48 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pF1bb-0000kK-0C
+	id 1pF1bb-0000kX-5R
 	for mharc-grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1pF1bZ-0000jv-JD
+ id 1pF1bZ-0000jw-Jv
  for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:01 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1pF1bX-0003MM-Hb
+ id 1pF1bX-0003Nq-N6
  for grub-devel@gnu.org; Mon, 09 Jan 2023 18:31:01 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1673307058;
+ s=mimecast20190719; t=1673307059;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Le9/Hn+wuhTZwdNmuSC1jwgKXLMP1bUt0hh9PIakFvs=;
- b=cNC72O3+SyrAmLuGEuOSbHKC+IK0UhpD0jvJXDBt6WK9jd4jZ+sa4dC5dpkEPPvay4IEBE
- ACRXktBboE5/5ZArLTJgYV9qMDYn4PBsDu1T3IJEibHaZ3wd7dct16C7wnwRDOYghfjD14
- xEZ/wd3ReyLDrglFZxlOZtMm9mZk1o0=
+ bh=j9WRaqjGiB66SRxT04x3RHSCtkapoWY84sBYsHN3xdk=;
+ b=ZXwkQ+1d8olLin0VqbLmWxqc5RusvIqsHf1nMsotE/jy4cyFNZIBdCf9Uh2iCn2jWwzw00
+ wYDK3cd8VRsgsDuTTULwtE5I720OWw5f8c0xIAERXeZSgB0WYd1wIbno/nVNbBYqEBP4+R
+ mNXAKpd21Qk/FHxkxJsCeG3niKFSgnA=
 Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
  [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-459-aP9q47GdPRqjTF4fHZzA1g-1; Mon, 09 Jan 2023 18:30:56 -0500
-X-MC-Unique: aP9q47GdPRqjTF4fHZzA1g-1
+ us-mta-606-EoxIh4bBPuiKgATIhTrlUQ-1; Mon, 09 Jan 2023 18:30:57 -0500
+X-MC-Unique: EoxIh4bBPuiKgATIhTrlUQ-1
 Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.rdu2.redhat.com
  [10.11.54.1])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 87F7E1C05146;
- Mon,  9 Jan 2023 23:30:56 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 6CFFD3814943;
+ Mon,  9 Jan 2023 23:30:57 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.9.28])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 670BB40C2064;
- Mon,  9 Jan 2023 23:30:56 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 3CC0840C2064;
+ Mon,  9 Jan 2023 23:30:57 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
-Cc: Robbie Harwood <rharwood@redhat.com>,
-	dkiper@net-space.pl
-Subject: [PATCH v4 01/19] Revert "net/http: Allow use of non-standard TCP/IP
- ports"
-Date: Mon,  9 Jan 2023 18:30:27 -0500
-Message-Id: <20230109233045.85477-2-rharwood@redhat.com>
+Cc: Michael Chang <mchang@suse.com>, dkiper@net-space.pl,
+ Ken Lin <ken.lin@hpe.com>, Robbie Harwood <rharwood@redhat.com>
+Subject: [PATCH v4 04/19] efinet: add structures for PXE messages
+Date: Mon,  9 Jan 2023 18:30:30 -0500
+Message-Id: <20230109233045.85477-5-rharwood@redhat.com>
 In-Reply-To: <20230109233045.85477-1-rharwood@redhat.com>
 References: <20230109233045.85477-1-rharwood@redhat.com>
 MIME-Version: 1.0
@@ -51,7 +50,7 @@ X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -74,118 +73,135 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 09 Jan 2023 23:31:01 -0000
 
-This reverts commit ac8a37dda0eabdd80506bebe4fb9a5a9fd227935.
+From: Michael Chang <mchang@suse.com>
 
+When grub2 image is booted from UEFI IPv6 PXE, the DHCPv6 Reply packet
+is cached in firmware buffer which can be obtained by PXE Base Code
+protocol.  The network interface can be setup through the parameters in
+that obtained packet.
+
+Augment existing structures to represent this, and make them agnostic
+between ipv4 and ipv6.
+
+Signed-off-by: Michael Chang <mchang@suse.com>
+Signed-off-by: Ken Lin <ken.lin@hpe.com>
+Co-authored-by: Robbie Harwood <rharwood@redhat.com>
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
- docs/grub.texi       | 33 ---------------------------------
- grub-core/net/http.c | 40 ++--------------------------------------
- 2 files changed, 2 insertions(+), 71 deletions(-)
+ grub-core/net/drivers/efi/efinet.c |  2 +
+ include/grub/efi/api.h             | 71 ++++++++++++++++++------------
+ 2 files changed, 46 insertions(+), 27 deletions(-)
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 50c811a88e..ed295dabd2 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3053,39 +3053,6 @@ environment variable @samp{net_default_server} is used.
- Before using the network drive, you must initialize the network.
- @xref{Network}, for more information.
+diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
+index 75bbfd1bbf..a10383bb6d 100644
+--- a/grub-core/net/drivers/efi/efinet.c
++++ b/grub-core/net/drivers/efi/efinet.c
+@@ -426,6 +426,8 @@ grub_efi_net_config_real (grub_efi_handle_t hnd, char **device,
+ 	  grub_print_error ();
+ 	if (device && path)
+ 	  grub_dprintf ("efinet", "device: `%s' path: `%s'\n", *device, *path);
++	if (grub_errno)
++	  grub_print_error ();
+       }
+     else
+       {
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index 3fa65c3499..e6e2056a0d 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -1565,31 +1565,6 @@ typedef union
+   grub_efi_pxe_dhcpv6_packet_t dhcpv6;
+ } grub_efi_pxe_packet_t;
  
--For the @samp{http} network protocol, @code{@var{server}} may specify a
--port number other than the default value of @samp{80}. The server name
--and port number are separated by either @samp{,} or @samp{:}.
--For IPv6 addresses, the server name and port number may only be separated
--by @samp{,}.
+-#define GRUB_EFI_PXE_MAX_IPCNT 8
+-#define GRUB_EFI_PXE_MAX_ARP_ENTRIES 8
+-#define GRUB_EFI_PXE_MAX_ROUTE_ENTRIES 8
 -
--@itemize @bullet
--@item
--@code{(http,@var{server},@var{port})}
+-typedef struct grub_efi_pxe_ip_filter
+-{
+-  grub_efi_uint8_t filters;
+-  grub_efi_uint8_t ip_count;
+-  grub_efi_uint16_t reserved;
+-  grub_efi_ip_address_t ip_list[GRUB_EFI_PXE_MAX_IPCNT];
+-} grub_efi_pxe_ip_filter_t;
 -
--@item
--@code{(http,@var{server}:@var{port})}
--@end itemize
+-typedef struct grub_efi_pxe_arp_entry
+-{
+-  grub_efi_ip_address_t ip_addr;
+-  grub_efi_mac_address_t mac_addr;
+-} grub_efi_pxe_arp_entry_t;
 -
--These examples all reference an @samp{http} server at address
--@samp{192.0.2.1} listening on the non-standard port of @samp{3000}.
--In these examples, the DNS name @samp{grub.example.com} is resolved
--to @samp{192.0.2.1}.
+-typedef struct grub_efi_pxe_route_entry
+-{
+-  grub_efi_ip_address_t ip_addr;
+-  grub_efi_ip_address_t subnet_mask;
+-  grub_efi_ip_address_t gateway_addr;
+-} grub_efi_pxe_route_entry_t;
 -
--@example
--(http,grub.example.com,3000)
--(http,grub.example.com:3000)
--(http,192.0.2.1,3000)
--(http,192.0.2.1:3000)
--@end example
--
--Referencing an @samp{http} server over IPv6 on the non-standard
--port of @samp{3000} would look like this:
--
--@example
--(http,2001:db8::1,3000)
--@end example
--
- If you boot GRUB from a CD-ROM, @samp{(cd)} is available. @xref{Making
- a GRUB bootable CD-ROM}, for details.
+ typedef struct grub_efi_pxe_icmp_error
+ {
+   grub_efi_uint8_t type;
+@@ -1615,6 +1590,48 @@ typedef struct grub_efi_pxe_tftp_error
+   grub_efi_char8_t error_string[127];
+ } grub_efi_pxe_tftp_error_t;
  
-diff --git a/grub-core/net/http.c b/grub-core/net/http.c
-index 9291a13e2d..d67cad4829 100644
---- a/grub-core/net/http.c
-+++ b/grub-core/net/http.c
-@@ -318,10 +318,6 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
-   int i;
-   struct grub_net_buff *nb;
-   grub_err_t err;
--  char *server_name;
--  char *port_string;
--  const char *port_string_end;
--  unsigned long port_number;
- 
-   nb = grub_netbuff_alloc (GRUB_NET_TCP_RESERVE_SIZE
- 			   + sizeof ("GET ") - 1
-@@ -400,42 +396,10 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
-   grub_netbuff_put (nb, 2);
-   grub_memcpy (ptr, "\r\n", 2);
- 
--  port_string = grub_strrchr (file->device->net->server, ',');
--  if (port_string == NULL)
--    {
--      /* If ",port" is not found in the http server string, look for ":port". */
--      port_string = grub_strrchr (file->device->net->server, ':');
--      /* For IPv6 addresses, the ":port" syntax is not supported and ",port" must be used. */
--      if (port_string != NULL && grub_strchr (file->device->net->server, ':') != port_string)
--	  port_string = NULL;
--    }
--  if (port_string != NULL)
--    {
--      port_number = grub_strtoul (port_string + 1, &port_string_end, 10);
--      if (*(port_string + 1) == '\0' || *port_string_end != '\0')
--	  return grub_error (GRUB_ERR_BAD_NUMBER, N_("non-numeric or invalid port number `%s'"), port_string + 1);
--      if (port_number == 0 || port_number > 65535)
--	  return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("port number `%s' not in the range of 1 to 65535"), port_string + 1);
--
--      server_name = grub_strdup (file->device->net->server);
--      if (server_name == NULL)
--	  return grub_errno;
--      server_name[port_string - file->device->net->server] = '\0';
--    }
--  else
--    {
--      port_number = HTTP_PORT;
--      server_name = file->device->net->server;
--    }
--
--  data->sock = grub_net_tcp_open (server_name,
--				  port_number, http_receive,
-+  data->sock = grub_net_tcp_open (file->device->net->server,
-+				  HTTP_PORT, http_receive,
- 				  http_err, NULL,
- 				  file);
--
--  if (server_name != file->device->net->server)
--      grub_free (server_name);
--
-   if (!data->sock)
-     {
-       grub_netbuff_free (nb);
++typedef struct {
++  grub_uint8_t addr[4];
++} grub_efi_pxe_ipv4_address_t;
++
++typedef struct {
++  grub_uint8_t addr[16];
++} grub_efi_pxe_ipv6_address_t;
++
++typedef struct {
++  grub_uint8_t addr[32];
++} grub_efi_pxe_mac_address_t;
++
++typedef union {
++  grub_uint32_t addr[4];
++  grub_efi_pxe_ipv4_address_t v4;
++  grub_efi_pxe_ipv6_address_t v6;
++} grub_efi_pxe_ip_address_t;
++
++#define GRUB_EFI_PXE_BASE_CODE_MAX_IPCNT 8
++typedef struct grub_efi_pxe_ip_filter
++{
++  grub_efi_uint8_t filters;
++  grub_efi_uint8_t ip_count;
++  grub_efi_uint16_t reserved;
++  grub_efi_ip_address_t ip_list[GRUB_EFI_PXE_BASE_CODE_MAX_IPCNT];
++} grub_efi_pxe_ip_filter_t;
++
++typedef struct {
++  grub_efi_pxe_ip_address_t ip_addr;
++  grub_efi_pxe_mac_address_t mac_addr;
++} grub_efi_pxe_arp_entry_t;
++
++typedef struct {
++  grub_efi_pxe_ip_address_t ip_addr;
++  grub_efi_pxe_ip_address_t subnet_mask;
++  grub_efi_pxe_ip_address_t gw_addr;
++} grub_efi_pxe_route_entry_t;
++
++
++#define GRUB_EFI_PXE_BASE_CODE_MAX_ARP_ENTRIES 8
++#define GRUB_EFI_PXE_BASE_CODE_MAX_ROUTE_ENTRIES 8
++
+ typedef struct grub_efi_pxe_mode
+ {
+   grub_efi_boolean_t started;
+@@ -1646,9 +1663,9 @@ typedef struct grub_efi_pxe_mode
+   grub_efi_pxe_packet_t pxe_bis_reply;
+   grub_efi_pxe_ip_filter_t ip_filter;
+   grub_efi_uint32_t arp_cache_entries;
+-  grub_efi_pxe_arp_entry_t arp_cache[GRUB_EFI_PXE_MAX_ARP_ENTRIES];
++  grub_efi_pxe_arp_entry_t arp_cache[GRUB_EFI_PXE_BASE_CODE_MAX_ARP_ENTRIES];
+   grub_efi_uint32_t route_table_entries;
+-  grub_efi_pxe_route_entry_t route_table[GRUB_EFI_PXE_MAX_ROUTE_ENTRIES];
++  grub_efi_pxe_route_entry_t route_table[GRUB_EFI_PXE_BASE_CODE_MAX_ROUTE_ENTRIES];
+   grub_efi_pxe_icmp_error_t icmp_error;
+   grub_efi_pxe_tftp_error_t tftp_error;
+ } grub_efi_pxe_mode_t;
 -- 
 2.39.0
 
