@@ -1,69 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pFMWT-0004an-1e
-	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:09 -0500
+	id 1pFMWW-0004bz-6f
+	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFMWS-0004YD-4L
- for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:08 -0500
-Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
+ id 1pFMWU-0004b6-Ss
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:10 -0500
+Received: from mail-pl1-x62b.google.com ([2607:f8b0:4864:20::62b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFMWQ-0002Kr-IZ
- for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:07 -0500
-Received: by mail-pj1-x1030.google.com with SMTP id
- o7-20020a17090a0a0700b00226c9b82c3aso15002790pjo.3
- for <grub-devel@gnu.org>; Tue, 10 Jan 2023 13:51:06 -0800 (PST)
+ id 1pFMWT-0002LH-9I
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:10 -0500
+Received: by mail-pl1-x62b.google.com with SMTP id w3so14665393ply.3
+ for <grub-devel@gnu.org>; Tue, 10 Jan 2023 13:51:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=bnaWHQdD1JwjghJJjYBZh+PHHu4sHQsdIK8A0Fwgh28=;
- b=4enbfXl5TksISdhWngCvBPMjvJBaFR2GLuIIsu/2PW/N1goanOatoFkqTpCvD8G56p
- H775bP4kXnZo2tAnxYaNfJ9JBpX1OEt9762QLYtNmMl1CLgWPgjuMoX7jItSjOec4FTQ
- a7ZQAMdNw7UcaSKcITwbjZl0yfuv7QYW5z9wE2+z3CtZILPc5lEOqVvPOkQ1XDvZtURf
- inCAu5hErre4d3vm57noCnoBe2NQFsa9fgBpcP1MxPYHYMqZGAIuKCDEaqQZEzGvrKKU
- zucgEHjJgqcLxtDHbv/Ty5G9YkIwcWsaX3d9xsA9ohxz1pxv/KGO1Nmr/nvxHOgIL8eI
- wBtA==
+ bh=aTHZ5jwn+0RHFH4/dk7uWX8F0EF4dPOSIsyuKUfcy4s=;
+ b=DYgbvZ583p8jKX9Z5OhQmijpZ0CtDL/FIk8gOkmv17TJw9hfVR808PczNIfwWpWQ/p
+ kpSqMrbsLwhA55KO9J/049oxiYYK5oQZ3/3sir7aIDARN8RSDRljukXuGyTHbzBpNIrq
+ 71taUoeFvB421kVjGAnCjvE6VEcPpOFEpCthmA0VHrI/lKxmzuJgZfG32O9+22c4UfIn
+ XUyTmcjDAEsyiqVmRpffpC7zUSpz8JmPBX8keUXS5aUkvbQVplpQ9CAgx+t/FN+uGYdn
+ 4nWKfwpCMNTxlbCIIzLzgJt8Y5ad9OXcKa0hfq8fw1JQjIYyjZYJYtfjmRIWjJPo3HEC
+ otmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=bnaWHQdD1JwjghJJjYBZh+PHHu4sHQsdIK8A0Fwgh28=;
- b=dOIcU7SzsI0QGCKUEFNV/rWjmuhdWzEd36AyffbHWaazXk4ktNFgj19CmGWvw3izUL
- UCTofUFh0L09F4w3h/Qd7EM5Rfy58LmxhtrmI077bNHGEEpIgY12mRooDtgRKioqpM6j
- 97atpiBcFcWNixcLkDvh23kHQheSqpijXKwAXYuRfyLq+sGUrRWCrGzLGvO9y6P2Bk08
- hJbRjlrIBfelJvYIRVTvEG2Q5kVXt78QwSinMzCkbUZmtoOSQ4uZ0vouh9eAllwgewsp
- SNFhLAF4AL8Ou8hN5s0q9nRAoA83CgMAOj1J9AiokyMd/xOblTpucLvI1aIMYFNwok3K
- rNew==
-X-Gm-Message-State: AFqh2kpfcqmbEp6JfvoODnKwbK0chMi0hQR8DULHTB5sFyKbyCRXKmnw
- OfiuDEr1yc4mJtpdEdNdrGLi9JwmZ5qfpjBk
-X-Google-Smtp-Source: AMrXdXtBt1ITXQnf5GENiUh3Nl0BL4qklfZHxA9Cqpoiy/j1fNMgKUEGAa7M6+f2TxWzTG5LYbHGWA==
-X-Received: by 2002:a17:902:ebc9:b0:185:441e:2d7a with SMTP id
- p9-20020a170902ebc900b00185441e2d7amr74089921plg.17.1673387464610; 
- Tue, 10 Jan 2023 13:51:04 -0800 (PST)
+ bh=aTHZ5jwn+0RHFH4/dk7uWX8F0EF4dPOSIsyuKUfcy4s=;
+ b=Qv2qG3LTasfhu2quX9sljHNTIXbUhw7VG06J7Oiz8hFYULYAY8hRRMnvnJMg9T5hP8
+ qK0Y6Fm/byZr4eIXBeeXkAmgmGMsPl3m+JsttyvVbxDzhWaCVgzjDcTI0cRynDUzdF7Z
+ qRcnOb2ogk4u5CsMsbcLLkDi+KdYtx8E0TbNTc52Sl4wj74XEUDDcQqZLzABV5WyE/2m
+ ziZhqQNWwEPcjl3Mx50LhAyv6MT+JtyIpV1yprSBsq25OaEmwAh5gq3dpOek9/9Udf8A
+ gy7QKOXMoNSKnwl+X8aPHkEpTl2ics5rqVP0mjrBkbPivOdO0iG1Vz/1vFUO8HuH8qmP
+ XXFg==
+X-Gm-Message-State: AFqh2kri1+B7Zi4ExqAbIjaMe56iRPEYyFVnUyLxS+zM7r2mRMGCwewf
+ Jg4bw9fLc8pxqnOqK4N3tnC18b9RYsG2pBHY
+X-Google-Smtp-Source: AMrXdXu5ypPSt2G3smQWy17aphfudTJQ9oede0OpcKY9rqKlaVaXBAXzNCR6iSvO58fGGoSGtFhTnw==
+X-Received: by 2002:a17:902:f78e:b0:186:a43b:a5 with SMTP id
+ q14-20020a170902f78e00b00186a43b00a5mr77713255pln.13.1673387467507; 
+ Tue, 10 Jan 2023 13:51:07 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2.lan ([199.254.238.56])
  by smtp.gmail.com with ESMTPSA id
- u15-20020a1709026e0f00b00186c3af9644sm7760798plk.273.2023.01.10.13.51.02
+ u15-20020a1709026e0f00b00186c3af9644sm7760798plk.273.2023.01.10.13.51.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 10 Jan 2023 13:51:03 -0800 (PST)
+ Tue, 10 Jan 2023 13:51:06 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Robbie Harwood <rharwood@redhat.com>, Peter Jones <pjones@redhat.com>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v6 02/14] gdb: Prevent wrapping when writing to .segments.tmp
-Date: Tue, 10 Jan 2023 15:50:29 -0600
-Message-Id: <20230110215041.1247699-3-development@efficientek.com>
+Subject: [PATCH v6 03/14] gdb: If no modules have been loaded,
+ do not try to load module symbols
+Date: Tue, 10 Jan 2023 15:50:30 -0600
+Message-Id: <20230110215041.1247699-4-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20230110215041.1247699-1-development@efficientek.com>
 References: <20230110215041.1247699-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1030;
- envelope-from=development@efficientek.com; helo=mail-pj1-x1030.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62b;
+ envelope-from=development@efficientek.com; helo=mail-pl1-x62b.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -82,39 +82,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jan 2023 21:51:08 -0000
+X-List-Received-Date: Tue, 10 Jan 2023 21:51:11 -0000
 
-GDB logging is redirected to write .segments.tmp, which means that GDB
-will wrap lines longer than what it thinks is the screen width
-(typically 80 characters). When wrapping does occur it causes gmodule.pl
-to misbehave. So disable line wrapping by using GDB's "with" command so
-that its guaranteed to return the width to the previous value upon
-command completion.
-
-Also disable command tracing when dumping the module sections because
-that output will go to .segments.tmp and thus cause gmodule.pl to
-misbehave.
+This prevents load_all_modules from failing when called before any
+modules have been loaded. Failures in GDB user-defined functions cause
+any function which called them to also fail.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/gdb_grub.in | 4 ++++
- 1 file changed, 4 insertions(+)
+ grub-core/gdb_grub.in | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/grub-core/gdb_grub.in b/grub-core/gdb_grub.in
-index 4e45ad5622..edb5a8872c 100644
+index edb5a8872c..fc17e3d899 100644
 --- a/grub-core/gdb_grub.in
 +++ b/grub-core/gdb_grub.in
-@@ -22,6 +22,10 @@ define dump_module_sections_helper
+@@ -63,7 +63,9 @@ define load_all_modules
+ 		dump_module_sections $this
+ 		set $this = $this->next
+ 	end
+-	match_and_load_symbols
++	if (grub_dl_head != 0)
++		match_and_load_symbols
++	end
  end
- 
- define dump_module_sections
-+	# Set unlimited width so that lines don't get wrapped writing
-+	# to .segments.tmp
-+	with width 0 -- \
-+	with trace-commands off -- \
- 	pipe dump_module_sections_helper $arg0 | sh -c 'cat >>.segments.tmp'
- end
- document dump_module_sections
+ document load_all_modules
+ 	Load debugging information for all loaded modules.
 -- 
 2.34.1
 
