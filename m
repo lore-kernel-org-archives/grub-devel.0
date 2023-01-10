@@ -1,69 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pFMWp-0004kP-7t
-	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:31 -0500
+	id 1pFMWs-0004kw-OU
+	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFMWn-0004kB-Mf
- for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:29 -0500
-Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
+ id 1pFMWr-0004km-Hs
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:33 -0500
+Received: from mail-pj1-x102a.google.com ([2607:f8b0:4864:20::102a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFMWm-0002K8-4p
- for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:29 -0500
-Received: by mail-pl1-x62f.google.com with SMTP id d3so14632276plr.10
- for <grub-devel@gnu.org>; Tue, 10 Jan 2023 13:51:27 -0800 (PST)
+ id 1pFMWp-0002Sw-Rt
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:33 -0500
+Received: by mail-pj1-x102a.google.com with SMTP id
+ c8-20020a17090a4d0800b00225c3614161so17905652pjg.5
+ for <grub-devel@gnu.org>; Tue, 10 Jan 2023 13:51:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=EN6Ctp5r3/rmf1D5hhJZelCTxy0ez5/yW/EfBZiQo08=;
- b=4/WoII7MNKxhuAHWEL2WFh46W5+bf8HCrzl5B+3hPi1n6vyU6pbxwpQTQk4NX3qnm+
- GJ7e04hgiovyqOf3Xd3MBLFtZi4ubcOqNCtiNZ31ozisqhNwWKa5zDbnXtPELLZKPXd4
- ELAyagCsEH+xE8rJSWdoC0EleX2LT0aYfastfmW5PtzgAwBCwub6bT6GwvQTy/bg3vHT
- GstRGncncqu46fLilOvAJ3ZtME0ti7PvtHn1yWckqq1TN0ME+3zAtS0wAmgeroaVTn43
- UguHbviXaOSJ7tZ46vol81NyAlltWEN219SR5QRLN5WQgvh6rWtG2NpKiPyrtuqAzgzt
- yxqw==
+ bh=0M1jj4Rbcu3UTGDtPmaLjit/FEaoS+T6ydyfVTsMzNc=;
+ b=myRB2bvnMWNgNz/5uJZ31ZW1ZstENmOPUmpRIZCJQ4PWGgvVMY03whUdRQ0JTdjV1W
+ d4n+4gBkHVyBE4uvEXIJXAmksCrOt7315/HisPkw6X10uxPeofIbhu3pMRLcV0kbNoo/
+ ljY/1yJ3qrsffbQsxi2pr5FnUQz4DeDMzVFWEluivYrBVn/MpukkesKBX5eo5Q4HgZbx
+ GW3keI5M8nqQtFi2qLMJ6IFM6sgb93Q5qhYkGaeBpVOvGGCitBfL4N6Hn3XIoVzUSLwi
+ liv0XgsWkwioixUwEdQZd7ChzhTTZCTc3c2eD6n/E3hnQthM8bRmNsqcZxQ0qU67FRmq
+ xIAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=EN6Ctp5r3/rmf1D5hhJZelCTxy0ez5/yW/EfBZiQo08=;
- b=x7ysMxQEBJzd39/VhSZZfJWpHO3A8tMohCiyxlfKjzWF/ItKUwJoma0C50Fvloht7s
- tMvgaIUCNqJ5rW22k8R+Ril/Q6fWh9PpR6fLq4gYWqzPdy8cgOlXZ5nNXbsZ+XlkXKj8
- M7GIA6LQd9xesEVcD3jgrRJL0+0HF02TDbj84GeZF91aNZryOzbs+BcWrvowCW00dyN+
- R7nhj+7xVk0GPKArj9L1HsqOeV8HjoiwBFSSEW1OktycpKSgBEmtEvvRo+F2HNeBkBBI
- YzUuLjNGfcAFQcbOGhttoa2WTqhNEVaCi1mtROBA+Lq8tACQKzPGgDxVCEL4Q7lgiHcP
- I/Dw==
-X-Gm-Message-State: AFqh2kpnMlIXYktjRC6+1Axf/7UN6eQmXYzw8SAuVDCkDIruppDUSneI
- rkFj1D98coXkPKjFLodT+pXbKvassRSGgPR+
-X-Google-Smtp-Source: AMrXdXukN5R9ns77HnD3sLCLkbwUN4NG6h94JPWLXgkDbX93Pi0kFJBQLRNEKnYlfYuMFaJkolB6Ag==
-X-Received: by 2002:a17:902:7609:b0:194:4548:29f0 with SMTP id
- k9-20020a170902760900b00194454829f0mr2291712pll.68.1673387486944; 
- Tue, 10 Jan 2023 13:51:26 -0800 (PST)
+ bh=0M1jj4Rbcu3UTGDtPmaLjit/FEaoS+T6ydyfVTsMzNc=;
+ b=vLLqXUmPhiNT72qTkynp+Sfjrr2uuZTV2iU0R1lTnD88r+h3W+rhawbSPzjIiL9Rog
+ bwnXfJkHdyRym0k2Vx6pJEXvYPbSOuok4wWwvqCLV+OlSd7Re+Z81+Ye7w+hF2H5x3gy
+ Y+XWNd4LhpbGq4EcFeAVa/J+KHtZPzYtYfE6Raj3Ch/S+uMbqV0DO7U0jU2m2l6nVy3s
+ 96PqLinvC8GhD/T6EzjVYSNkzSlfyyIYP605pVzVI/HEkBvLFRkRDXPYKLoAvXHrmd7y
+ z/xDZ29Y2IIlU8Z5DnUrGQv2ANWCOmYsh1WpFc24MyjZ0/sUMKTCWHDkPBty6Gg3RCXy
+ C5Rw==
+X-Gm-Message-State: AFqh2krd/voyU4GP+GgxoyvpayOEBkQTlOSQdFu7u5rGzgWIqMaxwG7X
+ Pbguf/1R4aIi4/5cDF/+OnkiZkajyxYqOkc1
+X-Google-Smtp-Source: AMrXdXtUXVO8j0CQSANhj/6gohfzf/IYO5YSkSe1HkPzoZaotqHb9Q9PH7ktXJfwT22CDD+EUDw3ZA==
+X-Received: by 2002:a17:902:aa45:b0:192:86ff:c26 with SMTP id
+ c5-20020a170902aa4500b0019286ff0c26mr262627plr.66.1673387489899; 
+ Tue, 10 Jan 2023 13:51:29 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2.lan ([199.254.238.56])
  by smtp.gmail.com with ESMTPSA id
- u15-20020a1709026e0f00b00186c3af9644sm7760798plk.273.2023.01.10.13.51.24
+ u15-20020a1709026e0f00b00186c3af9644sm7760798plk.273.2023.01.10.13.51.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 10 Jan 2023 13:51:26 -0800 (PST)
+ Tue, 10 Jan 2023 13:51:29 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Robbie Harwood <rharwood@redhat.com>, Peter Jones <pjones@redhat.com>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v6 10/14] gdb: Allow running user-defined commands at GRUB
- start
-Date: Tue, 10 Jan 2023 15:50:37 -0600
-Message-Id: <20230110215041.1247699-11-development@efficientek.com>
+Subject: [PATCH v6 11/14] gdb: Fix issue with breakpoints defined before the
+ GRUB image is loaded
+Date: Tue, 10 Jan 2023 15:50:38 -0600
+Message-Id: <20230110215041.1247699-12-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20230110215041.1247699-1-development@efficientek.com>
 References: <20230110215041.1247699-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62f;
- envelope-from=development@efficientek.com; helo=mail-pl1-x62f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102a;
+ envelope-from=development@efficientek.com; helo=mail-pj1-x102a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -82,76 +83,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jan 2023 21:51:29 -0000
+X-List-Received-Date: Tue, 10 Jan 2023 21:51:33 -0000
 
-A new command, run_on_start, for things to do when just before GRUB starts
-executing. Currently, this is setting up the loading of module symbols as
-they are loaded and allowing user-defined script to be run if a command
-named "onstart" exists. A thbreak, temporary hardware breakpoint, is used
-because a software breakpoint would be overwritten when the firmware loads
-the GRUB image into memory. And it should be temporary in order to have as
-many of the limited hardware breakpoints available to the user as possible.
+On some platforms, notably x86, software breakpoints set in GDB before
+the GRUB image is loaded will be cleared when the image is loaded. This
+is because the breakpoints work by overwriting the memory of the break-
+point location with a special instruction which when hit will cause the
+debugger to stop execution. Just before execution is resumed by the
+debugger, the original instruction bytes are put back. When a breakpoint
+is set before the GRUB image is loaded, the special debugger instruction
+will be written to memory and when the GRUB image is loaded by the
+firmware, which has no knowledge of the debugger, the debugger instruction
+is overwritten. To the GDB user, GDB will show the breakpoint as set, but
+it will never be hit. Furthermore, GDB now becomes confused, such that
+even deleting and re-setting the breakpoint after the GRUB image is loaded
+will not allow for a working breakpoint.
+
+To work around this, in run_on_start, first a watchpoint is set on _start,
+which will be triggered when the firmware starts loading the GRUB image.
+When the _start watchpoint is hit, the current breakpoints are saved to a
+file and then deleted by GDB before they can be overwritten by the firmware
+and confuse GDB. Then a temporary software breakpoint is set on _start,
+which will get triggered when the firmware hands off to GRUB to execute. In
+that breakpoint load the previously saved and deleted breakpoints now that
+there is no worry of them getting overwritten by the firmware.
+
+Note that watchpoints are generally types of hardware breakpoints on x86, so
+its deleted as soon as it gets triggered so that a minimal set of hardware
+breakpoints are used, allowing more for the user.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/gdb_grub.in | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ grub-core/gdb_grub.in | 33 +++++++++++++++++++++++++++------
+ 1 file changed, 27 insertions(+), 6 deletions(-)
 
 diff --git a/grub-core/gdb_grub.in b/grub-core/gdb_grub.in
-index 18ce6b0eb2..281dfb5927 100644
+index 281dfb5927..8e89bbf368 100644
 --- a/grub-core/gdb_grub.in
 +++ b/grub-core/gdb_grub.in
-@@ -15,6 +15,8 @@ source gdb_helper.py
- define dynamic_load_symbols
- 	dynamic_load_kernel_exec_symbols $arg0
- 
-+	run_on_start
+@@ -59,14 +59,35 @@ end
+ define run_on_start
+ 	# TODO: Add check to see if _start symbol is defined, if not, then
+ 	# the symbols have not yet been loaded and this command will not work.
+-	thbreak _start
++	watch *_start
++	set $break_efi_start_bpnum = $bpnum
+ 	commands
+ 		silent
+-
+-		runtime_load_module
+-
+-		if $is_user_command("onstart")
+-			onstart
++		delete $break_efi_start_bpnum
 +
- 	# We may have been very late to loading the kernel.exec symbols and
- 	# and modules may already be loaded. So load symbols for any already
- 	# loaded.
-@@ -54,6 +56,33 @@ document runtime_load_module
- 	Load module symbols at runtime as they are loaded.
- end
- 
-+define run_on_start
-+	# TODO: Add check to see if _start symbol is defined, if not, then
-+	# the symbols have not yet been loaded and this command will not work.
-+	thbreak _start
-+	commands
-+		silent
++		# Save the breakpoints here before the GRUB image is loaded
++		# into memory, then delete them. Later they will be reloaded
++		# once the GRUB image has been loaded. This avoids the issue
++		# where the loading of the GRUB image overwrites the software
++		# breakpoints, thus confusing GDB and effectively clearing
++		# those breakpoints.
++		save breakpoints .early-breakpoints.gdb
++		delete breakpoints
 +
-+		runtime_load_module
++		tbreak _start
++		commands
++			silent
 +
-+		if $is_user_command("onstart")
-+			onstart
-+		end
-+		continue
-+	end
-+end
-+document run_on_start
-+	On some targets, such as x86_64-efi, even if you know where the
-+	firmware will load the GRUB image, you can not simply set a break
-+	point before the image is loaded because loading the image
-+	overwrites the break point in memory. So setup a hardware watch
-+	point, which does not have that problem, and if that gets triggered,
-+	then reset the break point. If a user-defined command named
-+	"onstart" exists it will be run after the start is hit.
-+	NOTE: This assumes symbols have already been correctly loaded for
-+	the EFI application.
-+end
++			# Reload the breakpoints now that the GRUB image has
++			# finished being loaded into memory.
++			source .early-breakpoints.gdb
 +
- ###
- 
- set confirm off
-@@ -71,6 +100,7 @@ if ! $runonce
- 		exec-file kernel.exec
- 	else
- 		file kernel.exec
-+		run_on_start
- 		runtime_load_module
++			runtime_load_module
++
++			if $is_user_command("onstart")
++				onstart
++			end
++			continue
+ 		end
+ 		continue
  	end
- 
 -- 
 2.34.1
 
