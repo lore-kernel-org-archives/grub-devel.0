@@ -1,64 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pFLly-0000jq-UW
-	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 16:03:06 -0500
+	id 1pFLn9-00012t-4N
+	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 16:04:19 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFLlk-0000ix-0L
- for grub-devel@gnu.org; Tue, 10 Jan 2023 16:02:52 -0500
-Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
+ id 1pFLn7-00011B-F8
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 16:04:17 -0500
+Received: from mail-pj1-x102f.google.com ([2607:f8b0:4864:20::102f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFLli-0001fA-1t
- for grub-devel@gnu.org; Tue, 10 Jan 2023 16:02:51 -0500
-Received: by mail-pj1-x1035.google.com with SMTP id q64so13701996pjq.4
- for <grub-devel@gnu.org>; Tue, 10 Jan 2023 13:02:49 -0800 (PST)
+ id 1pFLn6-0001oc-0x
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 16:04:17 -0500
+Received: by mail-pj1-x102f.google.com with SMTP id
+ o1-20020a17090a678100b00219cf69e5f0so17827949pjj.2
+ for <grub-devel@gnu.org>; Tue, 10 Jan 2023 13:04:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=jocxPlBIeyJrKygxWNwcHuEAV7FqtDKX8keF0lt6jzA=;
- b=QOztxf0gJwKplnb7BLafTaoS5/5fIE3eqHSlM6ihYfF5iMMoAZOksF3SHEBEfeydge
- 2G7BqFPIcQ8jO7BI/kIliLfSculJx7G0wHxpICEEJb8g8nwddfAWXFqg/9HsPMeF/2et
- vX6piMpUE5fb/RQLngkVKp2wBvBal/0BI0rTZobfTHDCBEN/YW6v/ePW+YNM5LckgXA0
- HkSufgYltA9jgwvxjHl7YEuAzKkUc/6z/hv0PlrWyrykmVNABi47Yo8YR2Ug8GQ4qnC6
- ijWr0V9PNiyS9EJ/r3pwdD25vfcySWSgyY93xQNQd9hIUH51cUpbe7zEGva4k7sezuE7
- DR1A==
+ bh=DY5XdgBz6o+Ng5Bwb1XWR0E4AQyoX6vxb+3Bs03+SQ0=;
+ b=wCQzhF1oU1KUAj+idhfVoxIrye0IpSg9RzpmhADvUjXEYEIT73pjO4N2qVr2lxNxsH
+ EyVTXMxfBb54/pQlY4/bRyY0MX97Fy+0VcIf4tEqDvRjPf0chbARVi1Z3skxoeskmZrA
+ KnEB2wBeyEmpNSCM65pOxGtYAUr16RpNzKzQdT7JmKjBOcCZpIavNDT3rqywfba6ORkY
+ NCZ2Uco4ewh+W+f3V4nRLXO8OLa76ZZSUgDTRC+X6wzJpdmlbCWmGVvfGIWVqqvvQaYg
+ T1H9T8Up+X01zmND8GcXCieDx+8fL/vNfcgopseJC/6VDTqTL5RxUD0tTic7pNfIE5SL
+ U/0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=jocxPlBIeyJrKygxWNwcHuEAV7FqtDKX8keF0lt6jzA=;
- b=qfNn+83ofbqlh6hJ1f18eGLRDRpDG2gV7Caqhx70g9weGr2x++OiljhwguZ9ZGa0Im
- lQS7XbKzPFi/EFmm+ssw4zVOxSldzJpdJHkqjUSCwDUStwYh8qGtI5EZe3QK6ix7emSD
- ilfCG+k6tuGsTXBEHANoLeem4o1SVuJ/LXYwVXi1lckBKO7oPaks2YJ00zWreSAOMHpQ
- bPikYBDzLVvau7unrRQ0+jMZmk0tPJ5/H8P5JrjTzopO8DFZeIMGBE45K0G15LUa3AHa
- b9kuO6MqzexNaErLl2Qxfa84xtFA51pvw1LMcvZuRiy7+3fbUHo4nxfrjb+0ndUwVtuk
- rOqA==
-X-Gm-Message-State: AFqh2ko8XoXAbRhA+ox1caAS4vvSFgV/MNdmtioydUIS/ZDOc342Iq+u
- UGH/BbAeqXFJwWujUnFQA45GMMigGOcwo4TX
-X-Google-Smtp-Source: AMrXdXvYX6azGX7w1Z26xaBFxEElIwYqruuj9jeIDhODOP5VVl607e/vhYjZV4gfdakPaZXg3h74Vg==
-X-Received: by 2002:a17:90a:65c5:b0:226:5900:f2f4 with SMTP id
- i5-20020a17090a65c500b002265900f2f4mr104446pjs.4.1673384567794; 
- Tue, 10 Jan 2023 13:02:47 -0800 (PST)
+ bh=DY5XdgBz6o+Ng5Bwb1XWR0E4AQyoX6vxb+3Bs03+SQ0=;
+ b=MoHTDj4e0yvWRWADYT+WOZaEt5gCrox76C9U+Cza1oBQ3uXlbf1Sjdr9ZhywGVFmF3
+ GwB9OOVW8snXWRuDpHKBhCu4zlWHSP2g8QDMR00ThEI4TgRgWcJsfsR2NrtZNa+kq15K
+ kEEmgwGfDv1/gmagxGV3EXcZdlSkznkeggOZNsSyySm+d7rL3dZLp3jwsRQhKrve+iEv
+ LVgEp+z77HK/XDk7GVLg1oOeMYt8dKojZ+ACr+DB0NVAtWKpj0Ow4p1H2jKENLDl9J3A
+ 3q9QImiAwtU/d5hl3/Be4FXsblf3/GwqTuX4JbE+Qc8aIfc87xWl8IZr5oq6Q0eojngr
+ garQ==
+X-Gm-Message-State: AFqh2korrf9cNjwY3NhZA3NWjoNGLUX4T9wVEGdPOzGW3ZKOvWtjl515
+ 4m3al2R6I+mj3Iwry5byL5Hc767M8xRMMgml
+X-Google-Smtp-Source: AMrXdXvPd2iVVG2WoN6KljsGWy5f4xzSF/6TqDI1AseJOccZgjXmhI9+sZwCCnD3If2NtNjYTWFvyg==
+X-Received: by 2002:a05:6a21:3a94:b0:9d:efbe:52c3 with SMTP id
+ zv20-20020a056a213a9400b0009defbe52c3mr18805514pzb.51.1673384653676; 
+ Tue, 10 Jan 2023 13:04:13 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2.lan ([199.254.238.56])
  by smtp.gmail.com with ESMTPSA id
- c5-20020a17090abf0500b001fb1de10a4dsm7468043pjs.33.2023.01.10.13.02.43
+ u9-20020a170903124900b00174c1855cd9sm8484132plh.267.2023.01.10.13.04.11
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 10 Jan 2023 13:02:46 -0800 (PST)
+ Tue, 10 Jan 2023 13:04:12 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] tests: Fix help test to reflect updated help output
-Date: Tue, 10 Jan 2023 15:02:15 -0600
-Message-Id: <20230110210215.1245916-1-development@efficientek.com>
+Subject: [PATCH] gdbstub: Unregister gdbstub_break when unloading module
+Date: Tue, 10 Jan 2023 15:03:59 -0600
+Message-Id: <20230110210359.1245976-1-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
- envelope-from=development@efficientek.com; helo=mail-pj1-x1035.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102f;
+ envelope-from=development@efficientek.com; helo=mail-pj1-x102f.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -77,31 +78,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jan 2023 21:02:52 -0000
-
-Commit f5759a878 (normal/help: Add paging instructions to normal and help
-prompts) changed the output of the help command, which broke the help
-test. This change allows the test to pass.
+X-List-Received-Date: Tue, 10 Jan 2023 21:04:18 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/help_test.in | 3 +++
- 1 file changed, 3 insertions(+)
+ grub-core/gdb/gdb.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tests/help_test.in b/tests/help_test.in
-index b08cf20138..630e9860ae 100644
---- a/tests/help_test.in
-+++ b/tests/help_test.in
-@@ -8,6 +8,9 @@ Show a help message.
- 
- -h, --help              Display this help and exit.
- -u, --usage             Display the usage of this command and exit.
-+
-+
-+To enable less(1)-like paging, \"set pager=1\".
- Hello World"
- outpu="$(echo 'help help; hello' | @builddir@/grub-shell)"
- 
+diff --git a/grub-core/gdb/gdb.c b/grub-core/gdb/gdb.c
+index 1818cb6f8e..9e091ee1bc 100644
+--- a/grub-core/gdb/gdb.c
++++ b/grub-core/gdb/gdb.c
+@@ -98,6 +98,7 @@ GRUB_MOD_INIT (gdb)
+ GRUB_MOD_FINI (gdb)
+ {
+   grub_unregister_command (cmd);
++  grub_unregister_command (cmd_break);
+   grub_unregister_command (cmd_stop);
+   grub_gdb_idtrestore ();
+ }
 -- 
 2.34.1
 
