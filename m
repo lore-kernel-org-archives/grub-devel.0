@@ -1,69 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pFMWj-0004j4-Jb
-	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:25 -0500
+	id 1pFMWm-0004jl-3Q
+	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFMWi-0004iw-Et
- for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:24 -0500
-Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
+ id 1pFMWl-0004jW-DT
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:27 -0500
+Received: from mail-pl1-x62b.google.com ([2607:f8b0:4864:20::62b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFMWg-0002KW-If
- for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:24 -0500
-Received: by mail-pl1-x634.google.com with SMTP id 17so14700027pll.0
- for <grub-devel@gnu.org>; Tue, 10 Jan 2023 13:51:22 -0800 (PST)
+ id 1pFMWj-0002LH-A1
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:27 -0500
+Received: by mail-pl1-x62b.google.com with SMTP id w3so14666095ply.3
+ for <grub-devel@gnu.org>; Tue, 10 Jan 2023 13:51:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=u439wk7cguVg2tcZA7mNIk4U80EvNQe+qZKFxcqRGbw=;
- b=LmfV2Io69df3AaDgK1rO62KIkPUy7AAfVMzT/kJqrUUSReXmJQkF6uI/wU/MFPbULa
- SDJdhAof7NqxLZqCpdStWLC19QkkxQcUXpGp/gJ5STk9XTWYU+Kn3Xc2b5YEoe+cuftZ
- sqMN5E0DmrzbtqQTjv3YAn503/gUcH0swN/6s0zAUYnQHpTif4kUpRwuQbp8xmZqqYU6
- Udf2nVeA5/4E+RgrwiDEpOwnnlJN0ZIvngZBfbCM3vX68yxXVi7XEG+JqsNwNT42g+A7
- Ha0s8dGCkPoCDQ9AnmO7T/YO7BTDzvZhz/Kn/0bEfUgD5Q5zVxxpXFhpmuS/UffT8An/
- MdeA==
+ bh=/kzeN8dk1p1VroCy8ZCetkVCOJ9jHvulgHbN2kiY3js=;
+ b=BJRe6iYhS7tdJ1XH3MO0jXWBRQTyIOUpc7hBCJCIC9Vtdm69xcWLTH1fTHoImhH12T
+ /VC2PDfO3HgDFHno1M4XmJ1KHm8d8pgTQYwBPCi/dvs4GHLsEBoYOoL7MC1KeeyWx1TC
+ L6trkDs4vLoeUBkumnWz2tON5gqHxB5RvikrDqwogPPMH5xdR8wh4A62j5PwqaWsXb3A
+ TdpKYRzwKczLKt4z4wXgmx+UT7bU/QYNzi2oFSfK0LHJaTWD1TONVwZenzcqU2JJ1N34
+ DOQIuMg3Di9XhiIE/Z81S1vFBRbe+zhgbGcanYglNrG1lfAydBpijSlbf6KaDwZEzRjr
+ tj6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=u439wk7cguVg2tcZA7mNIk4U80EvNQe+qZKFxcqRGbw=;
- b=g/s9TBLerar58vnCp/7BKls4OzbmrTh1oRz4R9f5GyweE2Xmoq218zTpUsxQCIUG4+
- lE2oUSNc1/r2EMPZJQRvvMFBmVjiJCEGqt3xnhRwnyFUf4X2lGZBUR7lJp46jYxA5wN1
- LaImSupeAq2S4SrUXpBAiv01UqNLD6E2aJXP00jWR0tw1ZPRHMdWjYafadxStlpFTnZC
- 05saBv4ZNhpKVyZWLQ+3eWMIPpqCdk/ZdDON8GiFFWZ2byjBC8KW4yYOr3yyoKvBeq8G
- unMNx2B1bjYMSXXT27K4EGVKAhlzsNCrqBNvJinLXrOhFZbFarfDd1UHhN2Y9pBpFKpN
- Tl9g==
-X-Gm-Message-State: AFqh2koPpl2LZCaczGOb7Ha5Ka0SaHoGEl/yGsFB7DdysXcPHd0YeJSi
- fREti2577jxhg1XbcQPYAXQln6oNyLv51jdu
-X-Google-Smtp-Source: AMrXdXsZ+jk80/yzHAaCzX1MoYiJYWSf0oPFewxJU7Pbc9QL2aqTbkgckv4fWAFzmgxFIRqTqVqIHg==
-X-Received: by 2002:a17:903:3311:b0:189:9cfd:be73 with SMTP id
- jk17-20020a170903331100b001899cfdbe73mr72038424plb.44.1673387481225; 
- Tue, 10 Jan 2023 13:51:21 -0800 (PST)
+ bh=/kzeN8dk1p1VroCy8ZCetkVCOJ9jHvulgHbN2kiY3js=;
+ b=LWNZC65VtV6wJ0phacJdSE8NVCa0i1qr9jb4HwFlLQcl0OKE8hWZxpzNyzeRi2PB/u
+ ePUj7LZsx/GZJkhvxi72tolhE677UwY2YElJDMqI/umzZGmdy+OCeoE2vHgZH1IEifGp
+ hdsInWkw8xrgI6RmSaTxg9lQsK9Cd1MvQ83llDs0DFi4hNnvhRuuBnkEOmdv5M2+1IEp
+ DXGocyl43WZChUGUB0rKG56L+y4oahYW+lJ7KfYw4Hge4+ESIIXM/tvDRFT/eKQVmfqe
+ lIHHTxi+BheVqA5dqVbopNvGBjYH/YTJSyC+F+woASKPF98KDdcziYnvWRkulF42X8Zt
+ lSiQ==
+X-Gm-Message-State: AFqh2kpu+S3lAL5gZldSwA+hAAlNdgjdJPhxDVSkalEa/LwPVFI+UsvX
+ gWKUskCM4NMbQEoLkLmPnJnzzF/mT7Lj2VfL
+X-Google-Smtp-Source: AMrXdXub1azD1EPRUUkqsk0vU4PKK8R4l0L/Wuo8utDzi7Dg5t2blwnPaVekvlDWlCPYeIrNAfcjfg==
+X-Received: by 2002:a17:902:7c08:b0:193:13fc:8840 with SMTP id
+ x8-20020a1709027c0800b0019313fc8840mr16198748pll.21.1673387483958; 
+ Tue, 10 Jan 2023 13:51:23 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2.lan ([199.254.238.56])
  by smtp.gmail.com with ESMTPSA id
- u15-20020a1709026e0f00b00186c3af9644sm7760798plk.273.2023.01.10.13.51.19
+ u15-20020a1709026e0f00b00186c3af9644sm7760798plk.273.2023.01.10.13.51.21
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 10 Jan 2023 13:51:20 -0800 (PST)
+ Tue, 10 Jan 2023 13:51:23 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Robbie Harwood <rharwood@redhat.com>, Peter Jones <pjones@redhat.com>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v6 08/14] gdb: Add functions to make loading from dynamically
- positioned targets easier
-Date: Tue, 10 Jan 2023 15:50:35 -0600
-Message-Id: <20230110215041.1247699-9-development@efficientek.com>
+Subject: [PATCH v6 09/14] gdb: Add more support for debugging on EFI platforms
+Date: Tue, 10 Jan 2023 15:50:36 -0600
+Message-Id: <20230110215041.1247699-10-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20230110215041.1247699-1-development@efficientek.com>
 References: <20230110215041.1247699-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::634;
- envelope-from=development@efficientek.com; helo=mail-pl1-x634.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::62b;
+ envelope-from=development@efficientek.com; helo=mail-pl1-x62b.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -82,164 +81,253 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jan 2023 21:51:24 -0000
+X-List-Received-Date: Tue, 10 Jan 2023 21:51:27 -0000
 
-Many targets, such as EFI, load GRUB at addresses that are determined at
-runtime. So the load addresses in kernel.exec will almost certainly be
-wrong. Given the address of the start of the text segment, these
-functions will tell GDB to load the symbols at the proper locations. It
-is left up to the user to determine how to get the text address of the
-loaded GRUB image.
+If the configure option --enable-efi-debug is given, then enable the
+printing early in EFI startup of the command needed to load symbols for
+the GRUB EFI kernel. This is needed because EFI firmware determines where
+to load the GRUB EFI at runtime, and so the relevant addresses are not
+known ahead of time. This is not printed when secure boot is enabled.
 
+The command is a custom command defined in the gdb_grub GDB script. So
+GDB should be started with the script as an argument to the -x option or
+sourced into an active GDB session before running the outputted command.
+
+Also a command named "gdbinfo" is enabled which allows the user to print
+the gdb command string on-demand, which can be valuable as the printing
+early in EFI startup is quickly replaced by other text. So if using a
+physical screen it may appear too briefly to be registered.
+
+Co-developed-by: Peter Jones <pjones@redhat.com>
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/gdb_grub.in      | 21 ++++++++-
- grub-core/gdb_helper.py.in | 87 ++++++++++++++++++++++++++++++++++++++
- 2 files changed, 107 insertions(+), 1 deletion(-)
+ config.h.in                 |  3 +++
+ configure.ac                | 11 ++++++++++
+ grub-core/Makefile.core.def |  1 +
+ grub-core/kern/efi/debug.c  | 40 ++++++++++++++++++++++++++++++++++
+ grub-core/kern/efi/efi.c    |  4 ++--
+ grub-core/kern/efi/init.c   |  7 +++++-
+ include/grub/efi/debug.h    | 43 +++++++++++++++++++++++++++++++++++++
+ include/grub/efi/efi.h      |  2 +-
+ 8 files changed, 107 insertions(+), 4 deletions(-)
+ create mode 100644 grub-core/kern/efi/debug.c
+ create mode 100644 include/grub/efi/debug.h
 
-diff --git a/grub-core/gdb_grub.in b/grub-core/gdb_grub.in
-index fc201204de..18ce6b0eb2 100644
---- a/grub-core/gdb_grub.in
-+++ b/grub-core/gdb_grub.in
-@@ -1,6 +1,6 @@
- ###
- ### Load debuging information about GNU GRUB 2 modules into GDB
--### automatically. Needs readelf, Python and gdb_helper.py script
-+### automatically. Needs readelf, objdump, Python and gdb_helper.py script
- ###
- ### Has to be launched from the writable and trusted
- ### directory containing *.image and *.module
-@@ -12,6 +12,25 @@
- source gdb_helper.py
+diff --git a/config.h.in b/config.h.in
+index 4d1e50eba7..9f88be1593 100644
+--- a/config.h.in
++++ b/config.h.in
+@@ -13,6 +13,9 @@
+ #define MM_DEBUG @MM_DEBUG@
+ #endif
  
++/* Define to 1 to enable printing of gdb command to load module symbols.  */
++#define PRINT_GDB_SYM_LOAD_CMD @EFI_DEBUG@
++
+ /* Define to 1 to enable disk cache statistics.  */
+ #define DISK_CACHE_STATS @DISK_CACHE_STATS@
+ #define BOOT_TIME_STATS @BOOT_TIME_STATS@
+diff --git a/configure.ac b/configure.ac
+index 93626b7982..4bf477b072 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -1521,6 +1521,17 @@ else
+ fi
+ AC_SUBST([MM_DEBUG])
  
-+define dynamic_load_symbols
-+	dynamic_load_kernel_exec_symbols $arg0
++# EFI debugging.
++AC_ARG_ENABLE([efi-debug],
++	      AS_HELP_STRING([--enable-efi-debug],
++                             [include aides for debugging the EFI binary]))
++if test x$enable_efi_debug = xyes; then
++  EFI_DEBUG=1
++else
++  EFI_DEBUG=0
++fi
++AC_SUBST([EFI_DEBUG])
 +
-+	# We may have been very late to loading the kernel.exec symbols and
-+	# and modules may already be loaded. So load symbols for any already
-+	# loaded.
-+	load_all_modules
-+
-+	if $is_grub_loaded()
-+		runtime_load_module
-+	end
-+end
-+document dynamic_load_symbols
-+	Load debugging symbols from kernel.exec and any loaded modules given
-+	the address of the .text segment of the UEFI binary in memory. Also
-+	setup session to automatically load module symbols for modules loaded
-+	in the future.
-+end
-+
- define load_all_modules
- 	set $this = grub_dl_head
- 	while ($this != 0)
-diff --git a/grub-core/gdb_helper.py.in b/grub-core/gdb_helper.py.in
-index 4306ef448a..8d5ee1d292 100644
---- a/grub-core/gdb_helper.py.in
-+++ b/grub-core/gdb_helper.py.in
-@@ -4,6 +4,23 @@ import subprocess
+ AC_ARG_ENABLE([cache-stats],
+ 	      AS_HELP_STRING([--enable-cache-stats],
+                              [enable disk cache statistics collection]))
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index d216a79e83..0ca102ad79 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -206,6 +206,7 @@ kernel = {
  
- ##### Convenience functions #####
+   efi = disk/efi/efidisk.c;
+   efi = kern/efi/efi.c;
++  efi = kern/efi/debug.c;
+   efi = kern/efi/init.c;
+   efi = kern/efi/mm.c;
+   efi = term/efi/console.c;
+diff --git a/grub-core/kern/efi/debug.c b/grub-core/kern/efi/debug.c
+new file mode 100644
+index 0000000000..c4f5561587
+--- /dev/null
++++ b/grub-core/kern/efi/debug.c
+@@ -0,0 +1,40 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++/* debug.c - aides for debugging the EFI application */
++
++#include <grub/efi/debug.h>
++#include <grub/command.h>
++#include <grub/i18n.h>
++
++__attribute__ ((unused)) static grub_err_t
++grub_cmd_gdbinfo (struct grub_command *cmd __attribute__ ((unused)),
++		  int argc __attribute__ ((unused)),
++		  char **args __attribute__ ((unused)))
++{
++  grub_efi_print_gdb_info ();
++  return 0;
++}
++
++void
++grub_efi_register_debug_commands (void)
++{
++#if PRINT_GDB_SYM_LOAD_CMD
++  grub_register_command_lockdown ("gdbinfo", grub_cmd_gdbinfo, 0,
++				  N_("Print infomation useful for GDB debugging"));
++#endif
++}
+diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+index cf49d6357e..17bd06f7e6 100644
+--- a/grub-core/kern/efi/efi.c
++++ b/grub-core/kern/efi/efi.c
+@@ -299,7 +299,7 @@ grub_efi_get_variable (const char *var, const grub_efi_guid_t *guid,
+ /* Search the mods section from the PE32/PE32+ image. This code uses
+    a PE32 header, but should work with PE32+ as well.  */
+ grub_addr_t
+-grub_efi_modules_addr (void)
++grub_efi_section_addr (const char *section_name)
+ {
+   grub_efi_loaded_image_t *image;
+   struct grub_msdos_image_header *header;
+@@ -328,7 +328,7 @@ grub_efi_modules_addr (void)
+        i < coff_header->num_sections;
+        i++, section++)
+     {
+-      if (grub_strcmp (section->name, "mods") == 0)
++      if (grub_strcmp (section->name, section_name) == 0)
+ 	break;
+     }
  
-+class IsGrubLoaded (gdb.Function):
-+  """Return 1 if GRUB has been loaded in memory, otherwise 0.
-+The hueristic used is checking if the first 4 bytes of the memory pointed
-+to by the _start symbol are not 0. This is true for QEMU on the first run
-+of GRUB. This may not be true on physical hardware, where memory is not
-+necessarily cleared on soft reset. This may not also be true in QEMU on
-+soft resets. Also this many not be true when chainloading GRUB.
-+"""
-+
-+  def __init__ (self):
-+    super (IsGrubLoaded, self).__init__ ("is_grub_loaded")
-+
-+  def invoke (self):
-+    return int (gdb.parse_and_eval ("*(int *) _start")) != 0
-+
-+is_grub_loaded = IsGrubLoaded ()
-+
- class IsUserCommand (gdb.Function):
-   """Set the second argument to true value if first argument is the name
- of a user-defined command.
-@@ -24,6 +41,76 @@ is_user_command = IsUserCommand ()
+diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
+index b67bc73a1b..edacaddf06 100644
+--- a/grub-core/kern/efi/init.c
++++ b/grub-core/kern/efi/init.c
+@@ -19,6 +19,7 @@
  
- ##### Commands #####
+ #include <grub/efi/efi.h>
+ #include <grub/efi/console.h>
++#include <grub/efi/debug.h>
+ #include <grub/efi/disk.h>
+ #include <grub/efi/sb.h>
+ #include <grub/lockdown.h>
+@@ -104,7 +105,7 @@ grub_addr_t grub_modbase;
+ void
+ grub_efi_init (void)
+ {
+-  grub_modbase = grub_efi_modules_addr ();
++  grub_modbase = grub_efi_section_addr ("mods");
+   /* First of all, initialize the console so that GRUB can display
+      messages.  */
+   grub_console_init ();
+@@ -123,11 +124,15 @@ grub_efi_init (void)
+       grub_lockdown ();
+       grub_shim_lock_verifier_setup ();
+     }
++  else
++    grub_efi_print_gdb_info ();
  
-+# Loading symbols is complicated by the fact that kernel.exec is an ELF
-+# ELF binary, but the UEFI runtime is PE32+. All the data sections of
-+# the ELF binary are concatenated (accounting for ELF section alignment)
-+# and put into one .data section of the PE32+ runtime image. So given
-+# the load address of the .data PE32+ section we can determine the
-+# addresses each ELF data section maps to. The UEFI application is
-+# loaded into memory just as it is laid out in the file. It is not
-+# assumed that the binary is available, but it is known that the .text
-+# section directly precedes the .data section and that .data is EFI
-+# page aligned. Using this, the .data offset can be found from the .text
-+# address.
-+class GrubLoadKernelExecSymbols (gdb.Command):
-+  """Load debugging symbols from kernel.exec given the address of the
-+.text segment of the UEFI binary in memory."""
+   efi_call_4 (grub_efi_system_table->boot_services->set_watchdog_timer,
+ 	      0, 0, 0, NULL);
+ 
+   grub_efidisk_init ();
 +
-+  PE_SECTION_ALIGN = 12
++  grub_efi_register_debug_commands ();
+ }
+ 
+ void (*grub_efi_net_config) (grub_efi_handle_t hnd,
+diff --git a/include/grub/efi/debug.h b/include/grub/efi/debug.h
+new file mode 100644
+index 0000000000..25414b78d9
+--- /dev/null
++++ b/include/grub/efi/debug.h
+@@ -0,0 +1,43 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++/* debug.h - declare variables and functions for EFI debugging support */
 +
-+  def __init__ (self):
-+    super (GrubLoadKernelExecSymbols, self).__init__ ("dynamic_load_kernel_exec_symbols",
-+						      gdb.COMMAND_USER,
-+						      gdb.COMPLETE_EXPRESSION)
++#ifndef GRUB_EFI_DEBUG_HEADER
++#define GRUB_EFI_DEBUG_HEADER	1
 +
-+  def invoke (self, arg, from_tty):
-+    self.dont_repeat ()
-+    args = gdb.string_to_argv (arg)
-+
-+    if len (args) != 1:
-+      raise RuntimeError ("dynamic_load_kernel_exec_symbols expects exactly one argument")
-+
-+    sections = self.parse_objdump_sections ("kernel.exec")
-+    pe_text = args[0]
-+    text_size = [s['size'] for s in sections if s['name'] == '.text'][0]
-+    pe_data_offset = self.alignup (text_size, self.PE_SECTION_ALIGN)
-+
-+    sym_load_cmd_parts = ["add-symbol-file", "kernel.exec", pe_text]
-+    offset = 0
-+    for section in sections:
-+      if 'DATA' in section["flags"] or section["name"] == ".bss":
-+        offset = self.alignup (offset, section["align"])
-+        sym_load_cmd_parts.extend (["-s", section["name"], "(%s+0x%x+0x%x)" % (pe_text, pe_data_offset, offset)])
-+        offset += section["size"]
-+    gdb.execute (' '.join (sym_load_cmd_parts))
-+
-+  @staticmethod
-+  def parse_objdump_sections (filename):
-+    fields = ("idx", "name", "size", "vma", "lma", "fileoff", "align")
-+    re_section = re.compile ("^\s*" + "\s+".join(["(?P<%s>\S+)" % f for f in fields]))
-+    c = subprocess.run (["objdump", "-h", filename], text=True, capture_output=True)
-+    section_lines = c.stdout.splitlines ()[5:]
-+    sections = []
-+
-+    for i in range (len (section_lines) >> 1):
-+      m = re_section.match (section_lines[i * 2])
-+      s = dict (m.groupdict ())
-+      for f in ("size", "vma", "lma", "fileoff"):
-+        s[f] = int (s[f], 16)
-+      s["idx"] = int (s["idx"])
-+      s["align"] = int (s["align"].split ("**", 1)[1])
-+      s["flags"] = section_lines[(i * 2) + 1].strip ().split (", ")
-+      sections.append (s)
-+    return sections
-+
-+  @staticmethod
-+  def alignup (addr, align):
-+    pad = (addr % (1 << align)) and 1 or 0
-+    return ((addr >> align) + pad) << align
-+
-+dynamic_load_kernel_exec_symbols = GrubLoadKernelExecSymbols ()
++#include <grub/efi/efi.h>
++#include <grub/misc.h>
 +
 +
- class GrubLoadModuleSymbols (gdb.Command):
-   """Load module symbols at correct locations.
- Takes one argument which is a pointer to a grub_dl_t struct."""
++void grub_efi_register_debug_commands (void);
++
++static inline void
++grub_efi_print_gdb_info (void)
++{
++#if PRINT_GDB_SYM_LOAD_CMD
++  grub_addr_t text;
++
++  text = grub_efi_section_addr (".text");
++  if (!text)
++    return;
++
++  grub_printf ("dynamic_load_symbols %p\n", (void *)text);
++#endif
++}
++
++#endif /* ! GRUB_EFI_DEBUG_HEADER */
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index e61272de53..586ac856b5 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -109,7 +109,7 @@ grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
+                                            char *args);
+ #endif
+ 
+-grub_addr_t grub_efi_modules_addr (void);
++grub_addr_t grub_efi_section_addr (const char *section);
+ 
+ void grub_efi_mm_init (void);
+ void grub_efi_mm_fini (void);
 -- 
 2.34.1
 
