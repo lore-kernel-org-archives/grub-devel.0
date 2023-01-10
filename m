@@ -1,71 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pFKWC-0001nq-9a
-	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 14:42:44 -0500
+	id 1pFLly-0000jq-UW
+	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 16:03:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFKWA-0001ni-Si
- for grub-devel@gnu.org; Tue, 10 Jan 2023 14:42:43 -0500
-Received: from mail-il1-x133.google.com ([2607:f8b0:4864:20::133])
+ id 1pFLlk-0000ix-0L
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 16:02:52 -0500
+Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFKW8-0003Mr-E8
- for grub-devel@gnu.org; Tue, 10 Jan 2023 14:42:42 -0500
-Received: by mail-il1-x133.google.com with SMTP id m15so6943120ilq.2
- for <grub-devel@gnu.org>; Tue, 10 Jan 2023 11:42:39 -0800 (PST)
+ id 1pFLli-0001fA-1t
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 16:02:51 -0500
+Received: by mail-pj1-x1035.google.com with SMTP id q64so13701996pjq.4
+ for <grub-devel@gnu.org>; Tue, 10 Jan 2023 13:02:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=D5d64gKSPMNCWI6cEg3i9+pSIJzhATnPxKr+JsA/04U=;
- b=2U1jBws/vXtfTMr9G5JPqEGEyvvB0u5x/6HyAr1omvJF9KMBrnpQgIz7+YqyMI8qzg
- OJfcYiv4D3aTBJG700bmYf6mTcG2vVMnCISqwtP7VLEp6YpFjzZ0HRhRlTdotzZZFCOM
- xQVdZJEiUw0PeGgpiGZYeAxUVT6wkVC/Go72rsm9xoG68DEOJCnvTL0/ZzsrdoQcTiqG
- 7E86opG2Jyhtn4S5n2WR11iAWTdgFR9yfR1KQd7CvzbfaS1A0uzBwkmzSEiFo2mpi0Zc
- A/14hnkQonJn3duqCe9wRuXeBTh9RG8WlIHifS9OhzwFIx/hzLv135elIjFC2iyAq9iz
- JQ5Q==
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=jocxPlBIeyJrKygxWNwcHuEAV7FqtDKX8keF0lt6jzA=;
+ b=QOztxf0gJwKplnb7BLafTaoS5/5fIE3eqHSlM6ihYfF5iMMoAZOksF3SHEBEfeydge
+ 2G7BqFPIcQ8jO7BI/kIliLfSculJx7G0wHxpICEEJb8g8nwddfAWXFqg/9HsPMeF/2et
+ vX6piMpUE5fb/RQLngkVKp2wBvBal/0BI0rTZobfTHDCBEN/YW6v/ePW+YNM5LckgXA0
+ HkSufgYltA9jgwvxjHl7YEuAzKkUc/6z/hv0PlrWyrykmVNABi47Yo8YR2Ug8GQ4qnC6
+ ijWr0V9PNiyS9EJ/r3pwdD25vfcySWSgyY93xQNQd9hIUH51cUpbe7zEGva4k7sezuE7
+ DR1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=D5d64gKSPMNCWI6cEg3i9+pSIJzhATnPxKr+JsA/04U=;
- b=voOdGEavH7049xNwsutHmOU2s9BJvsd5XocH6v1qfJheockuXJezkVe6Ioo+VLoAqh
- LRU4l88J6WRY9vPAJ64M+YVfhxF5hdhkBxKNqPNyFMI/weTO304aKTZks3kOOOI7p6do
- 5Q/zbIGEZyg6iOEFdGsTvDZdak66YejowruwJ0KM3p+rRmJmq7TYgZ18yuTszcg1CzYJ
- PXEzu5coTmgLyPztDPYGXrYgWJpMUIo93U2emTAG+UcohxJ8RB7bg5hiYG15StabngEt
- MfBKD7w/JdCtMKTQOvJBYukG8uOD+N4Gqn6cZir0F9j1kMrZ+sZqwYU2VCjQr5Jd0Y+9
- yDQw==
-X-Gm-Message-State: AFqh2kp2qCSPj+veDSHRXlicbgGsoe0J8JTZFHrX1WOSoK2K6CtElKQF
- 4RuSz32F5j+41FZ1ywe+uWxKCg==
-X-Google-Smtp-Source: AMrXdXu4zpqMynWOKYpIE2t8Ov+iEBRdREUSKq6dhj6I3Yxcs4A/cA34YLecmlgfpILpHxZnwz+/IA==
-X-Received: by 2002:a92:1e04:0:b0:30d:1415:aee8 with SMTP id
- e4-20020a921e04000000b0030d1415aee8mr20514569ile.6.1673379758677; 
- Tue, 10 Jan 2023 11:42:38 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([199.254.238.56])
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=jocxPlBIeyJrKygxWNwcHuEAV7FqtDKX8keF0lt6jzA=;
+ b=qfNn+83ofbqlh6hJ1f18eGLRDRpDG2gV7Caqhx70g9weGr2x++OiljhwguZ9ZGa0Im
+ lQS7XbKzPFi/EFmm+ssw4zVOxSldzJpdJHkqjUSCwDUStwYh8qGtI5EZe3QK6ix7emSD
+ ilfCG+k6tuGsTXBEHANoLeem4o1SVuJ/LXYwVXi1lckBKO7oPaks2YJ00zWreSAOMHpQ
+ bPikYBDzLVvau7unrRQ0+jMZmk0tPJ5/H8P5JrjTzopO8DFZeIMGBE45K0G15LUa3AHa
+ b9kuO6MqzexNaErLl2Qxfa84xtFA51pvw1LMcvZuRiy7+3fbUHo4nxfrjb+0ndUwVtuk
+ rOqA==
+X-Gm-Message-State: AFqh2ko8XoXAbRhA+ox1caAS4vvSFgV/MNdmtioydUIS/ZDOc342Iq+u
+ UGH/BbAeqXFJwWujUnFQA45GMMigGOcwo4TX
+X-Google-Smtp-Source: AMrXdXvYX6azGX7w1Z26xaBFxEElIwYqruuj9jeIDhODOP5VVl607e/vhYjZV4gfdakPaZXg3h74Vg==
+X-Received: by 2002:a17:90a:65c5:b0:226:5900:f2f4 with SMTP id
+ i5-20020a17090a65c500b002265900f2f4mr104446pjs.4.1673384567794; 
+ Tue, 10 Jan 2023 13:02:47 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2.lan ([199.254.238.56])
  by smtp.gmail.com with ESMTPSA id
- b4-20020a92c844000000b002f4d91546fbsm3805354ilq.6.2023.01.10.11.42.36
+ c5-20020a17090abf0500b001fb1de10a4dsm7468043pjs.33.2023.01.10.13.02.43
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 10 Jan 2023 11:42:38 -0800 (PST)
-Date: Tue, 10 Jan 2023 13:42:29 -0600
+ Tue, 10 Jan 2023 13:02:46 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
-To: Zhang Boyang <zhangboyang.id@gmail.com>
-Cc: grub-devel@gnu.org, dkiper@net-space.pl, rharwood@redhat.com,
- pete@akeo.ie, scdbackup@gmx.net, didier@slint.fr
-Subject: Re: [RFC PATCH v2 1/1] kern/dl: Add module version check
-Message-ID: <20230110134229.2a32a0aa@crass-HP-ZBook-15-G2>
-In-Reply-To: <788ab27b-e708-8de4-a980-20b9e612af7a@gmail.com>
-References: <20221221121157.121707-1-zhangboyang.id@gmail.com>
- <20221222003142.7f6b96d0@crass-HP-ZBook-15-G2>
- <788ab27b-e708-8de4-a980-20b9e612af7a@gmail.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: [PATCH] tests: Fix help test to reflect updated help output
+Date: Tue, 10 Jan 2023 15:02:15 -0600
+Message-Id: <20230110210215.1245916-1-development@efficientek.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::133;
- envelope-from=development@efficientek.com; helo=mail-il1-x133.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
+ envelope-from=development@efficientek.com; helo=mail-pj1-x1035.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -84,94 +77,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jan 2023 19:42:43 -0000
+X-List-Received-Date: Tue, 10 Jan 2023 21:02:52 -0000
 
-On Fri, 23 Dec 2022 16:18:43 +0800
-Zhang Boyang <zhangboyang.id@gmail.com> wrote:
+Commit f5759a878 (normal/help: Add paging instructions to normal and help
+prompts) changed the output of the help command, which broke the help
+test. This change allows the test to pass.
 
-> Hi,
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ tests/help_test.in | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Hi, sorry I missed this til now.
+diff --git a/tests/help_test.in b/tests/help_test.in
+index b08cf20138..630e9860ae 100644
+--- a/tests/help_test.in
++++ b/tests/help_test.in
+@@ -8,6 +8,9 @@ Show a help message.
+ 
+ -h, --help              Display this help and exit.
+ -u, --usage             Display the usage of this command and exit.
++
++
++To enable less(1)-like paging, \"set pager=1\".
+ Hello World"
+ outpu="$(echo 'help help; hello' | @builddir@/grub-shell)"
+ 
+-- 
+2.34.1
 
-> On 2022/12/22 14:31, Glenn Washburn wrote:
-> > On Wed, 21 Dec 2022 20:11:57 +0800
-> > Zhang Boyang <zhangboyang.id@gmail.com> wrote:
-> >> +      grub_printf_ (N_("warning: module %.63s has incorrect
-> >> version: %.63s != %s\n"),
-> >> +		    mod->name, modver, PACKAGE_VERSION);
-> > 
-> > I don't quite like this, but I could live with it. I mostly don't
-> > like it because I don't want to get spammed with a lot of these
-> > warning messages. But maybe this is the best of the bad set of
-> > options.
-> > 
-> 
-> I sent a V3 patch at 
-> https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00280.html ,
-> in which can disable this warning at build time, however I personally
-> don't like it.
-> 
-> I think preloading modules is a good solution for you. e.g. run
-> `insmod foobar` before switching $root/$prefix. This also eliminate
-> the possibility of GRUB crashing because of mismatched modules. For a 
-> comprehensive list of modules, please see $GRUB_MODULES in 
-> https://salsa.debian.org/grub-team/grub/-/blob/master/debian/build-efi-images
-> 
-> If you think this solution is good to you, I want to drop V3 and
-> submit a improved V2 as V4, because it's cleaner.
-
-I don't like that because it requires a priori knowledge of what
-modules are being loaded in the sourced config file. However, I do
-already preload some modules. Perhaps out of scope for this
-patch, but I've been thinking about have a variable modules_prefix,
-which is used only to load modules, or some way of decoupling the
-module load path from $root. Then I can set that and not worry about how
-$root is changed in the script.
-
-> > One thing to note is I believe that this will take GRUB out
-> > of graphical mode and put it into text mode. This doesn't affect me
-> > (right now) though.
-> > 
-> 
-> I tested on i386-pc and x86_64-efi and there is no such behavior.
-
-Your test was with loading a mismatched module, where the warning is
-triggered?
-
-> > Another thing is that, for the use case of loading a grub.cfg from a
-> > different GRUB installation, this message from version mismatched
-> > modules loaded in the sourcing of the script will be displayed for a
-> > fraction of a second until the menu from the sourced grub.cfg is
-> > displayed. So it may not be helpful for the user.
-> > 
-> 
-> What about adding a 100ms sleep when the warning is displayed? By the 
-> way, this can also be workaround by preloading modules.
-
-Is that long enough to make it readable? It would be nice if GRUB had
-a log buffer for the debug log messages. Then it could be put in the
-debug log and the user could see that there was a version mismatch.
-
-Anyway, since its just a warning message an doesn't prevent the module
-from loading (when not in lockdown), its not really worse than the
-current state. Except for getting spammed, which isn't a huge deal. So I
-can live with this implementation.
-
-Glenn
-
-> 
-> > This isn't likely an issue for loopback.cfg because usually the
-> > module loading is done implicitly and all the commands are
-> > generally inside the menu entries. In this case, printing to the
-> > screen seems like a good idea because directly after the module
-> > loading the commands will run, which might crash GRUB. So if the
-> > crash hangs the machine the user will see this message and have a
-> > clue.
-> >
-> 
-> Best Regards,
-> Zhang Boyang
-> 
-> > Glenn
-> > 
 
