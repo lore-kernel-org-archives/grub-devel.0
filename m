@@ -1,69 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pFMo8-0005NU-Vg
-	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 17:09:25 -0500
+	id 1pFMoB-0005Nv-9k
+	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 17:09:27 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFMo6-0005Mr-1w
- for grub-devel@gnu.org; Tue, 10 Jan 2023 17:09:22 -0500
-Received: from mail-il1-x12c.google.com ([2607:f8b0:4864:20::12c])
+ id 1pFMo8-0005NH-KW
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 17:09:24 -0500
+Received: from mail-il1-x12d.google.com ([2607:f8b0:4864:20::12d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFMo4-0005co-Kg
- for grub-devel@gnu.org; Tue, 10 Jan 2023 17:09:21 -0500
-Received: by mail-il1-x12c.google.com with SMTP id o13so7100188ilc.7
- for <grub-devel@gnu.org>; Tue, 10 Jan 2023 14:09:20 -0800 (PST)
+ id 1pFMo7-0005f1-24
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 17:09:24 -0500
+Received: by mail-il1-x12d.google.com with SMTP id h26so7104149ila.11
+ for <grub-devel@gnu.org>; Tue, 10 Jan 2023 14:09:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=NPlG411n4itwSy5b7SuRiLJdt0mIOJ9IDFZiUQsW3E0=;
- b=tvpNmkVwkrHpHTrrR1CYtBwSazaR853e/gg291EWmd5I2Zw0Wkkse1AjEjdr4bIPXb
- 5zHxKaf5vytI7hMfKZop3lWIeygFF+MeadVFbYVTZ7T/4QxyEVrpVVYseUmARyMwQ+m+
- FLxdgKV0TtvNyoSXCFqMvVTmQBOnBi5BpqBRUEf+t/P5H4Zofctuxrf9uqKJ/OHjXgIO
- tzazaBaHS0STZW7qLCjXlFiMXkqPO9kxXiaHXXDFSDHhr3A5YYQn7W9VdjVBljl6o4+H
- x2wo5GqpZAILGo6PNz6L9iHkTh1UwmYUItvKHJfwdBjhZlY5Is/aoGI8eBppDfK3whVy
- cU1g==
+ bh=iklOyQxjWgNjCyrLUhjSPyNTYPSIGLopYzXUT0GBvxk=;
+ b=vE/xCfaN9fvWdOxSedL3MjFjWJP4OPY6Cp7dds6tmJZNzGKVVKBSPWCFY5mq3hCERj
+ ZpKejRcoxBp7fx3zBZsfCclWUP6BUYSIDAetG+yCcARCx0nkNYl2abqp5eLX/iVx0gIM
+ E0SczqRlwRhkHuZrq+8zR+RP+mUaTqVxAsQiIkrZu2Ad7v6ef4xpvCH5jb4vwvXEBGpD
+ BBddv71+yq2DuVjbqeFIwmZCXpfbbWE9jWOtaltr7xIYq3r2mOBuqqfwlUmgdee0eZwS
+ TkkYBjwtyaVxHMcuwJ20AM1JHS3UFDs9tLvtJqWfHlH0jvuQ8v1DH5rsi3D9IN4lEXU+
+ h7nw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=NPlG411n4itwSy5b7SuRiLJdt0mIOJ9IDFZiUQsW3E0=;
- b=ax3+bG+dSxylz323QuTdQ0CY1L5G0sajWDgzS0rhmkHTSzQSJZd5OKiuaIWuqxt9tG
- aI3p6nVHfrOOV83rMpLy0tYM5EuLpYzzK5BAcalMm6znlAgbt6iJLUe+mdhs7B8reOwY
- AfVqegZMcphl8X3f75GzkeBMktYL/92915AI05aoTaDcy/VCLh0eWyMgcxnSy0F+WaIh
- UntHNvTtS9cd6Oqd0VCQXbpCfapp6RIAshJSbL54vCrwCdOaW/q/papSSuq9/KAiqHzF
- 6tEiqqLOX2dZzvT6eAU4AD/O1vnmpp3jTCdLIvSRoa6NS7zcKjbkWP9agZzNPy8XtAev
- 3wYQ==
-X-Gm-Message-State: AFqh2kol86Iz4xJERihwYUXxigS1uDUt1gFiq84d6XniL2VcRVn8xXWd
- 6kPH9K+RwecdQr608BumAUU7E38ZqHbGcxRn
-X-Google-Smtp-Source: AMrXdXsPSR4Dzhxr/La9NFpQGgZmrP4Fg+f4wV5DLfSbDS5ux9HqLyPoejDmSLU/+nYiTenRgNw75Q==
-X-Received: by 2002:a92:da12:0:b0:30c:4558:1376 with SMTP id
- z18-20020a92da12000000b0030c45581376mr23944094ilm.3.1673388559021; 
- Tue, 10 Jan 2023 14:09:19 -0800 (PST)
+ bh=iklOyQxjWgNjCyrLUhjSPyNTYPSIGLopYzXUT0GBvxk=;
+ b=tWxXefFLPgwgjMf33WsZ0PqZN7jDyMOu1t/QMp4nA1dQHmfTQSsJPGkplZGWpGuZ+f
+ hg60pW4A+/WFhQeNxnGtBxATKdx6yA/fiiQdeLNnURInOqG6/i44EhnnZVDjKxTExtG/
+ Og0wc5KhdwS+v/qHLHTFLgbIU0EW/FT88T9ZMxvZGqa5joB4p75yOt+k1TmWhtouC58o
+ 4lzUMtVUdpuEJVB8MlkhCiq00RSmzZb8tzAPw+t8a25oyKFDug/U6Z3RoZzgEfiMf6tZ
+ xDmJf5w6xX/qPq55vD5tMbjuM6SG7OWpb2vjdZxr/9EFBlSlZYKF9Xy7kbQ0XAhQjKmp
+ 0F3w==
+X-Gm-Message-State: AFqh2kqWYTPGG4mmw89jwCcNBXSCCEEEgotaVBj9nONvVeWxKTJYq2kH
+ RIRo7tWf71An5n4vRnxuTs3Qb+x8vu+ssfBF
+X-Google-Smtp-Source: AMrXdXu8GCmjjGNwIBIm4Kap4wmcv6VV+5I1Fib5C/CKJmaqjN9Gbbl9R8XFG+idw523KBlGSwJGkQ==
+X-Received: by 2002:a05:6e02:1d18:b0:30d:93f7:9b5f with SMTP id
+ i24-20020a056e021d1800b0030d93f79b5fmr14333686ila.22.1673388561563; 
+ Tue, 10 Jan 2023 14:09:21 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2.lan ([199.254.238.56])
  by smtp.gmail.com with ESMTPSA id
- c3-20020a029603000000b0038ac01fb3bcsm3980811jai.14.2023.01.10.14.09.16
+ c3-20020a029603000000b0038ac01fb3bcsm3980811jai.14.2023.01.10.14.09.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 10 Jan 2023 14:09:18 -0800 (PST)
+ Tue, 10 Jan 2023 14:09:20 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Patrick Steinhardt <ps@pks.im>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 2/6] grub-shell: Only cleanup working directory file if QEMU
- does not fail or timeout
-Date: Tue, 10 Jan 2023 16:08:56 -0600
-Message-Id: <20230110220900.1248367-3-development@efficientek.com>
+Subject: [PATCH 3/6] grub-shell: Allow specifying non-default trim line
+ contents
+Date: Tue, 10 Jan 2023 16:08:57 -0600
+Message-Id: <20230110220900.1248367-4-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20230110220900.1248367-1-development@efficientek.com>
 References: <20230110220900.1248367-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::12c;
- envelope-from=development@efficientek.com; helo=mail-il1-x12c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::12d;
+ envelope-from=development@efficientek.com; helo=mail-il1-x12d.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -82,46 +82,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jan 2023 22:09:22 -0000
+X-List-Received-Date: Tue, 10 Jan 2023 22:09:24 -0000
 
-This keeps the generated files to aid in diagnosing the source of the
-failure.
+This will be useful for tests that have unwanted output from setup. This is
+not documented because its only intended to be internal at the moment. Also,
+--no-trim is allowed to explicitly turn off trim.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/util/grub-shell.in | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ tests/util/grub-shell.in | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
 diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
-index 2c0e654c1f..e5d34d1d35 100644
+index e5d34d1d35..585f0d066e 100644
 --- a/tests/util/grub-shell.in
 +++ b/tests/util/grub-shell.in
-@@ -537,8 +537,6 @@ elif [ x$boot = xemu ]; then
-     (cd "$rootdir"; tar cf "$roottar" .)
-     setup_qemu_logger
-     "${builddir}/grub-core/grub-emu" -m "$device_map" --memdisk "$roottar" -r memdisk -d "/boot/grub" > "$work_directory/qemu-pipe" || ret=$?
--    test -n "$debug" || rm -rf "$rootdir"
--    test -n "$debug" || rm -f "$roottar"
- else
-     setup_qemu_logger
-     timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -${device}"${isofile}" ${bootdev} > "$work_directory/qemu-pipe" || ret=$?
-@@ -547,8 +545,16 @@ fi
- wait
- rm -f "$work_directory/qemu-pipe"
+@@ -32,6 +32,7 @@ PATH="${builddir}:$PATH"
+ export PATH
  
-+if [ "$ret" -ne 0 ]; then
-+    # If QEMU failure, keep generated files to reproduce
-+    exit $ret
-+fi
-+
- if [ x$boot = xcoreboot ]; then
-     test -n "$debug" || rm -f "${imgfile}"
-+elif [ x$boot = xemu ]; then
-+    test -n "$debug" || rm -rf "$rootdir"
-+    test -n "$debug" || rm -f "$roottar"
+ trim=0
++trim_head=664cbea8-132f-4770-8aa4-1696d59ac35c
+ 
+ # Usage: usage
+ # Print the usage.
+@@ -226,8 +227,13 @@ for option in "$@"; do
+ 	echo "$0 (GNU GRUB ${PACKAGE_VERSION})"
+ 	exit 0 ;;
+     --trim)
+-	trim=1
++	trim=1 ;;
++    --trim=*)
++	trim=2
++	trim_head=`echo "$option" | sed -e 's/--trim=//' -e 's/,/ /g'`
+ 	;;
++    --no-trim)
++	trim=0 ;;
+     --debug)
+         debug=1 ;;
+     --modules=*)
+@@ -353,8 +359,6 @@ terminal_input ${term}
+ terminal_output ${term}
+ EOF
+ 
+-trim_head=664cbea8-132f-4770-8aa4-1696d59ac35c
+-
+ if [ $trim = 1 ]; then
+     echo "echo $trim_head" >>${cfgfile}
  fi
- test -n "$debug" || rm -f "${isofile}"
- test -n "$debug" || rm -rf "${rom_directory}"
+@@ -479,8 +483,8 @@ fi
+ 
+ do_trim ()
+ {
+-    if [ $trim = 1 ]; then
+-	awk '{ if (have_head == 1) print $0; } /664cbea8-132f-4770-8aa4-1696d59ac35c/ { have_head=1; }'
++    if [ $trim = 1 ] || [ $trim = 2 ]; then
++	awk '{ if (have_head == 1) print $0; } /'"$trim_head"'/ { have_head=1; }'
+     else
+ 	cat
+     fi
 -- 
 2.34.1
 
