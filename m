@@ -1,70 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pFMWs-0004kw-OU
-	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:34 -0500
+	id 1pFMWv-0004lW-Bt
+	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFMWr-0004km-Hs
- for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:33 -0500
-Received: from mail-pj1-x102a.google.com ([2607:f8b0:4864:20::102a])
+ id 1pFMWt-0004lD-Gw
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:35 -0500
+Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFMWp-0002Sw-Rt
- for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:33 -0500
-Received: by mail-pj1-x102a.google.com with SMTP id
- c8-20020a17090a4d0800b00225c3614161so17905652pjg.5
- for <grub-devel@gnu.org>; Tue, 10 Jan 2023 13:51:31 -0800 (PST)
+ id 1pFMWs-0002U7-2J
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 16:51:35 -0500
+Received: by mail-pj1-x1032.google.com with SMTP id
+ o1-20020a17090a678100b00219cf69e5f0so17945941pjj.2
+ for <grub-devel@gnu.org>; Tue, 10 Jan 2023 13:51:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=0M1jj4Rbcu3UTGDtPmaLjit/FEaoS+T6ydyfVTsMzNc=;
- b=myRB2bvnMWNgNz/5uJZ31ZW1ZstENmOPUmpRIZCJQ4PWGgvVMY03whUdRQ0JTdjV1W
- d4n+4gBkHVyBE4uvEXIJXAmksCrOt7315/HisPkw6X10uxPeofIbhu3pMRLcV0kbNoo/
- ljY/1yJ3qrsffbQsxi2pr5FnUQz4DeDMzVFWEluivYrBVn/MpukkesKBX5eo5Q4HgZbx
- GW3keI5M8nqQtFi2qLMJ6IFM6sgb93Q5qhYkGaeBpVOvGGCitBfL4N6Hn3XIoVzUSLwi
- liv0XgsWkwioixUwEdQZd7ChzhTTZCTc3c2eD6n/E3hnQthM8bRmNsqcZxQ0qU67FRmq
- xIAg==
+ bh=IGfdbn2tk0MdL5/B7BvxXRCTTIywRQoonzydnApy6bU=;
+ b=5OrBM4fGb4xwT9mvDoOwSqxrB2kmkyUvzRI0BLOt6xi4L9rXdqEn7uZRNKsfQLWfLM
+ 7/eXnGFoMV58sW3Og8BZpd9fw9hZoAdOnD24so/0eObiamWzVVBFEvCEWvoGjWwbvotp
+ 7pWVOJL3J42iJ57hmwrCbeG/i15/DbneONBtknViEsMnCFyetxcdg2FF4kcIXLUaEidj
+ mOq2MwZqM0IzDzLfMIIVXbPXnahybuazMhgT8owRkGAX2QpdZVkePjBZXKz6N/lxAnmp
+ UXWOrt180mHUODUfkN9knXqmBRkxURR7XFNMmQTDlS9G2uX9j8y/PyE+AuEGwd9OaX+R
+ fhxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=0M1jj4Rbcu3UTGDtPmaLjit/FEaoS+T6ydyfVTsMzNc=;
- b=vLLqXUmPhiNT72qTkynp+Sfjrr2uuZTV2iU0R1lTnD88r+h3W+rhawbSPzjIiL9Rog
- bwnXfJkHdyRym0k2Vx6pJEXvYPbSOuok4wWwvqCLV+OlSd7Re+Z81+Ye7w+hF2H5x3gy
- Y+XWNd4LhpbGq4EcFeAVa/J+KHtZPzYtYfE6Raj3Ch/S+uMbqV0DO7U0jU2m2l6nVy3s
- 96PqLinvC8GhD/T6EzjVYSNkzSlfyyIYP605pVzVI/HEkBvLFRkRDXPYKLoAvXHrmd7y
- z/xDZ29Y2IIlU8Z5DnUrGQv2ANWCOmYsh1WpFc24MyjZ0/sUMKTCWHDkPBty6Gg3RCXy
- C5Rw==
-X-Gm-Message-State: AFqh2krd/voyU4GP+GgxoyvpayOEBkQTlOSQdFu7u5rGzgWIqMaxwG7X
- Pbguf/1R4aIi4/5cDF/+OnkiZkajyxYqOkc1
-X-Google-Smtp-Source: AMrXdXtUXVO8j0CQSANhj/6gohfzf/IYO5YSkSe1HkPzoZaotqHb9Q9PH7ktXJfwT22CDD+EUDw3ZA==
-X-Received: by 2002:a17:902:aa45:b0:192:86ff:c26 with SMTP id
- c5-20020a170902aa4500b0019286ff0c26mr262627plr.66.1673387489899; 
- Tue, 10 Jan 2023 13:51:29 -0800 (PST)
+ bh=IGfdbn2tk0MdL5/B7BvxXRCTTIywRQoonzydnApy6bU=;
+ b=zEzqW9HpdAUZi6XOp7RcU3pcJ+5oghm4Cj8H8fMLDzBZHnEN74VXlNiA8nOz/w79aH
+ jpSvd5vWkW4d6dw59aXegF1zq2FNOldW3NuJyvjK0zE1EmwqCZwa61PkK3ur1iJctDua
+ B2u2/R50rqLshzLwlX+9a/FFiRxd8cnMLTRjk60/pougpPZsXcoZ5PsvxAWUOEo1koEH
+ NtU+1ubSu9boD2ffx1T8MPcn+S4YqgKK6D5LgZuztUVrznTrRj3dmrwsfnDR0rlG/ih1
+ JUcbFUV2hWdnkAAiv8Kf53PRb2vdxywvHbeV3R6dGsjiYqhiTtrEnGO5tX/tk9XR51sg
+ WyKA==
+X-Gm-Message-State: AFqh2ko9zQjiHPyMNKfaZpEkSzSHlfL5jJjQXt9tHN+TQphfGoRLBVyK
+ mnZUHsEHo93wXckmZ74/kESdKfuL7iNF+5Uu
+X-Google-Smtp-Source: AMrXdXu7/7t/MG3ZJUiMTVvS5xzLRAsduo0TKBpej0DDtI6mp7rTE8/ISGUww1/5ity1QLdvr3BRYg==
+X-Received: by 2002:a17:903:3014:b0:191:1987:9f67 with SMTP id
+ o20-20020a170903301400b0019119879f67mr60229923pla.34.1673387492347; 
+ Tue, 10 Jan 2023 13:51:32 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2.lan ([199.254.238.56])
  by smtp.gmail.com with ESMTPSA id
- u15-20020a1709026e0f00b00186c3af9644sm7760798plk.273.2023.01.10.13.51.27
+ u15-20020a1709026e0f00b00186c3af9644sm7760798plk.273.2023.01.10.13.51.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 10 Jan 2023 13:51:29 -0800 (PST)
+ Tue, 10 Jan 2023 13:51:31 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Robbie Harwood <rharwood@redhat.com>, Peter Jones <pjones@redhat.com>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v6 11/14] gdb: Fix issue with breakpoints defined before the
- GRUB image is loaded
-Date: Tue, 10 Jan 2023 15:50:38 -0600
-Message-Id: <20230110215041.1247699-12-development@efficientek.com>
+Subject: [PATCH v6 12/14] gdb: Add extra early initialization symbols for
+ i386-pc
+Date: Tue, 10 Jan 2023 15:50:39 -0600
+Message-Id: <20230110215041.1247699-13-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20230110215041.1247699-1-development@efficientek.com>
 References: <20230110215041.1247699-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102a;
- envelope-from=development@efficientek.com; helo=mail-pj1-x102a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1032;
+ envelope-from=development@efficientek.com; helo=mail-pj1-x1032.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -83,86 +83,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jan 2023 21:51:33 -0000
+X-List-Received-Date: Tue, 10 Jan 2023 21:51:35 -0000
 
-On some platforms, notably x86, software breakpoints set in GDB before
-the GRUB image is loaded will be cleared when the image is loaded. This
-is because the breakpoints work by overwriting the memory of the break-
-point location with a special instruction which when hit will cause the
-debugger to stop execution. Just before execution is resumed by the
-debugger, the original instruction bytes are put back. When a breakpoint
-is set before the GRUB image is loaded, the special debugger instruction
-will be written to memory and when the GRUB image is loaded by the
-firmware, which has no knowledge of the debugger, the debugger instruction
-is overwritten. To the GDB user, GDB will show the breakpoint as set, but
-it will never be hit. Furthermore, GDB now becomes confused, such that
-even deleting and re-setting the breakpoint after the GRUB image is loaded
-will not allow for a working breakpoint.
-
-To work around this, in run_on_start, first a watchpoint is set on _start,
-which will be triggered when the firmware starts loading the GRUB image.
-When the _start watchpoint is hit, the current breakpoints are saved to a
-file and then deleted by GDB before they can be overwritten by the firmware
-and confuse GDB. Then a temporary software breakpoint is set on _start,
-which will get triggered when the firmware hands off to GRUB to execute. In
-that breakpoint load the previously saved and deleted breakpoints now that
-there is no worry of them getting overwritten by the firmware.
-
-Note that watchpoints are generally types of hardware breakpoints on x86, so
-its deleted as soon as it gets triggered so that a minimal set of hardware
-breakpoints are used, allowing more for the user.
+Add symbols for boot.image, disk.image, and lzma_decompress.image if the
+target is i386-pc. This is only done for i386-pc because that is the only
+target that uses the images. By loading the symbols for these images,
+these images can be more easily debugged by allowing the setting of break-
+points in that code and to see easily get the value of data symbols.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/gdb_grub.in | 33 +++++++++++++++++++++++++++------
- 1 file changed, 27 insertions(+), 6 deletions(-)
+ grub-core/gdb_grub.in | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/grub-core/gdb_grub.in b/grub-core/gdb_grub.in
-index 281dfb5927..8e89bbf368 100644
+index 8e89bbf368..f188a842ab 100644
 --- a/grub-core/gdb_grub.in
 +++ b/grub-core/gdb_grub.in
-@@ -59,14 +59,35 @@ end
- define run_on_start
- 	# TODO: Add check to see if _start symbol is defined, if not, then
- 	# the symbols have not yet been loaded and this command will not work.
--	thbreak _start
-+	watch *_start
-+	set $break_efi_start_bpnum = $bpnum
- 	commands
- 		silent
--
--		runtime_load_module
--
--		if $is_user_command("onstart")
--			onstart
-+		delete $break_efi_start_bpnum
-+
-+		# Save the breakpoints here before the GRUB image is loaded
-+		# into memory, then delete them. Later they will be reloaded
-+		# once the GRUB image has been loaded. This avoids the issue
-+		# where the loading of the GRUB image overwrites the software
-+		# breakpoints, thus confusing GDB and effectively clearing
-+		# those breakpoints.
-+		save breakpoints .early-breakpoints.gdb
-+		delete breakpoints
-+
-+		tbreak _start
-+		commands
-+			silent
-+
-+			# Reload the breakpoints now that the GRUB image has
-+			# finished being loaded into memory.
-+			source .early-breakpoints.gdb
-+
-+			runtime_load_module
-+
-+			if $is_user_command("onstart")
-+				onstart
-+			end
-+			continue
- 		end
- 		continue
- 	end
+@@ -114,12 +114,18 @@ set confirm off
+ # fail.
+ 
+ set $platform_efi = $_streq("@platform@", "efi")
++set $target = "@target_cpu@-@platform@"
+ 
+ if ! $runonce
+ 	if $platform_efi
+ 		# Only load the executable file, not the symbols
+ 		exec-file kernel.exec
+ 	else
++		if $_streq($target, "i386-pc")
++			add-symbol-file boot.image
++			add-symbol-file diskboot.image
++			add-symbol-file lzma_decompress.image
++		end
+ 		file kernel.exec
+ 		run_on_start
+ 		runtime_load_module
 -- 
 2.34.1
 
