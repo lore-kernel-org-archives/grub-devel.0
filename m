@@ -1,65 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pFMo3-0005MG-M8
-	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 17:09:19 -0500
+	id 1pFMo5-0005Mo-QS
+	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 17:09:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFMo1-0005M5-U6
- for grub-devel@gnu.org; Tue, 10 Jan 2023 17:09:18 -0500
-Received: from mail-io1-xd2d.google.com ([2607:f8b0:4864:20::d2d])
+ id 1pFMo3-0005MM-Ur
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 17:09:19 -0500
+Received: from mail-il1-x129.google.com ([2607:f8b0:4864:20::129])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFMnz-0005Ys-MX
- for grub-devel@gnu.org; Tue, 10 Jan 2023 17:09:17 -0500
-Received: by mail-io1-xd2d.google.com with SMTP id h6so6800739iof.9
- for <grub-devel@gnu.org>; Tue, 10 Jan 2023 14:09:14 -0800 (PST)
+ id 1pFMo2-0005ZK-8k
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 17:09:19 -0500
+Received: by mail-il1-x129.google.com with SMTP id m15so7128462ilq.2
+ for <grub-devel@gnu.org>; Tue, 10 Jan 2023 14:09:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=L4WRi6F+3zGX6eGVh+KVJLllPXyGoZKOevKrV9U+gLs=;
- b=n0rybaDtzhdIx8ImGd/O977iN9tS1i3jffzUgUM/sqqRY1eK2IkCyuRQNmXkOBAKUz
- VlVOuAeCosnu66VXFb4YgSUdG08WFpUihXL0HTV/kkCQUx0VlVfXnzjt8ID5q0+TT9jH
- 1icyTO2bkVhLC/gcrLdQNvYqj89V2Zf4SUEb02mHTipAtKCSeU9zWIqiLRPT+p/EvoKr
- Uq2b7wC5vydA6CWkq0c6rrRVsRfUNDtGSt6VaABXEy5FFFIbf8wKH0pMGTiymA9GSPFw
- XsGtPwsIr/rCTCh/y1ZhSO1Ib+nNzU0yAJYbHlScSJCpxfoG/Ho/vxqIqbt5HCx4GuvX
- rHdw==
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=Gf7y8TUEZDSLfOQCVOq5FtzPXZYQzsEFa/XSaCs0JY4=;
+ b=PlBfVX1wtUEs4J5rDdRqzYH6+SeprfbGBWBAOFenJlHB/Yfxi63kqMIsnPPZrCsI8o
+ GizI/18KzUL1nnMH4l999LWcgcUCijwTaXek5RSJbgc4rCPlukK9EEHU0fxe/7P+YluA
+ SmqyDmWcpMW6oK6/Q8OIvABhMwSwuZbuDKzFPtgsC+/Byoks/ZwjfzVuXx6juxl/v2XT
+ TAUz9kawmvHseBvfzPqUaNQELh3VhhOuXxL8gxzO0n1+sgW9XKhA7TxFCkd5a0xVLaV7
+ jB2UOmTCe/Q6QeDxAPPLBObHC/2DYUa4G+pf/ed2TL68PQ8/y5C4JHmactmnV68Qe02w
+ WWmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=L4WRi6F+3zGX6eGVh+KVJLllPXyGoZKOevKrV9U+gLs=;
- b=Z4jmv21ervfjqW1biH5T3lq4nLzAdkxNanISdvtQeqNcndeixzAiDiiXUEw9AZao4/
- FDxTbwc7U4xr4X2ISWDrcDNpc3N/crzr9sNo5zkNKf5gaySWCRdThvPv/EGy8tk8CI8G
- GelFw1NvgNqgvBHm5cLXkfF8zGOsnaitxS0S6a03ffLyPhGc2N8nWTxMFlQDlvXhx1n8
- L66gmh/MRF05fPYr+MAYczfHjLp8ZJBjlswCzPf69cS+0SjhcQPyA8P1ouoaLDgLYE3p
- jFSTci4g54C0HWWWnNwqWlukFpLOnawE86LUBGth5FaAlSt2OunulXon+FFjBGcA4oSZ
- O7mw==
-X-Gm-Message-State: AFqh2krt2BB5VGncd7bIMBJ+oqdkMzaPV9RZLsbUCPoCkDqS0Cpx6wxp
- zKBfQZFI4q4qZyM8JD9R6xHVjeMMNpYZfbgt
-X-Google-Smtp-Source: AMrXdXvYR//+979a3/sDIhMMtauCRNVhOAUZ2nW+VUtOg6/VWgidfwaFesje7Qi7QxALpU5eNGsUMQ==
-X-Received: by 2002:a05:6602:370a:b0:6ed:a708:7ed6 with SMTP id
- bh10-20020a056602370a00b006eda7087ed6mr48771310iob.9.1673388553512; 
- Tue, 10 Jan 2023 14:09:13 -0800 (PST)
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=Gf7y8TUEZDSLfOQCVOq5FtzPXZYQzsEFa/XSaCs0JY4=;
+ b=7wUCh95b8OOSyOks8bM5HMH3oeNYL4fMIjuiZeUYW9fKX2MXN8EpeEn/ZbDKmwGjmU
+ RT4xMHz99UjOxV/TX3LhaPfns8jycmu/2k/nYZ5AOdtHeV0ahmeNZJvh1yBA8TppGqCY
+ 6p2NMchhG0bdZw6RixqLVczIuCvzo5TOiX3WtvJwE+daCUGZ9jeqMbTKDviAK0VQ8Tev
+ p22mfLfLebqCw2ySG4hebXbj+MzZ5JoalJx1Fk9vuKQq+e4nb9NRM8ZpMxI+sFhmuulc
+ Waq++x6Izsp4RVzba2tf/nlofLZVYsh/9MeTG7EzjrraZkO8b61X99EeI63mT7MjiO6K
+ St0A==
+X-Gm-Message-State: AFqh2kqsKQiHeY4BNzBwGfKlX0LCjdh/DLxui+rGkTKylXTHx6TK0hjv
+ Pr7GIvL6rzX0Q6mrwzrgbWbUvA4akpITR3Fr
+X-Google-Smtp-Source: AMrXdXvb+Wbk7Adux+n1NK/ETtEdWcIA1Tk9UyDzUnZ4BWurm8cYzLfmdVA14N9eAI+DkgJTkiEZLA==
+X-Received: by 2002:a92:ce92:0:b0:303:5d88:ec3c with SMTP id
+ r18-20020a92ce92000000b003035d88ec3cmr34803ilo.3.1673388556469; 
+ Tue, 10 Jan 2023 14:09:16 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2.lan ([199.254.238.56])
  by smtp.gmail.com with ESMTPSA id
- c3-20020a029603000000b0038ac01fb3bcsm3980811jai.14.2023.01.10.14.09.10
+ c3-20020a029603000000b0038ac01fb3bcsm3980811jai.14.2023.01.10.14.09.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 10 Jan 2023 14:09:12 -0800 (PST)
+ Tue, 10 Jan 2023 14:09:15 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Patrick Steinhardt <ps@pks.im>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 0/6] Cryptomount testing
-Date: Tue, 10 Jan 2023 16:08:54 -0600
-Message-Id: <20230110220900.1248367-1-development@efficientek.com>
+Subject: [PATCH 1/6] grub-shell: Set exit status to qemu exit status
+Date: Tue, 10 Jan 2023 16:08:55 -0600
+Message-Id: <20230110220900.1248367-2-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20230110220900.1248367-1-development@efficientek.com>
+References: <20230110220900.1248367-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::d2d;
- envelope-from=development@efficientek.com; helo=mail-io1-xd2d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::129;
+ envelope-from=development@efficientek.com; helo=mail-il1-x129.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,33 +81,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jan 2023 22:09:18 -0000
+X-List-Received-Date: Tue, 10 Jan 2023 22:09:20 -0000
 
-This patch series adds a variety of functional cryptomount LUKS1/2 tests by
-creating a LUKS container on the host and verifying that data inside can be
-read accurately from a virtualized GRUB. This should be especially useful
-when we eventually get around to upgrading the gcrypt library.
+This allows us to test if unexpected output in test scripts is because of a
+bug in grub, because there was an error in qemu, or qemu was killed due to a
+timeout.
 
-Glenn
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ tests/util/grub-shell.in | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-Glenn Washburn (6):
-  grub-shell: Set exit status to qemu exit status
-  grub-shell: Only cleanup working directory file if QEMU does not fail
-    or timeout
-  grub-shell: Allow specifying non-default trim line contents
-  grub-shell: Trim line should always be matched from the beginning of
-    the line
-  grub-shell: Add halt_cmd variable to testcase namespace
-  tests: Add cryptomount functional test
-
- Makefile.util.def                    |  12 +
- tests/grub_cmd_cryptomount.in        | 185 ++++++++++++++
- tests/util/grub-shell-luks-tester.in | 366 +++++++++++++++++++++++++++
- tests/util/grub-shell.in             |  49 +++-
- 4 files changed, 600 insertions(+), 12 deletions(-)
- create mode 100644 tests/grub_cmd_cryptomount.in
- create mode 100644 tests/util/grub-shell-luks-tester.in
-
+diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
+index 43672e0804..2c0e654c1f 100644
+--- a/tests/util/grub-shell.in
++++ b/tests/util/grub-shell.in
+@@ -502,6 +502,12 @@ copy_extra_files() {
+     done
+ }
+ 
++setup_qemu_logger() {
++    cat < "$work_directory/qemu-pipe" | tr -d "\r" | tee "${goutfile}" | do_trim &
++}
++
++ret=0
++mkfifo "$work_directory/qemu-pipe"
+ if [ x$boot = xnet ]; then
+     netdir="$work_directory/netdir"
+     mkdir -p "$netdir"
+@@ -509,7 +515,8 @@ if [ x$boot = xnet ]; then
+     cp "${cfgfile}" "$netdir/boot/grub/grub.cfg"
+     cp "${source}" "$netdir/boot/grub/testcase.cfg"
+     [ -z "$files" ] || copy_extra_files "$netdir" $files
+-    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -boot n -net "user,tftp=$netdir,bootfile=/boot/grub/${grub_modinfo_target_cpu}-${grub_modinfo_platform}/core.$netbootext"  -net nic  | cat | tr -d "\r" | tee "${goutfile}" | do_trim
++    setup_qemu_logger
++    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -boot n -net "user,tftp=$netdir,bootfile=/boot/grub/${grub_modinfo_target_cpu}-${grub_modinfo_platform}/core.$netbootext"  -net nic > "$work_directory/qemu-pipe" || ret=$?
+ elif [ x$boot = xemu ]; then
+     rootdir="$work_directory/rootdir"
+     grubdir="$rootdir/boot/grub"
+@@ -528,12 +535,18 @@ elif [ x$boot = xemu ]; then
+     [ -z "$files" ] || copy_extra_files "$rootdir" $files
+     roottar="$work_directory/root.tar"
+     (cd "$rootdir"; tar cf "$roottar" .)
+-    "${builddir}/grub-core/grub-emu" -m "$device_map" --memdisk "$roottar" -r memdisk -d "/boot/grub" | tr -d "\r" | tee "${goutfile}" | do_trim
++    setup_qemu_logger
++    "${builddir}/grub-core/grub-emu" -m "$device_map" --memdisk "$roottar" -r memdisk -d "/boot/grub" > "$work_directory/qemu-pipe" || ret=$?
+     test -n "$debug" || rm -rf "$rootdir"
+     test -n "$debug" || rm -f "$roottar"
+ else
+-    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -${device}"${isofile}" ${bootdev} | cat | tr -d "\r" | tee "${goutfile}" | do_trim
++    setup_qemu_logger
++    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -${device}"${isofile}" ${bootdev} > "$work_directory/qemu-pipe" || ret=$?
+ fi
++
++wait
++rm -f "$work_directory/qemu-pipe"
++
+ if [ x$boot = xcoreboot ]; then
+     test -n "$debug" || rm -f "${imgfile}"
+ fi
+@@ -541,6 +554,6 @@ test -n "$debug" || rm -f "${isofile}"
+ test -n "$debug" || rm -rf "${rom_directory}"
+ test -n "$debug" || rm -f "${tmpfile}" "${cfgfile}" "${goutfile}"
+ 
+-exit 0
++exit $ret
+ 
+ 
 -- 
 2.34.1
 
