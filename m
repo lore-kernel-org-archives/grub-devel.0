@@ -1,68 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pFLrs-00021Y-8s
-	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 16:09:13 -0500
+	id 1pFLtd-00034F-8w
+	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 16:11:01 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFLrl-0001y3-Gr
- for grub-devel@gnu.org; Tue, 10 Jan 2023 16:09:06 -0500
-Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
+ id 1pFLtb-000335-To
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 16:10:59 -0500
+Received: from mail-pl1-x631.google.com ([2607:f8b0:4864:20::631])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFLrh-0002br-6O
- for grub-devel@gnu.org; Tue, 10 Jan 2023 16:09:03 -0500
-Received: by mail-pj1-x1030.google.com with SMTP id
- cp9-20020a17090afb8900b00226a934e0e5so2090878pjb.1
- for <grub-devel@gnu.org>; Tue, 10 Jan 2023 13:08:55 -0800 (PST)
+ id 1pFLta-0003F3-Dl
+ for grub-devel@gnu.org; Tue, 10 Jan 2023 16:10:59 -0500
+Received: by mail-pl1-x631.google.com with SMTP id d3so14529052plr.10
+ for <grub-devel@gnu.org>; Tue, 10 Jan 2023 13:10:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=jm05jxJ5az8ylnU13Nq868W40gdN7kAQZ7GiKiKl9EA=;
- b=x1+Fw1on1NImZXKdasyBO+4yvyfwMChbh9OQU6tcEopU6H1yMMlWGmgDNtr01Tp9xU
- mN+wPFI6DwvKdcQI6ekrzcHiObP8Pqlvc1ptBkgvjO3agy/OK9Jq/yOIff0ZlV25TwPU
- L7YzV/E+7QVYJYUaqOTyddG6TAsRBhqVKOBuMOepeSv0C0JiA+W/B8rC5xpb7ovpoYaF
- MR2TOqHdI/fsvzcX+mwEovWWezG6y5q2Nmhbaqp6Olc2iLPfgz3qLNZ6mm4mYHuPR4b0
- VMUGX5DNy8ApYmia3pS+DC8u/Da2tBAdVnIspPMN8tHGrIL99g3pylZE9/FI2gXP5rqZ
- 1tgA==
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=stZRdfJF7E/5Hx/wRrp+sAAU2EBDNJ3ipZQz9vHDXe0=;
+ b=sUSD52hjzaIzb1cNicyQOOJH36Hn/nCR8Ux+e4HaLPiPPOgncdr+SbdXXLcUBx2gIh
+ 7EemdaF4m/RAU0sSISIQ/FtgzGiRoDInNk0TCiOJeT39zLOx3gMX0udidLq/ejBahdTL
+ Kwt0LKUzlykIRiOpFecKukogHga9WZd4lxafiAVA1O/+wiyBWPYQ/T8p7pU8fmHl1sGS
+ 3QUZdaQ41TUcj2w051VwMIUqRfG/z4HnWv4HvD5WDpp2iASpCpeL0MTEtgXZJ9uBdHez
+ ApOLdXEbSYcao/dxMOgTQzjum/YScoAOWP/F6810QMOZRBtGN4/X5HKhzvG3AcJgXWrs
+ fqQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=jm05jxJ5az8ylnU13Nq868W40gdN7kAQZ7GiKiKl9EA=;
- b=kdxs21y6K0yQv3OZILKeE3zQoM7XV4LExAcWLGfRSjquzEIscUP0yr4BM0g2SaMWfi
- +OTlzXO6xkl6i47lSgWZfawpLwQRqo1bZ5P6h1sWR6DlIwUTtRAhUSJJd3SQDxwQWRVX
- ZnXHGk4B8rTr7ZdIxAoB9NDvu0E5XycYZSB3Ze+DxzHvz+O0XTuIeuz4LpeEZqE8Chse
- O4gUz0wRc4JePpFE83n/32VkY2pbUxjbmSY2YzpNF2XOMCKnq2kYzWGbRGE11v2bJPkq
- cl74bKw/mbmTlPtyN8gfH00s1cgFld2bhHnlHglaCs9yFMmxghpMC7QZPbeHI9CNJRRF
- vlKQ==
-X-Gm-Message-State: AFqh2kr5zkwu9Eur/4TuYByURqL2vy9JiPjtHlNhIM4EdJsMLm1cLK5s
- A5a5p8Uv/4bY5vzlQVmLHmsPLl/hhlHdtqXe
-X-Google-Smtp-Source: AMrXdXsEZoPCdHTFq0yfM+hq5w3TLH1nvEkSIn13XvuUYKfaWe/4J4uCzoD0ylGB71R24i+LMSOfmw==
-X-Received: by 2002:a05:6a20:842a:b0:b5:d63e:93c3 with SMTP id
- c42-20020a056a20842a00b000b5d63e93c3mr12822615pzd.1.1673384934471; 
- Tue, 10 Jan 2023 13:08:54 -0800 (PST)
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=stZRdfJF7E/5Hx/wRrp+sAAU2EBDNJ3ipZQz9vHDXe0=;
+ b=2pCXFGCjvjwGZZW+tr+b7fiPkVeGNEtxhIRwWmTJFkXHIcjLA5v9mTQhc2LiyhIAcb
+ kef2aDx+4/VbIw3Q+HNSmqUzJOiQ7vFfpZ656MKjpMUiETgRmNqsRD3QaDmIuv+QiSLR
+ TKY9U5PHXFYdcFaaacyp0i5/g4VraT34ckDHzhqeXbC3msn9LhIMrjKybpwU6l9HSeYz
+ ZKSzky4dzhNJTO3RwIZ0g53D5WijCX4cftoatvZNL2o0HPgUcnb8eUjzccr8DqGb3y1S
+ sTVQq1bo2awqLAYp4Lci08iDU5/VwPJAc30o28BuHSxH+EIe0KCagWLZu5FQ8qUdj0y5
+ 77nA==
+X-Gm-Message-State: AFqh2krdTbQm69lNEDBrRtIQ5ejhldRQ49Px58zsbIjJobHZaoFgXquQ
+ nWUs3vALNPgiUYRsveZa7eRZQWJqbPbZrSe8
+X-Google-Smtp-Source: AMrXdXsmmWs8akv+DhKV4BMOeOlxC0T+J3OCVyNoEk+DLNhiwxXoQUo9n/OmQFMTxknzOQ2TqlQkgQ==
+X-Received: by 2002:a17:90a:de04:b0:226:c0ff:20f6 with SMTP id
+ m4-20020a17090ade0400b00226c0ff20f6mr21689357pjv.16.1673385056074; 
+ Tue, 10 Jan 2023 13:10:56 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2.lan ([199.254.238.56])
  by smtp.gmail.com with ESMTPSA id
- y24-20020aa79438000000b00574ebfdc721sm8832626pfo.16.2023.01.10.13.08.52
+ ms19-20020a17090b235300b002132f3e71c6sm7731925pjb.52.2023.01.10.13.10.52
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 10 Jan 2023 13:08:53 -0800 (PST)
+ Tue, 10 Jan 2023 13:10:55 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 3/3] misc: efi: Fix spacing
-Date: Tue, 10 Jan 2023 15:08:35 -0600
-Message-Id: <20230110210835.1246128-4-development@efficientek.com>
+Subject: [PATCH] gzio: Remove confusing, out-dated comment
+Date: Tue, 10 Jan 2023 15:10:34 -0600
+Message-Id: <20230110211034.1246198-1-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20230110210835.1246128-1-development@efficientek.com>
-References: <20230110210835.1246128-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1030;
- envelope-from=development@efficientek.com; helo=mail-pj1-x1030.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::631;
+ envelope-from=development@efficientek.com; helo=mail-pl1-x631.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -81,108 +77,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jan 2023 21:09:07 -0000
+X-List-Received-Date: Tue, 10 Jan 2023 21:11:00 -0000
+
+The "transparent" parameter to grub_gzio_open was removed in 2010, fc2ef1172c
+(* grub-core/io/gzio.c (grub_gzio_open): Removed "transparent" parameter.)
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- include/grub/efi/api.h | 58 +++++++++++++++++++++---------------------
- 1 file changed, 29 insertions(+), 29 deletions(-)
+ grub-core/io/gzio.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index 75efb4d4c2..9e17b675bb 100644
---- a/include/grub/efi/api.h
-+++ b/include/grub/efi/api.h
-@@ -1077,8 +1077,8 @@ typedef struct grub_efi_input_key grub_efi_input_key_t;
- typedef grub_efi_uint8_t grub_efi_key_toggle_state_t;
- struct grub_efi_key_state
+diff --git a/grub-core/io/gzio.c b/grub-core/io/gzio.c
+index 4fa31ff218..ca93557513 100644
+--- a/grub-core/io/gzio.c
++++ b/grub-core/io/gzio.c
+@@ -1188,9 +1188,10 @@ initialize_tables (grub_gzio_t gzio)
+ }
+ 
+ 
+-/* Open a new decompressing object on the top of IO. If TRANSPARENT is true,
+-   even if IO does not contain data compressed by gzip, return a valid file
+-   object. Note that this function won't close IO, even if an error occurs.  */
++/*
++ * Open a new decompressing object on the top of IO.
++ * Note that this function won't close IO, even if an error occurs.
++ */
+ static grub_file_t
+ grub_gzio_open (grub_file_t io, enum grub_file_type type)
  {
--	grub_efi_uint32_t key_shift_state;
--	grub_efi_key_toggle_state_t key_toggle_state;
-+  grub_efi_uint32_t key_shift_state;
-+  grub_efi_key_toggle_state_t key_toggle_state;
- };
- typedef struct grub_efi_key_state grub_efi_key_state_t;
- 
-@@ -1170,10 +1170,10 @@ struct grub_efi_boot_services
- 		grub_efi_timer_delay_t type,
- 		grub_efi_uint64_t trigger_time);
- 
--   grub_efi_status_t
--   (*wait_for_event) (grub_efi_uintn_t num_events,
--		      grub_efi_event_t *event,
--		      grub_efi_uintn_t *index);
-+  grub_efi_status_t
-+  (*wait_for_event) (grub_efi_uintn_t num_events,
-+		     grub_efi_event_t *event,
-+		     grub_efi_uintn_t *index);
- 
-   grub_efi_status_t
-   (*signal_event) (grub_efi_event_t event);
-@@ -1184,11 +1184,11 @@ struct grub_efi_boot_services
-   grub_efi_status_t
-   (*check_event) (grub_efi_event_t event);
- 
--   grub_efi_status_t
--   (*install_protocol_interface) (grub_efi_handle_t *handle,
--				  grub_efi_guid_t *protocol,
--				  grub_efi_interface_type_t protocol_interface_type,
--				  void *protocol_interface);
-+  grub_efi_status_t
-+  (*install_protocol_interface) (grub_efi_handle_t *handle,
-+				 grub_efi_guid_t *protocol,
-+				 grub_efi_interface_type_t protocol_interface_type,
-+				 void *protocol_interface);
- 
-   grub_efi_status_t
-   (*reinstall_protocol_interface) (grub_efi_handle_t handle,
-@@ -1454,29 +1454,29 @@ typedef grub_efi_status_t (*grub_efi_key_notify_function_t) (
- 
- struct grub_efi_simple_text_input_ex_interface
- {
--	grub_efi_status_t
--	(*reset) (struct grub_efi_simple_text_input_ex_interface *this,
--		  grub_efi_boolean_t extended_verification);
-+  grub_efi_status_t
-+  (*reset) (struct grub_efi_simple_text_input_ex_interface *this,
-+	    grub_efi_boolean_t extended_verification);
- 
--	grub_efi_status_t
--	(*read_key_stroke) (struct grub_efi_simple_text_input_ex_interface *this,
--			    grub_efi_key_data_t *key_data);
-+  grub_efi_status_t
-+  (*read_key_stroke) (struct grub_efi_simple_text_input_ex_interface *this,
-+		      grub_efi_key_data_t *key_data);
- 
--	grub_efi_event_t wait_for_key;
-+  grub_efi_event_t wait_for_key;
- 
--	grub_efi_status_t
--	(*set_state) (struct grub_efi_simple_text_input_ex_interface *this,
--		      grub_efi_key_toggle_state_t *key_toggle_state);
-+  grub_efi_status_t
-+  (*set_state) (struct grub_efi_simple_text_input_ex_interface *this,
-+	        grub_efi_key_toggle_state_t *key_toggle_state);
- 
--	grub_efi_status_t
--	(*register_key_notify) (struct grub_efi_simple_text_input_ex_interface *this,
--				grub_efi_key_data_t *key_data,
--				grub_efi_key_notify_function_t key_notification_function,
--				void **notify_handle);
-+  grub_efi_status_t
-+  (*register_key_notify) (struct grub_efi_simple_text_input_ex_interface *this,
-+			  grub_efi_key_data_t *key_data,
-+			  grub_efi_key_notify_function_t key_notification_function,
-+			  void **notify_handle);
- 
--	grub_efi_status_t
--	(*unregister_key_notify) (struct grub_efi_simple_text_input_ex_interface *this,
--				  void *notification_handle);
-+  grub_efi_status_t
-+  (*unregister_key_notify) (struct grub_efi_simple_text_input_ex_interface *this,
-+			    void *notification_handle);
- };
- typedef struct grub_efi_simple_text_input_ex_interface grub_efi_simple_text_input_ex_interface_t;
- 
 -- 
 2.34.1
 
