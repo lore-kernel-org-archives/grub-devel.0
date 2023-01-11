@@ -1,73 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pFMoK-0005PY-4i
-	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2023 17:09:36 -0500
+	id 1pFZiI-0003rW-E3
+	for mharc-grub-devel@gnu.org; Wed, 11 Jan 2023 06:56:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFMoI-0005PJ-Ax
- for grub-devel@gnu.org; Tue, 10 Jan 2023 17:09:34 -0500
-Received: from mail-il1-x12d.google.com ([2607:f8b0:4864:20::12d])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pFMoF-0005f1-F6
- for grub-devel@gnu.org; Tue, 10 Jan 2023 17:09:34 -0500
-Received: by mail-il1-x12d.google.com with SMTP id h26so7104287ila.11
- for <grub-devel@gnu.org>; Tue, 10 Jan 2023 14:09:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=50I1SftLsfXmrqFaZXJK1ibZOfxsJmhAkJu4nJHD47s=;
- b=ODbK59kRupL+3NU5DCITRcg5skaDyRBPSWp0x4NE98ahvCDZSogLS0VcUdoJDBaKBh
- 3wvPayMNqlg/JwPPr8chzZrlJGcUYF6egqzSPzK7cYZ5yQkjZCZvQ+1qs+2kTOydwsbA
- SRTQzSSPZ4GqThhRjW75OL6wgky9SiQf1HXU6zRQTsI9FBlproSca2KTNFfwMWnkiZR/
- mfX071sPmdm3VRkf5Dqv5/ixMXiDOlv8+04ahR/zEZl2Em+oftTwC26hZFFzixggOSYB
- y9OlRCvfWiineD/pxPpEVFcb/uKVvEpy1Cc77M+T9XCWXOENDDcS9n7FT8aOIkjKERE7
- /bfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=50I1SftLsfXmrqFaZXJK1ibZOfxsJmhAkJu4nJHD47s=;
- b=iryrW4qPffMOLBbQB8XXLnROe+dGKmgLdASA7G+yHFv9aC2k80CsOZWVA/6n45OFto
- CYdLthwLmg871QOHGR3b9avlM6HqdFKoARfsf8eXMkJt+0o3kZL1NkteeYwd9K7AgaT/
- TsAnobbR0QRYNzgAXRowQksYNnGDdln2/2VFuXxKuqAwEyw3POw8GM1zLW3YlUCOWIHD
- 7Fz4k7fwARIOgJ0jOQ7U5lgaIiC3G1CAB7ZvmFbpxSf/Il50zmSxIfVnJWCU988C6Hhy
- om9zScANtzidsDs0A5yE6KhJR6b7+dBWEXgk5y5isu+UQTG8GfQQjsRh60MHs8quMSK9
- ZJmw==
-X-Gm-Message-State: AFqh2koHHA6wIV1opmPKCPTG8w1RjMYWD0ZO1C7WyM4l2rWKn5X/xS6y
- nCO/93I1WRKrT8ipzvCrIUeuvYBN9fdiHBUN
-X-Google-Smtp-Source: AMrXdXtr4L2BTaA3t1wkGFRO6Y8QsYl6PNRaMrnaw7VJLMhY9GkRjhQXBbYpoliF2dvfUQ2BsDplHw==
-X-Received: by 2002:a92:d846:0:b0:30c:63d5:a300 with SMTP id
- h6-20020a92d846000000b0030c63d5a300mr19679956ilq.21.1673388569749; 
- Tue, 10 Jan 2023 14:09:29 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2.lan ([199.254.238.56])
- by smtp.gmail.com with ESMTPSA id
- c3-20020a029603000000b0038ac01fb3bcsm3980811jai.14.2023.01.10.14.09.26
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 10 Jan 2023 14:09:28 -0800 (PST)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <dkiper@net-space.pl>
-Cc: Patrick Steinhardt <ps@pks.im>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 6/6] tests: Add cryptomount functional test
-Date: Tue, 10 Jan 2023 16:09:00 -0600
-Message-Id: <20230110220900.1248367-7-development@efficientek.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20230110220900.1248367-1-development@efficientek.com>
-References: <20230110220900.1248367-1-development@efficientek.com>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::12d;
- envelope-from=development@efficientek.com; helo=mail-il1-x12d.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pFZiH-0003rM-9C
+ for grub-devel@gnu.org; Wed, 11 Jan 2023 06:56:13 -0500
+Received: from mout.gmx.net ([212.227.15.15])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pFZiF-0002Ld-3u
+ for grub-devel@gnu.org; Wed, 11 Jan 2023 06:56:12 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
+ t=1673438151; bh=bjlqNJIxCXfIFLbWXX5ZeJbwYwi3w8Wipq9RSXJwwec=;
+ h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
+ b=i8J0KyYjeiEAAfMcUnyQ/EYby9N6UlaoMparuGR08BEEejFJDmDRJX7d1JSgEB9Cf
+ C7fK/rXMcS/AU9JfEVN9j6mYOQgUf07mqchBMkhp0Fu0zY/kcg8DXhGKywP7L2okWZ
+ 81uOSS/IH9VwORUWag/zTfDxZmEAaPtX1PXBqRWqEbWd524w2tGTYVdRlHUcoeWZpe
+ 2giITXMaD6qmXoC+FoDq/kSfLvEkA8uEKaEh6m+swx08W5KGLu/Ji4FUN/qpZPZuj6
+ qTiZLzIssAo07vq0Bx7JsmpG/A5XG9P1gOWBe/eVnZ4J+Xd5jY9BD5BL4uHFO5Jmj3
+ NhXSCrkekLyig==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from scdbackup.webframe.org ([84.179.236.73]) by mail.gmx.net
+ (mrgmx005 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 1Mj8mV-1ob2EE0V0P-00fD5n; Wed, 11 Jan 2023 12:55:51 +0100
+Date: Wed, 11 Jan 2023 12:54:40 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: Proposal v2: fs/iso9660: Prevent skipping CE or ST at start of
+ continuation area
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Cc: lidong.chen@oracle.com, fengtao40@huawei.com, yanan@huawei.com,
+ daniel.kiper@oracle.com, lichenca2005@gmail.com
+References: <230133879046361020781@scdbackup.webframe.org>
+In-Reply-To: <230133879046361020781@scdbackup.webframe.org>
+Message-Id: <12539387680444945206@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:R9gtglh/AUthNb0rf3WLN++bfd8CplreV+KoP6d06mlmW13bi/W
+ sqaPhafru/eMEviroe/o5sOa4wasEwXCfxRp0YOSso5NXC2xPwDu71uhF2bqFz0/T/vSyva
+ WWW66XPOYVtUtSIwX03u3lF/s8itp5OT4oKB5IRiHJzSBy9ZtNbNQ4NETnCV4pvX+pIZeIC
+ qP5gBTCyzo8IcxYMTKysQ==
+UI-OutboundReport: notjunk:1;M01:P0:5uuQW4y0Qwk=;vv0unE2ww/o0Ervg2FbpDglIIFD
+ +BwOzvdaydUoLOUWm0qCW9paYFSG7V72LmIPnjUAlwIjiUA8UBvukyNd1NNuHuRL2/06WGh8T
+ +BmwgCjhhJe9PW7Ae3TmFkbfNCWIZp97G/ApYEjwqkI7LS8Ij9ULCaMCbzOmUt6rA64S8XbiL
+ 8oJTmeKciaYeCXdtUqP6L4rKz9eOT0Q9zcuHVh9e2ix8BrmwxBKzPIwWYuvMjGhew6ONG8f36
+ 95m8HpZN+YzRW7maNW/CG9fMMVcEg0gxkQeNyLKeYCnmxSoDVdntMLJWwQiV44XQwDoQIxQrT
+ vmkMsceM8EC4nVJnqPBrXGvxXVD2IPm1NjsDRDXpSN7/a3eggBVTdHIylXA4a7/YquHdSXG1r
+ wlSCLlD8sO/rblo2izole8S+nr76v7UTeYDEVJSU6+FxVw7nfETEMcGPKQsoeK2gFvgqmz9L0
+ keTGjEvz6TWizBl9mV9A8fi9n8vuRCskgDiA9nXZG9+zfK1hf6WYcZi1Y/HNfUKIyz4KkHpZG
+ LBhay8Ok2LQUcKtc5CpvXpKfYa0dr3S5tLVzJ6x/PfGoHbpsslSBQR/col3WFmwaA/zmXTv+g
+ bzd0XSPZ6oHzKv6DwMzjUMjPcQI7S56z2MvptxZwowYpTsmQ6QHtWc3rGUF2j/12hUx0hlmBT
+ JSuuNfeXL8NqXFP18AmMZxW0TzuFLhPDwjDh5Jra/f2peFp1d4TuhR9oGSmArvDTzMmwNc34W
+ 70HljlV6ckC9gnKlR7n4Sh/ooH9Wtew7qE2TbLABI+eamw6Z/dxGJ9wjmUngryG6kNjpqYRov
+ oHPXd2DfP08zmCK7M7LrtACmrxOZ8auH8tj6TLA7u0dkxB9zOddRsFCUBsnCVrrMqakKbbWzI
+ sTLwRZxJf0mVaZoDapujrIZuyh1ih9B1pWMmiFtxGrzlESRPyB4EzfeiSVft3o+x5CjJOggyq
+ pjD1Rn6W1wpDEGDEg9QkvZjyi/I=
+Received-SPF: pass client-ip=212.227.15.15; envelope-from=scdbackup@gmx.net;
+ helo=mout.gmx.net
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -81,618 +74,150 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jan 2023 22:09:34 -0000
+X-List-Received-Date: Wed, 11 Jan 2023 11:56:13 -0000
 
-The grub_cmd_cryptomount make check test performs some functional testing
-of cryptomount and by extension the underlying cryptodisk infrastructure.
+Hi,
 
-A utility test script named grub-shell-luks-tester is created to handle the
-complexities of the testing, making it simpler to add new test cases in
-grub_cmd_cryptomount.
+i created another bad ISO which i expect to lead to an endless loop in
+existing GRUB (i.e. before applying the proposed change).
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- Makefile.util.def                    |  12 +
- tests/grub_cmd_cryptomount.in        | 185 ++++++++++++++
- tests/util/grub-shell-luks-tester.in | 366 +++++++++++++++++++++++++++
- 3 files changed, 563 insertions(+)
- create mode 100644 tests/grub_cmd_cryptomount.in
- create mode 100644 tests/util/grub-shell-luks-tester.in
+Both ISOs can be downloaded as gzip-compressed files now:
 
-diff --git a/Makefile.util.def b/Makefile.util.def
-index d919c562c4..22dabba358 100644
---- a/Makefile.util.def
-+++ b/Makefile.util.def
-@@ -743,6 +743,12 @@ script = {
-   installdir = noinst;
- };
- 
-+script = {
-+  name = grub-shell-luks-tester;
-+  common = tests/util/grub-shell-luks-tester.in;
-+  installdir = noinst;
-+};
-+
- script = {
-   name = grub-fs-tester;
-   common = tests/util/grub-fs-tester.in;
-@@ -1039,6 +1045,12 @@ script = {
-   common = tests/grub_script_return.in;
- };
- 
-+script = {
-+  testcase = nonnative;
-+  name = grub_cmd_cryptomount;
-+  common = tests/grub_cmd_cryptomount.in;
-+};
-+
- script = {
-   testcase = nonnative;
-   name = grub_cmd_regexp;
-diff --git a/tests/grub_cmd_cryptomount.in b/tests/grub_cmd_cryptomount.in
-new file mode 100644
-index 0000000000..b05cd3800e
---- /dev/null
-+++ b/tests/grub_cmd_cryptomount.in
-@@ -0,0 +1,185 @@
-+#! @BUILD_SHEBANG@ -e
-+
-+# Run all grub cryptomount tests in a Qemu instance
-+# Copyright (C) 2023  Free Software Foundation, Inc.
-+#
-+# GRUB is free software: you can redistribute it and/or modify
-+# it under the terms of the GNU General Public License as published by
-+# the Free Software Foundation, either version 3 of the License, or
-+# (at your option) any later version.
-+#
-+# GRUB is distributed in the hope that it will be useful,
-+# but WITHOUT ANY WARRANTY; without even the implied warranty of
-+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+# GNU General Public License for more details.
-+#
-+# You should have received a copy of the GNU General Public License
-+# along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+
-+if [ "x$EUID" = "x" ] ; then
-+  EUID=`id -u`
-+fi
-+
-+if [ "$EUID" != 0 ] ; then
-+   echo "not root; cannot test cryptomount."
-+   exit 77
-+fi
-+
-+if ! which cryptsetup >/dev/null 2>&1; then
-+   echo "cryptsetup not installed; cannot test cryptomount."
-+   exit 77
-+fi
-+
-+if ! which mkfs.vfat >/dev/null 2>&1; then
-+   echo "mkfs.vfat not installed; cannot test cryptomount."
-+   exit 77
-+fi
-+
-+COMMON_OPTS='${V:+--debug=$V} --cs-opts="--pbkdf-force-iterations 1000"'
-+
-+_testcase() {
-+    local EXPECTEDRES=$1
-+    local LOGPREFIX=$2
-+    local res=0
-+    local output
-+    shift 2
-+
-+    # Create a subdir in TMPDIR for each testcase
-+    _TMPDIR=$TMPDIR
-+    TMPDIR=$TMPDIR/`echo -n "$(date +%s).$LOGPREFIX" | sed -e 's,[ /],_,g' -e 's,:$,,g'`
-+    mkdir -p "$TMPDIR"
-+
-+    output=`"$@" 2>&1` || res=$?
-+    TMPDIR=$_TMPDIR
-+
-+    if [ "$res" -eq "$EXPECTEDRES" ]; then
-+        if [ "$res" -eq 0 ]; then
-+            echo $LOGPREFIX PASS
-+        else
-+            echo $LOGPREFIX XFAIL
-+        fi
-+    else
-+        echo "Error[$res]: $output"
-+        if [ "$res" -eq 0 ]; then
-+            echo $LOGPREFIX XPASS
-+        elif [ "$res" -eq 1 ]; then
-+            echo $LOGPREFIX FAIL
-+        else
-+            # Any exit code other than 1 or 0, indicates a hard error,
-+            # not a test error
-+            echo $LOGPREFIX ERROR
-+            return 99
-+        fi
-+        return 1
-+    fi
-+}
-+
-+testcase() { _testcase 0 "$@"; }
-+testcase_fail() { _testcase 1 "$@"; }
-+
-+### LUKS1 tests
-+eval testcase "'LUKS1 test cryptsetup defaults:'" \
-+    @builddir@/grub-shell-luks-tester --luks=1 $COMMON_OPTS
-+
-+eval testcase "'LUKS1 test with twofish cipher:'" \
-+    @builddir@/grub-shell-luks-tester --luks=1 $COMMON_OPTS \
-+        "--cs-opts='--cipher twofish-xts-plain64'"
-+
-+eval testcase "'LUKS1 test key file support:'" \
-+    @builddir@/grub-shell-luks-tester --luks=1 $COMMON_OPTS \
-+        --keyfile
-+
-+eval testcase "'LUKS1 test key file with offset:'" \
-+    @builddir@/grub-shell-luks-tester --luks=1 $COMMON_OPTS \
-+        --keyfile --cs-opts="--keyfile-offset=237"
-+
-+eval testcase "'LUKS1 test key file with offset and size:'" \
-+    @builddir@/grub-shell-luks-tester --luks=1 $COMMON_OPTS \
-+        --keyfile "--cs-opts='--keyfile-offset=237 --keyfile-size=1023'"
-+
-+eval testcase "'LUKS1 test detached header support:'" \
-+    @builddir@/grub-shell-luks-tester --luks=1 $COMMON_OPTS \
-+        --detached-header
-+
-+eval testcase "'LUKS1 test both detached header and key file:'" \
-+    @builddir@/grub-shell-luks-tester --luks=1 $COMMON_OPTS \
-+        --keyfile --detached-header
-+
-+### LUKS2 tests (mirroring the LUKS1 tests above)
-+LUKS2_COMMON_OPTS="--luks=2 --cs-opts=--pbkdf=pbkdf2"
-+eval testcase "'LUKS2 test cryptsetup defaults:'" \
-+    @builddir@/grub-shell-luks-tester $LUKS2_COMMON_OPTS $COMMON_OPTS
-+
-+eval testcase "'LUKS2 test with twofish cipher:'" \
-+    @builddir@/grub-shell-luks-tester $LUKS2_COMMON_OPTS $COMMON_OPTS \
-+        "--cs-opts='--cipher twofish-xts-plain64'"
-+
-+eval testcase "'LUKS2 test key file support:'" \
-+    @builddir@/grub-shell-luks-tester $LUKS2_COMMON_OPTS $COMMON_OPTS \
-+        --keyfile
-+
-+eval testcase "'LUKS2 test key file with offset:'" \
-+    @builddir@/grub-shell-luks-tester $LUKS2_COMMON_OPTS $COMMON_OPTS \
-+        --keyfile --cs-opts="--keyfile-offset=237"
-+
-+eval testcase "'LUKS2 test key file with offset and size:'" \
-+    @builddir@/grub-shell-luks-tester $LUKS2_COMMON_OPTS $COMMON_OPTS \
-+        --keyfile "--cs-opts='--keyfile-offset=237 --keyfile-size=1023'"
-+
-+eval testcase "'LUKS2 test detached header support:'" \
-+    @builddir@/grub-shell-luks-tester $LUKS2_COMMON_OPTS $COMMON_OPTS \
-+        --detached-header
-+
-+eval testcase "'LUKS2 test both detached header and key file:'" \
-+    @builddir@/grub-shell-luks-tester $LUKS2_COMMON_OPTS $COMMON_OPTS \
-+        --keyfile --detached-header
-+
-+### LUKS1 specific tests
-+# Tests for xts-plain and xts-plain64 modes
-+eval testcase "'LUKS1 test cryptsetup xts-plain:'" \
-+    @builddir@/grub-shell-luks-tester --luks=1 $COMMON_OPTS \
-+        "--cs-opts='--cipher aes-xts-plain'"
-+
-+eval testcase "'LUKS1 test cryptsetup xts-plain64:'" \
-+    @builddir@/grub-shell-luks-tester --luks=1 $COMMON_OPTS \
-+        "--cs-opts='--cipher aes-xts-plain64'"
-+
-+### LUKS2 specific tests
-+eval testcase "'LUKS2 test with 1k sector size:'" \
-+    @builddir@/grub-shell-luks-tester $LUKS2_COMMON_OPTS $COMMON_OPTS \
-+        "--cs-opts='--sector-size 1024'"
-+
-+eval testcase "'LUKS2 test with 2k sector size:'" \
-+    @builddir@/grub-shell-luks-tester $LUKS2_COMMON_OPTS $COMMON_OPTS \
-+        "--cs-opts='--sector-size 2048'"
-+
-+eval testcase "'LUKS2 test with 4k sector size:'" \
-+    @builddir@/grub-shell-luks-tester $LUKS2_COMMON_OPTS $COMMON_OPTS \
-+        "--cs-opts='--sector-size 4096'"
-+
-+eval testcase "'LUKS2 test with non-default key slot:'" \
-+    @builddir@/grub-shell-luks-tester $LUKS2_COMMON_OPTS $COMMON_OPTS \
-+        "--cs-opts='--key-slot 5'"
-+
-+eval testcase "'LUKS2 test with different metadata size:'" \
-+    @builddir@/grub-shell-luks-tester $LUKS2_COMMON_OPTS $COMMON_OPTS \
-+        "--cs-opts='--luks2-metadata-size 512k'"
-+
-+# TODO: Expect a failure with LUKS2 volumes with argon2 key derivation
-+eval testcase_fail "'LUKS2 test with argon2 pbkdf:'" \
-+    @builddir@/grub-shell-luks-tester --luks=2 $COMMON_OPTS \
-+        "--cs-opts='--pbkdf-memory 32'" "--cs-opts='--pbkdf-parallel 1'"
-+
-+# Add good password to second slot and change first slot to unchecked password
-+csscript=`mktemp "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX"` || exit 99
-+cat >$csscript <<'EOF'
-+    CSOPTS="--pbkdf-force-iterations 1000 --pbkdf=pbkdf2"
-+    cryptsetup $CSOPTS --key-file $lukskeyfile luksAddKey $luksdiskfile $lukskeyfile
-+    echo "newpass" | cryptsetup $CSOPTS --key-file $lukskeyfile --key-slot 0 luksChangeKey $luksdiskfile
-+EOF
-+
-+eval testcase "'LUKS2 test with second key slot and first slot using different password:'" \
-+    @builddir@/grub-shell-luks-tester $LUKS2_COMMON_OPTS $COMMON_OPTS \
-+        "--cs-script='$csscript'"
-+
-+exit 0
-diff --git a/tests/util/grub-shell-luks-tester.in b/tests/util/grub-shell-luks-tester.in
-new file mode 100644
-index 0000000000..258f043a68
---- /dev/null
-+++ b/tests/util/grub-shell-luks-tester.in
-@@ -0,0 +1,366 @@
-+#! @BUILD_SHEBANG@ -e
-+
-+# Test GRUBs ability to read various LUKS containers
-+# Copyright (C) 2023  Free Software Foundation, Inc.
-+#
-+# GRUB is free software: you can redistribute it and/or modify
-+# it under the terms of the GNU General Public License as published by
-+# the Free Software Foundation, either version 3 of the License, or
-+# (at your option) any later version.
-+#
-+# GRUB is distributed in the hope that it will be useful,
-+# but WITHOUT ANY WARRANTY; without even the implied warranty of
-+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+# GNU General Public License for more details.
-+#
-+# You should have received a copy of the GNU General Public License
-+# along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+
-+# Initialize some variables.
-+prefix="@prefix@"
-+exec_prefix="@exec_prefix@"
-+datarootdir="@datarootdir@"
-+builddir="@builddir@"
-+PACKAGE_NAME=@PACKAGE_NAME@
-+PACKAGE_TARNAME=@PACKAGE_TARNAME@
-+PACKAGE_VERSION=@PACKAGE_VERSION@
-+
-+# Force build directory components
-+PATH="${builddir}:$PATH"
-+export PATH
-+
-+grub_shell_opts=
-+disksize=20M
-+detached_header=
-+keyfile=
-+keyfile_offset=
-+keyfile_size=
-+KEYFILE_SIZE_MAX=4096
-+
-+# Usage: usage
-+# Print the usage.
-+usage () {
-+    cat <<EOF
-+Usage: $0 [OPTION] [SOURCE]
-+Create a LUKS disk with cryptsetup, then verify that it is accessible by grub
-+running in a QEMU instance.
-+
-+  -h, --help              print this message and exit
-+  -v, --version           print the version information and exit
-+  --modules=MODULES       pre-load specified modules MODULES
-+  --qemu-opts=OPTIONS     extra options to pass to Qemu instance
-+  --cs-opts=OPTIONS       extra options to pass to cryptsetup instance
-+  --cs-script=FILE        script of cryptsetup commands to be run after format
-+  --luks=1|2              Use LUKS1 or LUKS2 volumes
-+  --detached-header       Use a detached header
-+  --keyfile[=FILE]        Use a randomly generated key file of size $KEYFILE_SIZE_MAX if not
-+                          given a FILE to use as the key file.
-+
-+$0 creates a LUKS disk with cryptsetup, then verify that it is accessible by
-+grub running in a QEMU instance.
-+
-+Report bugs to <bug-grub@gnu.org>.
-+EOF
-+}
-+
-+. "${builddir}/grub-core/modinfo.sh"
-+
-+# TODO: We should be selecting the drive based on disk id, change this once
-+# grub support searching by disk id.
-+disk="hd0"
-+case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-+    i386-qemu)
-+	disk="ata0"
-+	;;
-+esac
-+
-+# Check the arguments.
-+for option in "$@"; do
-+    case "$option" in
-+    -h | --help)
-+	usage
-+	exit 0 ;;
-+    -v | --version)
-+	echo "$0 (GNU GRUB ${PACKAGE_VERSION})"
-+	exit 0 ;;
-+    -d | --debug)
-+        debug=$((${debug:-0}+1)) ;;
-+    --debug=*)
-+        debug=$((`echo "$option" | sed -e 's/--debug=//'`)) ;;
-+    --modules=*)
-+	ms=`echo "$option" | sed -e 's/--modules=//'`
-+	modules="$modules,$ms" ;;
-+    --qemu-opts=*)
-+        qs=`echo "$option" | sed -e 's/--qemu-opts=//'`
-+        qemuopts="$qemuopts $qs" ;;
-+    --cs-opts=*)
-+        qs=`echo "$option" | sed -e 's/--cs-opts=//'`
-+        csopts="$csopts $qs" ;;
-+    --cs-script=*)
-+        qs=`echo "$option" | sed -e 's/--cs-script=//'`
-+        csscripts="$csscripts $qs" ;;
-+    --luks=*)
-+        qs=`echo "$option" | sed -e 's/--luks=//'`
-+        csopts="$csopts --type luks$qs" ;;
-+    --detached-header)
-+        detached_header=1 ;;
-+    --keyfile=*)
-+        qs=`echo "$option" | sed -e 's/--keyfile=//'`
-+        keyfile="$qs" ;;
-+    --keyfile)
-+        keyfile=1 ;;
-+    --disksize=*)
-+        qs=`echo "$option" | sed -e 's/--disksize=//'`
-+        disksize="$qs" ;;
-+    -*)
-+	echo "Unrecognized option \`$option'" 1>&2
-+	usage
-+	exit 3
-+	;;
-+    *)
-+	if [ "x${source}" != x ] ; then
-+	    echo "too many parameters at the end" 1>&2
-+	    usage
-+	    exit 4
-+	fi
-+	source="${option}" ;;
-+    esac
-+done
-+
-+[ "${debug:-0}" -gt 1 ] && set -x
-+
-+grub_shell_opts="$grub_shell_opts --timeout=600s"
-+
-+if [ "${debug:-0}" -gt 2 ]; then
-+    grub_shell_opts="$grub_shell_opts --qemu-opts=-nographic"
-+fi
-+
-+# Make sure that the dm-crypto device is shutdown
-+cleanup() {
-+    if [ -e "$luksdev" ]; then
-+        cryptsetup close "$luksdev"
-+    fi
-+    [ -z "$debug" ] && rm -rf "$lukstestdir" || :
-+}
-+trap cleanup EXIT INT TERM KILL QUIT
-+
-+get_random_bytes() {
-+    local NUM_BYTES=$1
-+    dd if=/dev/urandom bs=512 count=$((($NUM_BYTES / 512)+2)) 2>/dev/null \
-+        | tr -d '\0' | dd bs=1 count=$(($NUM_BYTES)) 2>/dev/null
-+}
-+
-+# create a random directory to be hold generated files
-+lukstestdir="`mktemp -d "${TMPDIR:-/tmp}/$(basename "$0").XXXXXXXXXX"`" || exit 20
-+luksfile=$lukstestdir/luks.disk
-+lukshdrfile=$lukstestdir/luks.header
-+lukskeyfile=$lukstestdir/luks.key
-+vfile=$lukstestdir/mnt/test.verify
-+vtext="TEST VERIFIED"
-+testvars=$lukstestdir/testvars
-+testcase=$lukstestdir/testcase.cfg
-+testoutput=$lukstestdir/testoutput
-+password=testpass
-+
-+[ -n "$debug" ] && echo "LUKS TEST directory: $lukstestdir" >&2
-+
-+# If testing keyfiles, create a big one.
-+if [ -e "$keyfile" ]; then
-+    password=`cat "$keyfile"`
-+elif [ -n "$keyfile" ]; then
-+    password=`get_random_bytes $KEYFILE_SIZE_MAX`
-+fi
-+
-+if [ -n "$detached_header" ]; then
-+    csopts="$csopts --header $lukshdrfile"
-+fi
-+
-+# create the key file
-+echo -n "$password" > $lukskeyfile
-+
-+# Create a very small LUKS container for the test
-+truncate -s $disksize $luksfile || exit 21
-+
-+# Format the luks disk file
-+cryptsetup luksFormat -q $csopts $luksfile $lukskeyfile || exit 22
-+
-+# Run any cryptsetup scripts
-+export luksdiskfile=${detached_header:+$lukshdrfile}${detached_header:-$luksfile}
-+export lukskeyfile
-+for csscript in $csscripts; do
-+    [ -f "$csscript" ] && . $csscript
-+done
-+
-+# Look for --keyfile-offset and --keyfile-size options in the cryptsetup
-+# options, and process them specially.
-+csopen_opts=
-+get_args=0
-+varname=
-+for option in $csopts; do
-+    if [ "$get_args" -gt 0 ]; then
-+        csopen_opts=" $csopen_opts $option"
-+        get_args=$(($get_args - 1))
-+        eval ${varname}=$option
-+        continue
-+    fi
-+
-+    case "$option" in
-+    --keyfile-offset)
-+        varname=keyfile_offset
-+        get_args=1 ;;
-+    --keyfile-offset=*)
-+        keyfile_offset=`echo "$option" | sed -e 's/--keyfile-offset=//'` ;;
-+    --keyfile-size | -l)
-+        varname=keyfile_size
-+        get_args=1 ;;
-+    --keyfile-size=*)
-+        keyfile_size=`echo "$option" | sed -e 's/--keyfile-size=//'` ;;
-+    *)
-+        continue ;;
-+    esac
-+
-+    csopen_opts=" $csopen_opts $option"
-+done
-+
-+# Open LUKS device
-+luksdev=/dev/mapper/`basename $lukstestdir`
-+cryptsetup open ${detached_header:+--header $lukshdrfile} $csopen_opts \
-+    --key-file $lukskeyfile $luksfile `basename $luksdev` || exit 23
-+
-+# Make filesystem on the luks disk
-+mkfs.vfat $luksdev >/dev/null 2>&1 || exit 24
-+
-+# Add verification file to filesystem
-+mkdir $lukstestdir/mnt
-+mount $luksdev $lukstestdir/mnt || exit 25
-+echo "$vtext" > $vfile
-+
-+# Unmount filesystem
-+umount $lukstestdir/mnt || exit 26
-+
-+. "@builddir@/grub-core/modinfo.sh"
-+
-+if [ x"${grub_modinfo_platform}" = xemu ]; then
-+    grub_testvars="(host)$testvars"
-+    grub_key_file="(host)$lukskeyfile"
-+    grub_lukshdr_file="(host)$lukshdrfile"
-+else
-+    grub_testvars="/testvars"
-+    grub_key_file="/keyfile"
-+    grub_lukshdr_file="/luks.header"
-+fi
-+
-+
-+# Can not use --disk with a raw LUKS container because it appears qemu
-+# tries to convert the image to and is failing with:
-+#  "Parameter 'key-secret' is required for cipher"
-+qemuopts="$qemuopts -drive file=$luksfile,index=0,media=disk,format=raw"
-+
-+# Add crypto modules
-+modules="$modules cryptodisk luks luks2 fat"
-+
-+# Create randomly generated trim line
-+trim_line=`mktemp -u XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX`
-+
-+# Create vars to import into grub script
-+cat >$testvars <<EOF
-+grub_debug="$debug"
-+grub_lukshdr_file="$grub_lukshdr_file"
-+grub_key_file="$grub_key_file"
-+grub_keyfile_offset="$keyfile_offset"
-+grub_keyfile_size="$keyfile_size"
-+vfilename="`basename $vfile`"
-+vtext="$vtext"
-+trim_line="$trim_line"
-+disk="$disk"
-+EOF
-+
-+# If testing keyfiles, do not use password variable
-+if [ -z "$keyfile" ]; then
-+    echo "grub_password=\"$password\"" >>$testvars
-+fi
-+
-+# Create testcase script
-+cat >$testcase <<'EOF'
-+set debug=all
-+search -n -f --set=testvarsdev /testvars
-+if [ "$?" -ne 0 ]; then
-+    echo; echo "$trim_line"
-+    echo "Could not find testvars file."
-+    ${halt_cmd}
-+fi
-+set debug=
-+
-+. ($testvarsdev)/testvars
-+
-+# If key file exists, use it instead of password
-+if [ -e "$grub_key_file" ]; then
-+    cryptomount_opts="$cryptomount_opts -k $grub_key_file"
-+else
-+    cryptomount_opts="$cryptomount_opts -p $grub_password"
-+fi
-+
-+if [ -n "$grub_keyfile_offset" ]; then
-+    cryptomount_opts="$cryptomount_opts -O $grub_keyfile_offset"
-+fi
-+
-+if [ -n "$grub_keyfile_size" ]; then
-+    cryptomount_opts="$cryptomount_opts -S $grub_keyfile_size"
-+fi
-+
-+if [ -e "$grub_lukshdr_file" ]; then
-+    cryptomount_opts="$cryptomount_opts -H $grub_lukshdr_file"
-+fi
-+
-+cdisk=crypto0
-+
-+if test -n "$grub_debug" -a "$grub_debug" -gt 0; then
-+    echo cmd: cryptomount $cryptomount_opts ($disk)
-+    echo -n "devices: "
-+    ls
-+fi
-+
-+if test -n "$grub_debug" -a "$grub_debug" -gt 1; then
-+    set debug=all
-+fi
-+cryptomount $cryptomount_opts ($disk)
-+ret="$?"
-+if test -n "$grub_debug" -a "$grub_debug" -eq 2; then
-+    set debug=
-+fi
-+
-+echo; echo "$trim_line"
-+if test $ret -eq 0; then
-+    cat ($cdisk)/$vfilename
-+else
-+    echo "cryptomount failed: $ret"
-+fi
-+EOF
-+
-+grub_shell_opts="$grub_shell_opts --trim=${trim_line}"
-+if [ -n "$keyfile" ]; then
-+    grub_shell_opts="$grub_shell_opts --files=${keyfile:+${grub_key_file}=${lukskeyfile}}"
-+fi
-+
-+if [ -n "$detached_header" ]; then
-+    grub_shell_opts="$grub_shell_opts --files=${detached_header:+${grub_lukshdr_file}=${lukshdrfile}}"
-+fi
-+
-+# Run the test in grub-shell
-+@builddir@/grub-shell ${debug:+--debug} $grub_shell_opts \
-+    --modules="$modules" --qemu-opts="$qemuopts" \
-+    --files="${grub_testvars}=${testvars}" "$testcase" \
-+    >$testoutput
-+ret=$?
-+
-+if [ "$ret" -eq 0 ]; then
-+    if ! grep -q "^${vtext}$" "$testoutput"; then
-+        echo "error: test not verified [`cat $testoutput`]" >&2
-+        exit 1
-+    fi
-+else
-+    echo "grub-shell exited with error: $ret" >&2
-+    exit 27
-+fi
-+
-+exit $ret
--- 
-2.34.1
+  http://scdbackup.webframe.org/ce_loop.iso.gz
+  SHA256: d86b73b0cc260968f50c30a5207b798f5fc2396233aee5eb3cedf9cef069f3c2
+
+  http://scdbackup.webframe.org/ce_loop2.iso.gz
+  SHA256: a6bde0c1562de8959d783bca0a79ad750da2bc129bdea2362b4a7c3e83426b2c
+
+They are smaller than 1 KB and expand to 128 KiB, each.
+
+(Please do not load these ISOs into existing xorriso programs by commands
+like -indev. ce_loop.iso leads to SIGSEGV. ce_loop2.iso leads to an
+endless loop. The libisofs code fix is only in git for now.)
+
+=2D-----------------------------------------------------------------------
+Test proposals for GRUB:
+
+If reading ce_loop.iso by GRUB leads to an error message, then my proposed
+change is in effect and protected against endless loops.
+Original GRUB is supposed to just ignore that situation, because it skips
+over the CE entry by mistake.
+
+If reading ce_loop2.iso by GRUB leads to an error message, then the
+proposed safety precaution against endless loops is in effect.
+I expect unpatched GRUB to loop endlessly with this ISO.
+
+=2D-----------------------------------------------------------------------
+About the production of ce_loop2.iso:
+
+The CE entry of its file /x points to a dummy SUSP entry XY of length 8
+which sits directly before the CE entry. So this dummy entry is the
+first to be read by GRUB from the pseudo-contination area, gets processed
+by the hook() function (with no side effects), and is then followed by
+the CE entry.
+Because of the existence of the XY entry, i expect the CE entry not to
+be skipped by existing GRUB.
+
+  # Production begins by the bad ISO of January 9 where the CE entry
+  # points to itself
+  cp ce_loop.iso ce_loop2.iso
+
+  # Cut out a copy of the bad CE entry
+  dd if=3Dce_loop2.iso bs=3D1 skip=3D102734 count=3D28 of=3Dce_entry
+
+  # After the CE entry is plenty of unused space in the same block.
+  # The length of the directory entry of /x plus 8 will not exceed 255.
+  # So put the copy back with an offset of 8 bytes.
+  dd if=3Dce_entry bs=3D1 seek=3D102742 conv=3Dnotrunc of=3Dce_loop2.iso
+
+  # Rename the old CE entry head to XY
+  echo "XY" | dd bs=3D1 seek=3D102734 count=3D2 conv=3Dnotrunc of=3Dce_loo=
+p2.iso
+
+  # Give it the length of 8
+  echo $'\x08' | dd bs=3D1 seek=3D102736 count=3D1 conv=3Dnotrunc of=3Dce_=
+loop2.iso
+
+  # Set in the new CE entry the continuation area length to 8 + 28 =3D 36
+  echo $'\x24' | dd bs=3D1 seek=3D102762 count=3D1 conv=3Dnotrunc of=3Dce_=
+loop2.iso
+  echo $'\x24' | dd bs=3D1 seek=3D102769 count=3D1 conv=3Dnotrunc of=3Dce_=
+loop2.iso
+
+  # Change the length of the directory record from 134 to 142
+  echo $'\x8e' |  dd bs=3D1 seek=3D102628 count=3D1 conv=3Dnotrunc of=3Dce=
+_loop2.iso
+
+The resulting bytes of the whole directory record of /x are then:
+
+000190e0 :    ..  ..  ..  ..  8e  00  37  00  00  00  00  00  00  37  02  =
+00
+               .   .   .   .           7                           7
+  102624 :   ... ... ... ... 142   0  55   0   0   0   0   0   0  55   2  =
+ 0
+
+000190f0 :    00  00  00  00  00  02  7b  01  09  08  08  1c  00  00  00  =
+00
+                                       {
+  102640 :     0   0   0   0   0   2 123   1   9   8   8  28   0   0   0  =
+ 0
+
+00019100 :    01  00  00  01  04  58  2e  3b  31  00  50  58  24  01  a4  =
+81
+                                   X   .   ;   1       P   X   $
+  102656 :     1   0   0   1   4  88  46  59  49   0  80  88  36   1 164 1=
+29
+
+00019110 :    00  00  00  00  81  a4  01  00  00  00  00  00  00  01  e8  =
+03
+
+  102672 :     0   0   0   0 129 164   1   0   0   0   0   0   0   1 232  =
+ 3
+
+00019120 :    00  00  00  00  03  e8  e8  03  00  00  00  00  03  e8  54  =
+46
+                                                                       T  =
+ F
+  102688 :     0   0   0   0   3 232 232   3   0   0   0   0   3 232  84  =
+70
+
+00019130 :    1a  01  0e  7b  01  09  08  08  1c  00  7b  01  09  08  08  =
+2f
+                           {                           {                  =
+ /
+  102704 :    26   1  14 123   1   9   8   8  28   0 123   1   9   8   8  =
+47
+
+00019140 :    00  7b  01  09  08  08  1c  00  4e  4d  06  01  00  78  58  =
+59
+                   {                           N   M               x   X  =
+ Y
+  102720 :     0 123   1   9   8   8  28   0  78  77   6   1   0 120  88  =
+89
+
+00019150 :    08  01  32  00  00  00  43  45  1c  01  32  00  00  00  00  =
+00
+                       2               C   E           2
+  102736 :     8   1  50   0   0   0  67  69  28   1  50   0   0   0   0  =
+ 0
+
+00019160 :    00  32  4e  01  00  00  00  00  01  4e  24  00  00  00  00  =
+00
+                   2   N                           N   $
+  102752 :     0  50  78   1   0   0   0   0   1  78  36   0   0   0   0  =
+ 0
+
+00019170 :    00  24  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  =
+..
+                   $   .   .   .   .   .   .   .   .   .   .   .   .   .  =
+ .
+  102768 :     0  36 ... ... ... ... ... ... ... ... ... ... ... ... ... .=
+..
+
+=2D-----------------------------------------------------------------------
+
+Have a nice day :)
+
+Thomas
 
 
