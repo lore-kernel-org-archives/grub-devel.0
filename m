@@ -1,41 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pFg95-0005zD-Sr
-	for mharc-grub-devel@gnu.org; Wed, 11 Jan 2023 13:48:19 -0500
+	id 1pFg9Z-00063u-27
+	for mharc-grub-devel@gnu.org; Wed, 11 Jan 2023 13:48:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pFg93-0005tO-Fb
- for grub-devel@gnu.org; Wed, 11 Jan 2023 13:48:17 -0500
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pFg91-0005iB-Lj
- for grub-devel@gnu.org; Wed, 11 Jan 2023 13:48:17 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:55092 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S170198AbjAKSsI (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 11 Jan 2023 19:48:08 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Wed, 11 Jan 2023 19:48:06 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] tests: Fix help test to reflect updated help output
-Message-ID: <20230111184806.ayagpdiblwevlsip@tomti.i.net-space.pl>
-References: <20230110210215.1245916-1-development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <mastercreatordr@gmail.com>)
+ id 1pFg9Y-00063S-2a
+ for grub-devel@gnu.org; Wed, 11 Jan 2023 13:48:48 -0500
+Received: from mail-pg1-x534.google.com ([2607:f8b0:4864:20::534])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <mastercreatordr@gmail.com>)
+ id 1pFg9W-0005lz-J8
+ for grub-devel@gnu.org; Wed, 11 Jan 2023 13:48:47 -0500
+Received: by mail-pg1-x534.google.com with SMTP id f3so11180659pgc.2
+ for <grub-devel@gnu.org>; Wed, 11 Jan 2023 10:48:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=OdRYLl0RizcWqaQzqsqWT1j/lpV7v2Ceu/TtMwXo5Dw=;
+ b=bRjIj7BS6IHGdF1FADGDEWGnn56zHL0+6+rADBN9DoGiAorjTrv7IGn05cbPTbmeLd
+ 010aCsQzwv2ul1T+iWSx/jj0XFbFekuJFH80488I2o40mOn+EG6zOh1WnEBPHqCJn+aP
+ +uJ58ciC9Q9Oxz6ovbsBHD41yRMnecBq1sjnVFlcrhOFHuy1y1vQveRJ+ea965xY2Nhv
+ BFyWMN41QjQMZtI761oDupN6xyXOOULaqiaqF4Q39nsNRekR/5QHNLxFRZJO4n4i/Q+q
+ /CnK6FhvfolhhyiY3ZRHe4OH+TMVt4xy/wtiSAU1/y5gx0quUWB09N6oXihepJocN46Q
+ jXSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=OdRYLl0RizcWqaQzqsqWT1j/lpV7v2Ceu/TtMwXo5Dw=;
+ b=ZX90okNSsvIPMOqaUCDbYuQomhJpJSFIjObRY4gom7brl3RmuWCpGBzPZiI3d9gvlp
+ dzjv2JJjpMldAzYLvZK8JDmcyRGljbsG+uKG2EZmSQ2ITMZcltVUsV9tWDS2l1de9Pls
+ T3uA4z/Xeqyu6u70uwB6p9niFy1s0kY5qaB2nxEl3OnOvYtDQl/jr4zjySFU1HBgtGYV
+ IdPM7ZrRID8XeZIQen8RHXY9ji8be08Am4WHk9/0+wJ54AavG2oH9ARCbG7638W6JlXW
+ QjF2rAMXkUcJvm2U32JTqb0Zum+ROvOCO/LQaVMD5ywB4k/rBec0uWy+33+XPYa8vdcc
+ T2fQ==
+X-Gm-Message-State: AFqh2kruq9lb+2VfTU8w9mJAeTMzWy6qqk22OOps3MmagyD1awiVztlI
+ B1RQE0z5HdmBUreQE3HdNO45Dwxk+fxVQxl+FmgkuNpdbz06Og==
+X-Google-Smtp-Source: AMrXdXvK8enPoJcb7YJLbvhhoFGjK55Ee4rUbysccvDuVsQRw19NZfnY8ChmS3u5IOJcZ2N2FF1UDGrcomZYiZgqbvY=
+X-Received: by 2002:a63:4e51:0:b0:479:1874:88a with SMTP id
+ o17-20020a634e51000000b004791874088amr5824963pgl.564.1673462924635; Wed, 11
+ Jan 2023 10:48:44 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20230110210215.1245916-1-development@efficientek.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+From: "Mr. Disorganized" <mastercreatordr@gmail.com>
+Date: Wed, 11 Jan 2023 10:48:30 -0800
+Message-ID: <CAJehEREK1fSTKteJ=SHOV2k_XUUzuL4OgGjYH_qUfQ0LOtusNA@mail.gmail.com>
+Subject: 3rd gen Ipad to Boot Linux
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary="0000000000002af0e405f2017300"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::534;
+ envelope-from=mastercreatordr@gmail.com; helo=mail-pg1-x534.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_HK_NAME_FM_MR_MRS=0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -48,38 +68,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Jan 2023 18:48:17 -0000
+X-List-Received-Date: Wed, 11 Jan 2023 18:48:48 -0000
 
-On Tue, Jan 10, 2023 at 03:02:15PM -0600, Glenn Washburn wrote:
-> Commit f5759a878 (normal/help: Add paging instructions to normal and help
-> prompts) changed the output of the help command, which broke the help
-> test. This change allows the test to pass.
->
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
+--0000000000002af0e405f2017300
+Content-Type: text/plain; charset="UTF-8"
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+I am just curious if GNU GRUB has the ability to boot onto an Apple device
+like a 3rd gen Ipad to load Ubuntu or Kali. I just want to see if it is
+possible.
 
-... but...
+--0000000000002af0e405f2017300
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> ---
->  tests/help_test.in | 3 +++
->  1 file changed, 3 insertions(+)
->
-> diff --git a/tests/help_test.in b/tests/help_test.in
-> index b08cf20138..630e9860ae 100644
-> --- a/tests/help_test.in
-> +++ b/tests/help_test.in
-> @@ -8,6 +8,9 @@ Show a help message.
->
->  -h, --help              Display this help and exit.
->  -u, --usage             Display the usage of this command and exit.
-> +
-> +
-> +To enable less(1)-like paging, \"set pager=1\".
->  Hello World"
->  outpu="$(echo 'help help; hello' | @builddir@/grub-shell)"
+<div dir=3D"ltr">I am just curious if GNU GRUB has the ability=C2=A0to boot=
+ onto an Apple device like a 3rd gen Ipad to load Ubuntu or Kali. I just wa=
+nt to see if it is possible.<br></div>
 
-We could do s/outpu/output/ on the occasion. I can do it before the push...
-
-Daniel
+--0000000000002af0e405f2017300--
 
