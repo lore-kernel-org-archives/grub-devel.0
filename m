@@ -1,61 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pFxP3-0005CC-5H
-	for mharc-grub-devel@gnu.org; Thu, 12 Jan 2023 08:13:57 -0500
+	id 1pFy0e-00042m-AS
+	for mharc-grub-devel@gnu.org; Thu, 12 Jan 2023 08:52:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1pFxP1-0005C4-TT
- for grub-devel@gnu.org; Thu, 12 Jan 2023 08:13:55 -0500
-Received: from mail-yb1-xb36.google.com ([2607:f8b0:4864:20::b36])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1pFxOz-0003CB-U6
- for grub-devel@gnu.org; Thu, 12 Jan 2023 08:13:55 -0500
-Received: by mail-yb1-xb36.google.com with SMTP id v19so12703711ybv.1
- for <grub-devel@gnu.org>; Thu, 12 Jan 2023 05:13:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=G43G9yMut/v3M1pglB4Q6vp4wG53qIpcfysw++7MEh0=;
- b=e22T1k5iKUjQIy+jhJXpFPpYGi+jHNSXjSMuyjZQdN0S6I1cF6zcR/xGj4sCoQ29z2
- LpG/JfVAkyupAjAa0Gaut9plxxJmBC5gr37maQA7Bxz0TqEma4NAvTEgDGhzgvmt2aJE
- qADV6FU47xpYdNGybOEbmrrzyjX0FHGmv1ZUXxLnAwznM/XsrGljpe2JMIXa22JcB5cO
- 1bWqTbTfEFCaP5ht4Tb3Yyy7FONQIMjz8DpiVfIUv1njfL87VCFVOC4fCy9GPLMx2y4n
- Qc48ahrre2hx/RDF4YEep3c7YdpPE1BgyN7QOL4AOIQP1AV2RxMaCpvhso6vtIPWQeZW
- VCcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=G43G9yMut/v3M1pglB4Q6vp4wG53qIpcfysw++7MEh0=;
- b=0K9yblou04ppNFoutYydtjfDZGmDLGYDFrzlTdLWfwubNc0+xGop5o7213ku/bGBkk
- Il+nOffpWTb7ursd7mrwRlKRqMoal/E2BhuVRNF2GT9ULxGkuNhdXdfWt7T3izNy+Vms
- z7fwK1ssP4PePME+iXfMAuiOda9pq7B18fBCEmP6J1AbXA3X2sHtkWT+u4dU4nJRVlJP
- pOzpOjg/UubcErSp+ynZTaAKfy1D/sAXGZucJhgSH+AdLko5hpOPNGo/roGN409R2Xrc
- kP7s3b2LsHjgaZfWUT70NYzMRYTq6At8c+/mEi2lGqOkmfqyHEtbkQ8yYAzFnDttshMe
- Mdfg==
-X-Gm-Message-State: AFqh2krVjqcj19tOw2U9ImuC/wi5+X3M81FgK6DU0gEYkUkHKNSq5BtJ
- Re65tnr7+Vh81rGtzn2CacHigiqhazeSWkVqAk2XVv7sy/zmIw==
-X-Google-Smtp-Source: AMrXdXtuUTKaPXhS5sDM8ZwSUswmyiTll5UZIPKK075HGTCCRE0ooYJbi54B6LEvN7PovuCSHVHruoGPQrxR9lvCMkA=
-X-Received: by 2002:a05:6902:1601:b0:76e:9751:e053 with SMTP id
- bw1-20020a056902160100b0076e9751e053mr8155009ybb.615.1673529231399; Thu, 12
- Jan 2023 05:13:51 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1pFy0S-0003tx-7u
+ for grub-devel@gnu.org; Thu, 12 Jan 2023 08:52:36 -0500
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1pFy0Q-0003x8-8c
+ for grub-devel@gnu.org; Thu, 12 Jan 2023 08:52:35 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:38890 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2164554AbjALNwW (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 12 Jan 2023 14:52:22 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 12 Jan 2023 14:52:20 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Zhang Boyang <zhangboyang.id@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v3 1/2] mm: Adjust new region size to take management
+ overhead into account
+Message-ID: <20230112135220.qj33qbqbkudnbwj4@tomti.i.net-space.pl>
+References: <20221222091824.233227-1-zhangboyang.id@gmail.com>
+ <20221222091824.233227-2-zhangboyang.id@gmail.com>
 MIME-Version: 1.0
-References: <CAHfWF5=Y1e177DfkD4X2dmdynng=uigeFAxS=crsoJf5YDpk9w@mail.gmail.com>
-In-Reply-To: <CAHfWF5=Y1e177DfkD4X2dmdynng=uigeFAxS=crsoJf5YDpk9w@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Thu, 12 Jan 2023 16:13:40 +0300
-Message-ID: <CAEaD8JMA6nstLusqqtCFghj0F0z0dcs_RfsCMv1urXtZb4XPtw@mail.gmail.com>
-Subject: Re: clang appends an extra string to Grub2 making it not work with
- MBR systems
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="0000000000005bdf5b05f210e3bc"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b36;
- envelope-from=phcoder@gmail.com; helo=mail-yb1-xb36.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20221222091824.233227-2-zhangboyang.id@gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -69,99 +50,157 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Jan 2023 13:13:56 -0000
+X-List-Received-Date: Thu, 12 Jan 2023 13:52:39 -0000
 
---0000000000005bdf5b05f210e3bc
-Content-Type: text/plain; charset="UTF-8"
+On Thu, Dec 22, 2022 at 05:18:23PM +0800, Zhang Boyang wrote:
+> When grub_memalign() encounters out-of-memory, it will try
+> grub_mm_add_region_fn() to request more memory from system firmware.
+> However, the size passed to it doesn't take region management overhead
+> into account. Adding a memory area of "size" bytes may result in a heap
+> region of less than "size" bytes truely avaliable. Thus, the new region
+> may not be adequate for current allocation request, confusing
+> out-of-memory handling code.
+>
+> This patch introduces GRUB_MM_MGMT_OVERHEAD to address the region
+> management overhead (e.g. metadata, padding). The value of this new
+> constant must be large enough to make sure grub_malloc(size) always
+> success after a successful call to grub_mm_init_region(addr, size +
+> GRUB_MM_MGMT_OVERHEAD), for any given addr and size (assuming no
+> interger overflow).
+>
+> The size passed to grub_mm_add_region_fn() is now set to "size + align +
+> GRUB_MM_MGMT_OVERHEAD", thus if grub_mm_add_region_fn() succeeded,
 
-Can you upload diskboot.exec and boot.exec somewhere? Did you see any
-errors? Ideally we should have errored out if those files are not 512 bytes
+This comment is not in line with the code...
 
-On Tue, 3 Jan 2023 at 09:09, Immolo via Grub-devel <grub-devel@gnu.org>
-wrote:
+> current allocation request can always success.
+>
+> Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
+> ---
+>  grub-core/kern/mm.c | 54 +++++++++++++++++++++++++++++++++++++++++++--
+>  1 file changed, 52 insertions(+), 2 deletions(-)
+>
+> diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
+> index ae2279133..5c0e5bbbf 100644
+> --- a/grub-core/kern/mm.c
+> +++ b/grub-core/kern/mm.c
+> @@ -83,6 +83,43 @@
+>
+>  
+>
+> +/*
+> + * GRUB_MM_MGMT_OVERHEAD is an upper bound of management overhead of
+> + * each region, with any possible padding taken into account.
+> + *
+> + * The value must be large enough to make sure grub_malloc(size) always
+> + * success after a successful call to
+> + * grub_mm_init_region(addr, size + GRUB_MM_MGMT_OVERHEAD), for any given
+> + * addr and size (assuming no interger overflow).
+> + *
+> + * The worst case which has maximum overhead is shown in the figure below:
+> + *
+> + * +-- addr
+> + * v                                           |<-   size   ->|
+> + * +---------+----------------+----------------+--------------+---------+
+> + * | padding | grub_mm_region | grub_mm_header | usable bytes | padding |
+> + * +---------+----------------+----------------+--------------+---------+
+> + * |<-  a  ->|<-     b      ->|<-     c      ->|<-    d     ->|<-  e  ->|
+> + *                                             ^
+> + *    addr % GRUB_MM_ALIGN == 1                +--/ This will be the pointer
 
-> Using Gentoo with clang on a MBR system I have come across an extra string
-> the content /lib/ld-linux.so.2 is being added to
-> /usr/lib/grub/i386-pc/diskboot.img and /usr/lib/grub/i386-pc/boot.img
-> taking it over 512 bytes meaning it can't be used on a MBR system.
->
-> You can use truncate to remove the extra string then it will install and
-> boot correctly but I am highlighting this here in hopes of a better fix.
->
-> Steps to reproduce in Gentoo:
->
->    1. Use a clang stage3 on a MBR system.
->    2. emerge -va sys-boot/grub
->    3. grub-install /dev/sda
->
-> Error:
->
-> Installing for i386-pc platform.
-> grub-install: error: diskboot.img size must be 512 bytes.
->
-> Workaround:
->
-> 1. truncate -s 512 /usr/lib/grub/i386-pc/diskboot.img
-> 2. truncate -s 512 /usr/lib/grub/i386-pc/boot.img
-> 3. grub-install /dev/sda
->
-> I'm not really sure what files I can attach to help debugging this one but
-> if you can think of any please ask for them.
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
+s/addr % GRUB_MM_ALIGN == 1/assuming addr % GRUB_MM_ALIGN == 1/
 
---0000000000005bdf5b05f210e3bc
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+It took me some time to understand what do you mean by that.
 
-<div dir=3D"auto">Can you upload diskboot.exec and boot.exec somewhere? Did=
- you see any errors? Ideally we should have errored out if those files are =
-not 512 bytes</div><div><br><div class=3D"gmail_quote"><div dir=3D"ltr" cla=
-ss=3D"gmail_attr">On Tue, 3 Jan 2023 at 09:09, Immolo via Grub-devel &lt;<a=
- href=3D"mailto:grub-devel@gnu.org">grub-devel@gnu.org</a>&gt; wrote:<br></=
-div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;bor=
-der-left-width:1px;border-left-style:solid;padding-left:1ex;border-left-col=
-or:rgb(204,204,204)"><div dir=3D"ltr"><p dir=3D"auto">Using Gentoo with cla=
-ng on a MBR system I have come across an extra string the content <code sty=
-le=3D"font-family:monospace">/lib/ld-linux.so.2</code> is being added to <c=
-ode style=3D"font-family:monospace">/usr/lib/grub/i386-pc/diskboot.img</cod=
-e> and <code style=3D"font-family:monospace">/usr/lib/grub/i386-pc/boot.img=
-</code> taking it over 512 bytes meaning it can&#39;t be used on a MBR syst=
-em.</p>
-<p dir=3D"auto">You can use <code style=3D"font-family:monospace">truncate<=
-/code> to remove the extra string then it will install and boot correctly b=
-ut I am highlighting this here in hopes of a better fix.</p>
-<p dir=3D"auto">Steps to reproduce in Gentoo:</p>
-<ol dir=3D"auto"><li>Use a clang stage3 on a MBR system.</li><li>emerge -va=
- sys-boot/grub</li><li>grub-install /dev/sda</li></ol>
-<p dir=3D"auto">Error:</p>
-<p dir=3D"auto"><code style=3D"font-family:monospace">Installing for i386-p=
-c platform.</code><br>
-<code style=3D"font-family:monospace">grub-install: error: diskboot.img siz=
-e must be 512 bytes.</code></p>
-<p>Workaround:</p><pre id=3D"m_581707806261484269gmail-comment_text_0" styl=
-e=3D"font-family:monospace">1. truncate -s 512 /usr/lib/grub/i386-pc/diskbo=
-ot.img
-2. truncate -s 512 /usr/lib/grub/i386-pc/boot.img
-3. grub-install /dev/sda</pre><p dir=3D"auto">I&#39;m not really sure what =
-files I can attach to help debugging this one but if you can think of any p=
-lease ask for them.</p></div>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div></div>-- <br><div dir=3D"ltr" class=3D"gmail_signature" =
-data-smartmail=3D"gmail_signature">Regards<br>Vladimir &#39;phcoder&#39; Se=
-rbinenko<br></div>
+> + *    a == GRUB_MM_ALIGN - 1                      | returned by next
+> + *                                                | grub_malloc(size),
+> + *    b == sizeof (struct grub_mm_region)         | if no other suitable free
+> + *    c == sizeof (struct grub_mm_header)         \ block is available.
+> + *
+> + *    size % GRUB_MM_ALIGN == 1
 
---0000000000005bdf5b05f210e3bc--
+Ditto...
+
+> + *    d == size
+> + *    e == GRUB_MM_ALIGN - 1
+> + *
+> + * Therefore, the maximum overhead is:
+> + *    a + b + c + e == (GRUB_MM_ALIGN - 1) + sizeof (struct grub_mm_region)
+> + *                     + sizeof (struct grub_mm_header) + (GRUB_MM_ALIGN - 1)
+> + */
+
+Thank you for this comment! It clarifies a lot...
+
+> +#define GRUB_MM_MGMT_OVERHEAD ((GRUB_MM_ALIGN - 1) \
+> +			       + sizeof (struct grub_mm_region) \
+> +			       + sizeof (struct grub_mm_header) \
+> +			       + (GRUB_MM_ALIGN - 1))
+
+It is correct from math POV but the value may not be very friendly to
+the CPU/MMU. Please look below for more details...
+
+> +
+>  grub_mm_region_t grub_mm_base;
+>  grub_mm_add_region_func_t grub_mm_add_region_fn;
+>
+> @@ -230,6 +267,11 @@ grub_mm_init_region (void *addr, grub_size_t size)
+>
+>    grub_dprintf ("regions", "No: considering a new region at %p of size %" PRIxGRUB_SIZE "\n",
+>  		addr, size);
+> +  /*
+> +   * If you want to modify the code below, please also take a look at
+> +   * GRUB_MM_MGMT_OVERHEAD and make sure it is synchronized with the code.
+> +   */
+> +
+>    /* Allocate a region from the head.  */
+>    r = (grub_mm_region_t) ALIGN_UP ((grub_addr_t) addr, GRUB_MM_ALIGN);
+>
+> @@ -410,6 +452,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>  {
+>    grub_mm_region_t r;
+>    grub_size_t n = ((size + GRUB_MM_ALIGN - 1) >> GRUB_MM_ALIGN_LOG2) + 1;
+> +  grub_size_t grow;
+>    int count = 0;
+>
+>    if (!grub_mm_base)
+> @@ -424,6 +467,13 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>    if ((size + align) > ~(grub_size_t) 0x100000)
+>      goto fail;
+>
+> +  /*
+> +   * Pre-calculate the size of heap growth (if applicable),
+> +   * with region management overhead taken into account.
+> +   */
+> +  if (grub_add (size + align, GRUB_MM_MGMT_OVERHEAD, &grow))
+> +    goto fail;
+
+This should go before "if ((size + align) > ~(grub_size_t) 0x100000)"
+and then you should replace "size" with "grow". Additionally, as I said
+above due to GRUB_MM_MGMT_OVERHEAD value final "grow" value may not be
+very CPU/MMU friendly. So, I suggest to do ALIGN_UP(grow, 4096) after
+grub_add() and before "if ((grow + align) > ...".
+
+> +
+>    align = (align >> GRUB_MM_ALIGN_LOG2);
+>    if (align == 0)
+>      align = 1;
+> @@ -447,7 +497,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>        count++;
+>
+>        if (grub_mm_add_region_fn != NULL &&
+> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
+> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
+>  	goto again;
+>
+>        /* fallthrough  */
+> @@ -462,7 +512,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>             * Try again even if this fails, in case it was able to partially
+>             * satisfy the request
+>             */
+> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_NONE);
+> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_NONE);
+>            goto again;
+>          }
+
+Daniel
 
