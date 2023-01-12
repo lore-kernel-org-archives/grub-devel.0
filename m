@@ -1,40 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pG0Ma-00064v-Ba
-	for mharc-grub-devel@gnu.org; Thu, 12 Jan 2023 11:23:36 -0500
+	id 1pG5bL-0008Gz-Lw
+	for mharc-grub-devel@gnu.org; Thu, 12 Jan 2023 16:59:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pG0MX-00063F-Sx
- for grub-devel@gnu.org; Thu, 12 Jan 2023 11:23:33 -0500
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pG0MW-00063p-CN
- for grub-devel@gnu.org; Thu, 12 Jan 2023 11:23:33 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:39668 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2164554AbjALQX0 (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 12 Jan 2023 17:23:26 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 12 Jan 2023 17:23:24 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH 0/6] Cryptomount testing
-Message-ID: <20230112162324.3i5ktxsnseyss4la@tomti.i.net-space.pl>
-References: <20230110220900.1248367-1-development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <benh@kernel.crashing.org>)
+ id 1pG5bJ-0008Gk-T6
+ for grub-devel@gnu.org; Thu, 12 Jan 2023 16:59:10 -0500
+Received: from gate.crashing.org ([63.228.1.57])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <benh@kernel.crashing.org>) id 1pG5bF-0001sa-Rq
+ for grub-devel@gnu.org; Thu, 12 Jan 2023 16:59:09 -0500
+Received: from [IPv6:::1] (localhost.localdomain [127.0.0.1])
+ by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 30CLvxHE004587;
+ Thu, 12 Jan 2023 15:58:01 -0600
+Message-ID: <a9e79a769ce4a754ea7a1a942d192bccd5f3ba4c.camel@kernel.crashing.org>
+Subject: Re: [PATCH 0/3] serial: Cleanup & fix port discovery
+From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+Date: Fri, 13 Jan 2023 08:57:59 +1100
+In-Reply-To: <20230112130104.ov7vd6pgxeeu63hn@tomti.i.net-space.pl>
+References: <20221223014849.2112927-1-benh@kernel.crashing.org>
+ <20230112130104.ov7vd6pgxeeu63hn@tomti.i.net-space.pl>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.44.4-0ubuntu1 
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20230110220900.1248367-1-development@efficientek.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
+Received-SPF: pass client-ip=63.228.1.57;
+ envelope-from=benh@kernel.crashing.org; helo=gate.crashing.org
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -48,29 +45,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Jan 2023 16:23:34 -0000
+X-List-Received-Date: Thu, 12 Jan 2023 21:59:10 -0000
 
-On Tue, Jan 10, 2023 at 04:08:54PM -0600, Glenn Washburn wrote:
-> This patch series adds a variety of functional cryptomount LUKS1/2 tests by
-> creating a LUKS container on the host and verifying that data inside can be
-> read accurately from a virtualized GRUB. This should be especially useful
-> when we eventually get around to upgrading the gcrypt library.
->
-> Glenn
->
-> Glenn Washburn (6):
->   grub-shell: Set exit status to qemu exit status
->   grub-shell: Only cleanup working directory file if QEMU does not fail
->     or timeout
->   grub-shell: Allow specifying non-default trim line contents
->   grub-shell: Trim line should always be matched from the beginning of
->     the line
->   grub-shell: Add halt_cmd variable to testcase namespace
->   tests: Add cryptomount functional test
+On Thu, 2023-01-12 at 14:01 +0100, Daniel Kiper wrote:
+> For all the patches Reviewed-by: Daniel Kiper
+> <daniel.kiper@oracle.com>...
+>=20
+> Thank you for fixing the issues!
+>=20
+> Daniel
+>=20
+> PS I will add missing SOB on your behalf to the last patch. I hope
+> this
+> =C2=A0=C2=A0 is not big deal...
 
-For all the patches Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
+ooops ! Let me reply to the patch with a s-o-b to make this more formal
+(And archived).
 
-Thank you for adding the LUKS tests.
-
-Daniel
+Cheers,
+Ben.
 
