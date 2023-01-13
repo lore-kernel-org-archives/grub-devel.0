@@ -1,62 +1,85 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pGFBV-0004df-08
-	for mharc-grub-devel@gnu.org; Fri, 13 Jan 2023 03:13:10 -0500
+	id 1pGFC1-0004jG-LK
+	for mharc-grub-devel@gnu.org; Fri, 13 Jan 2023 03:13:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1pGFBN-0004d4-HW
- for grub-devel@gnu.org; Fri, 13 Jan 2023 03:13:01 -0500
-Received: from mail-yb1-xb31.google.com ([2607:f8b0:4864:20::b31])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1pGFBL-0007S4-HN
- for grub-devel@gnu.org; Fri, 13 Jan 2023 03:13:01 -0500
-Received: by mail-yb1-xb31.google.com with SMTP id p188so21540476yba.5
- for <grub-devel@gnu.org>; Fri, 13 Jan 2023 00:12:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=S/YmORAlNhD/CV8zxV4+Spcb3aRdQ8AoSc1cp3TsHaE=;
- b=psu6s3fZEkzgwLVPAasaUWKxrXwBz01pvIeaHnh6VA1p9f/xJODbiNR1k6rXEDSrEi
- HvJOJHP5Nbvz75GCW1uLRU8vbGC2f7/3eesjWRz8JjRpUM5+duUztotr5SFqr+kgfGVN
- Gf66QiMz4Uvo3Hr5utkPzAuVv93/s9wnSjQfTByhbBXWAHlow1Whd+T0G/KnKqLFB3BP
- sqL8oS8WThedGPd+Wp1+vZmL5MOHTprXXjyuIOdFLFCA7GVRh1C+TIN061A/HB+WiyZa
- Fuwuvs8RiBXu5zbwQBqlEpFPOVhEFKGW9l+RLgBM6vHUNl2s6z54hprXyCfQ9LzQdABl
- ATrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=S/YmORAlNhD/CV8zxV4+Spcb3aRdQ8AoSc1cp3TsHaE=;
- b=Vbwbk0D82LDfDgrXDe6Tk13Qblyvny1VgtkYElN3Fbkq0n/aFcOtNRtM+aBKa3xCDL
- 6XqYO0IYn7WqWrfxHnRpd6kM7Txi6Mls8MLzYtwExcDV+fMWPN9AkBRkpX/mSOluZ9lw
- Mf5lN6je6CvApuaHstPKGB1c0qbacfV6WRpnjdUecfjowhQb8pY2jTmlM7KIV8gJRkxK
- vKerkOiwP6Jv8TZc9+KMiiotZwrXN6/z9CVu69CA1paEy+R/WlhDJ5iA/M/1hZLmmHBN
- eQa0t1OB/eNp26+1IzyROixQOboX+W9x1hA/jHtyKntGdcpts+CX4ryxPdsT3LJmLekr
- gZHg==
-X-Gm-Message-State: AFqh2kroBy5WTk1DadxkfTJ5d7W208ieoTe/QBEtQ5pGTsNH4hf2Rioy
- 0UDPGwPLXlW0uI2Pm4Sf+6/32CP/IkODB9rveuCYbfnZ+cdd0Q==
-X-Google-Smtp-Source: AMrXdXtCODm8HwZOxOYp89jrSazEsvQve1hUP9AyOQlJ5UG58LDNOTBbMgGfWQjtNO/C4Fc4S3ioRci/1aiZaEJh5Sc=
-X-Received: by 2002:a25:6b51:0:b0:7cb:116e:898 with SMTP id
- o17-20020a256b51000000b007cb116e0898mr297672ybm.629.1673597578105; Fri, 13
- Jan 2023 00:12:58 -0800 (PST)
-MIME-Version: 1.0
-References: <cover.1673596114.git.nvinson234@gmail.com>
- <afc217e8ce907a8a97bd407175d2ff782e8c5714.1673596114.git.nvinson234@gmail.com>
-In-Reply-To: <afc217e8ce907a8a97bd407175d2ff782e8c5714.1673596114.git.nvinson234@gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 13 Jan 2023 11:12:46 +0300
-Message-ID: <CAEaD8JM5HY0HEz=TQKx9PS43VVCzuU1Rg6bz3UamikhdVgCWTg@mail.gmail.com>
-Subject: Re: [PATCH 1/1] gentpl.py: Remove .interp section from .img files.
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1pGFBz-0004iH-Sf
+ for grub-devel@gnu.org; Fri, 13 Jan 2023 03:13:40 -0500
+Received: from out1-smtp.messagingengine.com ([66.111.4.25])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1pGFBy-0007W1-6j
+ for grub-devel@gnu.org; Fri, 13 Jan 2023 03:13:39 -0500
+Received: from compute6.internal (compute6.nyi.internal [10.202.2.47])
+ by mailout.nyi.internal (Postfix) with ESMTP id 0AE0C5C014F;
+ Fri, 13 Jan 2023 03:13:36 -0500 (EST)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute6.internal (MEProxy); Fri, 13 Jan 2023 03:13:36 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+ :content-type:date:date:from:from:in-reply-to:in-reply-to
+ :message-id:mime-version:references:reply-to:sender:subject
+ :subject:to:to; s=fm3; t=1673597616; x=1673684016; bh=bnZofj2nzt
+ iWusVTDnFN+iNo4Hw+zNq7AaCetcI11pM=; b=Q9AVVEPSqZhPOMDnka8iaGSgsY
+ N0LkURFhAn422qJUW4g3e1kJK/KVjR+jtOri0uiHAj37rvhapifLC5ynsKt3rK29
+ tQVifZg0AKCgewHL0VYYSJWNUUNKE2ZAzOyArdGLf5rPzxvI5tRmXwfQAp2N9Hq+
+ A2KZQLgcJX8Dg4BOh00q3zcg0AM8TIBTPbK+JelmDq1CE4nmwLj7GgRxvkGgrdZE
+ lhCveJWuZ34BdLbArA5SBvYOS+N9aAmGAKMa3GxTztF0n2ktfWwrzjEovz03ZFoS
+ lXZvtp/jqRtHuoUEPz4crmxiN+ZWIFR8+9kxpy+JIRUStI+j+8W31EIiKALA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-type:date:date:feedback-id
+ :feedback-id:from:from:in-reply-to:in-reply-to:message-id
+ :mime-version:references:reply-to:sender:subject:subject:to:to
+ :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm3; t=1673597616; x=1673684016; bh=bnZofj2nztiWusVTDnFN+iNo4Hw+
+ zNq7AaCetcI11pM=; b=BIBfCiF7rlHxv0fq5XKaxKXlROreBHZ6gsSk95P3LR0Y
+ NfWoA+Q9AI3f1+2Oa/SD2CD4Vwy8tJn01NIX0rkkTdEhWkEOEfbRzgXNk8NMsOzD
+ Z0cRE4rHTP9AmQ6VTPD0KKbvfC7C4IyLMfAJXk8ijt/3fhW2s/YgwrAOoTipFRjW
+ dPCzdErYUm/I2xRit/v8bZ8XktWLBVxCyJft/aX/9HIU3yUbmqrBDm9bd7KEtJTW
+ C+pqAAa7fcgCbEI2qxXLTgOhc0SD/iQT67m8g8i6F6ZqplGIS83rCk2Y1qGTOFIx
+ FZzh6MA6q2yZKR024NpDXuNpN5Z7rW0e0ygd7Z31gg==
+X-ME-Sender: <xms:rxLBYwwI-P5TJGsiZ1fq92Fx0bBCE6Sv_LEss7Tc8G-XKgulDQKHxA>
+ <xme:rxLBY0RR3IGNx0NKpB0iemg5728EB8rZC0Rpagr6Z20zE_aaWOwhibKA7OIsyrZOM
+ 8Q2a6uNCy8sIPqDpQ>
+X-ME-Received: <xmr:rxLBYyUK4hXPghuazGcXJh_SPpL4b05pGzj2K5dZV8hiIl-mY5Slrxol1tjWMK0iHwb0Kzf78CptwANvJPYIh-db_wgIAvioazOZjp1m5VI>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvhedrleejgdduudekucetufdoteggodetrfdotf
+ fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
+ uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
+ cujfgurhepfffhvfevuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
+ ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvg
+ hrnhepueektdevtdffveeljeetgfehheeigeekleduvdeffeeghefgledttdehjeelffet
+ necuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhsse
+ hpkhhsrdhimh
+X-ME-Proxy: <xmx:rxLBY-j7WhvR_0F9hbkn_xBZ7xyxScrUDD_3ECwz7Pr-f1z2yfk_gg>
+ <xmx:rxLBYyB2MwoBqtaculTUsvOlkHJH85nJiHIbhFy8Nvjy_gd_zGG-Mw>
+ <xmx:rxLBY_KncLryxxpZNjbsmkBOhnE00VWd_2g0x9IorxKwwSouKLcp_A>
+ <xmx:sBLBY9pmFtFH3LjVeB5c5CcKCnEoz3LQVgqsI1YDFfaH9AmlOscpFQ>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 13 Jan 2023 03:13:34 -0500 (EST)
+Received: by pks.im (OpenSMTPD) with ESMTPSA id 145db36a
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Fri, 13 Jan 2023 08:13:21 +0000 (UTC)
+Date: Fri, 13 Jan 2023 09:13:30 +0100
+From: Patrick Steinhardt <ps@pks.im>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="00000000000023da0905f220cdc4"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b31;
- envelope-from=phcoder@gmail.com; helo=mail-yb1-xb31.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: Re: [PATCH 0/6] Cryptomount testing
+Message-ID: <Y8ESqpqoNXCIJNqQ@xps>
+References: <20230110220900.1248367-1-development@efficientek.com>
+ <20230112162324.3i5ktxsnseyss4la@tomti.i.net-space.pl>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="rlkMb5ZTDihOwXbk"
+Content-Disposition: inline
+In-Reply-To: <20230112162324.3i5ktxsnseyss4la@tomti.i.net-space.pl>
+Received-SPF: pass client-ip=66.111.4.25; envelope-from=ps@pks.im;
+ helo=out1-smtp.messagingengine.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -69,111 +92,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Jan 2023 08:13:01 -0000
+X-List-Received-Date: Fri, 13 Jan 2023 08:13:40 -0000
 
---00000000000023da0905f220cdc4
-Content-Type: text/plain; charset="UTF-8"
 
-LGTM
-
-On Fri, 13 Jan 2023 at 10:58, Nicholas Vinson <nvinson234@gmail.com> wrote:
-
-> Whn building .img files, a .interp section from the .image files will
-> sometimes be copied into the .img file. This additional section pushes
-> the .img file beyond the 512-byte limit and causes grub-install to fail
-> to run for i386-pc platforms.
->
-> Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
-> ---
->  gentpl.py | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/gentpl.py b/gentpl.py
-> index 9f51e4fb6..88abe5b0a 100644
-> --- a/gentpl.py
-> +++ b/gentpl.py
-> @@ -766,7 +766,7 @@ def image(defn, platform):
->  if test x$(TARGET_APPLE_LINKER) = x1; then \
->    $(MACHO2IMG) $< $@; \
->  else \
-> -  $(TARGET_OBJCOPY) $(""" + cname(defn) + """_OBJCOPYFLAGS)
-> --strip-unneeded -R .note -R .comment -R .note.gnu.build-id -R
-> .MIPS.abiflags -R .reginfo -R .rel.dyn -R .note.gnu.gold-version -R
-> .note.gnu.property -R .ARM.exidx $< $@; \
-> +  $(TARGET_OBJCOPY) $(""" + cname(defn) + """_OBJCOPYFLAGS)
-> --strip-unneeded -R .note -R .comment -R .note.gnu.build-id -R
-> .MIPS.abiflags -R .reginfo -R .rel.dyn -R .note.gnu.gold-version -R
-> .note.gnu.property -R .ARM.exidx -R .interp $< $@; \
->  fi
->  """)
->
-> --
-> 2.39.0
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
--- 
-Regards
-Vladimir 'phcoder' Serbinenko
-
---00000000000023da0905f220cdc4
-Content-Type: text/html; charset="UTF-8"
+--rlkMb5ZTDihOwXbk
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">LGTM</div><div><br><div class=3D"gmail_quote"><div dir=3D=
-"ltr" class=3D"gmail_attr">On Fri, 13 Jan 2023 at 10:58, Nicholas Vinson &l=
-t;<a href=3D"mailto:nvinson234@gmail.com">nvinson234@gmail.com</a>&gt; wrot=
-e:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0=
-.8ex;border-left-width:1px;border-left-style:solid;padding-left:1ex;border-=
-left-color:rgb(204,204,204)">Whn building .img files, a .interp section fro=
-m the .image files will<br>
-sometimes be copied into the .img file. This additional section pushes<br>
-the .img file beyond the 512-byte limit and causes grub-install to fail<br>
-to run for i386-pc platforms.<br>
-<br>
-Signed-off-by: Nicholas Vinson &lt;<a href=3D"mailto:nvinson234@gmail.com" =
-target=3D"_blank">nvinson234@gmail.com</a>&gt;<br>
----<br>
-=C2=A0gentpl.py | 2 +-<br>
-=C2=A01 file changed, 1 insertion(+), 1 deletion(-)<br>
-<br>
-diff --git a/gentpl.py b/gentpl.py<br>
-index 9f51e4fb6..88abe5b0a 100644<br>
---- a/gentpl.py<br>
-+++ b/gentpl.py<br>
-@@ -766,7 +766,7 @@ def image(defn, platform):<br>
-=C2=A0if test x$(TARGET_APPLE_LINKER) =3D x1; then \<br>
-=C2=A0 =C2=A0$(MACHO2IMG) $&lt; $@; \<br>
-=C2=A0else \<br>
--=C2=A0 $(TARGET_OBJCOPY) $(&quot;&quot;&quot; + cname(defn) + &quot;&quot;=
-&quot;_OBJCOPYFLAGS) --strip-unneeded -R .note -R .comment -R .note.gnu.bui=
-ld-id -R .MIPS.abiflags -R .reginfo -R .rel.dyn -R .note.gnu.gold-version -=
-R .note.gnu.property -R .ARM.exidx $&lt; $@; \<br>
-+=C2=A0 $(TARGET_OBJCOPY) $(&quot;&quot;&quot; + cname(defn) + &quot;&quot;=
-&quot;_OBJCOPYFLAGS) --strip-unneeded -R .note -R .comment -R .note.gnu.bui=
-ld-id -R .MIPS.abiflags -R .reginfo -R .rel.dyn -R .note.gnu.gold-version -=
-R .note.gnu.property -R .ARM.exidx -R .interp $&lt; $@; \<br>
-=C2=A0fi<br>
-=C2=A0&quot;&quot;&quot;)<br>
-<br>
--- <br>
-2.39.0<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div></div>-- <br><div dir=3D"ltr" class=3D"gmail_signature" =
-data-smartmail=3D"gmail_signature">Regards<br>Vladimir &#39;phcoder&#39; Se=
-rbinenko<br></div>
+On Thu, Jan 12, 2023 at 05:23:24PM +0100, Daniel Kiper wrote:
+> On Tue, Jan 10, 2023 at 04:08:54PM -0600, Glenn Washburn wrote:
+> > This patch series adds a variety of functional cryptomount LUKS1/2 test=
+s by
+> > creating a LUKS container on the host and verifying that data inside ca=
+n be
+> > read accurately from a virtualized GRUB. This should be especially usef=
+ul
+> > when we eventually get around to upgrading the gcrypt library.
+> >
+> > Glenn
+> >
+> > Glenn Washburn (6):
+> >   grub-shell: Set exit status to qemu exit status
+> >   grub-shell: Only cleanup working directory file if QEMU does not fail
+> >     or timeout
+> >   grub-shell: Allow specifying non-default trim line contents
+> >   grub-shell: Trim line should always be matched from the beginning of
+> >     the line
+> >   grub-shell: Add halt_cmd variable to testcase namespace
+> >   tests: Add cryptomount functional test
+>=20
+> For all the patches Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
+>=20
+> Thank you for adding the LUKS tests.
+>=20
+> Daniel
 
---00000000000023da0905f220cdc4--
+Seconded, thanks a bunch for these!
+
+Patrick
+
+--rlkMb5ZTDihOwXbk
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmPBEqkACgkQVbJhu7ck
+PpTlpw/8DJK+3ZpHkycVty+uo4B+bMMy5b7TTmEmcNXRrlrowk+UGEv8JpE+Z9GO
+jDLR50yEDRnz47tkRUhAU2unBvriut9+JUgLz1zzuUk2wSBk5LLj6JHfAMIbTlix
+QPfGN3dV5kVNHfywyDUz8vONvlCxF36zzObg6hVDCbqcv1bVpvUATqAsPInTMp63
+Su4/zf9dgaRVP6J+xAYiNPsGqksNM39wXHS/1JJrcA+2s9Y8L0AsZYYzdYI39Oku
+SVBy2MBYuIB+C/6nE89oqfCiDoP5ac/u/UJybq+gW6frnFkvOU3MTAWIewUcXe2Y
+EKiULdUnVuDrqiTS1RygAEcTAdKQ5WbzzW8MNG5iSKsmLD0dPaawOj7/2Brm/haN
+r9OTjrQqaB2EFQFAY3250THLOzDXPOo+eQZ9rRqn4i6mJdoOm4n6X6wpcClCu38a
+ep832+d9d5x8OaooKy5eVtpQTS3mi1mEtPrhQgyQvCHUNdPKedmGi6khP0C1Zw6D
+y0WzbSsxBN0IeWjURNnQIvZWRoRMMARSDE38DmPV4PMYg34nzOCRCguQJZ+GlCuk
+vRc7YYOSZBEX/h8D5y/CQsVHii+e+LppdvJewEphgwn+CVtDgBPfTnE3vmnxSanZ
+z6GJgMNDwPSh4PIv/xMMVAMsyBY1VxBgzxvy/QZPwn8xLEKWblU=
+=FGDJ
+-----END PGP SIGNATURE-----
+
+--rlkMb5ZTDihOwXbk--
 
