@@ -1,62 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pGEw7-0000bZ-7B
-	for mharc-grub-devel@gnu.org; Fri, 13 Jan 2023 02:57:15 -0500
+	id 1pGEwR-0000fH-Io
+	for mharc-grub-devel@gnu.org; Fri, 13 Jan 2023 02:57:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <nvinson234@gmail.com>)
- id 1pGEw5-0000bQ-BU
- for grub-devel@gnu.org; Fri, 13 Jan 2023 02:57:13 -0500
-Received: from mail-qv1-xf2f.google.com ([2607:f8b0:4864:20::f2f])
+ id 1pGEwF-0000cS-1q
+ for grub-devel@gnu.org; Fri, 13 Jan 2023 02:57:25 -0500
+Received: from mail-qt1-x835.google.com ([2607:f8b0:4864:20::835])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <nvinson234@gmail.com>)
- id 1pGEw0-0003sX-4D
- for grub-devel@gnu.org; Fri, 13 Jan 2023 02:57:13 -0500
-Received: by mail-qv1-xf2f.google.com with SMTP id o17so14354595qvn.4
- for <grub-devel@gnu.org>; Thu, 12 Jan 2023 23:57:07 -0800 (PST)
+ id 1pGEwB-0003uS-Ue
+ for grub-devel@gnu.org; Fri, 13 Jan 2023 02:57:22 -0500
+Received: by mail-qt1-x835.google.com with SMTP id a25so11350125qto.10
+ for <grub-devel@gnu.org>; Thu, 12 Jan 2023 23:57:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=Oivb4MqJBxOso9e5D9xEdzE2KwMElIo2j19bOfJW3ys=;
- b=LU5zGf6PFc0zw6nO8UGhUEZR7biz+I7ZEWxzgmxD9RVVV2StENPWLBd19R4ZmuLc9b
- 2F/+5de/V4VeEyxm/6X1tguyuc/uxYd2DP6KiBpBbbfqKOd/UdcsJZSjnB3IHSwA+Yvs
- qxRA4gxxsq1FSAwcuW5xuqXMwY3E8SAcLKYuWdki7Y0MrxQBju9Lj+qW6kC7MC3Pp0Zh
- txylsPJdNAPHTtN6vrtZ/NKmTeQkGTN08YPkaWigaiXT+hmScAJvb5+HLTeMqUM/gzVW
- ccPoJzw4tCzucEinAIAcN5Epgdx3USMgNys4TSvdSq8pXzwH0nUSUzqcLRyNCNVs4CBQ
- V4mA==
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=wmjNl8y3zcUkQiOc2etO9jRuIwEkecoeH5bjvthXVpg=;
+ b=RwsfUFYCKFw0vIyKk7rvQU8P+8pOX8es0ELhi95Yo+VumXh7DnDpdLrtQfsM6T4EeH
+ ZZ/viNuEnikDEeHbxP+uqE6dsuqSBu/OyRSS7AICwdzZtFd17ASIekVaYQea10zn9J5c
+ 6fXrr5q6ZAxQSZmWWdpOKTMcJpjc9IHuJw8yP9e4/xeeIJ8I+naU2JyFZuNXO0X4jm8c
+ jC7lg5I0lxSaWHaAyGXkBDhyX0LNVA8nI+S2npYi2Wr4dZ+oQ8zwU5/TozXn4GDUVojf
+ z3I3Bq6/GPedhE56PGGcm9CzUV39cea3zpFfIfVQwxJI6Cl2KHJLFQUstHIQnUx7bu1V
+ XQBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=Oivb4MqJBxOso9e5D9xEdzE2KwMElIo2j19bOfJW3ys=;
- b=x32LVQAahZ/HIPLktrC/1EUP/Df0haRwe2Db/n7AwVc8ymQlwD7LiHKB7Nlu6Pdrir
- AqMHehYE+bJGf7JqdEKHisIDY4W1xRho3GWnSwX6ilNkup23tD/oQ3FxLLCkBncAj7Op
- 0r3ZGSpNYhB81nZXWcDlpq2S5T3YZyaiIM5KGj7xMyRKHzQyCrXl+meGQ/JP9eO4GIcQ
- lV6/I2IuX6UbT7DtRfxulooiooIGuqUrwb5Dr1s7xqN3W+WWMoTUwYBlvSA1PIhKXnFl
- bx53oVXR371i4CvxubBNrBBes9u/yOJSenolFJBCt3SScaVBNM+vXQat5CS2rGm3TP5H
- I2wA==
-X-Gm-Message-State: AFqh2kqV0rthcnhwrKi8FVM0Ee7rGvw7MbmOzmC5kdlPyWNM3P18ZO6C
- WWkU4jVMxTU1WfkaMcGDBpSoyOIVgUg=
-X-Google-Smtp-Source: AMrXdXs1gJgpR/zpQZjWFpR9meWyghCwCUFQp8PhuNGqEqhHI3XR1Ce2ivR8N8DqiQ8fJOJvS8lZWw==
-X-Received: by 2002:a05:6214:b22:b0:534:1fd6:10d8 with SMTP id
- w2-20020a0562140b2200b005341fd610d8mr10414206qvj.13.1673596625673; 
- Thu, 12 Jan 2023 23:57:05 -0800 (PST)
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=wmjNl8y3zcUkQiOc2etO9jRuIwEkecoeH5bjvthXVpg=;
+ b=tu8CQqqepX96Lo6e4K5dmFcXwEIsfQs0IQU1o9i/I+RTLlpcSq9mL5FsNrGhfUKBku
+ nMALWF20vLOXsVTWmjRL37QmyoHl4bnzfh9YdToDOBZ5woxeHYZFk0GTH1EmFuI+AnCd
+ VKtpJCcDL0s16SypdAyqe9yat0+Bd1FryCeykL6h7wNoVhagWvKa73YrZyZ6mqKAbLlv
+ plO30K4ARndHMAhr5q60GANCqpsZdWeOVzvqbVHsilKl5xm7cQjqagNC9dHxrJvTIcA/
+ 6wK6hjl1kdLQ1wtmxSokLZhmOHYUDyJYQH3Fc3fDRq9xHPTefpqO7ciYf5uXAPvHgV2Y
+ qGyQ==
+X-Gm-Message-State: AFqh2kpnH2XkQvikym1yy1r/0inbbutv1SNqcEF5di9SbjwMSuOG3zrs
+ s31O3oMGII8qftABX6OkxL+N+pBXRfU=
+X-Google-Smtp-Source: AMrXdXt/cocAGWFlnqFIf0o0fC0Fstgv7SEwPPWMLaLMt8lrGDrQ+3xrh2rf4I0nlBUCt2ZQwyS7vw==
+X-Received: by 2002:ac8:538b:0:b0:3ae:ac9f:de7 with SMTP id
+ x11-20020ac8538b000000b003aeac9f0de7mr20986692qtp.47.1673596635119; 
+ Thu, 12 Jan 2023 23:57:15 -0800 (PST)
 Received: from localhost.localdomain ([2602:ae:1367:5100:a11d:19b2:36f5:1b80])
  by smtp.googlemail.com with ESMTPSA id
- m8-20020a05620a290800b006fb8239db65sm12394852qkp.43.2023.01.12.23.57.04
+ m8-20020a05620a290800b006fb8239db65sm12394852qkp.43.2023.01.12.23.57.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 12 Jan 2023 23:57:04 -0800 (PST)
+ Thu, 12 Jan 2023 23:57:14 -0800 (PST)
 From: Nicholas Vinson <nvinson234@gmail.com>
 To: grub-devel@gnu.org
 Cc: Nicholas Vinson <nvinson234@gmail.com>
-Subject: [PATCH 0/1] Grub2 clang MBR image fix
-Date: Fri, 13 Jan 2023 02:56:34 -0500
-Message-Id: <cover.1673596114.git.nvinson234@gmail.com>
+Subject: [PATCH 1/1] gentpl.py: Remove .interp section from .img files.
+Date: Fri, 13 Jan 2023 02:56:35 -0500
+Message-Id: <afc217e8ce907a8a97bd407175d2ff782e8c5714.1673596114.git.nvinson234@gmail.com>
 X-Mailer: git-send-email 2.39.0
+In-Reply-To: <cover.1673596114.git.nvinson234@gmail.com>
+References: <cover.1673596114.git.nvinson234@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2f;
- envelope-from=nvinson234@gmail.com; helo=mail-qv1-xf2f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::835;
+ envelope-from=nvinson234@gmail.com; helo=mail-qt1-x835.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -77,23 +80,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Jan 2023 07:57:13 -0000
+X-List-Received-Date: Fri, 13 Jan 2023 07:57:31 -0000
 
-When building grub, the files boot.img and diskboot.img are generated from ELF
-reference images and have the expectation that they will be 512 bytes inside
-each. However, when GRUB is built with clang, these files become bigger than
-512-bytes because the name of the ELF interpreter is appended to each image due
-to Clang creating a '.interp' section in the ELF reference image.
+Whn building .img files, a .interp section from the .image files will
+sometimes be copied into the .img file. This additional section pushes
+the .img file beyond the 512-byte limit and causes grub-install to fail
+to run for i386-pc platforms.
 
-This patch corrects that issue by updating the objcopy calls so the '.interp'
-section is not included when extracting the code from the ELF reference images.
-
-Nicholas Vinson (1):
-  gentpl.py: Remove .interp section from .img files.
-
+Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
+---
  gentpl.py | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/gentpl.py b/gentpl.py
+index 9f51e4fb6..88abe5b0a 100644
+--- a/gentpl.py
++++ b/gentpl.py
+@@ -766,7 +766,7 @@ def image(defn, platform):
+ if test x$(TARGET_APPLE_LINKER) = x1; then \
+   $(MACHO2IMG) $< $@; \
+ else \
+-  $(TARGET_OBJCOPY) $(""" + cname(defn) + """_OBJCOPYFLAGS) --strip-unneeded -R .note -R .comment -R .note.gnu.build-id -R .MIPS.abiflags -R .reginfo -R .rel.dyn -R .note.gnu.gold-version -R .note.gnu.property -R .ARM.exidx $< $@; \
++  $(TARGET_OBJCOPY) $(""" + cname(defn) + """_OBJCOPYFLAGS) --strip-unneeded -R .note -R .comment -R .note.gnu.build-id -R .MIPS.abiflags -R .reginfo -R .rel.dyn -R .note.gnu.gold-version -R .note.gnu.property -R .ARM.exidx -R .interp $< $@; \
+ fi
+ """)
+ 
 -- 
 2.39.0
 
