@@ -1,67 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pGgSP-0003fc-EB
-	for mharc-grub-devel@gnu.org; Sat, 14 Jan 2023 08:20:25 -0500
+	id 1pGgVb-000508-3q
+	for mharc-grub-devel@gnu.org; Sat, 14 Jan 2023 08:23:43 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1pGgSN-0003fP-N8
- for grub-devel@gnu.org; Sat, 14 Jan 2023 08:20:23 -0500
-Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
+ (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
+ id 1pGgVZ-0004zv-Qc
+ for grub-devel@gnu.org; Sat, 14 Jan 2023 08:23:41 -0500
+Received: from mail-pl1-x636.google.com ([2607:f8b0:4864:20::636])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1pGgSL-0002fu-Eu
- for grub-devel@gnu.org; Sat, 14 Jan 2023 08:20:22 -0500
-Received: by mail-pj1-x1035.google.com with SMTP id
- z1-20020a17090a66c100b00226f05b9595so11877413pjl.0
- for <grub-devel@gnu.org>; Sat, 14 Jan 2023 05:20:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
+ (Exim 4.90_1) (envelope-from <zhangboyang.id@gmail.com>)
+ id 1pGgVY-0003Cs-3p
+ for grub-devel@gnu.org; Sat, 14 Jan 2023 08:23:41 -0500
+Received: by mail-pl1-x636.google.com with SMTP id k18so2057874pll.5
+ for <grub-devel@gnu.org>; Sat, 14 Jan 2023 05:23:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=+i7z4eYnhFgd3ddwZgbrZpbbGY/1ZhNTpn+hUZvqjOI=;
- b=ISMbS+aD5DKRom83KmrmGe0hUyQRb40QS5tl7KIYuGo9jQjje9akBRAWfQG5d1CWVQ
- hJKaDGdE64rcN63LWs26SCxAEOuNK312W11/O5w8UuXY/GQRndvAlzRizLwSvDfqnIHu
- SagzYOEapB9GVHrjm699mdy/Cz00hZBkuZ5Ok=
+ bh=G2+o0SZvWmrbIpQBZfZg1S1vo+ONrokp8OXGbLOoyZY=;
+ b=leDLxObk2zUiTg4PjAjDC/sHgC5y9gygFW3Ktkeh0oWDL4PY6C+eaUGZ0Le1FPY5Gz
+ Sat+E4CHuG54Cy0AJxw7ghnR+N2mO6sFzDnUJRhPmhBru7uMnC8910O7pvXjaizWY2Us
+ 42hByvp8pjEnYtJpTDp+7lTm8Est6KT4N4bSnR9kKVd/9Qmpx5XXiy5xE16VYqw4H10u
+ 44FHF8cXR1ZyoVDDruB/aWzzNZqDhZiJQ+msDkcswMN2LCq58wOPHE27zOV/IIMsM1in
+ 7X+UASCVKQ7TepFe9S+MZRzIrRkFlp7KAvAZ2cTMl0Epk+0X66MDdj9zGi+endRPCoIv
+ 0SLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=+i7z4eYnhFgd3ddwZgbrZpbbGY/1ZhNTpn+hUZvqjOI=;
- b=RgkmVKVvMkcj3oK1EVQ6t4ZSoqPdIO8oEoVVKlwdTiKgk+VlIRAapP+dxYfRR/clN9
- E5vvMVNNELemo8yvpiY9NWmZ1X56MprYPX6U3v37R7ihJ0qydP1gxoB7sWEK2fisXVic
- Mi6Rqf70K5MYS3FZujx24xty6pKtE89MT67ztEC6e37fULiv3P+wq4FQeJbNMLBncBzs
- /IrsStsEzGaAy9DS01vI8HW6z/b5JpR5smfep3sAJ7As0eFLezwEg8nTPEEz4ILshQi0
- +NxT1t/VKosEuDNAcqT9/44PsGhWNMyl+0mmJK35Q0b6pDNR8MwAC0n/+5JFcAHAXtLS
- sdbg==
-X-Gm-Message-State: AFqh2krS2gxnRbqIWNZgKJ3Zj90Wt30KRi53bQItZ4jXsROocLGsmqzb
- Yo6GVsANweeM/0R8JxBvWV2NNjUO2BxnjL3L
-X-Google-Smtp-Source: AMrXdXsZSfmIdYmA3YL9PfC9TK5W9luK3zWMrb8lCfJqaUXqT69zy//zM2U+p1Sb5FGNBFb3v8dxJw==
-X-Received: by 2002:a17:902:70cb:b0:189:cada:4294 with SMTP id
- l11-20020a17090270cb00b00189cada4294mr79672083plt.5.1673702418192; 
- Sat, 14 Jan 2023 05:20:18 -0800 (PST)
-Received: from linkitivity.lan ([2001:4479:e000:e400:5197:d2e4:3e92:2a71])
+ bh=G2+o0SZvWmrbIpQBZfZg1S1vo+ONrokp8OXGbLOoyZY=;
+ b=WBbHto6yuoV2NmFTc3VeQFPmpBxhhXaNHxrdrCVGwPpWe2GUk/7podxDMb6YyO5LNx
+ Qpfhk+/aZES/EOjp9MEiS/gxLlW/W35fTfJ5d1jPS0YEb4EnOezCmtQgeAMpWSXtj42Z
+ cvBBOszguK720Xmjh2kty1rAn5+oWRyS/8Ny47v19H4YMg+Pnk5Q/DGqnumgSaP3hppX
+ KS2hW30C90toIAGBS0e2o9+SD9xEwUK4+gYVybxj0srVtRX+vkCyXOVpWQw70zpyTHfh
+ wE39cFNKRPGSyUJi8YWL+zr+pA9GhgvHXaXOhzluCVldRR2xNzawOUcD7a7JrYOQIxQP
+ VTnQ==
+X-Gm-Message-State: AFqh2krS+CgQjJLO5u3UiIIDz2YZPAWgT4AXnFdZNgMNqmvp0Ky/Wpy+
+ MlyNvFmLY611WMSOb6mcQvPPM8tdiGU=
+X-Google-Smtp-Source: AMrXdXsAy+ku6FdKWjwZ4Z2HoeWu+tGmbX1Kqr+cxfT2VxH5Ne7cHGSIB5By7M+kpl1OznSRrdjE0A==
+X-Received: by 2002:a17:902:f7cf:b0:194:5c63:3638 with SMTP id
+ h15-20020a170902f7cf00b001945c633638mr9963089plw.61.1673702618615; 
+ Sat, 14 Jan 2023 05:23:38 -0800 (PST)
+Received: from localhost.localdomain
+ (ec2-13-113-80-70.ap-northeast-1.compute.amazonaws.com. [13.113.80.70])
  by smtp.gmail.com with ESMTPSA id
- h7-20020a170902680700b001895f7c8a71sm15981992plk.97.2023.01.14.05.20.14
+ u10-20020a170902e80a00b001947982eb8fsm1737022plg.60.2023.01.14.05.23.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 14 Jan 2023 05:20:17 -0800 (PST)
-From: Daniel Axtens <dja@axtens.net>
+ Sat, 14 Jan 2023 05:23:38 -0800 (PST)
+From: Zhang Boyang <zhangboyang.id@gmail.com>
 To: grub-devel@gnu.org
-Cc: sudhakar@linux.ibm.com, steve@einval.com, list@eworm.de,
- Daniel Axtens <dja@axtens.net>,
- =?UTF-8?q?=D0=BF=D1=80=D0=BE=D0=B3=D1=80=D0=B0=D0=BC=D0=BC=D0=B8=D1=81=D1=82=20=D0=BD=D0=B5=D0=BA=D1=82?=
- <programmer11180@programist.ru>
-Subject: [PATCH] f2fs: fix off-by-one error in nat journal entries check
-Date: Sun, 15 Jan 2023 00:19:50 +1100
-Message-Id: <20230114131950.537565-1-dja@axtens.net>
-X-Mailer: git-send-email 2.25.1
+Cc: Zhang Boyang <zhangboyang.id@gmail.com>
+Subject: [PATCH v4 0/2] mm: Better handling of adding new regions
+Date: Sat, 14 Jan 2023 21:23:21 +0800
+Message-Id: <20230114132323.132210-1-zhangboyang.id@gmail.com>
+X-Mailer: git-send-email 2.30.2
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1035;
- envelope-from=dja@axtens.net; helo=mail-pj1-x1035.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::636;
+ envelope-from=zhangboyang.id@gmail.com; helo=mail-pl1-x636.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -76,33 +77,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Jan 2023 13:20:24 -0000
+X-List-Received-Date: Sat, 14 Jan 2023 13:23:42 -0000
 
-Oops. You're allowed to have up to n = NAT_JOURNAL_ENTRIES entries
-_inclusive_, because the loop below uses i < n, not i <= n. D'oh.
+Hi,
 
-Fixes: 4bd9877f6216 ("fs/f2fs: Do not read past the end of nat journal entries")
-Reported-by: программист нект <programmer11180@programist.ru>
-Tested-by: программист нект <programmer11180@programist.ru>
-Signed-off-by: Daniel Axtens <dja@axtens.net>
----
- grub-core/fs/f2fs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is the V4 patchset.
 
-diff --git a/grub-core/fs/f2fs.c b/grub-core/fs/f2fs.c
-index df6beb544cbd..855e24618c2b 100644
---- a/grub-core/fs/f2fs.c
-+++ b/grub-core/fs/f2fs.c
-@@ -650,7 +650,7 @@ get_blkaddr_from_nat_journal (struct grub_f2fs_data *data, grub_uint32_t nid,
-   grub_uint16_t n = grub_le_to_cpu16 (data->nat_j.n_nats);
-   grub_uint16_t i;
- 
--  if (n >= NAT_JOURNAL_ENTRIES)
-+  if (n > NAT_JOURNAL_ENTRIES)
-     return grub_error (GRUB_ERR_BAD_FS,
-                        "invalid number of nat journal entries");
- 
+V3 is at:
+https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00271.html
+
+V2 is at:
+https://lists.gnu.org/archive/html/grub-devel/2022-12/msg00164.html
+
+V1 is at:
+https://lists.gnu.org/archive/html/grub-devel/2022-11/msg00147.html
+
+For changes in V3->V4, please see my reply at:
+https://lists.gnu.org/archive/html/grub-devel/2023-01/msg00099.html
+
+Best Regards,
+Zhang Boyang
+
+
+Zhang Boyang (2):
+  mm: Adjust new region size to take management overhead into account
+  mm: Preallocate some space when adding new regions
+
+ grub-core/kern/mm.c | 70 +++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 67 insertions(+), 3 deletions(-)
+
 -- 
-2.25.1
+2.30.2
 
 
