@@ -1,50 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pHd5G-00009q-ER
-	for mharc-grub-devel@gnu.org; Mon, 16 Jan 2023 22:56:26 -0500
+	id 1pHpRv-00077K-Dc
+	for mharc-grub-devel@gnu.org; Tue, 17 Jan 2023 12:08:39 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jeremy.szu@canonical.com>)
- id 1pHd5E-00009g-QN
- for grub-devel@gnu.org; Mon, 16 Jan 2023 22:56:24 -0500
-Received: from smtp-relay-canonical-0.canonical.com ([185.125.188.120])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jeremy.szu@canonical.com>)
- id 1pHd5C-0005ah-DZ
- for grub-devel@gnu.org; Mon, 16 Jan 2023 22:56:24 -0500
-Received: from localhost (118-163-61-247.hinet-ip.hinet.net [118.163.61.247])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest
- SHA256) (No client certificate requested)
- by smtp-relay-canonical-0.canonical.com (Postfix) with ESMTPSA id 531073F812; 
- Tue, 17 Jan 2023 03:56:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1673927778;
- bh=2YVCPbtEreNM76WeL9sWL744HCa+NzQgxkAXNWJh0HM=;
- h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
- b=KLkQ2O5w1e7vpZEN7xoTN2mDXx4yA4QH1cnFwjMOMQjNh4mL7LslxBRKYHDzRIJho
- 36rU8kk7eZmyo8Fl+eGXr/2MXBfN8GDG/xPWvF4Ne7Edy2qftaCygsZsalh4mhzfw6
- HFAAmrIrjhKiKBg+/W9v+3kroccespOGyxES6RnuocBqXAjrBYSiR8Ol/9lExCR/o3
- I32k1d9RcN9El6PrzAPs2fD+/60/vYH3o0NcjciFfo8blP2DjmO4IWOo21gd6osWEu
- a1RiO7VWV8KWdzZ/a6g/4/u9nuiJOUTdpZNGQgOpGiPdA2zRABEDtobdWSpZcTWRvO
- OSXMYP8BnU5JQ==
-From: Jeremy Szu <jeremy.szu@canonical.com>
-To: grub-devel@gnu.org
-Cc: Jeremy Szu <jeremy.szu@canonical.com>
-Subject: [PATCH v2] loader/i386/linux.c Correct wrong initrd address for debug
-Date: Tue, 17 Jan 2023 11:55:42 +0800
-Message-Id: <20230117035542.5124-1-jeremy.szu@canonical.com>
-X-Mailer: git-send-email 2.38.1
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1pHpRu-00076w-2A
+ for grub-devel@gnu.org; Tue, 17 Jan 2023 12:08:38 -0500
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1pHpRs-0004MM-Im
+ for grub-devel@gnu.org; Tue, 17 Jan 2023 12:08:37 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:56310 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2170580AbjAQQvg (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 17 Jan 2023 17:51:36 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Tue, 17 Jan 2023 17:51:34 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Daniel Axtens <dja@axtens.net>
+Cc: grub-devel@gnu.org, sudhakar@linux.ibm.com, steve@einval.com,
+ list@eworm.de, =?utf-8?B?0L/RgNC+0LPRgNCw0LzQvNC40YHRgiDQvdC10LrRgg==?= 
+ <programmer11180@programist.ru>
+Subject: Re: [PATCH] f2fs: fix off-by-one error in nat journal entries check
+Message-ID: <20230117165134.ulmxc2cq54frbzei@tomti.i.net-space.pl>
+References: <20230114131950.537565-1-dja@axtens.net>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.120;
- envelope-from=jeremy.szu@canonical.com;
- helo=smtp-relay-canonical-0.canonical.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+In-Reply-To: <20230114131950.537565-1-dja@axtens.net>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -58,36 +51,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Jan 2023 03:56:25 -0000
+X-List-Received-Date: Tue, 17 Jan 2023 17:08:38 -0000
 
-The 'addr' is used to request the memory with specific ranges but the
-real loadable address come from the relocator.
-Thus, print the final retrieved addresses (virtual and physical) for
-initrd.
+On Sun, Jan 15, 2023 at 12:19:50AM +1100, Daniel Axtens wrote:
+> Oops. You're allowed to have up to n = NAT_JOURNAL_ENTRIES entries
+> _inclusive_, because the loop below uses i < n, not i <= n. D'oh.
+>
+> Fixes: 4bd9877f6216 ("fs/f2fs: Do not read past the end of nat journal entries")
+> Reported-by: программист нект <programmer11180@programist.ru>
+> Tested-by: программист нект <programmer11180@programist.ru>
+> Signed-off-by: Daniel Axtens <dja@axtens.net>
 
-v2: append SOB
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Signed-off-by: Jeremy Szu <jeremy.szu@canonical.com>
----
- grub-core/loader/i386/linux.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-index ee1c3b985..953639445 100644
---- a/grub-core/loader/i386/linux.c
-+++ b/grub-core/loader/i386/linux.c
-@@ -1207,8 +1207,8 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-   if (grub_initrd_load (&initrd_ctx, initrd_mem))
-     goto fail;
- 
--  grub_dprintf ("linux", "Initrd, addr=0x%x, size=0x%x\n",
--		(unsigned) addr, (unsigned) size);
-+  grub_dprintf ("linux", "Initrd (%p) at 0x%" PRIxGRUB_ADDR ", size=0x%x\n",
-+		initrd_mem, initrd_mem_target, (unsigned) size);
- 
-   linux_params.ramdisk_image = GRUB_LINUX_ADDR_LOW_U32(initrd_mem_target);
-   linux_params.ramdisk_size = GRUB_LINUX_SIZE_LOW_U32(size);
--- 
-2.38.1
-
+Daniel
 
