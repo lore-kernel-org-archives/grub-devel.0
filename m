@@ -1,34 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pHq76-0000TE-2q
-	for mharc-grub-devel@gnu.org; Tue, 17 Jan 2023 12:51:17 -0500
+	id 1pHq7E-0000iW-0C
+	for mharc-grub-devel@gnu.org; Tue, 17 Jan 2023 12:51:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pHq6w-0000JS-Tb
- for grub-devel@gnu.org; Tue, 17 Jan 2023 12:51:04 -0500
+ id 1pHq6z-0000MG-5p
+ for grub-devel@gnu.org; Tue, 17 Jan 2023 12:51:05 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pHq6v-0004I4-8E
- for grub-devel@gnu.org; Tue, 17 Jan 2023 12:51:02 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:56396 "EHLO
+ id 1pHq6x-0004I4-Bl
+ for grub-devel@gnu.org; Tue, 17 Jan 2023 12:51:04 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:56408 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2172993AbjAQRqg (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 17 Jan 2023 18:46:36 +0100
+ id S2167426AbjAQRu6 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 17 Jan 2023 18:50:58 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 17 Jan 2023 18:46:33 +0100
+Date: Tue, 17 Jan 2023 18:50:52 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Nicholas Vinson <nvinson234@gmail.com>
+To: immoloism@googlemail.com
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 1/1] gentpl.py: Remove .interp section from .img files.
-Message-ID: <20230117174633.ahpw4woodsxoydaw@tomti.i.net-space.pl>
-References: <cover.1673596114.git.nvinson234@gmail.com>
- <afc217e8ce907a8a97bd407175d2ff782e8c5714.1673596114.git.nvinson234@gmail.com>
+Subject: Re: clang appends an extra string to Grub2 making it not work with
+ MBR systems
+Message-ID: <20230117175052.5ppm2m3r2vilcplv@tomti.i.net-space.pl>
+References: <CAHfWF5=Y1e177DfkD4X2dmdynng=uigeFAxS=crsoJf5YDpk9w@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <afc217e8ce907a8a97bd407175d2ff782e8c5714.1673596114.git.nvinson234@gmail.com>
+In-Reply-To: <CAHfWF5=Y1e177DfkD4X2dmdynng=uigeFAxS=crsoJf5YDpk9w@mail.gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,17 +49,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Jan 2023 17:51:06 -0000
+X-List-Received-Date: Tue, 17 Jan 2023 17:51:08 -0000
 
-On Fri, Jan 13, 2023 at 02:56:35AM -0500, Nicholas Vinson wrote:
-> Whn building .img files, a .interp section from the .image files will
-> sometimes be copied into the .img file. This additional section pushes
-> the .img file beyond the 512-byte limit and causes grub-install to fail
-> to run for i386-pc platforms.
->
-> Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
+On Tue, Jan 03, 2023 at 01:15:46AM +0000, Immolo via Grub-devel wrote:
+> Using Gentoo with clang on a MBR system I have come across an extra string the
+> content /lib/ld-linux.so.2 is being added to /usr/lib/grub/i386-pc/diskboot.img
+> and /usr/lib/grub/i386-pc/boot.img taking it over 512 bytes meaning it can't be
+> used on a MBR system.
+> You can use truncate to remove the extra string then it will install and boot
+> correctly but I am highlighting this here in hopes of a better fix.
+> Steps to reproduce in Gentoo:
+>    1. Use a clang stage3 on a MBR system.
+>    2. emerge -va sys-boot/grub
+>    3. grub-install /dev/sda
+> Error:
+> Installing for i386-pc platform.
+> grub-install: error: diskboot.img size must be 512 bytes.
+> Workaround:
+> 1. truncate -s 512 /usr/lib/grub/i386-pc/diskboot.img
+> 2. truncate -s 512 /usr/lib/grub/i386-pc/boot.img
+> 3. grub-install /dev/sda
+> I'm not really sure what files I can attach to help debugging this one but if
+> you can think of any please ask for them.
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+It looks we will have a fix for this soon [1]...
 
 Daniel
+
+[1] https://lists.gnu.org/archive/html/grub-devel/2023-01/msg00085.html
 
