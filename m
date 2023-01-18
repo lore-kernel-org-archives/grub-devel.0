@@ -1,58 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pIB9N-0007va-Tm
-	for mharc-grub-devel@gnu.org; Wed, 18 Jan 2023 11:18:57 -0500
+	id 1pIBCt-0000R4-BI
+	for mharc-grub-devel@gnu.org; Wed, 18 Jan 2023 11:22:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pIB9B-0007uw-50
- for grub-devel@gnu.org; Wed, 18 Jan 2023 11:18:52 -0500
-Received: from mout.gmx.net ([212.227.15.18])
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pIBCr-0000Qt-R2
+ for grub-devel@gnu.org; Wed, 18 Jan 2023 11:22:33 -0500
+Received: from mout.gmx.net ([212.227.17.21])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pIB98-0004TB-LP
- for grub-devel@gnu.org; Wed, 18 Jan 2023 11:18:44 -0500
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pIBCq-0005Jv-1d
+ for grub-devel@gnu.org; Wed, 18 Jan 2023 11:22:33 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
- t=1674058706; bh=3O3Up2opPPF5vxv1HBflffFmHgRgXVVNGtEq/99oJ/I=;
+ t=1674058925; bh=i6XL7vcBcBJw54mmSOypcsXhgD3X8ZavnfbC0dyJm+w=;
  h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
- b=JEV+zu23RjyR6WRxNl2pzjYPWnYZvhnAiV6X1CXY/f8tvMAr59aMZm4yLWZpSoBiU
- Emuc/rgLGQKb7THxP8Tz/QTrgq16E7TTxs5GOvBorpKd3ylPmhnReTIDyCcBxMwjpY
- hR/B8FH/iNFSNZAbd3ctAR3zisxxcB0olOYltRlCK3Bf73xn5sYDZk8JQz83Uu03SD
- C6n1zokVRLzxAQje8Z1dObMZAE3p33SX0wicqf9GQ9Nn0xbgRdY1fEEqRlWM4IDUaf
- ragGjHZ2K2r2dxh5rUwEs4iV/xc4vzE4RWk/SOweXHIfHzURKK6+9uSPVfiOUxuC26
- 4cxy69n5lMoNQ==
+ b=a3jhv3pKeLGPmcdc47c4FP4QNkACXKeqT5DRy8ff3P445RVaj+bmO4BHn09kZqNgF
+ QgCRcrpVrYoIjVL/V69N05gsGDpWuKSu0kxbmC06SAtMte+ERM1HaEVysOxqy0J+TI
+ 39ga+qgB9C7UHvDnIZJX7ud5uJ7FwaOV+p/6fvkhz3emsJZN154UGxCBLRoTigBRuP
+ YA/yaiiyMlpDtrEd8vCf753M6RVMLcMRZSRh1W2k5/7tKHhE5FYUwWGLjiLlY9PV9L
+ qw/X7yQgJ5Q25hU4UGKdzfrNJLZHKbK9bjkfdtB8G9aFjNacA0A/DcKB6RdIGkNm26
+ lI9Lek8eIdaYw==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
 Received: from scdbackup.webframe.org ([84.179.236.73]) by mail.gmx.net
- (mrgmx005 [212.227.17.190]) with ESMTPSA (Nemesis) id
- 1MO9zH-1p361z2aO9-00OX3G; Wed, 18 Jan 2023 17:18:26 +0100
-Date: Wed, 18 Jan 2023 17:17:35 +0100
+ (mrgmx104 [212.227.17.168]) with ESMTPSA (Nemesis) id
+ 1MVNB1-1pBPJK2nB9-00SOdr; Wed, 18 Jan 2023 17:22:05 +0100
+Date: Wed, 18 Jan 2023 17:21:14 +0100
 From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH v2 4/5] fs/iso9660: Incorrect check for entry boundary
+Subject: Re: [PATCH v2 5/5] fs/iso9660: Prevent skipping CE or ST at start of
+ continuation area
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 Cc: lidong.chen@oracle.com, fengtao40@huawei.com, yanan@huawei.com,
  daniel.kiper@oracle.com, lichenca2005@gmail.com
-References: <a8295860c9cdbb8a53779a6ed3e10326ac4d945b.1673991546.git.lidong.chen@oracle.com>
-In-Reply-To: <a8295860c9cdbb8a53779a6ed3e10326ac4d945b.1673991546.git.lidong.chen@oracle.com>
-Message-Id: <1268139303184377731@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:HrZNMj32NWuQYs2Bw6OUwYGlzlxUrbvUDvcVd4E9hnHGO0iFV6R
- cLhUzw/Cz+IKf6VvXZkKQd69llPW3f6aswYAuUONllSSRzIyI0vYBGHUipIILzJ8GMsKIyJ
- StQFkZOLjf7RDZTzG+QS9uQ5PUA95qRhfvoJSI+UhVX05sr5AUyyBvjIYmI85XYy3jFRGf7
- MukJUKo1ImYmXO4w2wW+A==
-UI-OutboundReport: notjunk:1;M01:P0:fdNOK361wJE=;AMt6mCV3Z2Y8uEDCfmxfCbxlXpk
- bUWAJ4XvEF9hSiY2HI5dolzMJs/uirNnRyXPq2WAYZwqfiK6VnvX3n217+TRfCIyA4tstz5JB
- +HGkBX/ski9rLYVf1zO3JpKFAOr79pqrrHcJQHdpQbbiZQyQuVd07VQnsQZBQ8zxHJuwMC86I
- QIOX4pVAt2y2Z9OT8fQ8Bu6XkWWjy46kgq4aCXUp++oX+FVvG+Vl/rTMi3sOm8bfJnVDlpOjz
- qy9RlgPuiO1AVfptw2Oi3gnWlQrsVYK4bZHo30oDr38IbXepAsM7Wwh22o207qFPHU9ADJdNl
- M93nY/vOyc3RDXuCRICX+CLeIJBce+pNW0NVtodNI26qt+8XxW4BSbNEHSSwqhgPjE1QU51tc
- C5BvVM+dkkrAD29TVZZ60bzbZCTtJTcEgzqb2wznRy5c4l2u40d/HUMHFW5vvuZqHgvog8Ppn
- PfX50KIcPff0+PFv+4jKcqW1mYF4pPzZkovVfUExbMokJAWM/B64eHMyPcdaOZkQSuXWofYcQ
- J1p4KKHJr5Y6fVY/GVvjZfrM+tSh/drlAuPWh51iDCKfHmmdmdA1LZczWnvM3gQF6Je5hJ1ND
- /LO9JcH96E8UgjLUJp/UJ5DkSy90LEI3FjgX79NbsIclj0TJ45/EJefp4sMreJ/jeHXUu+Qhj
- TPxwqlN5ca6J1Qqx88E++Fbn0xxWi7E+YlpsHnplAzrgM20Uo1yTdpSbRp1df9RacTgKmdqW2
- u3RlSLqUVfxqHOlBNuHCvlljSgWJUK3Czn79v3TJYstqnn9QwdWzw/sGHzcWEKEtDHvUQ6R6T
- 2sw8wRLS+a4dWc5TbaH9F1f3UFCH28w07eKk2+DeRBtTQ6yTAK0QG0faJheshiWtEz163NyAm
- ua+XzqDOYKwkblx9v3sFTM9Cs/bI6LmAQJ0xtEBPFHtyWJHiRv92WL0oHZSnUczP0a2vSKY8g
- tzqF7LfJCejFjCRTGWgxyDkXgLI=
-Received-SPF: pass client-ip=212.227.15.18; envelope-from=scdbackup@gmx.net;
+References: <03d12347bcd3308d03a65e1792d12a3a874727ce.1673991546.git.lidong.chen@oracle.com>
+In-Reply-To: <03d12347bcd3308d03a65e1792d12a3a874727ce.1673991546.git.lidong.chen@oracle.com>
+Message-Id: <12579393033542124165@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:d7jkQ6ewlCmCr+pWUTvwrznj+R9kOoVCcqpvCjyXMNNP9inbZMI
+ e8u3bggF2iIwbgBywMNQ4Fbl3EJs2cmRoWk6MVRA9YdZ3r5LYjrG3l2luxc8vsRx0MrcuP3
+ XFklf2RcuVeuIAFhDU/yTWLyYAojnNLKrrt+TriXl6ux4QdFvjRDtzpVnjNpuo27K6u8PvF
+ AvlbzeSsdUhvwMA9HOS7w==
+UI-OutboundReport: notjunk:1;M01:P0:E8/bj4IqimM=;c6tT4D8HKMGUDPYiIIwpov0H0i9
+ /g0X6UoaLQyrClNmTDmwzBTbn7IZOt6XNAvqatzee8AgU7JczmCoqXl6vLc/FUiBSACOhA5qx
+ z6FhKbRbQ2om5A4f6YX39mhW5UC6xFvO+bzALwC6LSfdoxZzLPdgGUSwC5t+xO/HB0+ONzGh3
+ 7KGCv/fB116MxcEH5wEuqmGXkHxeOEtv1RVGnIKhd5vzNQnfk+QbEzXOJcjBE57jmz7Rq6l1d
+ 0AYwyAIKCrsv7gcPIcYkPjluvdXeMhz8PyRXxwKvO/7mCyDD+PrIifzV1xpJGjw2EYibxvitV
+ eZS5uPnsyu0TNb39IjC47vGI2+UHArfpx6P40iKFtxAV6Kpt+se9yYMdkZK85jZ6pMrzT8Wu+
+ OCvZE8EPP9uzD1S/5L55X6QXOViWAzE5gO9N0SNR4UIv4XxSXoSEWnB7OIs+05AFSinwoJUMW
+ 3mKBQ9q8u3I3bBlgyYqS4cYIlLL6R/eq7miKu8B2cdD5A71d0zkhxnBAzi5INMIswvzeC3hv9
+ 5j0lza1BkCIA3g6YIF+2ZrJj3KOFiGiLfdvMU5DcHDSH/jPVncHs/ALf4darVD/MzRT/ALr4/
+ nRTJnoWS2edUeL2aNsK7NBJ6ULu88bx/nckqpa4PVJPwQ025UxvE7N+6WbPuwaM/GhMveR+AX
+ 6PRNFv5No91DaXYawfQ62Kreo8gbyJIIDmXHEqgNybsq9gPEvSS+jZsCe9ZRvHd9dfvZZbvb1
+ tUbS8T4ggPnd5v/6dhg/rwZzq/HLt4I1zcJIx7yZNMpkhq7Bc8Oxp/w2OVsoy5/dLOCICwSkG
+ MGBLFGrxRCen6e0084+naZpjq/gWwCzv3Wh1SLv8D0SMVt2Tk7CpmNzEP2m3zMgTHbIeU4YNl
+ TS0QbjsATYaeMP3G0ansqW880AbtVgu/lpIYJarFsy8CpiuenIgoxkitNuv4k0r1+HC4oPXt+
+ f33rHBDknm2IfMGy3UcI5aFC2wk=
+Received-SPF: pass client-ip=212.227.17.21; envelope-from=scdbackup@gmx.net;
  helo=mout.gmx.net
 X-Spam_score_int: -27
 X-Spam_score: -2.8
@@ -73,62 +74,115 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Jan 2023 16:18:52 -0000
+X-List-Received-Date: Wed, 18 Jan 2023 16:22:34 -0000
 
 Hi,
 
-On  Wed, 18 Jan 2023 08:23:57 +0000 Lidong Chen <lidong.chen@oracle.com> w=
-rote:
-> An SL entry consists of the entry info and the component area.
-> The entry info should take up 5 bytes instead of sizeof (*entry).
-> The area after the first 5 bytes is the component area. It is
-> incorrect to use the sizeof (*entry) to check the entry boundary.
+On Wed, 18 Jan 2023 08:23:58 +0000 Lidong Chen <lidong.chen@oracle.com> wr=
+ote:
+> If processing of a SUSP CE entry leads to a continuation area which
+> begins by entry CE or ST, then these entries were skipped without
+> interpretation. In case of CE this would lead to premature end of
+> processing the SUSP entries of the file. In case of ST this could
+> cause following non-SUSP bytes to be interpreted as SUSP entries.
 >
-> Signed-off-by: Lidong Chen <lidong.chen@oracle.com>
-> Reviewed-by: Thomas Schmitt <scdbackup@gmx.net>
+> Signed-off-by: Thomas Schmitt scdbackup@gmx.net
 > ---
->  grub-core/fs/iso9660.c | 17 +++++++++++++++--
->  1 file changed, 15 insertions(+), 2 deletions(-)
+>  grub-core/fs/iso9660.c | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
 >
 > diff --git a/grub-core/fs/iso9660.c b/grub-core/fs/iso9660.c
-> index c6d65fc22..ca45b3424 100644
+> index ca45b3424..c3ed11f04 100644
 > --- a/grub-core/fs/iso9660.c
 > +++ b/grub-core/fs/iso9660.c
-> @@ -663,10 +663,23 @@ susp_iterate_dir (struct grub_iso9660_susp_entry *=
-entry,
->    else if (grub_strncmp ("SL", (char *) entry->sig, 2) =3D=3D 0)
->      {
->        unsigned int pos =3D 1;
-> +      unsigned int csize;
+> @@ -331,6 +331,18 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node,=
+ grub_off_t off,
+>  	    return err;
 >
-> -      /* The symlink is not stored as a POSIX symlink, translate it.  *=
-/
-> -      while (pos + sizeof (*entry) < entry->len)
-> +      /* The symlink is not stored as a POSIX symlink, translate it. */
-> +      while ((pos + GRUB_ISO9660_SUSP_HEADER_SZ + 1) < entry->len)
->  	{
+>  	  entry =3D (struct grub_iso9660_susp_entry *) sua;
 > +	  /*
-> +	   * entry->len is GRUB_ISO9660_SUSP_HEADER_SZ + 1 (the FLAGS)
-> +	   * + length of the "Component Area". The length of a component
-> +	   * record is 2 (pos and pos + 1) plus the "Component Content",
-> +	   * of which starts at pos + 2. entry->data[pos] is the
-> +	   * 'Component Flags'; entry->data[pos + 1] is the length
-> +	   * of the component.
+> +	   * The hook function will not process CE or ST.
+> +	   * Advancing to the next entry would skip them.
 > +	   */
-> +          csize =3D entry->data[pos + 1] + 2;
-> +          if (GRUB_ISO9660_SUSP_HEADER_SZ + 1 + csize > entry->len)
-> +            break;
-> +
->  	  /* The current position is the `Component Flag'.  */
->  	  switch (entry->data[pos] & 30)
->  	    {
+> +	  ce =3D (struct grub_iso9660_susp_ce *) entry;
+> +	  if (ce_block !=3D grub_le_to_cpu32 (ce->blk) << GRUB_ISO9660_LOG2_BL=
+KSZ
+> +              || off !=3D grub_le_to_cpu32 (ce->off))
+> +	    continue;
+> +	  /*
+> +	   * Ending up here indicates an endless loop by self reference.
+> +	   * So skip this bad CE.
+> +	   */
+>  	}
+>
+>        if (hook (entry, hook_arg))
 > --
 > 2.35.1
 
-Reviewed-by: Thomas Schmitt <scdbackup@gmx.net>
+This looks like the part of my retracted v2 proposal which was intended to
+break the possible endless loop by self-referring CE entries:
+  Date: Fri, 16 Dec 2022 13:57:04 +0100
+  Message-Id: <31992389627932343306@scdbackup.webframe.org>
+  Subject: Proposal v2: fs/iso9660: Prevent skipping CE or ST at start of
+           continuation area
 
-Most of my initial objections towards patch 4 were wrong. What remained
-is taken into respect now.
+But the problem of CE and ST at the start of a continuation area is not
+fixed by the above.
+What remains after postponing the loop breaker is (hopefully) addressed by
+my proposal v1:
+  Date: Fri, 16 Dec 2022 10:42:13 +0100
+  Message-Id: <19021389617225107434@scdbackup.webframe.org>
+  Subject: Proposal: fs/iso9660: Prevent skipping CE or ST at start of
+           continuation area
+
+=2D-- grub-core/fs/iso9660.c.lidong_chen_patch_2  2022-12-15 11:46:50.6542=
+95924 +0
+100
++++ grub-core/fs/iso9660.c.lidong_chen_patch_2_ce_fix   2022-12-16 10:05:5=
+2.9905
+99283 +0100
+@@ -336,6 +336,12 @@ grub_iso9660_susp_iterate (grub_fshelp_n
+            }
+
+          entry =3D (struct grub_iso9660_susp_entry *) sua;
++
++         if (grub_strncmp ((char *) entry->sig, "CE", 2) =3D=3D 0
++             || grub_strncmp ((char *) entry->sig, "ST", 2) =3D=3D 0)
++             /* The hook function will not process CE or ST.
++                Advancing to the next entry would skip them. */
++             continue;
+        }
+
+       if (hook (entry, hook_arg))
+=2D-----------------------------------------------------------------------=
+---
+
+
+Bystanders please note that the correctness of my "continue" depends
+on Lidong Chen's patch 2, which changes the "for"-loop to a "while"-loop
+with incrementation at the loop's end:
+
+-  for (entry =3D (struct grub_iso9660_susp_entry *) sua; (char *) entry <=
+ (char *) sua + sua_size - 1 && entry->len > 0;
+-       entry =3D (struct grub_iso9660_susp_entry *)
+-        ((char *) entry + entry->len))
++  entry =3D (struct grub_iso9660_susp_entry *) sua;
++
++  while (entry->len > 0)
+     {
+
+... loop content ...
+
++      entry =3D (struct grub_iso9660_susp_entry *) ((char *) entry + entr=
+y->len);
++
++      if (((sua + sua_size) - (char *) entry) < GRUB_ISO9660_SUSP_HEADER_=
+SZ)
++        break;
+     }
+
+In current grub-core/fs/iso9660.c we would have to goto the start of
+the loop content, circumventing the incrementation step of "for".
 
 
 Have a nice day :)
