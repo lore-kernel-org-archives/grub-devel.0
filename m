@@ -1,59 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pIB49-0005We-FV
-	for mharc-grub-devel@gnu.org; Wed, 18 Jan 2023 11:13:33 -0500
+	id 1pIB6l-0006q3-2e
+	for mharc-grub-devel@gnu.org; Wed, 18 Jan 2023 11:16:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pIB47-0005WQ-LX
- for grub-devel@gnu.org; Wed, 18 Jan 2023 11:13:31 -0500
-Received: from mout.gmx.net ([212.227.15.19])
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pIB6i-0006pl-IO
+ for grub-devel@gnu.org; Wed, 18 Jan 2023 11:16:12 -0500
+Received: from mout.gmx.net ([212.227.17.20])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pIB45-0003KA-NU
- for grub-devel@gnu.org; Wed, 18 Jan 2023 11:13:31 -0500
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pIB6g-00040p-5n
+ for grub-devel@gnu.org; Wed, 18 Jan 2023 11:16:12 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
- t=1674058394; bh=UdPS83INIznHDp2mVGw13KETVx4XILbYexwaD5Zfyew=;
+ t=1674058548; bh=prTB2Scg0ocA14fb9ykmHcGlSUZPPrpQWbg1j0e0pUM=;
  h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
- b=oE1dSIfEBkj0Dip7bv4MMuy/3wRHtHtk0V+vjwwQs/T4OGR/awdLDAlyVyodaDNK6
- R/nbuas5P5xGQ1fnz+XhTNJFzPIErmrKV6MnVZEwGaUZU0J4PK3xhTD9YTIn19mrRF
- VOxnXUJl33dAWqycmL4LotCwieFmVzN7DHY00Fprud9yPVl2fsbNsEBJmr+ynyld79
- UB8kRHq0KZ9966f3HvvTodL14CzoVMqt1kUhr0NpMhaJQRtfzrvYyjAFttOsrIzpNA
- FW25as13Qe1zeWxaNb/1JAKWO9cw9nNtyFlL820urfgM4MLczS2TSkNlb+yrzlv4kS
- IZXt+8hpPomMA==
+ b=MsrqliK0xZgZjhg+kAH5KwrMck3OPLWfpmUZVZuJHhIXsMCLDpXNgHm6MH1m+hGgT
+ XJHw2tDqzBS7T+s/DKIFug1EQIS8ynTJH075V3LgDtNbiRQeFNIeZFIygLk6xuGFH/
+ GXfeq71V6BLesVjONuJHfirIJEHTLAK5RubJx3DapikJTwiEsZDh/qI8+BFFC+oKLf
+ Bh6zEJlU5l/tcQLaudebntbIZ4eCdzIxfk0Tq4RCK0o/FkXMCYWBsr1MsQK56QN1ro
+ A7Zs0ZGjbMa3yT0cL6/kDA2/X7BBDl2nYrO4KQFRGS85E6GzZ3dNRjsSmNJaNd99la
+ ijydns3w3GtpA==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
 Received: from scdbackup.webframe.org ([84.179.236.73]) by mail.gmx.net
- (mrgmx004 [212.227.17.190]) with ESMTPSA (Nemesis) id
- 1Ma20k-1pEy5e0XOW-00Vztj; Wed, 18 Jan 2023 17:13:14 +0100
-Date: Wed, 18 Jan 2023 17:12:22 +0100
+ (mrgmx104 [212.227.17.168]) with ESMTPSA (Nemesis) id
+ 1Md6R1-1ojwLQ3kix-00aCEI; Wed, 18 Jan 2023 17:15:48 +0100
+Date: Wed, 18 Jan 2023 17:14:56 +0100
 From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH v2 2/5] fs/iso9660: Prevent read past the end of system
- use area
+Subject: Re: [PATCH v2 3/5] fs/iso9660: Avoid reading past the entry boundary
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 Cc: lidong.chen@oracle.com, fengtao40@huawei.com, yanan@huawei.com,
  daniel.kiper@oracle.com, lichenca2005@gmail.com
-References: <93db49148529620f4fb8dd472be3fab2dc75106c.1673991546.git.lidong.chen@oracle.com>
-In-Reply-To: <93db49148529620f4fb8dd472be3fab2dc75106c.1673991546.git.lidong.chen@oracle.com>
-Message-Id: <12328393032026933767@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:ebCygrKT+UlbC1gj+YG6FwxpU8MIQBEhVeQ/0TMjt7RcpjTlmGF
- 87GS4swXyCeFvUA+jOIlxIW1/JXsaYJb/1gWneZQgWy8QaRjKx9TWbD7XjgH2N/sCC4ofIJ
- clyTtb/Z1eD2ClPWMVlwQkExpY24tOq/faqu4anRWDrRF8EIPJ1L8kpgAxFdq6kX6rEtBfa
- WylxTY2L8dux5VeDQrifw==
-UI-OutboundReport: notjunk:1;M01:P0:4O7QhvbdIDw=;PGBAXXJ/XIRbSOPfceislRMLeR1
- AbbIW4s+fc8MNk2XTUAVTALTpPJelgBpU40k/1H5+DngkSUG3nB7rfI27kRi9uDfpM8EpsP4m
- wqzrKUP+Y5hWtpZnCRmbEYnEEZDXya8w+tc4KFQv1TWkuWIBEiY46TQow3V6xC9/p/GWoZhE9
- C+GVme0LNMCVX0i0IVoN3D9SkAhMIRREV6ZwdhmuuJx1Q5yMXiBpzRuYJxEcp1cXrqhBu1rpB
- 5o0MwyaOULOJJulUua84VR0IZxTBOMjtoywn5k+6kBhk9x9q9XhkMH5xQQ54ovQxnjkuXi9Tn
- VopaeReZV9tsWWWiOMrvbP+B/mXzyq0SvG6CeRhQRCzKS/5n2UonE9XB+V02wqPSsqcJ2OHCe
- BdTEP+C5CPiTU+N0xgWTw+gSp+lh6w68qe1NLXf8UFJPfr005PLygHnt6dPQLuAoAPq6xwmYL
- LAebyITM+p4AStb5IIwD2F8EuV4kmeM3VpxZLFBF3YyNUgPPYbA5X++zAIpmDv1Noj3vPp1mP
- N6FDJkPgFsEi0oJomfkPoYV734sdR1X0c50zBO9/DdigCsi/9v+Ah+UFD85sUXi6bRaFkaht/
- JFzlIKULLI0MfHgkC70trruG9xdi59mADisonnocgi0Pyxc6C3FPw5h5I1HdjbkIDU+AH4mY1
- 0cIT10U+PIyXjs6eLZ5BCtCaHxURBZadmL+VuEWpzM/o7bm49+lHBopcDsgs8isfDdgF5KAZL
- A6Q2U+IFaE1C/QDagxyAQC7nz2glNxUWDY0YxJ1UZBSThRQQM/qRNZyQ/Gyj2fgKKqeD4kfRV
- CxFRn7zefsMfLrzCfVlRorosOQekY7uOMWwj6+rsd7RyhP1eH7yRjMJFRmMnKqK33/U9r2GIS
- fIKl2qq4CXHWaUgP0g16rF0Rb+JLc5K1yEEpveVNesioUuhML3ztDadAdp/xGJLR0lnkPbzPQ
- 0nHSUhrTL7V+cG4bJYPsNW0YGTM=
-Received-SPF: pass client-ip=212.227.15.19; envelope-from=scdbackup@gmx.net;
+References: <ed42475d1250562f4767829746ccd6dc0012694d.1673991546.git.lidong.chen@oracle.com>
+In-Reply-To: <ed42475d1250562f4767829746ccd6dc0012694d.1673991546.git.lidong.chen@oracle.com>
+Message-Id: <12402393031740855516@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:ROEOqZc8GFLrT9TcPHmD0kFGH86B7nYuhLi1UggqNUhDTt4O0/o
+ rbyLfuAZcdyYIdZVYyPeIDShokqGS9z+pmiKbdVEnRtUxnuAbRDK1wMSRqBu10lztzwC23E
+ 7jkOKz1rHg/2SGMD2mf5eD/6uKROwwk5F43ANQogbiVu1O5JuhDBdYxeVtxmzRHu9TGSKMW
+ wr78GSHLBO9A3FTkfnkhg==
+UI-OutboundReport: notjunk:1;M01:P0:d9wa1qgFsg0=;O+CIEBVVkAvu/twvN7yeKQRKnTa
+ WbYCy108004MCevi+LpaeB/xyvVrEYxCdzvUwEfgc6+3/KlqVcb8GNOCm9mXGFX+TEpHmXI1c
+ LyO48hvFaCP5fF6MO82yDV1z3TF0lZ9mNeFlbqy8/mHFCLmpzGTULTC+fLvsIMu3M0FxTOoFj
+ uv0cN+zghsQbgD23/xUfyvms9nAYY4rwdrEFsaravAjf2cHjsBx5k0IamwFNbSXCDI6GfunLi
+ 0ybFAfrCWDUDwLeHHuRee/YqP2KlmkgoDprmy0/+TPTGREeuyj5KBIzUDLP0lTnoaCj5GzJ95
+ TQspl8nAbGIytUV93vXhngM+tbM83EkApPmcH/xCJpSUFEi+2b89Hky3/oYHgoO+7jAmXKfuf
+ PGjKqsyiu3bo8qQlBQL0YsMekkWi3o6+MJMRoy3pBCJCzshw39w446NpjWUng5h/pULgCVDeZ
+ UHMparBU91VSqoFtNfZ1Qmwvtg5dGuom7reVfZEsrmUx+yil6hguqKXpUAlK+4aDcLitjGG2Y
+ qCxXxpzF4a22gn4FtdbSOOfaJvdGO+C8j9LJbiYe8fObWNNyIydGP8fqpPYoiVJ9+ECOxcjdB
+ wvC5R8x3Pn2HFllzC/qKUQKHjRDE3dGe3aMPihM5BHHtoT/T1CvEWV1PCxHh4QsJAoTjYE2/i
+ wYuPk+1odbsuJn7pF7FModSEw3vF5xHi6U0O6h7Qq/baBxxCKKsNSoqKSKxzT/A6No+IlmlWV
+ qdti1N4b4v0fwcXtee/aiJKdX02AGU21hflIpxwhScAfiwjPLfrBI4PD2DhzLl2/UJqgf5jLY
+ eC4j7kHNIjw9wgqXyJkyvQ+eFqUCs6L9NufQZREGsxd9wZiRAg6crRbJ8QGouaqaig8/gQXXN
+ QNEex2FV+t4fVZHlsMUxJqnAYG4MLmUKkXR9+6s/RK82GcpkQ//66caQ9suEafLlbGzmBTSof
+ QIb1hWaEgQJwlONY5az+SlVnR3s=
+Received-SPF: pass client-ip=212.227.17.20; envelope-from=scdbackup@gmx.net;
  helo=mout.gmx.net
 X-Spam_score_int: -27
 X-Spam_score: -2.8
@@ -74,107 +73,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Jan 2023 16:13:31 -0000
+X-List-Received-Date: Wed, 18 Jan 2023 16:16:12 -0000
 
 Hi,
 
-On Wed, 18 Jan 2023 08:23:55 +0000 Lidong Chen <lidong.chen@oracle.com> wr=
+On Wed, 18 Jan 2023 08:23:56 +0000 Lidong Chen <lidong.chen@oracle.com> wr=
 ote:
-> In the code, the for loop advanced the entry pointer to the
-> next entry before checking if the next entry is within the
-> system use area boundary. Another issue in the code was that
-> there is no check for the size of system use area. For a
-> corrupted system, the size of system use area can be less than
-> the size of minimum SUSP entry size (4 bytes). These can cause
-> buffer overrun. The fixes added the checks to ensure the read is
-> valid and within the boundary.
+> Added a check for the SP entry data boundary before reading it.
 >
 > Signed-off-by: Lidong Chen <lidong.chen@oracle.com>
+> Reviewed-by: Thomas Schmitt <scdbackup@gmx.net>
 > ---
->  grub-core/fs/iso9660.c | 30 +++++++++++++++++++++++++++---
->  1 file changed, 27 insertions(+), 3 deletions(-)
+>  grub-core/fs/iso9660.c | 16 ++++++++++++++--
+>  1 file changed, 14 insertions(+), 2 deletions(-)
 >
 > diff --git a/grub-core/fs/iso9660.c b/grub-core/fs/iso9660.c
-> index 4f4cd6165..65c8862b6 100644
+> index 65c8862b6..c6d65fc22 100644
 > --- a/grub-core/fs/iso9660.c
 > +++ b/grub-core/fs/iso9660.c
-> @@ -49,6 +49,8 @@ GRUB_MOD_LICENSE ("GPLv3+");
->  #define GRUB_ISO9660_VOLDESC_PART	3
->  #define GRUB_ISO9660_VOLDESC_END	255
->
-> +#define GRUB_ISO9660_SUSP_HEADER_SZ	4
-> +
->  /* The head of a volume descriptor.  */
->  struct grub_iso9660_voldesc
->  {
-> @@ -272,6 +274,9 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node, =
-grub_off_t off,
->    if (sua_size <=3D 0)
+> @@ -409,6 +409,9 @@ set_rockridge (struct grub_iso9660_data *data)
+>    if (!sua_size)
 >      return GRUB_ERR_NONE;
 >
 > +  if (sua_size < GRUB_ISO9660_SUSP_HEADER_SZ)
-> +    return grub_error (GRUB_ERR_BAD_FS, "invalid susp entry size");
+> +    return grub_error (GRUB_ERR_BAD_FS, "invalid rock ridge entry size"=
+);
 > +
 >    sua =3D grub_malloc (sua_size);
->    if (!sua)
+>    if (! sua)
 >      return grub_errno;
-> @@ -281,10 +286,14 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node=
-, grub_off_t off,
->    if (err)
->      return err;
+> @@ -435,8 +438,17 @@ set_rockridge (struct grub_iso9660_data *data)
+>        rootnode.have_symlink =3D 0;
+>        rootnode.dirents[0] =3D data->voldesc.rootdir;
 >
-> -  for (entry =3D (struct grub_iso9660_susp_entry *) sua; (char *) entry=
- < (char *) sua + sua_size - 1 && entry->len > 0;
-> -       entry =3D (struct grub_iso9660_susp_entry *)
-> -	 ((char *) entry + entry->len))
-> +  entry =3D (struct grub_iso9660_susp_entry *) sua;
+> -      /* The 2nd data byte stored how many bytes are skipped every time
+> -	 to get to the SUA (System Usage Area).  */
+> +      /* The size of SP (version 1) is fixed to 7. */
+> +      if (sua_size < 7 || entry->len < 7)
+> +	{
+> +	  grub_free (sua);
+> +	  return grub_error (GRUB_ERR_BAD_FS, "corrupted rock ridge entry");
+> +	}
 > +
-> +  while (entry->len > 0)
->      {
-> +      /* Ensure the entry is within System Use Area */
-> +      if ((char *) entry + entry->len > (sua + sua_size))
-> +        break;
-> +
->        /* The last entry.  */
->        if (grub_strncmp ((char *) entry->sig, "ST", 2) =3D=3D 0)
->  	break;
-> @@ -300,6 +309,16 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node,=
- grub_off_t off,
->  	  off =3D grub_le_to_cpu32 (ce->off);
->  	  ce_block =3D grub_le_to_cpu32 (ce->blk) << GRUB_ISO9660_LOG2_BLKSZ;
->
-> +	  if (sua_size <=3D 0)
-> +	    break;
-> +
-> +	  if (sua_size < GRUB_ISO9660_SUSP_HEADER_SZ)
-> +	    {
-> +	      grub_free (sua);
-> +	      return grub_error (GRUB_ERR_BAD_FS,
-> +			         "invalid continuation area in CE entry");
-> +	    }
-> +
->  	  grub_free (sua);
->  	  sua =3D grub_malloc (sua_size);
->  	  if (!sua)
-> @@ -319,6 +338,11 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node,=
- grub_off_t off,
->  	  grub_free (sua);
->  	  return 0;
->  	}
-> +
-> +      entry =3D (struct grub_iso9660_susp_entry *) ((char *) entry + en=
+> +      /*
+> +       * The 2nd data byte stored how many bytes are skipped every time
+> +       * to get to the SUA (System Usage Area).
+> +       */
+>        data->susp_skip =3D entry->data[2];
+>        entry =3D (struct grub_iso9660_susp_entry *) ((char *) entry + en=
 try->len);
-> +
-> +      if (((sua + sua_size) - (char *) entry) < GRUB_ISO9660_SUSP_HEADE=
-R_SZ)
-> +        break;
->      }
 >
->    grub_free (sua);
 > --
 > 2.35.1
 
 Reviewed-by: Thomas Schmitt <scdbackup@gmx.net>
+
+My minor objections towards v1 are now addressed.
 
 
 Have a nice day :)
