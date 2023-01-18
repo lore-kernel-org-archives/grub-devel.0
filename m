@@ -1,59 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pI3jx-0003XQ-C7
-	for mharc-grub-devel@gnu.org; Wed, 18 Jan 2023 03:24:13 -0500
+	id 1pI3jx-0003Xs-VH
+	for mharc-grub-devel@gnu.org; Wed, 18 Jan 2023 03:24:14 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1pI3jv-0003Wd-OS
+ id 1pI3jv-0003W4-0a
  for grub-devel@gnu.org; Wed, 18 Jan 2023 03:24:11 -0500
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1pI3js-0007B4-Ex
- for grub-devel@gnu.org; Wed, 18 Jan 2023 03:24:11 -0500
-Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
+ id 1pI3js-0007Ar-Ac
+ for grub-devel@gnu.org; Wed, 18 Jan 2023 03:24:10 -0500
+Received: from pps.filterd (m0246631.ppops.net [127.0.0.1])
  by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 30I7YXw3022289; Wed, 18 Jan 2023 08:24:02 GMT
+ 30I7Y16r008439; Wed, 18 Jan 2023 08:24:01 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
  subject : date : message-id : in-reply-to : references : mime-version :
  content-transfer-encoding; s=corp-2022-7-12;
- bh=JbY/5a8V3DVS9yfYHtB03tEG07rehwynPq3SId596+g=;
- b=IZ0NwAmZ3xBkd6BDtrOc5p1YKwDyoZ32d9FRB217M0Myx6rtRA0zrGCWQgdmaVma+g1K
- +EBWi+gf3fhjMQgli3Sd0XYG8THEHlEka6pybTV+8Hsg0IF3OSUe6aOfCjYWRKr8RRR3
- 7RE9nSRCPsgrTv+ULfMUYWZ7TMiBa2KP+Y6FG3slLw8ZcVIzin1ZlE0L6yVxGIddqLpe
- xghM4vSv36y5KnTGRyG61Ou9bS36kSgGIQHYh3NIjk4mlXr5wFGD5ADYrqfWAMQlezeR
- krMYc+4YBCcSHp6/gDvkQJVE4zUj3ctVZyr84Qk+9xRWECewdeD566MlvNO/5UoJpilu sQ== 
+ bh=M4GC920OpboM79pHZbrXnrUy4KNXpc7DmwLyfRHoyQ8=;
+ b=iZXqtJbUW/zcOD3TYtOUDawpJehRxvA/AleMtlCnpY8sCtPu9qILo6q8pTYeGvaERcbl
+ Ku4eUMbb/hun+SnbjrgtmoSQPXK2/m/Uo2P2yPrgste0eQWYMuhuh/vDtNdiICIZbsOg
+ QjooKqtGDwlAaZmusu9D31lPfj9ccgBOlY9qZb3HxCTt2WfuqMzTI0HqqTXU7+wQKl8k
+ f+ZSYRryHTniMrndbRMrKloe42PnYcsKLFqOZKpZ/U4NjCcyUk+/3s/Y3ciq8a8+epvI
+ RhBADlDuhdKhc0Zdj7nyqkDLpqerISOskU0BdxxqRP23IuOiOLJZEZfmZQYMsGvsNfSc 6w== 
 Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com
  (phxpaimrmta02.appoci.oracle.com [147.154.114.232])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3n3mxt6vg1-1
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3n3k6c6uwc-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 18 Jan 2023 08:24:02 +0000
+ Wed, 18 Jan 2023 08:24:01 +0000
 Received: from pps.filterd
  (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
  by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
- with ESMTP id 30I83UUN006029; Wed, 18 Jan 2023 08:24:01 GMT
+ with ESMTP id 30I83Yw4006073; Wed, 18 Jan 2023 08:24:00 GMT
 Received: from pps.reinject (localhost [127.0.0.1])
  by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
- 3n6cx2gt55-1
+ 3n6cx2gt4b-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 18 Jan 2023 08:24:01 +0000
+ Wed, 18 Jan 2023 08:24:00 +0000
 Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com
  (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 30I8N5Mw004572;
- Wed, 18 Jan 2023 08:24:01 GMT
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 30I8Nx0Z007914;
+ Wed, 18 Jan 2023 08:23:59 GMT
 Received: from localhost
  (lidochen-ol8-1.allregionaliads.osdevelopmeniad.oraclevcn.com
  [100.100.250.72])
  by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id
- 3n6cx2gt4s-1; Wed, 18 Jan 2023 08:24:01 +0000
+ 3n6cx2gt45-1; Wed, 18 Jan 2023 08:23:59 +0000
 From: Lidong Chen <lidong.chen@oracle.com>
 To: grub-devel@gnu.org
 Cc: scdbackup@gmx.net, daniel.kiper@oracle.com, fengtao40@huawei.com,
  yanan@huawei.com, lichenca2005@gmail.com
-Subject: [PATCH v2 3/5] fs/iso9660: Avoid reading past the entry boundary
-Date: Wed, 18 Jan 2023 08:23:56 +0000
-Message-Id: <ed42475d1250562f4767829746ccd6dc0012694d.1673991546.git.lidong.chen@oracle.com>
+Subject: [PATCH v2 1/5] fs/iso9660: Add check to prevent infinite loop
+Date: Wed, 18 Jan 2023 08:23:54 +0000
+Message-Id: <81879d1fead0c199cbfaf12ff548e0f02784549a.1673991546.git.lidong.chen@oracle.com>
 X-Mailer: git-send-email 2.31.1
 In-Reply-To: <cover.1673991546.git.lidong.chen@oracle.com>
 References: <cover.1673991546.git.lidong.chen@oracle.com>
@@ -64,13 +64,13 @@ X-Proofpoint-Virus-Version: vendor=baseguard
  definitions=2023-01-18_03,2023-01-17_01,2022-06-22_01
 X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
  bulkscore=0 malwarescore=0
- mlxscore=0 mlxlogscore=999 spamscore=0 phishscore=0 suspectscore=0
+ mlxscore=0 mlxlogscore=975 spamscore=0 phishscore=0 suspectscore=0
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2212070000
  definitions=main-2301180072
-X-Proofpoint-GUID: 7F46jxifBT1EdPZgDYZfdQulZ8JVBbMm
-X-Proofpoint-ORIG-GUID: 7F46jxifBT1EdPZgDYZfdQulZ8JVBbMm
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=lidong.chen@oracle.com; helo=mx0a-00069f02.pphosted.com
+X-Proofpoint-GUID: F8Y6LDtr1LpwSROKuD_gkcu3b35Vzgih
+X-Proofpoint-ORIG-GUID: F8Y6LDtr1LpwSROKuD_gkcu3b35Vzgih
+Received-SPF: pass client-ip=205.220.177.32;
+ envelope-from=lidong.chen@oracle.com; helo=mx0b-00069f02.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -92,48 +92,58 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 18 Jan 2023 08:24:11 -0000
 
-Added a check for the SP entry data boundary before reading it.
+There is no check for the end of block when reading
+directory extents. It resulted in read_node() always
+read from the same offset in the while loop, thus
+caused infinite loop. The fix added a check for the
+end of the block and ensure the read is within directory
+boundary.
 
 Signed-off-by: Lidong Chen <lidong.chen@oracle.com>
 Reviewed-by: Thomas Schmitt <scdbackup@gmx.net>
 ---
- grub-core/fs/iso9660.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ grub-core/fs/iso9660.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/grub-core/fs/iso9660.c b/grub-core/fs/iso9660.c
-index 65c8862b6..c6d65fc22 100644
+index 91817ec1f..4f4cd6165 100644
 --- a/grub-core/fs/iso9660.c
 +++ b/grub-core/fs/iso9660.c
-@@ -409,6 +409,9 @@ set_rockridge (struct grub_iso9660_data *data)
-   if (!sua_size)
-     return GRUB_ERR_NONE;
- 
-+  if (sua_size < GRUB_ISO9660_SUSP_HEADER_SZ)
-+    return grub_error (GRUB_ERR_BAD_FS, "invalid rock ridge entry size");
+@@ -795,6 +795,15 @@ grub_iso9660_iterate_dir (grub_fshelp_node_t dir,
+ 	while (dirent.flags & FLAG_MORE_EXTENTS)
+ 	  {
+ 	    offset += dirent.len;
 +
-   sua = grub_malloc (sua_size);
-   if (! sua)
-     return grub_errno;
-@@ -435,8 +438,17 @@ set_rockridge (struct grub_iso9660_data *data)
-       rootnode.have_symlink = 0;
-       rootnode.dirents[0] = data->voldesc.rootdir;
- 
--      /* The 2nd data byte stored how many bytes are skipped every time
--	 to get to the SUA (System Usage Area).  */
-+      /* The size of SP (version 1) is fixed to 7. */
-+      if (sua_size < 7 || entry->len < 7)
-+	{
-+	  grub_free (sua);
-+	  return grub_error (GRUB_ERR_BAD_FS, "corrupted rock ridge entry");
-+	}
++	    /* offset should within the dir's len. */
++	    if (offset > len)
++	      {
++		if (ctx.filename_alloc)
++		  grub_free (ctx.filename);
++		return 0;
++	      }
 +
-+      /*
-+       * The 2nd data byte stored how many bytes are skipped every time
-+       * to get to the SUA (System Usage Area).
-+       */
-       data->susp_skip = entry->data[2];
-       entry = (struct grub_iso9660_susp_entry *) ((char *) entry + entry->len);
- 
+ 	    if (read_node (dir, offset, sizeof (dirent), (char *) &dirent))
+ 	      {
+ 		if (ctx.filename_alloc)
+@@ -802,6 +811,18 @@ grub_iso9660_iterate_dir (grub_fshelp_node_t dir,
+ 		grub_free (node);
+ 		return 0;
+ 	      }
++
++	    /*
++	     * It is either the end of block or zero-padded sector,
++	     * skip to the next block.
++	     */
++	    if (!dirent.len)
++	      {
++		offset = (offset / GRUB_ISO9660_BLKSZ + 1) * GRUB_ISO9660_BLKSZ;
++		dirent.flags |= FLAG_MORE_EXTENTS;
++		continue;
++	      }
++
+ 	    if (node->have_dirents >= node->alloc_dirents)
+ 	      {
+ 		struct grub_fshelp_node *new_node;
 -- 
 2.35.1
 
