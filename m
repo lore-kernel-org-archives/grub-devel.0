@@ -1,59 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pI3jw-0003X2-72
-	for mharc-grub-devel@gnu.org; Wed, 18 Jan 2023 03:24:12 -0500
+	id 1pI3jx-0003XQ-C7
+	for mharc-grub-devel@gnu.org; Wed, 18 Jan 2023 03:24:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1pI3ju-0003W3-FF
- for grub-devel@gnu.org; Wed, 18 Jan 2023 03:24:10 -0500
-Received: from mx0b-00069f02.pphosted.com ([205.220.177.32])
+ id 1pI3jv-0003Wd-OS
+ for grub-devel@gnu.org; Wed, 18 Jan 2023 03:24:11 -0500
+Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1pI3js-0007Ay-95
- for grub-devel@gnu.org; Wed, 18 Jan 2023 03:24:10 -0500
-Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
+ id 1pI3js-0007B4-Ex
+ for grub-devel@gnu.org; Wed, 18 Jan 2023 03:24:11 -0500
+Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
  by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 30I7Y0i3003908; Wed, 18 Jan 2023 08:24:03 GMT
+ 30I7YXw3022289; Wed, 18 Jan 2023 08:24:02 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
  subject : date : message-id : in-reply-to : references : mime-version :
  content-transfer-encoding; s=corp-2022-7-12;
- bh=Pbo9Q0gfi8Zg1Px79ErrE7fGyip4IEtQs0xCUUuc2+g=;
- b=2x7q7buJMkZJlLlvxS2GkovwUfz8lRzwXbbEAB4goVYzvGywMvzHT1HcZyBqKIWIWTqB
- 4TBEFSR1DQDeHFsaGoB/QU5pRPuh0tnTTPOiUQVP36RC5V9Ow/B1oPvnxXSmFsihgb3U
- 24UnMibDESMsxOPoFNJxxKJcBJHrpt8cyBW2qKj3Wei858gxSA+oATSPxxwOtmK7NULK
- LauXGIasBI7fP9lW+5+/Zlk2dW+FqK08y2Ic3EOyhrtelhRw7K4Lhn6HM44GmxdbkzSk
- NdhUabF1KmixHZG/tKpGTMBMGN3fOXEOc8U2JxHb0tLUmW7fOcyqc0k/D4+PZlYRXx9Q Kw== 
+ bh=JbY/5a8V3DVS9yfYHtB03tEG07rehwynPq3SId596+g=;
+ b=IZ0NwAmZ3xBkd6BDtrOc5p1YKwDyoZ32d9FRB217M0Myx6rtRA0zrGCWQgdmaVma+g1K
+ +EBWi+gf3fhjMQgli3Sd0XYG8THEHlEka6pybTV+8Hsg0IF3OSUe6aOfCjYWRKr8RRR3
+ 7RE9nSRCPsgrTv+ULfMUYWZ7TMiBa2KP+Y6FG3slLw8ZcVIzin1ZlE0L6yVxGIddqLpe
+ xghM4vSv36y5KnTGRyG61Ou9bS36kSgGIQHYh3NIjk4mlXr5wFGD5ADYrqfWAMQlezeR
+ krMYc+4YBCcSHp6/gDvkQJVE4zUj3ctVZyr84Qk+9xRWECewdeD566MlvNO/5UoJpilu sQ== 
 Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com
  (phxpaimrmta02.appoci.oracle.com [147.154.114.232])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3n3m0tpty4-1
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3n3mxt6vg1-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 18 Jan 2023 08:24:03 +0000
+ Wed, 18 Jan 2023 08:24:02 +0000
 Received: from pps.filterd
  (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
  by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
- with ESMTP id 30I83dj4006945; Wed, 18 Jan 2023 08:24:02 GMT
+ with ESMTP id 30I83UUN006029; Wed, 18 Jan 2023 08:24:01 GMT
 Received: from pps.reinject (localhost [127.0.0.1])
  by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
- 3n6cx2gt5b-1
+ 3n6cx2gt55-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 18 Jan 2023 08:24:02 +0000
+ Wed, 18 Jan 2023 08:24:01 +0000
 Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com
  (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 30I8O2X5008030;
- Wed, 18 Jan 2023 08:24:02 GMT
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 30I8N5Mw004572;
+ Wed, 18 Jan 2023 08:24:01 GMT
 Received: from localhost
  (lidochen-ol8-1.allregionaliads.osdevelopmeniad.oraclevcn.com
  [100.100.250.72])
  by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id
- 3n6cx2gt56-1; Wed, 18 Jan 2023 08:24:02 +0000
+ 3n6cx2gt4s-1; Wed, 18 Jan 2023 08:24:01 +0000
 From: Lidong Chen <lidong.chen@oracle.com>
 To: grub-devel@gnu.org
 Cc: scdbackup@gmx.net, daniel.kiper@oracle.com, fengtao40@huawei.com,
  yanan@huawei.com, lichenca2005@gmail.com
-Subject: [PATCH v2 4/5] fs/iso9660: Incorrect check for entry boundary
-Date: Wed, 18 Jan 2023 08:23:57 +0000
-Message-Id: <a8295860c9cdbb8a53779a6ed3e10326ac4d945b.1673991546.git.lidong.chen@oracle.com>
+Subject: [PATCH v2 3/5] fs/iso9660: Avoid reading past the entry boundary
+Date: Wed, 18 Jan 2023 08:23:56 +0000
+Message-Id: <ed42475d1250562f4767829746ccd6dc0012694d.1673991546.git.lidong.chen@oracle.com>
 X-Mailer: git-send-email 2.31.1
 In-Reply-To: <cover.1673991546.git.lidong.chen@oracle.com>
 References: <cover.1673991546.git.lidong.chen@oracle.com>
@@ -67,10 +67,10 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
  mlxscore=0 mlxlogscore=999 spamscore=0 phishscore=0 suspectscore=0
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2212070000
  definitions=main-2301180072
-X-Proofpoint-GUID: N72IuEOVME1d9_boSDWmWfydEsRXfD1_
-X-Proofpoint-ORIG-GUID: N72IuEOVME1d9_boSDWmWfydEsRXfD1_
-Received-SPF: pass client-ip=205.220.177.32;
- envelope-from=lidong.chen@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Proofpoint-GUID: 7F46jxifBT1EdPZgDYZfdQulZ8JVBbMm
+X-Proofpoint-ORIG-GUID: 7F46jxifBT1EdPZgDYZfdQulZ8JVBbMm
+Received-SPF: pass client-ip=205.220.165.32;
+ envelope-from=lidong.chen@oracle.com; helo=mx0a-00069f02.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -90,49 +90,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Jan 2023 08:24:10 -0000
+X-List-Received-Date: Wed, 18 Jan 2023 08:24:11 -0000
 
-An SL entry consists of the entry info and the component area.
-The entry info should take up 5 bytes instead of sizeof (*entry).
-The area after the first 5 bytes is the component area. It is
-incorrect to use the sizeof (*entry) to check the entry boundary.
+Added a check for the SP entry data boundary before reading it.
 
 Signed-off-by: Lidong Chen <lidong.chen@oracle.com>
 Reviewed-by: Thomas Schmitt <scdbackup@gmx.net>
 ---
- grub-core/fs/iso9660.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ grub-core/fs/iso9660.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/grub-core/fs/iso9660.c b/grub-core/fs/iso9660.c
-index c6d65fc22..ca45b3424 100644
+index 65c8862b6..c6d65fc22 100644
 --- a/grub-core/fs/iso9660.c
 +++ b/grub-core/fs/iso9660.c
-@@ -663,10 +663,23 @@ susp_iterate_dir (struct grub_iso9660_susp_entry *entry,
-   else if (grub_strncmp ("SL", (char *) entry->sig, 2) == 0)
-     {
-       unsigned int pos = 1;
-+      unsigned int csize;
+@@ -409,6 +409,9 @@ set_rockridge (struct grub_iso9660_data *data)
+   if (!sua_size)
+     return GRUB_ERR_NONE;
  
--      /* The symlink is not stored as a POSIX symlink, translate it.  */
--      while (pos + sizeof (*entry) < entry->len)
-+      /* The symlink is not stored as a POSIX symlink, translate it. */
-+      while ((pos + GRUB_ISO9660_SUSP_HEADER_SZ + 1) < entry->len)
- 	{
-+	  /*
-+	   * entry->len is GRUB_ISO9660_SUSP_HEADER_SZ + 1 (the FLAGS)
-+	   * + length of the "Component Area". The length of a component
-+	   * record is 2 (pos and pos + 1) plus the "Component Content",
-+	   * of which starts at pos + 2. entry->data[pos] is the
-+	   * 'Component Flags'; entry->data[pos + 1] is the length
-+	   * of the component.
-+	   */
-+          csize = entry->data[pos + 1] + 2;
-+          if (GRUB_ISO9660_SUSP_HEADER_SZ + 1 + csize > entry->len)
-+            break;
++  if (sua_size < GRUB_ISO9660_SUSP_HEADER_SZ)
++    return grub_error (GRUB_ERR_BAD_FS, "invalid rock ridge entry size");
 +
- 	  /* The current position is the `Component Flag'.  */
- 	  switch (entry->data[pos] & 30)
- 	    {
+   sua = grub_malloc (sua_size);
+   if (! sua)
+     return grub_errno;
+@@ -435,8 +438,17 @@ set_rockridge (struct grub_iso9660_data *data)
+       rootnode.have_symlink = 0;
+       rootnode.dirents[0] = data->voldesc.rootdir;
+ 
+-      /* The 2nd data byte stored how many bytes are skipped every time
+-	 to get to the SUA (System Usage Area).  */
++      /* The size of SP (version 1) is fixed to 7. */
++      if (sua_size < 7 || entry->len < 7)
++	{
++	  grub_free (sua);
++	  return grub_error (GRUB_ERR_BAD_FS, "corrupted rock ridge entry");
++	}
++
++      /*
++       * The 2nd data byte stored how many bytes are skipped every time
++       * to get to the SUA (System Usage Area).
++       */
+       data->susp_skip = entry->data[2];
+       entry = (struct grub_iso9660_susp_entry *) ((char *) entry + entry->len);
+ 
 -- 
 2.35.1
 
