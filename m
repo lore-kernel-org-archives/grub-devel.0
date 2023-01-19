@@ -1,65 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pITaQ-0004wK-5T
-	for mharc-grub-devel@gnu.org; Thu, 19 Jan 2023 07:00:06 -0500
+	id 1pIWxw-0006iE-8x
+	for mharc-grub-devel@gnu.org; Thu, 19 Jan 2023 10:36:40 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pITaO-0004wA-EG
- for grub-devel@gnu.org; Thu, 19 Jan 2023 07:00:04 -0500
-Received: from mout.gmx.net ([212.227.17.22])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pITaM-0000in-3o
- for grub-devel@gnu.org; Thu, 19 Jan 2023 07:00:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
- t=1674129559; bh=Pw79KCjMWdH1xchrkwareEjpvepIBE0z/KF5KdML+aU=;
- h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
- b=ladNTmpwOe/xZuiE442iCL/tROM0T8YMQZ/aWDFspV/4UZ8XBJb+46goNF85oa6YR
- MQRQuWKHNnx7iBFcqn9ifyRFTcc1K4/gkpc79LKMaAJpYTueaLvu7f+jwgTsVOkIgy
- 5oFIZlEyjYX60lkdw8OZl/oIWE+mW4ptBiQxELnKfh23UWY6AjxwBnBPnT3dKyeiyY
- x/4FnD5HQ0J4xP8f6ZgfYAUSw/ftWScD0D9DaGsORajK5ZsWLw4xOoUh97/S6NSl9p
- t4sf6li8ROUtR+9z4swWBoSoQlnqw1U+alJgLd/6Aa+DBipSW7vN9FcfuSDWmrgCsb
- H07l91qgqNP6g==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from scdbackup.webframe.org ([84.179.236.73]) by mail.gmx.net
- (mrgmx104 [212.227.17.168]) with ESMTPSA (Nemesis) id
- 1MkHQX-1opiPO1YwT-00kj7F; Thu, 19 Jan 2023 12:59:19 +0100
-Date: Thu, 19 Jan 2023 12:58:30 +0100
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH v2 0/5] fs/iso9660: Fix out-of-bounds read
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Cc: lidong.chen@oracle.com, fengtao40@huawei.com, yanan@huawei.com,
- daniel.kiper@oracle.com, lichenca2005@gmail.com
-References: <5E5AF397-9011-4B59-BE15-20D8521B40CE@ORACLE.COM>
-In-Reply-To: <5E5AF397-9011-4B59-BE15-20D8521B40CE@ORACLE.COM>
-Message-Id: <22670392960858409154@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:ibFPkI2T9c89kzeofyXqHZTjtapj7VCHDPAMKdbErGrI1rClwfN
- SiApsTGLbvrwsZ4FNtM4SeT+v+A8W6SRYVDUHt+glQCYWNpCMA23vTShBLsaTFyVsGSbR1P
- 9WGSAl3ijqw9m4Vc/QO0HRTh7rkjIclyMXlO3YeFNvI3d71CR5+/fZDbExrZfgmj201Ntpw
- 80FSWUR2xbEzH55e9R4kA==
-UI-OutboundReport: notjunk:1;M01:P0:kM+kJLu6b7U=;Hfr7rx5xcM7DbaYxjn9LGYuD7eB
- WOD1U4+Et3WvXRYitVUaSp9ZJasndFyPYKRQu/pld81/O1ts14OLl1wCYNv5jfYxrK3GfJk9a
- IoRDa2UseqP+ZBk4t+0B7cwgjm8Y/XsIewbiQrremKReHBHwijcWuKRaLqJQMi8LSy7YfAFq3
- /srHcj3/PWZdAS99B+DMGBUhXp8720lAqUduDT1Lae8EsZ76HK2pEewT4Qb2LBI5/Ke5yV9XD
- HQYYIg+YGt5MWApvfCQKUGNHSfSbdHkXsmRlTR1D4cJsb/SgqsrgFkqZ2bgzcW5q/Tldr4NrA
- raQXIerRLUO6MRcpW2KOEP3z8SVt/WsS0KI8aaLD5vnDwilo8HEbamtVIT1NYEifg8al9XKmu
- h0rPN0wcVJHvTbc1iplAsvBZh1S4zirEvRtvP4S9ys1uBbjUibfoWtbpWmU6Ytj2nCcJykajP
- s8sDwinLHvIPN/UzKoZ0dRFvUWwShgE+arR4QdVlXa4tctuwiSaodnHA80TRIhBbRciKhJCPC
- 3cdbxnREPpcAf2d917jzd6NDizOkGDexKv0GShwXLkaUpbi7JzaE3630mCdWapU/POaMDocqh
- bMZu4Xq77m5G9aeF+q4OKwN4NL3lThOKXeKtGfMO8lTpkAHdlCLviLG7sXIub0Vr1uNW0oolT
- Fw5JLpIPeBb1LfR7jsIEuUeVCA4ahmn0eHoeoFw9R93SPnJJP6ehcjyBc9w+jL4+TpASUbwc2
- 8KaBg9Ml3ebirkTN6V51g80O6y3j1E166pRWfCSNNiRtetp4qGUIVRm1hekNl8Gq+nmzSqwjf
- oSgnh5voYqo4drrH+11ie9FYcnx8F+4kqeInd5FNiyU0iS5aJcgauimv5hjhS1LK5QERFt4NH
- skYDBfyVd0Xam0X7K05wXzquTJC0MUqDg3YBN5tJKQZz5SqCGDQbk3Xas9k48gCnlOwZZK8cg
- Ouzm4CKz6VEowAVtTsbd9mJocJc=
-Received-SPF: pass client-ip=212.227.17.22; envelope-from=scdbackup@gmx.net;
- helo=mout.gmx.net
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1pIWxl-0006hI-R3
+ for grub-devel@gnu.org; Thu, 19 Jan 2023 10:36:26 -0500
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1pIWxj-0004kI-Ls
+ for grub-devel@gnu.org; Thu, 19 Jan 2023 10:36:25 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:60912 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2172930AbjASPgO (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 19 Jan 2023 16:36:14 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 19 Jan 2023 16:36:08 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Zhang Boyang <zhangboyang.id@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v4 1/2] mm: Adjust new region size to take management
+ overhead into account
+Message-ID: <20230119153608.fxecuaktnxuumy52@tomti.i.net-space.pl>
+References: <20230114132323.132210-1-zhangboyang.id@gmail.com>
+ <20230114132323.132210-2-zhangboyang.id@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20230114132323.132210-2-zhangboyang.id@gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -73,74 +50,179 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Jan 2023 12:00:04 -0000
+X-List-Received-Date: Thu, 19 Jan 2023 15:36:26 -0000
 
-Hi,
+I looked at this patch again and found a few more (minor) issues...
 
-i wrote:
-> > libisofs and xorriso are in the process of getting an adjustable curb =
-to
-> > prevent the production of ISO filesystems with files which would not s=
-how
-> > up in Linux. I decided for 100,000 hops as hard limit but set the defa=
-ult
-> > to 31.
+On Sat, Jan 14, 2023 at 09:23:22PM +0800, Zhang Boyang wrote:
+> When grub_memalign() encounters out-of-memory, it will try
+> grub_mm_add_region_fn() to request more memory from system firmware.
+> However, the size passed to it doesn't take region management overhead
+> into account. Adding a memory area of "size" bytes may result in a heap
+> region of less than "size" bytes truely avaliable. Thus, the new region
+> may not be adequate for current allocation request, confusing
+> out-of-memory handling code.
+>
+> This patch introduces GRUB_MM_MGMT_OVERHEAD to address the region
+> management overhead (e.g. metadata, padding). The value of this new
+> constant must be large enough to make sure grub_malloc(size) always
+> success after a successful call to grub_mm_init_region(addr, size +
+> GRUB_MM_MGMT_OVERHEAD), for any given addr and size (assuming no
+> interger overflow).
+>
+> The size passed to grub_mm_add_region_fn() is now correctly adjusted,
+> thus if grub_mm_add_region_fn() succeeded, current allocation request
+> can always success.
+>
+> Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
+> ---
+>  grub-core/kern/mm.c | 64 ++++++++++++++++++++++++++++++++++++++++++---
+>  1 file changed, 61 insertions(+), 3 deletions(-)
+>
+> diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
+> index ae2279133..278756dea 100644
+> --- a/grub-core/kern/mm.c
+> +++ b/grub-core/kern/mm.c
+> @@ -83,6 +83,46 @@
+>
+>  
+>
+> +/*
+> + * GRUB_MM_MGMT_OVERHEAD is an upper bound of management overhead of
+> + * each region, with any possible padding taken into account.
+> + *
+> + * The value must be large enough to make sure grub_malloc(size) always
+> + * success after a successful call to
+> + * grub_mm_init_region(addr, size + GRUB_MM_MGMT_OVERHEAD), for any given
+> + * addr and size (assuming no interger overflow).
+> + *
+> + * The worst case which has maximum overhead is shown in the figure below:
+> + *
+> + * +-- addr
+> + * v                                           |<-   size   ->|
+> + * +---------+----------------+----------------+--------------+---------+
+> + * | padding | grub_mm_region | grub_mm_header | usable bytes | padding |
+> + * +---------+----------------+----------------+--------------+---------+
+> + * |<-  a  ->|<-     b      ->|<-     c      ->|<-    d     ->|<-  e  ->|
 
-Lidong Chen wrote:
-> I am not sure I understand the hard limit vs the default in terms of
-> checking the number of hops.
+This drawing is missing grub_memalign() align argument. It should be
+put between "c" and "d". Though the code below of course takes it into
+account... :-)
 
-xorriso produces and reads ISO 9660 filesystems.
+> + *    b == sizeof (struct grub_mm_region)      +--/ This will be the pointer
+> + *    c == sizeof (struct grub_mm_header)         | returned by next
+> + *    d == size                                   | grub_malloc(size),
+> + *                                                | if no other suitable free
+> + * Assuming addr % GRUB_MM_ALIGN == 1, then       \ block is available.
+> + *    a == GRUB_MM_ALIGN - 1
+> + *
+> + * Assuming size % GRUB_MM_ALIGN == 1, then
+> + *    e == GRUB_MM_ALIGN - 1
+> + *
+> + * Therefore, the maximum overhead is:
+> + *    a + b + c + e == (GRUB_MM_ALIGN - 1) + sizeof (struct grub_mm_region)
+> + *                     + sizeof (struct grub_mm_header) + (GRUB_MM_ALIGN - 1)
+> + */
+> +#define GRUB_MM_MGMT_OVERHEAD	((GRUB_MM_ALIGN - 1) \
+> +				 + sizeof (struct grub_mm_region) \
+> +				 + sizeof (struct grub_mm_header) \
+> +				 + (GRUB_MM_ALIGN - 1))
+> +
+> +/* The size passed to grub_mm_add_region_fn() is aligned up by this value. */
+> +#define GRUB_MM_HEAP_GROW_ALIGN	4096
+> +
+>  grub_mm_region_t grub_mm_base;
+>  grub_mm_add_region_func_t grub_mm_add_region_fn;
+>
+> @@ -230,6 +270,11 @@ grub_mm_init_region (void *addr, grub_size_t size)
+>
+>    grub_dprintf ("regions", "No: considering a new region at %p of size %" PRIxGRUB_SIZE "\n",
+>  		addr, size);
+> +  /*
+> +   * If you want to modify the code below, please also take a look at
+> +   * GRUB_MM_MGMT_OVERHEAD and make sure it is synchronized with the code.
+> +   */
+> +
+>    /* Allocate a region from the head.  */
+>    r = (grub_mm_region_t) ALIGN_UP ((grub_addr_t) addr, GRUB_MM_ALIGN);
+>
+> @@ -410,6 +455,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>  {
+>    grub_mm_region_t r;
+>    grub_size_t n = ((size + GRUB_MM_ALIGN - 1) >> GRUB_MM_ALIGN_LOG2) + 1;
+> +  grub_size_t grow;
+>    int count = 0;
+>
+>    if (!grub_mm_base)
+> @@ -418,10 +464,22 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>    if (size > ~(grub_size_t) align)
+>      goto fail;
+>
+> +  /*
+> +   * Pre-calculate the necessary size of heap growth (if applicable),
+> +   * with region management overhead taken into account.
+> +   */
+> +  if (grub_add (size + align, GRUB_MM_MGMT_OVERHEAD, &grow))
+> +    goto fail;
+> +
+> +  /* Align up heap growth to make it friendly to CPU/MMU. */
+> +  if (grow > ~(grub_size_t) (GRUB_MM_HEAP_GROW_ALIGN - 1))
+> +    goto fail;
+> +  grow = ALIGN_UP (grow, GRUB_MM_HEAP_GROW_ALIGN);
 
-At production time, the limit will be adjustable. The default will be 31
-to prevent files which don't show up when the filesystem is mounted by
-Linux. The maximum adjustable limit at production time will be 100,000.
+ALIGN_UP() from here should be last thing of the math which is happening
+above and below. Otherwise it may not give us what we expect...
 
-At read time, e.g. for extracting files or for adding another session to
-the ISO, the limit will be 100,000.
+>    /* We currently assume at least a 32-bit grub_size_t,
+>       so limiting allocations to <adress space size> - 1MiB
+>       in name of sanity is beneficial. */
+> -  if ((size + align) > ~(grub_size_t) 0x100000)
+> +  if (grow > ~(grub_size_t) 0x100000)
+>      goto fail;
 
+We do a lot of math here which we very often ditch later almost
+immediately. I would do small optimization here like:
 
-> Since the limit of CE hops has been decided,
+  /* If failed, increase free memory somehow.  */
+  switch (count)
+    {
+    case 0:
+      /* Request additional pages, contiguous */
+      count++;
 
-I meanwhile deem the proposed 1 million allowed hops quite high.
-An opinion by experienced GRUB developers would be helpful.
+      <our_math_from_above> <----------- MOVE IT HERE...
 
+      if (grub_mm_add_region_fn != NULL &&
+          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
+        goto again;
 
-> if the previous proposed fix still stands, I can create a patch for it.
+      /* fallthrough  */
 
-The fix by hop counting is the right thing to do.
+    case 1:
+      /* Request additional pages, anything at all */
+      count++;
+  ...
 
+Of course this should be a separate patch in this series. I think last one.
 
-> The tough part for me is the testing.
+>    align = (align >> GRUB_MM_ALIGN_LOG2);
+> @@ -447,7 +505,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>        count++;
+>
+>        if (grub_mm_add_region_fn != NULL &&
+> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
+> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
+>  	goto again;
+>
+>        /* fallthrough  */
+> @@ -462,7 +520,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
+>             * Try again even if this fails, in case it was able to partially
+>             * satisfy the request
+>             */
+> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_NONE);
+> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_NONE);
+>            goto again;
+>          }
 
-You can use for testing
-  http://scdbackup.webframe.org/ce_loop.iso.gz
-  SHA256: d86b73b0cc260968f50c30a5207b798f5fc2396233aee5eb3cedf9cef069f3c2
-and
-  http://scdbackup.webframe.org/ce_loop2.iso.gz
-  SHA256: a6bde0c1562de8959d783bca0a79ad750da2bc129bdea2362b4a7c3e83426b2c
-
-ce_loop.iso currently causes no endless loop in grub-fstest, because
-the CE entry at the start of the (bad) continuation area is ignored,
-against the prescriptions of SUSP.
-It will cause an endless loop after patch 5/5 is applied and the
-self-pointing CE entry is not ignored any more by mistake.
-  ./grub-fstest ce_loop.iso ls /
-
-ce_loop2.iso already now causes an endless loop with
-  ./grub-fstest ce_loop2.iso ls /
-
-Both endless loops should be detected and cause a GRUB error when the
-CE hop counter and loop breaker is in effect.
-
-
-(I can meanwhile provide ISOs which have 32+ CE hops without loop, i.e.
-righteously storing 64+ KiB of data in the chain of SUSP entries of a
-file. But that's mainly interesting for testing Linux, not for GRUB.)
-
-
-Have a nice day :)
-
-Thomas
-
+Daniel
 
