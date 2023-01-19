@@ -1,35 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pIWxw-0006iE-8x
-	for mharc-grub-devel@gnu.org; Thu, 19 Jan 2023 10:36:40 -0500
+	id 1pIYlP-0007LJ-OJ
+	for mharc-grub-devel@gnu.org; Thu, 19 Jan 2023 12:31:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pIWxl-0006hI-R3
- for grub-devel@gnu.org; Thu, 19 Jan 2023 10:36:26 -0500
+ id 1pIYl2-0007Ij-1J
+ for grub-devel@gnu.org; Thu, 19 Jan 2023 12:31:45 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pIWxj-0004kI-Ls
- for grub-devel@gnu.org; Thu, 19 Jan 2023 10:36:25 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60912 "EHLO
+ id 1pIYkz-0007wT-Pl
+ for grub-devel@gnu.org; Thu, 19 Jan 2023 12:31:23 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:32870 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2172930AbjASPgO (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 19 Jan 2023 16:36:14 +0100
+ id S2161637AbjASRbS (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 19 Jan 2023 18:31:18 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 19 Jan 2023 16:36:08 +0100
+Date: Thu, 19 Jan 2023 18:31:14 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Zhang Boyang <zhangboyang.id@gmail.com>
+To: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v4 1/2] mm: Adjust new region size to take management
- overhead into account
-Message-ID: <20230119153608.fxecuaktnxuumy52@tomti.i.net-space.pl>
-References: <20230114132323.132210-1-zhangboyang.id@gmail.com>
- <20230114132323.132210-2-zhangboyang.id@gmail.com>
+Subject: Re: [PATCH v2 0/8] serial: Add MMIO & SPCR support
+Message-ID: <20230119173114.ce5gawpicifbhalo@tomti.i.net-space.pl>
+References: <20221223014759.2112747-1-benh@kernel.crashing.org>
+ <20230112125156.luappm6gjfjdyfy3@tomti.i.net-space.pl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20230114132323.132210-2-zhangboyang.id@gmail.com>
+In-Reply-To: <20230112125156.luappm6gjfjdyfy3@tomti.i.net-space.pl>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,179 +49,112 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Jan 2023 15:36:26 -0000
+X-List-Received-Date: Thu, 19 Jan 2023 17:31:45 -0000
 
-I looked at this patch again and found a few more (minor) issues...
-
-On Sat, Jan 14, 2023 at 09:23:22PM +0800, Zhang Boyang wrote:
-> When grub_memalign() encounters out-of-memory, it will try
-> grub_mm_add_region_fn() to request more memory from system firmware.
-> However, the size passed to it doesn't take region management overhead
-> into account. Adding a memory area of "size" bytes may result in a heap
-> region of less than "size" bytes truely avaliable. Thus, the new region
-> may not be adequate for current allocation request, confusing
-> out-of-memory handling code.
+On Thu, Jan 12, 2023 at 01:51:56PM +0100, Daniel Kiper wrote:
+> On Fri, Dec 23, 2022 at 12:47:51PM +1100, Benjamin Herrenschmidt wrote:
+> > This series adds support for MMIO serial ports and auto-configuration
+> > via ACPI SPCR.
+> >
+> > This is necessary for the serial port to work on AWS EC2 "metal" x86
+> > systems.
+> >
+> > An MMIO serial port can be specified explicitely using the
+> > "mmio," prefix for the --port argument to the 'serial' command,
+> > the register access size can also be specified via a suffix,
+> > and when 'serial' is used without arguments, it will try to use
+> > an ACPI SPCR entry (if any) to add the default port and configure
+> > it appropriately (speed, parity etc...)
+> >
+> > This was tested using SPCR on an actual c5.metal instance, and using
+> > explicit instanciation via serial -p mmioXXXXXXXX on a modified qemu
+> > hacked to create MMIO PCI serial ports and to create a SPCR ACPI table.
+> >
+> > The insipiration was an original implementation by
+> > Matthias Lange ! matthias.lange at kernkonzept.com
+> > However, the code was rewritten pretty much from scratch.
 >
-> This patch introduces GRUB_MM_MGMT_OVERHEAD to address the region
-> management overhead (e.g. metadata, padding). The value of this new
-> constant must be large enough to make sure grub_malloc(size) always
-> success after a successful call to grub_mm_init_region(addr, size +
-> GRUB_MM_MGMT_OVERHEAD), for any given addr and size (assuming no
-> interger overflow).
->
-> The size passed to grub_mm_add_region_fn() is now correctly adjusted,
-> thus if grub_mm_add_region_fn() succeeded, current allocation request
-> can always success.
->
-> Signed-off-by: Zhang Boyang <zhangboyang.id@gmail.com>
-> ---
->  grub-core/kern/mm.c | 64 ++++++++++++++++++++++++++++++++++++++++++---
->  1 file changed, 61 insertions(+), 3 deletions(-)
->
-> diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-> index ae2279133..278756dea 100644
-> --- a/grub-core/kern/mm.c
-> +++ b/grub-core/kern/mm.c
-> @@ -83,6 +83,46 @@
->
->  
->
-> +/*
-> + * GRUB_MM_MGMT_OVERHEAD is an upper bound of management overhead of
-> + * each region, with any possible padding taken into account.
-> + *
-> + * The value must be large enough to make sure grub_malloc(size) always
-> + * success after a successful call to
-> + * grub_mm_init_region(addr, size + GRUB_MM_MGMT_OVERHEAD), for any given
-> + * addr and size (assuming no interger overflow).
-> + *
-> + * The worst case which has maximum overhead is shown in the figure below:
-> + *
-> + * +-- addr
-> + * v                                           |<-   size   ->|
-> + * +---------+----------------+----------------+--------------+---------+
-> + * | padding | grub_mm_region | grub_mm_header | usable bytes | padding |
-> + * +---------+----------------+----------------+--------------+---------+
-> + * |<-  a  ->|<-     b      ->|<-     c      ->|<-    d     ->|<-  e  ->|
+> For all the patches Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
 
-This drawing is missing grub_memalign() align argument. It should be
-put between "c" and "d". Though the code below of course takes it into
-account... :-)
-
-> + *    b == sizeof (struct grub_mm_region)      +--/ This will be the pointer
-> + *    c == sizeof (struct grub_mm_header)         | returned by next
-> + *    d == size                                   | grub_malloc(size),
-> + *                                                | if no other suitable free
-> + * Assuming addr % GRUB_MM_ALIGN == 1, then       \ block is available.
-> + *    a == GRUB_MM_ALIGN - 1
-> + *
-> + * Assuming size % GRUB_MM_ALIGN == 1, then
-> + *    e == GRUB_MM_ALIGN - 1
-> + *
-> + * Therefore, the maximum overhead is:
-> + *    a + b + c + e == (GRUB_MM_ALIGN - 1) + sizeof (struct grub_mm_region)
-> + *                     + sizeof (struct grub_mm_header) + (GRUB_MM_ALIGN - 1)
-> + */
-> +#define GRUB_MM_MGMT_OVERHEAD	((GRUB_MM_ALIGN - 1) \
-> +				 + sizeof (struct grub_mm_region) \
-> +				 + sizeof (struct grub_mm_header) \
-> +				 + (GRUB_MM_ALIGN - 1))
-> +
-> +/* The size passed to grub_mm_add_region_fn() is aligned up by this value. */
-> +#define GRUB_MM_HEAP_GROW_ALIGN	4096
-> +
->  grub_mm_region_t grub_mm_base;
->  grub_mm_add_region_func_t grub_mm_add_region_fn;
->
-> @@ -230,6 +270,11 @@ grub_mm_init_region (void *addr, grub_size_t size)
->
->    grub_dprintf ("regions", "No: considering a new region at %p of size %" PRIxGRUB_SIZE "\n",
->  		addr, size);
-> +  /*
-> +   * If you want to modify the code below, please also take a look at
-> +   * GRUB_MM_MGMT_OVERHEAD and make sure it is synchronized with the code.
-> +   */
-> +
->    /* Allocate a region from the head.  */
->    r = (grub_mm_region_t) ALIGN_UP ((grub_addr_t) addr, GRUB_MM_ALIGN);
->
-> @@ -410,6 +455,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
->  {
->    grub_mm_region_t r;
->    grub_size_t n = ((size + GRUB_MM_ALIGN - 1) >> GRUB_MM_ALIGN_LOG2) + 1;
-> +  grub_size_t grow;
->    int count = 0;
->
->    if (!grub_mm_base)
-> @@ -418,10 +464,22 @@ grub_memalign (grub_size_t align, grub_size_t size)
->    if (size > ~(grub_size_t) align)
->      goto fail;
->
-> +  /*
-> +   * Pre-calculate the necessary size of heap growth (if applicable),
-> +   * with region management overhead taken into account.
-> +   */
-> +  if (grub_add (size + align, GRUB_MM_MGMT_OVERHEAD, &grow))
-> +    goto fail;
-> +
-> +  /* Align up heap growth to make it friendly to CPU/MMU. */
-> +  if (grow > ~(grub_size_t) (GRUB_MM_HEAP_GROW_ALIGN - 1))
-> +    goto fail;
-> +  grow = ALIGN_UP (grow, GRUB_MM_HEAP_GROW_ALIGN);
-
-ALIGN_UP() from here should be last thing of the math which is happening
-above and below. Otherwise it may not give us what we expect...
-
->    /* We currently assume at least a 32-bit grub_size_t,
->       so limiting allocations to <adress space size> - 1MiB
->       in name of sanity is beneficial. */
-> -  if ((size + align) > ~(grub_size_t) 0x100000)
-> +  if (grow > ~(grub_size_t) 0x100000)
->      goto fail;
-
-We do a lot of math here which we very often ditch later almost
-immediately. I would do small optimization here like:
-
-  /* If failed, increase free memory somehow.  */
-  switch (count)
-    {
-    case 0:
-      /* Request additional pages, contiguous */
-      count++;
-
-      <our_math_from_above> <----------- MOVE IT HERE...
-
-      if (grub_mm_add_region_fn != NULL &&
-          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
-        goto again;
-
-      /* fallthrough  */
-
-    case 1:
-      /* Request additional pages, anything at all */
-      count++;
-  ...
-
-Of course this should be a separate patch in this series. I think last one.
-
->    align = (align >> GRUB_MM_ALIGN_LOG2);
-> @@ -447,7 +505,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
->        count++;
->
->        if (grub_mm_add_region_fn != NULL &&
-> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
-> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_CONSECUTIVE) == GRUB_ERR_NONE)
->  	goto again;
->
->        /* fallthrough  */
-> @@ -462,7 +520,7 @@ grub_memalign (grub_size_t align, grub_size_t size)
->             * Try again even if this fails, in case it was able to partially
->             * satisfy the request
->             */
-> -          grub_mm_add_region_fn (size, GRUB_MM_ADD_REGION_NONE);
-> +          grub_mm_add_region_fn (grow, GRUB_MM_ADD_REGION_NONE);
->            goto again;
->          }
+Sadly your patch set broke various builds including x86-ieee1275 one. I had
+to do some tweaks to make it work again. You can find most important ones
+below. Please double check I have not messed up something.
 
 Daniel
+
+diff --git a/grub-core/term/ieee1275/serial.c b/grub-core/term/ieee1275/serial.c
+index afbe8dcda..0e4cac4c4 100644
+--- a/grub-core/term/ieee1275/serial.c
++++ b/grub-core/term/ieee1275/serial.c
+@@ -228,7 +228,7 @@ add_port (struct ofserial_hash_ent *ent)
+     return NULL;
+ 
+   FOR_SERIAL_PORTS (port)
+-    if (port->ent == ent)
++    if (port->elem == ent)
+       return port;
+ 
+   port = grub_zalloc (sizeof (*port));
+@@ -252,7 +252,7 @@ add_port (struct ofserial_hash_ent *ent)
+   return port;
+ }
+ 
+-const struct grub_serial_port *
++struct grub_serial_port *
+ grub_ofserial_add_port (const char *path)
+ {
+   struct ofserial_hash_ent *ent;
+diff --git a/grub-core/term/ns8250-spcr.c b/grub-core/term/ns8250-spcr.c
+index 01533d969..d101bffb5 100644
+--- a/grub-core/term/ns8250-spcr.c
++++ b/grub-core/term/ns8250-spcr.c
+@@ -16,6 +16,8 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#if !defined(GRUB_MACHINE_IEEE1275) && !defined(GRUB_MACHINE_QEMU)
++
+ #include <grub/serial.h>
+ #include <grub/ns8250.h>
+ #include <grub/types.h>
+@@ -82,3 +84,5 @@ grub_ns8250_spcr_init (void)
+         return NULL;
+     };
+ }
++
++#endif
+diff --git a/grub-core/term/serial.c b/grub-core/term/serial.c
+index 81abd570c..c65ffc63c 100644
+--- a/grub-core/term/serial.c
++++ b/grub-core/term/serial.c
+@@ -209,6 +209,8 @@ grub_serial_find (const char *name)
+       if (port != NULL)
+         return port;
+     }
++
++#if (defined(__i386__) || defined(__x86_64__)) && !defined(GRUB_MACHINE_IEEE1275) && !defined(GRUB_MACHINE_QEMU)
+   if (grub_strcmp (name, "auto") == 0)
+     {
+       /* Look for an SPCR if any. If not, default to com0. */
+@@ -220,6 +222,7 @@ grub_serial_find (const char *name)
+           return port;
+     }
+ #endif
++#endif
+ 
+ #ifdef GRUB_MACHINE_IEEE1275
+   if (grub_strncmp (name, "ieee1275/", sizeof ("ieee1275/") - 1) == 0)
+diff --git a/include/grub/ieee1275/console.h b/include/grub/ieee1275/console.h
+index bdd98fe06..a8094d381 100644
+--- a/include/grub/ieee1275/console.h
++++ b/include/grub/ieee1275/console.h
+@@ -28,7 +28,7 @@ void grub_console_init_lately (void);
+ /* Finish the console system.  */
+ void grub_console_fini (void);
+ 
+-const char *
++struct grub_serial_port *
+ grub_ofserial_add_port (const char *name);
+ 
+ #endif /* ! GRUB_CONSOLE_MACHINE_HEADER */
 
