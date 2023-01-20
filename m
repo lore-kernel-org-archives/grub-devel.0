@@ -1,60 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pIxEw-0003gT-O4
-	for mharc-grub-devel@gnu.org; Fri, 20 Jan 2023 14:39:56 -0500
+	id 1pIxF0-0003hy-NE
+	for mharc-grub-devel@gnu.org; Fri, 20 Jan 2023 14:40:02 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1pIxEt-0003eB-Rc
+ id 1pIxEs-0003dY-3I
  for grub-devel@gnu.org; Fri, 20 Jan 2023 14:39:51 -0500
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1pIxEs-0006Fd-1l
- for grub-devel@gnu.org; Fri, 20 Jan 2023 14:39:51 -0500
-Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
+ id 1pIxEq-0006FV-IF
+ for grub-devel@gnu.org; Fri, 20 Jan 2023 14:39:49 -0500
+Received: from pps.filterd (m0246631.ppops.net [127.0.0.1])
  by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 30KI3cei003933; Fri, 20 Jan 2023 19:39:45 GMT
+ 30KI3W7R031327; Fri, 20 Jan 2023 19:39:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
  subject : date : message-id : in-reply-to : references : mime-version :
  content-transfer-encoding; s=corp-2022-7-12;
- bh=CBta/GrIYHFaapnfymuve/8LNwitaW/GEkIOfKBVbd0=;
- b=zGKfZus/blrhz0DvMU0M3vzODiXUzHyMOHhuQAI44pKX12nh9CRHOERN+g2MF7T3LP3z
- TLmSwxSnkUsOSvqgw4CSkwaEPSlQbGvLEohRIJSpFVMWMWHzllcbWiqnL8pzusPRTczV
- f4zazxBA+PgBAUlYKFoYMlrIqU6pNm35jvbTHNauN/ANLEKOOlfI3Gk9ouafpyPqGELf
- N2OHCuCp/S+rXflKWtjlGKh79UiiVWZFJXC8kybtxXZICkQBudTricL5AVcGpE86ULsd
- sYQijFa53wZ3fnKX37SNAwzzZy2ircIylKNjjx9EXfyGJLyerhsxU+9jU19gq5RQ5s6x /g== 
-Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta01.appoci.oracle.com [130.35.100.223])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3n3mxtdgqb-1
+ bh=JbY/5a8V3DVS9yfYHtB03tEG07rehwynPq3SId596+g=;
+ b=YkNYhnlxZRRjJaIvcaJUZdW7otVpvM8QNg6nJj04n6pY2fISI+sQzoy2+Jwcy0wXjqIG
+ h5ufQTyYP5sfnUeAczBjF038d0x8waDpgzILS+aGIqyC5/cLU6huhP037CbWEis7qY08
+ JeGdjO+A5AqRPNuVeuJ2oVuZg+RVQQsf96F0FsvygfMbpIEAMdAYeg6HFmNHYY9PTbWX
+ QvgdPdBzjDFAcuRIAGhsQ9RTJfY0rO23sHmfX7VTdyCqwNu98ydDq/PGGLiYVhzLevsQ
+ bnZkZ96ChnM8w/5z7FbFmtjtDLWeNP0GZjCPBjEXlVB+2G0+itlGkZG7heT8cG96Liwu 6A== 
+Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3n3k6cdhu2-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
  Fri, 20 Jan 2023 19:39:45 +0000
 Received: from pps.filterd
- (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
- with ESMTP id 30KJK7mc004610; Fri, 20 Jan 2023 19:39:44 GMT
+ (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
+ with ESMTP id 30KIPWUZ027836; Fri, 20 Jan 2023 19:39:45 GMT
 Received: from pps.reinject (localhost [127.0.0.1])
- by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
- 3n6r2w9app-1
+ by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
+ 3n6qudgqp3-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
  Fri, 20 Jan 2023 19:39:44 +0000
-Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 30KJXYoa034615;
- Fri, 20 Jan 2023 19:39:43 GMT
+Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 30KJdiWG012039;
+ Fri, 20 Jan 2023 19:39:44 GMT
 Received: from localhost
  (lidochen-ol8-1.allregionaliads.osdevelopmeniad.oraclevcn.com
  [100.100.250.72])
- by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id
- 3n6r2w9apf-1; Fri, 20 Jan 2023 19:39:43 +0000
+ by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id
+ 3n6qudgqnt-1; Fri, 20 Jan 2023 19:39:44 +0000
 From: Lidong Chen <lidong.chen@oracle.com>
 To: grub-devel@gnu.org
 Cc: scdbackup@gmx.net, daniel.kiper@oracle.com, fengtao40@huawei.com,
  yanan@huawei.com, lichenca2005@gmail.com
-Subject: [PATCH v3 2/5] fs/iso9660: Prevent read past the end of system use
- area
-Date: Fri, 20 Jan 2023 19:39:39 +0000
-Message-Id: <79fa05784ccfe4c017ac9cb92f37f113d1d82d47.1674238184.git.lidong.chen@oracle.com>
+Subject: [PATCH v3 3/5] fs/iso9660: Avoid reading past the entry boundary
+Date: Fri, 20 Jan 2023 19:39:40 +0000
+Message-Id: <dc77efea75c5e96c9d89e97df5c369a7a14305db.1674238184.git.lidong.chen@oracle.com>
 X-Mailer: git-send-email 2.31.1
 In-Reply-To: <cover.1674238184.git.lidong.chen@oracle.com>
 References: <cover.1674238184.git.lidong.chen@oracle.com>
@@ -63,15 +62,15 @@ Content-Transfer-Encoding: 8bit
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.219,Aquarius:18.0.930,Hydra:6.0.562,FMLib:17.11.122.1
  definitions=2023-01-20_10,2023-01-20_01,2022-06-22_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
- mlxlogscore=999
- malwarescore=0 mlxscore=0 phishscore=0 suspectscore=0 spamscore=0
- bulkscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2212070000 definitions=main-2301200187
-X-Proofpoint-GUID: wdBAcjbHMpK1YsZXxAwuUuwhd1s-AXZy
-X-Proofpoint-ORIG-GUID: wdBAcjbHMpK1YsZXxAwuUuwhd1s-AXZy
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=lidong.chen@oracle.com; helo=mx0a-00069f02.pphosted.com
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
+ bulkscore=0 suspectscore=0
+ spamscore=0 malwarescore=0 mlxscore=0 mlxlogscore=999 adultscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2212070000
+ definitions=main-2301200187
+X-Proofpoint-GUID: Dvt9eG-o4EKlUODXmwR5Pdo6LwgLXMhA
+X-Proofpoint-ORIG-GUID: Dvt9eG-o4EKlUODXmwR5Pdo6LwgLXMhA
+Received-SPF: pass client-ip=205.220.177.32;
+ envelope-from=lidong.chen@oracle.com; helo=mx0b-00069f02.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -91,93 +90,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Jan 2023 19:39:52 -0000
+X-List-Received-Date: Fri, 20 Jan 2023 19:39:51 -0000
 
-In the code, the for loop advanced the entry pointer to the
-next entry before checking if the next entry is within the
-system use area boundary. Another issue in the code was that
-there is no check for the size of system use area. For a
-corrupted system, the size of system use area can be less than
-the size of minimum SUSP entry size (4 bytes). These can cause
-buffer overrun. The fixes added the checks to ensure the read is
-valid and within the boundary.
+Added a check for the SP entry data boundary before reading it.
 
 Signed-off-by: Lidong Chen <lidong.chen@oracle.com>
 Reviewed-by: Thomas Schmitt <scdbackup@gmx.net>
 ---
- grub-core/fs/iso9660.c | 30 +++++++++++++++++++++++++++---
- 1 file changed, 27 insertions(+), 3 deletions(-)
+ grub-core/fs/iso9660.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/grub-core/fs/iso9660.c b/grub-core/fs/iso9660.c
-index 4f4cd6165..65c8862b6 100644
+index 65c8862b6..c6d65fc22 100644
 --- a/grub-core/fs/iso9660.c
 +++ b/grub-core/fs/iso9660.c
-@@ -49,6 +49,8 @@ GRUB_MOD_LICENSE ("GPLv3+");
- #define GRUB_ISO9660_VOLDESC_PART	3
- #define GRUB_ISO9660_VOLDESC_END	255
- 
-+#define GRUB_ISO9660_SUSP_HEADER_SZ	4
-+
- /* The head of a volume descriptor.  */
- struct grub_iso9660_voldesc
- {
-@@ -272,6 +274,9 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node, grub_off_t off,
-   if (sua_size <= 0)
+@@ -409,6 +409,9 @@ set_rockridge (struct grub_iso9660_data *data)
+   if (!sua_size)
      return GRUB_ERR_NONE;
  
 +  if (sua_size < GRUB_ISO9660_SUSP_HEADER_SZ)
-+    return grub_error (GRUB_ERR_BAD_FS, "invalid susp entry size");
++    return grub_error (GRUB_ERR_BAD_FS, "invalid rock ridge entry size");
 +
    sua = grub_malloc (sua_size);
-   if (!sua)
+   if (! sua)
      return grub_errno;
-@@ -281,10 +286,14 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node, grub_off_t off,
-   if (err)
-     return err;
+@@ -435,8 +438,17 @@ set_rockridge (struct grub_iso9660_data *data)
+       rootnode.have_symlink = 0;
+       rootnode.dirents[0] = data->voldesc.rootdir;
  
--  for (entry = (struct grub_iso9660_susp_entry *) sua; (char *) entry < (char *) sua + sua_size - 1 && entry->len > 0;
--       entry = (struct grub_iso9660_susp_entry *)
--	 ((char *) entry + entry->len))
-+  entry = (struct grub_iso9660_susp_entry *) sua;
+-      /* The 2nd data byte stored how many bytes are skipped every time
+-	 to get to the SUA (System Usage Area).  */
++      /* The size of SP (version 1) is fixed to 7. */
++      if (sua_size < 7 || entry->len < 7)
++	{
++	  grub_free (sua);
++	  return grub_error (GRUB_ERR_BAD_FS, "corrupted rock ridge entry");
++	}
 +
-+  while (entry->len > 0)
-     {
-+      /* Ensure the entry is within System Use Area */
-+      if ((char *) entry + entry->len > (sua + sua_size))
-+        break;
-+
-       /* The last entry.  */
-       if (grub_strncmp ((char *) entry->sig, "ST", 2) == 0)
- 	break;
-@@ -300,6 +309,16 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node, grub_off_t off,
- 	  off = grub_le_to_cpu32 (ce->off);
- 	  ce_block = grub_le_to_cpu32 (ce->blk) << GRUB_ISO9660_LOG2_BLKSZ;
++      /*
++       * The 2nd data byte stored how many bytes are skipped every time
++       * to get to the SUA (System Usage Area).
++       */
+       data->susp_skip = entry->data[2];
+       entry = (struct grub_iso9660_susp_entry *) ((char *) entry + entry->len);
  
-+	  if (sua_size <= 0)
-+	    break;
-+
-+	  if (sua_size < GRUB_ISO9660_SUSP_HEADER_SZ)
-+	    {
-+	      grub_free (sua);
-+	      return grub_error (GRUB_ERR_BAD_FS,
-+			         "invalid continuation area in CE entry");
-+	    }
-+
- 	  grub_free (sua);
- 	  sua = grub_malloc (sua_size);
- 	  if (!sua)
-@@ -319,6 +338,11 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node, grub_off_t off,
- 	  grub_free (sua);
- 	  return 0;
- 	}
-+
-+      entry = (struct grub_iso9660_susp_entry *) ((char *) entry + entry->len);
-+
-+      if (((sua + sua_size) - (char *) entry) < GRUB_ISO9660_SUSP_HEADER_SZ)
-+        break;
-     }
- 
-   grub_free (sua);
 -- 
 2.35.1
 
