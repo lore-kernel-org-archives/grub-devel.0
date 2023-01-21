@@ -1,68 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pJ75z-00015J-OO
-	for mharc-grub-devel@gnu.org; Sat, 21 Jan 2023 01:11:19 -0500
+	id 1pJ763-00015j-3y
+	for mharc-grub-devel@gnu.org; Sat, 21 Jan 2023 01:11:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pJ75z-000150-1Z
- for grub-devel@gnu.org; Sat, 21 Jan 2023 01:11:19 -0500
-Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
+ id 1pJ761-00015b-DC
+ for grub-devel@gnu.org; Sat, 21 Jan 2023 01:11:21 -0500
+Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pJ75u-0007eN-Bu
- for grub-devel@gnu.org; Sat, 21 Jan 2023 01:11:15 -0500
-Received: by mail-pl1-x62c.google.com with SMTP id p24so7073316plw.11
- for <grub-devel@gnu.org>; Fri, 20 Jan 2023 22:11:13 -0800 (PST)
+ id 1pJ75z-0007eZ-Rp
+ for grub-devel@gnu.org; Sat, 21 Jan 2023 01:11:21 -0500
+Received: by mail-pj1-x102b.google.com with SMTP id
+ y3-20020a17090a390300b00229add7bb36so6824248pjb.4
+ for <grub-devel@gnu.org>; Fri, 20 Jan 2023 22:11:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=P6ooMlSJUC8RPuMXBEZX9dzpij6HmQvJZKbLpKDK1u4=;
- b=hxWMDCi7A6pLCz8/0cWPeZaiIP5NpReZx3ZZXRiK/HdLJg6TOSBZK7xmD6fyEmMlw/
- N8HDUNPbnhKx7JTxWwlwUNKpfFvyT1UfeoXs8ZY9Or6uyPb1LQ0YB7HWKac8uVooLlI8
- +8mVtSrp4m1umCs8BYTn7jgOR5CP5YGlpFlGDHac03/xN8+QE9/Nhvt4H9i6wBa+G1aa
- lxPa5PlSkJ7vE2gpiaaBEYpU758/sBx98YSIaLu6kC0AOW7pNljI+EoeiHQhzpc/8j0K
- ALT2mRCh1djTtpBluBZtibmU2G6uzimIo+n7LPZxgqwxeYNdHk++zZN3grLNEbMvWlhp
- lHgA==
+ bh=S+brhbBOxDSXPLXZA6K9bN3CcWYfc6PqMekNgoyxmsw=;
+ b=BA8ZBF0y3qoztQPkRajG1l4h+SJ0mwjNGsJhqoJ4QWVXahDTlNA4vLdRiPTzKilKyP
+ bJDCD3h6zbp6djeNPcurI0gET6WTQLQUzevWVa/I+ziObCFdfkz6Mm0+7AxTU8JwRU2T
+ 2B+cc2ewQoTkKQgMMmZapUujga9+xSUX3b64aS+DefCP9nppuQWEOfnEy8o4dDV5ekFX
+ 03Tzd8X9AsIyDmIx4t175ss8VcRfZ8m9jwvjiSNBc7nUkULXF0bUxu4VzlveBX9EPmv7
+ vEc7Jf/YymfvAwdXhSUdxtQfVYjluldc2RJpHetMqf01/n3Db6uJ6/jPzhwrnZHD7PVD
+ UDog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=P6ooMlSJUC8RPuMXBEZX9dzpij6HmQvJZKbLpKDK1u4=;
- b=0LvoOij6Umx12IE3z8q0QKgRkPoBomSDGLq49abHcNytOxfMJAQ7+LDEIHFfOPaFnc
- wgigSCUEONlXDtJhlmquwloaG9WBVdICXORarcj22HiPA4NYgaj1z4qG0Ou2YfaRLEq+
- vMg/4bb/s4HEiPAtVEe3ggRBrJ6RtffFkG5Xq75nDJBPHRfcUFnJe2nI+sxWZKzN1wuG
- 5PGj0EGeUvvD7AA7VqHbXZMfrwdkxLcWEAxkFcWQszMwF6RCj1U4QYykw4pBBUcEQ/L3
- vsDg67HtY57WK0OW6/jhiniOD021YuPY3uxB8RyDVCtI6bv5ExTRfSBmc6Y9u2OEqnJH
- sIKA==
-X-Gm-Message-State: AFqh2kq+HBk6lMFgY17lB7tECIw3UvMEKVl2NDXed/jLI+heeT8IC09z
- ZAZci05AdLf6iUa8Xh8DzsyajtP1FCuvtfjY
-X-Google-Smtp-Source: AMrXdXvyj78WIDcTDHPsDNgqsVXISejG2y3AM88are3+/3YkUncs5ViffnAjWWLr0kwAvCQmcgOhnw==
-X-Received: by 2002:a17:902:b492:b0:194:c733:ea0f with SMTP id
- y18-20020a170902b49200b00194c733ea0fmr10184896plr.50.1674281472613; 
- Fri, 20 Jan 2023 22:11:12 -0800 (PST)
+ bh=S+brhbBOxDSXPLXZA6K9bN3CcWYfc6PqMekNgoyxmsw=;
+ b=koBBqEcQTKa8XpQb13kwTDwTiW/gbmPdoHC+Qa6WXFUuobfpXCt7uiyhw6usAVj/vn
+ ixpnrZXEnJafmRutsmr0GGKZdmqJkLmfxIVice28ZZWEO7MeyKUW17GiwWCfvg4t/mwy
+ JYd/SOqfIdBx19x4fs/gSo022nl6HN8wGFb+0fNkz9Fr+1wTS6X1TAShRgKcXxaJQFwv
+ SqhYhgyyXDsiRlMd2mJceoFMfZQcymg6dGoJjJNH8nZgeQacD+zj3eQqdOYYhesWZN13
+ Qy21wSvSLAKjnB7xaiAV+C58NLyLRt77jg9HirdG2lrs42NzsS/p0giYASaEZN+pMvLt
+ 88+w==
+X-Gm-Message-State: AFqh2kpSw6mfF+ye/KPTQecnT/Z5ROuI5YYwgeedymGovhPq/xLL++b4
+ WVuyDE9Soo3jPiUmYUGONTOI342ZTDJchpKX
+X-Google-Smtp-Source: AMrXdXvgl1tjSLZJeFIYgzykXXaVDgXEam3WKUeq5Gg1ebuOi3Jnmi/JpzUDAbeiqxf9/Af+q8WKyw==
+X-Received: by 2002:a17:902:ba88:b0:193:1fc5:f611 with SMTP id
+ k8-20020a170902ba8800b001931fc5f611mr17754491pls.38.1674281477134; 
+ Fri, 20 Jan 2023 22:11:17 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- u12-20020a17090341cc00b001888cadf8f6sm9241267ple.49.2023.01.20.22.11.08
+ u12-20020a17090341cc00b001888cadf8f6sm9241267ple.49.2023.01.20.22.11.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 20 Jan 2023 22:11:11 -0800 (PST)
+ Fri, 20 Jan 2023 22:11:16 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 2/3] grub-shell: Create run.sh in working directory for easily
- running test again
-Date: Sat, 21 Jan 2023 00:10:45 -0600
-Message-Id: <20230121061046.1619695-3-development@efficientek.com>
+Subject: [PATCH 3/3] grub-shell: Add $GRUB_QEMU_OPTS to run.sh to easily see
+ unofficial QEMU arguments
+Date: Sat, 21 Jan 2023 00:10:46 -0600
+Message-Id: <20230121061046.1619695-4-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20230121061046.1619695-1-development@efficientek.com>
 References: <20230121061046.1619695-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::62c;
- envelope-from=development@efficientek.com; helo=mail-pl1-x62c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102b;
+ envelope-from=development@efficientek.com; helo=mail-pj1-x102b.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -81,75 +82,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Jan 2023 06:11:19 -0000
+X-List-Received-Date: Sat, 21 Jan 2023 06:11:21 -0000
 
-Now it becomes trivial to re-run a test from the output in its working
-directory. This also makes it easy to send a reproducible failing test to
-the mailing list. This has allowed a refactor so that the duplicated code
-to call QEMU has be condensed (eg. the use of timeout and file descriptor
-redirection). The run.sh script will pass any arguments given to QEMU.
-This allows QEMU to be easily started in a state ready for GDB to be
-attached.
+When re-running a failed test, even the non-standard grub-shell QEMU
+arguments should be preserved in the run.sh to more precisely replay the
+failed test run.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/util/grub-shell.in | 28 +++++++++++++++++++++++-----
- 1 file changed, 23 insertions(+), 5 deletions(-)
+ tests/util/grub-shell.in | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
-index 60494bcf1d..658485f7ea 100644
+index 658485f7ea..75f71dc1a2 100644
 --- a/tests/util/grub-shell.in
 +++ b/tests/util/grub-shell.in
-@@ -521,8 +521,11 @@ if [ x$boot = xnet ]; then
-     cp "${cfgfile}" "$netdir/boot/grub/grub.cfg"
-     cp "${source}" "$netdir/boot/grub/testcase.cfg"
+@@ -74,7 +74,7 @@ exec_show_error () {
+ work_directory=${WORKDIR:-`mktemp -d "${TMPDIR:-/tmp}/grub-shell.XXXXXXXXXX"`} || exit 1
+ 
+ . "${builddir}/grub-core/modinfo.sh"
+-qemuopts="${GRUB_QEMU_OPTS}"
++qemuopts=
+ serial_port=com0
+ serial_null=
+ halt_cmd=halt
+@@ -523,8 +523,9 @@ if [ x$boot = xnet ]; then
      [ -z "$files" ] || copy_extra_files "$netdir" $files
--    setup_qemu_logger
--    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -boot n -net "user,tftp=$netdir,bootfile=/boot/grub/${grub_modinfo_target_cpu}-${grub_modinfo_platform}/core.$netbootext"  -net nic > "$work_directory/qemu-pipe" || ret=$?
-+    cat >"$work_directory/run.sh" <<EOF
-+#! @BUILD_SHEBANG@
-+qemuopts="${qemuopts}"
-+exec "${qemu}" \${qemuopts} ${serial_null} -serial file:/dev/stdout -boot n -net "user,tftp=$netdir,bootfile=/boot/grub/${grub_modinfo_target_cpu}-${grub_modinfo_platform}/core.$netbootext"  -net nic "\$@"
-+EOF
+     cat >"$work_directory/run.sh" <<EOF
+ #! @BUILD_SHEBANG@
++GRUB_QEMU_OPTS=\${GRUB_QEMU_OPTS:-"$GRUB_QEMU_OPTS"}
+ qemuopts="${qemuopts}"
+-exec "${qemu}" \${qemuopts} ${serial_null} -serial file:/dev/stdout -boot n -net "user,tftp=$netdir,bootfile=/boot/grub/${grub_modinfo_target_cpu}-${grub_modinfo_platform}/core.$netbootext"  -net nic "\$@"
++exec "${qemu}" \${qemuopts} \${GRUB_QEMU_OPTS} ${serial_null} -serial file:/dev/stdout -boot n -net "user,tftp=$netdir,bootfile=/boot/grub/${grub_modinfo_target_cpu}-${grub_modinfo_platform}/core.$netbootext"  -net nic "\$@"
+ EOF
  elif [ x$boot = xemu ]; then
      rootdir="$work_directory/rootdir"
-     grubdir="$rootdir/boot/grub"
-@@ -541,11 +544,25 @@ elif [ x$boot = xemu ]; then
-     [ -z "$files" ] || copy_extra_files "$rootdir" $files
-     roottar="$work_directory/root.tar"
-     (cd "$rootdir"; tar cf "$roottar" .)
--    setup_qemu_logger
--    "${builddir}/grub-core/grub-emu" -m "$device_map" --memdisk "$roottar" -r memdisk -d "/boot/grub" > "$work_directory/qemu-pipe" || ret=$?
-+    cat >"$work_directory/run.sh" <<EOF
-+#! @BUILD_SHEBANG@
-+SDIR=\$(realpath -e \${0%/*})
-+exec "$(realpath -e "${builddir}")/grub-core/grub-emu" -m "\$SDIR/${device_map##*/}" --memdisk "\$SDIR/${roottar##*/}" -r memdisk -d "/boot/grub"
-+EOF
- else
-+    cat >"$work_directory/run.sh" <<EOF
-+#! @BUILD_SHEBANG@
-+SDIR=\$(realpath -e \${0%/*})
-+qemuopts="${qemuopts}"
-+cd "\$SDIR"
-+exec "${qemu}" \${qemuopts} ${serial_null} -serial file:/dev/stdout -${device}"\${SDIR}/${isofile##*/}" ${bootdev} "\$@"
-+EOF
-+fi
-+
-+if [ -f "$work_directory/run.sh" ]; then
-     setup_qemu_logger
--    timeout -s KILL $timeout "${qemu}" ${qemuopts} ${serial_null} -serial file:/dev/stdout -${device}"${isofile}" ${bootdev} > "$work_directory/qemu-pipe" || ret=$?
-+    chmod +x "$work_directory/run.sh"
-+    timeout -s KILL $timeout "$work_directory/run.sh" > "$work_directory/qemu-pipe" || ret=$?
+@@ -553,9 +554,10 @@ else
+     cat >"$work_directory/run.sh" <<EOF
+ #! @BUILD_SHEBANG@
+ SDIR=\$(realpath -e \${0%/*})
++GRUB_QEMU_OPTS=\${GRUB_QEMU_OPTS:-"$GRUB_QEMU_OPTS"}
+ qemuopts="${qemuopts}"
+ cd "\$SDIR"
+-exec "${qemu}" \${qemuopts} ${serial_null} -serial file:/dev/stdout -${device}"\${SDIR}/${isofile##*/}" ${bootdev} "\$@"
++exec "${qemu}" \${qemuopts} \${GRUB_QEMU_OPTS} ${serial_null} -serial file:/dev/stdout -${device}"\${SDIR}/${isofile##*/}" ${bootdev} "\$@"
+ EOF
  fi
- 
- wait
-@@ -565,6 +582,7 @@ fi
- test -n "$debug" || rm -f "${isofile}"
- test -n "$debug" || rm -rf "${rom_directory}"
- test -n "$debug" || rm -f "${tmpfile}" "${cfgfile}" "${goutfile}"
-+test -n "$debug" || rm -f "$work_directory/run.sh"
- 
- exit $ret
  
 -- 
 2.34.1
