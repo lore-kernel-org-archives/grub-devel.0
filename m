@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pJ2Vf-0000xu-3O
-	for mharc-grub-devel@gnu.org; Fri, 20 Jan 2023 20:17:31 -0500
+	id 1pJ2Vg-0000yN-3v
+	for mharc-grub-devel@gnu.org; Fri, 20 Jan 2023 20:17:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <atishp@rivosinc.com>)
- id 1pJ2Vb-0000xR-D7
- for grub-devel@gnu.org; Fri, 20 Jan 2023 20:17:28 -0500
-Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
+ id 1pJ2VY-0000x8-WE
+ for grub-devel@gnu.org; Fri, 20 Jan 2023 20:17:25 -0500
+Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <atishp@rivosinc.com>)
- id 1pJ2VY-0007br-Qi
- for grub-devel@gnu.org; Fri, 20 Jan 2023 20:17:26 -0500
-Received: by mail-pj1-x102b.google.com with SMTP id dw9so7132471pjb.5
- for <grub-devel@gnu.org>; Fri, 20 Jan 2023 17:17:24 -0800 (PST)
+ id 1pJ2VX-0007bd-9T
+ for grub-devel@gnu.org; Fri, 20 Jan 2023 20:17:24 -0500
+Received: by mail-pl1-x634.google.com with SMTP id jl3so6770093plb.8
+ for <grub-devel@gnu.org>; Fri, 20 Jan 2023 17:17:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=rivosinc-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=mg99SJGLXxZHxjMnOaxGXZ9pHXLbkDJSPUFfX7kLs4E=;
- b=6em5qfd0SMFtaoOUPV4ExRvoAh3zpUuIOopWbV2EdUI5TcWYRKYbz2WQOd2Q57bbgS
- wQCaxuc58aWRMrxybwcmBVMFK7P2f+s5kxnPeoxVIn8fznwhyQniOzpH+brRcLXiUvLP
- uJuQk3Bbbl+NLde9CyHDNeTl5naFGYug/D/sl5VArJ7FcxsabkRwj56DKymmDZrWGyvv
- sADQyr4qm0gezjgNjIn9AwIf58yanuH3dzLdykmBCGAZ96p398TabSDrKTK1pDjf/7Mh
- FY6yn/uuaHV2qDZGwtAPfw7gSJg85+/dvguvReuLwpotrIPFde//Vzbl5/ithf/Vpvus
- MWpg==
+ bh=UQfFi6Nlh+7/5nn8QOsx2wMotCE8yn1BahOrWlSvqDc=;
+ b=TFPJO4zHoNwV5QpSZcUoC/PVOMwafq3yymUz60H6KL/TivR8uC/H0LtmwAWiBzvupQ
+ fj70TOeH0EXDFHOmPToHJVVVnGjKixYhcz1I57vpq20CDWVDU2/iB46+r247YZy67aKR
+ L+Pn9Sv2OPKNaj1jvqlRME6URxFI6NE9zv2JukB48BNKxZfBG4MaMgX58Jc+wE3RvOZC
+ I/QaixzEtbB3rtEfFUHfJttCkmp++c6t7A8+OahqENbrtGOSlrOe0d38Mk8AphGyQhH1
+ FboaYD8E8sbrMhztplgnxYSR0GHj9fdLWW26VuVB4oVFU/W5ESoaLyCNkbteVA5pAKux
+ m4eg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=mg99SJGLXxZHxjMnOaxGXZ9pHXLbkDJSPUFfX7kLs4E=;
- b=OcBPIwCQHaYJMruI3YYETsd2t7ThEIJUV3oA4+F/qzuWy+ilhPDsGF/rjP7O4H5/Jg
- vJzHNLR7hQLkoLkRl+YbR7HnbfrXDUJPNEtnm8o7jGWI3rlUQQLJZtBaguMV26PRgBiQ
- DgpfU7L8fXCEo2LDvtOK7Nngg84aw0joE4yBsn8sY4Qm+CpMFcGSlUaphQ+rMP0Wu98i
- +ZsZFMT7qs0mrxGBMQ7BIYU8ZpWupFXX9oEnwd05jnBFCbk7LXC4l1PDEhsj2axa8q3h
- q++rFqejgFLZ8rRaJ38U135u9l7kRxqfgBT4YZ1h+yFzMYZM18050Euu+UlwR97K2s2n
- dsxA==
-X-Gm-Message-State: AFqh2krmmA6ivZOVZFJUr8HN2Z8vZTfROEzJcFwv35noR3K3r9/hgebM
- nL15NmbgXhRKFuIyPP/x6xh7lw20Hij/SIwH
-X-Google-Smtp-Source: AMrXdXutOuyeyGlS4HbIEtoSM5yjuZ3ZhZvmW2368gHsAFsgyVxDnyO1i3Hcko3UrnbLqifoRgS8EQ==
-X-Received: by 2002:a17:902:e745:b0:194:796b:52d5 with SMTP id
- p5-20020a170902e74500b00194796b52d5mr20799284plf.5.1674263843308; 
- Fri, 20 Jan 2023 17:17:23 -0800 (PST)
+ bh=UQfFi6Nlh+7/5nn8QOsx2wMotCE8yn1BahOrWlSvqDc=;
+ b=bcQSu6YF0M7hpHoI8k6pTPuhhbwvK89ONkl2D1NNAvkdYrJslt9KERC0vf3czi72FC
+ EXJPWFTRtoeEA1RiX7u5q/7XYQd67uM5cw3bEPHuIjscLoXTZuZW4QZ5i48cQ9F0ojEg
+ HLvsRGLScAOKi6RZn8XAbfxQ4RGLE9JvJTeiZf5ntVDvViWSlM8oJRe/uMFeJ/xsks6m
+ 2Q2WU9JYMxOY7ieTDXLCdwkKjIFtcjM4mI4XMg+8s/x+QqYiInPxvwfnl3225mb1TALy
+ eI8egO8SoBxJ1BDx0bc0BFtPXYCUiia/Ed4hPQGBzFmARjtZ0yHYUKvVqA0zZhOFi/5E
+ xhdg==
+X-Gm-Message-State: AFqh2krn+J5A05SsTPbGU3gPZvj9Iohh3j5V6Ho52L2N4QmQdqRfdZjI
+ tRKIuajtguwRPsWEYO7EEMldKzrhNOLyPC2g
+X-Google-Smtp-Source: AMrXdXsZ6B1QbMyKZvvrs73rnqU4WUM7Bie8QQtt7+xM03zLZSkTrG/4lTzS1/Jet+Rkxe81gRDK1A==
+X-Received: by 2002:a17:902:f786:b0:192:c426:d83f with SMTP id
+ q6-20020a170902f78600b00192c426d83fmr21447760pln.64.1674263841569; 
+ Fri, 20 Jan 2023 17:17:21 -0800 (PST)
 Received: from atishp.ba.rivosinc.com ([66.220.2.162])
  by smtp.gmail.com with ESMTPSA id
- ik9-20020a170902ab0900b00183c67844aesm27553174plb.22.2023.01.20.17.17.22
+ ik9-20020a170902ab0900b00183c67844aesm27553174plb.22.2023.01.20.17.17.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 20 Jan 2023 17:17:23 -0800 (PST)
+ Fri, 20 Jan 2023 17:17:21 -0800 (PST)
 From: Atish Patra <atishp@rivosinc.com>
 To: grub-devel@gnu.org
 Cc: Atish Patra <atishp@rivosinc.com>, Daniel Kiper <daniel.kiper@oracle.com>,
@@ -57,16 +57,16 @@ Cc: Atish Patra <atishp@rivosinc.com>, Daniel Kiper <daniel.kiper@oracle.com>,
  Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
  Julian Andres Klode <julian.klode@canonical.com>,
  Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Subject: [v7 PATCH 3/3] RISC-V: Use common linux loader
-Date: Fri, 20 Jan 2023 17:17:14 -0800
-Message-Id: <20230121011714.1617716-4-atishp@rivosinc.com>
+Subject: [v7 PATCH 1/3] loader: Move arm64 linux loader to common code
+Date: Fri, 20 Jan 2023 17:17:12 -0800
+Message-Id: <20230121011714.1617716-2-atishp@rivosinc.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20230121011714.1617716-1-atishp@rivosinc.com>
 References: <20230121011714.1617716-1-atishp@rivosinc.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102b;
- envelope-from=atishp@rivosinc.com; helo=mail-pj1-x102b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::634;
+ envelope-from=atishp@rivosinc.com; helo=mail-pl1-x634.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -85,100 +85,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Jan 2023 01:17:29 -0000
+X-List-Received-Date: Sat, 21 Jan 2023 01:17:27 -0000
 
-RISC-V doesn't have to do anything very different from other architectures
-to loader EFI stub linux kernel. As a result, just use the common linux
-loader instead of defining a RISC-V specific linux loader.
+ARM64 linux loader code is written in such a way that it can be reused
+across different architectures without much change. Move it to common
+code so that RISC-V doesn't have to define a separate loader.
 
 Signed-off-by: Atish Patra <atishp@rivosinc.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/Makefile.core.def    |  4 +--
- grub-core/loader/riscv/linux.c | 59 ----------------------------------
- 2 files changed, 2 insertions(+), 61 deletions(-)
- delete mode 100644 grub-core/loader/riscv/linux.c
+ grub-core/Makefile.core.def             | 4 ++--
+ grub-core/loader/{arm64 => efi}/linux.c | 0
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+ rename grub-core/loader/{arm64 => efi}/linux.c (100%)
 
 diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 3ec0e7b..5446099 100644
+index 71093a1..3ec0e7b 100644
 --- a/grub-core/Makefile.core.def
 +++ b/grub-core/Makefile.core.def
-@@ -1829,8 +1829,8 @@ module = {
-   arm_efi = loader/efi/linux.c;
+@@ -1826,9 +1826,9 @@ module = {
+   sparc64_ieee1275 = loader/sparc64/ieee1275/linux.c;
+   ia64_efi = loader/ia64/efi/linux.c;
+   arm_coreboot = loader/arm/linux.c;
+-  arm_efi = loader/arm64/linux.c;
++  arm_efi = loader/efi/linux.c;
    arm_uboot = loader/arm/linux.c;
-   arm64 = loader/efi/linux.c;
--  riscv32 = loader/riscv/linux.c;
--  riscv64 = loader/riscv/linux.c;
-+  riscv32 = loader/efi/linux.c;
-+  riscv64 = loader/efi/linux.c;
+-  arm64 = loader/arm64/linux.c;
++  arm64 = loader/efi/linux.c;
+   riscv32 = loader/riscv/linux.c;
+   riscv64 = loader/riscv/linux.c;
    emu = loader/emu/linux.c;
-   common = loader/linux.c;
-   common = lib/cmdline.c;
-diff --git a/grub-core/loader/riscv/linux.c b/grub-core/loader/riscv/linux.c
-deleted file mode 100644
-index d17c488..0000000
---- a/grub-core/loader/riscv/linux.c
-+++ /dev/null
-@@ -1,59 +0,0 @@
--/*
-- *  GRUB  --  GRand Unified Bootloader
-- *  Copyright (C) 2018  Free Software Foundation, Inc.
-- *
-- *  GRUB is free software: you can redistribute it and/or modify
-- *  it under the terms of the GNU General Public License as published by
-- *  the Free Software Foundation, either version 3 of the License, or
-- *  (at your option) any later version.
-- *
-- *  GRUB is distributed in the hope that it will be useful,
-- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-- *  GNU General Public License for more details.
-- *
-- *  You should have received a copy of the GNU General Public License
-- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-- */
--
--#include <grub/command.h>
--#include <grub/dl.h>
--#include <grub/lib/cmdline.h>
--
--GRUB_MOD_LICENSE ("GPLv3+");
--
--static grub_err_t
--grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
--		 int argc __attribute__ ((unused)),
--		 char *argv[] __attribute__ ((unused)))
--{
--  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
--
--  return grub_errno;
--}
--
--static grub_err_t
--grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
--		int argc __attribute__ ((unused)),
--		char *argv[] __attribute__ ((unused)))
--{
--  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, N_("Linux not supported yet"));
--
--  return grub_errno;
--}
--
--static grub_command_t cmd_linux, cmd_initrd;
--
--GRUB_MOD_INIT (linux)
--{
--  cmd_linux = grub_register_command ("linux", grub_cmd_linux, 0,
--				     N_("Load Linux."));
--  cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd, 0,
--				      N_("Load initrd."));
--}
--
--GRUB_MOD_FINI (linux)
--{
--  grub_unregister_command (cmd_linux);
--  grub_unregister_command (cmd_initrd);
--}
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/efi/linux.c
+similarity index 100%
+rename from grub-core/loader/arm64/linux.c
+rename to grub-core/loader/efi/linux.c
 -- 
 2.25.1
 
