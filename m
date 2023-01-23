@@ -1,62 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pJt7m-0001fl-Oy
-	for mharc-grub-devel@gnu.org; Mon, 23 Jan 2023 04:28:23 -0500
+	id 1pK38y-0008Du-U5
+	for mharc-grub-devel@gnu.org; Mon, 23 Jan 2023 15:10:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1pJt7g-0001fJ-69
- for grub-devel@gnu.org; Mon, 23 Jan 2023 04:28:16 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1pJt7e-00008U-2V
- for grub-devel@gnu.org; Mon, 23 Jan 2023 04:28:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1674466092;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=hzjXU3ywP64vmpStvy0VR0B6jhWt92PrwZoZS5AtEVA=;
- b=TIolKxDkkg/IgpV1HY8Qsq0HxtORuRSj/ZN7qNyRmzAkJVo4ofseUWVFjvVkE2zSZuExw5
- aDlhysaHSah/PaaP6e+rUETlyAsbDm/5kMqEOcRMncsjOXq9oiba6q63xYlMLegkrFi0kM
- 6tpWgt7zgX8WurDJfjBNlQhkGOSXvXA=
-Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
- [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-528-zThwPwEgNFiidr1heIDTRw-1; Mon, 23 Jan 2023 04:28:11 -0500
-X-MC-Unique: zThwPwEgNFiidr1heIDTRw-1
-Received: from smtp.corp.redhat.com (int-mx09.intmail.prod.int.rdu2.redhat.com
- [10.11.54.9])
- (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
- (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 2342B3C0F221;
- Mon, 23 Jan 2023 09:28:11 +0000 (UTC)
-Received: from sirius.home.kraxel.org (unknown [10.39.192.186])
- by smtp.corp.redhat.com (Postfix) with ESMTPS id B201E492C3E;
- Mon, 23 Jan 2023 09:28:10 +0000 (UTC)
-Received: by sirius.home.kraxel.org (Postfix, from userid 1000)
- id 513DE180060E; Mon, 23 Jan 2023 10:28:09 +0100 (CET)
-Date: Mon, 23 Jan 2023 10:28:09 +0100
-From: Gerd Hoffmann <kraxel@redhat.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Daniel Kiper <dkiper@net-space.pl>,
- Glenn Washburn <development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1pK38x-0008Cc-Co
+ for grub-devel@gnu.org; Mon, 23 Jan 2023 15:10:15 -0500
+Received: from mail-qv1-xf33.google.com ([2607:f8b0:4864:20::f33])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1pK38v-0006jW-Iu
+ for grub-devel@gnu.org; Mon, 23 Jan 2023 15:10:15 -0500
+Received: by mail-qv1-xf33.google.com with SMTP id g10so9995691qvo.6
+ for <grub-devel@gnu.org>; Mon, 23 Jan 2023 12:10:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=Y0hnKV6mVSz2obidT6cPCZR7G9esVOIn8UlQQ2HawB8=;
+ b=30b9AmL2l7QecWk7oy+l9WGywTq3VxbWC2rAnM7uY/PaGamVM4rtFmf5WEDB3L1OKY
+ GB4rIjmL87AIfyGdYAl3g+40qzFjXjOy5tXom/xkSEHP/NhgvFpFI1YHA/04eOhKzOwK
+ giHFvQ9TFbtf0NBAeBoQD5rkKXLThnSsOrlMAwvzR3wji8J8loI4mrALZpfVrH7zaGJF
+ vRMbWpRXpQXqKM60FOlMRZyObYn5ugBkRhRZtXV1XOHWPVdfememvfvvrRKS5E4LiRFn
+ Vydfv9W6xg3gj42oYrGStcg12OmaOogI4nQeAyPsVhjz/hKPmrO/z8WaYLLSZIOUEVc+
+ yNyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=Y0hnKV6mVSz2obidT6cPCZR7G9esVOIn8UlQQ2HawB8=;
+ b=S1824bkC9bNDAe2pHRctna8ki2AAZy40H8p8N0tDpHLLe5XefeoWd2ZVhEDCtxu3TE
+ xWqKiuofCo9QNIrw0kYqf3YewyzyHoUzP15AhUM2eqPskdaWmqxYQhhcm8EAxpFrlaAy
+ vPzEeg2X5a4uM5jwKRzudpvHOpxPEF2onTBEP8Lg17Oo2V42QgYluE29O7fmRo2giC0Q
+ 4WnBOCccuKxYnHZMyWEreSn0bvBKJkrKUIbpdbYDh2D+ZLS2IITjDwtK4aHYbsQult3V
+ f0S1IDIX2FUaX8eKXHnQA5hyI/kEKmHsMDxWyPR7YTphvH2oUz9Gv7frA5qeVXDJIAnL
+ AHlg==
+X-Gm-Message-State: AFqh2koVm7Nl6YRiNx2Wu0BrPqsQC1epgEJfkZrethN2AJvV6Tn9NAfV
+ 3fWu2+ERvUDeWUANk2cnzMfmX9UTQzoIY8w4
+X-Google-Smtp-Source: AMrXdXsv1rJOvbak6mIA1fdTmrwfi70E6r7GrVwFnN208yt6Z4Y8s7eQmTpkuNRa1HRyTTgOywDm4Q==
+X-Received: by 2002:a05:6214:5442:b0:532:263e:907c with SMTP id
+ kz2-20020a056214544200b00532263e907cmr39746757qvb.32.1674504611430; 
+ Mon, 23 Jan 2023 12:10:11 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id
+ b5-20020a37b205000000b006e8f8ca8287sm55698qkf.120.2023.01.23.12.10.09
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 23 Jan 2023 12:10:10 -0800 (PST)
+Date: Mon, 23 Jan 2023 14:09:47 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Gerd Hoffmann <kraxel@redhat.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
+ <dkiper@net-space.pl>
 Subject: Re: [PATCH] grub-shell: Add flexibility in QEMU firmware handling
-Message-ID: <20230123092809.sycmpu4iu5hn6b6n@sirius.home.kraxel.org>
+Message-ID: <20230123140947.7998a115@crass-HP-ZBook-15-G2>
+In-Reply-To: <20230123092809.sycmpu4iu5hn6b6n@sirius.home.kraxel.org>
 References: <20230121061520.1619840-1-development@efficientek.com>
+ <20230123092809.sycmpu4iu5hn6b6n@sirius.home.kraxel.org>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-In-Reply-To: <20230121061520.1619840-1-development@efficientek.com>
-X-Scanned-By: MIMEDefang 3.1 on 10.11.54.9
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=kraxel@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f33;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf33.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -70,26 +83,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Jan 2023 09:28:16 -0000
+X-List-Received-Date: Mon, 23 Jan 2023 20:10:15 -0000
 
-On Sat, Jan 21, 2023 at 12:15:20AM -0600, Glenn Washburn wrote:
-> The current qemu firmware paths for arm-efi and arm64-efi are not available
-> on Ubuntu/Debian but are hardcoded. Switch to first looking for firmware
-> files in the source directory and if not found, look for them in locations
-> where Debian installs them.
+On Mon, 23 Jan 2023 10:28:09 +0100
+Gerd Hoffmann <kraxel@redhat.com> wrote:
 
-I'd suggest to inspect the *.json files in /usr/share/qemu/firmware/ to
-find distro-installed firmware files.
+> On Sat, Jan 21, 2023 at 12:15:20AM -0600, Glenn Washburn wrote:
+> > The current qemu firmware paths for arm-efi and arm64-efi are not
+> > available on Ubuntu/Debian but are hardcoded. Switch to first
+> > looking for firmware files in the source directory and if not
+> > found, look for them in locations where Debian installs them.
+> 
+> I'd suggest to inspect the *.json files in /usr/share/qemu/firmware/
+> to find distro-installed firmware files.
 
-> Do not load the system 32-bit ARM firmware VARS file because it must be
-> writable to prevent a data exception and boot failure. So in order to use
-> the VARS file, it must be copied to a writable location, but its quite large
-> at 64M and is not needed to boot successfully.
+Yes, I know about this, but decided against it so as not to do real or
+hacked up json parsing and add another dependency (eg. jq). I think
+right now the unstated GRUB policy is that these tests are only
+officially supported to run on (newer) debian systems, so I felt that
+hard coding was reasonable. It occurs to me that its possible (though I
+suspect very improbable), that Redhat based distros run the tests when
+building the official RPM. Is there a reason that redhat would be very
+interested in the change you're suggesting?
 
-You can load the VARS file with snapshot=on (and drop readonly=on) to
-make things work without copying the file.
+Since building GRUB already has a dependency on Python, a tiny script
+could be used to extract needed info from the json file. But I still
+find that kinda ugly cause the grub-shell script is a shell script. I'm
+inclined to say this is good enough as is for now, and if anyone
+wants to submit a patch to change it I'm open to endorsing it.
 
-take care,
-  Gerd
+> > Do not load the system 32-bit ARM firmware VARS file because it
+> > must be writable to prevent a data exception and boot failure. So
+> > in order to use the VARS file, it must be copied to a writable
+> > location, but its quite large at 64M and is not needed to boot
+> > successfully.
+> 
+> You can load the VARS file with snapshot=on (and drop readonly=on) to
+> make things work without copying the file.
 
+Good to know. Do you know of any benefit to doing this (ie. using the
+installed VARS file)?
+
+Thanks for the feedback,
+Glenn
 
