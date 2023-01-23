@@ -1,66 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pJDUd-00068F-AC
-	for mharc-grub-devel@gnu.org; Sat, 21 Jan 2023 08:01:11 -0500
+	id 1pJt7m-0001fl-Oy
+	for mharc-grub-devel@gnu.org; Mon, 23 Jan 2023 04:28:23 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pJDUQ-00064j-6E
- for grub-devel@gnu.org; Sat, 21 Jan 2023 08:01:00 -0500
-Received: from mout.gmx.net ([212.227.17.21])
+ (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1pJt7g-0001fJ-69
+ for grub-devel@gnu.org; Mon, 23 Jan 2023 04:28:16 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pJDUN-0002UT-Hf
- for grub-devel@gnu.org; Sat, 21 Jan 2023 08:00:57 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
- t=1674306032; bh=hHO332oQ8v1xsszsP7zEkUF3nX0FzzkdmSz5OViV13E=;
- h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
- b=f8r6JKg+s06sYzJNkBVnlIxlhShoVPLgoR+rSUGL5reO9yCEvuFGJqSSEUOQ1r6qm
- Y6c4SrW6Op2dYMw6vACvF9HuLtJPmptPjlw3hz5BKgm1st5qI5R5P0s3OpwG14rZqk
- LnzIf/Zr2EvdrFcSx1sBdoqB6Nk7o4cs5DMf1Uk0t80cRCOFOb1leL22E85/ZIkAtL
- 9XZGofnQsMZzj5U0ODlBgmjVR1/M8JdmAGr95dE6mqliXRZPzBX9yeBTte4GROxKZy
- Xe8CsVTNIfH5Vo5BzAGHWIkb9tIaWSdQFCd7f6a2oqRZObOk8Jc3ygqaGgGv8zVCTr
- 5EQmVgHHkSX2w==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from scdbackup.webframe.org ([84.179.236.73]) by mail.gmx.net
- (mrgmx104 [212.227.17.168]) with ESMTPSA (Nemesis) id
- 1M1po0-1pH1cu2sgK-002HL0; Sat, 21 Jan 2023 14:00:32 +0100
-Date: Sat, 21 Jan 2023 13:59:48 +0100
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH v3 5/5] fs/iso9660: Prevent skipping CE or ST at start of
- continuation area
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Cc: lidong.chen@oracle.com, fengtao40@huawei.com, yanan@huawei.com,
- daniel.kiper@oracle.com, lichenca2005@gmail.com
-References: <68684a82e50c77eebe7f0e6e5460cb08f8b06889.1674238184.git.lidong.chen@oracle.com>
-In-Reply-To: <68684a82e50c77eebe7f0e6e5460cb08f8b06889.1674238184.git.lidong.chen@oracle.com>
-Message-Id: <28932393136888755131@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:t4hdC54RJ0PK8vPjtATAQ8PLJ6H+RsaKO4FI51iDeCPgQjIQc0/
- 6TG9U8mMeOdvHs9zvD7b2VDuKVo859iMeOZny24VDW9jKj1xvMCBxwZX+wbB8ouMD4VGRMM
- 4XokmZKliipF04Q1KQgq81AvKBhf0IxbI0qewLXk4vUUvG5zQlPkTdNMbkrk/nAH1UYrAQp
- YOop9SQh1A0ZGWyXyuIIQ==
-UI-OutboundReport: notjunk:1;M01:P0:f2y1rNXnbWk=;BRFWQLe2ssUTQdPaqkW4eiH5j4b
- SxmEC0alH4gRkdfzxgk3WedD0+LnW6NMrfPRwDa9zTtGKxOqxOEW1R2QbIF/BJ0vbJNx+pybf
- 923ZrUPa/AEp3HfeHqG99GZd9GmbGbQwxKKGFyORX2dkxHCpylmOEua75vNJe2CpyNhBT8Lyj
- +xGPbX8kTBDHge6ohwtwyhhrxUmHeBKK8aRcBLGBTkIy/uEya1IKL426evUAc5E27ypHIQoRQ
- vUeDF9Mi83KsrQOSNvQqlhWiRMwxRPdDMbL9bjA8M/YHz1/tCQ7JSKFQbd4dYeayhiaCnDVJ7
- ztvIBlfrxDrWso5fhsf0y+PY7eBfu74oZMXQLqB5X4r30+VLnpCj9F5Z8LcyLFHJeBZsk8wXg
- 7QtcDysv+JcwT4aQt89PTDGvj9kqoAxtH52r3EphcQXR3VR/x8x1Gvbnk1xFJNmFXJKqLcF/X
- MtnwwdfFT1cuzn+jq/MlGsxn/DISzHOWp9pWI2tjFNPu9qGnMiRM4iRV9Hq3rNKFrO9gHVY/M
- gSCGbNCOJu2hc4r7YlUll/NJH48tpJokQgHTafqjPKPPQxHsBUG1hMkeLdaAJ0hCvew5kldRP
- 7/KLsqWRkdNbHbj31CD04ci1VmCLMnjr/FnDbsd9x2szRx3QK+LDKVG3Lt9aoSILOJ8Ny0c/c
- 1yDQnAOStjdFMyvk9RaH548/f7DFPkFpFnBcyotBeBKbFGcl0U8kPa7q2fLoHlet9bmjar+fZ
- VHrfoX62oT4L8FD23ZjPaQ+8OGTzuqQrmhpezB3vnoI9whcWoknUM545ydVraBn0gzpfdDpx7
- TfAQScigDxcQru+hkITSGpWqcSt5KJc78hGxDmUf1I1G2UL19eyTh4uI/dlvsqBU4/OvIKv2B
- GhPwEQ5qhKtslrcthmYJp6x/h6nTIoPLreoPEJ6mKW94lLx8jJf4e8AiQ1Uf1nRFAVuFbMRaX
- /8jgRRqBAz781IvrYV03u2dKqcY=
-Received-SPF: pass client-ip=212.227.17.21; envelope-from=scdbackup@gmx.net;
- helo=mout.gmx.net
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+ (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1pJt7e-00008U-2V
+ for grub-devel@gnu.org; Mon, 23 Jan 2023 04:28:15 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1674466092;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=hzjXU3ywP64vmpStvy0VR0B6jhWt92PrwZoZS5AtEVA=;
+ b=TIolKxDkkg/IgpV1HY8Qsq0HxtORuRSj/ZN7qNyRmzAkJVo4ofseUWVFjvVkE2zSZuExw5
+ aDlhysaHSah/PaaP6e+rUETlyAsbDm/5kMqEOcRMncsjOXq9oiba6q63xYlMLegkrFi0kM
+ 6tpWgt7zgX8WurDJfjBNlQhkGOSXvXA=
+Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
+ [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-528-zThwPwEgNFiidr1heIDTRw-1; Mon, 23 Jan 2023 04:28:11 -0500
+X-MC-Unique: zThwPwEgNFiidr1heIDTRw-1
+Received: from smtp.corp.redhat.com (int-mx09.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.9])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 2342B3C0F221;
+ Mon, 23 Jan 2023 09:28:11 +0000 (UTC)
+Received: from sirius.home.kraxel.org (unknown [10.39.192.186])
+ by smtp.corp.redhat.com (Postfix) with ESMTPS id B201E492C3E;
+ Mon, 23 Jan 2023 09:28:10 +0000 (UTC)
+Received: by sirius.home.kraxel.org (Postfix, from userid 1000)
+ id 513DE180060E; Mon, 23 Jan 2023 10:28:09 +0100 (CET)
+Date: Mon, 23 Jan 2023 10:28:09 +0100
+From: Gerd Hoffmann <kraxel@redhat.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Kiper <dkiper@net-space.pl>,
+ Glenn Washburn <development@efficientek.com>
+Subject: Re: [PATCH] grub-shell: Add flexibility in QEMU firmware handling
+Message-ID: <20230123092809.sycmpu4iu5hn6b6n@sirius.home.kraxel.org>
+References: <20230121061520.1619840-1-development@efficientek.com>
+MIME-Version: 1.0
+In-Reply-To: <20230121061520.1619840-1-development@efficientek.com>
+X-Scanned-By: MIMEDefang 3.1 on 10.11.54.9
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=kraxel@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -74,83 +70,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 21 Jan 2023 13:01:01 -0000
+X-List-Received-Date: Mon, 23 Jan 2023 09:28:16 -0000
 
-Hi,
+On Sat, Jan 21, 2023 at 12:15:20AM -0600, Glenn Washburn wrote:
+> The current qemu firmware paths for arm-efi and arm64-efi are not available
+> on Ubuntu/Debian but are hardcoded. Switch to first looking for firmware
+> files in the source directory and if not found, look for them in locations
+> where Debian installs them.
 
-On Fri, 20 Jan 2023 19:39:42 +0000 Lidong Chen <lidong.chen@oracle.com> wr=
-ote:
-> If processing of a SUSP CE entry leads to a continuation area which
-> begins by entry CE or ST, then these entries were skipped without
-> interpretation. In case of CE this would lead to premature end of
-> processing the SUSP entries of the file. In case of ST this could
-> cause following non-SUSP bytes to be interpreted as SUSP entries.
->
-> Signed-off-by: Thomas Schmitt <scdbackup@gmx.net>
-> Tested-by: Lidong Chen <lidong.chen@oracle.com>
-> ---
->  grub-core/fs/iso9660.c | 16 ++++++++++++++++
->  1 file changed, 16 insertions(+)
->
-> diff --git a/grub-core/fs/iso9660.c b/grub-core/fs/iso9660.c
-> index ca45b3424..3ddb06ed4 100644
-> --- a/grub-core/fs/iso9660.c
-> +++ b/grub-core/fs/iso9660.c
-> @@ -50,6 +50,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
->  #define GRUB_ISO9660_VOLDESC_END	255
->
->  #define GRUB_ISO9660_SUSP_HEADER_SZ	4
-> +#define GRUB_ISO9660_MAX_CE_HOPS	100000
->
->  /* The head of a volume descriptor.  */
->  struct grub_iso9660_voldesc
-> @@ -270,6 +271,7 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node, =
-grub_off_t off,
->    char *sua;
->    struct grub_iso9660_susp_entry *entry;
->    grub_err_t err;
-> +  int ce_counter =3D 0;
->
->    if (sua_size <=3D 0)
->      return GRUB_ERR_NONE;
-> @@ -304,6 +306,13 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node,=
- grub_off_t off,
->  	  struct grub_iso9660_susp_ce *ce;
->  	  grub_disk_addr_t ce_block;
->
-> +	  if (++ce_counter > GRUB_ISO9660_MAX_CE_HOPS)
-> +	    {
-> +	      grub_free (sua);
-> +	      return grub_error (GRUB_ERR_BAD_FS,
-> +	                         "suspecting endless CE loop");
-> +	    }
-> +
->  	  ce =3D (struct grub_iso9660_susp_ce *) entry;
->  	  sua_size =3D grub_le_to_cpu32 (ce->len);
->  	  off =3D grub_le_to_cpu32 (ce->off);
-> @@ -331,6 +340,13 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node,=
- grub_off_t off,
->  	    return err;
->
->  	  entry =3D (struct grub_iso9660_susp_entry *) sua;
-> +	  /*
-> +	   * The hook function will not process CE or ST.
-> +	   * Advancing to the next entry would skip them.
-> +	   */
-> +	  if (grub_strncmp ((char *) entry->sig, "CE", 2) =3D=3D 0
-> +	      || grub_strncmp ((char *) entry->sig, "ST", 2) =3D=3D 0)
-> +	    continue;
->  	}
->
->        if (hook (entry, hook_arg))
-> --
-> 2.35.1
+I'd suggest to inspect the *.json files in /usr/share/qemu/firmware/ to
+find distro-installed firmware files.
 
-Reviewed-by: Thomas Schmitt <scdbackup@gmx.net>
+> Do not load the system 32-bit ARM firmware VARS file because it must be
+> writable to prevent a data exception and boot failure. So in order to use
+> the VARS file, it must be copied to a writable location, but its quite large
+> at 64M and is not needed to boot successfully.
 
+You can load the VARS file with snapshot=on (and drop readonly=on) to
+make things work without copying the file.
 
-Have a nice day :)
-
-Thomas
+take care,
+  Gerd
 
 
