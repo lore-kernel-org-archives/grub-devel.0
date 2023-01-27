@@ -1,75 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pLANt-0007oB-4J
-	for mharc-grub-devel@gnu.org; Thu, 26 Jan 2023 17:06:17 -0500
+	id 1pLMQa-0006kL-Gy
+	for mharc-grub-devel@gnu.org; Fri, 27 Jan 2023 05:57:52 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pLANq-0007nq-60
- for grub-devel@gnu.org; Thu, 26 Jan 2023 17:06:14 -0500
-Received: from mail-yb1-xb2a.google.com ([2607:f8b0:4864:20::b2a])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pLANn-00085H-92
- for grub-devel@gnu.org; Thu, 26 Jan 2023 17:06:13 -0500
-Received: by mail-yb1-xb2a.google.com with SMTP id d132so3830718ybb.5
- for <grub-devel@gnu.org>; Thu, 26 Jan 2023 14:06:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=BUh8mfOvRDPnfLPU8F5xFmEts8HcfViYx2ccP8q2/no=;
- b=7BJvlnBNvsea+M2Ugv53reB2+PGdeigLQ3py9S2WKKzs15kxZOU5iXoFNMRj8/nEQg
- vLRSNpyp50OyUORLKK+fwqRmYe3dOxyIdBeXv+3y3jEwBigrnCctAIEqTcWjGOSMj7Mz
- qhE2Mfxe+C4JVQz8wVkn+3meyI6JDLF0zcEsKpJ2hgyFJdHAxnby8v/WgpF8MOHDgCbu
- dstgtYyvxESuT/sV+9G4bW89UvIYvnPIIKjAem3qRtA5F/LGQB3JwvVmE/ufKLmsJNSu
- 92RD9xXxnO6IOfPeT8Js9GNpPI9YxC0rUErG05X0h1YcHpuzTwWTmwUH7XHUjEaCK4Lh
- mTSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=BUh8mfOvRDPnfLPU8F5xFmEts8HcfViYx2ccP8q2/no=;
- b=dvCaUcSmZbAWhpCz9QJbo7MxavxmbP7jc74AdRGq+s86iNwsBWskvx9bo4OTaWo3cq
- Jsnh1XMBwmv41LStcvTAj2wxrgwdxgBBoBQn9v55HTmQWGXb8QSHlL1IwnPJwj5JnnUx
- GiTmkxgxrhD2VoZMG7T/GlgF9FzCVKWfu3hFbf5lB63zhT9ZBxHzZGdGt8xSsItLNNSH
- f7+C8dXnrwGYvU726NXnKV3pjvFo+YV88RgnaHPTpyfFVG5qaJkwg2XBLpRYQaPFdlg8
- dqHuN2rC1p0k/6/dBZkjC1eoh6INGYPwllfBp+O9fYQOr/FGz/+5o/R3u49/7Kf3hxKl
- +3aw==
-X-Gm-Message-State: AO0yUKWGLF0WyctLJNfr2q4zIu4UQW/qj+708+9k+L++pNq1+Z6FtR/N
- 3AevsT9+5wVZdaIF4Y8E9oFY9L6DwlPScm52
-X-Google-Smtp-Source: AK7set/430wJlfNMEJ8jy5psPamTLriC93CfWIW2QXjadtsgxywj+nSCUNde0WIdRBNpypOd0fz0WA==
-X-Received: by 2002:a25:ced1:0:b0:80b:838a:4fc3 with SMTP id
- x200-20020a25ced1000000b0080b838a4fc3mr7239872ybe.33.1674770769907; 
- Thu, 26 Jan 2023 14:06:09 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id
- dy31-20020a05620a60df00b0070531c5d655sm1666095qkb.90.2023.01.26.14.06.07
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 26 Jan 2023 14:06:09 -0800 (PST)
-Date: Thu, 26 Jan 2023 16:05:57 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: "Thomas Schmitt" <scdbackup@gmx.net>
-Cc: grub-devel@gnu.org, lidong.chen@oracle.com, fengtao40@huawei.com,
- yanan@huawei.com, daniel.kiper@oracle.com, lichenca2005@gmail.com
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pLMQZ-0006kD-K2
+ for grub-devel@gnu.org; Fri, 27 Jan 2023 05:57:51 -0500
+Received: from mout.gmx.net ([212.227.17.20])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pLMQX-0006Q5-LJ
+ for grub-devel@gnu.org; Fri, 27 Jan 2023 05:57:51 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
+ t=1674817038; bh=YFDb1h5J+qnpXhK1T1aNOlQNsFmTpcuLng0FQhc/zvA=;
+ h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
+ b=uEpnuuGDbdyIYcAXiy0m93An53sDRvRTwEcbu3jeoUxVcz4f3csdMbpYgQxonymTw
+ jqwkXfVjKAI+T2D+2auuiM47VfV6LIcySfEzvPp7gUrN6F08Fq2K+tSB2ekJOXFezX
+ 7lChpnu0uYkTrrnraxeMtEWh50dyxkg+5jcII5G5NmdndQ6SZJtLx4aPI3dtilw3eZ
+ gejMc0XLwEK/rkeM72RTEYjf8fH1YhDLWYkZY4N67fjRfkjyU2bts2JfsQPGw0fM1t
+ PkYkrxfiMU+jY1OpGY2QOcfmTwz77W14TxR3ZC3z+qLye9j/kgL6EYpm0AS6Y3TOev
+ wDdwUo2tkTe0A==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from scdbackup.webframe.org ([84.179.236.73]) by mail.gmx.net
+ (mrgmx104 [212.227.17.168]) with ESMTPSA (Nemesis) id
+ 1MPokN-1oycdp1mlv-00MtEZ; Fri, 27 Jan 2023 11:57:18 +0100
+Date: Fri, 27 Jan 2023 11:56:50 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
 Subject: Re: [PATCH v3 0/5] fs/iso9660: Fix out-of-bounds read
-Message-ID: <20230126160557.04885985@crass-HP-ZBook-15-G2>
-In-Reply-To: <7405393520348946132@scdbackup.webframe.org>
-References: <Y9FiQYVVJ1VEMve6@tomti.i.net-space.pl>
- <7405393520348946132@scdbackup.webframe.org>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b2a;
- envelope-from=development@efficientek.com; helo=mail-yb1-xb2a.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Cc: lidong.chen@oracle.com, fengtao40@huawei.com, yanan@huawei.com,
+ daniel.kiper@oracle.com, lichenca2005@gmail.com, development@efficientek.com
+References: <20230126160557.04885985@crass-HP-ZBook-15-G2>
+In-Reply-To: <20230126160557.04885985@crass-HP-ZBook-15-G2>
+Message-Id: <25439393643726147911@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:qJ12mLvB8MILFr24nd+ulZKTZz88dK8BCjNpWRufe5xeDbqoKF9
+ hR6T1BazlrRSZoZszl5TOUN+HJzBEUDF9P0o5UCUiGRaie3FUUFqs0TCzC8UbUrLxYim2+Z
+ u8y6x8KOHGaqIw422RVzsgi5DwQqnSysI0ZtrdAjFSZu+TnkOv4XDVtMSoV0EHLnWgMc5Ty
+ WMiPjfjLxMCXwCfMA9nmQ==
+UI-OutboundReport: notjunk:1;M01:P0:xGSS5co/7iA=;oXpc/XrNUzjTYInW4TiTKu2lge8
+ IJlXa8vhOaX7cErS8kvTQn7j6mxFdRKCYe9Xg3s96r2Efxn55vwiDlRCJMIn/XUThe3LdRgOA
+ Q82lc/LsWTkXujC2jhOhjeioy1VDlNfnd9uIYJPhnSmhV1KklfkF3d2dqx7hpIREjXC0GZBPj
+ U5IPxhzz3L2t+xH3woXq7XuShFdIByFEczWPCY5mEhWn4n5b5h5uVv6wYGPrVKe7vuSFYawIm
+ E2BbZaPqDxRE1bKWoHJQmsY4JZpBPQxUKQzCkNJy4bT2h3A9avMPi0eeRSl8QWQHtvsb7nBBA
+ DQDYgS4XY9IJAQEgDXbKIMaDnCL+gEWpXDyuBuMICCj0pfUAO5LnFe7XJG+kyonBMn0NUY+Bp
+ L9gZ5LbyVr7K7zsrh8RgSQMv1IkvSb1xBXdx6lfb4qkZyfLQYy2m/N50cePkt139B3+fxkp5s
+ vURd8wshGgHqeSG3eFT177HVOSGg8PY10sMV5yFnaIuIzIy2I9WMpoSBq4M15EzT8mnwNQIx3
+ gJ6zb3/1xktsv4Q2n2wBxikGjzXFOzKLxydHs1qCLgZa5CH+DS3g+pdnWgtKTgCbjRi9X3y7h
+ itEYoiiQIyopJwNZO+wmlzqJL1hwUkDEDI0ceVysqhNwzNrusP08Vgxr6nlye2ZemMIqj9ds/
+ DQMmlifvkAXRPLR3jA3aZnAp6ENkIJJbX22HQJA+thRc7qnjZcgFc37S57eTe0DuponissWEH
+ QYTgEqQ0kgSDDl5ViSv4k5p3VRIF+TqiSmNOJ0ASZdd4L4pW8MYYt9/GRxKvqM+Gbx10CS8vh
+ s5RDbgo0p4f2ccVIcm6n4vjcj+NM6kCAXGXVpBJEHqJeO1aNI8lHz45lWG0dGLGKbz0jVffRr
+ HyvrZKqUzUzj8hQll4ZwTK0TE+3g0hAPdFQv1TguqsTJ/XQD8V0U3jTvWx1PZ3Sob74zsIizZ
+ KJfXJA==
+Received-SPF: pass client-ip=212.227.17.20; envelope-from=scdbackup@gmx.net;
+ helo=mout.gmx.net
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -83,105 +73,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Jan 2023 22:06:14 -0000
+X-List-Received-Date: Fri, 27 Jan 2023 10:57:51 -0000
 
-On Wed, 25 Jan 2023 21:24:00 +0100
-"Thomas Schmitt" <scdbackup@gmx.net> wrote:
+Hi,
 
-> Hi,
-> 
-> Daniel Kiper wrote:
-> > Thomas, it would be nice if you could add the broken ISOs images
-> > which you used for tests to the tests in the GRUB. If you do that
-> > please CC Glenn.
-> 
-> Is it wise to have a test which will loop endlessly in case of
-> failure ? Is there a way to let a test time out ?
+i wrote:
+> > So it would be better to add one or two canned images:
+> >   897 bytes of http://scdbackup.webframe.org/ce_loop.iso.gz
+> >   904 bytes of http://scdbackup.webframe.org/ce_loop2.iso.gz
 
-If the test is a non-native one, ie. uses QEMU, there is a timeout, so
-it would be fine. For native tests we'd want to write the test to be
-stopped and fail after a certain amount of time.
+Glenn Washburn wrote:
+> These are small, I'm good with adding these images to the repository.
 
-> 
-> Whatever:
-> 
-> After poking in my memory and GRUB's tests directory i came to
-> tests/util/grub-fs-tester.in which produces its ISOs as needed.
-> It could be appropriate to create one or both CE loop ISOs there.
-> But this might become a problem in the future, because the
-> post-production hacks depend on correct byte addresses in the ISO
-> image.
-> 
-> So it would be better to add one or two canned images:
->   897 bytes of http://scdbackup.webframe.org/ce_loop.iso.gz
->   904 bytes of http://scdbackup.webframe.org/ce_loop2.iso.gz
+After the fixes about CE, one of them would suffice.
+ce_loop.iso is the easier hack and thus more probable to be created
+by some hoaxer. It does not loop endlessly with GRUB before the fixes.
+ce_loop2.iso loops endlessly already with the older GRUB versions.
 
-These are small, I'm good with adding these images to the repository.
 
-> 
-> Next problem is that these images do not go well with the other tests
-> in grub-fs-tester.in. I would want to run
-> 
->   gunzip <ce_loop.iso.gz >ce_loop.iso
->   run_grubfstest ls /
-> 
-> in the neighborhood of the xorriso runs and then bail out immediately.
-> But i don't yet fully understand what the for-loops around the xorriso
-> runs mean:
-> 
->   for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
->       ...
->       for BLKSIZE in $blksizes; do
->           ...
->           for NDEVICES in $(range "$MINDEVICES" "$MAXDEVICES" 1); do
->                   ...
->                   x"ziso9660")
->                       FSUUID=$(date -u +%Y-%m-%d-%H-%M-%S-00);
->                       xorriso ...
-> 
-> So how to bail out properly at this point after e.g.
-> 
->                   x"iso9660_ce_loop")
->                       gunzip <ce_loop.iso.gz >ce_loop.iso
->                       run_grubfstest ls /
-> 
-> ?
+> > I would want to run
+> >   gunzip <ce_loop.iso.gz >ce_loop.iso
+> >   run_grubfstest ls /
+> > in the neighborhood of the xorriso runs and then bail out immediately.
 
-I'm not sure I completely understand the question. The grub-fs-tester
-script runs a series of tests for various filesystems varying the block
-size, sector size and number of devices. In this case ISO, that I'm
-aware of, is not a multidevice filesystem/block device (unlike LVM, ZFS
-or BTRFS). So I believe it would have MAXDEVICES == MINDEVICES == 1, which is default. For the *iso9660*, those 3 nested loops above only have one iteration each, so you can effectively ignore them.
+> Why do you want to bail out at this point? I think what the case
+> statements should look like is:
+>
+>                    x"iso9660_ce_loop")
+>                        gunzip <"@srcdir@"/tests/ce_loop.iso.gz >"${FSIMA=
+GEP}0.img" ;;
 
-Why do you want to bail out at this point? I think what the case
-statements should look like is:
+The hoax ISOs do not contain the files which the further tests in
+grub-fs-tester obviously expect. Like:
 
-                   x"iso9660_ce_loop")
-                       gunzip <"@srcdir@"/tests/ce_loop.iso.gz >"${FSIMAGEP}0.img" ;;
+            if [ x$NOHARDLINK !=3D xy ]; then
+                if run_grubfstest cmp "$GRUBDIR/$BASEHARD" "$MNTPOINTRO/$O=
+SDIR/$BASEFILE"  ; then
 
-Then need to add "iso9660_ce_loop" to all the tests that it should be in, which I'm guessing would be the same ones that ziso9660 is in. Also I'd rather have @srcdir@ be $srcdir and have 'srcdir = "@srcdir@"' near the beginning of the script.
+So i thought that a single test should be done immediately after
+unpacking the iso.gz and then all other tests should be skipped.
 
-You were talking about the test endlessly looping above, since these
-are native tests we'd put a timeout in the wrapper script that calls
-grub-fs-tester. That would look like adding the following line to the end of tests/iso9660_test.in:
 
-timeout -s KILL "3600" "@builddir@/grub-fs-tester" iso9660_ce_loop
+> You were talking about the test endlessly looping above, since these
+> are native tests we'd put a timeout in the wrapper script that calls
+> grub-fs-tester. That would look like adding the following line to the en=
+d of
+> tests/iso9660_test.in:
+> timeout -s KILL "3600" "@builddir@/grub-fs-tester" iso9660_ce_loop
 
-A better timeout value could probably be selected. It should be as short as possible, but also accounting for the fact that the tests may be run on slower machines or in virtual machines. Maybe see how long the test takes to successfully run on your machine and double that for the timeout value.
+I was not aware of the timeout command.
 
-> And why do the ls tests in grub-fs-tester.in look like
->    run_grubfstest ls -- -la
-> which i cannot decipher by help of the options[]-list in
-> grub-fstest.c ?
 
-IIRC, every "command" for grub-fstest, which is the first arg to grub-fstest, can interpret its args differently. In the case of the ls command, GRUB's ls command is executed natively and provided as an argument list all args after the '--'. So the above is like running "ls -la" in grub, but for the architecture of the build machine, not the target machine.
+> A better timeout value could probably be selected. It should be as short=
+ as
+> possible, but also accounting for the fact that the tests may be run on
+> slower machines or in virtual machines.
 
-> 
-> I CC Glenn Washburn already now, in the hope that he can point me to
-> examples or states that these ISOs should not become part of the
-> tests. (Crossing fingers for the latter case ... ;-)
+I think 60 seconds of timeout should suffice for 100000 loop cycles in C
+with a function call and repeated reading of the same disk block.
+If this lasts longer than a minute, then we should reduce the limit of
+100,000 loop hops.
 
-I'm generally for more tests, especially since you've got some corner cases that we've broken on before. I see some other modifications that I'd like to make to grub-fs-tester, so I could make the changes to add this as well with your guidance. Or if the above info is enough for you to get the tests running, send a patch to the list and I'll review it.
+After applying Lidong Chen's patches i get on a 4 GHz Xeon with nvme disk:
 
-Glenn
+  $ time ./grub-fstest /u/test/ce_loop.iso ls /
+
+  real    0m0.086s
+  ...
+  $ time ./grub-fstest /u/test/ce_loop2.iso ls /
+
+  real    0m0.088s
+  ...
+
+Regrettably there is no error message to see.
+But the fact that grub-fstest neither loops endlessly nor shows a file
+named "x" indicates that our intention is fulfilled by the patches.
+
+
+> I see some other modifications that I'd like to
+> make to grub-fs-tester, so I could make the changes to add this as well =
+with
+> your guidance.
+
+I would be happy if you create the new test.
+The only guidance i can offer are the download addresses and the SHA256s:
+
+  http://scdbackup.webframe.org/ce_loop.iso.gz
+  d86b73b0cc260968f50c30a5207b798f5fc2396233aee5eb3cedf9cef069f3c2
+
+  http://scdbackup.webframe.org/ce_loop2.iso.gz
+  a6bde0c1562de8959d783bca0a79ad750da2bc129bdea2362b4a7c3e83426b2c
+
+If only one of them shall be tested, then i propose ce_loop2.iso .
+
+
+Have a nice day :)
+
+Thomas
+
 
