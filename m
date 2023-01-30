@@ -1,91 +1,89 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pMZb3-0002fu-4D
-	for mharc-grub-devel@gnu.org; Mon, 30 Jan 2023 14:13:41 -0500
+	id 1pMZb4-0002hb-Rk
+	for mharc-grub-devel@gnu.org; Mon, 30 Jan 2023 14:13:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1pMZar-0002eW-2p
- for grub-devel@gnu.org; Mon, 30 Jan 2023 14:13:29 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ id 1pMZan-0002dq-9Z
+ for grub-devel@gnu.org; Mon, 30 Jan 2023 14:13:25 -0500
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1pMZap-00045T-0q
- for grub-devel@gnu.org; Mon, 30 Jan 2023 14:13:28 -0500
-Received: from pps.filterd (m0098410.ppops.net [127.0.0.1])
+ id 1pMZal-00044a-4i
+ for grub-devel@gnu.org; Mon, 30 Jan 2023 14:13:25 -0500
+Received: from pps.filterd (m0127361.ppops.net [127.0.0.1])
  by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 30UHo5GQ025861; Mon, 30 Jan 2023 19:13:23 GMT
+ 30UIHBK1033540; Mon, 30 Jan 2023 19:13:21 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
  h=from : to : cc : subject
- : date : message-id : in-reply-to : references : content-transfer-encoding
- : mime-version; s=pp1; bh=SDLEyvtnF8U0PxCfMgrt6iZ0F3p4z9NhTyNhIRjviFA=;
- b=AtIL0fd1D3Y/gMmkrMO3sSolK3GG73jNYkNRzhMfZi3XORBE7LbNHMxQOB8hbfzrHyWY
- wvESlrh+bgrYhUrDOCaaCsPXyHapYCnMptvfx6COtaQF0I3P0dKdBVJGdpoMm4Jhzaw0
- Vqps2TZTkRjzjbxtXHHVUF+graez2m+upRBLfs2WoZQVNfyGJ6cR4W2Rxj55dUrtzAYK
- hFjTvT0Z7YzWja04cA0dRNXfNz0m1k9rz2ZOkg3PwPwmuf3q0oFLkhOwrbkeovsUpx2B
- xCoIkn39UB1HQZUH344nXbthjXDSrbJMV7S7HjnUk1yBI/ClMxqWYVp5fDcv9TZjkMa0 Hw== 
-Received: from ppma04wdc.us.ibm.com (1a.90.2fa9.ip4.static.sl-reverse.com
- [169.47.144.26])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3nejn2j0fw-1
+ : date : message-id : in-reply-to : references : mime-version :
+ content-transfer-encoding; s=pp1;
+ bh=d120UPkPd8yEpIP4G3TAxIXlNDhl++bezEWZn117INw=;
+ b=gPcmbno7fE6iPeTHCH6P5cqvEg1oiJGEmQDN9k6gs/CdaKVjR32Xw1FPT7m1s9IOhXzY
+ PsrfofigxBx37fwmulgjsWZ80rX3k/MiXNG35U/wKtDr4B5gDOh1voJV0P+bRv+GOX8i
+ +Pq7aLm+SigcAMrh+aKcrsn90ONl4z4/IOU4etmRa93pMrBH3+oJsKbMN26zSd1fTn6X
+ ULi82Uj7lnU6mNibxh0n8CovMP4Yai4zxxh5NL8d6BsSSYa/cnxABiYU6j01UvpKyeVt
+ nFq9Wspjoh0bK/d+LyWTpM/NY+C4BH3UAMTEQfhabYAt8dxy1B7nQIL45S0bAd0sOlW9 1w== 
+Received: from ppma03dal.us.ibm.com (b.bd.3ea9.ip4.static.sl-reverse.com
+ [169.62.189.11])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3nek1r17dr-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 30 Jan 2023 19:13:23 +0000
-Received: from pps.filterd (ppma04wdc.us.ibm.com [127.0.0.1])
- by ppma04wdc.us.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 30UFi8Lh028514;
- Mon, 30 Jan 2023 19:13:22 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([9.208.129.117])
- by ppma04wdc.us.ibm.com (PPS) with ESMTPS id 3ncvuyc8hv-1
+ Mon, 30 Jan 2023 19:13:21 +0000
+Received: from pps.filterd (ppma03dal.us.ibm.com [127.0.0.1])
+ by ppma03dal.us.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 30UIENnS025419;
+ Mon, 30 Jan 2023 19:13:20 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([9.208.129.113])
+ by ppma03dal.us.ibm.com (PPS) with ESMTPS id 3ncvtrfa89-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 30 Jan 2023 19:13:22 +0000
+ Mon, 30 Jan 2023 19:13:20 +0000
 Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com
  [10.39.53.230])
- by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 30UJDK5Z000680
+ by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 30UJDIrh7930474
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 30 Jan 2023 19:13:20 GMT
+ Mon, 30 Jan 2023 19:13:18 GMT
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 966BC58058;
- Mon, 30 Jan 2023 19:13:20 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 927155805C;
+ Mon, 30 Jan 2023 19:13:18 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id ABE9F5805C;
- Mon, 30 Jan 2023 19:13:19 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id D356C58058;
+ Mon, 30 Jan 2023 19:13:17 +0000 (GMT)
 Received: from sbct-3.pok.ibm.com (unknown [9.47.158.153])
  by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Mon, 30 Jan 2023 19:13:19 +0000 (GMT)
+ Mon, 30 Jan 2023 19:13:17 +0000 (GMT)
 From: Stefan Berger <stefanb@linux.ibm.com>
 To: grub-devel@gnu.org, dkiper@net-space.pl
 Cc: development@efficientek.com, diegodo@linux.vnet.ibm.com, dja@axtens.net,
  sudhakar@linux.ibm.com, nasastry@in.ibm.com,
- Stefan Berger <stefanb@linux.ibm.com>,
- Eric Snowberg <eric.snowberg@oracle.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v3 6/6] ibmvtpm: Add support for trusted boot using a vTPM 2.0
-Date: Mon, 30 Jan 2023 14:13:04 -0500
-Message-Id: <20230130191304.3518171-7-stefanb@linux.ibm.com>
+ Stefan Berger <stefanb@linux.ibm.com>
+Subject: [PATCH v3 4/6] ieee1275: implement vec5 for cas negotiation
+Date: Mon, 30 Jan 2023 14:13:02 -0500
+Message-Id: <20230130191304.3518171-5-stefanb@linux.ibm.com>
 X-Mailer: git-send-email 2.39.0
 In-Reply-To: <20230130191304.3518171-1-stefanb@linux.ibm.com>
 References: <20230130191304.3518171-1-stefanb@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: LiBcAOXqtXlM-REsMMh8wNALv0wNjYmX
-X-Proofpoint-ORIG-GUID: LiBcAOXqtXlM-REsMMh8wNALv0wNjYmX
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-UnRewURL: 0 URL was un-rewritten
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: ej5DYjp3uAnXpf2cX81zKgiihllUcbvU
+X-Proofpoint-ORIG-GUID: ej5DYjp3uAnXpf2cX81zKgiihllUcbvU
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.219,Aquarius:18.0.930,Hydra:6.0.562,FMLib:17.11.122.1
  definitions=2023-01-30_17,2023-01-30_01,2022-06-22_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- mlxscore=0 adultscore=0
- clxscore=1015 suspectscore=0 priorityscore=1501 mlxlogscore=999
- impostorscore=0 bulkscore=0 spamscore=0 phishscore=0 malwarescore=0
- lowpriorityscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2212070000 definitions=main-2301300180
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=stefanb@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
+ suspectscore=0 bulkscore=0
+ mlxlogscore=999 lowpriorityscore=0 phishscore=0 impostorscore=0 mlxscore=0
+ adultscore=0 malwarescore=0 priorityscore=1501 spamscore=0 clxscore=1015
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2212070000
+ definitions=main-2301300180
+Received-SPF: pass client-ip=148.163.158.5; envelope-from=stefanb@linux.ibm.com;
+ helo=mx0b-001b2d01.pphosted.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
 X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_MSPIKE_H2=-0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -98,248 +96,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Jan 2023 19:13:29 -0000
+X-List-Received-Date: Mon, 30 Jan 2023 19:13:27 -0000
 
-Add support for trusted boot using a vTPM 2.0 on the IBM IEEE1275
-PowerPC platform. With this patch grub now measures text and binary data
-into the TPM's PCRs 8 and 9 in the same way as the x86_64 platform
-does.
+From: Diego Domingos <diegodo@linux.vnet.ibm.com>
 
-This patch requires Daniel Axtens's patches for claiming more memory.
+As a legacy support, if the vector 5 is not implemented, Power Hypervisor will
+consider the max CPUs as 64 instead 256 currently supported during
+client-architecture-support negotiation.
 
-Note: The tpm_init() function cannot be called from GRUB_MOD_INIT() since
-it does not find the device nodes upon module initialization and
-therefore the call to tpm_init() must be deferred to grub_tpm_measure().
+This patch implements the vector 5 and set the MAX CPUs to 256 while setting the
+others values to 0 (default).
 
-For vTPM support to work on PowerVM, system driver levels 1010.30
-or 1020.00 are required.
-
-Note: Previous versions of firmware levels with the 2hash-ext-log
-API call have a bug that, once this API call is invoked, has the
-effect of disabling the vTPM driver under Linux causing an error
-message to be displayed in the Linux kernel log. Those users will
-have to update their machines to the firmware levels mentioned
-above.
-
-Cc: Eric Snowberg <eric.snowberg@oracle.com>
+Signed-off-by: Diego Domingos <diegodo@linux.vnet.ibm.com>
+Acked-by: Daniel Axtens <dja@axtens.net>
 Signed-off-by: Stefan Berger <stefanb@linux.ibm.com>
-Signed-off-by: Daniel Axtens <dja@axtens.net>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- docs/grub.texi                        |   3 +-
- grub-core/Makefile.core.def           |   7 ++
- grub-core/commands/ieee1275/ibmvtpm.c | 155 ++++++++++++++++++++++++++
- include/grub/ieee1275/ieee1275.h      |   3 +
- 4 files changed, 167 insertions(+), 1 deletion(-)
- create mode 100644 grub-core/commands/ieee1275/ibmvtpm.c
+ grub-core/kern/ieee1275/init.c | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 659885388..a3e9ce2d1 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -6525,7 +6525,8 @@ tpm module is loaded. As such it is recommended that the tpm module be built
- into @file{core.img} in order to avoid a potential gap in measurement between
- @file{core.img} being loaded and the tpm module being loaded.
+diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
+index 726fcdd36..22e99d425 100644
+--- a/grub-core/kern/ieee1275/init.c
++++ b/grub-core/kern/ieee1275/init.c
+@@ -500,6 +500,19 @@ struct option_vector2
+   grub_uint8_t max_pft_size;
+ } GRUB_PACKED;
  
--Measured boot is currently only supported on EFI platforms.
-+Measured boot is currently only supported on EFI and IBM IEEE1275 PowerPC
-+platforms.
- 
- @node Lockdown
- @section Lockdown when booting on a secure setup
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 6d30fd11f..038797ee9 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -1133,6 +1133,13 @@ module = {
-   enable = powerpc_ieee1275;
- };
- 
-+module = {
-+  name = tpm;
-+  common = commands/tpm.c;
-+  ieee1275 = commands/ieee1275/ibmvtpm.c;
-+  enable = powerpc_ieee1275;
-+};
-+
- module = {
-   name = terminal;
-   common = commands/terminal.c;
-diff --git a/grub-core/commands/ieee1275/ibmvtpm.c b/grub-core/commands/ieee1275/ibmvtpm.c
-new file mode 100644
-index 000000000..239942d27
---- /dev/null
-+++ b/grub-core/commands/ieee1275/ibmvtpm.c
-@@ -0,0 +1,155 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022  Free Software Foundation, Inc.
-+ *  Copyright (C) 2022  IBM Corporation
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ *
-+ *  IBM vTPM support code.
-+ */
-+
-+#include <grub/err.h>
-+#include <grub/types.h>
-+#include <grub/tpm.h>
-+#include <grub/ieee1275/ieee1275.h>
-+#include <grub/mm.h>
-+#include <grub/misc.h>
-+
-+static grub_ieee1275_ihandle_t tpm_ihandle;
-+static grub_uint8_t tpm_version;
-+
-+#define IEEE1275_IHANDLE_INVALID ((grub_ieee1275_ihandle_t) 0)
-+
-+static void
-+tpm_get_tpm_version (void)
++struct option_vector5
 +{
-+  grub_ieee1275_phandle_t vtpm;
-+  char buffer[20];
++  grub_uint8_t byte1;
++  grub_uint8_t byte2;
++  grub_uint8_t byte3;
++  grub_uint8_t cmo;
++  grub_uint8_t associativity;
++  grub_uint8_t bin_opts;
++  grub_uint8_t micro_checkpoint;
++  grub_uint8_t reserved0;
++  grub_uint32_t max_cpus;
++} GRUB_PACKED;
 +
-+  if (!grub_ieee1275_finddevice ("/vdevice/vtpm", &vtpm) &&
-+      !grub_ieee1275_get_property (vtpm, "compatible", buffer,
-+				   sizeof (buffer), NULL) &&
-+      !grub_strcmp (buffer, "IBM,vtpm20"))
-+    tpm_version = 2;
-+}
-+
-+static grub_err_t
-+tpm_init (void)
-+{
-+  static int init_success = 0;
-+
-+  if (!init_success)
-+    {
-+      if (grub_ieee1275_open ("/vdevice/vtpm", &tpm_ihandle) < 0)
-+	{
-+	  tpm_ihandle = IEEE1275_IHANDLE_INVALID;
-+	  return GRUB_ERR_UNKNOWN_DEVICE;
-+	}
-+
-+      init_success = 1;
-+
-+      tpm_get_tpm_version ();
-+    }
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static int
-+ibmvtpm_2hash_ext_log (grub_uint8_t pcrindex,
-+		       grub_uint32_t eventtype,
-+		       const char *description,
-+		       grub_size_t description_size,
-+		       void *buf, grub_size_t size)
-+{
-+  struct tpm_2hash_ext_log
-+  {
-+    struct grub_ieee1275_common_hdr common;
-+    grub_ieee1275_cell_t method;
-+    grub_ieee1275_cell_t ihandle;
-+    grub_ieee1275_cell_t size;
-+    grub_ieee1275_cell_t buf;
-+    grub_ieee1275_cell_t description_size;
-+    grub_ieee1275_cell_t description;
-+    grub_ieee1275_cell_t eventtype;
-+    grub_ieee1275_cell_t pcrindex;
-+    grub_ieee1275_cell_t catch_result;
-+    grub_ieee1275_cell_t rc;
-+  };
-+  struct tpm_2hash_ext_log args;
-+
-+  INIT_IEEE1275_COMMON (&args.common, "call-method", 8, 2);
-+  args.method = (grub_ieee1275_cell_t) "2hash-ext-log";
-+  args.ihandle = tpm_ihandle;
-+  args.pcrindex = pcrindex;
-+  args.eventtype = eventtype;
-+  args.description = (grub_ieee1275_cell_t) description;
-+  args.description_size = description_size;
-+  args.buf = (grub_ieee1275_cell_t) buf;
-+  args.size = (grub_ieee1275_cell_t) size;
-+
-+  if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
-+    return -1;
-+
-+  /*
-+   * catch_result is set if firmware does not support 2hash-ext-log
-+   * rc is GRUB_IEEE1275_CELL_FALSE (0) on failure
-+   */
-+  if ((args.catch_result) || args.rc == GRUB_IEEE1275_CELL_FALSE)
-+    return -1;
-+
-+  return 0;
-+}
-+
-+static grub_err_t
-+tpm2_log_event (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
-+		const char *description)
-+{
-+  static int error_displayed = 0;
-+  int rc;
-+
-+  rc = ibmvtpm_2hash_ext_log (pcr, EV_IPL,
-+			      description, grub_strlen(description) + 1,
-+			      buf, size);
-+  if (rc && !error_displayed)
-+    {
-+      error_displayed++;
-+      return grub_error (GRUB_ERR_BAD_DEVICE,
-+			 "2HASH-EXT-LOG failed: Firmware is likely too old.\n");
-+    }
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+grub_err_t
-+grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
-+		  const char *description)
-+{
-+  /*
-+   * Call tpm_init() 'late' rather than from GRUB_MOD_INIT() so that device nodes
-+   * can be found.
-+   */
-+  grub_err_t err = tpm_init ();
-+
-+  /* Absence of a TPM isn't a failure. */
-+  if (err != GRUB_ERR_NONE)
-+    return GRUB_ERR_NONE;
-+
-+  grub_dprintf ("tpm", "log_event, pcr = %d, size = 0x%" PRIxGRUB_SIZE ", %s\n",
-+		pcr, size, description);
-+
-+  if (tpm_version == 2)
-+    return tpm2_log_event (buf, size, pcr, description);
-+
-+  return GRUB_ERR_NONE;
-+}
-diff --git a/include/grub/ieee1275/ieee1275.h b/include/grub/ieee1275/ieee1275.h
-index 77e4e61e5..9f669fbee 100644
---- a/include/grub/ieee1275/ieee1275.h
-+++ b/include/grub/ieee1275/ieee1275.h
-@@ -24,6 +24,9 @@
- #include <grub/types.h>
- #include <grub/machine/ieee1275.h>
- 
-+#define GRUB_IEEE1275_CELL_FALSE       ((grub_ieee1275_cell_t) 0)
-+#define GRUB_IEEE1275_CELL_TRUE        ((grub_ieee1275_cell_t) -1)
-+
- struct grub_ieee1275_mem_region
+ struct pvr_entry
  {
-   unsigned int start;
+   grub_uint32_t mask;
+@@ -521,6 +534,8 @@ struct cas_vector
+   grub_uint16_t vec3;
+   grub_uint8_t vec4_size;
+   grub_uint16_t vec4;
++  grub_uint8_t vec5_size;
++  struct option_vector5 vec5;
+ } GRUB_PACKED;
+ 
+ /*
+@@ -545,7 +560,7 @@ grub_ieee1275_ibm_cas (void)
+   struct cas_vector vector =
+   {
+     .pvr_list = { { 0x00000000, 0xffffffff } }, /* any processor */
+-    .num_vecs = 4 - 1,
++    .num_vecs = 5 - 1,
+     .vec1_size = 0,
+     .vec1 = 0x80, /* ignore */
+     .vec2_size = 1 + sizeof (struct option_vector2) - 2,
+@@ -556,6 +571,10 @@ grub_ieee1275_ibm_cas (void)
+     .vec3 = 0x00e0, /* ask for FP + VMX + DFP but don't halt if unsatisfied */
+     .vec4_size = 2 - 1,
+     .vec4 = 0x0001, /* set required minimum capacity % to the lowest value */
++    .vec5_size = 1 + sizeof (struct option_vector5) - 2,
++    .vec5 = {
++      0, 0, 0, 0, 0, 0, 0, 0, 256
++    }
+   };
+ 
+   INIT_IEEE1275_COMMON (&args.common, "call-method", 3, 2);
 -- 
 2.25.1
 
