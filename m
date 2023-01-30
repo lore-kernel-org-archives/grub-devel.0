@@ -1,92 +1,91 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pMZax-0002fQ-J9
-	for mharc-grub-devel@gnu.org; Mon, 30 Jan 2023 14:13:36 -0500
+	id 1pMZb3-0002fu-4D
+	for mharc-grub-devel@gnu.org; Mon, 30 Jan 2023 14:13:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1pMZam-0002dU-1M
- for grub-devel@gnu.org; Mon, 30 Jan 2023 14:13:24 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5]
- helo=mx0a-001b2d01.pphosted.com)
+ id 1pMZar-0002eW-2p
+ for grub-devel@gnu.org; Mon, 30 Jan 2023 14:13:29 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1pMZaj-000446-MJ
- for grub-devel@gnu.org; Mon, 30 Jan 2023 14:13:23 -0500
-Received: from pps.filterd (m0098416.ppops.net [127.0.0.1])
- by mx0b-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 30UIBj3X030443; Mon, 30 Jan 2023 19:13:18 GMT
+ id 1pMZap-00045T-0q
+ for grub-devel@gnu.org; Mon, 30 Jan 2023 14:13:28 -0500
+Received: from pps.filterd (m0098410.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
+ 30UHo5GQ025861; Mon, 30 Jan 2023 19:13:23 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
  h=from : to : cc : subject
- : date : message-id : in-reply-to : references : mime-version :
- content-transfer-encoding; s=pp1;
- bh=noATgLKMjA18BAPcTo+XQ83eNw8Fenno9fDsac0AWUU=;
- b=ICrNSoxO7NEEk5SR5v6MGjXpaVRbiKHSg679wjiXNXPsXuJuWNOuOBdpRlHqQwFG+66x
- LzRLRagAah0h5JHSXTfNfSXFaLEWRrXjJf9tNBUP+SGk8oXuR3fNsc5O4s+sH80o0bic
- th36VSomTb6zAYmm97KsUeZiEto+57axWrqUA/lh1zuyknuPbvBu5aatyjtRuksOVB4c
- +KAN2zbbMzONtd2foHhzKwCM4KzmArNoOE3dyWVGtcheZrc3tHLJTGc/eZSa8wh/d1AW
- wdKC/17gSs+YvvKMgnACIEEwNNksoCvd8yYc1e/xbqSoy6B5CPWQO3M7hGeLahUn4Ukg uA== 
-Received: from ppma05wdc.us.ibm.com (1b.90.2fa9.ip4.static.sl-reverse.com
- [169.47.144.27])
- by mx0b-001b2d01.pphosted.com (PPS) with ESMTPS id 3nejpr9q82-1
+ : date : message-id : in-reply-to : references : content-transfer-encoding
+ : mime-version; s=pp1; bh=SDLEyvtnF8U0PxCfMgrt6iZ0F3p4z9NhTyNhIRjviFA=;
+ b=AtIL0fd1D3Y/gMmkrMO3sSolK3GG73jNYkNRzhMfZi3XORBE7LbNHMxQOB8hbfzrHyWY
+ wvESlrh+bgrYhUrDOCaaCsPXyHapYCnMptvfx6COtaQF0I3P0dKdBVJGdpoMm4Jhzaw0
+ Vqps2TZTkRjzjbxtXHHVUF+graez2m+upRBLfs2WoZQVNfyGJ6cR4W2Rxj55dUrtzAYK
+ hFjTvT0Z7YzWja04cA0dRNXfNz0m1k9rz2ZOkg3PwPwmuf3q0oFLkhOwrbkeovsUpx2B
+ xCoIkn39UB1HQZUH344nXbthjXDSrbJMV7S7HjnUk1yBI/ClMxqWYVp5fDcv9TZjkMa0 Hw== 
+Received: from ppma04wdc.us.ibm.com (1a.90.2fa9.ip4.static.sl-reverse.com
+ [169.47.144.26])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3nejn2j0fw-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 30 Jan 2023 19:13:18 +0000
-Received: from pps.filterd (ppma05wdc.us.ibm.com [127.0.0.1])
- by ppma05wdc.us.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 30UFxCjB012364;
- Mon, 30 Jan 2023 19:13:17 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([9.208.130.99])
- by ppma05wdc.us.ibm.com (PPS) with ESMTPS id 3ncvvdc8ec-1
+ Mon, 30 Jan 2023 19:13:23 +0000
+Received: from pps.filterd (ppma04wdc.us.ibm.com [127.0.0.1])
+ by ppma04wdc.us.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 30UFi8Lh028514;
+ Mon, 30 Jan 2023 19:13:22 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([9.208.129.117])
+ by ppma04wdc.us.ibm.com (PPS) with ESMTPS id 3ncvuyc8hv-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 30 Jan 2023 19:13:17 +0000
+ Mon, 30 Jan 2023 19:13:22 +0000
 Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com
  [10.39.53.230])
- by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 30UJDFOm27656512
+ by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 30UJDK5Z000680
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 30 Jan 2023 19:13:16 GMT
+ Mon, 30 Jan 2023 19:13:20 GMT
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id C5C7E58068;
- Mon, 30 Jan 2023 19:13:15 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 966BC58058;
+ Mon, 30 Jan 2023 19:13:20 +0000 (GMT)
 Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id F30B55805D;
- Mon, 30 Jan 2023 19:13:14 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id ABE9F5805C;
+ Mon, 30 Jan 2023 19:13:19 +0000 (GMT)
 Received: from sbct-3.pok.ibm.com (unknown [9.47.158.153])
  by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Mon, 30 Jan 2023 19:13:14 +0000 (GMT)
+ Mon, 30 Jan 2023 19:13:19 +0000 (GMT)
 From: Stefan Berger <stefanb@linux.ibm.com>
 To: grub-devel@gnu.org, dkiper@net-space.pl
 Cc: development@efficientek.com, diegodo@linux.vnet.ibm.com, dja@axtens.net,
  sudhakar@linux.ibm.com, nasastry@in.ibm.com,
  Stefan Berger <stefanb@linux.ibm.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>,
  Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v3 1/6] ieee1275: request memory with ibm,
- client-architecture-support
-Date: Mon, 30 Jan 2023 14:12:59 -0500
-Message-Id: <20230130191304.3518171-2-stefanb@linux.ibm.com>
+Subject: [PATCH v3 6/6] ibmvtpm: Add support for trusted boot using a vTPM 2.0
+Date: Mon, 30 Jan 2023 14:13:04 -0500
+Message-Id: <20230130191304.3518171-7-stefanb@linux.ibm.com>
 X-Mailer: git-send-email 2.39.0
 In-Reply-To: <20230130191304.3518171-1-stefanb@linux.ibm.com>
 References: <20230130191304.3518171-1-stefanb@linux.ibm.com>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: O41xJ7LFGxy-hDRkHkULiSczJxQUt68N
-X-Proofpoint-ORIG-GUID: O41xJ7LFGxy-hDRkHkULiSczJxQUt68N
+X-Proofpoint-GUID: LiBcAOXqtXlM-REsMMh8wNALv0wNjYmX
+X-Proofpoint-ORIG-GUID: LiBcAOXqtXlM-REsMMh8wNALv0wNjYmX
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-UnRewURL: 0 URL was un-rewritten
+MIME-Version: 1.0
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.219,Aquarius:18.0.930,Hydra:6.0.562,FMLib:17.11.122.1
  definitions=2023-01-30_17,2023-01-30_01,2022-06-22_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- mlxscore=0 malwarescore=0
- phishscore=0 clxscore=1011 bulkscore=0 adultscore=0 spamscore=0
- priorityscore=1501 suspectscore=0 lowpriorityscore=0 impostorscore=0
- mlxlogscore=999 classifier=spam adjust=0 reason=mlx scancount=1
+ mlxscore=0 adultscore=0
+ clxscore=1015 suspectscore=0 priorityscore=1501 mlxlogscore=999
+ impostorscore=0 bulkscore=0 spamscore=0 phishscore=0 malwarescore=0
+ lowpriorityscore=0 classifier=spam adjust=0 reason=mlx scancount=1
  engine=8.12.0-2212070000 definitions=main-2301300180
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=stefanb@linux.ibm.com;
+Received-SPF: pass client-ip=148.163.156.1; envelope-from=stefanb@linux.ibm.com;
  helo=mx0a-001b2d01.pphosted.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
 X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_MSPIKE_H2=-0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -99,308 +98,248 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Jan 2023 19:13:24 -0000
+X-List-Received-Date: Mon, 30 Jan 2023 19:13:29 -0000
 
-From: Daniel Axtens <dja@axtens.net>
+Add support for trusted boot using a vTPM 2.0 on the IBM IEEE1275
+PowerPC platform. With this patch grub now measures text and binary data
+into the TPM's PCRs 8 and 9 in the same way as the x86_64 platform
+does.
 
-On PowerVM, the first time we boot a Linux partition, we may only get
-256MB of real memory area, even if the partition has more memory.
+This patch requires Daniel Axtens's patches for claiming more memory.
 
-This isn't enough to reliably verify a kernel. Fortunately, the Power
-Architecture Platform Reference (PAPR) defines a method we can call to ask
-for more memory: the broad and powerful ibm,client-architecture-support
-(CAS) method.
+Note: The tpm_init() function cannot be called from GRUB_MOD_INIT() since
+it does not find the device nodes upon module initialization and
+therefore the call to tpm_init() must be deferred to grub_tpm_measure().
 
-CAS can do an enormous amount of things on a PAPR platform: as well as
-asking for memory, you can set the supported processor level, the interrupt
-controller, hash vs radix mmu, and so on.
+For vTPM support to work on PowerVM, system driver levels 1010.30
+or 1020.00 are required.
 
-If:
+Note: Previous versions of firmware levels with the 2hash-ext-log
+API call have a bug that, once this API call is invoked, has the
+effect of disabling the vTPM driver under Linux causing an error
+message to be displayed in the Linux kernel log. Those users will
+have to update their machines to the firmware levels mentioned
+above.
 
- - we are running under what we think is PowerVM (compatible property of /
-   begins with "IBM"), and
-
- - the full amount of RMA is less than 512MB (as determined by the reg
-   property of /memory)
-
-then call CAS as follows: (refer to the Linux on Power Architecture
-Reference, LoPAR, which is public, at B.5.2.3):
-
- - Use the "any" PVR value and supply 2 option vectors.
-
- - Set option vector 1 (PowerPC Server Processor Architecture Level)
-   to "ignore".
-
- - Set option vector 2 with default or Linux-like options, including a
-   min-rma-size of 512MB.
-
- - Set option vector 3 to request Floating Point, VMX and Decimal Floating
-   point, but don't abort the boot if we can't get them.
-
- - Set option vector 4 to request a minimum VP percentage to 1%, which is
-   what Linux requests, and is below the default of 10%. Without this,
-   some systems with very large or very small configurations fail to boot.
-
-This will cause a CAS reboot and the partition will restart with 512MB
-of RMA. Importantly, grub will notice the 512MB and not call CAS again.
-
-Notes about the choices of parameters:
-
- - A partition can be configured with only 256MB of memory, which would
-   mean this request couldn't be satisfied, but PFW refuses to load with
-   only 256MB of memory, so it's a bit moot. SLOF will run fine with 256MB,
-   but we will never call CAS under qemu/SLOF because /compatible won't
-   begin with "IBM".)
-
- - unspecified CAS vectors take on default values. Some of these values
-   might restrict the ability of certain hardware configurations to boot.
-   This is why we need to specify the VP percentage in vector 4, which is
-   in turn why we need to specify vector 3.
-
-Finally, we should have enough memory to verify a kernel, and we will
-reach Linux. One of the first things Linux does while still running under
-OpenFirmware is to call CAS with a much fuller set of options (including
-asking for 512MB of memory). Linux includes a much more restrictive set of
-PVR values and processor support levels, and this CAS invocation will likely
-induce another reboot. On this reboot grub will again notice the higher RMA,
-and not call CAS. We will get to Linux again, Linux will call CAS again, but
-because the values are now set for Linux this will not induce another CAS
-reboot and we will finally boot all the way to userspace.
-
-On all subsequent boots, everything will be configured with 512MB of RMA,
-so there will be no further CAS reboots from grub. (phyp is super sticky
-with the RMA size - it persists even on cold boots. So if you've ever booted
-Linux in a partition, you'll probably never have grub call CAS. It'll only
-ever fire the first time a partition loads grub, or if you deliberately lower
-the amount of memory your partition has below 512MB.)
-
-Signed-off-by: Daniel Axtens <dja@axtens.net>
+Cc: Eric Snowberg <eric.snowberg@oracle.com>
 Signed-off-by: Stefan Berger <stefanb@linux.ibm.com>
+Signed-off-by: Daniel Axtens <dja@axtens.net>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/kern/ieee1275/cmain.c  |   5 +
- grub-core/kern/ieee1275/init.c   | 165 +++++++++++++++++++++++++++++++
- include/grub/ieee1275/ieee1275.h |  10 ++
- 3 files changed, 180 insertions(+)
+ docs/grub.texi                        |   3 +-
+ grub-core/Makefile.core.def           |   7 ++
+ grub-core/commands/ieee1275/ibmvtpm.c | 155 ++++++++++++++++++++++++++
+ include/grub/ieee1275/ieee1275.h      |   3 +
+ 4 files changed, 167 insertions(+), 1 deletion(-)
+ create mode 100644 grub-core/commands/ieee1275/ibmvtpm.c
 
-diff --git a/grub-core/kern/ieee1275/cmain.c b/grub-core/kern/ieee1275/cmain.c
-index 4442b6a83..400d85d28 100644
---- a/grub-core/kern/ieee1275/cmain.c
-+++ b/grub-core/kern/ieee1275/cmain.c
-@@ -123,6 +123,11 @@ grub_ieee1275_find_options (void)
- 	      break;
- 	    }
- 	}
-+
-+#if defined(__powerpc__)
-+      if (grub_strncmp (tmp, "IBM,", 4) == 0)
-+	grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_CAN_TRY_CAS_FOR_MORE_MEMORY);
-+#endif
-     }
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 659885388..a3e9ce2d1 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -6525,7 +6525,8 @@ tpm module is loaded. As such it is recommended that the tpm module be built
+ into @file{core.img} in order to avoid a potential gap in measurement between
+ @file{core.img} being loaded and the tpm module being loaded.
  
-   if (is_smartfirmware)
-diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
-index 2adf4fdfc..0bc571e3e 100644
---- a/grub-core/kern/ieee1275/init.c
-+++ b/grub-core/kern/ieee1275/init.c
-@@ -200,11 +200,176 @@ heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
-   return 0;
- }
+-Measured boot is currently only supported on EFI platforms.
++Measured boot is currently only supported on EFI and IBM IEEE1275 PowerPC
++platforms.
  
-+/*
-+ * How much memory does OF believe it has? (regardless of whether
-+ * it's accessible or not)
-+ */
-+static grub_err_t
-+grub_ieee1275_total_mem (grub_uint64_t *total)
-+{
-+  grub_ieee1275_phandle_t root;
-+  grub_ieee1275_phandle_t memory;
-+  grub_uint32_t reg[4];
-+  grub_ssize_t reg_size;
-+  grub_uint32_t address_cells = 1;
-+  grub_uint32_t size_cells = 1;
-+  grub_uint64_t size;
-+
-+  /* If we fail to get to the end, report 0. */
-+  *total = 0;
-+
-+  /* Determine the format of each entry in `reg'.  */
-+  if (grub_ieee1275_finddevice ("/", &root))
-+    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "couldn't find / node");
-+  if (grub_ieee1275_get_integer_property (root, "#address-cells", &address_cells,
-+					  sizeof (address_cells), 0))
-+    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "couldn't examine #address-cells");
-+  if (grub_ieee1275_get_integer_property (root, "#size-cells", &size_cells,
-+					  sizeof (size_cells), 0))
-+    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "couldn't examine #size-cells");
-+
-+  if (size_cells > address_cells)
-+    address_cells = size_cells;
-+
-+  /* Load `/memory/reg'.  */
-+  if (grub_ieee1275_finddevice ("/memory", &memory))
-+    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "couldn't find /memory node");
-+  if (grub_ieee1275_get_integer_property (memory, "reg", reg,
-+					  sizeof (reg), &reg_size))
-+    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "couldn't examine /memory/reg property");
-+  if (reg_size < 0 || (grub_size_t) reg_size > sizeof (reg))
-+    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "/memory response buffer exceeded");
-+
-+  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_BROKEN_ADDRESS_CELLS))
-+    {
-+      address_cells = 1;
-+      size_cells = 1;
-+    }
-+
-+  /* Decode only the size */
-+  size = reg[address_cells];
-+  if (size_cells == 2)
-+    size = (size << 32) | reg[address_cells + 1];
-+
-+  *total = size;
-+
-+  return grub_errno;
-+}
-+
-+#if defined(__powerpc__)
-+
-+/* See PAPR or arch/powerpc/kernel/prom_init.c */
-+struct option_vector2
-+{
-+  grub_uint8_t byte1;
-+  grub_uint16_t reserved;
-+  grub_uint32_t real_base;
-+  grub_uint32_t real_size;
-+  grub_uint32_t virt_base;
-+  grub_uint32_t virt_size;
-+  grub_uint32_t load_base;
-+  grub_uint32_t min_rma;
-+  grub_uint32_t min_load;
-+  grub_uint8_t min_rma_percent;
-+  grub_uint8_t max_pft_size;
-+} GRUB_PACKED;
-+
-+struct pvr_entry
-+{
-+  grub_uint32_t mask;
-+  grub_uint32_t entry;
+ @node Lockdown
+ @section Lockdown when booting on a secure setup
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 6d30fd11f..038797ee9 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1133,6 +1133,13 @@ module = {
+   enable = powerpc_ieee1275;
+ };
+ 
++module = {
++  name = tpm;
++  common = commands/tpm.c;
++  ieee1275 = commands/ieee1275/ibmvtpm.c;
++  enable = powerpc_ieee1275;
 +};
 +
-+struct cas_vector
-+{
-+  struct
-+  {
-+    struct pvr_entry terminal;
-+  } pvr_list;
-+  grub_uint8_t num_vecs;
-+  grub_uint8_t vec1_size;
-+  grub_uint8_t vec1;
-+  grub_uint8_t vec2_size;
-+  struct option_vector2 vec2;
-+  grub_uint8_t vec3_size;
-+  grub_uint16_t vec3;
-+  grub_uint8_t vec4_size;
-+  grub_uint16_t vec4;
-+} GRUB_PACKED;
-+
+ module = {
+   name = terminal;
+   common = commands/terminal.c;
+diff --git a/grub-core/commands/ieee1275/ibmvtpm.c b/grub-core/commands/ieee1275/ibmvtpm.c
+new file mode 100644
+index 000000000..239942d27
+--- /dev/null
++++ b/grub-core/commands/ieee1275/ibmvtpm.c
+@@ -0,0 +1,155 @@
 +/*
-+ * Call ibm,client-architecture-support to try to get more RMA.
-+ * We ask for 512MB which should be enough to verify a distro kernel.
-+ * We ignore most errors: if we don't succeed we'll proceed with whatever
-+ * memory we have.
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022  Free Software Foundation, Inc.
++ *  Copyright (C) 2022  IBM Corporation
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ *
++ *  IBM vTPM support code.
 + */
++
++#include <grub/err.h>
++#include <grub/types.h>
++#include <grub/tpm.h>
++#include <grub/ieee1275/ieee1275.h>
++#include <grub/mm.h>
++#include <grub/misc.h>
++
++static grub_ieee1275_ihandle_t tpm_ihandle;
++static grub_uint8_t tpm_version;
++
++#define IEEE1275_IHANDLE_INVALID ((grub_ieee1275_ihandle_t) 0)
++
 +static void
-+grub_ieee1275_ibm_cas (void)
++tpm_get_tpm_version (void)
 +{
-+  int rc;
-+  grub_ieee1275_ihandle_t root;
-+  struct cas_args
++  grub_ieee1275_phandle_t vtpm;
++  char buffer[20];
++
++  if (!grub_ieee1275_finddevice ("/vdevice/vtpm", &vtpm) &&
++      !grub_ieee1275_get_property (vtpm, "compatible", buffer,
++				   sizeof (buffer), NULL) &&
++      !grub_strcmp (buffer, "IBM,vtpm20"))
++    tpm_version = 2;
++}
++
++static grub_err_t
++tpm_init (void)
++{
++  static int init_success = 0;
++
++  if (!init_success)
++    {
++      if (grub_ieee1275_open ("/vdevice/vtpm", &tpm_ihandle) < 0)
++	{
++	  tpm_ihandle = IEEE1275_IHANDLE_INVALID;
++	  return GRUB_ERR_UNKNOWN_DEVICE;
++	}
++
++      init_success = 1;
++
++      tpm_get_tpm_version ();
++    }
++
++  return GRUB_ERR_NONE;
++}
++
++static int
++ibmvtpm_2hash_ext_log (grub_uint8_t pcrindex,
++		       grub_uint32_t eventtype,
++		       const char *description,
++		       grub_size_t description_size,
++		       void *buf, grub_size_t size)
++{
++  struct tpm_2hash_ext_log
 +  {
 +    struct grub_ieee1275_common_hdr common;
 +    grub_ieee1275_cell_t method;
-+    grub_ieee1275_ihandle_t ihandle;
-+    grub_ieee1275_cell_t cas_addr;
-+    grub_ieee1275_cell_t result;
-+  } args;
-+  struct cas_vector vector =
-+  {
-+    .pvr_list = { { 0x00000000, 0xffffffff } }, /* any processor */
-+    .num_vecs = 4 - 1,
-+    .vec1_size = 0,
-+    .vec1 = 0x80, /* ignore */
-+    .vec2_size = 1 + sizeof (struct option_vector2) - 2,
-+    .vec2 = {
-+      0, 0, -1, -1, -1, -1, -1, 512, -1, 0, 48
-+    },
-+    .vec3_size = 2 - 1,
-+    .vec3 = 0x00e0, /* ask for FP + VMX + DFP but don't halt if unsatisfied */
-+    .vec4_size = 2 - 1,
-+    .vec4 = 0x0001, /* set required minimum capacity % to the lowest value */
++    grub_ieee1275_cell_t ihandle;
++    grub_ieee1275_cell_t size;
++    grub_ieee1275_cell_t buf;
++    grub_ieee1275_cell_t description_size;
++    grub_ieee1275_cell_t description;
++    grub_ieee1275_cell_t eventtype;
++    grub_ieee1275_cell_t pcrindex;
++    grub_ieee1275_cell_t catch_result;
++    grub_ieee1275_cell_t rc;
 +  };
++  struct tpm_2hash_ext_log args;
 +
-+  INIT_IEEE1275_COMMON (&args.common, "call-method", 3, 2);
-+  args.method = (grub_ieee1275_cell_t) "ibm,client-architecture-support";
-+  rc = grub_ieee1275_open ("/", &root);
-+  if (rc)
-+    {
-+      grub_error (GRUB_ERR_IO, "could not open root when trying to call CAS");
-+      return;
-+    }
-+  args.ihandle = root;
-+  args.cas_addr = (grub_ieee1275_cell_t) &vector;
++  INIT_IEEE1275_COMMON (&args.common, "call-method", 8, 2);
++  args.method = (grub_ieee1275_cell_t) "2hash-ext-log";
++  args.ihandle = tpm_ihandle;
++  args.pcrindex = pcrindex;
++  args.eventtype = eventtype;
++  args.description = (grub_ieee1275_cell_t) description;
++  args.description_size = description_size;
++  args.buf = (grub_ieee1275_cell_t) buf;
++  args.size = (grub_ieee1275_cell_t) size;
 +
-+  grub_printf ("Calling ibm,client-architecture-support from grub...");
-+  IEEE1275_CALL_ENTRY_FN (&args);
-+  grub_printf ("done\n");
++  if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
++    return -1;
 +
-+  grub_ieee1275_close (root);
++  /*
++   * catch_result is set if firmware does not support 2hash-ext-log
++   * rc is GRUB_IEEE1275_CELL_FALSE (0) on failure
++   */
++  if ((args.catch_result) || args.rc == GRUB_IEEE1275_CELL_FALSE)
++    return -1;
++
++  return 0;
 +}
 +
-+#endif /* __powerpc__ */
++static grub_err_t
++tpm2_log_event (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
++		const char *description)
++{
++  static int error_displayed = 0;
++  int rc;
 +
- static void
- grub_claim_heap (void)
- {
-   unsigned long total = 0;
- 
-+#if defined(__powerpc__)
-+  if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_CAN_TRY_CAS_FOR_MORE_MEMORY))
++  rc = ibmvtpm_2hash_ext_log (pcr, EV_IPL,
++			      description, grub_strlen(description) + 1,
++			      buf, size);
++  if (rc && !error_displayed)
 +    {
-+      grub_uint64_t rma_size;
-+      grub_err_t err;
-+
-+      err = grub_ieee1275_total_mem (&rma_size);
-+      /* if we have an error, don't call CAS, just hope for the best */
-+      if (err == GRUB_ERR_NONE && rma_size < (512 * 1024 * 1024))
-+	grub_ieee1275_ibm_cas ();
++      error_displayed++;
++      return grub_error (GRUB_ERR_BAD_DEVICE,
++			 "2HASH-EXT-LOG failed: Firmware is likely too old.\n");
 +    }
-+#endif
 +
-   grub_machine_mmap_iterate (heap_init, &total);
- }
- #endif
++  return GRUB_ERR_NONE;
++}
++
++grub_err_t
++grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
++		  const char *description)
++{
++  /*
++   * Call tpm_init() 'late' rather than from GRUB_MOD_INIT() so that device nodes
++   * can be found.
++   */
++  grub_err_t err = tpm_init ();
++
++  /* Absence of a TPM isn't a failure. */
++  if (err != GRUB_ERR_NONE)
++    return GRUB_ERR_NONE;
++
++  grub_dprintf ("tpm", "log_event, pcr = %d, size = 0x%" PRIxGRUB_SIZE ", %s\n",
++		pcr, size, description);
++
++  if (tpm_version == 2)
++    return tpm2_log_event (buf, size, pcr, description);
++
++  return GRUB_ERR_NONE;
++}
 diff --git a/include/grub/ieee1275/ieee1275.h b/include/grub/ieee1275/ieee1275.h
-index f53228703..77e4e61e5 100644
+index 77e4e61e5..9f669fbee 100644
 --- a/include/grub/ieee1275/ieee1275.h
 +++ b/include/grub/ieee1275/ieee1275.h
-@@ -128,6 +128,16 @@ enum grub_ieee1275_flag
-   GRUB_IEEE1275_FLAG_CURSORONOFF_ANSI_BROKEN,
+@@ -24,6 +24,9 @@
+ #include <grub/types.h>
+ #include <grub/machine/ieee1275.h>
  
-   GRUB_IEEE1275_FLAG_RAW_DEVNAMES,
++#define GRUB_IEEE1275_CELL_FALSE       ((grub_ieee1275_cell_t) 0)
++#define GRUB_IEEE1275_CELL_TRUE        ((grub_ieee1275_cell_t) -1)
 +
-+#if defined(__powerpc__)
-+  /*
-+   * On PFW, the first time we boot a Linux partition, we may only get 256MB of
-+   * real memory area, even if the partition has more memory. Set this flag if
-+   * we think we're running under PFW. Then, if this flag is set, and the RMA is
-+   * only 256MB in size, try asking for more with CAS.
-+   */
-+  GRUB_IEEE1275_FLAG_CAN_TRY_CAS_FOR_MORE_MEMORY,
-+#endif
- };
- 
- extern int EXPORT_FUNC(grub_ieee1275_test_flag) (enum grub_ieee1275_flag flag);
+ struct grub_ieee1275_mem_region
+ {
+   unsigned int start;
 -- 
 2.25.1
 
