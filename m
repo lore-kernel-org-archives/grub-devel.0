@@ -1,101 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pNG9k-0000rT-Vq
-	for mharc-grub-devel@gnu.org; Wed, 01 Feb 2023 11:40:20 -0500
+	id 1pNLPz-0001fD-5R
+	for mharc-grub-devel@gnu.org; Wed, 01 Feb 2023 17:17:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1pNG9i-0000oy-81
- for grub-devel@gnu.org; Wed, 01 Feb 2023 11:40:18 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1pNG9f-0005th-SU
- for grub-devel@gnu.org; Wed, 01 Feb 2023 11:40:18 -0500
-Received: from pps.filterd (m0098399.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 311GFTFl003507; Wed, 1 Feb 2023 16:40:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=message-id : date :
- subject : to : cc : references : from : in-reply-to : content-type :
- content-transfer-encoding : mime-version; s=pp1;
- bh=MjKgeug7IcwlpsG6z00Hj1aQ5/ReLN/gIc4i14D2QNc=;
- b=aFAZ03LNaICCrv3ohdjoYDZnkAd1tSPtX+HS16nBBkF3pP4tfycltRpvzHaUv5RihNtO
- ok067pW4+esEQ2lXXaTTydXsVKFO22W1UkdriNXNqH/BKXeW739RdW4y9iVGBo2MtNbO
- CxFXpsk5k+qU/KguthpsgdF/+XF7A5wHQwf0O3uJU7ysGviMc6iETiB98OOLlam+0SNT
- /ADlq4gKdkTIzPcw00OgnMsPtc7jmVKjz9tFrXdz6HnIChLxZSxs2TgrupdpQB+ZeZ9U
- jPse7k0sXqVlFRt5VuZ5I9B6TKyT2BxSDsc/D6xqbNr3chWk3Z48wllmXd5cQltXa0oP uw== 
-Received: from pps.reinject (localhost [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3nfueq0ppt-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 01 Feb 2023 16:40:06 +0000
-Received: from m0098399.ppops.net (m0098399.ppops.net [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 311GG2qW004649;
- Wed, 1 Feb 2023 16:40:06 GMT
-Received: from ppma04wdc.us.ibm.com (1a.90.2fa9.ip4.static.sl-reverse.com
- [169.47.144.26])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3nfueq0pnj-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 01 Feb 2023 16:40:05 +0000
-Received: from pps.filterd (ppma04wdc.us.ibm.com [127.0.0.1])
- by ppma04wdc.us.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 311DSopW028521;
- Wed, 1 Feb 2023 16:40:04 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([9.208.129.119])
- by ppma04wdc.us.ibm.com (PPS) with ESMTPS id 3ncvuyprqq-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 01 Feb 2023 16:40:04 +0000
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com
- [10.39.53.228])
- by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 311Ge1Sq38339244
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 1 Feb 2023 16:40:01 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 5015958066;
- Wed,  1 Feb 2023 16:40:01 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 1D1E158063;
- Wed,  1 Feb 2023 16:40:00 +0000 (GMT)
-Received: from [9.47.158.152] (unknown [9.47.158.152])
- by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Wed,  1 Feb 2023 16:39:59 +0000 (GMT)
-Message-ID: <5b14e160-6579-f4fb-6b92-353dd27904f1@linux.ibm.com>
-Date: Wed, 1 Feb 2023 11:39:59 -0500
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.6.0
-Subject: Re: [PATCH v3 4/6] ieee1275: implement vec5 for cas negotiation
-Content-Language: en-US
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Robbie Harwood <rharwood@redhat.com>, dkiper@net-space.pl
-Cc: development@efficientek.com, diegodo@linux.vnet.ibm.com, dja@axtens.net,
- sudhakar@linux.ibm.com, nasastry@in.ibm.com,
- Avnish Chouhan <avnish@linux.vnet.ibm.com>, AVNISH.CHOUHAN@ibm.com
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1pNLPw-0001et-N0
+ for grub-devel@gnu.org; Wed, 01 Feb 2023 17:17:24 -0500
+Received: from mail-qt1-x833.google.com ([2607:f8b0:4864:20::833])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1pNLPt-0000xj-49
+ for grub-devel@gnu.org; Wed, 01 Feb 2023 17:17:23 -0500
+Received: by mail-qt1-x833.google.com with SMTP id bb40so46588qtb.2
+ for <grub-devel@gnu.org>; Wed, 01 Feb 2023 14:17:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=4mrpFvT4IJ3cLFqm7lPjjnOJIb8SarHVQYA5h1NSsn8=;
+ b=ucfPw160ktaKxfnNJVRrud8x0xSSWsOcipdaLw6mSXk3im9mh/KW1rgakZoNPg9qKU
+ tXEZVCY48pG7grNB1JoOukNqKHXzKB734wFh1zz6/6SH58WWTm6tlvfIg5Ga4CYNK9Jx
+ h9WAi7FBy5mDmDu7grh7F0IR1cM9UeZbzP5nY8CsoF5Ht7wpnD4QCrUozx11ihD77bwP
+ sTxcdbWXUX04HmgzTzxgU+n1ZDYKUQgK9xYRFqj8hIG2m9Cx+qB4irmDQ+AivCgcwd5R
+ 0j2SbKB1h2zc4qkGH3jYtQCzteFLW2+BbZmx2KF0LAFVYfm5LeZr5K+OwWtYOjDzQ5Oh
+ BKAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=4mrpFvT4IJ3cLFqm7lPjjnOJIb8SarHVQYA5h1NSsn8=;
+ b=29K9pgycIkasE4KZipUcXUKcROAwFl4Ky7E2WSl5VEj1PsLU1YwFTwiR5Wi6IDdK2O
+ PadUcFDK1HGohblv0CBzoXlTVbEsOC59FMj9IQfo+WVy1kIfFX5GH54imMwWPDT+0qMJ
+ oyBrIWHPnkY/gD4fvOhIS0AnqaB3VZ8OBfScGxSMXy+tpgI7U2j7Djuf8wbr3jn6MEUh
+ HSVj4Ruwmi7PkTnXFvhDr3BVpV5DW2SRBB+Gia36hGEF1Yi5vsxT3XFBOboe98heCxj3
+ 1kCdJBlTOb7z6G3hVe4X0tQZ5dbRPrKu7UsDjz+R/lEWs1tcqJGjF7imbwVhNiAEZoGM
+ 2j3Q==
+X-Gm-Message-State: AO0yUKWPdJYvPlf825CssWnon5Kff30JEEfONdPvZ1RLTWNSdNwFPq8/
+ TU3VQWi3krQDF/NNWVL0IMqy9A==
+X-Google-Smtp-Source: AK7set9jm0voZEUvM8gzFix5mIG8dPDqa0o6lFF31sKyEMh/FZpd85a4mozaRfPgnjz89fzMQxmmgg==
+X-Received: by 2002:ac8:5c55:0:b0:3b8:674c:6c18 with SMTP id
+ j21-20020ac85c55000000b003b8674c6c18mr7379700qtj.45.1675289838723; 
+ Wed, 01 Feb 2023 14:17:18 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id
+ ej10-20020a05622a4f8a00b003b2ea9b76d0sm2349830qtb.34.2023.02.01.14.15.21
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 01 Feb 2023 14:15:46 -0800 (PST)
+Date: Wed, 1 Feb 2023 16:14:52 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Stefan Berger <stefanb@linux.ibm.com>
+Cc: grub-devel@gnu.org, dkiper@net-space.pl, diegodo@linux.vnet.ibm.com,
+ dja@axtens.net, sudhakar@linux.ibm.com, nasastry@in.ibm.com, Daniel Kiper
+ <daniel.kiper@oracle.com>
+Subject: Re: [PATCH v3 5/6] Add memtool module with memory allocation
+ stress-test
+Message-ID: <20230201161125.755e7b78@crass-HP-ZBook-15-G2>
+In-Reply-To: <20230130191621.3518274-6-stefanb@linux.ibm.com>
 References: <20230130191621.3518274-1-stefanb@linux.ibm.com>
- <20230130191621.3518274-5-stefanb@linux.ibm.com> <jlgzg9x9xyg.fsf@redhat.com>
-From: Stefan Berger <stefanb@linux.ibm.com>
-In-Reply-To: <jlgzg9x9xyg.fsf@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: 3MqUc9GqoLM3kmEl3w1vUrzU6NutKuar
-X-Proofpoint-ORIG-GUID: VdDo9wfeBG8vbo_0waM3rEPo2hXvfzJT
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-UnRewURL: 0 URL was un-rewritten
+ <20230130191621.3518274-6-stefanb@linux.ibm.com>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.219,Aquarius:18.0.930,Hydra:6.0.562,FMLib:17.11.122.1
- definitions=2023-02-01_04,2023-01-31_01,2022-06-22_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0
- suspectscore=0 bulkscore=0 malwarescore=0 lowpriorityscore=0 mlxscore=0
- priorityscore=1501 spamscore=0 mlxlogscore=999 phishscore=0 adultscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2212070000
- definitions=main-2302010141
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=stefanb@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.09, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::833;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x833.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -109,54 +85,264 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Feb 2023 16:40:18 -0000
+X-List-Received-Date: Wed, 01 Feb 2023 22:17:24 -0000
 
+On Mon, 30 Jan 2023 14:16:20 -0500
+Stefan Berger <stefanb@linux.ibm.com> wrote:
 
+> From: Daniel Axtens <dja@axtens.net>
+> 
+> When working on memory, it's nice to be able to test your work.
+> 
+> Add a memtest module. When compiled with --enable-mm-debug, it exposes
+> 3 commands:
+> 
+>  * lsmem - print all allocations and free space in all regions
+>  * lsfreemem - print free space in all regions
+> 
+>  * stress_big_allocs - stress test large allocations:
+>   - how much memory can we allocate in one chunk?
+>   - how many 1MB chunks can we allocate?
+>   - check that gap-filling works with a 1MB aligned 900kB alloc + a
+>      100kB alloc.
+> 
+> Signed-off-by: Daniel Axtens <dja@axtens.net>
+> Signed-off-by: Stefan Berger <stefanb@linux.ibm.com>
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> ---
+>  configure.ac                  |   1 +
+>  grub-core/Makefile.core.def   |   6 ++
+>  grub-core/commands/memtools.c | 160
+> ++++++++++++++++++++++++++++++++++ grub-core/kern/mm.c           |
+> 4 + 4 files changed, 171 insertions(+)
+>  create mode 100644 grub-core/commands/memtools.c
+> 
+> diff --git a/configure.ac b/configure.ac
+> index 93626b798..ca42ff8f7 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -1520,6 +1520,7 @@ else
+>    MM_DEBUG=0
+>  fi
+>  AC_SUBST([MM_DEBUG])
+> +AM_CONDITIONAL([COND_MM_DEBUG], [test x$MM_DEBUG = x1])
+>  
+>  AC_ARG_ENABLE([cache-stats],
+>  	      AS_HELP_STRING([--enable-cache-stats],
+> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> index 71093a100..6d30fd11f 100644
+> --- a/grub-core/Makefile.core.def
+> +++ b/grub-core/Makefile.core.def
+> @@ -2548,3 +2548,9 @@ module = {
+>    common = commands/i386/wrmsr.c;
+>    enable = x86;
+>  };
+> +
+> +module = {
+> +  name = memtools;
+> +  common = commands/memtools.c;
+> +  condition = COND_MM_DEBUG;
+> +};
+> diff --git a/grub-core/commands/memtools.c
+> b/grub-core/commands/memtools.c new file mode 100644
+> index 000000000..3471e5941
+> --- /dev/null
+> +++ b/grub-core/commands/memtools.c
+> @@ -0,0 +1,160 @@
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2022 Free Software Foundation, Inc.
+> + *  Copyright (C) 2022 IBM Corporation
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as
+> published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + */
+> +
+> +#include <config.h>
+> +#include <grub/dl.h>
+> +#include <grub/misc.h>
+> +#include <grub/command.h>
+> +#include <grub/i18n.h>
+> +#include <grub/memory.h>
+> +#include <grub/mm.h>
+> +
+> +GRUB_MOD_LICENSE ("GPLv3+");
+> +
+> +#ifdef MM_DEBUG
 
-On 2/1/23 11:01, Robbie Harwood wrote:
-> Stefan Berger <stefanb@linux.ibm.com> writes:
-> 
->> +    .vec5_size = 1 + sizeof (struct option_vector5) - 2,
->> +    .vec5 = {
->> +      0, 0, 0, 0, 0, 0, 0, 0, 256
->> +    }
-> 
-> Hi Stefan and Diego, are you able to speak to vec5 setting?
+Since you added the line "condition = COND_MM_DEBUG;" to
+grub-core/Makefile.core.def above. Are these "#ifdef MM_DEBUG" lines in
+this file needed? And if they still are needed, why? I think we should
+try to get rid of them.
 
-I cannot speak to it *at all*.
+Glenn
 
-
-> 
-> I have been talking with Avnish Chouhan (CC'd) downstream and requested
-> they sync with you, but this patch doesn't seem to have their changes.
-> 
-> They have proposed two different changes.  The first, which I'm
-> currently carrying, is
-> https://github.com/rhboot/grub2/commit/c2e640266247e3e0d3268f5ef20a734f5800f577
-> which sets
-> 
->      .vec5 = { -1, -1, -1, -1, -1, -1, -1, -1, 256 }
-> 
-> while the latest proposal is
-> https://gist.github.com/frozencemetery/b36d8ee9b6282645fac52bf5a010b439
-> which sets
-> 
->      .vec5 = { 0, 192, 0, 128, 0, 0, 0, 0, 256 }
-> 
-> Obviously I can't ship all three at once.  As I'm not an expert on cas,
-> could you all please unify this into a single suggestion we can ship
-> upstream and down?
-> 
-> (If it helps, I believe these are IBM bugs
-> https://bugzilla.linux.ibm.com/show_bug.cgi?id=200825 and
-> https://bugzilla.linux.ibm.com/show_bug.cgi?id=200213 )
-> 
-> Be well,
-> --Robbie
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> +
+> +static grub_err_t
+> +grub_cmd_lsmem (grub_command_t cmd __attribute__ ((unused)),
+> +		 int argc __attribute__ ((unused)),
+> +		 char **args __attribute__ ((unused)))
+> +
+> +{
+> +#ifndef GRUB_MACHINE_EMU
+> +  grub_mm_dump (0);
+> +#endif
+> +
+> +  return 0;
+> +}
+> +
+> +static grub_err_t
+> +grub_cmd_lsfreemem (grub_command_t cmd __attribute__ ((unused)),
+> +		    int argc __attribute__ ((unused)),
+> +		    char **args __attribute__ ((unused)))
+> +
+> +{
+> +#ifndef GRUB_MACHINE_EMU
+> +  grub_mm_dump_free ();
+> +#endif
+> +
+> +  return 0;
+> +}
+> +
+> +
+> +static grub_err_t
+> +grub_cmd_stress_big_allocs (grub_command_t cmd __attribute__
+> ((unused)),
+> +			    int argc __attribute__ ((unused)),
+> +			    char **args __attribute__ ((unused)))
+> +{
+> +  int i, max_mb, blocks_alloced;
+> +  void *mem;
+> +  void **blocklist;
+> +
+> +  grub_printf ("Test 1: increasingly sized allocs to 1GB block\n");
+> +  for (i = 1; i < 1024; i++)
+> +    {
+> +      grub_printf ("%4d MB . ", i);
+> +      mem = grub_malloc (i * 1024 * 1024);
+> +      if (mem == NULL)
+> +	{
+> +	  grub_printf ("failed\n");
+> +	  break;
+> +	}
+> +      else
+> +	grub_free (mem);
+> +
+> +      if (i % 7 == 0)
+> +	grub_printf ("\n");
+> +    }
+> +
+> +  max_mb = i - 1;
+> +  grub_printf ("\nMax sized allocation we did was %d MB\n", max_mb);
+> +
+> +  grub_printf ("\nTest 2: 1MB at a time, max 4GB\n");
+> +  blocklist = grub_calloc (4096, sizeof (void *));
+> +  for (i = 0; i < 4096; i++)
+> +    {
+> +      blocklist[i] = grub_malloc (1024 * 1024);
+> +      if (blocklist[i] == NULL)
+> +	{
+> +	  grub_printf ("Ran out of memory at iteration %d\n", i);
+> +	  break;
+> +	}
+> +    }
+> +  blocks_alloced = i;
+> +  for (i = 0; i < blocks_alloced; i++)
+> +    grub_free (blocklist[i]);
+> +
+> +  grub_printf ("\nTest 3: 1MB aligned 900kB + 100kB\n");
+> +  /* grub_mm_debug=1;*/
+> +  for (i = 0; i < 4096; i += 2)
+> +    {
+> +      blocklist[i] = grub_memalign (1024 * 1024, 900 * 1024);
+> +      if (blocklist[i] == NULL)
+> +	{
+> +	  grub_printf ("Failed big allocation, iteration %d\n", i);
+> +	  blocks_alloced = i;
+> +	  break;
+> +	}
+> +
+> +      blocklist[i + 1] = grub_malloc (100 * 1024);
+> +      if (blocklist[i + 1] == NULL)
+> +	{
+> +	  grub_printf ("Failed small allocation, iteration %d\n", i);
+> +	  blocks_alloced = i + 1;
+> +	  break;
+> +	}
+> +      grub_printf (".");
+> +    }
+> +  for (i = 0; i < blocks_alloced; i++)
+> +    grub_free (blocklist[i]);
+> +
+> +  grub_free (blocklist);
+> +
+> +#if defined(__powerpc__)
+> +  grub_printf ("\nA reboot may now be required.\n");
+> +#endif
+> +
+> +  grub_errno = GRUB_ERR_NONE;
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +static grub_command_t cmd_lsmem, cmd_lsfreemem, cmd_sba;
+> +
+> +#endif /* MM_DEBUG */
+> +
+> +GRUB_MOD_INIT (memtools)
+> +{
+> +#ifdef MM_DEBUG
+> +  cmd_lsmem = grub_register_command ("lsmem", grub_cmd_lsmem,
+> +				     0, N_("List free and allocated
+> memory blocks."));
+> +  cmd_lsfreemem = grub_register_command ("lsfreemem",
+> grub_cmd_lsfreemem,
+> +					 0, N_("List free memory
+> blocks."));
+> +  cmd_sba = grub_register_command ("stress_big_allocs",
+> grub_cmd_stress_big_allocs,
+> +				   0, N_("Stress test large
+> allocations.")); +#endif
+> +}
+> +
+> +GRUB_MOD_FINI (memtools)
+> +{
+> +#ifdef MM_DEBUG
+> +  grub_unregister_command (cmd_lsmem);
+> +  grub_unregister_command (cmd_lsfreemem);
+> +  grub_unregister_command (cmd_sba);
+> +#endif
+> +}
+> diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
+> index 94eb29108..792ab0a83 100644
+> --- a/grub-core/kern/mm.c
+> +++ b/grub-core/kern/mm.c
+> @@ -734,6 +734,8 @@ grub_mm_dump_free (void)
+>      {
+>        grub_mm_header_t p;
+>  
+> +      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r,
+> r->size); +
+>        /* Follow the free list.  */
+>        p = r->first;
+>        do
+> @@ -761,6 +763,8 @@ grub_mm_dump (unsigned lineno)
+>      {
+>        grub_mm_header_t p;
+>  
+> +      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r,
+> r->size); +
+>        for (p = (grub_mm_header_t) ALIGN_UP ((grub_addr_t) (r + 1),
+>  					    GRUB_MM_ALIGN);
+>  	   (grub_addr_t) p < (grub_addr_t) (r+1) + r->size;
 
