@@ -1,88 +1,83 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pMZeB-0005UI-7o
-	for mharc-grub-devel@gnu.org; Mon, 30 Jan 2023 14:16:55 -0500
+	id 1pNFYO-0004yI-7a
+	for mharc-grub-devel@gnu.org; Wed, 01 Feb 2023 11:01:44 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1pMZe4-0005RI-Dp
- for grub-devel@gnu.org; Mon, 30 Jan 2023 14:16:48 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1pNFYL-0004y1-UI
+ for grub-devel@gnu.org; Wed, 01 Feb 2023 11:01:41 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1pMZe2-0004rZ-Nt
- for grub-devel@gnu.org; Mon, 30 Jan 2023 14:16:48 -0500
-Received: from pps.filterd (m0187473.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 30UIOKRD025012; Mon, 30 Jan 2023 19:16:43 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=from : to : cc : subject
- : date : message-id : in-reply-to : references : mime-version :
- content-transfer-encoding; s=pp1;
- bh=d120UPkPd8yEpIP4G3TAxIXlNDhl++bezEWZn117INw=;
- b=Ho8tAYUH+tVkGyzgiUgDMG1D3eJsBA96nlCICh+cedHGvBJcVwVfil+DygkYgpm5cYXD
- nFcGcpQM2JWsgakRPwvcDH7DXf/8aOhh5kPaKVcFKwPHehDGy2atwudihLsxXwg14Rtm
- UjvUoKVFvp6za15i18YEtg7GxRyLefeIK4gYEJSIbDuxzjtkcUZItEHvs9yGJuV4tblJ
- ymqysgHVGBoypZH/9nkaiIfB22vhPD7cwwKwAr+W3bqRATo+RQ6paKwhh222YvUtFMcJ
- CWwi6gM6WT6dIT4TEeOZvjAzNGcIqchJmQRuHHgLKCqFGFsHmiEU1MZhE66uPVOBUT+U Jw== 
-Received: from ppma02dal.us.ibm.com (a.bd.3ea9.ip4.static.sl-reverse.com
- [169.62.189.10])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3nefvtya0v-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 30 Jan 2023 19:16:43 +0000
-Received: from pps.filterd (ppma02dal.us.ibm.com [127.0.0.1])
- by ppma02dal.us.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 30UIEKam019216;
- Mon, 30 Jan 2023 19:16:42 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([9.208.130.98])
- by ppma02dal.us.ibm.com (PPS) with ESMTPS id 3ncvuqf85u-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 30 Jan 2023 19:16:42 +0000
-Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com
- [10.39.53.231])
- by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 30UJGeFS11010764
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 30 Jan 2023 19:16:41 GMT
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 9CF7058050;
- Mon, 30 Jan 2023 19:16:40 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id D156758045;
- Mon, 30 Jan 2023 19:16:39 +0000 (GMT)
-Received: from sbct-3.pok.ibm.com (unknown [9.47.158.153])
- by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Mon, 30 Jan 2023 19:16:39 +0000 (GMT)
-From: Stefan Berger <stefanb@linux.ibm.com>
-To: grub-devel@gnu.org, dkiper@net-space.pl
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1pNFYJ-0006Fi-QM
+ for grub-devel@gnu.org; Wed, 01 Feb 2023 11:01:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1675267295;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=3wTpO7lXGIs9pNT855G7VnDIMDMv/ZNdYuF+ISFFwaI=;
+ b=Chf8ZTHBFSLzG/u81O56jMtSaHLJp/9Dy8aMZ+gKPo/8Q/cD6cGO+UIijYBw0cgipyphII
+ 33kBk7OJftPqjJiV81PNkN2VRdyfoIR0D7XTY6MctMOJKti1RSgo7bpb7yN2CTXBgK2QMI
+ Wly5W5lFa0L6iOKgQNbWMoYYCdum/Go=
+Received: from mail-io1-f69.google.com (mail-io1-f69.google.com
+ [209.85.166.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_128_GCM_SHA256) id
+ us-mta-62-EXR3Dmw9M5W-3q_5v7x9hA-1; Wed, 01 Feb 2023 11:01:32 -0500
+X-MC-Unique: EXR3Dmw9M5W-3q_5v7x9hA-1
+Received: by mail-io1-f69.google.com with SMTP id
+ x12-20020a5d990c000000b00707d2f838acso10573849iol.21
+ for <grub-devel@gnu.org>; Wed, 01 Feb 2023 08:01:32 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=mime-version:message-id:date:references:in-reply-to:subject:cc:to
+ :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=3wTpO7lXGIs9pNT855G7VnDIMDMv/ZNdYuF+ISFFwaI=;
+ b=0y8EXyyKdKNL4R12P1MpPJ9MBZ38zD27Z5NaPGgDxWkhpmehxeD5groN6GzECNqz7m
+ gD27XNx7VBDcG99E93qKXNRbft5NiomItyNtq/0XgkCvaNR7iDazKquVl36DS96Wre6p
+ 7ZKP+nV5qtFNjYtdaD5aVTSfOpeNh4o7SuoEqO/PV4wUkpoFDUnV9pf66BWgLWAk1IWT
+ zBABtaSzAHaw+ruqTEl+qsNROecifneSIFK3ubtO+WX5NYx3r/KXr49kVXcJwFFR7dbj
+ rR2YtLzo1YM+HnYgUL/iYFu00NFZ911JALrk7J8vXrYcg29jpF0gpdz7nmbLCdoy8vQ/
+ aW8w==
+X-Gm-Message-State: AO0yUKUJVYfxH6CM6bBQVFDvy8JNN/HomFV7c/qx2lfz2R19VWTSbxk2
+ ItfCkqqCV+tDiLM8+GXPrTR8CpdV5O3ihiphLrb6rc/cZssSCDeNd8uwOvwiWBx8yLNGvKap9dp
+ /UxX6ThQ6WbU=
+X-Received: by 2002:a05:6e02:12ef:b0:310:fc22:725e with SMTP id
+ l15-20020a056e0212ef00b00310fc22725emr2580738iln.27.1675267291394; 
+ Wed, 01 Feb 2023 08:01:31 -0800 (PST)
+X-Google-Smtp-Source: AK7set90Z1YotDBAQL4/0bOfx+TgjgfAlkG5Z6061/cdHB74kMJYqGzPO993aYgE0vm4LyS7krLh0Q==
+X-Received: by 2002:a05:6e02:12ef:b0:310:fc22:725e with SMTP id
+ l15-20020a056e0212ef00b00310fc22725emr2580677iln.27.1675267290771; 
+ Wed, 01 Feb 2023 08:01:30 -0800 (PST)
+Received: from localhost ([2600:4040:520a:8800:7d1c:f0a7:5c44:ed0e])
+ by smtp.gmail.com with ESMTPSA id
+ d10-20020a05620a204a00b006fef61300fesm4259584qka.16.2023.02.01.08.01.30
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 01 Feb 2023 08:01:30 -0800 (PST)
+From: Robbie Harwood <rharwood@redhat.com>
+To: Stefan Berger <stefanb@linux.ibm.com>, grub-devel@gnu.org,
+ dkiper@net-space.pl
 Cc: development@efficientek.com, diegodo@linux.vnet.ibm.com, dja@axtens.net,
- sudhakar@linux.ibm.com, nasastry@in.ibm.com,
- Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v3 4/6] ieee1275: implement vec5 for cas negotiation
-Date: Mon, 30 Jan 2023 14:16:19 -0500
-Message-Id: <20230130191621.3518274-5-stefanb@linux.ibm.com>
-X-Mailer: git-send-email 2.39.0
-In-Reply-To: <20230130191621.3518274-1-stefanb@linux.ibm.com>
+ sudhakar@linux.ibm.com, nasastry@in.ibm.com, Stefan Berger
+ <stefanb@linux.ibm.com>, Avnish Chouhan <avnish@linux.vnet.ibm.com>,
+ AVNISH.CHOUHAN@ibm.com
+Subject: Re: [PATCH v3 4/6] ieee1275: implement vec5 for cas negotiation
+In-Reply-To: <20230130191621.3518274-5-stefanb@linux.ibm.com>
 References: <20230130191621.3518274-1-stefanb@linux.ibm.com>
+ <20230130191621.3518274-5-stefanb@linux.ibm.com>
+Date: Wed, 01 Feb 2023 11:01:27 -0500
+Message-ID: <jlgzg9x9xyg.fsf@redhat.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: hwuJAYipIqp-Mzu5Zaxok7WT0e5Bg88B
-X-Proofpoint-ORIG-GUID: hwuJAYipIqp-Mzu5Zaxok7WT0e5Bg88B
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.219,Aquarius:18.0.930,Hydra:6.0.562,FMLib:17.11.122.1
- definitions=2023-01-30_17,2023-01-30_01,2022-06-22_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0
- bulkscore=0 suspectscore=0 priorityscore=1501 malwarescore=0
- mlxlogscore=999 spamscore=0 mlxscore=0 phishscore=0 adultscore=0
- lowpriorityscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2212070000 definitions=main-2301300180
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=stefanb@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Content-Type: multipart/signed; boundary="=-=-=";
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -96,78 +91,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Jan 2023 19:16:48 -0000
+X-List-Received-Date: Wed, 01 Feb 2023 16:01:42 -0000
 
-From: Diego Domingos <diegodo@linux.vnet.ibm.com>
+--=-=-=
+Content-Type: text/plain
 
-As a legacy support, if the vector 5 is not implemented, Power Hypervisor will
-consider the max CPUs as 64 instead 256 currently supported during
-client-architecture-support negotiation.
+Stefan Berger <stefanb@linux.ibm.com> writes:
 
-This patch implements the vector 5 and set the MAX CPUs to 256 while setting the
-others values to 0 (default).
+> +    .vec5_size = 1 + sizeof (struct option_vector5) - 2,
+> +    .vec5 = {
+> +      0, 0, 0, 0, 0, 0, 0, 0, 256
+> +    }
 
-Signed-off-by: Diego Domingos <diegodo@linux.vnet.ibm.com>
-Acked-by: Daniel Axtens <dja@axtens.net>
-Signed-off-by: Stefan Berger <stefanb@linux.ibm.com>
----
- grub-core/kern/ieee1275/init.c | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+Hi Stefan and Diego, are you able to speak to vec5 setting?
 
-diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
-index 726fcdd36..22e99d425 100644
---- a/grub-core/kern/ieee1275/init.c
-+++ b/grub-core/kern/ieee1275/init.c
-@@ -500,6 +500,19 @@ struct option_vector2
-   grub_uint8_t max_pft_size;
- } GRUB_PACKED;
- 
-+struct option_vector5
-+{
-+  grub_uint8_t byte1;
-+  grub_uint8_t byte2;
-+  grub_uint8_t byte3;
-+  grub_uint8_t cmo;
-+  grub_uint8_t associativity;
-+  grub_uint8_t bin_opts;
-+  grub_uint8_t micro_checkpoint;
-+  grub_uint8_t reserved0;
-+  grub_uint32_t max_cpus;
-+} GRUB_PACKED;
-+
- struct pvr_entry
- {
-   grub_uint32_t mask;
-@@ -521,6 +534,8 @@ struct cas_vector
-   grub_uint16_t vec3;
-   grub_uint8_t vec4_size;
-   grub_uint16_t vec4;
-+  grub_uint8_t vec5_size;
-+  struct option_vector5 vec5;
- } GRUB_PACKED;
- 
- /*
-@@ -545,7 +560,7 @@ grub_ieee1275_ibm_cas (void)
-   struct cas_vector vector =
-   {
-     .pvr_list = { { 0x00000000, 0xffffffff } }, /* any processor */
--    .num_vecs = 4 - 1,
-+    .num_vecs = 5 - 1,
-     .vec1_size = 0,
-     .vec1 = 0x80, /* ignore */
-     .vec2_size = 1 + sizeof (struct option_vector2) - 2,
-@@ -556,6 +571,10 @@ grub_ieee1275_ibm_cas (void)
-     .vec3 = 0x00e0, /* ask for FP + VMX + DFP but don't halt if unsatisfied */
-     .vec4_size = 2 - 1,
-     .vec4 = 0x0001, /* set required minimum capacity % to the lowest value */
-+    .vec5_size = 1 + sizeof (struct option_vector5) - 2,
-+    .vec5 = {
-+      0, 0, 0, 0, 0, 0, 0, 0, 256
-+    }
-   };
- 
-   INIT_IEEE1275_COMMON (&args.common, "call-method", 3, 2);
--- 
-2.25.1
+I have been talking with Avnish Chouhan (CC'd) downstream and requested
+they sync with you, but this patch doesn't seem to have their changes.
+
+They have proposed two different changes.  The first, which I'm
+currently carrying, is
+https://github.com/rhboot/grub2/commit/c2e640266247e3e0d3268f5ef20a734f5800f577
+which sets
+
+    .vec5 = { -1, -1, -1, -1, -1, -1, -1, -1, 256 }
+
+while the latest proposal is
+https://gist.github.com/frozencemetery/b36d8ee9b6282645fac52bf5a010b439
+which sets
+
+    .vec5 = { 0, 192, 0, 128, 0, 0, 0, 0, 256 }
+
+Obviously I can't ship all three at once.  As I'm not an expert on cas,
+could you all please unify this into a single suggestion we can ship
+upstream and down?
+
+(If it helps, I believe these are IBM bugs
+https://bugzilla.linux.ibm.com/show_bug.cgi?id=200825 and
+https://bugzilla.linux.ibm.com/show_bug.cgi?id=200213 )
+
+Be well,
+--Robbie
+
+--=-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmPajNcUHHJoYXJ3b29k
+QHJlZGhhdC5jb20ACgkQJTL5F2qVpEJuWQ//c463dmLnTdD+VYWvGS+uhAVRu+Oe
+JIBTCYUYqYPDHr6mYvTooCjQSOeczUGs4mee29ULkFnVkVnsxcZRXVvhQTwKxflx
+1VR75hF1bIfEdZORbHOfV1ladj2YwyzgdBXy1Jg1KyJ9jrzL1xg6tBrLurPYi784
+8zznJVF+cDAmT3fMWP3fD7Cpg+18rmygLl5szArbDkQk2c85O0xCA5q0XoF7pQgO
+lewMzR09T1Yc8cN/dMRpxQkURTAXtG8a8CtSNtRXHAllq063tlSu+/iynq1YDIF6
+a5vJcRTgbX7yKoheMar3d01Hj1qTpR+jho4iqM+kpvh3lX+1cvBFJlmFCcvU1lEe
+o+UDnJOgO55hz3MQdXvKjdnXn5qjBxkF/frT4zA9baDBCoDHJnNMji5dy6K3MoAx
+Oio2PfAjDyGlnsVVqDL/KzKrLty0L2tPltHGfBuCM3Xk1SW9KsDNffpKXevgVj/S
+Txit+ADjRO8JZtD9nAg9RgWuii+1T1hPEwj+OHjUqSlHTI8wOr/cJVe5CJFyLWnG
+Sa0Howu3ZiyYje+ST3Y+x8yGXu42q++9fMmNGWPwGyTC+dmdAUCv27gdVO07AjbD
+qfL9ghSPWMTKZUTS6+wFn5iPFUAkQtHT440dfX1Acy8LItqX9PrO/SiiJXHn2wwL
+Dr6pCr1EmJbEF8A=
+=4kA/
+-----END PGP SIGNATURE-----
+--=-=-=--
 
 
