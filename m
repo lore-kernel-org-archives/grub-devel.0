@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pNLPz-0001fD-5R
-	for mharc-grub-devel@gnu.org; Wed, 01 Feb 2023 17:17:28 -0500
+	id 1pNMZU-0001JS-6g
+	for mharc-grub-devel@gnu.org; Wed, 01 Feb 2023 18:31:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pNLPw-0001et-N0
- for grub-devel@gnu.org; Wed, 01 Feb 2023 17:17:24 -0500
-Received: from mail-qt1-x833.google.com ([2607:f8b0:4864:20::833])
+ id 1pNMZS-0001IT-Ae
+ for grub-devel@gnu.org; Wed, 01 Feb 2023 18:31:19 -0500
+Received: from mail-qt1-x82d.google.com ([2607:f8b0:4864:20::82d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pNLPt-0000xj-49
- for grub-devel@gnu.org; Wed, 01 Feb 2023 17:17:23 -0500
-Received: by mail-qt1-x833.google.com with SMTP id bb40so46588qtb.2
- for <grub-devel@gnu.org>; Wed, 01 Feb 2023 14:17:19 -0800 (PST)
+ id 1pNMZP-0006gz-27
+ for grub-devel@gnu.org; Wed, 01 Feb 2023 18:31:17 -0500
+Received: by mail-qt1-x82d.google.com with SMTP id v17so224910qto.3
+ for <grub-devel@gnu.org>; Wed, 01 Feb 2023 15:31:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to;
  bh=4mrpFvT4IJ3cLFqm7lPjjnOJIb8SarHVQYA5h1NSsn8=;
- b=ucfPw160ktaKxfnNJVRrud8x0xSSWsOcipdaLw6mSXk3im9mh/KW1rgakZoNPg9qKU
- tXEZVCY48pG7grNB1JoOukNqKHXzKB734wFh1zz6/6SH58WWTm6tlvfIg5Ga4CYNK9Jx
- h9WAi7FBy5mDmDu7grh7F0IR1cM9UeZbzP5nY8CsoF5Ht7wpnD4QCrUozx11ihD77bwP
- sTxcdbWXUX04HmgzTzxgU+n1ZDYKUQgK9xYRFqj8hIG2m9Cx+qB4irmDQ+AivCgcwd5R
- 0j2SbKB1h2zc4qkGH3jYtQCzteFLW2+BbZmx2KF0LAFVYfm5LeZr5K+OwWtYOjDzQ5Oh
- BKAA==
+ b=FUtr5m5RIVJWlDi+/MDN+/uOUemsuJENg6lr3jun1pMztyvhR0It8IQ3ewaupNZSK/
+ wywD0nsz7PonnSTCkW9gRNp1CkyKucvbfcBJRlfHs4h20uGOcPo5CZOKRrSK1E7umgKY
+ P7momJW6t7l0CDr/Dyb6JETasuRSTypSoL3h2Gmj98fG5B/8OK+l2PiD5G9+zkESwIlL
+ 54bC6SjnFLHSN8zerwuCXk3TKSUuuazrcyJfVh+IGi0Dduk7/JetCsqM77WGr51L+Lve
+ mkvVY+UHed6w5B1LiyfrmESsaM7LO7fK7ntPAnmqjc50vEFG6AUM+4GKud2cPRqrTaVf
+ SXHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
  :from:to:cc:subject:date:message-id:reply-to;
  bh=4mrpFvT4IJ3cLFqm7lPjjnOJIb8SarHVQYA5h1NSsn8=;
- b=29K9pgycIkasE4KZipUcXUKcROAwFl4Ky7E2WSl5VEj1PsLU1YwFTwiR5Wi6IDdK2O
- PadUcFDK1HGohblv0CBzoXlTVbEsOC59FMj9IQfo+WVy1kIfFX5GH54imMwWPDT+0qMJ
- oyBrIWHPnkY/gD4fvOhIS0AnqaB3VZ8OBfScGxSMXy+tpgI7U2j7Djuf8wbr3jn6MEUh
- HSVj4Ruwmi7PkTnXFvhDr3BVpV5DW2SRBB+Gia36hGEF1Yi5vsxT3XFBOboe98heCxj3
- 1kCdJBlTOb7z6G3hVe4X0tQZ5dbRPrKu7UsDjz+R/lEWs1tcqJGjF7imbwVhNiAEZoGM
- 2j3Q==
-X-Gm-Message-State: AO0yUKWPdJYvPlf825CssWnon5Kff30JEEfONdPvZ1RLTWNSdNwFPq8/
- TU3VQWi3krQDF/NNWVL0IMqy9A==
-X-Google-Smtp-Source: AK7set9jm0voZEUvM8gzFix5mIG8dPDqa0o6lFF31sKyEMh/FZpd85a4mozaRfPgnjz89fzMQxmmgg==
-X-Received: by 2002:ac8:5c55:0:b0:3b8:674c:6c18 with SMTP id
- j21-20020ac85c55000000b003b8674c6c18mr7379700qtj.45.1675289838723; 
- Wed, 01 Feb 2023 14:17:18 -0800 (PST)
+ b=bsSsg9LEupxrq15nPito/3GeZF14+gV/9JK7WNXQhH1xuEp+VLABpIWbrMXQeKwUpm
+ es9V4VvsuAioUr+MBuk8CxwH+eJ4JZ2F0sXqWRayQKAV+bgqyjlxeavsnFD/fXnfPsyh
+ NZu0FF8S8/y6Okef3sc3EzUXvJnPMPOB4uLbgrMLVNbmJbvKo4+oTL/tWnuI8KXfcm02
+ hFVOf36JHvc9VcsPn0arL/emCJ6OFVkxn99WfkB89mQu/thqbHyJ7+k1/+ALqOruL1NP
+ QGj0mMBrsFpScEvrR6Xvbc0wYNqNyRjKBRgFOMVCpsikzA4HOzqP13hv/wkCEskPHXfO
+ 9hwg==
+X-Gm-Message-State: AO0yUKV9T32tohqJp83gyokNu92EP3ADqOmpCBJIGLPLJ+/RhbfzVjFS
+ Ets17NJBURfzXhmv+6ueFjGToQ==
+X-Google-Smtp-Source: AK7set97OmvHGubgLfmdLa2QQAhc5qyJQu5Q6pyWBX1QV+faR6ZFgrq679uY+oU6zBn1YX73UTlBuQ==
+X-Received: by 2002:ac8:4e47:0:b0:3b9:b817:e9a8 with SMTP id
+ e7-20020ac84e47000000b003b9b817e9a8mr7915685qtw.27.1675294273447; 
+ Wed, 01 Feb 2023 15:31:13 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- ej10-20020a05622a4f8a00b003b2ea9b76d0sm2349830qtb.34.2023.02.01.14.15.21
+ c131-20020ae9ed89000000b0071f97a571e7sm6931419qkg.65.2023.02.01.15.31.11
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 01 Feb 2023 14:15:46 -0800 (PST)
-Date: Wed, 1 Feb 2023 16:14:52 -0600
+ Wed, 01 Feb 2023 15:31:13 -0800 (PST)
+Date: Wed, 1 Feb 2023 17:31:04 -0600
 From: Glenn Washburn <development@efficientek.com>
 To: Stefan Berger <stefanb@linux.ibm.com>
 Cc: grub-devel@gnu.org, dkiper@net-space.pl, diegodo@linux.vnet.ibm.com,
@@ -65,8 +65,8 @@ X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::833;
- envelope-from=development@efficientek.com; helo=mail-qt1-x833.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82d;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82d.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -85,7 +85,8 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Feb 2023 22:17:24 -0000
+X-List-Received-Date: Wed, 01 Feb 2023 23:31:19 -0000
+Message-ID: <20230201233104.xZxiRM4Acw0VE8j8slexLGc_zk2aK2rfFG3g1DA1Lrg@z>
 
 On Mon, 30 Jan 2023 14:16:20 -0500
 Stefan Berger <stefanb@linux.ibm.com> wrote:
