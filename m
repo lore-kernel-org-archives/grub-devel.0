@@ -1,159 +1,145 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pNfww-0004ZP-NO
-	for mharc-grub-devel@gnu.org; Thu, 02 Feb 2023 15:12:50 -0500
+	id 1pNizE-0008T0-GC
+	for mharc-grub-devel@gnu.org; Thu, 02 Feb 2023 18:27:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1pNfwv-0004Z9-0u
- for grub-devel@gnu.org; Thu, 02 Feb 2023 15:12:49 -0500
+ (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
+ id 1pNizA-0008Sl-E3
+ for grub-devel@gnu.org; Thu, 02 Feb 2023 18:27:21 -0500
 Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1pNfwn-0006Jm-M6
- for grub-devel@gnu.org; Thu, 02 Feb 2023 15:12:48 -0500
-Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
+ (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
+ id 1pNiz7-0007uh-Tc
+ for grub-devel@gnu.org; Thu, 02 Feb 2023 18:27:20 -0500
+Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
  by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 312IDpoJ011716; Thu, 2 Feb 2023 20:12:30 GMT
+ 312IDmsD027117; Thu, 2 Feb 2023 23:27:10 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : content-type : in-reply-to :
- mime-version; s=corp-2022-7-12;
- bh=9VhouCdlR9zF6l2tN28RiqnfnGQ+SW1SZUezXgzNfJs=;
- b=AIEkEJlWKlCzCzUhx9DvQMHYosTfdcWz00N1z8CKycdu0e35wC9NKVPOGfrfbYqQBhRT
- nZ0HCEU3BuS2E5orcXVFnH496LPN+AWVj4Waptl0HWuZe4Fg2ytQz9G7xHeyDcGQAzCG
- QyO+YmksDEngZ4HrNYSDLY1fAoMky4VAxSasus6CTxFhpjmP1HYO58NAGVVf+BZW6USK
- 9t4z7PHbfVuOutcET9PVm1FnhWktFYd4ud6eC9Ns3/Byvhv7/VgRNYaygtyUz9OmvjCc
- RGlHSCPaQsN+SRYqjI4Na7/CssNnUrFQmf2i/skpWyoZyHcbPSbL94eh7BUfYFeDjdWG yA== 
+ h=from : to : cc :
+ subject : date : message-id : references : in-reply-to : content-type :
+ content-id : content-transfer-encoding : mime-version; s=corp-2022-7-12;
+ bh=8zpTxIIMkGW+IwVsKEgv2l0jw8dfAitCDQtPJEN36BA=;
+ b=scHWzndxugQfZyOcdLP/xrMazeSRt4p8iQ3L2Oq5jT4oq07FaBmHj90J+NAA0y2m0Ccx
+ dCIdGIczoC7HWnZq9XJpmYLKnFA6tfFUb5hLhCBW9MkuPmOa8NuVX2XRT6dxhcggqdZ+
+ aB6FdLAoU8/jdQtHK0i28/Zf8aktPADkwr6C+ktnEZqqwepy3pl6x7S+/yvmDJm4Q6ev
+ ZTX5u+yciJRnmUf+4px9q56JAkLlNsmIV4CkYePGjuhtEW/eCjjPmg1vndVwOvTR3cQT
+ OhIaYmCrXVuAwxgjRY0HpY5r5dZyzDZ2QMIL/7aamTvLoUXsHI6/TKBc9hQ0zQr1iqZt pQ== 
 Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
  (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3nfkd1v9hf-1
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3nfpywm6f3-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 02 Feb 2023 20:12:30 +0000
+ Thu, 02 Feb 2023 23:27:10 +0000
 Received: from pps.filterd
  (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
  by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
- with ESMTP id 312JbMKf040630; Thu, 2 Feb 2023 20:12:29 GMT
-Received: from nam12-dm6-obe.outbound.protection.outlook.com
- (mail-dm6nam12lp2171.outbound.protection.outlook.com [104.47.59.171])
+ with ESMTP id 312LJkQe040833; Thu, 2 Feb 2023 23:27:09 GMT
+Received: from nam10-dm6-obe.outbound.protection.outlook.com
+ (mail-dm6nam10lp2102.outbound.protection.outlook.com [104.47.58.102])
  by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
- 3nct59hr59-1
+ 3nct59re8v-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 02 Feb 2023 20:12:28 +0000
+ Thu, 02 Feb 2023 23:27:09 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=Y2lNUa7fqbGRdfdySYWQWq5TJ1PU3Xr7MVhXVIowE87CrXj/VjNXPtIPlKEob6tfjycVRSpfRF5LbwuyKb3n30QMa0LI0kgLMm60xQU0KCA/Pi3HXZCl+apmoXDW2iC1KdJHSOucfXVgQFT/azOSOgNMR+hW7YI3KDooLdWrmgKSI8glRenQ1AAD058hYJW1dA/GRgM48YGOMAVGxl9BoUEyeT039qdW2Gwafkt6XRiSLQ0MIWBYvEPZpP5rt6qZ4qjooncinkioTpwRn+lRubJFgTnKQsrTlUi3RFetE2oEcOBvg2IAKXLx8PZgsqp+z3nFZKGRnUv+792BBSuuNw==
+ b=i5G9XjhOBLWgAwjPOVJ9VMKCM1+WnJmuTTPwIlTUiEdF/I27Bb+sNXigj9UG7mk4iXAC4yD30rR0vTamM7uobDo8NX8vuFSyQ4sV+LNjQsv3fiJEreWtcpz8BZ4fPQk4Ns0KncB6AiIlfQv60Rnc1IIdJowHRuZ7cQ0aOkT0jFSIwzyUrOTKbcnYeBKjQzcJdSumzG82q4ch993bPAUII6Wb2o7y3TsvCQH6QvkKGYm1m2g1nj0U6pAUnfABJTBEhX6tp5h2FqRW0pAOFPFocibapmsKgG/TSSqOoYegnBcUH0ptVbC884FppTIpGEtht94uTkZRoypBQVy7M2JyTQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9VhouCdlR9zF6l2tN28RiqnfnGQ+SW1SZUezXgzNfJs=;
- b=f/SfwxZfYWjBC5zW+QTTfllqkkpAIu4tUa8gXdwXmL50H7hp1ekdKUlQv8wpMQjzcmyGD8tklLOEcy1icsbTdH1c0jjRBAaBN49K2Y0QzargwjEFGQTClOZG4cD8bFIEoC49oP1f5NSroyLWf8c+EstJllmdw5P/93KuFoxgn5wlMlGAoafRi4LJdcN1aRD/2ZHKzLczS5Sy2BbFAHDnNq1zPICcyo6fjGctgIRy3ZVnfyOhbXJZNA2QLoGYio754165BtkILLjDM8zKCjIBpOlKXWDg0ODTxz3/NWNhfTCK14Dy0WH9k4d5euCKD5SCAxpbSjZzmQEd0GX50xhMPQ==
+ bh=8zpTxIIMkGW+IwVsKEgv2l0jw8dfAitCDQtPJEN36BA=;
+ b=Jgjw8tuBMTF/+/OZZiaD5gQOXC6dOJpLeIce5qyaoZC6T/1P3JNGKPqXfXvv/MXvgP6yASOIm4W3LcCz7jcpM5JviSH7PHUvjG68IIUOcJr3AxwZA9uC1g7IVfiTucLxGCYalREz3wnKbECDFHFGaRF3zY0LV1z48rv8Hay73PFoDEqgcfi5IzlUY+H6MhYJw9kEpJafKsDra7BcEYsFBc4UUsPL1szHOq3pLXpu/+K10pOfCI1EkxEajMNPDE/M61DtW9YZZtCuGwf890zV05FYncGdXd3VYuN+z5grmO+W0VQNpcYuMe+lt+VvQY2TjjaY5+kpUHMGjvgfL43UXg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9VhouCdlR9zF6l2tN28RiqnfnGQ+SW1SZUezXgzNfJs=;
- b=lhKg4B2YZirPjDRpfROCgX9oZ1jwErawaw17etT+lmqoMXAerCG9KV8n0Wjs7B/cBuvSWBIiJtigRL7xoark1FePuJf8qyMpUSW3RrLeIT60tSr2PVn3ws0Rk4vTxd/rB1Yu3Bh1+2LUyWlBMVFaQdWePmEQ+3R2hHOkWURXP54=
-Received: from BN0PR10MB4822.namprd10.prod.outlook.com (2603:10b6:408:124::13)
- by SA2PR10MB4794.namprd10.prod.outlook.com (2603:10b6:806:113::8)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.6064.28; Thu, 2 Feb
- 2023 20:12:26 +0000
-Received: from BN0PR10MB4822.namprd10.prod.outlook.com
- ([fe80::e9e1:fbf6:6e3c:fcff]) by BN0PR10MB4822.namprd10.prod.outlook.com
- ([fe80::e9e1:fbf6:6e3c:fcff%7]) with mapi id 15.20.6086.007; Thu, 2 Feb 2023
- 20:12:26 +0000
-Date: Thu, 2 Feb 2023 21:12:18 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Atish Patra <atishp@rivosinc.com>
-Cc: grub-devel@gnu.org, Ard Biesheuvel <ardb@kernel.org>,
- Fu Wei <tekkamanninja@gmail.com>,
- Leif Lindholm <quic_llindhol@quicinc.com>,
- Nikita Ermakov <arei@altlinux.org>, Atish Patra <atishp@atishpatra.org>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Julian Andres Klode <julian.klode@canonical.com>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Subject: Re: [v7 PATCH 2/3] efi: Remove arch specific image headers for
- RISC-V & ARM64
-Message-ID: <Y9wZIlLrZ2LkBG6H@tomti.i.net-space.pl>
-References: <20230121011714.1617716-1-atishp@rivosinc.com>
- <20230121011714.1617716-3-atishp@rivosinc.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20230121011714.1617716-3-atishp@rivosinc.com>
-X-ClientProxiedBy: BE1P281CA0153.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:b10:67::19) To BN0PR10MB4822.namprd10.prod.outlook.com
- (2603:10b6:408:124::13)
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN0PR10MB4822:EE_|SA2PR10MB4794:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1830e1f3-13f1-4390-25b8-08db0559cd67
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: F+DVPC8sAKBwkv3YQNvKUPrazW4XhdiX26KDI4kPBzP5GKbiAnw+Rxc+Y+7UNexx8dZImep4xq3QF1/v1lxhdGSwfartGcOIZeEjOpLjJl2G9xHvqT0iPw21U1Jr5BiRZA8AQo0s4CzcpJ1WomF3hf4iJ12m5gS19U4Wj4uw4HrgLd0CQUHW/8+Ad1ayrYSABMKcpu2kNbYrV1HvHZ+89dhz41uho0hZbyjoJzwcUX1KctMKSVRcTktP+1A2bw/37qPxaEZraKgFdubyw8ese3TGevIaw8Ys19w554GOuBBe+xoq6wmYoalJxSMgnkHnJppGtDcxwyDP5gEkAhmO+oFa2jCdeOuWb65xWNysM2phGne3hcmIzzUhgNRfKx1ah0nvQJs54TFD8SmKGcXBYuW1jVWU3nap6jqYF6WwCHMyHyN2R8BAMFWw66dvqB3VnrFmQf4PJzMnE4oux1w9k96iviGD2EwQNawmMdTZKdeaTn5YwgVc6+D4h+O4f/JTg5B/yJgerIqxcgbrw1VWpLPS+m81IKArZ5lCLfTz52/VH9wBaXSiW7TdiDuehlw1nBTVEuYnpCT9iYJXcl82cJ8zyK71LqlDKxh4XRietytPcIyZdfwgSrm29GfYr0wkAnzBF+krfw25ivLdUsuALOxFht9ar38XhURXVgHIs7uosRY2po3x9Kb8wdokk2k+sQDGIpMZUxV/WzzcQ5JHwp+z77gxX+56iXterUCZlNE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BN0PR10MB4822.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230025)(346002)(366004)(396003)(376002)(39860400002)(136003)(451199018)(2906002)(44832011)(30864003)(7416002)(8936002)(5660300002)(83380400001)(66556008)(6916009)(41300700001)(8676002)(4326008)(66476007)(66946007)(6512007)(54906003)(9686003)(53546011)(86362001)(186003)(316002)(6506007)(26005)(38100700002)(6486002)(6666004)(478600001)(2004002);
+ bh=8zpTxIIMkGW+IwVsKEgv2l0jw8dfAitCDQtPJEN36BA=;
+ b=w1uiZ8KLBSFWJIRDG1lSE5nGD7dNDnV0JJDmXSEkmUxyGfUf4kcQxLimlfpznEMBsniWtfpjp/bQDNBlPVnzdSyl6XoA5rWNk3R0AwHQNkvMjGHgXE8JnIYLOIUqCDDHhZLxqYEXw8ymAjW9GUNLurtoln24+tT5i2FZe7RAkiI=
+Received: from DM6PR10MB2860.namprd10.prod.outlook.com (2603:10b6:5:66::32) by
+ MW5PR10MB5692.namprd10.prod.outlook.com (2603:10b6:303:1a3::8) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.6086.7; Thu, 2 Feb 2023 23:27:07 +0000
+Received: from DM6PR10MB2860.namprd10.prod.outlook.com
+ ([fe80::6841:3192:bb7e:ba59]) by DM6PR10MB2860.namprd10.prod.outlook.com
+ ([fe80::6841:3192:bb7e:ba59%3]) with mapi id 15.20.6064.019; Thu, 2 Feb 2023
+ 23:27:07 +0000
+From: Lidong Chen <lidong.chen@oracle.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+CC: "grub-devel@gnu.org" <grub-devel@gnu.org>, "scdbackup@gmx.net"
+ <scdbackup@gmx.net>, "fengtao40@huawei.com" <fengtao40@huawei.com>,
+ "yanan@huawei.com" <yanan@huawei.com>, "lichenca2005@gmail.com"
+ <lichenca2005@gmail.com>
+Subject: Re: [PATCH v3 1/5] fs/iso9660: Add check to prevent infinite loop
+Thread-Topic: [PATCH v3 1/5] fs/iso9660: Add check to prevent infinite loop
+Thread-Index: AQHZNz2U1fMQL3/v6U6+tAs9hec6+K68TT2A
+Date: Thu, 2 Feb 2023 23:27:06 +0000
+Message-ID: <17D57F09-033E-4D23-80D7-71C34B723C49@ORACLE.COM>
+References: <cover.1674238184.git.lidong.chen@oracle.com>
+ <81879d1fead0c199cbfaf12ff548e0f02784549a.1674238184.git.lidong.chen@oracle.com>
+ <Y9wQmZjnBJsgxpRb@tomti.i.net-space.pl>
+In-Reply-To: <Y9wQmZjnBJsgxpRb@tomti.i.net-space.pl>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-mailer: Apple Mail (2.3696.120.41.1.1)
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM6PR10MB2860:EE_|MW5PR10MB5692:EE_
+x-ms-office365-filtering-correlation-id: 6c1193b5-f786-4bb8-50ed-08db0574ffea
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+x-microsoft-antispam-message-info: Hj8a/CC9CAI0b9Zwp6ohuAQTekwmdsUQQSHAUBaMm+WunGp26vZjgs6G3eQvLSpRZux3lG4FavoNPVrpk+mS/qo70YO+hRbKfG3FcrAuszzzhyNABuoRcInyBJG4fctDospoDEcKFnkZ7dXonXBBZ3NO2W6owI4VbAn+p7WTbwbyJWPUbKgBrEjj20FKfqO5zIj/Q1QOXbPlQzeu/YYKCCnN+v69iHnv6iyxYJJyMti7GiCi8peTlLK+0m0Kitu06d2HDBsb7R4k3ygU705P4WQfhRtn1dnJOPLvLFPB/SbeKPSJF3LYS59GxKbcGxf+udVGgUSVO+uemF1QsCv+nS6VVRAJq0XeeaFFqVLYzX96fflLVbWWlOS36eTN5qQ4vR0gvhMgoVFCyXpf0ZClEQQy5FpAcOqt+HgwvzW1H6jtFiu6d3vrU1nEDo5/P81oCASX9shPRca5r+8Tibxa66tGPXjsvs+iWNfzPeLXWDz4GVxFHOEEynsdA4obT5XxdyT+1vy3467oK4dzaHnsSrFaIBRzm0/BLL7nLXPiS9M7bLvnvEpaGvFcGA5QxUXT+7BGPi48TtrCY+YQX3qp/KHXWMtHRPNoSc3xjo7eUTuaIUrAd8yUTStOgGJzge6oL3vEXYdwkRrbSJaJ+6DeTJUdU3HzqQn26i2beXs4bsqGwFOlzEYQu15Ksw92629yB2gNTFWwWGN2PJiH24ArGO4BIjwSWYs7fYDWYR1Ew/M=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DM6PR10MB2860.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230025)(396003)(39860400002)(366004)(136003)(376002)(346002)(451199018)(2906002)(44832011)(36756003)(122000001)(38100700002)(6512007)(2616005)(186003)(91956017)(86362001)(76116006)(66946007)(54906003)(6636002)(66446008)(8936002)(6862004)(41300700001)(316002)(64756008)(6506007)(4326008)(33656002)(8676002)(66476007)(66556008)(37006003)(5660300002)(53546011)(71200400001)(38070700005)(6486002)(478600001)(83380400001)(45980500001);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ZbLG4QG/FDUjtyi+ZlFL/5j7ngV+ogClJylDZKvqpWo2GeFkOZn4ozii4IDI?=
- =?us-ascii?Q?5yqv43LepmyT0TcuhbG8bWwhAV7URKMPr5nHkHVjiPpTTcInac2yLJlA1be7?=
- =?us-ascii?Q?D/q/zTAn37e50CXNhj6rIlPpVDk6wd2TjS45rrAP8CkYa8SHu9lEz7nhVaB1?=
- =?us-ascii?Q?1rPK1rWHoYQ/Y3DHajz1yfdeK6UU8rTBqTcAtlXA29fHqyESo3BFRbPvm9Ej?=
- =?us-ascii?Q?Lvx2jjZLNulajuIFogm6nxm/7/824cjRF/sfzHEYmEpcwskqLJMeS/FWIy68?=
- =?us-ascii?Q?g9bV90zxTGdn2EU9UZLUNprjLaMVuyDDADsASSaSUpdFTbMz1rJEzm6T/4o3?=
- =?us-ascii?Q?3g7E/1MQ5MwrzDR779az8t+QoqjGDMXhf7cpBpJIuwsCKt/FCUm4+hUbps9n?=
- =?us-ascii?Q?htslAJf935czMLDaU8RatHsDdpiOdJHHLAvL9NEOxS+v7Fa780/dLU3xKrF0?=
- =?us-ascii?Q?y9j7b3h/lMCXVbOQxndlGzznBegTIcraBm/8OM1axO61ehu0lBcub8E8yUPR?=
- =?us-ascii?Q?01m3faGCG7wjd6mbHbtSV5PimdgtIenyjdeqQ8ojv9pZmlk2wrjehYQXlcGW?=
- =?us-ascii?Q?JOEcrUlTwcB0HSjYuyzDs+DBuaw8rwh3yv84kL/NuEIOOpnAAYU7A7ByPDbE?=
- =?us-ascii?Q?goz5eKCoFNsWbOPGwZijJb8au6igWodO/qH/mTlSVbOosZD3tcmgGfTSWtBw?=
- =?us-ascii?Q?kRAgY/AniyXftzi0MRKrYJERO8CUc7kpZRZACC0VcWT2VvsrdNwuJ6G435ZX?=
- =?us-ascii?Q?sX1uHcWUnRGYm+0HxRGIouQLOMqmKVVn/ea7fR/pNaVLAHrrtnHWKQIDBTHt?=
- =?us-ascii?Q?cH63idV6uiXSruIrAWhFPI8GGv0oMuU3k0aSm7UL0RMTPgZE7qMI6hVwy6vu?=
- =?us-ascii?Q?pW1lDkghHzN0mFHdQmJDt+097B5nZkU3cUbJi4Bpj/F81CqyuZ7WEqWNYupf?=
- =?us-ascii?Q?yNhWNeLKbVJOBazBWixjyNIQlCQyNno3q/8Lq9Ay9MQP/pz5JaaVW0Eu9HbJ?=
- =?us-ascii?Q?iLVwjEOkzLZkJKb0llbAoKiRdi+I7B2fgq7+9sPLkHu4YJDKfAK0uA0Dr7TQ?=
- =?us-ascii?Q?a+Ap9dMFdhlyd0zvvSmRSLEdRrCJ5V8kme5xSYOsnmuyGMvTd0tfbaUShHui?=
- =?us-ascii?Q?F02NH8MPa0OnpiEUpl56ZQcwU5HuFFfs2jQmb7QKjGWDyJSIBlEpBKr4Ji7a?=
- =?us-ascii?Q?QO95pcWt2DZPpdCrqiDYgnLdG5SSfdoxQIJGRwZ2GFQs3x+k53NvCy1swKSq?=
- =?us-ascii?Q?EgZrb15qfvWk0+08LqKJWZmkmTQuo/8MZrqiWmWyvjKtT8paFsgjaWUmenBt?=
- =?us-ascii?Q?OF/XdihtKjoHsI7C2r4anuRe5IVBNDDFsQ4kAWTxsEc6gLMk1I0Ii06ut+Z9?=
- =?us-ascii?Q?iU4s443ZjRLhFHNPQB7v8znpBBv7GJkNLwLm5WgD0oz/aTcRL//SfBVKtSaQ?=
- =?us-ascii?Q?c6iO5VxnMDK0RT3Iqs79O4GXM80xydsd913bv/1n6BpizK8ZUGBO+Nj4+ErX?=
- =?us-ascii?Q?qZxSdVgdqbTFujYwdhiQASseUqNoyCBQ07XAmCEeylZxuLpD5eWT5XO8PG7p?=
- =?us-ascii?Q?LKwRVlg1iATPTmglH3gTtDT7vkd0u/IR8TIXbP7ul6BfzGjUS12486yiiRSe?=
- =?us-ascii?Q?dw=3D=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?K5D5GwwZeFWuWtsgwP44O7P6sZKNAfrgQOjsZPvE0HAwlAYq+4gbTC/8lZho?=
+ =?us-ascii?Q?gELRn7zg3Fo9u7xAPNht7VqT0od8tmOAPvnOIzzVXCbdWpoquf8wl7AS3IJW?=
+ =?us-ascii?Q?9TgfzH+Hx8XXJ9y+kSmI0ORfH5D/13AJ7+HRqbS04EQQ8DUhrZtaHPfGA7PD?=
+ =?us-ascii?Q?Dw/lMDE73YAv6NsvLCrOC2W8utDxCSEhQeYddEMVwXjY4am71yPYY5mjiHMj?=
+ =?us-ascii?Q?VCKiFH/TdpN8c9GHOLcasWffFKrO49+ZkkRbm4E/NxOsCGS5h2gw7pfr50lU?=
+ =?us-ascii?Q?MI58VBgqrMvqHSTCbpOVUuL1AenfEGgsYZrDDpHAdPNI4OrL0AKMtb6n84kb?=
+ =?us-ascii?Q?0fmJwpul3yE+leDIz0c7qtN5su1fgzIVRkDybKfLQzW71DplzFgDK4yeZIYa?=
+ =?us-ascii?Q?W2KgH35YJ1X8KRePafdRrxsXYzvrgEG4vunh9Bnqq53ibLCh2h8H9afvpilQ?=
+ =?us-ascii?Q?RA5wJ63mhgidRcBMT1SiMJFNzpWygtlmhLTt/ifldrHnL3lvYMkpFQ3f+nRS?=
+ =?us-ascii?Q?7I0vsAk1uNnkkOBQBXCIPR6MlxPvRF8syDVmduef3H0V0FVdwIdN5dIH++IJ?=
+ =?us-ascii?Q?KfO8DwfWaDeoWLZqJQXDMqi7jaDw/PwGSNO7qho8Qvy4cyYujt4tsJZzpi6z?=
+ =?us-ascii?Q?90ufYVnfMwdS/4x1Lu/34LFNeYgl5qu9ce/knxdtqVOfPiAANQvaQXlHskoW?=
+ =?us-ascii?Q?QNEXaAP6drGNthLkBbYkKYile1pWJpw2Q5S2e/lCx0hpP8NQnF7YsL2SGqmO?=
+ =?us-ascii?Q?064jt6iKiWBlKxw9mgUacFUQ3zmLgY+ThpM2F5dUDArWmSKn9KhXVnzZVf2q?=
+ =?us-ascii?Q?b6ARXyesHxkVXT4bEkKhrqB3cXUIfEpckR51GMbwmPpPk3XlM0TbxD/wJUCt?=
+ =?us-ascii?Q?SyqC/oZjZvmLfaXlgJhXOIljfYUkCbF4+JfGMHMi5onQPtAxwFl5PI7FTqZb?=
+ =?us-ascii?Q?GyM/Qn5bZQ1H0ZwZj+PLkLMgx1u0jUhxTclJmXVLVGqbunydfTTmtjmKR1w7?=
+ =?us-ascii?Q?2LNjE4AcgsVJDV8gH7GjxIPypjPfZgRYpCgfH6SXvOHmp3F0O3046y5j3C8z?=
+ =?us-ascii?Q?zMhnRLxX6Erf+xsykis5f4k5ccQb9LS8aJ2ImkktbArWnY2zm9w+jsstJnyV?=
+ =?us-ascii?Q?jdWOFQLpY3NPf8Eb+TFFxiYcnuoAyZBlggTPohmLp0lWFGt28fazRZ3zj2dL?=
+ =?us-ascii?Q?eFXoTrEBLnDZYcOvK9BZI2LwbVI8LHZd3Qz0Ydgqz2JfkpvMIQ3sdkrVupmI?=
+ =?us-ascii?Q?7RWMt7LvHodL8ONXJIix/mFItE+PWMZ5grtmJvOm+eMzCwqc83ONw1B/d1H6?=
+ =?us-ascii?Q?hoO3O120O06emBOOKgjiIxohRuO6KZwcqcaW9XYOGkMXdv1F3hHv2tu440Vz?=
+ =?us-ascii?Q?73WBxQwRMADelkyeSGqoZ/dIsEvnaJzCHztNrLFkLc+Tc6ktZFurOTwVjMm0?=
+ =?us-ascii?Q?hRG5oTStfphkOGQ3mvrj9mev39yAlzVsnsN9Xyu5wr7ONi9aqaySao2Siekx?=
+ =?us-ascii?Q?EOvv3+NbuQ9QYmdWmgnu8yOp+H+69d3EQhLd/+pgUTBrnPuqoiTMpd6SgxMI?=
+ =?us-ascii?Q?S0aeofDx5bygBPIiWUq8cJ12WvT/LsD26N4ozb2nseidhiofT8b8gbCijjDb?=
+ =?us-ascii?Q?/QUAhzmcDjLExa2fiGgRiKyBOYzTWztijVjEi5IFK4nyxzFy1T+6sNpZfPJd?=
+ =?us-ascii?Q?ln/3LQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-ID: <4B97F6459AE00A4E8976BF9BE1E3CF4C@namprd10.prod.outlook.com>
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: =?us-ascii?Q?rkH74F7TkqGIu5eA5fHWdchbtgfLNFgiaU9vwQPJN6N8N0YbXKBExiUjSoCb?=
- =?us-ascii?Q?UNGRe4gPrpglVD57SQc0g4NG8WwnqiBp8sTC1LYf3QliqK+jX8W3vUnWWDml?=
- =?us-ascii?Q?jWYmZlvCxedpl4bxLvPyl32tuCT7+WLM5TRHgZGiJpAXaHlfWlA7BeekBQu8?=
- =?us-ascii?Q?OMGR389fThKxKzgusmCmVE1k7DHIyBlWpnrD7VNtev0lZI7joA4m63ZVZXRY?=
- =?us-ascii?Q?jrzKMcKRIc2v5MQkx2m3gWpG78rrvyLOszyb85bRNIAm8DRC8rxDxcAtIhhL?=
- =?us-ascii?Q?aRtq7YK4xukp6+Dk2VV+4XqDMe2451czyrFAH4YrF6FKPOCFEHqrNT7e3G8a?=
- =?us-ascii?Q?BZHhOpa9PXHHv7+NmqnQsqiYgucGB4EBKLz3Slrg1UHEgezj0LEG7WL0faP5?=
- =?us-ascii?Q?CzfvTFbGCVD0xap9vTw5Mc+8jVZ9ueXOaQUy67pNSiNrRURhJKPmzArkE7H/?=
- =?us-ascii?Q?NmqiBo+427yMK9AJiZ2TrI9eWs6Hu3/LzLyxOwrxpRzagUDHAmCmSVFYanZv?=
- =?us-ascii?Q?P6CoFWzbNfkAIPBzix1r6oYqt5Am2K4TXm13Ka7Kg8vtdyIBBLEgQhDLEMVh?=
- =?us-ascii?Q?UU63i05xa9aSfE7Xxlf+7YK4sfpBb6X9YHAIPFBwBPdZPZynMSjljGCrBgwT?=
- =?us-ascii?Q?OREnMob9zoFlMAOq/rUxbPHXgiMBUMz0fbXe0KVR6c+BM9yfI0ID3VLCX4gQ?=
- =?us-ascii?Q?hcp7babP4rGbJmqzEX7KhJkpa7cCQe2K+g8BlSrXKzNPn4thOtENKw/hX3CO?=
- =?us-ascii?Q?d+4ogjGgGrV7Xes4VVa29I2Vtvxd4f6By5vWSGHb7WTAxOg/6IKYUarJx/Hj?=
- =?us-ascii?Q?qVTND3CgI0vZY9BGK9aRi5IY/FDxslgVAyXRc1mU+E/+3qzvCz/az7DQq148?=
- =?us-ascii?Q?wciiIPwx/lXpluYmglCU0VxwlCqILQrBwjKFyAcf/pFJ9U7R/lqx/gbpv2Dq?=
- =?us-ascii?Q?0VZKQZech0mUweJ7ZolrIYKhbU7gAEKEhFIF0jcTlTiRsesswYIr/DNCNQQ/?=
- =?us-ascii?Q?RGtP?=
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: Pif00Fo7b+ymnE7ZUS01powjboJQFgcORQNsLkMCUUbCXP/2g3DMjeRMcujLSfgXbhsOkYoAfQJwLSR4seSILBSWiYF0HDktWUsE2fwFbyB5DMyLumzNHqmMjldq0hwTgInv4RHzNnHTP+U+KDif8POmdWrlnaolBQ4JcUav7nXDofGn0W+54rT6uEIBgToD0G6YNVWge9lszjSDrGPRh+StjxBgn5rczPAYIhu2l4YpUx12XNAPI4iFwGRegTRSBlgv/zxyzAewhlE/MnM6eoQ6bPRQXGbnVQU2X+7Ux8Ib9D8z6airarg/bpOxx2/1WqgFSJhD5RrF8bVkd2/Nbxe/pDsft9T3qgyYSQlrAsz3J6FLTCES9M7vNKIerKGcAMjaGrtGhguGFIWB54gDE00aqj38TURYeXxP6SnH9CAyebCKx/0swuJuWFEuRn0r0jeP/zWVNSm8pHD65fDVhvJeFWULDyCZciXvRxNyv5/jW2SUyziYbnMoN0SwVZxQd91oza3Si7ZfsViJAd3hfyclIiwRsmkvy9EaCV+Ok8SCaFJWkAifnaDdK727JccMbRNU2P/H+sDPhGZKV0E4PXpKEyxWyxXxzjDhMcdWV8EF15fHuZgkDxazDO00+HtYZYh50aKBMLjs4bXp1SDPYhCHlZtFFWBrDFQ9uEgmHbn4I5ojKCV33a34usMcSr5RHG7aMnboZ4i2TJ143doMJ58Oi9mBugS6jCCBJDVr5JYNzJTnQjJRbe/RNLC3HLV6sdCBWgInf2RrfjKLh9OrmZkzDO049xWDA/4wlF6RkIsKg4GB45DC2wW1jfq628Zb
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1830e1f3-13f1-4390-25b8-08db0559cd67
-X-MS-Exchange-CrossTenant-AuthSource: BN0PR10MB4822.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Feb 2023 20:12:26.0936 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hIabYlHOOFXsRkhgqY3i5kESXq0JnC8pnvIEDfyRSJDONIbEIyo3U5EAanY4v7JErCxZxGZhtB8tDow80H55PQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA2PR10MB4794
+X-MS-Exchange-CrossTenant-AuthSource: DM6PR10MB2860.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6c1193b5-f786-4bb8-50ed-08db0574ffea
+X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Feb 2023 23:27:07.0323 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: mz95shjBhJ6gbwFvwujIRl6yvj4Il9+VijXUWg2TQGRh9Z5V+mkXWZObfAzE7xjKYrwTIgm0Ud2AbGM5FNOoqA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW5PR10MB5692
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.219,Aquarius:18.0.930,Hydra:6.0.562,FMLib:17.11.122.1
  definitions=2023-02-02_14,2023-02-02_01,2022-06-22_01
@@ -161,11 +147,11 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
  phishscore=0 bulkscore=0
  suspectscore=0 mlxlogscore=999 mlxscore=0 malwarescore=0 adultscore=0
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2212070000
- definitions=main-2302020180
-X-Proofpoint-GUID: gj2j4ZbKgYI78_ZG8TBmLhzVdQko9JZN
-X-Proofpoint-ORIG-GUID: gj2j4ZbKgYI78_ZG8TBmLhzVdQko9JZN
+ definitions=main-2302020207
+X-Proofpoint-GUID: kXCUB-SKtmrs_kKeEbX547sKhH9hZ2o5
+X-Proofpoint-ORIG-GUID: kXCUB-SKtmrs_kKeEbX547sKhH9hZ2o5
 Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=daniel.kiper@oracle.com; helo=mx0a-00069f02.pphosted.com
+ envelope-from=lidong.chen@oracle.com; helo=mx0a-00069f02.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -185,480 +171,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Feb 2023 20:12:49 -0000
-
-On Fri, Jan 20, 2023 at 05:17:13PM -0800, Atish Patra wrote:
-> The arch specific image header details are not very useful as
-> most of the grub just looks at the PE/COFF spec parameters (PE32 magic
-> and header offset).
->
-> Remove the arch specific images headers and define a generic
-> arch headers that provide enough PE/COFF fields for grub to parse kernel
-> images correctly.
->
-> Signed-off-by: Atish Patra <atishp@rivosinc.com>
-> ---
->  grub-core/commands/file.c         |  8 +++---
->  grub-core/loader/arm64/xen_boot.c |  3 +-
->  grub-core/loader/efi/linux.c      |  1 -
->  include/grub/arm64/linux.h        | 48 -------------------------------
->  include/grub/efi/efi.h            | 11 ++++++-
->  include/grub/riscv32/linux.h      | 41 --------------------------
->  include/grub/riscv64/linux.h      | 43 ---------------------------
->  7 files changed, 15 insertions(+), 140 deletions(-)
->  delete mode 100644 include/grub/arm64/linux.h
->  delete mode 100644 include/grub/riscv32/linux.h
->  delete mode 100644 include/grub/riscv64/linux.h
-
-Sadly this patch broke normal ARM builds. I had to apply following fix...
+X-List-Received-Date: Thu, 02 Feb 2023 23:27:21 -0000
 
 
-diff --git a/grub-core/commands/file.c b/grub-core/commands/file.c
-index 9ba0e5eca..db9fdc5f2 100644
---- a/grub-core/commands/file.c
-+++ b/grub-core/commands/file.c
-@@ -391,7 +391,7 @@ grub_cmd_file (grub_extcmd_context_t ctxt, int argc, char **args)
-       }
-     case IS_ARM_LINUX:
-       {
--	struct linux_arm_kernel_header lh;
-+	struct linux_arch_kernel_header lh;
 
- 	if (grub_file_read (file, &lh, sizeof (lh)) != sizeof (lh))
- 	  break;
-diff --git a/grub-core/loader/arm/linux.c b/grub-core/loader/arm/linux.c
-index f00b538eb..19ddedbc2 100644
---- a/grub-core/loader/arm/linux.c
-+++ b/grub-core/loader/arm/linux.c
-@@ -26,6 +26,7 @@
- #include <grub/command.h>
- #include <grub/cache.h>
- #include <grub/cpu/linux.h>
-+#include <grub/efi/efi.h>
- #include <grub/lib/cmdline.h>
- #include <grub/linux.h>
- #include <grub/verify.h>
-@@ -304,7 +305,7 @@ linux_boot (void)
- static grub_err_t
- linux_load (const char *filename, grub_file_t file)
- {
--  struct linux_arm_kernel_header *lh;
-+  struct linux_arch_kernel_header *lh;
-   int size;
+> On Feb 2, 2023, at 11:35 AM, Daniel Kiper <daniel.kiper@oracle.com> wrote=
+:
+>=20
+> On Fri, Jan 20, 2023 at 07:39:38PM +0000, Lidong Chen wrote:
+>> There is no check for the end of block when reading
+>> directory extents. It resulted in read_node() always
+>> read from the same offset in the while loop, thus
+>> caused infinite loop. The fix added a check for the
+>> end of the block and ensure the read is within directory
+>> boundary.
+>>=20
+>> Signed-off-by: Lidong Chen <lidong.chen@oracle.com>
+>> Reviewed-by: Thomas Schmitt <scdbackup@gmx.net>
+>> ---
+>> grub-core/fs/iso9660.c | 21 +++++++++++++++++++++
+>> 1 file changed, 21 insertions(+)
+>>=20
+>> diff --git a/grub-core/fs/iso9660.c b/grub-core/fs/iso9660.c
+>> index 91817ec1f..4f4cd6165 100644
+>> --- a/grub-core/fs/iso9660.c
+>> +++ b/grub-core/fs/iso9660.c
+>> @@ -795,6 +795,15 @@ grub_iso9660_iterate_dir (grub_fshelp_node_t dir,
+>> 	while (dirent.flags & FLAG_MORE_EXTENTS)
+>> 	  {
+>> 	    offset +=3D dirent.len;
+>> +
+>> +	    /* offset should within the dir's len. */
+>> +	    if (offset > len)
+>> +	      {
+>> +		if (ctx.filename_alloc)
+>> +		  grub_free (ctx.filename);
+>=20
+> The Coverity discovered this hunk was leaking node memory. I have added
+> grub_free(node) call here and it stopped complaining. Now patches are in.=
+..
 
-   size = grub_file_size (file);
-diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
-index f38e695b1..5b8fb14e0 100644
---- a/include/grub/arm/linux.h
-+++ b/include/grub/arm/linux.h
-@@ -24,26 +24,6 @@
+Ok, thanks Daniel!
 
- #include <grub/efi/pe32.h>
+Lidong
 
--#define GRUB_LINUX_ARM_MAGIC_SIGNATURE 0x016f2818
--
--struct linux_arm_kernel_header {
--  grub_uint32_t code0;
--  grub_uint32_t reserved1[8];
--  grub_uint32_t magic;
--  grub_uint32_t start; /* _start */
--  grub_uint32_t end;   /* _edata */
--  grub_uint32_t reserved2[3];
--  grub_uint32_t hdr_offset;
--#if defined GRUB_MACHINE_EFI
--  struct grub_pe_image_header pe_image_header;
--#endif
--};
--
--#if defined(__arm__)
--# define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM_MAGIC_SIGNATURE
--# define linux_arch_kernel_header linux_arm_kernel_header
--#endif
--
- #if defined GRUB_MACHINE_UBOOT
- # include <grub/uboot/uboot.h>
- # define LINUX_ADDRESS        (start_of_ram + 0x8000)
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index b9e7f6724..329c4f9b2 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -25,13 +25,15 @@
- #include <grub/efi/api.h>
- #include <grub/efi/pe32.h>
+>=20
+>> +		return 0;
+>> +	      }
+>> +
+>> 	    if (read_node (dir, offset, sizeof (dirent), (char *) &dirent))
+>> 	      {
+>> 		if (ctx.filename_alloc)
+>> @@ -802,6 +811,18 @@ grub_iso9660_iterate_dir (grub_fshelp_node_t dir,
+>> 		grub_free (node);
+>> 		return 0;
+>> 	      }
+>> +
+>> +	    /*
+>> +	     * It is either the end of block or zero-padded sector,
+>> +	     * skip to the next block.
+>> +	     */
+>> +	    if (!dirent.len)
+>> +	      {
+>> +		offset =3D (offset / GRUB_ISO9660_BLKSZ + 1) * GRUB_ISO9660_BLKSZ;
+>> +		dirent.flags |=3D FLAG_MORE_EXTENTS;
+>> +		continue;
+>> +	      }
+>> +
+>> 	    if (node->have_dirents >=3D node->alloc_dirents)
+>> 	      {
+>> 		struct grub_fshelp_node *new_node;
+>=20
+> Daniel
 
-+#define GRUB_LINUX_ARM_MAGIC_SIGNATURE 0x016f2818
-+
- struct linux_arch_kernel_header {
--	grub_uint32_t code0;
--	grub_uint32_t code1;
--	grub_uint64_t reserved[6];
--	grub_uint32_t reserved1;
--	grub_uint32_t hdr_offset; /* Offset of PE/COFF header */
--	struct grub_pe_image_header pe_image_header;
-+  grub_uint32_t code0;
-+  grub_uint32_t code1;
-+  grub_uint64_t reserved[6];
-+  grub_uint32_t magic;
-+  grub_uint32_t hdr_offset; /* Offset of PE/COFF header */
-+  struct grub_pe_image_header pe_image_header;
- };
-
-
-So, final version of this patch will look like this...
-
-
-From d6f32defa2523a9145fae839ebcdfff4f406dde4 Mon Sep 17 00:00:00 2001
-From: Atish Patra <atishp@rivosinc.com>
-Date: Fri, 20 Jan 2023 17:17:13 -0800
-Subject: [PATCH 2/3] efi: Remove arch specific image headers for RISC-V &
- ARM64
-
-The arch specific image header details are not very useful as most of
-the GRUB just looks at the PE/COFF spec parameters (PE32 magic and
-header offset).
-
-Remove the arch specific images headers and define a generic arch
-headers that provide enough PE/COFF fields for GRUB to parse kernel
-images correctly.
-
-Signed-off-by: Atish Patra <atishp@rivosinc.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
----
- grub-core/commands/file.c         | 10 ++++----
- grub-core/loader/arm/linux.c      |  3 ++-
- grub-core/loader/arm64/xen_boot.c |  3 +--
- grub-core/loader/efi/linux.c      |  1 -
- include/grub/arm/linux.h          | 20 ----------------
- include/grub/arm64/linux.h        | 48 ---------------------------------------
- include/grub/efi/efi.h            | 13 ++++++++++-
- include/grub/riscv32/linux.h      | 41 ---------------------------------
- include/grub/riscv64/linux.h      | 43 -----------------------------------
- 9 files changed, 20 insertions(+), 162 deletions(-)
- delete mode 100644 include/grub/arm64/linux.h
- delete mode 100644 include/grub/riscv32/linux.h
- delete mode 100644 include/grub/riscv64/linux.h
-
-diff --git a/grub-core/commands/file.c b/grub-core/commands/file.c
-index 9de00061e..db9fdc5f2 100644
---- a/grub-core/commands/file.c
-+++ b/grub-core/commands/file.c
-@@ -25,10 +25,10 @@
- #include <grub/i18n.h>
- #include <grub/file.h>
- #include <grub/elf.h>
-+#include <grub/efi/efi.h>
- #include <grub/xen_file.h>
- #include <grub/efi/pe32.h>
- #include <grub/arm/linux.h>
--#include <grub/arm64/linux.h>
- #include <grub/i386/linux.h>
- #include <grub/xnu.h>
- #include <grub/machoload.h>
-@@ -391,7 +391,7 @@ grub_cmd_file (grub_extcmd_context_t ctxt, int argc, char **args)
-       }
-     case IS_ARM_LINUX:
-       {
--	struct linux_arm_kernel_header lh;
-+	struct linux_arch_kernel_header lh;
-
- 	if (grub_file_read (file, &lh, sizeof (lh)) != sizeof (lh))
- 	  break;
-@@ -412,13 +412,13 @@ grub_cmd_file (grub_extcmd_context_t ctxt, int argc, char **args)
-       }
-     case IS_ARM64_LINUX:
-       {
--	struct linux_arm64_kernel_header lh;
-+	struct linux_arch_kernel_header lh;
-
- 	if (grub_file_read (file, &lh, sizeof (lh)) != sizeof (lh))
- 	  break;
-
--	if (lh.magic ==
--	    grub_cpu_to_le32_compile_time (GRUB_LINUX_ARM64_MAGIC_SIGNATURE))
-+	if (lh.pe_image_header.coff_header.machine ==
-+	    grub_cpu_to_le32_compile_time (GRUB_PE32_MACHINE_ARM64))
- 	  {
- 	    ret = 1;
- 	    break;
-diff --git a/grub-core/loader/arm/linux.c b/grub-core/loader/arm/linux.c
-index f00b538eb..19ddedbc2 100644
---- a/grub-core/loader/arm/linux.c
-+++ b/grub-core/loader/arm/linux.c
-@@ -26,6 +26,7 @@
- #include <grub/command.h>
- #include <grub/cache.h>
- #include <grub/cpu/linux.h>
-+#include <grub/efi/efi.h>
- #include <grub/lib/cmdline.h>
- #include <grub/linux.h>
- #include <grub/verify.h>
-@@ -304,7 +305,7 @@ linux_boot (void)
- static grub_err_t
- linux_load (const char *filename, grub_file_t file)
- {
--  struct linux_arm_kernel_header *lh;
-+  struct linux_arch_kernel_header *lh;
-   int size;
-
-   size = grub_file_size (file);
-diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
-index 763d87dcd..26e1472c9 100644
---- a/grub-core/loader/arm64/xen_boot.c
-+++ b/grub-core/loader/arm64/xen_boot.c
-@@ -27,7 +27,6 @@
- #include <grub/misc.h>
- #include <grub/mm.h>
- #include <grub/types.h>
--#include <grub/cpu/linux.h>
- #include <grub/efi/efi.h>
- #include <grub/efi/fdtload.h>
- #include <grub/efi/memory.h>
-@@ -439,7 +438,7 @@ static grub_err_t
- grub_cmd_xen_hypervisor (grub_command_t cmd __attribute__ ((unused)),
- 			 int argc, char *argv[])
- {
--  struct linux_arm64_kernel_header lh;
-+  struct linux_arch_kernel_header lh;
-   grub_file_t file = NULL;
-
-   grub_dl_ref (my_mod);
-diff --git a/grub-core/loader/efi/linux.c b/grub-core/loader/efi/linux.c
-index 48ab34a25..15e068654 100644
---- a/grub-core/loader/efi/linux.c
-+++ b/grub-core/loader/efi/linux.c
-@@ -25,7 +25,6 @@
- #include <grub/loader.h>
- #include <grub/mm.h>
- #include <grub/types.h>
--#include <grub/cpu/linux.h>
- #include <grub/efi/efi.h>
- #include <grub/efi/fdtload.h>
- #include <grub/efi/memory.h>
-diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
-index f38e695b1..5b8fb14e0 100644
---- a/include/grub/arm/linux.h
-+++ b/include/grub/arm/linux.h
-@@ -24,26 +24,6 @@
-
- #include <grub/efi/pe32.h>
-
--#define GRUB_LINUX_ARM_MAGIC_SIGNATURE 0x016f2818
--
--struct linux_arm_kernel_header {
--  grub_uint32_t code0;
--  grub_uint32_t reserved1[8];
--  grub_uint32_t magic;
--  grub_uint32_t start; /* _start */
--  grub_uint32_t end;   /* _edata */
--  grub_uint32_t reserved2[3];
--  grub_uint32_t hdr_offset;
--#if defined GRUB_MACHINE_EFI
--  struct grub_pe_image_header pe_image_header;
--#endif
--};
--
--#if defined(__arm__)
--# define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM_MAGIC_SIGNATURE
--# define linux_arch_kernel_header linux_arm_kernel_header
--#endif
--
- #if defined GRUB_MACHINE_UBOOT
- # include <grub/uboot/uboot.h>
- # define LINUX_ADDRESS        (start_of_ram + 0x8000)
-diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
-deleted file mode 100644
-index 3da71a512..000000000
---- a/include/grub/arm64/linux.h
-+++ /dev/null
-@@ -1,48 +0,0 @@
--/*
-- *  GRUB  --  GRand Unified Bootloader
-- *  Copyright (C) 2013  Free Software Foundation, Inc.
-- *
-- *  GRUB is free software: you can redistribute it and/or modify
-- *  it under the terms of the GNU General Public License as published by
-- *  the Free Software Foundation, either version 3 of the License, or
-- *  (at your option) any later version.
-- *
-- *  GRUB is distributed in the hope that it will be useful,
-- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-- *  GNU General Public License for more details.
-- *
-- *  You should have received a copy of the GNU General Public License
-- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-- */
--
--#ifndef GRUB_ARM64_LINUX_HEADER
--#define GRUB_ARM64_LINUX_HEADER 1
--
--#include <grub/types.h>
--#include <grub/efi/pe32.h>
--
--#define GRUB_LINUX_ARM64_MAGIC_SIGNATURE 0x644d5241 /* 'ARM\x64' */
--
--/* From linux/Documentation/arm64/booting.txt */
--struct linux_arm64_kernel_header
--{
--  grub_uint32_t code0;		/* Executable code */
--  grub_uint32_t code1;		/* Executable code */
--  grub_uint64_t text_offset;    /* Image load offset */
--  grub_uint64_t res0;		/* reserved */
--  grub_uint64_t res1;		/* reserved */
--  grub_uint64_t res2;		/* reserved */
--  grub_uint64_t res3;		/* reserved */
--  grub_uint64_t res4;		/* reserved */
--  grub_uint32_t magic;		/* Magic number, little endian, "ARM\x64" */
--  grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
--  struct grub_pe_image_header pe_image_header;
--};
--
--#if defined(__aarch64__)
--# define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM64_MAGIC_SIGNATURE
--# define linux_arch_kernel_header linux_arm64_kernel_header
--#endif
--
--#endif /* ! GRUB_ARM64_LINUX_HEADER */
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index e61272de5..329c4f9b2 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -23,6 +23,18 @@
- #include <grub/types.h>
- #include <grub/dl.h>
- #include <grub/efi/api.h>
-+#include <grub/efi/pe32.h>
-+
-+#define GRUB_LINUX_ARM_MAGIC_SIGNATURE 0x016f2818
-+
-+struct linux_arch_kernel_header {
-+  grub_uint32_t code0;
-+  grub_uint32_t code1;
-+  grub_uint64_t reserved[6];
-+  grub_uint32_t magic;
-+  grub_uint32_t hdr_offset; /* Offset of PE/COFF header */
-+  struct grub_pe_image_header pe_image_header;
-+};
-
- /* Functions.  */
- void *EXPORT_FUNC(grub_efi_locate_protocol) (grub_efi_guid_t *protocol,
-@@ -101,7 +113,6 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_handle_t hnd,
- #if defined(__arm__) || defined(__aarch64__) || defined(__riscv)
- void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
- grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
--#include <grub/cpu/linux.h>
- #include <grub/file.h>
- grub_err_t grub_arch_efi_linux_load_image_header(grub_file_t file,
-                                                 struct linux_arch_kernel_header *lh);
-diff --git a/include/grub/riscv32/linux.h b/include/grub/riscv32/linux.h
-deleted file mode 100644
-index 512b777c8..000000000
---- a/include/grub/riscv32/linux.h
-+++ /dev/null
-@@ -1,41 +0,0 @@
--/*
-- *  GRUB  --  GRand Unified Bootloader
-- *  Copyright (C) 2018  Free Software Foundation, Inc.
-- *
-- *  GRUB is free software: you can redistribute it and/or modify
-- *  it under the terms of the GNU General Public License as published by
-- *  the Free Software Foundation, either version 3 of the License, or
-- *  (at your option) any later version.
-- *
-- *  GRUB is distributed in the hope that it will be useful,
-- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-- *  GNU General Public License for more details.
-- *
-- *  You should have received a copy of the GNU General Public License
-- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-- */
--
--#ifndef GRUB_RISCV32_LINUX_HEADER
--#define GRUB_RISCV32_LINUX_HEADER 1
--
--#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
--
--/* From linux/Documentation/riscv/booting.txt */
--struct linux_riscv_kernel_header
--{
--  grub_uint32_t code0;		/* Executable code */
--  grub_uint32_t code1;		/* Executable code */
--  grub_uint64_t text_offset;	/* Image load offset */
--  grub_uint64_t res0;		/* reserved */
--  grub_uint64_t res1;		/* reserved */
--  grub_uint64_t res2;		/* reserved */
--  grub_uint64_t res3;		/* reserved */
--  grub_uint64_t res4;		/* reserved */
--  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
--  grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
--};
--
--#define linux_arch_kernel_header linux_riscv_kernel_header
--
--#endif /* ! GRUB_RISCV32_LINUX_HEADER */
-diff --git a/include/grub/riscv64/linux.h b/include/grub/riscv64/linux.h
-deleted file mode 100644
-index 3630c30fb..000000000
---- a/include/grub/riscv64/linux.h
-+++ /dev/null
-@@ -1,43 +0,0 @@
--/*
-- *  GRUB  --  GRand Unified Bootloader
-- *  Copyright (C) 2018  Free Software Foundation, Inc.
-- *
-- *  GRUB is free software: you can redistribute it and/or modify
-- *  it under the terms of the GNU General Public License as published by
-- *  the Free Software Foundation, either version 3 of the License, or
-- *  (at your option) any later version.
-- *
-- *  GRUB is distributed in the hope that it will be useful,
-- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-- *  GNU General Public License for more details.
-- *
-- *  You should have received a copy of the GNU General Public License
-- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-- */
--
--#ifndef GRUB_RISCV64_LINUX_HEADER
--#define GRUB_RISCV64_LINUX_HEADER 1
--
--#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
--
--#define GRUB_EFI_PE_MAGIC	0x5A4D
--
--/* From linux/Documentation/riscv/booting.txt */
--struct linux_riscv_kernel_header
--{
--  grub_uint32_t code0;		/* Executable code */
--  grub_uint32_t code1;		/* Executable code */
--  grub_uint64_t text_offset;	/* Image load offset */
--  grub_uint64_t res0;		/* reserved */
--  grub_uint64_t res1;		/* reserved */
--  grub_uint64_t res2;		/* reserved */
--  grub_uint64_t res3;		/* reserved */
--  grub_uint64_t res4;		/* reserved */
--  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
--  grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
--};
--
--#define linux_arch_kernel_header linux_riscv_kernel_header
--
--#endif /* ! GRUB_RISCV64_LINUX_HEADER */
---
-2.11.0
-
-
-Please check I did not make any mistake. If my fix is correct then
-I will push the patches with it applied.
-
-Though even after this there is still a problem with ARM64 Linux kernel
-detection code in grub-core/commands/file.c:grub_cmd_file(). The
-lh.pe_image_header.coff_header.machine field can be in different
-place of the PE file. I think the logic should be aligned with
-grub-core/loader/efi/linux.c:grub_arch_efi_linux_load_image_header().
-If you could do that it would be nice.
-
-Daniel
 
