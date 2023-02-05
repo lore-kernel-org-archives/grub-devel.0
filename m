@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pOStf-0006eL-5X
-	for mharc-grub-devel@gnu.org; Sat, 04 Feb 2023 19:28:43 -0500
+	id 1pOZ65-0004o6-1y
+	for mharc-grub-devel@gnu.org; Sun, 05 Feb 2023 02:05:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pOSte-0006eC-Ck
- for grub-devel@gnu.org; Sat, 04 Feb 2023 19:28:42 -0500
-Received: from mail-qt1-x82b.google.com ([2607:f8b0:4864:20::82b])
+ id 1pOZ62-0004mN-6K
+ for grub-devel@gnu.org; Sun, 05 Feb 2023 02:05:54 -0500
+Received: from mail-qt1-x829.google.com ([2607:f8b0:4864:20::829])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pOStc-0001nK-Fc
- for grub-devel@gnu.org; Sat, 04 Feb 2023 19:28:42 -0500
-Received: by mail-qt1-x82b.google.com with SMTP id h24so9456087qta.12
- for <grub-devel@gnu.org>; Sat, 04 Feb 2023 16:28:40 -0800 (PST)
+ id 1pOZ5x-000370-Le
+ for grub-devel@gnu.org; Sun, 05 Feb 2023 02:05:52 -0500
+Received: by mail-qt1-x829.google.com with SMTP id z5so9861065qtn.8
+ for <grub-devel@gnu.org>; Sat, 04 Feb 2023 23:05:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=wzeZkwxm0qo/gPwLFVKCOxF5FfnWQADXkecR6DYp190=;
- b=EA7zSz467vM3oQH7xag+ldcqhgi2qBuv/VR9JsnV8CwWiKQGXhErl7e4CQXkFT0/SY
- OVN33VbezvbZyeXzaoGknSQnKcSoK3W/JfyKxmX095kTJHvoqOWpklBwCXMkbzakujsz
- nrB/njIP2PubXCXfRK0NmylVvWpqBk36VyBp77ztSpoBA0iLNP7ekPPvLwxERVFmKEIl
- jR+4d2cVxV/68ta4qb51PwF0g1KP1YivbcF44ZpaX717WFt50J+qZHRKdfATeajXEVj+
- b3DvIq4KkLMB46dgyMmNkx9SDXmoYiqlcoFflmvvWJTYj6GoQBvkcNU93wSSRBPzuBvk
- i8kg==
+ bh=uXOjHNOz1gxKFYNiZtH7SAqYEeUK25n0nAMZiUKkXcQ=;
+ b=czfxSmf1pUNFpn0sHjwXfjjXWpxlqEJDJpOc+c4EWIB7XuBma3Ga9Z/LUMNcNL8meU
+ 9fyvfCLndp6FQlBvCO/Yc7KpWT6gkvBajLNWMug3ZWzSlW9LlTBfnc8nqYMdaPa99yJP
+ IU296KDDHy08K3i5lCThN14uIr5TNI/tq7H1R44bL6DPoK01C2wr19IECQdFyGQkSOEP
+ Mlv86vTv2+KiItROJt9hRwM8XjogofX8sSeUzPB9CHC+T346ieSPJQaQ/cxM3CW4eNOy
+ EBBcSbA+My6MLy1NUD6Obp356DjqqxodRQid0RCRmpQj2X7p2AWQlrS5u8ABs4/wMB+c
+ Zgdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=wzeZkwxm0qo/gPwLFVKCOxF5FfnWQADXkecR6DYp190=;
- b=LmrxLRlY2FPp4Km1TSaFZafPDKgIVel6yng25AbuLu+S3d2OQTRwhaf61fG9YgoRXn
- 5zROUUetr0ZP/0NZ2VM2Iu4WJm+D+MVHL6Tr1ruQig/R42PCwQxl4LrmqhDit96Uyp3o
- YJVixWkXUngEJjURcnDH/nUx3mDmD5PNE20mP3OgkIK3tEU2JVTWwACQvW7Ysb95e75E
- ELDEeZLjLjELl/6Y6rqp8GBNzLDRv4QgLbbNPkWr2WhqBMYd/bEmVOKlkp1n4ogVPidZ
- b1o+MrmJPH/IBAFgQLUfSPWY3GC9KWynkgO7+pOW0Xu3x4yMhLEOc88adqOvx84N4r9N
- 2Stg==
-X-Gm-Message-State: AO0yUKWr6zgJtMX+cncQdL7CR7RyuHrgASUp1C+gAt9oxtrehXvnDnGc
- kHsSTVuvcFz4qedgV/4nKyH0GljuQ11pWvTR
-X-Google-Smtp-Source: AK7set8bJDuywpARVQsnAh+kJ+GF7UTAjut2vcRUzT4JTU7HTtyhoU8p3NpFmUy00D0jULeObIX2mA==
-X-Received: by 2002:ac8:7f81:0:b0:3ba:1acd:4f8 with SMTP id
- z1-20020ac87f81000000b003ba1acd04f8mr3859675qtj.42.1675556919111; 
- Sat, 04 Feb 2023 16:28:39 -0800 (PST)
+ bh=uXOjHNOz1gxKFYNiZtH7SAqYEeUK25n0nAMZiUKkXcQ=;
+ b=d191gq8PQ9gE5QF80MOcvX1IyPhQk5gKz8k8SCEHsxeLZQBZ9fM/OfYtdUr1KJyLxa
+ tHYCJ1R9l4uARTA0N1mIRVfbzXQQlKrak80oKRWSTcMKkuVRZORV+ZM4ORTxbHVHpCuK
+ crQ6rwq756jMOmM48O8u5r5I1U4FEwQvh4ryxruo7fDawxeal2xh0rA53BOkqRJE1FSv
+ yTit5u12sLBwvM7uW+JkvaElgpLwFPgwRn+snFnDjOOVnSYa9AQANn/u7iO6TDyLXNBr
+ HcugYobVn9VfvyflN2gVZ5EcOq0/l2hafnBomM05ucMueZj0//EnPf2nOomb1EMwltY0
+ QLjw==
+X-Gm-Message-State: AO0yUKUvsL7XYu0Qjelun21Q+NVBJA3e6sbVBlyXIOo5iRXHH0/Hbs7U
+ DIYlcbp1bkFM4r+R9+29xPCsBMI2SxHg/K0i
+X-Google-Smtp-Source: AK7set+/sprHb/aaHZrNtDYjt4B1BhmQ9L4E0HE9RJHtFEVOXEozjeCs6o6k/pt1ya0qZJPJmTylBw==
+X-Received: by 2002:ac8:5ac8:0:b0:3b7:ec87:8154 with SMTP id
+ d8-20020ac85ac8000000b003b7ec878154mr16177219qtd.44.1675580748039; 
+ Sat, 04 Feb 2023 23:05:48 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- j17-20020ac84411000000b003b86b962030sm1798109qtn.72.2023.02.04.16.28.37
+ t189-20020a372dc6000000b0072771acaf09sm5106395qkh.126.2023.02.04.23.05.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 04 Feb 2023 16:28:38 -0800 (PST)
+ Sat, 04 Feb 2023 23:05:46 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
-Cc: Thomas Schmitt <scdbackup@gmx.net>,
+Cc: Patrick Steinhardt <ps@pks.im>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] tests: Add pathological iso9660 filesystem tests
-Date: Sat,  4 Feb 2023 18:28:31 -0600
-Message-Id: <20230205002831.1940679-1-development@efficientek.com>
+Subject: [PATCH] luks2: Add support for LUKS2 in (proc)/luks_script
+Date: Sun,  5 Feb 2023 01:05:31 -0600
+Message-Id: <20230205070531.1951868-1-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82b;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::829;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x829.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,94 +78,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Feb 2023 00:28:42 -0000
+X-List-Received-Date: Sun, 05 Feb 2023 07:05:54 -0000
 
-These are not added to grub-fs-tester because they are not generated and
-none of the filesystem tests are run on these isos. The test is to run the
-command "ls /" on the iso, and a failure is determined if the command
-times out, has non-zero return value or has any output.
+The sector size in bytes is added to each line and it is allowed to be 5
+decimal digits long, which covers the most common cases of 512 and 4096
+byte sectors with space for an additional digit as future-proofing. The
+size allocation is updated to reflect this additional field, allow up to
+5 characters and 1 space added.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/iso9660_ce_loop.iso.gz  | Bin 0 -> 897 bytes
- tests/iso9660_ce_loop2.iso.gz | Bin 0 -> 904 bytes
- tests/iso9660_test.in         |  11 ++++++++++-
- 3 files changed, 10 insertions(+), 1 deletion(-)
- create mode 100644 tests/iso9660_ce_loop.iso.gz
- create mode 100644 tests/iso9660_ce_loop2.iso.gz
+ grub-core/disk/cryptodisk.c | 28 ++++++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/tests/iso9660_ce_loop.iso.gz b/tests/iso9660_ce_loop.iso.gz
-new file mode 100644
-index 0000000000000000000000000000000000000000..9c53c569b8e5c2441273d49f4c8e13e4b3303c24
-GIT binary patch
-literal 897
-zcmb2|=3ofBusfN7`Rxt={M#uq3<<mEx`p{35L_s?rt`5_&ho@gi=FE>N2(O2EDtVk
-zV!mF;l$o*IlVjfrJNEhM(>tw&wEQkz$h$g?`Kr;{^NWwz@Be?_yzkL<P9_HYK;caP
-zBMZ*vjOI-%PkDY@P!aue*Zzaq4`m;3TYuF0MM=}%&};V&Ru<M5?hszGIz*~OY@x6X
-zcYbM}Jd5?~Z?n_>ZnR$cYS&()@00TO-|oL;;k(=OmM{C=iVM<ee|KNpVUu&3zyI~i
-zRp+eIuf%xF7tgP@mEZA=`Q1@Zn;v%0TmFwNc1#i6|FFnSBBxq3=X&U$oWoNsY<K@>
-z#_wqSvIkrf>qL%wO1MZ*@eTFc#D4Vlsq24hKSos?-|;s4BcIjWg#4*n%M0S}#LK*6
-zd8sv(ZLaGJmh*?A=iX*Ncy8C<Ws&u7{8sJCTYqNnlH2dUEjIDHoHwcLvZJ}&mp0G;
-zc_w=Nw?7?zT(xV}=5vy!;+LKuy&ZR+ecj)N>Ovv@$BvV}UAExUOFfdmV~!x(?Ksxk
-zrK0w?3sn8izx&T{;OocR$I{=Vee?YBJpSODC#ye%Zd);Fuhnh6m|Lc2+~eEk&)ZsW
-z`{Zcdjp)!<YqS4v=CjY4<^1D6+ke{~`&Sj!r;C=0vCjRwIq#6P`rZ7=PnqIv;-A>o
-zZ<Krd^qtb1eKE)XAIp%|KYaaQWR}%VNj87+(=qE)cfC=W^KSj6-?P`VGVIZJ{i}6n
-z_J6@^rIx?#B>5)i{M*p+O6$Mgs?&?vT|@kyyUw*gv+V89HS3;*#`TJ;_n%t4sB_li
-zn`>4*zqn%6;>fF0)Gw}(5fA*lW2X4z6`E={OX8lL&523z6?}TNWZu)yFIMDy$|$R`
-z(3{=vx;N*}nXWxDQ!CB%S7%-cIbIr9vUpqjBd4QfC${Yl+-Wg)+hh&($iEg<A-(<T
-zu2=lj^TiF<hsmxxuC+WjYtx%;vwQ9H^H1$Iulr@W<KjClzs(;rcOTrj^Y>$Y|9O9;
-z{>Z9lzF+YF?B9bQs^+9VK7Z(e&Ca*$l^EU!?x^|p?Y})kjQVNo`YdodlHa_%`u03V
-Tj6@S-|DS2eE8$QE1||jom5H3-
-
-literal 0
-HcmV?d00001
-
-diff --git a/tests/iso9660_ce_loop2.iso.gz b/tests/iso9660_ce_loop2.iso.gz
-new file mode 100644
-index 0000000000000000000000000000000000000000..f59e676475cfc8376256ba65047451b5ca969e5a
-GIT binary patch
-literal 904
-zcmb2|=3rP?urHZ``Rxt={M#uq3<<mEx`p{35L_s`CiA%N4Zp)eg+;;Xn>`+#@LT?l
-zg?-)QBTE*}RZ}c{9Q>yELuJ{_9m)%n)Op{A<yr=u*kac&^#9Ml`ui4L@#-85_(4NK
-ziNtYF2^VRR(nz1p>_2y(y8f5<9>;sh?Uh^KFSyM4EiAJ7cly!4-wLcf!dIHS*s@UA
-zhCja~?;X4K>u<Bu{%*9^TfJ(h(f3Jt`)~JOvhdyQdCQmmZp8&@wZFSBF0sfs#oxE;
-z=Bjg6=`r)Y=Zof7+sf~F#{BN6r%eyL=Pm!o7CR;g?thx(CXrJunsYt%PtM_`7M6Se
-zGvjwOe%S++4__GcO*ZH-(|EOMMjHR8@~P{8|9;f_VP4_v@ZWq^a})BXZrxrVb|;^I
-zdvnQDuVz1KtAn3ExIKSXw_$VM{>*FgyB}{_HA}l#|K+#ce>Hk9Z<)R1ZpnpS_PvRh
-z_DlPAH81<~V8yJpuhtYF`?~W><i~B-KR0IEJ&2og<Z#7=C4Wu&nz<!EM(d@u9NZRu
-zuq^i2d9#?V$(MiIGZd8m+4NCz_q=+cfB)PK?Dq-pJ9kU#=IhIE54FY~PWqGj<7MV=
-z^TQhZMZbkjt$KZ{e(mA!v!4n4+kLQ}``!9gckV|Xox5#8@#`(KKin$(K09USf$93U
-z_K53WPu_DY_wc*brGL_UmVGp;5uLLv?egoy4{v@Hs^?t4q*uOo+09Lx3(C@`?%Vuv
-z62pOdz4dYJ)!p%jS7|-FuX;FflCIpdz|g*Zy{jI5aFi3>>>AfAm$vy?P2AM(q7c7Z
-zliiOd#<_pJSQ8i4oe>juanG9W#~Cp`pH|ex=zq!#d44%(n}*xhnn~%Ua=oW+DoN`u
-zI=o2E_4DFp&p`V#t5Y9W&Fk+fG(08dYT5nj(+a7lcUQbrv=84Xx#?wI%$DVw(}a$i
-ztd?`{KXvk=N&l>uJ+oYOPKCC=-q;m6d6wSpw`r5l&z}A9-B$T}u63rnyC&xpUCJp~
-z_x|69FDEC@Z?=D|^7ifb{rl`C;(9mde2SEqqq_ZXD9eL-5xx0)|NiG^2tWDh-27Xh
-c^m5?%o16ExrDG<Y@bmX~KG-skfq{tu09s$LV*mgE
-
-literal 0
-HcmV?d00001
-
-diff --git a/tests/iso9660_test.in b/tests/iso9660_test.in
-index ed0a5bf8d4..c5212305a9 100644
---- a/tests/iso9660_test.in
-+++ b/tests/iso9660_test.in
-@@ -12,4 +12,13 @@ fi
- "@builddir@/grub-fs-tester" rockridge_joliet
- "@builddir@/grub-fs-tester" joliet_1999
- "@builddir@/grub-fs-tester" rockridge_1999
--"@builddir@/grub-fs-tester" rockridge_joliet_1999
-\ No newline at end of file
-+"@builddir@/grub-fs-tester" rockridge_joliet_1999
-+
-+for fs in iso9660_ce_loop iso9660_ce_loop2; do
-+  tempdir=`mktemp -d "${TMPDIR:-/tmp}/${0##*/}.$(date '+%Y%m%d%H%M%S%N').${fs}.XXX"` ||
-+    { echo "Failed to make temporary directory"; exit 99; }
-+  gunzip <"$srcdir"/tests/${fs}.iso.gz >"${tempdir}/${fs}.iso"
-+  output=$(LC_ALL=C timeout -s KILL "60" \
-+    "@builddir@/grub-fstest" "${tempdir}/${fs}.iso" ls / )
-+  test "$?" -eq 0 -a -z "$output"
-+done
+diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+index 34b67a705f..f2c8c8d3fe 100644
+--- a/grub-core/disk/cryptodisk.c
++++ b/grub-core/disk/cryptodisk.c
+@@ -1478,12 +1478,22 @@ luks_script_get (grub_size_t *sz)
+   *sz = 0;
+ 
+   for (i = cryptodisk_list; i != NULL; i = i->next)
+-    if (grub_strcmp (i->modname, "luks") == 0)
++    if (grub_strcmp (i->modname, "luks") == 0 ||
++	grub_strcmp (i->modname, "luks2") == 0)
+       {
+-	size += sizeof ("luks_mount ");
++	size += grub_strlen (i->modname);
++	size += sizeof ("_mount");
+ 	size += grub_strlen (i->uuid);
+ 	size += grub_strlen (i->cipher->cipher->name);
+-	size += 54;
++	/*
++	 * Add space in the line for (in order) spaces, cipher mode, cipher IV
++	 * mode, sector offset, sector size and the trailing newline. This is
++	 * an upper bound on the size of this data. There are 16 extra bytes
++	 * in an earlier version of this code that are unaccounted for. It is
++	 * left in the calculations in case it is needed. At worst, its short-
++	 * lived wasted space.
++	 */
++	size += 5 + 5 + 8 + 20 + 5 + 1 + 16;
+ 	if (i->essiv_hash)
+ 	  size += grub_strlen (i->essiv_hash->name);
+ 	size += i->keysize * 2;
+@@ -1496,16 +1506,18 @@ luks_script_get (grub_size_t *sz)
+   ptr = ret;
+ 
+   for (i = cryptodisk_list; i != NULL; i = i->next)
+-    if (grub_strcmp (i->modname, "luks") == 0)
++    if (grub_strcmp (i->modname, "luks") == 0 ||
++	grub_strcmp (i->modname, "luks2") == 0)
+       {
+ 	unsigned j;
+ 	const char *iptr;
+-	ptr = grub_stpcpy (ptr, "luks_mount ");
++	ptr = grub_stpcpy (ptr, i->modname);
++	ptr = grub_stpcpy (ptr, "_mount ");
+ 	ptr = grub_stpcpy (ptr, i->uuid);
+ 	*ptr++ = ' ';
+-	grub_snprintf (ptr, 21, "%" PRIuGRUB_UINT64_T " ", i->offset_sectors);
+-	while (*ptr)
+-	  ptr++;
++	ptr += grub_snprintf (ptr, 21, "%" PRIuGRUB_UINT64_T " ",
++			      i->offset_sectors);
++	ptr += grub_snprintf (ptr, 7, "%d ", 1 << i->log_sector_size);
+ 	for (iptr = i->cipher->cipher->name; *iptr; iptr++)
+ 	  *ptr++ = grub_tolower (*iptr);
+ 	switch (i->mode)
 -- 
 2.34.1
 
