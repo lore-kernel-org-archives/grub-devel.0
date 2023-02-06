@@ -1,97 +1,97 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pP32v-0001Oi-LJ
+	id 1pP32v-0001Qk-UO
 	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2023 10:04:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1pP326-00012m-3t
- for grub-devel@gnu.org; Mon, 06 Feb 2023 10:04:18 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ id 1pP322-00010O-WB
+ for grub-devel@gnu.org; Mon, 06 Feb 2023 10:03:47 -0500
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5]
+ helo=mx0a-001b2d01.pphosted.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1pP320-0007Rb-D7
- for grub-devel@gnu.org; Mon, 06 Feb 2023 10:03:49 -0500
-Received: from pps.filterd (m0098396.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 316Ej7UO005149; Mon, 6 Feb 2023 15:03:40 GMT
+ id 1pP31z-0007RD-Gj
+ for grub-devel@gnu.org; Mon, 06 Feb 2023 10:03:45 -0500
+Received: from pps.filterd (m0098416.ppops.net [127.0.0.1])
+ by mx0b-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
+ 316EucwL016435; Mon, 6 Feb 2023 15:03:38 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
  h=from : to : cc : subject
- : date : message-id : in-reply-to : references : content-transfer-encoding
- : mime-version; s=pp1; bh=WV16Mnk7UuH7NoyLbBeOK55Dq092BtyzWot/BKBu1vE=;
- b=LbzA5vk28I9s4jKMIccp2TQ2CYjw5VPYREGDI5tEmjgV1eruwH5r9DXrMIexa3zGIPNE
- CUosmmmDxmDljKDZkVkHocTwQrIEehpd3gi/hNGSRFGRMjJwRERL5wwbEA+FkKvzmtUG
- rQOFQUyStKJy6ozODP5HkmpC9Dh7NKM4g9yR87Rk1A7IBB25nUVhm0A2pf8lIE8lfBO0
- VSiE7G9TRMHkWHK+TrxAMWANlKhRANtumxgoMJvgfZ+XWgEn30BqxyrYPh53Oq5/uFaO
- T4jfJbAYH9y42CTdctFLecBL9IPh7XlCfe/CjleVOAxjvlN0v9AYm19F8BdhoCT0R7MV xA== 
+ : date : message-id : in-reply-to : references : mime-version :
+ content-transfer-encoding; s=pp1;
+ bh=nBcucLu8X2fuO7YG3wtA4KoYkHRUlnis/6vPX27RNjo=;
+ b=SgP379TiSMEg/mEpicUMTwUeKDUcEJcHGfz5Rp3hNx7yU5GJwFnNiYR+U+MfVT8VQ8Y3
+ N30CuFwvnAaRg3Y6nDVwmu5gmDOrzogLd7X8bz5r65xt1iN01YjCheCDP8TSaJ+0vK0b
+ frAHUNKlltkCWmaQPjuHljJY7raD/oLvwbBzin4LvG2fvmrP5DYQspTqER9aMCKIoP0Q
+ MwagY5M7U3NlkK99pZkv07nK5lLLjMsDC9yDiiWK1iVj7XPje0QeCzw61PFYNC0/HSIk
+ X1ZPHxaFs3l3FdiCJPNECbQDX9Cdbatw67pvxE/ub97+7RYDjblz0MKsW/tJu9hr9uyr cA== 
 Received: from pps.reinject (localhost [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3nk3hu0t3a-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 06 Feb 2023 15:03:40 +0000
-Received: from m0098396.ppops.net (m0098396.ppops.net [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 316EjA7a005623;
- Mon, 6 Feb 2023 15:03:39 GMT
-Received: from ppma05wdc.us.ibm.com (1b.90.2fa9.ip4.static.sl-reverse.com
- [169.47.144.27])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3nk3hu0t2d-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 06 Feb 2023 15:03:39 +0000
-Received: from pps.filterd (ppma05wdc.us.ibm.com [127.0.0.1])
- by ppma05wdc.us.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 316C800T003941;
- Mon, 6 Feb 2023 15:03:38 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([9.208.130.102])
- by ppma05wdc.us.ibm.com (PPS) with ESMTPS id 3nhf0737m0-1
+ by mx0b-001b2d01.pphosted.com (PPS) with ESMTPS id 3nk3rm87ny-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
  Mon, 06 Feb 2023 15:03:38 +0000
+Received: from m0098416.ppops.net (m0098416.ppops.net [127.0.0.1])
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 316EvNrY018208;
+ Mon, 6 Feb 2023 15:03:37 GMT
+Received: from ppma04dal.us.ibm.com (7a.29.35a9.ip4.static.sl-reverse.com
+ [169.53.41.122])
+ by mx0b-001b2d01.pphosted.com (PPS) with ESMTPS id 3nk3rm87nd-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Mon, 06 Feb 2023 15:03:37 +0000
+Received: from pps.filterd (ppma04dal.us.ibm.com [127.0.0.1])
+ by ppma04dal.us.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 316CNNlN003055;
+ Mon, 6 Feb 2023 15:03:36 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([9.208.130.97])
+ by ppma04dal.us.ibm.com (PPS) with ESMTPS id 3nhf07e0wv-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Mon, 06 Feb 2023 15:03:36 +0000
 Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com
  [10.39.53.231])
- by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 316F3aVD61800940
+ by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 316F3Y6b44433934
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 6 Feb 2023 15:03:36 GMT
+ Mon, 6 Feb 2023 15:03:34 GMT
 Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 52EBC58056;
- Mon,  6 Feb 2023 15:03:36 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 1998458052;
+ Mon,  6 Feb 2023 15:03:34 +0000 (GMT)
 Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 6154458052;
- Mon,  6 Feb 2023 15:03:35 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 25F6458045;
+ Mon,  6 Feb 2023 15:03:33 +0000 (GMT)
 Received: from sbct-3.pok.ibm.com (unknown [9.47.158.153])
  by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Mon,  6 Feb 2023 15:03:35 +0000 (GMT)
+ Mon,  6 Feb 2023 15:03:33 +0000 (GMT)
 From: Stefan Berger <stefanb@linux.ibm.com>
 To: grub-devel@gnu.org, dkiper@net-space.pl
 Cc: development@efficientek.com, dja@axtens.net, sudhakar@linux.ibm.com,
  nasastry@in.ibm.com, avnish@imap.linux.ibm.com, rharwood@redhat.com,
- Stefan Berger <stefanb@linux.ibm.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v4 5/6] Add memtool module with memory allocation stress-test
-Date: Mon,  6 Feb 2023 10:03:24 -0500
-Message-Id: <20230206150325.3756840-6-stefanb@linux.ibm.com>
+ Stefan Berger <stefanb@linux.ibm.com>
+Subject: [PATCH v4 3/6] ieee1275: support runtime memory claiming
+Date: Mon,  6 Feb 2023 10:03:22 -0500
+Message-Id: <20230206150325.3756840-4-stefanb@linux.ibm.com>
 X-Mailer: git-send-email 2.39.0
 In-Reply-To: <20230206150325.3756840-1-stefanb@linux.ibm.com>
 References: <20230206150325.3756840-1-stefanb@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: NpLNtiFi1QlA1XdrSs6R14_alADh3FdC
-X-Proofpoint-ORIG-GUID: tk-qKCvDErWKjC2UE5JQIs4OShtA2OXc
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-UnRewURL: 0 URL was un-rewritten
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: 0aQRmQPt9HlkIRjgJ9a-eVRm_I5nnni4
+X-Proofpoint-ORIG-GUID: aIWCJ2ZFHMnDJMpGgqurJqAhd-HXnpHg
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.219,Aquarius:18.0.930,Hydra:6.0.562,FMLib:17.11.122.1
  definitions=2023-02-06_07,2023-02-06_03,2022-06-22_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 bulkscore=0
- phishscore=0 suspectscore=0 spamscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 mlxlogscore=999 lowpriorityscore=0 malwarescore=0 mlxscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2212070000
- definitions=main-2302060130
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=stefanb@linux.ibm.com;
+ mlxlogscore=999 mlxscore=0
+ spamscore=0 clxscore=1015 suspectscore=0 adultscore=0 phishscore=0
+ lowpriorityscore=0 malwarescore=0 priorityscore=1501 impostorscore=0
+ bulkscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2212070000 definitions=main-2302060130
+Received-SPF: pass client-ip=148.163.158.5; envelope-from=stefanb@linux.ibm.com;
  helo=mx0a-001b2d01.pphosted.com
 X-Spam_score_int: -19
 X-Spam_score: -2.0
 X-Spam_bar: --
 X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_MSPIKE_H2=-0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -104,241 +104,438 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Feb 2023 15:04:38 -0000
+X-List-Received-Date: Mon, 06 Feb 2023 15:03:48 -0000
 
 From: Daniel Axtens <dja@axtens.net>
 
-When working on memory, it's nice to be able to test your work.
+On powerpc-ieee1275, we are running out of memory trying to verify
+anything. This is because:
 
-Add a memtest module. When compiled with --enable-mm-debug, it exposes
-3 commands:
+ - we have to load an entire file into memory to verify it. This is
+   difficult to change with appended signatures.
+ - We only have 32MB of heap.
+ - Distro kernels are now often around 30MB.
 
- * lsmem - print all allocations and free space in all regions
- * lsfreemem - print free space in all regions
+So we want to be able to claim more memory from OpenFirmware for our heap
+at runtime.
 
- * stress_big_allocs - stress test large allocations:
-  - how much memory can we allocate in one chunk?
-  - how many 1MB chunks can we allocate?
-  - check that gap-filling works with a 1MB aligned 900kB alloc + a
-     100kB alloc.
+There are some complications:
 
+ - The grub mm code isn't the only thing that will make claims on
+   memory from OpenFirmware:
+
+    * PFW/SLOF will have claimed some for their own use.
+
+    * The ieee1275 loader will try to find other bits of memory that we
+      haven't claimed to place the kernel and initrd when we go to boot.
+
+    * Once we load Linux, it will also try to claim memory. It claims
+      memory without any reference to /memory/available, it just starts
+      at min(top of RMO, 768MB) and works down. So we need to avoid this
+      area. See arch/powerpc/kernel/prom_init.c as of v5.11.
+
+ - The smallest amount of memory a ppc64 KVM guest can have is 256MB.
+   It doesn't work with distro kernels but can work with custom kernels.
+   We should maintain support for that. (ppc32 can boot with even less,
+   and we shouldn't break that either.)
+
+ - Even if a VM has more memory, the memory OpenFirmware makes available
+   as Real Memory Area can be restricted. Even with our CAS work, an LPAR
+   on a PowerVM box is likely to have only 512MB available to OpenFirmware
+   even if it has many gigabytes of memory allocated.
+
+What should we do?
+
+We don't know in advance how big the kernel and initrd are going to be,
+which makes figuring out how much memory we can take a bit tricky.
+
+To figure out how much memory we should leave unused, I looked at:
+
+ - an Ubuntu 20.04.1 ppc64le pseries KVM guest:
+    vmlinux: ~30MB
+    initrd:  ~50MB
+
+ - a RHEL8.2 ppc64le pseries KVM guest:
+    vmlinux: ~30MB
+    initrd:  ~30MB
+
+So to give us a little wriggle room, I think we want to leave at least
+128MB for the loader to put vmlinux and initrd in memory and leave Linux
+with space to satisfy its early allocations.
+
+Allow other space to be allocated at runtime.
+
+Tested-by: Stefan Berger <stefanb@linux.ibm.com>
 Signed-off-by: Daniel Axtens <dja@axtens.net>
-Signed-off-by: Stefan Berger <stefanb@linux.ibm.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- configure.ac                  |   1 +
- grub-core/Makefile.core.def   |   6 ++
- grub-core/commands/memtools.c | 152 ++++++++++++++++++++++++++++++++++
- grub-core/kern/mm.c           |   4 +
- 4 files changed, 163 insertions(+)
- create mode 100644 grub-core/commands/memtools.c
+ docs/grub-dev.texi             |   7 +-
+ grub-core/kern/ieee1275/init.c | 270 ++++++++++++++++++++++++++++++---
+ 2 files changed, 257 insertions(+), 20 deletions(-)
 
-diff --git a/configure.ac b/configure.ac
-index 93626b798..ca42ff8f7 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -1520,6 +1520,7 @@ else
-   MM_DEBUG=0
- fi
- AC_SUBST([MM_DEBUG])
-+AM_CONDITIONAL([COND_MM_DEBUG], [test x$MM_DEBUG = x1])
+diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+index f76fc658b..31eb99ea2 100644
+--- a/docs/grub-dev.texi
++++ b/docs/grub-dev.texi
+@@ -1059,7 +1059,10 @@ space is limited to 4GiB. GRUB allocates pages from EFI for its heap, at most
+ 1.6 GiB.
  
- AC_ARG_ENABLE([cache-stats],
- 	      AS_HELP_STRING([--enable-cache-stats],
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 71093a100..6d30fd11f 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -2548,3 +2548,9 @@ module = {
-   common = commands/i386/wrmsr.c;
-   enable = x86;
- };
+ On i386-ieee1275 and powerpc-ieee1275 GRUB uses same stack as IEEE1275.
+-It allocates at most 32MiB for its heap.
 +
-+module = {
-+  name = memtools;
-+  common = commands/memtools.c;
-+  condition = COND_MM_DEBUG;
-+};
-diff --git a/grub-core/commands/memtools.c b/grub-core/commands/memtools.c
-new file mode 100644
-index 000000000..ae0a9bec3
---- /dev/null
-+++ b/grub-core/commands/memtools.c
-@@ -0,0 +1,152 @@
++On i386-ieee1275 and powerpc-ieee1275, GRUB will allocate 32MiB for its heap on
++startup. It may allocate more at runtime, as long as at least 128MiB remain free
++in OpenFirmware.
+ 
+ On sparc64-ieee1275 stack is 256KiB and heap is 2MiB.
+ 
+@@ -1087,7 +1090,7 @@ In short:
+ @item i386-qemu               @tab 60 KiB  @tab < 4 GiB
+ @item *-efi                   @tab ?       @tab < 1.6 GiB
+ @item i386-ieee1275           @tab ?       @tab < 32 MiB
+-@item powerpc-ieee1275        @tab ?       @tab < 32 MiB
++@item powerpc-ieee1275        @tab ?       @tab available memory - 128MiB
+ @item sparc64-ieee1275        @tab 256KiB  @tab 2 MiB
+ @item arm-uboot               @tab 256KiB  @tab 2 MiB
+ @item mips(el)-qemu_mips      @tab 2MiB    @tab 253 MiB
+diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
+index bb234b268..726fcdd36 100644
+--- a/grub-core/kern/ieee1275/init.c
++++ b/grub-core/kern/ieee1275/init.c
+@@ -45,13 +45,26 @@
+ #include <grub/machine/kernel.h>
+ #endif
+ 
+-/* The maximum heap size we're going to claim */
++/* The maximum heap size we're going to claim at boot. Not used by sparc. */
+ #ifdef __i386__
+ #define HEAP_MAX_SIZE		(unsigned long) (64 * 1024 * 1024)
+-#else
++#else /* __powerpc__ */
+ #define HEAP_MAX_SIZE		(unsigned long) (32 * 1024 * 1024)
+ #endif
+ 
++/* RMO max. address at 768 MB */
++#define RMO_ADDR_MAX		(grub_uint64_t) (768 * 1024 * 1024)
++
 +/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *  Copyright (C) 2022 IBM Corporation
++ * The amount of OF space we will not claim here so as to leave space for
++ * the loader and linux to service early allocations.
 + *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ * In 2021, Daniel Axtens claims that we should leave at least 128MB to
++ * ensure we can load a stock kernel and initrd on a pseries guest with
++ * a 512MB real memory area under PowerVM.
 + */
++#define RUNTIME_MIN_SPACE (128UL * 1024 * 1024)
 +
-+#include <config.h>
-+#include <grub/dl.h>
-+#include <grub/misc.h>
-+#include <grub/command.h>
-+#include <grub/i18n.h>
-+#include <grub/memory.h>
-+#include <grub/mm.h>
+ extern char _start[];
+ extern char _end[];
+ 
+@@ -145,16 +158,52 @@ grub_claim_heap (void)
+ 				 + GRUB_KERNEL_MACHINE_STACK_SIZE), 0x200000);
+ }
+ #else
+-/* Helper for grub_claim_heap.  */
++/* Helpers for mm on powerpc. */
 +
-+GRUB_MOD_LICENSE ("GPLv3+");
++/*
++ * How much memory does OF believe exists in total?
++ *
++ * This isn't necessarily the true total. It can be the total memory
++ * accessible in real mode for a pseries guest, for example.
++ */
++static grub_uint64_t rmo_top;
 +
-+static grub_err_t
-+grub_cmd_lsmem (grub_command_t cmd __attribute__ ((unused)),
-+		 int argc __attribute__ ((unused)),
-+		 char **args __attribute__ ((unused)))
+ static int
+-heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
+-	   void *data)
++count_free (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
++	    void *data)
+ {
+-  unsigned long *total = data;
++  if (type != GRUB_MEMORY_AVAILABLE)
++    return 0;
 +
-+{
-+#ifndef GRUB_MACHINE_EMU
-+  grub_mm_dump (0);
-+#endif
++  /* Do not consider memory beyond 4GB */
++  if (addr > 0xffffffffULL)
++    return 0;
++
++  if (addr + len > 0xffffffffULL)
++    len = 0xffffffffULL - addr;
++
++  *(grub_uint32_t *) data += len;
 +
 +  return 0;
 +}
 +
-+static grub_err_t
-+grub_cmd_lsfreemem (grub_command_t cmd __attribute__ ((unused)),
-+		    int argc __attribute__ ((unused)),
-+		    char **args __attribute__ ((unused)))
-+
++static int
++regions_claim (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
++	      unsigned int flags, void *data)
 +{
-+#ifndef GRUB_MACHINE_EMU
-+  grub_mm_dump_free ();
-+#endif
++  grub_uint32_t total = *(grub_uint32_t *) data;
++  grub_uint64_t linux_rmo_save;
+ 
+   if (type != GRUB_MEMORY_AVAILABLE)
+     return 0;
+ 
++  /* Do not consider memory beyond 4GB */
++  if (addr > 0xffffffffULL)
++    return 0;
 +
-+  return 0;
-+}
++  if (addr + len > 0xffffffffULL)
++    len = 0xffffffffULL - addr;
 +
-+
-+static grub_err_t
-+grub_cmd_stress_big_allocs (grub_command_t cmd __attribute__ ((unused)),
-+			    int argc __attribute__ ((unused)),
-+			    char **args __attribute__ ((unused)))
-+{
-+  int i, max_mb, blocks_alloced;
-+  void *mem;
-+  void **blocklist;
-+
-+  grub_printf ("Test 1: increasingly sized allocs to 1GB block\n");
-+  for (i = 1; i < 1024; i++)
+   if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_PRE1_5M_CLAIM))
+     {
+       if (addr + len <= 0x180000)
+@@ -167,10 +216,6 @@ heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
+ 	}
+     }
+ 
+-  /* Never exceed HEAP_MAX_SIZE  */
+-  if (*total + len > HEAP_MAX_SIZE)
+-    len = HEAP_MAX_SIZE - *total;
+-
+   /* In theory, firmware should already prevent this from happening by not
+      listing our own image in /memory/available.  The check below is intended
+      as a safeguard in case that doesn't happen.  However, it doesn't protect
+@@ -182,6 +227,108 @@ heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
+       len = 0;
+     }
+ 
++  /*
++   * Linux likes to claim memory at min(RMO top, 768MB) and works down
++   * without reference to /memory/available. (See prom_init.c::alloc_down)
++   *
++   * If this block contains min(RMO top, 768MB), do not claim below that for
++   * at least a few MB (this is where RTAS, SML and potentially TCEs live).
++   *
++   * We also need to leave enough space for the DT in the RMA. (See
++   * prom_init.c::alloc_up)
++   *
++   * Finally, we also want to make sure that when grub loads the kernel,
++   * it isn't going to use up all the memory we're trying to reserve! So
++   * enforce our entire RUNTIME_MIN_SPACE here:
++   *
++   * |---------- Top of memory ----------|
++   * |                                   |
++   * |             available             |
++   * |                                   |
++   * |----------     768 MB    ----------|
++   * |                                   |
++   * |              reserved             |
++   * |                                   |
++   * |--- 768 MB - runtime min space  ---|
++   * |                                   |
++   * |             available             |
++   * |                                   |
++   * |----------      0 MB     ----------|
++   *
++   * Edge cases:
++   *
++   * - Total memory less than RUNTIME_MIN_SPACE: only claim up to HEAP_MAX_SIZE.
++   *   (enforced elsewhere)
++   *
++   * - Total memory between RUNTIME_MIN_SPACE and 768MB:
++   *
++   * |---------- Top of memory ----------|
++   * |                                   |
++   * |              reserved             |
++   * |                                   |
++   * |----  top - runtime min space  ----|
++   * |                                   |
++   * |             available             |
++   * |                                   |
++   * |----------      0 MB     ----------|
++   *
++   * This by itself would not leave us with RUNTIME_MIN_SPACE of free bytes: if
++   * rmo_top < 768MB, we will almost certainly have FW claims in the reserved
++   * region. We try to address that elsewhere: grub_ieee1275_mm_add_region will
++   * not call us if the resulting free space would be less than RUNTIME_MIN_SPACE.
++   */
++  linux_rmo_save = grub_min (RMO_ADDR_MAX, rmo_top) - RUNTIME_MIN_SPACE;
++  if (rmo_top > RUNTIME_MIN_SPACE)
 +    {
-+      grub_printf ("%4d MB . ", i);
-+      mem = grub_malloc (i * 1024 * 1024);
-+      if (mem == NULL)
-+	{
-+	  grub_printf ("failed\n");
-+	  break;
-+	}
++      if (rmo_top <= RMO_ADDR_MAX)
++        {
++          if (addr > linux_rmo_save)
++            {
++              grub_dprintf ("ieee1275", "rejecting region in RUNTIME_MIN_SPACE reservation (%llx)\n",
++                            addr);
++              return 0;
++            }
++          else if (addr + len > linux_rmo_save)
++            {
++              grub_dprintf ("ieee1275", "capping region: (%llx -> %llx) -> (%llx -> %llx)\n",
++                            addr, addr + len, addr, rmo_top - RUNTIME_MIN_SPACE);
++              len = linux_rmo_save - addr;
++            }
++        }
 +      else
-+	grub_free (mem);
-+
-+      if (i % 7 == 0)
-+	grub_printf ("\n");
++        {
++          /*
++           * we order these cases to prefer higher addresses and avoid some
++           * splitting issues
++           */
++          if (addr < RMO_ADDR_MAX && (addr + len) > RMO_ADDR_MAX)
++            {
++              grub_dprintf ("ieee1275",
++                            "adjusting region for RUNTIME_MIN_SPACE: (%llx -> %llx) -> (%llx -> %llx)\n",
++                            addr, addr + len, RMO_ADDR_MAX, addr + len);
++              len = (addr + len) - RMO_ADDR_MAX;
++              addr = RMO_ADDR_MAX;
++            }
++          else if ((addr < linux_rmo_save) && ((addr + len) > linux_rmo_save))
++            {
++              grub_dprintf ("ieee1275", "capping region: (%llx -> %llx) -> (%llx -> %llx)\n",
++                            addr, addr + len, addr, linux_rmo_save);
++              len = linux_rmo_save - addr;
++            }
++          else if (addr >= linux_rmo_save && (addr + len) <= RMO_ADDR_MAX)
++            {
++              grub_dprintf ("ieee1275", "rejecting region in RUNTIME_MIN_SPACE reservation (%llx)\n",
++                            addr);
++              return 0;
++            }
++        }
 +    }
++  if (flags & GRUB_MM_ADD_REGION_CONSECUTIVE && len < total)
++    return 0;
 +
-+  max_mb = i - 1;
-+  grub_printf ("\nMax sized allocation we did was %d MB\n", max_mb);
++  if (len > total)
++    len = total;
 +
-+  grub_printf ("\nTest 2: 1MB at a time, max 4GB\n");
-+  blocklist = grub_calloc (4096, sizeof (void *));
-+  for (i = 0; i < 4096; i++)
-+    {
-+      blocklist[i] = grub_malloc (1024 * 1024);
-+      if (blocklist[i] == NULL)
-+	{
-+	  grub_printf ("Ran out of memory at iteration %d\n", i);
-+	  break;
-+	}
-+    }
-+  blocks_alloced = i;
-+  for (i = 0; i < blocks_alloced; i++)
-+    grub_free (blocklist[i]);
-+
-+  grub_printf ("\nTest 3: 1MB aligned 900kB + 100kB\n");
-+  /* grub_mm_debug=1;*/
-+  for (i = 0; i < 4096; i += 2)
-+    {
-+      blocklist[i] = grub_memalign (1024 * 1024, 900 * 1024);
-+      if (blocklist[i] == NULL)
-+	{
-+	  grub_printf ("Failed big allocation, iteration %d\n", i);
-+	  blocks_alloced = i;
-+	  break;
-+	}
-+
-+      blocklist[i + 1] = grub_malloc (100 * 1024);
-+      if (blocklist[i + 1] == NULL)
-+	{
-+	  grub_printf ("Failed small allocation, iteration %d\n", i);
-+	  blocks_alloced = i + 1;
-+	  break;
-+	}
-+      grub_printf (".");
-+    }
-+  for (i = 0; i < blocks_alloced; i++)
-+    grub_free (blocklist[i]);
-+
-+  grub_free (blocklist);
-+
-+#if defined(__powerpc__)
-+  grub_printf ("\nA reboot may now be required.\n");
-+#endif
-+
-+  grub_errno = GRUB_ERR_NONE;
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_command_t cmd_lsmem, cmd_lsfreemem, cmd_sba;
-+
-+GRUB_MOD_INIT (memtools)
-+{
-+  cmd_lsmem = grub_register_command ("lsmem", grub_cmd_lsmem,
-+				     0, N_("List free and allocated memory blocks."));
-+  cmd_lsfreemem = grub_register_command ("lsfreemem", grub_cmd_lsfreemem,
-+					 0, N_("List free memory blocks."));
-+  cmd_sba = grub_register_command ("stress_big_allocs", grub_cmd_stress_big_allocs,
-+				   0, N_("Stress test large allocations."));
-+}
-+
-+GRUB_MOD_FINI (memtools)
-+{
-+  grub_unregister_command (cmd_lsmem);
-+  grub_unregister_command (cmd_lsfreemem);
-+  grub_unregister_command (cmd_sba);
-+}
-diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-index 94eb29108..792ab0a83 100644
---- a/grub-core/kern/mm.c
-+++ b/grub-core/kern/mm.c
-@@ -734,6 +734,8 @@ grub_mm_dump_free (void)
+   if (len)
      {
-       grub_mm_header_t p;
+       grub_err_t err;
+@@ -190,15 +337,95 @@ heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
+       if (err)
+ 	return err;
+       grub_mm_init_region ((void *) (grub_addr_t) addr, len);
++      total -= len;
+     }
  
-+      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r, r->size);
+-  *total += len;
+-  if (*total >= HEAP_MAX_SIZE)
++  *(grub_uint32_t *) data = total;
 +
-       /* Follow the free list.  */
-       p = r->first;
-       do
-@@ -761,6 +763,8 @@ grub_mm_dump (unsigned lineno)
++  if (total == 0)
+     return 1;
+ 
+   return 0;
+ }
+ 
++static int
++heap_init (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
++	   void *data)
++{
++  return regions_claim (addr, len, type, GRUB_MM_ADD_REGION_NONE, data);
++}
++
++static int
++region_claim (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
++	   void *data)
++{
++  return regions_claim (addr, len, type, GRUB_MM_ADD_REGION_CONSECUTIVE, data);
++}
++
++static grub_err_t
++grub_ieee1275_mm_add_region (grub_size_t size, unsigned int flags)
++{
++  grub_uint32_t free_memory = 0;
++  grub_uint32_t avail = 0;
++  grub_uint32_t total;
++
++  grub_dprintf ("ieee1275", "mm requested region of size %x, flags %x\n",
++               size, flags);
++
++  /*
++   * Update free memory each time, which is a bit inefficient but guards us
++   * against a situation where some OF driver goes out to firmware for
++   * memory and we don't realise.
++   */
++  grub_machine_mmap_iterate (count_free, &free_memory);
++
++  /* Ensure we leave enough space to boot. */
++  if (free_memory <= RUNTIME_MIN_SPACE + size)
++    {
++      grub_dprintf ("ieee1275", "Cannot satisfy allocation and retain minimum runtime space\n");
++      return GRUB_ERR_OUT_OF_MEMORY;
++    }
++
++  if (free_memory > RUNTIME_MIN_SPACE)
++      avail = free_memory - RUNTIME_MIN_SPACE;
++
++  grub_dprintf ("ieee1275", "free = 0x%x available = 0x%x\n", free_memory, avail);
++
++  if (flags & GRUB_MM_ADD_REGION_CONSECUTIVE)
++    {
++      /* first try rounding up hard for the sake of speed */
++      total = grub_max (ALIGN_UP (size, 1024 * 1024) + 1024 * 1024, 32 * 1024 * 1024);
++      total = grub_min (avail, total);
++
++      grub_dprintf ("ieee1275", "looking for %x bytes of memory (%x requested)\n", total, size);
++
++      grub_machine_mmap_iterate (region_claim, &total);
++      grub_dprintf ("ieee1275", "get memory from fw %s\n", total == 0 ? "succeeded" : "failed");
++
++      if (total != 0)
++        {
++          total = grub_min (avail, size);
++
++          grub_dprintf ("ieee1275", "fallback for %x bytes of memory (%x requested)\n", total, size);
++
++          grub_machine_mmap_iterate (region_claim, &total);
++          grub_dprintf ("ieee1275", "fallback from fw %s\n", total == 0 ? "succeeded" : "failed");
++        }
++    }
++  else
++    {
++      /* provide padding for a grub_mm_header_t and region */
++      total = grub_min (avail, size);
++      grub_machine_mmap_iterate (heap_init, &total);
++      grub_dprintf ("ieee1275", "get noncontig memory from fw %s\n", total == 0 ? "succeeded" : "failed");
++    }
++
++  if (total == 0)
++    return GRUB_ERR_NONE;
++  else
++    return GRUB_ERR_OUT_OF_MEMORY;
++}
++
+ /*
+  * How much memory does OF believe it has? (regardless of whether
+  * it's accessible or not)
+@@ -354,17 +581,24 @@ grub_ieee1275_ibm_cas (void)
+ static void
+ grub_claim_heap (void)
+ {
+-  unsigned long total = 0;
++  grub_err_t err;
++  grub_uint32_t total = HEAP_MAX_SIZE;
++
++  err = grub_ieee1275_total_mem (&rmo_top);
++
++  /*
++   * If we cannot size the available memory, we can't be sure we're leaving
++   * space for the kernel, initrd and things Linux loads early in boot. So only
++   * allow further allocations from firmware on success
++   */
++  if (err == GRUB_ERR_NONE)
++    grub_mm_add_region_fn = grub_ieee1275_mm_add_region;
+ 
+ #if defined(__powerpc__)
+   if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_CAN_TRY_CAS_FOR_MORE_MEMORY))
      {
-       grub_mm_header_t p;
- 
-+      grub_printf ("Region %p (size %" PRIuGRUB_SIZE ")\n\n", r, r->size);
-+
-       for (p = (grub_mm_header_t) ALIGN_UP ((grub_addr_t) (r + 1),
- 					    GRUB_MM_ALIGN);
- 	   (grub_addr_t) p < (grub_addr_t) (r+1) + r->size;
+-      grub_uint64_t rma_size;
+-      grub_err_t err;
+-
+-      err = grub_ieee1275_total_mem (&rma_size);
+       /* if we have an error, don't call CAS, just hope for the best */
+-      if (err == GRUB_ERR_NONE && rma_size < (512 * 1024 * 1024))
++      if (err == GRUB_ERR_NONE && rmo_top < (512 * 1024 * 1024))
+ 	grub_ieee1275_ibm_cas ();
+     }
+ #endif
 -- 
 2.25.1
 
