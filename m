@@ -1,100 +1,153 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pP8aQ-0002sN-I3
-	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2023 15:59:38 -0500
+	id 1pPoON-0003nB-42
+	for mharc-grub-devel@gnu.org; Wed, 08 Feb 2023 12:37:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1pP8aO-0002oq-61
- for grub-devel@gnu.org; Mon, 06 Feb 2023 15:59:36 -0500
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1pPoOL-0003n2-MH
+ for grub-devel@gnu.org; Wed, 08 Feb 2023 12:37:57 -0500
+Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1pP8aM-0004Pf-7m
- for grub-devel@gnu.org; Mon, 06 Feb 2023 15:59:35 -0500
-Received: from pps.filterd (m0098409.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 316KOjqK014251; Mon, 6 Feb 2023 20:59:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=message-id : date :
- subject : to : cc : references : from : in-reply-to : content-type :
- content-transfer-encoding : mime-version; s=pp1;
- bh=e1gzcABB4EeXlJSb6yOSDxajNubyVNnUvBQcOyKkwkw=;
- b=pKhcL+mJr7sYOvJQZ21SOTjiq6dWwR6zhBR72QYz6TMIP0eUVujGA8qg8YXlW9REav4K
- njzcs4iJ+4kBqA6ljpc4pEU0NpK1v2y95aNSXkS3M1T44CzIqg3K77poMU3KEUWhilsf
- 6mkvxmwtrrCFym501hO9A28s3iGK1j5JA4OP72hfu/FhANQPrgGpat/JOW+hoKlPtVBv
- xEJp18i65QZSwKhXlG1of5zcELhG8dk0WWojkqizbGbdPRDwpHTJ87jt29u34bY9ho1M
- 2TWpLX9dGhsV1I7IHwr2DJT4DRgCDAcDtKHHEGPAD43D9lI8yoTVYaHBifcyeX3lXxGK fQ== 
-Received: from pps.reinject (localhost [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3nk8jj8n5h-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 06 Feb 2023 20:59:30 +0000
-Received: from m0098409.ppops.net (m0098409.ppops.net [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 316KSsVk027477;
- Mon, 6 Feb 2023 20:59:30 GMT
-Received: from ppma02dal.us.ibm.com (a.bd.3ea9.ip4.static.sl-reverse.com
- [169.62.189.10])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3nk8jj8n52-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 06 Feb 2023 20:59:30 +0000
-Received: from pps.filterd (ppma02dal.us.ibm.com [127.0.0.1])
- by ppma02dal.us.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 316IUiFt001953;
- Mon, 6 Feb 2023 20:59:29 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([9.208.130.99])
- by ppma02dal.us.ibm.com (PPS) with ESMTPS id 3nhf077m38-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 06 Feb 2023 20:59:29 +0000
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com
- [10.39.53.230])
- by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 316KxRFq34341326
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 6 Feb 2023 20:59:27 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 26BAB5805A;
- Mon,  6 Feb 2023 20:59:27 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 65ADB58054;
- Mon,  6 Feb 2023 20:59:26 +0000 (GMT)
-Received: from [9.47.158.152] (unknown [9.47.158.152])
- by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Mon,  6 Feb 2023 20:59:26 +0000 (GMT)
-Message-ID: <5c77c9e2-4434-1e34-d6fa-0056300c8455@linux.ibm.com>
-Date: Mon, 6 Feb 2023 15:59:25 -0500
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.7.1
-Subject: Re: [PATCH v4 3/6] ieee1275: support runtime memory claiming
-Content-Language: en-US
-To: Robbie Harwood <rharwood@redhat.com>, grub-devel@gnu.org,
- dkiper@net-space.pl
-Cc: development@efficientek.com, dja@axtens.net, sudhakar@linux.ibm.com,
- nasastry@in.ibm.com, avnish@imap.linux.ibm.com
-References: <20230206150325.3756840-1-stefanb@linux.ibm.com>
- <20230206150325.3756840-4-stefanb@linux.ibm.com> <jlgv8keftec.fsf@redhat.com>
-From: Stefan Berger <stefanb@linux.ibm.com>
-In-Reply-To: <jlgv8keftec.fsf@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: DtnymzQEBbq8hKYQ7hyvs-9QfEIeSgHy
-X-Proofpoint-GUID: zbX1Aszi8WUBw3t1KPLpeg2yURwxHbwZ
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-UnRewURL: 0 URL was un-rewritten
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1pPoOI-0003Ll-Ma
+ for grub-devel@gnu.org; Wed, 08 Feb 2023 12:37:57 -0500
+Received: from pps.filterd (m0246629.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
+ 318H4K7c003120 for <grub-devel@gnu.org>; Wed, 8 Feb 2023 17:37:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : references : content-type : in-reply-to :
+ mime-version; s=corp-2022-7-12;
+ bh=sZtiPLy3U0etzgo+8oCq9w/gy3DIuWhZ0xA1Ga3MjV8=;
+ b=kyyFVlVDtVsy6lY5OQLunN9DRDzti9s5utp9Fmg8BIGRTKYK8k2huyj1gX42kTqo8qPZ
+ GL31UmXi4Jf2m4VJOpir42RquSYmPyLZJFwJrLle/i8TVWsqklv4LSUkxSeZrVoaCxEs
+ 74zXsA/Gx1p3SbL/3H8mzYJLhJ1pLykXbupdHJwGDys6nme9L2jZMxn5KyknmtoorMd2
+ NlgEL3UvETVSyEuRIF4EKmeTROwmlvIXosJHv115wDraZCxKOTNMIUVco/nbz4r6/9XU
+ 2rt66EvrKvpxDHafAQywXvkxQL/xTnfryGLbAvTKNzhP+UazmxcKuCMcq7nwR+kvMcJB uQ== 
+Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3nhf8a8suw-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Wed, 08 Feb 2023 17:37:51 +0000
+Received: from pps.filterd
+ (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
+ with ESMTP id 318GSXrk030832
+ for <grub-devel@gnu.org>; Wed, 8 Feb 2023 17:37:50 GMT
+Received: from nam04-dm6-obe.outbound.protection.outlook.com
+ (mail-dm6nam04lp2040.outbound.protection.outlook.com [104.47.73.40])
+ by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
+ 3njrbc1knx-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Wed, 08 Feb 2023 17:37:50 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=dvaw9QYeMEnY8o/+bVaeA8rZMU9jYHP9/cgPc5rJELb1Pnroq7l5hm0mxqglLlc1i551wqhfEZ8LjxOt6bWSrToZY+cg7koAU4i3oqdqdZctrUdoYEg+t0611048otIsx+nd3pdfFOgFhLPfRQhUZfAz1rQVAV3ALlpaurXEmv/hLsij2n78Zzw/XMh5Z94sWPxgzyaOIG3TQwJADCfN4Jw641GHn4kmlrgvx02oe6GsKTZxMTcsZt6VXMq2RxYF1ajGblroH64Hd4R5D8hA9Zj2H8PQR7eMK92x4ff1b1gveCaPBpkuxuiDOL1MRoNzHWQZWoubkjTaXqiEJ7Y3gA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sZtiPLy3U0etzgo+8oCq9w/gy3DIuWhZ0xA1Ga3MjV8=;
+ b=SZ0Y7ekK1NrtkbJtyComZxeQQdTZMY0LvWEbNPZj/uy+CyZkQSFmherTq7oWFONym7PJLt09LWkGWiAu6bberDbE1/eOkg66CULXb8vZLsk9E/4YTKi9/RBjmNldjWsf7XusB9h0nl4ZUA3ig+Hh5GMC6aEY3ziPyyspeD1JAnS1Cky/NpjA+zoVs568XMUr2h96hVsWGGqhbdytXXYjo96aS2Koj6yGRKqYNNTIFprbHjEecLCf9hAB7sCEYCL1FOCUEpFxUppiMc7EuKvunZuGru7vliJQkf9yuxAKdS3PW+jY0kcVCZKxGffzooMg87L7VwLxzx5mq5lSwJe5jg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sZtiPLy3U0etzgo+8oCq9w/gy3DIuWhZ0xA1Ga3MjV8=;
+ b=S+pk5UTV+Lym600HNMmQy4fXa1erTokRkdNRdCbPFKVCMuAZbTi8NM2fZ8pXRJJQuygi5LrMOvN9/aXqQBRyu9gHcg+Bs++/vSENEcjcpJNzPSXiHlpmroBRWeXweMRYdYhSmGx/JZS3Vl3/Wa/YxNTW4Q5HXokabqePCy1MGhg=
+Received: from BN0PR10MB4822.namprd10.prod.outlook.com (2603:10b6:408:124::13)
+ by MN0PR10MB5960.namprd10.prod.outlook.com (2603:10b6:208:3cc::14)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.6086.16; Wed, 8 Feb
+ 2023 17:37:48 +0000
+Received: from BN0PR10MB4822.namprd10.prod.outlook.com
+ ([fe80::e9e1:fbf6:6e3c:fcff]) by BN0PR10MB4822.namprd10.prod.outlook.com
+ ([fe80::e9e1:fbf6:6e3c:fcff%9]) with mapi id 15.20.6086.018; Wed, 8 Feb 2023
+ 17:37:48 +0000
+Date: Wed, 8 Feb 2023 18:37:41 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Alec Brown <alec.r.brown@oracle.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] net/bootp: Fix unchecked return value
+Message-ID: <Y+Pd5cLmPdYxKN63@tomti.i.net-space.pl>
+References: <1675462694-25379-1-git-send-email-alec.r.brown@oracle.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1675462694-25379-1-git-send-email-alec.r.brown@oracle.com>
+X-ClientProxiedBy: BE1P281CA0263.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:b10:86::12) To BN0PR10MB4822.namprd10.prod.outlook.com
+ (2603:10b6:408:124::13)
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN0PR10MB4822:EE_|MN0PR10MB5960:EE_
+X-MS-Office365-Filtering-Correlation-Id: 923009f7-f54e-4e56-70f9-08db09fb316d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: /EDpik2eEJAopuL6KoowdPL2UHO0tGfYYFGbLPULWK+eoEpbLiZ5xRVoXcr7zt9Mca/3L8HCM8V7O3VIgA+YUvAV083Wnk92xwzBmQtoYQLoTpI1Y2/aE7VaWdLBCN3KNBUuK67RUGU1u4MGEt6oVDLALVxAbmAmjDlEBSsOwIEH5gWPKaQgKIWG7VORQkkP1CrP70pNDG3Aa+CSNEnijoHTuBzSvJlpOQ2NYe3ksqGcjrps8gAK2ylMYM65uZN0wZekgTZ7+7uBmGKxRJyI8pdFpCtt1oMjQiko8z87Xw0pEzF+hnR1JD+fl79uRTi6adotJrSvmrp1wi/hnPxswtSjGLYw35lg/fHSkNuPnFb22pg5uKSjNqLqQdXH11R/e5NQvkzSOrmVId/jrVm3Aor5ooLPXZpPH537snqCVqSOpTKrImeqL6g6SPMzZWPtNcpB2YIZys/RBkD2af6DnewKjlU2BXtillWolR/sirbZcu1/D4ANwCF/4v5TmyO43/HNonuYnZeCojNP08T8UQlC/pSWCe/f4FkhekBULE0Arg6lWOG32Dj6AGPqDx9VuAxMKEZ9axS4id0B7l0u9puxGAoynslLvCmyzatcVcDxzirUdtdx6zeudV7snpxuXO9cgvo+m1koWD5PSNzOB4KHWrooP5x/76XfRaczXqBspT5ZtCl8Z5WiIHWPV+in
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:BN0PR10MB4822.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230025)(346002)(376002)(136003)(39860400002)(366004)(396003)(451199018)(44832011)(4744005)(26005)(6512007)(9686003)(186003)(38100700002)(6666004)(66946007)(66476007)(66556008)(8936002)(41300700001)(5660300002)(4326008)(8676002)(6862004)(6506007)(6486002)(86362001)(6636002)(316002)(478600001)(2906002)(67856001);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?7j6VDTqgnd4hxR5hYDZ/Gy1z7VvquLI/Uy8/MqKVYHrlnBp2a5ncJC6YbFVP?=
+ =?us-ascii?Q?lejzB+bpu1SAtTazdZcdHUZVIzGCaJrZBw9sRhbobSoap1z4TFXgSU5JOB46?=
+ =?us-ascii?Q?vAwhwjIAUB4+r3g3CJg30CTiespcIV1YiT1GGT4kUX1qzsJQMQV76kGqk2Jz?=
+ =?us-ascii?Q?ubNknbvwJetYV1oYCFk1CA3CtK1ZT1WCRmRcCtoAVHNoZGmJzM3RwAhZKIHW?=
+ =?us-ascii?Q?mXUUswl0arOW9OAwASiAt8syW6m3g3CA6g9YNKc5P2WlyVMK12C1ivFvRncU?=
+ =?us-ascii?Q?0KzWuCq8qJ617B7tfVoLemJeeSLxw23Bf37panmhOlcqL31WoRVU0ZAHjyJT?=
+ =?us-ascii?Q?EC40hachFxA9cq95vRBw8tCnYUfQDpbhk+erv5a/cjOH6Yat6WAt0LTcwA2k?=
+ =?us-ascii?Q?9OHRcBH9mQTPiG6V+RRbC8/08B08AsVBX/uWp3QwkimKDJFnv+iNTBUzOcuf?=
+ =?us-ascii?Q?FlYawz4LzXYY8TFic7LC2OIMuaPBvGBz6a6i8iBgsjqw71wSjip3p93fUVj1?=
+ =?us-ascii?Q?77KucCr8e0yv2+CD8cbvUKL+pzwPsWDGc8jf4fpIKvhqUqLaAf2uVyXcbR/y?=
+ =?us-ascii?Q?dDWWKBIwY1+d2sL1dRXFbij6v619WPFI0m01HnwEMP1XX1/S1xEdo2nPfZty?=
+ =?us-ascii?Q?1+RoGvKxY5HXpM2XJ4Ef93j+jHHb8fCAGfpGL9nFEOJMXLGdLd0ApYHvWBhX?=
+ =?us-ascii?Q?ImSAjAIKL46nXRidzA8MDh+Y3ok3lx23dLncTMvouTp3Wvr1rB4YixqcHeZ6?=
+ =?us-ascii?Q?kNMXNM/jFz6SoQtgpnwiQUeZnaZCd9NcTTsI+tt9rLwS10B+Nr1WsmzulBjB?=
+ =?us-ascii?Q?iy6d90i7GAiQZiKFcoFN3feLzfovBYxpZIccTAsBkeHL+4Bj+xFPYj4F0pUp?=
+ =?us-ascii?Q?Z+0JEsZV+wUeJ/BfA5lgWhCQY2g747pQAc0/Eq2PCIk5EklSG8Sm9zr6mxNy?=
+ =?us-ascii?Q?0QT1ksqDEQPDP4fAOIXFKszoMv6OvZOFy9ke/OvQ/GtXAg9mhGrihx3NSqJS?=
+ =?us-ascii?Q?lJ2CVT+/12a04JH/XVZMz3DvBduYS3yShwYoCXfpmnLzhjVzeRCnbk1Mx4Gz?=
+ =?us-ascii?Q?jnPuymKUdG2WZaKqbWV6TznqIP0lXLz9LuY3Olgpi9f8ZV8c57mz/S8hfYzi?=
+ =?us-ascii?Q?crsZOIWFNAgrlT25zzsNiFHmtaUYA1YUsb8GxqoY2rPac8pWyyw9kbWgo1Ps?=
+ =?us-ascii?Q?Xh0ftJqO/c1vQEyi97bq0RKSueNxC4+mTKtft+NPILKuG9jkFAw+kI+6Wr3n?=
+ =?us-ascii?Q?Ke88M5ESqwNFcIF1qIql7+BOHM38iRaNE9tbRpxLFjMubDLx+e484+ij+tqA?=
+ =?us-ascii?Q?aLvkw4wY2K5g1ilnKN9uYGlQ0ldVshd49MwxQ0gErnUkDFd8FlA8D4ZjCzFS?=
+ =?us-ascii?Q?39nUy7dg949aHPF83p0+twmgK4YI8ZXSObJy4nM7Gn5MUU6ajy8ztjp9ohq5?=
+ =?us-ascii?Q?+IaMYoeWuhPR/7O0LxztTUqwB8YM2zFYato6aS0W+IbqOtpYUPEbge+p27/d?=
+ =?us-ascii?Q?/4vjyx+qZ7uVgbLhmfMr+dR7oFyJs3/4LSTzNcARDUGOJ0Tyh3JDzNl55AW6?=
+ =?us-ascii?Q?CKIS4ttB7Ox5jvIWlovhWUNMJD98mhfQLLBhePUnJXnbOMdnyWVAjvZe++GD?=
+ =?us-ascii?Q?WQ=3D=3D?=
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: ttkkQeYbWoqK9r279pkQjQFK7wA2d6ddKzHjsCunQPBIZrigUcEnGIayHDo7zuznfD7nueaRxHb3a0AMJKLxNeiX68KctGievXTah4YWbfG6uZgc5bB9R+HYJANlSIGyxTfxffW+DNDFcDgJz2uFuKQ9Jxwz/UJ9QjHtfAysIj7u0yhC0KAWAHFyn3VMYG6iG/2JHeth+Hy37WNFNWrtQxZspWcDCbbW0z6ajT5ki0/jVU34lUXWySoKpFac3/dBzVrOgM0Yzl+ouFVtHvPGRyhz1oue4o4CmRe/UQouz0jxDMn3R+tHE30k4FyAuneR+lr5Kuv4Pl0/UvfIVV6kY5HaA2vq+EJ6hLDAMzLMn18e/iIJJ/xQjVNJGZ3WYhQtKjqG0pAUaSfD1YJ3PZy9MJhMiEOhPiPWC6F6zN+iXnp7HmI0lKcGTNvj/hyRxPHYY9dtV3h6wWucE/o5XzGTbTTB6J3A2jiieCChPdROMpp46RZuClON12FDbIY+um2K088OwPLagYbQ2V5Bue5H9zdndPTXpOkULlFE1AdvYAtuS7AZpUp8zyrSlqU3Na58QziElKAF8F7yzBIzRzUUAwfIEgBzDWbYdCD9VGqyjmf3KKeEMOenTnit4+T089R5cRdf5jzvcLzJANu6+vBQq+Dig8H8YmDviV6ehRw+907xTGuqLedzkxlFZkciO8BdQ+XfZNbgTOzpnRKeBBLhDEOvp+zI/vzD86AjM4i8yb8=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 923009f7-f54e-4e56-70f9-08db09fb316d
+X-MS-Exchange-CrossTenant-AuthSource: BN0PR10MB4822.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Feb 2023 17:37:48.4702 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: P/uXcjMToIUKlLAVRwprRAooAP82uFSSy9Dq4Dr6bCH6VC3Wqdn3Z7eR0s9L84hjpGQZoFucQ6dwTYRINGJhVg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR10MB5960
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.219,Aquarius:18.0.930,Hydra:6.0.562,FMLib:17.11.122.1
- definitions=2023-02-06_07,2023-02-06_03,2022-06-22_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 mlxscore=0
- clxscore=1015 impostorscore=0 suspectscore=0 priorityscore=1501
- phishscore=0 malwarescore=0 bulkscore=0 mlxlogscore=923 adultscore=0
- lowpriorityscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2212070000 definitions=main-2302060178
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=stefanb@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -30
-X-Spam_score: -3.1
-X-Spam_bar: ---
-X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-1.148, SPF_HELO_NONE=0.001,
+ definitions=2023-02-08_08,2023-02-08_02,2022-06-22_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
+ phishscore=0 spamscore=0
+ malwarescore=0 suspectscore=0 mlxscore=0 mlxlogscore=972 adultscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2212070000
+ definitions=main-2302080153
+X-Proofpoint-ORIG-GUID: -iNoXUclegtVANtDeYBZG9dCQHiqC9xK
+X-Proofpoint-GUID: -iNoXUclegtVANtDeYBZG9dCQHiqC9xK
+Received-SPF: pass client-ip=205.220.165.32;
+ envelope-from=daniel.kiper@oracle.com; helo=mx0a-00069f02.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -108,69 +161,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Feb 2023 20:59:36 -0000
+X-List-Received-Date: Wed, 08 Feb 2023 17:37:58 -0000
 
+On Fri, Feb 03, 2023 at 05:18:14PM -0500, Alec Brown wrote:
+> In the function send_dhcp_packet(), added an error check for the return value of
+> grub_netbuff_push().
+>
+> Fixes: CID 404614
+>
+> Signed-off-by: Alec Brown <alec.r.brown@oracle.com>
 
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-On 2/6/23 15:09, Robbie Harwood wrote:
-> Stefan Berger <stefanb@linux.ibm.com> writes:
-> 
->> -/* The maximum heap size we're going to claim */
->> +/* The maximum heap size we're going to claim at boot. Not used by sparc. */
->>   #ifdef __i386__
->>   #define HEAP_MAX_SIZE		(unsigned long) (64 * 1024 * 1024)
->> -#else
->> +#else /* __powerpc__ */
->>   #define HEAP_MAX_SIZE		(unsigned long) (32 * 1024 * 1024)
->>   #endif
-> 
-> In the version of this patch I've been carrying, the max heap is
-> increased a good bit:
-> 
->> #define HEAP_MAX_SIZE          (unsigned long) (1 * 1024 * 1024 * 1024)
-> 
-> Should it be made larger here as well?
-
-HEAP_MAX_SIZE is only used here and this function is called on initialization from grub_machine_init()
-
-static void
-grub_claim_heap (void)
-{
-   grub_err_t err;
-   grub_uint32_t total = HEAP_MAX_SIZE;
-
-   err = grub_ieee1275_total_mem (&rmo_top);
-
-   /*
-    * If we cannot size the available memory, we can't be sure we're leaving
-    * space for the kernel, initrd and things Linux loads early in boot. So only
-    * allow further allocations from firmware on success
-    */
-   if (err == GRUB_ERR_NONE)
-     grub_mm_add_region_fn = grub_ieee1275_mm_add_region;
-
-#if defined(__powerpc__)
-   if (grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_CAN_TRY_CAS_FOR_MORE_MEMORY))
-     {
-       /* if we have an error, don't call CAS, just hope for the best */
-       if (err == GRUB_ERR_NONE && rmo_top < (512 * 1024 * 1024))
-         grub_ieee1275_ibm_cas ();
-     }
-#endif
-
-   grub_machine_mmap_iterate (heap_init, &total);
-}
-#endif
-
-
-This seems to only be for the *initial* heap size and doesn't matter anymore later on for ppc. This is shared code also with ieee1275 i386 ...
-
-   Stefan
-
-> 
-> Full commit:
-> https://github.com/rhboot/grub2/commit/e572ccc0edb3423976e8301978617382994ed52a
-> 
-> Be well,
-> --Robbie
+Daniel
 
