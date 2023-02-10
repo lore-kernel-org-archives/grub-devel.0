@@ -1,70 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pQHGE-0000KK-00
-	for mharc-grub-devel@gnu.org; Thu, 09 Feb 2023 19:27:30 -0500
+	id 1pQQu0-0001Tr-43
+	for mharc-grub-devel@gnu.org; Fri, 10 Feb 2023 05:45:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <atishp@atishpatra.org>)
- id 1pQHGC-0000KC-Dl
- for grub-devel@gnu.org; Thu, 09 Feb 2023 19:27:28 -0500
-Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <atishp@atishpatra.org>)
- id 1pQHG9-0000lu-BT
- for grub-devel@gnu.org; Thu, 09 Feb 2023 19:27:28 -0500
-Received: by mail-pl1-x634.google.com with SMTP id u9so4795736plr.9
- for <grub-devel@gnu.org>; Thu, 09 Feb 2023 16:27:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=atishpatra.org; s=google;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=cstkSg3NJfZH9HX17COEJTSK8F26a+zOWot7XcycUfk=;
- b=mP6O+QQ69YSoqYdPYXiEgpUIA95ZhuCIdPordJrVFnivJQguA/Tn5KB2PFsiz8v3b9
- YzqBiE0qeIHXIrFa7FLyPTHJwwCVDnMIMaGu7EHeP7ximFYIgNCT5msodQpTXys36xoz
- OzS9IglbDBCK+RAi8aZQCy9SoBT5Cr4PkQ12A=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=cstkSg3NJfZH9HX17COEJTSK8F26a+zOWot7XcycUfk=;
- b=YY4dhrELwHBBh/elDoUzVwrwE7l1wT+OcYFinSm4/WZTuxeBlrfzRjhO/gAc2j+GFz
- Q/BEPUS3LrB4Cbb9aodB0/9VL86gLemK918uHbbADJ8/4JvMyEx/hKdMS/VF7MSYTz/S
- y1C/z77p82OOKRQ1GHax24iHQNJ73wv6xp+U8R3duy5cBMCUvxzya5LdMskQ7qsgddz6
- OGrLK27gkPa7C84KPL+Iq2RHWlllNnmzEeRzhu6pBHGbmyqdOO4EwuBBa/M8+V05Erhp
- id7PckUiZiUxUwvprPumB7l76DJUS4bBd9uPSyAqeAxRGGr+vsKF4gxkwHuDTmWdExqB
- q8RA==
-X-Gm-Message-State: AO0yUKWJe2xWy+aXU4M3U4bvjlXgeysXzt8Y8g/9d0L2IuvFHQgjrmpf
- GxIKecGj6C9CnyVODCTLGo8qPlB/gGomo0tfe/Px
-X-Google-Smtp-Source: AK7set8GnOxDkl67jKKG3sNaVD7suyGPuCF+T4VoHKrvjkBLuEsQBqrh5XsZeMObbZ8PjJD0TEx7ypiE02Gz22DugmA=
-X-Received: by 2002:a17:90a:3de3:b0:230:88c4:a922 with SMTP id
- i90-20020a17090a3de300b0023088c4a922mr1822240pjc.103.1675988842680; Thu, 09
- Feb 2023 16:27:22 -0800 (PST)
-MIME-Version: 1.0
-References: <20230121011714.1617716-1-atishp@rivosinc.com>
- <20230121011714.1617716-3-atishp@rivosinc.com>
- <Y9wZIlLrZ2LkBG6H@tomti.i.net-space.pl>
-In-Reply-To: <Y9wZIlLrZ2LkBG6H@tomti.i.net-space.pl>
-From: Atish Patra <atishp@atishpatra.org>
-Date: Thu, 9 Feb 2023 16:27:11 -0800
-Message-ID: <CAOnJCUKRRHE=DY5DR-=oHNFY+fuBK6nS6456ZCmnhHO7GBseDg@mail.gmail.com>
-Subject: Re: [v7 PATCH 2/3] efi: Remove arch specific image headers for RISC-V
- & ARM64
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Atish Patra <atishp@rivosinc.com>, grub-devel@gnu.org, 
- Ard Biesheuvel <ardb@kernel.org>, Fu Wei <tekkamanninja@gmail.com>, 
- Leif Lindholm <quic_llindhol@quicinc.com>, Nikita Ermakov <arei@altlinux.org>, 
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
- Julian Andres Klode <julian.klode@canonical.com>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::634;
- envelope-from=atishp@atishpatra.org; helo=mail-pl1-x634.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pQQtu-0001Qh-3W
+ for grub-devel@gnu.org; Fri, 10 Feb 2023 05:45:06 -0500
+Received: from mout.gmx.net ([212.227.17.20])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pQQtq-0000hT-VY
+ for grub-devel@gnu.org; Fri, 10 Feb 2023 05:45:05 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
+ t=1676025888; bh=JCIwuqXoC0Nq0uqcaj0hKCY2oVKCpKS98pRPxRqvEsc=;
+ h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
+ b=iWWWCXwG1/bmJ6ldfu95jDTNubCM2ITcWFJOVhdC7ZW9d0ZQNAJZyzphl+j/R+i0F
+ AhfiPsEVlCYp0G0j+sbgJOy5RYV4Z6czBJWK+MJErT88PPAqcR/RhAJxiOaQqRsM0g
+ +EFiC0XuCT/F8BnAKxjvmXkVOaNnYlMsxAX5eq+Tfb11VTU+Qv5LvsGEzR7N+TC7HU
+ q40T7ClIJO2byqdMzeED2Xk9992K9fMaNI3iZWFZ7NAexY0C/+ghg2VEfZhQNQfsn8
+ nQTYsS1nbsbpTXjaFc4Bmw/te2O6rf3wfYqySYjjg94iGMznEebpiOD249b+7bXLb8
+ SXl0MYYbtM/CQ==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from scdbackup.webframe.org ([84.179.243.254]) by mail.gmx.net
+ (mrgmx104 [212.227.17.168]) with ESMTPSA (Nemesis) id
+ 1M72sJ-1pVgsi3WiF-008dz7; Fri, 10 Feb 2023 11:44:47 +0100
+Date: Fri, 10 Feb 2023 11:44:57 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH v2] tests: Add pathological iso9660 filesystem tests
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Cc: daniel.kiper@oracle.com,development@efficientek.com
+References: <20230209055217.2046005-1-development@efficientek.com>
+In-Reply-To: <20230209055217.2046005-1-development@efficientek.com>
+Message-Id: <12794390269717389069@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:Uqr6TURSdM2T7qvZv68/923zsa9VrG8Hz+WanDZv7s80tPZRUfj
+ Af42UBBApSoGEbwuu2kkwlBMAGGxs1rrDAXfVldZfDL7d7PqwB1lkDWrhWJnS3TLPANpt18
+ hxaumlRioqpwP+FqT6YAbSSjmhqZsD1VyKTm5bydvpb/HwZDkGoF2juImKTcwqPTmD8lEZz
+ /Bzl/Zb2eK3kmHe2ESv0Q==
+UI-OutboundReport: notjunk:1;M01:P0:2l7mRtf/naM=;BusRx0FFIQxZlLXJXrERJkWuvI6
+ xevH4Dzr8XJGgSUWBlqs+840MQvoeqFT2VEmAaUBHyavcVr6ud7vPqCs838iDP77pphm5tlaz
+ zZZb6oiRgVNwYiJoyLNBtUgdmKT6OQC1PgDd/q53MuA2CbqJFp8nc/iHSUCSoAEL7uE2BYpMU
+ MZfrBqh943EHO1oTT/Im/q8e835/ADPCI4xY7s3EgKvYfcfGSdrniDKH3G+ItjQ0PW6RhKSXq
+ L4y0cipIAeEQBQVxyBfrhE9wp2pmle+7xyGYOUHKmMXVWJteMHJNa/H3GenICEzYwe6Xq3ohE
+ B1SbneH7TmzuyHt4L8Jjn134SCUC06Ne48FYc4RKg3Kg41YfHjFa5VZRN3i6hYgtzosx+kvez
+ flUkVvqVuw3BtFweVzmyE7MoatK1MBpvfhW4egVfxugTIvppJsVz4QT34datLEMZAHW28IlJN
+ Ks0AMj2YFkc1lccuBxUejEJUpRfoeGvTlPATv6ju4FzcfJaW/z+RDjHp5xqQsA5pkiidGNU9T
+ HUR8AozunjUTvkjibkueotWZUYbyxwUoTAnmHoN6KaNlDVfEQ3/yA1RH94sYRYEkabQR3qGCm
+ L/uKW6iiuedqIJ7iL7xkc/yTnfeGgk997iNvpAd6DeCLZY8fXQgg1yqJnF68OuxOvghJxpIjB
+ 2v7ndswcVMROFtYuhU8ghIs+HcoPQzfWWYz+QkThIdJJSuA4btlc4K08fEGiMPDPIO6WSsKg3
+ 7cIABZdnocDWLWVFbIMQ+dOEjE0jFIIqBlU/kMTX/DOTevib7CNIC7wrSxhADiLjrhnFiklro
+ UjMRFOeigpw9oh5G80PBhDdSicnVXWrwhOsfmguTGT4fvqpjr35r/OZEjjKcewHVzBaZhYyhc
+ eijnosa0gkQDOhO/m1/ym4tdvzg2aZ7DBNc6xGqQ/mpROnFvl8u5btynsF3godvVnceL/aenH
+ Uh72z44jQ+Y3NzzzUjaYUl2oscc=
+Received-SPF: pass client-ip=212.227.17.20; envelope-from=scdbackup@gmx.net;
+ helo=mout.gmx.net
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -78,538 +72,156 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Feb 2023 00:27:28 -0000
+X-List-Received-Date: Fri, 10 Feb 2023 10:45:07 -0000
 
-On Thu, Feb 2, 2023 at 12:12 PM Daniel Kiper <daniel.kiper@oracle.com> wrote:
->
-> On Fri, Jan 20, 2023 at 05:17:13PM -0800, Atish Patra wrote:
-> > The arch specific image header details are not very useful as
-> > most of the grub just looks at the PE/COFF spec parameters (PE32 magic
-> > and header offset).
-> >
-> > Remove the arch specific images headers and define a generic
-> > arch headers that provide enough PE/COFF fields for grub to parse kernel
-> > images correctly.
-> >
-> > Signed-off-by: Atish Patra <atishp@rivosinc.com>
-> > ---
-> >  grub-core/commands/file.c         |  8 +++---
-> >  grub-core/loader/arm64/xen_boot.c |  3 +-
-> >  grub-core/loader/efi/linux.c      |  1 -
-> >  include/grub/arm64/linux.h        | 48 -------------------------------
-> >  include/grub/efi/efi.h            | 11 ++++++-
-> >  include/grub/riscv32/linux.h      | 41 --------------------------
-> >  include/grub/riscv64/linux.h      | 43 ---------------------------
-> >  7 files changed, 15 insertions(+), 140 deletions(-)
-> >  delete mode 100644 include/grub/arm64/linux.h
-> >  delete mode 100644 include/grub/riscv32/linux.h
-> >  delete mode 100644 include/grub/riscv64/linux.h
->
-> Sadly this patch broke normal ARM builds. I had to apply following fix...
->
+Hi,
 
-Sorry for breaking the ARM build. Can you share your build steps ?
-I tried a few different build configurations (no modules, a bunch of
-random modules that I built for RISC-V). Everything seems to build
-fine
-when cross compiling for ARM.
-
-FWIW, here is my configuration command line
-./configure --target=arm-linux-gnueabi --with-platform=efi
-
-
+On Wed,  8 Feb 2023 23:52:17 -0600 Glenn Washburn <development@efficientek=
+.com>
+wrote:
+> These are not added to grub-fs-tester because they are not generated and
+> none of the filesystem tests are run on these isos. The test is to run t=
+he
+> command "ls /" on the iso, and a failure is determined if the command
+> times out, has non-zero return value or has any output.
 >
-> diff --git a/grub-core/commands/file.c b/grub-core/commands/file.c
-> index 9ba0e5eca..db9fdc5f2 100644
-> --- a/grub-core/commands/file.c
-> +++ b/grub-core/commands/file.c
-> @@ -391,7 +391,7 @@ grub_cmd_file (grub_extcmd_context_t ctxt, int argc, char **args)
->        }
->      case IS_ARM_LINUX:
->        {
-> -       struct linux_arm_kernel_header lh;
-> +       struct linux_arch_kernel_header lh;
->
->         if (grub_file_read (file, &lh, sizeof (lh)) != sizeof (lh))
->           break;
-> diff --git a/grub-core/loader/arm/linux.c b/grub-core/loader/arm/linux.c
-> index f00b538eb..19ddedbc2 100644
-> --- a/grub-core/loader/arm/linux.c
-> +++ b/grub-core/loader/arm/linux.c
-> @@ -26,6 +26,7 @@
->  #include <grub/command.h>
->  #include <grub/cache.h>
->  #include <grub/cpu/linux.h>
-> +#include <grub/efi/efi.h>
->  #include <grub/lib/cmdline.h>
->  #include <grub/linux.h>
->  #include <grub/verify.h>
-> @@ -304,7 +305,7 @@ linux_boot (void)
->  static grub_err_t
->  linux_load (const char *filename, grub_file_t file)
->  {
-> -  struct linux_arm_kernel_header *lh;
-> +  struct linux_arch_kernel_header *lh;
->    int size;
->
->    size = grub_file_size (file);
-> diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
-> index f38e695b1..5b8fb14e0 100644
-> --- a/include/grub/arm/linux.h
-> +++ b/include/grub/arm/linux.h
-> @@ -24,26 +24,6 @@
->
->  #include <grub/efi/pe32.h>
->
-> -#define GRUB_LINUX_ARM_MAGIC_SIGNATURE 0x016f2818
-> -
-> -struct linux_arm_kernel_header {
-> -  grub_uint32_t code0;
-> -  grub_uint32_t reserved1[8];
-> -  grub_uint32_t magic;
-> -  grub_uint32_t start; /* _start */
-> -  grub_uint32_t end;   /* _edata */
-> -  grub_uint32_t reserved2[3];
-> -  grub_uint32_t hdr_offset;
-> -#if defined GRUB_MACHINE_EFI
-> -  struct grub_pe_image_header pe_image_header;
-> -#endif
-> -};
-> -
-> -#if defined(__arm__)
-> -# define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM_MAGIC_SIGNATURE
-> -# define linux_arch_kernel_header linux_arm_kernel_header
-> -#endif
-> -
->  #if defined GRUB_MACHINE_UBOOT
->  # include <grub/uboot/uboot.h>
->  # define LINUX_ADDRESS        (start_of_ram + 0x8000)
-> diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-> index b9e7f6724..329c4f9b2 100644
-> --- a/include/grub/efi/efi.h
-> +++ b/include/grub/efi/efi.h
-> @@ -25,13 +25,15 @@
->  #include <grub/efi/api.h>
->  #include <grub/efi/pe32.h>
->
-> +#define GRUB_LINUX_ARM_MAGIC_SIGNATURE 0x016f2818
-> +
->  struct linux_arch_kernel_header {
-> -       grub_uint32_t code0;
-> -       grub_uint32_t code1;
-> -       grub_uint64_t reserved[6];
-> -       grub_uint32_t reserved1;
-> -       grub_uint32_t hdr_offset; /* Offset of PE/COFF header */
-> -       struct grub_pe_image_header pe_image_header;
-> +  grub_uint32_t code0;
-> +  grub_uint32_t code1;
-> +  grub_uint64_t reserved[6];
-> +  grub_uint32_t magic;
-> +  grub_uint32_t hdr_offset; /* Offset of PE/COFF header */
-> +  struct grub_pe_image_header pe_image_header;
->  };
->
->
-
-Thanks. I did not move the ARM version in this series as I was not
-sure if it was required
-as the original intention was to unify ARM64 & RISC-V only.  I didn't
-want to break ARM builds for no good reason.
-It turns out I caused that anyway.  The diff looks good to me anyways.
-I will include that in the next version.
-
-> So, final version of this patch will look like this...
->
->
-> From d6f32defa2523a9145fae839ebcdfff4f406dde4 Mon Sep 17 00:00:00 2001
-> From: Atish Patra <atishp@rivosinc.com>
-> Date: Fri, 20 Jan 2023 17:17:13 -0800
-> Subject: [PATCH 2/3] efi: Remove arch specific image headers for RISC-V &
->  ARM64
->
-> The arch specific image header details are not very useful as most of
-> the GRUB just looks at the PE/COFF spec parameters (PE32 magic and
-> header offset).
->
-> Remove the arch specific images headers and define a generic arch
-> headers that provide enough PE/COFF fields for GRUB to parse kernel
-> images correctly.
->
-> Signed-off-by: Atish Patra <atishp@rivosinc.com>
-> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
 > ---
->  grub-core/commands/file.c         | 10 ++++----
->  grub-core/loader/arm/linux.c      |  3 ++-
->  grub-core/loader/arm64/xen_boot.c |  3 +--
->  grub-core/loader/efi/linux.c      |  1 -
->  include/grub/arm/linux.h          | 20 ----------------
->  include/grub/arm64/linux.h        | 48 ---------------------------------------
->  include/grub/efi/efi.h            | 13 ++++++++++-
->  include/grub/riscv32/linux.h      | 41 ---------------------------------
->  include/grub/riscv64/linux.h      | 43 -----------------------------------
->  9 files changed, 20 insertions(+), 162 deletions(-)
->  delete mode 100644 include/grub/arm64/linux.h
->  delete mode 100644 include/grub/riscv32/linux.h
->  delete mode 100644 include/grub/riscv64/linux.h
+> v2: Remove temp directory containing extracted ISOs
+> ---
+>  tests/iso9660_ce_loop.iso.gz  | Bin 0 -> 897 bytes
+>  tests/iso9660_ce_loop2.iso.gz | Bin 0 -> 904 bytes
+>  tests/iso9660_test.in         |  12 +++++++++++-
+>  3 files changed, 11 insertions(+), 1 deletion(-)
+>  create mode 100644 tests/iso9660_ce_loop.iso.gz
+>  create mode 100644 tests/iso9660_ce_loop2.iso.gz
 >
-> diff --git a/grub-core/commands/file.c b/grub-core/commands/file.c
-> index 9de00061e..db9fdc5f2 100644
-> --- a/grub-core/commands/file.c
-> +++ b/grub-core/commands/file.c
-> @@ -25,10 +25,10 @@
->  #include <grub/i18n.h>
->  #include <grub/file.h>
->  #include <grub/elf.h>
-> +#include <grub/efi/efi.h>
->  #include <grub/xen_file.h>
->  #include <grub/efi/pe32.h>
->  #include <grub/arm/linux.h>
-> -#include <grub/arm64/linux.h>
->  #include <grub/i386/linux.h>
->  #include <grub/xnu.h>
->  #include <grub/machoload.h>
-> @@ -391,7 +391,7 @@ grub_cmd_file (grub_extcmd_context_t ctxt, int argc, char **args)
->        }
->      case IS_ARM_LINUX:
->        {
-> -       struct linux_arm_kernel_header lh;
-> +       struct linux_arch_kernel_header lh;
+> diff --git a/tests/iso9660_ce_loop.iso.gz b/tests/iso9660_ce_loop.iso.gz
+> new file mode 100644
+> index 0000000000000000000000000000000000000000..9c53c569b8e5c2441273d49f=
+4c8e13e4b3303c24
+> GIT binary patch
+> literal 897
+> zcmb2|=3D3ofBusfN7`Rxt=3D{M#uq3<<mEx`p{35L_s?rt`5_&ho@gi=3DFE>N2(O2EDtVk
+> zV!mF;l$o*IlVjfrJNEhM(>tw&wEQkz$h$g?`Kr;{^NWwz@Be?_yzkL<P9_HYK;caP
+> zBMZ*vjOI-%PkDY@P!aue*Zzaq4`m;3TYuF0MM=3D}%&};V&Ru<M5?hszGIz*~OY@x6X
+> zcYbM}Jd5?~Z?n_>ZnR$cYS&()@00TO-|oL;;k(=3DOmM{C=3DiVM<ee|KNpVUu&3zyI~i
+> zRp+eIuf%xF7tgP@mEZA=3D`Q1@Zn;v%0TmFwNc1#i6|FFnSBBxq3=3DX&U$oWoNsY<K@>
+> z#_wqSvIkrf>qL%wO1MZ*@eTFc#D4Vlsq24hKSos?-|;s4BcIjWg#4*n%M0S}#LK*6
+> zd8sv(ZLaGJmh*?A=3DiX*Ncy8C<Ws&u7{8sJCTYqNnlH2dUEjIDHoHwcLvZJ}&mp0G;
+> zc_w=3DNw?7?zT(xV}=3D5vy!;+LKuy&ZR+ecj)N>Ovv@$BvV}UAExUOFfdmV~!x(?Ksxk
+> zrK0w?3sn8izx&T{;OocR$I{=3DVee?YBJpSODC#ye%Zd);Fuhnh6m|Lc2+~eEk&)ZsW
+> z`{Zcdjp)!<YqS4v=3DCjY4<^1D6+ke{~`&Sj!r;C=3D0vCjRwIq#6P`rZ7=3DPnqIv;-A>o
+> zZ<Krd^qtb1eKE)XAIp%|KYaaQWR}%VNj87+(=3DqE)cfC=3DW^KSj6-?P`VGVIZJ{i}6n
+> z_J6@^rIx?#B>5)i{M*p+O6$Mgs?&?vT|@kyyUw*gv+V89HS3;*#`TJ;_n%t4sB_li
+> zn`>4*zqn%6;>fF0)Gw}(5fA*lW2X4z6`E=3D{OX8lL&523z6?}TNWZu)yFIMDy$|$R`
+> z(3{=3Dvx;N*}nXWxDQ!CB%S7%-cIbIr9vUpqjBd4QfC${Yl+-Wg)+hh&($iEg<A-(<T
+> zu2=3Dlj^TiF<hsmxxuC+WjYtx%;vwQ9H^H1$Iulr@W<KjClzs(;rcOTrj^Y>$Y|9O9;
+> z{>Z9lzF+YF?B9bQs^+9VK7Z(e&Ca*$l^EU!?x^|p?Y})kjQVNo`YdodlHa_%`u03V
+> Tj6@S-|DS2eE8$QE1||jom5H3-
 >
->         if (grub_file_read (file, &lh, sizeof (lh)) != sizeof (lh))
->           break;
-> @@ -412,13 +412,13 @@ grub_cmd_file (grub_extcmd_context_t ctxt, int argc, char **args)
->        }
->      case IS_ARM64_LINUX:
->        {
-> -       struct linux_arm64_kernel_header lh;
-> +       struct linux_arch_kernel_header lh;
+> literal 0
+> HcmV?d00001
 >
->         if (grub_file_read (file, &lh, sizeof (lh)) != sizeof (lh))
->           break;
+> diff --git a/tests/iso9660_ce_loop2.iso.gz b/tests/iso9660_ce_loop2.iso.=
+gz
+> new file mode 100644
+> index 0000000000000000000000000000000000000000..f59e676475cfc8376256ba65=
+047451b5ca969e5a
+> GIT binary patch
+> literal 904
+> zcmb2|=3D3rP?urHZ``Rxt=3D{M#uq3<<mEx`p{35L_s`CiA%N4Zp)eg+;;Xn>`+#@LT?l
+> zg?-)QBTE*}RZ}c{9Q>yELuJ{_9m)%n)Op{A<yr=3Du*kac&^#9Ml`ui4L@#-85_(4NK
+> ziNtYF2^VRR(nz1p>_2y(y8f5<9>;sh?Uh^KFSyM4EiAJ7cly!4-wLcf!dIHS*s@UA
+> zhCja~?;X4K>u<Bu{%*9^TfJ(h(f3Jt`)~JOvhdyQdCQmmZp8&@wZFSBF0sfs#oxE;
+> z=3DBjg6=3D`r)Y=3DZof7+sf~F#{BN6r%eyL=3DPm!o7CR;g?thx(CXrJunsYt%PtM_`7M6=
+Se
+> zGvjwOe%S++4__GcO*ZH-(|EOMMjHR8@~P{8|9;f_VP4_v@ZWq^a})BXZrxrVb|;^I
+> zdvnQDuVz1KtAn3ExIKSXw_$VM{>*FgyB}{_HA}l#|K+#ce>Hk9Z<)R1ZpnpS_PvRh
+> z_DlPAH81<~V8yJpuhtYF`?~W><i~B-KR0IEJ&2og<Z#7=3DC4Wu&nz<!EM(d@u9NZRu
+> zuq^i2d9#?V$(MiIGZd8m+4NCz_q=3D+cfB)PK?Dq-pJ9kU#=3DIhIE54FY~PWqGj<7MV=3D
+> z^TQhZMZbkjt$KZ{e(mA!v!4n4+kLQ}``!9gckV|Xox5#8@#`(KKin$(K09USf$93U
+> z_K53WPu_DY_wc*brGL_UmVGp;5uLLv?egoy4{v@Hs^?t4q*uOo+09Lx3(C@`?%Vuv
+> z62pOdz4dYJ)!p%jS7|-FuX;FflCIpdz|g*Zy{jI5aFi3>>>AfAm$vy?P2AM(q7c7Z
+> zliiOd#<_pJSQ8i4oe>juanG9W#~Cp`pH|ex=3Dzq!#d44%(n}*xhnn~%Ua=3DoW+DoN`u
+> zI=3Do2E_4DFp&p`V#t5Y9W&Fk+fG(08dYT5nj(+a7lcUQbrv=3D84Xx#?wI%$DVw(}a$i
+> ztd?`{KXvk=3DN&l>uJ+oYOPKCC=3D-q;m6d6wSpw`r5l&z}A9-B$T}u63rnyC&xpUCJp~
+> z_x|69FDEC@Z?=3DD|^7ifb{rl`C;(9mde2SEqqq_ZXD9eL-5xx0)|NiG^2tWDh-27Xh
+> c^m5?%o16ExrDG<Y@bmX~KG-skfq{tu09s$LV*mgE
 >
-> -       if (lh.magic ==
-> -           grub_cpu_to_le32_compile_time (GRUB_LINUX_ARM64_MAGIC_SIGNATURE))
-> +       if (lh.pe_image_header.coff_header.machine ==
-> +           grub_cpu_to_le32_compile_time (GRUB_PE32_MACHINE_ARM64))
->           {
->             ret = 1;
->             break;
-> diff --git a/grub-core/loader/arm/linux.c b/grub-core/loader/arm/linux.c
-> index f00b538eb..19ddedbc2 100644
-> --- a/grub-core/loader/arm/linux.c
-> +++ b/grub-core/loader/arm/linux.c
-> @@ -26,6 +26,7 @@
->  #include <grub/command.h>
->  #include <grub/cache.h>
->  #include <grub/cpu/linux.h>
-> +#include <grub/efi/efi.h>
->  #include <grub/lib/cmdline.h>
->  #include <grub/linux.h>
->  #include <grub/verify.h>
-> @@ -304,7 +305,7 @@ linux_boot (void)
->  static grub_err_t
->  linux_load (const char *filename, grub_file_t file)
->  {
-> -  struct linux_arm_kernel_header *lh;
-> +  struct linux_arch_kernel_header *lh;
->    int size;
+> literal 0
+> HcmV?d00001
 >
->    size = grub_file_size (file);
-> diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
-> index 763d87dcd..26e1472c9 100644
-> --- a/grub-core/loader/arm64/xen_boot.c
-> +++ b/grub-core/loader/arm64/xen_boot.c
-> @@ -27,7 +27,6 @@
->  #include <grub/misc.h>
->  #include <grub/mm.h>
->  #include <grub/types.h>
-> -#include <grub/cpu/linux.h>
->  #include <grub/efi/efi.h>
->  #include <grub/efi/fdtload.h>
->  #include <grub/efi/memory.h>
-> @@ -439,7 +438,7 @@ static grub_err_t
->  grub_cmd_xen_hypervisor (grub_command_t cmd __attribute__ ((unused)),
->                          int argc, char *argv[])
->  {
-> -  struct linux_arm64_kernel_header lh;
-> +  struct linux_arch_kernel_header lh;
->    grub_file_t file = NULL;
->
->    grub_dl_ref (my_mod);
-> diff --git a/grub-core/loader/efi/linux.c b/grub-core/loader/efi/linux.c
-> index 48ab34a25..15e068654 100644
-> --- a/grub-core/loader/efi/linux.c
-> +++ b/grub-core/loader/efi/linux.c
-> @@ -25,7 +25,6 @@
->  #include <grub/loader.h>
->  #include <grub/mm.h>
->  #include <grub/types.h>
-> -#include <grub/cpu/linux.h>
->  #include <grub/efi/efi.h>
->  #include <grub/efi/fdtload.h>
->  #include <grub/efi/memory.h>
-> diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
-> index f38e695b1..5b8fb14e0 100644
-> --- a/include/grub/arm/linux.h
-> +++ b/include/grub/arm/linux.h
-> @@ -24,26 +24,6 @@
->
->  #include <grub/efi/pe32.h>
->
-> -#define GRUB_LINUX_ARM_MAGIC_SIGNATURE 0x016f2818
-> -
-> -struct linux_arm_kernel_header {
-> -  grub_uint32_t code0;
-> -  grub_uint32_t reserved1[8];
-> -  grub_uint32_t magic;
-> -  grub_uint32_t start; /* _start */
-> -  grub_uint32_t end;   /* _edata */
-> -  grub_uint32_t reserved2[3];
-> -  grub_uint32_t hdr_offset;
-> -#if defined GRUB_MACHINE_EFI
-> -  struct grub_pe_image_header pe_image_header;
-> -#endif
-> -};
-> -
-> -#if defined(__arm__)
-> -# define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM_MAGIC_SIGNATURE
-> -# define linux_arch_kernel_header linux_arm_kernel_header
-> -#endif
-> -
->  #if defined GRUB_MACHINE_UBOOT
->  # include <grub/uboot/uboot.h>
->  # define LINUX_ADDRESS        (start_of_ram + 0x8000)
-> diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
-> deleted file mode 100644
-> index 3da71a512..000000000
-> --- a/include/grub/arm64/linux.h
-> +++ /dev/null
-> @@ -1,48 +0,0 @@
-> -/*
-> - *  GRUB  --  GRand Unified Bootloader
-> - *  Copyright (C) 2013  Free Software Foundation, Inc.
-> - *
-> - *  GRUB is free software: you can redistribute it and/or modify
-> - *  it under the terms of the GNU General Public License as published by
-> - *  the Free Software Foundation, either version 3 of the License, or
-> - *  (at your option) any later version.
-> - *
-> - *  GRUB is distributed in the hope that it will be useful,
-> - *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> - *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> - *  GNU General Public License for more details.
-> - *
-> - *  You should have received a copy of the GNU General Public License
-> - *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> - */
-> -
-> -#ifndef GRUB_ARM64_LINUX_HEADER
-> -#define GRUB_ARM64_LINUX_HEADER 1
-> -
-> -#include <grub/types.h>
-> -#include <grub/efi/pe32.h>
-> -
-> -#define GRUB_LINUX_ARM64_MAGIC_SIGNATURE 0x644d5241 /* 'ARM\x64' */
-> -
-> -/* From linux/Documentation/arm64/booting.txt */
-> -struct linux_arm64_kernel_header
-> -{
-> -  grub_uint32_t code0;         /* Executable code */
-> -  grub_uint32_t code1;         /* Executable code */
-> -  grub_uint64_t text_offset;    /* Image load offset */
-> -  grub_uint64_t res0;          /* reserved */
-> -  grub_uint64_t res1;          /* reserved */
-> -  grub_uint64_t res2;          /* reserved */
-> -  grub_uint64_t res3;          /* reserved */
-> -  grub_uint64_t res4;          /* reserved */
-> -  grub_uint32_t magic;         /* Magic number, little endian, "ARM\x64" */
-> -  grub_uint32_t hdr_offset;    /* Offset of PE/COFF header */
-> -  struct grub_pe_image_header pe_image_header;
-> -};
-> -
-> -#if defined(__aarch64__)
-> -# define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM64_MAGIC_SIGNATURE
-> -# define linux_arch_kernel_header linux_arm64_kernel_header
-> -#endif
-> -
-> -#endif /* ! GRUB_ARM64_LINUX_HEADER */
-> diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-> index e61272de5..329c4f9b2 100644
-> --- a/include/grub/efi/efi.h
-> +++ b/include/grub/efi/efi.h
-> @@ -23,6 +23,18 @@
->  #include <grub/types.h>
->  #include <grub/dl.h>
->  #include <grub/efi/api.h>
-> +#include <grub/efi/pe32.h>
+> diff --git a/tests/iso9660_test.in b/tests/iso9660_test.in
+> index ed0a5bf8d4..0ec28bd066 100644
+> --- a/tests/iso9660_test.in
+> +++ b/tests/iso9660_test.in
+> @@ -12,4 +12,14 @@ fi
+>  "@builddir@/grub-fs-tester" rockridge_joliet
+>  "@builddir@/grub-fs-tester" joliet_1999
+>  "@builddir@/grub-fs-tester" rockridge_1999
+> -"@builddir@/grub-fs-tester" rockridge_joliet_1999
+> \ No newline at end of file
+> +"@builddir@/grub-fs-tester" rockridge_joliet_1999
 > +
-> +#define GRUB_LINUX_ARM_MAGIC_SIGNATURE 0x016f2818
-> +
-> +struct linux_arch_kernel_header {
-> +  grub_uint32_t code0;
-> +  grub_uint32_t code1;
-> +  grub_uint64_t reserved[6];
-> +  grub_uint32_t magic;
-> +  grub_uint32_t hdr_offset; /* Offset of PE/COFF header */
-> +  struct grub_pe_image_header pe_image_header;
-> +};
->
->  /* Functions.  */
->  void *EXPORT_FUNC(grub_efi_locate_protocol) (grub_efi_guid_t *protocol,
-> @@ -101,7 +113,6 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_handle_t hnd,
->  #if defined(__arm__) || defined(__aarch64__) || defined(__riscv)
->  void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
->  grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
-> -#include <grub/cpu/linux.h>
->  #include <grub/file.h>
->  grub_err_t grub_arch_efi_linux_load_image_header(grub_file_t file,
->                                                  struct linux_arch_kernel_header *lh);
-> diff --git a/include/grub/riscv32/linux.h b/include/grub/riscv32/linux.h
-> deleted file mode 100644
-> index 512b777c8..000000000
-> --- a/include/grub/riscv32/linux.h
-> +++ /dev/null
-> @@ -1,41 +0,0 @@
-> -/*
-> - *  GRUB  --  GRand Unified Bootloader
-> - *  Copyright (C) 2018  Free Software Foundation, Inc.
-> - *
-> - *  GRUB is free software: you can redistribute it and/or modify
-> - *  it under the terms of the GNU General Public License as published by
-> - *  the Free Software Foundation, either version 3 of the License, or
-> - *  (at your option) any later version.
-> - *
-> - *  GRUB is distributed in the hope that it will be useful,
-> - *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> - *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> - *  GNU General Public License for more details.
-> - *
-> - *  You should have received a copy of the GNU General Public License
-> - *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> - */
-> -
-> -#ifndef GRUB_RISCV32_LINUX_HEADER
-> -#define GRUB_RISCV32_LINUX_HEADER 1
-> -
-> -#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
-> -
-> -/* From linux/Documentation/riscv/booting.txt */
-> -struct linux_riscv_kernel_header
-> -{
-> -  grub_uint32_t code0;         /* Executable code */
-> -  grub_uint32_t code1;         /* Executable code */
-> -  grub_uint64_t text_offset;   /* Image load offset */
-> -  grub_uint64_t res0;          /* reserved */
-> -  grub_uint64_t res1;          /* reserved */
-> -  grub_uint64_t res2;          /* reserved */
-> -  grub_uint64_t res3;          /* reserved */
-> -  grub_uint64_t res4;          /* reserved */
-> -  grub_uint32_t magic;         /* Magic number, little endian, "RSCV" */
-> -  grub_uint32_t hdr_offset;    /* Offset of PE/COFF header */
-> -};
-> -
-> -#define linux_arch_kernel_header linux_riscv_kernel_header
-> -
-> -#endif /* ! GRUB_RISCV32_LINUX_HEADER */
-> diff --git a/include/grub/riscv64/linux.h b/include/grub/riscv64/linux.h
-> deleted file mode 100644
-> index 3630c30fb..000000000
-> --- a/include/grub/riscv64/linux.h
-> +++ /dev/null
-> @@ -1,43 +0,0 @@
-> -/*
-> - *  GRUB  --  GRand Unified Bootloader
-> - *  Copyright (C) 2018  Free Software Foundation, Inc.
-> - *
-> - *  GRUB is free software: you can redistribute it and/or modify
-> - *  it under the terms of the GNU General Public License as published by
-> - *  the Free Software Foundation, either version 3 of the License, or
-> - *  (at your option) any later version.
-> - *
-> - *  GRUB is distributed in the hope that it will be useful,
-> - *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> - *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> - *  GNU General Public License for more details.
-> - *
-> - *  You should have received a copy of the GNU General Public License
-> - *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> - */
-> -
-> -#ifndef GRUB_RISCV64_LINUX_HEADER
-> -#define GRUB_RISCV64_LINUX_HEADER 1
-> -
-> -#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
-> -
-> -#define GRUB_EFI_PE_MAGIC      0x5A4D
-> -
-> -/* From linux/Documentation/riscv/booting.txt */
-> -struct linux_riscv_kernel_header
-> -{
-> -  grub_uint32_t code0;         /* Executable code */
-> -  grub_uint32_t code1;         /* Executable code */
-> -  grub_uint64_t text_offset;   /* Image load offset */
-> -  grub_uint64_t res0;          /* reserved */
-> -  grub_uint64_t res1;          /* reserved */
-> -  grub_uint64_t res2;          /* reserved */
-> -  grub_uint64_t res3;          /* reserved */
-> -  grub_uint64_t res4;          /* reserved */
-> -  grub_uint32_t magic;         /* Magic number, little endian, "RSCV" */
-> -  grub_uint32_t hdr_offset;    /* Offset of PE/COFF header */
-> -};
-> -
-> -#define linux_arch_kernel_header linux_riscv_kernel_header
-> -
-> -#endif /* ! GRUB_RISCV64_LINUX_HEADER */
+> +for fs in iso9660_ce_loop iso9660_ce_loop2; do
+> +  tempdir=3D`mktemp -d "${TMPDIR:-/tmp}/${0##*/}.$(date '+%Y%m%d%H%M%S%=
+N').${fs}.XXX"` ||
+> +    { echo "Failed to make temporary directory"; exit 99; }
+> +  gunzip <"$srcdir"/tests/${fs}.iso.gz >"${tempdir}/${fs}.iso"
+> +  output=3D$(LC_ALL=3DC timeout -s KILL "60" \
+> +    "@builddir@/grub-fstest" "${tempdir}/${fs}.iso" ls / ) || ret=3D$?
+> +  rm -rf "$tempdir"
+> +  test "${ret:-0}" -eq 0 -a -z "$output"
+> +done
 > --
-> 2.11.0
->
->
-> Please check I did not make any mistake. If my fix is correct then
-> I will push the patches with it applied.
->
-> Though even after this there is still a problem with ARM64 Linux kernel
-> detection code in grub-core/commands/file.c:grub_cmd_file(). The
-> lh.pe_image_header.coff_header.machine field can be in different
-> place of the PE file. I think the logic should be aligned with
-> grub-core/loader/efi/linux.c:grub_arch_efi_linux_load_image_header().
-> If you could do that it would be nice.
->
-Ahh Sorry I missed that. I guess you are referring to the following logic from
-grub-core/loader/efi/linux.c:grub_arch_efi_linux_load_image_header().
+> 2.34.1
 
-  /*
-   * The PE/COFF spec permits the COFF header to appear anywhere in
-the file, so
-   * we need to double check whether it was where we expected it, and
-if not, we
-   * must load it from the correct offset into the pe_image_header
-field of
-   * struct linux_arch_kernel_header.
-   */
-  if ((grub_uint8_t *) lh + lh->hdr_offset != (grub_uint8_t *)
-&lh->pe_image_header)
-    {
-      if (grub_file_seek (file, lh->hdr_offset) == (grub_off_t) -1
-          || grub_file_read (file, &lh->pe_image_header,
-                             sizeof (struct grub_pe_image_header))
-             != sizeof (struct grub_pe_image_header))
-        return grub_error (GRUB_ERR_FILE_READ_ERROR, "failed to read
-COFF image header");
-    }
-
-Sorry for the breakage again.
-
-Is there a sandbox test suite available for grub ? I usually do a
-qemu/distro build test which is a bit time consuming.
-If you have a quick way to test these changes, I can make sure that I
-don't break these again.
-
-> Daniel
+Tested-by: Thomas Schmitt <scdbackup@gmx.net>
 
 
+I tested with the current state of
+  https://git.savannah.gnu.org/git/grub.git
+by
+  make check
+with the expected results.
+
+With Lidong Chen's patch 5 v3 still in effect:
+  PASS: iso9660_test
+
+With the loop breaker of that patch disabled:
+  FAIL: iso9660_test
+after about 60 seconds.
+
+With loop breaker enabled again, but the special handling of CE at the
+start of a continuation area disabled:
+  FAIL: iso9660_test
+after some time but less than 60 seconds.
+(I assume the failure happens because the ls of ce_loop.iso yielded a
+file name.)
+
+No files matching '*.iso' were found remaining in the repo tree afterwards=
+.
+
+=2D-----------------------------------------------------------------------=
+-
+
+But the message in test-suite.log is very sparse:
+
+  FAIL iso9660_test (exit status: 1)
+
+One could come to the impression that one of the logged xorriso runs
+would be to blame. Those runs emit lots of warnings because of specs
+violating Volume Id and symbolic links in Joliet.
+
+Maybe a message before the loop in tests/iso9660_test.in could help the
+puzzled user. Like:
+  Testing for proper recognition of CE loops ...
 
 
---
-Regards,
-Atish
+Have a nice day :)
+
+Thomas
+
+
 
