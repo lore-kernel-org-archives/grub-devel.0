@@ -1,41 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pRJr9-0006Io-Mx
-	for mharc-grub-devel@gnu.org; Sun, 12 Feb 2023 16:25:55 -0500
+	id 1pRLTd-0004kd-0p
+	for mharc-grub-devel@gnu.org; Sun, 12 Feb 2023 18:09:45 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <benh@kernel.crashing.org>)
- id 1pRJr6-0006Ie-Q4
- for grub-devel@gnu.org; Sun, 12 Feb 2023 16:25:53 -0500
-Received: from gate.crashing.org ([63.228.1.57])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <benh@kernel.crashing.org>) id 1pRJr4-0008L0-6g
- for grub-devel@gnu.org; Sun, 12 Feb 2023 16:25:52 -0500
-Received: from [IPv6:::1] (localhost.localdomain [127.0.0.1])
- by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 31CLNdKO008533;
- Sun, 12 Feb 2023 15:23:40 -0600
-Message-ID: <9fa9b340cbbe7fdd4911e994068f104cdaa7bf6a.camel@kernel.crashing.org>
-Subject: Re: [PATCH v2 2/3] term/serial: Add support for PCI serial devices
-From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
-To: Daniel Kiper <dkiper@net-space.pl>, Peter Zijlstra <peterz@infradead.org>
-Cc: grub-devel@gnu.org, development@efficientek.com
-Date: Mon, 13 Feb 2023 08:23:39 +1100
-In-Reply-To: <20230209145220.55gktnrf7oqxvewj@tomti.i.net-space.pl>
-References: <20220826110142.966628595@alderlake.programming.kicks-ass.net>
- <20220826111358.334758397@alderlake.programming.kicks-ass.net>
- <20221221125902.jw5kjwmxupeozt3b@tomti.i.net-space.pl>
- <Y9JJ34/EDjc5Zag1@hirez.programming.kicks-ass.net>
- <Y+TMvoA+FNEfAGow@hirez.programming.kicks-ass.net>
- <20230209145220.55gktnrf7oqxvewj@tomti.i.net-space.pl>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.44.4-0ubuntu1 
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1pRLTZ-0004kQ-MN
+ for grub-devel@gnu.org; Sun, 12 Feb 2023 18:09:41 -0500
+Received: from mail-vs1-xe30.google.com ([2607:f8b0:4864:20::e30])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1pRLTX-0006ou-Qs
+ for grub-devel@gnu.org; Sun, 12 Feb 2023 18:09:41 -0500
+Received: by mail-vs1-xe30.google.com with SMTP id h19so11345438vsv.13
+ for <grub-devel@gnu.org>; Sun, 12 Feb 2023 15:09:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=kt2fCet+wV+F+JqFXaO7qWHS5wU/VoLzI4orSMOy7zA=;
+ b=ljV188JfS9XISdhw4tSNrSmHSnGvUArZinSB7SLPRiqp1Al2IFBIa5f1U16+v60sgU
+ jYSwGkh+Kplyqa7uuRaMMXgYN4vZGag6RZeznrX9ImpChKm63fVuo9sKV2Y4LKpa6Fj0
+ Lnp07b/3aJfICu5rfmLso0ZnMqSTv6m/3vIucMNtgRHrMTzMAKcAEUtYqTDjva+nPauX
+ 5QBpVRMZV43FvFN3qtdC/NL4bHdVDLP2S+/nbBtYDHGsK3OZVIsmQZq1o5GY5bkJxry+
+ eW0JyD+/JN1GLvDhIqkdqIMVVJJXvLOTKzA7g3U8wnO05Ua4pkC+4DFlKbHCThzXx8P3
+ p2IA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=kt2fCet+wV+F+JqFXaO7qWHS5wU/VoLzI4orSMOy7zA=;
+ b=7nZjbUbOrGGvEcdJg28LR+8xd4iNE1DywAQ2/5dZ94/B/I7IzuTYNmwQR3yXdgld+w
+ Ga9lCHOMKRoMO0n4/tn8/PSWNRLVqKmTAgWsXa16fwWo5mEL/fu75WDNL7SzITqDJvM0
+ cFdn7G4KcQ5oCBuQQ13opGHtnaz0aTdUw7mPBRbYbNRJjlz8V6wZocvJIwlA2NFYYlmO
+ t8WftztoyobFVWIcnGP8uKyhPGy4BSh0NLIcRgNzV+szwRvu/qNWrY83R1V1bybj50tP
+ v3NR1KteyUy/WJFV3a2Ajw908eiO2H3qWNDL3vDXUR6At7iMI+Hh0HcWrV5WlkmmCsNs
+ aHGw==
+X-Gm-Message-State: AO0yUKVXlHAEMm6cbflDrehXFGXrTOGhFQLov5qgLHP43dm+O9yLvtv5
+ Q/bIvQiZzEXvUsakgPflSXKVp+llVwPNWl32NphvB7hTXOZT9uqv
+X-Google-Smtp-Source: AK7set8t/VadBnbPzT80mdrHB44KMnqQMAYpHW2ms8tOm8woz+AZOuEiEH71inUoyH44TBSAzwrLMuxB0r4T6/Vn49Y=
+X-Received: by 2002:a05:6102:32c7:b0:40e:46ce:29cf with SMTP id
+ o7-20020a05610232c700b0040e46ce29cfmr4517104vss.27.1676243377494; Sun, 12 Feb
+ 2023 15:09:37 -0800 (PST)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=63.228.1.57;
- envelope-from=benh@kernel.crashing.org; helo=gate.crashing.org
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+References: <13303390270227427405@scdbackup.webframe.org>
+In-Reply-To: <13303390270227427405@scdbackup.webframe.org>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Mon, 13 Feb 2023 00:09:26 +0100
+Message-ID: <CAEaD8JPm6uK_i37ghXPbNzK04qo2LX1iPBh1-1NVCvs6wFoNeA@mail.gmail.com>
+Subject: Re: make check: grub-mkrescue fails missing unicode.pf2. Leftovers in
+ /tmp
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="000000000000129e3105f488d360"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::e30;
+ envelope-from=phcoder@gmail.com; helo=mail-vs1-xe30.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -49,411 +69,189 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 12 Feb 2023 21:25:53 -0000
+X-List-Received-Date: Sun, 12 Feb 2023 23:09:41 -0000
 
-On Thu, 2023-02-09 at 15:52 +0100, Daniel Kiper wrote:
-> Adding another Ben's address...
+--000000000000129e3105f488d360
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Ah ! I saw the previous one before breakfast the other day, and forgot
-to reply once properly caffeinated :-)
+Look at the end of configure message. Is free type enabled? Was unifont
+found?
 
-> > Ben, you've lived a very long time in !x86 land, can you elucidate us o=
-n
-> > this? My thinking is that if someone sticks a 16550 on a PCI board, thi=
-s
-> > driver should work on any PCI enabled platform, not just x86, rite?
->=20
-> Ben, here ^^^ is the question for you...
+Le ven. 10 f=C3=A9vr. 2023, 12:11, Thomas Schmitt <scdbackup@gmx.net> a =C3=
+=A9crit :
 
-It's ... complicated :-)
+> Hi,
+>
+> i encountered some stumblestones after running "make check":
+>
+> -------------------------------------------------------------------------
+> I see in file ./test-suite.log :
+>
+>   FAIL: grub_func_test
+>   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+>   xorriso 1.5.2 : RockRidge filesystem manipulator, libburnia project.
+>   ...
+>   xorriso : FAILURE : Cannot determine attributes of source file
+> '[...]/unicode.pf2' : No such file or directory
+>   ...
+>   ./grub-mkrescue: error: `xorriso` invocation failed
+>   .
+>   FAIL grub_func_test (exit status: 1)
+>
+> Instead of "[...]/" before "unicode.pf2" the log shows the absolute path
+> of the local git repository of GRUB.
+> I do not see a file unicode.pf2 anywhere in the repo tree after "make".
+>
+> I ran "make check" as ordinary user. But it would be strange if the
+> existence of that file depends on superuser powers.
+>
+> -------------------------------------------------------------------------
+> The /tmp directory is full of "grub" directories, like:
+>
+>   drwx------ 2 thomas thomas      4096 Feb 10 09:54 grub-shell.0DW38c5CQP
+>
+> They are mostly empty, except a few with sub-directory "netdir":
+>
+>   /tmp/grub-shell.OS3deKSNYs:
+>   total 4
+>   drwxr-xr-x 3 thomas thomas 4096 Feb 10 10:25 netdir
+>
+> and some with more content:
+>
+>   /tmp/grub-shell.wi7ZdDgpLf:
+>   total 12
+>   -rw-r--r-- 1 thomas thomas  347 Feb 10 10:25 grub.cfg
+>   drwxr-xr-x 2 thomas thomas 4096 Feb 10 10:25 rom_directory
+>   -rw-r--r-- 1 thomas thomas   20 Feb 10 10:25 testcase.cfg
+>
+> The timestamps of a group of data files in /tmp suggests that they stem
+> from the "make check: run, too:
+>
+>   -rw-r--r-- 1 thomas thomas     17408 Feb 10 10:13 tmp.2XL4eFJ59j
+>
+>
+> (No .iso files are to see. I looked into /tmp after realizing that those
+> would not appear in the repo but in /tmp.)
+>
+> -------------------------------------------------------------------------
+> And a noob question:
+>
+> Is there a way to only run the iso9660_test with all surrounding code
+> of "make check" being in effect ?
+> (I looked into Makefile but got stuck when looking for the entrails of
+> target "check-recursive".)
+>
+>
+> Have a nice day :)
+>
+> Thomas
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-On most non-x86 platforms you don't have a 1:1 mapping between PCI BAR
-value and the corresponding CPU address. Now I think with ACPI and UEFI
-there are ways to convert but I don't remember them off the top of my
-mind, there are similar ways with Open Firmware or flat device-trees.
-But grub doesn't have the infrastructure for that.
+--000000000000129e3105f488d360
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Also non-x86 don't have "IO ports" per se, they are mapped somewhere in
-the MMIO address space, and how that is done is very platform specific.
+<div dir=3D"auto">Look at the end of configure message. Is free type enable=
+d? Was unifont found?</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">Le ven. 10 f=C3=A9vr. 2023, 12:11, Thomas Schmitt &lt;=
+<a href=3D"mailto:scdbackup@gmx.net">scdbackup@gmx.net</a>&gt; a =C3=A9crit=
+=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8=
+ex;border-left:1px #ccc solid;padding-left:1ex">Hi,<br>
+<br>
+i encountered some stumblestones after running &quot;make check&quot;:<br>
+<br>
+-------------------------------------------------------------------------<b=
+r>
+I see in file ./test-suite.log :<br>
+<br>
+=C2=A0 FAIL: grub_func_test<br>
+=C2=A0 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D<br>
+<br>
+=C2=A0 xorriso 1.5.2 : RockRidge filesystem manipulator, libburnia project.=
+<br>
+=C2=A0 ...<br>
+=C2=A0 xorriso : FAILURE : Cannot determine attributes of source file &#39;=
+[...]/unicode.pf2&#39; : No such file or directory<br>
+=C2=A0 ...<br>
+=C2=A0 ./grub-mkrescue: error: `xorriso` invocation failed<br>
+=C2=A0 .<br>
+=C2=A0 FAIL grub_func_test (exit status: 1)<br>
+<br>
+Instead of &quot;[...]/&quot; before &quot;unicode.pf2&quot; the log shows =
+the absolute path<br>
+of the local git repository of GRUB.<br>
+I do not see a file unicode.pf2 anywhere in the repo tree after &quot;make&=
+quot;.<br>
+<br>
+I ran &quot;make check&quot; as ordinary user. But it would be strange if t=
+he<br>
+existence of that file depends on superuser powers.<br>
+<br>
+-------------------------------------------------------------------------<b=
+r>
+The /tmp directory is full of &quot;grub&quot; directories, like:<br>
+<br>
+=C2=A0 drwx------ 2 thomas thomas=C2=A0 =C2=A0 =C2=A0 4096 Feb 10 09:54 gru=
+b-shell.0DW38c5CQP<br>
+<br>
+They are mostly empty, except a few with sub-directory &quot;netdir&quot;:<=
+br>
+<br>
+=C2=A0 /tmp/grub-shell.OS3deKSNYs:<br>
+=C2=A0 total 4<br>
+=C2=A0 drwxr-xr-x 3 thomas thomas 4096 Feb 10 10:25 netdir<br>
+<br>
+and some with more content:<br>
+<br>
+=C2=A0 /tmp/grub-shell.wi7ZdDgpLf:<br>
+=C2=A0 total 12<br>
+=C2=A0 -rw-r--r-- 1 thomas thomas=C2=A0 347 Feb 10 10:25 grub.cfg<br>
+=C2=A0 drwxr-xr-x 2 thomas thomas 4096 Feb 10 10:25 rom_directory<br>
+=C2=A0 -rw-r--r-- 1 thomas thomas=C2=A0 =C2=A020 Feb 10 10:25 testcase.cfg<=
+br>
+<br>
+The timestamps of a group of data files in /tmp suggests that they stem<br>
+from the &quot;make check: run, too:<br>
+<br>
+=C2=A0 -rw-r--r-- 1 thomas thomas=C2=A0 =C2=A0 =C2=A017408 Feb 10 10:13 tmp=
+.2XL4eFJ59j<br>
+<br>
+<br>
+(No .iso files are to see. I looked into /tmp after realizing that those<br=
+>
+would not appear in the repo but in /tmp.)<br>
+<br>
+-------------------------------------------------------------------------<b=
+r>
+And a noob question:<br>
+<br>
+Is there a way to only run the iso9660_test with all surrounding code<br>
+of &quot;make check&quot; being in effect ?<br>
+(I looked into Makefile but got stuck when looking for the entrails of<br>
+target &quot;check-recursive&quot;.)<br>
+<br>
+<br>
+Have a nice day :)<br>
+<br>
+Thomas<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
 
-So at this point it makes sense to leave that x86 only. Once can add
-support for other archs/platforms later with the appopriate address
-conversion trickery.
-
-Another issue is that grub  doesn't have any form of MMIO abstraction
-layer providing things like ordering enforcement (memory barriers)
-etc... so doing any kind of direct device access in grub on most non-
-x86 is chancy at best.
-
-Cheers,
-Ben.
-
->=20
-> Daniel
->=20
-> > > > > +static int
-> > > > > +find_pciserial (grub_pci_device_t dev, grub_pci_id_t pciid, void=
- *data)
-> > > >=20
-> > > > grub_pci_id_t pciid __attribute__ ((unused))
-> > > >=20
-> > > > > +{
-> > > > > +=C2=A0 grub_pci_address_t cmd_addr, class_addr, bar_addr;
-> > > > > +=C2=A0 struct grub_serial_port *port;
-> > > > > +=C2=A0 grub_uint32_t class, bar;
-> > > > > +=C2=A0 grub_uint16_t cmdreg;
-> > > > > +=C2=A0 int *port_num =3D data;
-> > > > > +=C2=A0 grub_err_t err;
-> > > > > +
-> > > > > +=C2=A0 (void)pciid;
-> > > >=20
-> > > > ... and please drop this...
-> > > >=20
-> > >=20
-> > > > > +error:
-> > > >=20
-> > > > s/error/fail/
-> > > >=20
-> > > > And please add a space before label...
-> > >=20
-> > > All done, except the Makefile thing, find the updated version below.
-> > > I'll attempt to git-send-email both patches once we agree on the
-> > > Makefile hunk.
-> > >=20
-> > >=20
-> > > ---
-> > > Subject: term/serial: Add support for PCI serial devices
-> > >=20
-> > > Loosely based on early_pci_serial_init() from Linux, allow GRUB to ma=
-ke
-> > > use of PCI serial devices.
-> > >=20
-> > > Specifically, my Alderlake NUC exposes the Intel AMT SoL UART as a PC=
-I
-> > > enumerated device but doesn't include it in the EFI tables.
-> > >=20
-> > > Tested and confirmed working on a "Lenovo P360 Tiny" with Intel AMT
-> > > enabled. This specific machine has (from lspci -vv):
-> > >=20
-> > > 00:16.3 Serial controller: Intel Corporation Device 7aeb (rev 11) (pr=
-og-if 02 [16550])
-> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 DeviceName: Onboard - Othe=
-r
-> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Subsystem: Lenovo Device 3=
-30e
-> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Control: I/O+ Mem+ BusMast=
-er- SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
-> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Status: Cap+ 66MHz+ UDF- F=
-astB2B+ ParErr- DEVSEL=3Dfast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx=
--
-> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Interrupt: pin D routed to=
- IRQ 19
-> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Region 0: I/O ports at 40a=
-0 [size=3D8]
-> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Region 1: Memory at b42240=
-00 (32-bit, non-prefetchable) [size=3D4K]
-> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Capabilities: [40] MSI: En=
-able- Count=3D1/1 Maskable- 64bit+
-> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 Address: 0000000000000000=C2=A0 Data: 0000
-> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Capabilities: [50] Power M=
-anagement version 3
-> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 Flags: PMEClk- DSI+ D1- D2- AuxCurrent=3D0mA PME(D0-,=
-D1-,D2-,D3hot-,D3cold-)
-> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 Status: D0 NoSoftRst+ PME-Enable- DSel=3D0 DScale=3D0=
- PME-
-> > > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Kernel driver in use: seri=
-al
-> > >=20
-> > > From which the following config (/etc/default/grub) gets a working
-> > > serial setup:
-> > >=20
-> > > GRUB_CMDLINE_LINUX=3D"console=3Dtty0 earlyprintk=3Dpciserial,00:16.3,=
-115200 console=3DttyS0,115200"
-> > > GRUB_SERIAL_COMMAND=3D"serial --speed=3D115200 pci_00:16.3"
-> > > GRUB_TERMINAL=3D"serial console"
-> > >=20
-> > > Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-> > > Tested-by: Glenn Washburn <development@efficientek.com>
-> > > Reviewed-by: Glenn Washburn <development@efficientek.com>
-> > > ---
-> > >=20
-> > > Index: grub/grub-core/Makefile.core.def
-> > > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> > > --- grub.orig/grub-core/Makefile.core.def
-> > > +++ grub/grub-core/Makefile.core.def
-> > > @@ -2057,6 +2057,7 @@ module =3D {
-> > > =C2=A0=C2=A0 ieee1275 =3D term/ieee1275/serial.c;
-> > > =C2=A0=C2=A0 mips_arc =3D term/arc/serial.c;
-> > > =C2=A0=C2=A0 efi =3D term/efi/serial.c;
-> > > +=C2=A0 pci =3D term/pci/serial.c;
-> > >=20
-> > > =C2=A0=C2=A0 enable =3D terminfomodule;
-> > > =C2=A0=C2=A0 enable =3D ieee1275;
-> > > Index: grub/grub-core/term/pci/serial.c
-> > > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> > > --- /dev/null
-> > > +++ grub/grub-core/term/pci/serial.c
-> > > @@ -0,0 +1,93 @@
-> > > +/*
-> > > + *=C2=A0 GRUB=C2=A0 --=C2=A0 GRand Unified Bootloader
-> > > + *=C2=A0 Copyright (C) 2022=C2=A0 Free Software Foundation, Inc.
-> > > + *
-> > > + *=C2=A0 GRUB is free software: you can redistribute it and/or modif=
-y
-> > > + *=C2=A0 it under the terms of the GNU General Public License as pub=
-lished by
-> > > + *=C2=A0 the Free Software Foundation, either version 3 of the Licen=
-se, or
-> > > + *=C2=A0 (at your option) any later version.
-> > > + *
-> > > + *=C2=A0 GRUB is distributed in the hope that it will be useful,
-> > > + *=C2=A0 but WITHOUT ANY WARRANTY; without even the implied warranty=
- of
-> > > + *=C2=A0 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.=C2=A0 =
-See the
-> > > + *=C2=A0 GNU General Public License for more details.
-> > > + *
-> > > + *=C2=A0 You should have received a copy of the GNU General Public L=
-icense
-> > > + *=C2=A0 along with GRUB.=C2=A0 If not, see <http://www.gnu.org/lice=
-nses/>.
-> > > + */
-> > > +
-> > > +#include <grub/serial.h>
-> > > +#include <grub/term.h>
-> > > +#include <grub/types.h>
-> > > +#include <grub/pci.h>
-> > > +#include <grub/mm.h>
-> > > +#include <grub/misc.h>
-> > > +
-> > > +static int
-> > > +find_pciserial (grub_pci_device_t dev,
-> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0grub_pci_id_t pciid __attribute__ ((unused)),
-> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0void *data __attribute__ ((unused)))
-> > > +{
-> > > +=C2=A0 grub_pci_address_t cmd_addr, class_addr, bar_addr;
-> > > +=C2=A0 struct grub_serial_port *port;
-> > > +=C2=A0 grub_uint32_t class, bar;
-> > > +=C2=A0 grub_uint16_t cmdreg;
-> > > +=C2=A0 grub_err_t err;
-> > > +
-> > > +=C2=A0 cmd_addr =3D grub_pci_make_address (dev, GRUB_PCI_REG_COMMAND=
-);
-> > > +=C2=A0 cmdreg =3D grub_pci_read (cmd_addr);
-> > > +
-> > > +=C2=A0 class_addr =3D grub_pci_make_address (dev, GRUB_PCI_REG_REVIS=
-ION);
-> > > +=C2=A0 class =3D grub_pci_read (class_addr);
-> > > +
-> > > +=C2=A0 bar_addr =3D grub_pci_make_address (dev, GRUB_PCI_REG_ADDRESS=
-_REG0);
-> > > +=C2=A0 bar =3D grub_pci_read (bar_addr);
-> > > +
-> > > +=C2=A0 /* 16550 compatible MODEM or SERIAL */
-> > > +=C2=A0 if (((class >> 16) !=3D GRUB_PCI_CLASS_COMMUNICATION_MODEM &&
-> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (class >> 16) !=3D GRUB_PCI_CLA=
-SS_COMMUNICATION_SERIAL) ||
-> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ((class >> 8) & 0xff) !=3D GRUB_PCI_S=
-ERIAL_16550_COMPATIBLE)
-> > > +=C2=A0=C2=A0=C2=A0 return 0;
-> > > +
-> > > +=C2=A0 if ((bar & GRUB_PCI_ADDR_SPACE_MASK) !=3D GRUB_PCI_ADDR_SPACE=
-_IO)
-> > > +=C2=A0=C2=A0=C2=A0 return 0;
-> > > +
-> > > +=C2=A0 port =3D grub_zalloc (sizeof (*port));
-> > > +=C2=A0 if (port =3D=3D NULL)
-> > > +=C2=A0=C2=A0=C2=A0 return 0;
-> > > +
-> > > +=C2=A0 port->name =3D grub_xasprintf ("pci_%02x:%02x.%x",
-> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 grub_pci_get_bus (dev),
-> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 grub_pci_get_device (dev),
-> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 grub_pci_get_function (dev));
-> > > +=C2=A0 if (port->name =3D=3D NULL)
-> > > +=C2=A0=C2=A0=C2=A0 goto fail;
-> > > +
-> > > +=C2=A0 grub_pci_write (cmd_addr, cmdreg | GRUB_PCI_COMMAND_IO_ENABLE=
-D);
-> > > +
-> > > +=C2=A0 port->driver =3D &grub_ns8250_driver;
-> > > +=C2=A0 port->port =3D bar & GRUB_PCI_ADDR_IO_MASK;
-> > > +=C2=A0 err =3D grub_serial_config_defaults (port);
-> > > +=C2=A0 if (err !=3D GRUB_ERR_NONE)
-> > > +=C2=A0=C2=A0=C2=A0 {
-> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 grub_print_error ();
-> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 goto fail;
-> > > +=C2=A0=C2=A0=C2=A0 }
-> > > +
-> > > +=C2=A0 err =3D grub_serial_register (port);
-> > > +=C2=A0 if (err !=3D GRUB_ERR_NONE)
-> > > +=C2=A0=C2=A0=C2=A0 goto fail;
-> > > +
-> > > +=C2=A0 return 0;
-> > > +
-> > > + fail:
-> > > +=C2=A0 grub_free (port->name);
-> > > +=C2=A0 grub_free (port);
-> > > +=C2=A0 return 0;
-> > > +}
-> > > +
-> > > +void
-> > > +grub_pciserial_init (void)
-> > > +{
-> > > +=C2=A0 grub_pci_iterate (find_pciserial, NULL);
-> > > +}
-> > > Index: grub/grub-core/term/serial.c
-> > > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> > > --- grub.orig/grub-core/term/serial.c
-> > > +++ grub/grub-core/term/serial.c
-> > > @@ -505,6 +505,9 @@ GRUB_MOD_INIT(serial)
-> > > =C2=A0#ifdef GRUB_MACHINE_ARC
-> > > =C2=A0=C2=A0 grub_arcserial_init ();
-> > > =C2=A0#endif
-> > > +#ifdef GRUB_HAS_PCI
-> > > +=C2=A0 grub_pciserial_init ();
-> > > +#endif
-> > > =C2=A0}
-> > >=20
-> > > =C2=A0GRUB_MOD_FINI(serial)
-> > > Index: grub/include/grub/pci.h
-> > > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> > > --- grub.orig/include/grub/pci.h
-> > > +++ grub/include/grub/pci.h
-> > > @@ -80,8 +80,13 @@
-> > >=20
-> > > =C2=A0#define=C2=A0 GRUB_PCI_STATUS_DEVSEL_TIMING_SHIFT 9
-> > > =C2=A0#define=C2=A0 GRUB_PCI_STATUS_DEVSEL_TIMING_MASK 0x0600
-> > > +
-> > > =C2=A0#define=C2=A0 GRUB_PCI_CLASS_SUBCLASS_VGA=C2=A0 0x0300
-> > > =C2=A0#define=C2=A0 GRUB_PCI_CLASS_SUBCLASS_USB=C2=A0 0x0c03
-> > > +#define=C2=A0 GRUB_PCI_CLASS_COMMUNICATION_SERIAL=C2=A0 0x0700
-> > > +#define=C2=A0 GRUB_PCI_CLASS_COMMUNICATION_MODEM=C2=A0=C2=A0 0x0703
-> > > +
-> > > +#define=C2=A0 GRUB_PCI_SERIAL_16550_COMPATIBLE 0x02
-> > >=20
-> > > =C2=A0#ifndef ASM_FILE
-> > >=20
-> > > Index: grub/include/grub/serial.h
-> > > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> > > --- grub.orig/include/grub/serial.h
-> > > +++ grub/include/grub/serial.h
-> > > @@ -210,6 +210,10 @@ grub_arcserial_init (void);
-> > > =C2=A0struct grub_serial_port *grub_arcserial_add_port (const char *p=
-ath);
-> > > =C2=A0#endif
-> > >=20
-> > > +#ifdef GRUB_HAS_PCI
-> > > +void grub_pciserial_init (void);
-> > > +#endif
-> > > +
-> > > =C2=A0struct grub_serial_port *grub_serial_find (const char *name);
-> > > =C2=A0extern struct grub_serial_driver grub_ns8250_driver;
-> > > =C2=A0void EXPORT_FUNC(grub_serial_unregister_driver) (struct grub_se=
-rial_driver *driver);
-> > > Index: grub/docs/grub.texi
-> > > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> > > --- grub.orig/docs/grub.texi
-> > > +++ grub/docs/grub.texi
-> > > @@ -1386,6 +1386,7 @@ separated by spaces.
-> > > =C2=A0Valid terminal input names depend on the platform, but may incl=
-ude
-> > > =C2=A0@samp{console} (native platform console), @samp{serial} (serial=
- terminal),
-> > > =C2=A0@samp{serial_<port>} (serial terminal with explicit port select=
-ion),
-> > > +@samp{pci_<bus>:<device>.<function>} (PCI serial with explicit locat=
-ion),
-> > > =C2=A0@samp{at_keyboard} (PC AT keyboard), or @samp{usb_keyboard} (US=
-B keyboard
-> > > =C2=A0using the HID Boot Protocol, for cases where the firmware does =
-not handle
-> > > =C2=A0this).
-> > > @@ -1399,6 +1400,7 @@ separated by spaces.
-> > > =C2=A0Valid terminal output names depend on the platform, but may inc=
-lude
-> > > =C2=A0@samp{console} (native platform console), @samp{serial} (serial=
- terminal),
-> > > =C2=A0@samp{serial_<port>} (serial terminal with explicit port select=
-ion),
-> > > +@samp{pci_<bus>:<device>.<function>} (PCI serial with explicit locat=
-ion),
-> > > =C2=A0@samp{gfxterm} (graphics-mode output), @samp{vga_text} (VGA tex=
-t output),
-> > > =C2=A0@samp{mda_text} (MDA text output), @samp{morse} (Morse-coding u=
-sing system
-> > > =C2=A0beeper) or @samp{spkmodem} (simple data protocol using system s=
-peaker).
-> > > @@ -4165,7 +4167,7 @@ Commands usable anywhere in the menu and
-> > > =C2=A0@node serial
-> > > =C2=A0@subsection serial
-> > >=20
-> > > -@deffn Command serial [@option{--unit=3Dunit}] [@option{--port=3Dpor=
-t}] [@option{--speed=3Dspeed}] [@option{--word=3Dword}] [@option{--parity=
-=3Dparity}] [@option{--stop=3Dstop}]
-> > > +@deffn Command serial [@option{--unit=3Dunit}] [@option{--port=3Dpor=
-t}] [@option{--speed=3Dspeed}] [@option{--word=3Dword}] [@option{--parity=
-=3Dparity}] [@option{--stop=3Dstop}] [@option{name}]
-> > > =C2=A0Initialize a serial device. @var{unit} is a number in the range=
- 0-3
-> > > =C2=A0specifying which serial port to use; default is 0, which corres=
-ponds to
-> > > =C2=A0the port often called COM1.
-> > > @@ -4197,6 +4199,19 @@ If passed no @var{unit} nor @var{port},
-> > > =C2=A0the system default serial port and its configuration. If this i=
-nformation
-> > > =C2=A0is not available, it will default to @var{unit} 0.
-> > >=20
-> > > +If used @var{name}, a machine and driver specific name given during =
-probing,
-> > > +will be used to indicate which serial port to use. Possible forms in=
-clude:
-> > > +@itemize @bullet
-> > > +@item
-> > > +@samp{serial_<port>} as an alternative to --port
-> > > +@item
-> > > +@samp{usbN} the N'th USB serial detected
-> > > +@item
-> > > +@samp{efiN} the N'th EFI serial detected
-> > > +@item
-> > > +@samp{pci_<bus>:<device>.<func>} PCI serial at the specified locatio=
-n
-> > > +@end itemize
-> > > +
-> > > =C2=A0The serial port is not used as a communication channel unless t=
-he
-> > > =C2=A0@command{terminal_input} or @command{terminal_output} command i=
-s used
-> > > =C2=A0(@pxref{terminal_input}, @pxref{terminal_output}).
-> > > @@ -4205,6 +4220,7 @@ Examples:
-> > > =C2=A0@example
-> > > =C2=A0serial --port=3D3f8 --speed=3D9600
-> > > =C2=A0serial --port=3Dmmio,fefb0000.l --speed=3D115200
-> > > +serial --speed=3D115200 pci_00:16.3
-> > > =C2=A0@end example
-> > >=20
-> > > =C2=A0See also @ref{Serial terminal}.
-
+--000000000000129e3105f488d360--
 
