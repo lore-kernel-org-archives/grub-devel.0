@@ -1,57 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pRUaD-0007yK-N9
-	for mharc-grub-devel@gnu.org; Mon, 13 Feb 2023 03:53:09 -0500
+	id 1pRY3m-00018o-3i
+	for mharc-grub-devel@gnu.org; Mon, 13 Feb 2023 07:35:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pRUaB-0007y5-Sc
- for grub-devel@gnu.org; Mon, 13 Feb 2023 03:53:08 -0500
-Received: from mout.gmx.net ([212.227.17.22])
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pRY3k-00017q-22
+ for grub-devel@gnu.org; Mon, 13 Feb 2023 07:35:52 -0500
+Received: from mout.gmx.net ([212.227.15.19])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pRUaA-0001Lr-0C
- for grub-devel@gnu.org; Mon, 13 Feb 2023 03:53:07 -0500
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pRY3i-0005jq-2r
+ for grub-devel@gnu.org; Mon, 13 Feb 2023 07:35:51 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
- t=1676278383; bh=xZEN9Kunkaai5aNwLb4LaqC4ti3ErK1t+5YxETI3BkQ=;
+ t=1676291745; bh=nQSegAUPzns+Om0+GPHMBizHqPhXd7Kv2S6Bnfr2gHs=;
  h=X-UI-Sender-Class:Date:From:To:Subject:References:In-Reply-To;
- b=XPh9Srtnwjg5D53xDLk9gE9Hj8idQtLj2N9Z0sq6gbWRCth5EqW8P5FMfoVEwl9Lu
- sj2TDsl1DRednzY+kez+W/DGdbLUdNk5DQvxVJ6geJrBfBUZ0t71RHVhM+1EToez93
- mRbZ/bxsdg29BjCRNHHFJ+NlZ2VDne/jjy3V1xGCLGIxWT595qWnT5WmYmySmr5oD7
- myTty+kHpLkW8mQT4M6FrZajOBJCmmRs+P71yjMtCaFePMehnGhekpsEKXsrvjgV6B
- 6IwaocXrsecR4iuPNGMol9mHqto49tEq72/wvPBbiwq+Vh4UJjpOdaq6UIFzq18fnG
- QzN1unINpPCFg==
+ b=C4qoK2+LCtqm1LmnbaqV1z2GbiD0b5NgnGXUTk7A0AG5Dqwq0u/j1vPfeJrGnJnkb
+ H9YcrVC7vglTdTp0esOMgKJacD1CzkZ8SZWloVTd2cuXZECuskUNXiH8kvpOsxEfbm
+ FPmi9gFKvCRFJzSW+OkThkPdAwfvm/VdLBEnbRXDSgC6/g3RGeiboDV3WhFYbIW87p
+ tDOrBoA5kMidwRFBwhaSqL1jWuHhqIN45oIkyG1K9huM3xAX+cZp/gwZ45VDYDH/V4
+ kaXRm6mxDJv/MYAyMyhO0zQfnLMLlodpiENlikmRyZFAJcrOoJi7Hk6WdKSDy8Tjh9
+ Tm84gVabi2qAA==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
 Received: from scdbackup.webframe.org ([84.179.243.254]) by mail.gmx.net
- (mrgmx104 [212.227.17.168]) with ESMTPSA (Nemesis) id
- 1MSKu0-1oymXf1Bsm-00SbR9 for <grub-devel@gnu.org>; Mon, 13 Feb 2023 09:53:03
+ (mrgmx005 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 1N2E1M-1oQSVj0cko-013aRU for <grub-devel@gnu.org>; Mon, 13 Feb 2023 13:35:45
  +0100
-Date: Mon, 13 Feb 2023 09:53:20 +0100
+Date: Mon, 13 Feb 2023 13:36:02 +0100
 From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
 Subject: Re: make check: grub-mkrescue fails missing unicode.pf2. Leftovers in
  /tmp
 Content-Type: text/plain; charset="utf-8"
-References: <CAEaD8JPm6uK_i37ghXPbNzK04qo2LX1iPBh1-1NVCvs6wFoNeA@mail.gmail.com>
-In-Reply-To: <CAEaD8JPm6uK_i37ghXPbNzK04qo2LX1iPBh1-1NVCvs6wFoNeA@mail.gmail.com>
-Message-Id: <2390390910396418887@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:kHQHRzjMcQLYLp26LiL6ro+mQFnqAaqV4tBS2/7uwTv9Vw/peV0
- zekXHtmgvdrq3ts6a30UXWsgCvm7KmxvD65FZ8MZsrNp89BDbLDldr5Fa0txoyTHz7npTdY
- AYslL3q2xrTr8IJX+W6xwlKIm4x2Gx40XubqIN/pUUnYxmDrv21aNnYsAC+zcdmhWqSev2c
- /XqlOI56E8rhTsd2eAEcg==
-UI-OutboundReport: notjunk:1;M01:P0:0HHyrqYK1KI=;XZLDQEYXoDRDEN2tj86cd1Ems9o
- QdM9qZ7l/8qB91PZ6WVhPAd8KtqnKqdXoUCyrraCBccYJnI3zakMSKRsHiC1AHifZCngSvOSG
- n0SbrGYfX/+B5/vjEoI6MZqLkggFtBmw0pTrEVj9zfko/EXT8bC+SwH2zGmoeUsdeFzWBb/s0
- NS2VaQpWZgWPLk7yvuaBz/KyBARejm3bjG8hIhsbenDvydPSqDsLnTqLru8O/TH2J1B9uSxxO
- 1GybQAqTYgmyjSXU0gRTuEjAUov10ymXZuEPWlur3+RTSlaY4vAhMxB9wEgJ74HEOmVrptOBc
- p/Cexb3w3YMT/5yBS7mZgr4uSF6YU+Xew2UmwK+ikdCFM9aswsfOQFy8Gqo+LC/pYRBrCfDd+
- KOQKSicF5I+MaUnIYNWPvqu7Eid0yrpTloiaT1ZSe5FQzhW0Q781e/P13IK96aAODMEFrh3fC
- bDJRNqrwBUZsO5Wl8P8qIPQXBH2EM/cGZJOPWRPsru/oFRoOdexnCezIoIIeAmb0Tg7TcRLjq
- VD8DabAtfUQPupwKxuVYKt19km6hNkXOOW7tOUKReicEm1qDfI8IlIIgzf7clOOGKG3EK4+xD
- AXCDl8WSAenst+1FWjK0Z4VADn3y+6kSDUH+uH5xD8DsoeaEjp6zaYu1JeOrfXaksLWSFCwx0
- JphimfqdCYLmB88dk0knt6rcbnkJKJpf9EDRFL7u9IybVS3Cg8VwiOmMoCshCgniMK6MFDNdx
- 7nOIqSidBOIZ8qch6DS5KpCxkgWYZygOlo/DX0wRnRzsEkWwLkN/EH1d/mGAblSZNSwPE/p2S
- 53az7QPJerW6Hg1GxtAuW9UlRvrmRtdPgIot7MTKbIBwxmKczMepYN9XoX7Ci4QW7k/eIWqJN
- lkR4leH23XhGXVLiuZOYdpscX3xwd30VmmHUq/s8y9o259aodQqybHwuUTL7PVcLUJZwokMm4
- mKFCVbPVynmc1WQz7wBWEkNd6gw=
-Received-SPF: pass client-ip=212.227.17.22; envelope-from=scdbackup@gmx.net;
+References: <2390390910396418887@scdbackup.webframe.org>
+In-Reply-To: <2390390910396418887@scdbackup.webframe.org>
+Message-Id: <5184391054734862635@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:afjgSxm92bpOafWPvXzl/ub55u0XD/bzXDFTAfiQiZH/j7o631g
+ zek4VXTZrFdfEiS0hrQ/SZ93ekeweBlt5iOFQfYXOIcYWb6VizgqvTtyiCM/d6AThoarrGb
+ sXJ6JD+6zIGY46XVem/tWamOeHgVpS3FdXkrI0U5opBnTgwPUxTdHwKokY8mOlrgPOgejP8
+ 2Xgv1LkZBc0zo+7NWIEAg==
+UI-OutboundReport: notjunk:1;M01:P0:13IWACskGlM=;OanXqkhnvtpCYWTYND91zLrlxSW
+ QTVwfw4zzS6oDJCtqujWe1q1cSZ+emEcoXcg/Lw5QlUjPx3pfR6hLCbH8riPPBp2m42eRk8hp
+ QVpGvYPfCeJCs0hySVZXmh3jsj3QY5XklQ8CISvtjuKEWkt7HZ0JmjTT2Or12w2rA2lJl6uAa
+ 6oDwcKIj7ejkO9WzJBTjq+OSJM5OchJllAvIVh7J6UcG827SVc46v8mgEKFXB4uivGCkUEDHa
+ pjYyMv24rg7zQhFCpyI/MEB9S4xQXjCP34R/O/8RrfFLc30kTrQnoZuKysBIe9wzeIhBRafrW
+ 3SPlQuanIxyvq/q39YtXnRF7pE9K6sYuMZQz60Vmew6UwrKVI8w8rqR10Yt+SDLFpUJyO1Sib
+ YWCIH0Jah/t0K6QCSLO08tF6WP5YcvPWsqTDOzon5nstZ81CUq7NRwTb8VjtQx03hxFVyaGJA
+ WtkymRdeza0KrLfD0Z2Bdm9atPSootB4s/iEAMKF2zczXKl3EKzeFqMqWx/5DmbC2Ynrtxuev
+ MzBcN7CYM8tx6ajfsH3KX7Oao7EMvJ+C9TL/D3msnPBUIFNi85bvWU4yY5eDugPKrJ5/Vy2tg
+ PXZDNiit9pzqtyKzyNOzNtMqspZrdDQoggnSx0kLJ2093wDVhZ3uNED0OyXR+Ow2LJPLghvZQ
+ y4MHctH5DEnvsRSUJf5ivJ3Xc/LsgYTKr7RLdxON4S7hpNp+/6FTdtn9BiSEG/26DOUlBHxPe
+ jMDVenotiJAl87OQX1/EBR3zq0db/bM4QG1u9TxtxnACtF9pqYqznxqV9eMWPi9t7GI4WrtYJ
+ RRGIS2xAx+oSF1oG3FtlIOBQ6crzCDBSBRAUoHYIwMGxEX5gMwYi/lFeEdy7w7lbq+PwazI/L
+ otkPz9DeiVXfu/2ebFQOLHBD4RwaktIHIPiYsLlmb5z/0Mhc8fiCXJmAuURebsrWQ4Ss0XE/e
+ RccMRUYGg+Ght9X+78wLeQPkBis=
+Received-SPF: pass client-ip=212.227.15.19; envelope-from=scdbackup@gmx.net;
  helo=mout.gmx.net
 X-Spam_score_int: -27
 X-Spam_score: -2.8
@@ -72,85 +72,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Feb 2023 08:53:08 -0000
+X-List-Received-Date: Mon, 13 Feb 2023 12:35:52 -0000
 
 Hi,
 
-Vladimir Serbinenko wrote:
-> Look at the end of configure message. Is free type enabled? Was unifont
-> found?
+i have to correct a confused statement of mine:
 
---------------------------------------------------------------------
-$ ./configure
-...
-checking whether -Wtrampolines work... yes
-checking for freetype2... yes
-checking ft2build.h usability... yes
-checking ft2build.h presence... yes
-checking for ft2build.h... yes
-checking whether byte ordering is bigendian... no
-checking for freetype2... yes
-checking ft2build.h usability... yes
-checking ft2build.h presence... yes
-checking for ft2build.h... yes
-checking for fuse3... no
-...
-*******************************************************
-GRUB2 will be compiled with following components:
-Platform: i386-pc
-With devmapper support: No (need libdevmapper header)
-With memory debugging: No
-With disk cache statistics: No
-With boot time statistics: No
-efiemu runtime: Yes
-grub-mkfont: Yes
-grub-mount: No (need fuse or fuse3 libraries)
-starfield theme: No (No DejaVu found)
-With libzfs support: No (need zfs library)
-Build-time grub-mkfont: No (no fonts)
-Without unifont (no build-time grub-mkfont)
-With liblzma from -llzma (support for XZ-compressed mips images)
-With stack smashing protector: No
-*******************************************************
---------------------------------------------------------------------
+> I suspect that ${files} comes from the "--files=" argument that is given
+> to ./grub-shell by tests/util/grub-shell.in.
 
-So i would say "freetype2" yes, "unifont" no.
-
-(The system is Debian 11 amd64.)
+The "--files=" argument is given by tests/grub_func_test.in.
 
 
-The test log says:
-  FAIL grub_func_test (exit status: 1)
-In ./grub_func_test i see
+Meanwhile i verified that this argument is the origin of the wish for
+file unicode.pf2 by changing it from
+  --files="/boot/grub/fonts/unicode.pf2"="@builddir@/"unicode.pf2
+to
+  --files="/x=/home/thomas/x /boot/grub/fonts/unicode.pf2"="@builddir@/"unicode.pf2
 
-  # Increase memory as some of tests are high-resolution and need a lot of memory.
-  out=`echo all_functional_test | ./grub-shell --timeout=3600 --files="/boot/grub/fonts/unicode.pf2"="./"unicode.pf2 --qemu-opts="-m $mem"`
-
-I believe to see the grub-mkrescue invocation in tests/util/grub-shell.in
-
-    exec_show_error "${builddir}/grub-mkrescue" "--output=${isofile}" \
-        "--override-directory=${builddir}/grub-core" \
-        --rom-directory="${rom_directory}" \
-        --locale-directory="${srcdir}/po" \
-        --themes-directory="${srcdir}/themes" \
-        $mkimage_extra_arg ${mkrescue_args} \
-        "/boot/grub/grub.cfg=${cfgfile}" "/boot/grub/testcase.cfg=${source}" \
-        ${files} || exit $?
-
-As proof i added a pathspec with an existing filename before ${files}:
-
--        ${files} || exit $?
-+        /x=/home/thomas/x ${files} || exit $?
-
-This file path then appears in the test failure message:
+This yields again the name of my existing /home/thomas/x before the
+xorriso error message about unicode.pf2:
 
   Added to ISO image: file '/x'='/home/thomas/x'
   xorriso : FAILURE : Cannot determine attributes of source file '/home/thomas/projekte/grub_dir/grub/unicode.pf2' : No such file or directory
-
-So i am sure that the xorriso run in grub-shell.in is the one which fails
-and that the bad filename comes from ${files}.
-I suspect that ${files} comes from the "--files=" argument that is given
-to ./grub-shell by tests/util/grub-shell.in.
 
 
 Have a nice day :)
