@@ -1,61 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pRLTd-0004kd-0p
-	for mharc-grub-devel@gnu.org; Sun, 12 Feb 2023 18:09:45 -0500
+	id 1pRUaD-0007yK-N9
+	for mharc-grub-devel@gnu.org; Mon, 13 Feb 2023 03:53:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1pRLTZ-0004kQ-MN
- for grub-devel@gnu.org; Sun, 12 Feb 2023 18:09:41 -0500
-Received: from mail-vs1-xe30.google.com ([2607:f8b0:4864:20::e30])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1pRLTX-0006ou-Qs
- for grub-devel@gnu.org; Sun, 12 Feb 2023 18:09:41 -0500
-Received: by mail-vs1-xe30.google.com with SMTP id h19so11345438vsv.13
- for <grub-devel@gnu.org>; Sun, 12 Feb 2023 15:09:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=kt2fCet+wV+F+JqFXaO7qWHS5wU/VoLzI4orSMOy7zA=;
- b=ljV188JfS9XISdhw4tSNrSmHSnGvUArZinSB7SLPRiqp1Al2IFBIa5f1U16+v60sgU
- jYSwGkh+Kplyqa7uuRaMMXgYN4vZGag6RZeznrX9ImpChKm63fVuo9sKV2Y4LKpa6Fj0
- Lnp07b/3aJfICu5rfmLso0ZnMqSTv6m/3vIucMNtgRHrMTzMAKcAEUtYqTDjva+nPauX
- 5QBpVRMZV43FvFN3qtdC/NL4bHdVDLP2S+/nbBtYDHGsK3OZVIsmQZq1o5GY5bkJxry+
- eW0JyD+/JN1GLvDhIqkdqIMVVJJXvLOTKzA7g3U8wnO05Ua4pkC+4DFlKbHCThzXx8P3
- p2IA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=kt2fCet+wV+F+JqFXaO7qWHS5wU/VoLzI4orSMOy7zA=;
- b=7nZjbUbOrGGvEcdJg28LR+8xd4iNE1DywAQ2/5dZ94/B/I7IzuTYNmwQR3yXdgld+w
- Ga9lCHOMKRoMO0n4/tn8/PSWNRLVqKmTAgWsXa16fwWo5mEL/fu75WDNL7SzITqDJvM0
- cFdn7G4KcQ5oCBuQQ13opGHtnaz0aTdUw7mPBRbYbNRJjlz8V6wZocvJIwlA2NFYYlmO
- t8WftztoyobFVWIcnGP8uKyhPGy4BSh0NLIcRgNzV+szwRvu/qNWrY83R1V1bybj50tP
- v3NR1KteyUy/WJFV3a2Ajw908eiO2H3qWNDL3vDXUR6At7iMI+Hh0HcWrV5WlkmmCsNs
- aHGw==
-X-Gm-Message-State: AO0yUKVXlHAEMm6cbflDrehXFGXrTOGhFQLov5qgLHP43dm+O9yLvtv5
- Q/bIvQiZzEXvUsakgPflSXKVp+llVwPNWl32NphvB7hTXOZT9uqv
-X-Google-Smtp-Source: AK7set8t/VadBnbPzT80mdrHB44KMnqQMAYpHW2ms8tOm8woz+AZOuEiEH71inUoyH44TBSAzwrLMuxB0r4T6/Vn49Y=
-X-Received: by 2002:a05:6102:32c7:b0:40e:46ce:29cf with SMTP id
- o7-20020a05610232c700b0040e46ce29cfmr4517104vss.27.1676243377494; Sun, 12 Feb
- 2023 15:09:37 -0800 (PST)
-MIME-Version: 1.0
-References: <13303390270227427405@scdbackup.webframe.org>
-In-Reply-To: <13303390270227427405@scdbackup.webframe.org>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 13 Feb 2023 00:09:26 +0100
-Message-ID: <CAEaD8JPm6uK_i37ghXPbNzK04qo2LX1iPBh1-1NVCvs6wFoNeA@mail.gmail.com>
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pRUaB-0007y5-Sc
+ for grub-devel@gnu.org; Mon, 13 Feb 2023 03:53:08 -0500
+Received: from mout.gmx.net ([212.227.17.22])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pRUaA-0001Lr-0C
+ for grub-devel@gnu.org; Mon, 13 Feb 2023 03:53:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
+ t=1676278383; bh=xZEN9Kunkaai5aNwLb4LaqC4ti3ErK1t+5YxETI3BkQ=;
+ h=X-UI-Sender-Class:Date:From:To:Subject:References:In-Reply-To;
+ b=XPh9Srtnwjg5D53xDLk9gE9Hj8idQtLj2N9Z0sq6gbWRCth5EqW8P5FMfoVEwl9Lu
+ sj2TDsl1DRednzY+kez+W/DGdbLUdNk5DQvxVJ6geJrBfBUZ0t71RHVhM+1EToez93
+ mRbZ/bxsdg29BjCRNHHFJ+NlZ2VDne/jjy3V1xGCLGIxWT595qWnT5WmYmySmr5oD7
+ myTty+kHpLkW8mQT4M6FrZajOBJCmmRs+P71yjMtCaFePMehnGhekpsEKXsrvjgV6B
+ 6IwaocXrsecR4iuPNGMol9mHqto49tEq72/wvPBbiwq+Vh4UJjpOdaq6UIFzq18fnG
+ QzN1unINpPCFg==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from scdbackup.webframe.org ([84.179.243.254]) by mail.gmx.net
+ (mrgmx104 [212.227.17.168]) with ESMTPSA (Nemesis) id
+ 1MSKu0-1oymXf1Bsm-00SbR9 for <grub-devel@gnu.org>; Mon, 13 Feb 2023 09:53:03
+ +0100
+Date: Mon, 13 Feb 2023 09:53:20 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
 Subject: Re: make check: grub-mkrescue fails missing unicode.pf2. Leftovers in
  /tmp
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="000000000000129e3105f488d360"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e30;
- envelope-from=phcoder@gmail.com; helo=mail-vs1-xe30.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Content-Type: text/plain; charset="utf-8"
+References: <CAEaD8JPm6uK_i37ghXPbNzK04qo2LX1iPBh1-1NVCvs6wFoNeA@mail.gmail.com>
+In-Reply-To: <CAEaD8JPm6uK_i37ghXPbNzK04qo2LX1iPBh1-1NVCvs6wFoNeA@mail.gmail.com>
+Message-Id: <2390390910396418887@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:kHQHRzjMcQLYLp26LiL6ro+mQFnqAaqV4tBS2/7uwTv9Vw/peV0
+ zekXHtmgvdrq3ts6a30UXWsgCvm7KmxvD65FZ8MZsrNp89BDbLDldr5Fa0txoyTHz7npTdY
+ AYslL3q2xrTr8IJX+W6xwlKIm4x2Gx40XubqIN/pUUnYxmDrv21aNnYsAC+zcdmhWqSev2c
+ /XqlOI56E8rhTsd2eAEcg==
+UI-OutboundReport: notjunk:1;M01:P0:0HHyrqYK1KI=;XZLDQEYXoDRDEN2tj86cd1Ems9o
+ QdM9qZ7l/8qB91PZ6WVhPAd8KtqnKqdXoUCyrraCBccYJnI3zakMSKRsHiC1AHifZCngSvOSG
+ n0SbrGYfX/+B5/vjEoI6MZqLkggFtBmw0pTrEVj9zfko/EXT8bC+SwH2zGmoeUsdeFzWBb/s0
+ NS2VaQpWZgWPLk7yvuaBz/KyBARejm3bjG8hIhsbenDvydPSqDsLnTqLru8O/TH2J1B9uSxxO
+ 1GybQAqTYgmyjSXU0gRTuEjAUov10ymXZuEPWlur3+RTSlaY4vAhMxB9wEgJ74HEOmVrptOBc
+ p/Cexb3w3YMT/5yBS7mZgr4uSF6YU+Xew2UmwK+ikdCFM9aswsfOQFy8Gqo+LC/pYRBrCfDd+
+ KOQKSicF5I+MaUnIYNWPvqu7Eid0yrpTloiaT1ZSe5FQzhW0Q781e/P13IK96aAODMEFrh3fC
+ bDJRNqrwBUZsO5Wl8P8qIPQXBH2EM/cGZJOPWRPsru/oFRoOdexnCezIoIIeAmb0Tg7TcRLjq
+ VD8DabAtfUQPupwKxuVYKt19km6hNkXOOW7tOUKReicEm1qDfI8IlIIgzf7clOOGKG3EK4+xD
+ AXCDl8WSAenst+1FWjK0Z4VADn3y+6kSDUH+uH5xD8DsoeaEjp6zaYu1JeOrfXaksLWSFCwx0
+ JphimfqdCYLmB88dk0knt6rcbnkJKJpf9EDRFL7u9IybVS3Cg8VwiOmMoCshCgniMK6MFDNdx
+ 7nOIqSidBOIZ8qch6DS5KpCxkgWYZygOlo/DX0wRnRzsEkWwLkN/EH1d/mGAblSZNSwPE/p2S
+ 53az7QPJerW6Hg1GxtAuW9UlRvrmRtdPgIot7MTKbIBwxmKczMepYN9XoX7Ci4QW7k/eIWqJN
+ lkR4leH23XhGXVLiuZOYdpscX3xwd30VmmHUq/s8y9o259aodQqybHwuUTL7PVcLUJZwokMm4
+ mKFCVbPVynmc1WQz7wBWEkNd6gw=
+Received-SPF: pass client-ip=212.227.17.22; envelope-from=scdbackup@gmx.net;
+ helo=mout.gmx.net
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -69,189 +72,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 12 Feb 2023 23:09:41 -0000
+X-List-Received-Date: Mon, 13 Feb 2023 08:53:08 -0000
 
---000000000000129e3105f488d360
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-Look at the end of configure message. Is free type enabled? Was unifont
-found?
+Vladimir Serbinenko wrote:
+> Look at the end of configure message. Is free type enabled? Was unifont
+> found?
 
-Le ven. 10 f=C3=A9vr. 2023, 12:11, Thomas Schmitt <scdbackup@gmx.net> a =C3=
-=A9crit :
+--------------------------------------------------------------------
+$ ./configure
+...
+checking whether -Wtrampolines work... yes
+checking for freetype2... yes
+checking ft2build.h usability... yes
+checking ft2build.h presence... yes
+checking for ft2build.h... yes
+checking whether byte ordering is bigendian... no
+checking for freetype2... yes
+checking ft2build.h usability... yes
+checking ft2build.h presence... yes
+checking for ft2build.h... yes
+checking for fuse3... no
+...
+*******************************************************
+GRUB2 will be compiled with following components:
+Platform: i386-pc
+With devmapper support: No (need libdevmapper header)
+With memory debugging: No
+With disk cache statistics: No
+With boot time statistics: No
+efiemu runtime: Yes
+grub-mkfont: Yes
+grub-mount: No (need fuse or fuse3 libraries)
+starfield theme: No (No DejaVu found)
+With libzfs support: No (need zfs library)
+Build-time grub-mkfont: No (no fonts)
+Without unifont (no build-time grub-mkfont)
+With liblzma from -llzma (support for XZ-compressed mips images)
+With stack smashing protector: No
+*******************************************************
+--------------------------------------------------------------------
 
-> Hi,
->
-> i encountered some stumblestones after running "make check":
->
-> -------------------------------------------------------------------------
-> I see in file ./test-suite.log :
->
->   FAIL: grub_func_test
->   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
->   xorriso 1.5.2 : RockRidge filesystem manipulator, libburnia project.
->   ...
->   xorriso : FAILURE : Cannot determine attributes of source file
-> '[...]/unicode.pf2' : No such file or directory
->   ...
->   ./grub-mkrescue: error: `xorriso` invocation failed
->   .
->   FAIL grub_func_test (exit status: 1)
->
-> Instead of "[...]/" before "unicode.pf2" the log shows the absolute path
-> of the local git repository of GRUB.
-> I do not see a file unicode.pf2 anywhere in the repo tree after "make".
->
-> I ran "make check" as ordinary user. But it would be strange if the
-> existence of that file depends on superuser powers.
->
-> -------------------------------------------------------------------------
-> The /tmp directory is full of "grub" directories, like:
->
->   drwx------ 2 thomas thomas      4096 Feb 10 09:54 grub-shell.0DW38c5CQP
->
-> They are mostly empty, except a few with sub-directory "netdir":
->
->   /tmp/grub-shell.OS3deKSNYs:
->   total 4
->   drwxr-xr-x 3 thomas thomas 4096 Feb 10 10:25 netdir
->
-> and some with more content:
->
->   /tmp/grub-shell.wi7ZdDgpLf:
->   total 12
->   -rw-r--r-- 1 thomas thomas  347 Feb 10 10:25 grub.cfg
->   drwxr-xr-x 2 thomas thomas 4096 Feb 10 10:25 rom_directory
->   -rw-r--r-- 1 thomas thomas   20 Feb 10 10:25 testcase.cfg
->
-> The timestamps of a group of data files in /tmp suggests that they stem
-> from the "make check: run, too:
->
->   -rw-r--r-- 1 thomas thomas     17408 Feb 10 10:13 tmp.2XL4eFJ59j
->
->
-> (No .iso files are to see. I looked into /tmp after realizing that those
-> would not appear in the repo but in /tmp.)
->
-> -------------------------------------------------------------------------
-> And a noob question:
->
-> Is there a way to only run the iso9660_test with all surrounding code
-> of "make check" being in effect ?
-> (I looked into Makefile but got stuck when looking for the entrails of
-> target "check-recursive".)
->
->
-> Have a nice day :)
->
-> Thomas
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+So i would say "freetype2" yes, "unifont" no.
 
---000000000000129e3105f488d360
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+(The system is Debian 11 amd64.)
 
-<div dir=3D"auto">Look at the end of configure message. Is free type enable=
-d? Was unifont found?</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">Le ven. 10 f=C3=A9vr. 2023, 12:11, Thomas Schmitt &lt;=
-<a href=3D"mailto:scdbackup@gmx.net">scdbackup@gmx.net</a>&gt; a =C3=A9crit=
-=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8=
-ex;border-left:1px #ccc solid;padding-left:1ex">Hi,<br>
-<br>
-i encountered some stumblestones after running &quot;make check&quot;:<br>
-<br>
--------------------------------------------------------------------------<b=
-r>
-I see in file ./test-suite.log :<br>
-<br>
-=C2=A0 FAIL: grub_func_test<br>
-=C2=A0 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D<br>
-<br>
-=C2=A0 xorriso 1.5.2 : RockRidge filesystem manipulator, libburnia project.=
-<br>
-=C2=A0 ...<br>
-=C2=A0 xorriso : FAILURE : Cannot determine attributes of source file &#39;=
-[...]/unicode.pf2&#39; : No such file or directory<br>
-=C2=A0 ...<br>
-=C2=A0 ./grub-mkrescue: error: `xorriso` invocation failed<br>
-=C2=A0 .<br>
-=C2=A0 FAIL grub_func_test (exit status: 1)<br>
-<br>
-Instead of &quot;[...]/&quot; before &quot;unicode.pf2&quot; the log shows =
-the absolute path<br>
-of the local git repository of GRUB.<br>
-I do not see a file unicode.pf2 anywhere in the repo tree after &quot;make&=
-quot;.<br>
-<br>
-I ran &quot;make check&quot; as ordinary user. But it would be strange if t=
-he<br>
-existence of that file depends on superuser powers.<br>
-<br>
--------------------------------------------------------------------------<b=
-r>
-The /tmp directory is full of &quot;grub&quot; directories, like:<br>
-<br>
-=C2=A0 drwx------ 2 thomas thomas=C2=A0 =C2=A0 =C2=A0 4096 Feb 10 09:54 gru=
-b-shell.0DW38c5CQP<br>
-<br>
-They are mostly empty, except a few with sub-directory &quot;netdir&quot;:<=
-br>
-<br>
-=C2=A0 /tmp/grub-shell.OS3deKSNYs:<br>
-=C2=A0 total 4<br>
-=C2=A0 drwxr-xr-x 3 thomas thomas 4096 Feb 10 10:25 netdir<br>
-<br>
-and some with more content:<br>
-<br>
-=C2=A0 /tmp/grub-shell.wi7ZdDgpLf:<br>
-=C2=A0 total 12<br>
-=C2=A0 -rw-r--r-- 1 thomas thomas=C2=A0 347 Feb 10 10:25 grub.cfg<br>
-=C2=A0 drwxr-xr-x 2 thomas thomas 4096 Feb 10 10:25 rom_directory<br>
-=C2=A0 -rw-r--r-- 1 thomas thomas=C2=A0 =C2=A020 Feb 10 10:25 testcase.cfg<=
-br>
-<br>
-The timestamps of a group of data files in /tmp suggests that they stem<br>
-from the &quot;make check: run, too:<br>
-<br>
-=C2=A0 -rw-r--r-- 1 thomas thomas=C2=A0 =C2=A0 =C2=A017408 Feb 10 10:13 tmp=
-.2XL4eFJ59j<br>
-<br>
-<br>
-(No .iso files are to see. I looked into /tmp after realizing that those<br=
->
-would not appear in the repo but in /tmp.)<br>
-<br>
--------------------------------------------------------------------------<b=
-r>
-And a noob question:<br>
-<br>
-Is there a way to only run the iso9660_test with all surrounding code<br>
-of &quot;make check&quot; being in effect ?<br>
-(I looked into Makefile but got stuck when looking for the entrails of<br>
-target &quot;check-recursive&quot;.)<br>
-<br>
-<br>
-Have a nice day :)<br>
-<br>
-Thomas<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
 
---000000000000129e3105f488d360--
+The test log says:
+  FAIL grub_func_test (exit status: 1)
+In ./grub_func_test i see
+
+  # Increase memory as some of tests are high-resolution and need a lot of memory.
+  out=`echo all_functional_test | ./grub-shell --timeout=3600 --files="/boot/grub/fonts/unicode.pf2"="./"unicode.pf2 --qemu-opts="-m $mem"`
+
+I believe to see the grub-mkrescue invocation in tests/util/grub-shell.in
+
+    exec_show_error "${builddir}/grub-mkrescue" "--output=${isofile}" \
+        "--override-directory=${builddir}/grub-core" \
+        --rom-directory="${rom_directory}" \
+        --locale-directory="${srcdir}/po" \
+        --themes-directory="${srcdir}/themes" \
+        $mkimage_extra_arg ${mkrescue_args} \
+        "/boot/grub/grub.cfg=${cfgfile}" "/boot/grub/testcase.cfg=${source}" \
+        ${files} || exit $?
+
+As proof i added a pathspec with an existing filename before ${files}:
+
+-        ${files} || exit $?
++        /x=/home/thomas/x ${files} || exit $?
+
+This file path then appears in the test failure message:
+
+  Added to ISO image: file '/x'='/home/thomas/x'
+  xorriso : FAILURE : Cannot determine attributes of source file '/home/thomas/projekte/grub_dir/grub/unicode.pf2' : No such file or directory
+
+So i am sure that the xorriso run in grub-shell.in is the one which fails
+and that the bad filename comes from ${files}.
+I suspect that ${files} comes from the "--files=" argument that is given
+to ./grub-shell by tests/util/grub-shell.in.
+
+
+Have a nice day :)
+
+Thomas
+
 
