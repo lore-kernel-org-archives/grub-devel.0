@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pRh5Q-0002DO-RP
-	for mharc-grub-devel@gnu.org; Mon, 13 Feb 2023 17:14:12 -0500
+	id 1pRhQR-0008Hh-HN
+	for mharc-grub-devel@gnu.org; Mon, 13 Feb 2023 17:35:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pRh5P-0002BT-82
- for grub-devel@gnu.org; Mon, 13 Feb 2023 17:14:11 -0500
-Received: from mail-qt1-x82d.google.com ([2607:f8b0:4864:20::82d])
+ id 1pRhQP-0008GF-2m
+ for grub-devel@gnu.org; Mon, 13 Feb 2023 17:35:53 -0500
+Received: from mail-qt1-x835.google.com ([2607:f8b0:4864:20::835])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pRh5L-0007ry-Tj
- for grub-devel@gnu.org; Mon, 13 Feb 2023 17:14:10 -0500
-Received: by mail-qt1-x82d.google.com with SMTP id h24so15556628qta.12
- for <grub-devel@gnu.org>; Mon, 13 Feb 2023 14:14:07 -0800 (PST)
+ id 1pRhQM-00056j-Jr
+ for grub-devel@gnu.org; Mon, 13 Feb 2023 17:35:52 -0500
+Received: by mail-qt1-x835.google.com with SMTP id m12so15652284qth.4
+ for <grub-devel@gnu.org>; Mon, 13 Feb 2023 14:35:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to;
- bh=QxgIYE04+DzMualVI8haw3vkO9QATkruFL6Qo/+cYfc=;
- b=QnRuGY3Rv5nnAAL1Q5bu7rmRpfa4JU9bSPwRFPZ1b7Hv1ZdKxenzAenXDUMviU6KKg
- xfTibiXh6cWkbBSyW1rowU1CbXM5LN1Bhk3nZng2OQU08uqC1YcDmqpXN7Q+Q6MNFLVL
- Y2ZTG73uz2bmi7hWOyPjGc5au2Gow/Upmjj+An0Xk6hhuXP7v6TKOhf7+Y5KJ3Kh4DBU
- MOo0CqkdQhcWprYKvmAo23L2xmq+GNZbu4XmGkMCsrzo9NK4qIPTYNJwT9sBDnZAqQcC
- s9qEvWyPUp1Rd1UzV3vcHcBjZwpHfwc3nh6zmrCR6iO223WlbARWtd1HtSiLElHRuy8J
- nLYQ==
+ bh=rMaCoDn4bor0CvNRzNEhQVbek560+GK9/yLYnwwAyr8=;
+ b=T46xacy6yUmmIEczC0ufhgLhG4X9yI4b6tBGRcSN6ZGHnmle/E4TuhgGxg/Uiro11f
+ pxWbDzV0xxHTbTnCV2KD9oAl3j1HTv6/HEKbz5Vly+iEGP7T4my0MD0hFeKJnsFJqdCt
+ +OCK3Z8YVcekgphKFJIhPuJGVZnSAcFz5j6kUJ+TCi36UuRNnryGtSSNk6Fa/9/O6TvX
+ BHXV+n/lzMBbDWAOyHGJeSYrYuuU1ZISSRrR+bDrdmG6iTwMdQskIL5+6UPtDhvSM9ri
+ hoClT6aaofvZcVHtprXs4eaYQR1xl/jYQgfScU1MVN6qmtwccMyaumtj2OyvW5ZqopNk
+ 7x5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:reply-to:references
  :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
  :from:to:cc:subject:date:message-id:reply-to;
- bh=QxgIYE04+DzMualVI8haw3vkO9QATkruFL6Qo/+cYfc=;
- b=Cs5XB1V5ZVHH2TJBf86jl+PEr2JIWWX1WAVmd+FBO2hPAJM+q7xDCK88ECqoBLpo1u
- 4WuEQvY55xy/52RwBgB3k6CE42HjeFw728ZYjwG2bxSYIkTiDQHZF5VXjMFPlKb5kvEi
- UdY8p1EsOD6T7FRFjhvhaI3hW1qhEgFWIkOYz4hvew344kLxDoAHakf28oqVRd9UHYTa
- ropy1zYnPrmjyO55BgdkEcaBqZSFgHkijJL0/+DAh0/FjVe/eCVrcnCsF9EJpi9PpA88
- B/pdC8QVGBrR6tNSL7KCK+Tts24PoCHRkZ3SBuMKhZjB19ZwyndxO0I83bcO4Zq6qnZl
- 4t9A==
-X-Gm-Message-State: AO0yUKXIA18xuyjNvhULULZZpB6uah0SI3xBPew6JBv9bjqXsOYKIPCs
- t0gC2n1bDheA+IbN49JYWZo3pg==
-X-Google-Smtp-Source: AK7set96jjqOthaNPZAVntcVidokokU2i9wFIeVg2UUI2S0ZkoC0+ePS/ayh3/OM4J9rVrQY9EIsww==
-X-Received: by 2002:a05:622a:1190:b0:3b9:a441:37ed with SMTP id
- m16-20020a05622a119000b003b9a44137edmr50094783qtk.32.1676326446619; 
- Mon, 13 Feb 2023 14:14:06 -0800 (PST)
+ bh=rMaCoDn4bor0CvNRzNEhQVbek560+GK9/yLYnwwAyr8=;
+ b=jBl943hZGies3fBjTZZ/CdRqfyWOsgb1b2I8pP0823qbLzhEAwziB0+fXEG1/EsktK
+ benWx3pcYeg/U/HG6TKOQkyhdZ5zqaR2mCrGSy7JhSSH1TNmioTLFd4w67z3NCsDVAMC
+ gxxFJiaBhzYTVmx8ELeAbxDUIedxf9FZYb3kRv38M6pNwAYG33RJ/LabldPSI0+M4g4j
+ jXQ2NrfVssWt/Xm8EBoiJlj4h/iDnAiWvbHWWdHLfx81xFzmIhSB/icnTqfjIGoLBCQX
+ SOeMRjsuc/uA+4DubZ2VgNX5R5fjK/IevNVPSs4kQFNVNXWYOGwq5A/+I4ooVWGWPOh4
+ zSFg==
+X-Gm-Message-State: AO0yUKXH6LJzdCOFdOqqLxAPxrx0Eh7Sbckk4SQ7TT2xocCbF6xnOu6u
+ oXeFzk9b1kKedRhCyOhylqL32g==
+X-Google-Smtp-Source: AK7set8BM2q7tf5YJ96844A6DqWrMq8t+TnB1zONpOUtJzh97CYsP7iPXcSqinX4Xk3e+Mn332dIgQ==
+X-Received: by 2002:ac8:7d03:0:b0:3b6:3ab8:6396 with SMTP id
+ g3-20020ac87d03000000b003b63ab86396mr46607606qtb.36.1676327749075; 
+ Mon, 13 Feb 2023 14:35:49 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- c193-20020ae9edca000000b007389403f7e6sm10744831qkg.9.2023.02.13.14.14.05
+ j25-20020ac86659000000b003b9a426d626sm9982835qtp.22.2023.02.13.14.35.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 13 Feb 2023 14:14:06 -0800 (PST)
-Date: Mon, 13 Feb 2023 16:14:00 -0600
+ Mon, 13 Feb 2023 14:35:48 -0800 (PST)
+Date: Mon, 13 Feb 2023 16:35:42 -0600
 From: Glenn Washburn <development@efficientek.com>
 To: "Thomas Schmitt" <scdbackup@gmx.net>
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
@@ -62,8 +62,8 @@ X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82d;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::835;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x835.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -82,7 +82,8 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Feb 2023 22:14:11 -0000
+X-List-Received-Date: Mon, 13 Feb 2023 22:35:54 -0000
+Message-ID: <20230213223542.Ec6xB3ZFu7Xwbe_CepRTzmz0lzkosD_BTSZDYNbOnDE@z>
 
 On Fri, 10 Feb 2023 12:10:39 +0100
 "Thomas Schmitt" <scdbackup@gmx.net> wrote:
@@ -151,8 +152,6 @@ the grub-shell script to cleanup these empty grub-shell.*
 temporary directories. Although there are reasons not to cleanup them
 up, like for debug purposes or not test error.
 
-Glenn
-
 -------------------------------------------------------------------------
 > And a noob question:
 > 
@@ -160,6 +159,16 @@ Glenn
 > of "make check" being in effect ?
 > (I looked into Makefile but got stuck when looking for the entrails of
 > target "check-recursive".)
+
+Yes there is[1]. You can run them like: 
+
+  make TESTS=iso9660_test SUBDIRS= check
+
+Glenn
+
+[1]
+https://www.gnu.org/software/automake/manual/html_node/Parallel-Test-Harness.html
+
 > 
 > 
 > Have a nice day :)
