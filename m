@@ -1,64 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pRrJt-0000Bb-Jy
-	for mharc-grub-devel@gnu.org; Tue, 14 Feb 2023 04:09:49 -0500
+	id 1pRtlE-0003B4-N6
+	for mharc-grub-devel@gnu.org; Tue, 14 Feb 2023 06:46:13 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pRrJs-0000BR-4Q
- for grub-devel@gnu.org; Tue, 14 Feb 2023 04:09:48 -0500
-Received: from mout.gmx.net ([212.227.17.22])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pRrJp-0001Cb-SV
- for grub-devel@gnu.org; Tue, 14 Feb 2023 04:09:47 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
- t=1676365782; bh=bgTayyZtzzJ+gZBY7SfpUpduRYCdtwxxRDzlHVSk2RQ=;
- h=X-UI-Sender-Class:Date:From:To:Subject:References:In-Reply-To;
- b=jQMa4h4Wbsil8u3/enzmMef8wqbsLk/qH/FQPKK4h9+jmx01/da9oDZGpcdDtPeui
- 2kGuXEO94oiiPqIFUJk9RBEbhBSEz4AWYglkib3pahzCCslFzrkPLK710Zha9CYBnO
- GJ2oFFk2Ca7QQSecSdjEBjHEHUynUAGQQRWr918IoD2wyR40OCNJARezwfjlRfStwG
- TeKhWcJsuVDm/ei/ZIRIbb0XLYH+dMPzVebiIXIUfEBxbZhbXN2w2/e8eD4z+Lzbhe
- MU7h5W10bZxezZWqn8vFlTgSOqLG2mHqBGmmt7gOC2Q7/iWlnnytpsO3+N5Aa6jG2z
- 07aWczvP5SozA==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from scdbackup.webframe.org ([84.179.243.254]) by mail.gmx.net
- (mrgmx105 [212.227.17.168]) with ESMTPSA (Nemesis) id
- 1MFsUp-1pLZOb32Df-00HMlE for <grub-devel@gnu.org>; Tue, 14 Feb 2023 10:09:42
- +0100
-Date: Tue, 14 Feb 2023 10:10:02 +0100
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: make check: grub-mkrescue fails missing unicode.pf2. Leftovers in
- /tmp
-Content-Type: text/plain; charset="utf-8"
-References: <20230213160053.441da7b2@crass-HP-ZBook-15-G2>
-In-Reply-To: <20230213160053.441da7b2@crass-HP-ZBook-15-G2>
-Message-Id: <2253139101359014739@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:8FAPpEy/Vc52cvnyRus1jbGPY3YIZ0ZgWOU9LTXNuJ7vTLcMXa1
- u5XpPe1T606pUDbu26C22uZJb9cKHDlzJ5Q2HgMbIUQ03furnOXsGpjXXt7DgeWxTwb9647
- bBO81YFbGOHtIjHxTWCteEc17xg81xy0jboSiF6IRQQpoffN8Ijbl+brMN2zAW901HCrXcO
- OzKKOarfSXUMwxKp7xUww==
-UI-OutboundReport: notjunk:1;M01:P0:g0iaJmR5sRQ=;UgqcrkE0XqeAgGnDxwgDy8vdU3X
- GCOi8CwrTEYkDySyMTpnJYw5VmN6CTJYIdZLtcpFAY4lMEWJJV26+2STWMIxLJc+1XtONzvOS
- cmN+DrMTCTex5hnS2bGndEPdyT6tcsRvzmAOCzrlNakJ4XKioqG/D2/7YVbZCIQ0Erk2ooyLw
- KAANXBPHz/BxuJt9d4X8O31EndFG77r+MftwJgBysIgfirWNQ8E++wOXNe+kDyd9c/PYf792e
- 0lz/HhLi1cuFQr9QkN8wQAdnww9wga1nW/H6I9CRpJUl3QutvGUlDcAsbJLaaeVVHNM5v04OD
- d2Y07uJHfICpMu7eiAJ3ExFPJVrsPEqg/+k3COqzJo3vk7fyv4E3LTGcKXF4VB6yqFt7NJNip
- E5GEqGloI6+X0V2egvZtqMQ8zS4bx0Gi60V0bL4yKICLMEue5wx0H977QoVTnTVfk7azlqLBo
- 93HtkzN97hQN3IH91xnAzxWQRzFobI9vUNvpbGKktVUyAmyrrtW4l50uJL/CT72fpdiMsuGGG
- 3seGpxDPyfVhO9nZqmnWIREcvbhE9R0JGE0TfVctyLYA7xrPWY1xSirzlMhk5xRVo+zQMH8fV
- bakC3RhYN5rs/xmubhCep2ABDLlOjbk9E0jJB3fZTQNUBnEK1y8+Auh4+VkJjd9ED978II2aW
- S2IdabuIcQshPu2ROM0hWpi4f/sqTlYLJRZRTaxn0VnwevNip5MMX8HQndfRJ9aWzUKYFw8en
- Ab09PRgkCM8g1NQhvlHcJGeLexEzgaqngKfbojVadna3QOhwaHCoRArlhthY8z5wnGLOQ5dnl
- NVAxCHEvDCKwweaTUf9SIiq72fdE4mu7NpEyUhQV8V7hzN836f5LjMpPkzN0ptKNgjQvJUK9v
- rmdNYjANDGDjXGZ8VXQl53vEIIukUCssJzbnvVjHmjYyhP2ZCMaEwRCu2gXje2MJ4kqvfGoxk
- IfVmmOGjyRLCACqeKQ4SwQmjEiQ=
-Received-SPF: pass client-ip=212.227.17.22; envelope-from=scdbackup@gmx.net;
- helo=mout.gmx.net
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1pRtlC-0003Av-SO
+ for grub-devel@gnu.org; Tue, 14 Feb 2023 06:46:10 -0500
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1pRtlB-0004pb-19
+ for grub-devel@gnu.org; Tue, 14 Feb 2023 06:46:10 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:40756 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2175850AbjBNLqC (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 14 Feb 2023 12:46:02 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Tue, 14 Feb 2023 12:45:59 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: Mukesh Kumar Chaurasiya <mchauras@linux.vnet.ibm.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>,
+ avnish.chouhan@ibm.com, mamatha4@linux.vnet.ibm.com
+Subject: Re: [PATCH V2] grub-core: modify sector by sysfs as disk sector
+Message-ID: <20230214114559.csmxfwzf6bg2nfjl@tomti.i.net-space.pl>
+References: <0230203044043.343097-1-mchauras@linux.vnet.ibm.com>
+ <20230209073914.2388627-1-mchauras@linux.vnet.ibm.com>
+ <20230209165148.797edc2b@crass-HP-ZBook-15-G2>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20230209165148.797edc2b@crass-HP-ZBook-15-G2>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -72,58 +52,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Feb 2023 09:09:48 -0000
+X-List-Received-Date: Tue, 14 Feb 2023 11:46:11 -0000
 
-Hi,
+On Thu, Feb 09, 2023 at 04:51:48PM -0600, Glenn Washburn wrote:
+> On Thu,  9 Feb 2023 13:09:16 +0530
+> Mukesh Kumar Chaurasiya <mchauras@linux.vnet.ibm.com> wrote:
+>
+> > The disk sector size provided by sysfs file system considers the
+> > sector size of 512 irrespective of disk sector size, Thus
+> > causing the read by grub to an incorrect offset from what was
+> > originally intended.
+> >
+> > Considering the 512 sector size of sysfs data the actual sector
+> > needs to be modified corresponding to disk sector size.
+> >
+> > Signed-off-by: Mukesh Kumar Chaurasiya <mchauras@linux.vnet.ibm.com>
+> > ---
+> >  grub-core/osdep/linux/hostdisk.c | 8 +++++---
+> >  include/grub/disk.h              | 7 +++++++
+> >  2 files changed, 12 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/grub-core/osdep/linux/hostdisk.c
+> > b/grub-core/osdep/linux/hostdisk.c index 07058f63a..fd0769e3b 100644
+> > --- a/grub-core/osdep/linux/hostdisk.c
+> > +++ b/grub-core/osdep/linux/hostdisk.c
+> > @@ -198,7 +198,8 @@ have_devfs (void)
+> >  #pragma GCC diagnostic ignored "-Wformat-nonliteral"
+> >
+> >  static int
+> > -grub_hostdisk_linux_find_partition (char *dev, grub_disk_addr_t
+> > sector) +grub_hostdisk_linux_find_partition (const grub_disk_t disk,
+> > char *dev,
+> > +                                    grub_disk_addr_t sector)
+> >  {
+> >    size_t len = strlen (dev);
+> >    const char *format;
+> > @@ -263,7 +264,8 @@ grub_hostdisk_linux_find_partition (char *dev,
+> > grub_disk_addr_t sector) if (fstat (fd, &st) < 0
+> >  	  || !grub_util_device_is_mapped_stat (&st)
+> >  	  || !grub_util_get_dm_node_linear_info (st.st_rdev, 0, 0,
+> > &start))
+> > -	start = grub_util_find_partition_start_os (real_dev);
+> > +        start = grub_disk_to_native_sector (disk,
+> > +
+> > grub_util_find_partition_start_os (real_dev)); /* We don't care about
+> > errors here.  */
+>
+> There needs to be a space to tab conversion here on both lines. Perhaps
+> Daniel you can do this when merging.
 
-Glenn Washburn wrote:
-> You have the package xfonts-unifont installed correct?
+Good point! I will do it when I merge the patch.
 
-Urm, no. (I have no desktop running. Just fvwm.)
-Is the need for this package documented somewhere ?
+Thanks,
 
-Well, now it is installed. I do
-
-  $ ./configure
-  ...
-  GRUB2 will be compiled with following components:
-  ...
-  With unifont from /usr/share/fonts/X11/misc/unifont.pcf.gz
-  ...
-  $ make
-  ...
-  $ make check
-
-The complaints about the xorriso run do not appear any more.
-
-
-Now grub_func_test fails with other log messages:
-
-  qemu-system-i386: -fw_cfg name=etc/sercon-port,string=0: warning: externally provided fw_cfg item names should be prefixed with "opt/"
-  Functional test failure: shift_test:
-  shift_test: PASS
-  ...
-  cmdline_cat_test:
-   tests/video_checksum.c:checksum:615: assert failed: 0 Checksum cmdline_cat_2560x1440xrgba8888:44 failed: 0x62031fea vs 0x8071678a
-   ... about 300 lines of this kind ...
-   tests/video_checksum.c:checksum:615: assert failed: 0 Checksum cmdline_cat_640x480xi16:1 failed: 0x46514dfc vs 0xc69be699
-  cmdline_cat_test: FAIL
-  ...
-  gfxterm_menu:
-   tests/video_checksum.c:checksum:615: assert failed: 0 Checksum gfxterm_high_2560x1440xrgba8888:18 failed: 0xc4dbc501 vs 0xfc345163
-   ... about 1400 lines ...
-    tests/video_checksum.c:checksum:615: assert failed: 0 Checksum gfxterm_menu_640x480xi16:1 failed: 0x3bc388a0 vs 0xd9f04953
-  gfxterm_menu: FAIL
-  ... more passed tests ...
-  TEST FAILURE
-  FAIL grub_func_test (exit status: 1)
-
-Those messages are outside my range of knowledge.
-If i shall try to tackle them, i'd need exact instructions.
-
-
-Have a nice day :)
-
-Thomas
-
+Daniel
 
