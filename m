@@ -1,69 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pSYUJ-0004Ma-AA
-	for mharc-grub-devel@gnu.org; Thu, 16 Feb 2023 02:15:27 -0500
+	id 1pSYUK-0004R1-MM
+	for mharc-grub-devel@gnu.org; Thu, 16 Feb 2023 02:15:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pSYUG-0004Ju-2K
- for grub-devel@gnu.org; Thu, 16 Feb 2023 02:15:24 -0500
-Received: from mail-qt1-x834.google.com ([2607:f8b0:4864:20::834])
+ id 1pSYUH-0004LG-U4
+ for grub-devel@gnu.org; Thu, 16 Feb 2023 02:15:26 -0500
+Received: from mail-qt1-x831.google.com ([2607:f8b0:4864:20::831])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pSYUE-0005dA-6z
- for grub-devel@gnu.org; Thu, 16 Feb 2023 02:15:23 -0500
-Received: by mail-qt1-x834.google.com with SMTP id h24so1217892qta.12
- for <grub-devel@gnu.org>; Wed, 15 Feb 2023 23:15:21 -0800 (PST)
+ id 1pSYUG-0005dw-3s
+ for grub-devel@gnu.org; Thu, 16 Feb 2023 02:15:25 -0500
+Received: by mail-qt1-x831.google.com with SMTP id g18so1250323qtb.6
+ for <grub-devel@gnu.org>; Wed, 15 Feb 2023 23:15:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=4PqQYApLl/VsSmyAM/KYZDrIWkXr249LoOhJYItfBiw=;
- b=7uF8M55fxtC/m6F31ZgPq2MkaY9gDK9xR7lwD1npwks+TujnIEPPGhX5EsFFFMErIY
- 8s5WPvQmvK9JA8AYDRDOyZalwK2+azm/zZTn/Fof957lEbWsqfW6eU4p2A5yxh/ejNYv
- g6//rEPuZ2eUW6Xxze7A7k25NsQuTIQ4c/raJkOwtRyvfD079Lb0TNVt/jX2FWBh4p67
- ZoOCxj0YOpYtEM/HmggnGpKS6AAnVHaS9ZCEnCQvHacwx92ha1oJFdbZSju5MwtBKN6E
- kZW90ZJ8kgqee1mJK3A5F9y7HMPqmpEx8pdGHVn419w8ex3DB7CZoNRtCUQm8bFBO9Mc
- HRkw==
+ bh=DCNQ8k/PY9DaTM+loxQaBTzE33sk8a1OBn4Iez1of+Q=;
+ b=KdIxm7zr+WGaHRMtO3lGB667PBHL+IsZ0Oo0ZBb6k54xj0DK4Vk1SFW0h//3y53MZk
+ gkCemg2jVeDZEuURK/XRo4k4FBPdlhBxP+ENuqhR/Z9K6PLVunvv/MYgAh+//Q5IZr8s
+ 9CAEvmtMX94/pyolltA7xO/j4la1gbq6jq4ksh4SIxSv4eN56+1/wORAgybBVEu46Ci3
+ eygSbGY9jt/OhHj8aCotSeTf8JzAu+xfj3XwclBBZy1am4YYuPdgPV/aeze8EfKdRGVz
+ Ddcpg0zOLYiZQq5zXoVrPzOSX3SY1BRAwYYBOZDQTki4C7bwh/XkHF+ih9Qh+Wi3Ufvo
+ yRHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=4PqQYApLl/VsSmyAM/KYZDrIWkXr249LoOhJYItfBiw=;
- b=n9uyRoR6UPNAjdJfL+9K5lqVK2ggHX8qo8jTsN2WKciIfxsw4Q9qT6wFcwvtUejfGT
- L+7BJHWYzbS1hCoeI9Nm2fZFTCG3V+IAQfv5TjggjtMkJKbnWEwiO1TkDlyDfcgqSX/u
- bnRGWWCXg4hgIsVyQHQ4XwAddAHV8a7vn+CjcIG0CXVgmWbaO/QSYtFiAb4ugmo20XCk
- /MmcZjWDmMe9ZNxTj0LS06O45ESJ2kYeQAaGoMMXgjRwyPTaIy8aAI46jpLNW4s7EmCE
- 9AMqxhqKWjbgpefmtIJxl1B0zOAojAgWZWIeb5wLU/IiUXQQaa2V4z40BCvrH1Nsh8B4
- G9XA==
-X-Gm-Message-State: AO0yUKWGF9fIyYu/Wh4mNvqY/jClFKrsrPHXs20hff76pUFiLJ3wbvax
- YXLlP0lQINwI3ZXz3cipo9CZ4bkZg1H27NHW
-X-Google-Smtp-Source: AK7set+bLKX/fbYVf2vnP5h5vgO9JOAO8v97b3QxKskzyOSL/jiYVS9j7yBhqRcaSpznaCwezoxvSw==
-X-Received: by 2002:ac8:5c0e:0:b0:3bd:d8f:2d79 with SMTP id
- i14-20020ac85c0e000000b003bd0d8f2d79mr809434qti.64.1676531720812; 
- Wed, 15 Feb 2023 23:15:20 -0800 (PST)
+ bh=DCNQ8k/PY9DaTM+loxQaBTzE33sk8a1OBn4Iez1of+Q=;
+ b=tcbbRQqfr5j/cBiUVyTlK3gntbXTl1M54trWrQMCSeHxlC2R+kdWMjagwYGeQY3pnG
+ pPY6PSzXw/rL/irXXBdyJkLBPVBoJbDSz8TgfGlpc6p85fYzIraSVl/X3zLRBL16+WJz
+ tjK3h9A1wAIEBi+dRKzbN5c1SIEoxdgZckyMTTHlBjeYzeSGUbTGsEe6auQ6Aw6z4XtN
+ PIyeGAu9IXcJiAFKFxXWiyQaRcFKZeEScrGTe0TRgHLsofLedJQExYZ81iOkAdeOmsJk
+ 77CWZrAJaT+tD+686UoJFGm/to/9dlacdxhkcro3iEPY8O1a04fbFXtb8XVHC5Q8rJTb
+ nrMQ==
+X-Gm-Message-State: AO0yUKX1gTPvl1sg/WJnq4SxUvYeCALLkAdFuirX6/py65AzBH1OJdVj
+ Y+m/hWubjBXgursdLN4kk3/EyzTeRW+BRlFL
+X-Google-Smtp-Source: AK7set8aZbL1ObhVd/QqKKT6g/sMcpW1xq3rH/8fFs8hFkKFLQl43DHTAHM1B3Z4fgxbPZd2394Maw==
+X-Received: by 2002:a05:622a:c5:b0:3b9:d1c1:6da6 with SMTP id
+ p5-20020a05622a00c500b003b9d1c16da6mr9085761qtw.7.1676531722727; 
+ Wed, 15 Feb 2023 23:15:22 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- d15-20020ac8614f000000b003b6953fbb8fsm775971qtm.32.2023.02.15.23.15.19
+ d15-20020ac8614f000000b003b6953fbb8fsm775971qtm.32.2023.02.15.23.15.21
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 15 Feb 2023 23:15:20 -0800 (PST)
+ Wed, 15 Feb 2023 23:15:21 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Thomas Schmitt <scdbackup@gmx.net>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 1/2] tests: Return hard error for functional test when
- unicode.pf2 does not exist
-Date: Thu, 16 Feb 2023 01:15:00 -0600
-Message-Id: <d82c021ef34af5c2fc0a31669a3bfc11edb81804.1676531227.git.development@efficientek.com>
+Subject: [PATCH 2/2] docs: Document that the functional test requires the
+ package xfonts-unifont
+Date: Thu, 16 Feb 2023 01:15:01 -0600
+Message-Id: <bdc156866475e12adb2576185024750501f2d856.1676531227.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1676531227.git.development@efficientek.com>
 References: <cover.1676531227.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::834;
- envelope-from=development@efficientek.com; helo=mail-qt1-x834.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::831;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x831.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -82,32 +82,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Feb 2023 07:15:24 -0000
-
-The functional test requires unicode.pf2 to run successfully, so
-explicitly have the test return ERROR when its not found.
+X-List-Received-Date: Thu, 16 Feb 2023 07:15:26 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- tests/grub_func_test.in | 5 +++++
- 1 file changed, 5 insertions(+)
+ INSTALL | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tests/grub_func_test.in b/tests/grub_func_test.in
-index c67f9e4225..d43427c568 100644
---- a/tests/grub_func_test.in
-+++ b/tests/grub_func_test.in
-@@ -3,6 +3,11 @@ set -e
+diff --git a/INSTALL b/INSTALL
+index 620dcceb48..d1d5a6b88a 100644
+--- a/INSTALL
++++ b/INSTALL
+@@ -70,6 +70,7 @@ Prerequisites for make-check:
+ * xorriso 1.2.9 or later, for grub-mkrescue and grub-shell
+ * wamerican, for grub-fs-tester
+ * mtools, FAT tools for EFI platforms
++* xfonts-unifont, for the functional tests
  
- . "@builddir@/grub-core/modinfo.sh"
- 
-+if [ ! -e "@builddir@/"unicode.pf2 ]; then
-+  echo "Functional test requires grub-mkfont support"
-+  exit 99
-+fi
-+
- case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
-     # PLATFORM: Max RAM is 256M
-     mips-qemu_mips | mipsel-qemu_mips)
+ * If running a Linux kernel the following modules must be loaded:
+   - fuse, loop
 -- 
 2.34.1
 
