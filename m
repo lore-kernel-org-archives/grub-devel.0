@@ -1,70 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pSXZS-0001RH-Sh
-	for mharc-grub-devel@gnu.org; Thu, 16 Feb 2023 01:16:44 -0500
+	id 1pSYKn-00037C-SS
+	for mharc-grub-devel@gnu.org; Thu, 16 Feb 2023 02:05:37 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pSXZP-0001Pr-F2
- for grub-devel@gnu.org; Thu, 16 Feb 2023 01:16:39 -0500
-Received: from mail-qt1-x82d.google.com ([2607:f8b0:4864:20::82d])
+ id 1pSYKd-0002zn-0z
+ for grub-devel@gnu.org; Thu, 16 Feb 2023 02:05:28 -0500
+Received: from mail-qv1-xf29.google.com ([2607:f8b0:4864:20::f29])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pSXZN-0001qL-0S
- for grub-devel@gnu.org; Thu, 16 Feb 2023 01:16:38 -0500
-Received: by mail-qt1-x82d.google.com with SMTP id h24so1226707qtr.0
- for <grub-devel@gnu.org>; Wed, 15 Feb 2023 22:16:36 -0800 (PST)
+ id 1pSYKa-0001BQ-Oj
+ for grub-devel@gnu.org; Thu, 16 Feb 2023 02:05:26 -0500
+Received: by mail-qv1-xf29.google.com with SMTP id di14so701639qvb.12
+ for <grub-devel@gnu.org>; Wed, 15 Feb 2023 23:05:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=7M7K7LsDATANDzJKWm06HD7/N0XlI93fPkqaK+knquE=;
- b=X37vKqutb6VRxYgHrrT0f83BPLJJPX6D9aot4klZ/YN3VgFyvPz6B+AgmVMCMLJZaY
- 6ygSBGeZPS+1xbalYxHGXxrcs3an4o0iThtzCVDmaWGkLLd8AxOTLGdTkPcCS0/ak8dG
- aLmh7ueP4iVtFUbhoaXUc+Pt2znXr+aXPlIHeuLNem1Su/Tumu1OWyPcpRE3so3MDHUt
- ajVlDuYLiORCtHcIOE3maT+XpXp1Ao3ZxVBJepS48NKty4U2ltIDBexa1BzuzqxRxgaZ
- XlWHo39zm1GOO4+5xpoz6fv1Zui1lFQaK0raAPe5Q8HX4xQlCuZazh9dNXB29sppQL1z
- eYkA==
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=lgfG26ma30IuWde+r+fmDa7QqiuAuD//wIHD7GpRry4=;
+ b=G51FanqqU76eAEO2jAXo3o59ltdgY8YMDCbFpoHIEgLfbS23pWUOMQa68lxtSYv7ns
+ KDV6LKLZh2iRmXGKN7tbN2xjrBZB+ei1WEOwx8awT4lJFBDQx7nnHrbPIuJhwzSA4vv8
+ 8NFfmBNFHEij/y2DmmsrwQOxZEzl5MYHN7hjTXPFH900X0hsz0iQbLfGNrR3lz2PyZ+0
+ F9dvqI5iGCKTfbYRI76MZfp/ze9WhdLrVaUqx3hb45rJO7bBn6UI7wajokM0sX15O2qt
+ zcMXFApBf0HNOSoTEZz5iKbPZwi07xyzF5jY43Lo5vKTsUlAARcIoFxCCVy9nRqTG2Af
+ ig4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=7M7K7LsDATANDzJKWm06HD7/N0XlI93fPkqaK+knquE=;
- b=hs+kgLvE4lpMZAUDPhLsqreYL2RKSQX4aeDv0QgQ0+8d1lr51UZ5id3jfuEbw1ie2p
- wNlRgjjTDMsDe2FgKkhXOGI5yVzIW9G1n8hok98TrHFoJYhALJa7hxcylgw36ctVAzPh
- UpNK55g+mUqcsHa4Xzc1StVuk10ewW1IIqsTRh25m6b4SuzbEIKz7O6Peh8sTQXC+O02
- 3MuRZSMQCxlInS3hpI6D2iATw/ALb4OcPT3URTL8VKf6mE/9ykSJKR7ondXRU21/yAhn
- GgU5QJ0W0Xd43wfjgJxWBBgBVb9XMNAQ/x/M7U1ZhvvuASiZs5GWCJ4vhRztcr6x2I2a
- xlpw==
-X-Gm-Message-State: AO0yUKVXSQYSh+YVHQhtU9nltocrK+dqcS7GSCDndVvW20mT4cmgwWTv
- FRD7pnZl71JxlcEWfMRtXOvEAA==
-X-Google-Smtp-Source: AK7set+ZcAHt+Up4/uHJxtyc6hPRR1Tcb6xemcSBZtEkYaCFBalKTQV55pccnooyJAo4IPNQO/WUvQ==
-X-Received: by 2002:ac8:5acb:0:b0:3ae:2272:e43c with SMTP id
- d11-20020ac85acb000000b003ae2272e43cmr8722835qtd.29.1676528195504; 
- Wed, 15 Feb 2023 22:16:35 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=lgfG26ma30IuWde+r+fmDa7QqiuAuD//wIHD7GpRry4=;
+ b=6KiLH6dtcPchVcuuSzE/9IbkMiU5fCTBOqRNIDiAqW3sJ92IvN5RJ6nonakUNXP4Q0
+ rxq5osTvRY0vvsdOhvJ63Evsyrn5t8FYThJkqmtG+uLBlzFGyy8xGnow1sROR1SinqRQ
+ hD7nGSAzeIYGq8oCfUXkRYf+a+MHyigbY9B+MGSf93DStQ51vcGbyyUD7o+xaBqnvBCg
+ s9rIQKKo0IYNqs6NDyKWriXeM1vcBdKcdjasvEHfohYjyEMyquANyLmnzfFzdHkqd4sv
+ DXvDBnwA/YPkpwx3KCfS4Jss+BcNojsFTlD/82L1OLjqIveF50CF4tTdyagPsIxJ9DlM
+ asPw==
+X-Gm-Message-State: AO0yUKXkWQ6IYKi/2UPU+s20pASUeqUTeqofrk03TpA3oLNu+QbhYN2j
+ jdkJGmakPx4WQZvw7DibA9fRoi2/GfETaaXr
+X-Google-Smtp-Source: AK7set9DPyyLVdFWnyZ9Jhgf8VOv8vQCdKUGN4x7FKFNXQKtT+ST6v8JocFEdIcCGvTjx5ns1GNRHg==
+X-Received: by 2002:ad4:5bc4:0:b0:56e:bfda:a138 with SMTP id
+ t4-20020ad45bc4000000b0056ebfdaa138mr8764243qvt.10.1676531122317; 
+ Wed, 15 Feb 2023 23:05:22 -0800 (PST)
+Received: from localhost.localdomain ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- f17-20020ac80691000000b003b9b48cdbe8sm674490qth.58.2023.02.15.22.16.34
+ 127-20020a370485000000b0073b732803c4sm685519qke.5.2023.02.15.23.05.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 15 Feb 2023 22:16:35 -0800 (PST)
-Date: Thu, 16 Feb 2023 00:16:28 -0600
+ Wed, 15 Feb 2023 23:05:21 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
-To: "Thomas Schmitt" <scdbackup@gmx.net>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: make check: grub-mkrescue fails missing unicode.pf2. Leftovers
- in /tmp
-Message-ID: <20230216001628.1d5008bd@crass-HP-ZBook-15-G2>
-In-Reply-To: <20883390706746626444@scdbackup.webframe.org>
-References: <20230214110050.7c9a0f93@crass-HP-ZBook-15-G2>
- <20883390706746626444@scdbackup.webframe.org>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Thomas Schmitt <scdbackup@gmx.net>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v3] tests: Add pathological iso9660 filesystem tests
+Date: Thu, 16 Feb 2023 01:04:37 -0600
+Message-Id: <20230216070437.2142161-1-development@efficientek.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82d;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82d.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f29;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf29.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -83,59 +78,127 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Feb 2023 06:16:40 -0000
+X-List-Received-Date: Thu, 16 Feb 2023 07:05:36 -0000
 
-On Wed, 15 Feb 2023 09:51:18 +0100
-"Thomas Schmitt" <scdbackup@gmx.net> wrote:
+These are not added to grub-fs-tester because they are not generated and
+none of the filesystem tests are run on these isos. The test is to run the
+command "ls /" on the iso, and a failure is determined if the command
+times out, has non-zero return value or has any output.
 
-> Hi,
-> 
-> Glenn Washburn wrote:
-> > IIRC, xfonts-unifont is pulled in by the unifont package on Debian,
-> > but it is the one with the files you need. No, its not documented,
-> > but then not every single debian package name needed is documented
-> > because the documentation is partially distribution agnostic. If it
-> > were documented it would be in ./INSTALL, which does talk about
-> > needing unifonts. If you'd like to modify that file to help other
-> > Debian users, I'm supportive.
-> 
-> Unicode is mentioned two times in INSTALL.
-> Once for building "GRUB's graphical terminal (gfxterm)", once as
-> "Platform-agnostic tools and data".
-> 
-> There is also a section "Debian named packages required mostly for the
-> full suite of filesystem testing" which could host the name of the
-> needed package. Although it is not about filesystems the mentioning
-> could be justified by the word "mostly" in the headline.
-> Or it could be mentioned as own point one level higher under
-> "Prerequisites for make-check".
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+Interdiff against v2:
+  diff --git a/tests/iso9660_test.in b/tests/iso9660_test.in
+  index 0ec28bd066..44bc08c6df 100644
+  --- a/tests/iso9660_test.in
+  +++ b/tests/iso9660_test.in
+  @@ -14,12 +14,17 @@ fi
+   "@builddir@/grub-fs-tester" rockridge_1999
+   "@builddir@/grub-fs-tester" rockridge_joliet_1999
+   
+  +echo "Testing for proper recognition of CE loops ... "
+   for fs in iso9660_ce_loop iso9660_ce_loop2; do
+     tempdir=`mktemp -d "${TMPDIR:-/tmp}/${0##*/}.$(date '+%Y%m%d%H%M%S%N').${fs}.XXX"` ||
+       { echo "Failed to make temporary directory"; exit 99; }
+  -  gunzip <"$srcdir"/tests/${fs}.iso.gz >"${tempdir}/${fs}.iso"
+  +  gunzip <"$srcdir"/tests/${fs}.iso.gz >"${tempdir}/${fs}.iso" || exit 99
+     output=$(LC_ALL=C timeout -s KILL "60" \
+       "@builddir@/grub-fstest" "${tempdir}/${fs}.iso" ls / ) || ret=$?
+     rm -rf "$tempdir"
+  -  test "${ret:-0}" -eq 0 -a -z "$output"
+  +  if [ "${ret:-0}" -ne 0 -o -n "$output" ]; then
+  +    echo "FAIL ($fs)"
+  +    exit 1
+  +  fi
+   done
+  +echo "PASS"
 
-Yes, this makes sense.
+ tests/iso9660_ce_loop.iso.gz  | Bin 0 -> 897 bytes
+ tests/iso9660_ce_loop2.iso.gz | Bin 0 -> 904 bytes
+ tests/iso9660_test.in         |  17 ++++++++++++++++-
+ 3 files changed, 16 insertions(+), 1 deletion(-)
+ create mode 100644 tests/iso9660_ce_loop.iso.gz
+ create mode 100644 tests/iso9660_ce_loop2.iso.gz
 
-> But actually the lack of unifont did not hamper building GRUB from
-> git. So i would expect that this tolerance is somewhat reflected by
-> the tests.
-> 
-> How about putting in tests/grub_func_test.in a test for the existence
-> of /boot/grub/fonts/unicode.pf2 with an informative error message if
-> it is missing ?
-> Since we know that xorriso under grub-mkrescue will cause early
-> failure if the file is missing, there is no use in running grub-shell
-> with the demand for unicode.pf2.
+diff --git a/tests/iso9660_ce_loop.iso.gz b/tests/iso9660_ce_loop.iso.gz
+new file mode 100644
+index 0000000000000000000000000000000000000000..9c53c569b8e5c2441273d49f4c8e13e4b3303c24
+GIT binary patch
+literal 897
+zcmb2|=3ofBusfN7`Rxt={M#uq3<<mEx`p{35L_s?rt`5_&ho@gi=FE>N2(O2EDtVk
+zV!mF;l$o*IlVjfrJNEhM(>tw&wEQkz$h$g?`Kr;{^NWwz@Be?_yzkL<P9_HYK;caP
+zBMZ*vjOI-%PkDY@P!aue*Zzaq4`m;3TYuF0MM=}%&};V&Ru<M5?hszGIz*~OY@x6X
+zcYbM}Jd5?~Z?n_>ZnR$cYS&()@00TO-|oL;;k(=OmM{C=iVM<ee|KNpVUu&3zyI~i
+zRp+eIuf%xF7tgP@mEZA=`Q1@Zn;v%0TmFwNc1#i6|FFnSBBxq3=X&U$oWoNsY<K@>
+z#_wqSvIkrf>qL%wO1MZ*@eTFc#D4Vlsq24hKSos?-|;s4BcIjWg#4*n%M0S}#LK*6
+zd8sv(ZLaGJmh*?A=iX*Ncy8C<Ws&u7{8sJCTYqNnlH2dUEjIDHoHwcLvZJ}&mp0G;
+zc_w=Nw?7?zT(xV}=5vy!;+LKuy&ZR+ecj)N>Ovv@$BvV}UAExUOFfdmV~!x(?Ksxk
+zrK0w?3sn8izx&T{;OocR$I{=Vee?YBJpSODC#ye%Zd);Fuhnh6m|Lc2+~eEk&)ZsW
+z`{Zcdjp)!<YqS4v=CjY4<^1D6+ke{~`&Sj!r;C=0vCjRwIq#6P`rZ7=PnqIv;-A>o
+zZ<Krd^qtb1eKE)XAIp%|KYaaQWR}%VNj87+(=qE)cfC=W^KSj6-?P`VGVIZJ{i}6n
+z_J6@^rIx?#B>5)i{M*p+O6$Mgs?&?vT|@kyyUw*gv+V89HS3;*#`TJ;_n%t4sB_li
+zn`>4*zqn%6;>fF0)Gw}(5fA*lW2X4z6`E={OX8lL&523z6?}TNWZu)yFIMDy$|$R`
+z(3{=vx;N*}nXWxDQ!CB%S7%-cIbIr9vUpqjBd4QfC${Yl+-Wg)+hh&($iEg<A-(<T
+zu2=lj^TiF<hsmxxuC+WjYtx%;vwQ9H^H1$Iulr@W<KjClzs(;rcOTrj^Y>$Y|9O9;
+z{>Z9lzF+YF?B9bQs^+9VK7Z(e&Ca*$l^EU!?x^|p?Y})kjQVNo`YdodlHa_%`u03V
+Tj6@S-|DS2eE8$QE1||jom5H3-
 
-Yes, I like this. And in your case you got a test failure, when you
-should get a test error, which indicates that the test could not
-actually be run and so was not a true failure.
+literal 0
+HcmV?d00001
 
-> I see that grub_func_test.in already has provisions to declare
-> "Functional test failure". Maybe the new code path could join that.
-> Or it could be declared as skipped. (I still have to find out how to
-> cause a SKIP message in the test log.)
+diff --git a/tests/iso9660_ce_loop2.iso.gz b/tests/iso9660_ce_loop2.iso.gz
+new file mode 100644
+index 0000000000000000000000000000000000000000..f59e676475cfc8376256ba65047451b5ca969e5a
+GIT binary patch
+literal 904
+zcmb2|=3rP?urHZ``Rxt={M#uq3<<mEx`p{35L_s`CiA%N4Zp)eg+;;Xn>`+#@LT?l
+zg?-)QBTE*}RZ}c{9Q>yELuJ{_9m)%n)Op{A<yr=u*kac&^#9Ml`ui4L@#-85_(4NK
+ziNtYF2^VRR(nz1p>_2y(y8f5<9>;sh?Uh^KFSyM4EiAJ7cly!4-wLcf!dIHS*s@UA
+zhCja~?;X4K>u<Bu{%*9^TfJ(h(f3Jt`)~JOvhdyQdCQmmZp8&@wZFSBF0sfs#oxE;
+z=Bjg6=`r)Y=Zof7+sf~F#{BN6r%eyL=Pm!o7CR;g?thx(CXrJunsYt%PtM_`7M6Se
+zGvjwOe%S++4__GcO*ZH-(|EOMMjHR8@~P{8|9;f_VP4_v@ZWq^a})BXZrxrVb|;^I
+zdvnQDuVz1KtAn3ExIKSXw_$VM{>*FgyB}{_HA}l#|K+#ce>Hk9Z<)R1ZpnpS_PvRh
+z_DlPAH81<~V8yJpuhtYF`?~W><i~B-KR0IEJ&2og<Z#7=C4Wu&nz<!EM(d@u9NZRu
+zuq^i2d9#?V$(MiIGZd8m+4NCz_q=+cfB)PK?Dq-pJ9kU#=IhIE54FY~PWqGj<7MV=
+z^TQhZMZbkjt$KZ{e(mA!v!4n4+kLQ}``!9gckV|Xox5#8@#`(KKin$(K09USf$93U
+z_K53WPu_DY_wc*brGL_UmVGp;5uLLv?egoy4{v@Hs^?t4q*uOo+09Lx3(C@`?%Vuv
+z62pOdz4dYJ)!p%jS7|-FuX;FflCIpdz|g*Zy{jI5aFi3>>>AfAm$vy?P2AM(q7c7Z
+zliiOd#<_pJSQ8i4oe>juanG9W#~Cp`pH|ex=zq!#d44%(n}*xhnn~%Ua=oW+DoN`u
+zI=o2E_4DFp&p`V#t5Y9W&Fk+fG(08dYT5nj(+a7lcUQbrv=84Xx#?wI%$DVw(}a$i
+ztd?`{KXvk=N&l>uJ+oYOPKCC=-q;m6d6wSpw`r5l&z}A9-B$T}u63rnyC&xpUCJp~
+z_x|69FDEC@Z?=D|^7ifb{rl`C;(9mde2SEqqq_ZXD9eL-5xx0)|NiG^2tWDh-27Xh
+c^m5?%o16ExrDG<Y@bmX~KG-skfq{tu09s$LV*mgE
 
-A SKIP is caused by exiting with code 77. However, that's not what
-should be done in this case.
+literal 0
+HcmV?d00001
 
-I'll send a patch for this soon based on these suggestions.
+diff --git a/tests/iso9660_test.in b/tests/iso9660_test.in
+index ed0a5bf8d4..44bc08c6df 100644
+--- a/tests/iso9660_test.in
++++ b/tests/iso9660_test.in
+@@ -12,4 +12,19 @@ fi
+ "@builddir@/grub-fs-tester" rockridge_joliet
+ "@builddir@/grub-fs-tester" joliet_1999
+ "@builddir@/grub-fs-tester" rockridge_1999
+-"@builddir@/grub-fs-tester" rockridge_joliet_1999
+\ No newline at end of file
++"@builddir@/grub-fs-tester" rockridge_joliet_1999
++
++echo "Testing for proper recognition of CE loops ... "
++for fs in iso9660_ce_loop iso9660_ce_loop2; do
++  tempdir=`mktemp -d "${TMPDIR:-/tmp}/${0##*/}.$(date '+%Y%m%d%H%M%S%N').${fs}.XXX"` ||
++    { echo "Failed to make temporary directory"; exit 99; }
++  gunzip <"$srcdir"/tests/${fs}.iso.gz >"${tempdir}/${fs}.iso" || exit 99
++  output=$(LC_ALL=C timeout -s KILL "60" \
++    "@builddir@/grub-fstest" "${tempdir}/${fs}.iso" ls / ) || ret=$?
++  rm -rf "$tempdir"
++  if [ "${ret:-0}" -ne 0 -o -n "$output" ]; then
++    echo "FAIL ($fs)"
++    exit 1
++  fi
++done
++echo "PASS"
+-- 
+2.34.1
 
-Glenn
 
