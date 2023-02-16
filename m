@@ -1,59 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pSdFz-0007Sg-Kn
-	for mharc-grub-devel@gnu.org; Thu, 16 Feb 2023 07:21:00 -0500
+	id 1pSdGF-0007kS-6z
+	for mharc-grub-devel@gnu.org; Thu, 16 Feb 2023 07:21:15 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pSdFw-0007SO-Sm
- for grub-devel@gnu.org; Thu, 16 Feb 2023 07:20:57 -0500
-Received: from mout.gmx.net ([212.227.17.20])
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pSdGC-0007Wx-Vf
+ for grub-devel@gnu.org; Thu, 16 Feb 2023 07:21:12 -0500
+Received: from mout.gmx.net ([212.227.15.15])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pSdFv-0003zE-BY
- for grub-devel@gnu.org; Thu, 16 Feb 2023 07:20:56 -0500
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pSdGB-0005AX-A8
+ for grub-devel@gnu.org; Thu, 16 Feb 2023 07:21:12 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
- t=1676550048; i=scdbackup@gmx.net;
- bh=4WdaCLNauqIGzhjepDDRZ+5CQjHSxKiNjjKdzVC969w=;
+ t=1676550065; i=scdbackup@gmx.net;
+ bh=BDTX4mdFfU0SsFbzMlEWQ9DwqP7oPZ9p68EGWBFyu+w=;
  h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
- b=PYkfgq5rjj4eLzGCxckmBCZLp1sfEE7PX5L0HFhdIjZMlgbGz36Ho+AyD10Y6fc4x
- 4ViWiFClOAD2JInG5NFoprcKwnNXk4rw72jPHU4mAJ5pAZveEEjwJG87NUZNqq+Z5W
- FA2lX7W89R5hum+yLpz6zLEvn3Z+0Yk5BfLn4Gir1T62enkoOTSGiEwglkltluG58W
- ksGj8fJpgcph2fvi0j4bIfDnamsOsJALIpO5cex/0jXAoGWlqoGis43M7XpQkvCCQc
- SAGOPtRW7jeW20T5SzmpYzEM9WyseJWKk+pYq0WypSyemDuv/zqs8Wu37wPXm55z8D
- NgCSyrhJ6ORzQ==
+ b=hEu9jh8ro87riIu0CbPnmM/WTfWoVruiLQ8BRI8r15MZuIBGvO6KJD5YU33RYeI7n
+ omScRx9p8ifMYUi6Ku000z2JcWN9mDUH7UPhg8D7QjGnqRhtQNIUUnIw354r0ofja+
+ Mv/PdYekxGTWDxqYd4q3jSbH++aezpFyjlP7w0al1qfLSv7qDWMYQ3zfIcuP5HL1do
+ dCX91KrNyqccGD3LJ3oM9PpLMW0rpfqKIV3ee7QpNftQWaIYdDTHnw3GNzEa4Lqfuf
+ fQhCNQp8CtVISrFiIUEPzXTRVv/eUAXYc70SEub310S9k4F8M1j6ofO5OjndZlJpou
+ EpGEXMvA5q7WA==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
 Received: from scdbackup.webframe.org ([84.179.243.254]) by mail.gmx.net
- (mrgmx104 [212.227.17.168]) with ESMTPSA (Nemesis) id
- 1MIMbU-1pN94W1YFI-00ENGU; Thu, 16 Feb 2023 13:20:48 +0100
-Date: Thu, 16 Feb 2023 13:21:13 +0100
+ (mrgmx005 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 1Mt75H-1oa6hM0qGP-00tRra; Thu, 16 Feb 2023 13:21:05 +0100
+Date: Thu, 16 Feb 2023 13:21:30 +0100
 From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH 1/2] tests: Return hard error for functional test when
- unicode.pf2 does not exist
+Subject: Re: [PATCH 2/2] docs: Document that the functional test requires the
+ package xfonts-unifont
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 Cc: daniel.kiper@oracle.com,development@efficientek.com
-References: <d82c021ef34af5c2fc0a31669a3bfc11edb81804.1676531227.git.development@efficientek.com>
-In-Reply-To: <d82c021ef34af5c2fc0a31669a3bfc11edb81804.1676531227.git.development@efficientek.com>
-Message-Id: <17339390804613846170@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:GRyOrA54WoVgHQJrIwAVe0uaFrME8i1FhatvXGwlK2AguacfUi8
- n/+3MkWB1nmoIfsq/ny1MtY7CvTrZMr/p2ISKKi9Ek0vZlVj7dwxLqXHHlg3Kbzl1qbHwG6
- bCETHQS2w2NQ3T4yC+5eb7EAM++LIj9L0czkMMGCLSoHwhwPYFP/g0wtBT47xYF3nNrSdOl
- 1N+oxwdx15QNbwbYFST0w==
-UI-OutboundReport: notjunk:1;M01:P0:7Swugk5eIt8=;qTqytKg9s8ZdXXZ2a3ubtJGj9EY
- 5vsrMS7GXSx63AYmBvRE4mDgiaigumtKG7zCeyUKneACw22nPBd/HaJjSIn9s+35No6TVbXwr
- zpWO6ZFEDtgNO/2wYopjpW/rQbyjKfUVfwsSQCiAsECAJJyHT5KfmF2J1zlMCPDxlTIVNX+3M
- IxYqCm5zj2Xh66wng5mEI1+x1EoThb/sf3AKNoCyO4g6UipesnJ0c5Iv0qGch69qQjc7Potg1
- SHedSSCfSs6Xj05cAEVrcmKO3X/UjnVlpjUxHQyPh49o/w6ncm2DTwePcC4P/BtJYhrm0L6Rw
- EJfJ4RewvJxs/523onupiqHi8Du7z6lOCiu/P2Dpgrff4dXQ9/xDCjYnoXQb4/VkFF5vnUHoy
- 5a+XzEvJilZ2Pqfxs6q9jYbA2ojA4h39PGH7lGdkUA/+ZGnt/rDJqKcHq+QKrnM8A6vX3T3MN
- WKDd9FlkVf0whHiPIDdYLE5VZrv1Vgi3Swp2pQEcLPFeVaz4040pq0bphr0UHlwALdFLLiP9M
- vVXS0Dz7qurQQ7/VyYJRZ64/KGYpuJgkFCBt1kaMJ/WqdNPbfCKgOz3mkX2iYquLh1oKuvDoM
- Vl9I4d7p57ZVT6Vv8QFWjGeHr9EfI0y+R+lOEX8ULXOn1KWeuXl8+W1ChJ6c1+aYPTfwPOmcQ
- eW+hOdCVHdRn2vhYVJh6V+kkMRANWHGNE0j1W4iyUxRgl4p97l4k3WDQWJsoZSRAAkXnkhgAs
- /F0Bhmy2Lbd2ySac+TSvSJpCrmxTgeWLWVupH7NZkKM6t7RKZRt1auEu3hgNk4EL88Krp9++g
- Z5hFAgX8jMxGBzCGS8yVHB39u3KZ0oZTwxMCNKfbaGpRuYl+ZJ9YIZJQijJpHF8NNOMgqzxJo
- dWzZ1PZ7nK2AqDsjmjekGjD4ZsHm0rs+6g4tBBFOdxWYyx1wJsLnemyi7FmWsL6rx1juaPAvN
- SyLOrPI7WrMF2rri/SO+PMeFYJU=
-Received-SPF: pass client-ip=212.227.17.20; envelope-from=scdbackup@gmx.net;
+References: <bdc156866475e12adb2576185024750501f2d856.1676531227.git.development@efficientek.com>
+In-Reply-To: <bdc156866475e12adb2576185024750501f2d856.1676531227.git.development@efficientek.com>
+Message-Id: <17297390804726170209@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:3p2dt75FnFsk/g3MKdi+foYMRU+IU8Dpg2XJAkITA2GeoVOmaXn
+ bPA29Ld93eEQmAWSz0iWzW8RPbBwaSP1L8TaGY2JgHuTGy1krTqeXcbkY31VKCfknG1166h
+ UOnv5pj/A+v8mkmtXZSCDt4/VYtPgCKqMhEYZZWE4b33o0co9/Hz5QTRPD15U3186eBaZ4b
+ 3jXaS7rOEnuuDyobDxD+w==
+UI-OutboundReport: notjunk:1;M01:P0:USOtNBFUtQI=;l2vJscTrQwSGjA0+xqB5swpLFAc
+ bDvk8rg8xdHhY//U3dxUJDO5w6TYL0Iz8m9DRJhJs4lVYEuGkplaFW3hDisiTd+jY71R1Yw1Q
+ Y7EHi33/Wdlt41F2XVwOqNObdwCTRp2jC/7VMXCiEUYu2ptzc/0OMRHUvEfUGSu25YuD0oRea
+ z4sSbXyTqBhdfjZ2i+bpGWZl1siTdWj+xH4m0j/+GD9jGrpsd+ygBKHV16rhlUHAv3kESGnyi
+ tiNnmd9DH4EhvHw5BL9lz2/2hV/YdD/GRYPm77M8owgFhq2qN8zR4PJo+53Fe3bcmF2iZOrY4
+ eCMEl3VNg2T21JIyJ0A+rxcaUu9RKZqSeyASMV8InFKbfyRFW9HZ35SSubBAH0/X9OwxFdMcQ
+ IqHYTUiaovs4qcKBcpcBU+WkonxNN6EbeSOiPXtQsXF8qfMaAt5KMYIeYHmkKbvVP12gY/46n
+ KQ1cbseVNiY5Mytks49x2rwM9ekWNWDXdtLaTft9YuZI4P+w0aHHQsXJCrRS2m84xC+d5brIn
+ QODykZtlogq6kvZs+YO251LdbBlcvxIPSWJ8BmvwEATrM7Zrrseag1tQJjf+Eg9WSyZFaje4+
+ stXJujYJ/z9Dghc6aG1TQHgLwjBQYz8ZrZwWCvJluVFkgCFWpGSorXIZe13XQ6iXdsvMij1kH
+ mdj2ZMVh642twBt8JYYraJb7RP405kxvQY/shEnzB9BE0rYDqEwV6Peao+mziLsM4XQ4rQwI4
+ nVEToG3V8swQCP7gLXF58810cXkDJaIQkDMIZmaPMGCOAf+LQ1sAa9ioaHEHJdBFMJpxDC7jo
+ 0wpSoHfeSBHhdO7aLjAWdx8wmnj20YuwIrSGtTzmHbOHzP6lxLYaANWNurW4i0P9iF7eynB5R
+ VHjCBBTcw1wUKMn7pDW/D163xJvUfaqM/BaIFxDe5DlfclNPcMoMp7nV5exQDadZOeOUiihNV
+ XCLj2opk0tKzJcZhbY0FZCXbrQY=
+Received-SPF: pass client-ip=212.227.15.15; envelope-from=scdbackup@gmx.net;
  helo=mout.gmx.net
 X-Spam_score_int: -27
 X-Spam_score: -2.8
@@ -74,52 +74,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Feb 2023 12:20:58 -0000
+X-List-Received-Date: Thu, 16 Feb 2023 12:21:13 -0000
 
 Hi,
 
-On Thu, 16 Feb 2023 01:15:00 -0600, Glenn Washburn
+On Thu, 16 Feb 2023 01:15:01 -0600, Glenn Washburn
 <development@efficientek.com> wrote:
-> The functional test requires unicode.pf2 to run successfully, so
-> explicitly have the test return ERROR when its not found.
+> Document that the functional test requires the package xfonts-unifont
 >
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 > ---
->  tests/grub_func_test.in | 5 +++++
->  1 file changed, 5 insertions(+)
+>  INSTALL | 1 +
+>  1 file changed, 1 insertion(+)
 >
-> diff --git a/tests/grub_func_test.in b/tests/grub_func_test.in
-> index c67f9e4225..d43427c568 100644
-> --- a/tests/grub_func_test.in
-> +++ b/tests/grub_func_test.in
-> @@ -3,6 +3,11 @@ set -e
+> diff --git a/INSTALL b/INSTALL
+> index 620dcceb48..d1d5a6b88a 100644
+> --- a/INSTALL
+> +++ b/INSTALL
+> @@ -70,6 +70,7 @@ Prerequisites for make-check:
+>  * xorriso 1.2.9 or later, for grub-mkrescue and grub-shell
+>  * wamerican, for grub-fs-tester
+>  * mtools, FAT tools for EFI platforms
+> +* xfonts-unifont, for the functional tests
 >
->  . "@builddir@/grub-core/modinfo.sh"
->
-> +if [ ! -e "@builddir@/"unicode.pf2 ]; then
-> +  echo "Functional test requires grub-mkfont support"
-> +  exit 99
-> +fi
-> +
->  case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->      # PLATFORM: Max RAM is 256M
->      mips-qemu_mips | mipsel-qemu_mips)
+>  * If running a Linux kernel the following modules must be loaded:
+>    - fuse, loop
 
-Tested-by: Thomas Schmitt <scdbackup@gmx.net>
-
-
-With xfonts-unifont installed, the test gets beyond the grub-mkisofs run
-and shows the usual complaints about checksums.
-
-After
-  apt-get remove xfonts-unifont
-and in the git repo:
-  rm unicode.pf2
-  ./configure && make
-the grub_func_test ends very quickly with:
-
-  Functional test requires grub-mkfont support
-  ERROR grub_func_test (exit status: 99)
+Reviewed-by: Thomas Schmitt <scdbackup@gmx.net>
 
 
 Have a nice day :)
