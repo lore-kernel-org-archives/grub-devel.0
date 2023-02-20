@@ -1,51 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pUAIn-0005yo-MP
-	for mharc-grub-devel@gnu.org; Mon, 20 Feb 2023 12:50:14 -0500
+	id 1pUBLP-00036G-27
+	for mharc-grub-devel@gnu.org; Mon, 20 Feb 2023 13:56:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1pUAIl-0005ya-ST
- for grub-devel@gnu.org; Mon, 20 Feb 2023 12:50:12 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66])
+ (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
+ id 1pUBLE-00034I-6n
+ for grub-devel@gnu.org; Mon, 20 Feb 2023 13:56:48 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1pUAIj-0002sU-I3
- for grub-devel@gnu.org; Mon, 20 Feb 2023 12:50:11 -0500
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.95)
- for grub-devel@gnu.org with esmtps (TLS1.3)
- tls TLS_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1pUAIg-002lA6-MQ; Mon, 20 Feb 2023 18:50:06 +0100
-Received: from p57ae5361.dip0.t-ipconnect.de ([87.174.83.97]
- helo=suse-laptop.fritz.box) by inpost2.zedat.fu-berlin.de (Exim 4.95)
- for grub-devel@gnu.org with esmtpsa (TLS1.3)
- tls TLS_AES_256_GCM_SHA384
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1pUAIg-0011Uo-F6; Mon, 20 Feb 2023 18:50:06 +0100
-Message-ID: <fac2829e44f223253138fe515aa7f04a6fa696b2.camel@physik.fu-berlin.de>
-Subject: Re: Running bootstrap script fails on Debian unstable
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+ (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
+ id 1pUBLB-00079X-GQ
+ for grub-devel@gnu.org; Mon, 20 Feb 2023 13:56:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1676919405;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=3uTH2fJuSuWKzcNmTUCnxRDq16bi69QR/OmyeDcIfDI=;
+ b=MFVESPvUODIB3Us2lsV4TOAGOwtKTQWodR6gZXy8FVscW1rA7xE7yGI8MZBHHe3FJfi7Zk
+ GSpubpf0Ive/46blLewiUJo2Cd+pfhsgQXR8o+n7X/DghEG8fbQneGrAQ1WN6H58U4n3kj
+ /rPm/+tzb/SeA10zCPLJOnulUK7PFew=
+Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
+ [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-154-_2tyOSsqOOixxAMCfMr7hQ-1; Mon, 20 Feb 2023 13:56:43 -0500
+X-MC-Unique: _2tyOSsqOOixxAMCfMr7hQ-1
+Received: from smtp.corp.redhat.com (int-mx06.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.6])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id CD76C183B3C3
+ for <grub-devel@gnu.org>; Mon, 20 Feb 2023 18:56:42 +0000 (UTC)
+Received: from osteffen-laptop.redhat.com (unknown [10.39.192.42])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 3C0BF2166B26;
+ Mon, 20 Feb 2023 18:56:42 +0000 (UTC)
+From: Oliver Steffen <osteffen@redhat.com>
 To: grub-devel@gnu.org
-Date: Mon, 20 Feb 2023 18:50:05 +0100
-In-Reply-To: <20230220113453.622a1347@crass-HP-ZBook-15-G2>
-References: <f66182718e428603039400756f5a98bd80f4b2c4.camel@physik.fu-berlin.de>
- <7a3073b5-387b-0ea7-704f-4fa1d9b65a79@ionic.de>
- <681a6034eae9d1c4ff74b70c4100bbc626ad3def.camel@physik.fu-berlin.de>
- <20230220113453.622a1347@crass-HP-ZBook-15-G2>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.46.4 
+Cc: kraxel@redhat.com,
+	Oliver Steffen <osteffen@redhat.com>
+Subject: [PATCH v2 3/7] Add a module for the Boot Loader Interface
+Date: Mon, 20 Feb 2023 19:56:26 +0100
+Message-Id: <20230220185630.1404033-4-osteffen@redhat.com>
+In-Reply-To: <20230220185630.1404033-1-osteffen@redhat.com>
+References: <20230220185630.1404033-1-osteffen@redhat.com>
 MIME-Version: 1.0
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 87.174.83.97
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+X-Scanned-By: MIMEDefang 3.1 on 10.11.54.6
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"; x-default=true
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=osteffen@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -59,73 +71,289 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Feb 2023 17:50:12 -0000
+X-List-Received-Date: Mon, 20 Feb 2023 18:56:49 -0000
 
-Hi Glenn!
+Add a new module named boot_loader_interface, which provides a command
+with the same name. It implements a small but quite useful part of the
+Boot Loader Interface [0].  This interface uses EFI variables for
+communication between the boot loader and the operating system.
 
-On Mon, 2023-02-20 at 11:34 -0600, Glenn Washburn wrote:
-> Does the 2.06 release build with the new autoconf? It looks like sid is
-> using 2.06, I don't see any special patches for configure.ac, and I
-> presume that the sid grub binary is built with the new autoconf. If
-> this all is true, then I'd guess some of the recent configure.ac
-> changes may have something to do with it.
+This module sets two EFI variables under the vendor GUID
+4a67b082-0a4c-41cf-b6c7-440b29bb8c4f:
 
-Very good point. I checked out grub-2.06 to verify that theory, but it actu=
-ally
-shows the same problem:
+- LoaderInfo: contains GRUB + <version number>.
+  This allows the running operating system to identify the boot loader
+  used during boot.
 
-autoreconf: export WARNINGS=3D
-autoreconf: Entering directory '.'
-autoreconf: running: true --force
-autoreconf: running: aclocal -I m4 --force -I m4
-autoreconf: configure.ac: tracing
-autoreconf: configure.ac: not using Libtool
-autoreconf: configure.ac: not using Intltool
-autoreconf: configure.ac: not using Gtkdoc
-autoreconf: running: /usr/bin/autoconf --include=3Dm4 --force
-configure.ac:54: warning: The macro `AC_CONFIG_HEADER' is obsolete.
-configure.ac:54: You should run autoupdate.
-./lib/autoconf/status.m4:719: AC_CONFIG_HEADER is expanded from...
-configure.ac:54: the top level
-configure.ac:336: warning: AC_PROG_LEX without either yywrap or noyywrap is=
- obsolete
-./lib/autoconf/programs.m4:716: _AC_PROG_LEX is expanded from...
-./lib/autoconf/programs.m4:709: AC_PROG_LEX is expanded from...
-configure.ac:336: the top level
-configure.ac:361: warning: The macro `AC_GNU_SOURCE' is obsolete.
-configure.ac:361: You should run autoupdate.
-./lib/autoconf/specific.m4:312: AC_GNU_SOURCE is expanded from...
-m4/gnulib-comp.m4:34: gl_EARLY is expanded from...
-configure.ac:361: the top level
-configure.ac:361: warning: AC_COMPILE_IFELSE was called before AC_USE_SYSTE=
-M_EXTENSIONS
-./lib/autoconf/specific.m4:312: AC_GNU_SOURCE is expanded from...
-m4/gnulib-comp.m4:34: gl_EARLY is expanded from...
-configure.ac:361: the top level
-configure.ac:361: warning: The macro `AC_HELP_STRING' is obsolete.
-configure.ac:361: You should run autoupdate.
-./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
-m4/threadlib.m4:38: gl_THREADLIB_EARLY_BODY is expanded from...
-m4/threadlib.m4:31: gl_THREADLIB_EARLY is expanded from...
-m4/gnulib-comp.m4:34: gl_EARLY is expanded from...
-configure.ac:361: the top level
-configure.ac:372: warning: The macro `AC_GNU_SOURCE' is obsolete.
-configure.ac:372: You should run autoupdate.
-./lib/autoconf/specific.m4:312: AC_GNU_SOURCE is expanded from...
-configure.ac:372: the top level
-configure.ac:423: error: possibly undefined macro: AC_CHECK_HEADERS
-      If this token and others are legitimate, please use m4_pattern_allow.
-      See the Autoconf documentation.
-configure.ac:514: error: possibly undefined macro: AC_LINK_IFELSE
-configure.ac:1608: error: possibly undefined macro: AC_LANG_CALL
-autoreconf: error: /usr/bin/autoconf failed with exit status: 1
-./bootstrap: autoreconf failed
+- LoaderDevicePartUUID: contains the partition UUID of the
+  EFI System Partition (ESP).  This is used by
+  systemd-gpt-auto-generator [1] to find the root partitions (and others
+  too), via partition type IDs [2].
 
-Adrian
+This module is only available on EFI platforms.
 
---=20
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer
-`. `'   Physicist
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+[0] https://systemd.io/BOOT_LOADER_INTERFACE/
+[1] https://www.freedesktop.org/software/systemd/man/systemd-gpt-auto-generator.html
+[2] https://uapi-group.org/specifications/specs/discoverable_partitions_specification/
+
+Signed-off-by: Oliver Steffen <osteffen@redhat.com>
+---
+ grub-core/Makefile.core.def |   6 +
+ grub-core/commands/bli.c    | 213 ++++++++++++++++++++++++++++++++++++
+ include/grub/efi/api.h      |   5 +
+ 3 files changed, 224 insertions(+)
+ create mode 100644 grub-core/commands/bli.c
+
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 71093a100..cdfa2d101 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -2548,3 +2548,9 @@ module = {
+   common = commands/i386/wrmsr.c;
+   enable = x86;
+ };
++
++module = {
++  name = bli;
++  efi = commands/bli.c;
++  enable = efi;
++};
+diff --git a/grub-core/commands/bli.c b/grub-core/commands/bli.c
+new file mode 100644
+index 000000000..10993222d
+--- /dev/null
++++ b/grub-core/commands/bli.c
+@@ -0,0 +1,213 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2023  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ *
++ *  Implementation of the Boot Loader Interface.
++ */
++
++#include <grub/charset.h>
++#include <grub/efi/api.h>
++#include <grub/efi/disk.h>
++#include <grub/efi/efi.h>
++#include <grub/err.h>
++#include <grub/extcmd.h>
++#include <grub/gpt_partition.h>
++#include <grub/misc.h>
++#include <grub/mm.h>
++#include <grub/partition.h>
++#include <grub/types.h>
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++#define MODNAME "bli"
++
++static const grub_efi_guid_t bli_vendor_guid = GRUB_EFI_VENDOR_BOOT_LOADER_INTERFACE_GUID;
++
++static char *
++machine_get_bootdevice (void)
++{
++  grub_efi_loaded_image_t *image;
++
++  image = grub_efi_get_loaded_image (grub_efi_image_handle);
++  if (image == NULL)
++    return NULL;
++
++  return grub_efidisk_get_device_name (image->device_handle);
++}
++
++static grub_err_t
++get_part_uuid (grub_device_t dev, char **part_uuid)
++{
++  grub_err_t status = GRUB_ERR_NONE;
++  grub_disk_t disk;
++  struct grub_gpt_partentry entry;
++  grub_gpt_part_guid_t *guid;
++
++  if (dev == NULL || dev->disk == NULL || dev->disk->partition == NULL)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid device"));
++
++  disk = grub_disk_open (dev->disk->name);
++  if (disk == NULL)
++    {
++      status = grub_errno;
++      grub_dprintf (MODNAME, "Error opening disk\n");
++      return status;
++    }
++
++  if (grub_strcmp (dev->disk->partition->partmap->name, "gpt") != 0)
++    {
++      status = grub_error (GRUB_ERR_BAD_PART_TABLE,
++			   N_("this is not a GPT partition table"));
++      goto fail;
++    }
++
++  if (grub_disk_read (disk, dev->disk->partition->offset,
++		      dev->disk->partition->index, sizeof (entry), &entry) != GRUB_ERR_NONE)
++    {
++      status = grub_errno;
++      grub_dprintf (MODNAME, "%s: Read error\n", dev->disk->name);
++      goto fail;
++    }
++
++  guid = &entry.guid;
++  *part_uuid = grub_xasprintf (
++      "%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
++      grub_le_to_cpu32 (guid->data1), grub_le_to_cpu16 (guid->data2),
++      grub_le_to_cpu16 (guid->data3), guid->data4[0], guid->data4[1],
++      guid->data4[2], guid->data4[3], guid->data4[4], guid->data4[5],
++      guid->data4[6], guid->data4[7]);
++  if (*part_uuid == NULL)
++    status = grub_errno;
++
++ fail:
++  grub_disk_close (disk);
++
++  return status;
++}
++
++static grub_err_t
++set_efi_str_variable (const char *name, const grub_efi_guid_t *guid,
++                      const char *value)
++{
++  grub_size_t len, len16;
++  grub_efi_char16_t *value_16;
++  grub_err_t status;
++
++  len = grub_strlen (value);
++
++  /* Check for integer overflow */
++  if (len > GRUB_SIZE_MAX / GRUB_MAX_UTF16_PER_UTF8 - 1)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("data too large"));
++
++  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
++
++  value_16 = grub_calloc (len16 + 1, sizeof (value_16[0]));
++  if (value_16 == NULL)
++    return grub_errno;
++
++  len16 = grub_utf8_to_utf16 (value_16, len16, (grub_uint8_t *) value, len, NULL);
++  value_16[len16] = 0;
++
++  status = grub_efi_set_variable_with_attributes (name, guid,
++			(void *) value_16, (len16 + 1) * sizeof (value_16[0]),
++			GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS
++			| GRUB_EFI_VARIABLE_RUNTIME_ACCESS);
++  if (status != GRUB_ERR_NONE)
++    grub_dprintf (MODNAME, "Error setting EFI variable %s: %d\n", name, status);
++
++  grub_free (value_16);
++
++  return status;
++}
++
++static grub_err_t
++set_loader_info (void)
++{
++  return set_efi_str_variable ("LoaderInfo", &bli_vendor_guid, PACKAGE_STRING);
++}
++
++static grub_err_t
++set_loader_device_part_uuid (void)
++{
++  grub_err_t status = GRUB_ERR_NONE;
++  char *device_name = NULL;
++  grub_device_t device;
++  char *part_uuid = NULL;
++
++  device_name = machine_get_bootdevice ();
++  if (device_name == NULL)
++    return grub_error (GRUB_ERR_BAD_DEVICE, N_("unable to find boot device"));
++
++  device = grub_device_open (device_name);
++  if (device == NULL)
++    {
++      status = grub_errno;
++      grub_dprintf (MODNAME, "Error opening device: %s", device_name);
++      goto fail;
++    }
++
++  status = get_part_uuid (device, &part_uuid);
++
++  grub_device_close (device);
++
++  if (status == GRUB_ERR_NONE)
++    status = set_efi_str_variable ("LoaderDevicePartUUID",
++				   &bli_vendor_guid,
++				   part_uuid);
++
++ fail:
++  grub_free (part_uuid);
++  grub_free (device_name);
++  return status;
++}
++
++static grub_err_t
++grub_cmd_bli (grub_extcmd_context_t ctxt __attribute__ ((unused)),
++	      int argc __attribute__ ((unused)),
++	      char **args __attribute__ ((unused)))
++{
++  grub_err_t status;
++
++  status = set_loader_info ();
++  if (status != GRUB_ERR_NONE)
++    return status;
++
++  status = set_loader_device_part_uuid ();
++  if (status != GRUB_ERR_NONE)
++    return status;
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_extcmd_t cmd;
++
++GRUB_MOD_INIT (bli)
++{
++  grub_dprintf (MODNAME, "%s got here\n", __func__);
++  cmd = grub_register_extcmd (
++	  "bli",
++	  grub_cmd_bli,
++	  0,
++	  NULL,
++	  N_("Set EFI variables according to Boot Loader Interface spec."),
++	  NULL);
++}
++
++GRUB_MOD_FINI (bli)
++{
++  grub_unregister_extcmd (cmd);
++}
++
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index ad2680341..2835b4098 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -374,6 +374,11 @@
+     { 0xac, 0x74, 0xca, 0x55, 0x52, 0x31, 0xcc, 0x68 } \
+   }
+ 
++#define GRUB_EFI_VENDOR_BOOT_LOADER_INTERFACE_GUID \
++  { 0x4a67b082, 0x0a4c, 0x41cf, \
++    {0xb6, 0xc7, 0x44, 0x0b, 0x29, 0xbb, 0x8c, 0x4f } \
++  }
++
+ struct grub_efi_sal_system_table
+ {
+   grub_uint32_t signature;
+-- 
+2.39.2
+
 
