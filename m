@@ -1,110 +1,104 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pTyEn-0000FF-9c
-	for mharc-grub-devel@gnu.org; Sun, 19 Feb 2023 23:57:17 -0500
+	id 1pTzmv-00054b-LW
+	for mharc-grub-devel@gnu.org; Mon, 20 Feb 2023 01:36:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <MChang@suse.com>) id 1pTyEj-0000Et-1l
- for grub-devel@gnu.org; Sun, 19 Feb 2023 23:57:13 -0500
-Received: from mail-am0eur02on2057.outbound.protection.outlook.com
- ([40.107.247.57] helo=EUR02-AM0-obe.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <MChang@suse.com>) id 1pTzms-000544-4u
+ for grub-devel@gnu.org; Mon, 20 Feb 2023 01:36:34 -0500
+Received: from mail-vi1eur04on2051.outbound.protection.outlook.com
+ ([40.107.8.51] helo=EUR04-VI1-obe.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <MChang@suse.com>) id 1pTyEg-0002pn-Jk
- for grub-devel@gnu.org; Sun, 19 Feb 2023 23:57:12 -0500
+ (Exim 4.90_1) (envelope-from <MChang@suse.com>) id 1pTzmp-0001An-VF
+ for grub-devel@gnu.org; Mon, 20 Feb 2023 01:36:33 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=O8j8gQH8z2vlJdNdyvmChijjUCZMiyUKISAK2vzvCGj5jcb4kyRWmDQ0yOKNTCzJPRZxsqcNU1zi9B2EoKx18GlNlJPqHNeBeubJBMF/OQmZZhRMWCoiw+b1ZwwdM40OHVFpIu8hyjeUzBYHAD9dCszEUmJgUyrEJ88jWlERHPDnKn4NhIaniCM8ZCeoQXS+YVRP97Y2AOkGGorbCAsCNDVzeHztD2Jjscu/XXs11Bj0mQSQBg+YjMctRRLC6/n3MRb+4lF+/S8VLPo6E8FoHq3TZWSNUMbz2cfFqqc+bXY0RB54qhNmpbT66jTrKnUynGBu8HBuqPFu019keuNPog==
+ b=aUvtMmv6Ie0yL7utj2ZPSBgX/UveJijn9YPaA/HRtnalAIW2R3xDAu//9J0b4to/SXQFs0r4u77VrQyN2xcYVxciGwzPle3jSyvxXvmhSD/aM+O2JMwVdxBJ5QoFDzl0nN9GeK408eImIWY5QseJ2nhVChgDZF55KC6/b8RA+v5oJBLoKJjD+whaiuqBjCBuDlMF3IaqJuPIepbAacARD9/dvn4TqCO2I21q3ClNtrGcZK1EkENFLhatDwN9pslIhVD/XMJDQ3F35rerXzJFDnOOMe4+P/NAm4SezF7vAS2XL9tROzqE7xAg1kIPiGmoXDBaG1B2Iieo4hNyeC6iqA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=L4zXGwHKWOSNdctiIwdoth6mMbb595wP2oS3Z/YTOrQ=;
- b=Yb9D7TYfUhHjbT4Q0csHiOkQn9m9W2XNYBOO6vKV3Ry4Y+eAS66rZIg1wbawdARG7KzZT4r/wYAARX4bI9V5kTgMjNHDFmdME75RtqvTrcOm2pTt4IAzRGBd3W/V5B4dPwXu7bCn30zoQXS2onzHgcqhsXVHIJ003rzv+NkR/tF8eI+Jw8MQ5BH68Yh6jxRFjJqoUlFKLfFXgaKoH2zC5HjuXfKI8n1JPPIAFE6X9b6QBoLYzqZy6e0xnkZ6r3MtBSWNXv7ilcIMKTMFi9bubuzpmDy4PE4jSXUaoGUQzkJBRNyapHF6S7RMj7vnrIiftM630ibwIu0SqX84VEAtwQ==
+ bh=B8F5oIwP8/fuOTy2dtIMAU4uynHXPWVI77DbckjWv6w=;
+ b=LhBj/0MJNlVR4l45xb7vftHqCin00tLt6jWF6PuTt5CNtrQyfmjRHjLsnnLGs/jkc/K1VjG+5EKOfiGiZqd8KqwKc16bY1UJuCViPzO7GrtNPEQMHcGBrKj7ci0hkS3RSvqsPG95l+e1e/NA8hdFTzoWagetnvMSk3FzeZQE6svYolHMFq0JW3ELrTo7wLl5A8T2+Qin4CoKfvIdz9bGBFAO7yTEEpbyKJnFmCerU0pSihvww7RpLHiVp2iwMG6VYMUFdjCNmTJ75uxvH1ClW8ftQH4/x7l5TWznkcLRr2gByGcNrABtN9zLgNOWpZBEPbSM3SRjWlgDCYqL/Vg4nw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
  dkim=pass header.d=suse.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=L4zXGwHKWOSNdctiIwdoth6mMbb595wP2oS3Z/YTOrQ=;
- b=RJX9BxDn0IOhV7DvShj2Vmgil9BKBbcSzKwxQKrYJYxU/Py1I4ip/oqi55iP6UOPG0GFC70ZrOCmzzda+g+hiYI20JqRbQf88U6bfC4pWcyytlT9ggBb+AStcwfobSF8FEMKOGWZYsvZMmWMgCDGvfwJboCiZ9ldKez2FHZU3VzKgMr+zBV9RBhrm23EBCEgkYgBU9if4OJwQ7HJfknNe35zhXBGIcdbPRRYOK+Bgr118LQHFrer3zratSLFYzt9uuvsLeDV9kSyIfzMfPWnfDTsqokQ5qN/R32mRdxG8byW8Fat1zYKqIQ0Oc/6Hka/PQUZHI6w0FFdNrJ3GHXYRw==
+ bh=B8F5oIwP8/fuOTy2dtIMAU4uynHXPWVI77DbckjWv6w=;
+ b=TpLRWNJX4mRQLLNNtlxCZOH/ytShcPio7yF0amCUWpPl0u/GTKcewauQHWhyY0WeNXnnj+BX2KBfb/TCHo7mfAoqyQpM4Ag3Epo/6H7rDkNgkUgXAsjdRl0CDhjFF7UBvS5PdLRkp/UOmg3TWkkN6VK+bKOGtsHvIZQHK6esfrcCIfcJOuPAQ3Rzucnkn9lc6osd0e4fwzll+n3gPoU+1lfJnLsPs8sABVNP8vo9opd8psC3Daa7xYi+NhH+y0yu2HkjEmXYYKXCq3Ikhp4JeCDC2xNFCpNGxniXXrEX9u46iMzT3AkhskLkCqXed0JeqKdm5G8NJOg13NApY+uKJw==
 Authentication-Results: dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=suse.com;
 Received: from DU2PR04MB9081.eurprd04.prod.outlook.com (2603:10a6:10:2f0::13)
- by AM9PR04MB8747.eurprd04.prod.outlook.com (2603:10a6:20b:408::11)
+ by DB8PR04MB7132.eurprd04.prod.outlook.com (2603:10a6:10:12e::16)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.6111.20; Mon, 20 Feb
- 2023 04:57:06 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.6111.19; Mon, 20 Feb
+ 2023 06:36:25 +0000
 Received: from DU2PR04MB9081.eurprd04.prod.outlook.com
  ([fe80::298c:3cad:5c55:4b5e]) by DU2PR04MB9081.eurprd04.prod.outlook.com
  ([fe80::298c:3cad:5c55:4b5e%4]) with mapi id 15.20.6111.019; Mon, 20 Feb 2023
- 04:57:06 +0000
-Date: Mon, 20 Feb 2023 12:57:01 +0800
+ 06:36:25 +0000
+Date: Mon, 20 Feb 2023 14:36:18 +0800
 From: Michael Chang <mchang@suse.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH v2] tpm: Disable tpm verifier if tpm is not present
-Message-ID: <20230220045701.h2tf5q3jzcsyurim@lore>
-References: <20221007053710.18345-1-mchang@suse.com>
- <20221014094001.dqoncqektby34etb@tomti.i.net-space.pl>
- <20221017051908.GA21185@mazu>
- <20221124160448.zzcuix5atyhggj7j@tomti.i.net-space.pl>
- <20221125070048.GA5792@mazu>
- <20221129151148.rwt2rfwql2ufhfew@tomti.i.net-space.pl>
+Cc: Stefan Berger <stefanb@linux.ibm.com>
+Subject: [PATCH v3] tpm: Disable tpm verifier if tpm is not present
+Message-ID: <20230220063618.tdyhtvfkgrgiln54@lore>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20221129151148.rwt2rfwql2ufhfew@tomti.i.net-space.pl>
-X-ClientProxiedBy: FR2P281CA0102.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:9c::16) To DU2PR04MB9081.eurprd04.prod.outlook.com
+X-ClientProxiedBy: FR3P281CA0201.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:a5::13) To DU2PR04MB9081.eurprd04.prod.outlook.com
  (2603:10a6:10:2f0::13)
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DU2PR04MB9081:EE_|AM9PR04MB8747:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6f989f61-ac2a-48e8-9db4-08db12fee977
+X-MS-TrafficTypeDiagnostic: DU2PR04MB9081:EE_|DB8PR04MB7132:EE_
+X-MS-Office365-Filtering-Correlation-Id: 72d30e30-ae32-4787-57af-08db130cc829
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: h85cLhB6yqk1q/whcPjk34ki7Zo9fz6cQBGzFFcQq0vNOobl/eZKWi2g2cJSJ70PvqylgOhm0H0k4bjQShMZH7iDoPutXDFRjq+Hc7QBq/W4QufT+lYvTgs+TYEctoqY0gSbJRs2mcEQzh6ciMUQUBLp9fgiT9fJVFxV+aNzSEpz0TcKt20ndI++5DgqSBl6Y6Qk6jerAXlFiF9ZMARDHLhN0gQ+ofPEuejTGNIRjFeymHzGqpzHzkCnOgAwoPenr5oTmJc9Gg9lcj6KS8UI1wEm3L/LI+XoSHTrdK2bGI5LQQ37mbKA7iwRlrVlXgLsTS+H5Myyde7f+cgDuYkktuEYu/cWe7+eFukkEq5WltCjRqc9qOU9Z2YgcQbNR2usqWde4l1dkt4ojMXqfgOMZko5Yp4TfI5/Lefons4OeyxZoxwet4SY57t1GJkfZnbgbeZKIpTIYQ4d3tJsKu5UAJYw6mAQ4xvXnfHS8yaHN38b5j089EaLZHdsVt22RV+KKtHUvW7EIB1vz256OkKXTqkWKL9WyPYS44rI58FJnthAWKLoxVhFDhnj6rptmp7qVNZVPp4kMUl0whES3MIzweCdeqpJNbl+sKed94cgeuzFjbRypInB20WGJCAGGQfMKvnOEiWlK5WZ/hib4KRbPEcvSoL/ASCGSuPtK8CsNB0=
+X-Microsoft-Antispam-Message-Info: XjvIyXRuN8EXtbXLgj0l56fgKB9hbOzxTyyjM9h7h5CMfMKDnr3Scn64Hx0/KjZfCy9hlKhpDgCu8aWlTeghe2lfYjeS/EZ2if+gERv4+1q9yb1H6PhQUnlauJoUi/RRDDKQx8uVcxOT8HGLLuMH+m7hny+qRXyTz49QTTnwKb63N85P+VnGhF8WWE/f3m/H3Yf4uqNo2u1MhXr92W7fTpAf/n2VWjFN+mUU0eCZXkGHNaSHFaicrl/Sz5Mo+pDDkCfyFUTHgKGcqFNIOApzoq2x1o8K1s/MGEk7UN6tbKwTed+gZoHQ8cvO+LKRTJ9r7agXg1eAPrCFpnRsSToFXqLjnRJNTV7wE3SoF2qijzda2T60U24u6FQp7ap02oxEYsSVGXJBbt9BGnQQCIB9Cep8TVKmdqKsN0Kg3lOPTWgzHGxeFqaixpS8gIFFEpikl+Swmbm1fO6ZnPk+y+vZoN7PxBKf2HpbNx2jCnBmdVOrCZ6S1Cg+19lZ66tLe52sBQsdg3doN6nvMcZD6EekmrsuNpvdeeoEfeHg2ST2NYY3jCpk/+cPCC5BllQ0e7Bpoj5i6uyUi4qY2/CKXXcYtS19TWzFH5U7k9vkmjLiD/9bJR6HFtB64+cATBza2RPpxlMXnJ5ddD+t0ln44wjn7Q==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DU2PR04MB9081.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230025)(7916004)(39860400002)(136003)(346002)(396003)(366004)(376002)(451199018)(5660300002)(8936002)(83380400001)(316002)(6916009)(8676002)(41300700001)(478600001)(66556008)(66476007)(66946007)(6512007)(1076003)(6506007)(6666004)(9686003)(186003)(2906002)(66899018)(966005)(6486002)(38100700002)(86362001)(33716001);
+ SFS:(13230025)(7916004)(136003)(396003)(376002)(366004)(39860400002)(346002)(451199018)(33716001)(8936002)(5660300002)(86362001)(41300700001)(6486002)(1076003)(6916009)(186003)(4326008)(83380400001)(2906002)(66476007)(316002)(9686003)(6512007)(66946007)(66556008)(6666004)(8676002)(6506007)(478600001)(38100700002);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?bAef9uiHOx5YzMFhd4sZUjkRjfknVIblu41VG+LIxhesN1o09AzLT0vRSPYb?=
- =?us-ascii?Q?cSTpVx7q770I9MV78q3mzUfjuWVNMI41H2+S33CrqoXC7N5HFQoFUnTf97QB?=
- =?us-ascii?Q?sEDSnT98Q7nsFXxHC2t8qiCZFU+y7ULgNMagHT1/4EQI/29AlfMzRs8gDEji?=
- =?us-ascii?Q?aE1rH5VAElhzscqmjUJggHQtt8ZLsOJ0zX3csFgDK38QPSnvwZb8J3wFEOpq?=
- =?us-ascii?Q?9PJOdjC0QwQtFq2azNsGY+fufhYPYSz+LJHPTG8YN8F9SAVPOj3Yz2JiKl9E?=
- =?us-ascii?Q?NfV4Nt4grf2XOu1hOBrz2Y2I0Tfbv3F2ijW/TQy0xPGxEfIV+mv5ijBzDeba?=
- =?us-ascii?Q?1XQklkGSc6SVvs2Ji4/iAQpbRnaDC7Hfv0GKB3mSI7y3F/BxFoStiklXXekP?=
- =?us-ascii?Q?Qz6b3GQkiBsVPRp5tIilOGMidzog22OdjHerxAHTlpMpTEXHrB/yef6q5Edn?=
- =?us-ascii?Q?J0VoHlNVnsct1vcqt6pN68warPP0eOcIWVtWhPE6q94lm8VuaUO0gNUM4Qt3?=
- =?us-ascii?Q?eDI5XpUyA0Odcmcf544wbHs/bMEM4Id/taCxSElwKzD6NvBHfk5HS1rEdu7E?=
- =?us-ascii?Q?f0f7q8kfAM1Dm2w/nSHALPSua6MtG10+7hg5BY9R+wZsofARGk8WxYJ5usRv?=
- =?us-ascii?Q?CMY2uXDn5q9MsT5ZW1bc2tPvhw6xtaw/cy+0G7FR+Zn+ycm6ji4tJs/7A0ea?=
- =?us-ascii?Q?RrExfsbA95n9wj9qQ6w1WcX18P5ChTz6DEzFbU25hsu2icGfM6sj6ISzYGg+?=
- =?us-ascii?Q?HOY86Jwj1TZDG8OewvD9rYrX64Yp0Nk1kEQaaY8npDDle45WaLXNvSLyZcOD?=
- =?us-ascii?Q?RUMJIjmE6YfDLP0d/thZ1aYvGpOkdCeNMu78SkjgM33IW9Upq2hm/VqjevSd?=
- =?us-ascii?Q?kw691Y+N5GHMwbWRO5ATFngOms7HcAcGNm+h9LHEDGo5s+uZTGBdSzdhhgf2?=
- =?us-ascii?Q?JfCYfqPMi8t++94DkmkmK5GTY0n3GuzmZ9hIEAHEFoZzkMG4StF4kBVUiwVw?=
- =?us-ascii?Q?7/BRyq+GWxj4W8YaseYTn3uq7sCCoAaWVXU0EI6dwE6Wh+HL7axRx/QZTb3p?=
- =?us-ascii?Q?5S+mGhm3OZ8VCAtwC/qj6B5/qCBi1cn2vfqaL//dF3vE8Pn9w1nLOqpqNUGm?=
- =?us-ascii?Q?AmRLfp2uxDeUeZRGZ/lYvbJPQFCOSwhkzXtvZghz7EbDGTF05ZpZ+0etrkNY?=
- =?us-ascii?Q?Ys8f0OJe3ugHTA+0cqb6HFIigYNSmVcdjbLVV0QJdeHJl1RMKrcCFJxRVM+T?=
- =?us-ascii?Q?rZt01TBaX1z7ckGefXHV8qGejmFM/gU7X20LKVZkcBVQz5vNAqmvWEYwF8kW?=
- =?us-ascii?Q?WSFA4CHK5BLbM0dAeVj1qXekWEhhoEaqMsyl+sdxDfvwaPyk9H7nO9xtiyja?=
- =?us-ascii?Q?c7AlJ77C3SUiW7F4PJzWfSxLgkaGdUCzanvWypdvos2SFzgX/5FE9jK/EG5G?=
- =?us-ascii?Q?BEt38hpBUiDZ97p5aSAahrGqb7O0qp42So7/A+Qk3/cfNEhroqq7fveBZHbS?=
- =?us-ascii?Q?9iKuVuW76d2YVmSEnnWETH3ouFyLfcRlr5xcq1Tjie4BUywUlA5iNSlBmprF?=
- =?us-ascii?Q?u0nrDHEbEf3nsy58u+z69l07VtlHmxnoUlmcT2grN61N0KlVpdDVKDQ4ft5d?=
- =?us-ascii?Q?TgMIT+msIcqfuVeSBPxoJt5NhVdk9Iy4czCCfnWrPE2t?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?OaN160oZh+LSpFpDYmQ5bRe3V1VPQ73FpOgY1kvoW6Tlu8GGVOVCv7ralzGN?=
+ =?us-ascii?Q?8z3iTim6LYT8Tjqpi1/WXLRqYKjLjomxhhnLJ6DlDHkwLS5DCfPMqWtKM+Iy?=
+ =?us-ascii?Q?5V921Z6QhUkv11ztlxdALsero8/i+yN1GRFp3Ms1E+/qRMc3M5nIf40umekh?=
+ =?us-ascii?Q?B/Mwd/WTZ7GsO4SlInYZnmC1KYVn7JIUGsMStbhWaUgIl8pw5OFg9ztDhSsW?=
+ =?us-ascii?Q?tawhIW0g/sqBvgPGh8RZocPSQ72oUtnaLRr5hCFb29Np+ETi73YzIhO5NDiz?=
+ =?us-ascii?Q?85x2iz2PDCaLq6uLScFb6wGrcMYtJxbLV+eMBTxymVmII/SRZNE5KdqzbZ3K?=
+ =?us-ascii?Q?4/3FrrhYxEUz+nNGmCjKHZOgySErC/H3ebwHNXIPZGRIn1kIwe/vB4257zzq?=
+ =?us-ascii?Q?g9skFPP/4oH3cruocu4KFrj/2zLoPtbBYqJ12lpPmokSrDDVKGIH1yeT2eHE?=
+ =?us-ascii?Q?OfbwkrhkSGy4q8VSq++WKMBJwsSqUIMA4opD7DxjyT+v/ZPyVy6nfhunWOSG?=
+ =?us-ascii?Q?mmsnqvjLR7gz+sEwveOVdygKWZ7KH2PDkfaCCt58uya5HOysxHAX9QgHz5eb?=
+ =?us-ascii?Q?cW+xZUgFjLb7+p5Ye8uoNWepo+CCcuSG4jp0hnGdu77SJqeNN3c7nRoUDh9j?=
+ =?us-ascii?Q?n1FOG1vrHy65TwNX2HQc547gpf1peT4L8nEBactfFYFWqDDIVyx92oHceCwz?=
+ =?us-ascii?Q?uYCpB8GkWPKcWe0ldlVkxNRSeZ5w59UDthWlJ1h7K/u/9t8RGtF2T7cFNg1Y?=
+ =?us-ascii?Q?Y58wr74vp/9/isqLnBldZsitfqJq8Ez/cX6IjLanMneEm/h0KcHA/IZFe6T7?=
+ =?us-ascii?Q?fKcNII1sfxitXI1XzZ/+jOcIqPJaNE59GrJ9m10zJd6Etk3E6fH4izKpFlcB?=
+ =?us-ascii?Q?eDu6E7sMGzSLyYDm7rZUPOw9+gxcbHsw97m1vK16A4+9PcZpKCrO9SdCmSyc?=
+ =?us-ascii?Q?IxM9e5P5FoWmmZlO8HqAZDV4bg9N/3mo3BInzdK2VL3eVb78OSbesC+fTTwg?=
+ =?us-ascii?Q?LFuljCC6MnpqUMDWNuG0EjwMt66DtF4x+HfGLJIpJyzJlMiAGc+8EChR2mP6?=
+ =?us-ascii?Q?zl+BvylDgxSqiQSzV1b7O09OTx38GYlXgxLnk8lXQSpcvyCx7J7NdMz/EH0n?=
+ =?us-ascii?Q?9AaALV7yXMOe/VgxRiJa4iiQDaxVtV2MZOTZo6RnQizT4dYGSoex2HYpzvm1?=
+ =?us-ascii?Q?OLdwfMgyLgKrz++OvqdKIsCJ26xaRIOgZXt1QvzvhwuvO1LMqwVPR39iLiUe?=
+ =?us-ascii?Q?gmVJujsSIjdwmqkMyaaG054TcTtJrcwVe4yHJwIDFhpk9gt5vDJd0FLGJwS1?=
+ =?us-ascii?Q?ns6QLZM9xAweGaU/Nz/yWbKeHsAYSDajBQLoM+8PfbTA/RKL4f6/savViu3C?=
+ =?us-ascii?Q?qfKdFlSP5QRt+B20JxZ98OvGopF/fyZo+g77nfqSoZCXi8q+47/Ms4dVHB6G?=
+ =?us-ascii?Q?uIR9ydWhMtLJVR5uACgea18J/EimPTkLahYyBT4AtrCvxm9DcAJZidL8OmK6?=
+ =?us-ascii?Q?nw+PjlwScBIibgGqlYbLLCtEZWHwmh8UgNpklueNIWD1sqQfCD6ZX9fDmxZ4?=
+ =?us-ascii?Q?Ebol1b07q0CUZG1bTar0Rb5edAyQ0tTsSp8MPiOeQGOeQ+CPHrhm1S+fMQQH?=
+ =?us-ascii?Q?fZQnPAbRodKYDe57zVLRjBlIDi1AgEfut/gZlVYEEK2d?=
 X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6f989f61-ac2a-48e8-9db4-08db12fee977
+X-MS-Exchange-CrossTenant-Network-Message-Id: 72d30e30-ae32-4787-57af-08db130cc829
 X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB9081.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Feb 2023 04:57:05.9260 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Feb 2023 06:36:25.3773 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ocguj5E5xYWctlX43LiS/9hvAe6FlkOSBJ55aE43xtBlMrz/Jj1rHD7rTYCD3VHL
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8747
-Received-SPF: pass client-ip=40.107.247.57; envelope-from=MChang@suse.com;
- helo=EUR02-AM0-obe.outbound.protection.outlook.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: mwlUQWKlkq2+ghXXHGCwIAgWKJ1TyHW5y361kdI1CyJM6Do14jR5jEmuEHyvR6zB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR04MB7132
+Received-SPF: pass client-ip=40.107.8.51; envelope-from=MChang@suse.com;
+ helo=EUR04-VI1-obe.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -124,69 +118,141 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Feb 2023 04:57:13 -0000
+X-List-Received-Date: Mon, 20 Feb 2023 06:36:36 -0000
 
-On Tue, Nov 29, 2022 at 04:11:48PM +0100, Daniel Kiper wrote:
-> On Fri, Nov 25, 2022 at 03:00:48PM +0800, Michael Chang via Grub-devel wrote:
-> > On Thu, Nov 24, 2022 at 05:04:48PM +0100, Daniel Kiper wrote:
-> > > On Mon, Oct 17, 2022 at 01:19:08PM +0800, Michael Chang via Grub-devel wrote:
-> > > > On Fri, Oct 14, 2022 at 11:40:01AM +0200, Daniel Kiper wrote:
-> > > > > On Fri, Oct 07, 2022 at 01:37:10PM +0800, Michael Chang via Grub-devel wrote:
-> > > > > > This helps to prevent out of memory error when reading large files via disabling
-> > > > > > tpm device as verifier has to read all content into memory in one chunk to
-> > > > > > measure the hash and extend to tpm.
-> > > > >
-> > > > > How does this patch help when the TPM is present in the system?
-> > > >
-> > > > If the firmware menu offers option to disable TPM device, then this
-> > > > patch can be useful to get around 'out of memory error' through
-> > > > disabling TPM device from firmware in order to make tpm verifier won't
-> > > > be in the way of reading huge files.
-> > > >
-> > > > This is essentially a compromised solution as long as tpm module can be
-> > > > a built-in module in signed image and at the same time user may come
-> > > > across the need to open huge files, for eg, loopback mount in grub for
-> > > > the rescue image. In this case they could be opted in to disable tpm
-> > > > device from firmware to proceed if they run into out of memory or other
-> > > > (slow) reading issues.
-> > >
-> > > I think I would prefer something similar to this [1] patch. Of course
-> > > if [1] is not enough...
-> >
-> > The tpm verifier attempts to set GRUB_VERIFY_FLAGS_SINGLE_CHUNK for all
-> > incoming files, which gets loaded into memory in its entirety as an
-> > duplicated copy to disk files. The overhead is too huge to some low
-> > profile hardwares with smaller memory or when the boot path has to cover
-> > very large files, hence the out of memory error.
-> >
-> > I think it inevitable to use GRUB_VERIFY_FLAGS_SINGLE_CHUNK as tpm
-> > measures and extends file intergrity. But we ought to avoid the overhead
-> > when TPM device is not present or disabled by the user.
-> >
-> > The patch [1] seems to deal with the tpm error which prevents a file
-> > from being opened, which is orthogonal to the memory allocation issue in
-> > the common verifier before tpm doing measurement.
-> 
-> This is what I expected. So, that is why I said "Of course if [1] is not
-> enough..."... :-) Now I think it would be nice if TPM verifier is
-> disabled when the TPM device is broken/disabled/... and/or somebody sets
-> a separate environemnt variable in the GRUB. WDYT?
+This helps to prevent out of memory error when reading large files via
+disabling tpm device as verifier has to read all content into memory in
+one chunk to measure the hash and extend to tpm.
 
-I'm not sure if a separate environment a good idea, because it would
-expose the funtion to disable verifier in a way much readily accessible
-through one of grub command line interface, grub.cfg and grubenv file so
-that the intention have to be very carefully reviewed here.
+For ibmvtpm driver support this change here would be needed. It helps to
+prevent much memory consuming tpm subsystem from being activated when no
+vtpm device present.
 
-Thanks,
-Michael
+Signed-off-by: Michael Chang <mchang@suse.com>
+Signed-off-by: Stefan Berger <stefanb@linux.ibm.com>
+---
+ grub-core/commands/efi/tpm.c          | 37 +++++++++++++++++++++++++++
+ grub-core/commands/ieee1275/ibmvtpm.c | 20 +++++++--------
+ grub-core/commands/tpm.c              | 11 ++++++++
+ include/grub/tpm.h                    |  1 +
+ 4 files changed, 59 insertions(+), 10 deletions(-)
 
-> 
-> Daniel
-> 
-> [1] http://git.savannah.gnu.org/gitweb/?p=grub.git;a=commit;h=a4356538d03c5a5350790b6453b523fb9214c2e9
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+diff --git a/grub-core/commands/efi/tpm.c b/grub-core/commands/efi/tpm.c
+index ae09c1bf8..e1f343fea 100644
+--- a/grub-core/commands/efi/tpm.c
++++ b/grub-core/commands/efi/tpm.c
+@@ -287,3 +287,40 @@ grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
+   else
+     return grub_tpm2_log_event (tpm_handle, buf, size, pcr, description);
+ }
++
++int
++grub_tpm_present (void)
++{
++  grub_efi_handle_t tpm_handle;
++  grub_efi_uint8_t protocol_version;
++
++  if (!grub_tpm_handle_find (&tpm_handle, &protocol_version))
++    return 0;
++
++  if (protocol_version == 1)
++    {
++      grub_efi_tpm_protocol_t *tpm;
++
++      tpm = grub_efi_open_protocol (tpm_handle, &tpm_guid,
++				    GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
++      if (!tpm)
++	{
++	  grub_dprintf ("tpm", "Cannot open TPM protocol\n");
++	  return 0;
++	}
++      return grub_tpm1_present (tpm);
++    }
++  else
++    {
++      grub_efi_tpm2_protocol_t *tpm;
++
++      tpm = grub_efi_open_protocol (tpm_handle, &tpm2_guid,
++				    GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
++      if (!tpm)
++	{
++	  grub_dprintf ("tpm", "Cannot open TPM protocol\n");
++	  return 0;
++	}
++      return grub_tpm2_present (tpm);
++    }
++}
+diff --git a/grub-core/commands/ieee1275/ibmvtpm.c b/grub-core/commands/ieee1275/ibmvtpm.c
+index 239942d27..e01759c17 100644
+--- a/grub-core/commands/ieee1275/ibmvtpm.c
++++ b/grub-core/commands/ieee1275/ibmvtpm.c
+@@ -135,16 +135,6 @@ grub_err_t
+ grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
+ 		  const char *description)
+ {
+-  /*
+-   * Call tpm_init() 'late' rather than from GRUB_MOD_INIT() so that device nodes
+-   * can be found.
+-   */
+-  grub_err_t err = tpm_init ();
+-
+-  /* Absence of a TPM isn't a failure. */
+-  if (err != GRUB_ERR_NONE)
+-    return GRUB_ERR_NONE;
+-
+   grub_dprintf ("tpm", "log_event, pcr = %d, size = 0x%" PRIxGRUB_SIZE ", %s\n",
+ 		pcr, size, description);
+ 
+@@ -153,3 +143,13 @@ grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
+ 
+   return GRUB_ERR_NONE;
+ }
++
++int
++grub_tpm_present (void)
++{
++  /*
++   * Call tpm_init() 'late' rather than from GRUB_MOD_INIT() so that device nodes
++   * can be found.
++   */
++  return tpm_init() == GRUB_ERR_NONE;
++}
+diff --git a/grub-core/commands/tpm.c b/grub-core/commands/tpm.c
+index 3437e8e03..3128bede0 100644
+--- a/grub-core/commands/tpm.c
++++ b/grub-core/commands/tpm.c
+@@ -103,10 +103,21 @@ struct grub_file_verifier grub_tpm_verifier = {
+ 
+ GRUB_MOD_INIT (tpm)
+ {
++  /*
++   * Even though this now calls ibmvtpm's grub_tpm_present() from
++   * GRUB_MOD_INIT(), it does seem to call it late enough in the initialization
++   * sequence so that whatever discovered 'device nodes' before this
++   * GRUB_MOD_INIT() is called, enables the ibmvtpm driver to see the device
++   * nodes.
++   */
++  if (!grub_tpm_present())
++    return;
+   grub_verifier_register (&grub_tpm_verifier);
+ }
+ 
+ GRUB_MOD_FINI (tpm)
+ {
++  if (!grub_tpm_present())
++    return;
+   grub_verifier_unregister (&grub_tpm_verifier);
+ }
+diff --git a/include/grub/tpm.h b/include/grub/tpm.h
+index 5c285cbc5..c19fcbd0a 100644
+--- a/include/grub/tpm.h
++++ b/include/grub/tpm.h
+@@ -36,4 +36,5 @@
+ 
+ grub_err_t grub_tpm_measure (unsigned char *buf, grub_size_t size,
+ 			     grub_uint8_t pcr, const char *description);
++int grub_tpm_present (void);
+ #endif
+-- 
+2.39.1
 
