@@ -1,47 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pUBLP-00036G-27
+	id 1pUBLP-00036K-6Y
 	for mharc-grub-devel@gnu.org; Mon, 20 Feb 2023 13:56:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1pUBLE-00034I-6n
- for grub-devel@gnu.org; Mon, 20 Feb 2023 13:56:48 -0500
+ id 1pUBLB-000349-Ch
+ for grub-devel@gnu.org; Mon, 20 Feb 2023 13:56:46 -0500
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1pUBLB-00079X-GQ
- for grub-devel@gnu.org; Mon, 20 Feb 2023 13:56:47 -0500
+ id 1pUBL9-00079K-Bx
+ for grub-devel@gnu.org; Mon, 20 Feb 2023 13:56:45 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1676919405;
+ s=mimecast20190719; t=1676919402;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=3uTH2fJuSuWKzcNmTUCnxRDq16bi69QR/OmyeDcIfDI=;
- b=MFVESPvUODIB3Us2lsV4TOAGOwtKTQWodR6gZXy8FVscW1rA7xE7yGI8MZBHHe3FJfi7Zk
- GSpubpf0Ive/46blLewiUJo2Cd+pfhsgQXR8o+n7X/DghEG8fbQneGrAQ1WN6H58U4n3kj
- /rPm/+tzb/SeA10zCPLJOnulUK7PFew=
+ bh=cW66KAguRLoi/wTeureQG7TP+YGtSd9M+3z5DMFHu0k=;
+ b=FJyMidpJfaYZ4x/DEc3Lxfu+go4z4OAOiLjG2CBRR2kX4Os2TWwGFj5pd7W6hqUPooGfsV
+ gkrRKniC1v8fyhefS8hzjejMiaS1pfbQJnThSAaQacC1ybuGblEl1bifgYUgYcNF/iaMtw
+ ZDNfaIkJckufClADWBwLp299Teh42fo=
 Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
  [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-154-_2tyOSsqOOixxAMCfMr7hQ-1; Mon, 20 Feb 2023 13:56:43 -0500
-X-MC-Unique: _2tyOSsqOOixxAMCfMr7hQ-1
+ us-mta-216-eaf8jVZkMRuTrUoJ1LCk6g-1; Mon, 20 Feb 2023 13:56:41 -0500
+X-MC-Unique: eaf8jVZkMRuTrUoJ1LCk6g-1
 Received: from smtp.corp.redhat.com (int-mx06.intmail.prod.int.rdu2.redhat.com
  [10.11.54.6])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id CD76C183B3C3
- for <grub-devel@gnu.org>; Mon, 20 Feb 2023 18:56:42 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 2D0E885CBE8
+ for <grub-devel@gnu.org>; Mon, 20 Feb 2023 18:56:41 +0000 (UTC)
 Received: from osteffen-laptop.redhat.com (unknown [10.39.192.42])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 3C0BF2166B26;
- Mon, 20 Feb 2023 18:56:42 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 8EE8A2166B26;
+ Mon, 20 Feb 2023 18:56:40 +0000 (UTC)
 From: Oliver Steffen <osteffen@redhat.com>
 To: grub-devel@gnu.org
 Cc: kraxel@redhat.com,
 	Oliver Steffen <osteffen@redhat.com>
-Subject: [PATCH v2 3/7] Add a module for the Boot Loader Interface
-Date: Mon, 20 Feb 2023 19:56:26 +0100
-Message-Id: <20230220185630.1404033-4-osteffen@redhat.com>
+Subject: [PATCH v2 1/7] efi: add grub_efi_set_variable_with_attributes
+Date: Mon, 20 Feb 2023 19:56:24 +0100
+Message-Id: <20230220185630.1404033-2-osteffen@redhat.com>
 In-Reply-To: <20230220185630.1404033-1-osteffen@redhat.com>
 References: <20230220185630.1404033-1-osteffen@redhat.com>
 MIME-Version: 1.0
@@ -73,286 +73,78 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 20 Feb 2023 18:56:49 -0000
 
-Add a new module named boot_loader_interface, which provides a command
-with the same name. It implements a small but quite useful part of the
-Boot Loader Interface [0].  This interface uses EFI variables for
-communication between the boot loader and the operating system.
+Add a function to the EFI module that allows setting EFI variables
+with specific attributes.
 
-This module sets two EFI variables under the vendor GUID
-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f:
-
-- LoaderInfo: contains GRUB + <version number>.
-  This allows the running operating system to identify the boot loader
-  used during boot.
-
-- LoaderDevicePartUUID: contains the partition UUID of the
-  EFI System Partition (ESP).  This is used by
-  systemd-gpt-auto-generator [1] to find the root partitions (and others
-  too), via partition type IDs [2].
-
-This module is only available on EFI platforms.
-
-[0] https://systemd.io/BOOT_LOADER_INTERFACE/
-[1] https://www.freedesktop.org/software/systemd/man/systemd-gpt-auto-generator.html
-[2] https://uapi-group.org/specifications/specs/discoverable_partitions_specification/
+This is useful for marking variables as volatile, for example.
 
 Signed-off-by: Oliver Steffen <osteffen@redhat.com>
 ---
- grub-core/Makefile.core.def |   6 +
- grub-core/commands/bli.c    | 213 ++++++++++++++++++++++++++++++++++++
- include/grub/efi/api.h      |   5 +
- 3 files changed, 224 insertions(+)
- create mode 100644 grub-core/commands/bli.c
+ grub-core/kern/efi/efi.c | 19 +++++++++++++------
+ include/grub/efi/efi.h   |  6 ++++++
+ 2 files changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 71093a100..cdfa2d101 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -2548,3 +2548,9 @@ module = {
-   common = commands/i386/wrmsr.c;
-   enable = x86;
- };
-+
-+module = {
-+  name = bli;
-+  efi = commands/bli.c;
-+  enable = efi;
-+};
-diff --git a/grub-core/commands/bli.c b/grub-core/commands/bli.c
-new file mode 100644
-index 000000000..10993222d
---- /dev/null
-+++ b/grub-core/commands/bli.c
-@@ -0,0 +1,213 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2023  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ *
-+ *  Implementation of the Boot Loader Interface.
-+ */
-+
-+#include <grub/charset.h>
-+#include <grub/efi/api.h>
-+#include <grub/efi/disk.h>
-+#include <grub/efi/efi.h>
-+#include <grub/err.h>
-+#include <grub/extcmd.h>
-+#include <grub/gpt_partition.h>
-+#include <grub/misc.h>
-+#include <grub/mm.h>
-+#include <grub/partition.h>
-+#include <grub/types.h>
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+#define MODNAME "bli"
-+
-+static const grub_efi_guid_t bli_vendor_guid = GRUB_EFI_VENDOR_BOOT_LOADER_INTERFACE_GUID;
-+
-+static char *
-+machine_get_bootdevice (void)
-+{
-+  grub_efi_loaded_image_t *image;
-+
-+  image = grub_efi_get_loaded_image (grub_efi_image_handle);
-+  if (image == NULL)
-+    return NULL;
-+
-+  return grub_efidisk_get_device_name (image->device_handle);
-+}
-+
-+static grub_err_t
-+get_part_uuid (grub_device_t dev, char **part_uuid)
-+{
-+  grub_err_t status = GRUB_ERR_NONE;
-+  grub_disk_t disk;
-+  struct grub_gpt_partentry entry;
-+  grub_gpt_part_guid_t *guid;
-+
-+  if (dev == NULL || dev->disk == NULL || dev->disk->partition == NULL)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid device"));
-+
-+  disk = grub_disk_open (dev->disk->name);
-+  if (disk == NULL)
-+    {
-+      status = grub_errno;
-+      grub_dprintf (MODNAME, "Error opening disk\n");
-+      return status;
-+    }
-+
-+  if (grub_strcmp (dev->disk->partition->partmap->name, "gpt") != 0)
-+    {
-+      status = grub_error (GRUB_ERR_BAD_PART_TABLE,
-+			   N_("this is not a GPT partition table"));
-+      goto fail;
-+    }
-+
-+  if (grub_disk_read (disk, dev->disk->partition->offset,
-+		      dev->disk->partition->index, sizeof (entry), &entry) != GRUB_ERR_NONE)
-+    {
-+      status = grub_errno;
-+      grub_dprintf (MODNAME, "%s: Read error\n", dev->disk->name);
-+      goto fail;
-+    }
-+
-+  guid = &entry.guid;
-+  *part_uuid = grub_xasprintf (
-+      "%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
-+      grub_le_to_cpu32 (guid->data1), grub_le_to_cpu16 (guid->data2),
-+      grub_le_to_cpu16 (guid->data3), guid->data4[0], guid->data4[1],
-+      guid->data4[2], guid->data4[3], guid->data4[4], guid->data4[5],
-+      guid->data4[6], guid->data4[7]);
-+  if (*part_uuid == NULL)
-+    status = grub_errno;
-+
-+ fail:
-+  grub_disk_close (disk);
-+
-+  return status;
-+}
-+
-+static grub_err_t
-+set_efi_str_variable (const char *name, const grub_efi_guid_t *guid,
-+                      const char *value)
-+{
-+  grub_size_t len, len16;
-+  grub_efi_char16_t *value_16;
-+  grub_err_t status;
-+
-+  len = grub_strlen (value);
-+
-+  /* Check for integer overflow */
-+  if (len > GRUB_SIZE_MAX / GRUB_MAX_UTF16_PER_UTF8 - 1)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("data too large"));
-+
-+  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
-+
-+  value_16 = grub_calloc (len16 + 1, sizeof (value_16[0]));
-+  if (value_16 == NULL)
-+    return grub_errno;
-+
-+  len16 = grub_utf8_to_utf16 (value_16, len16, (grub_uint8_t *) value, len, NULL);
-+  value_16[len16] = 0;
-+
-+  status = grub_efi_set_variable_with_attributes (name, guid,
-+			(void *) value_16, (len16 + 1) * sizeof (value_16[0]),
-+			GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS
-+			| GRUB_EFI_VARIABLE_RUNTIME_ACCESS);
-+  if (status != GRUB_ERR_NONE)
-+    grub_dprintf (MODNAME, "Error setting EFI variable %s: %d\n", name, status);
-+
-+  grub_free (value_16);
-+
-+  return status;
-+}
-+
-+static grub_err_t
-+set_loader_info (void)
-+{
-+  return set_efi_str_variable ("LoaderInfo", &bli_vendor_guid, PACKAGE_STRING);
-+}
-+
-+static grub_err_t
-+set_loader_device_part_uuid (void)
-+{
-+  grub_err_t status = GRUB_ERR_NONE;
-+  char *device_name = NULL;
-+  grub_device_t device;
-+  char *part_uuid = NULL;
-+
-+  device_name = machine_get_bootdevice ();
-+  if (device_name == NULL)
-+    return grub_error (GRUB_ERR_BAD_DEVICE, N_("unable to find boot device"));
-+
-+  device = grub_device_open (device_name);
-+  if (device == NULL)
-+    {
-+      status = grub_errno;
-+      grub_dprintf (MODNAME, "Error opening device: %s", device_name);
-+      goto fail;
-+    }
-+
-+  status = get_part_uuid (device, &part_uuid);
-+
-+  grub_device_close (device);
-+
-+  if (status == GRUB_ERR_NONE)
-+    status = set_efi_str_variable ("LoaderDevicePartUUID",
-+				   &bli_vendor_guid,
-+				   part_uuid);
-+
-+ fail:
-+  grub_free (part_uuid);
-+  grub_free (device_name);
-+  return status;
-+}
-+
-+static grub_err_t
-+grub_cmd_bli (grub_extcmd_context_t ctxt __attribute__ ((unused)),
-+	      int argc __attribute__ ((unused)),
-+	      char **args __attribute__ ((unused)))
-+{
-+  grub_err_t status;
-+
-+  status = set_loader_info ();
-+  if (status != GRUB_ERR_NONE)
-+    return status;
-+
-+  status = set_loader_device_part_uuid ();
-+  if (status != GRUB_ERR_NONE)
-+    return status;
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_extcmd_t cmd;
-+
-+GRUB_MOD_INIT (bli)
-+{
-+  grub_dprintf (MODNAME, "%s got here\n", __func__);
-+  cmd = grub_register_extcmd (
-+	  "bli",
-+	  grub_cmd_bli,
-+	  0,
-+	  NULL,
-+	  N_("Set EFI variables according to Boot Loader Interface spec."),
-+	  NULL);
-+}
-+
-+GRUB_MOD_FINI (bli)
-+{
-+  grub_unregister_extcmd (cmd);
-+}
-+
-diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index ad2680341..2835b4098 100644
---- a/include/grub/efi/api.h
-+++ b/include/grub/efi/api.h
-@@ -374,6 +374,11 @@
-     { 0xac, 0x74, 0xca, 0x55, 0x52, 0x31, 0xcc, 0x68 } \
-   }
+diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+index cf49d6357..03abf5531 100644
+--- a/grub-core/kern/efi/efi.c
++++ b/grub-core/kern/efi/efi.c
+@@ -201,8 +201,8 @@ grub_efi_set_virtual_address_map (grub_efi_uintn_t memory_map_size,
+ }
  
-+#define GRUB_EFI_VENDOR_BOOT_LOADER_INTERFACE_GUID \
-+  { 0x4a67b082, 0x0a4c, 0x41cf, \
-+    {0xb6, 0xc7, 0x44, 0x0b, 0x29, 0xbb, 0x8c, 0x4f } \
-+  }
-+
- struct grub_efi_sal_system_table
+ grub_err_t
+-grub_efi_set_variable(const char *var, const grub_efi_guid_t *guid,
+-		      void *data, grub_size_t datasize)
++grub_efi_set_variable_with_attributes (const char *var, const grub_efi_guid_t *guid,
++		      void *data, grub_size_t datasize, grub_efi_uint32_t attributes)
  {
-   grub_uint32_t signature;
+   grub_efi_status_t status;
+   grub_efi_runtime_services_t *r;
+@@ -219,10 +219,7 @@ grub_efi_set_variable(const char *var, const grub_efi_guid_t *guid,
+ 
+   r = grub_efi_system_table->runtime_services;
+ 
+-  status = efi_call_5 (r->set_variable, var16, guid,
+-		       (GRUB_EFI_VARIABLE_NON_VOLATILE
+-			| GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS
+-			| GRUB_EFI_VARIABLE_RUNTIME_ACCESS),
++  status = efi_call_5 (r->set_variable, var16, guid, attributes,
+ 		       datasize, data);
+   grub_free (var16);
+   if (status == GRUB_EFI_SUCCESS)
+@@ -231,6 +228,16 @@ grub_efi_set_variable(const char *var, const grub_efi_guid_t *guid,
+   return grub_error (GRUB_ERR_IO, "could not set EFI variable `%s'", var);
+ }
+ 
++grub_err_t
++grub_efi_set_variable (const char *var, const grub_efi_guid_t *guid,
++		      void *data, grub_size_t datasize)
++{
++  return grub_efi_set_variable_with_attributes (var, guid, data, datasize, 
++			GRUB_EFI_VARIABLE_NON_VOLATILE
++			| GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS
++			| GRUB_EFI_VARIABLE_RUNTIME_ACCESS);
++}
++
+ grub_efi_status_t
+ grub_efi_get_variable_with_attributes (const char *var,
+ 				       const grub_efi_guid_t *guid,
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index e61272de5..8e9a905a4 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -86,6 +86,12 @@ grub_efi_status_t EXPORT_FUNC (grub_efi_get_variable) (const char *variable,
+ 						       grub_size_t *datasize_out,
+ 						       void **data_out);
+ grub_err_t
++EXPORT_FUNC (grub_efi_set_variable_with_attributes) (const char *var,
++				     const grub_efi_guid_t *guid,
++				     void *data,
++				     grub_size_t datasize,
++				     grub_efi_uint32_t attributes);
++grub_err_t
+ EXPORT_FUNC (grub_efi_set_variable) (const char *var,
+ 				     const grub_efi_guid_t *guid,
+ 				     void *data,
 -- 
 2.39.2
 
