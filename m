@@ -1,47 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pUBLP-00036K-6Y
+	id 1pUBLP-00036Y-B1
 	for mharc-grub-devel@gnu.org; Mon, 20 Feb 2023 13:56:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1pUBLB-000349-Ch
- for grub-devel@gnu.org; Mon, 20 Feb 2023 13:56:46 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ id 1pUBLF-00034S-CW
+ for grub-devel@gnu.org; Mon, 20 Feb 2023 13:56:50 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1pUBL9-00079K-Bx
- for grub-devel@gnu.org; Mon, 20 Feb 2023 13:56:45 -0500
+ id 1pUBLC-00079d-CI
+ for grub-devel@gnu.org; Mon, 20 Feb 2023 13:56:47 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1676919402;
+ s=mimecast20190719; t=1676919405;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=cW66KAguRLoi/wTeureQG7TP+YGtSd9M+3z5DMFHu0k=;
- b=FJyMidpJfaYZ4x/DEc3Lxfu+go4z4OAOiLjG2CBRR2kX4Os2TWwGFj5pd7W6hqUPooGfsV
- gkrRKniC1v8fyhefS8hzjejMiaS1pfbQJnThSAaQacC1ybuGblEl1bifgYUgYcNF/iaMtw
- ZDNfaIkJckufClADWBwLp299Teh42fo=
+ bh=p1i/8QSUBoRu/sV8QFOi4kuSCFZUWtSKYAPULoWiKZU=;
+ b=B35HHZoaz9uULFexunJwFjKcoL1AWGZ5BJybUiQBdK3LH3ug8yAT7orUFVz24Z+KMqHGHw
+ 7ZQjZaOaibw/ytUy9OnNF7d6ne7EmptudxtJ4n759gAwVks0QsHnnKTveHzKshnkengzgO
+ 47BFBc28w4hTT/lYNH40PVu1z2t58DI=
 Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
  [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-216-eaf8jVZkMRuTrUoJ1LCk6g-1; Mon, 20 Feb 2023 13:56:41 -0500
-X-MC-Unique: eaf8jVZkMRuTrUoJ1LCk6g-1
+ us-mta-461-rhdkRU1GNF-4zRwPoOXoIw-1; Mon, 20 Feb 2023 13:56:43 -0500
+X-MC-Unique: rhdkRU1GNF-4zRwPoOXoIw-1
 Received: from smtp.corp.redhat.com (int-mx06.intmail.prod.int.rdu2.redhat.com
  [10.11.54.6])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 2D0E885CBE8
- for <grub-devel@gnu.org>; Mon, 20 Feb 2023 18:56:41 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id A3D99183B3CA
+ for <grub-devel@gnu.org>; Mon, 20 Feb 2023 18:56:43 +0000 (UTC)
 Received: from osteffen-laptop.redhat.com (unknown [10.39.192.42])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 8EE8A2166B26;
- Mon, 20 Feb 2023 18:56:40 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 0FBC92166B26;
+ Mon, 20 Feb 2023 18:56:42 +0000 (UTC)
 From: Oliver Steffen <osteffen@redhat.com>
 To: grub-devel@gnu.org
 Cc: kraxel@redhat.com,
 	Oliver Steffen <osteffen@redhat.com>
-Subject: [PATCH v2 1/7] efi: add grub_efi_set_variable_with_attributes
-Date: Mon, 20 Feb 2023 19:56:24 +0100
-Message-Id: <20230220185630.1404033-2-osteffen@redhat.com>
+Subject: [PATCH v2 4/7] util/grub.d: activate bli module on EFI
+Date: Mon, 20 Feb 2023 19:56:27 +0100
+Message-Id: <20230220185630.1404033-5-osteffen@redhat.com>
 In-Reply-To: <20230220185630.1404033-1-osteffen@redhat.com>
 References: <20230220185630.1404033-1-osteffen@redhat.com>
 MIME-Version: 1.0
@@ -50,7 +50,7 @@ X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=osteffen@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=osteffen@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -71,80 +71,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Feb 2023 18:56:49 -0000
+X-List-Received-Date: Mon, 20 Feb 2023 18:56:50 -0000
 
-Add a function to the EFI module that allows setting EFI variables
-with specific attributes.
-
-This is useful for marking variables as volatile, for example.
+Add a new configuration drop-in file that loads the
+boot-loader-interface (bli) module and runs the command in case we are
+booting on  the EFI platform.
 
 Signed-off-by: Oliver Steffen <osteffen@redhat.com>
 ---
- grub-core/kern/efi/efi.c | 19 +++++++++++++------
- include/grub/efi/efi.h   |  6 ++++++
- 2 files changed, 19 insertions(+), 6 deletions(-)
+ util/grub.d/25_boot_loader_interface.in | 34 +++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 util/grub.d/25_boot_loader_interface.in
 
-diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index cf49d6357..03abf5531 100644
---- a/grub-core/kern/efi/efi.c
-+++ b/grub-core/kern/efi/efi.c
-@@ -201,8 +201,8 @@ grub_efi_set_virtual_address_map (grub_efi_uintn_t memory_map_size,
- }
- 
- grub_err_t
--grub_efi_set_variable(const char *var, const grub_efi_guid_t *guid,
--		      void *data, grub_size_t datasize)
-+grub_efi_set_variable_with_attributes (const char *var, const grub_efi_guid_t *guid,
-+		      void *data, grub_size_t datasize, grub_efi_uint32_t attributes)
- {
-   grub_efi_status_t status;
-   grub_efi_runtime_services_t *r;
-@@ -219,10 +219,7 @@ grub_efi_set_variable(const char *var, const grub_efi_guid_t *guid,
- 
-   r = grub_efi_system_table->runtime_services;
- 
--  status = efi_call_5 (r->set_variable, var16, guid,
--		       (GRUB_EFI_VARIABLE_NON_VOLATILE
--			| GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS
--			| GRUB_EFI_VARIABLE_RUNTIME_ACCESS),
-+  status = efi_call_5 (r->set_variable, var16, guid, attributes,
- 		       datasize, data);
-   grub_free (var16);
-   if (status == GRUB_EFI_SUCCESS)
-@@ -231,6 +228,16 @@ grub_efi_set_variable(const char *var, const grub_efi_guid_t *guid,
-   return grub_error (GRUB_ERR_IO, "could not set EFI variable `%s'", var);
- }
- 
-+grub_err_t
-+grub_efi_set_variable (const char *var, const grub_efi_guid_t *guid,
-+		      void *data, grub_size_t datasize)
-+{
-+  return grub_efi_set_variable_with_attributes (var, guid, data, datasize, 
-+			GRUB_EFI_VARIABLE_NON_VOLATILE
-+			| GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS
-+			| GRUB_EFI_VARIABLE_RUNTIME_ACCESS);
-+}
+diff --git a/util/grub.d/25_boot_loader_interface.in b/util/grub.d/25_boot_loader_interface.in
+new file mode 100644
+index 000000000..8285d7627
+--- /dev/null
++++ b/util/grub.d/25_boot_loader_interface.in
+@@ -0,0 +1,34 @@
++#!/usr/bin/sh
++set -e
 +
- grub_efi_status_t
- grub_efi_get_variable_with_attributes (const char *var,
- 				       const grub_efi_guid_t *guid,
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index e61272de5..8e9a905a4 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -86,6 +86,12 @@ grub_efi_status_t EXPORT_FUNC (grub_efi_get_variable) (const char *variable,
- 						       grub_size_t *datasize_out,
- 						       void **data_out);
- grub_err_t
-+EXPORT_FUNC (grub_efi_set_variable_with_attributes) (const char *var,
-+				     const grub_efi_guid_t *guid,
-+				     void *data,
-+				     grub_size_t datasize,
-+				     grub_efi_uint32_t attributes);
-+grub_err_t
- EXPORT_FUNC (grub_efi_set_variable) (const char *var,
- 				     const grub_efi_guid_t *guid,
- 				     void *data,
++# grub-mkconfig helper script.
++# Copyright (C) 2020  Free Software Foundation, Inc.
++#
++# GRUB is free software: you can redistribute it and/or modify
++# it under the terms of the GNU General Public License as published by
++# the Free Software Foundation, either version 3 of the License, or
++# (at your option) any later version.
++#
++# GRUB is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++
++prefix="/usr"
++exec_prefix="/usr"
++datarootdir="/usr/share"
++
++export TEXTDOMAIN=grub
++export TEXTDOMAINDIR="${datarootdir}/locale"
++
++. "$pkgdatadir/grub-mkconfig_lib"
++
++cat << EOF
++if [ "\$grub_platform" = "efi" ]; then
++  insmod boot-loader-interface
++  boot-loader-interface
++fi
++EOF
 -- 
 2.39.2
 
