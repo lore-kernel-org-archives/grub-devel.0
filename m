@@ -1,75 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pUX69-0004mk-9X
-	for mharc-grub-devel@gnu.org; Tue, 21 Feb 2023 13:10:42 -0500
+	id 1pUXG8-0007kv-9J
+	for mharc-grub-devel@gnu.org; Tue, 21 Feb 2023 13:21:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pUX65-0004kO-Hd
- for grub-devel@gnu.org; Tue, 21 Feb 2023 13:10:37 -0500
-Received: from mail-qt1-x82b.google.com ([2607:f8b0:4864:20::82b])
+ id 1pUXG7-0007ju-1H
+ for grub-devel@gnu.org; Tue, 21 Feb 2023 13:20:59 -0500
+Received: from mail-qt1-x835.google.com ([2607:f8b0:4864:20::835])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pUX63-0000y0-Ma
- for grub-devel@gnu.org; Tue, 21 Feb 2023 13:10:37 -0500
-Received: by mail-qt1-x82b.google.com with SMTP id s12so5244892qtq.11
- for <grub-devel@gnu.org>; Tue, 21 Feb 2023 10:10:34 -0800 (PST)
+ id 1pUXG5-0002ZG-3P
+ for grub-devel@gnu.org; Tue, 21 Feb 2023 13:20:58 -0500
+Received: by mail-qt1-x835.google.com with SMTP id fp16so5193970qtb.10
+ for <grub-devel@gnu.org>; Tue, 21 Feb 2023 10:20:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=cn7z97zD0beobswr/l4Z15VM83MIxZ0J85mrC2a3cqY=;
- b=fxzLjXDtBVxpxzUG5d1waKz4vqOf3ibj/npsXndKGfylURM6M6rQJL+x5mCBhM5nOs
- tPlswfxAgEn873nqOre3yYmEQfNA0YWKbuIu2A9m+tpej9kLn2ydm+CuBJNTxp2kXh/j
- gseWroLamEynbwxPNtHtV9laVSsIUXJlk0Z4kfRPgXuniV50NBku5nWFhIrZ1hQFKQb2
- nzSLjT2A8lgksvHVL4Ml6Ga+UH3VhgvYQyA8+5HKg5zJ9oB1EESn3XfOCSASFFUnEcxX
- EBKxZgYDSk4bJOfBschPTBpjBXrRoAmliwFpDe3XZWJo2qES1h9kUZ6zq5dXYDTU2E5W
- Js5g==
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=cwY/Rbi71RdBOP1V+7J9SWnm4S2PexQU8P9jz5LSmuQ=;
+ b=d3gVK65yv/CtX6jfrb0Wj2E8WjbetH0zi4SUkQVJgzLWLXs8BnwMEAboAiM5W5lFgN
+ zE+jrYf76uZoywPbRlEXjEa1Zbw1mcua06uS35ec61Z9i3nT0wr0MQWVe/T8ecBVDWT9
+ kLAGXf0VBsa7ZPV1+EtsLvImxMxuXBXbxU9cmnVdd1zY5ty8YXVW2Jy2KkIKiIMD4LT0
+ eXRHGkWqL0eF1rvYGv/ez+0FB/HORu7cQbctBwCkfEnXPcYfELVeBOGRBF/NG0JFVtim
+ taWv+2tU9SBOKZuFhDDHGYwwWuisgx/lLJh/DQq68MzQlkIqYVbtm2JOXmgR641cjThu
+ GkAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=cn7z97zD0beobswr/l4Z15VM83MIxZ0J85mrC2a3cqY=;
- b=RHTBlHeKoxQEeHBHXc/uZTezsP6WWpPYlx4nAieeFy/hWs/1XmWmioW/Nr/VbYwCz8
- Gh3WNd9PuqelqG0KdWLbQArfZUMP/gJam4qCwt3OU9Fir9ikXC5n0uYTnFCye+cHj8cn
- Z0r/JBMqc3p7kfc8dmS/NEoaOrzq8WMlO4EZSltgkbRoR+uaJHtwWDQYfHcEJaa1J1wh
- YGrPEFNo54fX50JJZPNMIC0aCOoz2HU3+wah82l3kBSy5bYJeAcDGecxscaXmToNgUe7
- TL0/p9+Ze6CWPhQFflx7Lrck3CMvPMuBvYsxWhkeQGo+RQBlLM+UHZKRkVdQ4twT98wW
- 7DYg==
-X-Gm-Message-State: AO0yUKVske00KOQ0YgGuKtwnoWytySoXTBn3CxIwfMBP/lRp1Le3gIcg
- njfiZJvpZ0V9lUXoJuLbqph6kQ==
-X-Google-Smtp-Source: AK7set9QsrCA48Yk/r1JIPv4J7igDxt7mzYyggzntGMfpsT7QlVHPq6O1MOxqKdV8cb+wYd0uxeeAw==
-X-Received: by 2002:a05:622a:8c:b0:3ba:151a:d300 with SMTP id
- o12-20020a05622a008c00b003ba151ad300mr26480407qtw.60.1677003033828; 
- Tue, 21 Feb 2023 10:10:33 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=cwY/Rbi71RdBOP1V+7J9SWnm4S2PexQU8P9jz5LSmuQ=;
+ b=N3XfdJ1GAJJoVpk7BSkvy+Jzjrv88FD9hksW4AKlr1j+/xySnryjLXHF8yH+DglI9G
+ 1MzDnHYaGngsOC1tv2lNO873XgnHkCv0HEfiDu5BSYeAuMqazU90Y8G3h7mXFfmiaDlI
+ P2udHhO5WMtJLOUiQEP8wSWzjacDJfeHIedsma8VPwulk/MUutEgRqPN2Mzw6DbObQZ1
+ jOUWOomyXN1GmDWdDlt6oh7pUKZW2ELE70+2/oAhwNaDh5Bmtd2fT1B5OCVCd7RiLm0b
+ GtrkXKAPMiz1Dgs/p85EbbTxpcX+VRCo/cVSiSuMvmQ2Ihj81THl0NeQcqS5R/QVE5VD
+ 1sRA==
+X-Gm-Message-State: AO0yUKVMZBY042VSwmARJnqQI/ig34NRffyZaQzrK4ouisvFmFA0hZbQ
+ 8ZYMcotEVSOoymlujrmi1EXSwDVYP1AjNuQw
+X-Google-Smtp-Source: AK7set8VUnPUdPTWZ3rl8bcOH7xdh6yOE+e0jCvxDEUHNOYtSVsvwTi4tKS5KmceqcS/1GNp3b/h4Q==
+X-Received: by 2002:a05:622a:1481:b0:3b9:b6b7:90c5 with SMTP id
+ t1-20020a05622a148100b003b9b6b790c5mr7652914qtx.49.1677003653189; 
+ Tue, 21 Feb 2023 10:20:53 -0800 (PST)
+Received: from localhost.localdomain ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- b8-20020ac812c8000000b003bd21323c80sm7797803qtj.11.2023.02.21.10.10.32
+ 13-20020a37070d000000b007419eb86df0sm1675666qkh.127.2023.02.21.10.20.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 21 Feb 2023 10:10:33 -0800 (PST)
-Date: Tue, 21 Feb 2023 12:10:28 -0600
+ Tue, 21 Feb 2023 10:20:52 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Running bootstrap script fails on Debian unstable
-Message-ID: <20230221121028.4eb7942e@crass-HP-ZBook-15-G2>
-In-Reply-To: <c52c969fa626219e35bc5c3a76f31ff174aab736.camel@physik.fu-berlin.de>
-References: <f66182718e428603039400756f5a98bd80f4b2c4.camel@physik.fu-berlin.de>
- <7a3073b5-387b-0ea7-704f-4fa1d9b65a79@ionic.de>
- <681a6034eae9d1c4ff74b70c4100bbc626ad3def.camel@physik.fu-berlin.de>
- <20230220113453.622a1347@crass-HP-ZBook-15-G2>
- <fac2829e44f223253138fe515aa7f04a6fa696b2.camel@physik.fu-berlin.de>
- <20230220212948.62907269@crass-HP-ZBook-15-G2>
- <5f32a88d7994c228c2b024f41426a2b74be8c74e.camel@physik.fu-berlin.de>
- <c52c969fa626219e35bc5c3a76f31ff174aab736.camel@physik.fu-berlin.de>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: [PATCH] efi: Allow expression as func argument to efi_call_* macros
+ on all platforms
+Date: Tue, 21 Feb 2023 12:20:32 -0600
+Message-Id: <20230221182032.2214298-1-development@efficientek.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::82b;
- envelope-from=development@efficientek.com; helo=mail-qt1-x82b.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::835;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x835.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -88,39 +78,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Feb 2023 18:10:39 -0000
+X-List-Received-Date: Tue, 21 Feb 2023 18:20:59 -0000
 
-On Tue, 21 Feb 2023 14:56:18 +0100
-John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de> wrote:
+On EFI platforms where EFI calls do not require a wrapper (notably i386-efi
+and arm64-efi), the func argument needs to be wrapped in parenthesis to
+allow valid syntax when func is an expression which evaluates to a function
+pointer. On EFI platforms that do need a wrapper, this was never an issue
+because func is passed to the C function wrapper as an argument and thus
+does not need parenthesis to be evaluated.
 
-> Hi Glenn!
-> 
-> On Tue, 2023-02-21 at 10:58 +0100, John Paul Adrian Glaubitz wrote:
-> > > Do you have installed all the packages that are installed in that
-> > > build log? Are you applying all the patches or just building from
-> > > 2.06 git?
-> > 
-> > Building from git, no patches applied. Will try openSUSE Tumbelweed
-> > later today.
-> 
-> Installing the pkg-config package fixes the problem. Will be testing
-> now.
-
-So sounds like the debian schroot doesn't add pkg-config by default.
-I've checked and pkg-config is mentioned as required in the build
-documentation. Is there something more you think we can do to avoid
-this type of problem for others in the future?
-
-Looking at bootstrap.conf it looks like it might be good to add a line
-to the $buildreq variable with "pkg-config -". Would you recreate your
-schroot which causes the failure (ie no pkg-config), then modify
-bootstrap.conf and see if it fails with the messages "Error:
-'pkg-config' not found" and "Please install the prerequisite programs"?
-And then install pkg-config and verify that the bulid works as expected?
-
-If all that works, could you send a patch to the list? (I can do it
-also if you wish and add you as tested-by). I think this should prevent
-this confusion in the future.
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+This is not needed by the current GRUB code base. However, it is needed by
+some local modifications I've made. Regardless, I think this makes the official
+source better.
 
 Glenn
+---
+ include/grub/efi/api.h | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index ad2680341b..b4c4646651 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -1799,15 +1799,15 @@ typedef struct initrd_media_device_path initrd_media_device_path_t;
+   || defined (__aarch64__) || defined (__MINGW64__) || defined (__CYGWIN__) \
+   || defined(__riscv)
+ 
+-#define efi_call_0(func)		func()
+-#define efi_call_1(func, a)		func(a)
+-#define efi_call_2(func, a, b)		func(a, b)
+-#define efi_call_3(func, a, b, c)	func(a, b, c)
+-#define efi_call_4(func, a, b, c, d)	func(a, b, c, d)
+-#define efi_call_5(func, a, b, c, d, e)	func(a, b, c, d, e)
+-#define efi_call_6(func, a, b, c, d, e, f) func(a, b, c, d, e, f)
+-#define efi_call_7(func, a, b, c, d, e, f, g) func(a, b, c, d, e, f, g)
+-#define efi_call_10(func, a, b, c, d, e, f, g, h, i, j)	func(a, b, c, d, e, f, g, h, i, j)
++#define efi_call_0(func)		(func)()
++#define efi_call_1(func, a)		(func)(a)
++#define efi_call_2(func, a, b)		(func)(a, b)
++#define efi_call_3(func, a, b, c)	(func)(a, b, c)
++#define efi_call_4(func, a, b, c, d)	(func)(a, b, c, d)
++#define efi_call_5(func, a, b, c, d, e)	(func)(a, b, c, d, e)
++#define efi_call_6(func, a, b, c, d, e, f) (func)(a, b, c, d, e, f)
++#define efi_call_7(func, a, b, c, d, e, f, g) (func)(a, b, c, d, e, f, g)
++#define efi_call_10(func, a, b, c, d, e, f, g, h, i, j)	(func)(a, b, c, d, e, f, g, h, i, j)
+ 
+ #else
+ 
+-- 
+2.34.1
+
 
