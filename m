@@ -1,47 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pUPQO-0004Wv-PP
-	for mharc-grub-devel@gnu.org; Tue, 21 Feb 2023 04:59:04 -0500
+	id 1pUT88-0005XJ-TV
+	for mharc-grub-devel@gnu.org; Tue, 21 Feb 2023 08:56:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1pUPQN-0004Wn-By
- for grub-devel@gnu.org; Tue, 21 Feb 2023 04:59:03 -0500
+ id 1pUT86-0005Uq-5L
+ for grub-devel@gnu.org; Tue, 21 Feb 2023 08:56:26 -0500
 Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1pUPQL-0008LF-3o
- for grub-devel@gnu.org; Tue, 21 Feb 2023 04:59:03 -0500
+ id 1pUT82-0004Er-2c
+ for grub-devel@gnu.org; Tue, 21 Feb 2023 08:56:25 -0500
 Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
  by outpost.zedat.fu-berlin.de (Exim 4.95)
  for grub-devel@gnu.org with esmtps (TLS1.3)
  tls TLS_AES_256_GCM_SHA384
  (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1pUPPz-002Eoc-Ig; Tue, 21 Feb 2023 10:58:39 +0100
-Received: from tmo-082-88.customers.d1-online.com ([80.187.82.88]
- helo=[IPv6:2a01:598:b9a2:3fca:fe76:4b76:93a9:5dda])
- by inpost2.zedat.fu-berlin.de (Exim 4.95)
+ id 1pUT7z-003w0V-6T; Tue, 21 Feb 2023 14:56:19 +0100
+Received: from p57bd9bc2.dip0.t-ipconnect.de ([87.189.155.194]
+ helo=[192.168.178.81]) by inpost2.zedat.fu-berlin.de (Exim 4.95)
  for grub-devel@gnu.org with esmtpsa (TLS1.3)
  tls TLS_AES_256_GCM_SHA384
  (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1pUPPz-0039Kz-5y; Tue, 21 Feb 2023 10:58:39 +0100
-Message-ID: <5f32a88d7994c228c2b024f41426a2b74be8c74e.camel@physik.fu-berlin.de>
+ id 1pUT7y-003q8L-Qt; Tue, 21 Feb 2023 14:56:19 +0100
+Message-ID: <c52c969fa626219e35bc5c3a76f31ff174aab736.camel@physik.fu-berlin.de>
 Subject: Re: Running bootstrap script fails on Debian unstable
 From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 To: grub-devel@gnu.org
-Date: Tue, 21 Feb 2023 10:58:38 +0100
-In-Reply-To: <20230220212948.62907269@crass-HP-ZBook-15-G2>
+Date: Tue, 21 Feb 2023 14:56:18 +0100
+In-Reply-To: <5f32a88d7994c228c2b024f41426a2b74be8c74e.camel@physik.fu-berlin.de>
 References: <f66182718e428603039400756f5a98bd80f4b2c4.camel@physik.fu-berlin.de>
  <7a3073b5-387b-0ea7-704f-4fa1d9b65a79@ionic.de>
  <681a6034eae9d1c4ff74b70c4100bbc626ad3def.camel@physik.fu-berlin.de>
  <20230220113453.622a1347@crass-HP-ZBook-15-G2>
  <fac2829e44f223253138fe515aa7f04a6fa696b2.camel@physik.fu-berlin.de>
  <20230220212948.62907269@crass-HP-ZBook-15-G2>
+ <5f32a88d7994c228c2b024f41426a2b74be8c74e.camel@physik.fu-berlin.de>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.46.4 
 MIME-Version: 1.0
 X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 80.187.82.88
+X-Originating-IP: 87.189.155.194
 Received-SPF: pass client-ip=130.133.4.66;
  envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
 X-Spam_score_int: -41
@@ -62,30 +62,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Feb 2023 09:59:03 -0000
+X-List-Received-Date: Tue, 21 Feb 2023 13:56:26 -0000
 
 Hi Glenn!
 
-On Mon, 2023-02-20 at 21:29 -0600, Glenn Washburn wrote:
-> It looks like the debian build log[1] for sid has the same messages, up
-> to here. The package goes on to build successfully.
-
-Yes, but the Debian build does not seem to run the bootstrap script which
-is probably why the problem doesn't show there.
-
-> > configure.ac:423: error: possibly undefined macro: AC_CHECK_HEADERS
-> >       If this token and others are legitimate, please use
-> > m4_pattern_allow. See the Autoconf documentation.
-> > configure.ac:514: error: possibly undefined macro: AC_LINK_IFELSE
-> > configure.ac:1608: error: possibly undefined macro: AC_LANG_CALL
-> > autoreconf: error: /usr/bin/autoconf failed with exit status: 1
-> > ./bootstrap: autoreconf failed
+On Tue, 2023-02-21 at 10:58 +0100, John Paul Adrian Glaubitz wrote:
+> > Do you have installed all the packages that are installed in that build
+> > log? Are you applying all the patches or just building from 2.06 git?
 >=20
-> Do you have installed all the packages that are installed in that build
-> log? Are you applying all the patches or just building from 2.06 git?
+> Building from git, no patches applied. Will try openSUSE Tumbelweed later=
+ today.
 
-Building from git, no patches applied. Will try openSUSE Tumbelweed later t=
-oday.
+Installing the pkg-config package fixes the problem. Will be testing now.
 
 Adrian
 
