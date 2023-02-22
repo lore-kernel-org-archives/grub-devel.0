@@ -1,38 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pUkXf-0006Fw-Qk
-	for mharc-grub-devel@gnu.org; Wed, 22 Feb 2023 03:31:59 -0500
+	id 1pUkmb-0001nZ-TZ
+	for mharc-grub-devel@gnu.org; Wed, 22 Feb 2023 03:47:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1pUkXd-0006Fh-JG
- for grub-devel@gnu.org; Wed, 22 Feb 2023 03:31:57 -0500
+ id 1pUkmR-0001n7-Ee
+ for grub-devel@gnu.org; Wed, 22 Feb 2023 03:47:16 -0500
 Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1pUkXa-0001Wm-To
- for grub-devel@gnu.org; Wed, 22 Feb 2023 03:31:57 -0500
+ id 1pUkmP-000831-5X
+ for grub-devel@gnu.org; Wed, 22 Feb 2023 03:47:15 -0500
 Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
  by outpost.zedat.fu-berlin.de (Exim 4.95) with esmtps (TLS1.3)
  tls TLS_AES_256_GCM_SHA384
  (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1pUkXW-003SdP-SI; Wed, 22 Feb 2023 09:31:50 +0100
+ id 1pUkmM-003XXp-3s; Wed, 22 Feb 2023 09:47:10 +0100
 Received: from p57bd9bc2.dip0.t-ipconnect.de ([87.189.155.194]
  helo=z6.fritz.box) by inpost2.zedat.fu-berlin.de (Exim 4.95)
  with esmtpsa (TLS1.3) tls TLS_AES_256_GCM_SHA384
  (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1pUkXW-002FV5-MD; Wed, 22 Feb 2023 09:31:50 +0100
+ id 1pUkmL-002HWs-Qv; Wed, 22 Feb 2023 09:47:10 +0100
 Received: from glaubitz by z6.fritz.box with local (Exim 4.96)
- (envelope-from <glaubitz@physik.fu-berlin.de>) id 1pUkXW-0003Fu-0i;
- Wed, 22 Feb 2023 09:31:50 +0100
+ (envelope-from <glaubitz@physik.fu-berlin.de>) id 1pUkmL-0003aw-1i;
+ Wed, 22 Feb 2023 09:47:09 +0100
 From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 To: grub-devel@gnu.org
 Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>,
  debian-hurd@lists.debian.org,
  John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Subject: [PATCH] osdep/hurd/getroot: Remove unused variables in
+Subject: [PATCH v2] osdep/hurd/getroot: Remove unused variables in
  grub_util_find_hurd_root_device()
-Date: Wed, 22 Feb 2023 09:31:42 +0100
-Message-Id: <20230222083142.12505-1-glaubitz@physik.fu-berlin.de>
+Date: Wed, 22 Feb 2023 09:43:02 +0100
+Message-Id: <20230222084301.13780-1-glaubitz@physik.fu-berlin.de>
 X-Mailer: git-send-email 2.39.1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -59,7 +59,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Feb 2023 08:31:57 -0000
+X-List-Received-Date: Wed, 22 Feb 2023 08:47:16 -0000
 
 Found during a test build on Debian/hurd-i386 with --disable-werror enabled:
 
@@ -72,7 +72,12 @@ grub-core/osdep/hurd/getroot.c:125:14: error: unused variable ‘size’ [-Werro
   125 |       size_t size;
       |              ^~~~
 
+Fixes: e981b0a24 (osdep/hurd/getroot: Use "part:" qualifier)
+
 Signed-off-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+---
+v2:
+- Add missing Fixes tag
 ---
  grub-core/osdep/hurd/getroot.c | 2 --
  1 file changed, 2 deletions(-)
