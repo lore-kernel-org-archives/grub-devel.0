@@ -1,68 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pWkr4-0007X3-Bk
+	id 1pWkr4-0007X9-IV
 	for mharc-grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pWkr3-0007Uk-5Q
- for grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:17 -0500
-Received: from mail-qt1-x835.google.com ([2607:f8b0:4864:20::835])
+ id 1pWkqz-0007T6-Jt
+ for grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:16 -0500
+Received: from mail-qv1-xf36.google.com ([2607:f8b0:4864:20::f36])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pWkr0-0000Pz-2O
- for grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:15 -0500
-Received: by mail-qt1-x835.google.com with SMTP id ay9so8284837qtb.9
- for <grub-devel@gnu.org>; Mon, 27 Feb 2023 13:16:13 -0800 (PST)
+ id 1pWkqx-0000PJ-IX
+ for grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:13 -0500
+Received: by mail-qv1-xf36.google.com with SMTP id bo10so5431479qvb.12
+ for <grub-devel@gnu.org>; Mon, 27 Feb 2023 13:16:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=yZlgDxPoaX9J+XAx4nyacnJgv0TTJ+z7dwUwQR+5fmg=;
- b=GxE1tMgFkXeyfje3owkwitogjCrsBhnHKjE8mmRX6T/j2pZHg5bpKO84bALNOLBVQd
- 83BIbz+MGW/3WSFIDUojao7Ki8IcbXIy0DtG81PZgz+ac+3JVp5oizo+csa6h/wI7gRJ
- NKgRsT25VbzgeGzHjQqquydZ3oPlN6MNWX7MIaOsc5aC0rAbAu9J3s80ugo0+q/22fHu
- BwG7mA1hI3xaXoQTYO6uYpdfCncDc6Ioqy5W5zw/v7NEBKv7BxGbxQ+Og4dJbiQ1125d
- jXFyMoiqQPnRudI4iieZS4UwmgpU7p/te9UkFhatuYtbPpo3UOr1NURs1zNiTju6feGx
- kXeQ==
+ bh=sYrW9t7LmSnssRO59O3iEcPg+whp1tNQgHCnbeygB6A=;
+ b=zYREr7/3jhzSAKntI2fA1qT25dOiK7HOKnoVR8fWa75ey2ALuBzk+zzcqxiPEeGCie
+ hUNs2UlqrxdQkGxoirbDeAMbWJLAZ1yzwzEit/LSRrd2Q+7rU0Rkf0jYzc3UoIsl7FoE
+ cG3VXCijqM0F1R7+36hcQcAkT9XjemUXDstZ6baAMZ7Pk04ItgHrKwYxsEyEVWlRW8W2
+ Qjzxzyap4sZai9e+HCgG+VTw61ODUlezxOnWpgEXV0HEvetcui4HEUI9BPm2xYPRFWXY
+ X7MC8B8sNOf8GJm7Z7hM1q0+5S27sWQEY1YxCt3PtW5wmPloLg+k+U27mCizSZvZzNH2
+ vB9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=yZlgDxPoaX9J+XAx4nyacnJgv0TTJ+z7dwUwQR+5fmg=;
- b=0BPNu7D3pDb3VMJKROW8DOt0BboS2c25C1Uzpm/GwYkuGCVW85QLzArah8BdjqELzq
- Otfvt1SiReUD8ngW6YjgwMB78q9si1dV7OKP2/PVWLkGtA4wam00BOCWL8TUQuEDMPQM
- l+paqQGRNojQ9SB2BWp7QSQD8SBszL/bpjF7sRR9cVWUE5DjAdVujxpfHS/0xOnkQkKK
- HknW76Q4kj+Y9lMIGXl5ZphGVcVi8pmv/LmBbmI5k6WtW/EIfuj7XSMjdmXdURZnxLsl
- B1IkQ8t+JXn4O1Gl2TSPlF2FlmYVnVPhAROT1fG8OuJ6wvBgXWqcTnSbDg1f0m7XUnc6
- 6Fag==
-X-Gm-Message-State: AO0yUKW5ywjOcWKu70ov8ODpjrGiTgaC4lVZCIFsQPfMx7Tsp2d8Lsjr
- m+efTD29erPaNzk1luE/3Wmg907nuZxf0eTn
-X-Google-Smtp-Source: AK7set+vlaevXE7reP163Zpb7Pe/qeSIMYLG4Et5lj4ULGdpYt/XA6RGpWvFgUObIHzfMgb0d6E0IQ==
-X-Received: by 2002:a05:622a:180a:b0:3b8:67af:cfdd with SMTP id
- t10-20020a05622a180a00b003b867afcfddmr1312956qtc.36.1677532572608; 
- Mon, 27 Feb 2023 13:16:12 -0800 (PST)
+ bh=sYrW9t7LmSnssRO59O3iEcPg+whp1tNQgHCnbeygB6A=;
+ b=dgg0fEPxfCp6uftVu2Og+73xjwGhkWiV1ttx/XaMVxW6yE/g4jkM2Cun4Ex1CB78Db
+ yoH7PiV1M9ijalVVDo3UPH/xstu+twsiANHU0jIMCe6dql94rTWDV/gWy+S8qp8jH9nx
+ x7gdZyn4j+BwNbIjkAJ6dL7rT14URA2iUF/7gxO0Rn20K/Buu0gZe+gnHQBxzoSGRJBN
+ XtlX42eZyooWrebdc3PgBe/PzGMX8jYouc40xWSFZXwpNZiIErCUdz/C2wjRZLcOradO
+ qpHwS6J/Dt/l6bKrsXP8W/oMEpttQqrSEzBxAX8Q1Pt2sERkLI37RSRatXTncXLe7bKS
+ ulFQ==
+X-Gm-Message-State: AO0yUKWzwNv+kgw4jUigga8vY8iQ7Z1Ybr/ClQMWXX53nF+tBQAq2oAF
+ /YIXE1Ysjz37OS5zU1BgDM2TDgAobHkoAU7z
+X-Google-Smtp-Source: AK7set+nvJev6cdoTBDaRVbNwY6T6WDZlBsGUsElL/14ixO3evKa91zLn+fd0/I+3RhOMz0C6e2Waw==
+X-Received: by 2002:a05:6214:2028:b0:56c:20c:f2f4 with SMTP id
+ 8-20020a056214202800b0056c020cf2f4mr1833348qvf.45.1677532570239; 
+ Mon, 27 Feb 2023 13:16:10 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- n76-20020a37404f000000b0071aacb2c76asm5475080qka.132.2023.02.27.13.16.10
+ n76-20020a37404f000000b0071aacb2c76asm5475080qka.132.2023.02.27.13.16.08
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 27 Feb 2023 13:16:11 -0800 (PST)
+ Mon, 27 Feb 2023 13:16:09 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 5/8] gdb: Add functions to make loading from dynamically
- positioned targets easier
-Date: Mon, 27 Feb 2023 15:15:35 -0600
-Message-Id: <e06f547fcca15c66d171b5b2a5fed87e40fbb1c7.1677532260.git.development@efficientek.com>
+Subject: [PATCH 4/8] gdb: Replace module symbol loading implementation with
+ Python one
+Date: Mon, 27 Feb 2023 15:15:34 -0600
+Message-Id: <f324f3d037462af2eda6fa901fc8beaba093312b.1677532260.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1677532260.git.development@efficientek.com>
 References: <cover.1677532260.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::835;
- envelope-from=development@efficientek.com; helo=mail-qt1-x835.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f36;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf36.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -83,162 +83,257 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 27 Feb 2023 21:16:17 -0000
 
-Many targets, such as EFI, load GRUB at addresses that are determined at
-runtime. So the load addresses in kernel.exec will almost certainly be
-wrong. Given the address of the start of the text segment, these
-functions will tell GDB to load the symbols at the proper locations. It
-is left up to the user to determine how to get the text address of the
-loaded GRUB image.
+Remove gmodule.pl and rewrite as a python in gdb_helper.py. This removes
+PERL dependency for the GRUB GDB script, but adds Python as a dependency.
+This is more desirable because Python is tightly integrated with GDB and
+can do things not even available to GDB native scripting language. GDB must
+be built with Python, however this is not a major limitation because every
+major distro non-end-of-life versions build GDB with Python support. And GDB
+has had support for Python since around 7.1-ish, which is about a decade.
+
+This re-implementation has an added feature. If there is a user defined
+command named "onload_<module name>", then that command will be executed
+after the symbols for the specified module are loaded. When debugging a
+module it can be desirable to set break points on code in the module.
+This is difficult in GRUB because, at GDB start, the module is not loaded
+and on EFI platforms its not known ahead of time where the module will
+be loaded. So allow users to create an "onload_<modname>" command which
+will be run when the module with name "modname" is loaded.
+
+Another addition is a new convenience function is defined
+$is_user_command(), which returns true if its string argument is
+the name of a user-defined command.
+
+A secondary benefit of these changes is that the script does not write
+temporary files and has better error handling capabilities.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/gdb_grub.in      | 21 ++++++++-
- grub-core/gdb_helper.py.in | 87 ++++++++++++++++++++++++++++++++++++++
- 2 files changed, 107 insertions(+), 1 deletion(-)
+ grub-core/Makefile.core.def |  4 +-
+ grub-core/gdb_grub.in       | 54 ++----------------------
+ grub-core/gdb_helper.py.in  | 82 +++++++++++++++++++++++++++++++++++++
+ grub-core/gmodule.pl.in     | 30 --------------
+ 4 files changed, 87 insertions(+), 83 deletions(-)
+ create mode 100644 grub-core/gdb_helper.py.in
+ delete mode 100644 grub-core/gmodule.pl.in
 
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 71093a1003dd..d2b1c3e9e44d 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -20,8 +20,8 @@ transform_data = {
+ 
+ transform_data = {
+   installdir = platform;
+-  name = gmodule.pl;
+-  common = gmodule.pl.in;
++  name = gdb_helper.py;
++  common = gdb_helper.py.in;
+ };
+ 
+ transform_data = {
 diff --git a/grub-core/gdb_grub.in b/grub-core/gdb_grub.in
-index fc201204debc..18ce6b0eb2d4 100644
+index 4ca939f69a89..fc201204debc 100644
 --- a/grub-core/gdb_grub.in
 +++ b/grub-core/gdb_grub.in
 @@ -1,6 +1,6 @@
  ###
  ### Load debuging information about GNU GRUB 2 modules into GDB
--### automatically. Needs readelf, Python and gdb_helper.py script
-+### automatically. Needs readelf, objdump, Python and gdb_helper.py script
+-### automatically. Needs readelf, Perl and gmodule.pl script
++### automatically. Needs readelf, Python and gdb_helper.py script
  ###
  ### Has to be launched from the writable and trusted
  ### directory containing *.image and *.module
-@@ -12,6 +12,25 @@
- source gdb_helper.py
+@@ -9,63 +9,15 @@
+ ### Lubomir Kundrak <lkudrak@skosi.org>
+ ###
  
+-# Add section numbers and addresses to .segments.tmp
+-define dump_module_sections_helper
+-	set $mod = $arg0
+-	printf "%s", $mod->name
+-	set $segment = $mod->segment
+-	while ($segment)
+-		printf " %i 0x%lx", $segment->section, $segment->addr
+-		set $segment = $segment->next
+-	end
+-	printf "\n"
+-end
++source gdb_helper.py
  
-+define dynamic_load_symbols
-+	dynamic_load_kernel_exec_symbols $arg0
-+
-+	# We may have been very late to loading the kernel.exec symbols and
-+	# and modules may already be loaded. So load symbols for any already
-+	# loaded.
-+	load_all_modules
-+
-+	if $is_grub_loaded()
-+		runtime_load_module
-+	end
-+end
-+document dynamic_load_symbols
-+	Load debugging symbols from kernel.exec and any loaded modules given
-+	the address of the .text segment of the UEFI binary in memory. Also
-+	setup session to automatically load module symbols for modules loaded
-+	in the future.
-+end
-+
+-define dump_module_sections
+-	# Set unlimited width so that lines don't get wrapped writing
+-	# to .segments.tmp
+-	with width 0 -- \
+-	with trace-commands off -- \
+-	pipe dump_module_sections_helper $arg0 | sh -c 'cat >>.segments.tmp'
+-end
+-document dump_module_sections
+-	Gather information about module whose mod structure was
+-	given for use with match_and_load_symbols
+-end
+-
+-# Generate and execute GDB commands and delete temporary files
+-# afterwards
+-define match_and_load_symbols
+-	shell perl gmodule.pl <.segments.tmp >.loadsym.gdb
+-	source .loadsym.gdb
+-	shell rm -f .segments.tmp .loadsym.gdb
+-end
+-document match_and_load_symbols
+-	Launch script, that matches section names with information
+-	generated by dump_module_sections and load debugging info
+-	apropriately
+-end
+-
+-###
+-
+-define load_module
+-	dump_module_sections $arg0
+-	match_and_load_symbols
+-end
+-document load_module
+-	Load debugging information for module given as argument.
+-end
+ 
  define load_all_modules
+-	shell rm -f .segments.tmp
  	set $this = grub_dl_head
  	while ($this != 0)
+-		dump_module_sections $this
++		load_module $this
+ 		set $this = $this->next
+ 	end
+-	if (grub_dl_head != 0)
+-		match_and_load_symbols
+-	end
+ end
+ document load_all_modules
+ 	Load debugging information for all loaded modules.
 diff --git a/grub-core/gdb_helper.py.in b/grub-core/gdb_helper.py.in
-index 4306ef448aa6..8d5ee1d292cb 100644
---- a/grub-core/gdb_helper.py.in
+new file mode 100644
+index 000000000000..4306ef448aa6
+--- /dev/null
 +++ b/grub-core/gdb_helper.py.in
-@@ -4,6 +4,23 @@ import subprocess
- 
- ##### Convenience functions #####
- 
-+class IsGrubLoaded (gdb.Function):
-+  """Return 1 if GRUB has been loaded in memory, otherwise 0.
-+The hueristic used is checking if the first 4 bytes of the memory pointed
-+to by the _start symbol are not 0. This is true for QEMU on the first run
-+of GRUB. This may not be true on physical hardware, where memory is not
-+necessarily cleared on soft reset. This may not also be true in QEMU on
-+soft resets. Also this many not be true when chainloading GRUB.
+@@ -0,0 +1,82 @@
++import os
++import re
++import subprocess
++
++##### Convenience functions #####
++
++class IsUserCommand (gdb.Function):
++  """Set the second argument to true value if first argument is the name
++of a user-defined command.
 +"""
 +
 +  def __init__ (self):
-+    super (IsGrubLoaded, self).__init__ ("is_grub_loaded")
++    super (IsUserCommand, self).__init__ ("is_user_command")
 +
-+  def invoke (self):
-+    return int (gdb.parse_and_eval ("*(int *) _start")) != 0
++  def invoke (self, fmt, *args):
++    name = fmt.string () % tuple(a.string () for a in args)
++    for line in gdb.execute ("help user-defined", to_string=True).splitlines ():
++      line_parts = line.split(' -- ', 1)
++      if len (line_parts) > 1 and line_parts[0] == name:
++        return True
++    return False
 +
-+is_grub_loaded = IsGrubLoaded ()
++is_user_command = IsUserCommand ()
 +
- class IsUserCommand (gdb.Function):
-   """Set the second argument to true value if first argument is the name
- of a user-defined command.
-@@ -24,6 +41,76 @@ is_user_command = IsUserCommand ()
- 
- ##### Commands #####
- 
-+# Loading symbols is complicated by the fact that kernel.exec is an ELF
-+# ELF binary, but the UEFI runtime is PE32+. All the data sections of
-+# the ELF binary are concatenated (accounting for ELF section alignment)
-+# and put into one .data section of the PE32+ runtime image. So given
-+# the load address of the .data PE32+ section we can determine the
-+# addresses each ELF data section maps to. The UEFI application is
-+# loaded into memory just as it is laid out in the file. It is not
-+# assumed that the binary is available, but it is known that the .text
-+# section directly precedes the .data section and that .data is EFI
-+# page aligned. Using this, the .data offset can be found from the .text
-+# address.
-+class GrubLoadKernelExecSymbols (gdb.Command):
-+  """Load debugging symbols from kernel.exec given the address of the
-+.text segment of the UEFI binary in memory."""
++##### Commands #####
 +
-+  PE_SECTION_ALIGN = 12
++class GrubLoadModuleSymbols (gdb.Command):
++  """Load module symbols at correct locations.
++Takes one argument which is a pointer to a grub_dl_t struct."""
 +
 +  def __init__ (self):
-+    super (GrubLoadKernelExecSymbols, self).__init__ ("dynamic_load_kernel_exec_symbols",
-+						      gdb.COMMAND_USER,
-+						      gdb.COMPLETE_EXPRESSION)
++    super (GrubLoadModuleSymbols, self).__init__ ("load_module",
++						  gdb.COMMAND_USER,
++						  gdb.COMPLETE_EXPRESSION)
 +
 +  def invoke (self, arg, from_tty):
 +    self.dont_repeat ()
 +    args = gdb.string_to_argv (arg)
++    self.mod = gdb.parse_and_eval (args[0])
++    sections = self.get_section_offsets ()
++    section_names = self.get_section_names ()
 +
-+    if len (args) != 1:
-+      raise RuntimeError ("dynamic_load_kernel_exec_symbols expects exactly one argument")
-+
-+    sections = self.parse_objdump_sections ("kernel.exec")
-+    pe_text = args[0]
-+    text_size = [s['size'] for s in sections if s['name'] == '.text'][0]
-+    pe_data_offset = self.alignup (text_size, self.PE_SECTION_ALIGN)
-+
-+    sym_load_cmd_parts = ["add-symbol-file", "kernel.exec", pe_text]
-+    offset = 0
-+    for section in sections:
-+      if 'DATA' in section["flags"] or section["name"] == ".bss":
-+        offset = self.alignup (offset, section["align"])
-+        sym_load_cmd_parts.extend (["-s", section["name"], "(%s+0x%x+0x%x)" % (pe_text, pe_data_offset, offset)])
-+        offset += section["size"]
++    sym_load_cmd_parts = ["add-symbol-file",
++			  "%s.module" % (self.mod['name'].string (),)]
++    for idx, addr in sections:
++      section_name = section_names[idx]
++      if section_name == ".text":
++        sym_load_cmd_parts.append (addr)
++      else:
++        sym_load_cmd_parts.extend (["-s", section_name, addr])
 +    gdb.execute (' '.join (sym_load_cmd_parts))
 +
-+  @staticmethod
-+  def parse_objdump_sections (filename):
-+    fields = ("idx", "name", "size", "vma", "lma", "fileoff", "align")
-+    re_section = re.compile ("^\s*" + "\s+".join(["(?P<%s>\S+)" % f for f in fields]))
-+    c = subprocess.run (["objdump", "-h", filename], text=True, capture_output=True)
-+    section_lines = c.stdout.splitlines ()[5:]
-+    sections = []
++    if is_user_command.invoke (gdb.Value ("onload_%s"), self.mod['name']):
++      gdb.execute ("onload_%s (grub_dl_t)%s" % (self.mod['name'].string (),
++						self.mod.format_string (format='x')))
 +
-+    for i in range (len (section_lines) >> 1):
-+      m = re_section.match (section_lines[i * 2])
-+      s = dict (m.groupdict ())
-+      for f in ("size", "vma", "lma", "fileoff"):
-+        s[f] = int (s[f], 16)
-+      s["idx"] = int (s["idx"])
-+      s["align"] = int (s["align"].split ("**", 1)[1])
-+      s["flags"] = section_lines[(i * 2) + 1].strip ().split (", ")
-+      sections.append (s)
++  def get_section_offsets (self):
++    sections = []
++    segment = self.mod['segment']
++    while segment:
++      sections.append ((int (segment['section']), segment['addr'].format_string (format='x')))
++      segment = segment['next']
 +    return sections
 +
-+  @staticmethod
-+  def alignup (addr, align):
-+    pad = (addr % (1 << align)) and 1 or 0
-+    return ((addr >> align) + pad) << align
++  def get_section_names (self):
++    re_index = re.compile ("^\s+\[\s*(\d+)\] (\S*)")
++    names = {}
++    modfilename = "%s.mod" % (self.mod['name'].string (),)
 +
-+dynamic_load_kernel_exec_symbols = GrubLoadKernelExecSymbols ()
++    if not os.path.exists (modfilename):
++      raise RuntimeError ("%s not found in current directory" % (modfilename,))
 +
++    c = subprocess.run (["readelf", "-SW", modfilename], text=True, capture_output=True)
++    for line in c.stdout.splitlines ()[4:]:
++      m = re_index.match (line)
++      if not m:
++        continue
++      idx, name = m.groups ()
++      names[int (idx)] = name
++    return names
 +
- class GrubLoadModuleSymbols (gdb.Command):
-   """Load module symbols at correct locations.
- Takes one argument which is a pointer to a grub_dl_t struct."""
++grub_load_module = GrubLoadModuleSymbols ()
+diff --git a/grub-core/gmodule.pl.in b/grub-core/gmodule.pl.in
+deleted file mode 100644
+index 78aa1e64eb29..000000000000
+--- a/grub-core/gmodule.pl.in
++++ /dev/null
+@@ -1,30 +0,0 @@
+-###
+-### Generate GDB commands, that load symbols for specified module,
+-### with proper section relocations. See .gdbinit
+-###
+-### $Id: gmodule.pl,v 1.2 2006/05/14 11:38:42 lkundrak Exp lkundrak $
+-### Lubomir Kundrak <lkudrak@skosi.org>
+-###
+-
+-use strict;
+-
+-while (<>) {
+-	my ($name, %sections) = split;
+-
+-	print "add-symbol-file $name.module";
+-
+-	open (READELF, "readelf -S $name.mod |") or die;
+-	while (<READELF>) {
+-		/\[\s*(\d+)\]\s+(\.\S+)/ or next;
+-
+-		if ($2 eq '.text') {
+-			print " $sections{$1}";
+-			next;
+-		}
+-
+-		print " -s $2 $sections{$1}"
+-			if ($sections{$1} ne '0x0' and $sections{$1} ne '');
+-	};
+-	close (READELF);
+-	print "\n";
+-}
 -- 
 2.34.1
 
