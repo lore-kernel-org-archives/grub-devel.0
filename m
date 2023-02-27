@@ -1,61 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pWkr4-0007X9-IV
-	for mharc-grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:18 -0500
+	id 1pWkr6-0007YE-OC
+	for mharc-grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:20 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pWkqz-0007T6-Jt
- for grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:16 -0500
+ id 1pWkr4-0007XV-Pn
+ for grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:18 -0500
 Received: from mail-qv1-xf36.google.com ([2607:f8b0:4864:20::f36])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pWkqx-0000PJ-IX
- for grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:13 -0500
-Received: by mail-qv1-xf36.google.com with SMTP id bo10so5431479qvb.12
- for <grub-devel@gnu.org>; Mon, 27 Feb 2023 13:16:11 -0800 (PST)
+ id 1pWkr2-0000PJ-U9
+ for grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:18 -0500
+Received: by mail-qv1-xf36.google.com with SMTP id bo10so5431612qvb.12
+ for <grub-devel@gnu.org>; Mon, 27 Feb 2023 13:16:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=sYrW9t7LmSnssRO59O3iEcPg+whp1tNQgHCnbeygB6A=;
- b=zYREr7/3jhzSAKntI2fA1qT25dOiK7HOKnoVR8fWa75ey2ALuBzk+zzcqxiPEeGCie
- hUNs2UlqrxdQkGxoirbDeAMbWJLAZ1yzwzEit/LSRrd2Q+7rU0Rkf0jYzc3UoIsl7FoE
- cG3VXCijqM0F1R7+36hcQcAkT9XjemUXDstZ6baAMZ7Pk04ItgHrKwYxsEyEVWlRW8W2
- Qjzxzyap4sZai9e+HCgG+VTw61ODUlezxOnWpgEXV0HEvetcui4HEUI9BPm2xYPRFWXY
- X7MC8B8sNOf8GJm7Z7hM1q0+5S27sWQEY1YxCt3PtW5wmPloLg+k+U27mCizSZvZzNH2
- vB9Q==
+ bh=zrw1tcX2SwRlndZnYHTxmZXimqdV9tA/L7st6vyBB+k=;
+ b=kdJ9EyvbLWzUgXsS1n4BZvKiWNWm0IDq7vtnwa5SEqz3J6qQDPucTnCLoeDRvm/Z7P
+ Fq7PuHvdcxt3rpeChDgaIvC+UpKSPg58ZFvjR4v79z0ubk9MZkhqLM6m/8ZNIBGudF20
+ g0Q3cN/Qp9TTEpn0CFn7vQEJ0xz84fQFpwuPotLqvNX92g2frU9QEgjuQtQhmkVzmf9R
+ j+X5Osg1B8OLtwDwk/A+DzLZdT6yWfaA95ldXgKIaX5sY6hPFtcOM0dXDaqFYHNu2zdd
+ yl4PRyLXJSB88BjhjSn05F+sCeWT6Wjej/Vsnl9jzGrSHmFT8/MDuE++vmiHSav1wfxH
+ JqcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=sYrW9t7LmSnssRO59O3iEcPg+whp1tNQgHCnbeygB6A=;
- b=dgg0fEPxfCp6uftVu2Og+73xjwGhkWiV1ttx/XaMVxW6yE/g4jkM2Cun4Ex1CB78Db
- yoH7PiV1M9ijalVVDo3UPH/xstu+twsiANHU0jIMCe6dql94rTWDV/gWy+S8qp8jH9nx
- x7gdZyn4j+BwNbIjkAJ6dL7rT14URA2iUF/7gxO0Rn20K/Buu0gZe+gnHQBxzoSGRJBN
- XtlX42eZyooWrebdc3PgBe/PzGMX8jYouc40xWSFZXwpNZiIErCUdz/C2wjRZLcOradO
- qpHwS6J/Dt/l6bKrsXP8W/oMEpttQqrSEzBxAX8Q1Pt2sERkLI37RSRatXTncXLe7bKS
- ulFQ==
-X-Gm-Message-State: AO0yUKWzwNv+kgw4jUigga8vY8iQ7Z1Ybr/ClQMWXX53nF+tBQAq2oAF
- /YIXE1Ysjz37OS5zU1BgDM2TDgAobHkoAU7z
-X-Google-Smtp-Source: AK7set+nvJev6cdoTBDaRVbNwY6T6WDZlBsGUsElL/14ixO3evKa91zLn+fd0/I+3RhOMz0C6e2Waw==
-X-Received: by 2002:a05:6214:2028:b0:56c:20c:f2f4 with SMTP id
- 8-20020a056214202800b0056c020cf2f4mr1833348qvf.45.1677532570239; 
- Mon, 27 Feb 2023 13:16:10 -0800 (PST)
+ bh=zrw1tcX2SwRlndZnYHTxmZXimqdV9tA/L7st6vyBB+k=;
+ b=QEsW88Yjno9Pptgsdnt7z4+5o0/0Tu/EYt5GjJ2mGiadsuwgDJ7rGMJaTM4daOVHol
+ vbJKzwJrWm7wEr0fK/YjQNXB2t3YGE3qPFwLjACU1cGreOZVqJJjAAfKkbGqx0/DEJDr
+ fEl34kOB4XYfMp5/Oekj2fxdEYebyq1r+Ys5RyBud5LGSqZb6q534i8OUgUkPaMUO3kI
+ Z3gwONju6cmDoWWRudeSiUhM+b3SWU6mrGLtiBQPTBarbQx7I4yw3/nDtiYiKLKKMh9o
+ f+05Vp4KnKzpwE/nW0DIM6l8de34ovvYkMAGrxaxPZw/7ZAVrhi6QtdASriR07aeO+tP
+ dI7Q==
+X-Gm-Message-State: AO0yUKXnvvI0wbvQyjTOv8Qf9OjUd7ZOYMvKKugxx62t6btrpgkcDJHE
+ LzAZQWirO1NFmIjQjYlO6Uc16j/Xvay7G47h
+X-Google-Smtp-Source: AK7set/9Bg44CbJTDTW0k2grJrCRfEm4ED3lsBKibsyp8DFxVC3DiXRWeQL1HVn4T0fNsg1D91SAiQ==
+X-Received: by 2002:a05:6214:1244:b0:56f:87f:d92c with SMTP id
+ r4-20020a056214124400b0056f087fd92cmr2064906qvv.0.1677532574914; 
+ Mon, 27 Feb 2023 13:16:14 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- n76-20020a37404f000000b0071aacb2c76asm5475080qka.132.2023.02.27.13.16.08
+ n76-20020a37404f000000b0071aacb2c76asm5475080qka.132.2023.02.27.13.16.12
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 27 Feb 2023 13:16:09 -0800 (PST)
+ Mon, 27 Feb 2023 13:16:14 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 4/8] gdb: Replace module symbol loading implementation with
- Python one
-Date: Mon, 27 Feb 2023 15:15:34 -0600
-Message-Id: <f324f3d037462af2eda6fa901fc8beaba093312b.1677532260.git.development@efficientek.com>
+Subject: [PATCH 6/8] gdb: Allow running user-defined commands at GRUB start
+Date: Mon, 27 Feb 2023 15:15:36 -0600
+Message-Id: <119de2e245158d76d28da732ea3b1d447315ecd8.1677532260.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1677532260.git.development@efficientek.com>
 References: <cover.1677532260.git.development@efficientek.com>
@@ -81,259 +80,123 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Feb 2023 21:16:17 -0000
+X-List-Received-Date: Mon, 27 Feb 2023 21:16:19 -0000
 
-Remove gmodule.pl and rewrite as a python in gdb_helper.py. This removes
-PERL dependency for the GRUB GDB script, but adds Python as a dependency.
-This is more desirable because Python is tightly integrated with GDB and
-can do things not even available to GDB native scripting language. GDB must
-be built with Python, however this is not a major limitation because every
-major distro non-end-of-life versions build GDB with Python support. And GDB
-has had support for Python since around 7.1-ish, which is about a decade.
+A new command, run_on_start, for things to do before GRUB starts executing.
+Currently, this is setting up the loading of module symbols as they are
+loaded and allowing user-defined script to be run if a command named
+"onstart" exists.
 
-This re-implementation has an added feature. If there is a user defined
-command named "onload_<module name>", then that command will be executed
-after the symbols for the specified module are loaded. When debugging a
-module it can be desirable to set break points on code in the module.
-This is difficult in GRUB because, at GDB start, the module is not loaded
-and on EFI platforms its not known ahead of time where the module will
-be loaded. So allow users to create an "onload_<modname>" command which
-will be run when the module with name "modname" is loaded.
+On some platforms, notably x86, software breakpoints set in GDB before
+the GRUB image is loaded will be cleared when the image is loaded. This
+is because the breakpoints work by overwriting the memory of the break-
+point location with a special instruction which when hit will cause the
+debugger to stop execution. Just before execution is resumed by the
+debugger, the original instruction bytes are put back. When a breakpoint
+is set before the GRUB image is loaded, the special debugger instruction
+will be written to memory and when the GRUB image is loaded by the
+firmware, which has no knowledge of the debugger, the debugger instruction
+is overwritten. To the GDB user, GDB will show the breakpoint as set, but
+it will never be hit. Furthermore, GDB now becomes confused, such that
+even deleting and re-setting the breakpoint after the GRUB image is loaded
+will not allow for a working breakpoint.
 
-Another addition is a new convenience function is defined
-$is_user_command(), which returns true if its string argument is
-the name of a user-defined command.
+To work around this, in run_on_start, first a watchpoint is set on _start,
+which will be triggered when the firmware starts loading the GRUB image.
+When the _start watchpoint is hit, the current breakpoints are saved to a
+file and then deleted by GDB before they can be overwritten by the firmware
+and confuse GDB. Then a temporary software breakpoint is set on _start,
+which will get triggered when the firmware hands off to GRUB to execute. In
+that breakpoint load the previously saved and deleted breakpoints now that
+there is no worry of them getting overwritten by the firmware. This is
+needed for runtime_load_module to work when it is run before the GRUB image
+is loaded.
 
-A secondary benefit of these changes is that the script does not write
-temporary files and has better error handling capabilities.
+Note that watchpoints are generally types of hardware breakpoints on x86, so
+its deleted as soon as it gets triggered so that a minimal set of hardware
+breakpoints are used, allowing more for the user.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/Makefile.core.def |  4 +-
- grub-core/gdb_grub.in       | 54 ++----------------------
- grub-core/gdb_helper.py.in  | 82 +++++++++++++++++++++++++++++++++++++
- grub-core/gmodule.pl.in     | 30 --------------
- 4 files changed, 87 insertions(+), 83 deletions(-)
- create mode 100644 grub-core/gdb_helper.py.in
- delete mode 100644 grub-core/gmodule.pl.in
+ grub-core/gdb_grub.in | 51 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 71093a1003dd..d2b1c3e9e44d 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -20,8 +20,8 @@ transform_data = {
- 
- transform_data = {
-   installdir = platform;
--  name = gmodule.pl;
--  common = gmodule.pl.in;
-+  name = gdb_helper.py;
-+  common = gdb_helper.py.in;
- };
- 
- transform_data = {
 diff --git a/grub-core/gdb_grub.in b/grub-core/gdb_grub.in
-index 4ca939f69a89..fc201204debc 100644
+index 18ce6b0eb2d4..8e89bbf3683b 100644
 --- a/grub-core/gdb_grub.in
 +++ b/grub-core/gdb_grub.in
-@@ -1,6 +1,6 @@
- ###
- ### Load debuging information about GNU GRUB 2 modules into GDB
--### automatically. Needs readelf, Perl and gmodule.pl script
-+### automatically. Needs readelf, Python and gdb_helper.py script
- ###
- ### Has to be launched from the writable and trusted
- ### directory containing *.image and *.module
-@@ -9,63 +9,15 @@
- ### Lubomir Kundrak <lkudrak@skosi.org>
- ###
+@@ -15,6 +15,8 @@ source gdb_helper.py
+ define dynamic_load_symbols
+ 	dynamic_load_kernel_exec_symbols $arg0
  
--# Add section numbers and addresses to .segments.tmp
--define dump_module_sections_helper
--	set $mod = $arg0
--	printf "%s", $mod->name
--	set $segment = $mod->segment
--	while ($segment)
--		printf " %i 0x%lx", $segment->section, $segment->addr
--		set $segment = $segment->next
--	end
--	printf "\n"
--end
-+source gdb_helper.py
- 
--define dump_module_sections
--	# Set unlimited width so that lines don't get wrapped writing
--	# to .segments.tmp
--	with width 0 -- \
--	with trace-commands off -- \
--	pipe dump_module_sections_helper $arg0 | sh -c 'cat >>.segments.tmp'
--end
--document dump_module_sections
--	Gather information about module whose mod structure was
--	given for use with match_and_load_symbols
--end
--
--# Generate and execute GDB commands and delete temporary files
--# afterwards
--define match_and_load_symbols
--	shell perl gmodule.pl <.segments.tmp >.loadsym.gdb
--	source .loadsym.gdb
--	shell rm -f .segments.tmp .loadsym.gdb
--end
--document match_and_load_symbols
--	Launch script, that matches section names with information
--	generated by dump_module_sections and load debugging info
--	apropriately
--end
--
--###
--
--define load_module
--	dump_module_sections $arg0
--	match_and_load_symbols
--end
--document load_module
--	Load debugging information for module given as argument.
--end
- 
- define load_all_modules
--	shell rm -f .segments.tmp
- 	set $this = grub_dl_head
- 	while ($this != 0)
--		dump_module_sections $this
-+		load_module $this
- 		set $this = $this->next
- 	end
--	if (grub_dl_head != 0)
--		match_and_load_symbols
--	end
++	run_on_start
++
+ 	# We may have been very late to loading the kernel.exec symbols and
+ 	# and modules may already be loaded. So load symbols for any already
+ 	# loaded.
+@@ -54,6 +56,54 @@ document runtime_load_module
+ 	Load module symbols at runtime as they are loaded.
  end
- document load_all_modules
- 	Load debugging information for all loaded modules.
-diff --git a/grub-core/gdb_helper.py.in b/grub-core/gdb_helper.py.in
-new file mode 100644
-index 000000000000..4306ef448aa6
---- /dev/null
-+++ b/grub-core/gdb_helper.py.in
-@@ -0,0 +1,82 @@
-+import os
-+import re
-+import subprocess
+ 
++define run_on_start
++	# TODO: Add check to see if _start symbol is defined, if not, then
++	# the symbols have not yet been loaded and this command will not work.
++	watch *_start
++	set $break_efi_start_bpnum = $bpnum
++	commands
++		silent
++		delete $break_efi_start_bpnum
 +
-+##### Convenience functions #####
++		# Save the breakpoints here before the GRUB image is loaded
++		# into memory, then delete them. Later they will be reloaded
++		# once the GRUB image has been loaded. This avoids the issue
++		# where the loading of the GRUB image overwrites the software
++		# breakpoints, thus confusing GDB and effectively clearing
++		# those breakpoints.
++		save breakpoints .early-breakpoints.gdb
++		delete breakpoints
 +
-+class IsUserCommand (gdb.Function):
-+  """Set the second argument to true value if first argument is the name
-+of a user-defined command.
-+"""
++		tbreak _start
++		commands
++			silent
 +
-+  def __init__ (self):
-+    super (IsUserCommand, self).__init__ ("is_user_command")
++			# Reload the breakpoints now that the GRUB image has
++			# finished being loaded into memory.
++			source .early-breakpoints.gdb
 +
-+  def invoke (self, fmt, *args):
-+    name = fmt.string () % tuple(a.string () for a in args)
-+    for line in gdb.execute ("help user-defined", to_string=True).splitlines ():
-+      line_parts = line.split(' -- ', 1)
-+      if len (line_parts) > 1 and line_parts[0] == name:
-+        return True
-+    return False
++			runtime_load_module
 +
-+is_user_command = IsUserCommand ()
++			if $is_user_command("onstart")
++				onstart
++			end
++			continue
++		end
++		continue
++	end
++end
++document run_on_start
++	On some targets, such as x86_64-efi, even if you know where the
++	firmware will load the GRUB image, you can not simply set a break
++	point before the image is loaded because loading the image
++	overwrites the break point in memory. So setup a hardware watch
++	point, which does not have that problem, and if that gets triggered,
++	then reset the break point. If a user-defined command named
++	"onstart" exists it will be run after the start is hit.
++	NOTE: This assumes symbols have already been correctly loaded for
++	the EFI application.
++end
 +
-+##### Commands #####
-+
-+class GrubLoadModuleSymbols (gdb.Command):
-+  """Load module symbols at correct locations.
-+Takes one argument which is a pointer to a grub_dl_t struct."""
-+
-+  def __init__ (self):
-+    super (GrubLoadModuleSymbols, self).__init__ ("load_module",
-+						  gdb.COMMAND_USER,
-+						  gdb.COMPLETE_EXPRESSION)
-+
-+  def invoke (self, arg, from_tty):
-+    self.dont_repeat ()
-+    args = gdb.string_to_argv (arg)
-+    self.mod = gdb.parse_and_eval (args[0])
-+    sections = self.get_section_offsets ()
-+    section_names = self.get_section_names ()
-+
-+    sym_load_cmd_parts = ["add-symbol-file",
-+			  "%s.module" % (self.mod['name'].string (),)]
-+    for idx, addr in sections:
-+      section_name = section_names[idx]
-+      if section_name == ".text":
-+        sym_load_cmd_parts.append (addr)
-+      else:
-+        sym_load_cmd_parts.extend (["-s", section_name, addr])
-+    gdb.execute (' '.join (sym_load_cmd_parts))
-+
-+    if is_user_command.invoke (gdb.Value ("onload_%s"), self.mod['name']):
-+      gdb.execute ("onload_%s (grub_dl_t)%s" % (self.mod['name'].string (),
-+						self.mod.format_string (format='x')))
-+
-+  def get_section_offsets (self):
-+    sections = []
-+    segment = self.mod['segment']
-+    while segment:
-+      sections.append ((int (segment['section']), segment['addr'].format_string (format='x')))
-+      segment = segment['next']
-+    return sections
-+
-+  def get_section_names (self):
-+    re_index = re.compile ("^\s+\[\s*(\d+)\] (\S*)")
-+    names = {}
-+    modfilename = "%s.mod" % (self.mod['name'].string (),)
-+
-+    if not os.path.exists (modfilename):
-+      raise RuntimeError ("%s not found in current directory" % (modfilename,))
-+
-+    c = subprocess.run (["readelf", "-SW", modfilename], text=True, capture_output=True)
-+    for line in c.stdout.splitlines ()[4:]:
-+      m = re_index.match (line)
-+      if not m:
-+        continue
-+      idx, name = m.groups ()
-+      names[int (idx)] = name
-+    return names
-+
-+grub_load_module = GrubLoadModuleSymbols ()
-diff --git a/grub-core/gmodule.pl.in b/grub-core/gmodule.pl.in
-deleted file mode 100644
-index 78aa1e64eb29..000000000000
---- a/grub-core/gmodule.pl.in
-+++ /dev/null
-@@ -1,30 +0,0 @@
--###
--### Generate GDB commands, that load symbols for specified module,
--### with proper section relocations. See .gdbinit
--###
--### $Id: gmodule.pl,v 1.2 2006/05/14 11:38:42 lkundrak Exp lkundrak $
--### Lubomir Kundrak <lkudrak@skosi.org>
--###
--
--use strict;
--
--while (<>) {
--	my ($name, %sections) = split;
--
--	print "add-symbol-file $name.module";
--
--	open (READELF, "readelf -S $name.mod |") or die;
--	while (<READELF>) {
--		/\[\s*(\d+)\]\s+(\.\S+)/ or next;
--
--		if ($2 eq '.text') {
--			print " $sections{$1}";
--			next;
--		}
--
--		print " -s $2 $sections{$1}"
--			if ($sections{$1} ne '0x0' and $sections{$1} ne '');
--	};
--	close (READELF);
--	print "\n";
--}
+ ###
+ 
+ set confirm off
+@@ -71,6 +121,7 @@ if ! $runonce
+ 		exec-file kernel.exec
+ 	else
+ 		file kernel.exec
++		run_on_start
+ 		runtime_load_module
+ 	end
+ 
 -- 
 2.34.1
 
