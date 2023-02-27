@@ -1,67 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pWkqz-0007Sg-5z
-	for mharc-grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:13 -0500
+	id 1pWkr4-0007X3-Bk
+	for mharc-grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pWkqx-0007Qe-9q
- for grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:11 -0500
-Received: from mail-qv1-xf2f.google.com ([2607:f8b0:4864:20::f2f])
+ id 1pWkr3-0007Uk-5Q
+ for grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:17 -0500
+Received: from mail-qt1-x835.google.com ([2607:f8b0:4864:20::835])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pWkqv-0000NL-Cq
- for grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:10 -0500
-Received: by mail-qv1-xf2f.google.com with SMTP id y3so5452496qvn.4
- for <grub-devel@gnu.org>; Mon, 27 Feb 2023 13:16:08 -0800 (PST)
+ id 1pWkr0-0000Pz-2O
+ for grub-devel@gnu.org; Mon, 27 Feb 2023 16:16:15 -0500
+Received: by mail-qt1-x835.google.com with SMTP id ay9so8284837qtb.9
+ for <grub-devel@gnu.org>; Mon, 27 Feb 2023 13:16:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20210112.gappssmtp.com; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=BYOzWskD1BmgN3HZnB8PIAjELIZ8TGEhjfb+bxD30gE=;
- b=nG9Oz2fUUiTD/pfGFShWfOsXVqdFLV72hMJIWOKWB2GArrZ1Mca28WvBTMWC9nNKTO
- igPAs3o/Dzcxfc96WraK7FIv2hZ7KkDnQGI6W/UAqzbdYUfHn1DAvGtyN8+FGhyQcgRs
- hrYSIar9V/MKWdjwDmdbqaDira328PyiSXVy+AIprmhj0AdScl62cReiib1vdPff9wOx
- oPV4i/7X0XCG1bnNkAgyYot9+RuW8lkDC/9JSju08WflYmkKpqpEM7ECowdl6/xxdvBb
- 0od0hE7HSSIFlfb2Vohdn6xS/CWQX7n9uCfiVcMnCCnMM71Yg87iNN9g7eLxByMIXC08
- 9SOA==
+ bh=yZlgDxPoaX9J+XAx4nyacnJgv0TTJ+z7dwUwQR+5fmg=;
+ b=GxE1tMgFkXeyfje3owkwitogjCrsBhnHKjE8mmRX6T/j2pZHg5bpKO84bALNOLBVQd
+ 83BIbz+MGW/3WSFIDUojao7Ki8IcbXIy0DtG81PZgz+ac+3JVp5oizo+csa6h/wI7gRJ
+ NKgRsT25VbzgeGzHjQqquydZ3oPlN6MNWX7MIaOsc5aC0rAbAu9J3s80ugo0+q/22fHu
+ BwG7mA1hI3xaXoQTYO6uYpdfCncDc6Ioqy5W5zw/v7NEBKv7BxGbxQ+Og4dJbiQ1125d
+ jXFyMoiqQPnRudI4iieZS4UwmgpU7p/te9UkFhatuYtbPpo3UOr1NURs1zNiTju6feGx
+ kXeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=BYOzWskD1BmgN3HZnB8PIAjELIZ8TGEhjfb+bxD30gE=;
- b=i2X09wvq24RhJ1WC7smbcv1QG2AJ0XO5qrPpfYre4JMlbMBUTHWgO83BOOjoaiIRH1
- axeHtYUOoWI9FQfteS8CZfuRkRpHQI2JX5mVm6fQ9zsxrLsOfG8C7hJVCUATaqfwQp4O
- 4qEaYe/niuE2xL43lv9SEjGBvKgObQFBHfDC7SiXuPtqsbvs8Ii38VVxq0sFWscof3Vj
- S8CSbrwZE89sZ0QuaRIvj3riGpzuoKWBxel4ZEf6b07YI7L1lWTLjajMlWflG2B0bteV
- uf2TQ/BO2NtLmpOlO6BIDsUFynl1tJYpLw5egIe7zBmQuN+vD8DYiLcVmLLG/FC/15hq
- vDFA==
-X-Gm-Message-State: AO0yUKUcgE2rcndJj4rKW7Pu5qFHm5jZy4jUZXqbQn3I+WEroGRA6d1H
- Zg487yjG71qnGKpa/byZnGP8SruQZ54lx5rr
-X-Google-Smtp-Source: AK7set9fAvTqKfNFEs+cJD5uJ1NL3JyQRkOoSy24KRH8RZn2LVUTpjjorQ9hOz6iiGWJi/QpUYOTDQ==
-X-Received: by 2002:ad4:4ee6:0:b0:56e:a39f:f060 with SMTP id
- dv6-20020ad44ee6000000b0056ea39ff060mr1954887qvb.19.1677532567946; 
- Mon, 27 Feb 2023 13:16:07 -0800 (PST)
+ bh=yZlgDxPoaX9J+XAx4nyacnJgv0TTJ+z7dwUwQR+5fmg=;
+ b=0BPNu7D3pDb3VMJKROW8DOt0BboS2c25C1Uzpm/GwYkuGCVW85QLzArah8BdjqELzq
+ Otfvt1SiReUD8ngW6YjgwMB78q9si1dV7OKP2/PVWLkGtA4wam00BOCWL8TUQuEDMPQM
+ l+paqQGRNojQ9SB2BWp7QSQD8SBszL/bpjF7sRR9cVWUE5DjAdVujxpfHS/0xOnkQkKK
+ HknW76Q4kj+Y9lMIGXl5ZphGVcVi8pmv/LmBbmI5k6WtW/EIfuj7XSMjdmXdURZnxLsl
+ B1IkQ8t+JXn4O1Gl2TSPlF2FlmYVnVPhAROT1fG8OuJ6wvBgXWqcTnSbDg1f0m7XUnc6
+ 6Fag==
+X-Gm-Message-State: AO0yUKW5ywjOcWKu70ov8ODpjrGiTgaC4lVZCIFsQPfMx7Tsp2d8Lsjr
+ m+efTD29erPaNzk1luE/3Wmg907nuZxf0eTn
+X-Google-Smtp-Source: AK7set+vlaevXE7reP163Zpb7Pe/qeSIMYLG4Et5lj4ULGdpYt/XA6RGpWvFgUObIHzfMgb0d6E0IQ==
+X-Received: by 2002:a05:622a:180a:b0:3b8:67af:cfdd with SMTP id
+ t10-20020a05622a180a00b003b867afcfddmr1312956qtc.36.1677532572608; 
+ Mon, 27 Feb 2023 13:16:12 -0800 (PST)
 Received: from localhost.localdomain ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- n76-20020a37404f000000b0071aacb2c76asm5475080qka.132.2023.02.27.13.16.05
+ n76-20020a37404f000000b0071aacb2c76asm5475080qka.132.2023.02.27.13.16.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 27 Feb 2023 13:16:07 -0800 (PST)
+ Mon, 27 Feb 2023 13:16:11 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 3/8] gdb: Only connect to remote target once when first sourced
-Date: Mon, 27 Feb 2023 15:15:33 -0600
-Message-Id: <c2ca70d45597faa55cd4f4f186250d3f69d41cfe.1677532260.git.development@efficientek.com>
+Subject: [PATCH 5/8] gdb: Add functions to make loading from dynamically
+ positioned targets easier
+Date: Mon, 27 Feb 2023 15:15:35 -0600
+Message-Id: <e06f547fcca15c66d171b5b2a5fed87e40fbb1c7.1677532260.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1677532260.git.development@efficientek.com>
 References: <cover.1677532260.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2f;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf2f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::835;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x835.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -80,49 +81,164 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Feb 2023 21:16:11 -0000
+X-List-Received-Date: Mon, 27 Feb 2023 21:16:17 -0000
 
-The gdb_grub script was originally meant to be run once when GDB first
-starts up via the -x argument. So it runs commands unconditionally
-assuming that the script has not been run before. Its nice to be able
-to source the script again when developing the script to modify/add
-commands. So only run the commands not defined in user-defined commands,
-if a variable $runonce has already been set and when those commands have
-been run to set $runonce.
+Many targets, such as EFI, load GRUB at addresses that are determined at
+runtime. So the load addresses in kernel.exec will almost certainly be
+wrong. Given the address of the start of the text segment, these
+functions will tell GDB to load the symbols at the proper locations. It
+is left up to the user to determine how to get the text address of the
+loaded GRUB image.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/gdb_grub.in | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ grub-core/gdb_grub.in      | 21 ++++++++-
+ grub-core/gdb_helper.py.in | 87 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 107 insertions(+), 1 deletion(-)
 
 diff --git a/grub-core/gdb_grub.in b/grub-core/gdb_grub.in
-index 620d1def72d0..4ca939f69a89 100644
+index fc201204debc..18ce6b0eb2d4 100644
 --- a/grub-core/gdb_grub.in
 +++ b/grub-core/gdb_grub.in
-@@ -94,12 +94,15 @@ set confirm off
+@@ -1,6 +1,6 @@
+ ###
+ ### Load debuging information about GNU GRUB 2 modules into GDB
+-### automatically. Needs readelf, Python and gdb_helper.py script
++### automatically. Needs readelf, objdump, Python and gdb_helper.py script
+ ###
+ ### Has to be launched from the writable and trusted
+ ### directory containing *.image and *.module
+@@ -12,6 +12,25 @@
+ source gdb_helper.py
  
- set $platform_efi = $_streq("@platform@", "efi")
  
--if $platform_efi
--	# Only load the executable file, not the symbols
--	exec-file kernel.exec
--else
--	file kernel.exec
--	runtime_load_module
--end
-+if ! $runonce
-+	if $platform_efi
-+		# Only load the executable file, not the symbols
-+		exec-file kernel.exec
-+	else
-+		file kernel.exec
++define dynamic_load_symbols
++	dynamic_load_kernel_exec_symbols $arg0
++
++	# We may have been very late to loading the kernel.exec symbols and
++	# and modules may already be loaded. So load symbols for any already
++	# loaded.
++	load_all_modules
++
++	if $is_grub_loaded()
 +		runtime_load_module
 +	end
- 
--target remote :1234
-+	target remote :1234
-+	set $runonce = 1
 +end
++document dynamic_load_symbols
++	Load debugging symbols from kernel.exec and any loaded modules given
++	the address of the .text segment of the UEFI binary in memory. Also
++	setup session to automatically load module symbols for modules loaded
++	in the future.
++end
++
+ define load_all_modules
+ 	set $this = grub_dl_head
+ 	while ($this != 0)
+diff --git a/grub-core/gdb_helper.py.in b/grub-core/gdb_helper.py.in
+index 4306ef448aa6..8d5ee1d292cb 100644
+--- a/grub-core/gdb_helper.py.in
++++ b/grub-core/gdb_helper.py.in
+@@ -4,6 +4,23 @@ import subprocess
+ 
+ ##### Convenience functions #####
+ 
++class IsGrubLoaded (gdb.Function):
++  """Return 1 if GRUB has been loaded in memory, otherwise 0.
++The hueristic used is checking if the first 4 bytes of the memory pointed
++to by the _start symbol are not 0. This is true for QEMU on the first run
++of GRUB. This may not be true on physical hardware, where memory is not
++necessarily cleared on soft reset. This may not also be true in QEMU on
++soft resets. Also this many not be true when chainloading GRUB.
++"""
++
++  def __init__ (self):
++    super (IsGrubLoaded, self).__init__ ("is_grub_loaded")
++
++  def invoke (self):
++    return int (gdb.parse_and_eval ("*(int *) _start")) != 0
++
++is_grub_loaded = IsGrubLoaded ()
++
+ class IsUserCommand (gdb.Function):
+   """Set the second argument to true value if first argument is the name
+ of a user-defined command.
+@@ -24,6 +41,76 @@ is_user_command = IsUserCommand ()
+ 
+ ##### Commands #####
+ 
++# Loading symbols is complicated by the fact that kernel.exec is an ELF
++# ELF binary, but the UEFI runtime is PE32+. All the data sections of
++# the ELF binary are concatenated (accounting for ELF section alignment)
++# and put into one .data section of the PE32+ runtime image. So given
++# the load address of the .data PE32+ section we can determine the
++# addresses each ELF data section maps to. The UEFI application is
++# loaded into memory just as it is laid out in the file. It is not
++# assumed that the binary is available, but it is known that the .text
++# section directly precedes the .data section and that .data is EFI
++# page aligned. Using this, the .data offset can be found from the .text
++# address.
++class GrubLoadKernelExecSymbols (gdb.Command):
++  """Load debugging symbols from kernel.exec given the address of the
++.text segment of the UEFI binary in memory."""
++
++  PE_SECTION_ALIGN = 12
++
++  def __init__ (self):
++    super (GrubLoadKernelExecSymbols, self).__init__ ("dynamic_load_kernel_exec_symbols",
++						      gdb.COMMAND_USER,
++						      gdb.COMPLETE_EXPRESSION)
++
++  def invoke (self, arg, from_tty):
++    self.dont_repeat ()
++    args = gdb.string_to_argv (arg)
++
++    if len (args) != 1:
++      raise RuntimeError ("dynamic_load_kernel_exec_symbols expects exactly one argument")
++
++    sections = self.parse_objdump_sections ("kernel.exec")
++    pe_text = args[0]
++    text_size = [s['size'] for s in sections if s['name'] == '.text'][0]
++    pe_data_offset = self.alignup (text_size, self.PE_SECTION_ALIGN)
++
++    sym_load_cmd_parts = ["add-symbol-file", "kernel.exec", pe_text]
++    offset = 0
++    for section in sections:
++      if 'DATA' in section["flags"] or section["name"] == ".bss":
++        offset = self.alignup (offset, section["align"])
++        sym_load_cmd_parts.extend (["-s", section["name"], "(%s+0x%x+0x%x)" % (pe_text, pe_data_offset, offset)])
++        offset += section["size"]
++    gdb.execute (' '.join (sym_load_cmd_parts))
++
++  @staticmethod
++  def parse_objdump_sections (filename):
++    fields = ("idx", "name", "size", "vma", "lma", "fileoff", "align")
++    re_section = re.compile ("^\s*" + "\s+".join(["(?P<%s>\S+)" % f for f in fields]))
++    c = subprocess.run (["objdump", "-h", filename], text=True, capture_output=True)
++    section_lines = c.stdout.splitlines ()[5:]
++    sections = []
++
++    for i in range (len (section_lines) >> 1):
++      m = re_section.match (section_lines[i * 2])
++      s = dict (m.groupdict ())
++      for f in ("size", "vma", "lma", "fileoff"):
++        s[f] = int (s[f], 16)
++      s["idx"] = int (s["idx"])
++      s["align"] = int (s["align"].split ("**", 1)[1])
++      s["flags"] = section_lines[(i * 2) + 1].strip ().split (", ")
++      sections.append (s)
++    return sections
++
++  @staticmethod
++  def alignup (addr, align):
++    pad = (addr % (1 << align)) and 1 or 0
++    return ((addr >> align) + pad) << align
++
++dynamic_load_kernel_exec_symbols = GrubLoadKernelExecSymbols ()
++
++
+ class GrubLoadModuleSymbols (gdb.Command):
+   """Load module symbols at correct locations.
+ Takes one argument which is a pointer to a grub_dl_t struct."""
 -- 
 2.34.1
 
