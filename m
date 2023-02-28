@@ -1,34 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pX3gN-0001uJ-Lc
-	for mharc-grub-devel@gnu.org; Tue, 28 Feb 2023 12:22:31 -0500
+	id 1pX3kD-0003uC-F5
+	for mharc-grub-devel@gnu.org; Tue, 28 Feb 2023 12:26:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pX3gN-0001uB-0A
- for grub-devel@gnu.org; Tue, 28 Feb 2023 12:22:31 -0500
+ id 1pX3k3-0003l6-3K
+ for grub-devel@gnu.org; Tue, 28 Feb 2023 12:26:20 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pX3gL-0006NY-39
- for grub-devel@gnu.org; Tue, 28 Feb 2023 12:22:30 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:38010 "EHLO
+ id 1pX3jz-0007LU-SC
+ for grub-devel@gnu.org; Tue, 28 Feb 2023 12:26:17 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:38040 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1830793AbjB1RW0 (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 28 Feb 2023 18:22:26 +0100
+ id S1830793AbjB1R0B (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 28 Feb 2023 18:26:01 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 28 Feb 2023 18:22:24 +0100
+Date: Tue, 28 Feb 2023 18:25:58 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Oliver Steffen <osteffen@redhat.com>
-Cc: grub-devel@gnu.org, kraxel@redhat.com
-Subject: Re: [PATCH v2 6/7] commands/probe: use grub_gpt_part_guid_snprint
-Message-ID: <20230228172224.mq2stkr57h32ogwg@tomti.i.net-space.pl>
-References: <20230220185630.1404033-1-osteffen@redhat.com>
- <20230220185630.1404033-7-osteffen@redhat.com>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Thomas Schmitt <scdbackup@gmx.net>
+Subject: Re: [PATCH 2/2] docs: Document that the functional test requires the
+ package xfonts-unifont
+Message-ID: <20230228172558.nnpp45kqqlrdsx2e@tomti.i.net-space.pl>
+References: <cover.1676531227.git.development@efficientek.com>
+ <bdc156866475e12adb2576185024750501f2d856.1676531227.git.development@efficientek.com>
+ <20230224155428.afamuvrb4gabhztf@tomti.i.net-space.pl>
+ <20230226005622.669c9f1d@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20230220185630.1404033-7-osteffen@redhat.com>
+In-Reply-To: <20230226005622.669c9f1d@crass-HP-ZBook-15-G2>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,48 +52,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Feb 2023 17:22:31 -0000
+X-List-Received-Date: Tue, 28 Feb 2023 17:26:23 -0000
 
-On Mon, Feb 20, 2023 at 07:56:29PM +0100, Oliver Steffen wrote:
-> Use the new function for printing the partition guid.
+On Sun, Feb 26, 2023 at 12:56:22AM -0600, Glenn Washburn wrote:
+> On Fri, 24 Feb 2023 16:54:28 +0100
+> Daniel Kiper <dkiper@net-space.pl> wrote:
 >
-> Signed-off-by: Oliver Steffen <osteffen@redhat.com>
-
-This and next patch LGTM...
-
-> ---
->  grub-core/commands/probe.c | 11 ++---------
->  1 file changed, 2 insertions(+), 9 deletions(-)
+> > On Thu, Feb 16, 2023 at 01:15:01AM -0600, Glenn Washburn wrote:
+> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > > ---
+> > >  INSTALL | 1 +
+> > >  1 file changed, 1 insertion(+)
+> > >
+> > > diff --git a/INSTALL b/INSTALL
+> > > index 620dcceb48..d1d5a6b88a 100644
+> > > --- a/INSTALL
+> > > +++ b/INSTALL
+> > > @@ -70,6 +70,7 @@ Prerequisites for make-check:
+> > >  * xorriso 1.2.9 or later, for grub-mkrescue and grub-shell
+> > >  * wamerican, for grub-fs-tester
+> > >  * mtools, FAT tools for EFI platforms
+> > > +* xfonts-unifont, for the functional tests
+> >
+> > I would just add it is needed for grub-mkfont build too. I can do it
+> > for you before push...
 >
-> diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c
-> index 9a80ea54f..3fe50d11e 100644
-> --- a/grub-core/commands/probe.c
-> +++ b/grub-core/commands/probe.c
-> @@ -104,7 +104,7 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int argc, char **args)
->    if (state[6].set)
->      {
->        /* AAAABBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF + null terminator */
-> -      char val[37] = "none";
-> +      char val[GRUB_GPT_GUID_STR_LEN + 1] = "none";
+> Sure, although, the note that xfonts-unifont is needed for grub-mkfont
+> makes more sense to me up in the build requirements. The above line is
+> in a section specifically for make check testing prereqs. I would expect
+> someone trying to figure out why grub-mkfont is failing to build would
+> look in the build requirements section.
 
-Good! You are doing what I asked for in the reply earlier... :-)
-
->        if (dev->disk && dev->disk->partition)
->  	{
->  	  struct grub_partition *p = dev->disk->partition;
-> @@ -130,14 +130,7 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int argc, char **args)
->  		  return grub_errno;
->  		}
->  	      guid = &entry.guid;
-> -	      grub_snprintf (val, sizeof(val),
-> -			     "%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
-> -			     grub_le_to_cpu32 (guid->data1),
-> -			     grub_le_to_cpu16 (guid->data2),
-> -			     grub_le_to_cpu16 (guid->data3),
-> -			     guid->data4[0], guid->data4[1], guid->data4[2],
-> -			     guid->data4[3], guid->data4[4], guid->data4[5],
-> -			     guid->data4[6], guid->data4[7]);
-> +        grub_gpt_part_guid_snprint (val, sizeof(val), guid);
+Good point! I have merged patch as is. If you could make another patch
+which adds xfonts-unifont to build requirements that would be perfect.
 
 Daniel
 
