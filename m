@@ -1,37 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pX3kD-0003uC-F5
-	for mharc-grub-devel@gnu.org; Tue, 28 Feb 2023 12:26:29 -0500
+	id 1pX3wr-0000Q7-Ll
+	for mharc-grub-devel@gnu.org; Tue, 28 Feb 2023 12:39:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pX3k3-0003l6-3K
- for grub-devel@gnu.org; Tue, 28 Feb 2023 12:26:20 -0500
+ id 1pX3wq-0000Kl-07
+ for grub-devel@gnu.org; Tue, 28 Feb 2023 12:39:32 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pX3jz-0007LU-SC
- for grub-devel@gnu.org; Tue, 28 Feb 2023 12:26:17 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:38040 "EHLO
+ id 1pX3wo-0001NR-8R
+ for grub-devel@gnu.org; Tue, 28 Feb 2023 12:39:31 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:38108 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1830793AbjB1R0B (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 28 Feb 2023 18:26:01 +0100
+ id S2133063AbjB1RjZ (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 28 Feb 2023 18:39:25 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 28 Feb 2023 18:25:58 +0100
+Date: Tue, 28 Feb 2023 18:39:22 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Thomas Schmitt <scdbackup@gmx.net>
-Subject: Re: [PATCH 2/2] docs: Document that the functional test requires the
- package xfonts-unifont
-Message-ID: <20230228172558.nnpp45kqqlrdsx2e@tomti.i.net-space.pl>
-References: <cover.1676531227.git.development@efficientek.com>
- <bdc156866475e12adb2576185024750501f2d856.1676531227.git.development@efficientek.com>
- <20230224155428.afamuvrb4gabhztf@tomti.i.net-space.pl>
- <20230226005622.669c9f1d@crass-HP-ZBook-15-G2>
+To: Gary Lin <glin@suse.com>
+Cc: grub-devel@gnu.org, 'Hernan Gatta ' <hegatta@linux.microsoft.com>,
+ shkhisti@microsoft.com, jaskaran.khurana@microsoft.com,
+ christopher.co@microsoft.com, daniel.mihai@microsoft.com,
+ rharwood@redhat.com, jaredz@redhat.com,
+ development@efficientek.com, jejb@linux.ibm.com, mchang@suse.com
+Subject: Re: [PATCH 00/14] Automatic Disk Unlock with TPM2
+Message-ID: <20230228173922.2wmyvq4pf67gxvly@tomti.i.net-space.pl>
+References: <20230222070054.5122-1-glin@suse.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20230226005622.669c9f1d@crass-HP-ZBook-15-G2>
+In-Reply-To: <20230222070054.5122-1-glin@suse.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,39 +52,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Feb 2023 17:26:23 -0000
+X-List-Received-Date: Tue, 28 Feb 2023 17:39:32 -0000
 
-On Sun, Feb 26, 2023 at 12:56:22AM -0600, Glenn Washburn wrote:
-> On Fri, 24 Feb 2023 16:54:28 +0100
-> Daniel Kiper <dkiper@net-space.pl> wrote:
->
-> > On Thu, Feb 16, 2023 at 01:15:01AM -0600, Glenn Washburn wrote:
-> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > > ---
-> > >  INSTALL | 1 +
-> > >  1 file changed, 1 insertion(+)
-> > >
-> > > diff --git a/INSTALL b/INSTALL
-> > > index 620dcceb48..d1d5a6b88a 100644
-> > > --- a/INSTALL
-> > > +++ b/INSTALL
-> > > @@ -70,6 +70,7 @@ Prerequisites for make-check:
-> > >  * xorriso 1.2.9 or later, for grub-mkrescue and grub-shell
-> > >  * wamerican, for grub-fs-tester
-> > >  * mtools, FAT tools for EFI platforms
-> > > +* xfonts-unifont, for the functional tests
-> >
-> > I would just add it is needed for grub-mkfont build too. I can do it
-> > for you before push...
->
-> Sure, although, the note that xfonts-unifont is needed for grub-mkfont
-> makes more sense to me up in the build requirements. The above line is
-> in a section specifically for make check testing prereqs. I would expect
-> someone trying to figure out why grub-mkfont is failing to build would
-> look in the build requirements section.
+On Wed, Feb 22, 2023 at 03:00:40PM +0800, Gary Lin via Grub-devel wrote:
+> The patch series "Automatic TPM Disk Unlock" posted by Hernan Gatta
+> introduces the key protector framework and TPM2 stack to GRUB2, and it's
+> a useful feature for the systems to implement full disk encryption.
+> However, it seems the development was stalled for a while, and I'd like
+> to push it forward.
 
-Good point! I have merged patch as is. If you could make another patch
-which adds xfonts-unifont to build requirements that would be perfect.
+Thank you for updating this patch set. Certainly I want to have it in
+the GRUB upstream. Sadly I cannot consider this as a 2.12 release
+material. So, I will not review these patches immediately due to
+their low priority. Though I have a few comments below...
+
+> Patch 1~5 are Hernan Gatta's patch series(*) with a few modifications:
+> - Converting 8 spaces into 1 tab
+> - Merging the minor build fix from Michael Chang
+>   - Replacing "lu" with "PRIuGRUB_SIZE" for grub_dprintf
+>   - Adding "enable = efi" to the tpm2 module in grub-core/Makefile.core.def
+> - Rebasing "cryptodisk: Support key protectors" to the git master
+
+Thank you for doing all of this!
+
+> To minimize the changes to Patch 1~5, the follow-up fixes (Patch 6~14)
+> from my colleagues and me are committed separately. Those patches fix
+> the problems we found while testing the original patchset.
+
+Please merge all patches after #5 into original patch series and add
+your and your colleagues SOBs to relevant patches.
+
+And of course take into account James comments...
 
 Daniel
 
