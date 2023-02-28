@@ -1,70 +1,120 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pWlAO-0007XO-W8
-	for mharc-grub-devel@gnu.org; Mon, 27 Feb 2023 16:36:17 -0500
+	id 1pWqeM-0000mA-NX
+	for mharc-grub-devel@gnu.org; Mon, 27 Feb 2023 22:27:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pWlA4-0007Sz-DC
- for grub-devel@gnu.org; Mon, 27 Feb 2023 16:35:56 -0500
-Received: from mail-qt1-x835.google.com ([2607:f8b0:4864:20::835])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pWl9z-0004wA-Dn
- for grub-devel@gnu.org; Mon, 27 Feb 2023 16:35:54 -0500
-Received: by mail-qt1-x835.google.com with SMTP id h19so8350213qtk.7
- for <grub-devel@gnu.org>; Mon, 27 Feb 2023 13:35:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=p81rJVTIEQY3OXBoix6rwr1oj7c6tGIm8vIxpl/UM0w=;
- b=aGvJRBq6FgjhNkK7UpgqSAe/4X0XRZkNXFHUuDPQVM+HEnOypOjBi+tVXxTSu77Ewm
- JrzmNy6AUkk8J1pE71Uma3RPMHuaReTRP4JkYaOVIQUzQyYVhG4pZtTXT6ol6Gg8d3F5
- dIHaI96+PIplMFPpxW055DViON9GKDjjCggQLWZLGc+W/ztL7M+Wsf1ujJWZ1w9nX1Mk
- w4k3XTW+FSne/F9cFSJbScrP41OYWKPmAJ7vx2kqdVzVoh0DB/uMNfRegfEw/rhv6Bvj
- Gc9HNZrWyy//qrEHlIyddLdhDXjoJIN0M5nVNt8ruwhwRUn/wiQQGBlWGskgDpi8Fdhr
- RwRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=p81rJVTIEQY3OXBoix6rwr1oj7c6tGIm8vIxpl/UM0w=;
- b=aGWWyKsaqzkf0Ue4x7Gly57KUogRfJIf0fPVK7Mbdf58k//URbPxSAvjE9mZaglN9n
- zGmN1NlMmdcBQ/tIA57Mwfs+ve5SEsZQwftH6YvtK0IOU3fIFUA/c/jSXew5UckbP5Bi
- ekopNvVEePWuzvt2czJd0/zB9omIahlKaSSrxwA/0ZAP2pWihaZw8tqXjdPOWLi47kJG
- by3c7TY2nHkdJBuF879840E/1fT2TfRMTqOA7meyW2X/7oPXJ6wKiD0dRjdSQsUppbzr
- 9SvWLxNV3zgIz13OlS/P8tBMULKxVc9P2zlEnhe+VKDUzn9gIW/5NlxmeRXMa+0w4lIG
- wsrA==
-X-Gm-Message-State: AO0yUKUaA+2x2/3rdSFmUFaV9oHrKiQNAhprBC14kuFpSaxLFy7e0W7q
- ihBOIVl9PTProDtNsMxTq+lav0FSL3rHfwMZ
-X-Google-Smtp-Source: AK7set/z7OxEF8FwOySoCHHcAxy4vnyWyqwLMQOeJ70sIApE8W4OJ0pSNNBCNr4/Gzaq4FiDTUSm0Q==
-X-Received: by 2002:a05:622a:11d6:b0:3bf:d35d:98bb with SMTP id
- n22-20020a05622a11d600b003bfd35d98bbmr1354927qtk.56.1677533749741; 
- Mon, 27 Feb 2023 13:35:49 -0800 (PST)
-Received: from localhost.localdomain ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id
- z8-20020ac87108000000b003bf9f9f1844sm5281195qto.71.2023.02.27.13.35.47
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 27 Feb 2023 13:35:48 -0800 (PST)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <dkiper@net-space.pl>
-Cc: Glenn Washburn <development@efficientek.com>,
- Peter Jones <pjones@redhat.com>, Robbie Harwood <rharwood@redhat.com>
-Subject: [RFC PATCH] gdb: Add more support for debugging on EFI platforms
-Date: Mon, 27 Feb 2023 15:35:26 -0600
-Message-Id: <20230227213526.2379718-1-development@efficientek.com>
-X-Mailer: git-send-email 2.34.1
+ (Exim 4.90_1) (envelope-from <MChang@suse.com>) id 1pWqeL-0000lz-HH
+ for grub-devel@gnu.org; Mon, 27 Feb 2023 22:27:33 -0500
+Received: from mail-db5eur01on0600.outbound.protection.outlook.com
+ ([2a01:111:f400:fe02::600]
+ helo=EUR01-DB5-obe.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <MChang@suse.com>) id 1pWqeJ-0003Ce-9q
+ for grub-devel@gnu.org; Mon, 27 Feb 2023 22:27:33 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=VnFrjgVv8jmkqE2egclkXzy2pHL2uoAUW6SI2/Xx7Rlxmvh2LGZCdCmUAOx6/uab2WFQCJxLAIBPqLAYU7BtqGOC16FycawMdXuXyg9GrbFbK4ss1BcSRx72Mcdp9IbsUNh9e70joAT8Od7EeK2fMvy9bnu8W7cbQvP3//CdIrXRxxIjWHqEUjHp1hwt/bfFhEUCoia71dqfnKYSFB5QGXMaTS6XUiu6yF6VYfgq7My2QITynEAG2/ZpJfakfMppWBPj2VVyI1Fx68uXcaGzvcREZejMwBdOmogqk4VY06ha0aKo42gKkFd4XS6TestTWB6FwAadjkgc+rsAOUNbcg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TdfbFk5SrLBWok/QxLXHRNUhkHBMs3N2qn7VHeO2FoM=;
+ b=Vtf1qSHQtXgzsDVNzBTV0b/vyfBJI8kvzTGf5wQvcQQGbAgHVhzBWowuW6oPDT10h0xGSctVm1J6iQVXrquIMaZWN2wFkBbFiQoqaWYZ1T2/RaRiMzha6q16fgN5r2Mpg2ZmlgoMJddvDBXVyXxhOs4omVEgS9K0+YWZ43GMX+BPhVvVlKeGI34sZc6Gbj3X8B0IiIkJidCyYu4+cN3pxzpZaiWN2Q26PjDNJVFVWw9EFjtUOWVmOpkOZSH23qr1Ad/oD/wP7mVYdey04ozoFoS638jXVOItlhwGE+0ipihoFOARPsNPVtKfEQHUzNgQabHFnT1qm5c1PJmwsqslIw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
+ dkim=pass header.d=suse.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=TdfbFk5SrLBWok/QxLXHRNUhkHBMs3N2qn7VHeO2FoM=;
+ b=gU/17PniTyg1XuM8S643nsgZMpmcspS3CqCcXjHsBNDyDlfRdT0fqYqDA5rUuzQtQD/VjTYMZ3TlNY69bSHQzAHCrNTeLHorMF09XJlyPhjhJFAUcF2baCrmPd+sNtWJlzsqXmEyPtj+p24JHhddeknaZ0VP2jLWNLbUaVFwVOKIjUgGF9vE/oB5wUISC6usQYaxSRiX4IgQVsOc1Gt9GXHtwQPMcaWZTOu6eOTIcBTZLFp6faBVIFXF/V7ubIugirc+L0Jq6Lf/alvScDTdGh/Y4Vb/HPHDgnrn86PiIJFK38T/sdhEdLAZMuti0DQa4g2xusC3PFvfxOnQF/x08w==
+Authentication-Results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=suse.com;
+Received: from DU2PR04MB9081.eurprd04.prod.outlook.com (2603:10a6:10:2f0::13)
+ by AS1PR04MB9682.eurprd04.prod.outlook.com (2603:10a6:20b:472::17)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.6134.26; Tue, 28 Feb
+ 2023 03:22:24 +0000
+Received: from DU2PR04MB9081.eurprd04.prod.outlook.com
+ ([fe80::f24e:f7d1:14f:b945]) by DU2PR04MB9081.eurprd04.prod.outlook.com
+ ([fe80::f24e:f7d1:14f:b945%4]) with mapi id 15.20.6134.029; Tue, 28 Feb 2023
+ 03:22:24 +0000
+Date: Tue, 28 Feb 2023 11:22:14 +0800
+From: Michael Chang <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: jejb@linux.ibm.com, stefanb@linux.ibm.com, rharwood@redhat.com
+Subject: Re: [PATCH v2] tpm: Disable tpm verifier if tpm is not present
+Message-ID: <20230228032214.bsnpbyixvswkczvr@lore>
+References: <20221007053710.18345-1-mchang@suse.com>
+ <20221014094001.dqoncqektby34etb@tomti.i.net-space.pl>
+ <20221017051908.GA21185@mazu>
+ <20221124160448.zzcuix5atyhggj7j@tomti.i.net-space.pl>
+ <20221125070048.GA5792@mazu>
+ <20221129151148.rwt2rfwql2ufhfew@tomti.i.net-space.pl>
+ <20230220045701.h2tf5q3jzcsyurim@lore>
+ <20230223132227.2727gstzxsk4od5v@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20230223132227.2727gstzxsk4od5v@tomti.i.net-space.pl>
+X-ClientProxiedBy: TYCP301CA0016.JPNP301.PROD.OUTLOOK.COM
+ (2603:1096:400:381::17) To DU2PR04MB9081.eurprd04.prod.outlook.com
+ (2603:10a6:10:2f0::13)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::835;
- envelope-from=development@efficientek.com; helo=mail-qt1-x835.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DU2PR04MB9081:EE_|AS1PR04MB9682:EE_
+X-MS-Office365-Filtering-Correlation-Id: bec314ea-096a-4ccc-7681-08db193b0289
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: 8MIglYN0vEq9pJjNo8fMz6Wqdd/kLWJ2jNJiqHTbEWXlMnsoZXFXCFsypyE5rww/SRM/HvqoNiwwgU0QT3mu3yADTvKr2yRs5udPs7J5qF2h8f0/dj6aM0uD3rhHDvSP2lOf75bdBUFiVH3RFhqm3J+mlW3HsL2ys/joK6wDF2NnV8udWu/roMsx+Z1Bq5jQiTSDJNLW/tjBMeSrFGXQ4gi5G7v/Uuk6bSQ1mzb49pkpcBkttfPXQNqcVNVSX/Na69Go5Tnc3rmvGlbxGBjfa4cs+6CluzpczwrArfgVYXPOeRFIzBeElqJOQnF29GtBOdKzYJqR8MuzKB2wwtgyICNZJUKYdoxiJ/3K4D7d9LrgCzxwC8IkuUyB/KLg8cPWWXB9loWZQBZhrK8Zvx4/22D3cSSzbyp2lnIBYXbn110bnGCD5yNd+CeaM/29t7EsX3Ebt/Eu28o0BN9NPRNrDI8eJRAAKpNK4lGBMCpXCr39dUHWz2zW3XmidcDCuwaq8YAcLCEsnR0Zj9GGs3Tc8pvlATLkUXvVWCDvc5ggNI1Zvf9bxWfUF9zqqYuHCGonN7PrJxyxjzb4tsa4UClmn3BYqZg6H3yJTQEEr9wJyXt9ei2mYmTjF3PlK8WK1TOl
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DU2PR04MB9081.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230025)(7916004)(346002)(376002)(396003)(366004)(136003)(39860400002)(451199018)(186003)(1076003)(6666004)(66946007)(9686003)(6506007)(41300700001)(6512007)(6916009)(478600001)(66556008)(66476007)(4326008)(966005)(6486002)(316002)(86362001)(8676002)(8936002)(33716001)(83380400001)(5660300002)(38100700002)(66899018)(2906002)(3716004);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?1I/Yqk5icS7ynZP7LZ29vLbawpsRhXatkQ0eYL+1aCHBYJOw7soBbzbO3Jyx?=
+ =?us-ascii?Q?e+F4hnOH0bZCngaUFltpW8YiOY1k9hmZ+3yJa+JJD/D2y0vIHLTdWIgtBLsd?=
+ =?us-ascii?Q?G6Ks70Vk9WGtc94deAWN1weY3sDOzXdSJQDDVihl6BzCa+4dCvBaS57T/sWl?=
+ =?us-ascii?Q?IpuuO99ITd2CW1jOEAofxs5OoMgAXIYgYELq8WGgz2A++WkDvzY5YUHHpj4v?=
+ =?us-ascii?Q?DVi7vpZY8uwn1CBwc/89r9ONPorIpKEkKyqGtDiJPboiw5z+udHK5INoC3qU?=
+ =?us-ascii?Q?zvaSWqU+B8NZGw3Rvvur/aNVFkiGWPNnx9IRymhavA7HoVga2OWLR2Nefw65?=
+ =?us-ascii?Q?m8UYuKGsnS63x5veEWdm+Dasb8BogkBfkTBBCMvZskJsR800BdwNPN0DEd2N?=
+ =?us-ascii?Q?AOhFLSuNBjdTEcQmXE4tSLmTbFv1srfu67+ZlRCHilGWP76L/arb25A6dixP?=
+ =?us-ascii?Q?iikDzgUr6EVSXY4FDGPBxL9DBOuOrxcyLTRJgl5e34ldM4qjbJKPpqkpfx76?=
+ =?us-ascii?Q?iRu742kRUwME7rfVTvonm7Vv+DU/zsCvhHTOQ4j+bwER8CFDD7X5GHKeM8We?=
+ =?us-ascii?Q?Nim/srCfJj3J5bEGXYituALGziEX3OHxxYkX6lbKtpoTlQdxf4P3oGcvVa91?=
+ =?us-ascii?Q?ejIWtpXNH3OUzTFxveWKJTYu8FMqWEMVXk5k3dNEUHPEaos9OgK5ED1kdLKs?=
+ =?us-ascii?Q?oi7xba+C5bZzZ4ilMlfW1RVgu/z4/O8YPpcivlWHl148ti9EOPN6eC8fqPVC?=
+ =?us-ascii?Q?+sGwhPdL1Rj6dCIz1ZIH+GMrOeJhQZkZ/YXX6xC8R/DsN3h784dpM3pGF+zi?=
+ =?us-ascii?Q?SjCG6cyvYF4m3tSDP4NYQbDpW8kGjuDyLWRL+ndd151eGmj9h3oACtq0jvjO?=
+ =?us-ascii?Q?gnk4xVLakE1Nywu5fVbIdyHYeemWCMVh/37Eqlx5z49oxvHlEYBm+GCf7keK?=
+ =?us-ascii?Q?OJKJB6EFnAHylFAFVevYQXGmEkNQvul7pOzq2dqPtqiL4uf71Ra/VlYPKs8j?=
+ =?us-ascii?Q?rf1ZxxWOcyarRzz57mzvOezGNfBCROMYlhmR99AODqekQ/hpU0/xnHHGH8pF?=
+ =?us-ascii?Q?gE58VFBKdDfHxFMAVCsgqzBvUYOuVBZxg+M8RgB6mCPZOqCCANZpxHEvzmQJ?=
+ =?us-ascii?Q?U9lvWQ/+joHvG18WglV5gdnj7ij3lIZIboeSOyv4eYFXunzYcmp+ZAokC3V6?=
+ =?us-ascii?Q?pzX2dyCSsO+/2YfpbSW6LrWL8CecHzHteWOuSLpi6RN3gfG8CvNqXHpPJjBl?=
+ =?us-ascii?Q?/a7g/3Yo3vopxgO7cD3Vuk6nCVx0K2DWav773QBL2GZRq5pvd36U5WP9BoGC?=
+ =?us-ascii?Q?JwTTv0LdX0cOPtxzHtQUXMrTtnv18TY6z6JJdj+BCuyHUuyzzj7G7EY6jghx?=
+ =?us-ascii?Q?ugpfnY4SdiaGXbwcfA1EzctLJoptH6vPCc7GwEBjq+HIT9pZZuw2xPnlNSB2?=
+ =?us-ascii?Q?+jUNrGIPpVXMLaUxr0aFiIlVwqvtC9fadoabapZBsADSnlsMSoeE6bk/749a?=
+ =?us-ascii?Q?8iqY48Gn11qcQcQIe1N6Ja0tK8jaFw4uD2MVqzlBpOn/UHW03n0ujc/85cbb?=
+ =?us-ascii?Q?9CHdSzHUsGXKvVGud6blDxG394K4HFwvsFVT8804MWnkoT/Thl/zyopfyANp?=
+ =?us-ascii?Q?jiWTZzM2C2uVK2kGZrpLj6K0vDQE4HIFLqBYxGAw7D3d?=
+X-OriginatorOrg: suse.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bec314ea-096a-4ccc-7681-08db193b0289
+X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB9081.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Feb 2023 03:22:24.3759 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: f4GzY8iDM+dkfm50TWP5z04RlXEUuy8x5vXdCITbywTRzOp29fTIrwBSYQxuaNBp
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS1PR04MB9682
+Received-SPF: pass client-ip=2a01:111:f400:fe02::600;
+ envelope-from=MChang@suse.com;
+ helo=EUR01-DB5-obe.outbound.protection.outlook.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -78,269 +128,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Feb 2023 21:36:06 -0000
+X-List-Received-Date: Tue, 28 Feb 2023 03:27:33 -0000
 
-If the configure option --enable-efi-debug is given, then enable the
-printing early in EFI startup of the command needed to load symbols for
-the GRUB EFI kernel. This is needed because EFI firmware determines where
-to load the GRUB EFI at runtime, and so the relevant addresses are not
-known ahead of time. This is not printed when secure boot is enabled.
+On Thu, Feb 23, 2023 at 02:22:27PM +0100, Daniel Kiper wrote:
+> Adding James, Stefan and Robbie...
+> 
+> On Mon, Feb 20, 2023 at 12:57:01PM +0800, Michael Chang via Grub-devel wrote:
+> > On Tue, Nov 29, 2022 at 04:11:48PM +0100, Daniel Kiper wrote:
+> > > On Fri, Nov 25, 2022 at 03:00:48PM +0800, Michael Chang via Grub-devel wrote:
+> > > > On Thu, Nov 24, 2022 at 05:04:48PM +0100, Daniel Kiper wrote:
+> > > > > On Mon, Oct 17, 2022 at 01:19:08PM +0800, Michael Chang via Grub-devel wrote:
+> > > > > > On Fri, Oct 14, 2022 at 11:40:01AM +0200, Daniel Kiper wrote:
+> > > > > > > On Fri, Oct 07, 2022 at 01:37:10PM +0800, Michael Chang via Grub-devel wrote:
+> > > > > > > > This helps to prevent out of memory error when reading large files via disabling
+> > > > > > > > tpm device as verifier has to read all content into memory in one chunk to
+> > > > > > > > measure the hash and extend to tpm.
+> > > > > > >
+> > > > > > > How does this patch help when the TPM is present in the system?
+> > > > > >
+> > > > > > If the firmware menu offers option to disable TPM device, then this
+> > > > > > patch can be useful to get around 'out of memory error' through
+> > > > > > disabling TPM device from firmware in order to make tpm verifier won't
+> > > > > > be in the way of reading huge files.
+> > > > > >
+> > > > > > This is essentially a compromised solution as long as tpm module can be
+> > > > > > a built-in module in signed image and at the same time user may come
+> > > > > > across the need to open huge files, for eg, loopback mount in grub for
+> > > > > > the rescue image. In this case they could be opted in to disable tpm
+> > > > > > device from firmware to proceed if they run into out of memory or other
+> > > > > > (slow) reading issues.
+> > > > >
+> > > > > I think I would prefer something similar to this [1] patch. Of course
+> > > > > if [1] is not enough...
+> > > >
+> > > > The tpm verifier attempts to set GRUB_VERIFY_FLAGS_SINGLE_CHUNK for all
+> > > > incoming files, which gets loaded into memory in its entirety as an
+> > > > duplicated copy to disk files. The overhead is too huge to some low
+> > > > profile hardwares with smaller memory or when the boot path has to cover
+> > > > very large files, hence the out of memory error.
+> > > >
+> > > > I think it inevitable to use GRUB_VERIFY_FLAGS_SINGLE_CHUNK as tpm
+> > > > measures and extends file intergrity. But we ought to avoid the overhead
+> > > > when TPM device is not present or disabled by the user.
+> > > >
+> > > > The patch [1] seems to deal with the tpm error which prevents a file
+> > > > from being opened, which is orthogonal to the memory allocation issue in
+> > > > the common verifier before tpm doing measurement.
+> > >
+> > > This is what I expected. So, that is why I said "Of course if [1] is not
+> > > enough..."... :-) Now I think it would be nice if TPM verifier is
+> > > disabled when the TPM device is broken/disabled/... and/or somebody sets
+> > > a separate environemnt variable in the GRUB. WDYT?
+> >
+> > I'm not sure if a separate environment a good idea, because it would
+> > expose the funtion to disable verifier in a way much readily accessible
+> > through one of grub command line interface, grub.cfg and grubenv file so
+> > that the intention have to be very carefully reviewed here.
+> 
+> I think it should be safe because even if somebody is doing nasty things
+> with disabling the TPM verifier they can be easily detected or will lead
+> to early boot failures when the TPM is used to store secrets. Of course
+> there is small chance somebody disables the TPM verifier during platform
+> initialization/installation. However, this should be also easily to
+> detect due to, e.g., lack of measurements.
 
-The command is a custom command defined in the gdb_grub GDB script. So
-GDB should be started with the script as an argument to the -x option or
-sourced into an active GDB session before running the outputted command.
+IMHO it is hardly be detectable, there's no clear distinction to it is a
+result of lack of measurement or a compromised system if we know that
+tpm is active and working ...
 
-Also a command named "gdbinfo" is enabled which allows the user to print
-the gdb command string on-demand, which can be valuable as the printing
-early in EFI startup is quickly replaced by other text. So if using a
-physical screen it may appear too briefly to be registered.
+> Anyway, I would extend the
+> GRUB documentation with a note saying that platform
+> initialization/installation should happen in well controlled
+> environment. Just in case...
 
-Co-developed-by: Peter Jones <pjones@redhat.com>
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
-This is patch 9 from the v6 "GDB script fixes and improvements" series, with
-one modification. Now the gdbinfo command will print the gdb load command
-even when the configure option is not enabled (though still not when lockdown
-is enabled).
+Yes the initial bootstrapping environemt or process is important, but
+also there's system update which should happen in a well controlled
+environment as well.
 
-Robbie had 2 concerns with the last patch.
+Thanks,
+Michael
 
- 1. Does this need to be configurable?
-   * I responded that this was requested by Daniel because of concerns about
-     it breaking silent boot and it seemed reasonable to me, but that I don't
-     have a strong opinion. I've left it configurable until Dnaiel weighs in.
- 2. Why should the load command not be printed when secure boot is enabled?
-   * This was also requested by Daniel, I assume because of infomation leakage
-     that may be a security concern.
-
-Glenn
----
- config.h.in                 |  3 +++
- configure.ac                | 11 ++++++++++
- grub-core/Makefile.core.def |  1 +
- grub-core/kern/efi/debug.c  | 38 ++++++++++++++++++++++++++++++++
- grub-core/kern/efi/efi.c    |  4 ++--
- grub-core/kern/efi/init.c   |  7 +++++-
- include/grub/efi/debug.h    | 43 +++++++++++++++++++++++++++++++++++++
- include/grub/efi/efi.h      |  2 +-
- 8 files changed, 105 insertions(+), 4 deletions(-)
- create mode 100644 grub-core/kern/efi/debug.c
- create mode 100644 include/grub/efi/debug.h
-
-diff --git a/config.h.in b/config.h.in
-index 4d1e50eba79c..9f88be159367 100644
---- a/config.h.in
-+++ b/config.h.in
-@@ -13,6 +13,9 @@
- #define MM_DEBUG @MM_DEBUG@
- #endif
- 
-+/* Define to 1 to enable printing of gdb command to load module symbols.  */
-+#define PRINT_GDB_SYM_LOAD_CMD @EFI_DEBUG@
-+
- /* Define to 1 to enable disk cache statistics.  */
- #define DISK_CACHE_STATS @DISK_CACHE_STATS@
- #define BOOT_TIME_STATS @BOOT_TIME_STATS@
-diff --git a/configure.ac b/configure.ac
-index 93626b7982d4..4bf477b0729a 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -1521,6 +1521,17 @@ else
- fi
- AC_SUBST([MM_DEBUG])
- 
-+# EFI debugging.
-+AC_ARG_ENABLE([efi-debug],
-+	      AS_HELP_STRING([--enable-efi-debug],
-+                             [include aides for debugging the EFI binary]))
-+if test x$enable_efi_debug = xyes; then
-+  EFI_DEBUG=1
-+else
-+  EFI_DEBUG=0
-+fi
-+AC_SUBST([EFI_DEBUG])
-+
- AC_ARG_ENABLE([cache-stats],
- 	      AS_HELP_STRING([--enable-cache-stats],
-                              [enable disk cache statistics collection]))
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index d2b1c3e9e44d..b7401c4b49e8 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -206,6 +206,7 @@ kernel = {
- 
-   efi = disk/efi/efidisk.c;
-   efi = kern/efi/efi.c;
-+  efi = kern/efi/debug.c;
-   efi = kern/efi/init.c;
-   efi = kern/efi/mm.c;
-   efi = term/efi/console.c;
-diff --git a/grub-core/kern/efi/debug.c b/grub-core/kern/efi/debug.c
-new file mode 100644
-index 000000000000..506ad90dca06
---- /dev/null
-+++ b/grub-core/kern/efi/debug.c
-@@ -0,0 +1,38 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+/* debug.c - aides for debugging the EFI application */
-+
-+#include <grub/efi/debug.h>
-+#include <grub/command.h>
-+#include <grub/i18n.h>
-+
-+static grub_err_t
-+grub_cmd_gdbinfo (struct grub_command *cmd __attribute__ ((unused)),
-+		  int argc __attribute__ ((unused)),
-+		  char **args __attribute__ ((unused)))
-+{
-+  grub_efi_print_gdb_info ();
-+  return 0;
-+}
-+
-+void
-+grub_efi_register_debug_commands (void)
-+{
-+  grub_register_command_lockdown ("gdbinfo", grub_cmd_gdbinfo, 0,
-+				  N_("Print infomation useful for GDB debugging"));
-+}
-diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index cf49d6357e00..17bd06f7e63a 100644
---- a/grub-core/kern/efi/efi.c
-+++ b/grub-core/kern/efi/efi.c
-@@ -299,7 +299,7 @@ grub_efi_get_variable (const char *var, const grub_efi_guid_t *guid,
- /* Search the mods section from the PE32/PE32+ image. This code uses
-    a PE32 header, but should work with PE32+ as well.  */
- grub_addr_t
--grub_efi_modules_addr (void)
-+grub_efi_section_addr (const char *section_name)
- {
-   grub_efi_loaded_image_t *image;
-   struct grub_msdos_image_header *header;
-@@ -328,7 +328,7 @@ grub_efi_modules_addr (void)
-        i < coff_header->num_sections;
-        i++, section++)
-     {
--      if (grub_strcmp (section->name, "mods") == 0)
-+      if (grub_strcmp (section->name, section_name) == 0)
- 	break;
-     }
- 
-diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
-index b67bc73a1b01..edacaddf064b 100644
---- a/grub-core/kern/efi/init.c
-+++ b/grub-core/kern/efi/init.c
-@@ -19,6 +19,7 @@
- 
- #include <grub/efi/efi.h>
- #include <grub/efi/console.h>
-+#include <grub/efi/debug.h>
- #include <grub/efi/disk.h>
- #include <grub/efi/sb.h>
- #include <grub/lockdown.h>
-@@ -104,7 +105,7 @@ grub_addr_t grub_modbase;
- void
- grub_efi_init (void)
- {
--  grub_modbase = grub_efi_modules_addr ();
-+  grub_modbase = grub_efi_section_addr ("mods");
-   /* First of all, initialize the console so that GRUB can display
-      messages.  */
-   grub_console_init ();
-@@ -123,11 +124,15 @@ grub_efi_init (void)
-       grub_lockdown ();
-       grub_shim_lock_verifier_setup ();
-     }
-+  else
-+    grub_efi_print_gdb_info ();
- 
-   efi_call_4 (grub_efi_system_table->boot_services->set_watchdog_timer,
- 	      0, 0, 0, NULL);
- 
-   grub_efidisk_init ();
-+
-+  grub_efi_register_debug_commands ();
- }
- 
- void (*grub_efi_net_config) (grub_efi_handle_t hnd,
-diff --git a/include/grub/efi/debug.h b/include/grub/efi/debug.h
-new file mode 100644
-index 000000000000..25414b78d9c6
---- /dev/null
-+++ b/include/grub/efi/debug.h
-@@ -0,0 +1,43 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+/* debug.h - declare variables and functions for EFI debugging support */
-+
-+#ifndef GRUB_EFI_DEBUG_HEADER
-+#define GRUB_EFI_DEBUG_HEADER	1
-+
-+#include <grub/efi/efi.h>
-+#include <grub/misc.h>
-+
-+
-+void grub_efi_register_debug_commands (void);
-+
-+static inline void
-+grub_efi_print_gdb_info (void)
-+{
-+#if PRINT_GDB_SYM_LOAD_CMD
-+  grub_addr_t text;
-+
-+  text = grub_efi_section_addr (".text");
-+  if (!text)
-+    return;
-+
-+  grub_printf ("dynamic_load_symbols %p\n", (void *)text);
-+#endif
-+}
-+
-+#endif /* ! GRUB_EFI_DEBUG_HEADER */
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index e61272de5330..586ac856b5e1 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -109,7 +109,7 @@ grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
-                                            char *args);
- #endif
- 
--grub_addr_t grub_efi_modules_addr (void);
-+grub_addr_t grub_efi_section_addr (const char *section);
- 
- void grub_efi_mm_init (void);
- void grub_efi_mm_fini (void);
--- 
-2.34.1
-
+> 
+> Daniel
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
