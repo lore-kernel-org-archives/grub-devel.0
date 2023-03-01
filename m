@@ -1,37 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pXMFa-0000Bg-6g
-	for mharc-grub-devel@gnu.org; Wed, 01 Mar 2023 08:12:06 -0500
+	id 1pXMKY-0002wn-Pr
+	for mharc-grub-devel@gnu.org; Wed, 01 Mar 2023 08:17:16 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pXMFY-0000BT-Ie
- for grub-devel@gnu.org; Wed, 01 Mar 2023 08:12:04 -0500
+ id 1pXMKB-0002ne-H1
+ for grub-devel@gnu.org; Wed, 01 Mar 2023 08:16:56 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pXMFW-0000Xc-TV
- for grub-devel@gnu.org; Wed, 01 Mar 2023 08:12:04 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:44474 "EHLO
+ id 1pXMK8-0001TR-Cn
+ for grub-devel@gnu.org; Wed, 01 Mar 2023 08:16:49 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:44510 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2169534AbjCANLt (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 1 Mar 2023 14:11:49 +0100
+ id S2174039AbjCANQq (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 1 Mar 2023 14:16:46 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 1 Mar 2023 14:11:46 +0100
+Date: Wed, 1 Mar 2023 14:16:43 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Robbie Harwood <rharwood@redhat.com>
-Cc: Stefan Berger <stefanb@linux.ibm.com>, grub-devel@gnu.org,
- development@efficientek.com, dja@axtens.net,
- sudhakar@linux.ibm.com, nasastry@in.ibm.com, avnish@imap.linux.ibm.com
-Subject: Re: [PATCH v4 0/6] Dynamic allocation of memory regions and IBM vTPM
- 2.0
-Message-ID: <20230301131146.ccynt63t5dzqkrzn@tomti.i.net-space.pl>
-References: <20230206150325.3756840-1-stefanb@linux.ibm.com>
- <jlg1qm9brww.fsf@redhat.com>
+To: Michael Chang <mchang@suse.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] devmapper: Fix build error on 32bit host
+Message-ID: <20230301131643.ff3akfyt5lvnoz4t@tomti.i.net-space.pl>
+References: <20230301092308.14589-1-mchang@suse.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <jlg1qm9brww.fsf@redhat.com>
+In-Reply-To: <20230301092308.14589-1-mchang@suse.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,44 +48,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Mar 2023 13:12:04 -0000
+X-List-Received-Date: Wed, 01 Mar 2023 13:17:03 -0000
 
-On Tue, Feb 28, 2023 at 12:50:39PM -0500, Robbie Harwood wrote:
-> Stefan Berger <stefanb@linux.ibm.com> writes:
+On Wed, Mar 01, 2023 at 05:23:08PM +0800, Michael Chang via Grub-devel wrote:
+> The gcc build has failed for 32bit host (for eg, i386-emu and arm-emu)
+> due to mismatch between format specifier and data type.
 >
-> > Hello,
-> >
-> > This is an addition to the series sent from Daniel Axtens
-> > (https://lists.gnu.org/archive/html/grub-devel/2022-04/msg00064.html).
-> >
-> > Patch 'ieee1275: request memory with ibm,client-architecture-support'
-> > implements vectors 1-4 of client-architecture-support negotiation
-> > However, during some tests, we found this can be a problem if:
-> >
-> > - we have more than 64 CPUs
-> > - Hardware Management Console (HMC) is configured to minimum of CPUs >64 (for
-> > example, min of 200 CPUs)
-> > - Grub needs to request memory.
-> >
-> > If vector 5 is not implemented, Power Hypervisor will consider the default
-> > value for vector 5 and 64 will bet set as the maximum  number of CPUs
-> > supported by the OS, causing the machine to fail to init. Today we support
-> > 256 CPUs (max) on Power, so we need to implement vector 5 and set the MAX
-> > CPUs bits to this value.
-> >
-> > Add an IBM/ieee1275 vTPM 2.0 driver that requires the preceeding memory
-> > patches due to the grub's TPM subsystem needing large chunks of memory for
-> > hashing of files such as initrd and kernel.
-> >
-> >   Stefan
+> ../grub-core/osdep/devmapper/getroot.c: In function
+> 'grub_util_pull_devmapper':
 >
-> For the series:
+> ../grub-core/osdep/devmapper/getroot.c:265:75: error: format '%lu'
+> expects argument of type 'long unsigned int', but argument 2 has type
+> 'int' [-Werror=format=]
 >
-> Reviewed-by: Robbie Harwood <rharwood@redhat.com>
+> ../grub-core/osdep/devmapper/getroot.c:276:80: error: format '%lu'
+> expects argument of type 'long unsigned int', but argument 2 has type
+> 'int' [-Werror=format=]
+>
+> This patch fixes the problem by casting the type of calculated offset to
+> grub_size_t and use platform PRIuGRUB_SIZE as format specifier.
+>
+> Signed-off-by: Michael Chang <mchang@suse.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-
-Thank you for doing this work!
 
 Daniel
 
