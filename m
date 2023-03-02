@@ -1,58 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pXnYh-0005y9-5w
-	for mharc-grub-devel@gnu.org; Thu, 02 Mar 2023 13:21:39 -0500
+	id 1pXnYj-0005zg-Ax
+	for mharc-grub-devel@gnu.org; Thu, 02 Mar 2023 13:21:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1pXnYg-0005xr-0d
+ id 1pXnYg-0005xz-Jk
  for grub-devel@gnu.org; Thu, 02 Mar 2023 13:21:38 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1pXnYd-00043k-QJ
- for grub-devel@gnu.org; Thu, 02 Mar 2023 13:21:37 -0500
+ id 1pXnYd-00043f-QF
+ for grub-devel@gnu.org; Thu, 02 Mar 2023 13:21:38 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
  s=mimecast20190719; t=1677781294;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=BNUkzr21Iz14dl3ctAFPcxqXzf6Ed39YKi7zEyQmJ8o=;
- b=cIkACR377szgfTaJFc0kIGkUyss5CTtVUZYDVUdPdLqGTCa9qaI+HKfKcVh/8ZKFtGcrgx
- AjFNAQ8WgkqIsy0dStqeZK/oln1YYNj/m9rk1JcwKpFhdNv2PaYV4sTHxwUOXC+NXO8Aq/
- yf02GAxNCMclizIAm3xe55/43BtS8dQ=
+ content-transfer-encoding:content-transfer-encoding;
+ bh=Dm0pP5GEomfapOlJ1g2a4kaTaHrFYxr+IJJqJO/kd9o=;
+ b=INshvUP6QG8W3qj/xlJCXzgxy3RqffNeHSgzk+J5mXxu7vRh9dtuTUycGiml6F1J0j2uJb
+ c59fItMxHz7lPwA1muWal1L4v41nUPcQxwEka1tuj3u5hZDXpHCSgSgnqnT0FZ3Ifkl8n4
+ gnivixXKgCIeUJEi9Ovu9dcSuLIfAUU=
 Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
  [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-292-qPcqzex8M6iPRywj5HNP9Q-1; Thu, 02 Mar 2023 13:21:31 -0500
-X-MC-Unique: qPcqzex8M6iPRywj5HNP9Q-1
+ us-mta-53-XSXe06faN6-tp1W9hylPSg-1; Thu, 02 Mar 2023 13:21:31 -0500
+X-MC-Unique: XSXe06faN6-tp1W9hylPSg-1
 Received: from smtp.corp.redhat.com (int-mx10.intmail.prod.int.rdu2.redhat.com
  [10.11.54.10])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 35D00886462;
- Thu,  2 Mar 2023 18:21:31 +0000 (UTC)
-Received: from osteffen-laptop.redhat.com (unknown [10.39.192.19])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 13B64492B00;
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id A479C85A588;
  Thu,  2 Mar 2023 18:21:29 +0000 (UTC)
+Received: from osteffen-laptop.redhat.com (unknown [10.39.192.19])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id E624E492B00;
+ Thu,  2 Mar 2023 18:20:48 +0000 (UTC)
 From: Oliver Steffen <osteffen@redhat.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, Gerd Hoffmann <kraxel@redhat.com>,
  Javier Martinez Canillas <javierm@redhat.com>,
- Oliver Steffen <osteffen@redhat.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v3 01/10] efi: Add grub_efi_set_variable_with_attributes
-Date: Thu,  2 Mar 2023 19:20:36 +0100
-Message-Id: <20230302182045.810724-2-osteffen@redhat.com>
-In-Reply-To: <20230302182045.810724-1-osteffen@redhat.com>
-References: <20230302182045.810724-1-osteffen@redhat.com>
+ Oliver Steffen <osteffen@redhat.com>
+Subject: [PATCH v3 00/10] Add basic Boot Loader Interface support
+Date: Thu,  2 Mar 2023 19:20:35 +0100
+Message-Id: <20230302182045.810724-1-osteffen@redhat.com>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.1 on 10.11.54.10
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=osteffen@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=osteffen@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -75,79 +71,110 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Thu, 02 Mar 2023 18:21:38 -0000
 
-Add a function to the EFI module that allows setting EFI variables
-with specific attributes.
+This is a step towards supporting unified kernel images (UKI) in Grub.
 
-This is useful for marking variables as volatile, for example.
+Add a new module named boot_loader_interface, which provides a command
+with the same name. It implements a small but quite useful part of the
+Boot Loader Interface [0].  This interface uses EFI variables for
+communication between the boot loader and the operating system.
 
-Signed-off-by: Oliver Steffen <osteffen@redhat.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
----
- grub-core/kern/efi/efi.c | 19 +++++++++++++------
- include/grub/efi/efi.h   |  6 ++++++
- 2 files changed, 19 insertions(+), 6 deletions(-)
+This module sets two EFI variables under the vendor GUID
+4a67b082-0a4c-41cf-b6c7-440b29bb8c4f:
 
-diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index cf49d6357..03abf5531 100644
---- a/grub-core/kern/efi/efi.c
-+++ b/grub-core/kern/efi/efi.c
-@@ -201,8 +201,8 @@ grub_efi_set_virtual_address_map (grub_efi_uintn_t memory_map_size,
- }
- 
- grub_err_t
--grub_efi_set_variable(const char *var, const grub_efi_guid_t *guid,
--		      void *data, grub_size_t datasize)
-+grub_efi_set_variable_with_attributes (const char *var, const grub_efi_guid_t *guid,
-+		      void *data, grub_size_t datasize, grub_efi_uint32_t attributes)
- {
-   grub_efi_status_t status;
-   grub_efi_runtime_services_t *r;
-@@ -219,10 +219,7 @@ grub_efi_set_variable(const char *var, const grub_efi_guid_t *guid,
- 
-   r = grub_efi_system_table->runtime_services;
- 
--  status = efi_call_5 (r->set_variable, var16, guid,
--		       (GRUB_EFI_VARIABLE_NON_VOLATILE
--			| GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS
--			| GRUB_EFI_VARIABLE_RUNTIME_ACCESS),
-+  status = efi_call_5 (r->set_variable, var16, guid, attributes,
- 		       datasize, data);
-   grub_free (var16);
-   if (status == GRUB_EFI_SUCCESS)
-@@ -231,6 +228,16 @@ grub_efi_set_variable(const char *var, const grub_efi_guid_t *guid,
-   return grub_error (GRUB_ERR_IO, "could not set EFI variable `%s'", var);
- }
- 
-+grub_err_t
-+grub_efi_set_variable (const char *var, const grub_efi_guid_t *guid,
-+		      void *data, grub_size_t datasize)
-+{
-+  return grub_efi_set_variable_with_attributes (var, guid, data, datasize, 
-+			GRUB_EFI_VARIABLE_NON_VOLATILE
-+			| GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS
-+			| GRUB_EFI_VARIABLE_RUNTIME_ACCESS);
-+}
-+
- grub_efi_status_t
- grub_efi_get_variable_with_attributes (const char *var,
- 				       const grub_efi_guid_t *guid,
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index e61272de5..8e9a905a4 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -86,6 +86,12 @@ grub_efi_status_t EXPORT_FUNC (grub_efi_get_variable) (const char *variable,
- 						       grub_size_t *datasize_out,
- 						       void **data_out);
- grub_err_t
-+EXPORT_FUNC (grub_efi_set_variable_with_attributes) (const char *var,
-+				     const grub_efi_guid_t *guid,
-+				     void *data,
-+				     grub_size_t datasize,
-+				     grub_efi_uint32_t attributes);
-+grub_err_t
- EXPORT_FUNC (grub_efi_set_variable) (const char *var,
- 				     const grub_efi_guid_t *guid,
- 				     void *data,
+- LoaderInfo: contains GRUB + <version number>.
+  This allows the running operating system to identify the boot loader
+  used during boot.
+
+- LoaderDevicePartUUID: contains the partition UUID of the
+  EFI System Partition (ESP). This is used by
+  systemd-gpt-auto-generator [1] to find the root partitions (and
+  others too), via partition type IDs [2]. This is especially useful for
+  UKIs, where the kernel command line is fixed and usually does not
+  contain any information about the root partition.
+
+This module is only available on EFI platforms.
+
+
+This series also unifies the GUID implementations and introduces a
+printf format specifier for them: %pG.
+
+Some comments from v2 where not fully addressed, see "commands/bli:
+Extract uft8 to utf16 conversion" patch.
+
+[0] https://systemd.io/BOOT_LOADER_INTERFACE/
+[1] https://www.freedesktop.org/software/systemd/man/systemd-gpt-auto-generator.html
+[2] https://uapi-group.org/specifications/specs/discoverable_partitions_specification/
+
+v3:
+- Unify GUID implementations for GPT and EFI
+- Add printf format specifier for GUIDs, drop guid print function from
+  v2.
+- WIP/Please comment: Started extracting utf8->utf16 code.  Where should
+  this go?
+- Address other comments
+
+v2:
+- https://mail.gnu.org/archive/html/grub-devel/2023-02/msg00099.html
+- Addressed comments from Daniel
+- Added a print function for gpt guids`
+- Added integer overflow check in UTF16 conversion
+- Added config drop-in file that loads the module on EFI
+
+v1:
+- https://mail.gnu.org/archive/html/grub-devel/2023-01/msg00104.html
+
+Oliver Steffen (10):
+  efi: Add grub_efi_set_variable_with_attributes
+  efi: Check for integer overflow in string conversion
+  Unify GUID types
+  kern/misc: Add a format specifier GUIDs.
+  grub-core: Make use of guid printf format specifier
+  Add a module for the Boot Loader Interface
+  grub-core/kern/efi: Remove redundant null-termination
+  types.h: Add GRUB_SSIZE_MAX
+  commands/bli: Extract uft8 to utf16 conversion
+  util/grub.d: Activate bli module on EFI
+
+ grub-core/Makefile.core.def             |   6 +
+ grub-core/commands/acpi.c               |   4 +-
+ grub-core/commands/bli.c                | 222 ++++++++++++++++++++++++
+ grub-core/commands/efi/efifwsetup.c     |   4 +-
+ grub-core/commands/efi/loadbios.c       |  14 +-
+ grub-core/commands/efi/lsefi.c          |  17 +-
+ grub-core/commands/efi/lsefisystab.c    |  10 +-
+ grub-core/commands/efi/lssal.c          |   4 +-
+ grub-core/commands/efi/smbios.c         |  12 +-
+ grub-core/commands/efi/tpm.c            |   6 +-
+ grub-core/commands/probe.c              |   9 +-
+ grub-core/disk/efi/efidisk.c            |   4 +-
+ grub-core/efiemu/i386/pc/cfgtables.c    |   6 +-
+ grub-core/efiemu/main.c                 |   4 +-
+ grub-core/efiemu/runtime/efiemu.c       |  14 +-
+ grub-core/kern/efi/acpi.c               |  12 +-
+ grub-core/kern/efi/efi.c                |  73 ++++----
+ grub-core/kern/efi/fdt.c                |   2 +-
+ grub-core/kern/efi/init.c               |   2 +-
+ grub-core/kern/efi/sb.c                 |   4 +-
+ grub-core/kern/misc.c                   |  86 ++++++---
+ grub-core/loader/arm64/linux.c          |   4 +-
+ grub-core/loader/efi/fdt.c              |   2 +-
+ grub-core/loader/i386/xnu.c             |  13 +-
+ grub-core/loader/ia64/efi/linux.c       |   2 +-
+ grub-core/net/drivers/efi/efinet.c      |   4 +-
+ grub-core/term/efi/console.c            |   2 +-
+ grub-core/term/efi/serial.c             |   2 +-
+ grub-core/video/efi_gop.c               |   8 +-
+ grub-core/video/efi_uga.c               |   2 +-
+ include/grub/efi/api.h                  |  69 +++-----
+ include/grub/efi/efi.h                  |  20 ++-
+ include/grub/efiemu/efiemu.h            |  10 +-
+ include/grub/efiemu/runtime.h           |   2 +-
+ include/grub/types.h                    |  11 ++
+ util/grub.d/25_boot_loader_interface.in |  34 ++++
+ 36 files changed, 485 insertions(+), 215 deletions(-)
+ create mode 100644 grub-core/commands/bli.c
+ create mode 100644 util/grub.d/25_boot_loader_interface.in
+
 -- 
 2.39.2
 
