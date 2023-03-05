@@ -1,50 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pYA0t-0003oP-HA
-	for mharc-grub-devel@gnu.org; Fri, 03 Mar 2023 13:20:16 -0500
+	id 1pYlpm-00035A-R1
+	for mharc-grub-devel@gnu.org; Sun, 05 Mar 2023 05:43:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pYA0l-0003eA-V0
- for grub-devel@gnu.org; Fri, 03 Mar 2023 13:20:11 -0500
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pYA0i-0008M2-W3
- for grub-devel@gnu.org; Fri, 03 Mar 2023 13:20:07 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:34406 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2173401AbjCCSUA (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 3 Mar 2023 19:20:00 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Fri, 3 Mar 2023 19:19:56 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Michael Chang <mchang@suse.com>
-Cc: grub-devel@gnu.org, jejb@linux.ibm.com, stefanb@linux.ibm.com,
- rharwood@redhat.com
-Subject: Re: [PATCH v2] tpm: Disable tpm verifier if tpm is not present
-Message-ID: <20230303181956.qsescemdxim7sfc4@tomti.i.net-space.pl>
-References: <20221014094001.dqoncqektby34etb@tomti.i.net-space.pl>
- <20221017051908.GA21185@mazu>
- <20221124160448.zzcuix5atyhggj7j@tomti.i.net-space.pl>
- <20221125070048.GA5792@mazu>
- <20221129151148.rwt2rfwql2ufhfew@tomti.i.net-space.pl>
- <20230220045701.h2tf5q3jzcsyurim@lore>
- <20230223132227.2727gstzxsk4od5v@tomti.i.net-space.pl>
- <20230228032214.bsnpbyixvswkczvr@lore>
- <20230302185900.ntcytyqs66vpn4nq@tomti.i.net-space.pl>
- <20230303041819.q5luvijblnhj7pvd@lore>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20230303041819.q5luvijblnhj7pvd@lore>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pYlpk-00034i-NM
+ for grub-devel@gnu.org; Sun, 05 Mar 2023 05:43:16 -0500
+Received: from mout.gmx.net ([212.227.17.21])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pYlpi-0005Di-WD
+ for grub-devel@gnu.org; Sun, 05 Mar 2023 05:43:16 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
+ t=1678012992; i=scdbackup@gmx.net;
+ bh=0CLFDuFuAho6Xpht+KzRXw3Yc+0t/P24tiTzNOvZ4YQ=;
+ h=X-UI-Sender-Class:Date:From:To:Subject;
+ b=MXtdMtoPIxlBbm55VjYM/IOmP/fAldmKeqPK3ACNFR5sh1S14JWz5cFEufGAF8/zi
+ TWK2yPrYXhyyyjPtnlxCf6rFRLORlTgIrnACS5o/SKcGAasCdoIW+21FHNjJKgR1TK
+ hHwKdSKNgKg6YdUgkP6ulLOaNwDO3rMQeZm0W0M3EyeUWBk8UlrpLMv92DrwxeeY64
+ Lih+wZDVv6w6PMdn/OwZyzLpxxLq9YA4x+peRJ4I/wgeOBWO8M47+Zvz8D87X2MTA7
+ hqLk90RAGgt18D7qCkb6XTeCvMVRc+7FRqQGQJ30+cq4gxqsNkTicPv6DwGnLpFwXx
+ jN234SAkbTwBw==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from scdbackup.webframe.org ([84.179.243.254]) by mail.gmx.net
+ (mrgmx104 [212.227.17.168]) with ESMTPSA (Nemesis) id
+ 1MvsJ5-1qPMed14mV-00swI9 for <grub-devel@gnu.org>; Sun, 05 Mar 2023 11:43:12
+ +0100
+Date: Sun, 05 Mar 2023 11:42:08 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Is the last blank in the output of grub-fstester a reliable feature ?
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <6061279009596439971@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:U41quOr/Q5wpuJW2kSbTdkeEGwGc3t1Tr2c6618GplTooF+eSQY
+ PGYxyJWE8HQwPEUaYtLw1aNb+lrGWIS8PV+WINGpFYcJs/weE+Ha8M2Ol4tl8pTFAZ8jc0C
+ +H75nSMVnggPfa+nWDC0NeqvZ1SVjM9rXeiZo/l4R540rdOFe1hY+xxQjgUafXEDiofaUC1
+ +f+esjgsuMgQBM7nZLaUg==
+UI-OutboundReport: notjunk:1;M01:P0:rPpvbwJDPXU=;nF3S4GZ9PcYhglNeSChyp25qyzy
+ QddDAWZ1a5YTxLDuZVF6I/NQN13gOnyKNTZ18YTk1VNrKrxq1d+qvtNnxe2HzpcTtFfOMmjo2
+ K6xKfsKGYsxYQcDnn8DDlPG/X3JWBqBEWmsJ+sgQUMLnQqfVaL0bIwygi6uc8sRqURLhsD4sY
+ x4s3SvtdHw1YzVFt34Nzsqi/haTLHJbfuC+fXi7J+I4aJ8MUYHSc0IUEloGjGiu6X8flu7m9o
+ FrBjiWkbnm3CdojDHz1k60OXACLuaoeH422GgZR7DC4yHhUqDwFTL8mubaHpPAyI97QiZqBkA
+ tWy+5JfdolZ/FytCyuMSmDg+Xg1PO6F9O/AZKKeLuQeDKMFqQ81Mr7pBsj6EgvlIQwB02mmdB
+ jYRRpSLJo/8dM8e4B3KFGoyon3eiDL1fISKa6hP+X82+ckRWP/QWuU7WNr/vy4um3D4Xp+/ZJ
+ jzGFGoQYrfmybT2kuQUknamuJex+IWAGQ3ckwfHuf2oN5NGoXxGUDaAeGDO5WisEP9mFIslsc
+ xYcua1ETDbRg5HBxHbVA7Hea1jWe3rHZ1uoLWPxKHNxipLc85wP9DRSlt3xQ4b+8FaeKC0lAf
+ ATCiryvVNZ2cMal4A0EE/374d7DwdQSJImHEqIWdnxtjRrYedXGTruocSlCYFASOQO9mY2NSk
+ ONIUivqn44aa1DLW6iUlf9uI/V2BWUM1XjXhEctDoNEfQZemgbwu1ZuJ8ejiYLvNCNAuUdMrk
+ FHhZzQ6uRGDp85mubBv6ieqYw8jKt/BrKKCcoqqE9vuLWbi2ivwIt5gin5h9oqq9wU9gaxC2u
+ YYL1dCI5GE+vjA+7R0SmJjDnZccTlkA8T2A1Cyx+zElwzzeFBmBDh5yRALMxibdgrzEWA0g7F
+ 7W8CJtwovunG5+oWbFubH7duxUGrPK5ZHsmg/S0VYLdh3isZ2mBK3qJAKNnOMPdVGxrbF/Otq
+ +devdg==
+Received-SPF: pass client-ip=212.227.17.21; envelope-from=scdbackup@gmx.net;
+ helo=mout.gmx.net
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -58,100 +71,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Mar 2023 18:20:11 -0000
+X-List-Received-Date: Sun, 05 Mar 2023 10:43:17 -0000
 
-On Fri, Mar 03, 2023 at 12:18:19PM +0800, Michael Chang wrote:
-> On Thu, Mar 02, 2023 at 07:59:00PM +0100, Daniel Kiper wrote:
-> > On Tue, Feb 28, 2023 at 11:22:14AM +0800, Michael Chang via Grub-devel wrote:
-> > > On Thu, Feb 23, 2023 at 02:22:27PM +0100, Daniel Kiper wrote:
-> > > > Adding James, Stefan and Robbie...
-> > > >
-> > > > On Mon, Feb 20, 2023 at 12:57:01PM +0800, Michael Chang via Grub-devel wrote:
-> > > > > On Tue, Nov 29, 2022 at 04:11:48PM +0100, Daniel Kiper wrote:
-> > > > > > On Fri, Nov 25, 2022 at 03:00:48PM +0800, Michael Chang via Grub-devel wrote:
-> > > > > > > On Thu, Nov 24, 2022 at 05:04:48PM +0100, Daniel Kiper wrote:
-> > > > > > > > On Mon, Oct 17, 2022 at 01:19:08PM +0800, Michael Chang via Grub-devel wrote:
-> > > > > > > > > On Fri, Oct 14, 2022 at 11:40:01AM +0200, Daniel Kiper wrote:
-> > > > > > > > > > On Fri, Oct 07, 2022 at 01:37:10PM +0800, Michael Chang via Grub-devel wrote:
-> > > > > > > > > > > This helps to prevent out of memory error when reading large files via disabling
-> > > > > > > > > > > tpm device as verifier has to read all content into memory in one chunk to
-> > > > > > > > > > > measure the hash and extend to tpm.
-> > > > > > > > > >
-> > > > > > > > > > How does this patch help when the TPM is present in the system?
-> > > > > > > > >
-> > > > > > > > > If the firmware menu offers option to disable TPM device, then this
-> > > > > > > > > patch can be useful to get around 'out of memory error' through
-> > > > > > > > > disabling TPM device from firmware in order to make tpm verifier won't
-> > > > > > > > > be in the way of reading huge files.
-> > > > > > > > >
-> > > > > > > > > This is essentially a compromised solution as long as tpm module can be
-> > > > > > > > > a built-in module in signed image and at the same time user may come
-> > > > > > > > > across the need to open huge files, for eg, loopback mount in grub for
-> > > > > > > > > the rescue image. In this case they could be opted in to disable tpm
-> > > > > > > > > device from firmware to proceed if they run into out of memory or other
-> > > > > > > > > (slow) reading issues.
-> > > > > > > >
-> > > > > > > > I think I would prefer something similar to this [1] patch. Of course
-> > > > > > > > if [1] is not enough...
-> > > > > > >
-> > > > > > > The tpm verifier attempts to set GRUB_VERIFY_FLAGS_SINGLE_CHUNK for all
-> > > > > > > incoming files, which gets loaded into memory in its entirety as an
-> > > > > > > duplicated copy to disk files. The overhead is too huge to some low
-> > > > > > > profile hardwares with smaller memory or when the boot path has to cover
-> > > > > > > very large files, hence the out of memory error.
-> > > > > > >
-> > > > > > > I think it inevitable to use GRUB_VERIFY_FLAGS_SINGLE_CHUNK as tpm
-> > > > > > > measures and extends file intergrity. But we ought to avoid the overhead
-> > > > > > > when TPM device is not present or disabled by the user.
-> > > > > > >
-> > > > > > > The patch [1] seems to deal with the tpm error which prevents a file
-> > > > > > > from being opened, which is orthogonal to the memory allocation issue in
-> > > > > > > the common verifier before tpm doing measurement.
-> > > > > >
-> > > > > > This is what I expected. So, that is why I said "Of course if [1] is not
-> > > > > > enough..."... :-) Now I think it would be nice if TPM verifier is
-> > > > > > disabled when the TPM device is broken/disabled/... and/or somebody sets
-> > > > > > a separate environemnt variable in the GRUB. WDYT?
-> > > > >
-> > > > > I'm not sure if a separate environment a good idea, because it would
-> > > > > expose the funtion to disable verifier in a way much readily accessible
-> > > > > through one of grub command line interface, grub.cfg and grubenv file so
-> > > > > that the intention have to be very carefully reviewed here.
-> > > >
-> > > > I think it should be safe because even if somebody is doing nasty things
-> > > > with disabling the TPM verifier they can be easily detected or will lead
-> > > > to early boot failures when the TPM is used to store secrets. Of course
-> > > > there is small chance somebody disables the TPM verifier during platform
-> > > > initialization/installation. However, this should be also easily to
-> > > > detect due to, e.g., lack of measurements.
-> > >
-> > > IMHO it is hardly be detectable, there's no clear distinction to it is a
-> > > result of lack of measurement or a compromised system if we know that
-> > > tpm is active and working ...
-> >
-> > Sudden lack of measurements should be a red flag and machine should be
-> > treated initially as a compromised. Additionally, how the proposed
-> > variable/switch/... in the GRUB differs from the switch in the BIOS
-> > setup which you mentioned above? The result of their use will be
-> > the same.
->
-> The off switch in bios may completely shut down the tpm device, so it
-> won't be usable at all to the user who wants to actively disable it
-> there. On the other hand the swich in grub is in a context where tpm is
-> still in action, the missing measurement could lead to a comprehension
-> of compromised system and it can break root of trust, killing the most
-> idea of using a tpm to attest integrity of a booted system.
+Hi,
 
-I am still not convinced. Using one or another lead to the same result,
-lack of measurements. Am I missing something?
+i am working on a patch to let GRUB delay the execution of a ISO 9660
+SUSP CE hop until the current SUSP area is consumed. Currently it hops
+immediately which is wrongly relying on implementation details of the
+ISO producer. SUSP 1.12 specs are clear. Linux obeys them.
 
-> So instead of making grub bypass tpm become possible, I think user
-> should always go for bios to disable tpm if running into OOM issue upon
-> executing memory consuming commands like loopback, initrd etc, in
-> particular after grub upgrade to add tpm module in small memory systems.
+The code works but the test makes problems because grub-fstest adds a
+blank to the filename. That's probably a preparation for the next name
+to be listed and a bit inappropriate with the last and only name of the
+output list.
 
-Did you try latest GRUB upstream master branch? It has significant changes
-in mm code which should solve your problems. Or at least in some cases...
+Is this behavior of grub-fstest reliable ?
+Do other tests already handle such blanks ? If so: how ?
+May i expect the trailing blank in the test ? Like:
+  # grub-fstest adds a blank to the name. So expect that blank too.
+  if [ "${ret:-0}" -ne 0 -o x"$output" !=3D x"RockRidgeName:x " ]; then
 
-Daniel
+I fail to find the answers in ./grub-fs-tester .
+
+
+Have a nice day :)
+
+Thomas
+
 
