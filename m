@@ -1,61 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pZact-0003a8-VY
-	for mharc-grub-devel@gnu.org; Tue, 07 Mar 2023 11:57:24 -0500
+	id 1pZad2-0003dc-FE
+	for mharc-grub-devel@gnu.org; Tue, 07 Mar 2023 11:57:32 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pZacr-0003ZG-MJ
- for grub-devel@gnu.org; Tue, 07 Mar 2023 11:57:21 -0500
-Received: from mout.gmx.net ([212.227.17.21])
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pZad1-0003bw-80
+ for grub-devel@gnu.org; Tue, 07 Mar 2023 11:57:31 -0500
+Received: from mout.gmx.net ([212.227.17.20])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pZacp-0001oA-Ip
- for grub-devel@gnu.org; Tue, 07 Mar 2023 11:57:21 -0500
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1pZacz-0001qC-Cq
+ for grub-devel@gnu.org; Tue, 07 Mar 2023 11:57:30 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
- t=1678208231; i=scdbackup@gmx.net;
- bh=L3ET3q6sJ8keWXHJGAPKB5wzFX0xT3OVWYUEGk0GpuM=;
+ t=1678208243; i=scdbackup@gmx.net;
+ bh=NEMDMqQ9Iq7R4LI2PVGCLFSINF56MtsNZtnlG2SRu08=;
  h=X-UI-Sender-Class:From:To:Cc:Subject:Date:In-Reply-To:References;
- b=CBHEmdB4jRASIBg+y1CdU3dpVREb9RIBpu/92BfSV5nkojZzLtcQfA90e4GOKJOB2
- AKhg84JMQb0i54iXBGPLG/S8lj6b3hX8ab9V/aT/ixhkxa18ZKoPK6GW/Z+rjmJ2dD
- TRFaQDmHcSF+Vea7/5kQJWur+tZLM3c/3jf/FS5JTN3N9j/+xKinrGGDhNw6x0YeoK
- PLEHGCdEwcqnRvmV2muaKEL7etue7bDGNjWaYzka/L014f2bl/zzfa68He/koK7Zih
- +xdcBypMtQDdX3IWYmHgnAacRwita4v8WjdsfdeANnehEMypTxpAzyWVnVuLjwtzed
- g1z5aFDmIZPDA==
+ b=rnIfc0TMSLobqngZaPUJK0spcVVsmqL2C/KkrmauB+qI5b3Zy4jOQSnuUb5bXtSR/
+ UcX0B8MJtSbejI9DpWYkpzJ6KOdBs5q5YK+7EW9R8KQIFRQwqSt1t1FSmX//5HGnDX
+ MMs9YcILfCOsNPx6VBENdl8Xg+6HeMHqun7PPVpu3SPWENZSSilDBQA62urh7hhQa2
+ o0srjzPHf9YZYjpb8T0E9+u5F8E3Ex3TD3MPb8ILNbEQofN+WPVeM29e9qD5HRc7un
+ 3xuYoYuUtjLBfj8iXqYTgD38YG7dkvEkigksu7M3Q/yRcGN4cZviOqt068Hyek2szF
+ LS6yWoT+QWd8A==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
 Received: from ts7.local ([84.179.243.254]) by mail.gmx.net (mrgmx104
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MK3Rm-1preuH0VFm-00LZHz; Tue, 07
- Mar 2023 17:57:11 +0100
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MD9XF-1pi54M29Gj-0096hM; Tue, 07
+ Mar 2023 17:57:23 +0100
 From: Thomas Schmitt <scdbackup@gmx.net>
 To: grub-devel@gnu.org,
 	development@efficientek.com,
 	lidong.chen@oracle.com
 Cc: Thomas Schmitt <scdbackup@gmx.net>
-Subject: [PATCH 1/2] fs/iso9660: Delay CE hop until end of current SUSP area
-Date: Tue,  7 Mar 2023 17:56:50 +0100
-Message-Id: <20230307165651.733429-2-scdbackup@gmx.net>
+Subject: [PATCH 2/2] tests: Add test for iso9660 delayed CE hop
+Date: Tue,  7 Mar 2023 17:56:51 +0100
+Message-Id: <20230307165651.733429-3-scdbackup@gmx.net>
 X-Mailer: git-send-email 2.30.2
 In-Reply-To: <20230307165651.733429-1-scdbackup@gmx.net>
 References: <20230307165651.733429-1-scdbackup@gmx.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:4VwAKP82frxYnd17B185K3bwTdLKFjY6+cTBF114qHz8RlRpzLt
- IZ6QbiUbcVI+lqC/cbLGOdIrLofFSI1yc5Hf83ViBjgSdI03wINO+UBHcGbtfbr6YBACQab
- FszsjKs4tm2/4TMMAVSeRveCIAGUkCif78AV+VYcarjHSPe0J5e8GD3NE9PZKKwB3zr+uO2
- W8VGzF7EsjmD+sYYlJGqg==
-UI-OutboundReport: notjunk:1;M01:P0:tTB+XZITcAk=;BcqWfw8yKZ/bgHDjgz8Abh7f0Lz
- RJhI+T0gbzsBBlvNkeyqwnvEIRaxOpVHRUtxbPrQBPF2yczeN/VncahHAqFh24hgS1sy7g0m7
- 1NX43jLjrK13WBkoKZOtyLKvhDmoIxofW44Ot6sHmE6egsNdA/h7nIK1cPe5v6on4VqNqUd7q
- iRJIEOqRYhrufugVEOsRZELxmIrimQNVoD3nQb7tXQAwHfKwP/I7wHiK9595OxsVyl/EV6a0k
- y2Ehfj93lKBxAK6pYBjRbrSP32snDFnXIc2DWPSeGjlEDps4zlYPizw6E8piC2h1+fyA/zBAD
- IFx69gNWrikoxdbVYTKZ5hDQ75wNyz/InJxaBergbWieT33uGC2h6bBQQtSaowFGD10JD5z56
- CbAbbHWphKOF8/O0NxeQTjOaFcEqlO4xEqLvrmYoq4uEBKVtTF+GAQVqgEP+zsggLdmUVIRLO
- rfSK82bnB96QZSA8xtZTQfvmjaCOa6aNHXrN6/Tstkp+VujsKW2NrrXf8xf5gWqXUA9r/3amL
- G/ddeJ9WCaKNkREGBSoDilLfm17BsYSj6HHd4G/NmCWL/QsRiEyl4a03WTY/3OJhZfsXmXCFU
- 8z/JDtkrwQlEAifeWP8Iz3PGQb3BdJUEVdm8v8Mm9y9D/Lh06sej8woW8wadI/E3DeaIt/JGZ
- q/xlIJ2QbcsX6a0aPLDztYOwNQtTt5gQRprMFmpQbNPROhqbJlLpENRG4OxBCoA+BZcOi9kbF
- v0AFFr2q+L8XtDyZa1sNaFHM5g+p4Ndhu+jR4C3B5lUnf2iyx2JXYnzJfdNOMuClMJr2dFvCG
- igeHnswHb7iwskO9TNlYR3LwA/p6IgC36dh+HvpQDe2iDRHfa6mUKWFADoWKQN9QWDI+2DtF2
- QdbNnsTHsGqhT8vyhOBQLIN4D1WaNJ9js5cTEc1fgKRmQAxCVXFx7Q32piTcUE1XuQKTuWevw
- CtiCRcovx3F+Cjoxt9Y0R45zSas=
-Received-SPF: pass client-ip=212.227.17.21; envelope-from=scdbackup@gmx.net;
+X-Provags-ID: V03:K1:cM/ug6IIKcvJc3LRMAW/afjUKiCulytPmp4Iu2CRxgLhl+2vtAO
+ J5by7nsQ7EbMUXYm8FqShI68gMSr/3k20TyY84u8j3MHeTNSCeRh2emH2qzBX908kRbGxN/
+ SWxqF5zqTt6hlpcQlxMbcB80cezLwy3NW682ZhLjQ8zPcd9/6F0qQ1XeidZe3XrCy8RdrIZ
+ sjva5Smv7IwcGFQLjEHqA==
+UI-OutboundReport: notjunk:1;M01:P0:xwjYVhcuxvA=;pHU/vWy3PoO0X256KjptNwmqhlL
+ Lt/NbxRvFj/xJt+hKw2gitCzZBTOoO82sq76iLQzcBJSs8lG4Pk8Fj+09Wv0izzPe3IaTQfzj
+ Ys2yRkA6aBYXGzZsa1qU37K5k/uzl+P3jtzTd/mQAuccd4ZWI2aboz09jV6CAj0ddc0zWZ+OG
+ flkPr1bWzLlHxQHihFitcEFEgkeIbXQF87jGtxzNs2ILmuukZ+yz/5YLuFsSO2eXjBR4bdQ1X
+ cQEoiKvhP8hESUomiHGiS7AIA0PhLXhYNcNfdhA1oEsiTEgaBR0oumu8VbsKejo3+crc2tPcC
+ bfoUnNy6SPfKkpXh4MPg3bZ2LqXCzlwIF0RMlBzFNf/EDDgFJBehBxrR96ODK71GYZM/lADeE
+ BPX1S/fvQctZM5DI2d4JrtLygLRnjOoDNsMdhYRZrwhsEx/Za/niXqa81D6+htrHjmi7wqEd2
+ CruS9UYJdj4RJGq/ErucCKHGq2O9o7pCJDA/m/8tK5Nc/agu5rOIVjxESCVSi3x2MvymEPIYa
+ UGnENvPeKfpQ3e8dNEVSMsWGq2wZk4bYVzrOKsf4IPo/aY/nLLU/u/YULr5mR7RuFkNsmH8Cj
+ 1829HjIarhcXmx8bKNTNv04kidr0geS8lw7Rq9V0eOiqWor6rkc2bapanrxx5nFRBFF6BB+Im
+ aGPx7hiKIS30s1Fwd305VYu6xzWJY/Hh3+oeTxg6AUogQn3JcUlDo6lvg1rohNAo6VcbrLoup
+ oiU6sji7gm+LoETHMOU8yZ8xsFJsUKFEIB1qewRg3RKwQYH1pgCM4JG/sEy5OQIRu/YLVm9Nb
+ 7O9KNIvG3NJLeGrcgLJgrTLFfXKP0C475vJsaOhw+CExj0LDFBgUDhPo4Nk3tI2b2R5tuR5Dq
+ zh9Tj3nzV+XMh1hF3B4KY6RENvfeUkKRfalyqNxQzEfz1TUY2FgRPlFaHx8/MFIxytmnYyFvl
+ byMi5w==
+Received-SPF: pass client-ip=212.227.17.20; envelope-from=scdbackup@gmx.net;
  helo=mout.gmx.net
 X-Spam_score_int: -27
 X-Spam_score: -2.8
@@ -76,153 +76,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Mar 2023 16:57:21 -0000
+X-List-Received-Date: Tue, 07 Mar 2023 16:57:31 -0000
 
-The SUSP specs demand that the reading of the next SUSP area which is
-depicted by a CE entry shall be delayed until reading of the current
-SUSP area is completed.
-Up to now GRUB immediately ends reading of the current area and loads the
-new one.
+The ISO filesystem image iso9660_early_ce.iso exposes the unusual
+situation that the Rock Ridge name entry of its only file is located
+after a CE entry which points to the next continuation area.
 
-So buffer the parameters of a found CE entry and perform checks and
-reading of new data only after the reader loop has ended.
+The correct behavior is to read the Rock Ridge name and to only then
+load the next continuation area. If GRUB performs this correctly, then
+the name "RockRidgeName:x" will be read and reported by grub-fstest.
+If GRUB wrongly performs the CE hop immediatly when encountering the CE
+entry, then the dull ISO 9660 name "rockridg" will not be overridden and
+be put out by grub-fstest.
 
 Signed-off-by: Thomas Schmitt <scdbackup@gmx.net>
 =2D--
- grub-core/fs/iso9660.c | 84 ++++++++++++++++++++++--------------------
- 1 file changed, 44 insertions(+), 40 deletions(-)
+ tests/iso9660_early_ce.iso.gz | Bin 0 -> 709 bytes
+ tests/iso9660_test.in         |  24 ++++++++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 tests/iso9660_early_ce.iso.gz
 
-diff --git a/grub-core/fs/iso9660.c b/grub-core/fs/iso9660.c
-index acccf5fc7..adf960771 100644
-=2D-- a/grub-core/fs/iso9660.c
-+++ b/grub-core/fs/iso9660.c
-@@ -272,6 +272,9 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node, gr=
-ub_off_t off,
-   struct grub_iso9660_susp_entry *entry;
-   grub_err_t err;
-   int ce_counter =3D 0;
-+  grub_ssize_t ce_sua_size =3D 0;
-+  grub_off_t ce_off;
-+  grub_disk_addr_t ce_block;
+diff --git a/tests/iso9660_early_ce.iso.gz b/tests/iso9660_early_ce.iso.gz
+new file mode 100644
+index 0000000000000000000000000000000000000000..df4ef5fb276944c41a8e355b96=
+423ce7e935d585
+GIT binary patch
+literal 709
+zcmb2|=3D3wyXVNPLSetW~$U)WLNz(+~1E!S8$9vm%@xUx8Jo9<Ir|I<dTowx6veKYNV
+zXRkmqPt`@1!<|QtynitB{KMxDo%YO@xbwD**<%a)1gW3@FQvtOpE)z{^31gY45R^v
+zU)t-Ur#tZ`Ogd4rC-m>`Z$|g_8lRLub~f&3bja#OVIfzS`OkVU;;7brX~~Lbo}q6-
+z-PF_Gbx-{C%W?C+`?)UH(#oF&-p#bsy;>mcdpy^o*LC^5BJn#v+qDc%NB%Cl-sU=3Dg
+z)3Uj9wC0=3DeSKI#I@rSu=3D_PdzceH(A&>|AFN{_x+UnpTm+ajb2xjq0{FdKccg|DTcJ
+zz}JtN4~)x%?oWx|-&ygv(dN@9y?cTGcNDz4GGW{MQyc$%O&5+oe`4jL%ON*^yU(<d
+zH({^bcyNEm%|)l*cueejb29qsD<AuwJ-N#NSDI?CJ~z3_?$W`!dz<P5`br{BPCk`5
+zQ%qS@ag*Y)yPOyG=3Df<V&+_N!G!cwek+0qT~<MwS_zdbIuUB7Ib{CmEA_6!VvcyGy_
+zjQSNBmHjCF>(ZsWrmxGKn%|*yUvR5Y;;Oa#pS4EXZ3~q888{*R+Sx9@kW0OfPb^y{
+z8!77Ec{3naIAdy#+RAq;T*~(tnAQog-}2t_X|ciAKOt*p90@Nhw=3D_68Yun!L$q~Po
+z<<{t%2CkU2BD?nO3Y{jqtA^4>+}F)2&CaMLTFtu~@;dOs+l;Bc$IpvRbaOpWq$8ZR
+z)K7oSV^-mtX)%(uzvFt+mUkuVTb$#wFxQHfFDtX_dY`xV;+*WW`Z{{C{d2^7ybFV5
+xzJ&`i6tt$izd8FqFqn7vRayU6VJ9ZN=3Dp}78dn3uf(6IWO@akK61q=3Dd=3D3;-EpKr#RT
 
-   if (sua_size <=3D 0)
-     return GRUB_ERR_NONE;
-@@ -293,6 +296,7 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node, gr=
-ub_off_t off,
+literal 0
+HcmV?d00001
 
-   entry =3D (struct grub_iso9660_susp_entry *) sua;
-
-+ next_susp_area:
-   while (entry->len > 0)
-     {
-       /* Ensure the entry is within System Use Area. */
-@@ -307,55 +311,21 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node, =
-grub_off_t off,
-       if (grub_strncmp ((char *) entry->sig, "CE", 2) =3D=3D 0)
- 	{
- 	  struct grub_iso9660_susp_ce *ce;
--	  grub_disk_addr_t ce_block;
-
--	  if (++ce_counter > GRUB_ISO9660_MAX_CE_HOPS)
-+	  if (ce_sua_size > 0)
- 	    {
- 	      grub_free (sua);
- 	      return grub_error (GRUB_ERR_BAD_FS,
--	                         "suspecting endless CE loop");
-+				 "more than one CE entry in SUSP area");
- 	    }
-
-+	  /* Buffer CE parameters for use after the end of this loop.  */
- 	  ce =3D (struct grub_iso9660_susp_ce *) entry;
--	  sua_size =3D grub_le_to_cpu32 (ce->len);
--	  off =3D grub_le_to_cpu32 (ce->off);
-+	  ce_sua_size =3D grub_le_to_cpu32 (ce->len);
-+	  ce_off =3D grub_le_to_cpu32 (ce->off);
- 	  ce_block =3D grub_le_to_cpu32 (ce->blk) << GRUB_ISO9660_LOG2_BLKSZ;
--
--	  if (sua_size <=3D 0)
--	    break;
--
--	  if (sua_size < GRUB_ISO9660_SUSP_HEADER_SZ)
--	    {
--	      grub_free (sua);
--	      return grub_error (GRUB_ERR_BAD_FS,
--			         "invalid continuation area in CE entry");
--	    }
--
--	  grub_free (sua);
--	  sua =3D grub_malloc (sua_size);
--	  if (!sua)
--	    return grub_errno;
--
--	  /* Load a part of the System Usage Area.  */
--	  err =3D grub_disk_read (node->data->disk, ce_block, off,
--				sua_size, sua);
--	  if (err)
--	    {
--	      grub_free (sua);
--	      return err;
--	    }
--
--	  entry =3D (struct grub_iso9660_susp_entry *) sua;
--	  /*
--	   * The hook function will not process CE or ST.
--	   * Advancing to the next entry would skip them.
--	   */
--	  if (grub_strncmp ((char *) entry->sig, "CE", 2) =3D=3D 0
--	      || grub_strncmp ((char *) entry->sig, "ST", 2) =3D=3D 0)
--	    continue;
- 	}
--
--      if (hook (entry, hook_arg))
-+      else if (hook (entry, hook_arg))
- 	{
- 	  grub_free (sua);
- 	  return 0;
-@@ -367,6 +337,40 @@ grub_iso9660_susp_iterate (grub_fshelp_node_t node, g=
-rub_off_t off,
-         break;
-     }
-
-+  if (ce_sua_size > 0)
-+    {
-+      /* Load the next System Use Area by buffered CE entry parameters.  =
-*/
-+      if (++ce_counter > GRUB_ISO9660_MAX_CE_HOPS)
-+	{
-+	  grub_free (sua);
-+	  return grub_error (GRUB_ERR_BAD_FS, "suspecting endless CE loop");
-+	}
-+      if (ce_sua_size < GRUB_ISO9660_SUSP_HEADER_SZ)
-+	{
-+	  grub_free (sua);
-+	  return grub_error (GRUB_ERR_BAD_FS,
-+			     "invalid continuation area in CE entry");
-+	}
+diff --git a/tests/iso9660_test.in b/tests/iso9660_test.in
+index 44bc08c6d..d7022e061 100644
+=2D-- a/tests/iso9660_test.in
++++ b/tests/iso9660_test.in
+@@ -28,3 +28,27 @@ for fs in iso9660_ce_loop iso9660_ce_loop2; do
+   fi
+ done
+ echo "PASS"
 +
-+      grub_free (sua);
-+      sua =3D grub_malloc (ce_sua_size);
-+      if (!sua)
-+	return grub_errno;
++echo "Testing for proper handling of early CE ... "
++fs=3Diso9660_early_ce
++tempdir=3D`mktemp -d "${TMPDIR:-/tmp}/${0##*/}.$(date '+%Y%m%d%H%M%S%N').=
+${fs}.XXX"` ||
++  { echo "Failed to make temporary directory"; exit 99; }
++gunzip <"$srcdir"/tests/${fs}.iso.gz >"${tempdir}/${fs}.iso" || exit 99
++ret=3D0
++output=3D$(LC_ALL=3DC timeout -s KILL "60" \
++  "@builddir@/grub-fstest" "${tempdir}/${fs}.iso" ls / ) || ret=3D$?
++rm -rf "$tempdir"
++if [ "${ret:-0}" -ne 0 ]; then
++  echo "... grub-fstest returns $ret"
++  echo "FAIL ($fs)"
++  exit 1
++fi
++# Before comparing: remove trailing blank added by grub-fstest
++output=3D$(echo -n $output)
++if [ x"$output" !=3D x"RockRidgeName:x" ]; then
++  echo "... found: '$output' , expected: 'RockRidgeName:x'"
++  echo "FAIL ($fs)"
++  exit 1
++fi
++echo "PASS"
 +
-+      err =3D grub_disk_read (node->data->disk, ce_block, ce_off, ce_sua_=
-size,
-+			    sua);
-+      if (err)
-+	{
-+	  grub_free (sua);
-+	  return err;
-+	}
-+      entry =3D (struct grub_iso9660_susp_entry *) sua;
-+      sua_size =3D ce_sua_size;
-+      ce_sua_size =3D 0;
-+
-+      goto next_susp_area;
-+    }
-+
-   grub_free (sua);
-   return 0;
- }
 =2D-
 2.30.2
 
