@@ -1,122 +1,127 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pZNou-0006Za-IP
-	for mharc-grub-devel@gnu.org; Mon, 06 Mar 2023 22:16:56 -0500
+	id 1pZNtS-0000Et-4T
+	for mharc-grub-devel@gnu.org; Mon, 06 Mar 2023 22:21:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1pZNos-0006Xs-HK
- for grub-devel@gnu.org; Mon, 06 Mar 2023 22:16:54 -0500
-Received: from mail-db8eur05on2071.outbound.protection.outlook.com
- ([40.107.20.71] helo=EUR05-DB8-obe.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <MChang@suse.com>) id 1pZNtQ-0000Dr-Hr
+ for grub-devel@gnu.org; Mon, 06 Mar 2023 22:21:36 -0500
+Received: from mail-vi1eur03on2073.outbound.protection.outlook.com
+ ([40.107.103.73] helo=EUR03-VI1-obe.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1pZNoq-0000ac-6P
- for grub-devel@gnu.org; Mon, 06 Mar 2023 22:16:54 -0500
+ (Exim 4.90_1) (envelope-from <MChang@suse.com>) id 1pZNtO-0001Qh-Fb
+ for grub-devel@gnu.org; Mon, 06 Mar 2023 22:21:36 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=gnqQDhUE510/0P3P+MxHe0swDCteMigSMsUMRIaJve1gE/MQKTJtAllL2/cmLJ08vhDI9QvYgllAG4+pyNnQZHGu5LNAtlaRwizyywLnr9TbI6AzaRg1KzH3erb9vFGJGrOzRa59Tvfc+OGK1YQ8yLOItOzZQjtBXTa9TLuzet0plVwBOKcH0sxx0psilNGNlnYkTrWYC3tZSfS/3Y/KcBQwSj/2MdNXOfPQJOCuwqm+MyM8dY9X7nfxiPtGzQGjfGzNbMPtzsD1xzOgGUw1Lo87ZInn1yb1Gt8oeprd4/ZKCm3Nh+Iqi7N86uO/2J/jIp376ObaPXl0gXcC0ujlCQ==
+ b=NI5j6wLrlxmpoT/QagylGxgz2fXuVruGllmOqTTTzBO3bPaPIYuWKLvRIz94eMPXlxEKSudqxtjRlUcuRiHB/J6r3d6+yDMcVtpj0E5ygAeJZ6M5yulBgLBGkPMOtRdb1ZIT0kDv1Z/2DhSnfEYjqODvTPVvU+Uxcwr/n0Qfk+Y52Xuxg0QjKwpv/HLqY9wDnUpAD9TiCCY7Dz9XUovz00W58CCszXyxt2iJuY0rlPIQbapobTtAZANB6eSZi8kmZTth45lNb9G8GcnxsXL9/P3Psa7O2Og4CUOwKQ/F4zRcPaBk52/GCj4n9WTTKHimeficqJqCkE3LaauYPzXW6Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=prRo1knra0j2PznJWaMKknipRH8G1Arhrqnh6oGCe0Y=;
- b=kg1rT3uZ1yyL2JLjo/Y9F15t9a5qKFsiBLAlZXzCTFL9YVDlyG5XJO0q3CP2wJFD/aYLzYYcE5SrR7SJo08HNwkUxPumW6g6loTLASXCS8gFoDt0YZDrHhfzRUEaHOtmmO6RITlAY0vvIN1UdC99LkLLINhT1Kcdp8rLg77hb3jmvq2rfHcsMcm/NUrvCBlAQCNBYOvkKYX0CfP2SgOzOokVyJe3b+Hebk+D0S3ZFdpYcMwpTH0w/QUpBle7OQcB1t/XDV2vZ14egJmNYR55GRtmbsm7d+hSCDtDfOcRO+UPXHYYgn9lgkWQtXOZE+t6S0PMHCidnPRCPsFPqjwPyg==
+ bh=aVg/e9rDveV69/l/yiVwoFiUh/QFpXLA5SS0Uof3wpU=;
+ b=AOqnH0NgDiXe/ykPtCoQZf4HGsh87InHNtpsdpYREN2YT7oYspQ57vA3MZ7A2nHolVFqTLoaz84g+8GyuX5ddxZlRbfRBFdXH92HUID4jRbLRASNOasQcBD4JB78gMuZ/WZfSyXCoeKm33nGv7vd/hXiDN0XvNmCfjz3Uqn2sY6jRE2AEVrymiEiRRr4IDZ3HOi76zBBEtjheMhynW2fqCGAjgx5WwvPQpbbTLcESEzaN9nH0h5qXqi0a0M1qfAyER0E6KHyzkSTC7+0cFvGvhFFlH3eoUYYf0tDuS/QIlNnRJ8AYbtsV8LKJYUgcfkwK8japcRFPYPhwsDXEt6NJg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
  dkim=pass header.d=suse.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=prRo1knra0j2PznJWaMKknipRH8G1Arhrqnh6oGCe0Y=;
- b=GB0PU7VuuVWXMRyz4avGyASYCjrYp3DE2bc3di9qZd5GivoG7INrCppVR3qkvpsfAE/CUYeg6QS8F+AFNz42iQrcQS2jz+e2rV24wylObYGxYdyESuZ0gh+F8JsZnOyWRLwV3w14BYnQ6iD/G+HKBhNEEFpR32sfG2eQD+mh6J+uRiECCO1mSTss/EHKVLAOdtHBQyWylf2hII1B7Po40p0PWvaYvZlkg5pDNqy3VBDKEeCDZdqqComtMABPWAxM8GVGN+8nzTHdHd8VCVkOmcMpWp6GQ+nLfp/R/opLSDcIODvo9tW/kU1kjsAPOBlQDIb1ks53Sb5oGpC/RNRVOw==
+ bh=aVg/e9rDveV69/l/yiVwoFiUh/QFpXLA5SS0Uof3wpU=;
+ b=AirgcxJdYlsyo9zVRPC26YseSsP93wT1oZjM9XreXpPbEfJJjyuzaIRF6UAn3Ez6ZoDvihQLc9meHUlk4nSNLIhkNvvbZps4YooKCrYZAaIB+M3iocOOmq1PXIxKN6n1MsgIRoHRrPwVbbLkAtS7w+bYATIzGbn3TX+Xa7jEJiiXdit57go8+7b4Fqu4vNDf4giC6OhKA6LBLkJe3Jj00YGAOi5Q3SQ54vrUDUDaUG8idKGSP5Cw6iwDJOLVvVyIq7IGOT8wx7tHyprg+c60q89z7W9DM/DSjKcpsdKJKugV3onX+T47AbrFZDpcWeasX3TnOM0XDNRajMm3gn7oRg==
 Authentication-Results: dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=suse.com;
-Received: from DBBPR04MB6140.eurprd04.prod.outlook.com (2603:10a6:10:c7::18)
- by DB8PR04MB7066.eurprd04.prod.outlook.com (2603:10a6:10:12e::14) with
+Received: from DU2PR04MB9081.eurprd04.prod.outlook.com (2603:10a6:10:2f0::13)
+ by DBBPR04MB7932.eurprd04.prod.outlook.com (2603:10a6:10:1ef::5) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.6156.29; Tue, 7 Mar
- 2023 03:16:48 +0000
-Received: from DBBPR04MB6140.eurprd04.prod.outlook.com
- ([fe80::688f:bc10:59e2:772a]) by DBBPR04MB6140.eurprd04.prod.outlook.com
- ([fe80::688f:bc10:59e2:772a%6]) with mapi id 15.20.6156.029; Tue, 7 Mar 2023
- 03:16:48 +0000
-Date: Tue, 7 Mar 2023 11:16:34 +0800
-From: Gary Lin <glin@suse.com>
-To: James Bottomley <jejb@linux.ibm.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- 'Hernan Gatta ' <hegatta@linux.microsoft.com>,
- 'Daniel Kiper ' <dkiper@net-space.pl>, shkhisti@microsoft.com,
- jaskaran.khurana@microsoft.com, christopher.co@microsoft.com,
- daniel.mihai@microsoft.com, rharwood@redhat.com, jaredz@redhat.com,
- development@efficientek.com, mchang@suse.com
-Subject: Re: [PATCH 03/14] protectors: Add TPM2 Key Protector
-Message-ID: <20230307031634.tfcqb5g5o2h5xpww@GaryLaptop>
-References: <20230222070054.5122-1-glin@suse.com>
- <20230222070054.5122-4-glin@suse.com>
- <cc5b8160e6e50e822c8f76806e84b2bbe73985a5.camel@linux.ibm.com>
- <20230306065157.5nofz2enagwuxtiy@GaryLaptop>
- <c69ea95f6c338543f97db78a04e95be3c689b991.camel@linux.ibm.com>
-Content-Type: text/plain; charset=iso-8859-1
+ 2023 03:21:30 +0000
+Received: from DU2PR04MB9081.eurprd04.prod.outlook.com
+ ([fe80::f24e:f7d1:14f:b945]) by DU2PR04MB9081.eurprd04.prod.outlook.com
+ ([fe80::f24e:f7d1:14f:b945%4]) with mapi id 15.20.6156.029; Tue, 7 Mar 2023
+ 03:21:30 +0000
+Date: Tue, 7 Mar 2023 11:21:20 +0800
+From: Michael Chang <mchang@suse.com>
+To: Atish Patra <atishp@atishpatra.org>
+Cc: Fabian Vogt <fvogt@suse.de>, grub-devel@gnu.org, glin@suse.com,
+ Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: strange grub error on ARM64
+Message-ID: <20230307031741.3i5tcmxzeiecxcmj@lore>
+References: <CAOnJCUL9uM3hkALn5c=0cayTzwP6qZY-ESjW1WX+xZQCPiLnEA@mail.gmail.com>
+ <20230306205923.q3tuox3jesh6v6mu@tomti.i.net-space.pl>
+ <3222720.44csPzL39Z@fabians-envy>
+ <CAOnJCUK1BNapzrL3J-tRXjei_49HfMoedttMQtSM=fOog+ZNhg@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <c69ea95f6c338543f97db78a04e95be3c689b991.camel@linux.ibm.com>
-X-ClientProxiedBy: TY2PR0101CA0042.apcprd01.prod.exchangelabs.com
- (2603:1096:404:8000::28) To DBBPR04MB6140.eurprd04.prod.outlook.com
- (2603:10a6:10:c7::18)
+In-Reply-To: <CAOnJCUK1BNapzrL3J-tRXjei_49HfMoedttMQtSM=fOog+ZNhg@mail.gmail.com>
+X-ClientProxiedBy: TYAPR04CA0005.apcprd04.prod.outlook.com
+ (2603:1096:404:15::17) To DU2PR04MB9081.eurprd04.prod.outlook.com
+ (2603:10a6:10:2f0::13)
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DBBPR04MB6140:EE_|DB8PR04MB7066:EE_
-X-MS-Office365-Filtering-Correlation-Id: d6d04d31-db61-4999-521d-08db1eba6304
+X-MS-TrafficTypeDiagnostic: DU2PR04MB9081:EE_|DBBPR04MB7932:EE_
+X-MS-Office365-Filtering-Correlation-Id: 47604051-d0f7-41ad-2656-08db1ebb0b85
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: B2hFKj2rd+HrIYYjrNj0vc9ESIOoPCiImMI4Ld31x/i2vOxhzMb1rbConKP94p/gjK733G3GT2goEUjkCJWZEWIujph0cwmIxwPnwSzpcGTW7RYc7+BcuYLm+nJdhNurJBTeWI1OQs4UHR9f9PqoLAjXMaWO+AQpR1Y9M5PwWwzeC8NUHkVYIPF5YhB0a7QIA4DFw6hV94dhM86TdgBpGTiY8h8gsvNIt8PLNVArq6e3lyXCcZYJ4OSRRaG4E2I6Y6u3eXBROmsoWTAZe2lfw0UkRvaYdJixnlRpfMZZ5meNB037QyC0Fj1c4xR2MDdvBupLdetF+tuI+9skSOTlmK628/0PSmTP6IKKJRax2z9u8vUbaEdi9TMlLnocf3bPxCUQcRblxjcHK7xZQKUUE6IYb7YOpigG2ssd6ejikCh22R9GMCT5r3lDNTl+7d7+Yr9MiUn9XFVymrtaOM8KnKfpKNEOaNB9ktiTc9Yr0zVicaAjvWKsQMF/Nav4bdIGQF3LY+Mwzawwk8oWA7q9+1aFCPfNG+BtTIR/YQPXppFT9VjGn+V6gQ/eASK+r696dWg3OdElqtkn9C1/bi42ApcSjaYO+/hU/XSEA8Q/+40bN6qweh8+cnwer8fPAKdQ
+X-Microsoft-Antispam-Message-Info: pIQs1yoVhhnIhsuvaXaMZF0va0+QxDMpvFwjphdHEeIaXduG4bvRfJQ7BF7TeletNbF3AydEDJhbexqNBP7/JLCAIGuqYgp8Rduvtfy7cGC5sldygZGuBB6w2BTx7Bcv1T1sezKtBBDxCWUFa6+1GxUbHoX1JWoCiKM2IqFQqDQTk03FRWBB2YOuwzWWKzOemRcFxDLHihWBCYJD5G86Lf1sFGbzlUNjJC0X4R4dJ0uCe3aaFroFQOsKbCGiLJYAMVUr+LEO+LMrDvKWKJePQ4aunk1ZxEbnspgGUfhewPFeDcNHrYy3d1Rj2K2BbBc/kfj1zYYEKxZ/u6SF5jdy7WHM8H3Q1V/8gcATlavv1dOwX2G51NxZxS12C/06ncHH7eX5O880f+62m8O5pWf72stjPzLTP8l89S7AyOcOetKpzz/BAjsprl4BfXTAI4iBbLhofeYqFT8vYjjkPGOa3O+DFt12PIo20Y4CYCb0qjN3zWpCz2YUyRVyFJKmASVjh+Bo7v0Ne1+EH/olLy43Xvf8VlMjPY1aNDaZ5MbD1U0WZtmAjKuf7417QSyYNZJI1h3IaIKFrXLrfShU+evREmlo8IsexnektBR0vp5ua8R4kPNyko9hjfSYDA6EoeufLJGnE2cMd3eZl9MpKA/pE08t3iPcMPUYCU9l2PpLjDc=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DBBPR04MB6140.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230025)(7916004)(346002)(136003)(376002)(366004)(39860400002)(396003)(451199018)(2906002)(7416002)(5660300002)(8936002)(41300700001)(4326008)(66476007)(66556008)(66946007)(6916009)(83380400001)(8676002)(316002)(54906003)(6666004)(107886003)(478600001)(6486002)(966005)(1076003)(6506007)(6512007)(86362001)(186003)(9686003)(33716001)(26005)(38100700002);
+ IPV:NLI; SFV:NSPM; H:DU2PR04MB9081.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230025)(7916004)(346002)(136003)(376002)(366004)(39860400002)(396003)(451199018)(2906002)(5660300002)(8936002)(41300700001)(4326008)(66476007)(66556008)(66946007)(6916009)(83380400001)(8676002)(316002)(54906003)(6666004)(478600001)(6486002)(966005)(53546011)(1076003)(6506007)(6512007)(86362001)(186003)(9686003)(33716001)(66574015)(38100700002);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?50smyjT+jiUz2slWrGbTc1TF9vyociAxGCat/24gQwd/2psDK40MlE66oV?=
- =?iso-8859-1?Q?Ui5aR+fJ5lqxPEIFet+pyUm72gSl+EcC+bYuKP1Ktva3GxEerd+B++e7AR?=
- =?iso-8859-1?Q?Jh6+qS8z9dg0ihJWpKMiBYnhRf6xNaNqEyt6kKrMgQuWUs0oBzVhuvimXt?=
- =?iso-8859-1?Q?N5KgtVPlNQYuhQlu45LvmxFx6sHiJKMZ0hTXLKEhNQmR2jEdRLso0SqHeV?=
- =?iso-8859-1?Q?jhlSnLwXDdTgg/uWUCmgRVNX6SPbByijuhUsOhx1xy6mc1HxIcQlxUtfPf?=
- =?iso-8859-1?Q?b5LSYkwtTIgBs4/jlt4w4Tyew39Om9xJ53H21Ewk7gKVESo2tZtdS7MoJL?=
- =?iso-8859-1?Q?+5fXxSdC66zZvopQtwxbb42yNlMedricRl0K/u54ctHcRJbV6wOPwC4uTE?=
- =?iso-8859-1?Q?xVheGI6enUvmr1CNK/IUPZiCntafZf39XbWLO0pOfaH6XDRCFB2FIgNMWa?=
- =?iso-8859-1?Q?+cMjdJ0N3SohxX4g1gzzpq3HTHEQ1e6+xIjV8rCh1WhBBXH5CbXHPH6rhe?=
- =?iso-8859-1?Q?LXrCugJQ5w6UaVQ+CfHmf14sLH8p9g7P5/6qi4+uVtbQrQV3Wd4pC3FaYw?=
- =?iso-8859-1?Q?GUjb4tJRG/ABC0+IIaiHjqDuaTfnZyXrO/dkR7QF0H+dIJh1CAr1IHlzkQ?=
- =?iso-8859-1?Q?Me9Qk7Msyp7MnN6J7Pms15lciKKM9W5vJr+qG7UhdTKc5SBLbe6FnVfOFv?=
- =?iso-8859-1?Q?/T3a4o3iFDtPsfDzUY/8u3Jmia0nANetgMkS0xHvSZtWn1LzUhpqIZL9d3?=
- =?iso-8859-1?Q?sPAcud2Mb6Rq2LX/dMUpfRVIA4qwxpgfQStRRdvLoiymSegElx7XuZ34fp?=
- =?iso-8859-1?Q?ZhwdG2L119hyp1+SV1nJrQ6ybP2Ybc1gSZCsjFEJqAjsva4FB0rzWOwrWw?=
- =?iso-8859-1?Q?YoFFzLrROwfgScpsDB4zUYiWbubKRpwkLo0Kjc1ZD5Dv0OcyZOQfXhge1c?=
- =?iso-8859-1?Q?nhlsK87KIqdt5ZUcgCPl+cF5rjH3+3osEtD1GUyXMH4V7FsBLLL7vcsMfZ?=
- =?iso-8859-1?Q?N4ALrc4E1e3mYEEuSdSRNkSbl2JpLf/cCNrTkjzo9nmBq87ofHYiu55wNY?=
- =?iso-8859-1?Q?1ZjEW+U7c21ZAfiE5EZHGM0tEB/+ooo4KX3/gnkFmNyHAp46Gara+A1Tag?=
- =?iso-8859-1?Q?p7GVEad+FX+6VJtkA3MLsTzxCtrA68ZIy0Uc7zmcnfJGepkd9CQoFClgWK?=
- =?iso-8859-1?Q?whqt9mjdP6sS2vO7zTNrmxP9c8R+XO9GplNTOIojF9ZNbEVO0Qp051YgTh?=
- =?iso-8859-1?Q?OsJXSwLSxgM7rovO3DnOXypz+HVWO+0LUDsGZusxLOIt/Apxnk2WCQdh1A?=
- =?iso-8859-1?Q?E03HsIb8F5YJnrEMAPI6sHeOrWLq44OrCYqKyPk7W/JUVV3R6QL9Tx860y?=
- =?iso-8859-1?Q?8JVzE7UgHrD05CuzBYVgqItZ+zAFfJ5HFtMw7qsG1GqqMclwOCzwt7JJXj?=
- =?iso-8859-1?Q?bvaOxlLz9PL8X51qSLZrmavLTz7EqXWT36o1wSmp6Vpbt6HzmH1BZ0SLMo?=
- =?iso-8859-1?Q?n4NgWjaJ3df3Ktx5iG2QloxJ31ggpCg+azVPij/69xGdcn1fV6WuZGuKB7?=
- =?iso-8859-1?Q?Y+qJ572NfT9UOogZ84kixUqyR1cEdqd+cb7LtN/59mBjmUQak7FHYKUwGO?=
- =?iso-8859-1?Q?9nO9f+wULE8VR2BUTXuHtFQZxsM1H2rrNr?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Z21HUzdaM0N0S2Jyd1J6eVhPNFdFOEpqZ01wclZJOEFGUUk1MUx3NFlGbVRj?=
+ =?utf-8?B?Y3JBTERGcGhDVXJQOUo3bWlrVzV0cDhpTTVEcGYvZzIyT2gxZHlSMWRFQXJN?=
+ =?utf-8?B?UFF6QWF6bjNMSTFJWVdVK21UUC9EQ0Vhb3BURHRsaFdpMHpFVDhtUjhUT3lE?=
+ =?utf-8?B?S1RaWE5aV25peVBXa0hSZVVlaHdiT2JTVEN0bmxCMHdOeFFqRkw2T2xlM1RF?=
+ =?utf-8?B?bXVZdCtSUUZHbFJpZlQ4TS9GRGxaVkdiaVU4SmZVd25SdFU3c1ZramYrTFpC?=
+ =?utf-8?B?dGZ2NVNhczB0TjVudXZmK2w3citSUjJZMTBKL3UvbzJjd2NyMU55S2RMOHlZ?=
+ =?utf-8?B?WFpnWWRxVkpZVCtxWFBpSUFOMTVIbWhRTVZvbzZvRzY2bEYrT0ZUWURhNDJt?=
+ =?utf-8?B?Ny9oMWoxSTY1Qk02Y3BZWUU3Z1NBWkNUVGxCSDJ2aTlSdGlyaWI1ZjVtcXhB?=
+ =?utf-8?B?SXA1Yzd1Y0dkNmZocjdsd2E4c1BMTnErRzRDOTR5V0k4blVVY1RFV21WcVRp?=
+ =?utf-8?B?TURjN3B3bWlNcEhCRWprNUxNVnlUdmFOZHliVFJsWTRXQTd0VlNSZlFWNVNO?=
+ =?utf-8?B?TlZVaFdoWWRRcWd2a3VheDl0VlVDcm9kSjZ2VlRSQ1dkVDNJNG5YSGYxb3g5?=
+ =?utf-8?B?aWQ2N1UzYStHczJ5YnVmQTFlVDJKb2p1OHZ4RGdYWXE5aHVZUzY1K2RPdnFE?=
+ =?utf-8?B?T0JYeWdNN0djVzArbWhDc2RDcEd0bi8wY0lIcVdzVS81TmVPQ2xHaDd2MnVh?=
+ =?utf-8?B?d2Z1dEFsSnE0ZXhFQVNzbDRjeDBJZXpUQVBKaWdxTHNCb2t0Rk54bVZOeGhN?=
+ =?utf-8?B?SVZiWWNXU1FSR3pleDQ0NTJNYXIwWXBOQ0p6QU1Sem45dDJnSmdaT1J5QlJR?=
+ =?utf-8?B?ZnROaHl1N1lpbFdyZnpJWFBRZFNoSWxlMzlNQURQbkJkRGZiKzFJdnk3QVhS?=
+ =?utf-8?B?T0I2eHVKTEhaeElnUUhKM1I4UVpmTkdnamkvVkxMZE9vVFdTdS9lbThyUzRI?=
+ =?utf-8?B?dVNLaWhldzBYd2ZST1hqQU9yZ0RCWUUzV0NYUE1CZmswbUgrSkxEanMvM0Ez?=
+ =?utf-8?B?QnFiSm1sWlNvUWR3SmdBTWRrVS9PYUVwMDFQRTJLc3NBUW80N3hyUnBremlL?=
+ =?utf-8?B?dFh4eXlrSCtoZldhN0h1bnlwQUl1bi9NU1ZTbmtWL2pzaitESVJvTXJkczM4?=
+ =?utf-8?B?SStNZWRaVWZkWEMxTXVxWWJHbjk2ZzJTVVF1eWs3eGV2SnhBbU1NdnpReVdX?=
+ =?utf-8?B?dnhreEk0QWNrdnBVS1lWTnZ2U3VvUWFCcFBmK0ZXRHFHZXNpQndWQmJUNXdz?=
+ =?utf-8?B?VkoxejlJRlovd0o3c0h2R0M4dEdRbmJMNU43dENOUW9xMHBJUzZnZFp6MjhJ?=
+ =?utf-8?B?S2ZlM1lTUmlqYmtaSER2cllwbE83MnZjZ1lUck1tWER1eUlkRVVuYy9qRU9E?=
+ =?utf-8?B?bDU5Y0hyTzhTNEc5NE5XVjM0YlBkM0NyQXVqNTQvWkU5VEtXaU1XQ2d0SEZm?=
+ =?utf-8?B?a1ppWXJ6aHhYcE4wVHM1Mmx4c1FJanU0Njdyam8xVk9YYkJXdjFNZkI1N3VB?=
+ =?utf-8?B?VDhJR0FzVW5CUVhPRFpGamtHNXZZZXpNN1VNdjJCeGd2MDUwb0lMNmxNb3dX?=
+ =?utf-8?B?QW5TeC9ZRWR5QnpTcGlmZW5TV1V4MkY2U1hQTHJtWHlKbU9CSDU3ellNbFFk?=
+ =?utf-8?B?a3BhaVlrMnoyRWh5b0twbWhoWUgyQUt3Zm1JN3RLR0M4eDgxL0dmTmQydWtl?=
+ =?utf-8?B?VHN6dStBL082c2kydldaMzJPRDBpRkNCTG9seEo1dzBKd0UzNUJnOXdDU0NX?=
+ =?utf-8?B?TTkvVjFOOXdMRWJ5VU05VTdWVURMS0RuUzd2ZHlXMDlWY21NL3lpbTIwMEhj?=
+ =?utf-8?B?OFdJY1R1dHFLQzBzdm81cW9McUkvNWNXczR3bk5ncnpXWVJOOFZUQ0V1eUg0?=
+ =?utf-8?B?T2V0U0wydkhJOG1VUEVmYjgwZGltMzQyYlJrUXB6dFhOVnh2VHlEVmhGNDJs?=
+ =?utf-8?B?Nno2U1NXVXByWVZTREhWSnIyZjNEQmNNYlRPZzk0WjlvRkcwb1FjTG1WWE5y?=
+ =?utf-8?B?eWZXYUZxcUtUV1ArQWl2Y0pZTlliNjRrM29pUGFCdlBVYXJzbWZ0bXBzUHh3?=
+ =?utf-8?B?U3d1OGcrYTRLbnZPbFhSV0tZR0VESVgzUW9PbFpTR2NGbjczWlJWZk5TN3Zy?=
+ =?utf-8?Q?JsMqurh8AeFcNFzNqHmEInb19he6ninYE5gJlIu8EvsR?=
 X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d6d04d31-db61-4999-521d-08db1eba6304
-X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB6140.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 47604051-d0f7-41ad-2656-08db1ebb0b85
+X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB9081.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Mar 2023 03:16:48.2972 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Mar 2023 03:21:30.7955 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: iK5He0RiWXLRP2WmgZIwyvr6LWt5oRjMHKcgjSWj2teo5XDNJBOa0t8nt4eoRgCE
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR04MB7066
-Received-SPF: pass client-ip=40.107.20.71; envelope-from=GLin@suse.com;
- helo=EUR05-DB8-obe.outbound.protection.outlook.com
-X-Spam_score_int: -16
-X-Spam_score: -1.7
-X-Spam_bar: -
-X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
- DKIM_SIGNED=0.1, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
+X-MS-Exchange-CrossTenant-UserPrincipalName: cgBl0uLHTRLFdwJfzsLW1eFjJNGMtuwBVcz1y0ckCBL0+xlgq3TR31iV2pb2CRxe
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR04MB7932
+Received-SPF: pass client-ip=40.107.103.73; envelope-from=MChang@suse.com;
+ helo=EUR03-VI1-obe.outbound.protection.outlook.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -129,83 +134,136 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Mar 2023 03:16:54 -0000
+X-List-Received-Date: Tue, 07 Mar 2023 03:21:36 -0000
 
-On Mon, Mar 06, 2023 at 08:20:39AM -0500, James Bottomley wrote:
-> On Mon, 2023-03-06 at 14:51 +0800, Gary Lin wrote:
-> > On Wed, Feb 22, 2023 at 07:41:38AM -0500, James Bottomley wrote:
-> > > On Wed, 2023-02-22 at 15:00 +0800, Gary Lin via Grub-devel wrote:
-> > > > +GRUB_MOD_INIT (tpm2)
-> > > > +{
-> > > > +  grub_tpm2_protector_init_cmd =
-> > > > +    grub_register_extcmd ("tpm2_key_protector_init",
-> > > > +                         grub_tpm2_protector_init_cmd_handler,
-> > > > 0,
-> > > > +                         N_("[-m mode] "
-> > > > +                            "[-p pcr_list] "
-> > > > +                            "[-b pcr_bank] "
-> > > > +                            "[-k sealed_key_file_path] "
-> > > > +                            "[-s srk_handle] "
-> > > > +                            "[-a asymmetric_key_type] "
-> > > > +                            "[-n nv_index]"),
-> > > > +                         N_("Initialize the TPM2 key
-> > > > protector."),
-> > > > +                         grub_tpm2_protector_init_cmd_options);
-> > > > +  grub_tpm2_protector_clear_cmd =
-> > > > +    grub_register_extcmd ("tpm2_key_protector_clear",
-> > > > +                         grub_tpm2_protector_clear_cmd_handler,
-> > > > 0,
-> > > > NULL,
-> > > > +                         N_("Clear the TPM2 key protector if
-> > > > previously initialized."),
-> > > > +                         NULL);
-> > > > +  grub_key_protector_register (&grub_tpm2_key_protector);
-> > > 
-> > Hi James,
-> > 
-> > > Hang on, we've spend ages standardising the format of TPM key
-> > > files: 
-> > > 
-> > > https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html
-> > > 
-> > 
-> > Per the spec, the type OIDs are defined as the following:
-> > 
-> >   id-tpmkey OBJECT IDENTIFIER ::=
-> >     {joint-iso-itu-t(2) international-organizations(23) 133 10}
-> > 
-> >   id-loadablekey OBJECT IDENTIFIER ::=
-> >     {id-tpmkey 3}
-> > 
-> >   id-importablekey OBJECT IDENTIFIER ::=
-> >     {id-tpmkey 4}
-> > 
-> >   id-sealedkey OBJECT IDENTIFIER ::=
-> >     {id-tpmkey 5}
-> > 
-> > Then I assume that the sealed key OID is 2.23.133.10.5. However, I
-> > found
-> > that the sealed key OID in openssl-tpm2-engine and linux kernel is
-> > 2.23.133.10.1.5, and it doesn't match the tpm 2.0 key spec.
-> > 
-> > Did I miss anything in the spec?
+On Mon, Mar 06, 2023 at 04:22:53PM -0800, Atish Patra wrote:
+> On Mon, Mar 6, 2023 at 1:25â€¯PM Fabian Vogt <fvogt@suse.de> wrote:
+> >
+> > Hi,
+> >
+> > Am Montag, 6. MÃ¤rz 2023, 21:59:23 CET schrieb Daniel Kiper:
+> > > Adding Gary and Michael...
+> > >
+> > > Gary, Michael, could you help with this? Or at least forward this email
+> > > to folks who may help...
+> > >
+> > > Daniel
+> > >
+> > > On Mon, Mar 06, 2023 at 10:56:52AM -0800, Atish Patra wrote:
+> > > > Hi,
+> > > > I am working on a cross-architecture cleanup series that removes the
+> > > > arch specific headers from RISC-V, ARM, ARM64 and unifies the linux
+> > > > loader on ARM64 & Linux.
+> > > >
+> > > > The v7 version can be found here.
+> > > > https://lists.gnu.org/archive/html/grub-devel/2023-02/msg00046.html
+> > > >
+> > > > It had a few bugs which are fixed and can be found here.
+> > > >
+> > > > Here are the patches
+> > > > https://github.com/atishp04/grub/commits/riscv_uefi_v8
+> > > >
+> > > > Anybody with ARM64 and/or test setup: Can you please do a quick test
+> > > > to see if you see similar or any other failure ?
+> > > >
+> > > > I noticed a very strange error during ARM64 testing. I have probably
+> > > > done something stupid during the grub build
+> > > > as I can reproduce this with upstream grub as well.
+> > > >
+> > > > I was trying to boot an OpenSuse image in qemu virt machine for ARM64 as per
+> > > > the instructions[1]. The stock grub image works fine however my custom
+> > > > build fails to boot
+> > > > and drops to the grub command line. It seems the grub detects the disk
+> > > > but doesn't read the root partition correctly on my cross-compiled image.
+> > > > It has one additional directory ("@") which I don't see when I mount
+> > > > the disk. it doesn't list any files as well.
+> >
+> > What you see is the expected behaviour with upstream GRUB.
+> > The btrfs volume contains various subvolumes below @ which are mounted into the
+> > root file system at various points. The root filesystem itself is at
+> > @/.snapshots/<number>/snapshot/ and set as the default subvolume. That's what
+> > is mounted in a running system if you pass default flags. To see the same as
+> > GRUB, you can do mount -o subvolume=/ /dev/foo3 /mnt.
+> >
 > 
-> Possibly not.  We went around the houses for ages with the TCG guardian
-> of OID allocations trying to agree on the numbers.  It's probable the
-> spec missed one of the iterations of the prefix.  If you'd like to send
-> a patch to fix it, the list is:
+> Thanks!! Thank god I am not crazy as I thought I was ;)
 > 
->  openssl-tpm2-engine@groups.io
+> > Downstream there's a patch (and multiple related ones) that makes GRUB mount
+> > the default subvolume instead of the root of the filesystem:
+> > https://build.opensuse.org/package/view_file/openSUSE:Factory/grub2/grub2-btrfs-03-follow_default.patch?expand=1&rev=285
+> >
 > 
-Well, I only spotted the missing number and have no idea of what it is.
-It needs someone who knows the spec well to fix the OID properly.
+> Is this the only patch or I need to pull all the patches on that tree
+> to make it work ?
 
-Gary Lin
+You'll need other patch so that files not in default subvolume can be
+accessed through mount at grub's runtime, also to enable automatic setup
+via the utility grub-(install|mkconfig).
 
-> The raw spec is in git here:
 > 
-> https://git.kernel.org/pub/scm/linux/kernel/git/jejb/openssl_tpm2_engine.git/tree/doc/draft-bottomley-tpm2-keys.xml
+> Is there an easy way to test upstream grub stuff on ARM64 in case I
+> need to pull more dependent patches to make it work?
+
+You can also use rpm from this Open Build Service (OBS) project:
+
+https://build.opensuse.org/package/show/home:michael-chang:grub:devel/grub2
+
+It is for merging upstream git with SUSE patches rebased regularly per
+month convenient to catch early build failure, find regression, try out
+new feature and so on.
+
+Thanks,
+Michael
+
 > 
-> James
+> > The design of the "Boot into Snapshot" functionality relies on this.
+> >
+> > > > ============= Cross compiled grub image =====================
+> > > > grub> ls -l (hd0,gpt3)/
+> > > > DIR          20230302080325 @/
+> > > >
+> > > > grub> ls -l (hd0,gpt3)/@/
+> > > > DIR          20230302080326 boot/
+> > > > DIR         srv/
+> > > > DIR          20230302080326 usr/
+> > > > DIR         opt/
+> > > > DIR          20230302080326 home/
+> > > > DIR         var/
+> > > > DIR         tmp/
+> > > > DIR         root/
+> > > >
+> > > > grub> ls -l (hd0,gpt3)/@/boot/
+> > > > DIR          20230302080326 grub2/
+> > > >
+> > > > grub>
+> > > > ============= Stock grub image from the OpenSuse image=====================
+> > > > grub> ls (hd0,gpt3)/
+> > > > dev/ run/ boot/ config.partids lib sbin srv/ usr/ opt/ config.bootoptions lib64
+> > > > .snapshots/ bin home/ etc/ var/ tmp/ sys/ mnt/ proc/ root/
+> > > >
+> > > > The same build steps works fine for RISC-V for OpenSuse image though.
+> > > > However, I couldn't figure out what it was. Any help is appreciated.
+> >
+> > It's possible that it does not use snapshot or not even btrfs.
+> >
+> > Cheers,
+> > Fabian
+> >
+> > > > [1] https://en.opensuse.org/openSUSE:AArch64
+> > > >
+> > > > --
+> > > > Regards,
+> > > > Atish
+> > >
+> > > _______________________________________________
+> > > Grub-devel mailing list
+> > > Grub-devel@gnu.org
+> > > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+> >
 > 
+> 
+> -- 
+> Regards,
+> Atish
 
