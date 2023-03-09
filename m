@@ -1,69 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1paDEv-0002lw-Ve
-	for mharc-grub-devel@gnu.org; Thu, 09 Mar 2023 05:11:15 -0500
+	id 1paM9O-0008Sf-Eb
+	for mharc-grub-devel@gnu.org; Thu, 09 Mar 2023 14:42:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <atishp@atishpatra.org>)
- id 1paDEt-0002kB-Aa
- for grub-devel@gnu.org; Thu, 09 Mar 2023 05:11:11 -0500
-Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <atishp@atishpatra.org>)
- id 1paDEq-0008RJ-TZ
- for grub-devel@gnu.org; Thu, 09 Mar 2023 05:11:10 -0500
-Received: by mail-pf1-x431.google.com with SMTP id fa28so1110332pfb.12
- for <grub-devel@gnu.org>; Thu, 09 Mar 2023 02:11:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=atishpatra.org; s=google; t=1678356666;
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:from:to:cc:subject:date
- :message-id:reply-to;
- bh=kZBgkKXGSDnvzibJyv8w+EUPzrFmWnqf0skCUh/01rw=;
- b=I5P66BLgZ6IhZQh1TkbaOIVmr6PMpSzpuGntO73vErQfHrMr+C1KRGlRbQguN4uhJ2
- OD8qcgOgGbmr2Q4LKruAxRs7QxkOotQtacDu/aTHXtqzKs+82LTbxpqoLI0J0Hi3LtIF
- othZX4FXyyISzajxoimgyfPuWMCXNKjxU//4k=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112; t=1678356666;
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=kZBgkKXGSDnvzibJyv8w+EUPzrFmWnqf0skCUh/01rw=;
- b=Hu/zBsYF1cG4Ucu8AMX7HYCcPjLQJgT348SoNY99CgO+ifk0U35BILWKcPP5FuvZAU
- /Ro61jya3hb1NY+USqorrGLrUdmI2LHPwjurKicE3bUtNJMdyuqswBDb1RZ5mB+XRkru
- g4fa6hpRAYdBHcJCXG1Ny9SCl+ba/Nou2nFD3bTO7rfcopd+wDSO+quWhSJUmsqY3teu
- UVeLhfW2/TlWLqlTu4F3UC92Jc4n2SSay+t3A/nOPLa4NkZc26/C3LoHPsYmI7snR7l/
- q9+mlW2yCIcKN+tEomiSsBK231BSwvA6qlW4VY+jjwMB4KRdiAvN6Djc2FQv2glFeKN0
- w5Iw==
-X-Gm-Message-State: AO0yUKUpXkwl72EAS0rszlH/Y+sJbzMIZgflDBQlhcNmqlVP9rlb94p2
- nh2trLzyIwGCR1H0rBxSXC6J6aHja/K4QlQbfmY5
-X-Google-Smtp-Source: AK7set+4QFMgzmtjJY2BzUCQI2Wmh9UGKGWPPgbFkssfCpaxYjE6KLmHm8nMCp1r/sIwFjBYYmF8nujUQqZ01Tt2hDU=
-X-Received: by 2002:a63:7356:0:b0:507:8088:9e0d with SMTP id
- d22-20020a637356000000b0050780889e0dmr1640816pgn.7.1678356666608; Thu, 09 Mar
- 2023 02:11:06 -0800 (PST)
-MIME-Version: 1.0
-References: <CAOnJCUL9uM3hkALn5c=0cayTzwP6qZY-ESjW1WX+xZQCPiLnEA@mail.gmail.com>
- <20230306205923.q3tuox3jesh6v6mu@tomti.i.net-space.pl>
- <3222720.44csPzL39Z@fabians-envy>
- <CAOnJCUK1BNapzrL3J-tRXjei_49HfMoedttMQtSM=fOog+ZNhg@mail.gmail.com>
- <20230307031741.3i5tcmxzeiecxcmj@lore>
-In-Reply-To: <20230307031741.3i5tcmxzeiecxcmj@lore>
-From: Atish Patra <atishp@atishpatra.org>
-Date: Thu, 9 Mar 2023 02:10:54 -0800
-Message-ID: <CAOnJCUJyR=X1t5CA69ucitOne4xgrR56vOdVPw8ttpU_jjEK+w@mail.gmail.com>
-Subject: Re: strange grub error on ARM64
-To: Michael Chang <mchang@suse.com>
-Cc: Fabian Vogt <fvogt@suse.de>, grub-devel@gnu.org, glin@suse.com, 
- Daniel Kiper <dkiper@net-space.pl>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::431;
- envelope-from=atishp@atishpatra.org; helo=mail-pf1-x431.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1paM9N-0008SO-1V
+ for grub-devel@gnu.org; Thu, 09 Mar 2023 14:42:05 -0500
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1paM9K-0004yo-Ob
+ for grub-devel@gnu.org; Thu, 09 Mar 2023 14:42:04 -0500
+Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
+ 329Hn2hk014801 for <grub-devel@gnu.org>; Thu, 9 Mar 2023 19:41:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=from : to : cc :
+ subject : date : message-id; s=corp-2022-7-12;
+ bh=PS0xJWCi+0jDGTRKkp+fB3SENf0gvH51P1qCcgSZPuM=;
+ b=QXOQFEHsqSWirAOx+r4DRvno9i3KFyecaBAy3g9ss1kyotHoHVjVlzXh+QU/Lmvtm/pU
+ pacTKkw/a/8rYljcvhrSid5PRbov9XWx3XsvuV91Gff15fKTtyFMhw27Yq6st1owG6CJ
+ SodBqwK1dPSxyzoJbavW87PZAcCk3DLqJ9GYYlWPIgW/MHc+P6Cj8nC9Kd3NguWHsWcA
+ 9tPhfsuv5zcPFF+5nKepDAlj6d4Zz+qEa0HYB+zBplxX0Gj/kNHQBJCAcGOS8isT/Nlt
+ A8itb4cpijyA3qHNENGjWSvqQgr3YfgbkYkTnO8/c5gnjbQAXai6pWkf4x3g9IrQfa3J Zg== 
+Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3p417ckk6q-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Thu, 09 Mar 2023 19:41:57 +0000
+Received: from pps.filterd
+ (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.5/8.17.1.5)
+ with ESMTP id 329ILVn7026460
+ for <grub-devel@gnu.org>; Thu, 9 Mar 2023 19:41:57 GMT
+Received: from pps.reinject (localhost [127.0.0.1])
+ by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
+ 3p6g9vnthf-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Thu, 09 Mar 2023 19:41:56 +0000
+Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 329Jfu5D033008
+ for <grub-devel@gnu.org>; Thu, 9 Mar 2023 19:41:56 GMT
+Received: from localhost (dhcp-10-152-14-18.usdhcp.oraclecorp.com
+ [10.152.14.18])
+ by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id
+ 3p6g9vnth1-1; Thu, 09 Mar 2023 19:41:56 +0000
+From: Alec Brown <alec.r.brown@oracle.com>
+To: grub-devel@gnu.org
+Cc: daniel.kiper@oracle.com, alec.r.brown@oracle.com
+Subject: [PATCH] util/grub-module-verifierXX.c: Add module_size parameter to
+ functions for sanity checking
+Date: Thu,  9 Mar 2023 14:43:59 -0500
+Message-Id: <1678391039-5974-1-git-send-email-alec.r.brown@oracle.com>
+X-Mailer: git-send-email 1.8.3.1
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.254,Aquarius:18.0.942,Hydra:6.0.573,FMLib:17.11.170.22
+ definitions=2023-03-09_10,2023-03-09_01,2023-02-09_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+ mlxlogscore=771
+ adultscore=0 bulkscore=0 spamscore=0 malwarescore=0 mlxscore=0
+ phishscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2212070000 definitions=main-2303090157
+X-Proofpoint-GUID: cTF81yQhRoi1Ar79JkYJF1nOTunoKZQo
+X-Proofpoint-ORIG-GUID: cTF81yQhRoi1Ar79JkYJF1nOTunoKZQo
+Received-SPF: pass client-ip=205.220.177.32;
+ envelope-from=alec.r.brown@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -77,190 +85,272 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Mar 2023 10:11:11 -0000
+X-List-Received-Date: Thu, 09 Mar 2023 19:42:05 -0000
 
-On Mon, Mar 6, 2023 at 7:21=E2=80=AFPM Michael Chang <mchang@suse.com> wrot=
-e:
->
-> On Mon, Mar 06, 2023 at 04:22:53PM -0800, Atish Patra wrote:
-> > On Mon, Mar 6, 2023 at 1:25=E2=80=AFPM Fabian Vogt <fvogt@suse.de> wrot=
-e:
-> > >
-> > > Hi,
-> > >
-> > > Am Montag, 6. M=C3=A4rz 2023, 21:59:23 CET schrieb Daniel Kiper:
-> > > > Adding Gary and Michael...
-> > > >
-> > > > Gary, Michael, could you help with this? Or at least forward this e=
-mail
-> > > > to folks who may help...
-> > > >
-> > > > Daniel
-> > > >
-> > > > On Mon, Mar 06, 2023 at 10:56:52AM -0800, Atish Patra wrote:
-> > > > > Hi,
-> > > > > I am working on a cross-architecture cleanup series that removes =
-the
-> > > > > arch specific headers from RISC-V, ARM, ARM64 and unifies the lin=
-ux
-> > > > > loader on ARM64 & Linux.
-> > > > >
-> > > > > The v7 version can be found here.
-> > > > > https://lists.gnu.org/archive/html/grub-devel/2023-02/msg00046.ht=
-ml
-> > > > >
-> > > > > It had a few bugs which are fixed and can be found here.
-> > > > >
-> > > > > Here are the patches
-> > > > > https://github.com/atishp04/grub/commits/riscv_uefi_v8
-> > > > >
-> > > > > Anybody with ARM64 and/or test setup: Can you please do a quick t=
-est
-> > > > > to see if you see similar or any other failure ?
-> > > > >
-> > > > > I noticed a very strange error during ARM64 testing. I have proba=
-bly
-> > > > > done something stupid during the grub build
-> > > > > as I can reproduce this with upstream grub as well.
-> > > > >
-> > > > > I was trying to boot an OpenSuse image in qemu virt machine for A=
-RM64 as per
-> > > > > the instructions[1]. The stock grub image works fine however my c=
-ustom
-> > > > > build fails to boot
-> > > > > and drops to the grub command line. It seems the grub detects the=
- disk
-> > > > > but doesn't read the root partition correctly on my cross-compile=
-d image.
-> > > > > It has one additional directory ("@") which I don't see when I mo=
-unt
-> > > > > the disk. it doesn't list any files as well.
-> > >
-> > > What you see is the expected behaviour with upstream GRUB.
-> > > The btrfs volume contains various subvolumes below @ which are mounte=
-d into the
-> > > root file system at various points. The root filesystem itself is at
-> > > @/.snapshots/<number>/snapshot/ and set as the default subvolume. Tha=
-t's what
-> > > is mounted in a running system if you pass default flags. To see the =
-same as
-> > > GRUB, you can do mount -o subvolume=3D/ /dev/foo3 /mnt.
-> > >
-> >
-> > Thanks!! Thank god I am not crazy as I thought I was ;)
-> >
-> > > Downstream there's a patch (and multiple related ones) that makes GRU=
-B mount
-> > > the default subvolume instead of the root of the filesystem:
-> > > https://build.opensuse.org/package/view_file/openSUSE:Factory/grub2/g=
-rub2-btrfs-03-follow_default.patch?expand=3D1&rev=3D285
-> > >
-> >
-> > Is this the only patch or I need to pull all the patches on that tree
-> > to make it work ?
->
-> You'll need other patch so that files not in default subvolume can be
-> accessed through mount at grub's runtime, also to enable automatic setup
-> via the utility grub-(install|mkconfig).
->
-> >
-> > Is there an easy way to test upstream grub stuff on ARM64 in case I
-> > need to pull more dependent patches to make it work?
->
-> You can also use rpm from this Open Build Service (OBS) project:
->
-> https://build.opensuse.org/package/show/home:michael-chang:grub:devel/gru=
-b2
->
-> It is for merging upstream git with SUSE patches rebased regularly per
-> month convenient to catch early build failure, find regression, try out
-> new feature and so on.
->
+In grub-module-verifierXX.c, the function grub_module_verifyXX() performs an
+initial check that the ELF section headers are within the module's size, but
+doesn't check if the sections being accessed have contents that are within the
+module's size. In particular, we need to check that sh_offset and sh_size are
+less than the module's size. However, for some section header types we don't
+need to make these checks. For the type SHT_NULL, the section header is marked
+as inactive and the rest of the members within the section header have undefined
+values, so we don't need to check for sh_offset or sh_size. In the case of the
+type SHT_NOBITS, sh_offset has a conceptual offset which may be beyond the
+module size. Also, this type's sh_size may have a non-zero size, but a section
+of this type will take up no space in the module. This can all be checked in the
+function get_shdr(), but in order to do so, the parameter module_size must be
+added to functions so that the value of the module size can be used in
+get_shdr() from grub_module_verifyXX().
 
-Thanks for pointing that out. But it seems all the patches are on top
-of some older release of grub.
-I am trying to test patches on top of the upstream and some of these
-patches may not apply cleanly.
+Also, had to rework some for loops to ensure the index passed to get_shdr() is
+within bounds.
 
-I was looking for alternatives with other distros. But every other
-distro probably carries a similar number
-of out-of-tree patches.
-Here is the fedora one.
+Signed-off-by: Alec Brown <alec.r.brown@oracle.com>
+---
+ util/grub-module-verifierXX.c | 111 ++++++++++++++++++++--------------
+ 1 file changed, 64 insertions(+), 47 deletions(-)
 
-https://src.fedoraproject.org/rpms/grub2/blob/rawhide/f/grub.patches
+diff --git a/util/grub-module-verifierXX.c b/util/grub-module-verifierXX.c
+index d5907f268..b3f77ea0e 100644
+--- a/util/grub-module-verifierXX.c
++++ b/util/grub-module-verifierXX.c
+@@ -143,13 +143,24 @@ grub_target_to_host_real (const struct grub_module_verifier_arch *arch, grub_uin
+ }
+ 
+ static Elf_Shdr *
+-get_shdr (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, Elf_Word index)
++get_shdr (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, Elf_Word index, size_t module_size)
+ {
++  Elf_Shdr *s;
++
+   if (grub_target_to_host (e->e_shoff) == 0)
+     grub_util_error ("Invalid section header offset");
+ 
+-  return (Elf_Shdr *) ((char *) e + grub_target_to_host (e->e_shoff) +
+-		       index * grub_target_to_host16 (e->e_shentsize));
++  s = (Elf_Shdr *) ((char *) e + grub_target_to_host (e->e_shoff) +
++		    index * grub_target_to_host16 (e->e_shentsize));
++  /* Check that the header being accessed isn't outside the module size */
++  if (grub_target_to_host32 (s->sh_type) != SHT_NULL && grub_target_to_host32 (s->sh_type) != SHT_NOBITS)
++    {
++      if (grub_target_to_host (s->sh_offset) > module_size)
++	grub_util_error ("Section %d starts after the end of the module", index);
++      if (grub_target_to_host (s->sh_offset) + grub_target_to_host (s->sh_size) > module_size)
++	grub_util_error ("Section %d ends after the end of the module", index);
++    }
++  return s;
+ }
+ 
+ static Elf_Shnum
+@@ -161,7 +172,7 @@ get_shnum (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
+   shnum = grub_target_to_host16 (e->e_shnum);
+   if (shnum == SHN_UNDEF)
+     {
+-      s = get_shdr (arch, e, 0);
++      s = get_shdr (arch, e, 0, 0);
+       shnum = grub_target_to_host (s->sh_size);
+       if (shnum < SHN_LORESERVE)
+ 	grub_util_error ("Invalid number of section header table entries in sh_size: %" PRIuGRUB_UINT64_T, (grub_uint64_t) shnum);
+@@ -176,7 +187,7 @@ get_shnum (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
+ }
+ 
+ static Elf_Word
+-get_shstrndx (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
++get_shstrndx (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, size_t module_size)
+ {
+   Elf_Shdr *s;
+   Elf_Word shstrndx;
+@@ -184,7 +195,7 @@ get_shstrndx (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
+   shstrndx = grub_target_to_host16 (e->e_shstrndx);
+   if (shstrndx == SHN_XINDEX)
+     {
+-      s = get_shdr (arch, e, 0);
++      s = get_shdr (arch, e, 0, 0);
+       shstrndx = grub_target_to_host (s->sh_link);
+       if (shstrndx < SHN_LORESERVE)
+ 	grub_util_error ("Invalid section header table index in sh_link: %d", shstrndx);
+@@ -199,28 +210,30 @@ get_shstrndx (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
+ }
+ 
+ static Elf_Shdr *
+-find_section (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, const char *name)
++find_section (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, const char *name, size_t module_size)
+ {
+   Elf_Shdr *s;
+   const char *str;
+   unsigned i;
+ 
+-  s = get_shdr (arch, e, get_shstrndx (arch, e));
++  s = get_shdr (arch, e, get_shstrndx (arch, e, module_size), module_size);
+   str = (char *) e + grub_target_to_host (s->sh_offset);
+ 
+-  for (i = 0, s = get_shdr (arch, e, 0);
+-       i < get_shnum (arch, e);
+-       i++, s = get_shdr (arch, e, i))
+-    if (strcmp (str + grub_target_to_host32 (s->sh_name), name) == 0)
+-      return s;
++  for (i = 0; i < get_shnum (arch, e); i++)
++    {
++      s = get_shdr (arch, e, i, module_size);
++
++      if (strcmp (str + grub_target_to_host32 (s->sh_name), name) == 0)
++	return s;
++    }
+   return NULL;
+ }
+ 
+ static void
+ check_license (const char * const filename,
+-	       const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
++	       const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, size_t module_size)
+ {
+-  Elf_Shdr *s = find_section (arch, e, ".module_license");
++  Elf_Shdr *s = find_section (arch, e, ".module_license", module_size);
+   if (s && (strcmp ((char *) e + grub_target_to_host(s->sh_offset), "LICENSE=GPLv3") == 0
+ 	    || strcmp ((char *) e + grub_target_to_host(s->sh_offset), "LICENSE=GPLv3+") == 0
+ 	    || strcmp ((char *) e + grub_target_to_host(s->sh_offset), "LICENSE=GPLv2+") == 0))
+@@ -229,17 +242,19 @@ check_license (const char * const filename,
+ }
+ 
+ static Elf_Sym *
+-get_symtab (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, Elf_Word *size, Elf_Word *entsize)
++get_symtab (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, Elf_Word *size, Elf_Word *entsize, size_t module_size)
+ {
+   unsigned i;
+   Elf_Shdr *s;
+   Elf_Sym *sym;
+ 
+-  for (i = 0, s = get_shdr (arch, e, 0);
+-       i < get_shnum (arch, e);
+-       i++, s = get_shdr (arch, e, i))
+-    if (grub_target_to_host32 (s->sh_type) == SHT_SYMTAB)
+-      break;
++  for (i = 0; i < get_shnum (arch, e); i++)
++    {
++      s = get_shdr (arch, e, i, module_size);
++
++      if (grub_target_to_host32 (s->sh_type) == SHT_SYMTAB)
++	break;
++    }
+ 
+   if (i == get_shnum (arch, e))
+     return NULL;
+@@ -267,7 +282,7 @@ is_whitelisted (const char *modname, const char **whitelist)
+ static void
+ check_symbols (const struct grub_module_verifier_arch *arch,
+ 	       Elf_Ehdr *e, const char *modname,
+-	       const char **whitelist_empty)
++	       const char **whitelist_empty, size_t module_size)
+ {
+   Elf_Sym *sym;
+   Elf_Word size, entsize;
+@@ -275,7 +290,7 @@ check_symbols (const struct grub_module_verifier_arch *arch,
+ 
+   /* Module without symbol table and without .moddeps section is useless
+      at boot time, so catch it early to prevent build errors */
+-  sym = get_symtab (arch, e, &size, &entsize);
++  sym = get_symtab (arch, e, &size, &entsize, module_size);
+   if (!sym)
+     {
+       Elf_Shdr *s;
+@@ -287,7 +302,7 @@ check_symbols (const struct grub_module_verifier_arch *arch,
+       if (is_whitelisted (modname, whitelist_empty))
+ 	return;
+ 
+-      s = find_section (arch, e, ".moddeps");
++      s = find_section (arch, e, ".moddeps", module_size);
+ 
+       if (!s)
+ 	grub_util_error ("%s: no symbol table and no .moddeps section", modname);
+@@ -342,13 +357,13 @@ is_symbol_local(Elf_Sym *sym)
+ static void
+ section_check_relocations (const char * const modname,
+ 			   const struct grub_module_verifier_arch *arch, void *ehdr,
+-			   Elf_Shdr *s, size_t target_seg_size)
++			   Elf_Shdr *s, size_t target_seg_size, size_t module_size)
+ {
+   Elf_Rel *rel, *max;
+   Elf_Sym *symtab;
+   Elf_Word symtabsize, symtabentsize;
+ 
+-  symtab = get_symtab (arch, ehdr, &symtabsize, &symtabentsize);
++  symtab = get_symtab (arch, ehdr, &symtabsize, &symtabentsize, module_size);
+   if (!symtab)
+     grub_util_error ("%s: relocation without symbol table", modname);
+ 
+@@ -424,30 +439,32 @@ section_check_relocations (const char * const modname,
+ 
+ static void
+ check_relocations (const char * const modname,
+-		   const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
++		   const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, size_t module_size)
+ {
+   Elf_Shdr *s;
+   unsigned i;
+ 
+-  for (i = 0, s = get_shdr (arch, e, 0);
+-       i < get_shnum (arch, e);
+-       i++, s = get_shdr (arch, e, i))
+-    if (grub_target_to_host32 (s->sh_type) == SHT_REL || grub_target_to_host32 (s->sh_type) == SHT_RELA)
+-      {
+-	Elf_Shdr *ts;
++  for (i = 0; i < get_shnum (arch, e); i++)
++    {
++      s = get_shdr (arch, e, i, module_size);
+ 
+-	if (grub_target_to_host32 (s->sh_type) == SHT_REL && !(arch->flags & GRUB_MODULE_VERIFY_SUPPORTS_REL))
+-	  grub_util_error ("%s: unsupported SHT_REL", modname);
+-	if (grub_target_to_host32 (s->sh_type) == SHT_RELA && !(arch->flags & GRUB_MODULE_VERIFY_SUPPORTS_RELA))
+-	  grub_util_error ("%s: unsupported SHT_RELA", modname);
++      if (grub_target_to_host32 (s->sh_type) == SHT_REL || grub_target_to_host32 (s->sh_type) == SHT_RELA)
++	{
++	  Elf_Shdr *ts;
+ 
+-	/* Find the target segment.  */
+-	if (grub_target_to_host32 (s->sh_info) >= get_shnum (arch, e))
+-	  grub_util_error ("%s: orphaned reloc section", modname);
+-	ts = get_shdr (arch, e, grub_target_to_host32 (s->sh_info));
++	  if (grub_target_to_host32 (s->sh_type) == SHT_REL && !(arch->flags & GRUB_MODULE_VERIFY_SUPPORTS_REL))
++	    grub_util_error ("%s: unsupported SHT_REL", modname);
++	  if (grub_target_to_host32 (s->sh_type) == SHT_RELA && !(arch->flags & GRUB_MODULE_VERIFY_SUPPORTS_RELA))
++	    grub_util_error ("%s: unsupported SHT_RELA", modname);
+ 
+-	section_check_relocations (modname, arch, e, s, grub_target_to_host (ts->sh_size));
+-      }
++	  /* Find the target segment.  */
++	  if (grub_target_to_host32 (s->sh_info) >= get_shnum (arch, e))
++	    grub_util_error ("%s: orphaned reloc section", modname);
++	  ts = get_shdr (arch, e, grub_target_to_host32 (s->sh_info), module_size);
++
++	  section_check_relocations (modname, arch, e, s, grub_target_to_host (ts->sh_size), module_size);
++	}
++    }
+ }
+ 
+ void
+@@ -488,17 +505,17 @@ SUFFIX(grub_module_verify) (const char * const filename,
+       grub_util_error ("%s: ELF sections outside core", filename);
+     }
+ 
+-  check_license (filename, arch, e);
++  check_license (filename, arch, e, size);
+ 
+   Elf_Shdr *s;
+   const char *modname;
+ 
+-  s = find_section (arch, e, ".modname");
++  s = find_section (arch, e, ".modname", size);
+   if (!s)
+     grub_util_error ("%s: no module name found", filename);
+ 
+   modname = (const char *) e + grub_target_to_host (s->sh_offset);
+ 
+-  check_symbols(arch, e, modname, whitelist_empty);
+-  check_relocations(modname, arch, e);
++  check_symbols(arch, e, modname, whitelist_empty, size);
++  check_relocations(modname, arch, e, size);
+ }
+-- 
+2.27.0
 
-I have a small favor to ask. Is it possible for you to test out the
-changes[1] on the ARM64 platform ?
-You probably have to rebase suse patches on top of upstream first as
-well. But you would probably do it much much much faster than me
-given my limited knowledge about grub & suse.
-
-[1] https://github.com/atishp04/grub/commits/riscv_uefi_v8
-
-> Thanks,
-> Michael
->
-> >
-> > > The design of the "Boot into Snapshot" functionality relies on this.
-> > >
-> > > > > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D Cross compiled grub image=
- =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> > > > > grub> ls -l (hd0,gpt3)/
-> > > > > DIR          20230302080325 @/
-> > > > >
-> > > > > grub> ls -l (hd0,gpt3)/@/
-> > > > > DIR          20230302080326 boot/
-> > > > > DIR         srv/
-> > > > > DIR          20230302080326 usr/
-> > > > > DIR         opt/
-> > > > > DIR          20230302080326 home/
-> > > > > DIR         var/
-> > > > > DIR         tmp/
-> > > > > DIR         root/
-> > > > >
-> > > > > grub> ls -l (hd0,gpt3)/@/boot/
-> > > > > DIR          20230302080326 grub2/
-> > > > >
-> > > > > grub>
-> > > > > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D Stock grub image from the=
- OpenSuse image=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D
-> > > > > grub> ls (hd0,gpt3)/
-> > > > > dev/ run/ boot/ config.partids lib sbin srv/ usr/ opt/ config.boo=
-toptions lib64
-> > > > > .snapshots/ bin home/ etc/ var/ tmp/ sys/ mnt/ proc/ root/
-> > > > >
-> > > > > The same build steps works fine for RISC-V for OpenSuse image tho=
-ugh.
-> > > > > However, I couldn't figure out what it was. Any help is appreciat=
-ed.
-> > >
-> > > It's possible that it does not use snapshot or not even btrfs.
-> > >
-> > > Cheers,
-> > > Fabian
-> > >
-> > > > > [1] https://en.opensuse.org/openSUSE:AArch64
-> > > > >
-> > > > > --
-> > > > > Regards,
-> > > > > Atish
-> > > >
-> > > > _______________________________________________
-> > > > Grub-devel mailing list
-> > > > Grub-devel@gnu.org
-> > > > https://lists.gnu.org/mailman/listinfo/grub-devel
-> > >
-> > >
-> >
-> >
-> > --
-> > Regards,
-> > Atish
-
-
-
---=20
-Regards,
-Atish
 
