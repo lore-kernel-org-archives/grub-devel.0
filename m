@@ -1,49 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pc3PZ-0007Ze-88
-	for mharc-grub-devel@gnu.org; Tue, 14 Mar 2023 08:05:51 -0400
+	id 1pc3Pj-0007gL-DS
+	for mharc-grub-devel@gnu.org; Tue, 14 Mar 2023 08:05:59 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1pc3PE-0007VH-QE
+ id 1pc3PE-0007UQ-0c
  for grub-devel@gnu.org; Tue, 14 Mar 2023 08:05:28 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1pc3PD-00089e-1f
- for grub-devel@gnu.org; Tue, 14 Mar 2023 08:05:28 -0400
+ id 1pc3P8-000881-MW
+ for grub-devel@gnu.org; Tue, 14 Mar 2023 08:05:27 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1678795526;
+ s=mimecast20190719; t=1678795518;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=uayNzg+GGNOIJCsWO+u3NE7XaebISlng/3beg5ePjBY=;
- b=HJW2yND1+daZ3Cx9iVKDt6NqqeruMPrlka22Z62lg6GiIVtUFLd/jd6FWJxrz+r/BVwtc7
- Hzf7rsplY0/G8JpRuICSURjmocCDQh+31Xei3+qwa3q62YMLaG0N6V6m6YsgrESXGAGq+u
- dfaNQshWPKMVubGoDS5loYoaxsfCr2s=
-Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
- [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=lgCWvAHHpGbXUJXPya5Ex62XR0WkYwu5iMIRKhHQ1WU=;
+ b=SBt32YnUp9BOhSCuz15LXxOK86GnqzrY7Zjr/0eKH+tHgvJS9E5vswFqn0XUvgXu6BMBhQ
+ E8mI37dOwP5B7tim1Jrdta4kxLz8Ui0gImO5JfbwFIKArimJsD3gnpwKaMJtGefrD4dmGx
+ 7jjvZ15uF/uArHdZZtLZ9/2Eo6X4zvc=
+Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
+ [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-190-qtUxjywxM8appKbxsjXsiw-1; Tue, 14 Mar 2023 08:05:23 -0400
-X-MC-Unique: qtUxjywxM8appKbxsjXsiw-1
+ us-mta-435-jzZhLYaiMMypKLSUKfN1JQ-1; Tue, 14 Mar 2023 08:05:17 -0400
+X-MC-Unique: jzZhLYaiMMypKLSUKfN1JQ-1
 Received: from smtp.corp.redhat.com (int-mx10.intmail.prod.int.rdu2.redhat.com
  [10.11.54.10])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 0E8671C04338;
- Tue, 14 Mar 2023 12:05:23 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 32379858F0E;
+ Tue, 14 Mar 2023 12:05:17 +0000 (UTC)
 Received: from osteffen-laptop.redhat.com (unknown [10.39.193.107])
- by smtp.corp.redhat.com (Postfix) with ESMTP id D0C0A400F52;
- Tue, 14 Mar 2023 12:05:21 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 94581400F4F;
+ Tue, 14 Mar 2023 12:05:15 +0000 (UTC)
 From: Oliver Steffen <osteffen@redhat.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, Gerd Hoffmann <kraxel@redhat.com>,
  Javier Martinez Canillas <javierm@redhat.com>,
  Glenn Washburn <development@efficientek.com>,
  Oliver Steffen <osteffen@redhat.com>
-Subject: [PATCH v4 6/8] kern/misc, kern/efi: Extract UTF-8 to UTF-16 code
-Date: Tue, 14 Mar 2023 13:04:56 +0100
-Message-Id: <20230314120458.117123-7-osteffen@redhat.com>
+Subject: [PATCH v4 2/8] Unify GUID types
+Date: Tue, 14 Mar 2023 13:04:52 +0100
+Message-Id: <20230314120458.117123-3-osteffen@redhat.com>
 In-Reply-To: <20230314120458.117123-1-osteffen@redhat.com>
 References: <20230314120458.117123-1-osteffen@redhat.com>
 MIME-Version: 1.0
@@ -52,7 +52,7 @@ X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=osteffen@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=osteffen@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -73,131 +73,1012 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Mar 2023 12:05:29 -0000
+X-List-Received-Date: Tue, 14 Mar 2023 12:05:28 -0000
 
-Create a new function for UTF-8 to UTF-16 conversion called
-grub_utf8_to_utf16_alloc() in the grub-code/kern/misc.c and replace
-charset conversion code used in some places in the EFI code. It is
-modeled after the grub_utf8_to_ucs4_alloc() like functions in charset.h.
-It can't live in charset.h, because it needs to be reachable from the
-kern/efi code.
+There are 3 implementations of a GUID in Grub. Replace them with a
+common one, placed in types.h.
 
-Add a check for integer overflow and remove redundant NUL-termination.
+It uses the "packed" flavor of the GUID structs, the alignment attribute
+is dropped, since it is not required.
 
 Signed-off-by: Oliver Steffen <osteffen@redhat.com>
 ---
- grub-core/kern/efi/efi.c | 21 ++++++---------------
- grub-core/kern/misc.c    | 32 ++++++++++++++++++++++++++++++++
- include/grub/misc.h      |  3 +++
- 3 files changed, 41 insertions(+), 15 deletions(-)
+ grub-core/commands/acpi.c            |  4 +-
+ grub-core/commands/efi/efifwsetup.c  |  4 +-
+ grub-core/commands/efi/loadbios.c    | 14 +++---
+ grub-core/commands/efi/lsefi.c       |  4 +-
+ grub-core/commands/efi/lsefisystab.c |  4 +-
+ grub-core/commands/efi/lssal.c       |  4 +-
+ grub-core/commands/efi/smbios.c      | 12 +++---
+ grub-core/commands/efi/tpm.c         |  6 +--
+ grub-core/disk/efi/efidisk.c         |  4 +-
+ grub-core/efiemu/i386/pc/cfgtables.c |  6 +--
+ grub-core/efiemu/main.c              |  4 +-
+ grub-core/efiemu/runtime/efiemu.c    | 14 +++---
+ grub-core/kern/efi/acpi.c            | 12 +++---
+ grub-core/kern/efi/efi.c             | 22 +++++-----
+ grub-core/kern/efi/fdt.c             |  2 +-
+ grub-core/kern/efi/init.c            |  2 +-
+ grub-core/kern/efi/sb.c              |  4 +-
+ grub-core/loader/arm64/linux.c       |  4 +-
+ grub-core/loader/efi/fdt.c           |  2 +-
+ grub-core/loader/i386/xnu.c          |  4 +-
+ grub-core/loader/ia64/efi/linux.c    |  2 +-
+ grub-core/net/drivers/efi/efinet.c   |  4 +-
+ grub-core/term/efi/console.c         |  2 +-
+ grub-core/term/efi/serial.c          |  2 +-
+ grub-core/video/efi_gop.c            |  8 ++--
+ grub-core/video/efi_uga.c            |  2 +-
+ include/grub/efi/api.h               | 64 ++++++++++------------------
+ include/grub/efi/efi.h               | 16 +++----
+ include/grub/efiemu/efiemu.h         | 10 ++---
+ include/grub/efiemu/runtime.h        |  2 +-
+ include/grub/types.h                 |  9 ++++
+ 31 files changed, 122 insertions(+), 131 deletions(-)
 
+diff --git a/grub-core/commands/acpi.c b/grub-core/commands/acpi.c
+index fda62f4ea..fb2fe8325 100644
+--- a/grub-core/commands/acpi.c
++++ b/grub-core/commands/acpi.c
+@@ -759,8 +759,8 @@ grub_cmd_acpi (struct grub_extcmd_context *ctxt, int argc, char **args)
+ 
+ #ifdef GRUB_MACHINE_EFI
+   {
+-    struct grub_efi_guid acpi = GRUB_EFI_ACPI_TABLE_GUID;
+-    struct grub_efi_guid acpi20 = GRUB_EFI_ACPI_20_TABLE_GUID;
++    grub_guid_t acpi = GRUB_EFI_ACPI_TABLE_GUID;
++    grub_guid_t acpi20 = GRUB_EFI_ACPI_20_TABLE_GUID;
+ 
+     efi_call_2 (grub_efi_system_table->boot_services->install_configuration_table,
+       &acpi20, grub_acpi_get_rsdpv2 ());
+diff --git a/grub-core/commands/efi/efifwsetup.c b/grub-core/commands/efi/efifwsetup.c
+index de66c3035..704f9d352 100644
+--- a/grub-core/commands/efi/efifwsetup.c
++++ b/grub-core/commands/efi/efifwsetup.c
+@@ -38,7 +38,7 @@ grub_cmd_fwsetup (grub_command_t cmd __attribute__ ((unused)),
+   grub_efi_uint64_t os_indications = GRUB_EFI_OS_INDICATIONS_BOOT_TO_FW_UI;
+   grub_err_t status;
+   grub_size_t oi_size;
+-  static grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
++  static grub_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
+ 
+   if (argc >= 1 && grub_strcmp(args[0], "--is-supported") == 0)
+     return !efifwsetup_is_supported ();
+@@ -72,7 +72,7 @@ efifwsetup_is_supported (void)
+ {
+   grub_efi_uint64_t *os_indications_supported = NULL;
+   grub_size_t oi_size = 0;
+-  static grub_efi_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
++  static grub_guid_t global = GRUB_EFI_GLOBAL_VARIABLE_GUID;
+   grub_efi_boolean_t ret = 0;
+ 
+   grub_efi_get_variable ("OsIndicationsSupported", &global, &oi_size,
+diff --git a/grub-core/commands/efi/loadbios.c b/grub-core/commands/efi/loadbios.c
+index 574e41046..8f6b0ecfc 100644
+--- a/grub-core/commands/efi/loadbios.c
++++ b/grub-core/commands/efi/loadbios.c
+@@ -27,9 +27,9 @@
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+-static grub_efi_guid_t acpi_guid = GRUB_EFI_ACPI_TABLE_GUID;
+-static grub_efi_guid_t acpi2_guid = GRUB_EFI_ACPI_20_TABLE_GUID;
+-static grub_efi_guid_t smbios_guid = GRUB_EFI_SMBIOS_TABLE_GUID;
++static grub_guid_t acpi_guid = GRUB_EFI_ACPI_TABLE_GUID;
++static grub_guid_t acpi2_guid = GRUB_EFI_ACPI_20_TABLE_GUID;
++static grub_guid_t smbios_guid = GRUB_EFI_SMBIOS_TABLE_GUID;
+ 
+ #define EBDA_SEG_ADDR	0x40e
+ #define LOW_MEM_ADDR	0x413
+@@ -105,15 +105,15 @@ fake_bios_data (int use_rom)
+   smbios = 0;
+   for (i = 0; i < grub_efi_system_table->num_table_entries; i++)
+     {
+-      grub_efi_packed_guid_t *guid =
++      grub_guid_t *guid =
+ 	&grub_efi_system_table->configuration_table[i].vendor_guid;
+ 
+-      if (! grub_memcmp (guid, &acpi2_guid, sizeof (grub_efi_guid_t)))
++      if (! grub_memcmp (guid, &acpi2_guid, sizeof (grub_guid_t)))
+ 	{
+ 	  acpi = grub_efi_system_table->configuration_table[i].vendor_table;
+ 	  grub_dprintf ("efi", "ACPI2: %p\n", acpi);
+ 	}
+-      else if (! grub_memcmp (guid, &acpi_guid, sizeof (grub_efi_guid_t)))
++      else if (! grub_memcmp (guid, &acpi_guid, sizeof (grub_guid_t)))
+ 	{
+ 	  void *t;
+ 
+@@ -122,7 +122,7 @@ fake_bios_data (int use_rom)
+ 	    acpi = t;
+ 	  grub_dprintf ("efi", "ACPI: %p\n", t);
+ 	}
+-      else if (! grub_memcmp (guid, &smbios_guid, sizeof (grub_efi_guid_t)))
++      else if (! grub_memcmp (guid, &smbios_guid, sizeof (grub_guid_t)))
+ 	{
+ 	  smbios = grub_efi_system_table->configuration_table[i].vendor_table;
+ 	  grub_dprintf ("efi", "SMBIOS: %p\n", smbios);
+diff --git a/grub-core/commands/efi/lsefi.c b/grub-core/commands/efi/lsefi.c
+index c304d25cc..ff3e71a91 100644
+--- a/grub-core/commands/efi/lsefi.c
++++ b/grub-core/commands/efi/lsefi.c
+@@ -31,7 +31,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+ struct known_protocol
+ {
+-  grub_efi_guid_t guid;
++  grub_guid_t guid;
+   const char *name;
+ } known_protocols[] =
+   {
+@@ -96,7 +96,7 @@ grub_cmd_lsefi (grub_command_t cmd __attribute__ ((unused)),
+       grub_efi_handle_t handle = handles[i];
+       grub_efi_status_t status;
+       grub_efi_uintn_t num_protocols;
+-      grub_efi_packed_guid_t **protocols;
++      grub_guid_t **protocols;
+       grub_efi_device_path_t *dp;
+ 
+       grub_printf ("Handle %p\n", handle);
+diff --git a/grub-core/commands/efi/lsefisystab.c b/grub-core/commands/efi/lsefisystab.c
+index ac3299b7f..eff8c41f3 100644
+--- a/grub-core/commands/efi/lsefisystab.c
++++ b/grub-core/commands/efi/lsefisystab.c
+@@ -29,7 +29,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+ struct guid_mapping
+ {
+-  grub_efi_guid_t guid;
++  grub_guid_t guid;
+   const char *name;
+ };
+ 
+@@ -104,7 +104,7 @@ grub_cmd_lsefisystab (struct grub_command *cmd __attribute__ ((unused)),
+ 
+       for (j = 0; j < ARRAY_SIZE (guid_mappings); j++)
+ 	if (grub_memcmp (&guid_mappings[j].guid, &t->vendor_guid,
+-			 sizeof (grub_efi_guid_t)) == 0)
++			 sizeof (grub_guid_t)) == 0)
+ 	  grub_printf ("   %s", guid_mappings[j].name);
+ 
+       grub_printf ("\n");
+diff --git a/grub-core/commands/efi/lssal.c b/grub-core/commands/efi/lssal.c
+index 5084ddd8b..7b683dc62 100644
+--- a/grub-core/commands/efi/lssal.c
++++ b/grub-core/commands/efi/lssal.c
+@@ -139,12 +139,12 @@ grub_cmd_lssal (struct grub_command *cmd __attribute__ ((unused)),
+   const grub_efi_system_table_t *st = grub_efi_system_table;
+   grub_efi_configuration_table_t *t = st->configuration_table;
+   unsigned int i;
+-  grub_efi_packed_guid_t guid = GRUB_EFI_SAL_TABLE_GUID;
++  grub_guid_t guid = GRUB_EFI_SAL_TABLE_GUID;
+ 
+   for (i = 0; i < st->num_table_entries; i++)
+     {
+       if (grub_memcmp (&guid, &t->vendor_guid,
+-		       sizeof (grub_efi_packed_guid_t)) == 0)
++		       sizeof (grub_guid_t)) == 0)
+ 	{
+ 	  disp_sal (t->vendor_table);
+ 	  return GRUB_ERR_NONE;
+diff --git a/grub-core/commands/efi/smbios.c b/grub-core/commands/efi/smbios.c
+index 75202d5aa..d77239732 100644
+--- a/grub-core/commands/efi/smbios.c
++++ b/grub-core/commands/efi/smbios.c
+@@ -26,14 +26,14 @@ struct grub_smbios_eps *
+ grub_machine_smbios_get_eps (void)
+ {
+   unsigned i;
+-  static grub_efi_packed_guid_t smbios_guid = GRUB_EFI_SMBIOS_TABLE_GUID;
++  static grub_guid_t smbios_guid = GRUB_EFI_SMBIOS_TABLE_GUID;
+ 
+   for (i = 0; i < grub_efi_system_table->num_table_entries; i++)
+     {
+-      grub_efi_packed_guid_t *guid =
++      grub_guid_t *guid =
+ 	&grub_efi_system_table->configuration_table[i].vendor_guid;
+ 
+-      if (! grub_memcmp (guid, &smbios_guid, sizeof (grub_efi_packed_guid_t)))
++      if (! grub_memcmp (guid, &smbios_guid, sizeof (grub_guid_t)))
+ 	return (struct grub_smbios_eps *)
+ 	  grub_efi_system_table->configuration_table[i].vendor_table;
+     }
+@@ -45,14 +45,14 @@ struct grub_smbios_eps3 *
+ grub_machine_smbios_get_eps3 (void)
+ {
+   unsigned i;
+-  static grub_efi_packed_guid_t smbios3_guid = GRUB_EFI_SMBIOS3_TABLE_GUID;
++  static grub_guid_t smbios3_guid = GRUB_EFI_SMBIOS3_TABLE_GUID;
+ 
+   for (i = 0; i < grub_efi_system_table->num_table_entries; i++)
+     {
+-      grub_efi_packed_guid_t *guid =
++      grub_guid_t *guid =
+ 	&grub_efi_system_table->configuration_table[i].vendor_guid;
+ 
+-      if (! grub_memcmp (guid, &smbios3_guid, sizeof (grub_efi_packed_guid_t)))
++      if (! grub_memcmp (guid, &smbios3_guid, sizeof (grub_guid_t)))
+ 	return (struct grub_smbios_eps3 *)
+ 	  grub_efi_system_table->configuration_table[i].vendor_table;
+     }
+diff --git a/grub-core/commands/efi/tpm.c b/grub-core/commands/efi/tpm.c
+index ae09c1bf8..f3d142452 100644
+--- a/grub-core/commands/efi/tpm.c
++++ b/grub-core/commands/efi/tpm.c
+@@ -30,9 +30,9 @@
+ 
+ typedef TCG_PCR_EVENT grub_tpm_event_t;
+ 
+-static grub_efi_guid_t tpm_guid = EFI_TPM_GUID;
+-static grub_efi_guid_t tpm2_guid = EFI_TPM2_GUID;
+-static grub_efi_guid_t cc_measurement_guid = GRUB_EFI_CC_MEASUREMENT_PROTOCOL_GUID;
++static grub_guid_t tpm_guid = EFI_TPM_GUID;
++static grub_guid_t tpm2_guid = EFI_TPM2_GUID;
++static grub_guid_t cc_measurement_guid = GRUB_EFI_CC_MEASUREMENT_PROTOCOL_GUID;
+ 
+ static grub_efi_handle_t *grub_tpm_handle;
+ static grub_uint8_t grub_tpm_version;
+diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
+index d7540040e..7d89fc470 100644
+--- a/grub-core/disk/efi/efidisk.c
++++ b/grub-core/disk/efi/efidisk.c
+@@ -37,7 +37,7 @@ struct grub_efidisk_data
+ };
+ 
+ /* GUID.  */
+-static grub_efi_guid_t block_io_guid = GRUB_EFI_BLOCK_IO_GUID;
++static grub_guid_t block_io_guid = GRUB_EFI_BLOCK_IO_GUID;
+ 
+ static struct grub_efidisk_data *fd_devices;
+ static struct grub_efidisk_data *hd_devices;
+@@ -319,7 +319,7 @@ name_devices (struct grub_efidisk_data *devices)
+ 	  == GRUB_EFI_VENDOR_MEDIA_DEVICE_PATH_SUBTYPE)
+ 	{
+ 	  grub_efi_vendor_device_path_t *vendor = (grub_efi_vendor_device_path_t *) dp;
+-	  const struct grub_efi_guid apple = GRUB_EFI_VENDOR_APPLE_GUID;
++	  const grub_guid_t apple = GRUB_EFI_VENDOR_APPLE_GUID;
+ 
+ 	  if (vendor->header.length == sizeof (*vendor)
+ 	      && grub_memcmp (&vendor->vendor_guid, &apple,
+diff --git a/grub-core/efiemu/i386/pc/cfgtables.c b/grub-core/efiemu/i386/pc/cfgtables.c
+index 1098f0b79..056ec0bc9 100644
+--- a/grub-core/efiemu/i386/pc/cfgtables.c
++++ b/grub-core/efiemu/i386/pc/cfgtables.c
+@@ -29,9 +29,9 @@ grub_machine_efiemu_init_tables (void)
+ {
+   void *table;
+   grub_err_t err;
+-  static grub_efi_guid_t smbios = GRUB_EFI_SMBIOS_TABLE_GUID;
+-  static grub_efi_guid_t acpi20 = GRUB_EFI_ACPI_20_TABLE_GUID;
+-  static grub_efi_guid_t acpi = GRUB_EFI_ACPI_TABLE_GUID;
++  static grub_guid_t smbios = GRUB_EFI_SMBIOS_TABLE_GUID;
++  static grub_guid_t acpi20 = GRUB_EFI_ACPI_20_TABLE_GUID;
++  static grub_guid_t acpi = GRUB_EFI_ACPI_TABLE_GUID;
+ 
+   err = grub_efiemu_unregister_configuration_table (smbios);
+   if (err)
+diff --git a/grub-core/efiemu/main.c b/grub-core/efiemu/main.c
+index a81934725..e7037f4ed 100644
+--- a/grub-core/efiemu/main.c
++++ b/grub-core/efiemu/main.c
+@@ -80,7 +80,7 @@ grub_efiemu_unload (void)
+ 
+ /* Remove previously registered table from the list */
+ grub_err_t
+-grub_efiemu_unregister_configuration_table (grub_efi_guid_t guid)
++grub_efiemu_unregister_configuration_table (grub_guid_t guid)
+ {
+   struct grub_efiemu_configuration_table *cur, *prev;
+ 
+@@ -136,7 +136,7 @@ grub_efiemu_register_prepare_hook (grub_err_t (*hook) (void *data),
+    or with a hook
+ */
+ grub_err_t
+-grub_efiemu_register_configuration_table (grub_efi_guid_t guid,
++grub_efiemu_register_configuration_table (grub_guid_t guid,
+ 					  void * (*get_table) (void *data),
+ 					  void (*unload) (void *data),
+ 					  void *data)
+diff --git a/grub-core/efiemu/runtime/efiemu.c b/grub-core/efiemu/runtime/efiemu.c
+index 5db1f347b..63c09da78 100644
+--- a/grub-core/efiemu/runtime/efiemu.c
++++ b/grub-core/efiemu/runtime/efiemu.c
+@@ -66,7 +66,7 @@ efiemu_convert_pointer (grub_efi_uintn_t debug_disposition,
+ 
+ grub_efi_status_t
+ efiemu_get_variable (grub_efi_char16_t *variable_name,
+-		     const grub_efi_guid_t *vendor_guid,
++		     const grub_guid_t *vendor_guid,
+ 		     grub_efi_uint32_t *attributes,
+ 		     grub_efi_uintn_t *data_size,
+ 		     void *data);
+@@ -74,11 +74,11 @@ efiemu_get_variable (grub_efi_char16_t *variable_name,
+ grub_efi_status_t
+ efiemu_get_next_variable_name (grub_efi_uintn_t *variable_name_size,
+ 			       grub_efi_char16_t *variable_name,
+-			       grub_efi_guid_t *vendor_guid);
++			       grub_guid_t *vendor_guid);
+ 
+ grub_efi_status_t
+ efiemu_set_variable (grub_efi_char16_t *variable_name,
+-		     const grub_efi_guid_t *vendor_guid,
++		     const grub_guid_t *vendor_guid,
+ 		     grub_efi_uint32_t attributes,
+ 		     grub_efi_uintn_t data_size,
+ 		     void *data);
+@@ -416,7 +416,7 @@ EFI_FUNC (efiemu_convert_pointer) (grub_efi_uintn_t debug_disposition,
+ 
+ /* Find variable by name and GUID. */
+ static struct efi_variable *
+-find_variable (const grub_efi_guid_t *vendor_guid,
++find_variable (const grub_guid_t *vendor_guid,
+ 	       grub_efi_char16_t *variable_name)
+ {
+   grub_uint8_t *ptr;
+@@ -438,7 +438,7 @@ find_variable (const grub_efi_guid_t *vendor_guid,
+ 
+ grub_efi_status_t
+ EFI_FUNC (efiemu_get_variable) (grub_efi_char16_t *variable_name,
+-				const grub_efi_guid_t *vendor_guid,
++				const grub_guid_t *vendor_guid,
+ 				grub_efi_uint32_t *attributes,
+ 				grub_efi_uintn_t *data_size,
+ 				void *data)
+@@ -464,7 +464,7 @@ EFI_FUNC (efiemu_get_variable) (grub_efi_char16_t *variable_name,
+ grub_efi_status_t EFI_FUNC
+ (efiemu_get_next_variable_name) (grub_efi_uintn_t *variable_name_size,
+ 				 grub_efi_char16_t *variable_name,
+-				 grub_efi_guid_t *vendor_guid)
++				 grub_guid_t *vendor_guid)
+ {
+   struct efi_variable *efivar;
+   LOG ('l');
+@@ -503,7 +503,7 @@ grub_efi_status_t EFI_FUNC
+ 
+ grub_efi_status_t
+ EFI_FUNC (efiemu_set_variable) (grub_efi_char16_t *variable_name,
+-				const grub_efi_guid_t *vendor_guid,
++				const grub_guid_t *vendor_guid,
+ 				grub_efi_uint32_t attributes,
+ 				grub_efi_uintn_t data_size,
+ 				void *data)
+diff --git a/grub-core/kern/efi/acpi.c b/grub-core/kern/efi/acpi.c
+index 74f8cd1a9..461c77c33 100644
+--- a/grub-core/kern/efi/acpi.c
++++ b/grub-core/kern/efi/acpi.c
+@@ -26,14 +26,14 @@ struct grub_acpi_rsdp_v10 *
+ grub_machine_acpi_get_rsdpv1 (void)
+ {
+   unsigned i;
+-  static grub_efi_packed_guid_t acpi_guid = GRUB_EFI_ACPI_TABLE_GUID;
++  static grub_guid_t acpi_guid = GRUB_EFI_ACPI_TABLE_GUID;
+ 
+   for (i = 0; i < grub_efi_system_table->num_table_entries; i++)
+     {
+-      grub_efi_packed_guid_t *guid =
++      grub_guid_t *guid =
+ 	&grub_efi_system_table->configuration_table[i].vendor_guid;
+ 
+-      if (! grub_memcmp (guid, &acpi_guid, sizeof (grub_efi_packed_guid_t)))
++      if (! grub_memcmp (guid, &acpi_guid, sizeof (grub_guid_t)))
+ 	return (struct grub_acpi_rsdp_v10 *)
+ 	  grub_efi_system_table->configuration_table[i].vendor_table;
+     }
+@@ -44,14 +44,14 @@ struct grub_acpi_rsdp_v20 *
+ grub_machine_acpi_get_rsdpv2 (void)
+ {
+   unsigned i;
+-  static grub_efi_packed_guid_t acpi20_guid = GRUB_EFI_ACPI_20_TABLE_GUID;
++  static grub_guid_t acpi20_guid = GRUB_EFI_ACPI_20_TABLE_GUID;
+ 
+   for (i = 0; i < grub_efi_system_table->num_table_entries; i++)
+     {
+-      grub_efi_packed_guid_t *guid =
++      grub_guid_t *guid =
+ 	&grub_efi_system_table->configuration_table[i].vendor_guid;
+ 
+-      if (! grub_memcmp (guid, &acpi20_guid, sizeof (grub_efi_packed_guid_t)))
++      if (! grub_memcmp (guid, &acpi20_guid, sizeof (grub_guid_t)))
+ 	return (struct grub_acpi_rsdp_v20 *)
+ 	  grub_efi_system_table->configuration_table[i].vendor_table;
+     }
 diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index 8df861a59..8fc3edfae 100644
+index 03abf5531..21540b739 100644
 --- a/grub-core/kern/efi/efi.c
 +++ b/grub-core/kern/efi/efi.c
-@@ -207,15 +207,11 @@ grub_efi_set_variable_with_attributes (const char *var, const grub_guid_t *guid,
-   grub_efi_status_t status;
-   grub_efi_runtime_services_t *r;
-   grub_efi_char16_t *var16;
--  grub_size_t len, len16;
+@@ -35,12 +35,12 @@ grub_efi_handle_t grub_efi_image_handle;
+ /* The pointer to a system table. Filled in by the startup code.  */
+ grub_efi_system_table_t *grub_efi_system_table;
  
--  len = grub_strlen (var);
--  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
--  var16 = grub_calloc (len16 + 1, sizeof (var16[0]));
--  if (!var16)
-+  grub_utf8_to_utf16_alloc (var, &var16, NULL);
-+
-+  if (var16 == NULL)
-     return grub_errno;
--  len16 = grub_utf8_to_utf16 (var16, len16, (grub_uint8_t *) var, len, NULL);
--  var16[len16] = 0;
+-static grub_efi_guid_t console_control_guid = GRUB_EFI_CONSOLE_CONTROL_GUID;
+-static grub_efi_guid_t loaded_image_guid = GRUB_EFI_LOADED_IMAGE_GUID;
+-static grub_efi_guid_t device_path_guid = GRUB_EFI_DEVICE_PATH_GUID;
++static grub_guid_t console_control_guid = GRUB_EFI_CONSOLE_CONTROL_GUID;
++static grub_guid_t loaded_image_guid = GRUB_EFI_LOADED_IMAGE_GUID;
++static grub_guid_t device_path_guid = GRUB_EFI_DEVICE_PATH_GUID;
  
-   r = grub_efi_system_table->runtime_services;
- 
-@@ -250,18 +246,13 @@ grub_efi_get_variable_with_attributes (const char *var,
-   grub_efi_runtime_services_t *r;
-   grub_efi_char16_t *var16;
-   void *data;
--  grub_size_t len, len16;
- 
-   *data_out = NULL;
-   *datasize_out = 0;
- 
--  len = grub_strlen (var);
--  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
--  var16 = grub_calloc (len16 + 1, sizeof (var16[0]));
--  if (!var16)
--    return GRUB_EFI_OUT_OF_RESOURCES;
--  len16 = grub_utf8_to_utf16 (var16, len16, (grub_uint8_t *) var, len, NULL);
--  var16[len16] = 0;
-+  grub_utf8_to_utf16_alloc (var, &var16, NULL);
-+  if (var16 == NULL)
-+    return grub_errno;
- 
-   r = grub_efi_system_table->runtime_services;
- 
-diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
-index 1a8aff543..b25a65863 100644
---- a/grub-core/kern/misc.c
-+++ b/grub-core/kern/misc.c
-@@ -25,6 +25,7 @@
- #include <grub/env.h>
- #include <grub/i18n.h>
- #include <grub/types.h>
-+#include <grub/charset.h>
- 
- union printf_arg
+ void *
+-grub_efi_locate_protocol (grub_efi_guid_t *protocol, void *registration)
++grub_efi_locate_protocol (grub_guid_t *protocol, void *registration)
  {
-@@ -1323,6 +1324,37 @@ grub_fatal (const char *fmt, ...)
-   grub_abort ();
+   void *interface;
+   grub_efi_status_t status;
+@@ -58,7 +58,7 @@ grub_efi_locate_protocol (grub_efi_guid_t *protocol, void *registration)
+    from the heap.  */
+ grub_efi_handle_t *
+ grub_efi_locate_handle (grub_efi_locate_search_type_t search_type,
+-			grub_efi_guid_t *protocol,
++			grub_guid_t *protocol,
+ 			void *search_key,
+ 			grub_efi_uintn_t *num_handles)
+ {
+@@ -97,7 +97,7 @@ grub_efi_locate_handle (grub_efi_locate_search_type_t search_type,
+ 
+ void *
+ grub_efi_open_protocol (grub_efi_handle_t handle,
+-			grub_efi_guid_t *protocol,
++			grub_guid_t *protocol,
+ 			grub_efi_uint32_t attributes)
+ {
+   grub_efi_boot_services_t *b;
+@@ -118,7 +118,7 @@ grub_efi_open_protocol (grub_efi_handle_t handle,
  }
  
-+grub_ssize_t
-+grub_utf8_to_utf16_alloc (const char *str8, grub_uint16_t **utf16_msg, grub_uint16_t **last_position)
+ grub_efi_status_t
+-grub_efi_close_protocol (grub_efi_handle_t handle, grub_efi_guid_t *protocol)
++grub_efi_close_protocol (grub_efi_handle_t handle, grub_guid_t *protocol)
+ {
+   grub_efi_boot_services_t *b = grub_efi_system_table->boot_services;
+ 
+@@ -201,7 +201,7 @@ grub_efi_set_virtual_address_map (grub_efi_uintn_t memory_map_size,
+ }
+ 
+ grub_err_t
+-grub_efi_set_variable_with_attributes (const char *var, const grub_efi_guid_t *guid,
++grub_efi_set_variable_with_attributes (const char *var, const grub_guid_t *guid,
+ 		      void *data, grub_size_t datasize, grub_efi_uint32_t attributes)
+ {
+   grub_efi_status_t status;
+@@ -229,7 +229,7 @@ grub_efi_set_variable_with_attributes (const char *var, const grub_efi_guid_t *g
+ }
+ 
+ grub_err_t
+-grub_efi_set_variable (const char *var, const grub_efi_guid_t *guid,
++grub_efi_set_variable (const char *var, const grub_guid_t *guid,
+ 		      void *data, grub_size_t datasize)
+ {
+   return grub_efi_set_variable_with_attributes (var, guid, data, datasize, 
+@@ -240,7 +240,7 @@ grub_efi_set_variable (const char *var, const grub_efi_guid_t *guid,
+ 
+ grub_efi_status_t
+ grub_efi_get_variable_with_attributes (const char *var,
+-				       const grub_efi_guid_t *guid,
++				       const grub_guid_t *guid,
+ 				       grub_size_t *datasize_out,
+ 				       void **data_out,
+ 				       grub_efi_uint32_t *attributes)
+@@ -295,7 +295,7 @@ grub_efi_get_variable_with_attributes (const char *var,
+ }
+ 
+ grub_efi_status_t
+-grub_efi_get_variable (const char *var, const grub_efi_guid_t *guid,
++grub_efi_get_variable (const char *var, const grub_guid_t *guid,
+ 		       grub_size_t *datasize_out, void **data_out)
+ {
+   return grub_efi_get_variable_with_attributes (var, guid, datasize_out, data_out, NULL);
+diff --git a/grub-core/kern/efi/fdt.c b/grub-core/kern/efi/fdt.c
+index 24f955289..8fcf43f1b 100644
+--- a/grub-core/kern/efi/fdt.c
++++ b/grub-core/kern/efi/fdt.c
+@@ -24,7 +24,7 @@ void *
+ grub_efi_get_firmware_fdt (void)
+ {
+   grub_efi_configuration_table_t *tables;
+-  static grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
++  static grub_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
+   void *firmware_fdt = NULL;
+   unsigned int i;
+ 
+diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
+index b67bc73a1..6ac017754 100644
+--- a/grub-core/kern/efi/init.c
++++ b/grub-core/kern/efi/init.c
+@@ -36,7 +36,7 @@ static grub_efi_char16_t stack_chk_fail_msg[] =
+   L"* GRUB: ABORTED!!! *\r\n"
+   L"* GRUB: REBOOTING IN 5 SECONDS... *\r\n";
+ 
+-static grub_efi_guid_t rng_protocol_guid = GRUB_EFI_RNG_PROTOCOL_GUID;
++static grub_guid_t rng_protocol_guid = GRUB_EFI_RNG_PROTOCOL_GUID;
+ 
+ /*
+  * Don't put this on grub_efi_init()'s local stack to avoid it
+diff --git a/grub-core/kern/efi/sb.c b/grub-core/kern/efi/sb.c
+index db42c2539..80cfa0888 100644
+--- a/grub-core/kern/efi/sb.c
++++ b/grub-core/kern/efi/sb.c
+@@ -30,7 +30,7 @@
+ #include <grub/types.h>
+ #include <grub/verify.h>
+ 
+-static grub_efi_guid_t shim_lock_guid = GRUB_EFI_SHIM_LOCK_GUID;
++static grub_guid_t shim_lock_guid = GRUB_EFI_SHIM_LOCK_GUID;
+ 
+ /*
+  * Determine whether we're in secure boot mode.
+@@ -41,7 +41,7 @@ static grub_efi_guid_t shim_lock_guid = GRUB_EFI_SHIM_LOCK_GUID;
+ grub_uint8_t
+ grub_efi_get_secureboot (void)
+ {
+-  static grub_efi_guid_t efi_variable_guid = GRUB_EFI_GLOBAL_VARIABLE_GUID;
++  static grub_guid_t efi_variable_guid = GRUB_EFI_GLOBAL_VARIABLE_GUID;
+   grub_efi_status_t status;
+   grub_efi_uint32_t attr = 0;
+   grub_size_t size = 0;
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
+index 48ab34a25..b3951b2c2 100644
+--- a/grub-core/loader/arm64/linux.c
++++ b/grub-core/loader/arm64/linux.c
+@@ -52,8 +52,8 @@ static struct grub_linux_initrd_context initrd_ctx = {0, 0, 0};
+ static grub_efi_handle_t initrd_lf2_handle = NULL;
+ static bool initrd_use_loadfile2 = false;
+ 
+-static grub_efi_guid_t load_file2_guid = GRUB_EFI_LOAD_FILE2_PROTOCOL_GUID;
+-static grub_efi_guid_t device_path_guid = GRUB_EFI_DEVICE_PATH_GUID;
++static grub_guid_t load_file2_guid = GRUB_EFI_LOAD_FILE2_PROTOCOL_GUID;
++static grub_guid_t device_path_guid = GRUB_EFI_DEVICE_PATH_GUID;
+ 
+ static initrd_media_device_path_t initrd_lf2_device_path = {
+   {
+diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
+index 35a3be2e5..439964b9c 100644
+--- a/grub-core/loader/efi/fdt.c
++++ b/grub-core/loader/efi/fdt.c
+@@ -86,7 +86,7 @@ grub_err_t
+ grub_fdt_install (void)
+ {
+   grub_efi_boot_services_t *b;
+-  static grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
++  static grub_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
+   grub_efi_status_t status;
+ 
+   if (fdt == NULL && loaded_fdt == NULL)
+diff --git a/grub-core/loader/i386/xnu.c b/grub-core/loader/i386/xnu.c
+index 4c88ce5e0..93ba4476d 100644
+--- a/grub-core/loader/i386/xnu.c
++++ b/grub-core/loader/i386/xnu.c
+@@ -48,7 +48,7 @@ grub_uint32_t grub_xnu_entry_point, grub_xnu_arg1, grub_xnu_stack;
+ /* Aliases set for some tables. */
+ struct tbl_alias
+ {
+-  grub_efi_guid_t guid;
++  grub_guid_t guid;
+   const char *name;
+ };
+ 
+@@ -694,7 +694,7 @@ grub_cpu_xnu_fill_devicetree (grub_uint64_t *fsbfreq_out)
+     {
+       void *ptr;
+       struct grub_xnu_devtree_key *curkey;
+-      grub_efi_packed_guid_t guid;
++      grub_guid_t guid;
+       char guidbuf[64];
+ 
+       /* Retrieve current key. */
+diff --git a/grub-core/loader/ia64/efi/linux.c b/grub-core/loader/ia64/efi/linux.c
+index fb9b961f7..3dd2e8236 100644
+--- a/grub-core/loader/ia64/efi/linux.c
++++ b/grub-core/loader/ia64/efi/linux.c
+@@ -106,7 +106,7 @@ query_fpswa (void)
+   grub_efi_boot_services_t *bs;
+   grub_efi_status_t status;
+   grub_efi_uintn_t size;
+-  static const grub_efi_guid_t fpswa_protocol =
++  static const grub_guid_t fpswa_protocol =
+     { 0xc41b6531, 0x97b9, 0x11d3,
+       {0x9a, 0x29, 0x0, 0x90, 0x27, 0x3f, 0xc1, 0x4d} };
+ 
+diff --git a/grub-core/net/drivers/efi/efinet.c b/grub-core/net/drivers/efi/efinet.c
+index 5adf5f40f..e1955ce90 100644
+--- a/grub-core/net/drivers/efi/efinet.c
++++ b/grub-core/net/drivers/efi/efinet.c
+@@ -27,8 +27,8 @@
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+ /* GUID.  */
+-static grub_efi_guid_t net_io_guid = GRUB_EFI_SIMPLE_NETWORK_GUID;
+-static grub_efi_guid_t pxe_io_guid = GRUB_EFI_PXE_GUID;
++static grub_guid_t net_io_guid = GRUB_EFI_SIMPLE_NETWORK_GUID;
++static grub_guid_t pxe_io_guid = GRUB_EFI_PXE_GUID;
+ 
+ static grub_err_t
+ send_card_buffer (struct grub_net_card *dev,
+diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
+index 532948a8e..53c33872b 100644
+--- a/grub-core/term/efi/console.c
++++ b/grub-core/term/efi/console.c
+@@ -353,7 +353,7 @@ grub_console_getkeystatus (struct grub_term_input *term)
+ static grub_err_t
+ grub_efi_console_input_init (struct grub_term_input *term)
+ {
+-  static grub_efi_guid_t text_input_ex_guid =
++  static grub_guid_t text_input_ex_guid =
+     GRUB_EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL_GUID;
+ 
+   if (grub_efi_is_finished)
+diff --git a/grub-core/term/efi/serial.c b/grub-core/term/efi/serial.c
+index 4c94723c5..b0fa73634 100644
+--- a/grub-core/term/efi/serial.c
++++ b/grub-core/term/efi/serial.c
+@@ -31,7 +31,7 @@
+ #include <grub/i18n.h>
+ 
+ /* GUID.  */
+-static grub_efi_guid_t serial_io_guid = GRUB_EFI_SERIAL_IO_GUID;
++static grub_guid_t serial_io_guid = GRUB_EFI_SERIAL_IO_GUID;
+ 
+ static void
+ do_real_config (struct grub_serial_port *port)
+diff --git a/grub-core/video/efi_gop.c b/grub-core/video/efi_gop.c
+index 7a5054631..86e21d7df 100644
+--- a/grub-core/video/efi_gop.c
++++ b/grub-core/video/efi_gop.c
+@@ -32,10 +32,10 @@
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+-static grub_efi_guid_t graphics_output_guid = GRUB_EFI_GOP_GUID;
+-static grub_efi_guid_t active_edid_guid = GRUB_EFI_EDID_ACTIVE_GUID;
+-static grub_efi_guid_t discovered_edid_guid = GRUB_EFI_EDID_DISCOVERED_GUID;
+-static grub_efi_guid_t efi_var_guid = GRUB_EFI_GLOBAL_VARIABLE_GUID;
++static grub_guid_t graphics_output_guid = GRUB_EFI_GOP_GUID;
++static grub_guid_t active_edid_guid = GRUB_EFI_EDID_ACTIVE_GUID;
++static grub_guid_t discovered_edid_guid = GRUB_EFI_EDID_DISCOVERED_GUID;
++static grub_guid_t efi_var_guid = GRUB_EFI_GLOBAL_VARIABLE_GUID;
+ static struct grub_efi_gop *gop;
+ static unsigned old_mode;
+ static int restore_needed;
+diff --git a/grub-core/video/efi_uga.c b/grub-core/video/efi_uga.c
+index e74d6c235..a931eecfb 100644
+--- a/grub-core/video/efi_uga.c
++++ b/grub-core/video/efi_uga.c
+@@ -32,7 +32,7 @@
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+-static grub_efi_guid_t uga_draw_guid = GRUB_EFI_UGA_DRAW_GUID;
++static grub_guid_t uga_draw_guid = GRUB_EFI_UGA_DRAW_GUID;
+ static struct grub_efi_uga_draw_protocol *uga;
+ static grub_uint64_t uga_fb;
+ static grub_uint32_t uga_pitch;
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index ad2680341..a6bd74b96 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -639,24 +639,6 @@ typedef grub_uint8_t grub_efi_ip_address_t[8] __attribute__ ((aligned(4)));
+ typedef grub_efi_uint64_t grub_efi_physical_address_t;
+ typedef grub_efi_uint64_t grub_efi_virtual_address_t;
+ 
+-struct grub_efi_guid
+-{
+-  grub_uint32_t data1;
+-  grub_uint16_t data2;
+-  grub_uint16_t data3;
+-  grub_uint8_t data4[8];
+-} __attribute__ ((aligned(8)));
+-typedef struct grub_efi_guid grub_efi_guid_t;
+-
+-struct grub_efi_packed_guid
+-{
+-  grub_uint32_t data1;
+-  grub_uint16_t data2;
+-  grub_uint16_t data3;
+-  grub_uint8_t data4[8];
+-} GRUB_PACKED;
+-typedef struct grub_efi_packed_guid grub_efi_packed_guid_t;
+-
+ /* XXX although the spec does not specify the padding, this actually
+    must have the padding!  */
+ struct grub_efi_memory_descriptor
+@@ -743,7 +725,7 @@ typedef struct grub_efi_memory_mapped_device_path grub_efi_memory_mapped_device_
+ struct grub_efi_vendor_device_path
+ {
+   grub_efi_device_path_t header;
+-  grub_efi_packed_guid_t vendor_guid;
++  grub_guid_t vendor_guid;
+   grub_efi_uint8_t vendor_defined_data[0];
+ } GRUB_PACKED;
+ typedef struct grub_efi_vendor_device_path grub_efi_vendor_device_path_t;
+@@ -987,7 +969,7 @@ typedef struct grub_efi_cdrom_device_path grub_efi_cdrom_device_path_t;
+ struct grub_efi_vendor_media_device_path
+ {
+   grub_efi_device_path_t header;
+-  grub_efi_packed_guid_t vendor_guid;
++  grub_guid_t vendor_guid;
+   grub_efi_uint8_t vendor_defined_data[0];
+ } GRUB_PACKED;
+ typedef struct grub_efi_vendor_media_device_path grub_efi_vendor_media_device_path_t;
+@@ -1006,7 +988,7 @@ typedef struct grub_efi_file_path_device_path grub_efi_file_path_device_path_t;
+ struct grub_efi_protocol_device_path
+ {
+   grub_efi_device_path_t header;
+-  grub_efi_packed_guid_t guid;
++  grub_guid_t guid;
+ } GRUB_PACKED;
+ typedef struct grub_efi_protocol_device_path grub_efi_protocol_device_path_t;
+ 
+@@ -1015,7 +997,7 @@ typedef struct grub_efi_protocol_device_path grub_efi_protocol_device_path_t;
+ struct grub_efi_piwg_device_path
+ {
+   grub_efi_device_path_t header;
+-  grub_efi_packed_guid_t guid;
++  grub_guid_t guid;
+ } GRUB_PACKED;
+ typedef struct grub_efi_piwg_device_path grub_efi_piwg_device_path_t;
+ 
+@@ -1186,47 +1168,47 @@ struct grub_efi_boot_services
+ 
+   grub_efi_status_t
+   (*install_protocol_interface) (grub_efi_handle_t *handle,
+-				 grub_efi_guid_t *protocol,
++				 grub_guid_t *protocol,
+ 				 grub_efi_interface_type_t protocol_interface_type,
+ 				 void *protocol_interface);
+ 
+   grub_efi_status_t
+   (*reinstall_protocol_interface) (grub_efi_handle_t handle,
+-				   grub_efi_guid_t *protocol,
++				   grub_guid_t *protocol,
+ 				   void *old_interface,
+ 				   void *new_interface);
+ 
+   grub_efi_status_t
+   (*uninstall_protocol_interface) (grub_efi_handle_t handle,
+-				   grub_efi_guid_t *protocol,
++				   grub_guid_t *protocol,
+ 				   void *protocol_interface);
+ 
+   grub_efi_status_t
+   (*handle_protocol) (grub_efi_handle_t handle,
+-		      grub_efi_guid_t *protocol,
++		      grub_guid_t *protocol,
+ 		      void **protocol_interface);
+ 
+   void *reserved;
+ 
+   grub_efi_status_t
+-  (*register_protocol_notify) (grub_efi_guid_t *protocol,
++  (*register_protocol_notify) (grub_guid_t *protocol,
+ 			       grub_efi_event_t event,
+ 			       void **registration);
+ 
+   grub_efi_status_t
+   (*locate_handle) (grub_efi_locate_search_type_t search_type,
+-		    grub_efi_guid_t *protocol,
++		    grub_guid_t *protocol,
+ 		    void *search_key,
+ 		    grub_efi_uintn_t *buffer_size,
+ 		    grub_efi_handle_t *buffer);
+ 
+   grub_efi_status_t
+-  (*locate_device_path) (grub_efi_guid_t *protocol,
++  (*locate_device_path) (grub_guid_t *protocol,
+ 			 grub_efi_device_path_t **device_path,
+ 			 grub_efi_handle_t *device);
+ 
+   grub_efi_status_t
+-  (*install_configuration_table) (grub_efi_guid_t *guid, void *table);
++  (*install_configuration_table) (grub_guid_t *guid, void *table);
+ 
+   grub_efi_status_t
+   (*load_image) (grub_efi_boolean_t boot_policy,
+@@ -1279,7 +1261,7 @@ struct grub_efi_boot_services
+ 
+   grub_efi_status_t
+   (*open_protocol) (grub_efi_handle_t handle,
+-		    grub_efi_guid_t *protocol,
++		    grub_guid_t *protocol,
+ 		    void **protocol_interface,
+ 		    grub_efi_handle_t agent_handle,
+ 		    grub_efi_handle_t controller_handle,
+@@ -1287,30 +1269,30 @@ struct grub_efi_boot_services
+ 
+   grub_efi_status_t
+   (*close_protocol) (grub_efi_handle_t handle,
+-		     grub_efi_guid_t *protocol,
++		     grub_guid_t *protocol,
+ 		     grub_efi_handle_t agent_handle,
+ 		     grub_efi_handle_t controller_handle);
+ 
+   grub_efi_status_t
+   (*open_protocol_information) (grub_efi_handle_t handle,
+-				grub_efi_guid_t *protocol,
++				grub_guid_t *protocol,
+ 				grub_efi_open_protocol_information_entry_t **entry_buffer,
+ 				grub_efi_uintn_t *entry_count);
+ 
+   grub_efi_status_t
+   (*protocols_per_handle) (grub_efi_handle_t handle,
+-			   grub_efi_packed_guid_t ***protocol_buffer,
++			   grub_guid_t ***protocol_buffer,
+ 			   grub_efi_uintn_t *protocol_buffer_count);
+ 
+   grub_efi_status_t
+   (*locate_handle_buffer) (grub_efi_locate_search_type_t search_type,
+-			   grub_efi_guid_t *protocol,
++			   grub_guid_t *protocol,
+ 			   void *search_key,
+ 			   grub_efi_uintn_t *no_handles,
+ 			   grub_efi_handle_t **buffer);
+ 
+   grub_efi_status_t
+-  (*locate_protocol) (grub_efi_guid_t *protocol,
++  (*locate_protocol) (grub_guid_t *protocol,
+ 		      void *registration,
+ 		      void **protocol_interface);
+ 
+@@ -1368,7 +1350,7 @@ struct grub_efi_runtime_services
+ 
+   grub_efi_status_t
+   (*get_variable) (grub_efi_char16_t *variable_name,
+-		   const grub_efi_guid_t *vendor_guid,
++		   const grub_guid_t *vendor_guid,
+ 		   grub_efi_uint32_t *attributes,
+ 		   grub_efi_uintn_t *data_size,
+ 		   void *data);
+@@ -1376,11 +1358,11 @@ struct grub_efi_runtime_services
+   grub_efi_status_t
+   (*get_next_variable_name) (grub_efi_uintn_t *variable_name_size,
+ 			     grub_efi_char16_t *variable_name,
+-			     grub_efi_guid_t *vendor_guid);
++			     grub_guid_t *vendor_guid);
+ 
+   grub_efi_status_t
+   (*set_variable) (grub_efi_char16_t *variable_name,
+-		   const grub_efi_guid_t *vendor_guid,
++		   const grub_guid_t *vendor_guid,
+ 		   grub_efi_uint32_t attributes,
+ 		   grub_efi_uintn_t data_size,
+ 		   void *data);
+@@ -1398,7 +1380,7 @@ typedef struct grub_efi_runtime_services grub_efi_runtime_services_t;
+ 
+ struct grub_efi_configuration_table
+ {
+-  grub_efi_packed_guid_t vendor_guid;
++  grub_guid_t vendor_guid;
+   void *vendor_table;
+ } GRUB_PACKED;
+ typedef struct grub_efi_configuration_table grub_efi_configuration_table_t;
+@@ -1765,7 +1747,7 @@ struct grub_efi_shim_lock_protocol
+ };
+ typedef struct grub_efi_shim_lock_protocol grub_efi_shim_lock_protocol_t;
+ 
+-typedef grub_efi_guid_t grub_efi_rng_algorithm_t;
++typedef grub_guid_t grub_efi_rng_algorithm_t;
+ 
+ struct grub_efi_rng_protocol
+ {
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index 8e9a905a4..466ac3867 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -25,18 +25,18 @@
+ #include <grub/efi/api.h>
+ 
+ /* Functions.  */
+-void *EXPORT_FUNC(grub_efi_locate_protocol) (grub_efi_guid_t *protocol,
++void *EXPORT_FUNC(grub_efi_locate_protocol) (grub_guid_t *protocol,
+ 					     void *registration);
+ grub_efi_handle_t *
+ EXPORT_FUNC(grub_efi_locate_handle) (grub_efi_locate_search_type_t search_type,
+-				     grub_efi_guid_t *protocol,
++				     grub_guid_t *protocol,
+ 				     void *search_key,
+ 				     grub_efi_uintn_t *num_handles);
+ void *EXPORT_FUNC(grub_efi_open_protocol) (grub_efi_handle_t handle,
+-					   grub_efi_guid_t *protocol,
++					   grub_guid_t *protocol,
+ 					   grub_efi_uint32_t attributes);
+ grub_efi_status_t
+-EXPORT_FUNC(grub_efi_close_protocol) (grub_efi_handle_t handle, grub_efi_guid_t *protocol);
++EXPORT_FUNC(grub_efi_close_protocol) (grub_efi_handle_t handle, grub_guid_t *protocol);
+ int EXPORT_FUNC(grub_efi_set_text_mode) (int on);
+ void EXPORT_FUNC(grub_efi_stall) (grub_efi_uintn_t microseconds);
+ void *
+@@ -77,23 +77,23 @@ grub_err_t EXPORT_FUNC (grub_efi_set_virtual_address_map) (grub_efi_uintn_t memo
+ 							   grub_efi_uint32_t descriptor_version,
+ 							   grub_efi_memory_descriptor_t *virtual_map);
+ grub_efi_status_t EXPORT_FUNC (grub_efi_get_variable_with_attributes) (const char *variable,
+-								       const grub_efi_guid_t *guid,
++								       const grub_guid_t *guid,
+ 								       grub_size_t *datasize_out,
+ 								       void **data_out,
+ 								       grub_efi_uint32_t *attributes);
+ grub_efi_status_t EXPORT_FUNC (grub_efi_get_variable) (const char *variable,
+-						       const grub_efi_guid_t *guid,
++						       const grub_guid_t *guid,
+ 						       grub_size_t *datasize_out,
+ 						       void **data_out);
+ grub_err_t
+ EXPORT_FUNC (grub_efi_set_variable_with_attributes) (const char *var,
+-				     const grub_efi_guid_t *guid,
++				     const grub_guid_t *guid,
+ 				     void *data,
+ 				     grub_size_t datasize,
+ 				     grub_efi_uint32_t attributes);
+ grub_err_t
+ EXPORT_FUNC (grub_efi_set_variable) (const char *var,
+-				     const grub_efi_guid_t *guid,
++				     const grub_guid_t *guid,
+ 				     void *data,
+ 				     grub_size_t datasize);
+ int
+diff --git a/include/grub/efiemu/efiemu.h b/include/grub/efiemu/efiemu.h
+index 5325e5839..caf0b505f 100644
+--- a/include/grub/efiemu/efiemu.h
++++ b/include/grub/efiemu/efiemu.h
+@@ -176,26 +176,26 @@ grub_err_t grub_efiemu_loadcore_load (void);
+ struct grub_efiemu_configuration_table
+ {
+   struct grub_efiemu_configuration_table *next;
+-  grub_efi_guid_t guid;
++  grub_guid_t guid;
+   void * (*get_table) (void *data);
+   void (*unload) (void *data);
+   void *data;
+ };
+ struct grub_efiemu_configuration_table32
+ {
+-  grub_efi_packed_guid_t vendor_guid;
++  grub_guid_t vendor_guid;
+   grub_efi_uint32_t vendor_table;
+ } GRUB_PACKED;
+ typedef struct grub_efiemu_configuration_table32 grub_efiemu_configuration_table32_t;
+ struct grub_efiemu_configuration_table64
+ {
+-  grub_efi_packed_guid_t vendor_guid;
++  grub_guid_t vendor_guid;
+   grub_efi_uint64_t vendor_table;
+ } GRUB_PACKED;
+ typedef struct grub_efiemu_configuration_table64 grub_efiemu_configuration_table64_t;
+-grub_err_t grub_efiemu_unregister_configuration_table (grub_efi_guid_t guid);
++grub_err_t grub_efiemu_unregister_configuration_table (grub_guid_t guid);
+ grub_err_t
+-grub_efiemu_register_configuration_table (grub_efi_guid_t guid,
++grub_efiemu_register_configuration_table (grub_guid_t guid,
+ 					  void * (*get_table) (void *data),
+ 					  void (*unload) (void *data),
+ 					  void *data);
+diff --git a/include/grub/efiemu/runtime.h b/include/grub/efiemu/runtime.h
+index 36d2dedf4..c9ad9fdfa 100644
+--- a/include/grub/efiemu/runtime.h
++++ b/include/grub/efiemu/runtime.h
+@@ -29,7 +29,7 @@ struct grub_efiemu_ptv_rel
+ 
+ struct efi_variable
+ {
+-  grub_efi_packed_guid_t guid;
++  grub_guid_t guid;
+   grub_uint32_t namelen;
+   grub_uint32_t size;
+   grub_efi_uint32_t attributes;
+diff --git a/include/grub/types.h b/include/grub/types.h
+index 6d5dc5cda..c56ce9820 100644
+--- a/include/grub/types.h
++++ b/include/grub/types.h
+@@ -365,4 +365,13 @@ static inline void grub_set_unaligned64 (void *ptr, grub_uint64_t val)
+ # define grub_absolute_pointer(val) ((void *) (val))
+ #endif
+ 
++struct grub_guid
 +{
-+  grub_size_t len;
-+  grub_size_t len16;
++  grub_uint32_t data1;
++  grub_uint16_t data2;
++  grub_uint16_t data3;
++  grub_uint8_t data4[8];
++} GRUB_PACKED;
++typedef struct grub_guid grub_guid_t;
 +
-+  len = grub_strlen (str8);
-+
-+  /* Check for integer overflow */
-+  if (len > GRUB_SSIZE_MAX / GRUB_MAX_UTF16_PER_UTF8 - 1)
-+    {
-+      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("string too large"));
-+      *utf16_msg = NULL;
-+      return -1;
-+    }
-+
-+  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
-+
-+  *utf16_msg = grub_calloc (len16 + 1, sizeof (*utf16_msg[0]));
-+  if (*utf16_msg == NULL)
-+    return -1;
-+
-+  len16 = grub_utf8_to_utf16 (*utf16_msg, len16, (grub_uint8_t *) str8, len, NULL);
-+
-+  if (last_position)
-+    *last_position = *utf16_msg + len16;
-+
-+  return len16;
-+}
-+
-+
- #if BOOT_TIME_STATS
- 
- #include <grub/time.h>
-diff --git a/include/grub/misc.h b/include/grub/misc.h
-index 6c9d56de9..1b35a167f 100644
---- a/include/grub/misc.h
-+++ b/include/grub/misc.h
-@@ -529,4 +529,7 @@ void EXPORT_FUNC(grub_real_boot_time) (const char *file,
- 
- #define grub_log2ull(n) (GRUB_TYPE_BITS (grub_uint64_t) - __builtin_clzll (n) - 1)
- 
-+grub_ssize_t
-+EXPORT_FUNC(grub_utf8_to_utf16_alloc) (const char *str8, grub_uint16_t **utf16_msg, grub_uint16_t **last_position);
-+
- #endif /* ! GRUB_MISC_HEADER */
+ #endif /* ! GRUB_TYPES_HEADER */
 -- 
 2.39.2
 
