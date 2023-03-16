@@ -1,45 +1,81 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pcpHI-0001OO-DS
-	for mharc-grub-devel@gnu.org; Thu, 16 Mar 2023 11:12:28 -0400
+	id 1pcumn-0001ve-KT
+	for mharc-grub-devel@gnu.org; Thu, 16 Mar 2023 17:05:22 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pcpHF-0001O5-Qn
- for grub-devel@gnu.org; Thu, 16 Mar 2023 11:12:25 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pcpHD-0003G9-Vb
- for grub-devel@gnu.org; Thu, 16 Mar 2023 11:12:25 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60544 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S82887AbjCPOzN (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 16 Mar 2023 15:55:13 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 16 Mar 2023 15:55:11 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: Peter Jones <pjones@redhat.com>,
- Robbie Harwood <rharwood@redhat.com>, grub-devel@gnu.org
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1pcumf-0001vF-An
+ for grub-devel@gnu.org; Thu, 16 Mar 2023 17:05:13 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
+ id 1pcumd-0007rH-5P
+ for grub-devel@gnu.org; Thu, 16 Mar 2023 17:05:13 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1679000708;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=oPzAn+HIWmn9cxGOPBcdufBA4jF6+1YtwbNsCagDnVM=;
+ b=DRiTLiMUQ1jrJ7F9DnEDGcvg+G+BHQjmpm+dklcCgk4/56eRbcgiPFKb5B2/dV+RheWDFj
+ X5fqsc9L0QY+/3dGtye/R6a7aUMBmHbPcfGFuOv21Bf4RUEFzpIEqJLzIdtpev4Dtlcfgt
+ Tg1Cegd52tIoBoMswNICpp5pBTNHTGI=
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
+ [209.85.219.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-595-94d5I-4TP7KZBZ-kLKcQjg-1; Thu, 16 Mar 2023 17:05:07 -0400
+X-MC-Unique: 94d5I-4TP7KZBZ-kLKcQjg-1
+Received: by mail-qv1-f71.google.com with SMTP id
+ a15-20020a0562140c2f00b005ad28a23cffso1745482qvd.6
+ for <grub-devel@gnu.org>; Thu, 16 Mar 2023 14:05:06 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112; t=1679000706;
+ h=mime-version:message-id:date:references:in-reply-to:subject:cc:to
+ :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=oPzAn+HIWmn9cxGOPBcdufBA4jF6+1YtwbNsCagDnVM=;
+ b=u3yBl+x+pBmI9+5pJ6V1MVzHZLd+zRKHX5c1mtDdUhmkpu2e1A0C21qDHDpfBeFcSj
+ oJRZQop9V+rneOugDAfmkjogaoMtLvMLjf1HiRCl05T0YH00/sNoEBvntnT5AOwUy7tL
+ SwP4HvuoODoP0Fs4OhrX/f6Q5NpvnSUu9ADQ7a7787+oivTsGwEc+6yp/S7KfQBY4G93
+ Vr0gQJX/cc+GKdTSc67zsW9cqVA0jZ+Wy/lfC+2Vy8pS488wDcJ6PAPn2m71PjMkAPGT
+ c4O1g/qG24z2i+LzcjHjuFJj6pgYu1TmlsKNqFIFhbTfcI6Frg59Zp5TPrFW08iJQqRm
+ 0FpA==
+X-Gm-Message-State: AO0yUKX2PICj5vBVeIT3PnKcwTtfMK7mikEXI86Mq1GsLlYPup4DB1I2
+ oTmKf9iwtLkYs5tQMn/8YQ+LRU7gvT/Rn6uvfKuorHmwPA/1F0EZgd85FulRp41t+KOx9G44lpG
+ xqLKr6yGEl6c=
+X-Received: by 2002:a05:6214:1241:b0:5a7:a434:c300 with SMTP id
+ r1-20020a056214124100b005a7a434c300mr25695942qvv.15.1679000706375; 
+ Thu, 16 Mar 2023 14:05:06 -0700 (PDT)
+X-Google-Smtp-Source: AK7set+yQeWin1rk3adXDTt9masGEF4rUMt3fSIVEzowoq6c5Z1tOYHepQRQXowyK55FaeqHxmBLKg==
+X-Received: by 2002:a05:6214:1241:b0:5a7:a434:c300 with SMTP id
+ r1-20020a056214124100b005a7a434c300mr25695904qvv.15.1679000705965; 
+ Thu, 16 Mar 2023 14:05:05 -0700 (PDT)
+Received: from localhost ([2600:4040:5204:6800:da7c:a2cd:3b13:a673])
+ by smtp.gmail.com with ESMTPSA id
+ e12-20020a05620a014c00b0073b27323c6dsm251039qkn.136.2023.03.16.14.05.05
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 16 Mar 2023 14:05:05 -0700 (PDT)
+From: Robbie Harwood <rharwood@redhat.com>
+To: Glenn Washburn <development@efficientek.com>, grub-devel@gnu.org, Daniel
+ Kiper <dkiper@net-space.pl>
+Cc: Peter Jones <pjones@redhat.com>
 Subject: Re: [RFC PATCH] gdb: Add more support for debugging on EFI platforms
-Message-ID: <20230316145511.wlwko3nmhwg37oxg@tomti.i.net-space.pl>
+In-Reply-To: <ba731f54-bb4f-5fee-66e9-efee34d120df@efficientek.com>
 References: <20230227213526.2379718-1-development@efficientek.com>
  <jlgzg8lpm2z.fsf@redhat.com>
- <26ffb698-9dc5-405c-b916-5a84218f0fd2@uncooperative.org>
- <20230313122721.6tnkx4zmvxlwqr4e@tomti.i.net-space.pl>
- <f504d3d5-64a3-fa51-1abb-aba04a1c31e6@efficientek.com>
+ <ba731f54-bb4f-5fee-66e9-efee34d120df@efficientek.com>
+Date: Thu, 16 Mar 2023 17:05:02 -0400
+Message-ID: <jlgttyk8l1d.fsf@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <f504d3d5-64a3-fa51-1abb-aba04a1c31e6@efficientek.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+Content-Type: multipart/signed; boundary="=-=-=";
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -53,78 +89,140 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Mar 2023 15:12:26 -0000
+X-List-Received-Date: Thu, 16 Mar 2023 21:05:15 -0000
 
-On Wed, Mar 15, 2023 at 03:11:05AM +0000, Glenn Washburn wrote:
-> On 3/13/23 12:27, Daniel Kiper wrote:
-> > On Fri, Mar 10, 2023 at 03:27:13PM -0500, Peter Jones wrote:
-> > > On Thu, Mar 09, 2023 at 06:00:04PM -0500, Robbie Harwood wrote:
-> > > > Glenn Washburn <development@efficientek.com> writes:
-> > > > >   2. Why should the load command not be printed when secure boot is enabled?
-> > > > >     * This was also requested by Daniel, I assume because of infomation leakage
-> > > > >       that may be a security concern.
-> > > >
-> > > > I seem to have also missed Daniel's reply about this earlier, which was:
-> > > >
-> > > > > > I think leaking info about the GRUB image addresses on the Secure
-> > > > > > Boot enabled systems is not the best idea. Or do you think having
-> > > > > > this feature enabled by default overweight potential dangers coming
-> > > > > > from its misuse?
-> > > >
-> > > > I don't know how these could help an attacker.  They'd need access to
-> > > > console out to retrieve the values, and some way to send input... and
-> > > > that's basically physical presence: at the very least, if they have
-> > > > those, I imagine they'd just edit the menu entries, or drop to the grub
-> > > > shell.
-> > >
-> > > I'd like to also point out that we currently don't have anything like
-> > > ASLR in the pre-boot space, nor much hope of meaningfully getting it,
-> > > and typically have an identity memory mapped.  So, a serious attacker
-> > > can take a workflow like:
-> > >
-> > > 1) make a rough guess what kind of system they're attacking - vendor,
-> > >     product line, minimum memory size, etc.
-> > > 2) get two or three similar machines on ebay
-> > > 3) build a certificate chain that's got the exact same topology and cert
-> > >     sizes as the real one
-> > > 4) enroll that the normal way
-> > > 5) rebuild the grub binary with the "should we print this line" test
-> > >     inverted, so it's literally 1 bit different (i.e. jz -> jnz)
-> > > 6) sign it
-> > > 7) watch the load patterns on each of those machines and build a pretty
-> > >     simple model for candidate addresses
-> > > 8) try them all when trying to exploit whatever bug they've found,
-> > >     either on individual attempts or possibly multiple at once if
-> > >     they're clever
-> > >
-> > > If they're also using the shotgun method of identifying targets - i.e.
-> > > they've already used some other technique to get root on a bunch of
-> > > machines and now they're trying to escalate however many they can to
-> > > have Secure Boot breakouts - they're going to have a fair degree of
-> > > success with this method, and hiding the addresses will be an incredibly
-> > > minor speed bump for them.
-> > >
-> > > I think worrying about exposing load addresses on the console with open
-> > > source firmware and no ASLR is not worth the trouble.
-> >
-> > Good points! I was thinking about using lsefimmap to leak info about
-> > memory usage. Of course this does not directly shows you GRUB memory
-> > allocations but it is enough to infer them by comparison of lists of
-> > memory regions with and without the GRUB. So, taking into account above
-> > it looks printing the GRUB load address does not give potential attacker
-> > much advantage and we can print the load address unconditionally. Until
-> > I do not hear otherwise...
+--=-=-=
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
+
+Glenn Washburn <development@efficientek.com> writes:
+
+> On 3/9/23 23:00, Robbie Harwood wrote:
+>> Glenn Washburn <development@efficientek.com> writes:
+>>=20
+>>> If the configure option --enable-efi-debug is given, then enable the
+>>> printing early in EFI startup of the command needed to load symbols for
+>>> the GRUB EFI kernel. This is needed because EFI firmware determines whe=
+re
+>>> to load the GRUB EFI at runtime, and so the relevant addresses are not
+>>> known ahead of time. This is not printed when secure boot is enabled.
+>>>
+>>> The command is a custom command defined in the gdb_grub GDB script. So
+>>> GDB should be started with the script as an argument to the -x option or
+>>> sourced into an active GDB session before running the outputted command.
+>>>
+>>> Also a command named "gdbinfo" is enabled which allows the user to print
+>>> the gdb command string on-demand, which can be valuable as the printing
+>>> early in EFI startup is quickly replaced by other text. So if using a
+>>> physical screen it may appear too briefly to be registered.
+>>>
+>>> Co-developed-by: Peter Jones <pjones@redhat.com>
+>>> Signed-off-by: Glenn Washburn <development@efficientek.com>
+>>> ---
+>>> This is patch 9 from the v6 "GDB script fixes and improvements" series,=
+ with
+>>> one modification. Now the gdbinfo command will print the gdb load comma=
+nd
+>>> even when the configure option is not enabled (though still not when lo=
+ckdown
+>>> is enabled).
+>>>
+>>> Robbie had 2 concerns with the last patch.
+>>>
+>>>   1. Does this need to be configurable?
+>>>     * I responded that this was requested by Daniel because of concerns=
+ about
+>>>       it breaking silent boot and it seemed reasonable to me, but that =
+I don't
+>>>       have a strong opinion. I've left it configurable until Dnaiel wei=
+ghs in.
+>>=20
+>> Yeah, I think these concerns are valid.  The version in the rhboot
+>> tree gates printing on an env var.  Right now, it seems to me that:
+>>=20
+>> - we want it to be default-off because silent boot
 >
-> Ok, so I'm understanding that I can move the printing of the gdb command out
-> of the !secureboot condition and have it always print. I'm also
+> I understand you to be talking about a default-off at runtime, not
+> built time. Right now there is a configure option which defaults to
+> off, is this acceptable?
 
-Modulo silent boot... I hope Robbie help us to define how exactly it
-should work.
+Indeed, I'm talking about runtime configurability.  Build-time
+configurability means it's either always on (bad) or we have to rebuild
+in order to debug (annoying, interacts poorly with scureboot).
 
-> understanding that I should not disable the gdbinfo command in lockdown
-> mode, correct?
+>> - we want to have the ability to reenable without rebuilding because
+>>    secureboot, convenience, etc.
+>
+> This would be great, but how do you propose that this would work? This=20
+> patch will print very early in EFI init. We can't use GRUB variables. We=
+=20
+> probably could use EFI variables, but this needs to be well defined (and=
+=20
+> not by me, since I don't have this requirement). I'm not sure if the=20
+> GRUB env block is available at this point, but that might be an option.
+>
+> Can you point me to RH's patch you've referred to? Does it meet this=20
+> requirement, and if so how?
 
-Yep!
+I thought you were basing your work off it, given the "Co-developed-by"
+and your review on v1:
+https://lists.gnu.org/archive/html/grub-devel/2021-10/msg00076.html
 
-Daniel
+(v2 was
+https://lists.gnu.org/archive/html/grub-devel/2021-11/msg00006.html and
+the versions we're shipping are
+https://github.com/rhboot/grub2/commit/93803e83135e074ed5a3e7f67af22538896d=
+befe
+and
+https://github.com/rhboot/grub2/commit/c314270222b4adffa16840e3ca764d793e93=
+a0e8
+)
+
+As you say, the grub env block isn't available (module loading happens
+before filesystems).  We have an additional patch that allows the use of
+an EFI variable for setting grubenv:
+https://github.com/rhboot/grub2/commit/22a11bfa59ff8f239cfe8698274281bc9196=
+73dc
+which lets one do e.g.
+
+    grub2-editenv ./grubenv set debug=3Dgdb,modules,dl
+    { printf '\x07\x00\x00\x00' ; cat ./grubenv ; } > GRUB_ENV-91376aff-cba=
+6-42be-949d-06fde81128e8
+    cp GRUB_ENV-91376aff-cba6-42be-949d-06fde81128e8 /sys/firmware/efi/efiv=
+ars/
+
+and then have configuration for the next boot.  Javier informally
+proposed this to the list a few years ago for ZFS-related things:
+https://lists.gnu.org/archive/html/grub-devel/2020-02/msg00045.html but
+I don't think it was ever followed up on, possibly because ZFS is not
+one of our use cases :)
+
+I'm happy to formally propose it, or feel free to include/adapt it if
+it's helpful to you, etc..
+
+Be well,
+=2D-Robbie
+
+--=-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmQThH4UHHJoYXJ3b29k
+QHJlZGhhdC5jb20ACgkQJTL5F2qVpEIIhQ/7B2CckhwUJ/5eqgSA8wx1ck6OCQwu
+Prw5JI4ba+lnDnTVSr182+rMUWFcqAMYh9AZn2iUaUH8pGE9yNnoKttsVOOkp1/0
+0mTB+BfwSassl3kZi0O+KAa7DjqJc6bTnWTbY+DZq93zIl6lJPHx7bWKqQFM8HsX
+IFyHAQOPlTu/PsXAQsmY+9AZmMDObh/CiDzjdxQpWVS7JkIvz2kgGmSM0ycNlhcd
++wPeH/2FlfFdNa+S95jBM12o9LffQAUeRMk2Qr73NYyv/3P3dg2uImAo/BS6sAYc
+HAqVHDhGRf5ov6xQ1JNuHy1Xvbv1sNIcV1GhHOPkdH5MUsWoUZOBDjB6exJFAKu7
+EQQ14mosHPHstNwHNqNZ/8mPeSO087tsjvRj+VciheqlipySBH3w6F3x8e+v2RaC
+ikM9UCcSonrluDsvgQCXExcL8zc0OgtE0GDIl1NEqwjHnVJiCZpJbYhd0cr5ygZ7
+PjAlK4b10qYe5EEIprmlfij16OULyWvXVK1m63swbSqOVUqW5nodapaF0E7E1v6D
+gRLlCLS69OheOY4kfm46/Xq3lC1y2PK2UNGpx5jyxbVq29L0rgpcJ9RVrFDXf7Od
+oHUe69sOdKQEWktOUXFwXG7MDkNHnYDp2zE7lACMpZflmFQsqAcSq5HdMnPOW8+y
+J7nwzefbEhPyXyk=
+=//Xt
+-----END PGP SIGNATURE-----
+--=-=-=--
+
 
