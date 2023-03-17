@@ -1,82 +1,95 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pcumn-0001ve-KT
-	for mharc-grub-devel@gnu.org; Thu, 16 Mar 2023 17:05:22 -0400
+	id 1pd6Yp-0001lB-Dn
+	for mharc-grub-devel@gnu.org; Fri, 17 Mar 2023 05:39:43 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1pcumf-0001vF-An
- for grub-devel@gnu.org; Thu, 16 Mar 2023 17:05:13 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <avnish@linux.vnet.ibm.com>)
+ id 1pd6Yo-0001l3-MY
+ for grub-devel@gnu.org; Fri, 17 Mar 2023 05:39:42 -0400
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1pcumd-0007rH-5P
- for grub-devel@gnu.org; Thu, 16 Mar 2023 17:05:13 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1679000708;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=oPzAn+HIWmn9cxGOPBcdufBA4jF6+1YtwbNsCagDnVM=;
- b=DRiTLiMUQ1jrJ7F9DnEDGcvg+G+BHQjmpm+dklcCgk4/56eRbcgiPFKb5B2/dV+RheWDFj
- X5fqsc9L0QY+/3dGtye/R6a7aUMBmHbPcfGFuOv21Bf4RUEFzpIEqJLzIdtpev4Dtlcfgt
- Tg1Cegd52tIoBoMswNICpp5pBTNHTGI=
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
- [209.85.219.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-595-94d5I-4TP7KZBZ-kLKcQjg-1; Thu, 16 Mar 2023 17:05:07 -0400
-X-MC-Unique: 94d5I-4TP7KZBZ-kLKcQjg-1
-Received: by mail-qv1-f71.google.com with SMTP id
- a15-20020a0562140c2f00b005ad28a23cffso1745482qvd.6
- for <grub-devel@gnu.org>; Thu, 16 Mar 2023 14:05:06 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112; t=1679000706;
- h=mime-version:message-id:date:references:in-reply-to:subject:cc:to
- :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=oPzAn+HIWmn9cxGOPBcdufBA4jF6+1YtwbNsCagDnVM=;
- b=u3yBl+x+pBmI9+5pJ6V1MVzHZLd+zRKHX5c1mtDdUhmkpu2e1A0C21qDHDpfBeFcSj
- oJRZQop9V+rneOugDAfmkjogaoMtLvMLjf1HiRCl05T0YH00/sNoEBvntnT5AOwUy7tL
- SwP4HvuoODoP0Fs4OhrX/f6Q5NpvnSUu9ADQ7a7787+oivTsGwEc+6yp/S7KfQBY4G93
- Vr0gQJX/cc+GKdTSc67zsW9cqVA0jZ+Wy/lfC+2Vy8pS488wDcJ6PAPn2m71PjMkAPGT
- c4O1g/qG24z2i+LzcjHjuFJj6pgYu1TmlsKNqFIFhbTfcI6Frg59Zp5TPrFW08iJQqRm
- 0FpA==
-X-Gm-Message-State: AO0yUKX2PICj5vBVeIT3PnKcwTtfMK7mikEXI86Mq1GsLlYPup4DB1I2
- oTmKf9iwtLkYs5tQMn/8YQ+LRU7gvT/Rn6uvfKuorHmwPA/1F0EZgd85FulRp41t+KOx9G44lpG
- xqLKr6yGEl6c=
-X-Received: by 2002:a05:6214:1241:b0:5a7:a434:c300 with SMTP id
- r1-20020a056214124100b005a7a434c300mr25695942qvv.15.1679000706375; 
- Thu, 16 Mar 2023 14:05:06 -0700 (PDT)
-X-Google-Smtp-Source: AK7set+yQeWin1rk3adXDTt9masGEF4rUMt3fSIVEzowoq6c5Z1tOYHepQRQXowyK55FaeqHxmBLKg==
-X-Received: by 2002:a05:6214:1241:b0:5a7:a434:c300 with SMTP id
- r1-20020a056214124100b005a7a434c300mr25695904qvv.15.1679000705965; 
- Thu, 16 Mar 2023 14:05:05 -0700 (PDT)
-Received: from localhost ([2600:4040:5204:6800:da7c:a2cd:3b13:a673])
- by smtp.gmail.com with ESMTPSA id
- e12-20020a05620a014c00b0073b27323c6dsm251039qkn.136.2023.03.16.14.05.05
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 16 Mar 2023 14:05:05 -0700 (PDT)
-From: Robbie Harwood <rharwood@redhat.com>
-To: Glenn Washburn <development@efficientek.com>, grub-devel@gnu.org, Daniel
- Kiper <dkiper@net-space.pl>
-Cc: Peter Jones <pjones@redhat.com>
-Subject: Re: [RFC PATCH] gdb: Add more support for debugging on EFI platforms
-In-Reply-To: <ba731f54-bb4f-5fee-66e9-efee34d120df@efficientek.com>
-References: <20230227213526.2379718-1-development@efficientek.com>
- <jlgzg8lpm2z.fsf@redhat.com>
- <ba731f54-bb4f-5fee-66e9-efee34d120df@efficientek.com>
-Date: Thu, 16 Mar 2023 17:05:02 -0400
-Message-ID: <jlgttyk8l1d.fsf@redhat.com>
+ (Exim 4.90_1) (envelope-from <avnish@linux.vnet.ibm.com>)
+ id 1pd6Yl-0007qf-8M
+ for grub-devel@gnu.org; Fri, 17 Mar 2023 05:39:42 -0400
+Received: from pps.filterd (m0127361.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
+ 32H9FToQ020265; Fri, 17 Mar 2023 09:39:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
+ h=from : to : cc : subject
+ : date : message-id : mime-version : content-transfer-encoding; s=pp1;
+ bh=1G44gmiFPzIYghKoAn+fJlsqhqTgNeyifqaPack2bQg=;
+ b=VHFWcvipcjzQL7erracJyDvKFX5ap0xo72/Qja4/QHWUFETvcLliTccg/DmazBojTco4
+ ZisPTUwJnb69zKf8Bq09QkyTDKiOInZR+AbT6kacbO9tKFoJJuLE6Gj9BaMlcROtD5uU
+ Wz/Jbbl46C1LNI2WZQzDFxGtYrJ4bG3LtXiH59Zs809U0pjwzqapORRf6jMgUXRmq2+O
+ HSgPeCMD2eghHfGG+RNi/k7Ay39SINwkt/SRh2PRJEkMc94KqPEeBwaNUjZcxuBgeBbM
+ 1qO7dcbhHOzOY3qGtPksi+Z+j5Ohw/LpJVbWgQeWS1K+WiAhTQoWv3M/n82jWJEIz+I0 7A== 
+Received: from pps.reinject (localhost [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3pcjfhn3jd-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Fri, 17 Mar 2023 09:39:36 +0000
+Received: from m0127361.ppops.net (m0127361.ppops.net [127.0.0.1])
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 32H9bG9g020012;
+ Fri, 17 Mar 2023 09:39:35 GMT
+Received: from ppma03ams.nl.ibm.com (62.31.33a9.ip4.static.sl-reverse.com
+ [169.51.49.98])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3pcjfhn3hs-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Fri, 17 Mar 2023 09:39:35 +0000
+Received: from pps.filterd (ppma03ams.nl.ibm.com [127.0.0.1])
+ by ppma03ams.nl.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 32H68itT015634;
+ Fri, 17 Mar 2023 09:39:33 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+ by ppma03ams.nl.ibm.com (PPS) with ESMTPS id 3pbsf3hyj8-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Fri, 17 Mar 2023 09:39:33 +0000
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com
+ [10.20.54.101])
+ by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 32H9dV4830081422
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Fri, 17 Mar 2023 09:39:31 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 4FA3C2004B;
+ Fri, 17 Mar 2023 09:39:31 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 1C1DE20043;
+ Fri, 17 Mar 2023 09:39:29 +0000 (GMT)
+Received: from li-5fd77d4c-2a67-11b2-a85c-de894c326bed.in.ibm.com (unknown
+ [9.109.242.131])
+ by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+ Fri, 17 Mar 2023 09:39:28 +0000 (GMT)
+From: Avnish Chouhan <avnish@linux.vnet.ibm.com>
+To: grub-devel@gnu.org
+Cc: brking@linux.vnet.ibm.com, mchauras@linux.vnet.ibm.com,
+ mamatha4@linux.vnet.ibm.com, meghanaprakash@in.ibm.com,
+ rharwood@redhat.com, mlewando@redhat.com, mchang@suse.com,
+ msuchanek@suse.com, Avnish Chouhan <avnish@linux.vnet.ibm.com>
+Subject: [PATCH] ieee1275 : extended support in options vector5
+Date: Fri, 17 Mar 2023 15:08:11 +0530
+Message-Id: <20230317093811.23906-1-avnish@linux.vnet.ibm.com>
+X-Mailer: git-send-email 2.31.1
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=rharwood@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: nVMLrMd2F5Ux4w728jXt21lsloW9m8_3
+X-Proofpoint-ORIG-GUID: Pv6WJsYFWFy_UAO1ppGOF6vj5uAggB1F
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.254,Aquarius:18.0.942,Hydra:6.0.573,FMLib:17.11.170.22
+ definitions=2023-03-17_04,2023-03-16_02,2023-02-09_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 suspectscore=0
+ priorityscore=1501 bulkscore=0 lowpriorityscore=0 adultscore=0
+ impostorscore=0 mlxscore=0 malwarescore=0 spamscore=0 phishscore=0
+ mlxlogscore=999 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2303150002 definitions=main-2303170061
+Received-SPF: none client-ip=148.163.158.5;
+ envelope-from=avnish@linux.vnet.ibm.com; helo=mx0b-001b2d01.pphosted.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_MSPIKE_H2=-0.001,
+ SPF_HELO_NONE=0.001, SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -89,140 +102,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Mar 2023 21:05:15 -0000
+X-List-Received-Date: Fri, 17 Mar 2023 09:39:42 -0000
 
---=-=-=
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+This patch enables the multiple options in Options Vector5.
 
-Glenn Washburn <development@efficientek.com> writes:
+Signed-off-by: Avnish Chouhan <avnish@linux.vnet.ibm.com>
+Reviewed-by: Brian King <brking@linux.vnet.ibm.com>
+---
+ grub-core/kern/ieee1275/init.c | 43 ++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 42 insertions(+), 1 deletion(-)
 
-> On 3/9/23 23:00, Robbie Harwood wrote:
->> Glenn Washburn <development@efficientek.com> writes:
->>=20
->>> If the configure option --enable-efi-debug is given, then enable the
->>> printing early in EFI startup of the command needed to load symbols for
->>> the GRUB EFI kernel. This is needed because EFI firmware determines whe=
-re
->>> to load the GRUB EFI at runtime, and so the relevant addresses are not
->>> known ahead of time. This is not printed when secure boot is enabled.
->>>
->>> The command is a custom command defined in the gdb_grub GDB script. So
->>> GDB should be started with the script as an argument to the -x option or
->>> sourced into an active GDB session before running the outputted command.
->>>
->>> Also a command named "gdbinfo" is enabled which allows the user to print
->>> the gdb command string on-demand, which can be valuable as the printing
->>> early in EFI startup is quickly replaced by other text. So if using a
->>> physical screen it may appear too briefly to be registered.
->>>
->>> Co-developed-by: Peter Jones <pjones@redhat.com>
->>> Signed-off-by: Glenn Washburn <development@efficientek.com>
->>> ---
->>> This is patch 9 from the v6 "GDB script fixes and improvements" series,=
- with
->>> one modification. Now the gdbinfo command will print the gdb load comma=
-nd
->>> even when the configure option is not enabled (though still not when lo=
-ckdown
->>> is enabled).
->>>
->>> Robbie had 2 concerns with the last patch.
->>>
->>>   1. Does this need to be configurable?
->>>     * I responded that this was requested by Daniel because of concerns=
- about
->>>       it breaking silent boot and it seemed reasonable to me, but that =
-I don't
->>>       have a strong opinion. I've left it configurable until Dnaiel wei=
-ghs in.
->>=20
->> Yeah, I think these concerns are valid.  The version in the rhboot
->> tree gates printing on an env var.  Right now, it seems to me that:
->>=20
->> - we want it to be default-off because silent boot
->
-> I understand you to be talking about a default-off at runtime, not
-> built time. Right now there is a configure option which defaults to
-> off, is this acceptable?
-
-Indeed, I'm talking about runtime configurability.  Build-time
-configurability means it's either always on (bad) or we have to rebuild
-in order to debug (annoying, interacts poorly with scureboot).
-
->> - we want to have the ability to reenable without rebuilding because
->>    secureboot, convenience, etc.
->
-> This would be great, but how do you propose that this would work? This=20
-> patch will print very early in EFI init. We can't use GRUB variables. We=
-=20
-> probably could use EFI variables, but this needs to be well defined (and=
-=20
-> not by me, since I don't have this requirement). I'm not sure if the=20
-> GRUB env block is available at this point, but that might be an option.
->
-> Can you point me to RH's patch you've referred to? Does it meet this=20
-> requirement, and if so how?
-
-I thought you were basing your work off it, given the "Co-developed-by"
-and your review on v1:
-https://lists.gnu.org/archive/html/grub-devel/2021-10/msg00076.html
-
-(v2 was
-https://lists.gnu.org/archive/html/grub-devel/2021-11/msg00006.html and
-the versions we're shipping are
-https://github.com/rhboot/grub2/commit/93803e83135e074ed5a3e7f67af22538896d=
-befe
-and
-https://github.com/rhboot/grub2/commit/c314270222b4adffa16840e3ca764d793e93=
-a0e8
-)
-
-As you say, the grub env block isn't available (module loading happens
-before filesystems).  We have an additional patch that allows the use of
-an EFI variable for setting grubenv:
-https://github.com/rhboot/grub2/commit/22a11bfa59ff8f239cfe8698274281bc9196=
-73dc
-which lets one do e.g.
-
-    grub2-editenv ./grubenv set debug=3Dgdb,modules,dl
-    { printf '\x07\x00\x00\x00' ; cat ./grubenv ; } > GRUB_ENV-91376aff-cba=
-6-42be-949d-06fde81128e8
-    cp GRUB_ENV-91376aff-cba6-42be-949d-06fde81128e8 /sys/firmware/efi/efiv=
-ars/
-
-and then have configuration for the next boot.  Javier informally
-proposed this to the list a few years ago for ZFS-related things:
-https://lists.gnu.org/archive/html/grub-devel/2020-02/msg00045.html but
-I don't think it was ever followed up on, possibly because ZFS is not
-one of our use cases :)
-
-I'm happy to formally propose it, or feel free to include/adapt it if
-it's helpful to you, etc..
-
-Be well,
-=2D-Robbie
-
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQJIBAEBCgAyFiEEA5qc6hnelQjDaHWqJTL5F2qVpEIFAmQThH4UHHJoYXJ3b29k
-QHJlZGhhdC5jb20ACgkQJTL5F2qVpEIIhQ/7B2CckhwUJ/5eqgSA8wx1ck6OCQwu
-Prw5JI4ba+lnDnTVSr182+rMUWFcqAMYh9AZn2iUaUH8pGE9yNnoKttsVOOkp1/0
-0mTB+BfwSassl3kZi0O+KAa7DjqJc6bTnWTbY+DZq93zIl6lJPHx7bWKqQFM8HsX
-IFyHAQOPlTu/PsXAQsmY+9AZmMDObh/CiDzjdxQpWVS7JkIvz2kgGmSM0ycNlhcd
-+wPeH/2FlfFdNa+S95jBM12o9LffQAUeRMk2Qr73NYyv/3P3dg2uImAo/BS6sAYc
-HAqVHDhGRf5ov6xQ1JNuHy1Xvbv1sNIcV1GhHOPkdH5MUsWoUZOBDjB6exJFAKu7
-EQQ14mosHPHstNwHNqNZ/8mPeSO087tsjvRj+VciheqlipySBH3w6F3x8e+v2RaC
-ikM9UCcSonrluDsvgQCXExcL8zc0OgtE0GDIl1NEqwjHnVJiCZpJbYhd0cr5ygZ7
-PjAlK4b10qYe5EEIprmlfij16OULyWvXVK1m63swbSqOVUqW5nodapaF0E7E1v6D
-gRLlCLS69OheOY4kfm46/Xq3lC1y2PK2UNGpx5jyxbVq29L0rgpcJ9RVrFDXf7Od
-oHUe69sOdKQEWktOUXFwXG7MDkNHnYDp2zE7lACMpZflmFQsqAcSq5HdMnPOW8+y
-J7nwzefbEhPyXyk=
-=//Xt
------END PGP SIGNATURE-----
---=-=-=--
+diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
+index 7337e28..6f0eeee 100644
+--- a/grub-core/kern/ieee1275/init.c
++++ b/grub-core/kern/ieee1275/init.c
+@@ -72,6 +72,42 @@ extern char _end[];
+ grub_addr_t grub_ieee1275_original_stack;
+ #endif
+ 
++/* Options vector5 properties */
++
++#define LPAR                0x80
++#define SPLPAR              0x40
++#define DYN_RCON_MEM        0x20
++#define LARGE_PAGES         0x10
++#define DONATE_DCPU_CLS     0x2
++#define PCI_EXP             0x1
++#define BYTE2               (LPAR | SPLPAR | DYN_RCON_MEM | LARGE_PAGES | DONATE_DCPU_CLS | PCI_EXP)
++
++#define CMOC                0x80
++#define EXT_CMO             0x40
++#define CMO                 (CMOC | EXT_CMO)
++
++#define ASSOC_REF           0x80
++#define AFFINITY            0x40
++#define NUMA                0x20
++#define ASSOCIATIVITY       (ASSOC_REF | AFFINITY | NUMA)
++
++#define HOTPLUG_INTRPT      0x4
++#define HPT_RESIZE          0x1
++#define BIN_OPTS            (HOTPLUG_INTRPT | HPT_RESIZE)
++
++#define MAX_CPU             256
++
++#define PFO_HWRNG           0x80000000
++#define PFO_HW_COMP         0x40000000
++#define PFO_ENCRYPT         0x20000000
++#define PLATFORM_FACILITIES (PFO_HWRNG | PFO_HW_COMP | PFO_ENCRYPT)
++
++#define SUB_PROCESSORS      1
++
++#define DY_MEM_V2           0x80
++#define DRC_INFO            0x40
++#define BYTE22              (DY_MEM_V2 | DRC_INFO)
++
+ void
+ grub_exit (void)
+ {
+@@ -511,6 +547,11 @@ struct option_vector5
+   grub_uint8_t micro_checkpoint;
+   grub_uint8_t reserved0;
+   grub_uint32_t max_cpus;
++  grub_uint16_t base_PAPR;
++  grub_uint16_t mem_reference;
++  grub_uint32_t platform_facilities;
++  grub_uint8_t sub_processors;
++  grub_uint8_t byte22;
+ } GRUB_PACKED;
+ 
+ struct pvr_entry
+@@ -573,7 +614,7 @@ grub_ieee1275_ibm_cas (void)
+     .vec4 = 0x0001, /* set required minimum capacity % to the lowest value */
+     .vec5_size = 1 + sizeof (struct option_vector5) - 2,
+     .vec5 = {
+-      0, 192, 0, 128, 0, 0, 0, 0, 256
++      0, BYTE2, 0, CMO, ASSOCIATIVITY, BIN_OPTS, 0, 0, MAX_CPU, 0, 0, PLATFORM_FACILITIES, SUB_PROCESSORS, BYTE22
+     }
+   };
+ 
+-- 
+2.31.1
 
 
