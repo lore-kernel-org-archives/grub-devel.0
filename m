@@ -1,36 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pec6I-0005l2-Px
-	for mharc-grub-devel@gnu.org; Tue, 21 Mar 2023 09:32:30 -0400
+	id 1ped5Z-0007ub-1O
+	for mharc-grub-devel@gnu.org; Tue, 21 Mar 2023 10:35:49 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pec6G-0005kk-MV
- for grub-devel@gnu.org; Tue, 21 Mar 2023 09:32:28 -0400
+ id 1ped5X-0007uR-Rs
+ for grub-devel@gnu.org; Tue, 21 Mar 2023 10:35:47 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pec6F-0004l2-4V
- for grub-devel@gnu.org; Tue, 21 Mar 2023 09:32:28 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:34844 "EHLO
+ id 1ped5W-0005Sa-Bj
+ for grub-devel@gnu.org; Tue, 21 Mar 2023 10:35:47 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:35580 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2181581AbjCUNcK (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 21 Mar 2023 14:32:10 +0100
+ id S2181812AbjCUOfl (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 21 Mar 2023 15:35:41 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 21 Mar 2023 14:32:05 +0100
+Date: Tue, 21 Mar 2023 15:35:33 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Avnish Chouhan <avnish@linux.vnet.ibm.com>
-Cc: grub-devel@gnu.org, brking@linux.vnet.ibm.com,
- mchauras@linux.vnet.ibm.com, mamatha4@linux.vnet.ibm.com,
- meghanaprakash@in.ibm.com, rharwood@redhat.com,
- mlewando@redhat.com, mchang@suse.com, msuchanek@suse.com
-Subject: Re: [PATCH] ieee1275 : extended support in options vector5
-Message-ID: <20230321133205.zzdwhp73m4ech3zr@tomti.i.net-space.pl>
-References: <20230317093811.23906-1-avnish@linux.vnet.ibm.com>
+To: Michael Chang <mchang@suse.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v4] tpm: Disable tpm verifier if tpm is not present
+Message-ID: <20230321143533.3ch6pna3cnkfv65p@tomti.i.net-space.pl>
+References: <20230320101826.8539-1-mchang@suse.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20230317093811.23906-1-avnish@linux.vnet.ibm.com>
+In-Reply-To: <20230320101826.8539-1-mchang@suse.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -51,66 +48,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Mar 2023 13:32:28 -0000
+X-List-Received-Date: Tue, 21 Mar 2023 14:35:48 -0000
 
-On Fri, Mar 17, 2023 at 03:08:11PM +0530, Avnish Chouhan wrote:
-> This patch enables the multiple options in Options Vector5.
+On Mon, Mar 20, 2023 at 06:18:26PM +0800, Michael Chang via Grub-devel wrote:
+> When the TPM module is loaded, the verifier reads the entire file into
+> memory, measures and extends the hash, and uses the verified content as
+> a backing buffer for disk files. However, this process can result in a
+> high memory utilization cost per file operation, sometimes causing the
+> system to run out of memory, which can lead to boot failure. To address
+> this issue, previous patches have optimized memory management by
 
-May I ask you to add an explanation to the commit message why this patch
-is needed? Additionally, please name and, at least shortly, explain all
-added options.
+I would mention at least commit 887f98f0d (mm: Allow dynamically
+requesting additional memory regions) here.
 
-> Signed-off-by: Avnish Chouhan <avnish@linux.vnet.ibm.com>
-> Reviewed-by: Brian King <brking@linux.vnet.ibm.com>
-
-I have not seen Brian adding this in public. Please do not add any RBs
-which were never ever given in public.
-
-> ---
->  grub-core/kern/ieee1275/init.c | 43 ++++++++++++++++++++++++++++++++++++++++++-
->  1 file changed, 42 insertions(+), 1 deletion(-)
+> dynamically allocating heap space to maximize memory usage and reduce
+> the threat of memory exhaustion. But in some cases, problems may still
+> arise, such as when large ISO images are mounted using loopback or when
+> dealing with embedded systems with limited memory resources.
 >
-> diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
-> index 7337e28..6f0eeee 100644
-> --- a/grub-core/kern/ieee1275/init.c
-> +++ b/grub-core/kern/ieee1275/init.c
-> @@ -72,6 +72,42 @@ extern char _end[];
->  grub_addr_t grub_ieee1275_original_stack;
->  #endif
->
-> +/* Options vector5 properties */
-> +
-> +#define LPAR                0x80
-> +#define SPLPAR              0x40
-> +#define DYN_RCON_MEM        0x20
-> +#define LARGE_PAGES         0x10
-> +#define DONATE_DCPU_CLS     0x2
+> Unfortunately, the current implementation of the TPM module doesn't
+> allow for the elimination of the back buffer once it is loaded, even if
+> no TPM device is present or the device has been explicitly disabled.
+> This can lead to wasted memory. To solve this issue, a patch has been
+> developed to detect the TPM status at the time of loading and skip
+> verifier registration if the device is missing or deactivated. This
+> prevents the allocation of memory for a back buffer, avoiding wasted
+> memory when no real measure boot functionality is performed. This patch
+> also provides users with the option to disable the TPM device to free up
+> memory in scenarios where the system can't afford the high memory
+> utilization cost.
 
-s/0x2/0x02/
+The last sentence is confusing because it gives an impression the patch
+adds an option to the GRUB to "disable the TPM device". Which of course
+is not true. I expect you wanted to say something like that: "disabling
+the TPM device in the system reduces memory usage in the GRUB. This can
+be useful in scenarios where the system can't afford the high memory
+utilization cost and nobody cares about the measurements of loaded
+artifacts."
 
-> +#define PCI_EXP             0x1
-
-s/0x1/0x01/
-
-> +#define BYTE2               (LPAR | SPLPAR | DYN_RCON_MEM | LARGE_PAGES | DONATE_DCPU_CLS | PCI_EXP)
-> +
-> +#define CMOC                0x80
-> +#define EXT_CMO             0x40
-> +#define CMO                 (CMOC | EXT_CMO)
-> +
-> +#define ASSOC_REF           0x80
-> +#define AFFINITY            0x40
-> +#define NUMA                0x20
-> +#define ASSOCIATIVITY       (ASSOC_REF | AFFINITY | NUMA)
-> +
-> +#define HOTPLUG_INTRPT      0x4
-> +#define HPT_RESIZE          0x1
-
-Please add as many zeros as needed before [14] as above.
-
-And now I think I would split this patch into two. In the first patch
-I would convert existing plain numbers to constants. Then I would add
-new options in the second patch.
+Otherwise patch LGTM...
 
 Daniel
 
