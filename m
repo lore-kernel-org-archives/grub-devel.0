@@ -1,106 +1,110 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1peqJC-000445-5S
-	for mharc-grub-devel@gnu.org; Wed, 22 Mar 2023 00:42:46 -0400
+	id 1petYw-0002zj-P3
+	for mharc-grub-devel@gnu.org; Wed, 22 Mar 2023 04:11:14 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <MChang@suse.com>) id 1peqJA-00043v-TE
- for grub-devel@gnu.org; Wed, 22 Mar 2023 00:42:45 -0400
-Received: from mail-he1eur04on2070.outbound.protection.outlook.com
- ([40.107.7.70] helo=EUR04-HE1-obe.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1petYv-0002z5-F1
+ for grub-devel@gnu.org; Wed, 22 Mar 2023 04:11:13 -0400
+Received: from mail-ve1eur01on2044.outbound.protection.outlook.com
+ ([40.107.14.44] helo=EUR01-VE1-obe.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <MChang@suse.com>) id 1peqJ8-0005qS-Tt
- for grub-devel@gnu.org; Wed, 22 Mar 2023 00:42:44 -0400
+ (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1petYs-0002y4-Bf
+ for grub-devel@gnu.org; Wed, 22 Mar 2023 04:11:13 -0400
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=fHKkPdQLO4JxgMHqckbpgxnraXS2RtNtNY2T9up9YGCy/nVgb0ijiOn+a1Lj5sbLsKNkqgOzXr6kZDYv2wJSFOqjljrF/FLMHWHRvP9Ydt9iWgpGVgXbH4QvXxyqihnaGqL0a2Oq90D7sNQXFw5VGy/5C6m1tf+P5Ue+9ITCZC4PQO1jpGhRE/b/SUaNAliaxtVqQcTaHYeqzuTtQN7x3D+QsfjRvJCQInkAu5bmthW/i83IPIxD8sKC/AWbN30SQslMAcF4Vc49AFg+xogU29CCJIZ+iuuf6PM8lpgeJA46ZMaGIJoAKBbyRhNQ4T3NorVX/Qi1mOHknJinu5qh2Q==
+ b=STt0voDcOpUlayzUtVWiCO3+RpDSsQbSOneBKhg9N3mTmTxVrIouE6cETjforaVP90o0MyWupFM6IW5eEoml2yU55h8B9DcSv4RRR7xVYI0ZZHFYKD3NDSpXbRNhb9+l2BG3fCrcs1ZXs1/RLvoCVMmkS5CE8y1mmIoc5JHBuEQrqEJPWi7cfRorgdA+I28ypQjpcijTdntWzbUHfVE3IZEARdY6xh/WEYvOqGygjSC52oNN963rOqh33PO98Xe7AUueSCs8nOQ4fN3R4sXdxqy4JqWR2fyvwwSrfKNLTV4QRcHaaVA8/vGFBEwPEfbmMwaNaoBLSy4bukG1qEL/Iw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/B9FavlhKDHxf2PKJUay06pLGLwnCo+IThRVPhhBAMM=;
- b=M+iIRunBm39D1f/2GV1K2rFF976brWrWIRcUA8LUqB3AgKPnuuQq8QVO2bi2VF1BleAyWUAWpJBTgnkhKwz2oF7TGOCNfqlvADIKig6KRTQoHvBW1Fjvj+f9iB33GUGhuJu0hNRfMIMlEMiIc9+3bZwN67a0tQ/BZFcI5zkc3MikzvTtL+I5z00N6VtsIgOyFqm8jRmR1NGqVv4jksBFxjsP++lVgB44+dpjybYgHiWGg8p4D4v8O+VNA+nD/TDpV82SE1iD4gxt16IeItFd/CtmXYAoGCnG2Z6TRJcP2TrqsU8SZOQbi6+xTAi9hxIzDkT4sQatWxISlDilKRTQ9A==
+ bh=atyNcncebyX9Qi7C4WswmlRzKMoI1LdmOrESgcKjd/E=;
+ b=LVkYRWT/tLzPiEXp7GIN7moC7MLYs+JeYflfnQGqY1QuwN66HW14HB8NXNrvYWn3pmVdW+YPGXN05L627J2EqRnza15xMnaUWMw2kFcGGOIdqy30o13kZeoLYkQzn6SIcbpigkSIo34Qo21VkT06k8Rjs2NYMdiXDHAmKCAGYvSYw9MeqleuAYvOd/awZm1ofzmy0HL9tN4ybnAHz6ejK+IHs+SymsvrPJgJLv3zeM0PprMjwvbd0ICPBmxdLf/FScGQcEIILMuyqS5X41TytK+pQC9tn6s4y8iB7XPrZ8nKh0zMzj1tdpWIWujNKr6UA2sGzUp+ZjxAfHDtmwFHuQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
  dkim=pass header.d=suse.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/B9FavlhKDHxf2PKJUay06pLGLwnCo+IThRVPhhBAMM=;
- b=GU1ANWzV+E6GjdniYAbRmwNWeT7szSa8tESUzDtLMsz9Ko5vWeeoB77hFduIB7LOebLsNK4eyw1jiKxGwBB3i2gX3o/QR6cWgGWezeFns9DF33m5Va/mp0/Blygt4wA7UIQCdZtJ1pCvgoNi8WU1DydsMrbbZ127L7h/UsGCwPgzRHE9ruIfCvWSaF7SgWFYLegTmYkRs7Ki4gyaoSVpRwSW4qelzZO0B+Z+Ln2BLRKHSOU98s/TCnKEV0tGI86cpfPaegpvMruqYA15JO8zoU/S1U0GeT8f3xxEMpA5xHk1au217PW+3JH3iv1Pry2RrzCI5VtV+qZupyir02jBqQ==
+ bh=atyNcncebyX9Qi7C4WswmlRzKMoI1LdmOrESgcKjd/E=;
+ b=oVFBStv+iclnByIpubZoUsXtVd8ssTuXgJt+7v0EBzmfN530+YcBW0PJ31CBRSgqOFxueqAV0KGuJfXnJDWE0Bm8X7n2Lmhxoki/lFZOJz44H6tQmkjKzncgRqh7fbn+Au7VZ6B3LWZQKaesJicF9wI2JJXkmJZn2IDMIAfO22+IsZVW4Uf8XFshTL5hLFHS9wnKd9uvjqzyjWXY2SKj4M8ZQ4gOG4LSZGAQLo9UOLSBpYl3gcb518xWtHlxBsju1W/d2mBLd8coWMtTZlo9AyKTyYzQNCthumHlEcHN6RsYRIR+M+fRzshqyPU+4a6K9Rxlc9paFsRV7Y0UBsnexw==
 Authentication-Results: dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=suse.com;
-Received: from DU2PR04MB9081.eurprd04.prod.outlook.com (2603:10a6:10:2f0::13)
- by AM9PR04MB8777.eurprd04.prod.outlook.com (2603:10a6:20b:408::20)
- with Microsoft SMTP Server (version=TLS1_2,
+Received: from DBBPR04MB6140.eurprd04.prod.outlook.com (2603:10a6:10:c7::18)
+ by VE1PR04MB7360.eurprd04.prod.outlook.com (2603:10a6:800:1a3::14) with
+ Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.6178.37; Wed, 22 Mar
- 2023 04:42:36 +0000
-Received: from DU2PR04MB9081.eurprd04.prod.outlook.com
- ([fe80::f24e:f7d1:14f:b945]) by DU2PR04MB9081.eurprd04.prod.outlook.com
- ([fe80::f24e:f7d1:14f:b945%4]) with mapi id 15.20.6178.037; Wed, 22 Mar 2023
- 04:42:36 +0000
-Date: Wed, 22 Mar 2023 12:42:25 +0800
-From: Michael Chang <mchang@suse.com>
+ 2023 08:10:33 +0000
+Received: from DBBPR04MB6140.eurprd04.prod.outlook.com
+ ([fe80::688f:bc10:59e2:772a]) by DBBPR04MB6140.eurprd04.prod.outlook.com
+ ([fe80::688f:bc10:59e2:772a%6]) with mapi id 15.20.6178.037; Wed, 22 Mar 2023
+ 08:10:33 +0000
+From: Gary Lin <glin@suse.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH v4] tpm: Disable tpm verifier if tpm is not present
-Message-ID: <20230322044225.uldtz2os5ihdr67t@lore>
-References: <20230320101826.8539-1-mchang@suse.com>
- <20230321143533.3ch6pna3cnkfv65p@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20230321143533.3ch6pna3cnkfv65p@tomti.i.net-space.pl>
-X-ClientProxiedBy: TY2PR02CA0055.apcprd02.prod.outlook.com
- (2603:1096:404:e2::19) To DU2PR04MB9081.eurprd04.prod.outlook.com
- (2603:10a6:10:2f0::13)
+Cc: Hernan Gatta <hegatta@linux.microsoft.com>, Daniel Axtens <dja@axtens.net>,
+ 'Daniel Kiper ' <dkiper@net-space.pl>, shkhisti@microsoft.com,
+ jaskaran.khurana@microsoft.com, christopher.co@microsoft.com,
+ daniel.mihai@microsoft.com, rharwood@redhat.com, jaredz@redhat.com,
+ development@efficientek.com, jejb@linux.ibm.com, mchang@suse.com
+Subject: [PATCH v2 01/11] posix_wrap: tweaks in preparation for libtasn1
+Date: Wed, 22 Mar 2023 16:10:06 +0800
+Message-Id: <20230322081016.12075-2-glin@suse.com>
+X-Mailer: git-send-email 2.35.3
+In-Reply-To: <20230322081016.12075-1-glin@suse.com>
+References: <20230322081016.12075-1-glin@suse.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TYCPR01CA0192.jpnprd01.prod.outlook.com
+ (2603:1096:400:2b0::15) To DBBPR04MB6140.eurprd04.prod.outlook.com
+ (2603:10a6:10:c7::18)
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DU2PR04MB9081:EE_|AM9PR04MB8777:EE_
-X-MS-Office365-Filtering-Correlation-Id: c4af5c3a-ef21-4c4a-137a-08db2a8fdb92
+X-MS-TrafficTypeDiagnostic: DBBPR04MB6140:EE_|VE1PR04MB7360:EE_
+X-MS-Office365-Filtering-Correlation-Id: 61e458fc-1671-4d37-54e7-08db2aace87a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: 3STojHBG+G0OPIwE1sMemi7Aa8pagxcgjCgY513UcB+aFd/0vvh5nisd2ahRhTU5Kqr/r+HxZW8ZbpTtpzeAuuirvWNlRImwUg3Qidmzk7M5RwhRAiFOmLmzr3/YgygYc3LjUZohJlwr+Q2anGOzMwHki0rS8yspywRu07j4FlFXj+kMhTlw9DSsAZRi8hpaaO1kpfZNYm1OUnh9ateiRdfhdQmhx1Dqt4KoVd+2m96ADtuOf8ElD4z2I8WO1q25PNQbZJfmUO1ATS2bddrEWz7tXr0VWh3WmAdu48ehM9b+kkgD5exUZzySdcmq60OtsQaqqXydPD6XQY18y5eGYE7SnrXmfQ2RJ/gZnsAz7GouKKQzCwCG9OwKiE5vrmelwwsvItDpXRKPfl8ffbpVfrzMHvqKoPGljk/oIK1zeLqx3NDggy70Mn8Xl+rwOYfihFfHbGQcZ3n91cRch0SqSJcULlC+R8iuus5+NeauoRxo/+QjgdT074GmBuHaKV9P9rBlT2/PMOYyE5HfSoCBO/LtXdl5CyHmKQcGmuiUGc2WDOwMD9dca/I8WLSNiA4dQBsPt4K9MWsirNrDjM3enJ5R/qLyEkaDHKmpr9rVLrlh6RJbP058QfC+4iBCr9m7
+X-Microsoft-Antispam-Message-Info: 4vpJezoQwhujwGeCtsF/mwUcCG04q/VTynD1fPrdwg0VuXJ0SJ6maBAHfmzyKmljUVosEDc9PnvA2O0JIWmdjhajnSkWQ+f1FBiVV7swxgFUvmlV8mx//1WFM6PllhAt39ZkYgaOY5J/r9hdebs+FhdloqtbkDEOVAjhjycF+EMMsLE/nMXZsRh+ACxci1ra22YN8D54mkDOz4sit4XGmuNm4Oiw2vxdtlpdYGBGr/n4+niZz7ljo/4zJfk+j/ZPDAnRyWb5SNuSCiGaTOUnKvDBsUDXC735zbgBbuKffT+sOSMBFwXCUnWrV6iS+KZikvY+ndMLcjBreNDtTtt1yzF+rqy9NR3XLDrUu6GTVS9fEv3+lDkd75yu4CimNdNMGTaUGBxSWF6tl74zEx941nP8vzJCsIR/WPmPc+XKXrDldQw6LWzTseG/hhvKV9oZK7XAukKj6f0RHbBQvGtHARrEdK8ZoxIMx8hiuevi+00YSYSiBEWjEDE6i8mYAhqcpkQPlhCbDr+YMD3eBmPVa0FdtgQmtbRkA/tS2DSfzdyaBBVZex8Cmi8ySDnXYCSg8eonwqfVWlJRfLNskXnTvmI2BZnYJYfdr76Npv7S+Vi8paIodEyiVSb3wiTrbzYBcttWIf36DvdWwzrkJKhxpA==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DU2PR04MB9081.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230025)(7916004)(136003)(366004)(346002)(376002)(396003)(39860400002)(451199018)(9686003)(6512007)(83380400001)(1076003)(6486002)(186003)(66476007)(66946007)(966005)(6506007)(6916009)(316002)(6666004)(8676002)(478600001)(66556008)(41300700001)(2906002)(5660300002)(8936002)(66899018)(38100700002)(33716001)(86362001);
+ IPV:NLI; SFV:NSPM; H:DBBPR04MB6140.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230025)(366004)(39850400004)(346002)(396003)(136003)(376002)(451199018)(2616005)(6666004)(107886003)(6512007)(6486002)(186003)(1076003)(26005)(83380400001)(6506007)(54906003)(38100700002)(2906002)(478600001)(86362001)(4326008)(316002)(8676002)(66946007)(8936002)(7416002)(66556008)(66476007)(5660300002)(41300700001)(36756003)(6916009);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?8ofEcHPCEePLw3a6t+pqNA3EyHk+SnyrhJOjAG9MAA4v9btNM/BSVjL+txDT?=
- =?us-ascii?Q?YegQebdGNdQabIEzDXkxiq7hx9vc/MXMQE3dZTzMM54Osq4fgVJ9R5Lvri5i?=
- =?us-ascii?Q?tuUmq1DomMg90AHf9lZ1+YbpScUV9IyThEXkV4BuIGS5MUMJCimqIWf9AHAy?=
- =?us-ascii?Q?z5eo8ba+MDo/LTvV0So+z3UfXn1r8WrmHEplAzurQXkxooBriXYyNE1yRVIM?=
- =?us-ascii?Q?9OZdCTs0g4MEEEMsHdYvFZYTJBahuwCBf5x2CZWWoxNyLnWA1II4MVkV1psf?=
- =?us-ascii?Q?XxtqTe9BmDeuB5TO5hmxhc0M0YFCWBjpfdv7zO57SebxtN1KKkKtEAgaxCWY?=
- =?us-ascii?Q?+ATL/39G29PH7fFx/eTzzO51iOOS26q96mYdOF4uWdaz4IE3fjRtaUs63Uze?=
- =?us-ascii?Q?8e5Rg62gj+sgmcQzwXarwnjLsy7WYZe59rnLwj2rGUcGbmsczcLH2yIpywv/?=
- =?us-ascii?Q?YOKW1Q2CKUSbcCdEPepSSRtcMlvwPOW9leJStw+j35BOMiO0Lfa6cBAgJsiL?=
- =?us-ascii?Q?pxLgr+77fB4izDrLhLfTdG+VpmxwoWE1Y9eAObx79O3NMWXzYCWS9isPs17s?=
- =?us-ascii?Q?BF6xQswVsFGp8vXbp5iaWRXjFds6gFFmX8oKVUqlHHnLpQUK8VMMbQDAUAr1?=
- =?us-ascii?Q?NWqLQWjsycBdvudKF5gVOETNRULN6MaAOnRikBgyTZ8GSMXM6cNAl05vQFVB?=
- =?us-ascii?Q?VtEs2ITpd+2GmydIxpOtRGMu0FmwFvBcM7VgdtuEQu4tZwNxE3dEpBND+DYd?=
- =?us-ascii?Q?Zki/6fgdB4wyWZdM6ztz7OH9le9bdi9Ig+lFJjKFdaD56iZNFCvzzqtNf9lm?=
- =?us-ascii?Q?4xP1jktn3qAPXBmrTgwLgINOICtxWZikQNEPr0BfY0uofqGdKeEAfv0ZmgDi?=
- =?us-ascii?Q?FHClip4Tf7JMiudmfpcJE/jr2XJ0EGYHplqkbfR7aO+3cJdrX9gwn6CUbs4E?=
- =?us-ascii?Q?slkbWEXPLRNlCAuaYI/+xIKNnxfGepjoXLafXCuqQXh993V+xThrBQQqjylJ?=
- =?us-ascii?Q?BH8FDboQaDAHmHKGimTVdj2i5GVpGhi3yWXYpLA+jesRrGBs6vyv+lPDINfy?=
- =?us-ascii?Q?lw9FQI2pCho3wEjk0E2q6Sh9uSX054nxxaDf1dr4Z/M4Bx+qcnFNtF8AzKY4?=
- =?us-ascii?Q?c7EN7ZXvLvypWGRc8ZUnQ+iXdfTVfQe1vEa1oVb31b/4LhTY4DsTwqzNGCk/?=
- =?us-ascii?Q?gh9iDx6PJPiCLKIoPswB1L9HvivaHjPBFSHR9hTWz/C1eYyE5EKQgRyTUS/I?=
- =?us-ascii?Q?/eBtlJCdyffSvciNztdIh0ANnkUpRBnLwq9kdSEL1Xb+xHhWWfyN8jlsNxln?=
- =?us-ascii?Q?dWQtOWerYuYLTMIQ/YWCFcaz7n5NbVoKognhTAxkmcPcjQplJLgAp1Bf1gxp?=
- =?us-ascii?Q?XmwZxs0mt68SYbSQ8sF2HoaSIxPuMVW0Z7KzTwQt4yYJX6cef5k+RkRpIZlB?=
- =?us-ascii?Q?0BrbR07V/8+S7sFtdNcT+/r1Y/l6RActT1U5+2qdJAYEM3Gja8t3p0DdzCC/?=
- =?us-ascii?Q?bsAAwg4+Vxf1vYXZCExEafW1VjfjqyEjsRYzo5ch53EoP598osrCz9YqPxVv?=
- =?us-ascii?Q?ouKaISzPwkGQFfgOkNCOPdW1gsSQuOdthYDuXP5/QbJX7emjUtDRnqL9pbig?=
- =?us-ascii?Q?mrLr0d+u89J7FCHgUy27XQZxdJ6E0url8M3/2fskzEo4?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?wpSGmpIHgd+vPFYdKCNpnFYcvMWmYci4QtcrmeFu+jpCMJcUKBOu0fNyFWv9?=
+ =?us-ascii?Q?YC71PcDWuTTylphxfQAKymvTgUPqjoE1T2yTWdaQysyZD6bLplAmvmvrcwd5?=
+ =?us-ascii?Q?tTGvK7Koa04X6khmjTpCopHN+8b0WrCtmJKyMDTurcdJRPYQU/pGyZ5mbsdw?=
+ =?us-ascii?Q?IvRT5zvmms2qC/+qx6IBWz0C74W8rNUFXYtlPlSb+d2ouGoqqs7SaYL3JSPv?=
+ =?us-ascii?Q?265/zyZjML24G0ChO0TGmDeBgbqUbKEUSzAz1bzIagHqtc5zndeDEkWNJEBD?=
+ =?us-ascii?Q?NbxMJSclLJCV2q1Evtr5bq05z5yMlcjREchwya1e8SXt7AlUYV1ElW0UShac?=
+ =?us-ascii?Q?Dg5qcccMKL40gCiY7XAvOZEDWeYL7c0hF4TvfU8YNHjHkj2Nu4U1TM3G+zIX?=
+ =?us-ascii?Q?uDTQvvJua17QO/p7rpkew0nf4tW5QCDxKP7pmM44jUsJwdAaOt+WQnm61yXJ?=
+ =?us-ascii?Q?tP/16Q1QDCzZTb9n/CKwKg/eMmeQFnU6ZyxV8wGhkxTQDXjWUVHAEjofc+Tg?=
+ =?us-ascii?Q?STueuQxtoPaAa6B2GUsOvchRfz3yU0HDMmrdLFLOknRZw5PzmSMUTQnUhMtX?=
+ =?us-ascii?Q?04QirmrIcRhTfUCko26ArH+q8012xq6mNCZTuYtDSxEy7OTRUBQmQK7Ba/GQ?=
+ =?us-ascii?Q?0DTu/8/QZ074Fc8zJ0pa5nPwNLht4/Na5zjKCsXL9QIrtcosx0MjKAB9XC3e?=
+ =?us-ascii?Q?HRj+d65lVmzZ82CvZubGVexD7tZ7yizVsCqJHhecEnDeZvNbcbfDS93eauJT?=
+ =?us-ascii?Q?1Ov9xT4q0w0oqyI6g78TVfhzgF/xQYC46hL1C9UnfJiBTEJ4mIJgIyJ+vuQR?=
+ =?us-ascii?Q?5U4zE40W8dnR34gp83W8yrgXUNrE6zzzicKlxAOFkK8hz+4+RvkGBTq61Ukz?=
+ =?us-ascii?Q?hUMp2qvB9HVE1OJjzFgA+EPoEbWk2TJOCg+iajxwELPbY7OuoRReFt0vvl6M?=
+ =?us-ascii?Q?IlpgWzU5wbmzdpcIWC9ZSYyeJnLpGttcyFlDSIiEdsSiT+Loc3soQHvwHD0o?=
+ =?us-ascii?Q?HttzdtWmKgAI8D9Fle98r3VanySTX+G2j/szdFac263q89iMvqWACWdUjshZ?=
+ =?us-ascii?Q?CM6FMG5+wd7tQA0cWaFq2ic0T1NcTh6ddchr5ZUJkK89FlH0kNU4HcZE1D3y?=
+ =?us-ascii?Q?segmG+zjYYY4PpA+/aStnwybqr5rSKCqFCw4VDBg97GCb+/zunjLBC3Cczjv?=
+ =?us-ascii?Q?lImvDq20FNNX0kSO70YkUFof3BezAIzMrw65EZChoOvXY46YIgXgcuAp4cef?=
+ =?us-ascii?Q?zZBCpP3hOBsdIEKwUy4SPkw//SLyekJRMt71pS8dnJED2YTlDlBA0zoyTeDk?=
+ =?us-ascii?Q?5Dgr5I2bTMxi1hwEviVbSPWGwVKzFurYdSxWMCSPgsUW0LY37jvc5hp3cWMD?=
+ =?us-ascii?Q?HXtTQI+r3TztHEfX9F3M5E4EC2rhiIhDc7+DJ9VW5gx0zfco32j01UOr56Az?=
+ =?us-ascii?Q?iUYKQX8QAPNi75bYL1CO2LjyzFC5m9fJk9GZpkTP7jHKGK+iny5Uiod6R4Rx?=
+ =?us-ascii?Q?ilcQU/uiKBgVflag3JR1TwL+bdWZueWMa62371EvQ1AyjWmyBJn9sc9kpTvB?=
+ =?us-ascii?Q?WGMJybtQb3OqkXxTuDUAxxqLf5iG/Z6u0QCpQlyY?=
 X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c4af5c3a-ef21-4c4a-137a-08db2a8fdb92
-X-MS-Exchange-CrossTenant-AuthSource: DU2PR04MB9081.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 61e458fc-1671-4d37-54e7-08db2aace87a
+X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB6140.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Mar 2023 04:42:36.4258 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Mar 2023 08:10:33.0192 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XNPkjF06vvrTMUpH6ZT/o+TO/KNMnYCUxQhEGnPpOJ6WEhOOSNPFdbIO8WAVemZ8
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8777
-Received-SPF: pass client-ip=40.107.7.70; envelope-from=MChang@suse.com;
- helo=EUR04-HE1-obe.outbound.protection.outlook.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: Zz7Z6O/K1NK3i0k2bGzplvmob0/qyY5wxUYAdh/w1VKJJqSzGWzDY7GSWv8y44dL
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1PR04MB7360
+Received-SPF: pass client-ip=40.107.14.44; envelope-from=GLin@suse.com;
+ helo=EUR01-VE1-obe.outbound.protection.outlook.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -120,66 +124,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Mar 2023 04:42:45 -0000
+X-List-Received-Date: Wed, 22 Mar 2023 08:11:13 -0000
 
-On Tue, Mar 21, 2023 at 03:35:33PM +0100, Daniel Kiper wrote:
-> On Mon, Mar 20, 2023 at 06:18:26PM +0800, Michael Chang via Grub-devel wrote:
-> > When the TPM module is loaded, the verifier reads the entire file into
-> > memory, measures and extends the hash, and uses the verified content as
-> > a backing buffer for disk files. However, this process can result in a
-> > high memory utilization cost per file operation, sometimes causing the
-> > system to run out of memory, which can lead to boot failure. To address
-> > this issue, previous patches have optimized memory management by
-> 
-> I would mention at least commit 887f98f0d (mm: Allow dynamically
-> requesting additional memory regions) here.
+From: Daniel Axtens <dja@axtens.net>
 
-OK. I will do it.
+ - Define SIZEOF_UNSIGNED_LONG_INT, it's the same as
+   SIZEOF_UNSIGNED_LONG.
 
-> 
-> > dynamically allocating heap space to maximize memory usage and reduce
-> > the threat of memory exhaustion. But in some cases, problems may still
-> > arise, such as when large ISO images are mounted using loopback or when
-> > dealing with embedded systems with limited memory resources.
-> >
-> > Unfortunately, the current implementation of the TPM module doesn't
-> > allow for the elimination of the back buffer once it is loaded, even if
-> > no TPM device is present or the device has been explicitly disabled.
-> > This can lead to wasted memory. To solve this issue, a patch has been
-> > developed to detect the TPM status at the time of loading and skip
-> > verifier registration if the device is missing or deactivated. This
-> > prevents the allocation of memory for a back buffer, avoiding wasted
-> > memory when no real measure boot functionality is performed. This patch
-> > also provides users with the option to disable the TPM device to free up
-> > memory in scenarios where the system can't afford the high memory
-> > utilization cost.
-> 
-> The last sentence is confusing because it gives an impression the patch
-> adds an option to the GRUB to "disable the TPM device". Which of course
-> is not true. I expect you wanted to say something like that: "disabling
-> the TPM device in the system reduces memory usage in the GRUB. This can
-> be useful in scenarios where the system can't afford the high memory
-> utilization cost and nobody cares about the measurements of loaded
-> artifacts."
+ - Define WORD_BIT, the size in bits of an int. This is a defined
+   in the Single Unix Specification and in gnulib's limits.h. gnulib
+   assumes it's 32 bits on all our platforms, including 64 bit
+   platforms, so we also use that value.
 
-Initially, I want to emphasize that after this proposed change,
-disabling TPM will become an option to free up memory for others.
-However, my previous expression may have been confusing, and I apologize
-for that.
+ - Provide strto[u]l[l] preprocessor macros that resolve to
+   grub_strto[u]l[l]. To avoid gcrypt redefining strtoul, we
+   also define HAVE_STRTOUL here.
 
-Thank you for your review, and I have updated the v5 patch to address
-your comment.
+Signed-off-by: Daniel Axtens <dja@axtens.net>
+Signed-off-by: Gary Lin <glin@suse.com>
+---
+ grub-core/lib/posix_wrap/limits.h    | 1 +
+ grub-core/lib/posix_wrap/stdlib.h    | 8 ++++++++
+ grub-core/lib/posix_wrap/sys/types.h | 1 +
+ 3 files changed, 10 insertions(+)
 
-Regards,
-Michael
+diff --git a/grub-core/lib/posix_wrap/limits.h b/grub-core/lib/posix_wrap/limits.h
+index 26918c8a0..4be7b4080 100644
+--- a/grub-core/lib/posix_wrap/limits.h
++++ b/grub-core/lib/posix_wrap/limits.h
+@@ -41,5 +41,6 @@
+ #define LONG_MAX GRUB_LONG_MAX
+ 
+ #define CHAR_BIT 8
++#define WORD_BIT 32
+ 
+ #endif
+diff --git a/grub-core/lib/posix_wrap/stdlib.h b/grub-core/lib/posix_wrap/stdlib.h
+index f5279756a..14e4efdd0 100644
+--- a/grub-core/lib/posix_wrap/stdlib.h
++++ b/grub-core/lib/posix_wrap/stdlib.h
+@@ -64,4 +64,12 @@ abort (void)
+   grub_abort ();
+ }
+ 
++#define strtol grub_strtol
++
++/* for libgcrypt */
++#define HAVE_STRTOUL
++#define strtoul grub_strtoul
++
++#define strtoull grub_strtoull
++
+ #endif
+diff --git a/grub-core/lib/posix_wrap/sys/types.h b/grub-core/lib/posix_wrap/sys/types.h
+index eeda543c4..2f3e86549 100644
+--- a/grub-core/lib/posix_wrap/sys/types.h
++++ b/grub-core/lib/posix_wrap/sys/types.h
+@@ -50,6 +50,7 @@ typedef grub_uint8_t byte;
+ typedef grub_addr_t uintptr_t;
+ 
+ #define SIZEOF_UNSIGNED_LONG GRUB_CPU_SIZEOF_LONG
++#define SIZEOF_UNSIGNED_LONG_INT GRUB_CPU_SIZEOF_LONG
+ #define SIZEOF_UNSIGNED_INT 4
+ #define SIZEOF_UNSIGNED_LONG_LONG 8
+ #define SIZEOF_UNSIGNED_SHORT 2
+-- 
+2.35.3
 
-> 
-> Otherwise patch LGTM...
-> 
-> Daniel
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 
