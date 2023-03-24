@@ -1,59 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pfY1X-0004GY-If
-	for mharc-grub-devel@gnu.org; Thu, 23 Mar 2023 23:23:27 -0400
+	id 1pfYWX-0007RY-0f
+	for mharc-grub-devel@gnu.org; Thu, 23 Mar 2023 23:55:29 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pfY1Q-0004GN-IG
- for grub-devel@gnu.org; Thu, 23 Mar 2023 23:23:20 -0400
-Received: from mail-yb1-xb2e.google.com ([2607:f8b0:4864:20::b2e])
+ id 1pfYWQ-0007RD-V1
+ for grub-devel@gnu.org; Thu, 23 Mar 2023 23:55:22 -0400
+Received: from mail-oo1-f51.google.com ([209.85.161.51])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pfY1C-0006Nl-5i
- for grub-devel@gnu.org; Thu, 23 Mar 2023 23:23:20 -0400
-Received: by mail-yb1-xb2e.google.com with SMTP id p203so666708ybb.13
- for <grub-devel@gnu.org>; Thu, 23 Mar 2023 20:22:59 -0700 (PDT)
+ id 1pfYVh-0003mb-Hd
+ for grub-devel@gnu.org; Thu, 23 Mar 2023 23:55:22 -0400
+Received: by mail-oo1-f51.google.com with SMTP id
+ a23-20020a4ad5d7000000b005250867d3d9so106011oot.10
+ for <grub-devel@gnu.org>; Thu, 23 Mar 2023 20:54:34 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112; t=1679628172;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112; t=1679630060;
  h=content-transfer-encoding:in-reply-to:from:references:cc:to
  :content-language:subject:user-agent:mime-version:date:message-id
  :from:to:cc:subject:date:message-id:reply-to;
- bh=ud4LuNHTe0AWrBPhBO4pivzRi5J5Emf+axAr6iCw0cw=;
- b=o2WsEbs4/86ju7AecTeVXFn3RkXjn141I/FWSGMQ1eF/b6I52eJtxZ8Cv/VtnP6VFp
- 8u2xLHSdd2sUbi4C0o7yfKV1NONOhkFOo1oyqltOlqQ8hHd3CpK0t+D5uAOdgah1h/H4
- VKpnIacQBG1fiYX1mnFqPZpFzb2XDtUm38PJBxKJxh0hTP5Dunwx29YDrvyfeb4Gwla3
- m2vy4QhSPtQnv5j5AxUZhMlIbaEKVNdi9Zuvz8o1O6zepZT1QNxQcrl9pkH33dSIu6dv
- a/OO0I1rETE9KwjlrGt/M1vtHHRm1OQ0wuMuXTGao9z3GEjdXNUUQXDnxAyUZbJvRN2Q
- Gw1w==
+ bh=XahwC8E2X5igZzWL/3DCQ/AzuQRcT3Yo0J1BwHsN+pg=;
+ b=x/nc5orW7wyYbEMn1iTHzu8dhLdht8K7qWxNmMMkZKbebQFuiROhTBXQu9oedR083d
+ EjNo+h0PEWXq8bgBBcIbumNLbD1auNnko6WNi0E8vm6Lnh7cb6mjhUKAKxAL4JXkWeYB
+ WOVeoy3lxNPP+M9eEQnVhAudSrJkbBb5/GOqFaLG04CB5m18CYtDGUzI0KVkyLOX4jgK
+ yFQR7HpOSIYSg2b+i2tAK9t5vN8sNkgahS8S7pqFSgZ4U6HKiPQW+FbbFZMh3NAuICn/
+ TOCUUSpelPuKWFKwM+rdq3/Vjp0L1sBRu/XUWzQ088MOJkhrZZi04xAZnsRzQJLDyMqw
+ VbTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112; t=1679628172;
+ d=1e100.net; s=20210112; t=1679630060;
  h=content-transfer-encoding:in-reply-to:from:references:cc:to
  :content-language:subject:user-agent:mime-version:date:message-id
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=ud4LuNHTe0AWrBPhBO4pivzRi5J5Emf+axAr6iCw0cw=;
- b=35Pk8zIgE5kCQSQoH/ykLz886YxxUxVL+x+Q3NayBfh8avgS+IwLKtl2Aan+A5DRPz
- d8rWs3UI+4WWYuosTEZj/qeWthem7oOw7G8OH+gJ9NJBvRPhKK/f86DccAFA7USdXSmM
- MJPm4BJdhf7CaG/bnhjwUFhckVEBWfuK7W5XfS3MXCQarPwCNb5mX3RtjkQIA3fKSt6g
- SuPthJICXocsHxol0WVoDyyZhakpxEtA43dSpSHuH/+d+cyCglmX3SJFauerm1eYhnVS
- h3OgipcYqomMc6cWrYskIUTYU4Qs4GWte/J7hVgh+gIgsucG2Ygw5U2cEvOlJCQvGKeV
- 9m9A==
-X-Gm-Message-State: AAQBX9for3t3JhLUGDMXSAQfVPlHA2+EAh9MaZ3pMX7Ydj5RBk8nTCbc
- z43R5rK4D5OUU0vUa6mURhXlSw==
-X-Google-Smtp-Source: AKy350YjgJnm9DwkI1LeZAJM/HKi9tz1GI3WiyesXT1L/Jc1X1RDfKHYgGkBTGudmyL/dyf2LYIB5A==
-X-Received: by 2002:a25:404a:0:b0:b73:225f:6534 with SMTP id
- n71-20020a25404a000000b00b73225f6534mr908694yba.26.1679628167219; 
- Thu, 23 Mar 2023 20:22:47 -0700 (PDT)
+ bh=XahwC8E2X5igZzWL/3DCQ/AzuQRcT3Yo0J1BwHsN+pg=;
+ b=zWtuQng8aEO4OYHSgBbWtPqvkYD2rLtYuBy3X6mvfOVLtTyBFQrTU/A6Rm55A9t2wE
+ l2FpELDlbI33ZCK8s52IhOo54EwznecGkNcyx3gDn8lRHy2ALB/DqImS0yRRvQDYfDzN
+ NQaUhM489iU6XgIk6XH6GihnFPcwN2dAmj023GUIfqoRrkV1fORbMyrQa/UNv9UsXSO4
+ 2yQCCW75Ue+MnUhvyn3bYtg7+2B3Mek86TV/+79dVCaYYlMQJEBcshah5MyX9Jw2dlDt
+ rLDjO36THSVlmjDxuXp/yY7+7LR97o2/k76e6uarpGNLA8tNWjb1jbv+37/o9c2I4VO6
+ 08nQ==
+X-Gm-Message-State: AO0yUKUrc/jXypb0y5zxIIiIQ/XPDy6pRgorjYmjCYxTCYF3Bs5dXbec
+ scgrP7Io8AmNb42ml8TA2O2NnlOKBVV4tz/2hvlgFQ==
+X-Google-Smtp-Source: AKy350YKjTHmF3Juk0UEbyAvGGuiVwAAFAJzQZgBgVtr/RUF7vRlLvQ1jq41viKXdnQiDHF6XIfpjA==
+X-Received: by 2002:a81:92cc:0:b0:544:55f7:8c21 with SMTP id
+ j195-20020a8192cc000000b0054455f78c21mr1011668ywg.7.1679628122162; 
+ Thu, 23 Mar 2023 20:22:02 -0700 (PDT)
 Received: from [10.41.0.197] ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- 194-20020a2505cb000000b00b7767ca7474sm216460ybf.17.2023.03.23.20.22.44
+ i123-20020a819181000000b00545a08184dfsm197209ywg.111.2023.03.23.20.21.59
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 23 Mar 2023 20:22:46 -0700 (PDT)
-Message-ID: <4bf7657c-5a69-e08b-7abc-f4a76e8f640e@efficientek.com>
-Date: Fri, 24 Mar 2023 03:22:43 +0000
+ Thu, 23 Mar 2023 20:22:01 -0700 (PDT)
+Message-ID: <6be9a1f7-4705-aaa8-c855-0235434a3c8f@efficientek.com>
+Date: Fri, 24 Mar 2023 03:21:57 +0000
 MIME-Version: 1.0
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
  Thunderbird/102.8.0
-Subject: Re: [PATCH v2 00/11] Automatic Disk Unlock with TPM2
+Subject: Re: [PATCH v2 10/11] cryptodisk: Support key protectors
 Content-Language: en-US
 To: Gary Lin <glin@suse.com>, The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Hernan Gatta <hegatta@linux.microsoft.com>, Daniel Axtens
@@ -62,18 +63,20 @@ Cc: Hernan Gatta <hegatta@linux.microsoft.com>, Daniel Axtens
  christopher.co@microsoft.com, daniel.mihai@microsoft.com,
  rharwood@redhat.com, jaredz@redhat.com, jejb@linux.ibm.com, mchang@suse.com
 References: <20230322081016.12075-1-glin@suse.com>
+ <20230322081016.12075-11-glin@suse.com>
 From: Glenn Washburn <development@efficientek.com>
-In-Reply-To: <20230322081016.12075-1-glin@suse.com>
+In-Reply-To: <20230322081016.12075-11-glin@suse.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b2e;
- envelope-from=development@efficientek.com; helo=mail-yb1-xb2e.google.com
+Received-SPF: pass client-ip=209.85.161.51;
+ envelope-from=development@efficientek.com; helo=mail-oo1-f51.google.com
 X-Spam_score_int: 14
 X-Spam_score: 1.4
 X-Spam_bar: +
 X-Spam_report: (1.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_SBL_CSS=3.335,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=-0.01,
+ RCVD_IN_MSPIKE_WL=-0.01, RCVD_IN_SBL_CSS=3.335, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -86,231 +89,392 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Mar 2023 03:23:20 -0000
-
-Hi Gary,
-
-Usually a v2 series will also include what changed from v1 -> v2 and 
-subsequent versions will keep the changelog. Also, for such a large 
-series, using --range-diff with git format-patch can be helpful for 
-reviewers (it will include here the exact changes to each patch from the 
-last version of the series).
+X-List-Received-Date: Fri, 24 Mar 2023 03:55:23 -0000
 
 On 3/22/23 08:10, Gary Lin wrote:
-> This patch series is based on "Automatic TPM Disk Unlock"(*1) posted by
-> Hernan Gatta to introduce the key protector framework and TPM2 stack
-> to GRUB2, and this could be a useful feature for the systems to
-> implement full disk encryption.
+> From: Hernan Gatta <hegatta@linux.microsoft.com>
 > 
-> To support TPM 2.0 Key File format(*2), patch 1~6 are grabbed from
-> Daniel Axtens's "appended signature secure boot support" (*3) to import
-> libtasn1 into grub2. Besides, the libtasn1 version is upgraded to
-> 4.19.0 instead of 4.16.0 in the original patch.
-
-How was the upgrade process? Were there any gotchas? Regardless when 
-including new external libraries the update process should be included 
-in docs/grub-dev.texi under the section "Updating External Code".
-
-Similarly, I am not in favor of including this new user functionality 
-without properly documenting it in docs/grub.texi.
-
-Also, and I know this is a longshot, but it would be great to add tests 
-for the protector and TPM code. Probably the easiest option would be to 
-create non-native (ie QEMU) make check tests. QEMU can use an emulated 
-software TPM[1].
-
+> Add a new parameter to cryptomount to support the key protectors framework: -P.
+> The parameter is used to automatically retrieve a key from specified key
+> protectors. The parameter may be repeated to specify any number of key
+> protectors. These are tried in order until one provides a usable key for any
+> given disk.
 > 
-> Patch 7~11 are Hernan Gatta's patches with the follow-up fixes:
-> - Converting 8 spaces into 1 tab
+> Signed-off-by: Hernan Gatta <hegatta@linux.microsoft.com>
+> Signed-off-by: Michael Chang <mchang@suse.com>
 
-This is good. However, I noticed that there are places in the patch 
-"cryptodisk: Support key protectors" where this did not happen. I've not 
-checked other patches. I'll note a specific instance in a reply to that 
-patch.
+I'm wondering, why Michael's SOB is needed here? Did I miss somewhere on 
+the list where he contributed to this patch?
 
-> - Merging the minor build fix from Michael Chang
->    - Replacing "lu" with "PRIuGRUB_SIZE" for grub_dprintf
->    - Adding "enable = efi" to the tpm2 module in grub-core/Makefile.core.def
-> - Rebasing "cryptodisk: Support key protectors" to the git master
-> - Removing the measurement on the sealed key
->    - Based ont the patch from Olaf Kirch <OKir@suse.com>
-> - Adjusting the input parameters of TPM2_EvictControl to match the order
->    in "TCG TPM2 Part3 Commands"
-> - Declaring the input arguments of TPM2 functions as const
-> - Resending TPM2 commands on TPM_RC_RETRY
-> - Adding checks for the parameters of TPM2 commands
-> - Packing the missing authorization command for TPM2_PCR_Read
-> - Tweaking the TPM2 command functions to allow some parameters to be
->    NULL
-> - Only enabling grub-protect for "efi" since the TPM2 stack currently
->    relies on the EFI TCG2 protocol to send TPM2 commands
-> - Using grub_cpu_to_be*() in the TPM2 stack instead grub_swap_bytes*()
->    for the marshal functions
-> - Changing the short name of "--protector" of "cryptomount" from "-k" to
->    "-P" to avoid the conflict with "--key-file"
-> - Adding the primitive support for TPM 2.0 Key File Format besides the
->    raw sealed key
-> - Adding the external libtasn1 dependency for grub-protect since
->    "asn1_write_value()" is disabled in the embedded libtasn1
+> Signed-off-by: Gary Lin <glin@suse.com>
+> ---
+>   Makefile.util.def           |   1 +
+>   grub-core/disk/cryptodisk.c | 175 +++++++++++++++++++++++++++++-------
+>   include/grub/cryptodisk.h   |  14 +++
+>   3 files changed, 158 insertions(+), 32 deletions(-)
 > 
-> To utilize the TPM2 key protector to unlock the encrypted partition
-> (sdb1), here are the sample steps:
-> 
-> 1. Add an extra random key for LUKS (luks-key)
->     $ dd if=/dev/urandom of=luks-key bs=1 count=32
->     $ sudo cryptsetup luksAddKey /dev/sdb1 luks-key --pbkdf=pbkdf2
-> 
-> 2. Seal the key
->     $ sudo grub-protect --action=add \
->                         --protector=tpm2 \
->                         --tpm2key \
->                         --tpm2-keyfile=luks-key \
->                         --tpm2-outfile=/boot/efi/boot/grub2/sealed.tpm
-> 
-> 3. Unseal the key with the proper commands in grub.cfg:
->     tpm2_key_protector_init --tpm2key=(hd0,gpt1)/boot/grub2/sealed.tpm
->     cryptomount -u SDB1_UUID -P tpm2
+> diff --git a/Makefile.util.def b/Makefile.util.def
+> index c3b7df96d..7d8db722e 100644
+> --- a/Makefile.util.def
+> +++ b/Makefile.util.def
+> @@ -35,6 +35,7 @@ library = {
+>     common = grub-core/kern/list.c;
+>     common = grub-core/kern/misc.c;
+>     common = grub-core/kern/partition.c;
+> +  common = grub-core/kern/protectors.c;
+>     common = grub-core/lib/crypto.c;
+>     common = grub-core/lib/json/json.c;
+>     common = grub-core/disk/luks.c;
+> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+> index 34b67a705..c5974399e 100644
+> --- a/grub-core/disk/cryptodisk.c
+> +++ b/grub-core/disk/cryptodisk.c
+> @@ -26,6 +26,7 @@
+>   #include <grub/file.h>
+>   #include <grub/procfs.h>
+>   #include <grub/partition.h>
+> +#include <grub/protector.h>
+>   
+>   #ifdef GRUB_UTIL
+>   #include <grub/emu/hostdisk.h>
+> @@ -44,7 +45,8 @@ enum
+>       OPTION_KEYFILE,
+>       OPTION_KEYFILE_OFFSET,
+>       OPTION_KEYFILE_SIZE,
+> -    OPTION_HEADER
+> +    OPTION_HEADER,
+> +    OPTION_PROTECTOR
+>     };
+>   
+>   static const struct grub_arg_option options[] =
+> @@ -58,6 +60,8 @@ static const struct grub_arg_option options[] =
+>       {"keyfile-offset", 'O', 0, N_("Key file offset (bytes)"), 0, ARG_TYPE_INT},
+>       {"keyfile-size", 'S', 0, N_("Key file data size (bytes)"), 0, ARG_TYPE_INT},
+>       {"header", 'H', 0, N_("Read header from file"), 0, ARG_TYPE_STRING},
+> +    {"protector", 'P', GRUB_ARG_OPTION_REPEATABLE,
+> +     N_("Unlock volume(s) using key protector(s)."), 0, ARG_TYPE_STRING},
+>       {0, 0, 0, 0, 0, 0}
+>     };
+>   
+> @@ -1060,7 +1064,8 @@ grub_cryptodisk_scan_device_real (const char *name,
+>   {
+>     grub_err_t ret = GRUB_ERR_NONE;
+>     grub_cryptodisk_t dev;
+> -  grub_cryptodisk_dev_t cr;
+> +  grub_cryptodisk_dev_t cr, crd = NULL;
+> +  int i;
+>     struct cryptodisk_read_hook_ctx read_hook_data = {0};
+>     int askpass = 0;
+>     char *part = NULL;
+> @@ -1113,41 +1118,113 @@ grub_cryptodisk_scan_device_real (const char *name,
+>         goto error_no_close;
+>       if (!dev)
+>         continue;
+> +    crd = cr;
 
-This is great, but as I'm sure you know this won't appear in the commit 
-log and as far as I can tell is not documented anywhere else. This would 
-be nice to add to the user documentation.
+Why can't we just use cr below and not introduce crd?
+
+> +    break;
+> +  }
+>   
+> -    if (!cargs->key_len)
+> -      {
+> -	/* Get the passphrase from the user, if no key data. */
+> -	askpass = 1;
+> -	part = grub_partition_get_name (source->partition);
+> -	grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
+> -		     source->partition != NULL ? "," : "",
+> -		     part != NULL ? part : N_("UNKNOWN"),
+> -		     dev->uuid);
+> -	grub_free (part);
+> -
+> -	cargs->key_data = grub_malloc (GRUB_CRYPTODISK_MAX_PASSPHRASE);
+> -	if (cargs->key_data == NULL)
+> -	  goto error_no_close;
+> -
+> -	if (!grub_password_get ((char *) cargs->key_data, GRUB_CRYPTODISK_MAX_PASSPHRASE))
+> -	  {
+> -	    grub_error (GRUB_ERR_BAD_ARGUMENT, "passphrase not supplied");
+> -	    goto error;
+> -	  }
+> -	cargs->key_len = grub_strlen ((char *) cargs->key_data);
+> -      }
+> +  if (!dev)
+> +    {
+> +      grub_error (GRUB_ERR_BAD_MODULE,
+> +                  "no cryptodisk module can handle this device");
+
+Every 8 spaces should be converted to a tab character. Same for all 
+instances below too (and probably in other patches, though not in the 
+ones importing foreign libs, like libtasn).
+
+> +      goto error_no_close;
+> +    }
+>   
+> -    ret = cr->recover_key (source, dev, cargs);
+> -    if (ret != GRUB_ERR_NONE)
+> -      goto error;
+> +  if (cargs->protectors)
+> +    {
+> +      for (i = 0; cargs->protectors[i]; i++)
+> +        {
+> +          if (cargs->key_cache[i].invalid)
+> +            continue;
+> +
+> +          if (!cargs->key_cache[i].key)
+> +            {
+> +              ret = grub_key_protector_recover_key (cargs->protectors[i],
+> +                                                    &cargs->key_cache[i].key,
+> +                                                    &cargs->key_cache[i].key_len);
+> +              if (ret)
+
+Daniel will say this should be "ret != GRUB_ERR_NONE", and same for 
+similar uses elsewhere.
+
+> +                {
+> +                  if (grub_errno)
+> +                    {
+> +                      grub_print_error ();
+> +                      grub_errno = GRUB_ERR_NONE;
+> +                    }
+> +
+> +                  grub_dprintf ("cryptodisk",
+> +                                "failed to recover a key from key protector "
+> +                                "%s, will not try it again for any other "
+> +                                "disks, if any, during this invocation of "
+> +                                "cryptomount\n",
+> +                                cargs->protectors[i]);
+> +
+> +                  cargs->key_cache[i].invalid = 1;
+> +                  continue;
+> +                }
+> +            }
+> +
+> +          cargs->key_data = cargs->key_cache[i].key;
+> +          cargs->key_len = cargs->key_cache[i].key_len;
+> +
+> +          ret = crd->recover_key (source, dev, cargs);
+> +          if (ret) > +            {
+> +              part = grub_partition_get_name (source->partition);
+> +              grub_dprintf ("cryptodisk",
+> +                            "recovered a key from key protector %s but it "
+> +                            "failed to unlock %s%s%s (%s)\n",
+> +                             cargs->protectors[i], source->name,
+> +                             source->partition != NULL ? "," : "",
+> +                             part != NULL ? part : N_("UNKNOWN"), dev->uuid);
+> +               grub_free (part);
+> +               continue;
+> +            }
+> +         else
+> +           {
+> +             ret = grub_cryptodisk_insert (dev, name, source);
+> +             if (ret != GRUB_ERR_NONE)
+> +               goto error;
+> +             goto cleanup;
+> +           }
+> +        }
+>   
+> -    ret = grub_cryptodisk_insert (dev, name, source);
+> -    if (ret != GRUB_ERR_NONE)
+> +      part = grub_partition_get_name (source->partition);
+> +      grub_error (GRUB_ERR_ACCESS_DENIED,
+> +                  N_("no key protector provided a usable key for %s%s%s (%s)"),
+> +                  source->name, source->partition != NULL ? "," : "",
+> +                  part != NULL ? part : N_("UNKNOWN"), dev->uuid);
+> +      grub_free (part);
+>         goto error;
+> +    }
+> +
+> +  if (!cargs->key_len)
+> +    {
+> +      /* Get the passphrase from the user, if no key data. */
+> +      askpass = 1;
+> +      part = grub_partition_get_name (source->partition);
+> +      grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
+> +                    source->partition != NULL ? "," : "",
+> +                    part != NULL ? part : N_("UNKNOWN"), dev->uuid);
+> +      grub_free (part);
+> +
+> +      cargs->key_data = grub_malloc (GRUB_CRYPTODISK_MAX_PASSPHRASE);
+> +      if (cargs->key_data == NULL)
+> +        goto error;
+> +
+> +      if (!grub_password_get ((char *) cargs->key_data, GRUB_CRYPTODISK_MAX_PASSPHRASE))
+> +        {
+> +          grub_error (GRUB_ERR_BAD_ARGUMENT, "passphrase not supplied");
+> +          goto error;
+> +        }
+> +      cargs->key_len = grub_strlen ((char *) cargs->key_data);
+> +    }
+> +
+> +  ret = crd->recover_key (source, dev, cargs);
+> +  if (ret != GRUB_ERR_NONE)
+> +    goto error;
+> +
+> +  ret = grub_cryptodisk_insert (dev, name, source);
+> +  if (ret != GRUB_ERR_NONE)
+> +    goto error;
+>   
+> -    goto cleanup;
+> -  }
+> -  grub_error (GRUB_ERR_BAD_MODULE, "no cryptodisk module can handle this device");
+>     goto cleanup;
+>   
+>    error:
+> @@ -1258,6 +1335,20 @@ grub_cryptodisk_scan_device (const char *name,
+>     return ret;
+>   }
+>   
+> +static void
+> +grub_cryptodisk_clear_key_cache (struct grub_cryptomount_args *cargs)
+> +{
+> +  int i;
+> +
+> +  if (!cargs->key_cache)
+
+Daniel also prefers "cargs->key_cache == NULL" for NULL checks on pointers.
+
+> +    return;
+> +
+> +  for (i = 0; cargs->protectors[i]; i++)
+
+Maybe good to be defensive and check that cargs->protectors is not NULL.
+
+> +    grub_free (cargs->key_cache[i].key);
+> +
+> +  grub_free (cargs->key_cache);
+> +}
+> +
+>   static grub_err_t
+>   grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+>   {
+> @@ -1270,6 +1361,10 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+>     if (grub_cryptodisk_list == NULL)
+>       return grub_error (GRUB_ERR_BAD_MODULE, "no cryptodisk modules loaded");
+>   
+> +  if (state[OPTION_PASSWORD].set && state[OPTION_PROTECTOR].set) /* password and key protector */
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +                       "a password and a key protector cannot both be set");
+> +
+>     if (state[OPTION_PASSWORD].set) /* password */
+>       {
+>         cargs.key_data = (grub_uint8_t *) state[OPTION_PASSWORD].arg;
+> @@ -1362,6 +1457,15 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+>   	return grub_errno;
+>       }
+>   
+> +  if (state[OPTION_PROTECTOR].set) /* key protector(s) */
+> +    {
+> +      cargs.key_cache = grub_zalloc (state[OPTION_PROTECTOR].set * sizeof (*cargs.key_cache));
+> +      if (!cargs.key_cache)
+> +        return grub_error (GRUB_ERR_OUT_OF_MEMORY,
+> +                           "no memory for key protector key cache");
+> +      cargs.protectors = state[OPTION_PROTECTOR].args;
+> +    }
+> +
+>     if (state[OPTION_UUID].set) /* uuid */
+>       {
+>         int found_uuid;
+> @@ -1370,6 +1474,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+>         dev = grub_cryptodisk_get_by_uuid (args[0]);
+>         if (dev)
+>   	{
+> +          grub_cryptodisk_clear_key_cache (&cargs);
+
+
+
+>   	  grub_dprintf ("cryptodisk",
+>   			"already mounted as crypto%lu\n", dev->id);
+>   	  return GRUB_ERR_NONE;
+> @@ -1378,6 +1483,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+>         cargs.check_boot = state[OPTION_BOOT].set;
+>         cargs.search_uuid = args[0];
+>         found_uuid = grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
+> +      grub_cryptodisk_clear_key_cache (&cargs);
+>   
+>         if (found_uuid)
+>   	return GRUB_ERR_NONE;
+> @@ -1397,6 +1503,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+>       {
+>         cargs.check_boot = state[OPTION_BOOT].set;
+>         grub_device_iterate (&grub_cryptodisk_scan_device, &cargs);
+> +      grub_cryptodisk_clear_key_cache (&cargs);
+>         return GRUB_ERR_NONE;
+>       }
+>     else
+> @@ -1420,6 +1527,7 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+>         disk = grub_disk_open (diskname);
+>         if (!disk)
+>   	{
+> +          grub_cryptodisk_clear_key_cache (&cargs);
+>   	  if (disklast)
+>   	    *disklast = ')';
+>   	  return grub_errno;
+> @@ -1430,12 +1538,14 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+>   	{
+>   	  grub_dprintf ("cryptodisk", "already mounted as crypto%lu\n", dev->id);
+>   	  grub_disk_close (disk);
+> +          grub_cryptodisk_clear_key_cache (&cargs);
+>   	  if (disklast)
+>   	    *disklast = ')';
+>   	  return GRUB_ERR_NONE;
+>   	}
+>   
+>         dev = grub_cryptodisk_scan_device_real (diskname, disk, &cargs);
+> +      grub_cryptodisk_clear_key_cache (&cargs);
+>   
+>         grub_disk_close (disk);
+>         if (disklast)
+> @@ -1576,6 +1686,7 @@ GRUB_MOD_INIT (cryptodisk)
+>     cmd = grub_register_extcmd ("cryptomount", grub_cmd_cryptomount, 0,
+>   			      N_("[ [-p password] | [-k keyfile"
+>   				 " [-O keyoffset] [-S keysize] ] ] [-H file]"
+> +				 " [-P protector [-P protector ...]]"
+>   				 " <SOURCE|-u UUID|-a|-b>"),
+>   			      N_("Mount a crypto device."), options);
+>     grub_procfs_register ("luks_script", &luks_script);
+> diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
+> index d94df68b6..ce18df883 100644
+> --- a/include/grub/cryptodisk.h
+> +++ b/include/grub/cryptodisk.h
+> @@ -70,6 +70,16 @@ typedef gcry_err_code_t
+>   (*grub_cryptodisk_rekey_func_t) (struct grub_cryptodisk *dev,
+>   				 grub_uint64_t zoneno);
+>   
+> +struct grub_cryptomount_cached_key
+> +{
+> +  grub_uint8_t *key;
+> +  grub_size_t key_len;
+> +
+> +  /* The key protector associated with this cache entry failed, so avoid it
+> +   * even if the cached entry (an instance of this structure) is empty. */
+
+Not a properly formatted multiline comment[1].
+
+Overall this looks okay, even if I'm still not in love with the key 
+protectors user interface (but like the idea).
 
 Glenn
 
 [1] 
-https://qemu.readthedocs.io/en/latest/specs/tpm.html#the-qemu-tpm-emulator-device
+https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html#Multi_002dLine-Comments
 
-> 
-> (*1) https://lists.gnu.org/archive/html/grub-devel/2022-02/msg00006.html
-> (*2) https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html
-> (*3) https://lists.gnu.org/archive/html/grub-devel/2021-06/msg00044.html
-> 
-> Daniel Axtens (6):
->    posix_wrap: tweaks in preparation for libtasn1
->    libtasn1: import libtasn1-4.19.0
->    libtasn1: disable code not needed in grub
->    libtasn1: changes for grub compatibility
->    libtasn1: compile into asn1 module
->    test_asn1: test module for libtasn1
-> 
-> Hernan Gatta (5):
->    protectors: Add key protectors framework
->    tpm2: Add TPM Software Stack (TSS)
->    protectors: Add TPM2 Key Protector
->    cryptodisk: Support key protectors
->    util/grub-protect: Add new tool
-> 
->   .gitignore                                    |    2 +
->   Makefile.util.def                             |   29 +
->   configure.ac                                  |    9 +
->   grub-core/Makefile.am                         |    1 +
->   grub-core/Makefile.core.def                   |   42 +
->   grub-core/disk/cryptodisk.c                   |  175 +-
->   grub-core/kern/protectors.c                   |   75 +
->   grub-core/lib/libtasn1/COPYING                |   16 +
->   grub-core/lib/libtasn1/README.md              |   98 +
->   grub-core/lib/libtasn1/lib/coding.c           | 1433 ++++++++++
->   grub-core/lib/libtasn1/lib/decoding.c         | 2504 +++++++++++++++++
->   grub-core/lib/libtasn1/lib/element.c          | 1110 ++++++++
->   grub-core/lib/libtasn1/lib/element.h          |   42 +
->   grub-core/lib/libtasn1/lib/errors.c           |  103 +
->   grub-core/lib/libtasn1/lib/gstr.c             |   74 +
->   grub-core/lib/libtasn1/lib/gstr.h             |   50 +
->   grub-core/lib/libtasn1/lib/int.h              |  221 ++
->   grub-core/lib/libtasn1/lib/parser_aux.c       | 1179 ++++++++
->   grub-core/lib/libtasn1/lib/parser_aux.h       |  172 ++
->   grub-core/lib/libtasn1/lib/structure.c        | 1227 ++++++++
->   grub-core/lib/libtasn1/lib/structure.h        |   46 +
->   .../tests/CVE-2018-1000654-1_asn1_tab.h       |   32 +
->   .../tests/CVE-2018-1000654-2_asn1_tab.h       |   36 +
->   .../libtasn1_wrap/tests/CVE-2018-1000654.c    |   61 +
->   .../lib/libtasn1_wrap/tests/Test_overflow.c   |  138 +
->   .../lib/libtasn1_wrap/tests/Test_simple.c     |  207 ++
->   .../lib/libtasn1_wrap/tests/Test_strings.c    |  150 +
->   .../libtasn1_wrap/tests/object-id-decoding.c  |  116 +
->   .../libtasn1_wrap/tests/object-id-encoding.c  |  120 +
->   .../lib/libtasn1_wrap/tests/octet-string.c    |  211 ++
->   .../lib/libtasn1_wrap/tests/reproducers.c     |   81 +
->   grub-core/lib/libtasn1_wrap/wrap.c            |   26 +
->   grub-core/lib/libtasn1_wrap/wrap_tests.c      |   75 +
->   grub-core/lib/libtasn1_wrap/wrap_tests.h      |   38 +
->   grub-core/lib/posix_wrap/limits.h             |    1 +
->   grub-core/lib/posix_wrap/stdlib.h             |    8 +
->   grub-core/lib/posix_wrap/sys/types.h          |    1 +
->   grub-core/tpm2/args.c                         |  129 +
->   grub-core/tpm2/buffer.c                       |  145 +
->   grub-core/tpm2/module.c                       |  833 ++++++
->   grub-core/tpm2/mu.c                           |  807 ++++++
->   grub-core/tpm2/tcg2.c                         |  143 +
->   grub-core/tpm2/tpm2.c                         |  761 +++++
->   grub-core/tpm2/tpm2key.asn                    |   31 +
->   grub-core/tpm2/tpm2key.c                      |  218 ++
->   grub-core/tpm2/tpm2key_asn1_tab.c             |   34 +
->   include/grub/cryptodisk.h                     |   14 +
->   include/grub/libtasn1.h                       |  645 +++++
->   include/grub/protector.h                      |   48 +
->   include/grub/tpm2/buffer.h                    |   65 +
->   include/grub/tpm2/internal/args.h             |   39 +
->   include/grub/tpm2/internal/functions.h        |  117 +
->   include/grub/tpm2/internal/structs.h          |  675 +++++
->   include/grub/tpm2/internal/types.h            |  372 +++
->   include/grub/tpm2/mu.h                        |  292 ++
->   include/grub/tpm2/tcg2.h                      |   34 +
->   include/grub/tpm2/tpm2.h                      |   38 +
->   include/grub/tpm2/tpm2key.h                   |   40 +
->   tests/test_asn1.in                            |   12 +
->   util/grub-protect.c                           | 1472 ++++++++++
->   60 files changed, 16841 insertions(+), 32 deletions(-)
->   create mode 100644 grub-core/kern/protectors.c
->   create mode 100644 grub-core/lib/libtasn1/COPYING
->   create mode 100644 grub-core/lib/libtasn1/README.md
->   create mode 100644 grub-core/lib/libtasn1/lib/coding.c
->   create mode 100644 grub-core/lib/libtasn1/lib/decoding.c
->   create mode 100644 grub-core/lib/libtasn1/lib/element.c
->   create mode 100644 grub-core/lib/libtasn1/lib/element.h
->   create mode 100644 grub-core/lib/libtasn1/lib/errors.c
->   create mode 100644 grub-core/lib/libtasn1/lib/gstr.c
->   create mode 100644 grub-core/lib/libtasn1/lib/gstr.h
->   create mode 100644 grub-core/lib/libtasn1/lib/int.h
->   create mode 100644 grub-core/lib/libtasn1/lib/parser_aux.c
->   create mode 100644 grub-core/lib/libtasn1/lib/parser_aux.h
->   create mode 100644 grub-core/lib/libtasn1/lib/structure.c
->   create mode 100644 grub-core/lib/libtasn1/lib/structure.h
->   create mode 100644 grub-core/lib/libtasn1_wrap/tests/CVE-2018-1000654-1_asn1_tab.h
->   create mode 100644 grub-core/lib/libtasn1_wrap/tests/CVE-2018-1000654-2_asn1_tab.h
->   create mode 100644 grub-core/lib/libtasn1_wrap/tests/CVE-2018-1000654.c
->   create mode 100644 grub-core/lib/libtasn1_wrap/tests/Test_overflow.c
->   create mode 100644 grub-core/lib/libtasn1_wrap/tests/Test_simple.c
->   create mode 100644 grub-core/lib/libtasn1_wrap/tests/Test_strings.c
->   create mode 100644 grub-core/lib/libtasn1_wrap/tests/object-id-decoding.c
->   create mode 100644 grub-core/lib/libtasn1_wrap/tests/object-id-encoding.c
->   create mode 100644 grub-core/lib/libtasn1_wrap/tests/octet-string.c
->   create mode 100644 grub-core/lib/libtasn1_wrap/tests/reproducers.c
->   create mode 100644 grub-core/lib/libtasn1_wrap/wrap.c
->   create mode 100644 grub-core/lib/libtasn1_wrap/wrap_tests.c
->   create mode 100644 grub-core/lib/libtasn1_wrap/wrap_tests.h
->   create mode 100644 grub-core/tpm2/args.c
->   create mode 100644 grub-core/tpm2/buffer.c
->   create mode 100644 grub-core/tpm2/module.c
->   create mode 100644 grub-core/tpm2/mu.c
->   create mode 100644 grub-core/tpm2/tcg2.c
->   create mode 100644 grub-core/tpm2/tpm2.c
->   create mode 100644 grub-core/tpm2/tpm2key.asn
->   create mode 100644 grub-core/tpm2/tpm2key.c
->   create mode 100644 grub-core/tpm2/tpm2key_asn1_tab.c
->   create mode 100644 include/grub/libtasn1.h
->   create mode 100644 include/grub/protector.h
->   create mode 100644 include/grub/tpm2/buffer.h
->   create mode 100644 include/grub/tpm2/internal/args.h
->   create mode 100644 include/grub/tpm2/internal/functions.h
->   create mode 100644 include/grub/tpm2/internal/structs.h
->   create mode 100644 include/grub/tpm2/internal/types.h
->   create mode 100644 include/grub/tpm2/mu.h
->   create mode 100644 include/grub/tpm2/tcg2.h
->   create mode 100644 include/grub/tpm2/tpm2.h
->   create mode 100644 include/grub/tpm2/tpm2key.h
->   create mode 100644 tests/test_asn1.in
->   create mode 100644 util/grub-protect.c
-> 
+> +  int invalid;
+> +};
+> +
+>   struct grub_cryptomount_args
+>   {
+>     /* scan: Flag to indicate that only bootable volumes should be decrypted */
+> @@ -81,6 +91,10 @@ struct grub_cryptomount_args
+>     /* recover_key: Length of key_data */
+>     grub_size_t key_len;
+>     grub_file_t hdr_file;
+> +  /* recover_key: Names of the key protectors to use (NULL-terminated) */
+> +  char **protectors;
+> +  /* recover_key: Key cache to avoid invoking the same key protector twice */
+> +  struct grub_cryptomount_cached_key *key_cache;
+>   };
+>   typedef struct grub_cryptomount_args *grub_cryptomount_args_t;
+>   
 
 
