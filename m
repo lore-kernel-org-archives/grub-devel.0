@@ -1,63 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pgnTu-0007ot-79
-	for mharc-grub-devel@gnu.org; Mon, 27 Mar 2023 10:05:57 -0400
+	id 1pgnTy-0007qY-Ny
+	for mharc-grub-devel@gnu.org; Mon, 27 Mar 2023 10:05:58 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1pgnTq-0007nZ-Nv
- for grub-devel@gnu.org; Mon, 27 Mar 2023 10:05:51 -0400
-Received: from mail-pj1-x102c.google.com ([2607:f8b0:4864:20::102c])
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1pgnTs-0007oC-G3
+ for grub-devel@gnu.org; Mon, 27 Mar 2023 10:05:53 -0400
+Received: from mail-pj1-x1034.google.com ([2607:f8b0:4864:20::1034])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1pgnTm-0002rJ-Nx
- for grub-devel@gnu.org; Mon, 27 Mar 2023 10:05:50 -0400
-Received: by mail-pj1-x102c.google.com with SMTP id
- p3-20020a17090a74c300b0023f69bc7a68so8937941pjl.4
- for <grub-devel@gnu.org>; Mon, 27 Mar 2023 07:05:27 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1pgnTT-0002qh-DC
+ for grub-devel@gnu.org; Mon, 27 Mar 2023 10:05:52 -0400
+Received: by mail-pj1-x1034.google.com with SMTP id q102so7756756pjq.3
+ for <grub-devel@gnu.org>; Mon, 27 Mar 2023 07:05:25 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=axtens.net; s=google; t=1679925926;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=86/P5FpSWSTrzgVYyPCFwxPa4eVqdKmlbMaBOVsI448=;
- b=EeBf51tBRW0sEvviC4F6He6FxjLw56d3+Xym/j/4k5kNs3th0fUGzjB0jqwcM614el
- nF6sIQE1qKeCuTOXuuouVUYrGrMhy7x4C5Pu7HQfdM4J6gb6H5KjLIxWCpAa7PcULBnx
- 9yWE5MnAWyEJLAcDfx02rVJ+yDkPturGS6qUk=
+ d=axtens.net; s=google; t=1679925923;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=RRBnFeqcao/pYCw7e5lR4DAwJ32ydKXDqvjmxDnFT1Q=;
+ b=NU4cbTaEW7B/WEnLc6Xe8DBkDrlQOU8y5Fp7AyjjK1QbfO5ZAi679hPQaCR7AhrAwt
+ GB2yHbODVqFHwf8YCDD/63AhLBXgQY3OC0433q8wX0cVzCE0K3zd7iDPU0eIQbaqz8gX
+ 1SByiMGau2LBnx3ZgoDEx9Iba6ifAOtYfsGbU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112; t=1679925926;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=86/P5FpSWSTrzgVYyPCFwxPa4eVqdKmlbMaBOVsI448=;
- b=oAHT5Wgot514RwWfmbQH15DlzgBMmR2iJ9CJ0PME1Dd5hXxeSsozsmTEtzVpBPxp8L
- sJodAh6aV7jZaxNL04wb0JwtJ8F2NsXPYiIkOwhN4wepVkkpp94b9YlyqWZPLPGnouDo
- QrPGU6fYaHHzYekE21L3H6SBXZ/ibK1Yq9HKwwtwZoFQLnosITeo41QHcbjvZZmQ5d5Z
- Y8rDkF96gp7/55o9i+Jgdl+nrfmadsEY7YRov0Ka9pJ+mA1YXn/PcZirYescF/gM1PJH
- YpBZ0u5m/r27XhiVPWen70hxDX8o/ZSyvGgSr1QgLfHKVUdm8jnXE3FuT3JAFgT42yPt
- KY8w==
-X-Gm-Message-State: AAQBX9egYhywoHRJJn9gg5z5tXyCdRvR7CFX47jxrpl22yfa9G69tK8G
- WO/FoknZmktjExaV0ZoHhrXKortGYycPsJ+QCKA=
-X-Google-Smtp-Source: AKy350Y27UmLQE0BkzE7tRUyB5CL/cMEK1HqQAMIJysAtHt3ivc4Ji/nvkuqpzUVZ3Etdr4A2kvPCA==
-X-Received: by 2002:a17:902:ced0:b0:19e:7a2c:78a7 with SMTP id
- d16-20020a170902ced000b0019e7a2c78a7mr13606099plg.57.1679925925594; 
- Mon, 27 Mar 2023 07:05:25 -0700 (PDT)
+ d=1e100.net; s=20210112; t=1679925923;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=RRBnFeqcao/pYCw7e5lR4DAwJ32ydKXDqvjmxDnFT1Q=;
+ b=dqWhtCwMO7H2m+6dTIgY8tzFvpRWwiWU0PBho7I7RMcG67DE+noeXNX9KF4JeLEybR
+ aUEE4g8LcpBg682FjXzikNeDdH1brT6mIUqP/ofwHvsrTMS56vvPhEgjNdk60fIz2UbJ
+ aP1dOKdppifz5RxrFFxzxG8uray+HNRIdBjy6peCk1016H+QeuyiEQwiNm7eJbDCe9ZD
+ P9l4cR7UhdfROWcNui0/It6zzfzyPBBtSZoAe+ry7PxCcaoK9lValHwjehESAOWd0tbW
+ Mp2zD9SIionGYAc9M4LA+1TGDcog8TIyRyBDti0AolTh6J05eyhMtYulM6Uukh3rr2Qu
+ xCVA==
+X-Gm-Message-State: AAQBX9c8vrWMwwQe7n1nEPTgDlZw9c1He/Z7TQjFwzMa+hVmrHKc2kS7
+ PqDLP9jlr+pYGObKAYjGEpldbF6VPELfrySLOkk=
+X-Google-Smtp-Source: AKy350YXLcxCFZz9pdshO9nNUjGSRye6Uvo0KWacAQzRA8gUAIy1Khh+pVupKLV5yU6k9+cPmwMClw==
+X-Received: by 2002:a17:902:e34c:b0:1a0:69ba:832e with SMTP id
+ p12-20020a170902e34c00b001a069ba832emr9742981plc.0.1679925923116; 
+ Mon, 27 Mar 2023 07:05:23 -0700 (PDT)
 Received: from linkitivity.lan (123-243-125-234.tpgi.com.au. [123.243.125.234])
  by smtp.gmail.com with ESMTPSA id
- c11-20020a170902aa4b00b001a1fe42a141sm8493032plr.115.2023.03.27.07.05.23
+ c11-20020a170902aa4b00b001a1fe42a141sm8493032plr.115.2023.03.27.07.05.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 27 Mar 2023 07:05:24 -0700 (PDT)
+ Mon, 27 Mar 2023 07:05:20 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: Daniel Axtens <dja@axtens.net>
-Subject: [PATCH 1/6] configure.ac: detect if compiler supports
- -fsanitize=fuzzer
-Date: Tue, 28 Mar 2023 01:04:54 +1100
-Message-Id: <20230327140459.601018-2-dja@axtens.net>
+Subject: [PATCH 0/6] Support fuzzing grub's image file parsers
+Date: Tue, 28 Mar 2023 01:04:53 +1100
+Message-Id: <20230327140459.601018-1-dja@axtens.net>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20230327140459.601018-1-dja@axtens.net>
-References: <20230327140459.601018-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102c;
- envelope-from=dja@axtens.net; helo=mail-pj1-x102c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1034;
+ envelope-from=dja@axtens.net; helo=mail-pj1-x1034.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -77,73 +72,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Mar 2023 14:05:52 -0000
+X-List-Received-Date: Mon, 27 Mar 2023 14:05:53 -0000
 
-If detected, COND_ENABLE_FUZZERS is set, which can be used in Makefile
-templates.
+This is a cleaned up version of the fuzzers that I used to find
+CVE-2021-3695, CVE-2021-3696 and CVE-2021-3697.
 
-This allows us to build libfuzzer fuzzers for parts of grub.
----
- configure.ac | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+We're releasing this now because the techniques are not novel, the
+code is not hard to independently replicate, and it's hard to see what
+is gained by not releasing them. (I should add that the grub security
+working group has been supportive of this for some time - any and all
+responsibility for the delay in getting this posted rests with me.)
 
-diff --git a/configure.ac b/configure.ac
-index ca42ff8f7318..f7f305482e59 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -1922,6 +1922,31 @@ fi
- AC_SUBST([LIBZFS])
- AC_SUBST([LIBNVPAIR])
- 
-+AC_ARG_ENABLE([fuzzers],
-+              [AS_HELP_STRING([--enable-fuzzers],
-+                              [enable fuzzers (default=guessed)])])
-+if test x"$enable_fuzzers" = xno ; then
-+  fuzzers_excuse="explicitly disabled"
-+fi
-+
-+if test x"$fuzzers_excuse" = x ; then
-+  SAVED_CFLAGS="$CFLAGS"
-+  SAVED_CC="$CC"
-+  CC="$HOST_CC"
-+  CFLAGS="$HOST_CFLAGS -fsanitize=fuzzer"
-+  AC_COMPILE_IFELSE([AC_LANG_SOURCE([[#include <stddef.h>
-+#include <stdint.h>
-+int LLVMFuzzerTestOneInput(const uint8_t Data, size_t Size) {return 0;}]], [[]])],
-+      [],
-+      [fuzzers_excuse="-fsanitize=fuzzer not supported by host compiler"])
-+  CFLAGS="$SAVED_CFLAGS"
-+  CC="$SAVED_CC"
-+fi
-+
-+if test x"$enable_fuzzers" = xyes && test x"$fuzzers_excuse" != x ; then
-+  AC_MSG_ERROR([fuzzers were explicitly requested but requirements are not satisfied ($fuzzers_excuse)])
-+fi
-+
- LIBS=""
- 
- AC_SUBST([FONT_SOURCE])
-@@ -2054,6 +2079,8 @@ AM_CONDITIONAL([COND_STARFIELD], [test "x$starfield_excuse" = x])
- AM_CONDITIONAL([COND_HAVE_EXEC], [test "x$have_exec" = xy])
- AM_CONDITIONAL([COND_HAVE_PCI], [test "x$have_pci" = xy])
- 
-+AM_CONDITIONAL([COND_ENABLE_FUZZERS], [test "x$fuzzers_excuse" = x])
-+
- test "x$prefix" = xNONE && prefix="$ac_default_prefix"
- test "x$exec_prefix" = xNONE && exec_prefix="${prefix}"
- datarootdir="$(eval echo "$datarootdir")"
-@@ -2189,5 +2216,10 @@ echo "With stack smashing protector: Yes"
- else
- echo "With stack smashing protector: No"
- fi
-+if [ x"$fuzzers_excuse" = x ]; then
-+echo With fuzzers: Yes
-+else
-+echo With fuzzers: No "($fuzzers_excuse)"
-+fi
- echo "*******************************************************"
- ]
--- 
-2.25.1
+Obivously the techniques here are extensible and I'd be very happy to
+see people add more fuzzers to increase coverage based on this
+infrastructure.
 
+Kind regards,
+Daniel
 
