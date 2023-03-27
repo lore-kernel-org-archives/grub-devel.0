@@ -1,100 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pggp2-0005Rh-5u
-	for mharc-grub-devel@gnu.org; Mon, 27 Mar 2023 02:59:16 -0400
+	id 1pgnTu-0007ot-79
+	for mharc-grub-devel@gnu.org; Mon, 27 Mar 2023 10:05:57 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <avnish@linux.vnet.ibm.com>)
- id 1pggp0-0005RV-GA
- for grub-devel@gnu.org; Mon, 27 Mar 2023 02:59:14 -0400
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <avnish@linux.vnet.ibm.com>)
- id 1pggoy-0002Rg-Id
- for grub-devel@gnu.org; Mon, 27 Mar 2023 02:59:14 -0400
-Received: from pps.filterd (m0098417.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 32R608ZF012447; Mon, 27 Mar 2023 06:59:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=from : to : cc : subject
- : date : message-id : in-reply-to : references : mime-version :
- content-type : content-transfer-encoding; s=pp1;
- bh=4cZg7V7N5EMeYTxZCSXrhs2pt2oHuMdJcgxEgjJglPI=;
- b=Y5esOrVReeDiVJuM+VggMNaevPXUP1RKr80QBEMI+pP1zkYeY1wOKFyNQssn+t82hjxx
- B3tAGbfeRAFb1S4CORjka9mhis4o5m4VFMHNpr8UR9EzeW7k1ouaxAl89g4hxAwDWNX7
- YK9J2sVB9ciCOLV1FyT2m4cIzPdpXC4O38nWYg33YH6ZYUWOCrKdANTAZpd1RDRBeBan
- mfZVZ0sBNffXDxHOLgYsySbVnRH6lc+s33reeiNf5dqa2EufrHgxcPKaE/J5EEnpy4O+
- 133ZIjGETMzuIVy2EDgZ4GdksDj0bovLGXP8Tc7E0d7E9CQkl4W3RdBm4PFTw0yyUesi fA== 
-Received: from pps.reinject (localhost [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3pjamm7uby-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 27 Mar 2023 06:59:10 +0000
-Received: from m0098417.ppops.net (m0098417.ppops.net [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 32R6rViY030914;
- Mon, 27 Mar 2023 06:59:10 GMT
-Received: from ppma05fra.de.ibm.com (6c.4a.5195.ip4.static.sl-reverse.com
- [149.81.74.108])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3pjamm7ub8-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 27 Mar 2023 06:59:10 +0000
-Received: from pps.filterd (ppma05fra.de.ibm.com [127.0.0.1])
- by ppma05fra.de.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 32QIood7020160;
- Mon, 27 Mar 2023 06:59:08 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
- by ppma05fra.de.ibm.com (PPS) with ESMTPS id 3phrk6j35h-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 27 Mar 2023 06:59:08 +0000
-Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com
- [10.20.54.102])
- by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 32R6x5ID45482342
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 27 Mar 2023 06:59:06 GMT
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id D0C5020040;
- Mon, 27 Mar 2023 06:59:05 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 43AA920043;
- Mon, 27 Mar 2023 06:59:03 +0000 (GMT)
-Received: from li-5fd77d4c-2a67-11b2-a85c-de894c326bed.in.ibm.com (unknown
- [9.109.242.131])
- by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
- Mon, 27 Mar 2023 06:59:03 +0000 (GMT)
-From: Avnish Chouhan <avnish@linux.vnet.ibm.com>
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1pgnTq-0007nZ-Nv
+ for grub-devel@gnu.org; Mon, 27 Mar 2023 10:05:51 -0400
+Received: from mail-pj1-x102c.google.com ([2607:f8b0:4864:20::102c])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1pgnTm-0002rJ-Nx
+ for grub-devel@gnu.org; Mon, 27 Mar 2023 10:05:50 -0400
+Received: by mail-pj1-x102c.google.com with SMTP id
+ p3-20020a17090a74c300b0023f69bc7a68so8937941pjl.4
+ for <grub-devel@gnu.org>; Mon, 27 Mar 2023 07:05:27 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=axtens.net; s=google; t=1679925926;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=86/P5FpSWSTrzgVYyPCFwxPa4eVqdKmlbMaBOVsI448=;
+ b=EeBf51tBRW0sEvviC4F6He6FxjLw56d3+Xym/j/4k5kNs3th0fUGzjB0jqwcM614el
+ nF6sIQE1qKeCuTOXuuouVUYrGrMhy7x4C5Pu7HQfdM4J6gb6H5KjLIxWCpAa7PcULBnx
+ 9yWE5MnAWyEJLAcDfx02rVJ+yDkPturGS6qUk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112; t=1679925926;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=86/P5FpSWSTrzgVYyPCFwxPa4eVqdKmlbMaBOVsI448=;
+ b=oAHT5Wgot514RwWfmbQH15DlzgBMmR2iJ9CJ0PME1Dd5hXxeSsozsmTEtzVpBPxp8L
+ sJodAh6aV7jZaxNL04wb0JwtJ8F2NsXPYiIkOwhN4wepVkkpp94b9YlyqWZPLPGnouDo
+ QrPGU6fYaHHzYekE21L3H6SBXZ/ibK1Yq9HKwwtwZoFQLnosITeo41QHcbjvZZmQ5d5Z
+ Y8rDkF96gp7/55o9i+Jgdl+nrfmadsEY7YRov0Ka9pJ+mA1YXn/PcZirYescF/gM1PJH
+ YpBZ0u5m/r27XhiVPWen70hxDX8o/ZSyvGgSr1QgLfHKVUdm8jnXE3FuT3JAFgT42yPt
+ KY8w==
+X-Gm-Message-State: AAQBX9egYhywoHRJJn9gg5z5tXyCdRvR7CFX47jxrpl22yfa9G69tK8G
+ WO/FoknZmktjExaV0ZoHhrXKortGYycPsJ+QCKA=
+X-Google-Smtp-Source: AKy350Y27UmLQE0BkzE7tRUyB5CL/cMEK1HqQAMIJysAtHt3ivc4Ji/nvkuqpzUVZ3Etdr4A2kvPCA==
+X-Received: by 2002:a17:902:ced0:b0:19e:7a2c:78a7 with SMTP id
+ d16-20020a170902ced000b0019e7a2c78a7mr13606099plg.57.1679925925594; 
+ Mon, 27 Mar 2023 07:05:25 -0700 (PDT)
+Received: from linkitivity.lan (123-243-125-234.tpgi.com.au. [123.243.125.234])
+ by smtp.gmail.com with ESMTPSA id
+ c11-20020a170902aa4b00b001a1fe42a141sm8493032plr.115.2023.03.27.07.05.23
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 27 Mar 2023 07:05:24 -0700 (PDT)
+From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
-Cc: meghanaprakash@in.ibm.com, brking@linux.vnet.ibm.com,
- mchauras@linux.vnet.ibm.com, mamatha4@linux.vnet.ibm.com,
- rharwood@redhat.com, mlewando@redhat.com, mchang@suse.com,
- msuchanek@suse.com, dkiper@net-space.pl,
- Avnish Chouhan <avnish@linux.vnet.ibm.com>
-Subject: [PATCH v2 2/2] ieee1275 : extended support in options vector5
-Date: Mon, 27 Mar 2023 12:25:40 +0530
-Message-Id: <20230327065540.10927-2-avnish@linux.vnet.ibm.com>
-X-Mailer: git-send-email 2.31.1
-In-Reply-To: <20230327065540.10927-1-avnish@linux.vnet.ibm.com>
-References: <20230327065540.10927-1-avnish@linux.vnet.ibm.com>
+Cc: Daniel Axtens <dja@axtens.net>
+Subject: [PATCH 1/6] configure.ac: detect if compiler supports
+ -fsanitize=fuzzer
+Date: Tue, 28 Mar 2023 01:04:54 +1100
+Message-Id: <20230327140459.601018-2-dja@axtens.net>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20230327140459.601018-1-dja@axtens.net>
+References: <20230327140459.601018-1-dja@axtens.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: 0dT1Kxe-Oxbx_TBejQqigEoBSYsErNJ_
-X-Proofpoint-GUID: vxZ4m3B3CKJu0zd_SXPSdIu78JRAQoPG
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.254,Aquarius:18.0.942,Hydra:6.0.573,FMLib:17.11.170.22
- definitions=2023-03-24_11,2023-03-24_01,2023-02-09_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0
- mlxlogscore=999 impostorscore=0 bulkscore=0 malwarescore=0
- lowpriorityscore=0 clxscore=1015 adultscore=0 priorityscore=1501
- phishscore=0 spamscore=0 mlxscore=0 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.12.0-2303200000 definitions=main-2303270053
-Received-SPF: none client-ip=148.163.158.5;
- envelope-from=avnish@linux.vnet.ibm.com; helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::102c;
+ envelope-from=dja@axtens.net; helo=mail-pj1-x102c.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_MSPIKE_H2=-0.001,
- SPF_HELO_NONE=0.001, SPF_NONE=0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -107,130 +77,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Mar 2023 06:59:14 -0000
+X-List-Received-Date: Mon, 27 Mar 2023 14:05:52 -0000
 
-This patch enables the multiple options in Options Vector5 which are
-required and solves the boot issue seen on some machines which are looking for these specific options.
+If detected, COND_ENABLE_FUZZERS is set, which can be used in Makefile
+templates.
 
-1. LPAR : Client program supports logical partitioning and
-   associated hcall()s.
-2. SPLPAR : Client program supports the Shared
-   Processor LPAR Option.
-3. DYN_RCON_MEM : Client program supports the
-   “ibm,dynamic-reconfiguration-memory” property and it may be
-   presented in the device tree.
-4. LARGE_PAGES : Client supports pages larger than 4 KB.
-5. DONATE_DCPU_CLS : Client supports donating dedicated processor cycles.
-6. PCI_EXP : Client supports PCI Express implementations
-   utilizing Message Signaled Interrupts (MSIs).
-
-7. CMOC : Enables the Cooperative Memory Over-commitment Option.
-8. EXT_CMO : Enables the Extended Cooperative Memory Over-commit
-   Option.
-
-9. ASSOC_REF : Enables “ibm,associativity” and
-   “ibm,associativity-reference-points” properties.
-10. AFFINITY : Enables Platform Resource Reassignment Notification.
-11. NUMA : Supports NUMA Distance Lookup Table Option.
-
-12. HOTPLUG_INTRPT : Supports Hotplug Interrupts.
-13. HPT_RESIZE : Enable Hash Page Table Resize Option.
-
-14. MAX_CPU : Defines maximum number of CPUs supported.
-
-15. PFO_HWRNG : Supports Random Number Generator.
-16. PFO_HW_COMP : Supports Compression Engine.
-17. PFO_ENCRYPT : Supports Encryption Engine.
-
-18. SUB_PROCESSORS : Supports Sub-Processors.
-
-19. DY_MEM_V2 : Client program supports the “ibm,dynamic-memory-v2” property in the
-    “ibm,dynamic-reconfiguration-memory” node and it may be presented in the device tree.
-20. DRC_INFO : Client program supports the “ibm,drc-info” property definition and it may be
-    presented in the device tree.
-
-Signed-off-by: Avnish Chouhan <avnish@linux.vnet.ibm.com>
+This allows us to build libfuzzer fuzzers for parts of grub.
 ---
-Change log:
-V2 
- - Split the patch as suggested by Daniel Kiper.  
----
- grub-core/kern/ieee1275/init.c | 47 +++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 41 insertions(+), 6 deletions(-)
+ configure.ac | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
-index 72474a9..e0f33d4 100644
---- a/grub-core/kern/ieee1275/init.c
-+++ b/grub-core/kern/ieee1275/init.c
-@@ -72,11 +72,41 @@ extern char _end[];
- grub_addr_t grub_ieee1275_original_stack;
- #endif
+diff --git a/configure.ac b/configure.ac
+index ca42ff8f7318..f7f305482e59 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -1922,6 +1922,31 @@ fi
+ AC_SUBST([LIBZFS])
+ AC_SUBST([LIBNVPAIR])
  
--#define LPAR     0x80
--#define SPLPAR   0x40
--#define BYTE2    (LPAR | SPLPAR)
--#define CMO      0x80
--#define MAX_CPU  256
-+/* Options vector5 properties */
++AC_ARG_ENABLE([fuzzers],
++              [AS_HELP_STRING([--enable-fuzzers],
++                              [enable fuzzers (default=guessed)])])
++if test x"$enable_fuzzers" = xno ; then
++  fuzzers_excuse="explicitly disabled"
++fi
 +
-+#define LPAR                0x80
-+#define SPLPAR              0x40
-+#define DYN_RCON_MEM        0x20
-+#define LARGE_PAGES         0x10
-+#define DONATE_DCPU_CLS     0x02
-+#define PCI_EXP             0x01
-+#define BYTE2               (LPAR | SPLPAR | DYN_RCON_MEM | LARGE_PAGES | DONATE_DCPU_CLS | PCI_EXP)
++if test x"$fuzzers_excuse" = x ; then
++  SAVED_CFLAGS="$CFLAGS"
++  SAVED_CC="$CC"
++  CC="$HOST_CC"
++  CFLAGS="$HOST_CFLAGS -fsanitize=fuzzer"
++  AC_COMPILE_IFELSE([AC_LANG_SOURCE([[#include <stddef.h>
++#include <stdint.h>
++int LLVMFuzzerTestOneInput(const uint8_t Data, size_t Size) {return 0;}]], [[]])],
++      [],
++      [fuzzers_excuse="-fsanitize=fuzzer not supported by host compiler"])
++  CFLAGS="$SAVED_CFLAGS"
++  CC="$SAVED_CC"
++fi
 +
-+#define CMOC                0x80
-+#define EXT_CMO             0x40
-+#define CMO                 (CMOC | EXT_CMO)
++if test x"$enable_fuzzers" = xyes && test x"$fuzzers_excuse" != x ; then
++  AC_MSG_ERROR([fuzzers were explicitly requested but requirements are not satisfied ($fuzzers_excuse)])
++fi
 +
-+#define ASSOC_REF           0x80
-+#define AFFINITY            0x40
-+#define NUMA                0x20
-+#define ASSOCIATIVITY       (ASSOC_REF | AFFINITY | NUMA)
-+
-+#define HOTPLUG_INTRPT      0x04
-+#define HPT_RESIZE          0x01
-+#define BIN_OPTS            (HOTPLUG_INTRPT | HPT_RESIZE)
-+
-+#define MAX_CPU             256
-+
-+#define PFO_HWRNG           0x80000000
-+#define PFO_HW_COMP         0x40000000
-+#define PFO_ENCRYPT         0x20000000
-+#define PLATFORM_FACILITIES (PFO_HWRNG | PFO_HW_COMP | PFO_ENCRYPT)
-+
-+#define SUB_PROCESSORS      1
-+
-+#define DY_MEM_V2           0x80
-+#define DRC_INFO            0x40
-+#define BYTE22              (DY_MEM_V2 | DRC_INFO)
+ LIBS=""
  
- void
- grub_exit (void)
-@@ -517,6 +547,11 @@ struct option_vector5
-   grub_uint8_t micro_checkpoint;
-   grub_uint8_t reserved0;
-   grub_uint32_t max_cpus;
-+  grub_uint16_t base_PAPR;
-+  grub_uint16_t mem_reference;
-+  grub_uint32_t platform_facilities;
-+  grub_uint8_t sub_processors;
-+  grub_uint8_t byte22;
- } GRUB_PACKED;
+ AC_SUBST([FONT_SOURCE])
+@@ -2054,6 +2079,8 @@ AM_CONDITIONAL([COND_STARFIELD], [test "x$starfield_excuse" = x])
+ AM_CONDITIONAL([COND_HAVE_EXEC], [test "x$have_exec" = xy])
+ AM_CONDITIONAL([COND_HAVE_PCI], [test "x$have_pci" = xy])
  
- struct pvr_entry
-@@ -579,7 +614,7 @@ grub_ieee1275_ibm_cas (void)
-     .vec4 = 0x0001, /* set required minimum capacity % to the lowest value */
-     .vec5_size = 1 + sizeof (struct option_vector5) - 2,
-     .vec5 = {
--      0, BYTE2, 0, CMO, 0, 0, 0, 0, MAX_CPU
-+      0, BYTE2, 0, CMO, ASSOCIATIVITY, BIN_OPTS, 0, 0, MAX_CPU, 0, 0, PLATFORM_FACILITIES, SUB_PROCESSORS, BYTE22
-     }
-   };
- 
++AM_CONDITIONAL([COND_ENABLE_FUZZERS], [test "x$fuzzers_excuse" = x])
++
+ test "x$prefix" = xNONE && prefix="$ac_default_prefix"
+ test "x$exec_prefix" = xNONE && exec_prefix="${prefix}"
+ datarootdir="$(eval echo "$datarootdir")"
+@@ -2189,5 +2216,10 @@ echo "With stack smashing protector: Yes"
+ else
+ echo "With stack smashing protector: No"
+ fi
++if [ x"$fuzzers_excuse" = x ]; then
++echo With fuzzers: Yes
++else
++echo With fuzzers: No "($fuzzers_excuse)"
++fi
+ echo "*******************************************************"
+ ]
 -- 
-2.31.1
+2.25.1
 
 
