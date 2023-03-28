@@ -1,38 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1phArO-0005jS-HE
-	for mharc-grub-devel@gnu.org; Tue, 28 Mar 2023 11:03:42 -0400
+	id 1phBgi-0003gr-Oo
+	for mharc-grub-devel@gnu.org; Tue, 28 Mar 2023 11:56:44 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1phArL-0005jH-AS
- for grub-devel@gnu.org; Tue, 28 Mar 2023 11:03:39 -0400
+ id 1phBgg-0003gc-4g
+ for grub-devel@gnu.org; Tue, 28 Mar 2023 11:56:42 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1phArJ-0006wp-Hu
- for grub-devel@gnu.org; Tue, 28 Mar 2023 11:03:38 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:36588 "EHLO
+ id 1phBge-0002cG-GE
+ for grub-devel@gnu.org; Tue, 28 Mar 2023 11:56:41 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:37234 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2183379AbjC1PDf (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 28 Mar 2023 17:03:35 +0200
+ id S2182526AbjC1P4h (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 28 Mar 2023 17:56:37 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 28 Mar 2023 17:03:32 +0200
+Date: Tue, 28 Mar 2023 17:56:33 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Avnish Chouhan <avnish@linux.vnet.ibm.com>
-Cc: grub-devel@gnu.org, meghanaprakash@in.ibm.com,
- brking@linux.vnet.ibm.com, mchauras@linux.vnet.ibm.com,
- mamatha4@linux.vnet.ibm.com, rharwood@redhat.com,
- mlewando@redhat.com, mchang@suse.com, msuchanek@suse.com
-Subject: Re: [PATCH v2 2/2] ieee1275 : extended support in options vector5
-Message-ID: <20230328150332.3ds2wflvwn3x4dry@tomti.i.net-space.pl>
-References: <20230327065540.10927-1-avnish@linux.vnet.ibm.com>
- <20230327065540.10927-2-avnish@linux.vnet.ibm.com>
+To: Michael Chang <mchang@suse.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v5] tpm: Disable tpm verifier if tpm is not present
+Message-ID: <20230328155633.q3ixj7bk27bhzz6v@tomti.i.net-space.pl>
+References: <20230322042543.16962-1-mchang@suse.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20230327065540.10927-2-avnish@linux.vnet.ibm.com>
+In-Reply-To: <20230322042543.16962-1-mchang@suse.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -53,53 +48,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Mar 2023 15:03:40 -0000
+X-List-Received-Date: Tue, 28 Mar 2023 15:56:42 -0000
 
-On Mon, Mar 27, 2023 at 12:25:40PM +0530, Avnish Chouhan wrote:
-> This patch enables the multiple options in Options Vector5 which are
-> required and solves the boot issue seen on some machines which are looking for these specific options.
+On Wed, Mar 22, 2023 at 12:25:43PM +0800, Michael Chang via Grub-devel wrote:
+> When the TPM module is loaded, the verifier reads the entire file into
+> memory, measures and extends the hash, and uses the verified content as
+> a backing buffer for disk files. However, this process can result in a
+> high memory utilization cost per file operation, sometimes causing the
+> system to run out of memory, which can lead to boot failure. To address
+> this issue, commit 887f98f0d (mm: Allow dynamically requesting
+> additional memory regions), have optimized memory management by
+> dynamically allocating heap space to maximize memory usage and reduce
+> the threat of memory exhaustion. But in some cases, problems may still
+> arise, such as when large ISO images are mounted using loopback or when
+> dealing with embedded systems with limited memory resources.
 >
-> 1. LPAR : Client program supports logical partitioning and
->    associated hcall()s.
-> 2. SPLPAR : Client program supports the Shared
->    Processor LPAR Option.
-
-Ahhh... Here it is... I can add it to the patch #1 on you behalf before push...
-
-> 3. DYN_RCON_MEM : Client program supports the
->    “ibm,dynamic-reconfiguration-memory” property and it may be
->    presented in the device tree.
-> 4. LARGE_PAGES : Client supports pages larger than 4 KB.
-> 5. DONATE_DCPU_CLS : Client supports donating dedicated processor cycles.
-> 6. PCI_EXP : Client supports PCI Express implementations
->    utilizing Message Signaled Interrupts (MSIs).
+> Unfortunately, the current implementation of the TPM module doesn't
+> allow for the elimination of the back buffer once it is loaded, even if
+> no TPM device is present or the device has been explicitly disabled.
+> This can lead to wasted memory. To solve this issue, a patch has been
+> developed to detect the TPM status at the time of loading and skip
+> verifier registration if the device is missing or deactivated. This
+> prevents the allocation of memory for a back buffer, avoiding wasted
+> memory when no real measure boot functionality is performed. Disabling
+> the TPM device in the system can reduce memory usage in grub, which is
+> useful in scenarios where high memory utilization is a concern and
+> measurements of loaded artifacts are not necessary.
 >
-> 7. CMOC : Enables the Cooperative Memory Over-commitment Option.
-> 8. EXT_CMO : Enables the Extended Cooperative Memory Over-commit
->    Option.
->
-> 9. ASSOC_REF : Enables “ibm,associativity” and
->    “ibm,associativity-reference-points” properties.
-> 10. AFFINITY : Enables Platform Resource Reassignment Notification.
-> 11. NUMA : Supports NUMA Distance Lookup Table Option.
->
-> 12. HOTPLUG_INTRPT : Supports Hotplug Interrupts.
-> 13. HPT_RESIZE : Enable Hash Page Table Resize Option.
->
-> 14. MAX_CPU : Defines maximum number of CPUs supported.
->
-> 15. PFO_HWRNG : Supports Random Number Generator.
-> 16. PFO_HW_COMP : Supports Compression Engine.
-> 17. PFO_ENCRYPT : Supports Encryption Engine.
->
-> 18. SUB_PROCESSORS : Supports Sub-Processors.
->
-> 19. DY_MEM_V2 : Client program supports the “ibm,dynamic-memory-v2” property in the
->     “ibm,dynamic-reconfiguration-memory” node and it may be presented in the device tree.
-> 20. DRC_INFO : Client program supports the “ibm,drc-info” property definition and it may be
->     presented in the device tree.
->
-> Signed-off-by: Avnish Chouhan <avnish@linux.vnet.ibm.com>
+> Signed-off-by: Michael Chang <mchang@suse.com>
+> Signed-off-by: Stefan Berger <stefanb@linux.ibm.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
