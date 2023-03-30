@@ -1,50 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1phqIr-0000xl-7L
+	id 1phqIr-0000y2-VE
 	for mharc-grub-devel@gnu.org; Thu, 30 Mar 2023 07:18:49 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1phqIo-0000wE-Ux
- for grub-devel@gnu.org; Thu, 30 Mar 2023 07:18:46 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ id 1phqIq-0000xI-IJ
+ for grub-devel@gnu.org; Thu, 30 Mar 2023 07:18:48 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1phqIn-00059Q-Gi
- for grub-devel@gnu.org; Thu, 30 Mar 2023 07:18:46 -0400
+ id 1phqIo-00059m-W9
+ for grub-devel@gnu.org; Thu, 30 Mar 2023 07:18:48 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1680175124;
+ s=mimecast20190719; t=1680175126;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=bve5K67nI9c6eGHuEYPCutnmAdtaB1zqU7W+AQlwH8U=;
- b=LgqgadyTrQ4+SMCfqtnVjQQoJHDMN2m5dMpldG9BhvhfjosiBFOmkBJfgTCZOleTu1txJs
- d+qhjzsLHW36lgItLIsDw1qvztB2ydJtLR/9Enz1KfBKJbQF1VYIugAbgBIjjMhXjCD4am
- GhOQA1SGGaDZtAbG2dWzOGKwm8cHNBE=
-Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
- [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=uayNzg+GGNOIJCsWO+u3NE7XaebISlng/3beg5ePjBY=;
+ b=DMUd5ZbU0+qYDLfY0MHbJ7NqlJ9y61Ui8fTDFQhmHdpExM5Q9EN+BVfZKNzP/7SLTwGXyp
+ X+xbEU12Zv6lT/+Z4PBplVOmz20cmBY5UHBnMGKfuJxiw7yArFIy2VHqDkhLbBpI58//gv
+ 0p6bVi9FZmOW4vVftoeC5QKhBtrPjbI=
+Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
+ [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-625-1ftphjLqMx-gZtSWTstmag-1; Thu, 30 Mar 2023 07:18:41 -0400
-X-MC-Unique: 1ftphjLqMx-gZtSWTstmag-1
+ us-mta-672-Ma-BsJlsOl2kYbQKfmPb1Q-1; Thu, 30 Mar 2023 07:18:43 -0400
+X-MC-Unique: Ma-BsJlsOl2kYbQKfmPb1Q-1
 Received: from smtp.corp.redhat.com (int-mx06.intmail.prod.int.rdu2.redhat.com
  [10.11.54.6])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 5740A1818E46;
- Thu, 30 Mar 2023 11:18:41 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id C20B53C0F1A3;
+ Thu, 30 Mar 2023 11:18:42 +0000 (UTC)
 Received: from osteffen-laptop.redhat.com (unknown [10.39.195.102])
- by smtp.corp.redhat.com (Postfix) with ESMTP id DA31B2166B34;
- Thu, 30 Mar 2023 11:18:39 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id B3C212166B33;
+ Thu, 30 Mar 2023 11:18:41 +0000 (UTC)
 From: Oliver Steffen <osteffen@redhat.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, Gerd Hoffmann <kraxel@redhat.com>,
  Javier Martinez Canillas <javierm@redhat.com>,
  Glenn Washburn <development@efficientek.com>,
- Oliver Steffen <osteffen@redhat.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v5 5/8] types.h: Add GRUB_SSIZE_MAX
-Date: Thu, 30 Mar 2023 13:18:10 +0200
-Message-Id: <20230330111813.480628-6-osteffen@redhat.com>
+ Oliver Steffen <osteffen@redhat.com>
+Subject: [PATCH v5 6/8] kern/misc, kern/efi: Extract UTF-8 to UTF-16 code
+Date: Thu, 30 Mar 2023 13:18:11 +0200
+Message-Id: <20230330111813.480628-7-osteffen@redhat.com>
 In-Reply-To: <20230330111813.480628-1-osteffen@redhat.com>
 References: <20230330111813.480628-1-osteffen@redhat.com>
 MIME-Version: 1.0
@@ -53,7 +52,7 @@ X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=osteffen@redhat.com;
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=osteffen@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -74,36 +73,131 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Mar 2023 11:18:47 -0000
+X-List-Received-Date: Thu, 30 Mar 2023 11:18:48 -0000
 
-In the same way as GRUB_SIZE_MAX, add GRUB_SSIZE_MAX.
+Create a new function for UTF-8 to UTF-16 conversion called
+grub_utf8_to_utf16_alloc() in the grub-code/kern/misc.c and replace
+charset conversion code used in some places in the EFI code. It is
+modeled after the grub_utf8_to_ucs4_alloc() like functions in charset.h.
+It can't live in charset.h, because it needs to be reachable from the
+kern/efi code.
+
+Add a check for integer overflow and remove redundant NUL-termination.
 
 Signed-off-by: Oliver Steffen <osteffen@redhat.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- include/grub/types.h | 2 ++
- 1 file changed, 2 insertions(+)
+ grub-core/kern/efi/efi.c | 21 ++++++---------------
+ grub-core/kern/misc.c    | 32 ++++++++++++++++++++++++++++++++
+ include/grub/misc.h      |  3 +++
+ 3 files changed, 41 insertions(+), 15 deletions(-)
 
-diff --git a/include/grub/types.h b/include/grub/types.h
-index c56ce9820..9f43a5580 100644
---- a/include/grub/types.h
-+++ b/include/grub/types.h
-@@ -122,6 +122,7 @@ typedef grub_uint64_t	grub_size_t;
- typedef grub_int64_t	grub_ssize_t;
+diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+index 8df861a59..8fc3edfae 100644
+--- a/grub-core/kern/efi/efi.c
++++ b/grub-core/kern/efi/efi.c
+@@ -207,15 +207,11 @@ grub_efi_set_variable_with_attributes (const char *var, const grub_guid_t *guid,
+   grub_efi_status_t status;
+   grub_efi_runtime_services_t *r;
+   grub_efi_char16_t *var16;
+-  grub_size_t len, len16;
  
- # define GRUB_SIZE_MAX 18446744073709551615UL
-+# define GRUB_SSIZE_MAX 9223372036854775807L
+-  len = grub_strlen (var);
+-  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
+-  var16 = grub_calloc (len16 + 1, sizeof (var16[0]));
+-  if (!var16)
++  grub_utf8_to_utf16_alloc (var, &var16, NULL);
++
++  if (var16 == NULL)
+     return grub_errno;
+-  len16 = grub_utf8_to_utf16 (var16, len16, (grub_uint8_t *) var, len, NULL);
+-  var16[len16] = 0;
  
- # if GRUB_CPU_SIZEOF_LONG == 8
- #  define PRIxGRUB_SIZE	 "lx"
-@@ -140,6 +141,7 @@ typedef grub_uint32_t	grub_size_t;
- typedef grub_int32_t	grub_ssize_t;
+   r = grub_efi_system_table->runtime_services;
  
- # define GRUB_SIZE_MAX 4294967295UL
-+# define GRUB_SSIZE_MAX 2147483647L
+@@ -250,18 +246,13 @@ grub_efi_get_variable_with_attributes (const char *var,
+   grub_efi_runtime_services_t *r;
+   grub_efi_char16_t *var16;
+   void *data;
+-  grub_size_t len, len16;
  
- # define PRIxGRUB_SIZE	"x"
- # define PRIxGRUB_ADDR	"x"
+   *data_out = NULL;
+   *datasize_out = 0;
+ 
+-  len = grub_strlen (var);
+-  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
+-  var16 = grub_calloc (len16 + 1, sizeof (var16[0]));
+-  if (!var16)
+-    return GRUB_EFI_OUT_OF_RESOURCES;
+-  len16 = grub_utf8_to_utf16 (var16, len16, (grub_uint8_t *) var, len, NULL);
+-  var16[len16] = 0;
++  grub_utf8_to_utf16_alloc (var, &var16, NULL);
++  if (var16 == NULL)
++    return grub_errno;
+ 
+   r = grub_efi_system_table->runtime_services;
+ 
+diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
+index 1a8aff543..b25a65863 100644
+--- a/grub-core/kern/misc.c
++++ b/grub-core/kern/misc.c
+@@ -25,6 +25,7 @@
+ #include <grub/env.h>
+ #include <grub/i18n.h>
+ #include <grub/types.h>
++#include <grub/charset.h>
+ 
+ union printf_arg
+ {
+@@ -1323,6 +1324,37 @@ grub_fatal (const char *fmt, ...)
+   grub_abort ();
+ }
+ 
++grub_ssize_t
++grub_utf8_to_utf16_alloc (const char *str8, grub_uint16_t **utf16_msg, grub_uint16_t **last_position)
++{
++  grub_size_t len;
++  grub_size_t len16;
++
++  len = grub_strlen (str8);
++
++  /* Check for integer overflow */
++  if (len > GRUB_SSIZE_MAX / GRUB_MAX_UTF16_PER_UTF8 - 1)
++    {
++      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("string too large"));
++      *utf16_msg = NULL;
++      return -1;
++    }
++
++  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
++
++  *utf16_msg = grub_calloc (len16 + 1, sizeof (*utf16_msg[0]));
++  if (*utf16_msg == NULL)
++    return -1;
++
++  len16 = grub_utf8_to_utf16 (*utf16_msg, len16, (grub_uint8_t *) str8, len, NULL);
++
++  if (last_position)
++    *last_position = *utf16_msg + len16;
++
++  return len16;
++}
++
++
+ #if BOOT_TIME_STATS
+ 
+ #include <grub/time.h>
+diff --git a/include/grub/misc.h b/include/grub/misc.h
+index 6c9d56de9..1b35a167f 100644
+--- a/include/grub/misc.h
++++ b/include/grub/misc.h
+@@ -529,4 +529,7 @@ void EXPORT_FUNC(grub_real_boot_time) (const char *file,
+ 
+ #define grub_log2ull(n) (GRUB_TYPE_BITS (grub_uint64_t) - __builtin_clzll (n) - 1)
+ 
++grub_ssize_t
++EXPORT_FUNC(grub_utf8_to_utf16_alloc) (const char *str8, grub_uint16_t **utf16_msg, grub_uint16_t **last_position);
++
+ #endif /* ! GRUB_MISC_HEADER */
 -- 
 2.39.2
 
