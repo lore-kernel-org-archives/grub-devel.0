@@ -1,90 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1phOPE-0000qh-G4
-	for mharc-grub-devel@gnu.org; Wed, 29 Mar 2023 01:31:32 -0400
+	id 1phqIj-0000uD-9O
+	for mharc-grub-devel@gnu.org; Thu, 30 Mar 2023 07:18:41 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchauras@linux.vnet.ibm.com>)
- id 1phOP6-0000qA-BL
- for grub-devel@gnu.org; Wed, 29 Mar 2023 01:31:24 -0400
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
+ id 1phqIh-0000tc-KX
+ for grub-devel@gnu.org; Thu, 30 Mar 2023 07:18:39 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchauras@linux.vnet.ibm.com>)
- id 1phOP4-0002Vi-1K
- for grub-devel@gnu.org; Wed, 29 Mar 2023 01:31:24 -0400
-Received: from pps.filterd (m0098410.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 32T5AFxE014762
- for <grub-devel@gnu.org>; Wed, 29 Mar 2023 05:31:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=from : to : cc : subject
- : date : message-id : in-reply-to : references : mime-version :
- content-transfer-encoding; s=pp1;
- bh=L3Cd7dJf8r+RH1jWMINS7bBkDm0CrRykH55w/HDa0kg=;
- b=OvZOWscSjD/N6qmBeoOKlPxWAnXxnnk42260/gEu3KmeVwa+HQLOPSRJAEQBywC4TAyw
- TRLfeTquVin0WKozl3cAHUQDirCtUc6IUUIUGUWSkNsiaOJQ+AVsoEB/hEU6n5ccxQDf
- mHvG0adw164DHIMz8lITfiiO3yEp3fWT8UH6uY+Lm83NFJEAybCUsEgI99E3FJ0WGeh0
- MapYQsEYs+hpO9HN/wZo6BSjOgOW42dghtsTgRmVnais34voNicwLyrNifHqc5hn8IX2
- 4Mxbm/ZjmVwNH01AGReVUd0MeWa+5hRyOhgjg2wo2w8Xkb2CFM3wt5xcRgyWH47f2ZtX CA== 
-Received: from ppma06ams.nl.ibm.com (66.31.33a9.ip4.static.sl-reverse.com
- [169.51.49.102])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3pme3f9g4d-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
- for <grub-devel@gnu.org>; Wed, 29 Mar 2023 05:31:16 +0000
-Received: from pps.filterd (ppma06ams.nl.ibm.com [127.0.0.1])
- by ppma06ams.nl.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 32SNaiZw029355
- for <grub-devel@gnu.org>; Wed, 29 Mar 2023 05:30:57 GMT
-Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
- by ppma06ams.nl.ibm.com (PPS) with ESMTPS id 3phr7fmpd4-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
- for <grub-devel@gnu.org>; Wed, 29 Mar 2023 05:30:57 +0000
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com
- [10.20.54.101])
- by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 32T5UsXh23397106
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 29 Mar 2023 05:30:55 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id D66892004F;
- Wed, 29 Mar 2023 05:30:54 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 3426A20040;
- Wed, 29 Mar 2023 05:30:51 +0000 (GMT)
-Received: from li-e1dea04c-3555-11b2-a85c-f57333552245.ibm.com.com (unknown
- [9.43.59.37]) by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
- Wed, 29 Mar 2023 05:30:50 +0000 (GMT)
-From: Mukesh Kumar Chaurasiya <mchauras@linux.vnet.ibm.com>
+ (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
+ id 1phqIf-00054L-Hw
+ for grub-devel@gnu.org; Thu, 30 Mar 2023 07:18:39 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1680175116;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=Sg+l4fiHF33/lBlZisgm/qvnrqWYr0rXGSQvZ9dB9F8=;
+ b=U2BiOtymARmuqkrbUfV1o4P/3CNGb4lCSv8qHXKD7EuexDvMfzbU3mycMlMC87uGrmOJpj
+ zw7Mb2RH6pyjIGSohUcHmyhGzKj+go/Tp+CzOcRgd+guSGNu2cbECr6e9uVAhTTiJdryQe
+ y5BGzlyscBgjkFW7R/hoZVpGBa5WU28=
+Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
+ [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-434-3RF1hqO5OV6hjmmvIK9baA-1; Thu, 30 Mar 2023 07:18:33 -0400
+X-MC-Unique: 3RF1hqO5OV6hjmmvIK9baA-1
+Received: from smtp.corp.redhat.com (int-mx06.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.6])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id B46AF80C8C2;
+ Thu, 30 Mar 2023 11:18:32 +0000 (UTC)
+Received: from osteffen-laptop.redhat.com (unknown [10.39.195.102])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 008322166B33;
+ Thu, 30 Mar 2023 11:18:30 +0000 (UTC)
+From: Oliver Steffen <osteffen@redhat.com>
 To: grub-devel@gnu.org
-Cc: meghanaprakash@in.ibm.com, avnish@linux.vnet.ibm.com,
- brking@linux.vnet.ibm.com, mamatha4@linux.vnet.ibm.com,
- mchauras@linux.vnet.ibm.com, Diego Domingos <diegodo@linux.vnet.ibm.com>
-Subject: [PATCH V2] ieee1275/ofdisk: retry on open and read failure
-Date: Wed, 29 Mar 2023 11:00:13 +0530
-Message-Id: <20230329053012.111973-1-mchauras@linux.vnet.ibm.com>
-X-Mailer: git-send-email 2.31.1
-In-Reply-To: <20230328083456.rxspg42vvmdfp6lh@lore>
-References: <20230328083456.rxspg42vvmdfp6lh@lore>
+Cc: Daniel Kiper <dkiper@net-space.pl>, Gerd Hoffmann <kraxel@redhat.com>,
+ Javier Martinez Canillas <javierm@redhat.com>,
+ Glenn Washburn <development@efficientek.com>,
+ Oliver Steffen <osteffen@redhat.com>
+Subject: [PATCH v5 0/8] Add basic Boot Loader Interface support
+Date: Thu, 30 Mar 2023 13:18:05 +0200
+Message-Id: <20230330111813.480628-1-osteffen@redhat.com>
 MIME-Version: 1.0
+X-Scanned-By: MIMEDefang 3.1 on 10.11.54.6
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: LJz_VgwNIWKSKrfznDLD9BZqgmsnXI8M
-X-Proofpoint-ORIG-GUID: LJz_VgwNIWKSKrfznDLD9BZqgmsnXI8M
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.254,Aquarius:18.0.942,Hydra:6.0.573,FMLib:17.11.170.22
- definitions=2023-03-24_11,2023-03-28_02,2023-02-09_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0
- clxscore=1015 mlxscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- adultscore=0 mlxlogscore=792 suspectscore=0 spamscore=0 lowpriorityscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2303200000
- definitions=main-2303290043
-Received-SPF: none client-ip=148.163.156.1;
- envelope-from=mchauras@linux.vnet.ibm.com; helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Content-Type: text/plain; charset="US-ASCII"; x-default=true
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=osteffen@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
- SPF_NONE=0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -97,130 +70,126 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Mar 2023 05:31:25 -0000
+X-List-Received-Date: Thu, 30 Mar 2023 11:18:39 -0000
 
-Sometimes, when booting from a very busy SAN, the access to the
-disk can fail and then grub will eventually drop to grub prompt.
-This scenario is more frequent when deploying many machines at
-the same time using the same SAN.
-This patch aims to force the ofdisk module to retry the open or
-read function after it fails. We use DEFAULT_RETRY_TIMEOUT, which
-is 15000ms or 15 seconds to specify the time it'll retry to
-access the disk before it definitely fails. The timeout can
-be changed by setting the environment variable
-ofdisk_retry_timeout.
+This is a step towards supporting unified kernel images (UKI) in Grub.
 
-Signed-off-by: Diego Domingos <diegodo@linux.vnet.ibm.com>
-Signed-off-by: Mukesh Kumar Chaurasiya <mchauras@linux.vnet.ibm.com>
----
- grub-core/disk/ieee1275/ofdisk.c | 65 +++++++++++++++++++++++++++++++-
- 1 file changed, 63 insertions(+), 2 deletions(-)
+Add a new module named boot_loader_interface, which provides a command
+with the same name. It implements a small but quite useful part of the
+Boot Loader Interface [0].  This interface uses EFI variables for
+communication between the boot loader and the operating system.
 
-diff --git a/grub-core/disk/ieee1275/ofdisk.c b/grub-core/disk/ieee1275/ofdisk.c
-index c6cba0c8a..f4183a531 100644
---- a/grub-core/disk/ieee1275/ofdisk.c
-+++ b/grub-core/disk/ieee1275/ofdisk.c
-@@ -24,6 +24,9 @@
- #include <grub/ieee1275/ofdisk.h>
- #include <grub/i18n.h>
- #include <grub/time.h>
-+#include <grub/env.h>
-+
-+#define RETRY_DEFAULT_TIMEOUT 15000
- 
- static char *last_devpath;
- static grub_ieee1275_ihandle_t last_ihandle;
-@@ -452,7 +455,7 @@ compute_dev_path (const char *name)
- }
- 
- static grub_err_t
--grub_ofdisk_open (const char *name, grub_disk_t disk)
-+grub_ofdisk_open_real (const char *name, grub_disk_t disk)
- {
-   grub_ieee1275_phandle_t dev;
-   char *devpath;
-@@ -525,6 +528,41 @@ grub_ofdisk_open (const char *name, grub_disk_t disk)
-   return 0;
- }
- 
-+static grub_uint64_t
-+grub_ofdisk_disk_timeout(void)
-+{
-+   if(grub_env_get("ofdisk_retry_timeout") != NULL)
-+     {
-+	grub_uint64_t retry = grub_strtoul(grub_env_get("ofdisk_retry_timeout"), 0, 10);
-+	if(retry)
-+	  return retry;
-+     }
-+
-+   return RETRY_DEFAULT_TIMEOUT;
-+}
-+
-+static grub_err_t
-+grub_ofdisk_open (const char *name, grub_disk_t disk)
-+{
-+  grub_err_t err;
-+  grub_uint64_t timeout = grub_get_time_ms () + grub_ofdisk_disk_timeout();
-+
-+ retry:
-+  err = grub_ofdisk_open_real (name, disk);
-+
-+  if (err == GRUB_ERR_UNKNOWN_DEVICE)
-+    {
-+      if (grub_get_time_ms () < timeout)
-+        {
-+          grub_dprintf ("ofdisk","Failed to open disk %s. Retrying...\n", name);
-+          grub_errno = GRUB_ERR_NONE;
-+          goto retry;
-+	}
-+    }
-+
-+  return err;
-+}
-+
- static void
- grub_ofdisk_close (grub_disk_t disk)
- {
-@@ -568,7 +606,7 @@ grub_ofdisk_prepare (grub_disk_t disk, grub_disk_addr_t sector)
- }
- 
- static grub_err_t
--grub_ofdisk_read (grub_disk_t disk, grub_disk_addr_t sector,
-+grub_ofdisk_read_real (grub_disk_t disk, grub_disk_addr_t sector,
- 		  grub_size_t size, char *buf)
- {
-   grub_err_t err;
-@@ -587,6 +625,29 @@ grub_ofdisk_read (grub_disk_t disk, grub_disk_addr_t sector,
-   return 0;
- }
- 
-+static grub_err_t
-+grub_ofdisk_read (grub_disk_t disk, grub_disk_addr_t sector,
-+		  grub_size_t size, char *buf)
-+{
-+  grub_err_t err;
-+  grub_uint64_t timeout = grub_get_time_ms () + grub_ofdisk_disk_timeout();
-+
-+ retry:
-+  err = grub_ofdisk_read_real (disk, sector, size, buf);
-+
-+  if (err == GRUB_ERR_READ_ERROR)
-+    {
-+      if (grub_get_time_ms () < timeout)
-+        {
-+          grub_dprintf ("ofdisk","Failed to read disk %s. Retrying...\n", (char*)disk->data);
-+          grub_errno = GRUB_ERR_NONE;
-+          goto retry;
-+	}
-+    }
-+
-+  return err;
-+}
-+
- static grub_err_t
- grub_ofdisk_write (grub_disk_t disk, grub_disk_addr_t sector,
- 		   grub_size_t size, const char *buf)
+This module sets two EFI variables under the vendor GUID
+4a67b082-0a4c-41cf-b6c7-440b29bb8c4f:
+
+- LoaderInfo: contains GRUB + <version number>.
+  This allows the running operating system to identify the boot loader
+  used during boot.
+
+- LoaderDevicePartUUID: contains the partition UUID of the
+  EFI System Partition (ESP). This is used by
+  systemd-gpt-auto-generator [1] to find the root partitions (and
+  others too), via partition type IDs [2]. This is especially useful for
+  UKIs, where the kernel command line is fixed and usually does not
+  contain any information about the root partition.
+
+This module is only available on EFI platforms.
+
+This series also unifies the GUID implementations and introduces a
+printf format specifier for them: %pG.
+
+[0] https://systemd.io/BOOT_LOADER_INTERFACE/
+[1] https://www.freedesktop.org/software/systemd/man/systemd-gpt-auto-generator.html
+[2] https://uapi-group.org/specifications/specs/discoverable_partitions_specification/
+
+v5:
+- Replace more grub_*_guid with the new grub_guid struct
+
+v4:
+- https://mail.gnu.org/archive/html/grub-devel/2023-03/msg00058.html
+- Place grub_utf8_to_utf16_alloc() in kern/misc.c and use it in kern/efi.c
+- bli: rework partition GUID code, improve error reporting
+- Add documentation for the bli module
+- Address other comments
+
+v3:
+- https://mail.gnu.org/archive/html/grub-devel/2023-03/msg00008.html
+- Unify GUID implementations for GPT and EFI
+- Add printf format specifier for GUIDs, drop guid print function from
+  v2.
+- WIP/Please comment: Started extracting utf8->utf16 code.  Where should
+  this go?
+- Address other comments
+
+v2:
+- https://mail.gnu.org/archive/html/grub-devel/2023-02/msg00099.html
+- Addressed comments from Daniel
+- Added a print function for gpt guids`
+- Added integer overflow check in UTF16 conversion
+- Added config drop-in file that loads the module on EFI
+
+v1:
+- https://mail.gnu.org/archive/html/grub-devel/2023-01/msg00104.html
+
+Oliver Steffen (8):
+  efi: Add grub_efi_set_variable_with_attributes
+  Unify GUID types
+  kern/misc: Add a format specifier GUIDs.
+  grub-core: Make use of guid printf format specifier
+  types.h: Add GRUB_SSIZE_MAX
+  kern/misc, kern/efi: Extract UTF-8 to UTF-16 code
+  Add a module for the Boot Loader Interface
+  util/grub.d: Activate bli module on EFI
+
+ Makefile.util.def                    |   6 +
+ docs/grub.texi                       |  22 ++++
+ grub-core/Makefile.core.def          |   6 +
+ grub-core/commands/acpi.c            |   4 +-
+ grub-core/commands/bli.c             | 166 +++++++++++++++++++++++++++
+ grub-core/commands/efi/efifwsetup.c  |   4 +-
+ grub-core/commands/efi/loadbios.c    |  14 +--
+ grub-core/commands/efi/lsefi.c       |  17 +--
+ grub-core/commands/efi/lsefisystab.c |  10 +-
+ grub-core/commands/efi/lssal.c       |   4 +-
+ grub-core/commands/efi/smbios.c      |  12 +-
+ grub-core/commands/efi/tpm.c         |   6 +-
+ grub-core/commands/probe.c           |  11 +-
+ grub-core/disk/efi/efidisk.c         |   4 +-
+ grub-core/disk/ldm.c                 |   2 +-
+ grub-core/efiemu/i386/pc/cfgtables.c |   6 +-
+ grub-core/efiemu/main.c              |   4 +-
+ grub-core/efiemu/runtime/efiemu.c    |  14 +--
+ grub-core/kern/efi/acpi.c            |  12 +-
+ grub-core/kern/efi/efi.c             |  86 +++++---------
+ grub-core/kern/efi/fdt.c             |   2 +-
+ grub-core/kern/efi/init.c            |   2 +-
+ grub-core/kern/efi/sb.c              |   4 +-
+ grub-core/kern/misc.c                | 118 +++++++++++++++----
+ grub-core/loader/efi/fdt.c           |   2 +-
+ grub-core/loader/efi/linux.c         |   4 +-
+ grub-core/loader/i386/xnu.c          |  13 +--
+ grub-core/loader/ia64/efi/linux.c    |   2 +-
+ grub-core/net/drivers/efi/efinet.c   |   4 +-
+ grub-core/partmap/gpt.c              |   4 +-
+ grub-core/term/efi/console.c         |   2 +-
+ grub-core/term/efi/serial.c          |   2 +-
+ grub-core/video/efi_gop.c            |   8 +-
+ grub-core/video/efi_uga.c            |   2 +-
+ include/grub/efi/api.h               |  69 +++++------
+ include/grub/efi/efi.h               |  20 ++--
+ include/grub/efiemu/efiemu.h         |  10 +-
+ include/grub/efiemu/runtime.h        |   2 +-
+ include/grub/gpt_partition.h         |  13 +--
+ include/grub/misc.h                  |   3 +
+ include/grub/types.h                 |  11 ++
+ util/grub-install.c                  |   2 +-
+ util/grub-probe.c                    |   2 +-
+ util/grub.d/25_bli.in                |  25 ++++
+ 44 files changed, 491 insertions(+), 245 deletions(-)
+ create mode 100644 grub-core/commands/bli.c
+ create mode 100644 util/grub.d/25_bli.in
+
 -- 
-2.31.1
+2.39.2
 
 
