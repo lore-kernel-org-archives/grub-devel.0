@@ -1,60 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pi7p6-0004sx-1z
-	for mharc-grub-devel@gnu.org; Fri, 31 Mar 2023 02:01:17 -0400
+	id 1pi7pA-0004uF-Vz
+	for mharc-grub-devel@gnu.org; Fri, 31 Mar 2023 02:01:22 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1pi7oc-0004mv-4A
- for grub-devel@gnu.org; Fri, 31 Mar 2023 02:00:46 -0400
+ id 1pi7og-0004o7-6B
+ for grub-devel@gnu.org; Fri, 31 Mar 2023 02:00:50 -0400
 Received: from mail.loongson.cn ([114.242.206.163] helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1pi7oa-0006EW-4w
- for grub-devel@gnu.org; Fri, 31 Mar 2023 02:00:45 -0400
+ (envelope-from <wuxiaotian@loongson.cn>) id 1pi7od-0006G5-Bz
+ for grub-devel@gnu.org; Fri, 31 Mar 2023 02:00:49 -0400
 Received: from loongson.cn (unknown [10.40.24.15])
- by gateway (Coremail) with SMTP id _____8AxYcwEdyZkDtkUAA--.32219S3;
- Fri, 31 Mar 2023 14:00:36 +0800 (CST)
+ by gateway (Coremail) with SMTP id _____8CxztoNdyZkI9kUAA--.20467S3;
+ Fri, 31 Mar 2023 14:00:45 +0800 (CST)
 Received: from loongson-pc.loongson.cn (unknown [10.40.24.15])
  by localhost.localdomain (Coremail) with SMTP id
- AQAAf8BxoOT3diZk6dQRAA--.50723S3; 
- Fri, 31 Mar 2023 14:00:36 +0800 (CST)
+ AQAAf8BxoOT3diZk6dQRAA--.50723S6; 
+ Fri, 31 Mar 2023 14:00:44 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
 Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
  ardb@kernel.org, chenhuacai@kernel.org, atishp@rivosinc.com,
  Xiaotian Wu <wuxiaotian@loongson.cn>, Zhou Yang <zhouyang@loongson.cn>
-Subject: [PATCH v13 1/9] PE: Add LoongArch definitions
-Date: Fri, 31 Mar 2023 14:00:08 +0800
-Message-Id: <20230331060016.22079-2-wuxiaotian@loongson.cn>
+Subject: [PATCH v13 4/9] LoongArch: Add early startup code
+Date: Fri, 31 Mar 2023 14:00:11 +0800
+Message-Id: <20230331060016.22079-5-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.20.1
 In-Reply-To: <20230331060016.22079-1-wuxiaotian@loongson.cn>
 References: <20230331060016.22079-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8BxoOT3diZk6dQRAA--.50723S3
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAHCGQle-cUIQABs3
-X-Coremail-Antispam: 1Uk129KBjvJXoWxCw4fXr1rJw48CryrAryxXwb_yoW5Jw48pF
- 1xCr9ayryUJr4xuw1fKFyxK39Iqw4ktasrWa48W3yYva1DJw1kJ3s7WF45t3WUXFn5GrW7
- Ka4fGw17ZFWq9rDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+X-CM-TRANSID: AQAAf8BxoOT3diZk6dQRAA--.50723S6
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAHCGQle-cUJwAAsw
+X-Coremail-Antispam: 1Uk129KBjvJXoW7CF4kJFWfur43uF4UWr15urg_yoW8Xw4xpr
+ W3urn3KF4xGFy3Krs3GrWUZF13AF4rGFnIqFy3Gws8Jr1aqF10q3ZYqF1fKayxA3yIkF4j
+ vFnxZFZrKan3AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
  qI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUIcSsGvfJTRUUU
- b7AYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20xvaj40_Wr0E3s
- 1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xv
- wVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwA2z4
+ b28YFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20xvaj40_Wr0E3s
+ 1l1IIY67AEw4v_JrI_Jryl8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xv
+ wVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwA2z4
  x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4UJVWxJr1l
  e2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2
- IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE14v26r1j6r4U
+ IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE14v26r4j6F4U
  McvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x0EwIxGrwCFx2
  IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v2
  6r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67
- AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IY
- s7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr
- 0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU1LiSJUUUUU==
+ AKxVW5JVW7JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IY
+ s7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr
+ 0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jOdb8UUUUU=
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, UPPERCASE_50_75=0.008 autolearn=no autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -67,69 +67,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Mar 2023 06:00:46 -0000
-X-List-Received-Date: Fri, 31 Mar 2023 06:00:46 -0000
+X-List-Received-Date: Fri, 31 Mar 2023 06:00:50 -0000
 
 Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
 Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
 ---
- include/grub/efi/pe32.h | 36 ++++++++++++++++++++----------------
- 1 file changed, 20 insertions(+), 16 deletions(-)
+ grub-core/kern/loongarch64/efi/startup.S | 34 ++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 grub-core/kern/loongarch64/efi/startup.S
 
-diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
-index 98c4ff177..101859af1 100644
---- a/include/grub/efi/pe32.h
-+++ b/include/grub/efi/pe32.h
-@@ -88,6 +88,8 @@ struct grub_pe32_coff_header
- #define GRUB_PE32_MACHINE_X86_64		0x8664
- #define GRUB_PE32_MACHINE_ARMTHUMB_MIXED	0x01c2
- #define GRUB_PE32_MACHINE_ARM64			0xAA64
-+#define GRUB_PE32_MACHINE_LOONGARCH32		0x6232
-+#define GRUB_PE32_MACHINE_LOONGARCH64		0x6264
- #define GRUB_PE32_MACHINE_RISCV32		0x5032
- #define GRUB_PE32_MACHINE_RISCV64		0x5064
- 
-@@ -291,22 +293,24 @@ struct grub_pe32_fixup_block
- 
- #define GRUB_PE32_FIXUP_ENTRY(type, offset)	(((type) << 12) | (offset))
- 
--#define GRUB_PE32_REL_BASED_ABSOLUTE	0
--#define GRUB_PE32_REL_BASED_HIGH	1
--#define GRUB_PE32_REL_BASED_LOW		2
--#define GRUB_PE32_REL_BASED_HIGHLOW	3
--#define GRUB_PE32_REL_BASED_HIGHADJ	4
--#define GRUB_PE32_REL_BASED_MIPS_JMPADDR 5
--#define GRUB_PE32_REL_BASED_ARM_MOV32A  5
--#define GRUB_PE32_REL_BASED_RISCV_HI20	5
--#define GRUB_PE32_REL_BASED_SECTION	6
--#define GRUB_PE32_REL_BASED_REL		7
--#define GRUB_PE32_REL_BASED_ARM_MOV32T  7
--#define GRUB_PE32_REL_BASED_RISCV_LOW12I 7
--#define GRUB_PE32_REL_BASED_RISCV_LOW12S 8
--#define GRUB_PE32_REL_BASED_IA64_IMM64	9
--#define GRUB_PE32_REL_BASED_DIR64	10
--#define GRUB_PE32_REL_BASED_HIGH3ADJ	11
-+#define GRUB_PE32_REL_BASED_ABSOLUTE		0
-+#define GRUB_PE32_REL_BASED_HIGH		1
-+#define GRUB_PE32_REL_BASED_LOW			2
-+#define GRUB_PE32_REL_BASED_HIGHLOW		3
-+#define GRUB_PE32_REL_BASED_HIGHADJ		4
-+#define GRUB_PE32_REL_BASED_MIPS_JMPADDR	5
-+#define GRUB_PE32_REL_BASED_ARM_MOV32A  	5
-+#define GRUB_PE32_REL_BASED_RISCV_HI20		5
-+#define GRUB_PE32_REL_BASED_SECTION		6
-+#define GRUB_PE32_REL_BASED_REL			7
-+#define GRUB_PE32_REL_BASED_ARM_MOV32T  	7
-+#define GRUB_PE32_REL_BASED_RISCV_LOW12I	7
-+#define GRUB_PE32_REL_BASED_RISCV_LOW12S	8
-+#define GRUB_PE32_REL_BASED_LOONGARCH32_MARK_LA	8
-+#define GRUB_PE32_REL_BASED_LOONGARCH64_MARK_LA	8
-+#define GRUB_PE32_REL_BASED_IA64_IMM64		9
-+#define GRUB_PE32_REL_BASED_DIR64		10
-+#define GRUB_PE32_REL_BASED_HIGH3ADJ		11
- 
- struct grub_pe32_symbol
- {
+diff --git a/grub-core/kern/loongarch64/efi/startup.S b/grub-core/kern/loongarch64/efi/startup.S
+new file mode 100644
+index 000000000..fc8123f8c
+--- /dev/null
++++ b/grub-core/kern/loongarch64/efi/startup.S
+@@ -0,0 +1,34 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/symbol.h>
++
++	.file 	"startup.S"
++	.text
++
++FUNCTION(_start)
++	/*
++	 *  EFI_SYSTEM_TABLE and EFI_HANDLE are passed in $a1/$a0.
++	 */
++
++	la 		$a2, EXT_C(grub_efi_image_handle)
++	st.d		$a0, $a2, 0
++	la		$a2, EXT_C(grub_efi_system_table)
++	st.d		$a1, $a2, 0
++
++	b		EXT_C(grub_main)
 -- 
 2.39.2
 
