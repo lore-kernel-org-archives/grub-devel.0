@@ -1,66 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1phzXa-00023i-Sl
-	for mharc-grub-devel@gnu.org; Thu, 30 Mar 2023 17:10:39 -0400
+	id 1pi351-0002Si-AO
+	for mharc-grub-devel@gnu.org; Thu, 30 Mar 2023 20:57:23 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1phzXY-00023U-1M
- for grub-devel@gnu.org; Thu, 30 Mar 2023 17:10:36 -0400
-Received: from mout.gmx.net ([212.227.15.15])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1phzXW-000624-1C
- for grub-devel@gnu.org; Thu, 30 Mar 2023 17:10:35 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net; s=s31663417;
- t=1680210628; i=scdbackup@gmx.net;
- bh=qDd8WBfJ3dg788WcJxA8icra72YgcnYwyqUykfuziWw=;
- h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
- b=kpsvwXdhnz7uBRe3mDKdbvoXW9ThfmDu7fahYgG4QA8BJfK5kNBd9IAAWxEcIXs5q
- fczydN4FrONukbMY+V/McDsZ3TikKHPt0uIkWUZZZL01Qpv4oDzmdjA2PUktST88go
- EKHd3Idqg3hO2ah/+/G7hf7jbJw1XqsCurVk+uCaCcflshWSscNnAFDmAGj8k2NkLr
- 4GHVINB4bZGWhBqmoxLFPPYWksf/97Qu3jwGOBEuQ6Q6xe5d4aPpBXfOVrr2p6s+qj
- 7TrE0pA+f4jQNBm0cDg07rljezi5Ch4xqnOPTfQkbRWIz3fgPgpj0OYWUYqN+yzapf
- UgVj6LeqtucTg==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from scdbackup.webframe.org ([79.222.40.134]) by mail.gmx.net
- (mrgmx005 [212.227.17.190]) with ESMTPSA (Nemesis) id
- 1MfpOd-1qNLq91xFJ-00gG1V; Thu, 30 Mar 2023 23:10:28 +0200
-Date: Thu, 30 Mar 2023 23:10:31 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1pi34u-0002SP-Fa
+ for grub-devel@gnu.org; Thu, 30 Mar 2023 20:57:16 -0400
+Received: from mail-qv1-xf2d.google.com ([2607:f8b0:4864:20::f2d])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1pi34r-0005ma-QE
+ for grub-devel@gnu.org; Thu, 30 Mar 2023 20:57:16 -0400
+Received: by mail-qv1-xf2d.google.com with SMTP id kr22so1446752qvb.5
+ for <grub-devel@gnu.org>; Thu, 30 Mar 2023 17:57:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112; t=1680224230;
+ h=content-transfer-encoding:in-reply-to:from:references:cc:to
+ :content-language:subject:user-agent:mime-version:date:message-id
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=JdY3ICBF5Aa3PDevTLhw+5WAFyfX+l/eUdIVRSHkPCQ=;
+ b=b1Be7sdAq6NX8VuUpEe3MH0TfLqr+0a/lgYO2Hjz+kj1R3GbtlttgGN5t/s8NvURdk
+ pBL3o4+WjbvFIzUMli8n+nOCPS316YmzETTBR977jjTr2Xk/1kSwi11/KOBuEpDPC0QF
+ nMgg49mta/Z1tiMCfxT3jmEtfsLmpwAmOhhtF/aNzcH6pH3sMa9wIC+nkNZSe9yhZRcY
+ BwIB/z9TdVa7dklAgWjzsFMEC+RVmlE6SSmFGzvzygorW2HcV1YCbXJJTDfKyOpWtGk+
+ yExQyR+e6OttftEurI2YX2dsioacC2ZXoB86lCfghpcl07JcUaoGgRvQz564Aa6YpkWy
+ 0G7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112; t=1680224230;
+ h=content-transfer-encoding:in-reply-to:from:references:cc:to
+ :content-language:subject:user-agent:mime-version:date:message-id
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=JdY3ICBF5Aa3PDevTLhw+5WAFyfX+l/eUdIVRSHkPCQ=;
+ b=huVeetm7KLm8i14p8zymvL2OYR8cSrgBAS0Ibb5PJA0tvEcbFX+DMdV6vFVa7m2bfO
+ AT5qg/d4tBGWdsJXb4YYgHOiTPvCu9Qvji4zWd2snzWEDUUk02KJ4TfGoWyJ2EXGrBu9
+ 7iuVW2ycvvi9YNVzpOvdAOSak/InhGkqckpvS6OLCANTGBeB6adlUQVaaNmGlAKSiaYx
+ NI30iffKYltu+QT6Wn4WYTZUI98af8UbtE7ABwCPkqc3YPQtCKU4iTx2rMAA0lZoLGes
+ 62TRRtZVYxAPzwXsS+th3JOkp/0xO2abfKYC94fMCrj5TKxLZsK4l+SZKjAdh4lsC5+8
+ M3Og==
+X-Gm-Message-State: AAQBX9eGtusmarsgnzXq4G357KOf8lnfBl36lPizSlCFKfKLf1DOJBIn
+ NQwEKfp2exKkltZKRbWpzQThRQ==
+X-Google-Smtp-Source: AKy350bL93X8eqTdT2RXPA9I2Y1XHk0eFBFPH8kiLDiVMrN0QJ4wggP/8R//54Q6KaBPmrSuPcwEsg==
+X-Received: by 2002:a05:6214:d66:b0:5a3:2814:59e with SMTP id
+ 6-20020a0562140d6600b005a32814059emr14201050qvs.4.1680224229911; 
+ Thu, 30 Mar 2023 17:57:09 -0700 (PDT)
+Received: from [10.41.0.46] ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id
+ kd12-20020a056214400c00b005dd8b934589sm236379qvb.33.2023.03.30.17.57.08
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 30 Mar 2023 17:57:09 -0700 (PDT)
+Message-ID: <6990389e-3afc-d80c-40c8-9e8bdda9e856@efficientek.com>
+Date: Fri, 31 Mar 2023 00:57:05 +0000
+MIME-Version: 1.0
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
+ Thunderbird/102.8.0
 Subject: Re: [PATCH 0/2] fs/iso9660: Delay CE hop until end of current SUSP
  area
-Content-Type: text/plain; charset="utf-8"
-Cc: lidong.chen@oracle.com,development@efficientek.com,dkiper@net-space.pl
-References: <20230330183010.ndmhyzb7ebeokhzm@tomti.i.net-space.pl>
+Content-Language: en-US
+To: Daniel Kiper <dkiper@net-space.pl>, Thomas Schmitt <scdbackup@gmx.net>
+Cc: grub-devel@gnu.org, lidong.chen@oracle.com
+References: <20230307165651.733429-1-scdbackup@gmx.net>
+ <20230330183010.ndmhyzb7ebeokhzm@tomti.i.net-space.pl>
+From: Glenn Washburn <development@efficientek.com>
 In-Reply-To: <20230330183010.ndmhyzb7ebeokhzm@tomti.i.net-space.pl>
-Message-Id: <19266276877819224021@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:EUDf0ES9oKPAmJOdEhyR9s5AlcDxzM86hbjHrtKqtoaloQ+PbA0
- j6mfKgAKQacJ32PCkDwy+9Bn5bPdKdVVp2TkcCdUbXiYUf8Vb05YG7gTWPMlB54YEX8n/lH
- kGuKTc77ysYTJ6PLmGQ17R1HgVlcMl8YoqTKlhCiGcfOUfz2fNa+VXuFwaVUwReSyv+mKIM
- GRKRxSWSopk07PAmx8R6g==
-UI-OutboundReport: notjunk:1;M01:P0:zksArrIpElc=;ox8X87cyTCrexR8qohLONrEOD5M
- SUK1ewIYOTxLOUoMIAAv59CGOBZdVLU0DJgUNyNAnyWhdTQmElW84TaZZXPo4vajg0tJv/pFQ
- dY+g7AWeFv15SYhUSASnDgHOVZEMINIwrBaPLU2dKfxyFEMFjdyQ+eQkj+XuEnR7k86DlN6QM
- sRWKhAvLn0TjVOkT+eoaI8GfgV1qAWaS8UyeDm25vapnDvCkhBUGeq3YVnK1mW2BsfjCcc0jA
- CXLX/OBmZKXYa/ZeWouMSMtgTxQT26jxzwWbBOd4yHEpbOGTE5wavBdcqfbUD2GUQZSP6mYdI
- fr97MO7zTQj3u9i8VIKLrYXrdMTEs/i8SrV+eO289oMrrPhnQ24w4G6MHBqqLFlIZnxyHH/Qr
- ZkyXZm8T+kp7oSq8wWA4ithXa6Ho1UcrrjZ3+GmZjTJB3+AS3zLrM1nF9J6EweKIurMVhTglP
- OgAgjqoImE0Yo9wLPAw75lN6jVN0edUHz6QR30lvD1wxcFo2kRDpS1Qs3b3KWcbFIqJ3L6GBx
- MODZvDAqQtRYLBMHU9LC4ztW2FiuZVvIIwyoI17BUoXz19lt+MvMignLc1wmts4Gl49lO8h3d
- IgR0G5uwyAOBx1Wj20F87RbH77eF29N6ULR0kHjX48sRsC8Pz8T5zJpR8HOf3D8vUEpXpLEIc
- 564beN7FpzWsxpI7vm/MmxDbcIJPV0m5J2S9Tzvwb+Bg6pdbVnmLLv+oLWRb+qFud9x/RQM+d
- z01A0jUM/wvLew6EPWNQl8vOa3uT8T2EA6wlBavcnV91IXbnyRmDYR1TTV6iiR4rHcQBCLvy1
- yJbu67F2fSZbZ0QxUntTh9+VZdlzxG2b2Fc/yltuob3GtjSp3cPjJYQ4t4/kX+yX+Z8Swt2uH
- ys2NO5nD7Ricp1CXkv9mg+vW8YSUZDFnCW4jFPvqr/CQGPq1tG7J9/0xgCGjZhZr6yC+egfXR
- n5elX+ilLM6PIg5Ogkh/INB5ZJI=
-Received-SPF: pass client-ip=212.227.15.15; envelope-from=scdbackup@gmx.net;
- helo=mout.gmx.net
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f2d;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf2d.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -73,32 +84,114 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Mar 2023 21:10:36 -0000
+X-List-Received-Date: Fri, 31 Mar 2023 00:57:16 -0000
 
-Hi,
-
-
-Daniel Kiper wrote:
-> AIUI this [1] email presented some concerns.
+On 3/30/23 18:30, Daniel Kiper wrote:
+> On Tue, Mar 07, 2023 at 05:56:49PM +0100, Thomas Schmitt wrote:
+>> Hi,
+>>
+>> SUSP 1.12 says:
+>>
+>>    The "CE" System Use Entry indicates a Continuation Area that shall be
+>>    processed after the current System Use field or Continuation Area is
+>>    processed.
+>>
+>> But GRUB rather takes an encountered CE entry as reason to immediately
+>> switch reading to the location that is given by the CE entry.
+>> This can skip over important information.
+>>
+>> The usual ISO 9660 producers on GNU/Linux write the CE entry as last
+>> entry of System Use field or Continuation Area. So the problem does not
+>> show up with their output. Nevertheless, Linux and libisofs obey the
+>> specs whereas GRUB does not.
+>>
+>> As demonstration i crafted a small ISO, where the CE entry comes before
+>> the NM entry which tells the Rock Ridge file name "RockRidgeName:x".
+>> Linux shows the NM name, nevertheless:
+>>    $ sudo mount iso9660_early_ce.iso /mnt/iso
+>>    mount: /mnt/iso: WARNING: source write-protected, mounted read-only.
+>>    $ ls /mnt/iso
+>>    RockRidgeName:x
+>>    $
+>>
+>> GRUB does not see the NM entry and thus shows the dull ISO 9660 name
+>> (which is actually "ROCKRIDG.;1"):
+>>    $ ./grub-fstest iso9660_early_ce.iso ls /
+>>    rockridg
+>>    $
+>>
+>> After the code change of my patch, i get:
+>>    $ ./grub-fstest iso9660_early_ce.iso ls /
+>>    RockRidgeName:x
+>>    $
+>>
+>> A new code block in tests/iso9660_test.in verifies that the patched code
+>> is in effect:
+>>    make check TESTS=iso9660_test
+>> detects the old code state and shows that the new code still has the
+>> capability to cope with endless CE loops.
+>>
+>> -------------------------------------------------------------------------
+>> How to create an ISO 9660 filesystem where CE is not the last SUSP entry
+>> of a file's directory record:
+>>
+>>     # Deliberately chosen names
+>>     iso=iso9660_early_ce.iso
+>>     # rr_path is longer than 8, mixed-case, with non-ISO-9660 character
+>>     rr_path=/RockRidgeName:x
+>>
+>>     # A dummy file as payload
+>>     echo x >x
+>>
+>>     # 250 fattr characters to surely exceed the size of a directory record
+>>     long_string=0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789
+>>
+>>     # Create ISO with the payload file and attached fattr named user.dummy .
+>>     # Make it small with the most restrictive ISO 9660 file name rules.
+>>     test -e "$iso" && rm "$iso"
+>>     xorriso -compliance no_emul_toc:iso_9660_level=1 \
+>>             -padding 0 \
+>>             -outdev "$iso" \
+>>             -xattr on \
+>>             -map x "$rr_path" \
+>>             -setfattr user.dummy "$long_string" "$rr_path" --
+>>
+>>     # Cut out the NM field and the CE field from the directory record
+>>     # of $rr_path. The numbers were determined by looking at a hex dump.
+>>     dd if="$iso" bs=1 skip=37198 count=20 of=nm_field
+>>     dd if="$iso" bs=1 skip=37218 count=28 of=ce_field
+>>
+>>     # Put them back in reverse sequence
+>>     dd conv=notrunc if=ce_field bs=1 seek=37198 of="$iso"
+>>     dd conv=notrunc if=nm_field bs=1 seek=37226 of="$iso"
+> 
+> Patch set LGTM. Though I would prefer to hear Glenn's opinion on the test
+> Thomas introduces because AIUI this [1] email presented some concerns.
+> 
+> Glenn?
+> 
+> Daniel
+> 
 > [1] https://lists.gnu.org/archive/html/grub-devel/2023-03/msg00022.html
 
-This was about the trailing blank in the output of grub-fstest.
+I had partially written a response to the above referenced email a 
+couple weeks ago, but didn't sent it because it seemed unnecessary with 
+the way Thomas changed the test to work with or without extra trailing 
+spaces. So the concerns in the referenced email aren't a concern for 
+this test patch.
 
-I decided to simply remove it because it is not expectable that any wrong
-handling of a CE entry would produce blanks from the two filename
-alternatives "ROCKRIDG.;1" and "RockRidgeName:x".
-So i wrote in [PATCH 2/2]:
+As for a more general concern, not really either. If the trailing spaces 
+are removed later on, tests will fail and then they can be fixed. To sum 
+up what I was going to say in response to the referenced email, 
+grub-fstest is a tool for running grub commands/code in user-space and 
+has subcommands corresponding for specifying what code to run. I haven't 
+verified, but I believe that in this case the grub "ls" command is 
+creating the output, so its likely that the command is what is producing 
+the extra space, not grub-fstest itself. Again, not something to worry 
+about here, IMO.
 
-  +# Before comparing: remove trailing blank added by grub-fstest
-  +output=$(echo -n $output)
+So patch #2, the test patch, in the series LGTM.
 
-(I remember to have found the origin of the blank somewhere in the deeper
-levels of the code, possibly grub-core/commands/ls.c function print_files.
-It did not look like it would be reasonable to ask for changing it.)
-
-
-Have a nice day :)
-
-Thomas
+Glenn
 
 
