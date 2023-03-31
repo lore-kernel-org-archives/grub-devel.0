@@ -1,77 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pi351-0002Si-AO
-	for mharc-grub-devel@gnu.org; Thu, 30 Mar 2023 20:57:23 -0400
+	id 1pi7og-0004oO-Jp
+	for mharc-grub-devel@gnu.org; Fri, 31 Mar 2023 02:00:50 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pi34u-0002SP-Fa
- for grub-devel@gnu.org; Thu, 30 Mar 2023 20:57:16 -0400
-Received: from mail-qv1-xf2d.google.com ([2607:f8b0:4864:20::f2d])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pi34r-0005ma-QE
- for grub-devel@gnu.org; Thu, 30 Mar 2023 20:57:16 -0400
-Received: by mail-qv1-xf2d.google.com with SMTP id kr22so1446752qvb.5
- for <grub-devel@gnu.org>; Thu, 30 Mar 2023 17:57:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112; t=1680224230;
- h=content-transfer-encoding:in-reply-to:from:references:cc:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to;
- bh=JdY3ICBF5Aa3PDevTLhw+5WAFyfX+l/eUdIVRSHkPCQ=;
- b=b1Be7sdAq6NX8VuUpEe3MH0TfLqr+0a/lgYO2Hjz+kj1R3GbtlttgGN5t/s8NvURdk
- pBL3o4+WjbvFIzUMli8n+nOCPS316YmzETTBR977jjTr2Xk/1kSwi11/KOBuEpDPC0QF
- nMgg49mta/Z1tiMCfxT3jmEtfsLmpwAmOhhtF/aNzcH6pH3sMa9wIC+nkNZSe9yhZRcY
- BwIB/z9TdVa7dklAgWjzsFMEC+RVmlE6SSmFGzvzygorW2HcV1YCbXJJTDfKyOpWtGk+
- yExQyR+e6OttftEurI2YX2dsioacC2ZXoB86lCfghpcl07JcUaoGgRvQz564Aa6YpkWy
- 0G7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112; t=1680224230;
- h=content-transfer-encoding:in-reply-to:from:references:cc:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=JdY3ICBF5Aa3PDevTLhw+5WAFyfX+l/eUdIVRSHkPCQ=;
- b=huVeetm7KLm8i14p8zymvL2OYR8cSrgBAS0Ibb5PJA0tvEcbFX+DMdV6vFVa7m2bfO
- AT5qg/d4tBGWdsJXb4YYgHOiTPvCu9Qvji4zWd2snzWEDUUk02KJ4TfGoWyJ2EXGrBu9
- 7iuVW2ycvvi9YNVzpOvdAOSak/InhGkqckpvS6OLCANTGBeB6adlUQVaaNmGlAKSiaYx
- NI30iffKYltu+QT6Wn4WYTZUI98af8UbtE7ABwCPkqc3YPQtCKU4iTx2rMAA0lZoLGes
- 62TRRtZVYxAPzwXsS+th3JOkp/0xO2abfKYC94fMCrj5TKxLZsK4l+SZKjAdh4lsC5+8
- M3Og==
-X-Gm-Message-State: AAQBX9eGtusmarsgnzXq4G357KOf8lnfBl36lPizSlCFKfKLf1DOJBIn
- NQwEKfp2exKkltZKRbWpzQThRQ==
-X-Google-Smtp-Source: AKy350bL93X8eqTdT2RXPA9I2Y1XHk0eFBFPH8kiLDiVMrN0QJ4wggP/8R//54Q6KaBPmrSuPcwEsg==
-X-Received: by 2002:a05:6214:d66:b0:5a3:2814:59e with SMTP id
- 6-20020a0562140d6600b005a32814059emr14201050qvs.4.1680224229911; 
- Thu, 30 Mar 2023 17:57:09 -0700 (PDT)
-Received: from [10.41.0.46] ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id
- kd12-20020a056214400c00b005dd8b934589sm236379qvb.33.2023.03.30.17.57.08
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 30 Mar 2023 17:57:09 -0700 (PDT)
-Message-ID: <6990389e-3afc-d80c-40c8-9e8bdda9e856@efficientek.com>
-Date: Fri, 31 Mar 2023 00:57:05 +0000
+ (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
+ id 1pi7oc-0004mt-0x
+ for grub-devel@gnu.org; Fri, 31 Mar 2023 02:00:46 -0400
+Received: from mail.loongson.cn ([114.242.206.163] helo=loongson.cn)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <wuxiaotian@loongson.cn>) id 1pi7oZ-0006DD-D3
+ for grub-devel@gnu.org; Fri, 31 Mar 2023 02:00:45 -0400
+Received: from loongson.cn (unknown [10.40.24.15])
+ by gateway (Coremail) with SMTP id _____8AxJAz7diZkBNkUAA--.31940S3;
+ Fri, 31 Mar 2023 14:00:27 +0800 (CST)
+Received: from loongson-pc.loongson.cn (unknown [10.40.24.15])
+ by localhost.localdomain (Coremail) with SMTP id
+ AQAAf8BxoOT3diZk6dQRAA--.50723S2; 
+ Fri, 31 Mar 2023 14:00:23 +0800 (CST)
+From: Xiaotian Wu <wuxiaotian@loongson.cn>
+To: grub-devel@gnu.org
+Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
+ ardb@kernel.org, chenhuacai@kernel.org, atishp@rivosinc.com,
+ Xiaotian Wu <wuxiaotian@loongson.cn>
+Subject: [PATCH v13 0/9] Add LoongArch support
+Date: Fri, 31 Mar 2023 14:00:07 +0800
+Message-Id: <20230331060016.22079-1-wuxiaotian@loongson.cn>
+X-Mailer: git-send-email 2.20.1
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.8.0
-Subject: Re: [PATCH 0/2] fs/iso9660: Delay CE hop until end of current SUSP
- area
-Content-Language: en-US
-To: Daniel Kiper <dkiper@net-space.pl>, Thomas Schmitt <scdbackup@gmx.net>
-Cc: grub-devel@gnu.org, lidong.chen@oracle.com
-References: <20230307165651.733429-1-scdbackup@gmx.net>
- <20230330183010.ndmhyzb7ebeokhzm@tomti.i.net-space.pl>
-From: Glenn Washburn <development@efficientek.com>
-In-Reply-To: <20230330183010.ndmhyzb7ebeokhzm@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2d;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf2d.google.com
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: AQAAf8BxoOT3diZk6dQRAA--.50723S2
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAHCGQle-cUIAAAs3
+X-Coremail-Antispam: 1Uk129KBjvJXoWxGFy7uF4DKFW5Ar45ur15urg_yoW5CF4kpr
+ W5uF1fKr4UGry7Aws7JasrXrnxAF4xuFy3W3Wagr1UCry7tr18JF45XF1avay3Z3y7Kryj
+ qrn7K3W8W3ZrXaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+ qI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUIcSsGvfJTRUUU
+ b7AYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20xvaj40_Wr0E3s
+ 1l1IIY67AEw4v_JrI_Jryl8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xv
+ wVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwA2z4
+ x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4UJVWxJr1l
+ e2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2
+ IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4U
+ McvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x0EwIxGrwCFx2
+ IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v2
+ 6r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67
+ AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IY
+ s7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr
+ 0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8czVUUUUUU==
+Received-SPF: pass client-ip=114.242.206.163;
+ envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -84,114 +65,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Mar 2023 00:57:16 -0000
+X-List-Received-Date: Fri, 31 Mar 2023 06:00:46 -0000
 
-On 3/30/23 18:30, Daniel Kiper wrote:
-> On Tue, Mar 07, 2023 at 05:56:49PM +0100, Thomas Schmitt wrote:
->> Hi,
->>
->> SUSP 1.12 says:
->>
->>    The "CE" System Use Entry indicates a Continuation Area that shall be
->>    processed after the current System Use field or Continuation Area is
->>    processed.
->>
->> But GRUB rather takes an encountered CE entry as reason to immediately
->> switch reading to the location that is given by the CE entry.
->> This can skip over important information.
->>
->> The usual ISO 9660 producers on GNU/Linux write the CE entry as last
->> entry of System Use field or Continuation Area. So the problem does not
->> show up with their output. Nevertheless, Linux and libisofs obey the
->> specs whereas GRUB does not.
->>
->> As demonstration i crafted a small ISO, where the CE entry comes before
->> the NM entry which tells the Rock Ridge file name "RockRidgeName:x".
->> Linux shows the NM name, nevertheless:
->>    $ sudo mount iso9660_early_ce.iso /mnt/iso
->>    mount: /mnt/iso: WARNING: source write-protected, mounted read-only.
->>    $ ls /mnt/iso
->>    RockRidgeName:x
->>    $
->>
->> GRUB does not see the NM entry and thus shows the dull ISO 9660 name
->> (which is actually "ROCKRIDG.;1"):
->>    $ ./grub-fstest iso9660_early_ce.iso ls /
->>    rockridg
->>    $
->>
->> After the code change of my patch, i get:
->>    $ ./grub-fstest iso9660_early_ce.iso ls /
->>    RockRidgeName:x
->>    $
->>
->> A new code block in tests/iso9660_test.in verifies that the patched code
->> is in effect:
->>    make check TESTS=iso9660_test
->> detects the old code state and shows that the new code still has the
->> capability to cope with endless CE loops.
->>
->> -------------------------------------------------------------------------
->> How to create an ISO 9660 filesystem where CE is not the last SUSP entry
->> of a file's directory record:
->>
->>     # Deliberately chosen names
->>     iso=iso9660_early_ce.iso
->>     # rr_path is longer than 8, mixed-case, with non-ISO-9660 character
->>     rr_path=/RockRidgeName:x
->>
->>     # A dummy file as payload
->>     echo x >x
->>
->>     # 250 fattr characters to surely exceed the size of a directory record
->>     long_string=0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789
->>
->>     # Create ISO with the payload file and attached fattr named user.dummy .
->>     # Make it small with the most restrictive ISO 9660 file name rules.
->>     test -e "$iso" && rm "$iso"
->>     xorriso -compliance no_emul_toc:iso_9660_level=1 \
->>             -padding 0 \
->>             -outdev "$iso" \
->>             -xattr on \
->>             -map x "$rr_path" \
->>             -setfattr user.dummy "$long_string" "$rr_path" --
->>
->>     # Cut out the NM field and the CE field from the directory record
->>     # of $rr_path. The numbers were determined by looking at a hex dump.
->>     dd if="$iso" bs=1 skip=37198 count=20 of=nm_field
->>     dd if="$iso" bs=1 skip=37218 count=28 of=ce_field
->>
->>     # Put them back in reverse sequence
->>     dd conv=notrunc if=ce_field bs=1 seek=37198 of="$iso"
->>     dd conv=notrunc if=nm_field bs=1 seek=37226 of="$iso"
-> 
-> Patch set LGTM. Though I would prefer to hear Glenn's opinion on the test
-> Thomas introduces because AIUI this [1] email presented some concerns.
-> 
-> Glenn?
-> 
-> Daniel
-> 
-> [1] https://lists.gnu.org/archive/html/grub-devel/2023-03/msg00022.html
+LoongArch is a new Loongson 3A5000 CPU instruction set, you can read
+documents[1] or visit the development community[2] to get more information.
 
-I had partially written a response to the above referenced email a 
-couple weeks ago, but didn't sent it because it seemed unnecessary with 
-the way Thomas changed the test to work with or without extra trailing 
-spaces. So the concerns in the referenced email aren't a concern for 
-this test patch.
+[1]: https://loongson.github.io/LoongArch-Documentation/README-EN.html
+[2]: https://github.com/loongson
 
-As for a more general concern, not really either. If the trailing spaces 
-are removed later on, tests will fail and then they can be fixed. To sum 
-up what I was going to say in response to the referenced email, 
-grub-fstest is a tool for running grub commands/code in user-space and 
-has subcommands corresponding for specifying what code to run. I haven't 
-verified, but I believe that in this case the grub "ls" command is 
-creating the output, so its likely that the command is what is producing 
-the extra space, not grub-fstest itself. Again, not something to worry 
-about here, IMO.
+This patch series will add the basic support for Loongarch architecture, it can
+compile on LoongArch and display the GRUB UI.
 
-So patch #2, the test patch, in the series LGTM.
+Please review the patches, thank you.
 
-Glenn
+Xiaotian Wu (9):
+  PE: Add LoongArch definitions
+  Add LoongArch definitions
+  LoongArch: Add setjmp implementation
+  LoongArch: Add early startup code
+  LoongArch: Add awareness for LoongArch relocations
+  LoongArch: Add auxiliary files
+  LoongArch: Add to build system
+  LoongArch: Support new relocation types in v2.00 ABI
+  tests: add support for LoongArch
+
+ Makefile.util.def                        |   1 +
+ configure.ac                             |  23 +-
+ gentpl.py                                |  27 +--
+ grub-core/Makefile.am                    |   6 +
+ grub-core/Makefile.core.def              |  17 ++
+ grub-core/kern/dl.c                      |   9 +-
+ grub-core/kern/efi/mm.c                  |   3 +-
+ grub-core/kern/loongarch64/cache.c       |  39 ++++
+ grub-core/kern/loongarch64/cache_flush.S |  33 +++
+ grub-core/kern/loongarch64/dl.c          | 150 +++++++++++++
+ grub-core/kern/loongarch64/dl_helper.c   | 261 +++++++++++++++++++++++
+ grub-core/kern/loongarch64/efi/init.c    |  77 +++++++
+ grub-core/kern/loongarch64/efi/startup.S |  34 +++
+ grub-core/lib/efi/halt.c                 |   2 +-
+ grub-core/lib/loongarch64/setjmp.S       |  69 ++++++
+ grub-core/lib/setjmp.S                   |   2 +
+ include/grub/dl.h                        |   1 +
+ include/grub/efi/api.h                   |   2 +-
+ include/grub/efi/efi.h                   |   2 +-
+ include/grub/efi/pe32.h                  |  36 ++--
+ include/grub/elf.h                       |  30 +++
+ include/grub/loongarch64/efi/memory.h    |  24 +++
+ include/grub/loongarch64/reloc.h         | 113 ++++++++++
+ include/grub/loongarch64/setjmp.h        |  27 +++
+ include/grub/loongarch64/time.h          |  28 +++
+ include/grub/loongarch64/types.h         |  34 +++
+ include/grub/util/install.h              |   1 +
+ tests/ahci_test.in                       |   2 +-
+ tests/ehci_test.in                       |   2 +-
+ tests/ohci_test.in                       |   2 +-
+ tests/pata_test.in                       |   2 +-
+ tests/uhci_test.in                       |   2 +-
+ tests/util/grub-shell.in                 |  14 ++
+ util/grub-install-common.c               |  49 ++---
+ util/grub-install.c                      |  16 ++
+ util/grub-mkimagexx.c                    | 126 +++++++++++
+ util/grub-mknetdir.c                     |   1 +
+ util/grub-mkrescue.c                     |   8 +
+ util/grub-module-verifier.c              |  33 +++
+ util/mkimage.c                           |  16 ++
+ 40 files changed, 1258 insertions(+), 66 deletions(-)
+ create mode 100644 grub-core/kern/loongarch64/cache.c
+ create mode 100644 grub-core/kern/loongarch64/cache_flush.S
+ create mode 100644 grub-core/kern/loongarch64/dl.c
+ create mode 100644 grub-core/kern/loongarch64/dl_helper.c
+ create mode 100644 grub-core/kern/loongarch64/efi/init.c
+ create mode 100644 grub-core/kern/loongarch64/efi/startup.S
+ create mode 100644 grub-core/lib/loongarch64/setjmp.S
+ create mode 100644 include/grub/loongarch64/efi/memory.h
+ create mode 100644 include/grub/loongarch64/reloc.h
+ create mode 100644 include/grub/loongarch64/setjmp.h
+ create mode 100644 include/grub/loongarch64/time.h
+ create mode 100644 include/grub/loongarch64/types.h
+
+-- 
+2.39.2
 
 
