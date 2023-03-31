@@ -1,61 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pi7pZ-0005YQ-FG
-	for mharc-grub-devel@gnu.org; Fri, 31 Mar 2023 02:01:45 -0400
+	id 1pi7pd-0005bv-6c
+	for mharc-grub-devel@gnu.org; Fri, 31 Mar 2023 02:01:49 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1pi7pT-0005LH-Jx
- for grub-devel@gnu.org; Fri, 31 Mar 2023 02:01:40 -0400
+ id 1pi7pV-0005ND-Di
+ for grub-devel@gnu.org; Fri, 31 Mar 2023 02:01:41 -0400
 Received: from mail.loongson.cn ([114.242.206.163] helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1pi7pM-0006RT-Ji
- for grub-devel@gnu.org; Fri, 31 Mar 2023 02:01:34 -0400
+ (envelope-from <wuxiaotian@loongson.cn>) id 1pi7pO-0006S6-1N
+ for grub-devel@gnu.org; Fri, 31 Mar 2023 02:01:39 -0400
 Received: from loongson.cn (unknown [10.40.24.15])
- by gateway (Coremail) with SMTP id _____8CxTNo6dyZkPtkUAA--.20849S3;
- Fri, 31 Mar 2023 14:01:30 +0800 (CST)
+ by gateway (Coremail) with SMTP id _____8DxE0w7dyZkX9kUAA--.32302S3;
+ Fri, 31 Mar 2023 14:01:31 +0800 (CST)
 Received: from loongson-pc.loongson.cn (unknown [10.40.24.15])
  by localhost.localdomain (Coremail) with SMTP id
- AQAAf8Dxib05dyZkDNURAA--.12935S3; 
- Fri, 31 Mar 2023 14:01:30 +0800 (CST)
+ AQAAf8Dxib05dyZkDNURAA--.12935S8; 
+ Fri, 31 Mar 2023 14:01:31 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
 Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
  ardb@kernel.org, chenhuacai@kernel.org, atishp@rivosinc.com,
  Xiaotian Wu <wuxiaotian@loongson.cn>, Zhou Yang <zhouyang@loongson.cn>
-Subject: [PATCH v13 1/9] PE: Add LoongArch definitions
-Date: Fri, 31 Mar 2023 14:01:10 +0800
-Message-Id: <20230331060118.22165-2-wuxiaotian@loongson.cn>
+Subject: [PATCH v13 6/9] LoongArch: Add auxiliary files
+Date: Fri, 31 Mar 2023 14:01:15 +0800
+Message-Id: <20230331060118.22165-7-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.20.1
 In-Reply-To: <20230331060118.22165-1-wuxiaotian@loongson.cn>
 References: <20230331060118.22165-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8Dxib05dyZkDNURAA--.12935S3
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAHCGQle-cUMwABsl
-X-Coremail-Antispam: 1Uk129KBjvJXoWxCw4fXr1rJw48CryrAryxXwb_yoW5Jw48pF
- 1xCr9ayryUJr4xuw1fKFyxK39Iqw4ktasrWa48W3yYva1DJw1kJ3s7WF45t3WUXFn5GrW7
- Ka4fGw17ZFWq9rDanT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+X-CM-TRANSID: AQAAf8Dxib05dyZkDNURAA--.12935S8
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAHCGQle-cUPQAAsq
+X-Coremail-Antispam: 1Uk129KBjvJXoW3uF1fAryDAF4kWFyrJr1xAFb_yoWkZr47pF
+ W5CFyrKa1kGrW7G397JrnxZF13ArZ5uF1aga43Ww4DAr13tF18JF1vqF90ka97Ar4I9r4j
+ 9F17WFWDKa1kZaUanT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
  qI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUIcSsGvfJTRUUU
- bSAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20xvaj40_Wr0E3s
- 1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xv
- wVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1l84
+ bhkYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20xvaj40_Wr0E3s
+ 1l1IIY67AEw4v_JF0_JFyl8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xv
+ wVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1l84
  ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
  M2kKe7AKxVWUAVWUtwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zV
- CFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWrXVW3AwAv7VC2
- z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I
- 0En4kS14v26r126r1DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMxCI
- bckI1I0E14v26r126r1DMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_Jr
- I_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v2
- 6F1j6w1UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7
- xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_
- Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07j6rWOUUUUU=
+ CFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVW3AVW8Xw1lYx0E
+ x4A2jsIE14v26F4j6r4UJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7
+ CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l
+ 4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxV
+ WUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAF
+ wI0_Ar0_tr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42IY6xAIw20EY4v20x
+ vaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Cr0_Gr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_
+ Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07j7R6wUUUUU=
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, UPPERCASE_50_75=0.008 autolearn=no autolearn_force=no
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -73,63 +73,334 @@ X-List-Received-Date: Fri, 31 Mar 2023 06:01:41 -0000
 Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
 Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
 ---
- include/grub/efi/pe32.h | 36 ++++++++++++++++++++----------------
- 1 file changed, 20 insertions(+), 16 deletions(-)
+ grub-core/kern/efi/mm.c                  |  3 +-
+ grub-core/kern/loongarch64/cache.c       | 39 ++++++++++++
+ grub-core/kern/loongarch64/cache_flush.S | 33 ++++++++++
+ grub-core/kern/loongarch64/efi/init.c    | 77 ++++++++++++++++++++++++
+ grub-core/lib/efi/halt.c                 |  2 +-
+ include/grub/efi/efi.h                   |  2 +-
+ include/grub/loongarch64/efi/memory.h    | 24 ++++++++
+ include/grub/loongarch64/time.h          | 28 +++++++++
+ include/grub/loongarch64/types.h         | 34 +++++++++++
+ 9 files changed, 239 insertions(+), 3 deletions(-)
+ create mode 100644 grub-core/kern/loongarch64/cache.c
+ create mode 100644 grub-core/kern/loongarch64/cache_flush.S
+ create mode 100644 grub-core/kern/loongarch64/efi/init.c
+ create mode 100644 include/grub/loongarch64/efi/memory.h
+ create mode 100644 include/grub/loongarch64/time.h
+ create mode 100644 include/grub/loongarch64/types.h
 
-diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
-index 98c4ff177..101859af1 100644
---- a/include/grub/efi/pe32.h
-+++ b/include/grub/efi/pe32.h
-@@ -88,6 +88,8 @@ struct grub_pe32_coff_header
- #define GRUB_PE32_MACHINE_X86_64		0x8664
- #define GRUB_PE32_MACHINE_ARMTHUMB_MIXED	0x01c2
- #define GRUB_PE32_MACHINE_ARM64			0xAA64
-+#define GRUB_PE32_MACHINE_LOONGARCH32		0x6232
-+#define GRUB_PE32_MACHINE_LOONGARCH64		0x6264
- #define GRUB_PE32_MACHINE_RISCV32		0x5032
- #define GRUB_PE32_MACHINE_RISCV64		0x5064
+diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+index 3705b8b1b..ac13e95e9 100644
+--- a/grub-core/kern/efi/mm.c
++++ b/grub-core/kern/efi/mm.c
+@@ -654,7 +654,8 @@ grub_efi_mm_init (void)
+   grub_mm_add_region_fn = grub_efi_mm_add_regions;
+ }
  
-@@ -291,22 +293,24 @@ struct grub_pe32_fixup_block
- 
- #define GRUB_PE32_FIXUP_ENTRY(type, offset)	(((type) << 12) | (offset))
- 
--#define GRUB_PE32_REL_BASED_ABSOLUTE	0
--#define GRUB_PE32_REL_BASED_HIGH	1
--#define GRUB_PE32_REL_BASED_LOW		2
--#define GRUB_PE32_REL_BASED_HIGHLOW	3
--#define GRUB_PE32_REL_BASED_HIGHADJ	4
--#define GRUB_PE32_REL_BASED_MIPS_JMPADDR 5
--#define GRUB_PE32_REL_BASED_ARM_MOV32A  5
--#define GRUB_PE32_REL_BASED_RISCV_HI20	5
--#define GRUB_PE32_REL_BASED_SECTION	6
--#define GRUB_PE32_REL_BASED_REL		7
--#define GRUB_PE32_REL_BASED_ARM_MOV32T  7
--#define GRUB_PE32_REL_BASED_RISCV_LOW12I 7
--#define GRUB_PE32_REL_BASED_RISCV_LOW12S 8
--#define GRUB_PE32_REL_BASED_IA64_IMM64	9
--#define GRUB_PE32_REL_BASED_DIR64	10
--#define GRUB_PE32_REL_BASED_HIGH3ADJ	11
-+#define GRUB_PE32_REL_BASED_ABSOLUTE		0
-+#define GRUB_PE32_REL_BASED_HIGH		1
-+#define GRUB_PE32_REL_BASED_LOW			2
-+#define GRUB_PE32_REL_BASED_HIGHLOW		3
-+#define GRUB_PE32_REL_BASED_HIGHADJ		4
-+#define GRUB_PE32_REL_BASED_MIPS_JMPADDR	5
-+#define GRUB_PE32_REL_BASED_ARM_MOV32A  	5
-+#define GRUB_PE32_REL_BASED_RISCV_HI20		5
-+#define GRUB_PE32_REL_BASED_SECTION		6
-+#define GRUB_PE32_REL_BASED_REL			7
-+#define GRUB_PE32_REL_BASED_ARM_MOV32T  	7
-+#define GRUB_PE32_REL_BASED_RISCV_LOW12I	7
-+#define GRUB_PE32_REL_BASED_RISCV_LOW12S	8
-+#define GRUB_PE32_REL_BASED_LOONGARCH32_MARK_LA	8
-+#define GRUB_PE32_REL_BASED_LOONGARCH64_MARK_LA	8
-+#define GRUB_PE32_REL_BASED_IA64_IMM64		9
-+#define GRUB_PE32_REL_BASED_DIR64		10
-+#define GRUB_PE32_REL_BASED_HIGH3ADJ		11
- 
- struct grub_pe32_symbol
+-#if defined (__aarch64__) || defined (__arm__) || defined (__riscv)
++#if defined (__aarch64__) || defined (__arm__) || defined (__riscv) || \
++  defined (__loongarch__)
+ grub_err_t
+ grub_efi_get_ram_base(grub_addr_t *base_addr)
  {
+diff --git a/grub-core/kern/loongarch64/cache.c b/grub-core/kern/loongarch64/cache.c
+new file mode 100644
+index 000000000..43d314df9
+--- /dev/null
++++ b/grub-core/kern/loongarch64/cache.c
+@@ -0,0 +1,39 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/cache.h>
++#include <grub/misc.h>
++
++/* Prototypes for asm functions. */
++void grub_arch_clean_dcache_range (void);
++void grub_arch_invalidate_icache_range (void);
++
++void
++grub_arch_sync_caches (void *address __attribute__((unused)),
++		       grub_size_t len __attribute__((unused)))
++{
++  grub_arch_clean_dcache_range ();
++  grub_arch_invalidate_icache_range ();
++}
++
++void
++grub_arch_sync_dma_caches (volatile void *address __attribute__((unused)),
++			   grub_size_t len __attribute__((unused)))
++{
++  /* DMA non-coherent devices not supported yet */
++}
+diff --git a/grub-core/kern/loongarch64/cache_flush.S b/grub-core/kern/loongarch64/cache_flush.S
+new file mode 100644
+index 000000000..43b97d822
+--- /dev/null
++++ b/grub-core/kern/loongarch64/cache_flush.S
+@@ -0,0 +1,33 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/symbol.h>
++
++	.file	"cache_flush.S"
++	.text
++/*
++ * No further work to do because cache consistency is maintained by hardware on
++ * LoongArch.
++ */
++FUNCTION(grub_arch_clean_dcache_range)
++	dbar 0
++	jr $ra
++
++FUNCTION(grub_arch_invalidate_icache_range)
++	ibar 0
++	jr $ra
+diff --git a/grub-core/kern/loongarch64/efi/init.c b/grub-core/kern/loongarch64/efi/init.c
+new file mode 100644
+index 000000000..8cbeafaba
+--- /dev/null
++++ b/grub-core/kern/loongarch64/efi/init.c
+@@ -0,0 +1,77 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/env.h>
++#include <grub/kernel.h>
++#include <grub/misc.h>
++#include <grub/mm.h>
++#include <grub/time.h>
++#include <grub/efi/efi.h>
++#include <grub/loader.h>
++
++#define EFI_TIMER_PERIOD_MILLISECONDS(ms) ((grub_uint64_t)(ms * 10000))
++
++static grub_uint64_t tmr;
++static grub_efi_event_t tmr_evt;
++
++static grub_uint64_t
++grub_efi_get_time_ms (void)
++{
++  return tmr;
++}
++
++static void
++grub_loongson_increment_timer (grub_efi_event_t event __attribute__ ((unused)),
++			       void *context __attribute__ ((unused)))
++{
++  tmr += 10;
++}
++
++void
++grub_machine_init (void)
++{
++  grub_efi_boot_services_t *b;
++
++  grub_efi_init ();
++
++  b = grub_efi_system_table->boot_services;
++  efi_call_5 (b->create_event, GRUB_EFI_EVT_TIMER | GRUB_EFI_EVT_NOTIFY_SIGNAL,
++	      GRUB_EFI_TPL_CALLBACK, grub_loongson_increment_timer, NULL, &tmr_evt);
++  efi_call_3 (b->set_timer, tmr_evt, GRUB_EFI_TIMER_PERIODIC, EFI_TIMER_PERIOD_MILLISECONDS(10));
++
++  grub_install_get_time_ms (grub_efi_get_time_ms);
++}
++
++void
++grub_machine_fini (int flags)
++{
++  grub_efi_boot_services_t *b;
++
++  if (!(flags & GRUB_LOADER_FLAG_NORETURN))
++    return;
++
++  b = grub_efi_system_table->boot_services;
++
++  efi_call_3 (b->set_timer, tmr_evt, GRUB_EFI_TIMER_CANCEL, 0);
++  efi_call_1 (b->close_event, tmr_evt);
++
++  grub_efi_fini ();
++
++  if (!(flags & GRUB_LOADER_FLAG_EFI_KEEP_ALLOCATED_MEMORY))
++    grub_efi_memory_fini ();
++}
+diff --git a/grub-core/lib/efi/halt.c b/grub-core/lib/efi/halt.c
+index 29d413641..e6356894a 100644
+--- a/grub-core/lib/efi/halt.c
++++ b/grub-core/lib/efi/halt.c
+@@ -31,7 +31,7 @@ grub_halt (void)
+   grub_machine_fini (GRUB_LOADER_FLAG_NORETURN |
+ 		     GRUB_LOADER_FLAG_EFI_KEEP_ALLOCATED_MEMORY);
+ #if !defined(__ia64__) && !defined(__arm__) && !defined(__aarch64__) && \
+-    !defined(__riscv)
++    !defined(__loongarch__) && !defined(__riscv)
+   grub_acpi_halt ();
+ #endif
+   efi_call_4 (grub_efi_system_table->runtime_services->reset_system,
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index 444bf5b0b..7c12cb9aa 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -110,7 +110,7 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_handle_t hnd,
+ 						char **device,
+ 						char **path);
+ 
+-#if defined(__arm__) || defined(__aarch64__) || defined(__riscv)
++#if defined(__arm__) || defined(__aarch64__) || defined(__riscv) || defined(__loongarch__)
+ void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
+ grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
+ #include <grub/file.h>
+diff --git a/include/grub/loongarch64/efi/memory.h b/include/grub/loongarch64/efi/memory.h
+new file mode 100644
+index 000000000..cdd011d2c
+--- /dev/null
++++ b/include/grub/loongarch64/efi/memory.h
+@@ -0,0 +1,24 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_MEMORY_CPU_HEADER
++#include <grub/efi/memory.h>
++
++#define GRUB_EFI_MAX_USABLE_ADDRESS 0xfffffffffffULL
++
++#endif /* ! GRUB_MEMORY_CPU_HEADER */
+diff --git a/include/grub/loongarch64/time.h b/include/grub/loongarch64/time.h
+new file mode 100644
+index 000000000..e5724bd83
+--- /dev/null
++++ b/include/grub/loongarch64/time.h
+@@ -0,0 +1,28 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef KERNEL_CPU_TIME_HEADER
++#define KERNEL_CPU_TIME_HEADER	1
++
++static inline void
++grub_cpu_idle(void)
++{
++  __asm__ __volatile__("idle 0");
++}
++
++#endif
+diff --git a/include/grub/loongarch64/types.h b/include/grub/loongarch64/types.h
+new file mode 100644
+index 000000000..a9e09171a
+--- /dev/null
++++ b/include/grub/loongarch64/types.h
+@@ -0,0 +1,34 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_TYPES_CPU_HEADER
++#define GRUB_TYPES_CPU_HEADER	1
++
++/* The size of void *.  */
++#define GRUB_TARGET_SIZEOF_VOID_P	8
++
++/* The size of long.  */
++#define GRUB_TARGET_SIZEOF_LONG		8
++
++/* LoongArch is little-endian.  */
++#undef GRUB_TARGET_WORDS_BIGENDIAN
++
++/* Unaligned accesses are only supported if MMU is enabled.  */
++#undef GRUB_HAVE_UNALIGNED_ACCESS
++
++#endif /* ! GRUB_TYPES_CPU_HEADER */
 -- 
 2.39.2
 
