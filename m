@@ -1,46 +1,88 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pifDu-0003b9-8N
-	for mharc-grub-devel@gnu.org; Sat, 01 Apr 2023 13:41:06 -0400
+	id 1pjH9R-0005O5-Ns
+	for mharc-grub-devel@gnu.org; Mon, 03 Apr 2023 06:11:01 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <weuioy@proton.me>) id 1pie3T-0007cE-1P
- for grub-devel@gnu.org; Sat, 01 Apr 2023 12:26:16 -0400
-Received: from mail-40141.protonmail.ch ([185.70.40.141])
+ (Exim 4.90_1) (envelope-from <mchauras@linux.vnet.ibm.com>)
+ id 1pjH9P-0005Mg-1r
+ for grub-devel@gnu.org; Mon, 03 Apr 2023 06:10:59 -0400
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <weuioy@proton.me>) id 1pie3Q-0003vg-FO
- for grub-devel@gnu.org; Sat, 01 Apr 2023 12:26:14 -0400
-Date: Sat, 01 Apr 2023 16:25:57 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
- s=protonmail; t=1680366366; x=1680625566;
- bh=G2RfFcJLL8J3kzIWIaLYvUuJLaiWgJfj9pfRKTvrOv8=;
- h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
- Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
- b=Nhf6d7u3p2Ev890Ax3zKdFmmgC73wj46WEMLiCzFW/7dXA2m3Q1LzCCkt1CQBzvoT
- LdNerBr2sdjaJiRFZA27SgtSM4hCGx+AD+JZXYRwwznZsHfNzJS20RQHAW1nL/g+qr
- mHPJsh2vgQXbzb7XjWue4N5hgjuh8vN5U9ODYax/RNXnhYxZ/cG4QRzzV9fhZALL/t
- RLuqsojIcWGtGEB0BjMn0yOCRkd3Yg2ICO+oKsE+vJzzLjZDKqJqK0tJk51mXtVJRG
- FzEnrrKDtPrrVhVvcIMVdJUw2mbOvuDJV8/EQOlYpvlWlD9k4Dh631NSEByPa8/5nx
- B5e7FyLSRji8Q==
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-From: weuioy <weuioy@proton.me>
-Subject: ZFS encryption support clarification
-Message-ID: <pZeWGOMxV-IGaxCDtC5DOTL0rHuAYIiv0Zg3tSXbFrjekzlDR2mHDnLB_BxIeJT8jAQODcd-TqL2-B1XIqSni_ofefONw2Q5q9LvAPpRlF8=@proton.me>
-Feedback-ID: 70375893:user:proton
+ (Exim 4.90_1) (envelope-from <mchauras@linux.vnet.ibm.com>)
+ id 1pjH9M-00015O-Rb
+ for grub-devel@gnu.org; Mon, 03 Apr 2023 06:10:58 -0400
+Received: from pps.filterd (m0098409.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
+ 3339Isj3019973 for <grub-devel@gnu.org>; Mon, 3 Apr 2023 10:10:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
+ h=from : to : cc : subject
+ : date : message-id : mime-version : content-transfer-encoding; s=pp1;
+ bh=hG6Zi4qh7XBtMyFtI5XZEUBA8QkdHd/cMaviztVrHCE=;
+ b=fF4EtdqogyqD6G/1TwhrLCm26duCyW39muOpPXXHImS493n98GJmoaoUjJ5b9pYA3ACt
+ CMJx9wq/SJRI+5fpnwaovvFDtc+XH3GHid684P0PjR0AKy5sAQI/lN/K0X9U6O1IavqU
+ gqs/5sfyjZrLkWSspP1rhDkKetllyigul3lLRzPpTqqNDa0Y67w8Rv41uYgDYGnHGZCQ
+ QflC1xh5pRuPjfXtJoOuxQKIgA4WHI73Jy5ojLhlbpgOsJ6gaxrk0iV7e4187qXJTmXo
+ aTQIxPjrgBbDQidOkPpdd8+v5VWQqZZCtX9FjeK57VYuC4lqR05apmEoyyVJ4ivEhlg6 6g== 
+Received: from ppma06fra.de.ibm.com (48.49.7a9f.ip4.static.sl-reverse.com
+ [159.122.73.72])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3ppxdu453g-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+ for <grub-devel@gnu.org>; Mon, 03 Apr 2023 10:10:52 +0000
+Received: from pps.filterd (ppma06fra.de.ibm.com [127.0.0.1])
+ by ppma06fra.de.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 3334xIar026257
+ for <grub-devel@gnu.org>; Mon, 3 Apr 2023 10:10:50 GMT
+Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
+ by ppma06fra.de.ibm.com (PPS) with ESMTPS id 3ppbvfs5mj-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+ for <grub-devel@gnu.org>; Mon, 03 Apr 2023 10:10:50 +0000
+Received: from smtpav07.fra02v.mail.ibm.com (smtpav07.fra02v.mail.ibm.com
+ [10.20.54.106])
+ by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 333AAlYh12845688
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Mon, 3 Apr 2023 10:10:47 GMT
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 933382006E;
+ Mon,  3 Apr 2023 10:10:47 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id D752520067;
+ Mon,  3 Apr 2023 10:10:45 +0000 (GMT)
+Received: from li-e1dea04c-3555-11b2-a85c-f57333552245.ibm.com.ibmuc.com
+ (unknown [9.43.18.215])
+ by smtpav07.fra02v.mail.ibm.com (Postfix) with ESMTP;
+ Mon,  3 Apr 2023 10:10:45 +0000 (GMT)
+From: Mukesh Kumar Chaurasiya <mchauras@linux.vnet.ibm.com>
+To: grub-devel@gnu.org
+Cc: meghanaprakash@in.ibm.com, avnish@linux.vnet.ibm.com,
+ brking@linux.vnet.ibm.com, mamatha4@linux.vnet.ibm.com,
+ mchauras@linux.vnet.ibm.com
+Subject: [PATCH] grub-core/disk: Replace transform_sector function
+Date: Mon,  3 Apr 2023 15:39:18 +0530
+Message-Id: <20230403100917.11775-1-mchauras@linux.vnet.ibm.com>
+X-Mailer: git-send-email 2.31.1
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
- boundary="b1_C24A75ewVSOwAZN0w2ami5mULkspC1cXQiiGdcynM"
-Received-SPF: pass client-ip=185.70.40.141; envelope-from=weuioy@proton.me;
- helo=mail-40141.protonmail.ch
-X-Spam_score_int: 0
-X-Spam_score: -0.1
-X-Spam_bar: /
-X-Spam_report: (-0.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- HK_RANDOM_ENVFROM=0.999, HK_RANDOM_FROM=1, HTML_MESSAGE=0.001,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: MJuoga0xmOSMrYrVUtOnNM23YSnjzg7D
+X-Proofpoint-GUID: MJuoga0xmOSMrYrVUtOnNM23YSnjzg7D
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.254,Aquarius:18.0.942,Hydra:6.0.573,FMLib:17.11.170.22
+ definitions=2023-04-03_06,2023-04-03_01,2023-02-09_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0
+ clxscore=1015 bulkscore=0 spamscore=0 suspectscore=0 adultscore=0
+ mlxlogscore=481 impostorscore=0 malwarescore=0 mlxscore=0 phishscore=0
+ priorityscore=1501 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2303200000 definitions=main-2304030077
+Received-SPF: none client-ip=148.163.156.1;
+ envelope-from=mchauras@linux.vnet.ibm.com; helo=mx0a-001b2d01.pphosted.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Sat, 01 Apr 2023 13:40:58 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,40 +94,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 01 Apr 2023 16:26:16 -0000
+X-List-Received-Date: Mon, 03 Apr 2023 10:10:59 -0000
 
-This is a multi-part message in MIME format.
+transform_sector function is not very clear in what it's doing
+and confusing, grub already has a function which is doing the same 
+thing in a very self explanatory way. i.e. grub_disk_to_native_sector
+So it's much better to use self explanatory one than transfor_sector
 
---b1_C24A75ewVSOwAZN0w2ami5mULkspC1cXQiiGdcynM
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: base64
+Signed-off-by: Mukesh Kumar Chaurasiya <mchauras@linux.vnet.ibm.com>
+---
+ grub-core/kern/disk.c        | 7 ++++---
+ grub-core/kern/disk_common.c | 6 ------
+ grub-core/lib/disk.c         | 6 ++++--
+ 3 files changed, 8 insertions(+), 11 deletions(-)
 
-R1JVQjIgbWFudWFsIGRlY2xhcmVzIHN1cHBvcnQ6ClpGUyAoaW5jbHVkaW5nIGx6amIsIGd6aXAs
-IHpsZSwgbWlycm9yLCBzdHJpcGUsIHJhaWR6MS8yLzMgYW5kIGVuY3J5cHRpb24gaW4gQUVTLUND
-TSBhbmQgQUVTLUdDTSkKCkJ1dCBncnViLW1vdW50IGZhaWxzIHRvIG1vdW50IGFuIGVuY3J5cHRl
-ZCBkYXRhc2V0IG1hZGUgaW4gT3BlblpGUy4gSXMgaXQgZW50aXJlbHkgbWlzbGVhZGluZyBvciB0
-aGUgZW5jcnlwdGlvbiBzdXBwb3J0IGlzIHNvbWVob3cgbGltaXRlZD8gSXQgd291bGQgYmUgbmlj
-ZSBpZiBtYW51YWwgYmUgbW9yZSBwcmVjaXNlIG9uIHRoYXQu
-
---b1_C24A75ewVSOwAZN0w2ami5mULkspC1cXQiiGdcynM
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: base64
-
-PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IEFyaWFsLCBzYW5zLXNlcmlmOyBmb250LXNpemU6IDE0
-cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij5HUlVCMiBtYW51YWwgZGVjbGFyZXMgc3VwcG9ydDo8
-L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogQXJpYWwsIHNhbnMtc2VyaWY7IGZvbnQtc2l6
-ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsiPjxlbT5aRlM8L2VtPiAoaW5jbHVkaW5nIGx6
-amIsIGd6aXAsDQp6bGUsIG1pcnJvciwgc3RyaXBlLCByYWlkejEvMi8zIGFuZCBlbmNyeXB0aW9u
-IGluIEFFUy1DQ00gYW5kIEFFUy1HQ00pPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IEFy
-aWFsLCBzYW5zLXNlcmlmOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij48
-YnI+PC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IEFyaWFsLCBzYW5zLXNlcmlmOyBmb250
-LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij5CdXQgZ3J1Yi1tb3VudCBmYWlscyB0
-byBtb3VudCBhbiBlbmNyeXB0ZWQgZGF0YXNldCBtYWRlIGluIE9wZW5aRlMuIElzIGl0IGVudGly
-ZWx5IG1pc2xlYWRpbmcgb3IgdGhlIGVuY3J5cHRpb24gc3VwcG9ydCBpcyBzb21laG93IGxpbWl0
-ZWQ/IEl0IHdvdWxkIGJlIG5pY2UgaWYgbWFudWFsIGJlIG1vcmUgcHJlY2lzZSBvbiB0aGF0Ljxi
-cj48L2Rpdj4=
-
-
---b1_C24A75ewVSOwAZN0w2ami5mULkspC1cXQiiGdcynM--
+diff --git a/grub-core/kern/disk.c b/grub-core/kern/disk.c
+index 01190085e..e20117d5f 100644
+--- a/grub-core/kern/disk.c
++++ b/grub-core/kern/disk.c
+@@ -341,7 +341,7 @@ grub_disk_read_small_real (grub_disk_t disk, grub_disk_addr_t sector,
+       < (disk->total_sectors << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS)))
+     {
+       grub_err_t err;
+-      err = (disk->dev->disk_read) (disk, transform_sector (disk, sector),
++      err = (disk->dev->disk_read) (disk, grub_disk_to_native_sector (disk, sector),
+ 				    1U << (GRUB_DISK_CACHE_BITS
+ 					   + GRUB_DISK_SECTOR_BITS
+ 					   - disk->log_sector_size), tmp_buf);
+@@ -377,7 +377,8 @@ grub_disk_read_small_real (grub_disk_t disk, grub_disk_addr_t sector,
+     if (!tmp_buf)
+       return grub_errno;
+ 
+-    if ((disk->dev->disk_read) (disk, transform_sector (disk, aligned_sector),
++    if ((disk->dev->disk_read) (disk,
++			        grub_disk_to_native_sector (disk, aligned_sector),
+ 				num, tmp_buf))
+       {
+ 	grub_error_push ();
+@@ -483,7 +484,7 @@ grub_disk_read (grub_disk_t disk, grub_disk_addr_t sector,
+ 	{
+ 	  grub_disk_addr_t i;
+ 
+-	  err = (disk->dev->disk_read) (disk, transform_sector (disk, sector),
++	  err = (disk->dev->disk_read) (disk, grub_disk_to_native_sector (disk, sector),
+ 					agglomerate << (GRUB_DISK_CACHE_BITS
+ 							+ GRUB_DISK_SECTOR_BITS
+ 							- disk->log_sector_size),
+diff --git a/grub-core/kern/disk_common.c b/grub-core/kern/disk_common.c
+index e09fba8db..ab6cd0c2b 100644
+--- a/grub-core/kern/disk_common.c
++++ b/grub-core/kern/disk_common.c
+@@ -50,12 +50,6 @@ grub_disk_adjust_range (grub_disk_t disk, grub_disk_addr_t *sector,
+   return GRUB_ERR_NONE;
+ }
+ 
+-static inline grub_disk_addr_t
+-transform_sector (grub_disk_t disk, grub_disk_addr_t sector)
+-{
+-  return sector >> (disk->log_sector_size - GRUB_DISK_SECTOR_BITS);
+-}
+-
+ static unsigned
+ grub_disk_cache_get_index (unsigned long dev_id, unsigned long disk_id,
+ 			   grub_disk_addr_t sector)
+diff --git a/grub-core/lib/disk.c b/grub-core/lib/disk.c
+index b4eb064a8..a3321d5f2 100644
+--- a/grub-core/lib/disk.c
++++ b/grub-core/lib/disk.c
+@@ -101,7 +101,8 @@ grub_disk_write (grub_disk_t disk, grub_disk_addr_t sector,
+ 
+ 	  grub_disk_cache_invalidate (disk->dev->id, disk->id, sector);
+ 
+-	  if ((disk->dev->disk_write) (disk, transform_sector (disk, sector),
++	  if ((disk->dev->disk_write) (disk,
++				       grub_disk_to_native_sector (disk, sector),
+ 				       1, tmp_buf) != GRUB_ERR_NONE)
+ 	    {
+ 	      grub_free (tmp_buf);
+@@ -130,7 +131,8 @@ grub_disk_write (grub_disk_t disk, grub_disk_addr_t sector,
+ 		 << (GRUB_DISK_CACHE_BITS + GRUB_DISK_SECTOR_BITS
+ 		     - disk->log_sector_size));
+ 
+-	  if ((disk->dev->disk_write) (disk, transform_sector (disk, sector),
++	  if ((disk->dev->disk_write) (disk,
++				       grub_disk_to_native_sector (disk, sector),
+ 				       n, buf) != GRUB_ERR_NONE)
+ 	    goto finish;
+ 
+-- 
+2.31.1
 
 
