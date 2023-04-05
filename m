@@ -1,36 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pk56h-0002gn-3N
-	for mharc-grub-devel@gnu.org; Wed, 05 Apr 2023 11:31:31 -0400
+	id 1pk5Td-0000YK-NB
+	for mharc-grub-devel@gnu.org; Wed, 05 Apr 2023 11:55:13 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pk56M-0002YG-Lc
- for grub-devel@gnu.org; Wed, 05 Apr 2023 11:31:20 -0400
+ id 1pk5Tc-0000Vw-1v
+ for grub-devel@gnu.org; Wed, 05 Apr 2023 11:55:12 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pk56J-0002KB-OG
- for grub-devel@gnu.org; Wed, 05 Apr 2023 11:31:09 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:53058 "EHLO
+ id 1pk5TZ-0008FC-IR
+ for grub-devel@gnu.org; Wed, 05 Apr 2023 11:55:11 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:53252 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2155775AbjDEPa6 (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 5 Apr 2023 17:30:58 +0200
+ id S2126129AbjDEPxB (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 5 Apr 2023 17:53:01 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 5 Apr 2023 17:30:54 +0200
+Date: Wed, 5 Apr 2023 17:52:59 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Oliver Steffen <osteffen@redhat.com>
 Cc: grub-devel@gnu.org, Gerd Hoffmann <kraxel@redhat.com>,
  Javier Martinez Canillas <javierm@redhat.com>,
  Glenn Washburn <development@efficientek.com>
-Subject: Re: [PATCH v5 6/8] kern/misc, kern/efi: Extract UTF-8 to UTF-16 code
-Message-ID: <20230405153054.sp2yr56ytun6kq6q@tomti.i.net-space.pl>
+Subject: Re: [PATCH v5 7/8] Add a module for the Boot Loader Interface
+Message-ID: <20230405155259.2pchm2spx52whynk@tomti.i.net-space.pl>
 References: <20230330111813.480628-1-osteffen@redhat.com>
- <20230330111813.480628-7-osteffen@redhat.com>
+ <20230330111813.480628-8-osteffen@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20230330111813.480628-7-osteffen@redhat.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20230330111813.480628-8-osteffen@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -51,121 +52,229 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Apr 2023 15:31:21 -0000
+X-List-Received-Date: Wed, 05 Apr 2023 15:55:12 -0000
 
-On Thu, Mar 30, 2023 at 01:18:11PM +0200, Oliver Steffen wrote:
-> Create a new function for UTF-8 to UTF-16 conversion called
-> grub_utf8_to_utf16_alloc() in the grub-code/kern/misc.c and replace
-> charset conversion code used in some places in the EFI code. It is
-> modeled after the grub_utf8_to_ucs4_alloc() like functions in charset.h.
-> It can't live in charset.h, because it needs to be reachable from the
-> kern/efi code.
+On Thu, Mar 30, 2023 at 01:18:12PM +0200, Oliver Steffen wrote:
+> Add a new module named boot_loader_interface, which provides a command
+
+s/boot_loader_interface/bli/?
+
+> with the same name. It implements a small but quite useful part of the
+> Boot Loader Interface [0].  This interface uses EFI variables for
+> communication between the boot loader and the operating system.
 >
-> Add a check for integer overflow and remove redundant NUL-termination.
+> This module sets two EFI variables under the vendor GUID
+> 4a67b082-0a4c-41cf-b6c7-440b29bb8c4f:
+>
+> - LoaderInfo: contains GRUB + <version number>.
+>   This allows the running operating system to identify the boot loader
+>   used during boot.
+>
+> - LoaderDevicePartUUID: contains the partition UUID of the
+>   EFI System Partition (ESP).  This is used by
+>   systemd-gpt-auto-generator [1] to find the root partitions (and others
+>   too), via partition type IDs [2].
+>
+> This module is only available on EFI platforms.
+>
+> [0] https://systemd.io/BOOT_LOADER_INTERFACE/
+> [1] https://www.freedesktop.org/software/systemd/man/systemd-gpt-auto-generator.html
+> [2] https://uapi-group.org/specifications/specs/discoverable_partitions_specification/
 >
 > Signed-off-by: Oliver Steffen <osteffen@redhat.com>
-
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-
-Except two nits below...
-
 > ---
->  grub-core/kern/efi/efi.c | 21 ++++++---------------
->  grub-core/kern/misc.c    | 32 ++++++++++++++++++++++++++++++++
->  include/grub/misc.h      |  3 +++
->  3 files changed, 41 insertions(+), 15 deletions(-)
+>  docs/grub.texi              |  22 +++++
+>  grub-core/Makefile.core.def |   6 ++
+>  grub-core/commands/bli.c    | 166 ++++++++++++++++++++++++++++++++++++
+>  include/grub/efi/api.h      |   5 ++
+>  4 files changed, 199 insertions(+)
+>  create mode 100644 grub-core/commands/bli.c
 >
-> diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-> index 8df861a59..8fc3edfae 100644
-> --- a/grub-core/kern/efi/efi.c
-> +++ b/grub-core/kern/efi/efi.c
-> @@ -207,15 +207,11 @@ grub_efi_set_variable_with_attributes (const char *var, const grub_guid_t *guid,
->    grub_efi_status_t status;
->    grub_efi_runtime_services_t *r;
->    grub_efi_char16_t *var16;
-> -  grub_size_t len, len16;
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index a3e9ce2d1..2fe8756a5 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -4291,6 +4291,7 @@ you forget a command, you can run the command @command{help}
+>  * background_image::            Load background image for active terminal
+>  * badram::                      Filter out bad regions of RAM
+>  * blocklist::                   Print a block list
+> +* bli::                         Set Boot Loader Interface EFI variables
+>  * boot::                        Start up your operating system
+>  * cat::                         Show the contents of a file
+>  * clear::                       Clear the screen
+> @@ -4471,6 +4472,27 @@ Print a block list (@pxref{Block list syntax}) for @var{file}.
+>  @end deffn
 >
-> -  len = grub_strlen (var);
-> -  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
-> -  var16 = grub_calloc (len16 + 1, sizeof (var16[0]));
-> -  if (!var16)
-> +  grub_utf8_to_utf16_alloc (var, &var16, NULL);
+>
+> +@node bli
+> +@subsection bli
 > +
-> +  if (var16 == NULL)
->      return grub_errno;
-> -  len16 = grub_utf8_to_utf16 (var16, len16, (grub_uint8_t *) var, len, NULL);
-> -  var16[len16] = 0;
+> +@deffn Command bli
+> +Initialize the @url{https://systemd.io/BOOT_LOADER_INTERFACE/, Boot Loader Interface}.
+> +
+> +This command sets two EFI variables under the vendor GUID
+> +@code{4a67b082-0a4c-41cf-b6c7-440b29bb8c4f}:
+> +
+> +@code{LoaderDevicePartUUID} is set to the Partition UUID of the EFI System Partition used during boot.
+> +This is needed for automatic partition discovery as described by the
+> +@url{https://uapi-group.org/specifications/specs/discoverable_partitions_specification/,
+> +Discoverable Partitions Specification}.
+> +
+> +@code{LoaderInfo} is set to the string @code{Grub} followed by the version number.  This is used by
+> +user-space tools to identify the boot loader that was used.
+> +
+> +This command is only available on UEFI platforms.
+
+Please move "only" to the end of the sentence.
+
+> +@end deffn
+> +
+> +
+>  @node boot
+>  @subsection boot
 >
->    r = grub_efi_system_table->runtime_services;
->
-> @@ -250,18 +246,13 @@ grub_efi_get_variable_with_attributes (const char *var,
->    grub_efi_runtime_services_t *r;
->    grub_efi_char16_t *var16;
->    void *data;
-> -  grub_size_t len, len16;
->
->    *data_out = NULL;
->    *datasize_out = 0;
->
-> -  len = grub_strlen (var);
-> -  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
-> -  var16 = grub_calloc (len16 + 1, sizeof (var16[0]));
-> -  if (!var16)
-> -    return GRUB_EFI_OUT_OF_RESOURCES;
-> -  len16 = grub_utf8_to_utf16 (var16, len16, (grub_uint8_t *) var, len, NULL);
-> -  var16[len16] = 0;
-> +  grub_utf8_to_utf16_alloc (var, &var16, NULL);
-> +  if (var16 == NULL)
-> +    return grub_errno;
->
->    r = grub_efi_system_table->runtime_services;
->
-> diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
-> index 1a8aff543..b25a65863 100644
-> --- a/grub-core/kern/misc.c
-> +++ b/grub-core/kern/misc.c
-> @@ -25,6 +25,7 @@
->  #include <grub/env.h>
->  #include <grub/i18n.h>
->  #include <grub/types.h>
+> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> index 801df7c21..b77375857 100644
+> --- a/grub-core/Makefile.core.def
+> +++ b/grub-core/Makefile.core.def
+> @@ -2561,3 +2561,9 @@ module = {
+>    common = commands/memtools.c;
+>    condition = COND_MM_DEBUG;
+>  };
+> +
+> +module = {
+> +  name = bli;
+> +  efi = commands/bli.c;
+> +  enable = efi;
+> +};
+> diff --git a/grub-core/commands/bli.c b/grub-core/commands/bli.c
+> new file mode 100644
+> index 000000000..3ce0161a8
+> --- /dev/null
+> +++ b/grub-core/commands/bli.c
+> @@ -0,0 +1,166 @@
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2023  Free Software Foundation, Inc.
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + *
+> + *  Implementation of the Boot Loader Interface.
+> + */
+> +
 > +#include <grub/charset.h>
->
->  union printf_arg
->  {
-> @@ -1323,6 +1324,37 @@ grub_fatal (const char *fmt, ...)
->    grub_abort ();
->  }
->
-> +grub_ssize_t
-> +grub_utf8_to_utf16_alloc (const char *str8, grub_uint16_t **utf16_msg, grub_uint16_t **last_position)
+> +#include <grub/efi/api.h>
+> +#include <grub/efi/disk.h>
+> +#include <grub/efi/efi.h>
+> +#include <grub/err.h>
+> +#include <grub/extcmd.h>
+> +#include <grub/gpt_partition.h>
+> +#include <grub/misc.h>
+> +#include <grub/mm.h>
+> +#include <grub/partition.h>
+> +#include <grub/types.h>
+> +
+> +GRUB_MOD_LICENSE ("GPLv3+");
+> +
+> +#define MODNAME "bli"
+> +
+> +static const grub_guid_t bli_vendor_guid = GRUB_EFI_VENDOR_BOOT_LOADER_INTERFACE_GUID;
+> +
+> +static grub_err_t
+> +get_part_uuid (const char *device_name, char **part_uuid)
 > +{
-> +  grub_size_t len;
-> +  grub_size_t len16;
+> +  grub_device_t device;
+> +  grub_err_t status = GRUB_ERR_NONE;
+> +  grub_disk_t disk = NULL;
+> +  struct grub_gpt_partentry entry;
 > +
-> +  len = grub_strlen (str8);
-> +
-> +  /* Check for integer overflow */
-> +  if (len > GRUB_SSIZE_MAX / GRUB_MAX_UTF16_PER_UTF8 - 1)
+> +  device = grub_device_open (device_name);
+> +  if (device == NULL)
 > +    {
-> +      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("string too large"));
+> +      status = grub_error (grub_errno, N_("error opening device: %s"), device_name);
 
-s/string too large/string too long/?
+s/error opening device/cannot open device/
 
-> +      *utf16_msg = NULL;
-> +      return -1;
+Otherwise you will see following error message:
+
+  error: error opening device: ...
+
+🤔
+
+> +      goto fail;
 > +    }
 > +
-> +  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
-> +
-> +  *utf16_msg = grub_calloc (len16 + 1, sizeof (*utf16_msg[0]));
-> +  if (*utf16_msg == NULL)
-> +    return -1;
-> +
-> +  len16 = grub_utf8_to_utf16 (*utf16_msg, len16, (grub_uint8_t *) str8, len, NULL);
-> +
-> +  if (last_position)
+> +  disk = grub_disk_open (device->disk->name);
+> +  if (disk == NULL)
+> +    {
+> +      status = grub_error (grub_errno, N_("error opening disk: %s"), device_name);
 
-s/last_position/last_position != NULL/
+s/error opening disk/cannot open disk/
+
+> +      return status;
+> +    }
+> +
+> +  if (grub_strcmp (device->disk->partition->partmap->name, "gpt") != 0)
+> +    {
+> +      status = grub_error (GRUB_ERR_BAD_PART_TABLE,
+> +			   N_("this is not a GPT partition table: %s"), device_name);
+> +      goto fail;
+> +    }
+> +
+> +  if (grub_disk_read (disk, device->disk->partition->offset,
+> +		      device->disk->partition->index, sizeof (entry), &entry) != GRUB_ERR_NONE)
+> +    {
+> +      status = grub_error (grub_errno, N_("read error: %s"), device_name);
+> +      goto fail;
+> +    }
+> +
+> +  *part_uuid = grub_xasprintf ("%pG", &entry.guid);
+> +  if (*part_uuid == NULL)
+> +    status = grub_errno;
+> +
+> + fail:
+> +  grub_disk_close (disk);
+> +  grub_device_close (device);
+> +
+> +  return status;
+> +}
+> +
+> +static grub_err_t
+> +set_efi_str_variable (const char *name, const grub_guid_t *guid,
+> +                      const char *value)
+
+This function looks pretty generic and I have an itching to move it to
+the GRUB EFI common code. Could you do that?
+
+> +{
+> +  grub_efi_char16_t *value_16;
+> +  grub_ssize_t len16;
+> +  grub_err_t status;
+> +
+> +  len16 = grub_utf8_to_utf16_alloc (value, &value_16, NULL);
+> +
+> +  if (len16 < 0)
+> +    return grub_errno;
+> +
+> +  status = grub_efi_set_variable_with_attributes (name, guid,
+> +			(void *) value_16, (len16 + 1) * sizeof (value_16[0]),
+> +			GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS | GRUB_EFI_VARIABLE_RUNTIME_ACCESS);
+> +
+> +  grub_free (value_16);
+> +
+> +  return status;
+> +}
 
 Daniel
 
