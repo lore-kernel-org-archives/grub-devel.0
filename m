@@ -1,44 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pk6go-0003LP-HO
-	for mharc-grub-devel@gnu.org; Wed, 05 Apr 2023 13:12:54 -0400
+	id 1pkBou-00023i-Tv
+	for mharc-grub-devel@gnu.org; Wed, 05 Apr 2023 18:41:36 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pk6gm-0003Kr-Ge
- for grub-devel@gnu.org; Wed, 05 Apr 2023 13:12:52 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pk6gl-00083c-7D
- for grub-devel@gnu.org; Wed, 05 Apr 2023 13:12:52 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:53916 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2183898AbjDERDa (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 5 Apr 2023 19:03:30 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Wed, 5 Apr 2023 19:03:28 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Xiaotian Wu <wuxiaotian@loongson.cn>
-Cc: grub-devel@gnu.org, git@xen0n.name, development@efficientek.com,
- daniel.kiper@oracle.com, ardb@kernel.org, chenhuacai@kernel.org,
- atishp@rivosinc.com, Zhou Yang <zhouyang@loongson.cn>
-Subject: Re: [PATCH v13 7/9] LoongArch: Add to build system
-Message-ID: <20230405170328.joamlwsjp6tirbya@tomti.i.net-space.pl>
-References: <20230331061737.22659-1-wuxiaotian@loongson.cn>
+ (Exim 4.90_1) (envelope-from <stephane.coin@free.fr>)
+ id 1pk9hY-0007ud-39
+ for grub-devel@gnu.org; Wed, 05 Apr 2023 16:25:52 -0400
+Received: from smtp4-g21.free.fr ([212.27.42.4])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <stephane.coin@free.fr>)
+ id 1pk9hW-0003ZN-42
+ for grub-devel@gnu.org; Wed, 05 Apr 2023 16:25:51 -0400
+Received: from [IPV6:2a01:cb04:460:9b00:356e:4402:8b38:c475] (unknown
+ [IPv6:2a01:cb04:460:9b00:356e:4402:8b38:c475])
+ (Authenticated sender: stephane.coin@free.fr)
+ by smtp4-g21.free.fr (Postfix) with ESMTPSA id 7678F19F5B5
+ for <grub-devel@gnu.org>; Wed,  5 Apr 2023 22:25:45 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+ s=smtp-20201208; t=1680726345;
+ bh=eVtPjn3Cp0pBFulcMIBUW3rl8nDhwlpgaASRWuNkIR8=;
+ h=Date:To:From:Subject:From;
+ b=B8FUHeJ4TE7JUuIcNvfGiZwAGHk4TRTYJdSYD+m7vRE5SRnBMxZno0TMObo6ZzuuB
+ g85vJ9YwIQMvnYiU3WEZRTKi+0HAhrPHkz6lT/zggBujjfPRmArkk7OdH70v61Y+/h
+ 0FzWFxQ9FiG/PKbu3DCTze4OoXUm7e0L0OaynLwk0rO4htUwrRt46pQ1hgcJULDqX4
+ SQX3YVRYjDuUqsWe7RvA8xMzYf2ALFB8l0EB0ILbxGf0/N4hkEDk3r6l7P5QY00ikA
+ zyDKl8kg/Wv+l6k6JeCR2+ik+sw19zU1Pint/UFZhbaFI1BcrV7B6bvFw+0HkUTBtk
+ YaBwUr6g9aCXw==
+Content-Type: multipart/alternative;
+ boundary="------------npOlwiKV0CbE00SVwAqLKWFf"
+Message-ID: <74ef7fe9-6f46-12e2-9199-4c5d01b2dc5e@free.fr>
+Date: Wed, 5 Apr 2023 22:25:45 +0200
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20230331061737.22659-1-wuxiaotian@loongson.cn>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
+ Thunderbird/102.9.1
+To: grub-devel@gnu.org
+Content-Language: fr
+From: Stephane Coin <stephane.coin@free.fr>
+Subject: Grub r456 + cryptoluks
+Received-SPF: pass client-ip=212.27.42.4; envelope-from=stephane.coin@free.fr;
+ helo=smtp4-g21.free.fr
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Wed, 05 Apr 2023 18:41:35 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,14 +60,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Apr 2023 17:12:52 -0000
+X-List-Received-Date: Wed, 05 Apr 2023 20:25:52 -0000
 
-On Fri, Mar 31, 2023 at 02:17:37PM +0800, Xiaotian Wu wrote:
-> Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
-> Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
+This is a multi-part message in MIME format.
+--------------npOlwiKV0CbE00SVwAqLKWFf
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Something is off with the patch #7, #8, #9. They are out of the thread.
-Are you sure you are using "git send-email" properly to send the patches?
+Hi,
+
+On Sat, Apr 01, 2023 at 12:09:17PM +0200, Stephane Coin wrote:
+
+> Hello
+>
+> as we cant open a bug on git savannah , i send this by mail
+>
+> see result about cryptoluks and Grub version
+>
+> https://forum.manjaro.org/t/cant-boot-luks-encrypted-install-after-2023-03-31-stable-update/137411
+
+Did you report this issue to the Manjaro GRUB maintainers? If not please
+ask them for help first. If they are not able to help please ask them to
+send the description of the problem to the grub-devel [1].
 
 Daniel
+
+[1]https://lists.gnu.org/mailman/listinfo/grub-devel
+
+--------------npOlwiKV0CbE00SVwAqLKWFf
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+<html>
+  <head>
+
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  </head>
+  <body>
+    <div class="moz-text-plain" wrap="true" style="font-family:
+      -moz-fixed; font-size: 12px;" lang="x-western">
+      <pre class="moz-quote-pre" wrap="">Hi,
+
+On Sat, Apr 01, 2023 at 12:09:17PM +0200, Stephane Coin wrote:
+</pre>
+      <blockquote type="cite" style="color: #007cff;">
+        <pre class="moz-quote-pre" wrap="">Hello
+
+as we cant open a bug on git savannah , i send this by mail
+
+see result about cryptoluks and Grub version
+
+<a class="moz-txt-link-freetext" href="https://forum.manjaro.org/t/cant-boot-luks-encrypted-install-after-2023-03-31-stable-update/137411">https://forum.manjaro.org/t/cant-boot-luks-encrypted-install-after-2023-03-31-stable-update/137411</a>
+</pre>
+      </blockquote>
+      <pre class="moz-quote-pre" wrap="">Did you report this issue to the Manjaro GRUB maintainers? If not please
+ask them for help first. If they are not able to help please ask them to
+send the description of the problem to the grub-devel [1].
+
+Daniel
+
+[1] <a class="moz-txt-link-freetext" href="https://lists.gnu.org/mailman/listinfo/grub-devel">https://lists.gnu.org/mailman/listinfo/grub-devel</a>
+</pre>
+    </div>
+    <p></p>
+  </body>
+</html>
+
+--------------npOlwiKV0CbE00SVwAqLKWFf--
 
