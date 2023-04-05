@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pk56b-0002ag-AJ
-	for mharc-grub-devel@gnu.org; Wed, 05 Apr 2023 11:31:26 -0400
+	id 1pk56h-0002gn-3N
+	for mharc-grub-devel@gnu.org; Wed, 05 Apr 2023 11:31:31 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pk56J-0002Xp-3u
- for grub-devel@gnu.org; Wed, 05 Apr 2023 11:31:07 -0400
+ id 1pk56M-0002YG-Lc
+ for grub-devel@gnu.org; Wed, 05 Apr 2023 11:31:20 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pk56E-0002KB-4z
- for grub-devel@gnu.org; Wed, 05 Apr 2023 11:31:06 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:52998 "EHLO
+ id 1pk56J-0002KB-OG
+ for grub-devel@gnu.org; Wed, 05 Apr 2023 11:31:09 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:53058 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2184069AbjDEPX4 (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 5 Apr 2023 17:23:56 +0200
+ id S2155775AbjDEPa6 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 5 Apr 2023 17:30:58 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 5 Apr 2023 17:23:53 +0200
+Date: Wed, 5 Apr 2023 17:30:54 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Oliver Steffen <osteffen@redhat.com>
 Cc: grub-devel@gnu.org, Gerd Hoffmann <kraxel@redhat.com>,
  Javier Martinez Canillas <javierm@redhat.com>,
  Glenn Washburn <development@efficientek.com>
-Subject: Re: [PATCH v5 3/8] kern/misc: Add a format specifier GUIDs.
-Message-ID: <20230405152353.e5f5c5mxf67esztu@tomti.i.net-space.pl>
+Subject: Re: [PATCH v5 6/8] kern/misc, kern/efi: Extract UTF-8 to UTF-16 code
+Message-ID: <20230405153054.sp2yr56ytun6kq6q@tomti.i.net-space.pl>
 References: <20230330111813.480628-1-osteffen@redhat.com>
- <20230330111813.480628-4-osteffen@redhat.com>
+ <20230330111813.480628-7-osteffen@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20230330111813.480628-4-osteffen@redhat.com>
+In-Reply-To: <20230330111813.480628-7-osteffen@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -51,76 +51,121 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Apr 2023 15:31:07 -0000
+X-List-Received-Date: Wed, 05 Apr 2023 15:31:21 -0000
 
-On Thu, Mar 30, 2023 at 01:18:08PM +0200, Oliver Steffen wrote:
-> Extend the printf format specifier for pointers (%p) to accept a suffix
-> specifier G to print GUIDs: %pG can be used to print grub_guid structs.
-> This does not interfere with the -Wformat checking of gcc.  Note that
-> the data type is not checked though (%p accepts void*).
+On Thu, Mar 30, 2023 at 01:18:11PM +0200, Oliver Steffen wrote:
+> Create a new function for UTF-8 to UTF-16 conversion called
+> grub_utf8_to_utf16_alloc() in the grub-code/kern/misc.c and replace
+> charset conversion code used in some places in the EFI code. It is
+> modeled after the grub_utf8_to_ucs4_alloc() like functions in charset.h.
+> It can't live in charset.h, because it needs to be reachable from the
+> kern/efi code.
+>
+> Add a check for integer overflow and remove redundant NUL-termination.
 >
 > Signed-off-by: Oliver Steffen <osteffen@redhat.com>
+
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+Except two nits below...
+
 > ---
->  grub-core/kern/misc.c | 86 ++++++++++++++++++++++++++++++++-----------
->  1 file changed, 65 insertions(+), 21 deletions(-)
+>  grub-core/kern/efi/efi.c | 21 ++++++---------------
+>  grub-core/kern/misc.c    | 32 ++++++++++++++++++++++++++++++++
+>  include/grub/misc.h      |  3 +++
+>  3 files changed, 41 insertions(+), 15 deletions(-)
+>
+> diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+> index 8df861a59..8fc3edfae 100644
+> --- a/grub-core/kern/efi/efi.c
+> +++ b/grub-core/kern/efi/efi.c
+> @@ -207,15 +207,11 @@ grub_efi_set_variable_with_attributes (const char *var, const grub_guid_t *guid,
+>    grub_efi_status_t status;
+>    grub_efi_runtime_services_t *r;
+>    grub_efi_char16_t *var16;
+> -  grub_size_t len, len16;
+>
+> -  len = grub_strlen (var);
+> -  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
+> -  var16 = grub_calloc (len16 + 1, sizeof (var16[0]));
+> -  if (!var16)
+> +  grub_utf8_to_utf16_alloc (var, &var16, NULL);
+> +
+> +  if (var16 == NULL)
+>      return grub_errno;
+> -  len16 = grub_utf8_to_utf16 (var16, len16, (grub_uint8_t *) var, len, NULL);
+> -  var16[len16] = 0;
+>
+>    r = grub_efi_system_table->runtime_services;
+>
+> @@ -250,18 +246,13 @@ grub_efi_get_variable_with_attributes (const char *var,
+>    grub_efi_runtime_services_t *r;
+>    grub_efi_char16_t *var16;
+>    void *data;
+> -  grub_size_t len, len16;
+>
+>    *data_out = NULL;
+>    *datasize_out = 0;
+>
+> -  len = grub_strlen (var);
+> -  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
+> -  var16 = grub_calloc (len16 + 1, sizeof (var16[0]));
+> -  if (!var16)
+> -    return GRUB_EFI_OUT_OF_RESOURCES;
+> -  len16 = grub_utf8_to_utf16 (var16, len16, (grub_uint8_t *) var, len, NULL);
+> -  var16[len16] = 0;
+> +  grub_utf8_to_utf16_alloc (var, &var16, NULL);
+> +  if (var16 == NULL)
+> +    return grub_errno;
+>
+>    r = grub_efi_system_table->runtime_services;
 >
 > diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
-> index dfae4f9d7..1a8aff543 100644
+> index 1a8aff543..b25a65863 100644
 > --- a/grub-core/kern/misc.c
 > +++ b/grub-core/kern/misc.c
-> @@ -24,6 +24,7 @@
->  #include <grub/term.h>
+> @@ -25,6 +25,7 @@
 >  #include <grub/env.h>
 >  #include <grub/i18n.h>
-> +#include <grub/types.h>
+>  #include <grub/types.h>
+> +#include <grub/charset.h>
 >
 >  union printf_arg
 >  {
-> @@ -34,7 +35,8 @@ union printf_arg
->      {
->        INT, LONG, LONGLONG,
->        UNSIGNED_INT = 3, UNSIGNED_LONG, UNSIGNED_LONGLONG,
-> -      STRING
-> +      STRING,
-> +      GUID
->      } type;
->    long long ll;
->  };
-> @@ -772,6 +774,9 @@ parse_printf_arg_fmt (const char *fmt0, struct printf_args *args,
->        switch (c)
->  	{
->  	case 'p':
-> +	  if (*(fmt) == 'G')
-> +	    ++fmt;
-> +	  /* Fall through. */
->  	case 'x':
->  	case 'X':
->  	case 'u':
-> @@ -885,6 +890,10 @@ parse_printf_arg_fmt (const char *fmt0, struct printf_args *args,
->  	    args->ptr[curn].type = UNSIGNED_LONGLONG;
->  	  else
->  	    args->ptr[curn].type = UNSIGNED_INT;
-> +	  if (*(fmt) == 'G') {
-> +	    args->ptr[curn].type = GUID;
-> +	    ++fmt;
-> +	  }
->  	  break;
->  	case 's':
->  	  args->ptr[curn].type = STRING;
-> @@ -931,6 +940,12 @@ parse_printf_args (const char *fmt0, struct printf_args *args, va_list args_in)
->  	else
->  	  args->ptr[n].ll = va_arg (args_in, unsigned int);
->  	break;
-> +      case GUID:
-> +	if (sizeof (void *) == sizeof (long long))
-> +	  args->ptr[n].ll = va_arg (args_in, long long);
-> +	else
-> +	  args->ptr[n].ll = va_arg (args_in, unsigned int);
-> +	break;
+> @@ -1323,6 +1324,37 @@ grub_fatal (const char *fmt, ...)
+>    grub_abort ();
+>  }
+>
+> +grub_ssize_t
+> +grub_utf8_to_utf16_alloc (const char *str8, grub_uint16_t **utf16_msg, grub_uint16_t **last_position)
+> +{
+> +  grub_size_t len;
+> +  grub_size_t len16;
+> +
+> +  len = grub_strlen (str8);
+> +
+> +  /* Check for integer overflow */
+> +  if (len > GRUB_SSIZE_MAX / GRUB_MAX_UTF16_PER_UTF8 - 1)
+> +    {
+> +      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("string too large"));
 
-You duplicate code for the STRING. Why not
-  case STRING:
-  case GUID: ?
+s/string too large/string too long/?
+
+> +      *utf16_msg = NULL;
+> +      return -1;
+> +    }
+> +
+> +  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
+> +
+> +  *utf16_msg = grub_calloc (len16 + 1, sizeof (*utf16_msg[0]));
+> +  if (*utf16_msg == NULL)
+> +    return -1;
+> +
+> +  len16 = grub_utf8_to_utf16 (*utf16_msg, len16, (grub_uint8_t *) str8, len, NULL);
+> +
+> +  if (last_position)
+
+s/last_position/last_position != NULL/
 
 Daniel
 
