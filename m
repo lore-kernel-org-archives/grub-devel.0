@@ -1,60 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pkxlP-0007qt-1q
-	for mharc-grub-devel@gnu.org; Fri, 07 Apr 2023 21:53:11 -0400
+	id 1pkxsB-0000QB-17
+	for mharc-grub-devel@gnu.org; Fri, 07 Apr 2023 22:00:11 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1pkxlM-0007pd-1I
- for grub-devel@gnu.org; Fri, 07 Apr 2023 21:53:08 -0400
-Received: from mail.loongson.cn ([114.242.206.163] helo=loongson.cn)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1pkxlJ-0005OG-A4
- for grub-devel@gnu.org; Fri, 07 Apr 2023 21:53:07 -0400
-Received: from loongson.cn (unknown [10.40.24.15])
- by gateway (Coremail) with SMTP id _____8DxJYz+yDBkYzMYAA--.37267S3;
- Sat, 08 Apr 2023 09:53:02 +0800 (CST)
-Received: from loongson-pc.loongson.cn (unknown [10.40.24.15])
- by localhost.localdomain (Coremail) with SMTP id
- AQAAf8Cxeb2SyDBki1oZAA--.23841S8; 
- Sat, 08 Apr 2023 09:53:02 +0800 (CST)
-From: Xiaotian Wu <wuxiaotian@loongson.cn>
-To: grub-devel@gnu.org
-Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
- ardb@kernel.org, chenhuacai@kernel.org, atishp@rivosinc.com,
- Xiaotian Wu <wuxiaotian@loongson.cn>
-Subject: [PATCH v14 06/10] LoongArch: Add support for ELF psABI v2.00
- relocations
-Date: Sat,  8 Apr 2023 09:50:21 +0800
-Message-Id: <20230408015024.5552-7-wuxiaotian@loongson.cn>
-X-Mailer: git-send-email 2.20.1
-In-Reply-To: <20230408015024.5552-1-wuxiaotian@loongson.cn>
-References: <20230408015024.5552-1-wuxiaotian@loongson.cn>
+ (Exim 4.90_1) (envelope-from <grub-devel@sanxion.net>)
+ id 1pkxs9-0000Py-HS
+ for grub-devel@gnu.org; Fri, 07 Apr 2023 22:00:09 -0400
+Received: from aura.sanxion.net ([203.57.114.105])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <grub-devel@sanxion.net>)
+ id 1pkxs6-0007g3-NO
+ for grub-devel@gnu.org; Fri, 07 Apr 2023 22:00:09 -0400
+Received: from webmail.sanxion.net (unknown [192.168.64.200])
+ by aura.sanxion.net (Postfix) with ESMTP id 0CBCFE0DB2
+ for <grub-devel@gnu.org>; Sat,  8 Apr 2023 11:59:57 +1000 (AEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sanxion.net;
+ s=snxdkim; t=1680919198;
+ bh=Ye8FaO5zn4VZU/HyDLJAuWQm8m2x3+J+7zTjIBifYrw=;
+ h=Date:From:To:Subject;
+ b=fmv5oT3hSXtZtvKkzQDbc+Y2bn98KNxQrWIqNQriZUwuOmsgOlhUsCYpGi+rJUGhJ
+ OMur1YElxXdxVrWP1HevV5ohKqw+uivBUfS0UFESuM5FXusDerIpzK23aXDC4wdFTa
+ 0rT2G8jtRGjxEbSBYT3s+C4Kn8xOhetw+ImLFlDoMzvIjI5Qq5OI99FSMkE1d3j/QJ
+ oOnlHWfPWsd9G4T3fPXegYvcXahQrIL8IXP6IThXttd5W2eE92oabhnkNo1Z0ez1Q/
+ H76pPdU56nQbVtsnyCv8ba8kKQWHcDf/SoyOhvaFoE200CBqE6Nio6Q+z0Rla12o1U
+ xslZBfS16sjTQ==
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8Cxeb2SyDBki1oZAA--.23841S8
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAPCGQwB-gGkAACs5
-X-Coremail-Antispam: 1Uk129KBjvJXoWfGF1DKryrWrW5tr43AFyDAwb_yoWkWF4xpr
- sFvFyfKr4kJFy7Gws7tFyrZa15Zws7urW7ta4aqw4kCr4Iqry8JFWUJFyIyFWUuw4jyFy0
- vw1xurW8ua1kXw7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
- qI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUIcSsGvfJTRUUU
- b7xYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20xvaj40_Wr0E3s
- 1l1IIY67AEw4v_JrI_Jryl8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xv
- wVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwA2z4
- x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280aVCY1x0267AKxVW8JVW8Jr1le2I2
- 62IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4
- CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Wrv_ZF1lYx0Ex4A2jsIE14v26r4j6F4UMcvj
- eVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x0EwIxGrwCFx2IqxV
- CFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r10
- 6r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxV
- W5JVW7JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG
- 6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr
- 1UYxBIdaVFxhVjvjDU0xZFpf9x07j-J5rUUUUU=
-Received-SPF: pass client-ip=114.242.206.163;
- envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+Date: Sat, 08 Apr 2023 11:59:57 +1000
+From: Simon Perry <grub-devel@sanxion.net>
+To: grub-devel@gnu.org
+Subject: LUKS multiple passphrase retries
+Message-ID: <d47d734124d15602817691bfbb5e01f4@sanxion.net>
+X-Sender: grub-devel@sanxion.net
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=203.57.114.105;
+ envelope-from=grub-devel@sanxion.net; helo=aura.sanxion.net
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -68,338 +54,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Apr 2023 01:53:08 -0000
+X-List-Received-Date: Sat, 08 Apr 2023 02:00:09 -0000
 
-A new set of relocation types was added in the LoongArch ELF psABI v2.00
-spec [1][2] to replace the stack-based scheme in v1.00. Toolchain
-support is available from binutils 2.40 and gcc 13 onwards.
+Hi there,
 
-This patch adds support for the new relocation types, that are simpler
-to handle (in particular, stack operations are gone). Support for the
-v1.00 relocs are kept for now, for compatibility with older toolchains.
+I've recently moved to using a LUKS2 encrypted boot and it's working 
+great, however one of the frustrating things is that you get dropped to 
+grub rescue after a single failed passphrase attempt.
 
-[1]: https://github.com/loongson/LoongArch-Documentation/pull/57
-[2]: https://loongson.github.io/LoongArch-Documentation/LoongArch-ELF-ABI-EN.html#_appendix_revision_history
+I see there was a patch proposed back in 2019, but it didn't seem to 
+progress any further (and the guy's git repo has since disappeared).
 
-Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
----
- configure.ac                           | 15 +++++++
- grub-core/kern/loongarch64/dl.c        | 54 +++++++++++++++++++++--
- grub-core/kern/loongarch64/dl_helper.c | 59 ++++++++++++++++++++++++++
- include/grub/elf.h                     |  7 +++
- include/grub/loongarch64/reloc.h       |  6 +++
- util/grub-mkimagexx.c                  | 49 ++++++++++++++++++++-
- util/grub-module-verifier.c            |  7 +++
- 7 files changed, 193 insertions(+), 4 deletions(-)
+https://lists.gnu.org/archive/html/grub-devel/2019-08/msg00015.html
 
-diff --git a/configure.ac b/configure.ac
-index ca42ff8f7..1ded95ca3 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -860,6 +860,21 @@ if ( test "x$target_cpu" = xi386 || test "x$target_cpu" = xx86_64 ); then
-   fi
- fi
- 
-+if test "x$target_cpu" = xloongarch64; then
-+  AC_CACHE_CHECK([whether _mno_explicit_relocs works], [grub_cv_cc_mno_explicit_relocs], [
-+    CFLAGS="$TARGET_CFLAGS -mno-explicit-relocs -Werror"
-+    AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
-+	[grub_cv_cc_mno_explicit_relocs=yes],
-+	[grub_cv_cc_mno_explicit_relocs=no])
-+  ])
-+  if test "x$grub_cv_cc_mno_explicit_relocs" = xyes; then
-+    TARGET_CFLAGS="$TARGET_CFLAGS -mno-explicit-relocs -fno-plt"
-+    TARGET_CCASFLAGS="$TARGET_CCASFLAGS -mno-explicit-relocs -fno-plt"
-+  fi
-+  TARGET_CFLAGS="$TARGET_CFLAGS -Wa,-mla-global-with-abs"
-+  TARGET_CCASFLAGS="$TARGET_CCASFLAGS -Wa,-mla-global-with-abs"
-+fi
-+
- # GRUB doesn't use float or doubles at all. Yet some toolchains may decide
- # that floats are a good fit to run instead of what's written in the code.
- # Given that floating point unit is disabled (if present to begin with)
-diff --git a/grub-core/kern/loongarch64/dl.c b/grub-core/kern/loongarch64/dl.c
-index 3a6aa91cd..47196a219 100644
---- a/grub-core/kern/loongarch64/dl.c
-+++ b/grub-core/kern/loongarch64/dl.c
-@@ -58,7 +58,7 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
-        rel = (Elf_Rel *) ((char *) rel + s->sh_entsize))
-     {
-       Elf_Sym *sym;
--      grub_uint64_t *place;
-+      void *place;
-       grub_uint64_t sym_addr;
- 
-       if (rel->r_offset >= seg->size)
-@@ -72,12 +72,19 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
-       if (s->sh_type == SHT_RELA)
- 	sym_addr += ((Elf_Rela *) rel)->r_addend;
- 
--      place = (grub_uint64_t *) ((grub_addr_t)seg->addr + rel->r_offset);
-+      place = (void *) ((grub_addr_t)seg->addr + rel->r_offset);
- 
-       switch (ELF_R_TYPE (rel->r_info))
- 	{
- 	case R_LARCH_64:
--	  *place = sym_addr;
-+	  {
-+	    grub_uint64_t *abs_place = place;
-+
-+	    grub_dprintf ("dl", "reloc_abs64 %p => 0x%016llx, %p\n",
-+			  place, (unsigned long long) sym_addr, abs_place);
-+
-+	    *abs_place += (grub_uint64_t) sym_addr;
-+	  }
- 	  break;
- 	case R_LARCH_MARK_LA:
- 	  break;
-@@ -85,6 +92,47 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
- 	case R_LARCH_SOP_PUSH_PLT_PCREL:
- 	  grub_loongarch64_sop_push (&stack, sym_addr - (grub_uint64_t)place);
- 	  break;
-+	case R_LARCH_B26:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
-+
-+	    grub_loongarch64_b26 (abs_place, off);
-+	  }
-+	  break;
-+	case R_LARCH_ABS_HI20:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_loongarch64_xxx_hi20 (abs_place, sym_addr);
-+	  }
-+	  break;
-+	case R_LARCH_ABS64_LO20:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_loongarch64_xxx64_lo20 (abs_place, sym_addr);
-+	  }
-+	  break;
-+	case R_LARCH_ABS64_HI12:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_loongarch64_xxx64_hi12 (abs_place, sym_addr);
-+	  }
-+	  break;
-+	case R_LARCH_PCALA_HI20:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_int32_t off = (((sym_addr + 0x800) & ~0xfffULL) - ((grub_addr_t)place & ~0xfffULL));
-+
-+	    grub_loongarch64_xxx_hi20 (abs_place, off);
-+	  }
-+	  break;
-+	case R_LARCH_ABS_LO12:
-+	case R_LARCH_PCALA_LO12:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_loongarch64_xxx_lo12 (abs_place, sym_addr);
-+	  }
-+	  break;
- 	GRUB_LOONGARCH64_RELOCATION (&stack, place, sym_addr)
- 	default:
- 	  {
-diff --git a/grub-core/kern/loongarch64/dl_helper.c b/grub-core/kern/loongarch64/dl_helper.c
-index 627d1fff2..c15cd739f 100644
---- a/grub-core/kern/loongarch64/dl_helper.c
-+++ b/grub-core/kern/loongarch64/dl_helper.c
-@@ -200,3 +200,62 @@ grub_loongarch64_sop_32_s_0_10_10_16_s2 (grub_loongarch64_stack_t stack,
-   *place =(*place) | (((a >> 2) & 0xffff) << 10);
-   *place =(*place) | ((a >> 18) & 0x3ff);
- }
-+
-+void grub_loongarch64_b26 (grub_uint32_t *place, grub_int64_t offset)
-+{
-+  grub_uint32_t val;
-+  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfc000000);
-+
-+  grub_dprintf ("dl", "  reloc_xxxx64 %p %c= 0x%llx\n",
-+		place, offset > 0 ? '+' : '-',
-+		offset < 0 ? (long long) -(unsigned long long) offset : offset);
-+
-+  val = ((offset >> 18) & 0x3ff) | (((offset >> 2) & 0xffff) << 10);
-+
-+  *place &= insmask;
-+  *place |= grub_cpu_to_le32 (val) & ~insmask;
-+}
-+
-+void grub_loongarch64_xxx_hi20 (grub_uint32_t *place, grub_int64_t offset)
-+{
-+  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfe00001f);
-+  grub_uint32_t val;
-+
-+  offset >>= 12;
-+  val = ((offset & 0xfffff) << 5);
-+
-+  *place &= insmask;
-+  *place |= grub_cpu_to_le32 (val) & ~insmask;
-+}
-+
-+void grub_loongarch64_xxx_lo12 (grub_uint32_t *place, grub_int64_t offset)
-+{
-+  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xffc003ff);
-+
-+  *place &= insmask;
-+  *place |= grub_cpu_to_le32 (offset << 10) & ~insmask;
-+}
-+
-+void grub_loongarch64_xxx64_hi12 (grub_uint32_t *place, grub_int64_t offset)
-+{
-+  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xffc003ff);
-+  grub_uint32_t val;
-+
-+  offset >>= 52;
-+  val = ((offset & 0xfff) << 10);
-+
-+  *place &= insmask;
-+  *place |= grub_cpu_to_le32 (val) & ~insmask;
-+}
-+
-+void grub_loongarch64_xxx64_lo20 (grub_uint32_t *place, grub_int64_t offset)
-+{
-+  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfe00001f);
-+  grub_uint32_t val;
-+
-+  offset >>= 32;
-+  val = ((offset & 0xfffff) << 5);
-+
-+  *place &= insmask;
-+  *place |= grub_cpu_to_le32 (val) & ~insmask;
-+}
-diff --git a/include/grub/elf.h b/include/grub/elf.h
-index c36d7dab2..bd313a70b 100644
---- a/include/grub/elf.h
-+++ b/include/grub/elf.h
-@@ -2558,6 +2558,13 @@ typedef Elf32_Addr Elf32_Conflict;
- #define R_LARCH_SOP_POP_32_S_5_20	      43
- #define R_LARCH_SOP_POP_32_S_0_5_10_16_S2     44
- #define R_LARCH_SOP_POP_32_S_0_10_10_16_S2    45
-+#define R_LARCH_B26			      66
-+#define R_LARCH_ABS_HI20		      67
-+#define R_LARCH_ABS_LO12		      68
-+#define R_LARCH_ABS64_LO20		      69
-+#define R_LARCH_ABS64_HI12		      70
-+#define R_LARCH_PCALA_HI20		      71
-+#define R_LARCH_PCALA_LO12		      72
- 
- extern grub_err_t grub_elf32_get_shnum (Elf32_Ehdr *e, Elf32_Shnum *shnum);
- extern grub_err_t grub_elf32_get_shstrndx (Elf32_Ehdr *e, Elf32_Word *shstrndx);
-diff --git a/include/grub/loongarch64/reloc.h b/include/grub/loongarch64/reloc.h
-index 0b7d66ddc..2106ba22c 100644
---- a/include/grub/loongarch64/reloc.h
-+++ b/include/grub/loongarch64/reloc.h
-@@ -57,6 +57,12 @@ void grub_loongarch64_sop_32_s_0_5_10_16_s2  (grub_loongarch64_stack_t stack,
- void grub_loongarch64_sop_32_s_0_10_10_16_s2 (grub_loongarch64_stack_t stack,
- 					      grub_uint64_t *place);
- 
-+void grub_loongarch64_b26	  (grub_uint32_t *place, grub_int64_t offset);
-+void grub_loongarch64_xxx_hi20	  (grub_uint32_t *place, grub_int64_t offset);
-+void grub_loongarch64_xxx_lo12	  (grub_uint32_t *place, grub_int64_t offset);
-+void grub_loongarch64_xxx64_hi12  (grub_uint32_t *place, grub_int64_t offset);
-+void grub_loongarch64_xxx64_lo20  (grub_uint32_t *place, grub_int64_t offset);
-+
- #define GRUB_LOONGARCH64_RELOCATION(STACK, PLACE, OFFSET)	\
-   case R_LARCH_SOP_PUSH_ABSOLUTE:				\
-     grub_loongarch64_sop_push (STACK, OFFSET);			\
-diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
-index 76d07fe33..e7d5bc631 100644
---- a/util/grub-mkimagexx.c
-+++ b/util/grub-mkimagexx.c
-@@ -1128,11 +1128,20 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct section_metadata *smd,
- 	       }
- 	     case EM_LOONGARCH:
- 	       {
-+		 grub_int64_t pc;
-+
-+		 grub_uint32_t *t32 = (grub_uint32_t *) target;
- 		 sym_addr += addend;
-+
-+		 pc = offset + target_section_addr + image_target->vaddr_offset;
-+
- 		 switch (ELF_R_TYPE (info))
- 		   {
- 		   case R_LARCH_64:
--		     *target = grub_host_to_target64 (grub_target_to_host64 (*target) + sym_addr);
-+		     {
-+		       grub_uint64_t *t64 = (grub_uint64_t *) target;
-+		       *t64 = grub_host_to_target64 (grub_target_to_host64 (*t64) + sym_addr);
-+		     }
- 		     break;
- 		   case R_LARCH_MARK_LA:
- 		     break;
-@@ -1143,6 +1152,37 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct section_metadata *smd,
- 						  +offset
- 						  +image_target->vaddr_offset));
- 		     break;
-+		   case R_LARCH_B26:
-+		     {
-+		       grub_int64_t off;
-+
-+		       off = sym_addr - target_section_addr - offset - image_target->vaddr_offset;
-+
-+		       grub_loongarch64_b26 (t32, off);
-+		     }
-+		     break;
-+		   case R_LARCH_ABS_HI20:
-+		     grub_loongarch64_xxx_hi20 (t32, sym_addr);
-+		     break;
-+		   case R_LARCH_ABS64_LO20:
-+		     grub_loongarch64_xxx64_lo20 (t32, sym_addr);
-+		     break;
-+		   case R_LARCH_ABS64_HI12:
-+		     grub_loongarch64_xxx64_hi12 (t32, sym_addr);
-+		     break;
-+		   case R_LARCH_PCALA_HI20:
-+		     {
-+		       grub_int32_t hi20;
-+
-+		       hi20 = (((sym_addr + 0x800) & ~0xfffULL) - (pc & ~0xfffULL));
-+
-+		       grub_loongarch64_xxx_hi20 (t32, hi20);
-+		     }
-+		     break;
-+		   case R_LARCH_ABS_LO12:
-+		   case R_LARCH_PCALA_LO12:
-+		     grub_loongarch64_xxx_lo12 (t32, sym_addr);
-+		     break;
- 		   GRUB_LOONGARCH64_RELOCATION (&stack, target, sym_addr)
- 		   default:
- 		     grub_util_error (_("relocation 0x%x is not implemented yet"),
-@@ -1737,6 +1777,13 @@ translate_relocation_pe (struct translate_context *ctx,
- 	case R_LARCH_SOP_POP_32_S_5_20:
- 	case R_LARCH_SOP_POP_32_S_0_5_10_16_S2:
- 	case R_LARCH_SOP_POP_32_S_0_10_10_16_S2:
-+	case R_LARCH_B26:
-+	case R_LARCH_ABS_HI20:
-+	case R_LARCH_ABS_LO12:
-+	case R_LARCH_ABS64_LO20:
-+	case R_LARCH_ABS64_HI12:
-+	case R_LARCH_PCALA_HI20:
-+	case R_LARCH_PCALA_LO12:
- 	  grub_util_info ("  %s:  not adding fixup: 0x%08x : 0x%08x",
- 			  __FUNCTION__,
- 			  (unsigned int) addr,
-diff --git a/util/grub-module-verifier.c b/util/grub-module-verifier.c
-index b510461fa..91d9e8f88 100644
---- a/util/grub-module-verifier.c
-+++ b/util/grub-module-verifier.c
-@@ -140,6 +140,13 @@ struct grub_module_verifier_arch archs[] = {
-       R_LARCH_SOP_POP_32_S_5_20,
-       R_LARCH_SOP_POP_32_S_0_5_10_16_S2,
-       R_LARCH_SOP_POP_32_S_0_10_10_16_S2,
-+      R_LARCH_B26,
-+      R_LARCH_ABS_HI20,
-+      R_LARCH_ABS_LO12,
-+      R_LARCH_ABS64_LO20,
-+      R_LARCH_ABS64_HI12,
-+      R_LARCH_PCALA_HI20,
-+      R_LARCH_PCALA_LO12,
-       -1
-     }, (int[]){
-       -1
+Anyway, I was wondering if any future consideration would be given to 
+adding a feature allowing multiple retries when entering a passphrase?
+
+Appreciate your time.
+
+Cheers.
+
 -- 
-2.39.2
-
+Simon Perry (aka Pezz)
 
