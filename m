@@ -1,46 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1plQFL-0006fc-K3
-	for mharc-grub-devel@gnu.org; Sun, 09 Apr 2023 04:17:59 -0400
+	id 1plRN7-0003dp-AU
+	for mharc-grub-devel@gnu.org; Sun, 09 Apr 2023 05:30:05 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1plQFK-0006fU-LP
- for grub-devel@gnu.org; Sun, 09 Apr 2023 04:17:58 -0400
-Received: from mail-4323.proton.ch ([185.70.43.23])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <maxim@fomin.one>) id 1plQFH-0005g6-Fs
- for grub-devel@gnu.org; Sun, 09 Apr 2023 04:17:58 -0400
-Date: Sun, 09 Apr 2023 08:17:37 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fomin.one;
- s=protonmail3; t=1681028266; x=1681287466;
- bh=hihXMhui4YV2ynI9Hg/MSDNJYbsCbImMCDoGM9ghmJo=;
- h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
- Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
- Message-ID:BIMI-Selector;
- b=PfBNqCWc8YlOT1w9q0vqminsmb9hc+Ryfdc1EuLUc6Z8nxmy4A9basXK/FoDsE/Vd
- vyYuLH1FVlqlqzEzTLT0Yr7gSG6ykjfjz4xMwC3Chsr2nURQyqe4IB9BdEuQdpvxhh
- jGM2mmm4LGu1KrPSrxSqrK7+YAG+tiJk/695RHRPzU4jaevEsCWSTjsrQgwz7KpZjK
- ETRFt1DfuZ+Lo+cnH+vy+EnKRW5kHNcVq6qrWT+ciEBb5im4NN60w9rqwchFafNL5j
- taRRO6A0vq7hk+mXYRCGBYfpDxKjLj1+SCKXhGhf5DJtWtk5g3cPykkN79wI2sC8ie
- jM/n1XdidHghQ==
-To: The development of GNU GRUB <grub-devel@gnu.org>
-From: Maxim Fomin <maxim@fomin.one>
-Cc: Simon Perry <grub-devel@sanxion.net>
-Subject: Re: LUKS multiple passphrase retries
-Message-ID: <eKo2CNMuzNmnxcuIOGlllnz1Sfv3HKe2gtoT7v_NfAJIhpyB5tOpm3I0ZiFECuDlZww5tjLvTf5Yt3HWvz3u55xlhwaPybS8a84ijeNVdL4=@fomin.one>
-In-Reply-To: <d47d734124d15602817691bfbb5e01f4@sanxion.net>
-References: <d47d734124d15602817691bfbb5e01f4@sanxion.net>
-Feedback-ID: 10594471:user:proton
+ (Exim 4.90_1) (envelope-from <grub-devel@sanxion.net>)
+ id 1plRN4-0003db-Qp
+ for grub-devel@gnu.org; Sun, 09 Apr 2023 05:30:03 -0400
+Received: from aura.sanxion.net ([203.57.114.105])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <grub-devel@sanxion.net>)
+ id 1plRN2-0004Tz-DP
+ for grub-devel@gnu.org; Sun, 09 Apr 2023 05:30:02 -0400
+Received: from webmail.sanxion.net (unknown [192.168.64.200])
+ by aura.sanxion.net (Postfix) with ESMTP id 4339AE0DB2
+ for <grub-devel@gnu.org>; Sun,  9 Apr 2023 19:29:48 +1000 (AEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sanxion.net;
+ s=snxdkim; t=1681032589;
+ bh=aHOursDhW/hO0+FSbxQBzejfxnlHQcwnpZDCUdim87g=;
+ h=Date:From:To:Subject:In-Reply-To:References;
+ b=g9INTPgTuSri5DZBh5lfoFdyItCFNR7z6Yc/Vybma4lOGOuPa63EqbsO9WvStzn2F
+ C7+LiHabYIHNDI+oPrn8VNMYRIjAiEl+33kIumSqKJqheY7yJVGXPXeHEslSRowMtu
+ qdVYJCCMQjm5MPk00I5qyxLcIdz0VoOAK86nuJ3qXTLp2DCpY8McWDbJTpk+Snw7uI
+ fSeZ6cO+HReUgjzz3cGHMEd9W3+mZSmERKTzbD/4cSdSFPHcjWFHmRjVD8j/gr4wyj
+ +23a0U0jtzA+DyBZf2fuFIfYi/sFZih/L7m5+KG+EGHsFjHfhpCbnZfVOOI3kqdGJa
+ yR4QvohBFkwYA==
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=185.70.43.23; envelope-from=maxim@fomin.one;
- helo=mail-4323.proton.ch
+Date: Sun, 09 Apr 2023 19:29:48 +1000
+From: Simon Perry <grub-devel@sanxion.net>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: LUKS multiple passphrase retries
+In-Reply-To: <eKo2CNMuzNmnxcuIOGlllnz1Sfv3HKe2gtoT7v_NfAJIhpyB5tOpm3I0ZiFECuDlZww5tjLvTf5Yt3HWvz3u55xlhwaPybS8a84ijeNVdL4=@fomin.one>
+References: <d47d734124d15602817691bfbb5e01f4@sanxion.net>
+ <eKo2CNMuzNmnxcuIOGlllnz1Sfv3HKe2gtoT7v_NfAJIhpyB5tOpm3I0ZiFECuDlZww5tjLvTf5Yt3HWvz3u55xlhwaPybS8a84ijeNVdL4=@fomin.one>
+Message-ID: <4a1f071dbf2f9bdcce4c151c7381f989@sanxion.net>
+X-Sender: grub-devel@sanxion.net
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=203.57.114.105;
+ envelope-from=grub-devel@sanxion.net; helo=aura.sanxion.net
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -54,47 +57,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 09 Apr 2023 08:17:58 -0000
+X-List-Received-Date: Sun, 09 Apr 2023 09:30:03 -0000
 
-------- Original Message -------
-On Saturday, April 8th, 2023 at 2:59 AM, Simon Perry via Grub-devel <grub-d=
-evel@gnu.org> wrote:
->=20
-> Hi there,
->=20
-> I've recently moved to using a LUKS2 encrypted boot and it's working
-> great, however one of the frustrating things is that you get dropped to
-> grub rescue after a single failed passphrase attempt.
->=20
-> I see there was a patch proposed back in 2019, but it didn't seem to
-> progress any further (and the guy's git repo has since disappeared).
->=20
-> https://lists.gnu.org/archive/html/grub-devel/2019-08/msg00015.html
->=20
-> Anyway, I was wondering if any future consideration would be given to
-> adding a feature allowing multiple retries when entering a passphrase?
->=20
-> Appreciate your time.
->=20
-> Cheers.
->=20
-> --
-> Simon Perry (aka Pezz)
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+On 2023-04-09 06:17 PM, Maxim Fomin wrote:
 
-AFAIK this patch[1] allows to have several passphrase attempts. It was orig=
-inally proposed by John Lane as a part of crypto enhancement patch set[2].
-Several versions of this patch set were sent to grub-devel mailing list in =
-2015-2018, but nothing was directly included into git. The patch was writte=
-n
-for LUKS1 version because support for LUKS2 in grub was included later. How=
-ever, it seems it would be trivial to add support for LUKS2.
+> AFAIK this patch[1] allows to have several passphrase attempts. It was 
+> originally proposed by John Lane as a part of crypto enhancement patch 
+> set[2].
+> Several versions of this patch set were sent to grub-devel mailing list 
+> in 2015-2018, but nothing was directly included into git. The patch was 
+> written
+> for LUKS1 version because support for LUKS2 in grub was included later. 
+> However, it seems it would be trivial to add support for LUKS2.
 
-[1] https://lists.gnu.org/archive/html/grub-devel/2015-06/msg00113.html
+I've actually completely solved this through scripting thanks to what 
+I've learned from Maximilian Stendler's Github repo (who replied 
+earlier).
 
-[2] https://grub.johnlane.ie/
+There's a weird trick to it though, where you make a tar file with a 
+simple cfg in it that sources another config and then you have things 
+like functions, loops and if tests available.
+
+Working great now, thanks to him.
+
+Cheers.
+
+---
+Simon Perry (aka Pezz)
 
