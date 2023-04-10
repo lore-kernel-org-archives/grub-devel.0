@@ -1,79 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1plktB-0007ga-Qu
-	for mharc-grub-devel@gnu.org; Mon, 10 Apr 2023 02:20:29 -0400
+	id 1plm5Z-0002Lw-Qn
+	for mharc-grub-devel@gnu.org; Mon, 10 Apr 2023 03:37:22 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1plkt9-0007g3-M5
- for grub-devel@gnu.org; Mon, 10 Apr 2023 02:20:27 -0400
-Received: from mail-qv1-xf2d.google.com ([2607:f8b0:4864:20::f2d])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1plkt7-0005cm-4k
- for grub-devel@gnu.org; Mon, 10 Apr 2023 02:20:27 -0400
-Received: by mail-qv1-xf2d.google.com with SMTP id bt17so1489845qvb.7
- for <grub-devel@gnu.org>; Sun, 09 Apr 2023 23:20:23 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112; t=1681107622;
- x=1683699622; 
- h=content-transfer-encoding:in-reply-to:from:references:cc:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to;
- bh=legVjFlDJQWYXQnPJVbt/zz40ol48vSpxIgyUeP+eeA=;
- b=hLFi8JYvmmxZTMvocUphOQnQRA+NRJxzVSm3DT/gsTJ7vhuoTve6H0v0JCsBGYG+5+
- SjfM4J252RLxzamv8ED7M9r8gkMPB212IloHiHFwRr09DgbZcATE7HKT7xbmimJ7+Qtg
- /m3si1uanpuSgR/aY5FCNiErrPSnb/7iRSNBUgTzBYnoULQr7qQbyEbYpv/JEV+3hlTC
- aii7P1AopCx6s5R4YLbM1V7DP62RK9ch2d9LAr4yDkQiqUABe4/suMSITV1yNWbH0v4R
- AHVf5fZ9OSJ1okan2YsNKaUtKE1ed+NBmb6YtaEvavMbjluCbJBpk/oeT9nnP/V52rg8
- ngCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112; t=1681107622; x=1683699622;
- h=content-transfer-encoding:in-reply-to:from:references:cc:to
- :content-language:subject:user-agent:mime-version:date:message-id
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=legVjFlDJQWYXQnPJVbt/zz40ol48vSpxIgyUeP+eeA=;
- b=47thYYLyguWsalB3Kw9j8ulVRYKjrbtUqR5Zm60z/iQ2BK5xUYAKGUl4reR30SjPyi
- EYwsCysCl62G0Hk7sxeP41LghBQbmOx58gzC9ippCjy7uuGxrTLXOuoWg9Mc90VYMCvZ
- K4J1cZGB5R2XUDpWGZE8SMx2bdPq7SnUj/ROjfOKz0u+l4Q82AOTHGDGYmrvAYGnlsNh
- O6ClG/njg5PHaS58zJzj8LZ4JlJE28HCls8j0MQOo9BI2dqC+W4F2P4Zhr+4Mt1EGJNa
- nAT9o4KEfdigoaVnIzYGWNd9nEud6+O8N5FexYcZ6eBLlSKPquWc4hhmhIbkBJciSzmS
- /y8w==
-X-Gm-Message-State: AAQBX9eYXYEBgNfexesxVRs+1biVt0+LZ3baWuMdQfRFdfWv2bkC7iUp
- g4BSpG+muWN8btDIdIbCM2gBDW7c87iyNgknaM4BgA==
-X-Google-Smtp-Source: AKy350YJKNLhRIkayr4XASl9fAKCNqJfAyTYqePCVU1AicXwjJE9DaG6gu9wp2KNhnLqNvo7DPXbSg==
-X-Received: by 2002:a05:6214:20af:b0:5e0:5ea6:69d4 with SMTP id
- 15-20020a05621420af00b005e05ea669d4mr11040098qvd.0.1681107622668; 
- Sun, 09 Apr 2023 23:20:22 -0700 (PDT)
-Received: from [10.41.0.87] ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id
- o11-20020a056214180b00b005dd8b9345e6sm3219513qvw.126.2023.04.09.23.20.20
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 09 Apr 2023 23:20:22 -0700 (PDT)
-Message-ID: <65b51ce8-41e0-6e6b-fb00-2d9fa61273e6@efficientek.com>
-Date: Mon, 10 Apr 2023 03:20:19 -0300
-MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.8.0
+ (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
+ id 1plm5R-0002Ld-Si
+ for grub-devel@gnu.org; Mon, 10 Apr 2023 03:37:13 -0400
+Received: from mail.loongson.cn ([114.242.206.163] helo=loongson.cn)
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <wuxiaotian@loongson.cn>) id 1plm5L-0002wy-Nw
+ for grub-devel@gnu.org; Mon, 10 Apr 2023 03:37:12 -0400
+Received: from loongson.cn (unknown [192.168.200.1])
+ by gateway (Coremail) with SMTP id _____8AxEk6UvDNkQPwYAA--.27082S3;
+ Mon, 10 Apr 2023 15:36:52 +0800 (CST)
+Received: from [10.40.24.23] (unknown [192.168.200.1])
+ by localhost.localdomain (Coremail) with SMTP id AQAAf8CxNLyRvDNk3NYbAA--.64S2;
+ Mon, 10 Apr 2023 15:36:49 +0800 (CST)
+Message-ID: <5f1066666355c352e5f3c9a0b1f8f24c3913c039.camel@loongson.cn>
 Subject: Re: [PATCH v14 10/10] tests: Add LoongArch to various test cases
-Content-Language: en-US
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Xiaotian Wu <wuxiaotian@loongson.cn>
-Cc: git@xen0n.name, daniel.kiper@oracle.com, ardb@kernel.org,
+From: Xiaotian Wu <wuxiaotian@loongson.cn>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: git@xen0n.name, daniel.kiper@oracle.com, ardb@kernel.org, 
  chenhuacai@kernel.org, atishp@rivosinc.com
+Date: Mon, 10 Apr 2023 15:36:44 +0800
+In-Reply-To: <65b51ce8-41e0-6e6b-fb00-2d9fa61273e6@efficientek.com>
 References: <20230408015024.5552-1-wuxiaotian@loongson.cn>
  <20230408020518.6392-1-wuxiaotian@loongson.cn>
-From: Glenn Washburn <development@efficientek.com>
-In-Reply-To: <20230408020518.6392-1-wuxiaotian@loongson.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2d;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf2d.google.com
-X-Spam_score_int: -47
-X-Spam_score: -4.8
-X-Spam_bar: ----
-X-Spam_report: (-4.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, NICE_REPLY_A=-2.888, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ <65b51ce8-41e0-6e6b-fb00-2d9fa61273e6@efficientek.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.46.4 
+MIME-Version: 1.0
+X-CM-TRANSID: AQAAf8CxNLyRvDNk3NYbAA--.64S2
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQARCGQyqvgIpgAAsy
+X-Coremail-Antispam: 1Uk129KBjvJXoW3Ww17ArWUCw4kZrW8uryDZFb_yoWfury7pr
+ s2qFySkFyrCrykGw18KF1UJrW8Ar18X3WDJr1rXa4UGFZ8Cw1jqr15XrnY9F1UG3yfZw18
+ Ar18Kr4xZFsxZw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+ qI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUIcSsGvfJTRUUU
+ b0xFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4
+ AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF
+ 7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7
+ CjxVAFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2
+ zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_WwAm72CE4IkC6x
+ 0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv
+ 8VWrMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7
+ xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xII
+ jxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw2
+ 0EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x02
+ 67AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvj4RC_MaUUUUU
+Received-SPF: pass client-ip=114.242.206.163;
+ envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -86,186 +67,297 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Apr 2023 06:20:27 -0000
+X-List-Received-Date: Mon, 10 Apr 2023 07:37:14 -0000
 
-On 4/8/23 02:05, Xiaotian Wu wrote:
-> The test results of running "make check" with qemu 7.2 are as follows:
->    ============================================================================
->    Testsuite summary for GRUB 2.11
->    ============================================================================
->    # TOTAL: 85
->    # PASS:  57
->    # SKIP:  8
->    # XFAIL: 0
->    # FAIL:  1
->    # XPASS: 0
->    # ERROR: 19
->    ============================================================================
-> 
-> These ERROR cases need to be run as root user:
->    ERROR: ext234_test
->    ERROR: hfsplus_test
->    ERROR: ntfs_test
->    ERROR: reiserfs_test
->    ERROR: fat_test
->    ERROR: minixfs_test
->    ERROR: xfs_test
->    ERROR: f2fs_test
->    ERROR: nilfs2_test
->    ERROR: romfs_test
->    ERROR: exfat_test
->    ERROR: udf_test
->    ERROR: hfs_test
->    ERROR: jfs_test
->    ERROR: btrfs_test
->    ERROR: zfs_test
->    ERROR: luks1_test
->    ERROR: luks2_test
->    ERROR: grub_cmd_cryptomount
+=E5=9C=A8 2023-04-10=E6=98=9F=E6=9C=9F=E4=B8=80=E7=9A=84 03:20 -0300=EF=BC=
+=8CGlenn Washburn=E5=86=99=E9=81=93=EF=BC=9A
+> On 4/8/23 02:05, Xiaotian Wu wrote:
+> > The test results of running "make check" with qemu 7.2 are as
+> > follows:
+> > =C2=A0=C2=A0
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > =C2=A0=C2=A0 Testsuite summary for GRUB 2.11
+> > =C2=A0=C2=A0
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > =C2=A0=C2=A0 # TOTAL: 85
+> > =C2=A0=C2=A0 # PASS:=C2=A0 57
+> > =C2=A0=C2=A0 # SKIP:=C2=A0 8
+> > =C2=A0=C2=A0 # XFAIL: 0
+> > =C2=A0=C2=A0 # FAIL:=C2=A0 1
+> > =C2=A0=C2=A0 # XPASS: 0
+> > =C2=A0=C2=A0 # ERROR: 19
+> > =C2=A0=C2=A0
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >=20
+> > These ERROR cases need to be run as root user:
+> > =C2=A0=C2=A0 ERROR: ext234_test
+> > =C2=A0=C2=A0 ERROR: hfsplus_test
+> > =C2=A0=C2=A0 ERROR: ntfs_test
+> > =C2=A0=C2=A0 ERROR: reiserfs_test
+> > =C2=A0=C2=A0 ERROR: fat_test
+> > =C2=A0=C2=A0 ERROR: minixfs_test
+> > =C2=A0=C2=A0 ERROR: xfs_test
+> > =C2=A0=C2=A0 ERROR: f2fs_test
+> > =C2=A0=C2=A0 ERROR: nilfs2_test
+> > =C2=A0=C2=A0 ERROR: romfs_test
+> > =C2=A0=C2=A0 ERROR: exfat_test
+> > =C2=A0=C2=A0 ERROR: udf_test
+> > =C2=A0=C2=A0 ERROR: hfs_test
+> > =C2=A0=C2=A0 ERROR: jfs_test
+> > =C2=A0=C2=A0 ERROR: btrfs_test
+> > =C2=A0=C2=A0 ERROR: zfs_test
+> > =C2=A0=C2=A0 ERROR: luks1_test
+> > =C2=A0=C2=A0 ERROR: luks2_test
+> > =C2=A0=C2=A0 ERROR: grub_cmd_cryptomount
+>=20
+> It would be great if you would follow the instructions in the INSTALL
+> file to install the appropriate dependencies and to run the tests as=20
+> root. Are you suggesting that you do not have access to the root
+> user?
+I can try to retest with root, but maybe the test case will fail.
 
-It would be great if you would follow the instructions in the INSTALL 
-file to install the appropriate dependencies and to run the tests as 
-root. Are you suggesting that you do not have access to the root user?
+> >=20
+> > These test cases are skipped:
+> > =C2=A0=C2=A0 SKIP: pata_test
+> > =C2=A0=C2=A0 SKIP: ahci_test
+> > =C2=A0=C2=A0 SKIP: uhci_test
+> > =C2=A0=C2=A0 SKIP: ohci_test
+> > =C2=A0=C2=A0 SKIP: ehci_test
+> > =C2=A0=C2=A0 SKIP: fddboot_test
+> > =C2=A0=C2=A0 SKIP: netboot_test
+> > =C2=A0=C2=A0 SKIP: pseries_test
+> >=20
+> > This test case fails because of: qemu-system-loongarch64: ram_size
+> > must be greater than 1G.
+> > =C2=A0=C2=A0 FAIL: grub_func_test
+>=20
+> This sounds strange to me because you give QEMU 4G of memory in=20
+> grub-shell (see below). Are you saying that you ran the tests on a=20
+> system with 1G or less of memory?
+>=20
+Yes, I set the memory to 4G, but on line 16 of the
+"tests/grub_func_test.in" file, it is reset to 512M.
 
-> 
-> These test cases are skipped:
->    SKIP: pata_test
->    SKIP: ahci_test
->    SKIP: uhci_test
->    SKIP: ohci_test
->    SKIP: ehci_test
->    SKIP: fddboot_test
->    SKIP: netboot_test
->    SKIP: pseries_test
-> 
-> This test case fails because of: qemu-system-loongarch64: ram_size must be greater than 1G.
->    FAIL: grub_func_test
+> >=20
+> > Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
+> > ---
+> > =C2=A0 tests/ahci_test.in=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 2=
+ +-
+> > =C2=A0 tests/ehci_test.in=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 2=
+ +-
+> > =C2=A0 tests/ohci_test.in=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 2=
+ +-
+> > =C2=A0 tests/pata_test.in=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 2=
+ +-
+> > =C2=A0 tests/uhci_test.in=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 2=
+ +-
+> > =C2=A0 tests/util/grub-shell.in | 14 ++++++++++++++
+> > =C2=A0 6 files changed, 19 insertions(+), 5 deletions(-)
+> >=20
+> > diff --git a/tests/ahci_test.in b/tests/ahci_test.in
+> > index 6d2e61d4e..70646a24e 100644
+> > --- a/tests/ahci_test.in
+> > +++ b/tests/ahci_test.in
+> > @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-
+> > ${grub_modinfo_platform}" in
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mips*-arc | mips*-qemu_mips)
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0exit 77;;
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # FIXME: No native drivers are available=
+ for those
+> > -=C2=A0=C2=A0=C2=A0 powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> > +=C2=A0=C2=A0=C2=A0 powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | lo=
+ongarch64-
+> > efi)
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0exit 77;;
+> > =C2=A0 esac
+> > =C2=A0=20
+> > diff --git a/tests/ehci_test.in b/tests/ehci_test.in
+> > index df671b4b6..bf823a5de 100644
+> > --- a/tests/ehci_test.in
+> > +++ b/tests/ehci_test.in
+> > @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-
+> > ${grub_modinfo_platform}" in
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mips*-arc | mips*-qemu_mips)
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0exit 77;;
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # FIXME: No native drivers are available=
+ for those
+> > -=C2=A0=C2=A0=C2=A0 powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> > +=C2=A0=C2=A0=C2=A0 powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | lo=
+ongarch64-
+> > efi)
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0exit 77;;
+> > =C2=A0 esac
+> > =C2=A0=20
+> > diff --git a/tests/ohci_test.in b/tests/ohci_test.in
+> > index 741ad881f..a40d3bc0a 100644
+> > --- a/tests/ohci_test.in
+> > +++ b/tests/ohci_test.in
+> > @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-
+> > ${grub_modinfo_platform}" in
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mips*-arc | mips*-qemu_mips)
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0exit 77;;
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # FIXME: No native drivers are available=
+ for those
+> > -=C2=A0=C2=A0=C2=A0 powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> > +=C2=A0=C2=A0=C2=A0 powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | lo=
+ongarch64-
+> > efi)
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0exit 77;;
+> > =C2=A0 esac
+> > =C2=A0=20
+> > diff --git a/tests/pata_test.in b/tests/pata_test.in
+> > index 31144a8fd..4d0e7d573 100644
+> > --- a/tests/pata_test.in
+> > +++ b/tests/pata_test.in
+> > @@ -33,7 +33,7 @@ case "${grub_modinfo_target_cpu}-
+> > ${grub_modinfo_platform}" in
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 i386-efi)
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0exit 77;;
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # FIXME: No native drivers are available=
+ for those
+> > -=C2=A0=C2=A0=C2=A0 powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> > +=C2=A0=C2=A0=C2=A0 powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | lo=
+ongarch64-
+> > efi)
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0exit 77;;
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 i386-ieee1275)
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0disk=3Dhdb
+> > diff --git a/tests/uhci_test.in b/tests/uhci_test.in
+> > index 5aa5eb726..de199a281 100644
+> > --- a/tests/uhci_test.in
+> > +++ b/tests/uhci_test.in
+> > @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-
+> > ${grub_modinfo_platform}" in
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mips*-arc | mips*-qemu_mips)
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0exit 77;;
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # FIXME: No native drivers are available=
+ for those
+> > -=C2=A0=C2=A0=C2=A0 powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> > +=C2=A0=C2=A0=C2=A0 powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | lo=
+ongarch64-
+> > efi)
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0exit 77;;
+> > =C2=A0 esac
+> > =C2=A0=20
+> > diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
+> > index 75f71dc1a..bbeb63ef4 100644
+> > --- a/tests/util/grub-shell.in
+> > +++ b/tests/util/grub-shell.in
+> > @@ -208,6 +208,16 @@ case "${grub_modinfo_target_cpu}-
+> > ${grub_modinfo_platform}" in
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0disk=3D"device virtio-b=
+lk-device,drive=3Dhd1 -drive
+> > if=3Dnone,id=3Dhd1,file=3D"
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0serial_port=3Defi0
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0;;
+> > +=C2=A0=C2=A0=C2=A0 loongarch64-efi)
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0qemu=3Dqemu-system-loongarch=
+64
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0boot=3Dhd
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0console=3Dconsole
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0trim=3D1
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0qemuopts=3D"-machine virt -c=
+pu la464-loongarch-cpu -smp 4 -
+> > nographic -m 4G \
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 -bios /usr/share/edk2/loongarch64/QEMU_CODE.fd
+> > $qemuopts"
+>=20
+> The tests are only officially supported on Debian. So is this
+> firmware=20
+> file installed from a Debian package? If so what is the package name
+> and=20
+> what apt repository is it located?
 
-This sounds strange to me because you give QEMU 4G of memory in 
-grub-shell (see below). Are you saying that you ran the tests on a 
-system with 1G or less of memory?
+I did a local test on archlinux, the package is "edk2-loongarch64", the
+installation directory refers to the packaging rules of fedora and
+archlinux, it will be installed in the "/usr/share/edk2/<arch>/"
+directory.
 
-> 
-> Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
-> ---
->   tests/ahci_test.in       |  2 +-
->   tests/ehci_test.in       |  2 +-
->   tests/ohci_test.in       |  2 +-
->   tests/pata_test.in       |  2 +-
->   tests/uhci_test.in       |  2 +-
->   tests/util/grub-shell.in | 14 ++++++++++++++
->   6 files changed, 19 insertions(+), 5 deletions(-)
-> 
-> diff --git a/tests/ahci_test.in b/tests/ahci_test.in
-> index 6d2e61d4e..70646a24e 100644
-> --- a/tests/ahci_test.in
-> +++ b/tests/ahci_test.in
-> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->       mips*-arc | mips*-qemu_mips)
->   	exit 77;;
->       # FIXME: No native drivers are available for those
-> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
-> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
->   	exit 77;;
->   esac
->   
-> diff --git a/tests/ehci_test.in b/tests/ehci_test.in
-> index df671b4b6..bf823a5de 100644
-> --- a/tests/ehci_test.in
-> +++ b/tests/ehci_test.in
-> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->       mips*-arc | mips*-qemu_mips)
->   	exit 77;;
->       # FIXME: No native drivers are available for those
-> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
-> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
->   	exit 77;;
->   esac
->   
-> diff --git a/tests/ohci_test.in b/tests/ohci_test.in
-> index 741ad881f..a40d3bc0a 100644
-> --- a/tests/ohci_test.in
-> +++ b/tests/ohci_test.in
-> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->       mips*-arc | mips*-qemu_mips)
->   	exit 77;;
->       # FIXME: No native drivers are available for those
-> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
-> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
->   	exit 77;;
->   esac
->   
-> diff --git a/tests/pata_test.in b/tests/pata_test.in
-> index 31144a8fd..4d0e7d573 100644
-> --- a/tests/pata_test.in
-> +++ b/tests/pata_test.in
-> @@ -33,7 +33,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->       i386-efi)
->   	exit 77;;
->       # FIXME: No native drivers are available for those
-> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
-> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
->   	exit 77;;
->       i386-ieee1275)
->   	disk=hdb
-> diff --git a/tests/uhci_test.in b/tests/uhci_test.in
-> index 5aa5eb726..de199a281 100644
-> --- a/tests/uhci_test.in
-> +++ b/tests/uhci_test.in
-> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->       mips*-arc | mips*-qemu_mips)
->   	exit 77;;
->       # FIXME: No native drivers are available for those
-> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
-> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
->   	exit 77;;
->   esac
->   
-> diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
-> index 75f71dc1a..bbeb63ef4 100644
-> --- a/tests/util/grub-shell.in
-> +++ b/tests/util/grub-shell.in
-> @@ -208,6 +208,16 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
->   	disk="device virtio-blk-device,drive=hd1 -drive if=none,id=hd1,file="
->   	serial_port=efi0
->   	;;
-> +    loongarch64-efi)
-> +	qemu=qemu-system-loongarch64
-> +	boot=hd
-> +	console=console
-> +	trim=1
-> +	qemuopts="-machine virt -cpu la464-loongarch-cpu -smp 4 -nographic -m 4G \
-> +		  -bios /usr/share/edk2/loongarch64/QEMU_CODE.fd $qemuopts"
+edk2-aarch64 on fedora:
+https://koji.fedoraproject.org/koji/rpminfo?rpmID=3D33833091
+edk2-riscv64 on fedora:
+https://koji.fedoraproject.org/koji/rpminfo?rpmID=3D33833092
 
-The tests are only officially supported on Debian. So is this firmware 
-file installed from a Debian package? If so what is the package name and 
-what apt repository is it located?
+edk2-aarch64 on archlinux:
+https://archlinux.org/packages/extra/any/edk2-aarch64/
+edk2-arm on archlinux:
+https://archlinux.org/packages/extra/any/edk2-arm/
+edk2-loongarch64 on archlinux:
+https://mirrors.wsyu.edu.cn/loongarch/archlinux/extra/os/loong64/edk2-loong=
+arch64-202211-4-any.pkg.tar.zst
 
-Glenn
 
-> +	disk="device virtio-blk-pci,drive=hd1 -drive if=none,id=hd1,file="
-> +	serial_port=
-> +	;;
->       *)
->   	boot=hd
->   	qemu=qemu-system-i386
-> @@ -423,6 +433,8 @@ fi
->   if [ x$boot = xhd ]; then
->       if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm-efi ]; then
->   	device="device virtio-blk-device,drive=hd0 -drive if=none,id=hd0,file="
-> +    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = loongarch64-efi ]; then
-> +	device="device virtio-blk-pci,drive=grubdisk -drive if=none,id=grubdisk,file="
->       elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = mips-arc ]; then
->   	device="hdb "
->       else
-> @@ -433,6 +445,8 @@ fi
->   if [ x$boot = xcd ]; then
->       if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm-efi ]; then
->   	device="device virtio-blk-device,drive=cd0 -drive if=none,id=cd0,media=cdrom,file="
-> +    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = loongarch64-efi ]; then
-> +	device="device virtio-blk-pci,drive=grubcd -drive if=none,id=grubcd,media=cdrom,file="
->       elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = powerpc-ieee1275 ] && [ x$pseries != xy ] ; then
->   	device="-drive if=ide,media=cdrom,file="
->       else
+>=20
+> Glenn
+>=20
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0disk=3D"device virtio-blk-pc=
+i,drive=3Dhd1 -drive
+> > if=3Dnone,id=3Dhd1,file=3D"
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0serial_port=3D
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0;;
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 *)
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0boot=3Dhd
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0qemu=3Dqemu-system-i386
+> > @@ -423,6 +433,8 @@ fi
+> > =C2=A0 if [ x$boot =3D xhd ]; then
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if [ "${grub_modinfo_target_cpu}-${grub_=
+modinfo_platform}" =3D
+> > arm64-efi ] || [ "${grub_modinfo_target_cpu}-
+> > ${grub_modinfo_platform}" =3D arm-efi ]; then
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0device=3D"device virtio=
+-blk-device,drive=3Dhd0 -drive
+> > if=3Dnone,id=3Dhd0,file=3D"
+> > +=C2=A0=C2=A0=C2=A0 elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_p=
+latform}" =3D
+> > loongarch64-efi ]; then
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0device=3D"device virtio-blk-=
+pci,drive=3Dgrubdisk -drive
+> > if=3Dnone,id=3Dgrubdisk,file=3D"
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 elif [ "${grub_modinfo_target_cpu}-${gru=
+b_modinfo_platform}"
+> > =3D mips-arc ]; then
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0device=3D"hdb "
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 else
+> > @@ -433,6 +445,8 @@ fi
+> > =C2=A0 if [ x$boot =3D xcd ]; then
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if [ "${grub_modinfo_target_cpu}-${grub_=
+modinfo_platform}" =3D
+> > arm64-efi ] || [ "${grub_modinfo_target_cpu}-
+> > ${grub_modinfo_platform}" =3D arm-efi ]; then
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0device=3D"device virtio=
+-blk-device,drive=3Dcd0 -drive
+> > if=3Dnone,id=3Dcd0,media=3Dcdrom,file=3D"
+> > +=C2=A0=C2=A0=C2=A0 elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_p=
+latform}" =3D
+> > loongarch64-efi ]; then
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0device=3D"device virtio-blk-=
+pci,drive=3Dgrubcd -drive
+> > if=3Dnone,id=3Dgrubcd,media=3Dcdrom,file=3D"
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 elif [ "${grub_modinfo_target_cpu}-${gru=
+b_modinfo_platform}"
+> > =3D powerpc-ieee1275 ] && [ x$pseries !=3D xy ] ; then
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0device=3D"-drive if=3Di=
+de,media=3Dcdrom,file=3D"
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 else
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+--=20
+Best Regards
+Xiaotian Wu
 
 
