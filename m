@@ -1,73 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1plkek-0002SL-5j
-	for mharc-grub-devel@gnu.org; Mon, 10 Apr 2023 02:05:34 -0400
+	id 1plktB-0007ga-Qu
+	for mharc-grub-devel@gnu.org; Mon, 10 Apr 2023 02:20:29 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1plkeh-0002LQ-RU
- for grub-devel@gnu.org; Mon, 10 Apr 2023 02:05:31 -0400
-Received: from mail-qt1-x835.google.com ([2607:f8b0:4864:20::835])
+ id 1plkt9-0007g3-M5
+ for grub-devel@gnu.org; Mon, 10 Apr 2023 02:20:27 -0400
+Received: from mail-qv1-xf2d.google.com ([2607:f8b0:4864:20::f2d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1plkef-0002Ba-It
- for grub-devel@gnu.org; Mon, 10 Apr 2023 02:05:31 -0400
-Received: by mail-qt1-x835.google.com with SMTP id gb12so3482172qtb.6
- for <grub-devel@gnu.org>; Sun, 09 Apr 2023 23:05:28 -0700 (PDT)
+ id 1plkt7-0005cm-4k
+ for grub-devel@gnu.org; Mon, 10 Apr 2023 02:20:27 -0400
+Received: by mail-qv1-xf2d.google.com with SMTP id bt17so1489845qvb.7
+ for <grub-devel@gnu.org>; Sun, 09 Apr 2023 23:20:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20210112.gappssmtp.com; s=20210112; t=1681106728;
- x=1683698728; 
+ d=efficientek-com.20210112.gappssmtp.com; s=20210112; t=1681107622;
+ x=1683699622; 
  h=content-transfer-encoding:in-reply-to:from:references:cc:to
  :content-language:subject:user-agent:mime-version:date:message-id
  :from:to:cc:subject:date:message-id:reply-to;
- bh=Va/7QGkAHpUfwk9tJtdTSdUJM562OB/aqbWDUY4p1z8=;
- b=b53exiNRfGFMb7jORb0SjaP/CILeUf/YaEXNMaTXp88120CuL1dCeWOUYtsCSyDTLg
- WbRZW2/nrdpARJlKVIrNmMoSamgxcLS/1aFaH4ZnSRrNwL3vx0pDo2v+XuHsv5rBz4OT
- i3ztk/lP+D/0D6jJEUuWxrW67T6BUiqbRDzghXA/u1gRjwNMTxvrOocUGUp4LEe4sGu5
- v5U2oLJq/fpAZzdwFZjwyUcAGMAX4gsRCCQixyYbKQynxz4d4Xj0ggmTe9pdYuQWMZRw
- QNFkU2LW4PGMdr55hc/XhQej62eGGV5Tb/OC3d9FJCcq97WmEVNOl3QossisRiBu70uc
- 1faA==
+ bh=legVjFlDJQWYXQnPJVbt/zz40ol48vSpxIgyUeP+eeA=;
+ b=hLFi8JYvmmxZTMvocUphOQnQRA+NRJxzVSm3DT/gsTJ7vhuoTve6H0v0JCsBGYG+5+
+ SjfM4J252RLxzamv8ED7M9r8gkMPB212IloHiHFwRr09DgbZcATE7HKT7xbmimJ7+Qtg
+ /m3si1uanpuSgR/aY5FCNiErrPSnb/7iRSNBUgTzBYnoULQr7qQbyEbYpv/JEV+3hlTC
+ aii7P1AopCx6s5R4YLbM1V7DP62RK9ch2d9LAr4yDkQiqUABe4/suMSITV1yNWbH0v4R
+ AHVf5fZ9OSJ1okan2YsNKaUtKE1ed+NBmb6YtaEvavMbjluCbJBpk/oeT9nnP/V52rg8
+ ngCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20210112; t=1681106728; x=1683698728;
+ d=1e100.net; s=20210112; t=1681107622; x=1683699622;
  h=content-transfer-encoding:in-reply-to:from:references:cc:to
  :content-language:subject:user-agent:mime-version:date:message-id
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=Va/7QGkAHpUfwk9tJtdTSdUJM562OB/aqbWDUY4p1z8=;
- b=FTTJ4rRKdCZ/r3ZtQy+mB/DS+hFdZGMnr5k5YN8cKrYKyF/er+qE78HX2pqtNlQ1GE
- wYhWdizqYiXFyktKYNRNrvHEigk4M1uUKQDd7bLVdQ0GLVPpGNAtIp37+/3dMhroCO8G
- faJ/rgiMriWwRBwLQ0vBO9sG1cXHUGaYhi/I99Yy+qqpIs/jAbzESC6ic6hhyeT6w68t
- G+HysjH9FF4Jp2IqGJpHm9ZklLh1xlJImoyD0zk48Ync3MmMLVR5cR9Dz78Ta4E2fNU9
- UpV5jlW4KarVkqOnN8uvFDXojx6MmhlzjItApOwYfG+hBcyByoaIyXFx9La1379rLLLc
- JpUg==
-X-Gm-Message-State: AAQBX9d5fSHD0E9LBpZ2B2X/2fz9nYQagPFNN3EvLDnw9Vhcwd+rmH0c
- QIkyhWMHKpCyUBiSHFOKKXrq4g==
-X-Google-Smtp-Source: AKy350a54C2CmMMPydnmGoUUWOcr27ay6vz4pjMP+QSZrJIkh3n1eJCPc9IVT9GOKKpxf1ZQqpiLiA==
-X-Received: by 2002:ac8:5b05:0:b0:3e6:3929:e9bc with SMTP id
- m5-20020ac85b05000000b003e63929e9bcmr16526835qtw.6.1681106728182; 
- Sun, 09 Apr 2023 23:05:28 -0700 (PDT)
+ bh=legVjFlDJQWYXQnPJVbt/zz40ol48vSpxIgyUeP+eeA=;
+ b=47thYYLyguWsalB3Kw9j8ulVRYKjrbtUqR5Zm60z/iQ2BK5xUYAKGUl4reR30SjPyi
+ EYwsCysCl62G0Hk7sxeP41LghBQbmOx58gzC9ippCjy7uuGxrTLXOuoWg9Mc90VYMCvZ
+ K4J1cZGB5R2XUDpWGZE8SMx2bdPq7SnUj/ROjfOKz0u+l4Q82AOTHGDGYmrvAYGnlsNh
+ O6ClG/njg5PHaS58zJzj8LZ4JlJE28HCls8j0MQOo9BI2dqC+W4F2P4Zhr+4Mt1EGJNa
+ nAT9o4KEfdigoaVnIzYGWNd9nEud6+O8N5FexYcZ6eBLlSKPquWc4hhmhIbkBJciSzmS
+ /y8w==
+X-Gm-Message-State: AAQBX9eYXYEBgNfexesxVRs+1biVt0+LZ3baWuMdQfRFdfWv2bkC7iUp
+ g4BSpG+muWN8btDIdIbCM2gBDW7c87iyNgknaM4BgA==
+X-Google-Smtp-Source: AKy350YJKNLhRIkayr4XASl9fAKCNqJfAyTYqePCVU1AicXwjJE9DaG6gu9wp2KNhnLqNvo7DPXbSg==
+X-Received: by 2002:a05:6214:20af:b0:5e0:5ea6:69d4 with SMTP id
+ 15-20020a05621420af00b005e05ea669d4mr11040098qvd.0.1681107622668; 
+ Sun, 09 Apr 2023 23:20:22 -0700 (PDT)
 Received: from [10.41.0.87] ([37.218.244.251])
  by smtp.gmail.com with ESMTPSA id
- i14-20020ac871ce000000b003e4d5d4d623sm2800001qtp.11.2023.04.09.23.05.25
+ o11-20020a056214180b00b005dd8b9345e6sm3219513qvw.126.2023.04.09.23.20.20
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 09 Apr 2023 23:05:27 -0700 (PDT)
-Message-ID: <4fd25e4d-753a-68c2-8a21-97402cd9a171@efficientek.com>
-Date: Mon, 10 Apr 2023 03:05:24 -0300
+ Sun, 09 Apr 2023 23:20:22 -0700 (PDT)
+Message-ID: <65b51ce8-41e0-6e6b-fb00-2d9fa61273e6@efficientek.com>
+Date: Mon, 10 Apr 2023 03:20:19 -0300
 MIME-Version: 1.0
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
  Thunderbird/102.8.0
-Subject: Re: [PATCH v14 09/10] tests: Fix timezone inconsistency in
- squashfs_test
+Subject: Re: [PATCH v14 10/10] tests: Add LoongArch to various test cases
 Content-Language: en-US
-To: Xiaotian Wu <wuxiaotian@loongson.cn>, grub-devel@gnu.org
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Xiaotian Wu <wuxiaotian@loongson.cn>
 Cc: git@xen0n.name, daniel.kiper@oracle.com, ardb@kernel.org,
  chenhuacai@kernel.org, atishp@rivosinc.com
 References: <20230408015024.5552-1-wuxiaotian@loongson.cn>
- <20230408020420.6310-3-wuxiaotian@loongson.cn>
+ <20230408020518.6392-1-wuxiaotian@loongson.cn>
 From: Glenn Washburn <development@efficientek.com>
-In-Reply-To: <20230408020420.6310-3-wuxiaotian@loongson.cn>
+In-Reply-To: <20230408020518.6392-1-wuxiaotian@loongson.cn>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::835;
- envelope-from=development@efficientek.com; helo=mail-qt1-x835.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f2d;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf2d.google.com
 X-Spam_score_int: -47
 X-Spam_score: -4.8
 X-Spam_bar: ----
@@ -86,68 +86,186 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Apr 2023 06:05:32 -0000
+X-List-Received-Date: Mon, 10 Apr 2023 06:20:27 -0000
 
-This patch is not related to this series, so IMHO I think it would be 
-better to send it as a separate patch.
-
-On 4/8/23 02:04, Xiaotian Wu wrote:
-> The image timestamp was not returned in UTC, but the following logic
-> expected and used UTC.
-
-This looks good to me. I introduced this bug in b314807a0e (tests: When 
-checking squashfs fstime, use superblock last modified time) and never 
-hit it because all my test systems are in the UTC timezone, so 
-"unsquashfs -s" was already outputting in UTC.
-
-Reviewed-by: Glenn Washburn <development@efficientek.com>
-
-Glenn
-
-> This patch fixes the test failure like described below:
+On 4/8/23 02:05, Xiaotian Wu wrote:
+> The test results of running "make check" with qemu 7.2 are as follows:
+>    ============================================================================
+>    Testsuite summary for GRUB 2.11
+>    ============================================================================
+>    # TOTAL: 85
+>    # PASS:  57
+>    # SKIP:  8
+>    # XFAIL: 0
+>    # FAIL:  1
+>    # XPASS: 0
+>    # ERROR: 19
+>    ============================================================================
 > 
->    unsquashfs -s /tmp/grub-fs-tester.20230407111703613257436.squash4_gzip.9R4/squash4_gzip_512_4096_1_0.img
->    grep '^Creation'
->    awk '{print $6 " " $7 " " $8 " " $9 " " $10; }'
->    FSTIME='Fri Apr 7 11:17:05 2023'
->    date -d 'Fri Apr 7 11:17:05 2023' -u '+%Y-%m-%d %H:%M:%S'
->    FSTIME='2023-04-07 11:17:05'
->    date -d '2023-04-07 11:17:05 UTC -1 second' -u '+%Y-%m-%d %H:%M:%S'
->    FSTIMEM1='2023-04-07 11:17:04'
->    date -d '2023-04-07 11:17:05 UTC -2 second' -u '+%Y-%m-%d %H:%M:%S'
->    FSTIMEM2='2023-04-07 11:17:03'
->    date -d '2023-04-07 11:17:05 UTC -3 second' -u '+%Y-%m-%d %H:%M:%S'
->    FSTIMEM3='2023-04-07 11:17:02'
->    grep -F 'Last modification time 2023-04-07 11:17:05'
->    echo 'Device loop0: Filesystem type squash4 - Last modification time 2023-04-07 03:17:05 Friday - Sector size 512B - Total size 10680KiB'
->    echo 'Device loop0: Filesystem type squash4 - Last modification time 2023-04-07 03:17:05 Friday - Sector size 512B - Total size 10680KiB'
->    grep -F 'Last modification time 2023-04-07 11:17:04'
->    echo 'Device loop0: Filesystem type squash4 - Last modification time 2023-04-07 03:17:05 Friday - Sector size 512B - Total size 10680KiB'
->    grep -F 'Last modification time 2023-04-07 11:17:03'
->    echo 'Device loop0: Filesystem type squash4 - Last modification time 2023-04-07 03:17:05 Friday - Sector size 512B - Total size 10680KiB'
->    grep -F 'Last modification time 2023-04-07 11:17:02'
->    echo FSTIME FAIL
+> These ERROR cases need to be run as root user:
+>    ERROR: ext234_test
+>    ERROR: hfsplus_test
+>    ERROR: ntfs_test
+>    ERROR: reiserfs_test
+>    ERROR: fat_test
+>    ERROR: minixfs_test
+>    ERROR: xfs_test
+>    ERROR: f2fs_test
+>    ERROR: nilfs2_test
+>    ERROR: romfs_test
+>    ERROR: exfat_test
+>    ERROR: udf_test
+>    ERROR: hfs_test
+>    ERROR: jfs_test
+>    ERROR: btrfs_test
+>    ERROR: zfs_test
+>    ERROR: luks1_test
+>    ERROR: luks2_test
+>    ERROR: grub_cmd_cryptomount
 
+It would be great if you would follow the instructions in the INSTALL 
+file to install the appropriate dependencies and to run the tests as 
+root. Are you suggesting that you do not have access to the root user?
 
+> 
+> These test cases are skipped:
+>    SKIP: pata_test
+>    SKIP: ahci_test
+>    SKIP: uhci_test
+>    SKIP: ohci_test
+>    SKIP: ehci_test
+>    SKIP: fddboot_test
+>    SKIP: netboot_test
+>    SKIP: pseries_test
+> 
+> This test case fails because of: qemu-system-loongarch64: ram_size must be greater than 1G.
+>    FAIL: grub_func_test
+
+This sounds strange to me because you give QEMU 4G of memory in 
+grub-shell (see below). Are you saying that you ran the tests on a 
+system with 1G or less of memory?
 
 > 
 > Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
 > ---
->   tests/util/grub-fs-tester.in | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
+>   tests/ahci_test.in       |  2 +-
+>   tests/ehci_test.in       |  2 +-
+>   tests/ohci_test.in       |  2 +-
+>   tests/pata_test.in       |  2 +-
+>   tests/uhci_test.in       |  2 +-
+>   tests/util/grub-shell.in | 14 ++++++++++++++
+>   6 files changed, 19 insertions(+), 5 deletions(-)
 > 
-> diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
-> index 064464eb2..64638d2e9 100644
-> --- a/tests/util/grub-fs-tester.in
-> +++ b/tests/util/grub-fs-tester.in
-> @@ -1454,7 +1454,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
->   			# Creating the squash image may take more than a few
->   			# seconds. Use the more accurate timestamp from the
->   			# superblock.
-> -			FSTIME="$(unsquashfs -s "${FSIMAGEP}0.img" | grep ^Creation | awk '{print $6 " " $7 " " $8 " " $9 " " $10; }')"
-> +			FSTIME="$(unsquashfs -UTC -s "${FSIMAGEP}0.img" | grep ^Creation | awk '{print $6 " " $7 " " $8 " " $9 " " $10; }')"
->   			FSTIME="$(date -d "$FSTIME" -u '+%Y-%m-%d %H:%M:%S')";;
->   		    *)
->   			FSTIME="$(TZ=UTC ls --time-style="+%Y-%m-%d_%H:%M:%S" -l -d "${FSIMAGEP}0.img"|awk '{print $6; }'|sed 's,_, ,g')";;
+> diff --git a/tests/ahci_test.in b/tests/ahci_test.in
+> index 6d2e61d4e..70646a24e 100644
+> --- a/tests/ahci_test.in
+> +++ b/tests/ahci_test.in
+> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+>       mips*-arc | mips*-qemu_mips)
+>   	exit 77;;
+>       # FIXME: No native drivers are available for those
+> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+>   	exit 77;;
+>   esac
+>   
+> diff --git a/tests/ehci_test.in b/tests/ehci_test.in
+> index df671b4b6..bf823a5de 100644
+> --- a/tests/ehci_test.in
+> +++ b/tests/ehci_test.in
+> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+>       mips*-arc | mips*-qemu_mips)
+>   	exit 77;;
+>       # FIXME: No native drivers are available for those
+> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+>   	exit 77;;
+>   esac
+>   
+> diff --git a/tests/ohci_test.in b/tests/ohci_test.in
+> index 741ad881f..a40d3bc0a 100644
+> --- a/tests/ohci_test.in
+> +++ b/tests/ohci_test.in
+> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+>       mips*-arc | mips*-qemu_mips)
+>   	exit 77;;
+>       # FIXME: No native drivers are available for those
+> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+>   	exit 77;;
+>   esac
+>   
+> diff --git a/tests/pata_test.in b/tests/pata_test.in
+> index 31144a8fd..4d0e7d573 100644
+> --- a/tests/pata_test.in
+> +++ b/tests/pata_test.in
+> @@ -33,7 +33,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+>       i386-efi)
+>   	exit 77;;
+>       # FIXME: No native drivers are available for those
+> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+>   	exit 77;;
+>       i386-ieee1275)
+>   	disk=hdb
+> diff --git a/tests/uhci_test.in b/tests/uhci_test.in
+> index 5aa5eb726..de199a281 100644
+> --- a/tests/uhci_test.in
+> +++ b/tests/uhci_test.in
+> @@ -30,7 +30,7 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+>       mips*-arc | mips*-qemu_mips)
+>   	exit 77;;
+>       # FIXME: No native drivers are available for those
+> -    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi)
+> +    powerpc-ieee1275 | sparc64-ieee1275 | arm*-efi | loongarch64-efi)
+>   	exit 77;;
+>   esac
+>   
+> diff --git a/tests/util/grub-shell.in b/tests/util/grub-shell.in
+> index 75f71dc1a..bbeb63ef4 100644
+> --- a/tests/util/grub-shell.in
+> +++ b/tests/util/grub-shell.in
+> @@ -208,6 +208,16 @@ case "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" in
+>   	disk="device virtio-blk-device,drive=hd1 -drive if=none,id=hd1,file="
+>   	serial_port=efi0
+>   	;;
+> +    loongarch64-efi)
+> +	qemu=qemu-system-loongarch64
+> +	boot=hd
+> +	console=console
+> +	trim=1
+> +	qemuopts="-machine virt -cpu la464-loongarch-cpu -smp 4 -nographic -m 4G \
+> +		  -bios /usr/share/edk2/loongarch64/QEMU_CODE.fd $qemuopts"
+
+The tests are only officially supported on Debian. So is this firmware 
+file installed from a Debian package? If so what is the package name and 
+what apt repository is it located?
+
+Glenn
+
+> +	disk="device virtio-blk-pci,drive=hd1 -drive if=none,id=hd1,file="
+> +	serial_port=
+> +	;;
+>       *)
+>   	boot=hd
+>   	qemu=qemu-system-i386
+> @@ -423,6 +433,8 @@ fi
+>   if [ x$boot = xhd ]; then
+>       if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm-efi ]; then
+>   	device="device virtio-blk-device,drive=hd0 -drive if=none,id=hd0,file="
+> +    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = loongarch64-efi ]; then
+> +	device="device virtio-blk-pci,drive=grubdisk -drive if=none,id=grubdisk,file="
+>       elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = mips-arc ]; then
+>   	device="hdb "
+>       else
+> @@ -433,6 +445,8 @@ fi
+>   if [ x$boot = xcd ]; then
+>       if [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm64-efi ] || [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = arm-efi ]; then
+>   	device="device virtio-blk-device,drive=cd0 -drive if=none,id=cd0,media=cdrom,file="
+> +    elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = loongarch64-efi ]; then
+> +	device="device virtio-blk-pci,drive=grubcd -drive if=none,id=grubcd,media=cdrom,file="
+>       elif [ "${grub_modinfo_target_cpu}-${grub_modinfo_platform}" = powerpc-ieee1275 ] && [ x$pseries != xy ] ; then
+>   	device="-drive if=ide,media=cdrom,file="
+>       else
 
 
