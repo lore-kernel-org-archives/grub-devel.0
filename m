@@ -1,40 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pmTmS-00061z-0p
-	for mharc-grub-devel@gnu.org; Wed, 12 Apr 2023 02:16:32 -0400
+	id 1pmTmS-00062Y-Vk
+	for mharc-grub-devel@gnu.org; Wed, 12 Apr 2023 02:16:33 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1pmTmJ-0005za-IW
- for grub-devel@gnu.org; Wed, 12 Apr 2023 02:16:26 -0400
+ (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1pmTmM-0005zq-5Q
+ for grub-devel@gnu.org; Wed, 12 Apr 2023 02:16:30 -0400
 Received: from mail-am6eur05on2085.outbound.protection.outlook.com
  ([40.107.22.85] helo=EUR05-AM6-obe.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1pmTmH-0006Qx-Ir
- for grub-devel@gnu.org; Wed, 12 Apr 2023 02:16:23 -0400
+ (Exim 4.90_1) (envelope-from <GLin@suse.com>) id 1pmTmK-0006Qx-0E
+ for grub-devel@gnu.org; Wed, 12 Apr 2023 02:16:25 -0400
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=YBt5xWhAtuwBHKWl3Ox++4m9UIJicNh5aiGPIkmv6MvdDSAqviIDGztiNrXvI2iXsUr9etAmpIUqFDNyljQu9Pa8YRKtBKv5Km0kcB0nergow/+7D6bSckKgn+FvcqyPZ5ivOqPIWv7kKvhrUIEO7p/Pzko1r+7O2dJ6EajhI9Fdb7wmgZRbznB5B0XQ9+LV8gB8OKHeT2WTXdqLaLw9oYOqlkSAAfGthGwHODgwq8GUmr2iU9TZAV8EbmxNb32FWha4pwCa9XoLRPj2dYCr58cD4SZ8aE5P7hQoolmRP7FIo//qEbhhx0X2u1+Ot7zsUe7q8Pmi5ntVXIEI31lb1Q==
+ b=WBCsuiBABQkTmMinplzg++GNh0Fw7ECbYyMEOKQKPwghTYeJYHlPEXchbt9Z6zSIDrq569tELfoZISLYBC0OcIKP+/om8E1F4SnPySRHf+pZ9FFtovdovAAsM73LBMbAilVz2hbcBpM3xrRTlDQNTQtJRyGDSnph1dXTwu0LzHdugejOOJwP5kH/QeSomM9iFjW5cnnssYbwuwzDZzctlw/yC3l8VCG+60qjrGx1cdOZKun4aBSvIlaJ2x3MTHwLqU+kQV/qUkArwTMcWCSTD5Oe4N5ZUW4nxhn18Hkm/9KHiBqiwX5sPqZe0rDcPI98XAEy7lbfe7A9oVBNVfMsxw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/m7dFWogbifVePe80p/Ji+gHaZSvkLsdX6vY9kFJ9e4=;
- b=LuXOaFiuHATtBOptcVMPLxKC43aVjPupo4w2agjwI5NpbcYCAxuDqxWAxFuD9tYMbgZbq57wJvmCNprOwxgS4xKixRGoXl9BYBMucXiz/bWTQ1e+uIrhgple7KY3oU75TmcLGWQBYMrOdhGzsBulKaEE8w51RyT6Uoxub7x3dm/sz06gryJ3Gx6h+PqeuYOhQDqvmDRbjV8pWZ+KPiatgGVfj24RxexeqcIuarmtWUH1iE+7oDmZtKSBukWn+6UNCBjb11tA7mqXQRB1hfKtyrPOaMbg4CJyclMhxOb4M9VYfl0pdk2rq+EWNf8+UeNl7IHXc6quodI3TNLpD6cMNQ==
+ bh=+5ivi4w/hW3Xv7/v548nxRKxBH2BTy2s77tq8mOA0BE=;
+ b=mISobphuP9R1EkwJKGbhjgq1F26sPW6AJYRDY9fMy8fTGkQfHL3gn5s7SlMMJKTLzpZCI5IG0GYN++5sDAh6L5+XSnk3WwOB6E3UgdfgihSaPyng5esYqLDhlIyyL5u/lwTByhg+iZekvp8Q/s/iFqz7fl3IWPVxFk5UnutGkVh/Pdab0LEJ1DFfae+dGgh/6+JYzJEHSuj8yDGLPJBNM/EDEXpMst6Jdi0QMUB826tivfa4gERaJ1573hh6YWUuKHYXYDEAW/CT/g0kxWpoL9K1b09n+hEm5P4tyGqUDgOV6FNpa1wQNN3yrW4WErl2M7J1T6Rj/dCT58UisNQQrw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
  dkim=pass header.d=suse.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/m7dFWogbifVePe80p/Ji+gHaZSvkLsdX6vY9kFJ9e4=;
- b=I/itnkOA4VNxIMh5sDznoBwri+BdcL2+xjfabHRy5b60cE78LbbZjiDT7mXXcYcoxzZcnFPP9LqKuvS8TvVpoyrEdlAnTLPDkPDSX41zVRNTP3+cYo7jPTx8oMCHvpzskiMTWjdiGu0HEyIVnnUsNC7a5HHBoIufNXiO43BLS6dTk9B/8uMrquYhM18gkc7owdROqC3ydSLk1hqLPvOC2PLda/ALz/C2EhvIu1Cmy0viYnOK9OITsmLpu7Yuh46Cu7xbiMEAaFNqPB/X17wztNWENtVJNu8JUb8bJ5rnzSLvwRg0inKbBo9iaI9pktaaNE7tRMX4MnsxwvzhDXuxnA==
+ bh=+5ivi4w/hW3Xv7/v548nxRKxBH2BTy2s77tq8mOA0BE=;
+ b=WSLl5uaGYykThsDNsJK9m2utv+bY1jhs1BTHFLe4HAZspH4UCDGOHTpLa46o4W3VU7JhIA+0lG2z3xtxfbqVs71TA/hK1j4in4kcNETSuchJbN1JQjpgpNyrGJyISQLWgxFPgxHrlw/tWa1oZXlIBVF/TtTI/3NrA5MCiCbS+ece83evTp1iG0z0zEtUGkEryBST2YqRsl6w8vVJFhLWSN/0UmSyvY5hZsaRNlxdXJ8zaLE5cng2xHS4vGgYmy6O2F4fhT6mZgoe4GpgbzJDRJkQDfoGlFOO+h4X0iJVhSv1IYbQXdlrKG+NIwdACzui1Z13w3F3n6ZTinRy0+25dw==
 Authentication-Results: dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=suse.com;
 Received: from DBBPR04MB6140.eurprd04.prod.outlook.com (2603:10a6:10:c7::18)
  by DU2PR04MB8663.eurprd04.prod.outlook.com (2603:10a6:10:2de::24) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.6298.30; Wed, 12 Apr
- 2023 06:16:18 +0000
+ 2023 06:16:17 +0000
 Received: from DBBPR04MB6140.eurprd04.prod.outlook.com
  ([fe80::8e45:fffd:c1eb:3ebd]) by DBBPR04MB6140.eurprd04.prod.outlook.com
  ([fe80::8e45:fffd:c1eb:3ebd%4]) with mapi id 15.20.6277.038; Wed, 12 Apr 2023
- 06:16:18 +0000
+ 06:16:14 +0000
 From: Gary Lin <glin@suse.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Hernan Gatta <hegatta@linux.microsoft.com>, Daniel Axtens <dja@axtens.net>,
@@ -42,66 +42,66 @@ Cc: Hernan Gatta <hegatta@linux.microsoft.com>, Daniel Axtens <dja@axtens.net>,
  jaskaran.khurana@microsoft.com, christopher.co@microsoft.com,
  daniel.mihai@microsoft.com, rharwood@redhat.com, jaredz@redhat.com,
  development@efficientek.com, jejb@linux.ibm.com, mchang@suse.com
-Subject: [PATCH v3 05/12] libtasn1: compile into asn1 module
-Date: Wed, 12 Apr 2023 14:15:46 +0800
-Message-Id: <20230412061553.7597-6-glin@suse.com>
+Subject: [PATCH v3 04/12] libtasn1: changes for grub compatibility
+Date: Wed, 12 Apr 2023 14:15:45 +0800
+Message-Id: <20230412061553.7597-5-glin@suse.com>
 X-Mailer: git-send-email 2.35.3
 In-Reply-To: <20230412061553.7597-1-glin@suse.com>
 References: <20230412061553.7597-1-glin@suse.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: FR0P281CA0250.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:af::20) To DBBPR04MB6140.eurprd04.prod.outlook.com
+X-ClientProxiedBy: FR0P281CA0253.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:af::8) To DBBPR04MB6140.eurprd04.prod.outlook.com
  (2603:10a6:10:c7::18)
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: DBBPR04MB6140:EE_|DU2PR04MB8663:EE_
-X-MS-Office365-Filtering-Correlation-Id: ed34f10a-4c60-4838-1cbc-08db3b1d6d8d
+X-MS-Office365-Filtering-Correlation-Id: b23c2707-8bf6-47c4-2fb0-08db3b1d6b2d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: 6UvXhoyzYvvvtmAlWoLoTZbUEKkvg5uoO3fn3KBXFDo8F9eVEDPMx6JPJ5sAW+xlK02nTOpQs4jOMB+KA8KVrW215yNMHccY5sj5URHs4mU8Ko+OjDXyT2haY2hsnpACxM+cfH/ASW2VCT2Yx6jewFjDR47c2+m4Wpu3558ixsinrLWamOSLnT9f40ND0xsH2x9oJO/Jxi+1wZKd+DEGPkjJ3MRzFHXpRxTmrpT1hKN8EbXWeGJDep23b5dvC0NuTQ3cP6TwiVpC8qBSI+v7NW0sffZm9NcmnBFVPlITMZJhn2iBngW3EFbrMVugP6Q+z2HSvuNHaIwftNdAeoktN3XnSij7BsDPRCrqaFaD9nS53wytRGtgQ99Y7IeOjZQS71mKpnjgQxxCP17mEJjiQ8vmDKiWNU1gpXITgsEiycuSW8XxSrHVvuWhgGDki4zMuUhPn/3YwZ3017RPIs5p+l48GJ02PQpOi+f1BWX+NaAuAFal5AuG1296ILXfrLyabNzwYTIuo+68F1ASw+egY4Cf+go8VXGJXEMmM8NO44pRLi0nN85Vw5NeTp7Y8xSQilr1FcOSs7iirEpMJXJP6YsYKlhaLqeRQvgTYS34YSw=
+X-Microsoft-Antispam-Message-Info: yx97ewmw4GXbtDvzncpAxHVRMBiUbD2jVO9x5C/yCBjBJsXEZUyYLRdlIJ/deXguEk31BEg5uw1t9i1ijKiTiLXykTt/M3gTa7TWwRkBp/Aihl4laI9A/V5FniyfKMYEDGzdOScBgveK7J0Llz/4PqfIetpkoClg2M3VwNcPnt/PM2jdLr2/tJ2clT+jfWSZ1Pwl7Dwnrtw1vFAI52ofPdKvkqAMvmGThb0YKibnuCpgC9RTOwSH2M895WN4F47afVp3Cn1bo8ZI1oFRQHDMNanePmNHtG5bwgjYqig8DyKpFAti2tUnX/AfcT6jSnuq5wmTWAISGlPv8D1J0M42oOsXDbUsovf3R5VVCJfY6EJgIa8V46gkKgGpCKF+bBPpQVrqGnVwxsy10UOukzfUgomRePSIFxH5g2/GT+1HmtRetYw4YrZtt/3vKehn3qy2VFpazrobhi1xBr6PX73QuBcteRt0qUZQnychYVnGWjOQnHIYOglwOQTAh0B+H4rih1Z0SuEfdKAY8eUxpls2pGoYqzFh280pBGzDiwe4zAkJElYiiXSdRr86LCGM+nLI
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DBBPR04MB6140.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230028)(39860400002)(366004)(346002)(396003)(136003)(376002)(451199021)(83380400001)(107886003)(2616005)(478600001)(6486002)(6666004)(186003)(54906003)(26005)(1076003)(6506007)(6512007)(2906002)(7416002)(36756003)(5660300002)(38100700002)(66556008)(6916009)(4326008)(41300700001)(66476007)(66946007)(316002)(8936002)(86362001)(8676002)(2004002);
+ SFS:(13230028)(39860400002)(366004)(346002)(396003)(136003)(376002)(451199021)(83380400001)(107886003)(2616005)(478600001)(6486002)(6666004)(186003)(54906003)(26005)(1076003)(6506007)(6512007)(2906002)(7416002)(36756003)(5660300002)(38100700002)(66556008)(6916009)(4326008)(41300700001)(66476007)(66946007)(316002)(8936002)(86362001)(8676002);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?g8ScZadmd4YMHc/M0RA8POeI1ngSBrZ5rICDG6Pva8OrxDo/SyHM1GB/ffFX?=
- =?us-ascii?Q?fZf4aCX26xyACCHNKEdwFYsQP+ufomUSfiU5CjCHQfuCKunSXEcO8YFVuC7L?=
- =?us-ascii?Q?SNwnOBOjjOeMCaeEENcKcHGQdLjj7s+LRakISoiTcY9mLQPdq/El3AAq/Ug5?=
- =?us-ascii?Q?N6YlngwUlEUDbZcn3DT1//VU+Uwkdc4tX3y+p2o/MHwdUY91z+1Rdn5BGuJQ?=
- =?us-ascii?Q?wTS/cR/6rT0QOOXEVmksWekkRPAoNoYapwN0CNTTs57T0bL4Y+YMWg9fAxnU?=
- =?us-ascii?Q?toM/QdQOLl0nzRwyowlo7DZ+VyaQYX7VJChYcCgLwYn9YoUrEQ0MMqUhIPwH?=
- =?us-ascii?Q?SrJV3Deskl/2TdrYNyW490/7hLRcfV51LgyIxBxHGVhxr1zuhsrhafuXyKxP?=
- =?us-ascii?Q?0TIkaG84w0pqqQe0uFHf8STPM43ubFJ0lEaDjZIKzj4GZAtcBBC/59Ykc3Zn?=
- =?us-ascii?Q?Dge2wx9B9HjVqQyyIgj1ufGU1INdsO1hCKraC6cfreGxWIx+T6kIeOFgoCCg?=
- =?us-ascii?Q?IAR7lC4YVmxeO1d3ekErlDOlOP3zCIvaWgnh3yZyYrc2sGICbD7LQYT0n08L?=
- =?us-ascii?Q?AboxMpe1wKP7UIC1ZAGDXrwCtn6flLEuUNsic7ktlDhYLEtcMdOQVkDW3xwV?=
- =?us-ascii?Q?r9BniMKIj18n1VHXipRYanNZ2zjo9rcq1pCO6o43eOW1vkcJDPD02kV2dl4k?=
- =?us-ascii?Q?xKCo1bIkUGwPMPV1EzVCIDQnefmWsrRz30Xl4ltnklwI0an00C3gZ7LgepAU?=
- =?us-ascii?Q?E43JiByYrCiBAKA1ZVP1TFhuBeLTQ9Da9eCG5GUYXz6A7PBC6z6VA2rwgtFp?=
- =?us-ascii?Q?0+q0WE9Qan+gaLuyuINFsAETFCcnSnDmxUDzOxf+0dLvo840+dElKLcOAEBv?=
- =?us-ascii?Q?XuOpaRKvENi/1N7b19t5bdZ1HPeMUaJ1UitYez7LIBaqvKMLxUfQqfDkQHL0?=
- =?us-ascii?Q?cbuYGRw7PmCEtWQcyQeTrHU9QpYakDmG/zJ6ZdLWeOxa6Mh6OEV1ehntU9Mr?=
- =?us-ascii?Q?cfGngDGKu7aHhEQ/DZijD7CAkyDWu4If+tZa6+K8O0CsPnCHk3XOwVHblEPc?=
- =?us-ascii?Q?Rs8XfY0I9+ReVYm8tCXMemTRciuZQxgCtE+nipmwQD4axUr7b6ZxDgVfECpO?=
- =?us-ascii?Q?XmuteX14LlyJfeNVBC3tYeLCq5RLANVmqvxQwQ287HMAIki4gTkijQ57y87Y?=
- =?us-ascii?Q?pquo1M0wN752rx5WsBYxwqaTfQwGQJtSaVlqb1xIvg3CgberrcAzYhpNR23N?=
- =?us-ascii?Q?8oM5Au75/EpAChFDE1+RWEQmgMxYAHiGmfUx4VOEvvJyY+35ChKvo6KHAQjP?=
- =?us-ascii?Q?u7U/ZfMUdhH06rbIqU4ouBSVu6iSe9cV9GJZ5dPJ+6oa9TnIiS5B9p/+Cil+?=
- =?us-ascii?Q?uf1vAh5dFSJzV58uMJrhA/jleU0cA55J31PWF4Kcig8Axqt7QThzRL2VAius?=
- =?us-ascii?Q?dGHZh8fJarpQ3Lks2ikU+jNz0MXfBWTUwu7v/SRW0nlHxBd9Z+b/2W3J7tAf?=
- =?us-ascii?Q?1vC2H5+PWtYiXNn7aCD/xYiIu70O9xuxqQqDm1+AjGBBmwtSNKmecVEzJ0BJ?=
- =?us-ascii?Q?dtd44i41HN2Kl7aWdYc=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Pw+A+ZCoDfkNp4VeZND9Qx/nsMxy7x9CJaR43jy6qWYOjdXsSJosSIY3ZAyk?=
+ =?us-ascii?Q?oEa7Chdf0xdgbdzEjuX4SE/0R+7kA9TQE6jZDQ2Zl3e3NTZutAvXTWSOKvE6?=
+ =?us-ascii?Q?vjc6Xiy1j5nk6odOJz4EBisKEHbkT5BA+5RPYyuTi4uufTTpzhx6kmtKt4Qv?=
+ =?us-ascii?Q?1LDKrBt5gH9+YY4K+OumIRu3U4BTajJbq/vW5hrH+R0QuZBiw/VOg/TbO3Ny?=
+ =?us-ascii?Q?8sRgu3RT9+NQ9Up6uXKW9V1n2tMLg6oNNFMPnvgIhsuLjA9gJe2NLCGg8tZb?=
+ =?us-ascii?Q?v6Iz/e0pBjzuutRMHf18zG0BThaV5C06XZuPjr6tBZo2ESxhja5OG9wcy6DN?=
+ =?us-ascii?Q?MzjhFhHCTWCSmHsRMzPUfz4p9HvT8cKMaNFsrDXFnIv8rx9vPHybJgjV4dMf?=
+ =?us-ascii?Q?YyKaHIn/ZYwNkK1/hM/MC3EnmfOMZGJckOQs8JqCgCwmGHdUNBTYdVYr6535?=
+ =?us-ascii?Q?ZD8tmEpbxvKfLiv5jFAUAyc5CXCDxlyquqxhgULOmuB++TPfhsUk0xLyOvGD?=
+ =?us-ascii?Q?PWpnQSdmIFXl6NfvOgzk9p/po1ovjCcx+rxr1yrdqheYs3tgY5lTrjzSaCdC?=
+ =?us-ascii?Q?0Oox665XgaPlc2aT4ALZZVvcMJ1QQg376AvsC8vQR+fZShaUQDgXdjkWLGRw?=
+ =?us-ascii?Q?HLZjzK6w74VJ/JlZQIdhDQbgmHT4IvTDE1HijGTMw7efLaWFhC7omwAeRwN+?=
+ =?us-ascii?Q?XLkJ/C7OTLp61YdeupcgJTQVcZunU0VGKU5C3UF+a+NLbAOJjYJXyTAQSQhL?=
+ =?us-ascii?Q?/KQDruJZ6+RKd5pEaJ0ButoNB5sno4g4ewgnPpjvb3e66dek9zAJRUvZAvLp?=
+ =?us-ascii?Q?JYVWrtOguevzVrE20w14owRM9Vv5I0ezjL+xZL68F7FsniBPzShOhVXkjxBC?=
+ =?us-ascii?Q?5NgwHsM3LOe+o+wrSzZuv3CJYnvHycTBUjDaenpZSjOE4c4hoxyp8HG5ZtwZ?=
+ =?us-ascii?Q?to3/8SPZ7Eks9CjPfiZJwTde/61Kh4jD0HfI2YRyEzsZb0vZ0r+izbDjQi1G?=
+ =?us-ascii?Q?RgZNm4KqHNilai2kIpNnS5my1sbGVUtEc86u4CXD090b7EvDO4vQbgw/DaWg?=
+ =?us-ascii?Q?JVIXMWgqjK+73wLxFJLw4KsLid+jq1o8qeCT6nOAy3cK5KXdMjQThxBSZhLc?=
+ =?us-ascii?Q?IovGHPViiA4QSOYxBJj/ThQoHjB4jdesSwD20LVRgLAsz3jeHT0VFBx5ccnv?=
+ =?us-ascii?Q?ONDhPvk9m2DNYGDzw60Ji8636QYAjiNQ2BPyeemvgdS32fUv26vi/6ppsdkE?=
+ =?us-ascii?Q?KbTzSWe+JgMDB9ha4ehDvHMeKh07DJ9nHHSxnqjf4FhUKZNniaFnFK4+1Uz3?=
+ =?us-ascii?Q?pb/+FKrA1KgfKhhHV9AYFEC2Y3op7/I1ahWohL7Gzn2orhxcZbNm5Lyo8gHU?=
+ =?us-ascii?Q?EMSOiVlrHPeobiKYRC3irMKq12EmiUquD4qkGKigJ463iKk7dVxF8ejNSp+z?=
+ =?us-ascii?Q?g2/A02NWXuTML61VSn2Tj7K5W1K/PYhQ6JU33oqzlQRYYVJh9dAIsaD6lfxZ?=
+ =?us-ascii?Q?7NvuB5Crja7zmITjuE+4ZxSFE9YLbaYa6L9Q3b2DvNO3oSm5zqXl0fflLpMj?=
+ =?us-ascii?Q?OYR8KpfSAbHVQLS8I3U=3D?=
 X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ed34f10a-4c60-4838-1cbc-08db3b1d6d8d
+X-MS-Exchange-CrossTenant-Network-Message-Id: b23c2707-8bf6-47c4-2fb0-08db3b1d6b2d
 X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB6140.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Apr 2023 06:16:18.4200 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Apr 2023 06:16:14.4569 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FkzJtE6c+5hGVmyKvvOlVzKYv0j0YCzRiXv/O9v/Uj2XPCKOyxs8TopYzRXhx+8G
+X-MS-Exchange-CrossTenant-UserPrincipalName: pxEY7FjL5T8pAjVhtoqW2qx8i27J7LS/0iIE/+G+6V5AfX7WrlCOtCZM/rIIY+M5
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8663
 Received-SPF: pass client-ip=40.107.22.85; envelope-from=GLin@suse.com;
  helo=EUR05-AM6-obe.outbound.protection.outlook.com
@@ -128,72 +128,207 @@ X-List-Received-Date: Wed, 12 Apr 2023 06:16:30 -0000
 
 From: Daniel Axtens <dja@axtens.net>
 
-Create a wrapper file that specifies the module license.
-Set up the makefile so it is built.
+Do a few things to make libtasn1 compile as part of grub:
+
+ - redefine _asn1_strcat. grub removed strcat so replace it with the
+   appropriate calls to memcpy and strlen. Use this internally where
+   strcat was used.
+
+ - replace c_isdigit with grub_isdigit (and don't import c-ctype from
+   gnulib) grub_isdigit provides the same functionality as c_isdigit: it
+   determines if the input is an ASCII digit without regard for locale.
+
+ - replace GL_ATTRIBUTE_PURE with __attribute__((pure)) which been
+   supported since gcc-2.96. This avoids messing around with gnulib.
+
+ - adjust libtasn1.h: drop the ASN1_API logic, it's not needed for our
+   modules. Unconditionally support const and pure attributes and adjust
+   header paths.
+
+ - adjust header paths to "grub/libtasn1.h".
+
+ - replace a 64 bit division with a call to grub_divmod64, preventing
+   creation of __udivdi3 calls on 32 bit platforms.
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 Signed-off-by: Gary Lin <glin@suse.com>
 ---
- grub-core/Makefile.core.def        | 15 +++++++++++++++
- grub-core/lib/libtasn1_wrap/wrap.c | 26 ++++++++++++++++++++++++++
- 2 files changed, 41 insertions(+)
- create mode 100644 grub-core/lib/libtasn1_wrap/wrap.c
+ grub-core/lib/libtasn1/lib/decoding.c   | 11 +++++-----
+ grub-core/lib/libtasn1/lib/element.c    |  3 ++-
+ grub-core/lib/libtasn1/lib/gstr.c       |  4 ++--
+ grub-core/lib/libtasn1/lib/int.h        |  4 ++--
+ grub-core/lib/libtasn1/lib/parser_aux.c |  7 +++---
+ include/grub/libtasn1.h                 | 29 +++++++------------------
+ 6 files changed, 24 insertions(+), 34 deletions(-)
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 501cb008d..859776c91 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -2561,3 +2561,18 @@ module = {
-   common = commands/memtools.c;
-   condition = COND_MM_DEBUG;
- };
+diff --git a/grub-core/lib/libtasn1/lib/decoding.c b/grub-core/lib/libtasn1/lib/decoding.c
+index 92fc87c23..4fd5f0ce6 100644
+--- a/grub-core/lib/libtasn1/lib/decoding.c
++++ b/grub-core/lib/libtasn1/lib/decoding.c
+@@ -32,7 +32,8 @@
+ #include <element.h>
+ #include <limits.h>
+ #include <intprops.h>
+-#include "c-ctype.h"
 +
-+module = {
-+  name = asn1;
-+  common = lib/libtasn1/lib/decoding.c;
-+  common = lib/libtasn1/lib/coding.c;
-+  common = lib/libtasn1/lib/element.c;
-+  common = lib/libtasn1/lib/structure.c;
-+  common = lib/libtasn1/lib/parser_aux.c;
-+  common = lib/libtasn1/lib/gstr.c;
-+  common = lib/libtasn1/lib/errors.c;
-+  common = lib/libtasn1_wrap/wrap.c;
-+  cflags = '$(CFLAGS_POSIX) $(CFLAGS_GNULIB)';
-+  // -Wno-type-limits comes from libtasn1's configure.ac
-+  cppflags = '$(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB) -I$(srcdir)/lib/libtasn1/lib -Wno-type-limits';
-+};
-diff --git a/grub-core/lib/libtasn1_wrap/wrap.c b/grub-core/lib/libtasn1_wrap/wrap.c
-new file mode 100644
-index 000000000..622ba942e
---- /dev/null
-+++ b/grub-core/lib/libtasn1_wrap/wrap.c
-@@ -0,0 +1,26 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2020 IBM Corporation
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
++#define c_isdigit grub_isdigit
+ 
+ #ifdef DEBUG
+ # define warn() fprintf(stderr, "%s: %d\n", __func__, __LINE__)
+@@ -2016,8 +2017,8 @@ asn1_expand_octet_string (asn1_node_const definitions, asn1_node * element,
+ 	  (p2->type & CONST_ASSIGN))
+ 	{
+ 	  strcpy (name, definitions->name);
+-	  strcat (name, ".");
+-	  strcat (name, p2->name);
++	  _asn1_strcat (name, ".");
++	  _asn1_strcat (name, p2->name);
+ 
+ 	  len = sizeof (value);
+ 	  result = asn1_read_value (definitions, name, value, &len);
+@@ -2034,8 +2035,8 @@ asn1_expand_octet_string (asn1_node_const definitions, asn1_node * element,
+ 	      if (p2)
+ 		{
+ 		  strcpy (name, definitions->name);
+-		  strcat (name, ".");
+-		  strcat (name, p2->name);
++		  _asn1_strcat (name, ".");
++		  _asn1_strcat (name, p2->name);
+ 
+ 		  result = asn1_create_element (definitions, name, &aux);
+ 		  if (result == ASN1_SUCCESS)
+diff --git a/grub-core/lib/libtasn1/lib/element.c b/grub-core/lib/libtasn1/lib/element.c
+index 5c7941e53..822a1b6ab 100644
+--- a/grub-core/lib/libtasn1/lib/element.c
++++ b/grub-core/lib/libtasn1/lib/element.c
+@@ -30,9 +30,10 @@
+ #include "parser_aux.h"
+ #include <gstr.h>
+ #include "structure.h"
+-#include "c-ctype.h"
+ #include "element.h"
+ 
++#define c_isdigit grub_isdigit
 +
-+#include <grub/dl.h>
+ void
+ _asn1_hierarchical_name (asn1_node_const node, char *name, int name_size)
+ {
+diff --git a/grub-core/lib/libtasn1/lib/gstr.c b/grub-core/lib/libtasn1/lib/gstr.c
+index eef419554..bc507d3d8 100644
+--- a/grub-core/lib/libtasn1/lib/gstr.c
++++ b/grub-core/lib/libtasn1/lib/gstr.c
+@@ -36,13 +36,13 @@ _asn1_str_cat (char *dest, size_t dest_tot_size, const char *src)
+ 
+   if (dest_tot_size - dest_size > str_size)
+     {
+-      strcat (dest, src);
++      _asn1_strcat (dest, src);
+     }
+   else
+     {
+       if (dest_tot_size > dest_size)
+ 	{
+-	  strncat (dest, src, (dest_tot_size - dest_size) - 1);
++	  memcpy (dest + dest_size, src, (dest_tot_size - dest_size) - 1);
+ 	  dest[dest_tot_size - 1] = 0;
+ 	}
+     }
+diff --git a/grub-core/lib/libtasn1/lib/int.h b/grub-core/lib/libtasn1/lib/int.h
+index d94d51c8c..07dd669ac 100644
+--- a/grub-core/lib/libtasn1/lib/int.h
++++ b/grub-core/lib/libtasn1/lib/int.h
+@@ -35,7 +35,7 @@
+ #  include <sys/types.h>
+ # endif
+ 
+-# include <libtasn1.h>
++# include "grub/libtasn1.h"
+ 
+ # define ASN1_SMALL_VALUE_SIZE 16
+ 
+@@ -115,7 +115,7 @@ extern const tag_and_class_st _asn1_tags[];
+ # define _asn1_strtoul(n,e,b) strtoul((const char *) n, e, b)
+ # define _asn1_strcmp(a,b) strcmp((const char *)a, (const char *)b)
+ # define _asn1_strcpy(a,b) strcpy((char *)a, (const char *)b)
+-# define _asn1_strcat(a,b) strcat((char *)a, (const char *)b)
++# define _asn1_strcat(a,b) memcpy((char *)a + strlen((const char *)a), (const char *)b, strlen((const char *)b) + 1)
+ 
+ # if SIZEOF_UNSIGNED_LONG_INT == 8
+ #  define _asn1_strtou64(n,e,b) strtoul((const char *) n, e, b)
+diff --git a/grub-core/lib/libtasn1/lib/parser_aux.c b/grub-core/lib/libtasn1/lib/parser_aux.c
+index c05bd2339..8bdc42ae3 100644
+--- a/grub-core/lib/libtasn1/lib/parser_aux.c
++++ b/grub-core/lib/libtasn1/lib/parser_aux.c
+@@ -26,7 +26,8 @@
+ #include "gstr.h"
+ #include "structure.h"
+ #include "element.h"
+-#include "c-ctype.h"
 +
-+/*
-+ * libtasn1 is provided under LGPL2.1+, which is compatible
-+ * with GPL3+. As Grub as a whole is under GPL3+, this module
-+ * is therefore under GPL3+ also.
-+ */
-+GRUB_MOD_LICENSE ("GPLv3+");
++#define c_isdigit grub_isdigit
+ 
+ char _asn1_identifierMissing[ASN1_MAX_NAME_SIZE + 1];	/* identifier name not found */
+ 
+@@ -40,7 +41,7 @@ char _asn1_identifierMissing[ASN1_MAX_NAME_SIZE + 1];	/* identifier name not fou
+ #ifdef __clang__
+ __attribute__((no_sanitize ("integer")))
+ #endif
+-     _GL_ATTRIBUTE_PURE static unsigned int _asn1_hash_name (const char *x)
++     __attribute__((__pure__)) static unsigned int _asn1_hash_name (const char *x)
+ {
+   const unsigned char *s = (unsigned char *) x;
+   unsigned h = 0;
+@@ -632,7 +633,7 @@ _asn1_ltostr (int64_t v, char str[LTOSTR_MAX_SIZE])
+   count = 0;
+   do
+     {
+-      d = val / 10;
++      d = grub_divmod64(val, 10, NULL);
+       r = val - d * 10;
+       temp[start + count] = '0' + (char) r;
+       count++;
+diff --git a/include/grub/libtasn1.h b/include/grub/libtasn1.h
+index 507e0679e..201089c11 100644
+--- a/include/grub/libtasn1.h
++++ b/include/grub/libtasn1.h
+@@ -34,29 +34,16 @@
+ #ifndef LIBTASN1_H
+ # define LIBTASN1_H
+ 
+-# ifndef ASN1_API
+-#  if defined ASN1_BUILDING && defined HAVE_VISIBILITY && HAVE_VISIBILITY
+-#   define ASN1_API __attribute__((__visibility__("default")))
+-#  elif defined ASN1_BUILDING && defined _MSC_VER && ! defined ASN1_STATIC
+-#   define ASN1_API __declspec(dllexport)
+-#  elif defined _MSC_VER && ! defined ASN1_STATIC
+-#   define ASN1_API __declspec(dllimport)
+-#  else
+-#   define ASN1_API
+-#  endif
+-# endif
++/* grub: ASN1_API is not used */
++# define ASN1_API
++
++/* grub: all our supported compilers support these attributes */
++# define __LIBTASN1_CONST__  __attribute__((const))
++# define __LIBTASN1_PURE__  __attribute__((pure))
+ 
+-# ifdef __GNUC__
+-#  define __LIBTASN1_CONST__  __attribute__((const))
+-#  define __LIBTASN1_PURE__  __attribute__((pure))
+-# else
+-#  define __LIBTASN1_CONST__
+-#  define __LIBTASN1_PURE__
+-# endif
+ 
+-# include <sys/types.h>
+-# include <time.h>
+-# include <stdio.h>		/* for FILE* */
++# include <grub/types.h>
++# include <grub/time.h>
+ 
+ # ifdef __cplusplus
+ extern "C"
 -- 
 2.35.3
 
