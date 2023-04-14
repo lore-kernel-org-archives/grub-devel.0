@@ -1,46 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pnK2Q-0002sZ-B9
+	id 1pnK2Q-0002sg-Ft
 	for mharc-grub-devel@gnu.org; Fri, 14 Apr 2023 10:04:30 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1pnK28-0002eo-QP
+ id 1pnK29-0002gI-Fg
  for grub-devel@gnu.org; Fri, 14 Apr 2023 10:04:13 -0400
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1pnK26-0005ED-0V
- for grub-devel@gnu.org; Fri, 14 Apr 2023 10:04:11 -0400
+ id 1pnK27-0005ES-5p
+ for grub-devel@gnu.org; Fri, 14 Apr 2023 10:04:13 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1681481048;
+ s=mimecast20190719; t=1681481050;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=xKVYIgQJ6pnyVU/Vst0vIjRHb6Ej3L4fvQAqz02zJSk=;
- b=g1MdES5RWz0nd9OHwQEQ4CbgSECQjpouM4fvTy9+IzuLFzninEnveY4ok0pVpgtZ3P4Rgd
- BV+eOE+EgY7BOCHzXkg7d9VrxDy2KI9RbuJE7igdGkx7dx+ndcmyHAFxSXZ3WCFlgkgVPC
- IbF5hi8ZY7kITTcfwOaXCRe1Rov+E78=
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=f6jo7/V2KP3VEy/aj849MFDJSTxShu9ceNde4NPiWXM=;
+ b=NZZ7rzjfQHhCM4uU73pzIb/1nAJyucvUXUNFa/dxI2cSl6dXQlnRo20j0reMSTBVzEsvVq
+ mLpzts8B6Fe/g2pGbfOAgZVKHuF4ReAERRFXbvF/U0CfeK/pDSs4eEwQ/VSIQInuK8Xo7U
+ VKjZQ4lLKPj74sBXXD4shtRDXFUa8FA=
 Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
  [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-78-VG1_g27BM3eRtKhQ38bVKw-1; Fri, 14 Apr 2023 10:04:05 -0400
-X-MC-Unique: VG1_g27BM3eRtKhQ38bVKw-1
+ us-mta-316-5vBAt5VyPr-HyDn5HvBObA-1; Fri, 14 Apr 2023 10:04:08 -0400
+X-MC-Unique: 5vBAt5VyPr-HyDn5HvBObA-1
 Received: from smtp.corp.redhat.com (int-mx09.intmail.prod.int.rdu2.redhat.com
  [10.11.54.9])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 1CA2338145A1;
- Fri, 14 Apr 2023 14:04:05 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 8261A1C09513;
+ Fri, 14 Apr 2023 14:04:08 +0000 (UTC)
 Received: from osteffen-laptop.redhat.com (unknown [10.39.192.228])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 37C9A492C14;
- Fri, 14 Apr 2023 14:04:04 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id C6359492C14;
+ Fri, 14 Apr 2023 14:04:07 +0000 (UTC)
 From: Oliver Steffen <osteffen@redhat.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, Gerd Hoffmann <kraxel@redhat.com>,
  Oliver Steffen <osteffen@redhat.com>
-Subject: [PATCH v6 0/9] Add basic Boot Loader Interface support
-Date: Fri, 14 Apr 2023 16:03:53 +0200
-Message-Id: <20230414140402.198771-1-osteffen@redhat.com>
+Subject: [PATCH v6 3/9] kern/misc: Add a format specifier GUIDs
+Date: Fri, 14 Apr 2023 16:03:56 +0200
+Message-Id: <20230414140402.198771-4-osteffen@redhat.com>
+In-Reply-To: <20230414140402.198771-1-osteffen@redhat.com>
+References: <20230414140402.198771-1-osteffen@redhat.com>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.1 on 10.11.54.9
 X-Mimecast-Spam-Score: 0
@@ -69,132 +72,156 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 14 Apr 2023 14:04:13 -0000
-X-List-Received-Date: Fri, 14 Apr 2023 14:04:13 -0000
 
-This is a step towards supporting unified kernel images (UKI) in Grub.
+Extend the printf format specifier for pointers (%p) to accept a suffix
+specifier G to print GUIDs: %pG can be used to print grub_guid structs.
+This does not interfere with the -Wformat checking of gcc.  Note that
+the data type is not checked though (%p accepts void*).
 
-Add a new module named bli.  It implements a small but quite useful part
-of the Boot Loader Interface [0].  This interface uses EFI variables for
-communication between the boot loader and the operating system.
+Signed-off-by: Oliver Steffen <osteffen@redhat.com>
+---
+ grub-core/kern/misc.c | 81 ++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 60 insertions(+), 21 deletions(-)
 
-This module sets two EFI variables under the vendor GUID
-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f:
-
-- LoaderInfo: contains GRUB + <version number>.
-  This allows the running operating system to identify the boot loader
-  used during boot.
-
-- LoaderDevicePartUUID: contains the partition UUID of the
-  EFI System Partition (ESP). This is used by
-  systemd-gpt-auto-generator [1] to find the root partitions (and
-  others too), via partition type IDs [2]. This is especially useful for
-  UKIs, where the kernel command line is fixed and usually does not
-  contain any information about the root partition.
-
-This module is only available on EFI platforms.
-
-This series also unifies the GUID implementations and introduces a
-printf format specifier for them: %pG.
-
-[0] https://systemd.io/BOOT_LOADER_INTERFACE/
-[1] https://www.freedesktop.org/software/systemd/man/systemd-gpt-auto-generator.html
-[2] https://uapi-group.org/specifications/specs/discoverable_partitions_specification/
-
-v6:
-- Initialize the Boot Loader Interface on module load and remove the bli
-  command.
-- Extract code for grub_efi_set_variable_to_string()
-- Improve error messages in the bli module
-- Improve GUID printing code
-
-v5:
-- https://mail.gnu.org/archive/html/grub-devel/2023-03/msg00120.html
-- Replace more grub_*_guid with the new grub_guid struct
-
-v4:
-- https://mail.gnu.org/archive/html/grub-devel/2023-03/msg00058.html
-- Place grub_utf8_to_utf16_alloc() in kern/misc.c and use it in kern/efi.c
-- bli: rework partition GUID code, improve error reporting
-- Add documentation for the bli module
-- Address other comments
-
-v3:
-- https://mail.gnu.org/archive/html/grub-devel/2023-03/msg00008.html
-- Unify GUID implementations for GPT and EFI
-- Add printf format specifier for GUIDs, drop guid print function from
-  v2.
-- WIP/Please comment: Started extracting utf8->utf16 code.  Where should
-  this go?
-- Address other comments
-
-v2:
-- https://mail.gnu.org/archive/html/grub-devel/2023-02/msg00099.html
-- Addressed comments from Daniel
-- Added a print function for gpt guids`
-- Added integer overflow check in UTF16 conversion
-- Added config drop-in file that loads the module on EFI
-
-v1:
-- https://mail.gnu.org/archive/html/grub-devel/2023-01/msg00104.html
-
-Oliver Steffen (9):
-  efi: Add grub_efi_set_variable_with_attributes()
-  Unify GUID types
-  kern/misc: Add a format specifier GUIDs
-  grub-core: Make use of guid printf format specifier
-  types.h: Add GRUB_SSIZE_MAX
-  kern/misc, kern/efi: Extract UTF-8 to UTF-16 code
-  efi: Add grub_efi_set_variable_to_string()
-  Add a module for the Boot Loader Interface
-  util/grub.d: Activate bli module on EFI
-
- Makefile.util.def                    |   6 ++
- grub-core/Makefile.core.def          |   6 ++
- grub-core/commands/acpi.c            |   4 +-
- grub-core/commands/bli.c             | 122 +++++++++++++++++++++++++++
- grub-core/commands/efi/efifwsetup.c  |   4 +-
- grub-core/commands/efi/loadbios.c    |  14 +--
- grub-core/commands/efi/lsefi.c       |  17 +---
- grub-core/commands/efi/lsefisystab.c |  10 +--
- grub-core/commands/efi/lssal.c       |   4 +-
- grub-core/commands/efi/smbios.c      |  12 +--
- grub-core/commands/efi/tpm.c         |   6 +-
- grub-core/commands/probe.c           |  11 +--
- grub-core/disk/efi/efidisk.c         |   4 +-
- grub-core/disk/ldm.c                 |   2 +-
- grub-core/efiemu/i386/pc/cfgtables.c |   6 +-
- grub-core/efiemu/main.c              |   4 +-
- grub-core/efiemu/runtime/efiemu.c    |  14 +--
- grub-core/kern/efi/acpi.c            |  12 +--
- grub-core/kern/efi/efi.c             | 108 ++++++++++++------------
- grub-core/kern/efi/fdt.c             |   2 +-
- grub-core/kern/efi/init.c            |   2 +-
- grub-core/kern/efi/sb.c              |   4 +-
- grub-core/kern/misc.c                | 113 ++++++++++++++++++++-----
- grub-core/loader/efi/fdt.c           |   2 +-
- grub-core/loader/efi/linux.c         |   4 +-
- grub-core/loader/i386/xnu.c          |  13 +--
- grub-core/loader/ia64/efi/linux.c    |   2 +-
- grub-core/net/drivers/efi/efinet.c   |   4 +-
- grub-core/partmap/gpt.c              |   4 +-
- grub-core/term/efi/console.c         |   2 +-
- grub-core/term/efi/serial.c          |   2 +-
- grub-core/video/efi_gop.c            |   8 +-
- grub-core/video/efi_uga.c            |   2 +-
- include/grub/efi/api.h               |  69 ++++++---------
- include/grub/efi/efi.h               |  23 +++--
- include/grub/efiemu/efiemu.h         |  10 +--
- include/grub/efiemu/runtime.h        |   2 +-
- include/grub/gpt_partition.h         |  13 +--
- include/grub/misc.h                  |   3 +
- include/grub/types.h                 |  11 +++
- util/grub-install.c                  |   2 +-
- util/grub-probe.c                    |   2 +-
- util/grub.d/25_bli.in                |  24 ++++++
- 43 files changed, 444 insertions(+), 245 deletions(-)
- create mode 100644 grub-core/commands/bli.c
- create mode 100644 util/grub.d/25_bli.in
-
+diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
+index dfae4f9d7..eadb46988 100644
+--- a/grub-core/kern/misc.c
++++ b/grub-core/kern/misc.c
+@@ -24,6 +24,7 @@
+ #include <grub/term.h>
+ #include <grub/env.h>
+ #include <grub/i18n.h>
++#include <grub/types.h>
+ 
+ union printf_arg
+ {
+@@ -34,7 +35,8 @@ union printf_arg
+     {
+       INT, LONG, LONGLONG,
+       UNSIGNED_INT = 3, UNSIGNED_LONG, UNSIGNED_LONGLONG,
+-      STRING
++      STRING,
++      GUID
+     } type;
+   long long ll;
+ };
+@@ -772,6 +774,9 @@ parse_printf_arg_fmt (const char *fmt0, struct printf_args *args,
+       switch (c)
+ 	{
+ 	case 'p':
++	  if (*(fmt) == 'G')
++	    ++fmt;
++	  /* Fall through. */
+ 	case 'x':
+ 	case 'X':
+ 	case 'u':
+@@ -885,6 +890,10 @@ parse_printf_arg_fmt (const char *fmt0, struct printf_args *args,
+ 	    args->ptr[curn].type = UNSIGNED_LONGLONG;
+ 	  else
+ 	    args->ptr[curn].type = UNSIGNED_INT;
++	  if (*(fmt) == 'G') {
++	    args->ptr[curn].type = GUID;
++	    ++fmt;
++	  }
+ 	  break;
+ 	case 's':
+ 	  args->ptr[curn].type = STRING;
+@@ -926,6 +935,7 @@ parse_printf_args (const char *fmt0, struct printf_args *args, va_list args_in)
+ 	args->ptr[n].ll = va_arg (args_in, long long);
+ 	break;
+       case STRING:
++      case GUID:
+ 	if (sizeof (void *) == sizeof (long long))
+ 	  args->ptr[n].ll = va_arg (args_in, long long);
+ 	else
+@@ -943,6 +953,27 @@ write_char (char *str, grub_size_t *count, grub_size_t max_len, unsigned char ch
+   (*count)++;
+ }
+ 
++static void
++write_number (char *str, grub_size_t *count, grub_size_t max_len, grub_size_t format1,
++	     char rightfill, char zerofill, char c, long long value)
++{
++  char tmp[32];
++  const char *p = tmp;
++  grub_size_t len;
++  grub_size_t fill;
++
++  len = grub_lltoa (tmp, c, value) - tmp;
++  fill = len < format1 ? format1 - len : 0;
++  if (! rightfill)
++    while (fill--)
++      write_char (str, count, max_len, zerofill);
++  while (*p)
++    write_char (str, count, max_len, *p++);
++  if (rightfill)
++    while (fill--)
++      write_char (str, count, max_len, zerofill);
++}
++
+ static int
+ grub_vsnprintf_real (char *str, grub_size_t max_len, const char *fmt0,
+ 		     struct printf_args *args)
+@@ -1025,31 +1056,39 @@ grub_vsnprintf_real (char *str, grub_size_t max_len, const char *fmt0,
+       switch (c)
+ 	{
+ 	case 'p':
+-	  write_char (str, &count, max_len, '0');
+-	  write_char (str, &count, max_len, 'x');
+-	  c = 'x';
++	  if (*(fmt) == 'G')
++	    {
++	      ++fmt;
++	      grub_guid_t *guid = (grub_guid_t *) curarg;
++	      write_number (str, &count, max_len, 8, 0, '0', 'x', grub_le_to_cpu32 (guid->data1));
++	      write_char (str, &count, max_len, '-');
++	      write_number (str, &count, max_len, 4, 0, '0', 'x', grub_le_to_cpu16 (guid->data2));
++	      write_char (str, &count, max_len, '-');
++	      write_number (str, &count, max_len, 4, 0, '0', 'x', grub_le_to_cpu16 (guid->data3));
++	      write_char (str, &count, max_len, '-');
++	      write_number (str, &count, max_len, 2, 0, '0', 'x', guid->data4[0]);
++	      write_number (str, &count, max_len, 2, 0, '0', 'x', guid->data4[1]);
++	      write_char (str, &count, max_len, '-');
++	      write_number (str, &count, max_len, 2, 0, '0', 'x', guid->data4[2]);
++	      write_number (str, &count, max_len, 2, 0, '0', 'x', guid->data4[3]);
++	      write_number (str, &count, max_len, 2, 0, '0', 'x', guid->data4[4]);
++	      write_number (str, &count, max_len, 2, 0, '0', 'x', guid->data4[5]);
++	      write_number (str, &count, max_len, 2, 0, '0', 'x', guid->data4[6]);
++	      write_number (str, &count, max_len, 2, 0, '0', 'x', guid->data4[7]);
++	      break;
++	    }
++	  else
++	    {
++	      write_char (str, &count, max_len, '0');
++	      write_char (str, &count, max_len, 'x');
++	      c = 'x';
++	    }
+ 	  /* Fall through. */
+ 	case 'x':
+ 	case 'X':
+ 	case 'u':
+ 	case 'd':
+-	  {
+-	    char tmp[32];
+-	    const char *p = tmp;
+-	    grub_size_t len;
+-	    grub_size_t fill;
+-
+-	    len = grub_lltoa (tmp, c, curarg) - tmp;
+-	    fill = len < format1 ? format1 - len : 0;
+-	    if (! rightfill)
+-	      while (fill--)
+-		write_char (str, &count, max_len, zerofill);
+-	    while (*p)
+-	      write_char (str, &count, max_len, *p++);
+-	    if (rightfill)
+-	      while (fill--)
+-		write_char (str, &count, max_len, zerofill);
+-	  }
++	  write_number (str, &count, max_len, format1, rightfill, zerofill, c, curarg);
+ 	  break;
+ 
+ 	case 'c':
 -- 
 2.40.0
 
