@@ -1,48 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pnJyx-0000be-UR
-	for mharc-grub-devel@gnu.org; Fri, 14 Apr 2023 10:00:55 -0400
+	id 1pnK2B-0002mx-ME
+	for mharc-grub-devel@gnu.org; Fri, 14 Apr 2023 10:04:15 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pnJyq-0000W7-FP
- for grub-devel@gnu.org; Fri, 14 Apr 2023 10:00:50 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pnJym-0004BD-CF
- for grub-devel@gnu.org; Fri, 14 Apr 2023 10:00:45 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:53174 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2178724AbjDNOAK (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 14 Apr 2023 16:00:10 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Fri, 14 Apr 2023 16:00:04 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Oliver Steffen <osteffen@redhat.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Javier Martinez Canillas <javierm@redhat.com>,
- Glenn Washburn <development@efficientek.com>
-Subject: Re: [PATCH v5 8/8] util/grub.d: Activate bli module on EFI
-Message-ID: <20230414140004.5d7nnivpmt6zqmwi@tomti.i.net-space.pl>
-References: <20230330111813.480628-1-osteffen@redhat.com>
- <20230330111813.480628-9-osteffen@redhat.com>
- <20230405155653.szbw647g2i3g4mul@tomti.i.net-space.pl>
- <CA+bRGFpLiZOf7g+KL7Pv4KCFonTHzPGxAfg-akYe2+Zc2Y-Qcw@mail.gmail.com>
- <CA+bRGFrgYhQfdOmzeQoq3GsvzLiuBLU2F+GYgMfrRVUp08s-3w@mail.gmail.com>
+ (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
+ id 1pnK27-0002dl-4T
+ for grub-devel@gnu.org; Fri, 14 Apr 2023 10:04:12 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
+ id 1pnK25-0005E4-Dq
+ for grub-devel@gnu.org; Fri, 14 Apr 2023 10:04:10 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1681481047;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=HT3H/0yZGEeWQY9DJfDqEJxVKjqDaCd90erwYlnAv08=;
+ b=PEsBynH5Uycd+gUFN1rmINzlsd7QrTFoTVmlaq+E71qUIF3K+KsvmjsCT2kg3bNitgx3dk
+ PlgAnJQg5w1g1r7yzmuVIcXFtwcyac20doXInw75Q+JHzxxuZgOZOuOdMBw3Un43aH6gIJ
+ iY+y3jz/rtPDPTgOSDsLtrl8wQiPN4o=
+Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
+ [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-433-GxO7aEsoPIGL_kIPrCproQ-1; Fri, 14 Apr 2023 10:04:06 -0400
+X-MC-Unique: GxO7aEsoPIGL_kIPrCproQ-1
+Received: from smtp.corp.redhat.com (int-mx09.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.9])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 2C8AD3814595;
+ Fri, 14 Apr 2023 14:04:06 +0000 (UTC)
+Received: from osteffen-laptop.redhat.com (unknown [10.39.192.228])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 54013492C13;
+ Fri, 14 Apr 2023 14:04:05 +0000 (UTC)
+From: Oliver Steffen <osteffen@redhat.com>
+To: grub-devel@gnu.org
+Cc: Daniel Kiper <dkiper@net-space.pl>, Gerd Hoffmann <kraxel@redhat.com>,
+ Oliver Steffen <osteffen@redhat.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH v6 1/9] efi: Add grub_efi_set_variable_with_attributes()
+Date: Fri, 14 Apr 2023 16:03:54 +0200
+Message-Id: <20230414140402.198771-2-osteffen@redhat.com>
+In-Reply-To: <20230414140402.198771-1-osteffen@redhat.com>
+References: <20230414140402.198771-1-osteffen@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+X-Scanned-By: MIMEDefang 3.1 on 10.11.54.9
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CA+bRGFrgYhQfdOmzeQoq3GsvzLiuBLU2F+GYgMfrRVUp08s-3w@mail.gmail.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset="US-ASCII"; x-default=true
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=osteffen@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -56,102 +72,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Apr 2023 14:00:52 -0000
+X-List-Received-Date: Fri, 14 Apr 2023 14:04:13 -0000
 
-On Tue, Apr 11, 2023 at 05:51:42PM +0200, Oliver Steffen wrote:
-> On Tue, Apr 11, 2023 at 4:10 PM Oliver Steffen <osteffen@redhat.com> wrote:
->      On Wed, Apr 5, 2023 at 5:57 PM Daniel Kiper <dkiper@net-space.pl>
->      wrote:
->           On Thu, Mar 30, 2023 at 01:18:13PM +0200, Oliver Steffen
->           wrote:
->           > Add a new configuration drop-in file that loads the bli
->           module and runs
->           > the command if booting on the EFI platform.
->           >
->           > Signed-off-by: Oliver Steffen <osteffen@redhat.com>
->           > ---
->           >  Makefile.util.def     |  6 ++++++
->           >  util/grub.d/25_bli.in | 25 +++++++++++++++++++++++++
->           >  2 files changed, 31 insertions(+)
->           >  create mode 100644 util/grub.d/25_bli.in
->           >
->           > diff --git a/Makefile.util.def b/Makefile.util.def
->           > index beaef1168..d90e59b94 100644
->           > --- a/Makefile.util.def
->           > +++ b/Makefile.util.def
->           > @@ -510,6 +510,12 @@ script = {
->           >    condition = COND_HOST_LINUX;
->           >  };
->           >
->           > +script = {
->           > +  name = '25_bli';
->           > +  common = util/grub.d/25_bli.in;
->           > +  installdir = grubconf;
->           > +};
->           > +
->           >  script = {
->           >    name = '30_os-prober';
->           >    common = util/grub.d/30_os-prober.in;
->           > diff --git a/util/grub.d/25_bli.in b/util/grub.d/
->           25_bli.in
->           > new file mode 100644
->           > index 000000000..ba0f466f0
->           > --- /dev/null
->           > +++ b/util/grub.d/25_bli.in
->           > @@ -0,0 +1,25 @@
->           > +#!/usr/bin/sh
->           > +set -e
->           > +
->           > +# grub-mkconfig helper script.
->           > +# Copyright (C) 2023  Free Software Foundation, Inc.
->           > +#
->           > +# GRUB is free software: you can redistribute it and/or
->           modify
->           > +# it under the terms of the GNU General Public License
->           as published by
->           > +# the Free Software Foundation, either version 3 of the
->           License, or
->           > +# (at your option) any later version.
->           > +#
->           > +# GRUB is distributed in the hope that it will be
->           useful,
->           > +# but WITHOUT ANY WARRANTY; without even the implied
->           warranty of
->           > +# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. 
->           See the
->           > +# GNU General Public License for more details.
->           > +#
->           > +# You should have received a copy of the GNU General
->           Public License
->           > +# along with GRUB.  If not, see <http://www.gnu.org/
->           licenses/>.
->           > +
->           > +cat << EOF
->           > +if [ "\$grub_platform" = "efi" ]; then
->           > +  insmod bli
->           > +  bli
->
->           When I see this I question myself: do we really need a bli
->           command?
->           Why do not simplify things and do what is needed when
->           module is loaded?
->
->
->      We could do everything from the module init function.  But then this
->      module
->      does not provide a command anymore and probably should not live in
->      grub-core/commands.  Where should this go?
+Add a function to the EFI module that allows setting EFI variables
+with specific attributes.
 
-We do not have separate place for such modules. Everything goes to the
-grub-core/commands. E.g. the tpm module does not provide any commands
-and is in the grub-core/commands directory.
+This is useful for marking variables as volatile, for example.
 
-> Same for the documentation for it.  The manual does not have a "modules"
-> section.
+Signed-off-by: Oliver Steffen <osteffen@redhat.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+ grub-core/kern/efi/efi.c | 19 +++++++++++++------
+ include/grub/efi/efi.h   |  6 ++++++
+ 2 files changed, 19 insertions(+), 6 deletions(-)
 
-It does not need to be a part of "commands" section. I would just create
-a separate section for bli module. I expect it will be expanded in the
-future.
+diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+index cf49d6357..03abf5531 100644
+--- a/grub-core/kern/efi/efi.c
++++ b/grub-core/kern/efi/efi.c
+@@ -201,8 +201,8 @@ grub_efi_set_virtual_address_map (grub_efi_uintn_t memory_map_size,
+ }
+ 
+ grub_err_t
+-grub_efi_set_variable(const char *var, const grub_efi_guid_t *guid,
+-		      void *data, grub_size_t datasize)
++grub_efi_set_variable_with_attributes (const char *var, const grub_efi_guid_t *guid,
++		      void *data, grub_size_t datasize, grub_efi_uint32_t attributes)
+ {
+   grub_efi_status_t status;
+   grub_efi_runtime_services_t *r;
+@@ -219,10 +219,7 @@ grub_efi_set_variable(const char *var, const grub_efi_guid_t *guid,
+ 
+   r = grub_efi_system_table->runtime_services;
+ 
+-  status = efi_call_5 (r->set_variable, var16, guid,
+-		       (GRUB_EFI_VARIABLE_NON_VOLATILE
+-			| GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS
+-			| GRUB_EFI_VARIABLE_RUNTIME_ACCESS),
++  status = efi_call_5 (r->set_variable, var16, guid, attributes,
+ 		       datasize, data);
+   grub_free (var16);
+   if (status == GRUB_EFI_SUCCESS)
+@@ -231,6 +228,16 @@ grub_efi_set_variable(const char *var, const grub_efi_guid_t *guid,
+   return grub_error (GRUB_ERR_IO, "could not set EFI variable `%s'", var);
+ }
+ 
++grub_err_t
++grub_efi_set_variable (const char *var, const grub_efi_guid_t *guid,
++		      void *data, grub_size_t datasize)
++{
++  return grub_efi_set_variable_with_attributes (var, guid, data, datasize, 
++			GRUB_EFI_VARIABLE_NON_VOLATILE
++			| GRUB_EFI_VARIABLE_BOOTSERVICE_ACCESS
++			| GRUB_EFI_VARIABLE_RUNTIME_ACCESS);
++}
++
+ grub_efi_status_t
+ grub_efi_get_variable_with_attributes (const char *var,
+ 				       const grub_efi_guid_t *guid,
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index 444bf5b0b..339989c53 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -98,6 +98,12 @@ grub_efi_status_t EXPORT_FUNC (grub_efi_get_variable) (const char *variable,
+ 						       grub_size_t *datasize_out,
+ 						       void **data_out);
+ grub_err_t
++EXPORT_FUNC (grub_efi_set_variable_with_attributes) (const char *var,
++				     const grub_efi_guid_t *guid,
++				     void *data,
++				     grub_size_t datasize,
++				     grub_efi_uint32_t attributes);
++grub_err_t
+ EXPORT_FUNC (grub_efi_set_variable) (const char *var,
+ 				     const grub_efi_guid_t *guid,
+ 				     void *data,
+-- 
+2.40.0
 
-Daniel
 
