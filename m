@@ -1,48 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pnK2Q-0002st-KO
+	id 1pnK2Q-0002t7-Ov
 	for mharc-grub-devel@gnu.org; Fri, 14 Apr 2023 10:04:30 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1pnK2C-0002na-DX
- for grub-devel@gnu.org; Fri, 14 Apr 2023 10:04:17 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ id 1pnK2F-0002oS-Px
+ for grub-devel@gnu.org; Fri, 14 Apr 2023 10:04:20 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1pnK2A-0005FI-H5
- for grub-devel@gnu.org; Fri, 14 Apr 2023 10:04:16 -0400
+ id 1pnK2E-0005Fo-0U
+ for grub-devel@gnu.org; Fri, 14 Apr 2023 10:04:19 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1681481053;
+ s=mimecast20190719; t=1681481056;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=K7YhIfxgHCvbagkMtt848qDOxBAG7rJzCkGItDdPtdg=;
- b=PqQmg+HbyboJyyp/JX2265IFSlVVwzbESdoh6yVvIKhCh5UWBe9bkDqpIZNuOFHGSnpXIt
- qmzEaFdUoHWUxkVGll0hDBCQkripvcinXFC9VvXpPRg3F+qGj1KAhyfjKp2HA4TX1g8pha
- 3liat4Sag4ymOi5W6h7tfk07lzhhPgE=
-Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
- [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=u7nmQ/LMiEznnmkb1d36u0A2r+HGSfQfGs4YrNk3yVA=;
+ b=Fe7rt33ybQ1AM44JalzXI8YxDQ6yoGFUmPxUiTf+ilCNDRbIwJyKULkcw0LR3Vb77W3DDp
+ SzLrsY6kFr21nhostX5eIP1hJLABGaJXXJwxLPtUTVRrnJZKFYWWkks3VAhOKTxtSaTkIO
+ dPxF9GrVCNJqQA0XGT/72oBbrb4NWe0=
+Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
+ [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-176-5vDfbOGzNDShNHAnI7W1QA-1; Fri, 14 Apr 2023 10:04:09 -0400
-X-MC-Unique: 5vDfbOGzNDShNHAnI7W1QA-1
+ us-mta-315-CmgsMvFFOEWFcMsq-kkIBw-1; Fri, 14 Apr 2023 10:04:14 -0400
+X-MC-Unique: CmgsMvFFOEWFcMsq-kkIBw-1
 Received: from smtp.corp.redhat.com (int-mx09.intmail.prod.int.rdu2.redhat.com
  [10.11.54.9])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 8DB02101A552;
- Fri, 14 Apr 2023 14:04:09 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 738581C09517;
+ Fri, 14 Apr 2023 14:04:14 +0000 (UTC)
 Received: from osteffen-laptop.redhat.com (unknown [10.39.192.228])
- by smtp.corp.redhat.com (Postfix) with ESMTP id B9F7D492C13;
- Fri, 14 Apr 2023 14:04:08 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id BB54C492C14;
+ Fri, 14 Apr 2023 14:04:13 +0000 (UTC)
 From: Oliver Steffen <osteffen@redhat.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, Gerd Hoffmann <kraxel@redhat.com>,
- Oliver Steffen <osteffen@redhat.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v6 4/9] grub-core: Make use of guid printf format specifier
-Date: Fri, 14 Apr 2023 16:03:57 +0200
-Message-Id: <20230414140402.198771-5-osteffen@redhat.com>
+ Oliver Steffen <osteffen@redhat.com>
+Subject: [PATCH v6 9/9] util/grub.d: Activate bli module on EFI
+Date: Fri, 14 Apr 2023 16:04:02 +0200
+Message-Id: <20230414140402.198771-10-osteffen@redhat.com>
 In-Reply-To: <20230414140402.198771-1-osteffen@redhat.com>
 References: <20230414140402.198771-1-osteffen@redhat.com>
 MIME-Version: 1.0
@@ -51,7 +50,7 @@ X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=osteffen@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=osteffen@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -72,150 +71,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Apr 2023 14:04:19 -0000
+X-List-Received-Date: Fri, 14 Apr 2023 14:04:20 -0000
 
-Use the new printf format specifier %pG.
-
-Fixes the text representation of GUIDs in the output of the lsefisystab
-command.
+Add a new configuration drop-in file that loads the bli module and runs
+the command if booting on the EFI platform.
 
 Signed-off-by: Oliver Steffen <osteffen@redhat.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/commands/efi/lsefi.c       | 13 +------------
- grub-core/commands/efi/lsefisystab.c |  6 +-----
- grub-core/commands/probe.c           |  9 +--------
- grub-core/kern/efi/efi.c             | 28 ++--------------------------
- grub-core/loader/i386/xnu.c          |  9 ++-------
- 5 files changed, 7 insertions(+), 58 deletions(-)
+ Makefile.util.def     |  6 ++++++
+ util/grub.d/25_bli.in | 24 ++++++++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 util/grub.d/25_bli.in
 
-diff --git a/grub-core/commands/efi/lsefi.c b/grub-core/commands/efi/lsefi.c
-index ff3e71a91..f9c18df2b 100644
---- a/grub-core/commands/efi/lsefi.c
-+++ b/grub-core/commands/efi/lsefi.c
-@@ -123,18 +123,7 @@ grub_cmd_lsefi (grub_command_t cmd __attribute__ ((unused)),
- 	  if (k < ARRAY_SIZE (known_protocols))
- 	    grub_printf ("  %s\n", known_protocols[k].name);
- 	  else
--	    grub_printf ("  %08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x\n",
--			 protocols[j]->data1,
--			 protocols[j]->data2,
--			 protocols[j]->data3,
--			 (unsigned) protocols[j]->data4[0],
--			 (unsigned) protocols[j]->data4[1],
--			 (unsigned) protocols[j]->data4[2],
--			 (unsigned) protocols[j]->data4[3],
--			 (unsigned) protocols[j]->data4[4],
--			 (unsigned) protocols[j]->data4[5],
--			 (unsigned) protocols[j]->data4[6],
--			 (unsigned) protocols[j]->data4[7]);
-+	    grub_printf ("  %pG\n", protocols[j]);
- 	}
+diff --git a/Makefile.util.def b/Makefile.util.def
+index beaef1168..d90e59b94 100644
+--- a/Makefile.util.def
++++ b/Makefile.util.def
+@@ -510,6 +510,12 @@ script = {
+   condition = COND_HOST_LINUX;
+ };
  
-     }
-diff --git a/grub-core/commands/efi/lsefisystab.c b/grub-core/commands/efi/lsefisystab.c
-index eff8c41f3..79ccee12a 100644
---- a/grub-core/commands/efi/lsefisystab.c
-+++ b/grub-core/commands/efi/lsefisystab.c
-@@ -96,11 +96,7 @@ grub_cmd_lsefisystab (struct grub_command *cmd __attribute__ ((unused)),
- 
-       grub_printf ("%p  ", t->vendor_table);
- 
--      grub_printf ("%08x-%04x-%04x-",
--		   t->vendor_guid.data1, t->vendor_guid.data2,
--		   t->vendor_guid.data3);
--      for (j = 0; j < 8; j++)
--	grub_printf ("%02x", t->vendor_guid.data4[j]);
-+      grub_printf ("%pG", &t->vendor_guid);
- 
-       for (j = 0; j < ARRAY_SIZE (guid_mappings); j++)
- 	if (grub_memcmp (&guid_mappings[j].guid, &t->vendor_guid,
-diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c
-index cc8c05586..5aa192957 100644
---- a/grub-core/commands/probe.c
-+++ b/grub-core/commands/probe.c
-@@ -130,14 +130,7 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int argc, char **args)
- 		  return grub_errno;
- 		}
- 	      guid = &entry.guid;
--	      grub_snprintf (val, sizeof(val),
--			     "%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
--			     grub_le_to_cpu32 (guid->data1),
--			     grub_le_to_cpu16 (guid->data2),
--			     grub_le_to_cpu16 (guid->data3),
--			     guid->data4[0], guid->data4[1], guid->data4[2],
--			     guid->data4[3], guid->data4[4], guid->data4[5],
--			     guid->data4[6], guid->data4[7]);
-+	      grub_snprintf (val, sizeof(val), "%pG", guid);
- 	    }
- 	  else if (grub_strcmp(dev->disk->partition->partmap->name, "msdos") == 0)
- 	    {
-diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index 21540b739..8df861a59 100644
---- a/grub-core/kern/efi/efi.c
-+++ b/grub-core/kern/efi/efi.c
-@@ -544,20 +544,7 @@ static void
- dump_vendor_path (const char *type, grub_efi_vendor_device_path_t *vendor)
- {
-   grub_uint32_t vendor_data_len = vendor->header.length - sizeof (*vendor);
--  grub_printf ("/%sVendor(%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x)[%x: ",
--	       type,
--	       (unsigned) vendor->vendor_guid.data1,
--	       (unsigned) vendor->vendor_guid.data2,
--	       (unsigned) vendor->vendor_guid.data3,
--	       (unsigned) vendor->vendor_guid.data4[0],
--	       (unsigned) vendor->vendor_guid.data4[1],
--	       (unsigned) vendor->vendor_guid.data4[2],
--	       (unsigned) vendor->vendor_guid.data4[3],
--	       (unsigned) vendor->vendor_guid.data4[4],
--	       (unsigned) vendor->vendor_guid.data4[5],
--	       (unsigned) vendor->vendor_guid.data4[6],
--	       (unsigned) vendor->vendor_guid.data4[7],
--	       vendor_data_len);
-+  grub_printf ("/%sVendor(%pG)[%x: ", type, &vendor->vendor_guid, vendor_data_len);
-   if (vendor->header.length > sizeof (*vendor))
-     {
-       grub_uint32_t i;
-@@ -928,18 +915,7 @@ grub_efi_print_device_path (grub_efi_device_path_t *dp)
- 	      {
- 		grub_efi_protocol_device_path_t *proto
- 		  = (grub_efi_protocol_device_path_t *) dp;
--		grub_printf ("/Protocol(%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x)",
--			     (unsigned) proto->guid.data1,
--			     (unsigned) proto->guid.data2,
--			     (unsigned) proto->guid.data3,
--			     (unsigned) proto->guid.data4[0],
--			     (unsigned) proto->guid.data4[1],
--			     (unsigned) proto->guid.data4[2],
--			     (unsigned) proto->guid.data4[3],
--			     (unsigned) proto->guid.data4[4],
--			     (unsigned) proto->guid.data4[5],
--			     (unsigned) proto->guid.data4[6],
--			     (unsigned) proto->guid.data4[7]);
-+		grub_printf ("/Protocol(%pG)",&proto->guid);
- 	      }
- 	      break;
- 	    default:
-diff --git a/grub-core/loader/i386/xnu.c b/grub-core/loader/i386/xnu.c
-index 93ba4476d..4e31ce99a 100644
---- a/grub-core/loader/i386/xnu.c
-+++ b/grub-core/loader/i386/xnu.c
-@@ -726,13 +726,8 @@ grub_cpu_xnu_fill_devicetree (grub_uint64_t *fsbfreq_out)
- #endif
- 
-       /* The name of key for new table. */
--      grub_snprintf (guidbuf, sizeof (guidbuf), "%08x-%04x-%04x-%02x%02x-",
--		     guid.data1, guid.data2, guid.data3, guid.data4[0],
--		     guid.data4[1]);
--      for (j = 2; j < 8; j++)
--	grub_snprintf (guidbuf + grub_strlen (guidbuf),
--		       sizeof (guidbuf) - grub_strlen (guidbuf),
--		       "%02x", guid.data4[j]);
-+      grub_snprintf (guidbuf, sizeof (guidbuf), "%pG", &guid);
++script = {
++  name = '25_bli';
++  common = util/grub.d/25_bli.in;
++  installdir = grubconf;
++};
 +
-       /* For some reason GUID has to be in uppercase. */
-       for (j = 0; guidbuf[j] ; j++)
- 	if (guidbuf[j] >= 'a' && guidbuf[j] <= 'f')
+ script = {
+   name = '30_os-prober';
+   common = util/grub.d/30_os-prober.in;
+diff --git a/util/grub.d/25_bli.in b/util/grub.d/25_bli.in
+new file mode 100644
+index 000000000..6e4538716
+--- /dev/null
++++ b/util/grub.d/25_bli.in
+@@ -0,0 +1,24 @@
++#!/usr/bin/sh
++set -e
++
++# grub-mkconfig helper script.
++# Copyright (C) 2023  Free Software Foundation, Inc.
++#
++# GRUB is free software: you can redistribute it and/or modify
++# it under the terms of the GNU General Public License as published by
++# the Free Software Foundation, either version 3 of the License, or
++# (at your option) any later version.
++#
++# GRUB is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++
++cat << EOF
++if [ "\$grub_platform" = "efi" ]; then
++  insmod bli
++fi
++EOF
 -- 
 2.40.0
 
