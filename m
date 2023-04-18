@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pok5C-00034N-R5
-	for mharc-grub-devel@gnu.org; Tue, 18 Apr 2023 08:05:14 -0400
+	id 1pok5W-0003Cy-2A
+	for mharc-grub-devel@gnu.org; Tue, 18 Apr 2023 08:05:34 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1pok5A-000342-Sq
- for grub-devel@gnu.org; Tue, 18 Apr 2023 08:05:12 -0400
+ id 1pok5T-0003Ab-Mx
+ for grub-devel@gnu.org; Tue, 18 Apr 2023 08:05:32 -0400
 Received: from mail.loongson.cn ([114.242.206.163] helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1pok58-0006g0-It
- for grub-devel@gnu.org; Tue, 18 Apr 2023 08:05:12 -0400
+ (envelope-from <wuxiaotian@loongson.cn>) id 1pok5P-0006mQ-Sq
+ for grub-devel@gnu.org; Tue, 18 Apr 2023 08:05:30 -0400
 Received: from loongson.cn (unknown [10.40.24.15])
- by gateway (Coremail) with SMTP id _____8BxPNp0hz5kqm4eAA--.36143S3;
- Tue, 18 Apr 2023 20:05:08 +0800 (CST)
+ by gateway (Coremail) with SMTP id _____8CxztqEhz5kz24eAA--.35754S3;
+ Tue, 18 Apr 2023 20:05:24 +0800 (CST)
 Received: from loongson-pc.loongson.cn (unknown [10.40.24.15])
  by localhost.localdomain (Coremail) with SMTP id
- AQAAf8Ax17xVhz5k+vAsAA--.51359S5; 
- Tue, 18 Apr 2023 20:05:07 +0800 (CST)
+ AQAAf8Ax17xVhz5k+vAsAA--.51359S8; 
+ Tue, 18 Apr 2023 20:05:24 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
 Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
  ardb@kernel.org, chenhuacai@kernel.org, atishp@rivosinc.com,
- Xiaotian Wu <wuxiaotian@loongson.cn>, Zhou Yang <zhouyang@loongson.cn>,
- Sun Haiyong <sunhaiyong@loongson.cn>
-Subject: [PATCH v15 03/10] LoongArch: Add setjmp implementation
-Date: Tue, 18 Apr 2023 20:04:10 +0800
-Message-Id: <20230418120417.20398-4-wuxiaotian@loongson.cn>
+ Xiaotian Wu <wuxiaotian@loongson.cn>
+Subject: [PATCH v15 06/10] LoongArch: Add support for ELF psABI v2.00
+ relocations
+Date: Tue, 18 Apr 2023 20:04:13 +0800
+Message-Id: <20230418120417.20398-7-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.20.1
 In-Reply-To: <20230418120417.20398-1-wuxiaotian@loongson.cn>
 References: <20230418120417.20398-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8Ax17xVhz5k+vAsAA--.51359S5
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAFCGQ9NvoaiAAAsL
-X-Coremail-Antispam: 1Uk129KBjvJXoWxXFyxKF15Kr1xAFyDXrW7XFb_yoWrWF18pF
- W3uFWfKF4kG347AFWfJF17Xr13CFyfuFy7Xay3Ka1j9r17JF18Jrn3tF13Ka93Xw4a9FWY
- vF1Ika45WF1kZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+X-CM-TRANSID: AQAAf8Ax17xVhz5k+vAsAA--.51359S8
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAFCGQ9NvoajwAAsM
+X-Coremail-Antispam: 1Uk129KBjvJXoWfGF1DKryrWrW5tr43AFyDAwb_yoWkWF4xpr
+ sFvFyfKr4kJFy7Gws7tFyrZa15Zws7urW7ta4aqw4kCr4Iqry8JFWUJFyIyFWUuw4jyFy0
+ vw1xurW8ua1kXw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
  qI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUIcSsGvfJTRUUU
- b28YFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20xvaj40_Wr0E3s
- 1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xv
+ b7AYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20xvaj40_Wr0E3s
+ 1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xv
  wVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwA2z4
- x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4UJVWxJr1l
- e2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2
- IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE14v26r4j6F4U
- McvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x0EwIxGrwCFx2
- IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v2
- 6r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67
- AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IY
- s7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr
- 0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07josjUUUUUU=
+ x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26F4UJVW0owAS
+ 0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0V
+ AKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWrXVW3AwAv7VC2z280aVAFwI0_Gr0_Cr1l
+ Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxAIw28IcxkI7VAKI48JMxC20s
+ 026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+ JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+ v26ryj6F1UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
+ j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+ W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU04v3UUUUUU==
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
@@ -68,142 +68,337 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Apr 2023 12:05:13 -0000
+X-List-Received-Date: Tue, 18 Apr 2023 12:05:32 -0000
 
-This patch adds a setjmp implementation for LoongArch.
+A new set of relocation types was added in the LoongArch ELF psABI v2.00
+spec [1][2] to replace the stack-based scheme in v1.00. Toolchain
+support is available from binutils 2.40 and gcc 13 onwards.
 
-Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
-Signed-off-by: Sun Haiyong <sunhaiyong@loongson.cn>
+This patch adds support for the new relocation types, that are simpler
+to handle (in particular, stack operations are gone). Support for the
+v1.00 relocs are kept for now, for compatibility with older toolchains.
+
+[1]: https://github.com/loongson/LoongArch-Documentation/pull/57
+[2]: https://loongson.github.io/LoongArch-Documentation/LoongArch-ELF-ABI-EN.html#_appendix_revision_history
+
 Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
 ---
- grub-core/lib/loongarch64/setjmp.S | 69 ++++++++++++++++++++++++++++++
- grub-core/lib/setjmp.S             |  2 +
- include/grub/loongarch64/setjmp.h  | 27 ++++++++++++
- 3 files changed, 98 insertions(+)
- create mode 100644 grub-core/lib/loongarch64/setjmp.S
- create mode 100644 include/grub/loongarch64/setjmp.h
+ configure.ac                           | 15 +++++++
+ grub-core/kern/loongarch64/dl.c        | 54 +++++++++++++++++++++--
+ grub-core/kern/loongarch64/dl_helper.c | 59 ++++++++++++++++++++++++++
+ include/grub/elf.h                     |  7 +++
+ include/grub/loongarch64/reloc.h       |  6 +++
+ util/grub-mkimagexx.c                  | 49 ++++++++++++++++++++-
+ util/grub-module-verifier.c            |  7 +++
+ 7 files changed, 193 insertions(+), 4 deletions(-)
 
-diff --git a/grub-core/lib/loongarch64/setjmp.S b/grub-core/lib/loongarch64/setjmp.S
-new file mode 100644
-index 000000000..41d58f569
---- /dev/null
-+++ b/grub-core/lib/loongarch64/setjmp.S
-@@ -0,0 +1,69 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
+diff --git a/configure.ac b/configure.ac
+index ca42ff8f7..1ded95ca3 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -860,6 +860,21 @@ if ( test "x$target_cpu" = xi386 || test "x$target_cpu" = xx86_64 ); then
+   fi
+ fi
+ 
++if test "x$target_cpu" = xloongarch64; then
++  AC_CACHE_CHECK([whether _mno_explicit_relocs works], [grub_cv_cc_mno_explicit_relocs], [
++    CFLAGS="$TARGET_CFLAGS -mno-explicit-relocs -Werror"
++    AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
++	[grub_cv_cc_mno_explicit_relocs=yes],
++	[grub_cv_cc_mno_explicit_relocs=no])
++  ])
++  if test "x$grub_cv_cc_mno_explicit_relocs" = xyes; then
++    TARGET_CFLAGS="$TARGET_CFLAGS -mno-explicit-relocs -fno-plt"
++    TARGET_CCASFLAGS="$TARGET_CCASFLAGS -mno-explicit-relocs -fno-plt"
++  fi
++  TARGET_CFLAGS="$TARGET_CFLAGS -Wa,-mla-global-with-abs"
++  TARGET_CCASFLAGS="$TARGET_CCASFLAGS -Wa,-mla-global-with-abs"
++fi
 +
-+#include <grub/dl.h>
+ # GRUB doesn't use float or doubles at all. Yet some toolchains may decide
+ # that floats are a good fit to run instead of what's written in the code.
+ # Given that floating point unit is disabled (if present to begin with)
+diff --git a/grub-core/kern/loongarch64/dl.c b/grub-core/kern/loongarch64/dl.c
+index 3a6aa91cd..47196a219 100644
+--- a/grub-core/kern/loongarch64/dl.c
++++ b/grub-core/kern/loongarch64/dl.c
+@@ -58,7 +58,7 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
+        rel = (Elf_Rel *) ((char *) rel + s->sh_entsize))
+     {
+       Elf_Sym *sym;
+-      grub_uint64_t *place;
++      void *place;
+       grub_uint64_t sym_addr;
+ 
+       if (rel->r_offset >= seg->size)
+@@ -72,12 +72,19 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
+       if (s->sh_type == SHT_RELA)
+ 	sym_addr += ((Elf_Rela *) rel)->r_addend;
+ 
+-      place = (grub_uint64_t *) ((grub_addr_t)seg->addr + rel->r_offset);
++      place = (void *) ((grub_addr_t)seg->addr + rel->r_offset);
+ 
+       switch (ELF_R_TYPE (rel->r_info))
+ 	{
+ 	case R_LARCH_64:
+-	  *place = sym_addr;
++	  {
++	    grub_uint64_t *abs_place = place;
 +
-+	.file	"setjmp.S"
++	    grub_dprintf ("dl", "reloc_abs64 %p => 0x%016llx, %p\n",
++			  place, (unsigned long long) sym_addr, abs_place);
 +
-+GRUB_MOD_LICENSE "GPLv3+"
++	    *abs_place += (grub_uint64_t) sym_addr;
++	  }
+ 	  break;
+ 	case R_LARCH_MARK_LA:
+ 	  break;
+@@ -85,6 +92,47 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
+ 	case R_LARCH_SOP_PUSH_PLT_PCREL:
+ 	  grub_loongarch64_sop_push (&stack, sym_addr - (grub_uint64_t)place);
+ 	  break;
++	case R_LARCH_B26:
++	  {
++	    grub_uint32_t *abs_place = place;
++	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
 +
-+	.text
++	    grub_loongarch64_b26 (abs_place, off);
++	  }
++	  break;
++	case R_LARCH_ABS_HI20:
++	  {
++	    grub_uint32_t *abs_place = place;
++	    grub_loongarch64_xxx_hi20 (abs_place, sym_addr);
++	  }
++	  break;
++	case R_LARCH_ABS64_LO20:
++	  {
++	    grub_uint32_t *abs_place = place;
++	    grub_loongarch64_xxx64_lo20 (abs_place, sym_addr);
++	  }
++	  break;
++	case R_LARCH_ABS64_HI12:
++	  {
++	    grub_uint32_t *abs_place = place;
++	    grub_loongarch64_xxx64_hi12 (abs_place, sym_addr);
++	  }
++	  break;
++	case R_LARCH_PCALA_HI20:
++	  {
++	    grub_uint32_t *abs_place = place;
++	    grub_int32_t off = (((sym_addr + 0x800) & ~0xfffULL) - ((grub_addr_t)place & ~0xfffULL));
 +
-+/*
-+ * int grub_setjmp (jmp_buf env)
-+ */
-+FUNCTION(grub_setjmp)
-+	st.d $s0, $a0, 0x0
-+	st.d $s1, $a0, 0x8
-+	st.d $s2, $a0, 0x10
-+	st.d $s3, $a0, 0x18
-+	st.d $s4, $a0, 0x20
-+	st.d $s5, $a0, 0x28
-+	st.d $s6, $a0, 0x30
-+	st.d $s7, $a0, 0x38
-+	st.d $s8, $a0, 0x40
-+	st.d $fp, $a0, 0x48
-+	st.d $sp, $a0, 0x50
-+	st.d $ra, $a0, 0x58
++	    grub_loongarch64_xxx_hi20 (abs_place, off);
++	  }
++	  break;
++	case R_LARCH_ABS_LO12:
++	case R_LARCH_PCALA_LO12:
++	  {
++	    grub_uint32_t *abs_place = place;
++	    grub_loongarch64_xxx_lo12 (abs_place, sym_addr);
++	  }
++	  break;
+ 	GRUB_LOONGARCH64_RELOCATION (&stack, place, sym_addr)
+ 	default:
+ 	  {
+diff --git a/grub-core/kern/loongarch64/dl_helper.c b/grub-core/kern/loongarch64/dl_helper.c
+index 627d1fff2..c15cd739f 100644
+--- a/grub-core/kern/loongarch64/dl_helper.c
++++ b/grub-core/kern/loongarch64/dl_helper.c
+@@ -200,3 +200,62 @@ grub_loongarch64_sop_32_s_0_10_10_16_s2 (grub_loongarch64_stack_t stack,
+   *place =(*place) | (((a >> 2) & 0xffff) << 10);
+   *place =(*place) | ((a >> 18) & 0x3ff);
+ }
 +
-+	move $a0, $zero
-+	jr   $ra
++void grub_loongarch64_b26 (grub_uint32_t *place, grub_int64_t offset)
++{
++  grub_uint32_t val;
++  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfc000000);
 +
-+/*
-+ * void grub_longjmp (jmp_buf env, int val)
-+ */
-+FUNCTION(grub_longjmp)
-+	ld.d $s0, $a0, 0x0
-+	ld.d $s1, $a0, 0x8
-+	ld.d $s2, $a0, 0x10
-+	ld.d $s3, $a0, 0x18
-+	ld.d $s4, $a0, 0x20
-+	ld.d $s5, $a0, 0x28
-+	ld.d $s6, $a0, 0x30
-+	ld.d $s7, $a0, 0x38
-+	ld.d $s8, $a0, 0x40
-+	ld.d $fp, $a0, 0x48
-+	ld.d $sp, $a0, 0x50
-+	ld.d $ra, $a0, 0x58
++  grub_dprintf ("dl", "  reloc_xxxx64 %p %c= 0x%llx\n",
++		place, offset > 0 ? '+' : '-',
++		offset < 0 ? (long long) -(unsigned long long) offset : offset);
 +
-+	/* Return 1 if passed 0, otherwise returns the value in place. */
-+	li.w $a0, 1
-+	beqz $a1, 1f
-+	move $a0, $a1
-+1:
-+	jr   $ra
-diff --git a/grub-core/lib/setjmp.S b/grub-core/lib/setjmp.S
-index 9c8721088..ffb26df79 100644
---- a/grub-core/lib/setjmp.S
-+++ b/grub-core/lib/setjmp.S
-@@ -19,6 +19,8 @@
- #include "./arm/setjmp.S"
- #elif defined(__aarch64__)
- #include "./arm64/setjmp.S"
-+#elif defined(__loongarch_lp64)
-+#include "./loongarch64/setjmp.S"
- #elif defined(__riscv)
- #include "./riscv/setjmp.S"
- #else
-diff --git a/include/grub/loongarch64/setjmp.h b/include/grub/loongarch64/setjmp.h
-new file mode 100644
-index 000000000..cb3e17763
---- /dev/null
-+++ b/include/grub/loongarch64/setjmp.h
-@@ -0,0 +1,27 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
++  val = ((offset >> 18) & 0x3ff) | (((offset >> 2) & 0xffff) << 10);
 +
-+#ifndef GRUB_SETJMP_CPU_HEADER
-+#define GRUB_SETJMP_CPU_HEADER	1
++  *place &= insmask;
++  *place |= grub_cpu_to_le32 (val) & ~insmask;
++}
 +
-+typedef grub_uint64_t grub_jmp_buf[12];
++void grub_loongarch64_xxx_hi20 (grub_uint32_t *place, grub_int64_t offset)
++{
++  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfe00001f);
++  grub_uint32_t val;
 +
-+int grub_setjmp (grub_jmp_buf env) RETURNS_TWICE;
-+void grub_longjmp (grub_jmp_buf env, int val) __attribute__ ((noreturn));
++  offset >>= 12;
++  val = ((offset & 0xfffff) << 5);
 +
-+#endif /* ! GRUB_SETJMP_CPU_HEADER */
++  *place &= insmask;
++  *place |= grub_cpu_to_le32 (val) & ~insmask;
++}
++
++void grub_loongarch64_xxx_lo12 (grub_uint32_t *place, grub_int64_t offset)
++{
++  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xffc003ff);
++
++  *place &= insmask;
++  *place |= grub_cpu_to_le32 (offset << 10) & ~insmask;
++}
++
++void grub_loongarch64_xxx64_hi12 (grub_uint32_t *place, grub_int64_t offset)
++{
++  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xffc003ff);
++  grub_uint32_t val;
++
++  offset >>= 52;
++  val = ((offset & 0xfff) << 10);
++
++  *place &= insmask;
++  *place |= grub_cpu_to_le32 (val) & ~insmask;
++}
++
++void grub_loongarch64_xxx64_lo20 (grub_uint32_t *place, grub_int64_t offset)
++{
++  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfe00001f);
++  grub_uint32_t val;
++
++  offset >>= 32;
++  val = ((offset & 0xfffff) << 5);
++
++  *place &= insmask;
++  *place |= grub_cpu_to_le32 (val) & ~insmask;
++}
+diff --git a/include/grub/elf.h b/include/grub/elf.h
+index c36d7dab2..bd313a70b 100644
+--- a/include/grub/elf.h
++++ b/include/grub/elf.h
+@@ -2558,6 +2558,13 @@ typedef Elf32_Addr Elf32_Conflict;
+ #define R_LARCH_SOP_POP_32_S_5_20	      43
+ #define R_LARCH_SOP_POP_32_S_0_5_10_16_S2     44
+ #define R_LARCH_SOP_POP_32_S_0_10_10_16_S2    45
++#define R_LARCH_B26			      66
++#define R_LARCH_ABS_HI20		      67
++#define R_LARCH_ABS_LO12		      68
++#define R_LARCH_ABS64_LO20		      69
++#define R_LARCH_ABS64_HI12		      70
++#define R_LARCH_PCALA_HI20		      71
++#define R_LARCH_PCALA_LO12		      72
+ 
+ extern grub_err_t grub_elf32_get_shnum (Elf32_Ehdr *e, Elf32_Shnum *shnum);
+ extern grub_err_t grub_elf32_get_shstrndx (Elf32_Ehdr *e, Elf32_Word *shstrndx);
+diff --git a/include/grub/loongarch64/reloc.h b/include/grub/loongarch64/reloc.h
+index 0b7d66ddc..2106ba22c 100644
+--- a/include/grub/loongarch64/reloc.h
++++ b/include/grub/loongarch64/reloc.h
+@@ -57,6 +57,12 @@ void grub_loongarch64_sop_32_s_0_5_10_16_s2  (grub_loongarch64_stack_t stack,
+ void grub_loongarch64_sop_32_s_0_10_10_16_s2 (grub_loongarch64_stack_t stack,
+ 					      grub_uint64_t *place);
+ 
++void grub_loongarch64_b26	  (grub_uint32_t *place, grub_int64_t offset);
++void grub_loongarch64_xxx_hi20	  (grub_uint32_t *place, grub_int64_t offset);
++void grub_loongarch64_xxx_lo12	  (grub_uint32_t *place, grub_int64_t offset);
++void grub_loongarch64_xxx64_hi12  (grub_uint32_t *place, grub_int64_t offset);
++void grub_loongarch64_xxx64_lo20  (grub_uint32_t *place, grub_int64_t offset);
++
+ #define GRUB_LOONGARCH64_RELOCATION(STACK, PLACE, OFFSET)	\
+   case R_LARCH_SOP_PUSH_ABSOLUTE:				\
+     grub_loongarch64_sop_push (STACK, OFFSET);			\
+diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
+index 76d07fe33..e7d5bc631 100644
+--- a/util/grub-mkimagexx.c
++++ b/util/grub-mkimagexx.c
+@@ -1128,11 +1128,20 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct section_metadata *smd,
+ 	       }
+ 	     case EM_LOONGARCH:
+ 	       {
++		 grub_int64_t pc;
++
++		 grub_uint32_t *t32 = (grub_uint32_t *) target;
+ 		 sym_addr += addend;
++
++		 pc = offset + target_section_addr + image_target->vaddr_offset;
++
+ 		 switch (ELF_R_TYPE (info))
+ 		   {
+ 		   case R_LARCH_64:
+-		     *target = grub_host_to_target64 (grub_target_to_host64 (*target) + sym_addr);
++		     {
++		       grub_uint64_t *t64 = (grub_uint64_t *) target;
++		       *t64 = grub_host_to_target64 (grub_target_to_host64 (*t64) + sym_addr);
++		     }
+ 		     break;
+ 		   case R_LARCH_MARK_LA:
+ 		     break;
+@@ -1143,6 +1152,37 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct section_metadata *smd,
+ 						  +offset
+ 						  +image_target->vaddr_offset));
+ 		     break;
++		   case R_LARCH_B26:
++		     {
++		       grub_int64_t off;
++
++		       off = sym_addr - target_section_addr - offset - image_target->vaddr_offset;
++
++		       grub_loongarch64_b26 (t32, off);
++		     }
++		     break;
++		   case R_LARCH_ABS_HI20:
++		     grub_loongarch64_xxx_hi20 (t32, sym_addr);
++		     break;
++		   case R_LARCH_ABS64_LO20:
++		     grub_loongarch64_xxx64_lo20 (t32, sym_addr);
++		     break;
++		   case R_LARCH_ABS64_HI12:
++		     grub_loongarch64_xxx64_hi12 (t32, sym_addr);
++		     break;
++		   case R_LARCH_PCALA_HI20:
++		     {
++		       grub_int32_t hi20;
++
++		       hi20 = (((sym_addr + 0x800) & ~0xfffULL) - (pc & ~0xfffULL));
++
++		       grub_loongarch64_xxx_hi20 (t32, hi20);
++		     }
++		     break;
++		   case R_LARCH_ABS_LO12:
++		   case R_LARCH_PCALA_LO12:
++		     grub_loongarch64_xxx_lo12 (t32, sym_addr);
++		     break;
+ 		   GRUB_LOONGARCH64_RELOCATION (&stack, target, sym_addr)
+ 		   default:
+ 		     grub_util_error (_("relocation 0x%x is not implemented yet"),
+@@ -1737,6 +1777,13 @@ translate_relocation_pe (struct translate_context *ctx,
+ 	case R_LARCH_SOP_POP_32_S_5_20:
+ 	case R_LARCH_SOP_POP_32_S_0_5_10_16_S2:
+ 	case R_LARCH_SOP_POP_32_S_0_10_10_16_S2:
++	case R_LARCH_B26:
++	case R_LARCH_ABS_HI20:
++	case R_LARCH_ABS_LO12:
++	case R_LARCH_ABS64_LO20:
++	case R_LARCH_ABS64_HI12:
++	case R_LARCH_PCALA_HI20:
++	case R_LARCH_PCALA_LO12:
+ 	  grub_util_info ("  %s:  not adding fixup: 0x%08x : 0x%08x",
+ 			  __FUNCTION__,
+ 			  (unsigned int) addr,
+diff --git a/util/grub-module-verifier.c b/util/grub-module-verifier.c
+index b510461fa..91d9e8f88 100644
+--- a/util/grub-module-verifier.c
++++ b/util/grub-module-verifier.c
+@@ -140,6 +140,13 @@ struct grub_module_verifier_arch archs[] = {
+       R_LARCH_SOP_POP_32_S_5_20,
+       R_LARCH_SOP_POP_32_S_0_5_10_16_S2,
+       R_LARCH_SOP_POP_32_S_0_10_10_16_S2,
++      R_LARCH_B26,
++      R_LARCH_ABS_HI20,
++      R_LARCH_ABS_LO12,
++      R_LARCH_ABS64_LO20,
++      R_LARCH_ABS64_HI12,
++      R_LARCH_PCALA_HI20,
++      R_LARCH_PCALA_LO12,
+       -1
+     }, (int[]){
+       -1
 -- 
 2.39.2
 
