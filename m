@@ -1,62 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ppcRX-0000Cq-Ur
-	for mharc-grub-devel@gnu.org; Thu, 20 Apr 2023 18:07:55 -0400
+	id 1ppcSL-0000WF-4V
+	for mharc-grub-devel@gnu.org; Thu, 20 Apr 2023 18:08:45 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1ppcRW-0000Cb-2N
- for grub-devel@gnu.org; Thu, 20 Apr 2023 18:07:54 -0400
-Received: from mail-yb1-xb2b.google.com ([2607:f8b0:4864:20::b2b])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1ppcSJ-0000Vy-Lx
+ for grub-devel@gnu.org; Thu, 20 Apr 2023 18:08:43 -0400
+Received: from mail-yb1-xb2d.google.com ([2607:f8b0:4864:20::b2d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1ppcRU-0006ne-2I
- for grub-devel@gnu.org; Thu, 20 Apr 2023 18:07:53 -0400
-Received: by mail-yb1-xb2b.google.com with SMTP id
- 3f1490d57ef6-b953887e70eso1002532276.1
- for <grub-devel@gnu.org>; Thu, 20 Apr 2023 15:07:51 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1ppcSI-00078W-2M
+ for grub-devel@gnu.org; Thu, 20 Apr 2023 18:08:43 -0400
+Received: by mail-yb1-xb2d.google.com with SMTP id
+ 3f1490d57ef6-b8f59a1071fso182076276.1
+ for <grub-devel@gnu.org>; Thu, 20 Apr 2023 15:08:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1682028471; x=1684620471;
+ d=gmail.com; s=20221208; t=1682028521; x=1684620521;
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:from:to:cc:subject:date
  :message-id:reply-to;
- bh=zJpqRy6/5Ncp/XymXDdKLiefVoLMJ7SQJlH+jtTHyCk=;
- b=mS7XWKAPRkc91bvxuQSwRenHglE27Yn3910n/LyNdJDEgIfl282L4SybzTmPcZvuzA
- E8axUhFI9FmRi4CtUH6kNKrkatqhUFzoxsCF13cRr3/ocV1AMsjjoQ1L3btsPX4Xs5vg
- eNgiIg/CX+PrUPwr6PpTlwpzqqHUx1MpNAAlxlH2IzE2c4thzwbHmShm4/4MXQnOhsaG
- gc29uMhboIXFTUuxGKqk6UFIBqcXQSzpDgCkgfhXFbkrbEjzC3+VM5t2iOobHnlw/uIC
- snoISgVQS1RialJ9+y7omTW4o/t4b17RYa9QJlSUkf16ZfbOqcuz8TnAkUdbwbIPTJIC
- gfAA==
+ bh=CsO8GeuxvFfyAoGikuIQZC5qOyfluWn/uCvyYWnmwhg=;
+ b=my1XNZh2r4HXubidN6I4Ppy/NqjikeaQAPf2wJZW8OFe7vK4av2KzJse2wCf5c5ok8
+ KiHUYwuYDRWiNy7xhniGy9Ql+OsPHsAwMKPHmCO8qDOGqa8zoRfhk11bM3O8+0rzBQVc
+ /0z6FevsTw9nzFcBjYINKS27wWapei1j2ps/H800uTsnWhQVhKl1nPzv19IyHJgUcKfW
+ ObXySWHeEmaiCQvfLAATmpE6SZ7f5UWWdCbFRiZhh8gl/IXEsc3sr/wzMx1hGq6YzgW6
+ NTwOnELucfQdKKEAOMoSe2hBDv7dEuTvBDY9X/2RQjsy4djnvx/bfSlnP2nWKzhd4trZ
+ Zu8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1682028471; x=1684620471;
+ d=1e100.net; s=20221208; t=1682028521; x=1684620521;
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=zJpqRy6/5Ncp/XymXDdKLiefVoLMJ7SQJlH+jtTHyCk=;
- b=MjS5Cqpwu2n8F787g/qtfT1bFUvKKCgeiJccsTUfd43PzNbiTOKnY3ZctkV0D1ZZmc
- ksn/+QnU4VOnMfO0HHEOjtf6AQ5B65obg4YrWlD4JHTEK3Ki7y0DYuoUiK4Vt7wj2vp0
- 6AXn2R1q5ZbTEvIhgnJr+R3wlbwvoa+Shk+ejG41D/m6iJoOtguiKnwL42iQxpf9rlrm
- vck3LcGjXQpnNoG3/nJjYyJAyE7YDzECQJGvYlXQrgxKfnidy765nYn/Akqs/qS8AGiW
- AJ9E7Mkymls9WQ83XSXN4yBP9TWKN3gSdc2yqbQAgWpkBi1+DkbEhhS9j015l+noNaDA
- Z2rg==
-X-Gm-Message-State: AAQBX9dqhFqgWFXxcFkpmApiYv//OqRnfv4Ij1xwgYowEoNLagjxpuuK
- Hlbs7D85W8DkgKqwOeLbcrVX9r9yeGOWFAC25jJw3zjmZzI=
-X-Google-Smtp-Source: AKy350bYmaLFRvCdzKiDAgzaDIguZmwTps28W4T4yBz2cbE7KsYVrR8/PEEmkJ8WPxNFc0uZdPXQ69+6X6kceslQxvo=
-X-Received: by 2002:a25:d013:0:b0:b8f:54c8:9b52 with SMTP id
- h19-20020a25d013000000b00b8f54c89b52mr424325ybg.51.1682028470749; Thu, 20 Apr
- 2023 15:07:50 -0700 (PDT)
+ bh=CsO8GeuxvFfyAoGikuIQZC5qOyfluWn/uCvyYWnmwhg=;
+ b=KTuyewRfu6v2yTa7qnyrfSzceOSTwyEUaAMuCAbpaH+hFDgxSsa/+Zzrl2il4vl9cV
+ LUe67tB8IOfbjTABvya9BWv650ZRLhO5U0J6KFDLEYf6aJfxi7Ll4GiGGufe1+Xi7Z0t
+ GGAt6gAd6vcjFp04niQ5ZU0eB9fgYYO4AFw8BLO/xpJ2OJT7Ur+luMb1WsKKHApJ32YP
+ 4s9cl8GxuOUtOrzmBPgIVKXD41ZHX5ICDLdJgINadzfQ7SMLOkWYuOOF0s2IS9QH3hU6
+ fQKdahg4pJnZuaPwpJAitQw/NmDUW20iDEuI01hEr1Ce88vBVWhAlQaPgsEXW2UFLGBv
+ DuWw==
+X-Gm-Message-State: AAQBX9dc4nXLdDZh8W/zOE7V91ouAEmeTScWjoqiU1wG6MQ8cnfSHVsV
+ 3NQUwQJFf467uMamj3i6JJGPwwE9t/mn9Z/BmLL5mG4SGWk=
+X-Google-Smtp-Source: AKy350Z5bbhHUQxCdeY8uNk1QvHrCaJmEtEdl4AZPPthCXeo7jgDea5pJcykZHY2wlgT/9Kvq0fb9+NP/AYlwAbZpxg=
+X-Received: by 2002:a25:ac8d:0:b0:b90:1f41:ee with SMTP id
+ x13-20020a25ac8d000000b00b901f4100eemr373419ybi.56.1682028520815; 
+ Thu, 20 Apr 2023 15:08:40 -0700 (PDT)
 MIME-Version: 1.0
 References: <cover.1682012254.git.lidong.chen@oracle.com>
- <3d3a731c9e90ba2718c7eb887d47d7f7b9ee346b.1682012254.git.lidong.chen@oracle.com>
-In-Reply-To: <3d3a731c9e90ba2718c7eb887d47d7f7b9ee346b.1682012254.git.lidong.chen@oracle.com>
+ <ba8d2f87ec53510d6425370d9cd7fef90293c9b6.1682012254.git.lidong.chen@oracle.com>
+In-Reply-To: <ba8d2f87ec53510d6425370d9cd7fef90293c9b6.1682012254.git.lidong.chen@oracle.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 21 Apr 2023 00:07:38 +0200
-Message-ID: <CAEaD8JP0iXqptK_UcG8Q68TDqTDC8btoVfy+Df6we0Qda8bmpQ@mail.gmail.com>
-Subject: Re: [PATCH 3/4] fs/hfsplus: Set grub errno to prevent NULL pointer
- access
+Date: Fri, 21 Apr 2023 00:08:28 +0200
+Message-ID: <CAEaD8JPS+o46ZeN_sNNi2DqdhOeeME8=0mo1A_nGHGofiaDo=Q@mail.gmail.com>
+Subject: Re: [PATCH 1/4] fs/hfsplus: Validate btree node size
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: daniel.kiper@oracle.com, lidong.chen@oracle.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b2b;
- envelope-from=phcoder@gmail.com; helo=mail-yb1-xb2b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b2d;
+ envelope-from=phcoder@gmail.com; helo=mail-yb1-xb2d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -76,55 +75,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Apr 2023 22:07:54 -0000
+X-List-Received-Date: Thu, 20 Apr 2023 22:08:43 -0000
+
+LGTM
 
 On Thu, Apr 20, 2023 at 8:00=E2=80=AFPM Lidong Chen <lidong.chen@oracle.com=
 > wrote:
 >
-> When an invalid node size is detected in grub_hfsplus_mount(), data pinte=
-r
-> is freed. Thus, file->data is not set. The code should also set the
-> grub error when that happens to indicate an error and to avoid accessing
-> the unintialized file->data in grub_file_close().
-file->data is set to NULL in grub_file_open as part of zalloc. What
-sets it to something else?
+> The invalid btree node size can cause crashes when parsing
+> the btree. The fix is to ensure the btree node size is within
+> the valid range defined in the HFS Plus techical note, TN1150.
+>
+> https://developer.apple.com/library/archive/technotes/tn/tn1150.html
 >
 > Signed-off-by: Lidong Chen <lidong.chen@oracle.com>
 > ---
->  grub-core/fs/hfsplus.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
+>  grub-core/fs/hfsplus.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
 >
 > diff --git a/grub-core/fs/hfsplus.c b/grub-core/fs/hfsplus.c
-> index 9c1f12574..cf13e8a63 100644
+> index 6337cbfcb..1ffebc8be 100644
 > --- a/grub-core/fs/hfsplus.c
 > +++ b/grub-core/fs/hfsplus.c
-> @@ -357,7 +357,10 @@ grub_hfsplus_mount (grub_disk_t disk)
->                           (header.key_compare =3D=3D GRUB_HFSPLUSX_BINARY=
-COMPARE));
+> @@ -84,6 +84,9 @@ struct grub_hfsplus_catfile
+>  #define GRUB_HFSPLUS_FILEMODE_DIRECTORY        0040000
+>  #define GRUB_HFSPLUS_FILEMODE_SYMLINK  0120000
 >
->    if (data->catalog_tree.nodesize < 2)
-> -    goto fail;
-> +    {
-> +      grub_error (GRUB_ERR_BAD_FS, "invalid catalog node size");
-> +      goto fail;
-> +    }
+> +#define HFSPLUS_BTNODE_MINSZ   (1 << 9)
+> +#define HFSPLUS_BTNODE_MAXSZ   (1 << 15)
+> +
+>  /* Some pre-defined file IDs.  */
+>  enum
+>    {
+> @@ -584,6 +587,10 @@ grub_hfsplus_btree_search (struct grub_hfsplus_btree=
+ *btree,
+>        return 0;
+>      }
 >
->    if (grub_hfsplus_read_file (&data->extoverflow_tree.file, 0, 0,
->                               sizeof (struct grub_hfsplus_btnode),
-> @@ -374,7 +377,10 @@ grub_hfsplus_mount (grub_disk_t disk)
->    data->extoverflow_tree.nodesize =3D grub_be_to_cpu16 (header.nodesize)=
-;
->
->    if (data->extoverflow_tree.nodesize < 2)
-> -    goto fail;
-> +    {
-> +      grub_error (GRUB_ERR_BAD_FS, "invalid extents overflow node size")=
-;
-> +      goto fail;
-> +    }
->
->    data->extoverflow_tree_ready =3D 1;
->
+> +  if (btree->nodesize < HFSPLUS_BTNODE_MINSZ ||
+> +      btree->nodesize > HFSPLUS_BTNODE_MAXSZ)
+> +    return grub_error (GRUB_ERR_BAD_FS, "invalid HFS+ btree node size");
+> +
+>    node =3D grub_malloc (btree->nodesize);
+>    if (! node)
+>      return grub_errno;
 > --
 > 2.39.1
 >
