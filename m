@@ -1,50 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1prKEp-0006T3-NE
+	id 1prKEp-0006TB-RX
 	for mharc-grub-devel@gnu.org; Tue, 25 Apr 2023 11:05:51 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1prKEk-0006Q8-1d
+ id 1prKEi-0006Px-W0
  for grub-devel@gnu.org; Tue, 25 Apr 2023 11:05:46 -0400
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rharwood@redhat.com>)
- id 1prKEg-0005rq-LX
- for grub-devel@gnu.org; Tue, 25 Apr 2023 11:05:45 -0400
+ id 1prKEf-0005rv-CD
+ for grub-devel@gnu.org; Tue, 25 Apr 2023 11:05:44 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
  s=mimecast20190719; t=1682435136;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=Ok9og/VSXpAyKqk7IVUP6L0lzebgfir3xVEbk43ezaE=;
- b=MYnZ4aKiblR5m3bf+kud5VJ0jIwWsDDjCNwhybGqNPD/yCQ35RuUW/DP9jjfjua8mOhskH
- vgs7z2blv3GpkaCqaSvzi5UuKJpT3FoRK7sKyoXFc5sSL2/QWzLFN8AcfZ9ZyAxbYSXMJ4
- cjxYEdulxJtxMYcXTCTUy1dfw01BwGY=
+ content-transfer-encoding:content-transfer-encoding;
+ bh=t8pcff44TvYXJM9Zj33d6AsIeYIAG6NpzGQrUbiIJkk=;
+ b=TEEB0W8ZBC66qYMMVv4Ni8ZvquqDDWMkB3Ovd/861KNjy5A7va3DVnEgiBeEaIxJln7I8A
+ MY6hIT+Z5i88ULZN+iHvnDwYom1uBF5/U5zX4IFHbRDc0wfEqWOHl+pMmGuwcIe/JT0vfU
+ FWpK+/PmfAL08L6436RZrcW06rreoeo=
 Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
  [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-226-wz-uRb8gNwGugG3sowJj_A-1; Tue, 25 Apr 2023 11:05:34 -0400
-X-MC-Unique: wz-uRb8gNwGugG3sowJj_A-1
+ us-mta-258-BIskqEVDMR6euMIGParEIA-1; Tue, 25 Apr 2023 11:05:34 -0400
+X-MC-Unique: BIskqEVDMR6euMIGParEIA-1
 Received: from smtp.corp.redhat.com (int-mx02.intmail.prod.int.rdu2.redhat.com
  [10.11.54.2])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 299E93823A04;
- Tue, 25 Apr 2023 15:05:34 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id F24261C01B3A;
+ Tue, 25 Apr 2023 15:05:33 +0000 (UTC)
 Received: from eesha.redhat.com (unknown [10.22.9.210])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 082EA40C6E67;
- Tue, 25 Apr 2023 15:05:34 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id A851540C6E67;
+ Tue, 25 Apr 2023 15:05:33 +0000 (UTC)
 From: Robbie Harwood <rharwood@redhat.com>
 To: grub-devel@gnu.org
 Cc: Robbie Harwood <rharwood@redhat.com>,
 	dkiper@net-space.pl
-Subject: [PATCH v5 01/20] Revert "net/http: Allow use of non-standard TCP/IP
- ports"
-Date: Tue, 25 Apr 2023 11:05:12 -0400
-Message-Id: <20230425150531.330881-2-rharwood@redhat.com>
-In-Reply-To: <20230425150531.330881-1-rharwood@redhat.com>
-References: <20230425150531.330881-1-rharwood@redhat.com>
+Subject: [PATCH v5 00/20] UEFI networking support including ipv6 + dhcpv6
+Date: Tue, 25 Apr 2023 11:05:11 -0400
+Message-Id: <20230425150531.330881-1-rharwood@redhat.com>
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.1 on 10.11.54.2
 X-Mimecast-Spam-Score: 0
@@ -74,124 +70,108 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 25 Apr 2023 15:05:47 -0000
 
-The notation introduced in ac8a37dda0eabdd80506bebe4fb9a5a9fd227935
-("net/http: Allow use of non-standard TCP/IP ports") contradicts that
-used in downstream distributions including Fedora, RHEL, Debian, Ubuntu,
-and others.  Revert it and apply the downstream notation (which was
-originally proposed to grub in 2016).
+This series is an omnibus of changes we carry for networking that has
+accumulated since at least 2015.  While most of it did not receive review when
+previously posted, one did, so I'm using that as an excuse to call this v4.
 
-This reverts commit ac8a37dda0eabdd80506bebe4fb9a5a9fd227935.
+At the start, this includes a proposed revert of
+ac8a37dda0eabdd80506bebe4fb9a5a9fd227935 ("net/http: Allow use of non-standard
+TCP/IP ports").  In 2016, a different approach to this more in keeping with
+the way port numbers are typically specified was posted on-list:
+https://lists.gnu.org/archive/html/grub-devel/2016-04/msg00071.html [1]
 
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
----
- docs/grub.texi       | 33 ---------------------------------
- grub-core/net/http.c | 40 ++--------------------------------------
- 2 files changed, 2 insertions(+), 71 deletions(-)
+At least Debian, Red Hat, SUSE, and Ubuntu have carried it since then, which
+means that code in the wild expects this syntax, not the other syntax.
+(Others may have as well - I didn't do an exhaustive check - but hopefully
+that's enough to convey the point.)
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index a3e9ce2d1a..73f4d8c017 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3057,39 +3057,6 @@ environment variable @samp{net_default_server} is used.
- Before using the network drive, you must initialize the network.
- @xref{Network}, for more information.
- 
--For the @samp{http} network protocol, @code{@var{server}} may specify a
--port number other than the default value of @samp{80}. The server name
--and port number are separated by either @samp{,} or @samp{:}.
--For IPv6 addresses, the server name and port number may only be separated
--by @samp{,}.
--
--@itemize @bullet
--@item
--@code{(http,@var{server},@var{port})}
--
--@item
--@code{(http,@var{server}:@var{port})}
--@end itemize
--
--These examples all reference an @samp{http} server at address
--@samp{192.0.2.1} listening on the non-standard port of @samp{3000}.
--In these examples, the DNS name @samp{grub.example.com} is resolved
--to @samp{192.0.2.1}.
--
--@example
--(http,grub.example.com,3000)
--(http,grub.example.com:3000)
--(http,192.0.2.1,3000)
--(http,192.0.2.1:3000)
--@end example
--
--Referencing an @samp{http} server over IPv6 on the non-standard
--port of @samp{3000} would look like this:
--
--@example
--(http,2001:db8::1,3000)
--@end example
--
- If you boot GRUB from a CD-ROM, @samp{(cd)} is available. @xref{Making
- a GRUB bootable CD-ROM}, for details.
- 
-diff --git a/grub-core/net/http.c b/grub-core/net/http.c
-index 9291a13e2d..d67cad4829 100644
---- a/grub-core/net/http.c
-+++ b/grub-core/net/http.c
-@@ -318,10 +318,6 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
-   int i;
-   struct grub_net_buff *nb;
-   grub_err_t err;
--  char *server_name;
--  char *port_string;
--  const char *port_string_end;
--  unsigned long port_number;
- 
-   nb = grub_netbuff_alloc (GRUB_NET_TCP_RESERVE_SIZE
- 			   + sizeof ("GET ") - 1
-@@ -400,42 +396,10 @@ http_establish (struct grub_file *file, grub_off_t offset, int initial)
-   grub_netbuff_put (nb, 2);
-   grub_memcpy (ptr, "\r\n", 2);
- 
--  port_string = grub_strrchr (file->device->net->server, ',');
--  if (port_string == NULL)
--    {
--      /* If ",port" is not found in the http server string, look for ":port". */
--      port_string = grub_strrchr (file->device->net->server, ':');
--      /* For IPv6 addresses, the ":port" syntax is not supported and ",port" must be used. */
--      if (port_string != NULL && grub_strchr (file->device->net->server, ':') != port_string)
--	  port_string = NULL;
--    }
--  if (port_string != NULL)
--    {
--      port_number = grub_strtoul (port_string + 1, &port_string_end, 10);
--      if (*(port_string + 1) == '\0' || *port_string_end != '\0')
--	  return grub_error (GRUB_ERR_BAD_NUMBER, N_("non-numeric or invalid port number `%s'"), port_string + 1);
--      if (port_number == 0 || port_number > 65535)
--	  return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("port number `%s' not in the range of 1 to 65535"), port_string + 1);
--
--      server_name = grub_strdup (file->device->net->server);
--      if (server_name == NULL)
--	  return grub_errno;
--      server_name[port_string - file->device->net->server] = '\0';
--    }
--  else
--    {
--      port_number = HTTP_PORT;
--      server_name = file->device->net->server;
--    }
--
--  data->sock = grub_net_tcp_open (server_name,
--				  port_number, http_receive,
-+  data->sock = grub_net_tcp_open (file->device->net->server,
-+				  HTTP_PORT, http_receive,
- 				  http_err, NULL,
- 				  file);
--
--  if (server_name != file->device->net->server)
--      grub_free (server_name);
--
-   if (!data->sock)
-     {
-       grub_netbuff_free (nb);
+At this point, the division of code between patches is mostly organic.  I've
+folded bugfixes into their original commits and moved a few other things
+around, so while this doesn't exactly match the division in the rhboot tree,
+it does match the code.  At this version, the only code differences are style
+adjustments and rebasing around the vlan changes that merged since 2.06.
+
+Changes since last version are to address review from dkiper.  Notably, docs
+have been added to the bracketed ipv6 commit, and a new commit has been added
+for the grub_netbuff_put() error check.
+
+Be well,
+--Robbie
+
+Ian Page Hands (1):
+  efinet: Add DHCP proxy support
+
+Javier Martinez Canillas (3):
+  efi/http: Enclose literal IPv6 addresses in square brackets
+  http: Prepend prefix when the HTTP path is relative
+  normal/main: Discover the device to read the config from as a fallback
+
+Mark Salter (1):
+  use fw_path prefix when fallback searching for grub config
+
+Michael Chang (6):
+  efinet: add structures for PXE messages
+  grub.texi: Add net_bootp6 doumentation
+  bootp: Process DHCPACK packet during HTTP Boot
+  efinet Configure network from UEFI device path
+  efinet: set DNS server from UEFI protocol
+  Support UEFI networking protocols
+
+Paulo Flabiano Smorigo (1):
+  Add fw_path variable to detect config file on efi
+
+Peter Jones (4):
+  efinet + bootp: add net_bootp6 command supporting dhcpv6
+  efinet: also use the firmware acceleration for http
+  efi/http: match protocol+hostname of boot url in root_url
+  Try mac/guid/etc before grub.cfg on tftp config files
+
+Robbie Harwood (3):
+  Revert "net/http: Allow use of non-standard TCP/IP ports"
+  net: read bracketed ipv6 addrs and port numbers
+  net/http: check result of grub_netbuff_put() in http_receive()
+
+Stephen Benjamin (1):
+  Prepend prefix when HTTP path is relative
+
+ docs/grub.texi                     |   54 +-
+ grub-core/Makefile.core.def        |   12 +
+ grub-core/io/bufio.c               |    2 +-
+ grub-core/kern/efi/efi.c           |   96 +-
+ grub-core/kern/ieee1275/init.c     |   28 +-
+ grub-core/kern/main.c              |   22 +-
+ grub-core/net/bootp.c              |  965 ++++++++++++++++++-
+ grub-core/net/drivers/efi/efinet.c |  521 +++++++++-
+ grub-core/net/efi/dhcp.c           |  357 +++++++
+ grub-core/net/efi/efi_netfs.c      |   57 ++
+ grub-core/net/efi/http.c           |  490 ++++++++++
+ grub-core/net/efi/ip4_config.c     |  417 ++++++++
+ grub-core/net/efi/ip6_config.c     |  423 +++++++++
+ grub-core/net/efi/net.c            | 1416 ++++++++++++++++++++++++++++
+ grub-core/net/efi/pxe.c            |  354 +++++++
+ grub-core/net/http.c               |   73 +-
+ grub-core/net/ip.c                 |   39 +
+ grub-core/net/net.c                |  225 ++++-
+ grub-core/net/tftp.c               |    9 +-
+ grub-core/normal/main.c            |  149 ++-
+ include/grub/efi/api.h             |  398 +++++++-
+ include/grub/efi/dhcp.h            |  347 +++++++
+ include/grub/efi/http.h            |  215 +++++
+ include/grub/net.h                 |   81 ++
+ include/grub/net/efi.h             |  144 +++
+ util/grub-mknetdir.c               |   23 +-
+ 26 files changed, 6731 insertions(+), 186 deletions(-)
+ create mode 100644 grub-core/net/efi/dhcp.c
+ create mode 100644 grub-core/net/efi/efi_netfs.c
+ create mode 100644 grub-core/net/efi/http.c
+ create mode 100644 grub-core/net/efi/ip4_config.c
+ create mode 100644 grub-core/net/efi/ip6_config.c
+ create mode 100644 grub-core/net/efi/net.c
+ create mode 100644 grub-core/net/efi/pxe.c
+ create mode 100644 include/grub/efi/dhcp.h
+ create mode 100644 include/grub/efi/http.h
+ create mode 100644 include/grub/net/efi.h
+
 -- 
 2.40.0
 
