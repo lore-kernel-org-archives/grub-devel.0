@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1prwI4-0007SO-6d
-	for mharc-grub-devel@gnu.org; Thu, 27 Apr 2023 03:43:44 -0400
+	id 1prwI6-0007Sq-DV
+	for mharc-grub-devel@gnu.org; Thu, 27 Apr 2023 03:43:46 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1prwI0-0007Ru-3i
- for grub-devel@gnu.org; Thu, 27 Apr 2023 03:43:40 -0400
+ id 1prwI4-0007SS-D4
+ for grub-devel@gnu.org; Thu, 27 Apr 2023 03:43:44 -0400
 Received: from mail.loongson.cn ([114.242.206.163] helo=loongson.cn)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1prwHx-0001XK-T3
- for grub-devel@gnu.org; Thu, 27 Apr 2023 03:43:39 -0400
+ (envelope-from <wuxiaotian@loongson.cn>) id 1prwI1-0001Xl-VT
+ for grub-devel@gnu.org; Thu, 27 Apr 2023 03:43:44 -0400
 Received: from loongson.cn (unknown [10.40.24.15])
- by gateway (Coremail) with SMTP id _____8Cx9eijJ0pk5XkBAA--.2571S3;
- Thu, 27 Apr 2023 15:43:31 +0800 (CST)
+ by gateway (Coremail) with SMTP id _____8DxZPCrJ0pk7nkBAA--.2631S3;
+ Thu, 27 Apr 2023 15:43:39 +0800 (CST)
 Received: from loongson-pc.loongson.cn (unknown [10.40.24.15])
  by localhost.localdomain (Coremail) with SMTP id
- AQAAf8CxqraYJ0pkck4+AA--.18963S3; 
- Thu, 27 Apr 2023 15:43:28 +0800 (CST)
+ AQAAf8CxqraYJ0pkck4+AA--.18963S4; 
+ Thu, 27 Apr 2023 15:43:36 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
 Cc: git@xen0n.name, development@efficientek.com, daniel.kiper@oracle.com,
  ardb@kernel.org, chenhuacai@kernel.org, atishp@rivosinc.com,
  Xiaotian Wu <wuxiaotian@loongson.cn>, Zhou Yang <zhouyang@loongson.cn>
-Subject: [PATCH v16 01/10] PE: Add LoongArch definitions
-Date: Thu, 27 Apr 2023 15:43:00 +0800
-Message-Id: <20230427074309.15928-2-wuxiaotian@loongson.cn>
+Subject: [PATCH v16 02/10] ELF: Add LoongArch definitions
+Date: Thu, 27 Apr 2023 15:43:01 +0800
+Message-Id: <20230427074309.15928-3-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.20.1
 In-Reply-To: <20230427074309.15928-1-wuxiaotian@loongson.cn>
 References: <20230427074309.15928-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8CxqraYJ0pkck4+AA--.18963S3
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAOCGRJFHsOeAAfss
-X-Coremail-Antispam: 1Uk129KBjvJXoWxCF4UJrW5Zr4fGFWrCF17KFg_yoW5WF1xpF
- 1xCr9ayry7Jw4xCw1fKa4xK3sFqw4kJasrWa48W3yj93WDKw1kJ3s7WF45t3WUJFn5Gr47
- Ka4fGw17ZFZ09rDanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+X-CM-TRANSID: AQAAf8CxqraYJ0pkck4+AA--.18963S4
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAOCGRJFHsPlwAAsd
+X-Coremail-Antispam: 1Uk129KBjvJXoW7trWfuF1fJFy3XFWfuF17ZFb_yoW8tr4xpr
+ nruFyrta10kFs7uw10qF1rWFnxWFy0vFWUJrWUXw4IvF4DJ348C347Ww43K3yUurZ5K34f
+ X3sY9w1rKa9rXrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
  qI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUIcSsGvfJTRUUU
- b7xYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20xvaj40_Wr0E3s
- 1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xv
- wVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwA2z4
+ b7kYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20xvaj40_Wr0E3s
+ 1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xv
+ wVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwA2z4
  x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AI
  xVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I8CrVACY4xI64
- kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv67AKxVWUJVW8JwAm
+ kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q6rW5McIj6I8E87Iv67AKxVW8JVWxJwAm
  72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2Ij64vIr41l4I8I3I
  0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
  GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
- 0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
- rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r
- 4UYxBIdaVFxhVjvjDU0xZFpf9x07UMpBfUUUUU=
+ 0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0
+ rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+ 4UJbIYCTnIWIevJa73UjIFyTuYvjxUcCD7UUUUU
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=loongson.cn
 X-Spam_score_int: -18
@@ -67,74 +67,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Apr 2023 07:43:40 -0000
+X-List-Received-Date: Thu, 27 Apr 2023 07:43:44 -0000
 
-Add PE machine types [1] and relocation types [2] for LoongArch to
+Add ELF e_machine ID [1] and relocations types [2] for LoongArch to
 the current in-repo definitions.
 
-[1]: https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#machine-types
-[2]: https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#base-relocation-types
+[1]: https://loongson.github.io/LoongArch-Documentation/LoongArch-ELF-ABI-EN.html#_e_machine_identifies_the_machine
+[2]: https://loongson.github.io/LoongArch-Documentation/LoongArch-ELF-ABI-EN.html#_relocations
 
 Signed-off-by: Zhou Yang <zhouyang@loongson.cn>
 Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
 ---
- include/grub/efi/pe32.h | 36 ++++++++++++++++++++----------------
- 1 file changed, 20 insertions(+), 16 deletions(-)
+ include/grub/elf.h | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
-index 98c4ff177..101859af1 100644
---- a/include/grub/efi/pe32.h
-+++ b/include/grub/efi/pe32.h
-@@ -88,6 +88,8 @@ struct grub_pe32_coff_header
- #define GRUB_PE32_MACHINE_X86_64		0x8664
- #define GRUB_PE32_MACHINE_ARMTHUMB_MIXED	0x01c2
- #define GRUB_PE32_MACHINE_ARM64			0xAA64
-+#define GRUB_PE32_MACHINE_LOONGARCH32		0x6232
-+#define GRUB_PE32_MACHINE_LOONGARCH64		0x6264
- #define GRUB_PE32_MACHINE_RISCV32		0x5032
- #define GRUB_PE32_MACHINE_RISCV64		0x5064
+diff --git a/include/grub/elf.h b/include/grub/elf.h
+index e6f073bc9..c36d7dab2 100644
+--- a/include/grub/elf.h
++++ b/include/grub/elf.h
+@@ -252,6 +252,7 @@ typedef struct
+ #define EM_NUM		95
+ #define EM_AARCH64	183		/* ARM 64-bit architecture */
+ #define EM_RISCV	243		/* RISC-V */
++#define EM_LOONGARCH	258		/* LoongArch */
  
-@@ -291,22 +293,24 @@ struct grub_pe32_fixup_block
+ /* If it is necessary to assign new unofficial EM_* values, please
+    pick large random numbers (0x8523, 0xa7f2, etc.) to minimize the
+@@ -2536,6 +2537,28 @@ typedef Elf32_Addr Elf32_Conflict;
+ #define R_RISCV_SET32           56
+ #define R_RISCV_32_PCREL        57
  
- #define GRUB_PE32_FIXUP_ENTRY(type, offset)	(((type) << 12) | (offset))
- 
--#define GRUB_PE32_REL_BASED_ABSOLUTE	0
--#define GRUB_PE32_REL_BASED_HIGH	1
--#define GRUB_PE32_REL_BASED_LOW		2
--#define GRUB_PE32_REL_BASED_HIGHLOW	3
--#define GRUB_PE32_REL_BASED_HIGHADJ	4
--#define GRUB_PE32_REL_BASED_MIPS_JMPADDR 5
--#define GRUB_PE32_REL_BASED_ARM_MOV32A  5
--#define GRUB_PE32_REL_BASED_RISCV_HI20	5
--#define GRUB_PE32_REL_BASED_SECTION	6
--#define GRUB_PE32_REL_BASED_REL		7
--#define GRUB_PE32_REL_BASED_ARM_MOV32T  7
--#define GRUB_PE32_REL_BASED_RISCV_LOW12I 7
--#define GRUB_PE32_REL_BASED_RISCV_LOW12S 8
--#define GRUB_PE32_REL_BASED_IA64_IMM64	9
--#define GRUB_PE32_REL_BASED_DIR64	10
--#define GRUB_PE32_REL_BASED_HIGH3ADJ	11
-+#define GRUB_PE32_REL_BASED_ABSOLUTE		0
-+#define GRUB_PE32_REL_BASED_HIGH		1
-+#define GRUB_PE32_REL_BASED_LOW			2
-+#define GRUB_PE32_REL_BASED_HIGHLOW		3
-+#define GRUB_PE32_REL_BASED_HIGHADJ		4
-+#define GRUB_PE32_REL_BASED_MIPS_JMPADDR	5
-+#define GRUB_PE32_REL_BASED_ARM_MOV32A  	5
-+#define GRUB_PE32_REL_BASED_RISCV_HI20		5
-+#define GRUB_PE32_REL_BASED_SECTION		6
-+#define GRUB_PE32_REL_BASED_REL			7
-+#define GRUB_PE32_REL_BASED_ARM_MOV32T  	7
-+#define GRUB_PE32_REL_BASED_RISCV_LOW12I	7
-+#define GRUB_PE32_REL_BASED_RISCV_LOW12S	8
-+#define GRUB_PE32_REL_BASED_LOONGARCH32_MARK_LA	8
-+#define GRUB_PE32_REL_BASED_LOONGARCH64_MARK_LA	8
-+#define GRUB_PE32_REL_BASED_IA64_IMM64		9
-+#define GRUB_PE32_REL_BASED_DIR64		10
-+#define GRUB_PE32_REL_BASED_HIGH3ADJ		11
- 
- struct grub_pe32_symbol
- {
++/* LoongArch relocations */
++#define R_LARCH_NONE			      0
++#define R_LARCH_64			      2
++#define R_LARCH_MARK_LA			      20
++#define R_LARCH_SOP_PUSH_PCREL		      22
++#define R_LARCH_SOP_PUSH_ABSOLUTE	      23
++#define R_LARCH_SOP_PUSH_PLT_PCREL	      29
++#define R_LARCH_SOP_SUB			      32
++#define R_LARCH_SOP_SL			      33
++#define R_LARCH_SOP_SR			      34
++#define R_LARCH_SOP_ADD			      35
++#define R_LARCH_SOP_AND			      36
++#define R_LARCH_SOP_IF_ELSE		      37
++#define R_LARCH_SOP_POP_32_S_10_5	      38
++#define R_LARCH_SOP_POP_32_U_10_12	      39
++#define R_LARCH_SOP_POP_32_S_10_12	      40
++#define R_LARCH_SOP_POP_32_S_10_16	      41
++#define R_LARCH_SOP_POP_32_S_10_16_S2	      42
++#define R_LARCH_SOP_POP_32_S_5_20	      43
++#define R_LARCH_SOP_POP_32_S_0_5_10_16_S2     44
++#define R_LARCH_SOP_POP_32_S_0_10_10_16_S2    45
++
+ extern grub_err_t grub_elf32_get_shnum (Elf32_Ehdr *e, Elf32_Shnum *shnum);
+ extern grub_err_t grub_elf32_get_shstrndx (Elf32_Ehdr *e, Elf32_Word *shstrndx);
+ extern grub_err_t grub_elf32_get_phnum (Elf32_Ehdr *e, Elf32_Word *phnum);
 -- 
 2.40.0
 
