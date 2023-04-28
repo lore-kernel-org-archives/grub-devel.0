@@ -1,34 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1psOwj-0006mO-On
-	for mharc-grub-devel@gnu.org; Fri, 28 Apr 2023 10:19:38 -0400
+	id 1psP2F-0005SE-0F
+	for mharc-grub-devel@gnu.org; Fri, 28 Apr 2023 10:25:19 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1psOwf-0006ib-JU
- for grub-devel@gnu.org; Fri, 28 Apr 2023 10:19:34 -0400
+ id 1psP2C-0005O0-CW
+ for grub-devel@gnu.org; Fri, 28 Apr 2023 10:25:16 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1psOwe-0004O8-Bw
- for grub-devel@gnu.org; Fri, 28 Apr 2023 10:19:33 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:35118 "EHLO
+ id 1psP23-0005TZ-D4
+ for grub-devel@gnu.org; Fri, 28 Apr 2023 10:25:15 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:35160 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2181939AbjD1OTa (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 28 Apr 2023 16:19:30 +0200
+ id S2183358AbjD1OZD (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 28 Apr 2023 16:25:03 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 28 Apr 2023 16:19:28 +0200
+Date: Fri, 28 Apr 2023 16:25:01 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Renaud =?iso-8859-1?Q?M=E9trich?= <rmetrich@redhat.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v1] dns: fixed removal of DNS server
-Message-ID: <20230428141927.ewpfdvjnzg3eet3i@tomti.i.net-space.pl>
-References: <20230428110537.227484-1-rmetrich@redhat.com>
+Subject: Re: [PATCH v1] dns: fixed lookup error when no IPv6 is returned
+Message-ID: <20230428142501.35j5s7xlabmgqzor@tomti.i.net-space.pl>
+References: <20230428111744.231015-1-rmetrich@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20230428110537.227484-1-rmetrich@redhat.com>
+In-Reply-To: <20230428111744.231015-1-rmetrich@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,20 +49,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Apr 2023 14:19:34 -0000
+X-List-Received-Date: Fri, 28 Apr 2023 14:25:16 -0000
 
-On Fri, Apr 28, 2023 at 01:05:37PM +0200, Renaud Métrich wrote:
-> Deleting the DNS server, weI get the following error message:
+On Fri, Apr 28, 2023 at 01:17:44PM +0200, Renaud Métrich wrote:
+> When trying to resolve DNS names into IP addresses, the DNS code fails
+> from time to time with the following error:
+> -------- 8< ---------------- 8< ---------------- 8< ---------------- 8< --------
+> error: ../../grub-core/net/dns.c:688:no DNS record found.
+> -------- 8< ---------------- 8< ---------------- 8< ---------------- 8< --------
+>
+> This happens when both IPv4 and IPv6 queries are performed against the
+> DNS server (e.g. 8.8.8.8) but there is no IP returned for IPv6 query, as
+> shown below:
 > -------- 8< ---------------- 8< ---------------- 8< ---------------- 8< --------
 > grub> net_del_dns 192.168.122.1
-> error: ../../grub-core/net/dns.c:646:no DNS reply received.
+> grub> net_add_dns 8.8.8.8
+> grub> net_nslookup ipv4.test-ipv6.com
+> error: ../../grub-core/net/dns.c:688:no DNS record found.
+> grub> net_nslookup ipv4.test-ipv6.com
+> 216.218.228.115
 > -------- 8< ---------------- 8< ---------------- 8< ---------------- 8< --------
 >
-> This happens because the implementation is broken, it does a "add" internally.
+> The root cause is the code exiting prematurely when the data->addresses
+> buffer has been allocated in recv_hook(), even if there was no address
+> returned last time recv_hook() executed.
 >
-> Signed-off-by: Renaud Métrich <rmetrich@redhat.com>
+> This patch additionally simplifies the error handling.
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+And it even does more than that. Please split this patch into three patches:
+  - simplify error handling,
+  - add grub_dprintf() messages,
+  - fix the issue described in the commit message.
 
 Daniel
 
