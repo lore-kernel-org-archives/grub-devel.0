@@ -1,73 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pscop-00036d-GA
-	for mharc-grub-devel@gnu.org; Sat, 29 Apr 2023 01:08:24 -0400
+	id 1ptDtM-0003l0-7W
+	for mharc-grub-devel@gnu.org; Sun, 30 Apr 2023 16:43:32 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pscok-00036M-7u
- for grub-devel@gnu.org; Sat, 29 Apr 2023 01:08:18 -0400
-Received: from mail-qv1-xf2a.google.com ([2607:f8b0:4864:20::f2a])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pscoi-0002Nv-Bp
- for grub-devel@gnu.org; Sat, 29 Apr 2023 01:08:18 -0400
-Received: by mail-qv1-xf2a.google.com with SMTP id
- 6a1803df08f44-6187beb05c0so460526d6.3
- for <grub-devel@gnu.org>; Fri, 28 Apr 2023 22:08:15 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1682744895;
- x=1685336895; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=Ci9fhp1PRHG/jhBUHSa0+o+nWfNKOcH9dkL/vD+2pmo=;
- b=O0TvG5SQOCglRhFhXvm0AAW2SUH7pfSsKmNE55Z1UUEgx4N48Ba1tV/ctI6e6YJmMS
- qdUUFRyo2dZj7pD6HqifNPQ7615DJzHpET1FnjQgYYrWmBMyd/USn0zbo+AdV2HBa4qr
- wki5TDNzi91bKjg3U6AbPo1L439ipTJbC5iHPTvuDzD08KyjfIp61E5YzSDjcqd5hrx0
- s6qonEpB+xcOks4Xb+CDS358FdQ1jxsyhNAzauZ9KqdjrMA4i/1bBqY+dt0cdUFnng5y
- o2E7n5dYz1tP30hoMEBOLvVPLXjFdSjgCe9ExtAMsb9lYOFd0H9WNsQRwmhu/EZviwDo
- jRnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1682744895; x=1685336895;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=Ci9fhp1PRHG/jhBUHSa0+o+nWfNKOcH9dkL/vD+2pmo=;
- b=QV+l9qiCMCAP1cnCgr7un5DDUK08M+/Gr3zoTWdIOHTAERFkmgkylG5WkAIu/DcAOs
- WH9Zk4cRdpktVlYVa1B4OPvZESsRDV5G6M6mSOGpFslso3C1KWmr2xps0sc+c3FSyLZI
- Q4Gxx5mO8umOa4Dslwrn2CR0BzX4MTegck29YKFkkI8TM4bz2zJSTb2DfBpx4qWSl8xe
- A7f4hFsSGWlzgcVxY1uP4yP0qwVoIY8LfOn0OYsnKaO8YQMZfqnTs72JpLfg1gHgNTVv
- akgy8DmGaBsWdtopL4FEWxSwLJTEyl7wMcMJqaxuTFXqfTaP/sfvPN7SxNronIWvYVhr
- R4wQ==
-X-Gm-Message-State: AC+VfDz/LnqbU7NG6+NVh3GamIoCypn+ecRM3w8gTNyZ3WAZdn72L4Kq
- 1W4QqPmIT+cy/0F6cG9ph9srqLIZ8aI599E/TwQ=
-X-Google-Smtp-Source: ACHHUZ4Mnodx59KnpxoXrq/bh+8/LdZH6MTbmE6Nf+3ZyamUqqqZqU5wdgtLdbq2357Y3rFkIsRoAg==
-X-Received: by 2002:a05:6214:27ec:b0:5f1:5f73:aed7 with SMTP id
- jt12-20020a05621427ec00b005f15f73aed7mr11404062qvb.27.1682744894864; 
- Fri, 28 Apr 2023 22:08:14 -0700 (PDT)
-Received: from localhost.localdomain ([199.254.238.56])
- by smtp.gmail.com with ESMTPSA id
- n8-20020a0ce548000000b005ef5f7c1ae1sm6902946qvm.105.2023.04.28.22.08.12
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 28 Apr 2023 22:08:14 -0700 (PDT)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <dkiper@net-space.pl>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] INSTALL: Document that building grub-mkfont requires
- xfonts-unifont
-Date: Sat, 29 Apr 2023 00:08:03 -0500
-Message-Id: <20230429050803.96269-1-development@efficientek.com>
-X-Mailer: git-send-email 2.34.1
+ (Exim 4.90_1) (envelope-from <riku.viitanen@protonmail.com>)
+ id 1ptDtJ-0003kl-HU
+ for grub-devel@gnu.org; Sun, 30 Apr 2023 16:43:29 -0400
+Received: from mail-40132.protonmail.ch ([185.70.40.132])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <riku.viitanen@protonmail.com>)
+ id 1ptDtH-00022z-Dx
+ for grub-devel@gnu.org; Sun, 30 Apr 2023 16:43:29 -0400
+Date: Sun, 30 Apr 2023 20:42:55 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+ s=protonmail3; t=1682887397; x=1683146597;
+ bh=qX+waoy3xIFUzmRPsVa4ehj6CghABvNvvpwBVGMpn6w=;
+ h=Date:To:From:Subject:Message-ID:In-Reply-To:References:
+ Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+ Message-ID:BIMI-Selector;
+ b=TCKTZSPr2gT9B2O5YcCaIrBUNIq9CURuZGdrj6gI4S49SuyzZ0OgdHEC4lwKmGO51
+ O2uXlTwHrZzqhy2r+vIGift5PAr4W+HxxDa9tVEThmn2bn29j9hcbqmT+FwkAqj7fi
+ plrNWgx46cKheVJ2uXPkjQCAOGaaM5eBZPIUjcg0253oINnS5ddfOdBTfH5D+tkCuy
+ Y17XIL5zUB2wivFqhpCoWpqJtSwUj212bw4/1zmVKZOZTqV76tDf8Dy5G5jEPe2TWC
+ 7MPSPeuZE3TsZM27yPz5VYUhd0gG0TmE3TVGZ2xY9RBBqbeRznO00MPbxznRne5pNZ
+ 1whwBK5LPqXaQ==
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>,
+ Daniel Kiper <dkiper@net-space.pl>
+From: Riku Viitanen <riku.viitanen@protonmail.com>
+Subject: Fw: Re: [PATCH] at_keyboard.c: add timeout to fix hang on hp
+ elitebooks
+Message-ID: <09Cq0oPS6tfKEi7kX3szno-maBkrrlt5sw_0ZTx8RkQJO9P1RkmYfxgFZXznm-mDJi22qBmpGl5UB_GuRX1z3viPKyvxnnubaSqEySFdq_o=@protonmail.com>
+In-Reply-To: <2W2qlB65nrHB5tFX14PgPuTRjhVZnZvubg9ecvWkYBZBT07EVg4qu9UNBkFZ95a6qXDL4ed19YqFVtwUAWT759LKW7_n6PRGDyKOcMwExU0=@protonmail.com>
+References: <1hKFRqQO-qcal79uSN_p8A2NPRFBX2uzL79Y9suL8wIK6t-0lGCVsBfND7DCarxzD3_RR3GzlNXIalnDK_Qf0-gNvgb_-Xh_oCI867XyV2s=@protonmail.com>
+ <20230428133806.x6z6vxrlv2abr7yw@tomti.i.net-space.pl>
+ <2W2qlB65nrHB5tFX14PgPuTRjhVZnZvubg9ecvWkYBZBT07EVg4qu9UNBkFZ95a6qXDL4ed19YqFVtwUAWT759LKW7_n6PRGDyKOcMwExU0=@protonmail.com>
+Feedback-ID: 17651516:user:proton
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2a;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf2a.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=185.70.40.132;
+ envelope-from=riku.viitanen@protonmail.com; helo=mail-40132.protonmail.ch
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -80,33 +59,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Apr 2023 05:08:19 -0000
+X-List-Received-Date: Sun, 30 Apr 2023 20:43:30 -0000
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
-Daniel you asked for this a couple months ago and I just remembered to send
-it.
+I accidentally replied to Daniel Kiper only.
 
-Glenn
----
- INSTALL | 3 +++
- 1 file changed, 3 insertions(+)
+------- Forwarded Message -------
+From: Riku Viitanen <riku.viitanen@protonmail.com>
+Date: On Sunday, April 30th, 2023 at 15.26
+Subject: Re: [PATCH] at_keyboard.c: add timeout to fix hang on hp elitebook=
+s
+To: Daniel Kiper <dkiper@net-space.pl>
 
-diff --git a/INSTALL b/INSTALL
-index 1c54bd8dc99c..87947df15386 100644
---- a/INSTALL
-+++ b/INSTALL
-@@ -42,6 +42,9 @@ To build GRUB's graphical terminal (gfxterm), you need:
- * FreeType 2.1.5 or later
- * GNU Unifont
- 
-+To build grub-mkfont the unicode fonts are required (xfonts-unifont package
-+on Debian).
-+
- If you use a development snapshot or want to hack on GRUB you may
- need the following.
- 
--- 
-2.34.1
 
+> On Friday, April 28th, 2023 at 16.38, Daniel Kiper dkiper@net-space.pl wr=
+ote:
+>=20
+> > On Sun, Apr 23, 2023 at 09:59:34AM +0000, Riku Viitanen via Grub-devel =
+wrote:
+> >=20
+> > > This fixes GRUB on Coreboot on HP EliteBooks by implementing
+> > > a 200ms timeout. GRUB used to hang. See: https://ticket.coreboot.org/=
+issues/141
+> >=20
+> > Missing Signed-off-by. May I add it on your behalf?
+> >=20
+> > Otherwise Reviewed-by: Daniel Kiper daniel.kiper@oracle.com
+> >=20
+> > Daniel
+>=20
+>=20
+> You may.
+>=20
+> Signed-off-by: Riku Viitanen riku.viitanen@protonmail.com
 
