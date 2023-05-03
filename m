@@ -1,58 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1puGLE-0004iE-DG
-	for mharc-grub-devel@gnu.org; Wed, 03 May 2023 13:32:36 -0400
+	id 1puGLF-0004iU-VO
+	for mharc-grub-devel@gnu.org; Wed, 03 May 2023 13:32:37 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1puGL8-0004fZ-Jy
- for grub-devel@gnu.org; Wed, 03 May 2023 13:32:30 -0400
+ id 1puGLC-0004hx-TJ
+ for grub-devel@gnu.org; Wed, 03 May 2023 13:32:35 -0400
 Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1puGL5-0001X9-Pv
- for grub-devel@gnu.org; Wed, 03 May 2023 13:32:29 -0400
-Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
+ id 1puGL6-0001Q0-A1
+ for grub-devel@gnu.org; Wed, 03 May 2023 13:32:34 -0400
+Received: from pps.filterd (m0333521.ppops.net [127.0.0.1])
  by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 343GxNgi001035; Wed, 3 May 2023 17:32:25 GMT
+ 343Gxbu0005980; Wed, 3 May 2023 17:32:23 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
  subject : date : message-id : in-reply-to : references : mime-version :
  content-transfer-encoding; s=corp-2023-03-30;
- bh=9xtHNFrUDFuDNmMjViw+3oKUtkUdH2hAKnYC/3AIwlM=;
- b=A/zfmdv86nSzyEuvhmS9DbcFQE1sNMaB2YPaLWPMZAJb0ENuv1Kae5t9Ujh4aKCNOf0U
- YbUfP1Td0gKTepgwGJ73MAZs/Nldk8n0yUzfzjk24LgfZSFw9YiybR6/EW9kJK1B+MEr
- zODqFQEvXKCi8iSqyNJDGzx/ntiOa9CmIfxgCUMivMRCJmDWmeD8bGPflg1ACm0iC4uC
- yvGtWZWPFhPbBv8kGraYjgTHHq+giUvrbZn9Y5xX9uXtJcPLLU691KSKTOMJCZ/zewCb
- N7wgrSvvitsEnEkRKyfjbY03s2OjxGy7pcHJ7ZLfsX3yjdf4Ws1CnBIzM88uV55ZzmaD /w== 
-Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta01.appoci.oracle.com [130.35.100.223])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3q8su1qy9g-1
+ bh=oMlbnDnUFbQHB9iIjMPQITfn35wzvHRsc/qQwqYq7lQ=;
+ b=rcniqfw2LCeKkcpSiVSEcNXE0izgqh5SqqTOaZVfKW7/JESLwA680lz13wqgHq4Dc7qx
+ QlTY4oGk17AIlDBcjQVxm/1VE52BH7RQOzVPoCGBfCtOzOkxiJ7h+Byq9MEyBtopNj46
+ XlAXmFaQJxTk4B1IrkG7DNF3A6D7kOAN8PP7gSMDUP+V13u9KrSPGMyM6VnoyRcKM27k
+ s3rlz4hIe+fXZjepmhoAkvCDn6w7wdQNIlIGdL7cBEIdpiSIGogxvMzoepwX1e/fATPq
+ bPhGi4PWjcury6Bfbcr+xLMf04vC5c60Q05FuC3iUQ8AVpoM6NwCLnoKDdeag0EBltc/ xg== 
+Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
+ (iadpaimrmta02.appoci.oracle.com [147.154.18.20])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3q8t5fqykw-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 03 May 2023 17:32:25 +0000
+ Wed, 03 May 2023 17:32:23 +0000
 Received: from pps.filterd
- (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.19/8.17.1.19)
- with ESMTP id 343HJHSc027419; Wed, 3 May 2023 17:32:24 GMT
+ (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+ by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.19/8.17.1.19)
+ with ESMTP id 343HQweU040472; Wed, 3 May 2023 17:32:22 GMT
 Received: from pps.reinject (localhost [127.0.0.1])
- by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
- 3q8spdq79x-1
+ by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
+ 3q8sp7enbp-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 03 May 2023 17:32:24 +0000
-Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 343HWNF0024445;
- Wed, 3 May 2023 17:32:23 GMT
+ Wed, 03 May 2023 17:32:22 +0000
+Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
+ (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 343HWLhh009503;
+ Wed, 3 May 2023 17:32:21 GMT
 Received: from localhost
  (lidochen-ol8-1.allregionaliads.osdevelopmeniad.oraclevcn.com
  [100.100.250.72])
- by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id
- 3q8spdq79j-1; Wed, 03 May 2023 17:32:23 +0000
+ by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id
+ 3q8sp7enb2-1; Wed, 03 May 2023 17:32:21 +0000
 From: Lidong Chen <lidong.chen@oracle.com>
 To: grub-devel@gnu.org
 Cc: daniel.kiper@oracle.com, phcoder@gmail.com, lidong.chen@oracle.com
-Subject: [PATCH v2 4/4] fs/hfsplus: Mark error strings for translation
-Date: Wed,  3 May 2023 17:32:20 +0000
-Message-Id: <6b9dbb11c5a85a0e2b4dfeb25196650de7e02b27.1683134077.git.lidong.chen@oracle.com>
+Subject: [PATCH v2 1/4] fs/hfsplus: Validate btree node size
+Date: Wed,  3 May 2023 17:32:17 +0000
+Message-Id: <ba8d2f87ec53510d6425370d9cd7fef90293c9b6.1683134077.git.lidong.chen@oracle.com>
 X-Mailer: git-send-email 2.31.1
 In-Reply-To: <cover.1683134077.git.lidong.chen@oracle.com>
 References: <cover.1683134077.git.lidong.chen@oracle.com>
@@ -61,13 +61,13 @@ Content-Transfer-Encoding: 8bit
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.254,Aquarius:18.0.942,Hydra:6.0.573,FMLib:17.11.170.22
  definitions=2023-05-03_12,2023-05-03_01,2023-02-09_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
- malwarescore=0 adultscore=0
- suspectscore=0 mlxlogscore=999 phishscore=0 mlxscore=0 spamscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2303200000
- definitions=main-2305030149
-X-Proofpoint-GUID: Cy626kbxmlA5_IchRlfkU9AJIdN2grsE
-X-Proofpoint-ORIG-GUID: Cy626kbxmlA5_IchRlfkU9AJIdN2grsE
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 malwarescore=0
+ mlxlogscore=999
+ phishscore=0 bulkscore=0 suspectscore=0 mlxscore=0 spamscore=0
+ adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2303200000 definitions=main-2305030149
+X-Proofpoint-GUID: 1Jrs_1xFtJJ-teIg8QGOFy2c1U1IqmDN
+X-Proofpoint-ORIG-GUID: 1Jrs_1xFtJJ-teIg8QGOFy2c1U1IqmDN
 Received-SPF: pass client-ip=205.220.165.32;
  envelope-from=lidong.chen@oracle.com; helo=mx0a-00069f02.pphosted.com
 X-Spam_score_int: -27
@@ -89,44 +89,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 May 2023 17:32:31 -0000
+X-List-Received-Date: Wed, 03 May 2023 17:32:35 -0000
+
+The invalid btree node size can cause crashes when parsing
+the btree. The fix is to ensure the btree node size is within
+the valid range defined in the HFS Plus techical note, TN1150.
+
+https://developer.apple.com/library/archive/technotes/tn/tn1150.html
 
 Signed-off-by: Lidong Chen <lidong.chen@oracle.com>
 ---
- grub-core/fs/hfsplus.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ grub-core/fs/hfsplus.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/grub-core/fs/hfsplus.c b/grub-core/fs/hfsplus.c
-index cf13e8a63..793cbdba2 100644
+index 6337cbfcb..1ffebc8be 100644
 --- a/grub-core/fs/hfsplus.c
 +++ b/grub-core/fs/hfsplus.c
-@@ -277,7 +277,7 @@ grub_hfsplus_mount (grub_disk_t disk)
-       /* See if there's an embedded HFS+ filesystem.  */
-       if (grub_be_to_cpu16 (volheader.hfs.embed_sig) != GRUB_HFSPLUS_MAGIC)
- 	{
--	  grub_error (GRUB_ERR_BAD_FS, "not a HFS+ filesystem");
-+	  grub_error (GRUB_ERR_BAD_FS, N_("not a HFS+ filesystem"));
- 	  goto fail;
- 	}
+@@ -84,6 +84,9 @@ struct grub_hfsplus_catfile
+ #define GRUB_HFSPLUS_FILEMODE_DIRECTORY	0040000
+ #define GRUB_HFSPLUS_FILEMODE_SYMLINK	0120000
  
-@@ -303,7 +303,7 @@ grub_hfsplus_mount (grub_disk_t disk)
-       || ((volheader.hfsplus.blksize & (volheader.hfsplus.blksize - 1)) != 0)
-       || grub_be_to_cpu32 (volheader.hfsplus.blksize) < GRUB_DISK_SECTOR_SIZE)
-     {
--      grub_error (GRUB_ERR_BAD_FS, "not a HFS+ filesystem");
-+      grub_error (GRUB_ERR_BAD_FS, N_("not a HFS+ filesystem"));
-       goto fail;
++#define HFSPLUS_BTNODE_MINSZ	(1 << 9)
++#define HFSPLUS_BTNODE_MAXSZ	(1 << 15)
++
+ /* Some pre-defined file IDs.  */
+ enum
+   {
+@@ -584,6 +587,10 @@ grub_hfsplus_btree_search (struct grub_hfsplus_btree *btree,
+       return 0;
      }
  
-@@ -406,7 +406,7 @@ grub_hfsplus_mount (grub_disk_t disk)
-  fail:
- 
-   if (grub_errno == GRUB_ERR_OUT_OF_RANGE)
--    grub_error (GRUB_ERR_BAD_FS, "not a HFS+ filesystem");
-+    grub_error (GRUB_ERR_BAD_FS, N_("not a HFS+ filesystem"));
- 
-   grub_free (data);
-   return 0;
++  if (btree->nodesize < HFSPLUS_BTNODE_MINSZ ||
++      btree->nodesize > HFSPLUS_BTNODE_MAXSZ)
++    return grub_error (GRUB_ERR_BAD_FS, "invalid HFS+ btree node size");
++
+   node = grub_malloc (btree->nodesize);
+   if (! node)
+     return grub_errno;
 -- 
 2.39.1
 
