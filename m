@@ -1,48 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1puCtB-0000jW-KW
+	id 1puCtB-0000ja-PA
 	for mharc-grub-devel@gnu.org; Wed, 03 May 2023 09:51:25 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1puCt6-0000fv-CG
+ id 1puCt7-0000gA-CP
  for grub-devel@gnu.org; Wed, 03 May 2023 09:51:22 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1puCt3-0007eO-Rp
- for grub-devel@gnu.org; Wed, 03 May 2023 09:51:19 -0400
+ id 1puCt4-0007eh-P9
+ for grub-devel@gnu.org; Wed, 03 May 2023 09:51:21 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1683121877;
+ s=mimecast20190719; t=1683121878;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=G6PizaT0TxUnYS1H79emtFv5WFRCJkhr8/7yR40pqUg=;
- b=I6ABLm0n6w+/pT/vNPbf7gMH7TTkCPm152eMYwL9ikFDV4HOOL8GfTkdxzUKp/1Wdqpvc/
- HGQ5kbC2+Cg73p6KpwMO6riSCsO7eYC8XVDEBhnNpQchZdqaeWE+EKy8Xy12C0GZwRXf0N
- zNkmadq8ivgKqTVwlFD4okjnTlQK/Q8=
-Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
- [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=alophFtRWmLERJ5ktTQOVuPLZ/jQezdxRO7hKTwEOQY=;
+ b=P6unCsyqGrjnIi1TQJOYCapXBwzv8REDkHvcw225+8nQqszwuVQ8qQ79oS5/iImFPwompF
+ 4Ef9Di7SMX65MdUE2PiTcfoVqA1v3e0XEx33aWVRh3bwh3BMJOSjEZsAIiLRSGE97zDSAM
+ 3wkkSQbybQ2Pb0U/hb+lPQ8X9DURS3A=
+Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
+ [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-530-lzzzvekqPeGwz-1snsmdeQ-1; Wed, 03 May 2023 09:51:14 -0400
-X-MC-Unique: lzzzvekqPeGwz-1snsmdeQ-1
+ us-mta-133-LmynGrudN7eR9Ub7abD0Eg-1; Wed, 03 May 2023 09:51:16 -0400
+X-MC-Unique: LmynGrudN7eR9Ub7abD0Eg-1
 Received: from smtp.corp.redhat.com (int-mx06.intmail.prod.int.rdu2.redhat.com
  [10.11.54.6])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id CC2AA84AECA;
- Wed,  3 May 2023 13:51:13 +0000 (UTC)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 75F933C0F372;
+ Wed,  3 May 2023 13:51:16 +0000 (UTC)
 Received: from osteffen-laptop.redhat.com (unknown [10.39.193.168])
- by smtp.corp.redhat.com (Postfix) with ESMTP id EA9342166B26;
- Wed,  3 May 2023 13:51:11 +0000 (UTC)
+ by smtp.corp.redhat.com (Postfix) with ESMTP id B44462166B26;
+ Wed,  3 May 2023 13:51:15 +0000 (UTC)
 From: Oliver Steffen <osteffen@redhat.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, Gerd Hoffmann <kraxel@redhat.com>,
- Oliver Steffen <osteffen@redhat.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v7 05/10] types.h: Add GRUB_SSIZE_MAX
-Date: Wed,  3 May 2023 15:50:14 +0200
-Message-Id: <20230503135019.101181-6-osteffen@redhat.com>
+ Oliver Steffen <osteffen@redhat.com>
+Subject: [PATCH v7 07/10] efi: Add grub_efi_set_variable_to_string()
+Date: Wed,  3 May 2023 15:50:16 +0200
+Message-Id: <20230503135019.101181-8-osteffen@redhat.com>
 In-Reply-To: <20230503135019.101181-1-osteffen@redhat.com>
 References: <20230503135019.101181-1-osteffen@redhat.com>
 MIME-Version: 1.0
@@ -51,7 +50,7 @@ X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=osteffen@redhat.com;
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=osteffen@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -22
 X-Spam_score: -2.3
@@ -74,34 +73,62 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 03 May 2023 13:51:22 -0000
 
-In the same way as GRUB_SIZE_MAX, add GRUB_SSIZE_MAX.
+Add a function that sets an EFI variable to a string value.
+The string is converted from UTF-8 to UTF-16.
 
 Signed-off-by: Oliver Steffen <osteffen@redhat.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- include/grub/types.h | 2 ++
- 1 file changed, 2 insertions(+)
+ grub-core/kern/efi/efi.c | 22 ++++++++++++++++++++++
+ include/grub/efi/efi.h   |  3 +++
+ 2 files changed, 25 insertions(+)
 
-diff --git a/include/grub/types.h b/include/grub/types.h
-index c56ce9820..9f43a5580 100644
---- a/include/grub/types.h
-+++ b/include/grub/types.h
-@@ -122,6 +122,7 @@ typedef grub_uint64_t	grub_size_t;
- typedef grub_int64_t	grub_ssize_t;
+diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+index 8fc3edfae..0ac321d1d 100644
+--- a/grub-core/kern/efi/efi.c
++++ b/grub-core/kern/efi/efi.c
+@@ -285,6 +285,28 @@ grub_efi_get_variable_with_attributes (const char *var,
+   return status;
+ }
  
- # define GRUB_SIZE_MAX 18446744073709551615UL
-+# define GRUB_SSIZE_MAX 9223372036854775807L
- 
- # if GRUB_CPU_SIZEOF_LONG == 8
- #  define PRIxGRUB_SIZE	 "lx"
-@@ -140,6 +141,7 @@ typedef grub_uint32_t	grub_size_t;
- typedef grub_int32_t	grub_ssize_t;
- 
- # define GRUB_SIZE_MAX 4294967295UL
-+# define GRUB_SSIZE_MAX 2147483647L
- 
- # define PRIxGRUB_SIZE	"x"
- # define PRIxGRUB_ADDR	"x"
++grub_err_t
++grub_efi_set_variable_to_string (const char *name, const grub_guid_t *guid,
++			         const char *value, grub_efi_uint32_t attributes)
++{
++  grub_efi_char16_t *value_16;
++  grub_ssize_t len16;
++  grub_err_t status;
++
++  len16 = grub_utf8_to_utf16_alloc (value, &value_16, NULL);
++
++  if (len16 < 0)
++    return grub_errno;
++
++  status = grub_efi_set_variable_with_attributes (name, guid,
++			(void *) value_16, (len16 + 1) * sizeof (value_16[0]),
++			attributes);
++
++  grub_free (value_16);
++
++  return status;
++}
++
+ grub_efi_status_t
+ grub_efi_get_variable (const char *var, const grub_guid_t *guid,
+ 		       grub_size_t *datasize_out, void **data_out)
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index 57604d5f0..ec29bd59f 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -108,6 +108,9 @@ EXPORT_FUNC (grub_efi_set_variable) (const char *var,
+ 				     const grub_guid_t *guid,
+ 				     void *data,
+ 				     grub_size_t datasize);
++grub_err_t
++EXPORT_FUNC (grub_efi_set_variable_to_string) (const char *name, const grub_guid_t *guid,
++					       const char *value, grub_efi_uint32_t attributes);
+ int
+ EXPORT_FUNC (grub_efi_compare_device_paths) (const grub_efi_device_path_t *dp1,
+ 					     const grub_efi_device_path_t *dp2);
 -- 
 2.40.1
 
