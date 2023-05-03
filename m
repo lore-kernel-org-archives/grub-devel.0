@@ -1,47 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1puCtB-0000ja-PA
+	id 1puCtB-0000jp-U1
 	for mharc-grub-devel@gnu.org; Wed, 03 May 2023 09:51:25 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1puCt7-0000gA-CP
- for grub-devel@gnu.org; Wed, 03 May 2023 09:51:22 -0400
+ id 1puCt9-0000hp-Kn
+ for grub-devel@gnu.org; Wed, 03 May 2023 09:51:23 -0400
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1puCt4-0007eh-P9
- for grub-devel@gnu.org; Wed, 03 May 2023 09:51:21 -0400
+ id 1puCt7-0007ie-Jp
+ for grub-devel@gnu.org; Wed, 03 May 2023 09:51:23 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1683121878;
+ s=mimecast20190719; t=1683121880;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=alophFtRWmLERJ5ktTQOVuPLZ/jQezdxRO7hKTwEOQY=;
- b=P6unCsyqGrjnIi1TQJOYCapXBwzv8REDkHvcw225+8nQqszwuVQ8qQ79oS5/iImFPwompF
- 4Ef9Di7SMX65MdUE2PiTcfoVqA1v3e0XEx33aWVRh3bwh3BMJOSjEZsAIiLRSGE97zDSAM
- 3wkkSQbybQ2Pb0U/hb+lPQ8X9DURS3A=
+ bh=JTrIaZSwmjpwIgIZ4LPktiKhj4odZBTBW7O6Q7K6RhQ=;
+ b=fAJ9CpStVSGn7HEk19/I9ISaWHQ7BP39rG0m1YB29lPf6Scn3JlHHjlPOsLz7FVtp/LTeK
+ nLByvo7zSASneP3d770M71IlOU00eiSiAzBTMbjgQTqV8SqkuHV9mU8lRavMCM8Fjg7NpF
+ vCcdem0KFtybR/fDm07xV0xcappTI/w=
 Received: from mimecast-mx02.redhat.com (mx3-rdu2.redhat.com
  [66.187.233.73]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- us-mta-133-LmynGrudN7eR9Ub7abD0Eg-1; Wed, 03 May 2023 09:51:16 -0400
-X-MC-Unique: LmynGrudN7eR9Ub7abD0Eg-1
+ us-mta-117-bIEAgl9NPA-sSV4_zsGfkQ-1; Wed, 03 May 2023 09:51:15 -0400
+X-MC-Unique: bIEAgl9NPA-sSV4_zsGfkQ-1
 Received: from smtp.corp.redhat.com (int-mx06.intmail.prod.int.rdu2.redhat.com
  [10.11.54.6])
  (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
  (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 75F933C0F372;
- Wed,  3 May 2023 13:51:16 +0000 (UTC)
-Received: from osteffen-laptop.redhat.com (unknown [10.39.193.168])
- by smtp.corp.redhat.com (Postfix) with ESMTP id B44462166B26;
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 7C7513C0F372;
  Wed,  3 May 2023 13:51:15 +0000 (UTC)
+Received: from osteffen-laptop.redhat.com (unknown [10.39.193.168])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 843732166B29;
+ Wed,  3 May 2023 13:51:13 +0000 (UTC)
 From: Oliver Steffen <osteffen@redhat.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, Gerd Hoffmann <kraxel@redhat.com>,
- Oliver Steffen <osteffen@redhat.com>
-Subject: [PATCH v7 07/10] efi: Add grub_efi_set_variable_to_string()
-Date: Wed,  3 May 2023 15:50:16 +0200
-Message-Id: <20230503135019.101181-8-osteffen@redhat.com>
+ Oliver Steffen <osteffen@redhat.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH v7 06/10] kern/misc, kern/efi: Extract UTF-8 to UTF-16 code
+Date: Wed,  3 May 2023 15:50:15 +0200
+Message-Id: <20230503135019.101181-7-osteffen@redhat.com>
 In-Reply-To: <20230503135019.101181-1-osteffen@redhat.com>
 References: <20230503135019.101181-1-osteffen@redhat.com>
 MIME-Version: 1.0
@@ -71,64 +72,132 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 May 2023 13:51:22 -0000
+X-List-Received-Date: Wed, 03 May 2023 13:51:23 -0000
 
-Add a function that sets an EFI variable to a string value.
-The string is converted from UTF-8 to UTF-16.
+Create a new function for UTF-8 to UTF-16 conversion called
+grub_utf8_to_utf16_alloc() in the grub-code/kern/misc.c and replace
+charset conversion code used in some places in the EFI code. It is
+modeled after the grub_utf8_to_ucs4_alloc() like functions in charset.h.
+It can't live in charset.h, because it needs to be reachable from the
+kern/efi code.
+
+Add a check for integer overflow and remove redundant NUL-termination.
 
 Signed-off-by: Oliver Steffen <osteffen@redhat.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/kern/efi/efi.c | 22 ++++++++++++++++++++++
- include/grub/efi/efi.h   |  3 +++
- 2 files changed, 25 insertions(+)
+ grub-core/kern/efi/efi.c | 21 ++++++---------------
+ grub-core/kern/misc.c    | 32 ++++++++++++++++++++++++++++++++
+ include/grub/misc.h      |  3 +++
+ 3 files changed, 41 insertions(+), 15 deletions(-)
 
 diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index 8fc3edfae..0ac321d1d 100644
+index 8df861a59..8fc3edfae 100644
 --- a/grub-core/kern/efi/efi.c
 +++ b/grub-core/kern/efi/efi.c
-@@ -285,6 +285,28 @@ grub_efi_get_variable_with_attributes (const char *var,
-   return status;
+@@ -207,15 +207,11 @@ grub_efi_set_variable_with_attributes (const char *var, const grub_guid_t *guid,
+   grub_efi_status_t status;
+   grub_efi_runtime_services_t *r;
+   grub_efi_char16_t *var16;
+-  grub_size_t len, len16;
+ 
+-  len = grub_strlen (var);
+-  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
+-  var16 = grub_calloc (len16 + 1, sizeof (var16[0]));
+-  if (!var16)
++  grub_utf8_to_utf16_alloc (var, &var16, NULL);
++
++  if (var16 == NULL)
+     return grub_errno;
+-  len16 = grub_utf8_to_utf16 (var16, len16, (grub_uint8_t *) var, len, NULL);
+-  var16[len16] = 0;
+ 
+   r = grub_efi_system_table->runtime_services;
+ 
+@@ -250,18 +246,13 @@ grub_efi_get_variable_with_attributes (const char *var,
+   grub_efi_runtime_services_t *r;
+   grub_efi_char16_t *var16;
+   void *data;
+-  grub_size_t len, len16;
+ 
+   *data_out = NULL;
+   *datasize_out = 0;
+ 
+-  len = grub_strlen (var);
+-  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
+-  var16 = grub_calloc (len16 + 1, sizeof (var16[0]));
+-  if (!var16)
+-    return GRUB_EFI_OUT_OF_RESOURCES;
+-  len16 = grub_utf8_to_utf16 (var16, len16, (grub_uint8_t *) var, len, NULL);
+-  var16[len16] = 0;
++  grub_utf8_to_utf16_alloc (var, &var16, NULL);
++  if (var16 == NULL)
++    return grub_errno;
+ 
+   r = grub_efi_system_table->runtime_services;
+ 
+diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
+index eadb46988..dba815569 100644
+--- a/grub-core/kern/misc.c
++++ b/grub-core/kern/misc.c
+@@ -25,6 +25,7 @@
+ #include <grub/env.h>
+ #include <grub/i18n.h>
+ #include <grub/types.h>
++#include <grub/charset.h>
+ 
+ union printf_arg
+ {
+@@ -1318,6 +1319,37 @@ grub_fatal (const char *fmt, ...)
+   grub_abort ();
  }
  
-+grub_err_t
-+grub_efi_set_variable_to_string (const char *name, const grub_guid_t *guid,
-+			         const char *value, grub_efi_uint32_t attributes)
++grub_ssize_t
++grub_utf8_to_utf16_alloc (const char *str8, grub_uint16_t **utf16_msg, grub_uint16_t **last_position)
 +{
-+  grub_efi_char16_t *value_16;
-+  grub_ssize_t len16;
-+  grub_err_t status;
++  grub_size_t len;
++  grub_size_t len16;
 +
-+  len16 = grub_utf8_to_utf16_alloc (value, &value_16, NULL);
++  len = grub_strlen (str8);
 +
-+  if (len16 < 0)
-+    return grub_errno;
++  /* Check for integer overflow */
++  if (len > GRUB_SSIZE_MAX / GRUB_MAX_UTF16_PER_UTF8 - 1)
++    {
++      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("string too long"));
++      *utf16_msg = NULL;
++      return -1;
++    }
 +
-+  status = grub_efi_set_variable_with_attributes (name, guid,
-+			(void *) value_16, (len16 + 1) * sizeof (value_16[0]),
-+			attributes);
++  len16 = len * GRUB_MAX_UTF16_PER_UTF8;
 +
-+  grub_free (value_16);
++  *utf16_msg = grub_calloc (len16 + 1, sizeof (*utf16_msg[0]));
++  if (*utf16_msg == NULL)
++    return -1;
 +
-+  return status;
++  len16 = grub_utf8_to_utf16 (*utf16_msg, len16, (grub_uint8_t *) str8, len, NULL);
++
++  if (last_position != NULL)
++    *last_position = *utf16_msg + len16;
++
++  return len16;
 +}
 +
- grub_efi_status_t
- grub_efi_get_variable (const char *var, const grub_guid_t *guid,
- 		       grub_size_t *datasize_out, void **data_out)
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index 57604d5f0..ec29bd59f 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -108,6 +108,9 @@ EXPORT_FUNC (grub_efi_set_variable) (const char *var,
- 				     const grub_guid_t *guid,
- 				     void *data,
- 				     grub_size_t datasize);
-+grub_err_t
-+EXPORT_FUNC (grub_efi_set_variable_to_string) (const char *name, const grub_guid_t *guid,
-+					       const char *value, grub_efi_uint32_t attributes);
- int
- EXPORT_FUNC (grub_efi_compare_device_paths) (const grub_efi_device_path_t *dp1,
- 					     const grub_efi_device_path_t *dp2);
++
+ #if BOOT_TIME_STATS
+ 
+ #include <grub/time.h>
+diff --git a/include/grub/misc.h b/include/grub/misc.h
+index 6c9d56de9..1b35a167f 100644
+--- a/include/grub/misc.h
++++ b/include/grub/misc.h
+@@ -529,4 +529,7 @@ void EXPORT_FUNC(grub_real_boot_time) (const char *file,
+ 
+ #define grub_log2ull(n) (GRUB_TYPE_BITS (grub_uint64_t) - __builtin_clzll (n) - 1)
+ 
++grub_ssize_t
++EXPORT_FUNC(grub_utf8_to_utf16_alloc) (const char *str8, grub_uint16_t **utf16_msg, grub_uint16_t **last_position);
++
+ #endif /* ! GRUB_MISC_HEADER */
 -- 
 2.40.1
 
