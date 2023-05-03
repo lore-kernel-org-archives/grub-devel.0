@@ -1,71 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1puAyc-0006gt-Dt
-	for mharc-grub-devel@gnu.org; Wed, 03 May 2023 07:48:54 -0400
+	id 1puCt0-0000dI-Nb
+	for mharc-grub-devel@gnu.org; Wed, 03 May 2023 09:51:15 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1puAyb-0006f4-KF
- for grub-devel@gnu.org; Wed, 03 May 2023 07:48:53 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ id 1puCsy-0000ci-8e
+ for grub-devel@gnu.org; Wed, 03 May 2023 09:51:12 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1puAyZ-0006nP-VN
- for grub-devel@gnu.org; Wed, 03 May 2023 07:48:53 -0400
+ id 1puCsw-0007ci-77
+ for grub-devel@gnu.org; Wed, 03 May 2023 09:51:12 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1683114530;
+ s=mimecast20190719; t=1683121869;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=Cxgla97QP5Uco89yeV4B5lJipQbQ1LmwZ5DARHpj93A=;
- b=dHbwspKF+NyXQRlATQmNa5EJBIPQHve09h3WFsruklmQRP42b3KsZN5iS1cI3l3kqb2U5T
- zovg7sEpZKUdDE05ndtGAlbM5sQhoQrtZ+vv81QxbRkDXVTWNfPZUn+SpdqUq1gBMHJJtR
- 9GxGhgQ+cNDkOCI9GnlGXcvP7IuTvYQ=
-Received: from mail-lf1-f70.google.com (mail-lf1-f70.google.com
- [209.85.167.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-142-N6twAFu0N3C_1GJpEGYGBg-1; Wed, 03 May 2023 07:48:49 -0400
-X-MC-Unique: N6twAFu0N3C_1GJpEGYGBg-1
-Received: by mail-lf1-f70.google.com with SMTP id
- 2adb3069b0e04-4edb90ccaadso2901858e87.3
- for <grub-devel@gnu.org>; Wed, 03 May 2023 04:48:48 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1683114527; x=1685706527;
- h=to:subject:message-id:date:user-agent:from:references:in-reply-to
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=Cxgla97QP5Uco89yeV4B5lJipQbQ1LmwZ5DARHpj93A=;
- b=IIPMav767J0b6H4UmRJaqF7tKYYlGSquGBM71bb9oGDCzVpe5eNw/5zXpSw4WgE8ok
- gfb98bMSqoPXXO59UwFyon6WGx+BUQqVmXrpcHKhNxJ18qyTkmz6LOUCQex4lX5uB4u8
- zhK7nviqyuI+EFHdg975hOrYdJWc5nbl6fBIglx+gxafQY2FDR+Xjq4lrY4kLGkwXy9t
- 2JHehpFs325K3jCgtR01Bv8d5qOkH2CBRxSPmpRnOgjgY4ZvR2E/a8bWd6B5TYabdlAa
- AbjUvOkt9maptGfTfatllKFffFk99zsbNQE2FsOZCulPuToblGKfyS+odfqGp7d05vuL
- vawg==
-X-Gm-Message-State: AC+VfDyMGYpgb52S+E14aNAMuFSfD18S9LyoZk4SqLT4Sq729PAq9Qtp
- 2yHfcQOLjywAAmwHrQuD3IeYIBS/tQ47da7qKY1nPnTfO9qkvi2vp/1UWlW+b6D9aDYdcdXgabv
- Vs0MxryW5HgMBS2jRyQJcTMm8OuOUflHZuo8=
-X-Received: by 2002:ac2:410a:0:b0:4eb:18d:91de with SMTP id
- b10-20020ac2410a000000b004eb018d91demr868105lfi.43.1683114527411; 
- Wed, 03 May 2023 04:48:47 -0700 (PDT)
-X-Google-Smtp-Source: ACHHUZ4xfRHyq1UFgr/ftAmNYYreaLSAAKt13rDQUDFFOYpxL/pAjO0hEKrvz7uhIcSoB+oGsu5EnxzBJNSwhuyliwY=
-X-Received: by 2002:ac2:410a:0:b0:4eb:18d:91de with SMTP id
- b10-20020ac2410a000000b004eb018d91demr868098lfi.43.1683114527026; Wed, 03 May
- 2023 04:48:47 -0700 (PDT)
-Received: from 567203818698 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 3 May 2023 04:48:46 -0700
-MIME-Version: 1.0
-In-Reply-To: <3f49b1f86fd89f25d7dcb26ac834c9c8@pricom.com.au>
-References: <3f49b1f86fd89f25d7dcb26ac834c9c8@pricom.com.au>
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=cf0CdkUmudjfu42s4x8MQuUC+57fpKJDrBUphZHFyVo=;
+ b=S9mUUhsYGRZd1Wj6HMEkF1W5QFSjLDdULJTV9IQaITy4CPx2kNRlaV7z+6wg7imMXOgeMR
+ wTGmAL5137BlxND/FZo9eJYFMw05S+op3bu/v/cmfVrYir5EnG84DuHm7mlB94G29VzogC
+ pS5KINq2xAHzAgMITpX2upUlKyAP/0c=
+Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
+ [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-617-WSeZIBkWN8e24B1skZ3dRg-1; Wed, 03 May 2023 09:51:07 -0400
+X-MC-Unique: WSeZIBkWN8e24B1skZ3dRg-1
+Received: from smtp.corp.redhat.com (int-mx06.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.6])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 273EF85C6EA;
+ Wed,  3 May 2023 13:51:07 +0000 (UTC)
+Received: from osteffen-laptop.redhat.com (unknown [10.39.193.168])
+ by smtp.corp.redhat.com (Postfix) with ESMTP id 336B52166B26;
+ Wed,  3 May 2023 13:51:06 +0000 (UTC)
 From: Oliver Steffen <osteffen@redhat.com>
-User-Agent: alot/0.8.1
-Date: Wed, 3 May 2023 04:48:46 -0700
-Message-ID: <CA+bRGFr0rZxk7ZMc46n-Hmx-mov0tiTr=QjUv+7G-pTaZRn+7Q@mail.gmail.com>
-Subject: Re: Installed Fedora 38 (sway) / grub2 on a new HD - boots OK but
- does not have a menuentry item in grub.cfg ?
-To: The development of GNU GRUB <grub-devel@gnu.org>
+To: grub-devel@gnu.org
+Cc: Daniel Kiper <dkiper@net-space.pl>, Gerd Hoffmann <kraxel@redhat.com>,
+ Oliver Steffen <osteffen@redhat.com>
+Subject: [PATCH v7 00/10] Add basic Boot Loader Interface support
+Date: Wed,  3 May 2023 15:50:09 +0200
+Message-Id: <20230503135019.101181-1-osteffen@redhat.com>
+MIME-Version: 1.0
+X-Scanned-By: MIMEDefang 3.1 on 10.11.54.6
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=osteffen@redhat.com;
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="US-ASCII"; x-default=true
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=osteffen@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -22
 X-Spam_score: -2.3
@@ -86,69 +68,141 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 May 2023 11:48:53 -0000
+X-List-Received-Date: Wed, 03 May 2023 13:51:12 -0000
 
-Hi Phil,
+This is a step towards supporting unified kernel images (UKI) in Grub.
 
-Quoting Philip Rhoades via Grub-devel (2023-04-22 07:37:45)
-> People,
->
-> My Fedora WS has 4 drive bays and I access old boot and other HDs in
-> bays 2-4.  I just did a clean install of Fedora Sway to /dev/sda -
-> everything is fine and the system boots OK but I am confused:
->
-> - cat /etc/os-release
->
-> NAME="Fedora Linux"
-> VERSION="38 (Sway)"
-> .
-> PRETTY_NAME="Fedora Linux 38 (Sway)"
-> ANSI_COLOR="0;38;2;60;110;180"
-> .
-> VARIANT="Sway"
-> VARIANT_ID=sway
->
-> - The install picked up old Fedora boot setups which show up in
-> /boot/grub2/grub.conf like this:
->
-> menuentry 'Fedora Linux 37 (KDE Plasma) (on /dev/sde3)' --class
-> gnu-linux --class gnu --class os $menuentry_id_option
-> 'osprober-gnulinux-/boot/vmlinuz-6.0.7-301.fc37.x86_64--f6f43412-e6ed-4dff-808b-fe013691c3b6'
-> {
->
-> - but why is there is not a line like this in /boot/grub2/grub.conf for
-> Fedora 38 Sway?
->
-> I can see that the appropriate other Sway files are in the /boot tree so
-> I am guessing that grub2 somehow knows the proper, default boot image -
-> even though the default does not have a menuentry in grub.cfg?
->
-> A pointer to a link for info would be great . .
+Add a new module named bli.  It implements a small but quite useful part
+of the Boot Loader Interface [0].  This interface uses EFI variables for
+communication between the boot loader and the operating system.
 
-Recent Fedora installs use drop-in files unter /boot/loader/entries
-instread of adding menu entries to grub.cfg directly.
+This module sets two EFI variables under the vendor GUID
+4a67b082-0a4c-41cf-b6c7-440b29bb8c4f:
 
-For example on my Fedora I see this:
+- LoaderInfo: contains GRUB + <version number>.
+  This allows the running operating system to identify the boot loader
+  used during boot.
 
-# ls /boot/loader/entries
-74d1214a68a2411c9641304cc418fd37-0-rescue.conf
-74d1214a68a2411c9641304cc418fd37-6.2.10-300.fc38.x86_64.conf
-74d1214a68a2411c9641304cc418fd37-6.2.13-300.fc38.x86_64.conf
-74d1214a68a2411c9641304cc418fd37-6.2.8-300.fc38.x86_64.conf
+- LoaderDevicePartUUID: contains the partition UUID of the
+  EFI System Partition (ESP). This is used by
+  systemd-gpt-auto-generator [1] to find the root partitions (and
+  others too), via partition type IDs [2]. This is especially useful for
+  UKIs, where the kernel command line is fixed and usually does not
+  contain any information about the root partition.
 
-- Oliver
->
->
-> Thanks!
->
-> Phil.
-> --
-> Philip Rhoades
->
-> PO Box 896
-> Cowra  NSW  2794
-> Australia
-> E-mail:  phil@pricom.com.au
->
+This module is only available on EFI platforms.
+
+This series also unifies the GUID implementations and introduces a
+printf format specifier for them: %pG.
+
+[0] https://systemd.io/BOOT_LOADER_INTERFACE/
+[1] https://www.freedesktop.org/software/systemd/man/systemd-gpt-auto-generator.html
+[2] https://uapi-group.org/specifications/specs/discoverable_partitions_specification/
+
+v7:
+- Add a "Modules" chapter to the documentation and describe the bli
+  module there
+- Reword some section headings in the documentation
+
+v6:
+- https://mail.gnu.org/archive/html/grub-devel/2023-04/msg00068.html
+- Initialize the Boot Loader Interface on module load and remove the bli
+  command.
+- Extract code for grub_efi_set_variable_to_string()
+- Improve error messages in the bli module
+- Improve GUID printing code
+
+v5:
+- https://mail.gnu.org/archive/html/grub-devel/2023-03/msg00120.html
+- Replace more grub_*_guid with the new grub_guid struct
+
+v4:
+- https://mail.gnu.org/archive/html/grub-devel/2023-03/msg00058.html
+- Place grub_utf8_to_utf16_alloc() in kern/misc.c and use it in kern/efi.c
+- bli: rework partition GUID code, improve error reporting
+- Add documentation for the bli module
+- Address other comments
+
+v3:
+- https://mail.gnu.org/archive/html/grub-devel/2023-03/msg00008.html
+- Unify GUID implementations for GPT and EFI
+- Add printf format specifier for GUIDs, drop guid print function from
+  v2.
+- WIP/Please comment: Started extracting utf8->utf16 code.  Where should
+  this go?
+- Address other comments
+
+v2:
+- https://mail.gnu.org/archive/html/grub-devel/2023-02/msg00099.html
+- Addressed comments from Daniel
+- Added a print function for gpt guids`
+- Added integer overflow check in UTF16 conversion
+- Added config drop-in file that loads the module on EFI
+
+v1:
+- https://mail.gnu.org/archive/html/grub-devel/2023-01/msg00104.html
+
+Oliver Steffen (10):
+  efi: Add grub_efi_set_variable_with_attributes()
+  Unify GUID types
+  kern/misc: Add a format specifier GUIDs
+  grub-core: Make use of guid printf format specifier
+  types.h: Add GRUB_SSIZE_MAX
+  kern/misc, kern/efi: Extract UTF-8 to UTF-16 code
+  efi: Add grub_efi_set_variable_to_string()
+  docs: Reword section headings
+  Add a module for the Boot Loader Interface
+  util/grub.d: Activate bli module on EFI
+
+ Makefile.util.def                    |   6 ++
+ docs/grub.texi                       |  42 ++++++---
+ grub-core/Makefile.core.def          |   6 ++
+ grub-core/commands/acpi.c            |   4 +-
+ grub-core/commands/bli.c             | 122 +++++++++++++++++++++++++++
+ grub-core/commands/efi/efifwsetup.c  |   4 +-
+ grub-core/commands/efi/loadbios.c    |  14 +--
+ grub-core/commands/efi/lsefi.c       |  17 +---
+ grub-core/commands/efi/lsefisystab.c |  10 +--
+ grub-core/commands/efi/lssal.c       |   4 +-
+ grub-core/commands/efi/smbios.c      |  12 +--
+ grub-core/commands/efi/tpm.c         |   6 +-
+ grub-core/commands/probe.c           |  11 +--
+ grub-core/disk/efi/efidisk.c         |   4 +-
+ grub-core/disk/ldm.c                 |   2 +-
+ grub-core/efiemu/i386/pc/cfgtables.c |   6 +-
+ grub-core/efiemu/main.c              |   4 +-
+ grub-core/efiemu/runtime/efiemu.c    |  14 +--
+ grub-core/kern/efi/acpi.c            |  12 +--
+ grub-core/kern/efi/efi.c             | 108 ++++++++++++------------
+ grub-core/kern/efi/fdt.c             |   2 +-
+ grub-core/kern/efi/init.c            |   2 +-
+ grub-core/kern/efi/sb.c              |   4 +-
+ grub-core/kern/misc.c                | 113 ++++++++++++++++++++-----
+ grub-core/loader/efi/fdt.c           |   2 +-
+ grub-core/loader/efi/linux.c         |   4 +-
+ grub-core/loader/i386/xnu.c          |  13 +--
+ grub-core/loader/ia64/efi/linux.c    |   2 +-
+ grub-core/net/drivers/efi/efinet.c   |   4 +-
+ grub-core/partmap/gpt.c              |   4 +-
+ grub-core/term/efi/console.c         |   2 +-
+ grub-core/term/efi/serial.c          |   2 +-
+ grub-core/video/efi_gop.c            |   8 +-
+ grub-core/video/efi_uga.c            |   2 +-
+ include/grub/efi/api.h               |  69 ++++++---------
+ include/grub/efi/efi.h               |  23 +++--
+ include/grub/efiemu/efiemu.h         |  10 +--
+ include/grub/efiemu/runtime.h        |   2 +-
+ include/grub/gpt_partition.h         |  13 +--
+ include/grub/misc.h                  |   3 +
+ include/grub/types.h                 |  11 +++
+ util/grub-install.c                  |   2 +-
+ util/grub-probe.c                    |   2 +-
+ util/grub.d/25_bli.in                |  24 ++++++
+ 44 files changed, 476 insertions(+), 255 deletions(-)
+ create mode 100644 grub-core/commands/bli.c
+ create mode 100644 util/grub.d/25_bli.in
+
+-- 
+2.40.1
 
 
