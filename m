@@ -1,68 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pu9cL-0002MV-EP
-	for mharc-grub-devel@gnu.org; Wed, 03 May 2023 06:21:49 -0400
+	id 1pu9cL-0002Mz-UT
+	for mharc-grub-devel@gnu.org; Wed, 03 May 2023 06:21:50 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
- id 1pu9cJ-0002IG-5Z
+ id 1pu9cJ-0002Ii-My
  for grub-devel@gnu.org; Wed, 03 May 2023 06:21:47 -0400
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <rmetrich@redhat.com>)
- id 1pu9cH-0007bZ-1t
- for grub-devel@gnu.org; Wed, 03 May 2023 06:21:46 -0400
+ id 1pu9cI-0007bx-2r
+ for grub-devel@gnu.org; Wed, 03 May 2023 06:21:47 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1683109303;
+ s=mimecast20190719; t=1683109305;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=/hMGlLBxs+Ra5VH5XCM9+bwEDOT/1GFr3rE2SXlnnMc=;
- b=KmobDkAft0eNoLboPhcznVEj4wWxFjB64TDuniV9D4xFkWasyA/fnG/G4TbT+jE/aDZ4LG
- yhWdVC/NjYS6+eIpyoYUm+CnRhd7ptUABXqHjFY54E4mpLOrxLk2tNEF579bso7bx6587N
- qcMMVo0C2UtY7KLnamYb5hiTK4iHDCA=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=KFIiDz9fdXn5lbMKiXTybqUi56j800NclLwk8UtTDxE=;
+ b=Kyi9YNgYhFf92bTdswzrrcXv5zuTs+EpGQf3DaFaNtuJL07QHbjqzTdvEZkSGfOkw5wutR
+ ER8aUrMXRhNJzuquYfWj5nSygoFgaSMWBQYErT6G9QOzid/lSAD420wM5Jkg/orGX/oLyp
+ DaMZ9vKjyYfpIEk3KO/SrNOkZcku6j4=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-622-2pRRWqicMfuIljndLDdkQQ-1; Wed, 03 May 2023 06:21:42 -0400
-X-MC-Unique: 2pRRWqicMfuIljndLDdkQQ-1
-Received: by mail-wm1-f72.google.com with SMTP id
- 5b1f17b1804b1-3f16ef3bf06so15777545e9.3
- for <grub-devel@gnu.org>; Wed, 03 May 2023 03:21:42 -0700 (PDT)
+ us-mta-582-omKcy3brMiGgxhXe2KgJxA-1; Wed, 03 May 2023 06:21:44 -0400
+X-MC-Unique: omKcy3brMiGgxhXe2KgJxA-1
+Received: by mail-wm1-f71.google.com with SMTP id
+ 5b1f17b1804b1-3f195129aa4so30344955e9.2
+ for <grub-devel@gnu.org>; Wed, 03 May 2023 03:21:44 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1683109301; x=1685701301;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=/hMGlLBxs+Ra5VH5XCM9+bwEDOT/1GFr3rE2SXlnnMc=;
- b=MjRWWhv7T+UjinZTJhbLlqCKWW73o6ik06/5sqm8e89YeoM0t/GzLmVTw0eYFE7wSI
- u4E4IibTzL6zZmCMpVuXNZ3hSCPMRx/QE8TpNNBIFcEcSftwy3WtKjiajwlk0vpMFpKg
- vCuhcvlhWMsJZwXO3J8V0sm7UttH8ARe1IiuYk9jmnxeyb3EJd1zfMsAJ09LNBwvGglz
- ZaASXWUn7KpflSewd4D99XwWjeqzrv59Ca3GbEw+toV/g/1lUaCIcPCuUOqSb5Fe+Lzq
- ZLnK8WgCOiw9ZlquAv5Ctr7Wdmc6a+CY7Dvob8HLiw6zDI4tufbWZ0vU9zDnJQ3iPANS
- /tUg==
-X-Gm-Message-State: AC+VfDzfXK/E8Y2dSb0k+TxmQaQligFzF2fJjPxt1YDT9N7DOdVd7orh
- 8X1VJQhmHQmBdaQVc7eaIkELLobEAcnVTwHp/u98DXliUGNtRB/h5UbDBiNYf/wMELn6Xsi/Wgj
- 69gVuT+36p4DTJ5GLl/x5CU3qeS89dgUVj4C6L3qMr+o3m6D7wvJX48jlMQYqmFDcpdAtqhs=
-X-Received: by 2002:a7b:c7d0:0:b0:3f1:cfea:fd49 with SMTP id
- z16-20020a7bc7d0000000b003f1cfeafd49mr14434908wmk.1.1683109301183; 
- Wed, 03 May 2023 03:21:41 -0700 (PDT)
-X-Google-Smtp-Source: ACHHUZ6bl2TGoGA7wP49bRCtjIgYUBImqN2ov2hRWU5mkJVaPLwUIIfbx8t7VrnKJisXGYxbs4vJzA==
-X-Received: by 2002:a7b:c7d0:0:b0:3f1:cfea:fd49 with SMTP id
- z16-20020a7bc7d0000000b003f1cfeafd49mr14434886wmk.1.1683109300768; 
- Wed, 03 May 2023 03:21:40 -0700 (PDT)
+ d=1e100.net; s=20221208; t=1683109303; x=1685701303;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=KFIiDz9fdXn5lbMKiXTybqUi56j800NclLwk8UtTDxE=;
+ b=UCHbqMzimqBrUm81EiAbYDsmoVmBe+v1n1UnslUfTVtNhus4jQ7o1l8nWhqWFe/CdN
+ /EDFFeWilzbRaDdTjLC9UpaSujQg+QA+xv81N3mpHtcyI0ZMCxlV6r0FV942JEL6xR/I
+ tSDtGj+ang1K4JP6V6DhoUcJGMK1xHttgTVozsnE2Mau39+fAharvPGvHt2QVKgzZvtW
+ AH3KB/k9eZet8pNbWBSipYbBr3kJvKON1PWO2OFtgVkT9OC25OfmznhqzqvbcqM7VUwS
+ Sb/8cN6oNgVpoz2ef3OjAFn2HZFyGIOvXlPU98KzyuRMEawJd72jlFXOlQWPDgp2lqB2
+ BxUg==
+X-Gm-Message-State: AC+VfDzPA2+NX68EHD+m1ve+mJYCxT1YcMOh6vrCTSxw9STCZ7JxXNh2
+ Tx4MXoVNSBI/MhfgqaledLFAqGnIKuKFHSs2k1Z0il6DX9SMY0/SdzJFUNlP65aQ6n1qZWTiG5m
+ 2fO+thy26QUY9l1hOV41HG03F0JrrTk8fepOFFuF9Ru5fLQLsq4kFF8bXOtnaRw5KYkoZTXs=
+X-Received: by 2002:a7b:c5da:0:b0:3f1:9881:78bb with SMTP id
+ n26-20020a7bc5da000000b003f1988178bbmr13927415wmk.21.1683109303108; 
+ Wed, 03 May 2023 03:21:43 -0700 (PDT)
+X-Google-Smtp-Source: ACHHUZ5UGTdlFgKnYbhupvHWSgD5UOcacMdw2iJc6q374CemEov2XKyPF/NgciPhCQRbs4x42NHX9A==
+X-Received: by 2002:a7b:c5da:0:b0:3f1:9881:78bb with SMTP id
+ n26-20020a7bc5da000000b003f1988178bbmr13927394wmk.21.1683109302767; 
+ Wed, 03 May 2023 03:21:42 -0700 (PDT)
 Received: from p1.redhat.com (ip-62-129-184-28.evc.net. [62.129.184.28])
  by smtp.gmail.com with ESMTPSA id
- f12-20020a7bcc0c000000b003f17848673fsm1439618wmh.27.2023.05.03.03.21.39
+ f12-20020a7bcc0c000000b003f17848673fsm1439618wmh.27.2023.05.03.03.21.42
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 03 May 2023 03:21:40 -0700 (PDT)
+ Wed, 03 May 2023 03:21:42 -0700 (PDT)
 From: =?UTF-8?q?Renaud=20M=C3=A9trich?= <rmetrich@redhat.com>
 To: grub-devel@gnu.org
 Cc: =?UTF-8?q?Renaud=20M=C3=A9trich?= <rmetrich@redhat.com>,
  dkiper@net-space.pl
-Subject: [PATCH v2 1/3] dns: simplify error handling of recv_hook() function
-Date: Wed,  3 May 2023 12:21:29 +0200
-Message-Id: <20230503102131.59126-1-rmetrich@redhat.com>
+Subject: [PATCH v2 2/3] dns: add debugging messages in recv_hook() function
+Date: Wed,  3 May 2023 12:21:30 +0200
+Message-Id: <20230503102131.59126-2-rmetrich@redhat.com>
 X-Mailer: git-send-email 2.40.1
+In-Reply-To: <20230503102131.59126-1-rmetrich@redhat.com>
+References: <20230503102131.59126-1-rmetrich@redhat.com>
 MIME-Version: 1.0
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
@@ -89,133 +92,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 May 2023 10:21:47 -0000
+X-List-Received-Date: Wed, 03 May 2023 10:21:48 -0000
 
 Signed-off-by: Renaud Métrich <rmetrich@redhat.com>
 ---
- grub-core/net/dns.c | 48 ++++++++++++++-------------------------------
- 1 file changed, 15 insertions(+), 33 deletions(-)
+ grub-core/net/dns.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/grub-core/net/dns.c b/grub-core/net/dns.c
-index afa389494..f28d1099f 100644
+index f28d1099f..6993a4aba 100644
 --- a/grub-core/net/dns.c
 +++ b/grub-core/net/dns.c
-@@ -262,42 +262,26 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
-      We may get multiple responses due to network condition, so check here
-      and quit early. */
-   if (*data->addresses)
--    {
--      grub_netbuff_free (nb);
--      return GRUB_ERR_NONE;
--    }
-+    goto out;
- 
-   head = (struct dns_header *) nb->data;
-   ptr = (grub_uint8_t *) (head + 1);
-   if (ptr >= nb->tail)
--    {
--      grub_netbuff_free (nb);
--      return GRUB_ERR_NONE;
--    }
-+    goto out;
- 
-   if (head->id != data->id)
--    {
--      grub_netbuff_free (nb);
--      return GRUB_ERR_NONE;
--    }
-+    goto out;
-   if (!(head->flags & FLAGS_RESPONSE) || (head->flags & FLAGS_OPCODE))
--    {
--      grub_netbuff_free (nb);
--      return GRUB_ERR_NONE;
--    }
-+    goto out;
-   if (head->ra_z_r_code & ERRCODE_MASK)
-     {
-       data->dns_err = 1;
--      grub_netbuff_free (nb);
--      return GRUB_ERR_NONE;
-+      goto out;
-     }
-   for (i = 0; i < grub_be_to_cpu16 (head->qdcount); i++)
-     {
-       if (ptr >= nb->tail)
--	{
--	  grub_netbuff_free (nb);
--	  return GRUB_ERR_NONE;
--	}
-+	goto out;
-       while (ptr < nb->tail && !((*ptr & 0xc0) || *ptr == 0))
- 	ptr += *ptr + 1;
-       if (ptr < nb->tail && (*ptr & 0xc0))
-@@ -310,8 +294,7 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
-   if (!*data->addresses)
-     {
-       grub_errno = GRUB_ERR_NONE;
--      grub_netbuff_free (nb);
--      return GRUB_ERR_NONE;
-+      goto out;
-     }
-   reparse_ptr = ptr;
-  reparse:
-@@ -325,7 +308,7 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
- 	{
- 	  if (!*data->naddresses)
- 	    grub_free (*data->addresses);
--	  return GRUB_ERR_NONE;
-+	  goto out;
- 	}
-       ignored = !check_name (ptr, nb->data, nb->tail, data->name);
-       while (ptr < nb->tail && !((*ptr & 0xc0) || *ptr == 0))
-@@ -337,8 +320,7 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
- 	{
- 	  if (!*data->naddresses)
- 	    grub_free (*data->addresses);
--	  grub_netbuff_free (nb);
--	  return GRUB_ERR_NONE;
-+	  goto out;
- 	}
-       if (*ptr++ != 0)
- 	ignored = 1;
-@@ -358,8 +340,7 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
- 	{
- 	  if (!*data->naddresses)
- 	    grub_free (*data->addresses);
--	  grub_netbuff_free (nb);
--	  return GRUB_ERR_NONE;
-+	  goto out;
- 	}
-       if (!ignored)
- 	{
-@@ -400,15 +381,14 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
- 	      if (!data->name)
- 		{
- 		  data->dns_err = 1;
--		  grub_errno = 0;
--		  return GRUB_ERR_NONE;
-+		  grub_errno = GRUB_ERR_NONE;
-+		  goto out;
- 		}
- 	      grub_dprintf ("dns", "CNAME %s\n", data->name);
- 	      if (grub_strcmp (redirect_save, data->name) == 0)
- 		{
- 		  data->dns_err = 1;
--		  grub_free (redirect_save);
--		  return GRUB_ERR_NONE;
-+		  goto out;
- 		}
- 	      goto reparse;
- 	    }
-@@ -440,6 +420,8 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
- 		   *data->naddresses
- 		   * sizeof (dns_cache[h].addresses[0]));
-     }
-+
-+ out:
-   grub_netbuff_free (nb);
-   grub_free (redirect_save);
-   return GRUB_ERR_NONE;
+@@ -355,6 +355,7 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
+ 		= GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
+ 	      grub_memcpy (&(*data->addresses)[*data->naddresses].ipv4,
+ 			   ptr, 4);
++	      grub_dprintf ("dns", "got A 0x%x\n", (*data->addresses)[*data->naddresses].ipv4);
+ 	      (*data->naddresses)++;
+ 	      data->stop = 1;
+ 	      break;
+@@ -365,6 +366,10 @@ recv_hook (grub_net_udp_socket_t sock __attribute__ ((unused)),
+ 		= GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6;
+ 	      grub_memcpy (&(*data->addresses)[*data->naddresses].ipv6,
+ 			   ptr, 16);
++	      grub_dprintf ("dns", "got AAAA 0x%lx%lx\n",
++		(*data->addresses)[*data->naddresses].ipv6[0],
++		(*data->addresses)[*data->naddresses].ipv6[1]
++	      );
+ 	      (*data->naddresses)++;
+ 	      data->stop = 1;
+ 	      break;
 -- 
 2.40.1
 
