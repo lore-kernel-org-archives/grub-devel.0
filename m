@@ -1,86 +1,90 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pw1Or-00085R-Gm
-	for mharc-grub-devel@gnu.org; Mon, 08 May 2023 09:59:38 -0400
+	id 1pw1PB-00086i-FH
+	for mharc-grub-devel@gnu.org; Mon, 08 May 2023 09:59:57 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <avnish@linux.vnet.ibm.com>)
- id 1pw1Om-000858-VD
- for grub-devel@gnu.org; Mon, 08 May 2023 09:59:34 -0400
+ id 1pw1PA-00086T-Ng
+ for grub-devel@gnu.org; Mon, 08 May 2023 09:59:56 -0400
 Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <avnish@linux.vnet.ibm.com>)
- id 1pw1Ol-0005xJ-0u
- for grub-devel@gnu.org; Mon, 08 May 2023 09:59:32 -0400
-Received: from pps.filterd (m0353727.ppops.net [127.0.0.1])
+ id 1pw1P9-00062F-2e
+ for grub-devel@gnu.org; Mon, 08 May 2023 09:59:56 -0400
+Received: from pps.filterd (m0353728.ppops.net [127.0.0.1])
  by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 348DfL7r006974 for <grub-devel@gnu.org>; Mon, 8 May 2023 13:59:27 GMT
+ 348Dh5hh032142 for <grub-devel@gnu.org>; Mon, 8 May 2023 13:59:53 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
  h=from : to : cc : subject
- : date : message-id : mime-version : content-transfer-encoding; s=pp1;
- bh=ccX/2u8vhC6pyUy5QJGOTxJsmWn28tfN8obRMWXzCxo=;
- b=ZmaCLN/Ppf32apRYZsDJPbxMv4HWvHGomB+7MKg8LtMJ/+W8FRLsi9SCJL1cXIz9DBkc
- yBsRNDfs/DYBnVeJLRFvieAtIixasRyri82GoIC6X5PkaKy6qx19fuD9OR1KVHycGFqF
- YW53BDCRMUBx5X9vFo/flouzJHe/6m6BXhlHkafihnDV+FneslY5WCXeuQY3pE8I2AR/
- Jzhn9rTSyqHBtm281bW/LMPT9YLSWMFKSaTiclwPKQK0jzD0kj3zqDoDhbnRI6+Rkkpx
- CwgKWrmqxUkeLirc3QIxZdAOmEeaIGOA4luAj/Xyj7WYMyjxUT8MN9c3lWnhMS9z8TWl GA== 
+ : date : message-id : in-reply-to : references : mime-version :
+ content-transfer-encoding; s=pp1;
+ bh=El/Da+2w6DgiKkedwCEnbOwa0dIlM/x1Fmg+y7tEDt8=;
+ b=UZ+N53ohvlYzSOcbpmLQCPTqllhkgBcaMgBJfdD5OcHdCbakL80GxkImYBs1qyOexUXP
+ KPoaCKkW2LJOH3hCFRIeukLaOvoU7Fs+w1KgiqW7DiZ187g+kM8r16lpCxH91KOpyljk
+ 8hGSLGTtHKw+ojHuGAewM7f9lomnhO7achsCM4H2YVvI7ulIu66vU/fIB1MtClBQU7PO
+ lTBITwhMvkHJ9/QX7LdrSFmlMPXOAJAdUyqSNgKjQnCjwbtonJDc0Z1yJug3+1QBPd33
+ PMguqUcs3K4fxq03qIqOpPi3sxkz3Di1/T9I4SOYmr9sc0gvQ3QoThghWEzmm48yPuIy 5Q== 
 Received: from pps.reinject (localhost [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3qf1fca3q1-1
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3qf271ggqg-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
- for <grub-devel@gnu.org>; Mon, 08 May 2023 13:59:27 +0000
-Received: from m0353727.ppops.net (m0353727.ppops.net [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 348Dw4Qk009206
- for <grub-devel@gnu.org>; Mon, 8 May 2023 13:59:26 GMT
-Received: from ppma03fra.de.ibm.com (6b.4a.5195.ip4.static.sl-reverse.com
- [149.81.74.107])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3qf1fca3nk-1
+ for <grub-devel@gnu.org>; Mon, 08 May 2023 13:59:53 +0000
+Received: from m0353728.ppops.net (m0353728.ppops.net [127.0.0.1])
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 348DitEZ004240
+ for <grub-devel@gnu.org>; Mon, 8 May 2023 13:59:52 GMT
+Received: from ppma05fra.de.ibm.com (6c.4a.5195.ip4.static.sl-reverse.com
+ [149.81.74.108])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3qf271ggpc-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 08 May 2023 13:59:26 +0000
-Received: from pps.filterd (ppma03fra.de.ibm.com [127.0.0.1])
- by ppma03fra.de.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 348BXPn9007850;
- Mon, 8 May 2023 13:59:23 GMT
-Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
- by ppma03fra.de.ibm.com (PPS) with ESMTPS id 3qdeh6gxmf-1
+ Mon, 08 May 2023 13:59:52 +0000
+Received: from pps.filterd (ppma05fra.de.ibm.com [127.0.0.1])
+ by ppma05fra.de.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 3483rL0N022398;
+ Mon, 8 May 2023 13:59:50 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+ by ppma05fra.de.ibm.com (PPS) with ESMTPS id 3qdeh6gxk6-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 08 May 2023 13:59:23 +0000
+ Mon, 08 May 2023 13:59:49 +0000
 Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com
  [10.20.54.101])
- by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 348DxLDU34603450
+ by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 348Dxk3N64553216
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 8 May 2023 13:59:21 GMT
+ Mon, 8 May 2023 13:59:46 GMT
 Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id EA35120043;
- Mon,  8 May 2023 13:59:20 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 18E5620043;
+ Mon,  8 May 2023 13:59:46 +0000 (GMT)
 Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 516F820040;
- Mon,  8 May 2023 13:59:18 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 7F2942004B;
+ Mon,  8 May 2023 13:59:43 +0000 (GMT)
 Received: from li-5fd77d4c-2a67-11b2-a85c-de894c326bed.ibm.com.com (unknown
  [9.43.93.74]) by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
- Mon,  8 May 2023 13:59:17 +0000 (GMT)
+ Mon,  8 May 2023 13:59:43 +0000 (GMT)
 From: Avnish Chouhan <avnish@linux.vnet.ibm.com>
 To: grub-devel@gnu.org
 Cc: meghanaprakash@in.ibm.com, brking@linux.vnet.ibm.com,
  mchauras@linux.vnet.ibm.com, mamatha4@linux.vnet.ibm.com,
  rharwood@redhat.com, mlewando@redhat.com,
- Avnish Chouhan <avnish@linux.vnet.ibm.com>
-Subject: [PATCH 0/6] NVMeoFC support on Grub 
-Date: Mon,  8 May 2023 19:28:34 +0530
-Message-Id: <20230508135840.47765-1-avnish@linux.vnet.ibm.com>
+ Diego Domingos <diegodo@br.ibm.com>
+Subject: [PATCH 1/6] ieee1275/powerpc: implements fibre channel discovery for
+ ofpathname
+Date: Mon,  8 May 2023 19:28:35 +0530
+Message-Id: <20230508135840.47765-2-avnish@linux.vnet.ibm.com>
 X-Mailer: git-send-email 2.31.1
+In-Reply-To: <20230508135840.47765-1-avnish@linux.vnet.ibm.com>
+References: <20230508135840.47765-1-avnish@linux.vnet.ibm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: JX6uz4ONToGMihVXe3Tt_EpR5_2lcM0E
-X-Proofpoint-ORIG-GUID: UlNqeJht_W7BBB3gNhJjvuMU7qebkQPr
+X-Proofpoint-GUID: G3Q8GmgB16fOZL8Q1zuXWHW9i-9aNAIA
+X-Proofpoint-ORIG-GUID: ZtuW9uZlyxPsPjIjvmrbaCHRIZIyaf8x
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.254,Aquarius:18.0.942,Hydra:6.0.573,FMLib:17.11.170.22
  definitions=2023-05-08_10,2023-05-05_01,2023-02-09_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0
- mlxlogscore=626 lowpriorityscore=0 spamscore=0 phishscore=0 bulkscore=0
- mlxscore=0 priorityscore=1501 clxscore=1011 malwarescore=0 adultscore=0
- suspectscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2303200000 definitions=main-2305080091
+ adultscore=0 spamscore=0
+ phishscore=0 mlxlogscore=999 malwarescore=0 bulkscore=0 priorityscore=1501
+ impostorscore=0 lowpriorityscore=0 clxscore=1015 mlxscore=0 suspectscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2303200000
+ definitions=main-2305080091
 Received-SPF: none client-ip=148.163.156.1;
  envelope-from=avnish@linux.vnet.ibm.com; helo=mx0a-001b2d01.pphosted.com
 X-Spam_score_int: -19
@@ -102,61 +106,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 May 2023 13:59:34 -0000
+X-List-Received-Date: Mon, 08 May 2023 13:59:56 -0000
 
-This patch series adds support of NVMeoFC on grub. It consists of six
-patches.
+From: Diego Domingos <diegodo@br.ibm.com>
 
-Patch 1/6 (0001-ieee1275-powerpc-implements-fibre-channel-discovery-.patch):
 grub-ofpathname doesn't work with fibre channel because there is no
 function currently implemented for it.
 This patch enables it by prividing a function that looks for the port
 name, building the entire path for OF devices.
 
-Patch 2/6(0002-ieee1275-powerpc-enables-device-mapper-discovery.patch):
-This patch enables the device mapper discovery on ofpath.c. Currently,
-when we are dealing with a device like /dev/dm-* the ofpath returns null
-since there is no function implemented to handle this case.
-This patch implements a function that will look into /sys/block/dm-*
-devices and search recursively inside slaves directory to find the root
-disk.
+Signed-off-by: Diego Domingos <diegodo@br.ibm.com>
+---
+ grub-core/osdep/linux/ofpath.c | 49 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
 
-Patch 3/6(0003-ieee1275-implement-FCP-methods-for-WWPN-and-LUNs.patch):
-This patch enables the fcp-targets and fcp-luns methods which are
-responsible to get WWPNs and LUNs for fibre channel devices.
-Those methods are specially necessary if the boot directory and grub
-installation are in different FCP disks, allowing the dev_iterate()
-to find the WWPNs and LUNs when called by searchfs.uuid tool.
-
-Patch 4/6(0004-change-partition-parser.patch):
-Usually grub will parse the PFW arguments by searching for the first occurence of the character ':'.
-However, we can have this char more than once on NQN.
-This patch changes the logic to find the last occurence of this char so we can get the proper values
-for NVMeoFC
-
-Patch 5/6(0005-ieee1275-add-support-for-NVMeoFC.patch):
-This patch implements the functions to scan and discovery of NVMeoFC.
-
-Patch 6/6(0006-ieee1275-ofpath-enable-NVMeoF-logical-device-transla.patch):
-This patch add code to enable the translation of logical devices to the of NVMeoFC paths.
-
-Avnish Chouhan (4):
-  ieee1275: implement FCP methods for WWPN and LUNs
-  ieee1275: change the logic of ieee1275_get_devargs()
-  ieee1275: add support for NVMeoFC
-  ieee1275: ofpath enable NVMeoF logical device translate
-
-Diego Domingos (2):
-  ieee1275/powerpc: implements fibre channel discovery for ofpathname
-  ieee1275/powerpc: enables device mapper discovery
-
- grub-core/disk/ieee1275/ofdisk.c 
- grub-core/kern/ieee1275/openfw.c 
- grub-core/osdep/linux/ofpath.c   
- include/grub/util/ofpath.h       
- 4 files changed
-
--- 
-2.31.1
-
+diff --git a/grub-core/osdep/linux/ofpath.c b/grub-core/osdep/linux/ofpath.c
+index a6153d35954..0f5d54e9f2d 100644
+--- a/grub-core/osdep/linux/ofpath.c
++++ b/grub-core/osdep/linux/ofpath.c
+@@ -350,6 +350,38 @@ of_path_of_ide(const char *sys_devname __attribute__((unused)), const char *devi
+   return ret;
+ }
+ 
++
++static void
++of_fc_port_name(const char *path, const char *subpath, char *port_name)
++{
++  char *bname, *basepath, *p;
++  int fd;
++
++  bname = xmalloc(sizeof(char)*150);
++  basepath = xmalloc(strlen(path));
++
++  /* Generate the path to get port name information from the drive */
++  strncpy(basepath,path,subpath-path);
++  basepath[subpath-path-1] = '\0';
++  p = get_basename(basepath);
++  snprintf(bname,sizeof(char)*150,"%s/fc_transport/%s/port_name",basepath,p);
++
++  /* Read the information from the port name */
++  fd = open (bname, O_RDONLY);
++  if (fd < 0)
++    grub_util_error (_("cannot open `%s': %s"), bname, strerror (errno));
++
++  if (read(fd,port_name,sizeof(char)*19) < 0)
++    grub_util_error (_("cannot read `%s': %s"), bname, strerror (errno));
++
++  sscanf(port_name,"0x%s",port_name);
++
++  close(fd);
++
++  free(bname);
++  free(basepath);
++}
++
+ #ifdef __sparc__
+ static char *
+ of_path_of_nvme(const char *sys_devname __attribute__((unused)),
+@@ -577,6 +609,16 @@ of_path_of_scsi(const char *sys_devname __attribute__((unused)), const char *dev
+   digit_string = trailing_digits (device);
+   if (strncmp (of_path, "/vdevice/", sizeof ("/vdevice/") - 1) == 0)
+     {
++      if(strstr(of_path,"vfc-client"))
++        {
++	   char * port_name = xmalloc(sizeof(char)*17);
++	   of_fc_port_name(sysfs_path, p, port_name);
++
++          snprintf(disk,sizeof(disk),"/%s@%s", disk_name, port_name);
++	   free(port_name);
++        }
++      else
++        {
+       unsigned long id = 0x8000 | (tgt << 8) | (bus << 5) | lun;
+       if (*digit_string == '\0')
+ 	{
+@@ -590,6 +632,13 @@ of_path_of_scsi(const char *sys_devname __attribute__((unused)), const char *dev
+ 	  snprintf(disk, sizeof (disk),
+ 		   "/%s@%04lx000000000000:%c", disk_name, id, 'a' + (part - 1));
+ 	}
++	}
++    } else if (strstr(of_path,"fibre-channel")||(strstr(of_path,"vfc-client"))){
++        char * port_name = xmalloc(sizeof(char)*17);
++        of_fc_port_name(sysfs_path, p, port_name);
++
++	 snprintf(disk,sizeof(disk),"/%s@%s", disk_name, port_name);
++	 free(port_name);
+     }
+   else
+     {
 
