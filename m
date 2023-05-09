@@ -1,99 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pw1Q6-0000Jb-EL
-	for mharc-grub-devel@gnu.org; Mon, 08 May 2023 10:00:54 -0400
+	id 1pwDcN-0004n4-W0
+	for mharc-grub-devel@gnu.org; Mon, 08 May 2023 23:02:24 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <avnish@linux.vnet.ibm.com>)
- id 1pw1Q2-0008R2-TD
- for grub-devel@gnu.org; Mon, 08 May 2023 10:00:50 -0400
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <avnish@linux.vnet.ibm.com>)
- id 1pw1Q0-0006LD-2Y
- for grub-devel@gnu.org; Mon, 08 May 2023 10:00:50 -0400
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 348DovDT029623 for <grub-devel@gnu.org>; Mon, 8 May 2023 14:00:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=from : to : cc : subject
- : date : message-id : in-reply-to : references : mime-version :
- content-transfer-encoding; s=pp1;
- bh=KdfgQIDt5ZCTdYxKzOiniocNvn17gKsNynfGbOC9XQo=;
- b=i2Jn1u9myQy/EUMSnWOoGXuWkcYwU5RAbn4Ch+xyZnxEb7JJ5JFRYuNyNxPI0INg2gjl
- AjRCJsORfrfQXBZYebFfE+FcHK0CvDJlIQ20oscRvBhM8ZQ2uzuepz/9BctkbBs2Vw69
- rXNmsAvCImdUgRqTMOpByR4ZlzjGFb8EaGD33bDWT71zejwXYP1x/tW7Z1MOX2SJ9erX
- RXgGAcMNw8yURMvrIkDTZq2ASxdFqVVPTs5/0OcMAJCiZEkr294niU8XvyBYxPjZhMIK
- mEivaz54RLvGqqHE1EkkwKvabJfB4/yzfhtLHqwMgLQpnsxMKJvQJ8LgT1FPW5cil7GA BQ== 
-Received: from pps.reinject (localhost [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3qf1xss5q5-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
- for <grub-devel@gnu.org>; Mon, 08 May 2023 14:00:40 +0000
-Received: from m0356516.ppops.net (m0356516.ppops.net [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 348E0YOS015777
- for <grub-devel@gnu.org>; Mon, 8 May 2023 14:00:39 GMT
-Received: from ppma06fra.de.ibm.com (48.49.7a9f.ip4.static.sl-reverse.com
- [159.122.73.72])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3qf1xss5mm-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 08 May 2023 14:00:39 +0000
-Received: from pps.filterd (ppma06fra.de.ibm.com [127.0.0.1])
- by ppma06fra.de.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id 3484EYDr020931;
- Mon, 8 May 2023 14:00:36 GMT
-Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
- by ppma06fra.de.ibm.com (PPS) with ESMTPS id 3qde5fgxt5-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 08 May 2023 14:00:36 +0000
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com
- [10.20.54.101])
- by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 348E0WO627198004
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 8 May 2023 14:00:32 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 674DC2004E;
- Mon,  8 May 2023 14:00:32 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 2F00F20063;
- Mon,  8 May 2023 14:00:29 +0000 (GMT)
-Received: from li-5fd77d4c-2a67-11b2-a85c-de894c326bed.ibm.com.com (unknown
- [9.43.93.74]) by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
- Mon,  8 May 2023 14:00:28 +0000 (GMT)
-From: Avnish Chouhan <avnish@linux.vnet.ibm.com>
-To: grub-devel@gnu.org
-Cc: meghanaprakash@in.ibm.com, brking@linux.vnet.ibm.com,
- mchauras@linux.vnet.ibm.com, mamatha4@linux.vnet.ibm.com,
- rharwood@redhat.com, mlewando@redhat.com,
- Avnish Chouhan <avnish@linux.vnet.ibm.com>,
- Diego Domingos <diegodo@br.ibm.com>
-Subject: [PATCH 5/6] ieee1275: add support for NVMeoFC
-Date: Mon,  8 May 2023 19:28:39 +0530
-Message-Id: <20230508135840.47765-6-avnish@linux.vnet.ibm.com>
-X-Mailer: git-send-email 2.31.1
-In-Reply-To: <20230508135840.47765-1-avnish@linux.vnet.ibm.com>
-References: <20230508135840.47765-1-avnish@linux.vnet.ibm.com>
+ (Exim 4.90_1) (envelope-from <benh@kernel.crashing.org>)
+ id 1pwDcJ-0004mk-Nk
+ for grub-devel@gnu.org; Mon, 08 May 2023 23:02:20 -0400
+Received: from gate.crashing.org ([63.228.1.57])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <benh@kernel.crashing.org>) id 1pwDcH-0001pv-No
+ for grub-devel@gnu.org; Mon, 08 May 2023 23:02:19 -0400
+Received: from [IPv6:::1] (localhost.localdomain [127.0.0.1])
+ by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 34931BlA030095
+ for <grub-devel@gnu.org>; Mon, 8 May 2023 22:01:12 -0500
+Message-ID: <ee6b17176f13eeb25f8df6472867d5d4d7e26bb0.camel@kernel.crashing.org>
+Subject: [PATCH] ns8250: Fix incorrect usage of access_size
+From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Date: Tue, 09 May 2023 13:01:11 +1000
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.44.4-0ubuntu1 
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: bMmtnJ3TXodMsLEVKGsduzIMiSMEKdvU
-X-Proofpoint-GUID: vGYjsqXWmH2TXwdmdBu7H6gk0s5U_0IP
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.254,Aquarius:18.0.942,Hydra:6.0.573,FMLib:17.11.170.22
- definitions=2023-05-08_10,2023-05-05_01,2023-02-09_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015
- adultscore=0 malwarescore=0 mlxscore=0 priorityscore=1501 suspectscore=0
- spamscore=0 lowpriorityscore=0 mlxlogscore=999 bulkscore=0 impostorscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2303200000
- definitions=main-2305080091
-Received-SPF: none client-ip=148.163.158.5;
- envelope-from=avnish@linux.vnet.ibm.com; helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
-X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_MSPIKE_H2=-0.001,
- SPF_HELO_NONE=0.001, SPF_NONE=0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=63.228.1.57;
+ envelope-from=benh@kernel.crashing.org; helo=gate.crashing.org
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -106,441 +41,212 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 May 2023 14:00:51 -0000
+X-List-Received-Date: Tue, 09 May 2023 03:02:21 -0000
 
-This patch implements the functions to scan and discovery of NVMeoFC.
+access_size is part of a union, so doesn't technically exist for a
+PIO port (ie, not MMIO), but we set it anyways.
 
-Signed-off-by: Diego Domingos <diegodo@br.ibm.com>
-Signed-off-by: Avnish Chouhan <avnish@linux.vnet.ibm.com>
+This doesn't cause a bug today because the other leg of the union
+doesn't have anything overlapping with it now, but it's bad, I will
+punish myself for writing it that way :-) In the meantime, fix this
+and actually name the struct inside the union for clarity of intent
+and to avoid such issue in the future.
+
+Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 ---
- grub-core/disk/ieee1275/ofdisk.c | 390 +++++++++++++++++++++++++++++++++++++++++--------------
- 1 file changed, 296 insertions(+), 94 deletions(-)
+ grub-core/term/ns8250.c | 42 ++++++++++++++++++++---------------------
+ include/grub/serial.h   |  8 ++++----
+ 2 files changed, 24 insertions(+), 26 deletions(-)
 
-diff --git a/grub-core/disk/ieee1275/ofdisk.c b/grub-core/disk/ieee1275/ofdisk.c
-index afdc272..cea10e1 100644
---- a/grub-core/disk/ieee1275/ofdisk.c
-+++ b/grub-core/disk/ieee1275/ofdisk.c
-@@ -24,6 +24,8 @@
- #include <grub/ieee1275/ofdisk.h>
- #include <grub/i18n.h>
- #include <grub/time.h>
-+#define EXTEND_PATH_64 64
-+#define EXTEND_PATH_512 512
- 
- static char *last_devpath;
- static grub_ieee1275_ihandle_t last_ihandle;
-@@ -207,116 +209,316 @@ dev_iterate_real (const char *name, const char *path)
- }
- 
- static void
--dev_iterate (const struct grub_ieee1275_devalias *alias)
-+dev_iterate_fcp_disks(const struct grub_ieee1275_devalias *alias)
+diff --git a/grub-core/term/ns8250.c b/grub-core/term/ns8250.c
+index fea7a45d2..23e8e0904 100644
+--- a/grub-core/term/ns8250.c
++++ b/grub-core/term/ns8250.c
+@@ -41,22 +41,22 @@ static grub_uint8_t
+ ns8250_reg_read (struct grub_serial_port *port, grub_addr_t reg)
  {
--  if (grub_strcmp (alias->type, "fcp") == 0)
-+  /*
-+   * If we are dealing with fcp devices, we need
-+   * to find the WWPNs and LUNs to iterate them
-+   */
-+  grub_ieee1275_ihandle_t ihandle;
-+  grub_uint64_t *ptr_targets, *ptr_luns, k, l;
-+  unsigned int i, j, pos;
-+  char *buf, *bufptr;
-+  struct set_fcp_targets_args
-+  {
-+    struct grub_ieee1275_common_hdr common;
-+    grub_ieee1275_cell_t method;
-+    grub_ieee1275_cell_t ihandle;
-+    grub_ieee1275_cell_t catch_result;
-+    grub_ieee1275_cell_t nentries;
-+    grub_ieee1275_cell_t table;
-+  } args_targets;
-+
-+  struct set_fcp_luns_args
-+  {
-+    struct grub_ieee1275_common_hdr common;
-+    grub_ieee1275_cell_t method;
-+    grub_ieee1275_cell_t ihandle;
-+    grub_ieee1275_cell_t wwpn_h;
-+    grub_ieee1275_cell_t wwpn_l;
-+    grub_ieee1275_cell_t catch_result;
-+    grub_ieee1275_cell_t nentries;
-+    grub_ieee1275_cell_t table;
-+  } args_luns;
-+
-+  struct args_ret
-+  {
-+    grub_uint64_t addr;
-+    grub_uint64_t len;
-+  };
-+  struct args_ret *targets_table;
-+  struct args_ret *luns_table;
-+
-+  if (grub_ieee1275_open (alias->path, &ihandle))
+   asm volatile("" : : : "memory");
+-  if (port->mmio =3D=3D true)
++  if (port->use_mmio =3D=3D true)
      {
--      /*
--       * If we are dealing with fcp devices, we need
--       * to find the WWPNs and LUNs to iterate them
--       */
--      grub_ieee1275_ihandle_t ihandle;
--      grub_uint64_t *ptr_targets, *ptr_luns, k, l;
--      unsigned int i, j, pos;
--      char *buf, *bufptr;
--      struct set_fcp_targets_args
--      {
--        struct grub_ieee1275_common_hdr common;
--        grub_ieee1275_cell_t method;
--        grub_ieee1275_cell_t ihandle;
--        grub_ieee1275_cell_t catch_result;
--        grub_ieee1275_cell_t nentries;
--        grub_ieee1275_cell_t table;
--      } args_targets;
--
--      struct set_fcp_luns_args
--      {
--        struct grub_ieee1275_common_hdr common;
--        grub_ieee1275_cell_t method;
--        grub_ieee1275_cell_t ihandle;
--        grub_ieee1275_cell_t wwpn_h;
--        grub_ieee1275_cell_t wwpn_l;
--        grub_ieee1275_cell_t catch_result;
--        grub_ieee1275_cell_t nentries;
--        grub_ieee1275_cell_t table;
--      } args_luns;
--
--      struct args_ret
--      {
--        grub_uint64_t addr;
--        grub_uint64_t len;
--      };
-+      grub_dprintf("disk", "failed to open the disk while iterating FCP disk path=%s\n", alias->path);
-+      return;
-+    }
-+
-+  /* Setup the fcp-targets method to call via pfw*/
-+  INIT_IEEE1275_COMMON (&args_targets.common, "call-method", 2, 3);
-+  args_targets.method = (grub_ieee1275_cell_t) "fcp-targets";
-+  args_targets.ihandle = ihandle;
- 
--      if(grub_ieee1275_open (alias->path, &ihandle))
-+  /* Setup the fcp-luns method to call via pfw */
-+  INIT_IEEE1275_COMMON (&args_luns.common, "call-method", 4, 3);
-+  args_luns.method = (grub_ieee1275_cell_t) "fcp-luns";
-+  args_luns.ihandle = ihandle;
-+  if (IEEE1275_CALL_ENTRY_FN (&args_targets) == -1)
-+    {
-+      grub_dprintf("disk", "failed to get the targets while iterating FCP disk path=%s\n", alias->path);
-+      grub_ieee1275_close(ihandle);
-+      return;
-+    }
-+  /* Allocate memory for building the path */
-+  buf = grub_malloc (grub_strlen (alias->path) + EXTEND_PATH_64);
-+  if (!buf)
-+    {
-+      grub_ieee1275_close(ihandle);
-+      return;
-+    }
-+  bufptr = grub_stpcpy (buf, alias->path);
-+
-+  /*
-+   * Iterate over entries returned by pfw. Each entry contains a
-+   * pointer to wwpn table and his length.
-+   */
-+  targets_table = (struct args_ret *)(args_targets.table);
-+  for (i=0; i< args_targets.nentries; i++)
-+    {
-+      ptr_targets = (grub_uint64_t*) targets_table[i].addr;
-+      /* Iterate over all wwpns in given table */
-+      for (k=0; k<targets_table[i].len; k++)
+       /*
+        * Note: we assume MMIO UARTs are little endian. This is not true of=
+ all
+        * embedded platforms but will do for now.
+        */
+-      switch(port->access_size)
++      switch(port->mmio.access_size)
          {
--          grub_dprintf("disk", "failed to open the disk while iterating FCP disk path=%s\n", alias->path);
--          return;
-+          args_luns.wwpn_l = (grub_ieee1275_cell_t) (*ptr_targets);
-+          args_luns.wwpn_h = (grub_ieee1275_cell_t) (*ptr_targets >> 32);
-+          pos = grub_snprintf (bufptr, 32, "/disk@%" PRIxGRUB_UINT64_T,
-+                              *ptr_targets++);
-+          /* Get the luns for given wwpn target */
-+          if (IEEE1275_CALL_ENTRY_FN (&args_luns) == -1)
-+            {
-+              grub_dprintf("disk", "failed to get the LUNS while iterating FCP disk path=%s\n", buf);
-+              grub_ieee1275_close (ihandle);
-+              grub_free (buf);
-+              return;
-+            }
-+          luns_table = (struct args_ret *)(args_luns.table);
-+
-+          /* Iterate over all LUNs */
-+          for (j=0; j<args_luns.nentries; j++)
-+            {
-+              ptr_luns = (grub_uint64_t*) (grub_uint32_t) luns_table[j].addr;
-+              for (l=0;l<luns_table[j].len;l++)
-+                {
-+                  grub_snprintf (&bufptr[pos], 30, ",%" PRIxGRUB_UINT64_T,
-+                                 *ptr_luns++);
-+                  dev_iterate_real(buf,buf);
-+                }
-+            }
+         default:
+           /* ACPI tables occasionally uses "0" (legacy) as equivalent to "=
+1" (byte). */
+         case 1:
+-          return *((volatile grub_uint8_t *) (port->mmio_base + reg));
++          return *((volatile grub_uint8_t *) (port->mmio.base + reg));
+         case 2:
+-          return grub_le_to_cpu16 (*((volatile grub_uint16_t *) (port->mmi=
+o_base + (reg << 1))));
++          return grub_le_to_cpu16 (*((volatile grub_uint16_t *) (port->mmi=
+o.base + (reg << 1))));
+         case 3:
+-          return grub_le_to_cpu32 (*((volatile grub_uint32_t *) (port->mmi=
+o_base + (reg << 2))));
++          return grub_le_to_cpu32 (*((volatile grub_uint32_t *) (port->mmi=
+o.base + (reg << 2))));
+         case 4:
+           /*
+            * This will only work properly on 64-bit systems since 64-bit
+@@ -64,7 +64,7 @@ ns8250_reg_read (struct grub_serial_port *port, grub_addr=
+_t reg)
+            * case of a UART with a 64-bit register spacing on 32-bit
+            * also probably doesn't exist.
+            */
+-          return grub_le_to_cpu64 (*((volatile grub_uint64_t *) (port->mmi=
+o_base + (reg << 3))));
++          return grub_le_to_cpu64 (*((volatile grub_uint64_t *) (port->mmi=
+o.base + (reg << 3))));
          }
-+    }
-+  grub_ieee1275_close (ihandle);
-+  grub_free (buf);
-+  return;
-+}
-+
-+static void
-+dev_iterate_fcp_nvmeof (const struct grub_ieee1275_devalias *alias)
-+{
-+  char *bufptr;
-+  grub_ieee1275_ihandle_t ihandle;
-+
-+  /* Create the structs for the parameters passing to PFW */
-+  struct nvme_args
-+  {
-+    struct grub_ieee1275_common_hdr common;
-+    grub_ieee1275_cell_t method;
-+    grub_ieee1275_cell_t ihandle;
-+    grub_ieee1275_cell_t catch_result;
-+    grub_ieee1275_cell_t nentries;
-+    grub_ieee1275_cell_t table;
-+  } nvme_discovery_controllers_args, nvme_controllers_args, nvme_namespaces_args;
-+
-+  /* Create the structs for the results from PFW */
-+  struct discovery_controllers_table_struct
-+  {
-+    grub_uint64_t table[256];
-+    grub_uint32_t len;
-+  } discovery_controllers_table;
-+
-+  /*
-+   * struct nvme_controllers_table_entry
-+   * this the return of nvme-controllers method tables, containing:
-+   * - 2-byte controller ID
-+   * - 256-byte transport address string
-+   * - 256-byte field containing null-terminated NVM subsystem NQN string up to 223 characters
-+   */
-+  struct nvme_controllers_table_entry
-+  {
-+    grub_uint16_t id;
-+    char wwpn[256];
-+    char nqn[256];
-+  };
-+
-+  struct nvme_controllers_table_entry_real
-+  {
-+    grub_uint16_t id;
-+    char wwpn[256];
-+    char nqn[256];
-+  };
-+
-+  struct nvme_controllers_table_entry* nvme_controllers_table;
-+  grub_uint32_t nvme_controllers_table_entries;
-+  char *buf;
-+  unsigned int i = 0;
-+  int current_buffer_index;
-+  int nvme_controller_index;
-+  int bufptr_pos2;
-+  grub_uint32_t namespace_index = 0;
-+  struct nvme_controllers_table_entry* nvme_controllers_table_buf;
-+
-+  nvme_controllers_table = grub_malloc(sizeof(struct nvme_controllers_table_entry)*256);
-+  /* Allocate memory for building the NVMeoF path */
-+  buf = grub_malloc (grub_strlen (alias->path) + EXTEND_PATH_512);
-+  if (!buf || !nvme_controllers_table)
-+    {
-+      grub_free(nvme_controllers_table);
-+      grub_free(buf);
-+
-+      return;
-+    }
-+
-+  /* Copy the alias->path to buf so we can work with */
-+  bufptr = grub_stpcpy (buf, alias->path);
-+  grub_snprintf (bufptr, 32, "/nvme-of");
-+
-+  /*
-+   *  Open the nvme-of layer
-+   *  Ex.  /pci@bus/fibre-channel@@dev,func/nvme-of
-+   */
-+  if (grub_ieee1275_open (buf, &ihandle))
-+    {
-+      grub_dprintf("disk", "failed to open the disk while iterating FCP disk path=%s\n", buf);
-+      grub_free(nvme_controllers_table);
-+      grub_free(buf);
-+      return;
-+    }
-+
-+  /*
-+   * Call to nvme-discovery-controllers method from the nvme-of layer
-+   * to get a list of the NVMe discovery controllers per the binding
-+   */
-+  INIT_IEEE1275_COMMON (&nvme_discovery_controllers_args.common, "call-method", 2, 2);
-+  nvme_discovery_controllers_args.method = (grub_ieee1275_cell_t) "nvme-discovery-controllers";
-+  nvme_discovery_controllers_args.ihandle = ihandle;
-+  if (IEEE1275_CALL_ENTRY_FN (&nvme_discovery_controllers_args) == -1)
-+    {
-+      grub_dprintf("disk", "failed to get the targets while iterating FCP disk path=%s\n", buf);
-+      grub_free(nvme_controllers_table);
-+      grub_free(buf);
-+      grub_ieee1275_close(ihandle);
-+      return;
-+    }
-+
-+  /* After closing the device, the info is lost. So lets copy each buffer in the buffers table */
-+  discovery_controllers_table.len = (grub_uint32_t) nvme_discovery_controllers_args.nentries;
-+
-+  for (i = 0; i < discovery_controllers_table.len; i++)
-+    {
-+      discovery_controllers_table.table[i] = ((grub_uint64_t*)nvme_discovery_controllers_args.table)[i];
-+    }
- 
--      /* Setup the fcp-targets method to call via pfw*/
--      INIT_IEEE1275_COMMON (&args_targets.common, "call-method", 2, 3);
--      args_targets.method = (grub_ieee1275_cell_t) "fcp-targets";
--      args_targets.ihandle = ihandle;
-+  grub_ieee1275_close(ihandle);
-+  grub_dprintf("ofdisk","NVMeoF: Found %d discovery controllers\n", discovery_controllers_table.len);
- 
--      /* Setup the fcp-luns method to call via pfw */
--      INIT_IEEE1275_COMMON (&args_luns.common, "call-method", 4, 3);
--      args_luns.method = (grub_ieee1275_cell_t) "fcp-luns";
--      args_luns.ihandle = ihandle;
--      if (IEEE1275_CALL_ENTRY_FN (&args_targets) == -1)
-+  /* For each nvme discovery controller */
-+  for (current_buffer_index = 0; current_buffer_index < (int) discovery_controllers_table.len; current_buffer_index++)
-+    {
-+      grub_snprintf (bufptr, 64, "/nvme-of/controller@%" PRIxGRUB_UINT64_T ",ffff",
-+                     discovery_controllers_table.table[current_buffer_index]);
-+      grub_dprintf("ofdisk", "nvmeof controller=%s\n", buf);
-+      if (grub_ieee1275_open (buf, &ihandle))
-         {
--          grub_dprintf("disk", "failed to get the targets while iterating FCP disk path=%s\n", alias->path);
--          grub_ieee1275_close(ihandle);
--          return;
-+          grub_dprintf("ofdisk", "failed to open the disk while getting nvme-controllers  path=%s\n", buf);
-+          continue;
-         }
--      buf = grub_malloc (grub_strlen (alias->path) + 32 + 32);
--      if (!buf)
-+      INIT_IEEE1275_COMMON (&nvme_controllers_args.common, "call-method", 2, 2);
-+      nvme_controllers_args.method = (grub_ieee1275_cell_t) "nvme-controllers";
-+      nvme_controllers_args.ihandle = ihandle;
-+      nvme_controllers_args.catch_result = 0;
-+
-+      if (IEEE1275_CALL_ENTRY_FN (&nvme_controllers_args) == -1)
-         {
-+          grub_dprintf("ofdisk", "failed to get the nvme-controllers while iterating FCP disk path\n");
-           grub_ieee1275_close(ihandle);
--          return;
-+          continue;
-         }
--      bufptr = grub_stpcpy (buf, alias->path);
- 
--      /*
--       * Iterate over entries returned by pfw. Each entry contains a
--       * pointer to wwpn table and his length.
--       */
--      struct args_ret *targets_table = (struct args_ret *)(args_targets.table);
--      for (i=0; i< args_targets.nentries; i++)
-+      /* Copy the buffer list to nvme_controllers_table */
-+      nvme_controllers_table_entries = ((grub_uint32_t) nvme_controllers_args.nentries);
-+      nvme_controllers_table_buf = (struct nvme_controllers_table_entry*) nvme_controllers_args.table;
-+      for (i = 0; i < nvme_controllers_table_entries; i++)
-         {
--          ptr_targets = (grub_uint64_t*)(grub_uint32_t) targets_table[i].addr;
--          /* Iterate over all wwpns in given table */
--          for(k=0;k<targets_table[i].len;k++)
--            {
--              args_luns.wwpn_l = (grub_ieee1275_cell_t) (*ptr_targets);
--              args_luns.wwpn_h = (grub_ieee1275_cell_t) (*ptr_targets >> 32);
--              pos = grub_snprintf (bufptr, 32, "/disk@%" PRIxGRUB_UINT64_T,
--                                  *ptr_targets++);
--              /* Get the luns for given wwpn target */
--              if (IEEE1275_CALL_ENTRY_FN (&args_luns) == -1)
--                {
--                  grub_dprintf("disk", "failed to get the LUNS while iterating FCP disk path=%s\n", buf);
--                  grub_ieee1275_close (ihandle);
--                  grub_free (buf);
--                  return;
--                }
--              struct args_ret *luns_table = (struct args_ret *)(args_luns.table);
-+	  nvme_controllers_table[i].id = (grub_uint16_t) nvme_controllers_table_buf[i].id;
-+	  grub_strcpy(nvme_controllers_table[i].wwpn, nvme_controllers_table_buf[i].wwpn);
-+	  grub_strcpy(nvme_controllers_table[i].nqn, nvme_controllers_table_buf[i].nqn);
-+	}
-+      grub_ieee1275_close(ihandle);
-+      grub_dprintf("ofdisk", "NVMeoF: found %d nvme controllers\n", (int) nvme_controllers_args.nentries);
- 
--              /* Iterate over all LUNs */
--              for(j=0;j<args_luns.nentries; j++)
--                {
--                  ptr_luns = (grub_uint64_t*) (grub_uint32_t) luns_table[j].addr;
--                  for(l=0;l<luns_table[j].len;l++)
--                    {
--                      grub_snprintf (&bufptr[pos], 30, ",%" PRIxGRUB_UINT64_T,
--                                     *ptr_luns++);
--                      dev_iterate_real(buf,buf);
--                    }
--                }
-+      /* For each nvme controller */
-+      for (nvme_controller_index = 0; nvme_controller_index < (int) nvme_controllers_args.nentries; nvme_controller_index++)
-+        {
-+          /*
-+	   * Open the nvme controller
-+           * /pci@bus/fibre-channel@dev,func/nvme-of/controller@transport-addr,ctlr-id:nqn=tgt-subsystem-nqn
-+           */
-+          bufptr_pos2 = grub_snprintf (bufptr, 512, "/nvme-of/controller@%s,ffff:nqn=%s",
-+                                       nvme_controllers_table[nvme_controller_index].wwpn, nvme_controllers_table[nvme_controller_index].nqn);
-+	  grub_dprintf("ofdisk", "NVMeoF: nvmeof controller=%s\n", buf);
-+          if(grub_ieee1275_open (buf, &ihandle))
-+	    {
-+              grub_dprintf("ofdisk", "failed to open the path=%s\n", buf);
-+	      continue;
-+	    }
-+          INIT_IEEE1275_COMMON (&nvme_namespaces_args.common, "call-method", 2, 2);
-+          nvme_namespaces_args.method = (grub_ieee1275_cell_t) "get-namespace-list";
-+          nvme_namespaces_args.ihandle = ihandle;
-+          nvme_namespaces_args.catch_result = 0;
-+
-+	  if (IEEE1275_CALL_ENTRY_FN (&nvme_namespaces_args) == -1)
-+            {
-+              grub_dprintf("ofdisk", "failed to get the nvme-namespace-list while iterating FCP disk path\n");
-+              grub_ieee1275_close(ihandle);
-+              continue;
-             }
--        }
--      grub_ieee1275_close (ihandle);
--      grub_free (buf);
--      return;
-+          grub_uint32_t *namespaces = (grub_uint32_t*) nvme_namespaces_args.table;
-+	  grub_dprintf("ofdisk", "NVMeoF: found %d namespaces\n", (int)nvme_namespaces_args.nentries);
-+	  grub_ieee1275_close(ihandle);
-+          namespace_index = 0;
-+	  for (namespace_index=0; namespace_index < nvme_namespaces_args.nentries; namespace_index++)
-+	    {
-+	      grub_snprintf (bufptr+bufptr_pos2, 512, "/namespace@%"PRIxGRUB_UINT32_T,namespaces[namespace_index]);
-+             grub_dprintf("ofdisk", "NVMeoF: namespace=%s\n", buf);
-+             dev_iterate_real(buf, buf);
-+           }
-+         dev_iterate_real(buf, buf);
-+	}
-+    }
-+  grub_free(buf);
-+  grub_free(nvme_controllers_table);
-+  return;
-+}
-+
-+static void
-+dev_iterate (const struct grub_ieee1275_devalias *alias)
-+{
-+  if (grub_strcmp (alias->type, "fcp") == 0)
-+    {
-+      /* Iterate disks */
-+      dev_iterate_fcp_disks(alias);
-+      /* Iterate NVMeoF */
-+      dev_iterate_fcp_nvmeof(alias);
      }
-   else if (grub_strcmp (alias->type, "vscsi") == 0)
+   return grub_inb (port->port + reg);
+@@ -74,24 +74,24 @@ static void
+ ns8250_reg_write (struct grub_serial_port *port, grub_uint8_t value, grub_=
+addr_t reg)
+ {
+   asm volatile("" : : : "memory");
+-  if (port->mmio =3D=3D true)
++  if (port->use_mmio =3D=3D true)
      {
--- 
-2.31.1
+-      switch(port->access_size)
++      switch(port->mmio.access_size)
+         {
+         default:
+           /* ACPI tables occasionally uses "0" (legacy) as equivalent to "=
+1" (byte). */
+         case 1:
+-          *((volatile grub_uint8_t *) (port->mmio_base + reg)) =3D value;
++          *((volatile grub_uint8_t *) (port->mmio.base + reg)) =3D value;
+           break;
+         case 2:
+-          *((volatile grub_uint16_t *) (port->mmio_base + (reg << 1))) =3D=
+ grub_cpu_to_le16 (value);
++          *((volatile grub_uint16_t *) (port->mmio.base + (reg << 1))) =3D=
+ grub_cpu_to_le16 (value);
+           break;
+         case 3:
+-          *((volatile grub_uint32_t *) (port->mmio_base + (reg << 2))) =3D=
+ grub_cpu_to_le32 (value);
++          *((volatile grub_uint32_t *) (port->mmio.base + (reg << 2))) =3D=
+ grub_cpu_to_le32 (value);
+           break;
+         case 4:
+           /* See commment in ns8250_reg_read(). */
+-          *((volatile grub_uint64_t *) (port->mmio_base + (reg << 3))) =3D=
+ grub_cpu_to_le64 (value);
++          *((volatile grub_uint64_t *) (port->mmio.base + (reg << 3))) =3D=
+ grub_cpu_to_le64 (value);
+           break;
+         }
+     }
+@@ -323,13 +323,12 @@ grub_ns8250_init (void)
+ 	com_ports[i].name =3D com_names[i];
+ 	com_ports[i].driver =3D &grub_ns8250_driver;
+ 	com_ports[i].port =3D serial_hw_io_addr[i];
+-	com_ports[i].mmio =3D false;
++	com_ports[i].use_mmio =3D false;
+ 	err =3D grub_serial_config_defaults (&com_ports[i]);
+ 	if (err)
+ 	  grub_print_error ();
+=20
+ 	grub_serial_register (&com_ports[i]);
+-	com_ports[i].access_size =3D 1;
+       }
+ }
+=20
+@@ -365,7 +364,7 @@ grub_serial_ns8250_add_port (grub_port_t port, struct g=
+rub_serial_config *config
+       }
+=20
+   FOR_SERIAL_PORTS (p)
+-    if (p->mmio =3D=3D false && p->port =3D=3D port)
++    if (p->use_mmio =3D=3D false && p->port =3D=3D port)
+       {
+         if (config !=3D NULL)
+           grub_serial_port_configure (p, config);
+@@ -390,9 +389,8 @@ grub_serial_ns8250_add_port (grub_port_t port, struct g=
+rub_serial_config *config
+       return NULL;
+     }
+   p->driver =3D &grub_ns8250_driver;
+-  p->mmio =3D false;
++  p->use_mmio =3D false;
+   p->port =3D port;
+-  p->access_size =3D 1;
+   if (config !=3D NULL)
+     grub_serial_port_configure (p, config);
+   else
+@@ -410,7 +408,7 @@ grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned=
+ int acc_size,
+   unsigned i;
+=20
+   for (i =3D 0; i < GRUB_SERIAL_PORT_NUM; i++)
+-    if (com_ports[i].mmio =3D=3D true && com_ports[i].mmio_base =3D=3D add=
+r)
++    if (com_ports[i].use_mmio =3D=3D true && com_ports[i].mmio.base =3D=3D=
+ addr)
+       {
+         if (config !=3D NULL)
+           grub_serial_port_configure (&com_ports[i], config);
+@@ -418,7 +416,7 @@ grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned=
+ int acc_size,
+       }
+=20
+   FOR_SERIAL_PORTS (p)
+-    if (p->mmio =3D=3D true && p->mmio_base =3D=3D addr)
++    if (p->use_mmio =3D=3D true && p->mmio.base =3D=3D addr)
+       {
+         if (config !=3D NULL)
+           grub_serial_port_configure (p, config);
+@@ -435,9 +433,9 @@ grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned=
+ int acc_size,
+       return NULL;
+     }
+   p->driver =3D &grub_ns8250_driver;
+-  p->mmio =3D true;
+-  p->mmio_base =3D addr;
+-  p->access_size =3D acc_size;
++  p->use_mmio =3D true;
++  p->mmio.base =3D addr;
++  p->mmio.access_size =3D acc_size;
+   if (config !=3D NULL)
+     grub_serial_port_configure (p, config);
+   else
+diff --git a/include/grub/serial.h b/include/grub/serial.h
+index a955c076d..c236f31b4 100644
+--- a/include/grub/serial.h
++++ b/include/grub/serial.h
+@@ -88,7 +88,7 @@ struct grub_serial_port
+   {
+     struct
+     {
+-      bool mmio;
++      bool use_mmio;
+       union
+       {
+ #if defined(__mips__) || defined (__i386__) || defined (__x86_64__)
+@@ -96,10 +96,10 @@ struct grub_serial_port
+ #endif
+         struct
+         {
+-          grub_addr_t mmio_base;
+-          /* Access size uses ACPI definition. */
++          grub_addr_t base;
++          /* Access size uses ACPI definition */
+           grub_uint8_t access_size;
+-        };
++        } mmio;
+       };
+     };
+     struct
+
 
 
