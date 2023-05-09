@@ -1,33 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pwDcN-0004n4-W0
-	for mharc-grub-devel@gnu.org; Mon, 08 May 2023 23:02:24 -0400
+	id 1pwNXw-0005jj-FV
+	for mharc-grub-devel@gnu.org; Tue, 09 May 2023 09:38:28 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <benh@kernel.crashing.org>)
- id 1pwDcJ-0004mk-Nk
- for grub-devel@gnu.org; Mon, 08 May 2023 23:02:20 -0400
-Received: from gate.crashing.org ([63.228.1.57])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <benh@kernel.crashing.org>) id 1pwDcH-0001pv-No
- for grub-devel@gnu.org; Mon, 08 May 2023 23:02:19 -0400
-Received: from [IPv6:::1] (localhost.localdomain [127.0.0.1])
- by gate.crashing.org (8.14.1/8.14.1) with ESMTP id 34931BlA030095
- for <grub-devel@gnu.org>; Mon, 8 May 2023 22:01:12 -0500
-Message-ID: <ee6b17176f13eeb25f8df6472867d5d4d7e26bb0.camel@kernel.crashing.org>
-Subject: [PATCH] ns8250: Fix incorrect usage of access_size
-From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Date: Tue, 09 May 2023 13:01:11 +1000
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.44.4-0ubuntu1 
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1pwNXr-0005jR-8F
+ for grub-devel@gnu.org; Tue, 09 May 2023 09:38:24 -0400
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1pwNXe-0003HV-QZ
+ for grub-devel@gnu.org; Tue, 09 May 2023 09:38:22 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:35812 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2178893AbjEINcV (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 9 May 2023 15:32:21 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Tue, 9 May 2023 15:32:20 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Roger Pau =?iso-8859-1?Q?Monn=E9?= <roger.pau@citrix.com>
+Cc: grub-devel@gnu.org, daniel.kiper@oracle.com,
+ alexander.burmashev@oracle.com, phcoder@gmail.com
+Subject: Re: [PATCH] lib/relocator: always enforce the requested alignment in
+ malloc_in_range()
+Message-ID: <20230509133220.jtjd624pcw6glyfq@tomti.i.net-space.pl>
+References: <20230427150654.75519-1-roger.pau@citrix.com>
+ <20230428141524.4c3yt5hi4vxf7fds@tomti.i.net-space.pl>
+ <ZFil99AJsevihxDu@Air-de-Roger>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=63.228.1.57;
- envelope-from=benh@kernel.crashing.org; helo=gate.crashing.org
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ZFil99AJsevihxDu@Air-de-Roger>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -41,212 +53,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 May 2023 03:02:21 -0000
+X-List-Received-Date: Tue, 09 May 2023 13:38:25 -0000
 
-access_size is part of a union, so doesn't technically exist for a
-PIO port (ie, not MMIO), but we set it anyways.
+On Mon, May 08, 2023 at 09:34:15AM +0200, Roger Pau Monné wrote:
+> On Fri, Apr 28, 2023 at 04:15:24PM +0200, Daniel Kiper wrote:
+> > On Thu, Apr 27, 2023 at 05:06:54PM +0200, Roger Pau Monne via Grub-devel wrote:
+> > > On failure to allocate from grub_relocator_firmware_alloc_region() in
+> > > malloc_in_range() the function would stop enforcing the alignment, and
+> > > the following was returned:
+> > >
+> > > lib/relocator.c:431: trying to allocate in 0x200000-0xffbf9fff aligned 0x200000 size 0x406000
+> > > lib/relocator.c:1197: allocated: 0x74de2000+0x406000
+> > > lib/relocator.c:1407: allocated 0x74de2000/0x74de2000
+> > >
+> > > Fix this by making sure that target always contains a suitably aligned
+> > > address.  After the change the return from the function is:
+> > >
+> > > lib/relocator.c:431: trying to allocate in 0x200000-0xffb87fff aligned 0x200000 size 0x478000
+> > > lib/relocator.c:1204: allocated: 0x74c00000+0x478000
+> > > lib/relocator.c:1414: allocated 0x74c00000/0x74c00000
+> > >
+> > > Fixes: 3a5768645c05 ('First version of allocation from firmware')
+> > > Signed-off-by: Roger Pau Monné <roger.pau@citrix.com>
+> >
+> > LGTM but I would like to hear Vladimir's opinion too.
+>
+> Thanks Daniel, just a gentle ping to see if we can unblock this.
 
-This doesn't cause a bug today because the other leg of the union
-doesn't have anything overlapping with it now, but it's bad, I will
-punish myself for writing it that way :-) In the meantime, fix this
-and actually name the struct inside the union for clarity of intent
-and to avoid such issue in the future.
+Sorry for delay but I was on vacation last week. I will check this with
+Vladimir and get back to you.
 
-Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
----
- grub-core/term/ns8250.c | 42 ++++++++++++++++++++---------------------
- include/grub/serial.h   |  8 ++++----
- 2 files changed, 24 insertions(+), 26 deletions(-)
-
-diff --git a/grub-core/term/ns8250.c b/grub-core/term/ns8250.c
-index fea7a45d2..23e8e0904 100644
---- a/grub-core/term/ns8250.c
-+++ b/grub-core/term/ns8250.c
-@@ -41,22 +41,22 @@ static grub_uint8_t
- ns8250_reg_read (struct grub_serial_port *port, grub_addr_t reg)
- {
-   asm volatile("" : : : "memory");
--  if (port->mmio =3D=3D true)
-+  if (port->use_mmio =3D=3D true)
-     {
-       /*
-        * Note: we assume MMIO UARTs are little endian. This is not true of=
- all
-        * embedded platforms but will do for now.
-        */
--      switch(port->access_size)
-+      switch(port->mmio.access_size)
-         {
-         default:
-           /* ACPI tables occasionally uses "0" (legacy) as equivalent to "=
-1" (byte). */
-         case 1:
--          return *((volatile grub_uint8_t *) (port->mmio_base + reg));
-+          return *((volatile grub_uint8_t *) (port->mmio.base + reg));
-         case 2:
--          return grub_le_to_cpu16 (*((volatile grub_uint16_t *) (port->mmi=
-o_base + (reg << 1))));
-+          return grub_le_to_cpu16 (*((volatile grub_uint16_t *) (port->mmi=
-o.base + (reg << 1))));
-         case 3:
--          return grub_le_to_cpu32 (*((volatile grub_uint32_t *) (port->mmi=
-o_base + (reg << 2))));
-+          return grub_le_to_cpu32 (*((volatile grub_uint32_t *) (port->mmi=
-o.base + (reg << 2))));
-         case 4:
-           /*
-            * This will only work properly on 64-bit systems since 64-bit
-@@ -64,7 +64,7 @@ ns8250_reg_read (struct grub_serial_port *port, grub_addr=
-_t reg)
-            * case of a UART with a 64-bit register spacing on 32-bit
-            * also probably doesn't exist.
-            */
--          return grub_le_to_cpu64 (*((volatile grub_uint64_t *) (port->mmi=
-o_base + (reg << 3))));
-+          return grub_le_to_cpu64 (*((volatile grub_uint64_t *) (port->mmi=
-o.base + (reg << 3))));
-         }
-     }
-   return grub_inb (port->port + reg);
-@@ -74,24 +74,24 @@ static void
- ns8250_reg_write (struct grub_serial_port *port, grub_uint8_t value, grub_=
-addr_t reg)
- {
-   asm volatile("" : : : "memory");
--  if (port->mmio =3D=3D true)
-+  if (port->use_mmio =3D=3D true)
-     {
--      switch(port->access_size)
-+      switch(port->mmio.access_size)
-         {
-         default:
-           /* ACPI tables occasionally uses "0" (legacy) as equivalent to "=
-1" (byte). */
-         case 1:
--          *((volatile grub_uint8_t *) (port->mmio_base + reg)) =3D value;
-+          *((volatile grub_uint8_t *) (port->mmio.base + reg)) =3D value;
-           break;
-         case 2:
--          *((volatile grub_uint16_t *) (port->mmio_base + (reg << 1))) =3D=
- grub_cpu_to_le16 (value);
-+          *((volatile grub_uint16_t *) (port->mmio.base + (reg << 1))) =3D=
- grub_cpu_to_le16 (value);
-           break;
-         case 3:
--          *((volatile grub_uint32_t *) (port->mmio_base + (reg << 2))) =3D=
- grub_cpu_to_le32 (value);
-+          *((volatile grub_uint32_t *) (port->mmio.base + (reg << 2))) =3D=
- grub_cpu_to_le32 (value);
-           break;
-         case 4:
-           /* See commment in ns8250_reg_read(). */
--          *((volatile grub_uint64_t *) (port->mmio_base + (reg << 3))) =3D=
- grub_cpu_to_le64 (value);
-+          *((volatile grub_uint64_t *) (port->mmio.base + (reg << 3))) =3D=
- grub_cpu_to_le64 (value);
-           break;
-         }
-     }
-@@ -323,13 +323,12 @@ grub_ns8250_init (void)
- 	com_ports[i].name =3D com_names[i];
- 	com_ports[i].driver =3D &grub_ns8250_driver;
- 	com_ports[i].port =3D serial_hw_io_addr[i];
--	com_ports[i].mmio =3D false;
-+	com_ports[i].use_mmio =3D false;
- 	err =3D grub_serial_config_defaults (&com_ports[i]);
- 	if (err)
- 	  grub_print_error ();
-=20
- 	grub_serial_register (&com_ports[i]);
--	com_ports[i].access_size =3D 1;
-       }
- }
-=20
-@@ -365,7 +364,7 @@ grub_serial_ns8250_add_port (grub_port_t port, struct g=
-rub_serial_config *config
-       }
-=20
-   FOR_SERIAL_PORTS (p)
--    if (p->mmio =3D=3D false && p->port =3D=3D port)
-+    if (p->use_mmio =3D=3D false && p->port =3D=3D port)
-       {
-         if (config !=3D NULL)
-           grub_serial_port_configure (p, config);
-@@ -390,9 +389,8 @@ grub_serial_ns8250_add_port (grub_port_t port, struct g=
-rub_serial_config *config
-       return NULL;
-     }
-   p->driver =3D &grub_ns8250_driver;
--  p->mmio =3D false;
-+  p->use_mmio =3D false;
-   p->port =3D port;
--  p->access_size =3D 1;
-   if (config !=3D NULL)
-     grub_serial_port_configure (p, config);
-   else
-@@ -410,7 +408,7 @@ grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned=
- int acc_size,
-   unsigned i;
-=20
-   for (i =3D 0; i < GRUB_SERIAL_PORT_NUM; i++)
--    if (com_ports[i].mmio =3D=3D true && com_ports[i].mmio_base =3D=3D add=
-r)
-+    if (com_ports[i].use_mmio =3D=3D true && com_ports[i].mmio.base =3D=3D=
- addr)
-       {
-         if (config !=3D NULL)
-           grub_serial_port_configure (&com_ports[i], config);
-@@ -418,7 +416,7 @@ grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned=
- int acc_size,
-       }
-=20
-   FOR_SERIAL_PORTS (p)
--    if (p->mmio =3D=3D true && p->mmio_base =3D=3D addr)
-+    if (p->use_mmio =3D=3D true && p->mmio.base =3D=3D addr)
-       {
-         if (config !=3D NULL)
-           grub_serial_port_configure (p, config);
-@@ -435,9 +433,9 @@ grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned=
- int acc_size,
-       return NULL;
-     }
-   p->driver =3D &grub_ns8250_driver;
--  p->mmio =3D true;
--  p->mmio_base =3D addr;
--  p->access_size =3D acc_size;
-+  p->use_mmio =3D true;
-+  p->mmio.base =3D addr;
-+  p->mmio.access_size =3D acc_size;
-   if (config !=3D NULL)
-     grub_serial_port_configure (p, config);
-   else
-diff --git a/include/grub/serial.h b/include/grub/serial.h
-index a955c076d..c236f31b4 100644
---- a/include/grub/serial.h
-+++ b/include/grub/serial.h
-@@ -88,7 +88,7 @@ struct grub_serial_port
-   {
-     struct
-     {
--      bool mmio;
-+      bool use_mmio;
-       union
-       {
- #if defined(__mips__) || defined (__i386__) || defined (__x86_64__)
-@@ -96,10 +96,10 @@ struct grub_serial_port
- #endif
-         struct
-         {
--          grub_addr_t mmio_base;
--          /* Access size uses ACPI definition. */
-+          grub_addr_t base;
-+          /* Access size uses ACPI definition */
-           grub_uint8_t access_size;
--        };
-+        } mmio;
-       };
-     };
-     struct
-
-
+Daniel
 
