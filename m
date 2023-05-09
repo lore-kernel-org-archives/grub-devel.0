@@ -1,38 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pwNXw-0005jj-FV
-	for mharc-grub-devel@gnu.org; Tue, 09 May 2023 09:38:28 -0400
+	id 1pwNx3-0007UM-FA
+	for mharc-grub-devel@gnu.org; Tue, 09 May 2023 10:04:25 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pwNXr-0005jR-8F
- for grub-devel@gnu.org; Tue, 09 May 2023 09:38:24 -0400
+ id 1pwNx2-0007Tn-JY
+ for grub-devel@gnu.org; Tue, 09 May 2023 10:04:24 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pwNXe-0003HV-QZ
- for grub-devel@gnu.org; Tue, 09 May 2023 09:38:22 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:35812 "EHLO
+ id 1pwNx1-0000hx-0F
+ for grub-devel@gnu.org; Tue, 09 May 2023 10:04:24 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:36114 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2178893AbjEINcV (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 9 May 2023 15:32:21 +0200
+ id S2183835AbjEIOEU (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 9 May 2023 16:04:20 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 9 May 2023 15:32:20 +0200
+Date: Tue, 9 May 2023 16:04:19 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Roger Pau =?iso-8859-1?Q?Monn=E9?= <roger.pau@citrix.com>
-Cc: grub-devel@gnu.org, daniel.kiper@oracle.com,
- alexander.burmashev@oracle.com, phcoder@gmail.com
-Subject: Re: [PATCH] lib/relocator: always enforce the requested alignment in
- malloc_in_range()
-Message-ID: <20230509133220.jtjd624pcw6glyfq@tomti.i.net-space.pl>
-References: <20230427150654.75519-1-roger.pau@citrix.com>
- <20230428141524.4c3yt5hi4vxf7fds@tomti.i.net-space.pl>
- <ZFil99AJsevihxDu@Air-de-Roger>
+To: Benjamin Herrenschmidt <benh@kernel.crashing.org>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] ns8250: Fix incorrect usage of access_size
+Message-ID: <20230509140419.zyjbmd6ulopt6x34@tomti.i.net-space.pl>
+References: <ee6b17176f13eeb25f8df6472867d5d4d7e26bb0.camel@kernel.crashing.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ZFil99AJsevihxDu@Air-de-Roger>
+In-Reply-To: <ee6b17176f13eeb25f8df6472867d5d4d7e26bb0.camel@kernel.crashing.org>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -53,35 +48,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 May 2023 13:38:25 -0000
+X-List-Received-Date: Tue, 09 May 2023 14:04:25 -0000
 
-On Mon, May 08, 2023 at 09:34:15AM +0200, Roger Pau Monné wrote:
-> On Fri, Apr 28, 2023 at 04:15:24PM +0200, Daniel Kiper wrote:
-> > On Thu, Apr 27, 2023 at 05:06:54PM +0200, Roger Pau Monne via Grub-devel wrote:
-> > > On failure to allocate from grub_relocator_firmware_alloc_region() in
-> > > malloc_in_range() the function would stop enforcing the alignment, and
-> > > the following was returned:
-> > >
-> > > lib/relocator.c:431: trying to allocate in 0x200000-0xffbf9fff aligned 0x200000 size 0x406000
-> > > lib/relocator.c:1197: allocated: 0x74de2000+0x406000
-> > > lib/relocator.c:1407: allocated 0x74de2000/0x74de2000
-> > >
-> > > Fix this by making sure that target always contains a suitably aligned
-> > > address.  After the change the return from the function is:
-> > >
-> > > lib/relocator.c:431: trying to allocate in 0x200000-0xffb87fff aligned 0x200000 size 0x478000
-> > > lib/relocator.c:1204: allocated: 0x74c00000+0x478000
-> > > lib/relocator.c:1414: allocated 0x74c00000/0x74c00000
-> > >
-> > > Fixes: 3a5768645c05 ('First version of allocation from firmware')
-> > > Signed-off-by: Roger Pau Monné <roger.pau@citrix.com>
-> >
-> > LGTM but I would like to hear Vladimir's opinion too.
+On Tue, May 09, 2023 at 01:01:11PM +1000, Benjamin Herrenschmidt wrote:
+> access_size is part of a union, so doesn't technically exist for a
+> PIO port (ie, not MMIO), but we set it anyways.
 >
-> Thanks Daniel, just a gentle ping to see if we can unblock this.
+> This doesn't cause a bug today because the other leg of the union
+> doesn't have anything overlapping with it now, but it's bad, I will
+> punish myself for writing it that way :-) In the meantime, fix this
+> and actually name the struct inside the union for clarity of intent
+> and to avoid such issue in the future.
+>
+> Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 
-Sorry for delay but I was on vacation last week. I will check this with
-Vladimir and get back to you.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
