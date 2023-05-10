@@ -1,43 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pwivO-0006av-6R
-	for mharc-grub-devel@gnu.org; Wed, 10 May 2023 08:28:06 -0400
+	id 1pwnoS-0003FZ-V7
+	for mharc-grub-devel@gnu.org; Wed, 10 May 2023 13:41:17 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pwivN-0006ab-1n
- for grub-devel@gnu.org; Wed, 10 May 2023 08:28:05 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pwivL-0000m7-8l
- for grub-devel@gnu.org; Wed, 10 May 2023 08:28:04 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:48938 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2188682AbjEJM2A (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 10 May 2023 14:28:00 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Wed, 10 May 2023 14:27:59 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Avnish Chouhan <avnish@linux.vnet.ibm.com>
-Cc: grub-devel@gnu.org, meghanaprakash@in.ibm.com,
- brking@linux.vnet.ibm.com, mchauras@linux.vnet.ibm.com,
- mamatha4@linux.vnet.ibm.com, rharwood@redhat.com, mlewando@redhat.com
-Subject: Re: [PATCH 0/6] NVMeoFC support on Grub
-Message-ID: <20230510122759.kx74elty5ylqatxd@tomti.i.net-space.pl>
-References: <20230508135840.47765-1-avnish@linux.vnet.ibm.com>
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1pwnoO-0003AR-Hu
+ for grub-devel@gnu.org; Wed, 10 May 2023 13:41:14 -0400
+Received: from dfw.source.kernel.org ([139.178.84.217])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1pwnoL-0002oT-PS
+ for grub-devel@gnu.org; Wed, 10 May 2023 13:41:12 -0400
+Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ (No client certificate requested)
+ by dfw.source.kernel.org (Postfix) with ESMTPS id AA76D6321A
+ for <grub-devel@gnu.org>; Wed, 10 May 2023 17:40:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C465C433D2
+ for <grub-devel@gnu.org>; Wed, 10 May 2023 17:40:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
+ s=k20201202; t=1683740459;
+ bh=lHlA0iCnorCSuFZoEvqyZxHFXaf3VkzBWbFuR8j1ND8=;
+ h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
+ b=kqugFkF8fOmaFWHyZ5URNbYfrKidvVGJExsQ7lssQv3YCjRKagNWiQWdVAc+PZLUN
+ Svhpy/JVu8qUeU/48fEX1JWcgpiZ4SoMRxe1NsYa6C+IAVgN0JhTZtf9Sciud83KH1
+ v1ikkJMZVUP68fipqrjo5Dq0nkr3EF37AnaXoGi4CpS8NtMWpXjGL+5RyHC3mlqFmr
+ c3WdtblGnAVSHR0NA7R2/Bsd92XbyBt/ubJNcm9OTuBBqUX30hHmizVg5AcFrpzP1+
+ EaA+VGLQ9eVHSAN2i1z9Kb3ttbOHxnHLBcof96PErTP1gEsed7rQljEFpcdnSretfD
+ w0JiU1TP8Pw/Q==
+Received: by mail-lj1-f169.google.com with SMTP id
+ 38308e7fff4ca-2ac79d4858dso81697161fa.2
+ for <grub-devel@gnu.org>; Wed, 10 May 2023 10:40:59 -0700 (PDT)
+X-Gm-Message-State: AC+VfDwEqwh/dcL5NAvlr1fGR7pUYM4upGltqVRGFyOido/HKmdqHmhB
+ 1k3lHzULScuCG0FNk+4LMDM+sH3MuWQwjuufhL8=
+X-Google-Smtp-Source: ACHHUZ5iwVZnYMdTAhaqrtaGZ1RmwVdZ0gKqU3r1W0qDQLDRz6WdCMsV9X6JwnpBVN9AImUXNqYZzAJRk9I5e3Ra4JY=
+X-Received: by 2002:a2e:9c8c:0:b0:2a8:c42f:6913 with SMTP id
+ x12-20020a2e9c8c000000b002a8c42f6913mr2139156lji.36.1683740456907; Wed, 10
+ May 2023 10:40:56 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20230508135840.47765-1-avnish@linux.vnet.ibm.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+References: <20230509165341.1609558-1-ardb@kernel.org>
+ <20230509165341.1609558-6-ardb@kernel.org>
+ <CAMj1kXG5eW2ND8RQSnsjqNkBts=CWXN0bYr6+WqqPcUJ-Y+=Og@mail.gmail.com>
+ <20230510121744.zmpbq7fflyvjjusu@tomti.i.net-space.pl>
+In-Reply-To: <20230510121744.zmpbq7fflyvjjusu@tomti.i.net-space.pl>
+From: Ard Biesheuvel <ardb@kernel.org>
+Date: Wed, 10 May 2023 19:40:45 +0200
+X-Gmail-Original-Message-ID: <CAMj1kXFGVYvhfQ176X6titijhvS6T-PPY4vhcPmJ_KYb0xCrRA@mail.gmail.com>
+Message-ID: <CAMj1kXFGVYvhfQ176X6titijhvS6T-PPY4vhcPmJ_KYb0xCrRA@mail.gmail.com>
+Subject: Re: [PATCH 5/5] efi: Use generic EFI loader for x86_64
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=139.178.84.217; envelope-from=ardb@kernel.org;
+ helo=dfw.source.kernel.org
+X-Spam_score_int: -70
+X-Spam_score: -7.1
+X-Spam_bar: -------
+X-Spam_report: (-7.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_HI=-5, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -50,49 +70,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 May 2023 12:28:05 -0000
+X-List-Received-Date: Wed, 10 May 2023 17:41:14 -0000
 
-On Mon, May 08, 2023 at 07:28:34PM +0530, Avnish Chouhan wrote:
-> This patch series adds support of NVMeoFC on grub. It consists of six
-> patches.
+On Wed, 10 May 2023 at 15:15, Daniel Kiper <dkiper@net-space.pl> wrote:
 >
-> Patch 1/6 (0001-ieee1275-powerpc-implements-fibre-channel-discovery-.patch):
-> grub-ofpathname doesn't work with fibre channel because there is no
-> function currently implemented for it.
-> This patch enables it by prividing a function that looks for the port
-> name, building the entire path for OF devices.
->
-> Patch 2/6(0002-ieee1275-powerpc-enables-device-mapper-discovery.patch):
-> This patch enables the device mapper discovery on ofpath.c. Currently,
-> when we are dealing with a device like /dev/dm-* the ofpath returns null
-> since there is no function implemented to handle this case.
-> This patch implements a function that will look into /sys/block/dm-*
-> devices and search recursively inside slaves directory to find the root
-> disk.
->
-> Patch 3/6(0003-ieee1275-implement-FCP-methods-for-WWPN-and-LUNs.patch):
-> This patch enables the fcp-targets and fcp-luns methods which are
-> responsible to get WWPNs and LUNs for fibre channel devices.
-> Those methods are specially necessary if the boot directory and grub
-> installation are in different FCP disks, allowing the dev_iterate()
-> to find the WWPNs and LUNs when called by searchfs.uuid tool.
->
-> Patch 4/6(0004-change-partition-parser.patch):
-> Usually grub will parse the PFW arguments by searching for the first occurence of the character ':'.
-> However, we can have this char more than once on NQN.
-> This patch changes the logic to find the last occurence of this char so we can get the proper values
-> for NVMeoFC
->
-> Patch 5/6(0005-ieee1275-add-support-for-NVMeoFC.patch):
-> This patch implements the functions to scan and discovery of NVMeoFC.
->
-> Patch 6/6(0006-ieee1275-ofpath-enable-NVMeoF-logical-device-transla.patch):
-> This patch add code to enable the translation of logical devices to the of NVMeoFC paths.
+> On Wed, May 10, 2023 at 12:40:30PM +0200, Ard Biesheuvel wrote:
+> > On Tue, 9 May 2023 at 18:53, Ard Biesheuvel <ardb@kernel.org> wrote:
+> > >
+> > > Switch the x86_64 build to the generic EFI loader, which exposes the
+> > > initrd via the LoadFile2 protocol instead of the x86-specific setup
+> > > header. This will launch the Linux kernel via its EFI stub, which
+> > > performs its own initialization in the EFI boot services context before
+> > > calling ExitBootServices() and performing the bare metal Linux boot.
+> > >
+> > > Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+> > > ---
+> > >  grub-core/Makefile.core.def  |  6 +-----
+> > >  grub-core/kern/efi/mm.c      |  2 +-
+> > >  grub-core/loader/efi/linux.c | 12 ++++++++++++
+> > >  include/grub/efi/efi.h       |  2 ++
+> > >  4 files changed, 16 insertions(+), 6 deletions(-)
+> > >
+> > > diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> > > index c17d022195b3fdca..f9e89a0cc4389dd0 100644
+> > > --- a/grub-core/Makefile.core.def
+> > > +++ b/grub-core/Makefile.core.def
+> > > @@ -1822,7 +1822,6 @@ module = {
+> > >
+> > >  module = {
+> > >    name = linux;
+> > > -  x86 = loader/i386/linux.c;
+> > >    i386_xen_pvh = loader/i386/linux.c;
+> > >    xen = loader/i386/xen.c;
+> > >    i386_pc = lib/i386/pc/vesa_modes_table.c;
+> > > @@ -1832,11 +1831,8 @@ module = {
+> > >    sparc64_ieee1275 = loader/sparc64/ieee1275/linux.c;
+> > >    ia64_efi = loader/ia64/efi/linux.c;
+> > >    arm_coreboot = loader/arm/linux.c;
+> > > -  arm_efi = loader/efi/linux.c;
+> > > +  efi = loader/efi/linux.c;
+> >
+> > This change breaks the build for i386_efi. Any suggestions on how to
+> > rephrase this?
 
-We are nearing to the code freeze and I am stopping getting new features
-which were not approved/reviewed by the GRUB maintainers earlier. So,
-please do not except any reviews from me in the following weeks. Though
-I will certainly will take a look at the series after the GRUB release...
+Also, I think the command line piece is missing - I'll fix that up for v2.
 
-Daniel
+>
+> I will do more test builds in the following days and get back to you
+> with results. And probably some fixes...
+>
+> Anyway, thank you for making this patch set.
+>
+> Daniel
 
