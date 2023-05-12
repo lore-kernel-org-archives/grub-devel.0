@@ -1,69 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pxPPm-0002zt-4T
-	for mharc-grub-devel@gnu.org; Fri, 12 May 2023 05:50:18 -0400
+	id 1pxQDr-00070c-Ex
+	for mharc-grub-devel@gnu.org; Fri, 12 May 2023 06:42:03 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1pxPPk-0002zc-Df
- for grub-devel@gnu.org; Fri, 12 May 2023 05:50:16 -0400
-Received: from dfw.source.kernel.org ([2604:1380:4641:c500::1])
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1pxQDp-00070O-9G
+ for grub-devel@gnu.org; Fri, 12 May 2023 06:42:01 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1pxPPh-0003Uh-UK
- for grub-devel@gnu.org; Fri, 12 May 2023 05:50:16 -0400
-Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
- (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
- (No client certificate requested)
- by dfw.source.kernel.org (Postfix) with ESMTPS id 867D965471
- for <grub-devel@gnu.org>; Fri, 12 May 2023 09:50:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAAE2C433A0
- for <grub-devel@gnu.org>; Fri, 12 May 2023 09:50:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1683885011;
- bh=C6vO9kc4rUPc7j9iZ4iQJDBQ4YqsM0zVBUYeIrCHTSs=;
- h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
- b=cobolcWQO3nZitBd480W0mDL+FNM028tfGmmPBNJnpABQDoBWIHRjbgruPIYa6xZT
- 2QHUaob4ecDdZiekJMqU9aZPP+KE7Cnbo8YJyJL847H5T5B+H5lr12n2gpyiB6rFAM
- f2o/a++PK+/2i/TSlubum3nyS9VGaY+/7CDutjE05VsHqlXibAuEY3KpmFb9yyS57J
- tdruyc1daX3IKKRVuv66Bbf72WLq50joFfq4wQMW4nFNZJRs8Bak0AuaReG7IBmHHC
- N2zEUVtW/TbIG2hv8lMqvTqLi2X5BmgYSwNQAEzq7EnUKpYIvh6IEftZ9pjQXaS0i1
- 8Qvw0tIV7rmyg==
-Received: by mail-lf1-f49.google.com with SMTP id
- 2adb3069b0e04-4ec8eca56cfso10881305e87.0
- for <grub-devel@gnu.org>; Fri, 12 May 2023 02:50:10 -0700 (PDT)
-X-Gm-Message-State: AC+VfDwFBNSOVK+0+K/qK3cihsqL4nunv4c6PwgF24ObK9jvaS84Erdg
- JZkfyIsfN8IApxKr6JuBygrJTWqn24d8q72D8NE=
-X-Google-Smtp-Source: ACHHUZ6KeJglAaYCRAg373A5GMOx4iTsuEoyVhvYqsWxiTyIr3djsNUvh+KeXGY37MN9+f41jYguFN89hBh1wkZa+Jg=
-X-Received: by 2002:ac2:4555:0:b0:4dd:cb1d:b3cc with SMTP id
- j21-20020ac24555000000b004ddcb1db3ccmr3458508lfm.11.1683885008828; Fri, 12
- May 2023 02:50:08 -0700 (PDT)
-MIME-Version: 1.0
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1pxQDn-0001mu-2A
+ for grub-devel@gnu.org; Fri, 12 May 2023 06:42:01 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.95) with esmtps (TLS1.3)
+ tls TLS_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1pxQDc-001I6A-RC; Fri, 12 May 2023 12:41:48 +0200
+Received: from p5b13afa1.dip0.t-ipconnect.de ([91.19.175.161]
+ helo=[192.168.178.81]) by inpost2.zedat.fu-berlin.de (Exim 4.95)
+ with esmtpsa (TLS1.3) tls TLS_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1pxQDc-000ngC-KB; Fri, 12 May 2023 12:41:48 +0200
+Message-ID: <5c434d4d76f74a0f2ac2eb6e12d5fe56eb8a05b0.camel@physik.fu-berlin.de>
+Subject: Re: [PATCH v2 1/6] ia64: Remove support
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: dkiper@net-space.pl, The development of GNU GRUB <grub-devel@gnu.org>
+Date: Fri, 12 May 2023 12:41:47 +0200
+In-Reply-To: <CAMj1kXEy7d3WxP9ExR5puaVk0V9b7i9ezFY8QXBJEQnj-1PVEg@mail.gmail.com>
 References: <20230511120640.3518732-1-ardb@kernel.org>
  <20230511120640.3518732-2-ardb@kernel.org>
  <8b8ef9b94cb8ce54e24bb2d1954fa35af11636f4.camel@physik.fu-berlin.de>
  <CAMj1kXGTh531PL4sexOC2ERV=rAd=XBHc9fBdA0ZZq_6rVyPdA@mail.gmail.com>
  <d875f33881a025ad967fbbbe97db52c8504a4e52.camel@physik.fu-berlin.de>
  <CAMj1kXEy7d3WxP9ExR5puaVk0V9b7i9ezFY8QXBJEQnj-1PVEg@mail.gmail.com>
- <d76516a8f3e4191037f67dff04cb1e26@matoro.tk>
- <CAMj1kXFsy0afqfgmnnvEV7AdSQd+K39ZxUeU3s73BqEeqg5d1g@mail.gmail.com>
- <2f3e998ba06810836057a8f3979cf9e6@matoro.tk>
-In-Reply-To: <2f3e998ba06810836057a8f3979cf9e6@matoro.tk>
-From: Ard Biesheuvel <ardb@kernel.org>
-Date: Fri, 12 May 2023 11:49:57 +0200
-X-Gmail-Original-Message-ID: <CAMj1kXGQ5R2eVL5cmLEj3SyWajOsoFw-kAP+DrV=gBUDYgQWMQ@mail.gmail.com>
-Message-ID: <CAMj1kXGQ5R2eVL5cmLEj3SyWajOsoFw-kAP+DrV=gBUDYgQWMQ@mail.gmail.com>
-Subject: Re: [PATCH v2 1/6] ia64: Remove support
-To: matoro <matoro_mailinglist_grub-devel@matoro.tk>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- dkiper@net-space.pl, The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2604:1380:4641:c500::1;
- envelope-from=ardb@kernel.org; helo=dfw.source.kernel.org
-X-Spam_score_int: -43
-X-Spam_score: -4.4
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.48.1 
+MIME-Version: 1.0
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 91.19.175.161
+X-ZEDAT-Hint: PO
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
 X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -76,209 +61,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 May 2023 09:50:16 -0000
+X-List-Received-Date: Fri, 12 May 2023 10:42:01 -0000
 
-On Fri, 12 May 2023 at 00:41, matoro
-<matoro_mailinglist_grub-devel@matoro.tk> wrote:
->
-> On 2023-05-11 18:09, Ard Biesheuvel wrote:
-> > On Thu, 11 May 2023 at 20:59, matoro
-> > <matoro_mailinglist_grub-devel@matoro.tk> wrote:
-> >>
-> >> On 2023-05-11 10:29, Ard Biesheuvel wrote:
-> >> > On Thu, 11 May 2023 at 15:34, John Paul Adrian Glaubitz
-> >> > <glaubitz@physik.fu-berlin.de> wrote:
-> >> >>
-> >> >> On Thu, 2023-05-11 at 14:17 +0200, Ard Biesheuvel wrote:
-> >> >> > On Thu, 11 May 2023 at 14:14, John Paul Adrian Glaubitz
-> >> >> > <glaubitz@physik.fu-berlin.de> wrote:
-> >> >> > >
-> >> >> > > On Thu, 2023-05-11 at 14:06 +0200, Ard Biesheuvel wrote:
-> >> >> > > > Itanium IA-64 support is obsolete, and implements its own flavor of EFI
-> >> >> > > > boot that deviates from other architectures. Given that IA64 is unused
-> >> >> > > > and unmaintained, it makes no sense to pretend that the EFI changes we
-> >> >> > > > are making are tested or supported on IA64, so let's just get rid of it.
-> >> >> > >
-> >> >> > > But I just recently tested GRUB from git on IA64 and it worked without
-> >> >> > > any problems. We're using GRUB to boot Debian on IA64.
-> >> >> > >
-> >> >> >
-> >> >> > IA-64 is a dead platform, and a waste of electricity.
-> >> >>
-> >> >> I was just making a statement regarding the testability of the code.
-> >> >> That's all.
-> >> >>
-> >> >
-> >> > Fair enough. That is good to know actually - that way, we have a known
-> >> > working state right before we remove it.
-> >> >
-> >> >> > Feel free to keep using it, but please stop demanding that our people
-> >> >> > keep wasting their time on it. If you want to support it in Debian,
-> >> >> > you can carry it as a downstream patch and shoulder the maintenance
-> >> >> > burden.
-> >> >>
-> >> >> Who is "our people"? Do you think that you are part of the community
-> >> >> and
-> >> >> I am not? I don't think this kind of hostility is justified. Neither
-> >> >> you
-> >> >> nor I own this project.
-> >> >>
-> >> >
-> >> > Apologies - I had meant to type 'other people' not 'our people'. I
-> >> > rarely contribute to GRUB myself, so I wouldn't consider myself more a
-> >> > part of this community than anyone else.
-> >> >
-> >> > But my point remains: I have inferred from your response (and your
-> >> > involvement in similar discussions around the Linux kernel) that you
-> >> > would prefer Itanium support to be retained, right?
-> >> >
-> >> > So could you explain who you think should carry the maintenance
-> >> > burden? IA64 will be the only EFI architecture in GRUB that does not
-> >> > boot via an EFI stub in Linux, and this deviation means that retaining
-> >> > support for it is going to take actual developer and maintainer
-> >> > bandwidth. GRUB gets very little of that as it is, which means that
-> >> > keeping IA64 support alive comes at the cost of worse support for
-> >> > other architectures and platforms. (The series that this patch is part
-> >> > of breaks the ia64 build, and i i struggle to see why i should care
-> >> > about that)
-> >> >
-> >> > Very few of those people have access to such systems to begin with
-> >> > (probably none), and the companies that manufactured them stopped
-> >> > supporting them in the open source years ago, so testing these changes
-> >> > is not straight-forward, making it unreasonable to demand this from
-> >> > contributors. Also, it is unclear to me why the needs of the few
-> >> > people that do still run such a system are not served by a build based
-> >> > on today's GRUB tree, and why ia64 support needs to be retained going
-> >> > forward.
-> >> >
-> >> > I'll leave it to the maintainers whether to merge this patch or not,
-> >> > but if this needs to keep working on ia64 as well, someone else will
-> >> > have to step up.
-> >>
-> >> Hi, I also have a functioning GRUB install on ia64 EFI.  My machine is
-> >> fully open and available for debugging work, including on kernel and
-> >> bootloader (hard resets can be done via management console).
-> >>
-> >> If there is any way this support can be saved or at least delayed by
-> >> providing real hardware to work on, please reach out.  The environment
-> >> is completely remote and available for anybody who would like to give
-> >> it
-> >> a try.
-> >
-> > Thanks, this could be helpful if we manage to find people that have
-> > the bandwidth to keep working on this. Would you be willing to spend
-> > time and development effort yourself on building and installing GRUB
-> > from the upstream repository on this machine (which is a bit more
-> > complicated than running kernels or user space programs)? Which distro
-> > and version are you using btw?
->
-> Yes, of course.  I am running Gentoo (rolling), so everything is already
-> built from source anyway.  Updating to the latest git revision and
-> adding drop-in patches are both part of the package manager and can be
-> done in a single command.
->
-> > And just out of curiosity, why does this matter to you? Given that the
-> > ia64 firmware, the hardware and the linux boot protocol have not
-> > changed in a decade, wouldn't it make much more sense to stick with a
-> > stable, current version of GRUB, assuming that these are machines that
-> > need to be kept in working order? What kind of workloads are you
-> > running on these machines?
->
-> I am simply an enthusiast of alternative architectures.  In particular I
-> think it's the only way to keep ourselves honest about portability, and
-> also the only way to ensure that many ecosystems truly build from
-> source, as there's no way to pull down random binary code from the
-> internet on platforms like this.
->
-> I bought this hardware at great personal expense specifically for this
-> purpose - testing OSS on it, and making it available to upstreams with
-> an interest for developing/debugging.  I already update to and run
-> official GRUB releases, as well as every kernel mainline point release
-> (and have already bisected kernel regressions resulting in boot failures
-> before).
->
+Hello Ard!
 
-Thanks for providing this background. It is good to know that such
-support is available, but I don't think GRUB should be one of the
-projects making use of it tbh.
+On Thu, 2023-05-11 at 16:29 +0200, Ard Biesheuvel wrote:
+> > > Feel free to keep using it, but please stop demanding that our people
+> > > keep wasting their time on it. If you want to support it in Debian,
+> > > you can carry it as a downstream patch and shoulder the maintenance
+> > > burden.
+> >=20
+> > Who is "our people"? Do you think that you are part of the community an=
+d
+> > I am not? I don't think this kind of hostility is justified. Neither yo=
+u
+> > nor I own this project.
+> >=20
+>=20
+> Apologies - I had meant to type 'other people' not 'our people'. I
+> rarely contribute to GRUB myself, so I wouldn't consider myself more a
+> part of this community than anyone else.
+>=20
+> But my point remains: I have inferred from your response (and your
+> involvement in similar discussions around the Linux kernel) that you
+> would prefer Itanium support to be retained, right?
 
-> > For ia64, there are no upsides to running newer GRUB code with changes
-> > applied to the EFI layer, as these involve protocols and other
-> > functionality that the ia64 firmware simply does not implement. In the
-> > best case, it works exactly the same as it does today. In the worst
-> > case, it bricks your box and someone has to go down and reinstall the
-> > bootloader (or more) using some kind of rescue image. Future EFI work
-> > will be focused on tightening memory permissions and implementing
-> > other robustness and hardening improvements, and these changes might
-> > tickle bugs in older firmware in ways we cannot anticipate at this
-> > point.
-> >
-> > So what exactly would we be trying to achieve by keeping ia64
-> > supported in upstream GRUB? Is it really important enough to justify
-> > asking contributors to spend time and effort on it rather than on
-> > something else?
->
-> Reinstalling a bootloader is definitely no problem.  The machine is
-> either running builds/test suites or sitting idle.  Gentoo Releng
-> produces installation CD's that I regularly test on a USB stick, so a
-> live/rescue environment is trivial:
-> https://gentoo.osuosl.org//releases/ia64/autobuilds/
->
-> I don't have basically any say here.  I am not a GRUB developer.  I
-> cannot help rewrite the code myself.  I'm not even officially
-> representing a distro like Glaubitz.  If the GRUB maintainers are of the
-> opinion that it is not worth the effort to maintain the support, that is
-> sad but understandable.  Just thought I'd pipe up and offer what little
-> I can to help, if it's desired.
+Not necessarily. I am generally not opposed to removing ia64 support, but i=
+t
+should happen in a coordinated form where downstreams and users are involve=
+d.
 
-Much appreciated.
+Just dropping support from random projects without prior coordination seems
+like the wrong approach to me. I would suggest posting your plans to the
+distributions mailing list [1], Debian's ia64 mailing list [2], the Gentoo
+developer mailing list [3], the Linux ia64 mailing list [4] and maybe the
+NetBSD ia64 mailing list [5].
 
-But the question was why you think it is important that GRUB remains
-among the set of programs running on this system that are built from
-the latest source? GRUB is just a bootloader that implements the
-Linux/ia64 boot protocol based on protocols exposed by the EFI
-firmware, and neither side has changed in over a decade, or is going
-to change in the future. Today's GRUB works as well on ia64 today as
-it is ever going to run in the future.
+If you don't get any objections there, I am not going to object either. I j=
+ust
+want this to happen in an ordered manner.
 
-So what is the point? Why would you risk running the latest GRUB
-(carrying substantial changes in its EFI layer)? Just to prove the
-point that it still works?
+> So could you explain who you think should carry the maintenance
+> burden? IA64 will be the only EFI architecture in GRUB that does not
+> boot via an EFI stub in Linux, and this deviation means that retaining
+> support for it is going to take actual developer and maintainer
+> bandwidth. GRUB gets very little of that as it is, which means that
+> keeping IA64 support alive comes at the cost of worse support for
+> other architectures and platforms. (The series that this patch is part
+> of breaks the ia64 build, and i i struggle to see why i should care
+> about that)
+>=20
+> Very few of those people have access to such systems to begin with
+> (probably none), and the companies that manufactured them stopped
+> supporting them in the open source years ago, so testing these changes
+> is not straight-forward, making it unreasonable to demand this from
+> contributors. Also, it is unclear to me why the needs of the few
+> people that do still run such a system are not served by a build based
+> on today's GRUB tree, and why ia64 support needs to be retained going
+> forward.
 
-There is nothing wrong with that, of course. Personally, I think
-Itanium is not worth anyone's time. But I fully support anyone's right
-to spend it however they want.
-
-*However*, that is not the issue I am raising here. The issue I am
-raising is that the EFI layer in GRUB is likely to change
-substantially if we want to stay relevant, and comply with the tighter
-logo requirements that OEMs are going to implement for 'more secure'
-systems. After this series is applied, IA64 is the only EFI
-architecture in GRUB that boots in bare metal mode rather than via the
-EFI stub in the Linux kernel.
-
-There are a few options here:
-- contributors will be requested (and required) to at least build test
-their changes if they affect ia64, and to work with folks like
-yourself to see if they break anything at runtime;
-- the maintainer is in charge of this, perhaps with some automation
-for the build tests, so that they can push back on changes that
-regress ia64;
-- we merge such changes without regard for ia64, and leave it to
-enthusiasts like yourself to contribute fixes for ia64 once you notice
-a regression;
-- we decide that GRUB 2.xx (whichever was the most recent release at
-the time of the decision) is good enough to boot Linux on ia64 for the
-remaining life time of the architecture, and remove it from the GRUB
-tree.
-
-So the final option has my preference (in case that wasn't obvious),
-and I am simply asking why having IA64 in top-of-tree GRUB is so
-important to you, to the extent that you would ask other people to
-spend their valuable time on it. It is clear that you made an
-investment in IA64, but that by itself does not justify requiring
-others to do the same (timewise or moneywise)
+Well, that's why I am suggesting to coordinate this properly and ask potent=
+ial
+users of the code whether they are okay with the removal.
 
 Thanks,
-Ard.
+Adrian
+
+> [1] https://lists.freedesktop.org/mailman/listinfo/distributions
+> [2] https://lists.debian.org/debian-ia64/
+> [3] https://archives.gentoo.org/gentoo-dev/
+> [4] https://marc.info/?l=3Dlinux-ia64&r=3D1&w=3D1
+> [5] https://mail-index.netbsd.org/port-ia64/tindex.html
+
+--=20
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer
+`. `'   Physicist
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
