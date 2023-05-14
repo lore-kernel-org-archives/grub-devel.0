@@ -1,70 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pxk6H-00074H-HC
-	for mharc-grub-devel@gnu.org; Sat, 13 May 2023 03:55:33 -0400
+	id 1py17T-0004Rv-3N
+	for mharc-grub-devel@gnu.org; Sat, 13 May 2023 22:05:55 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pxk6E-00072b-Ld
- for grub-devel@gnu.org; Sat, 13 May 2023 03:55:30 -0400
-Received: from mail-qk1-x732.google.com ([2607:f8b0:4864:20::732])
+ id 1py17R-0004O2-3q
+ for grub-devel@gnu.org; Sat, 13 May 2023 22:05:53 -0400
+Received: from mail-qt1-x82c.google.com ([2607:f8b0:4864:20::82c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1pxk6D-0003Yj-61
- for grub-devel@gnu.org; Sat, 13 May 2023 03:55:30 -0400
-Received: by mail-qk1-x732.google.com with SMTP id
- af79cd13be357-7576e0b14ceso430621285a.1
- for <grub-devel@gnu.org>; Sat, 13 May 2023 00:55:28 -0700 (PDT)
+ id 1py17O-0004Lo-RM
+ for grub-devel@gnu.org; Sat, 13 May 2023 22:05:52 -0400
+Received: by mail-qt1-x82c.google.com with SMTP id
+ d75a77b69052e-3f4c8d78a18so49374721cf.2
+ for <grub-devel@gnu.org>; Sat, 13 May 2023 19:05:50 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1683964528;
- x=1686556528; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=Ua25hs8FIGiCPs6a62UNe0KEL0ZgUsgEq7/yqAdi53w=;
- b=U7PoOIlQyvcCHoNgkFeHDVGFbqrlJHTYx3eiz0HSk3A4si2/+997+DrO1lHVoQ647+
- rbXNzuI+a/KfH+KtEFcW3QbHhybyJo4QLXc4uc+jq+rHSmznVOw4y9C822cz0T/7K0e/
- 9SYdXrh/VPBJ1jpSn17+aXLzc0BItF7QMztxljOt2x7EkjKU2TQvVHeNh25H8lfAjt8b
- qP3x9qWMRQGLgsTAWmswFv3ejLJEVHQbfAEY6M26xcHfdZILMXmx3AF8ia8A5lgaBH5r
- TFyz0tRummd6IfLvfPX6GVkuMZwPs/uS81Atefq2WcOedRhE6mLXuf0jhFl9GpnE6wYd
- 2QwA==
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1684029949;
+ x=1686621949; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=UgCSIlgyEMMgAB6v8zySAaMnnUf3CG4Hf9DMcWBj2a0=;
+ b=TGVs28x7uO5DDErAAZ+wCbFlY8o/Cze5n5TTrwjXzug4eas4qULh+X0pqRIT8Uq78B
+ 78gaJEEZWRzHw74aZlxnZTk/yI7yEsMPidMZAZzaLzQ6jORbMqqmY50YSHKL2ZDx7Y48
+ 2KUt9nrDTkMk6FzdXxwD1haqIm+1EUxJP6TZsSmL5Ge2gz1cN0DtXBjBxd+q/iwFEZkj
+ J2NCCKOnXIJyIgtOpPSSEM7MywULba5dcwQ8Fd2/71ca8C+PKqtWm0M95RKYvXvD8xP8
+ Xye5U89SECtHIzbz7lkIRLGf39GzHgMvfy2mk6z3UJaRp00cjdj8Y3EXG5wFMh/Y5oQG
+ cpqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1683964528; x=1686556528;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=Ua25hs8FIGiCPs6a62UNe0KEL0ZgUsgEq7/yqAdi53w=;
- b=V+A8YmFTfqZu8v3Gq9p/yXVysfA5MMLqGJ70i9hf3u15xjMfllJ/1Fr6YfHBz56RBn
- wJLkgl8F7D0w31bXUS3gcZtKfZ3CaOXSKaRbz4f3iZyCWp7dgn5vrF1Q/bp+McutA5a1
- JxfMs8rD9kn5/P8QbwaGd1aaqJg+7oWb6ETitYppzfxyoJzaMjJs8NqVB4AC2IM03btu
- 8llhSRJJNOGmUVd84Re3T+fBAmbVZ4UmXf/M/Pa+OyIE9+1L7yOZCnFu8jq/LOgytb6p
- biVQ7bNRFpq3dazRxrKEFd5UlTTIRIAunw3uzWGFerUGcXYRyABpU+pFBLSxUXGxbOp1
- vTzg==
-X-Gm-Message-State: AC+VfDyiSMlbAIVB/PbBUSLI9QpLphInqQI7krIG+fMk1XRqUoGU0l9s
- /7txC1YyXWavZRPE4emLl8y30Ore1byqzor6rc4=
-X-Google-Smtp-Source: ACHHUZ6oo7P199+biQ1ero0o4vpC9DyvUSYiqTgza1O6OuXxh6EIBA5C6exvHmamZYlBrji0h+cBYg==
-X-Received: by 2002:a05:6214:27e8:b0:61b:5a60:329c with SMTP id
- jt8-20020a05621427e800b0061b5a60329cmr35623457qvb.39.1683964527929; 
- Sat, 13 May 2023 00:55:27 -0700 (PDT)
-Received: from localhost.localdomain ([37.218.244.249])
+ d=1e100.net; s=20221208; t=1684029949; x=1686621949;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=UgCSIlgyEMMgAB6v8zySAaMnnUf3CG4Hf9DMcWBj2a0=;
+ b=M7sEYi4l6Kw2ayX0dE+tNDpX3akzo6RsReJKl50JLsyuzWUr3clh9hbpgYL45aJo8j
+ lUs++Wu2ioJ4xefKEXJTikva75ROxiWLvUU+t7JMASGUxAknyNAp5wMhH4wevIqeJWMn
+ ikuHztuVyYf6mynmnhtjrJ8H2vVpinBdxF5XiyMSwyqYcx22tkQPT+xer+recdeUurC6
+ uObY1VHLlmQ4nbIWl/xvWgqnaQ4bxKcqXIyjSPkBhoKKmekHIKha+//4HYSnNbZDpBO8
+ j6+19TFmFhIWhGHPT1AwDjteVMFP8O8k/ZWsoEREq3BTzaZQMbzjlBXwuXZ8qnu3gW+s
+ fDiw==
+X-Gm-Message-State: AC+VfDwjQvtm1UC0XQmOF9R2io1jdyaOvc+xYkpusHBn1fdhTyxs58SQ
+ AG9T0AH92z6CHyQWhqpmPdtTNDxFoarYNPd36qM=
+X-Google-Smtp-Source: ACHHUZ43WzrnFpUTSZMTOI+QUXKOoab0cEi5WNkJMSyM8EQs+W/iZvN+g7O6qKHuK8/EscymgYMisQ==
+X-Received: by 2002:ac8:7d42:0:b0:3f3:8819:67ec with SMTP id
+ h2-20020ac87d42000000b003f3881967ecmr42278811qtb.15.1684029949006; 
+ Sat, 13 May 2023 19:05:49 -0700 (PDT)
+Received: from localhost.localdomain ([199.58.83.10])
  by smtp.gmail.com with ESMTPSA id
- w16-20020a0cc250000000b00604ee171d99sm3470761qvh.106.2023.05.13.00.55.26
+ q3-20020ae9e403000000b0074df3f7e14esm6317619qkc.67.2023.05.13.19.05.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 13 May 2023 00:55:27 -0700 (PDT)
+ Sat, 13 May 2023 19:05:48 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
-Cc: Peter Zijlstra <peterz@infradead.org>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v3 2/2] pci: Rename GRUB_PCI_CLASS_*
-Date: Sat, 13 May 2023 02:54:52 -0500
-Message-Id: <0eb2d7c01d9b6e4fed68a6736a453b470bd4023c.1683963581.git.development@efficientek.com>
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: [PATCH] docs: Commandline and menu entry commands are now separated
+Date: Sat, 13 May 2023 21:05:35 -0500
+Message-Id: <20230514020535.226393-1-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cover.1683963580.git.development@efficientek.com>
-References: <cover.1683963580.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::732;
- envelope-from=development@efficientek.com; helo=mail-qk1-x732.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82c;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82c.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -83,123 +79,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 May 2023 07:55:30 -0000
+X-List-Received-Date: Sun, 14 May 2023 02:05:53 -0000
 
-From: "peterz@infradead.org" <peterz@infradead.org>
+The menu entry commands now have their own section. Change the wording in
+the section that they were in to reflect this.
 
-Glenn suggested to rename the existing PCI_CLASS defines to have
-explicit class and subclass names.
-
-Suggested-by: Glenn Washburn <development@efficientek.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/kern/i386/qemu/init.c     | 4 ++--
- grub-core/video/efi_uga.c           | 2 +-
- grub-core/video/radeon_fuloong2e.c  | 2 +-
- grub-core/video/radeon_yeeloong3a.c | 2 +-
- grub-core/video/sis315pro.c         | 2 +-
- grub-core/video/sm712.c             | 2 +-
- include/grub/pci.h                  | 4 ++--
- 7 files changed, 9 insertions(+), 9 deletions(-)
+ docs/grub.texi | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/grub-core/kern/i386/qemu/init.c b/grub-core/kern/i386/qemu/init.c
-index 4e84d3ba1e35..08f81d25e686 100644
---- a/grub-core/kern/i386/qemu/init.c
-+++ b/grub-core/kern/i386/qemu/init.c
-@@ -168,11 +168,11 @@ enable_cards (grub_pci_device_t dev,
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 1324175fbe3f..9d4adf0b8ab6 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -3167,9 +3167,8 @@ The command-line interface provides a prompt and after it an editable
+ text area much like a command-line in Unix or DOS. Each command is
+ immediately executed after it is entered@footnote{However, this
+ behavior will be changed in the future version, in a user-invisible
+-way.}. The commands (@pxref{Command-line and menu entry commands}) are a
+-subset of those available in the configuration file, used with exactly
+-the same syntax.
++way.}. The commands (@pxref{Commands}) are a subset of those available
++in the configuration file, used with exactly the same syntax.
  
-   class = (grub_pci_read (addr) >> 16) & 0xffff;
+ Cursor movement and editing of the text on the line can be done via a
+ subset of the functions available in the Bash shell:
+@@ -3910,7 +3909,7 @@ shell}.
+ * Menu-specific commands::
+ * Loader commands::
+ * General commands::
+-* Command-line and menu entry commands::
++* Command-line commands::
+ * Networking commands::
+ * Undocumented commands::
+ @end menu
+@@ -4283,8 +4282,8 @@ printed.
+ @end deffn
  
--  if (class == GRUB_PCI_CLASS_SUBCLASS_VGA)
-+  if (class == GRUB_PCI_CLASS_DISPLAY_VGA)
-     cmd |= GRUB_PCI_COMMAND_IO_ENABLED
-       | GRUB_PCI_COMMAND_MEM_ENABLED;
  
--  if (class == GRUB_PCI_CLASS_SUBCLASS_USB)
-+  if (class == GRUB_PCI_CLASS_SERIAL_USB)
-     return 0;
+-@node Command-line and menu entry commands
+-@section The list of command-line and menu entry commands
++@node Command-line commands
++@section The list of command-line commands
  
-   addr = grub_pci_make_address (dev, GRUB_PCI_REG_COMMAND);
-diff --git a/grub-core/video/efi_uga.c b/grub-core/video/efi_uga.c
-index e74d6c235000..ac636caa28fc 100644
---- a/grub-core/video/efi_uga.c
-+++ b/grub-core/video/efi_uga.c
-@@ -100,7 +100,7 @@ find_card (grub_pci_device_t dev, grub_pci_id_t pciid, void *data)
-   addr = grub_pci_make_address (dev, GRUB_PCI_REG_CLASS);
-   subclass = (grub_pci_read (addr) >> 16) & 0xffff;
- 
--  if (subclass != GRUB_PCI_CLASS_SUBCLASS_VGA)
-+  if (subclass != GRUB_PCI_CLASS_DISPLAY_VGA)
-     return 0;
- 
-   /* Enable MEM address spaces */
-diff --git a/grub-core/video/radeon_fuloong2e.c b/grub-core/video/radeon_fuloong2e.c
-index 40917acb765d..f1b4c591bbf3 100644
---- a/grub-core/video/radeon_fuloong2e.c
-+++ b/grub-core/video/radeon_fuloong2e.c
-@@ -72,7 +72,7 @@ find_card (grub_pci_device_t dev, grub_pci_id_t pciid, void *data)
-   addr = grub_pci_make_address (dev, GRUB_PCI_REG_CLASS);
-   class = grub_pci_read (addr);
- 
--  if (((class >> 16) & 0xffff) != GRUB_PCI_CLASS_SUBCLASS_VGA
-+  if (((class >> 16) & 0xffff) != GRUB_PCI_CLASS_DISPLAY_VGA
-       || pciid != 0x515a1002)
-     return 0;
- 
-diff --git a/grub-core/video/radeon_yeeloong3a.c b/grub-core/video/radeon_yeeloong3a.c
-index 48631c1815df..61b70ef26b43 100644
---- a/grub-core/video/radeon_yeeloong3a.c
-+++ b/grub-core/video/radeon_yeeloong3a.c
-@@ -71,7 +71,7 @@ find_card (grub_pci_device_t dev, grub_pci_id_t pciid, void *data)
-   addr = grub_pci_make_address (dev, GRUB_PCI_REG_CLASS);
-   class = grub_pci_read (addr);
- 
--  if (((class >> 16) & 0xffff) != GRUB_PCI_CLASS_SUBCLASS_VGA
-+  if (((class >> 16) & 0xffff) != GRUB_PCI_CLASS_DISPLAY_VGA
-       || pciid != 0x96151002)
-     return 0;
- 
-diff --git a/grub-core/video/sis315pro.c b/grub-core/video/sis315pro.c
-index 4d2f9999a9a7..ad3bb4dc7bd2 100644
---- a/grub-core/video/sis315pro.c
-+++ b/grub-core/video/sis315pro.c
-@@ -100,7 +100,7 @@ find_card (grub_pci_device_t dev, grub_pci_id_t pciid, void *data)
-   addr = grub_pci_make_address (dev, GRUB_PCI_REG_CLASS);
-   class = grub_pci_read (addr);
- 
--  if (((class >> 16) & 0xffff) != GRUB_PCI_CLASS_SUBCLASS_VGA
-+  if (((class >> 16) & 0xffff) != GRUB_PCI_CLASS_DISPLAY_VGA
-       || pciid != GRUB_SIS315PRO_PCIID)
-     return 0;
- 
-diff --git a/grub-core/video/sm712.c b/grub-core/video/sm712.c
-index 65f59f84b11a..e8967308d54c 100644
---- a/grub-core/video/sm712.c
-+++ b/grub-core/video/sm712.c
-@@ -372,7 +372,7 @@ find_card (grub_pci_device_t dev, grub_pci_id_t pciid, void *data)
-   addr = grub_pci_make_address (dev, GRUB_PCI_REG_CLASS);
-   class = grub_pci_read (addr);
- 
--  if (((class >> 16) & 0xffff) != GRUB_PCI_CLASS_SUBCLASS_VGA
-+  if (((class >> 16) & 0xffff) != GRUB_PCI_CLASS_DISPLAY_VGA
-       || pciid != GRUB_SM712_PCIID)
-     return 0;
- 
-diff --git a/include/grub/pci.h b/include/grub/pci.h
-index b228bb1b71fd..d4ce92b2d5f0 100644
---- a/include/grub/pci.h
-+++ b/include/grub/pci.h
-@@ -81,8 +81,8 @@
- #define  GRUB_PCI_STATUS_DEVSEL_TIMING_SHIFT 9
- #define  GRUB_PCI_STATUS_DEVSEL_TIMING_MASK 0x0600
- 
--#define  GRUB_PCI_CLASS_SUBCLASS_VGA  0x0300
--#define  GRUB_PCI_CLASS_SUBCLASS_USB  0x0c03
-+#define  GRUB_PCI_CLASS_DISPLAY_VGA           0x0300
-+#define  GRUB_PCI_CLASS_SERIAL_USB            0x0c03
- #define  GRUB_PCI_CLASS_COMMUNICATION_SERIAL  0x0700
- #define  GRUB_PCI_CLASS_COMMUNICATION_MODEM   0x0703
- 
+ These commands are usable in the command-line and in menu entries.  If
+ you forget a command, you can run the command @command{help}
 -- 
 2.34.1
 
