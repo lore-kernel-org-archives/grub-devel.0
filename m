@@ -1,34 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1pyukX-00024w-Dg
-	for mharc-grub-devel@gnu.org; Tue, 16 May 2023 09:29:57 -0400
+	id 1pyurW-0005VF-UG
+	for mharc-grub-devel@gnu.org; Tue, 16 May 2023 09:37:10 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pyukV-00024a-8m
- for grub-devel@gnu.org; Tue, 16 May 2023 09:29:55 -0400
+ id 1pyurS-0005UY-Vx
+ for grub-devel@gnu.org; Tue, 16 May 2023 09:37:07 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1pyukT-0007t9-Uv
- for grub-devel@gnu.org; Tue, 16 May 2023 09:29:55 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:39794 "EHLO
+ id 1pyurR-0000yC-FA
+ for grub-devel@gnu.org; Tue, 16 May 2023 09:37:06 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:39798 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2188862AbjEPN3v (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 16 May 2023 15:29:51 +0200
+ id S2189492AbjEPNhD (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 16 May 2023 15:37:03 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 16 May 2023 15:29:50 +0200
+Date: Tue, 16 May 2023 15:37:01 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
+To: Robbie Harwood <rharwood@redhat.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] tests/util/grub-fs-tester: Avoid failing some file
- system tests due to file system filling up
-Message-ID: <20230516132950.xgrj646qk4y3od6b@tomti.i.net-space.pl>
-References: <20230514045256.230572-1-development@efficientek.com>
+Subject: Re: [PATCH v5 01/20] Revert "net/http: Allow use of non-standard
+ TCP/IP ports"
+Message-ID: <20230516133701.5zrfbqqxmngfqphq@tomti.i.net-space.pl>
+References: <20230425150531.330881-1-rharwood@redhat.com>
+ <20230425150531.330881-2-rharwood@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20230514045256.230572-1-development@efficientek.com>
+In-Reply-To: <20230425150531.330881-2-rharwood@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,16 +50,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 May 2023 13:29:55 -0000
+X-List-Received-Date: Tue, 16 May 2023 13:37:07 -0000
 
-On Sat, May 13, 2023 at 11:52:56PM -0500, Glenn Washburn wrote:
-> On some systems /usr/share/dict/american-english can be larger than the
-> available space on the filesystem being tested (eg. vfat12a). This
-> causes a failure of the filesystem test and is not a real test failure.
-> Instead, use dd to copy at most 1M of data to the filesystem, which is
-> enough for our purposes and will not fill any of the tested filesystems.
+On Tue, Apr 25, 2023 at 11:05:12AM -0400, Robbie Harwood wrote:
+> The notation introduced in ac8a37dda0eabdd80506bebe4fb9a5a9fd227935
+> ("net/http: Allow use of non-standard TCP/IP ports") contradicts that
+> used in downstream distributions including Fedora, RHEL, Debian, Ubuntu,
+> and others.  Revert it and apply the downstream notation (which was
+> originally proposed to grub in 2016).
 >
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> This reverts commit ac8a37dda0eabdd80506bebe4fb9a5a9fd227935.
+>
+> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
