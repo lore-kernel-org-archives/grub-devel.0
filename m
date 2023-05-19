@@ -1,34 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q003C-00021a-5Z
-	for mharc-grub-devel@gnu.org; Fri, 19 May 2023 09:21:42 -0400
+	id 1q00xF-0005uf-69
+	for mharc-grub-devel@gnu.org; Fri, 19 May 2023 10:19:37 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1q0039-00021Q-T6
- for grub-devel@gnu.org; Fri, 19 May 2023 09:21:39 -0400
+ id 1q00xD-0005q9-NJ
+ for grub-devel@gnu.org; Fri, 19 May 2023 10:19:35 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1q0038-00045b-9R
- for grub-devel@gnu.org; Fri, 19 May 2023 09:21:39 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60326 "EHLO
+ id 1q00xA-00064A-L6
+ for grub-devel@gnu.org; Fri, 19 May 2023 10:19:35 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:60510 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2179985AbjESNVc (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 19 May 2023 15:21:32 +0200
+ id S2177172AbjESOT3 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 19 May 2023 16:19:29 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 19 May 2023 15:21:28 +0200
+Date: Fri, 19 May 2023 16:19:28 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: WANG Xuerui <git@xen0n.name>
-Cc: Xiaotian Wu <wuxiaotian@loongson.cn>, grub-devel@gnu.org
-Subject: Re: [PATCH] loongarch: Avoid undefined behavior when popping from an
- empty reloc stack
-Message-ID: <20230519132128.dmy2dvnv42jbnsum@tomti.i.net-space.pl>
-References: <20230518025257.3011532-1-git@xen0n.name>
+To: Oliver Steffen <osteffen@redhat.com>
+Cc: grub-devel@gnu.org, Gerd Hoffmann <kraxel@redhat.com>
+Subject: Re: [PATCH v7 00/10] Add basic Boot Loader Interface support
+Message-ID: <20230519141928.3imvxdn4r4rx3hqs@tomti.i.net-space.pl>
+References: <20230503135019.101181-1-osteffen@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20230518025257.3011532-1-git@xen0n.name>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20230503135019.101181-1-osteffen@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,26 +49,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 May 2023 13:21:40 -0000
+X-List-Received-Date: Fri, 19 May 2023 14:19:35 -0000
 
-On Thu, May 18, 2023 at 10:52:57AM +0800, WANG Xuerui wrote:
-> The return value of grub_loongarch64_stack_pop is unsigned, so -1 should
-> not be used in the first place. Replacing with 0 is enough to avoid the
-> UB in this edge case.
+On Wed, May 03, 2023 at 03:50:09PM +0200, Oliver Steffen wrote:
+> This is a step towards supporting unified kernel images (UKI) in Grub.
 >
-> Technically though, proper error handling is needed throughout the
-> management of the reloc stack, so no unexpected behavior will happen
-> even in case of malformed object code input (right now, pushes become
-> no-ops when the stack is full, and garbage results if the stack does not
-> contain enough operands for an op). The refactor would touch some more
-> places so would be best done in a separate series.
+> Add a new module named bli.  It implements a small but quite useful part
+> of the Boot Loader Interface [0].  This interface uses EFI variables for
+> communication between the boot loader and the operating system.
 >
-> Fixes: CID 407777
-> Fixes: CID 407778
+> This module sets two EFI variables under the vendor GUID
+> 4a67b082-0a4c-41cf-b6c7-440b29bb8c4f:
 >
-> Signed-off-by: WANG Xuerui <git@xen0n.name>
+> - LoaderInfo: contains GRUB + <version number>.
+>   This allows the running operating system to identify the boot loader
+>   used during boot.
+>
+> - LoaderDevicePartUUID: contains the partition UUID of the
+>   EFI System Partition (ESP). This is used by
+>   systemd-gpt-auto-generator [1] to find the root partitions (and
+>   others too), via partition type IDs [2]. This is especially useful for
+>   UKIs, where the kernel command line is fixed and usually does not
+>   contain any information about the root partition.
+>
+> This module is only available on EFI platforms.
+>
+> This series also unifies the GUID implementations and introduces a
+> printf format specifier for them: %pG.
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Sadly there are still some problems with this patch set... :-(
+
+First of all please do rebase on latest master because there are some conflicts
+due to recently merged LoongArch support.
+
+Please add more missing static keywords to the GUID assignments in the patch #2, e.g.:
+  @@ -139,12 +139,12 @@ grub_cmd_lssal (struct grub_command *cmd __attribute__ ((unused)),
+     const grub_efi_system_table_t *st = grub_efi_system_table;
+     grub_efi_configuration_table_t *t = st->configuration_table;
+     unsigned int i;
+  -  grub_efi_packed_guid_t guid = GRUB_EFI_SAL_TABLE_GUID;
+  +  grub_guid_t guid = GRUB_EFI_SAL_TABLE_GUID;
+
+Please do s/cannot opening/cannot open/ in the patch #8.
+
+The build for arm-linux-gnueabihf target complains:
+  arm-linux-gnueabihf-gcc
+  kern/misc.c: In function ‘grub_vsnprintf_real’:
+  kern/misc.c:1063:28: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
+          grub_guid_t *guid = (grub_guid_t *) curarg;
+
+I think s/(grub_guid_t *) curarg/(grub_guid_t *)(grub_addr_t) curarg/...
+I hope you checked "pG" format specifier prints GUIDs correctly.
+
+And last but not least, sadly you broke documentation build...
+  grub.texi:3277: warning: node next `Environment' in menu `Commands' and in sectioning `Modules' differ
+  grub.texi:3893: warning: unreferenced node `Modules'
+  grub.texi:3893: warning: node `Commands' is next for `Modules' in sectioning but not in menu
+  grub.texi:3893: warning: node `Environment' is prev for `Modules' in sectioning but not in menu
+  grub.texi:3893: warning: node `Top' is up for `Modules' in sectioning but not in menu
+  grub.texi:69: node `Top' lacks menu item for `Modules' despite being its Up target
+  grub.texi:3916: warning: node prev `Commands' in menu `Environment' and in sectioning `Modules' differ
 
 Daniel
 
