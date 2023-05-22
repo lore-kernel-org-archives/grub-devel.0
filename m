@@ -1,41 +1,78 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q01C0-0001QL-2h
-	for mharc-grub-devel@gnu.org; Fri, 19 May 2023 10:34:52 -0400
+	id 1q1CSl-000451-BN
+	for mharc-grub-devel@gnu.org; Mon, 22 May 2023 16:49:03 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1q01By-0001Pa-8C
- for grub-devel@gnu.org; Fri, 19 May 2023 10:34:50 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1q01Bu-0000Q9-Va
- for grub-devel@gnu.org; Fri, 19 May 2023 10:34:49 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60550 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2183286AbjESOem (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 19 May 2023 16:34:42 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Fri, 19 May 2023 16:34:41 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Peter Zijlstra <peterz@infradead.org>
-Subject: Re: [PATCH v3 1/2] term/serial: Add support for PCI serial devices
-Message-ID: <20230519143441.67rsrmuww6kbbwjf@tomti.i.net-space.pl>
-References: <cover.1683963580.git.development@efficientek.com>
- <17bb8f10447a9ca1f97f68e46e0062d687464da7.1683963581.git.development@efficientek.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <17bb8f10447a9ca1f97f68e46e0062d687464da7.1683963581.git.development@efficientek.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1q1CSj-00044D-Hn
+ for grub-devel@gnu.org; Mon, 22 May 2023 16:49:01 -0400
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1q1CSh-0000Yx-Fp
+ for grub-devel@gnu.org; Mon, 22 May 2023 16:49:01 -0400
+Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
+ 34MKOJZG011983
+ for <grub-devel@gnu.org>; Mon, 22 May 2023 20:48:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=from : to : cc :
+ subject : date : message-id; s=corp-2023-03-30;
+ bh=qJAMdPTRSNBVucoU3MqEnusplsq8UeKV53SfyJqqQMM=;
+ b=gw92WkUoLePvVEfHaqBxtuHTCOUVj2O6b5RQcrYgzZ1mOFo21q2TXZV+dxQZzk3sjyZx
+ fM5bW7gAo2W6h4eTk/pm0Z0xAre2C4ReB7ncYRYPQJNADNNPPK6eo/t4xjd4VxiZBzxw
+ 0+SRGxyqlp/Umfk51G5QSFmVNyw3coevqxX6cmxOIJuuCe6BDWSzUwfXWeoxnvfTaKil
+ WcnMVrohRKYCu/GU8IUiRKrpJyMRoRAV9ygQ6IZkjM7lpIWv3wDyslK2Td2iqTTVDHsu
+ hl8VxXQmPTjN9NpF9lssFxz8/325bxsUpPu5pEUB23JHNpR1457ka0WQ61GwbZClNH8N Mw== 
+Received: from iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com
+ (iadpaimrmta03.appoci.oracle.com [130.35.103.27])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3qpp7yunx6-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Mon, 22 May 2023 20:48:54 +0000
+Received: from pps.filterd
+ (iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+ by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.19/8.17.1.19)
+ with ESMTP id 34MJYf6s015787
+ for <grub-devel@gnu.org>; Mon, 22 May 2023 20:48:51 GMT
+Received: from pps.reinject (localhost [127.0.0.1])
+ by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
+ 3qqk6hfb8k-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Mon, 22 May 2023 20:48:51 +0000
+Received: from iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com
+ (iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 34MKmpWc003279
+ for <grub-devel@gnu.org>; Mon, 22 May 2023 20:48:51 GMT
+Received: from localhost (dhcp-10-152-9-171.usdhcp.oraclecorp.com
+ [10.152.9.171])
+ by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id
+ 3qqk6hfb8c-1; Mon, 22 May 2023 20:48:51 +0000
+From: Alec Brown <alec.r.brown@oracle.com>
+To: grub-devel@gnu.org
+Cc: daniel.kiper@oracle.com, alec.r.brown@oracle.com
+Subject: [PATCH 0/4] Address coverity untrusted loop bound bugs in
+ multiboot_elfxx.c
+Date: Mon, 22 May 2023 16:52:45 -0400
+Message-Id: <1684788769-21297-1-git-send-email-alec.r.brown@oracle.com>
+X-Mailer: git-send-email 1.8.3.1
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.254,Aquarius:18.0.957,Hydra:6.0.573,FMLib:17.11.176.26
+ definitions=2023-05-22_15,2023-05-22_03,2023-05-22_02
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
+ malwarescore=0 bulkscore=0
+ mlxlogscore=231 mlxscore=0 adultscore=0 spamscore=0 suspectscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2304280000
+ definitions=main-2305220176
+X-Proofpoint-ORIG-GUID: DRR9sjQQ3xGCOZGJCUYL5mERFdFhLarT
+X-Proofpoint-GUID: DRR9sjQQ3xGCOZGJCUYL5mERFdFhLarT
+Received-SPF: pass client-ip=205.220.177.32;
+ envelope-from=alec.r.brown@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -49,283 +86,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 May 2023 14:34:50 -0000
+X-List-Received-Date: Mon, 22 May 2023 20:49:01 -0000
 
-On Sat, May 13, 2023 at 02:54:51AM -0500, Glenn Washburn wrote:
-> From: "peterz@infradead.org" <peterz@infradead.org>
->
-> Loosely based on early_pci_serial_init() from Linux, allow GRUB to make
-> use of PCI serial devices.
->
-> Specifically, my Alderlake NUC exposes the Intel AMT SoL UART as a PCI
-> enumerated device but doesn't include it in the EFI tables.
->
-> Tested and confirmed working on a "Lenovo P360 Tiny" with Intel AMT
-> enabled. This specific machine has (from lspci -vv):
->
-> 00:16.3 Serial controller: Intel Corporation Device 7aeb (rev 11) (prog-if 02 [16550])
->         DeviceName: Onboard - Other
->         Subsystem: Lenovo Device 330e
->         Control: I/O+ Mem+ BusMaster- SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
->         Status: Cap+ 66MHz+ UDF- FastB2B+ ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
->         Interrupt: pin D routed to IRQ 19
->         Region 0: I/O ports at 40a0 [size=8]
->         Region 1: Memory at b4224000 (32-bit, non-prefetchable) [size=4K]
->         Capabilities: [40] MSI: Enable- Count=1/1 Maskable- 64bit+
->                 Address: 0000000000000000  Data: 0000
->         Capabilities: [50] Power Management version 3
->                 Flags: PMEClk- DSI+ D1- D2- AuxCurrent=0mA PME(D0-,D1-,D2-,D3hot-,D3cold-)
->                 Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
->         Kernel driver in use: serial
->
-> >>From which the following config (/etc/default/grub) gets a working
-> serial setup:
->
-> GRUB_CMDLINE_LINUX="console=tty0 earlyprintk=pciserial,00:16.3,115200 console=ttyS0,115200"
-> GRUB_SERIAL_COMMAND="serial --port=0x40a0 --speed=115200"
-> GRUB_TERMINAL="serial console"
->
-> Documentation is added to note that serial devices found on the PCI bus will
-> be exposed as "pci,XX:XX.X" and how to find serial terminal logical names.
-> Also, some minor documentation improvements were added.
->
-> This can be tested in QEMU by adding a pci-serial device, eg. using the option
-> "-device pci-serial".
->
-> Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-> Tested-by: Glenn Washburn <development@efficientek.com>
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->  docs/grub.texi              | 13 ++++--
->  grub-core/Makefile.core.def |  1 +
->  grub-core/term/pci/serial.c | 91 +++++++++++++++++++++++++++++++++++++
->  grub-core/term/serial.c     |  6 ++-
->  include/grub/pci.h          |  5 ++
->  include/grub/serial.h       |  4 ++
->  6 files changed, 116 insertions(+), 4 deletions(-)
->  create mode 100644 grub-core/term/pci/serial.c
->
-> diff --git a/docs/grub.texi b/docs/grub.texi
-> index a3e9ce2d1ac7..477919ee901b 100644
-> --- a/docs/grub.texi
-> +++ b/docs/grub.texi
-> @@ -2716,8 +2716,7 @@ grub> @kbd{terminal_input serial; terminal_output serial}
->  The command @command{serial} initializes the serial unit 0 with the
->  speed 9600bps. The serial unit 0 is usually called @samp{COM1}, so, if
->  you want to use COM2, you must specify @samp{--unit=1} instead. This
-> -command accepts many other options, so please refer to @ref{serial},
-> -for more details.
-> +command accepts many other options, @pxref{serial} for more details.
->
->  Without argument or with @samp{--port=auto}, GRUB will attempt to use
->  ACPI when available to auto-detect the default serial port and its
-> @@ -4186,6 +4185,9 @@ Additionally, an MMIO address can be suffixed with:
->  @samp{.q} for 64-bit long long word access
->  @end itemize
->
-> +Also, @var{port} can be of the form @samp{pci,XX:XX.X} to indicate a serial
-> +device exposed on the PCI bus.
-> +
->  @var{speed} is the transmission speed; default is 9600. @var{word} and
->  @var{stop} are the number of data bits and stop bits. Data bits must
->  be in the range 5-8 and stop bits must be 1 or 2. Default is 8 data
-> @@ -4201,10 +4203,15 @@ The serial port is not used as a communication channel unless the
->  @command{terminal_input} or @command{terminal_output} command is used
->  (@pxref{terminal_input}, @pxref{terminal_output}).
->
-> +Note, valid @var{port} values, excluding IO port addresses, can be found
-> +by listing terminals with @command{terminal_output}, selecting all names
-> +prefixed by @samp{serial_} and removing that prefix.
-> +
->  Examples:
->  @example
-> -serial --port=3f8 --speed=9600
-> +serial --port=0x3f8 --speed=9600
->  serial --port=mmio,fefb0000.l --speed=115200
-> +serial --port=pci,00:16.3 --speed=115200
->  @end example
->
->  See also @ref{Serial terminal}.
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index 801df7c21de6..fb4cc066c526 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -2064,6 +2064,7 @@ module = {
->    ieee1275 = term/ieee1275/serial.c;
->    mips_arc = term/arc/serial.c;
->    efi = term/efi/serial.c;
-> +  x86 = term/pci/serial.c;
->
->    enable = terminfomodule;
->    enable = ieee1275;
-> diff --git a/grub-core/term/pci/serial.c b/grub-core/term/pci/serial.c
-> new file mode 100644
-> index 000000000000..0b8fe815f5ca
-> --- /dev/null
-> +++ b/grub-core/term/pci/serial.c
-> @@ -0,0 +1,91 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2023  Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#include <grub/serial.h>
-> +#include <grub/term.h>
-> +#include <grub/types.h>
-> +#include <grub/pci.h>
-> +#include <grub/mm.h>
-> +#include <grub/misc.h>
-> +
-> +static int
-> +find_pciserial (grub_pci_device_t dev, grub_pci_id_t pciid __attribute__ ((unused)), void *data __attribute__ ((unused)))
-> +{
-> +  grub_pci_address_t cmd_addr, class_addr, bar_addr;
-> +  struct grub_serial_port *port;
-> +  grub_uint32_t class, bar;
-> +  grub_uint16_t cmdreg;
-> +  grub_err_t err;
-> +
-> +  cmd_addr = grub_pci_make_address (dev, GRUB_PCI_REG_COMMAND);
-> +  cmdreg = grub_pci_read (cmd_addr);
-> +
-> +  class_addr = grub_pci_make_address (dev, GRUB_PCI_REG_REVISION);
-> +  class = grub_pci_read (class_addr);
-> +
-> +  bar_addr = grub_pci_make_address (dev, GRUB_PCI_REG_ADDRESS_REG0);
-> +  bar = grub_pci_read (bar_addr);
-> +
-> +  /* 16550 compattible MODEM or SERIAL */
-> +  if (((class >> 16) != GRUB_PCI_CLASS_COMMUNICATION_MODEM &&
-> +       (class >> 16) != GRUB_PCI_CLASS_COMMUNICATION_SERIAL) ||
-> +      ((class >> 8) & 0xff) != GRUB_PCI_SERIAL_16550_COMPATIBLE)
-> +    return 0;
-> +
-> +  if ((bar & GRUB_PCI_ADDR_SPACE_MASK) != GRUB_PCI_ADDR_SPACE_IO)
-> +    return 0;
-> +
-> +  port = grub_zalloc (sizeof (*port));
-> +  if (port == NULL)
-> +    return 0;
-> +
-> +  port->name = grub_xasprintf ("pci,%02x:%02x.%x",
-> +			       grub_pci_get_bus (dev),
-> +			       grub_pci_get_device (dev),
-> +			       grub_pci_get_function (dev));
-> +  if (port->name == NULL)
-> +    goto fail;
-> +
-> +  grub_pci_write (cmd_addr, cmdreg | GRUB_PCI_COMMAND_IO_ENABLED);
-> +
-> +  port->driver = &grub_ns8250_driver;
-> +  port->port = bar & GRUB_PCI_ADDR_IO_MASK;
-> +  err = grub_serial_config_defaults (port);
-> +  if (err != GRUB_ERR_NONE)
-> +    {
-> +      grub_print_error ();
-> +      goto fail;
-> +    }
-> +
-> +  err = grub_serial_register (port);
-> +  if (err != GRUB_ERR_NONE)
-> +    goto fail;
-> +
-> +  return 0;
-> +
-> + fail:
-> +  grub_free (port->name);
-> +  grub_free (port);
-> +  return 0;
-> +}
-> +
-> +void
-> +grub_pciserial_init (void)
-> +{
-> +  grub_pci_iterate (find_pciserial, NULL);
-> +}
-> diff --git a/grub-core/term/serial.c b/grub-core/term/serial.c
-> index c65ffc63cecb..05db4cf177c2 100644
-> --- a/grub-core/term/serial.c
-> +++ b/grub-core/term/serial.c
-> @@ -255,7 +255,8 @@ grub_cmd_serial (grub_extcmd_context_t ctxt, int argc, char **args)
->
->    if (state[OPTION_PORT].set)
->      {
-> -      if (grub_strncmp (state[OPTION_PORT].arg, "mmio,", sizeof ("mmio,") - 1) == 0)
-> +      if (grub_strncmp (state[OPTION_PORT].arg, "mmio,", sizeof ("mmio,") - 1) == 0 ||
-> +	  grub_strncmp (state[OPTION_PORT].arg, "pci,", sizeof ("pci,") - 1) == 0)
->            grub_snprintf (pname, sizeof (pname), "%s", state[1].arg);
->        else
->            grub_snprintf (pname, sizeof (pname), "port%lx",
-> @@ -505,6 +506,9 @@ GRUB_MOD_INIT(serial)
->  #ifdef GRUB_MACHINE_ARC
->    grub_arcserial_init ();
->  #endif
-> +#ifdef GRUB_HAS_PCI
+Coverity has listed two untrusted loop bound bugs in
+grub-core/loader/multiboot_elfxx.c. They are CID 314029 and CID 314038. After
+testing the first patch, the CID changed to an untrusted loop bound for line
+244: shdr = grub_calloc (shnum, ehdr->e_shentsize);. I added a second patch to
+address this, but after making these changes, it reverted to the original bug of
+using tainted data in grub_memset(). The third patch addresses Coverity's issue
+with phdr() in grub_memset() and reduces the bug to only having an issue with
+using phnum as an untrusted loop bound. However, we can ignore this since phnum
+is already getting checked earlier in the function.
 
-I think this...
+I've also bundled a use-after-free patch with this patch set at the end.
 
-> +  grub_pciserial_init ();
-> +#endif
->  }
->
->  GRUB_MOD_FINI(serial)
-> diff --git a/include/grub/pci.h b/include/grub/pci.h
-> index 262c89b748bb..b228bb1b71fd 100644
-> --- a/include/grub/pci.h
-> +++ b/include/grub/pci.h
-> @@ -80,8 +80,13 @@
->
->  #define  GRUB_PCI_STATUS_DEVSEL_TIMING_SHIFT 9
->  #define  GRUB_PCI_STATUS_DEVSEL_TIMING_MASK 0x0600
-> +
->  #define  GRUB_PCI_CLASS_SUBCLASS_VGA  0x0300
->  #define  GRUB_PCI_CLASS_SUBCLASS_USB  0x0c03
-> +#define  GRUB_PCI_CLASS_COMMUNICATION_SERIAL  0x0700
-> +#define  GRUB_PCI_CLASS_COMMUNICATION_MODEM   0x0703
-> +
-> +#define  GRUB_PCI_SERIAL_16550_COMPATIBLE 0x02
->
->  #ifndef ASM_FILE
->
-> diff --git a/include/grub/serial.h b/include/grub/serial.h
-> index a955c076d892..9226d51f5831 100644
-> --- a/include/grub/serial.h
-> +++ b/include/grub/serial.h
-> @@ -210,6 +210,10 @@ grub_arcserial_init (void);
->  struct grub_serial_port *grub_arcserial_add_port (const char *path);
->  #endif
->
-> +#ifdef GRUB_HAS_PCI
+Alec Brown (4):
+      elf: Check program memory isn't larger than allocated memory size
+      elf: Check section header region before allocating memory
+      elf: check program header offset doesn't exceed constraints
+      efi: Fix use-after-free in finish boot services
 
-... and this should be changed to
+ grub-core/kern/efi/mm.c            |  3 +++
+ grub-core/loader/multiboot_elfxx.c | 22 +++++++++++++++++-----
+ 2 files changed, 20 insertions(+), 5 deletions(-)
 
-  #if defined(__i386__) && defined(__x86_64__)
 
-Otherwise Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
-
-I can do the changes mentioned above before push.
-
-Peter, Glenn, thank you for adding this feature.
-
-> +void grub_pciserial_init (void);
-> +#endif
-> +
->  struct grub_serial_port *grub_serial_find (const char *name);
->  extern struct grub_serial_driver grub_ns8250_driver;
->  void EXPORT_FUNC(grub_serial_unregister_driver) (struct grub_serial_driver *driver);
-
-Daniel
 
