@@ -1,73 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q1CSr-00046F-8T
-	for mharc-grub-devel@gnu.org; Mon, 22 May 2023 16:49:09 -0400
+	id 1q1FLi-0005ur-MS
+	for mharc-grub-devel@gnu.org; Mon, 22 May 2023 19:53:58 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
- id 1q1CSk-00044Q-Jo
- for grub-devel@gnu.org; Mon, 22 May 2023 16:49:02 -0400
+ (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
+ id 1q1FLf-0005tp-QF
+ for grub-devel@gnu.org; Mon, 22 May 2023 19:53:56 -0400
 Received: from mx0b-00069f02.pphosted.com ([205.220.177.32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
- id 1q1CSh-0000Z7-TF
- for grub-devel@gnu.org; Mon, 22 May 2023 16:49:02 -0400
-Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
+ (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
+ id 1q1FLd-0002yg-HK
+ for grub-devel@gnu.org; Mon, 22 May 2023 19:53:55 -0400
+Received: from pps.filterd (m0333520.ppops.net [127.0.0.1])
  by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 34MKOJZL011983
- for <grub-devel@gnu.org>; Mon, 22 May 2023 20:48:56 GMT
+ 34MKNu9m019624; Mon, 22 May 2023 23:53:50 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
- subject : date : message-id : in-reply-to : references; s=corp-2023-03-30;
- bh=MvHIbkumOnb5KDhUiHWycPvlXY8zj2OGUN4a3jyzUd0=;
- b=F1EiwQVTkpRExRDFz0q1m/FBPSVLckydG3KL/Bd/N/6hkEeGZCvoa9q7OicA/B2yNWTB
- Jy86grY4pSqP/oGIE83KAuVdV9/r94shoGGzZO+72lO5pnRRNv9p5PwB9P4nv63dMnEo
- Vs4HVmdjCdDToz7wf1+MzXOdpm8+EYErPlmyn7Q5f4q9piaVCVlr4cNxOtj947FJK6Qy
- Jxvg7Dv0ILd+tHtgf/ZLWdg67omhIVV7jXAIdMl7GoBsbT5RkFCaIOkqPunDq6xS3mAz
- vr05ivlHrsVcis6BDgkft7tkcBUnwOp8WfgcvkWSx0/Y+SdCZQMjhpOOZkl1GHPsFW4q jQ== 
-Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta02.appoci.oracle.com [147.154.114.232])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3qpp7yunx7-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Mon, 22 May 2023 20:48:56 +0000
+ subject : date : message-id : mime-version : content-transfer-encoding;
+ s=corp-2023-03-30; bh=6/yNibWX7ahRZWcQODlUXQ3qID4H3EJI9yANYCcxC5k=;
+ b=ADUlplamhhlVxstCxVHS4RVndYFhwn9Ihd41FE+ns8EsI80dFxqmign9pcFD2E3tAjyd
+ GKuNL+HNc2DB0OLPLyblMiZz0Zr2MVTFlhlltWLE2S3M6f6RLw8CsN+5KgLvPtg6MBCc
+ PxR4FBqZ+AuEd4iEB1zTH8hiYBHDaPkIcx56WPDM7REKF2GmcCmjOfb4WFSXPz8Hyhz+
+ fyecX+0lN0H6//8mXtX8esmhWvi5LUGO4Og3+TRjwb+nVto9DgOUzweJQSrmsXdxNHlR
+ r+y1VW6bWOatn7qyjfeMjQ3f0jzrfcG/bBKaBUwzKuGSRs86H5uc5MHhX4aPK3u6sgRE 4A== 
+Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com
+ (iadpaimrmta01.appoci.oracle.com [130.35.100.223])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3qpp8cbxqt-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Mon, 22 May 2023 23:53:49 +0000
 Received: from pps.filterd
- (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.19/8.17.1.19)
- with ESMTP id 34MJaxCp028896
- for <grub-devel@gnu.org>; Mon, 22 May 2023 20:48:53 GMT
+ (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+ by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.19/8.17.1.19)
+ with ESMTP id 34MMFJIh024394; Mon, 22 May 2023 23:53:49 GMT
 Received: from pps.reinject (localhost [127.0.0.1])
- by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
- 3qqk29y4j4-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Mon, 22 May 2023 20:48:53 +0000
-Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 34MKmqeR012121
- for <grub-devel@gnu.org>; Mon, 22 May 2023 20:48:52 GMT
-Received: from localhost (dhcp-10-152-9-171.usdhcp.oraclecorp.com
- [10.152.9.171])
- by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id
- 3qqk29y4ht-1; Mon, 22 May 2023 20:48:52 +0000
-From: Alec Brown <alec.r.brown@oracle.com>
+ by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
+ 3qqk8tm62c-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Mon, 22 May 2023 23:53:49 +0000
+Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com
+ (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 34MNnwEf039666;
+ Mon, 22 May 2023 23:53:48 GMT
+Received: from localhost
+ (lidochen-ol8-1.allregionaliads.osdevelopmeniad.oraclevcn.com
+ [100.100.250.72])
+ by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id
+ 3qqk8tm628-1; Mon, 22 May 2023 23:53:48 +0000
+From: Lidong Chen <lidong.chen@oracle.com>
 To: grub-devel@gnu.org
-Cc: daniel.kiper@oracle.com, alec.r.brown@oracle.com
-Subject: [PATCH 2/4] elf: Check section header region before allocating memory
-Date: Mon, 22 May 2023 16:52:47 -0400
-Message-Id: <1684788769-21297-3-git-send-email-alec.r.brown@oracle.com>
-X-Mailer: git-send-email 1.8.3.1
-In-Reply-To: <1684788769-21297-1-git-send-email-alec.r.brown@oracle.com>
-References: <1684788769-21297-1-git-send-email-alec.r.brown@oracle.com>
+Cc: daniel.kiper@oracle.com, mlewando@redhat.com, rharwood@pm.me,
+ lidong.chen@oracle.com
+Subject: [PATCH 1/1] xfs: Fix issues found while fuzzing the XFS filesystem
+Date: Mon, 22 May 2023 23:53:48 +0000
+Message-Id: <20230522235348.936698-1-lidong.chen@oracle.com>
+X-Mailer: git-send-email 2.31.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.254,Aquarius:18.0.957,Hydra:6.0.573,FMLib:17.11.176.26
- definitions=2023-05-22_15,2023-05-22_03,2023-05-22_02
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 malwarescore=0
- mlxscore=0
- mlxlogscore=640 phishscore=0 bulkscore=0 suspectscore=0 adultscore=0
- spamscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2304280000 definitions=main-2305220176
-X-Proofpoint-ORIG-GUID: mVjVRMenltO1wFvC5xoErNPXW_gxDnIz
-X-Proofpoint-GUID: mVjVRMenltO1wFvC5xoErNPXW_gxDnIz
+ definitions=2023-05-22_18,2023-05-22_03,2023-05-22_02
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
+ phishscore=0 mlxscore=0
+ mlxlogscore=999 bulkscore=0 malwarescore=0 suspectscore=0 spamscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2304280000
+ definitions=main-2305220201
+X-Proofpoint-ORIG-GUID: 4ARo52rVTVjKfOwOkVwMqoxVTNtGwUMe
+X-Proofpoint-GUID: 4ARo52rVTVjKfOwOkVwMqoxVTNtGwUMe
 Received-SPF: pass client-ip=205.220.177.32;
- envelope-from=alec.r.brown@oracle.com; helo=mx0b-00069f02.pphosted.com
+ envelope-from=lidong.chen@oracle.com; helo=mx0b-00069f02.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -87,36 +87,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 May 2023 20:49:02 -0000
+X-List-Received-Date: Mon, 22 May 2023 23:53:57 -0000
 
-In grub-core/loader/multiboot_elfxx.c, space is being allocated for the section
-header region, but isn't verifying if the region is within the file's size.
-Before calling grub_calloc(), we can add a conditional to check if the section
-header region is smaller than the file size.
+From: Darren Kenny <darren.kenny@oracle.com>
 
-Fixes: CID 314029
-Fixes: CID 314038
+While performing fuzz testing with XFS filesystem images with ASAN
+enabled, several issues were found where the memory accesses are made
+beyond the data that is allocated into the struct grub_xfs_data
+structure's data field.
 
-Signed-off-by: Alec Brown <alec.r.brown@oracle.com>
+The existing stucture didn't store the size of the memory allocted into
+the buffer in the data field and had no way to check it. To resolve
+these issues, the data size is stored to enable accesses into the data
+buffer.
+
+With these checks in place, the fuzzing corpus no longer cause any
+crashes.
+
+Signed-off-by: Darren Kenny <darren.kenny@oracle.com>
+Signed-off-by: Robbie Harwood <rharwood@pm.me>
+Signed-off-by: Marta Lewandowska <mlewando@redhat.com>
+Signed-off-by: Lidong Chen <lidong.chen@oracle.com>
 ---
- grub-core/loader/multiboot_elfxx.c | 3 +++
- 1 file changed, 3 insertions(+)
+ grub-core/fs/xfs.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
-index 69f567588..52eaf9184 100644
---- a/grub-core/loader/multiboot_elfxx.c
-+++ b/grub-core/loader/multiboot_elfxx.c
-@@ -248,6 +248,9 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
-     {
-       grub_uint8_t *shdr, *shdrptr;
+diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
+index d6de7f1a2..a0aaa3aa8 100644
+--- a/grub-core/fs/xfs.c
++++ b/grub-core/fs/xfs.c
+@@ -239,6 +239,7 @@ struct grub_fshelp_node
  
-+      if ((grub_off_t) ehdr->e_shoff + shnum * ehdr->e_shentsize > grub_file_size (mld->file))
-+	return grub_error (GRUB_ERR_OUT_OF_RANGE, N_("ELF section header region is larger than the file size"));
+ struct grub_xfs_data
+ {
++  grub_size_t datasize;
+   struct grub_xfs_sblock sblock;
+   grub_disk_t disk;
+   int pos;
+@@ -608,8 +609,20 @@ grub_xfs_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+     }
+   else if (node->inode.format == XFS_INODE_FORMAT_EXT)
+     {
++      grub_addr_t exts_end = 0;
++      grub_addr_t data_end = 0;
 +
-       shdr = grub_calloc (shnum, ehdr->e_shentsize);
-       if (!shdr)
- 	return grub_errno;
+       nrec = grub_be_to_cpu32 (node->inode.nextents);
+       exts = (struct grub_xfs_extent *) grub_xfs_inode_data(&node->inode);
++
++      if (grub_mul(sizeof(struct grub_xfs_extent), nrec, &exts_end) ||
++	  grub_add((grub_addr_t)node->data, exts_end, &exts_end) ||
++	  grub_add((grub_addr_t)node->data, node->data->datasize, &data_end) ||
++	  exts_end > data_end)
++        {
++	  grub_error (GRUB_ERR_BAD_FS, "Invalid number of XFS exts");
++	  return 0;
++        }
+     }
+   else
+     {
+@@ -799,6 +812,12 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+ 	    grub_uint8_t *inopos = grub_xfs_inline_de_inopos(dir->data, de);
+ 	    grub_uint8_t c;
+ 
++	    if ((inopos + (smallino?4:8)) >
++		(grub_uint8_t*)dir + grub_xfs_fshelp_size(dir->data))
++	      {
++		return grub_error (GRUB_ERR_BAD_FS, "not a correct XFS inode");
++	      }
++
+ 	    /* inopos might be unaligned.  */
+ 	    if (smallino)
+ 	      ino = (((grub_uint32_t) inopos[0]) << 24)
+@@ -825,6 +844,12 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+ 	    de->name[de->len] = c;
+ 
+ 	    de = grub_xfs_inline_next_de(dir->data, head, de);
++
++	    if ((grub_uint8_t*)de >= (grub_uint8_t*)dir + grub_xfs_fshelp_size(dir->data))
++	      {
++		return grub_error (GRUB_ERR_BAD_FS, "invalid XFS directory entry");
++	      }
++
+ 	  }
+ 	break;
+       }
+@@ -890,6 +915,10 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+ 		  }
+ 
+ 		filename = (char *)(direntry + 1);
++		if (filename + direntry->len - 1 > (char *) tail)
++		  {
++		    return grub_error (GRUB_ERR_BAD_FS, "invalid XFS directory entry");
++		  }
+ 		/* The byte after the filename is for the filetype, padding, or
+ 		   tag, which is not used by GRUB.  So it can be overwritten. */
+ 		filename[direntry->len] = '\0';
+@@ -934,6 +963,8 @@ grub_xfs_mount (grub_disk_t disk)
+   if (!data)
+     return 0;
+ 
++  data->datasize = sizeof (struct grub_xfs_data);
++
+   grub_dprintf("xfs", "Reading sb\n");
+   /* Read the superblock.  */
+   if (grub_disk_read (disk, 0, 0,
+@@ -955,6 +986,7 @@ grub_xfs_mount (grub_disk_t disk)
+   if (! data)
+     goto fail;
+ 
++  data->datasize = sz;
+   data->diropen.data = data;
+   data->diropen.ino = grub_be_to_cpu64(data->sblock.rootino);
+   data->diropen.inode_read = 1;
 -- 
-2.27.0
+2.39.1
 
 
