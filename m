@@ -1,53 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q1NJX-0005WK-WB
+	id 1q1NJY-0005Wd-P7
 	for mharc-grub-devel@gnu.org; Tue, 23 May 2023 04:24:16 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1q1NJV-0005Vi-1l
- for grub-devel@gnu.org; Tue, 23 May 2023 04:24:13 -0400
-Received: from dfw.source.kernel.org ([2604:1380:4641:c500::1])
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1q1NJX-0005WB-6a
+ for grub-devel@gnu.org; Tue, 23 May 2023 04:24:15 -0400
+Received: from dfw.source.kernel.org ([139.178.84.217])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1q1NJT-0006K2-3p
- for grub-devel@gnu.org; Tue, 23 May 2023 04:24:12 -0400
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1q1NJT-0006JR-Qk
+ for grub-devel@gnu.org; Tue, 23 May 2023 04:24:14 -0400
 Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by dfw.source.kernel.org (Postfix) with ESMTPS id 98EA1630AC;
- Tue, 23 May 2023 08:24:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08AECC4339B;
- Tue, 23 May 2023 08:24:06 +0000 (UTC)
+ by dfw.source.kernel.org (Postfix) with ESMTPS id 28A8A6286E;
+ Tue, 23 May 2023 08:24:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6470EC433EF;
+ Tue, 23 May 2023 08:24:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1684830248;
- bh=iH1LYmR/X0gAdSBBKVWwdNmGIRNF1QgICiwLAiybJIU=;
+ s=k20201202; t=1684830243;
+ bh=7NMkrQslMOD3bBucSEnutRZoJdcVH3chE3cnXEMNxas=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=HQ+OZC8Y8jMDgYrL/EzCe9ciX9zuN/GLrw8S6HukqnSkRBoh6pV3xEL3tzMdhfVfY
- K45I//Rn8buMwlOfh1wiUvI1Svh7NAnfARF2aTFWwmzGsHIpaFoOFPYkW8HEwx2kOS
- cxck0Gm81hM64TiEsqroV+IJ7eukdDUaBGUf+F4bVko5NPpj6SGaUAD0lHwmNBwJUl
- MbkzaaUz4T63wOrg8JKlt3QXPbtucBkPd+iU+NU46MOFRpk8l6mPbOmwzfA/sBseg/
- Znw4XPkwJT5xyV99Iw6n6423fcsrPJm5xilLE9ZOnfhnmoLzHOFElP4ckwBJL7bNCk
- 5qioDf2Ie8v6A==
+ b=JbJEGQ+Q5wwlEzYsmfbwYezrYrwOFz9vRWxsc4+C+rB4TCTRxxPDggdsLdVCppaIR
+ 0q1BHyRUYflw6ywFlLAO7oJxT7sQWaP1AMcHoSJZWQN5NtOZNZzn9t2DdoxshXCs2P
+ PKNqPt1l4eKue2WCcLvDOaf75EOdpgcsH90RxnaH8PR1MipUtWBhgpVGzzTJM9dIzL
+ O0ti33FMAy7umHpote94O4TGHTsb1ULjfaekW0NWX+ChMcvcp2jSkEwhEXts8CHeuV
+ hBIRHbsH2CKsm/fd32jC+3kGtAXWTM6d5/OAYtcEXpzFHo3j1R9Ief1UXJr2qaiNEK
+ a5KJHxYuaqJTA==
 From: Ard Biesheuvel <ardb@kernel.org>
 To: grub-devel@gnu.org
 Cc: Ard Biesheuvel <ardb@kernel.org>, Daniel Kiper <daniel.kiper@oracle.com>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v3 5/5] efi: Use generic EFI loader for x86_64 and i386
-Date: Tue, 23 May 2023 10:23:55 +0200
-Message-Id: <20230523082355.690271-6-ardb@kernel.org>
+Subject: [PATCH v3 2/5] efi: Add calling convention annotation to all
+ prototypes
+Date: Tue, 23 May 2023 10:23:52 +0200
+Message-Id: <20230523082355.690271-3-ardb@kernel.org>
 X-Mailer: git-send-email 2.39.2
 In-Reply-To: <20230523082355.690271-1-ardb@kernel.org>
 References: <20230523082355.690271-1-ardb@kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7898; i=ardb@kernel.org;
- h=from:subject; bh=iH1LYmR/X0gAdSBBKVWwdNmGIRNF1QgICiwLAiybJIU=;
- b=owGbwMvMwCFmkMcZplerG8N4Wi2JISWnQkqUwzGniDH0sE3/04y1B/40TD01VVPveFZpycpp/
- /rSV/zvKGVhEONgkBVTZBGY/ffdztMTpWqdZ8nCzGFlAhnCwMUpABNJZWf4Z/OO/S+7yDPD1lsV
- fRuunV1UctFnf0zJ1SNfHhy6ln19ZQQjw+NfqtM8lKeuPrvLS3aFcdP0S6weIl+lzXqbzkruqFm
- SzgEA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=38907; i=ardb@kernel.org;
+ h=from:subject; bh=7NMkrQslMOD3bBucSEnutRZoJdcVH3chE3cnXEMNxas=;
+ b=owGbwMvMwCFmkMcZplerG8N4Wi2JISWnQlzzQ0DgArM0LnklfuPSib4Rh9TWzPyy27tC+cCPb
+ eVPt6Z0lLIwiHEwyIopsgjM/vtu5+mJUrXOs2Rh5rAygQxh4OIUgInU/Wb47/+a8ZfpnwMCknlb
+ vO6sUsll3c9dfUbtoMHDAq69xorCoQz/7HM6y+WPHD12cc5Vw5Yvl5ddcDCRnjPJwa4o/FLik5O
+ t7AA=
 X-Developer-Key: i=ardb@kernel.org; a=openpgp;
  fpr=F43D03328115A198C90016883D200E9CA6329909
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2604:1380:4641:c500::1;
- envelope-from=ardb@kernel.org; helo=dfw.source.kernel.org
+Received-SPF: pass client-ip=139.178.84.217; envelope-from=ardb@kernel.org;
+ helo=dfw.source.kernel.org
 X-Spam_score_int: -70
 X-Spam_score: -7.1
 X-Spam_bar: -------
@@ -67,221 +68,998 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 May 2023 08:24:13 -0000
+X-List-Received-Date: Tue, 23 May 2023 08:24:15 -0000
 
-Switch the x86 based EFI platform builds to the generic EFI loader,
-which exposes the initrd via the LoadFile2 protocol instead of the
-x86-specific setup header. This will launch the Linux kernel via its EFI
-stub, which performs its own initialization in the EFI boot services
-context before calling ExitBootServices() and performing the bare metal
-Linux boot.
+UEFI mandates MS calling convention on x86_64, which was not supported
+on GCC when UEFI support was first introduced into GRUB. However, now we
+can use the ms_abi function type attribute to annotate functions and
+function pointers as adhering to the MS calling convention, and the
+compiler will generate the correct instruction sequence for us.
 
-Given that only Linux kernel versions v5.8 and later support this initrd
-loading method, the existing x86 loader is retained as a fallback, which
-will also be used for Linux kernels built without the EFI stub. In this
-case, GRUB calls ExitBootServices() before entering the Linux kernel,
-and all EFI related information is provided to the kernel via struct
-boot_params in the setup header, as before.
-
-Note that this means that booting EFI stub kernels older than v5.8 is
-not supported even when not using an initrd at all. Also, the EFI
-handover protocol, which has no basis in the UEFI specification, is not
-implemented.
+So let's add the appropriate annotation to all the function prototypes.
+This will allow us to drop the special call wrappers in a subsequent
+patch.
 
 Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 ---
- grub-core/Makefile.core.def   |  2 +
- grub-core/loader/efi/linux.c  | 40 +++++++++++++++++++-
- grub-core/loader/i386/linux.c |  8 ++++
- include/grub/efi/efi.h        |  2 +-
- 4 files changed, 50 insertions(+), 2 deletions(-)
+ grub-core/kern/arm/efi/init.c |   2 +-
+ include/grub/efi/api.h        | 569 ++++++++++----------
+ include/grub/efi/tpm.h        | 149 +++--
+ 3 files changed, 373 insertions(+), 347 deletions(-)
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 1d88c4d1c2555f7f..e58b511242618df7 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -1853,6 +1853,8 @@ module = {
-   loongarch64 = loader/efi/linux.c;
-   riscv32 = loader/efi/linux.c;
-   riscv64 = loader/efi/linux.c;
-+  i386_efi = loader/efi/linux.c;
-+  x86_64_efi = loader/efi/linux.c;
-   emu = loader/emu/linux.c;
-   common = loader/linux.c;
-   common = lib/cmdline.c;
-diff --git a/grub-core/loader/efi/linux.c b/grub-core/loader/efi/linux.c
-index 15e0686549d7ecca..bb44de6beec73378 100644
---- a/grub-core/loader/efi/linux.c
-+++ b/grub-core/loader/efi/linux.c
-@@ -69,6 +69,12 @@ static initrd_media_device_path_t initrd_lf2_device_path = {
-   }
+diff --git a/grub-core/kern/arm/efi/init.c b/grub-core/kern/arm/efi/init.c
+index 7fcf91bf41168d4a..ab48342f3cda116d 100644
+--- a/grub-core/kern/arm/efi/init.c
++++ b/grub-core/kern/arm/efi/init.c
+@@ -34,7 +34,7 @@ grub_efi_get_time_ms (void)
+   return tmr;
+ }
+ 
+-static void
++static void __grub_efi_api
+ increment_timer (grub_efi_event_t event __attribute__ ((unused)),
+ 		 void *context __attribute__ ((unused)))
+ {
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index 7077d2265df9b20a..ebfa6c40fba34eae 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -1127,209 +1127,210 @@ struct grub_efi_boot_services
+   grub_efi_table_header_t hdr;
+ 
+   grub_efi_tpl_t
+-  (*raise_tpl) (grub_efi_tpl_t new_tpl);
++  (__grub_efi_api *raise_tpl) (grub_efi_tpl_t new_tpl);
+ 
+   void
+-  (*restore_tpl) (grub_efi_tpl_t old_tpl);
++  (__grub_efi_api *restore_tpl) (grub_efi_tpl_t old_tpl);
+ 
+   grub_efi_status_t
+-  (*allocate_pages) (grub_efi_allocate_type_t type,
+-		     grub_efi_memory_type_t memory_type,
+-		     grub_efi_uintn_t pages,
+-		     grub_efi_physical_address_t *memory);
++  (__grub_efi_api *allocate_pages) (grub_efi_allocate_type_t type,
++				    grub_efi_memory_type_t memory_type,
++				    grub_efi_uintn_t pages,
++				    grub_efi_physical_address_t *memory);
+ 
+   grub_efi_status_t
+-  (*free_pages) (grub_efi_physical_address_t memory,
+-		 grub_efi_uintn_t pages);
++  (__grub_efi_api *free_pages) (grub_efi_physical_address_t memory,
++				grub_efi_uintn_t pages);
+ 
+   grub_efi_status_t
+-  (*get_memory_map) (grub_efi_uintn_t *memory_map_size,
+-		     grub_efi_memory_descriptor_t *memory_map,
+-		     grub_efi_uintn_t *map_key,
+-		     grub_efi_uintn_t *descriptor_size,
+-		     grub_efi_uint32_t *descriptor_version);
++  (__grub_efi_api *get_memory_map) (grub_efi_uintn_t *memory_map_size,
++				    grub_efi_memory_descriptor_t *memory_map,
++				    grub_efi_uintn_t *map_key,
++				    grub_efi_uintn_t *descriptor_size,
++				    grub_efi_uint32_t *descriptor_version);
+ 
+   grub_efi_status_t
+-  (*allocate_pool) (grub_efi_memory_type_t pool_type,
+-		    grub_efi_uintn_t size,
+-		    void **buffer);
++  (__grub_efi_api *allocate_pool) (grub_efi_memory_type_t pool_type,
++				   grub_efi_uintn_t size,
++				   void **buffer);
+ 
+   grub_efi_status_t
+-  (*free_pool) (void *buffer);
++  (__grub_efi_api *free_pool) (void *buffer);
+ 
+   grub_efi_status_t
+-  (*create_event) (grub_efi_uint32_t type,
+-		   grub_efi_tpl_t notify_tpl,
+-		   void (*notify_function) (grub_efi_event_t event,
+-					    void *context),
+-		   void *notify_context,
+-		   grub_efi_event_t *event);
++  (__grub_efi_api *create_event) (grub_efi_uint32_t type,
++				  grub_efi_tpl_t notify_tpl,
++				  void (__grub_efi_api *notify_function) (grub_efi_event_t,
++									  void *context),
++				  void *notify_context,
++				  grub_efi_event_t *event);
+ 
+   grub_efi_status_t
+-  (*set_timer) (grub_efi_event_t event,
+-		grub_efi_timer_delay_t type,
+-		grub_efi_uint64_t trigger_time);
++  (__grub_efi_api *set_timer) (grub_efi_event_t event,
++			       grub_efi_timer_delay_t type,
++			       grub_efi_uint64_t trigger_time);
+ 
+   grub_efi_status_t
+-  (*wait_for_event) (grub_efi_uintn_t num_events,
+-		     grub_efi_event_t *event,
+-		     grub_efi_uintn_t *index);
++  (__grub_efi_api *wait_for_event) (grub_efi_uintn_t num_events,
++				    grub_efi_event_t *event,
++				    grub_efi_uintn_t *index);
+ 
+   grub_efi_status_t
+-  (*signal_event) (grub_efi_event_t event);
++  (__grub_efi_api *signal_event) (grub_efi_event_t event);
+ 
+   grub_efi_status_t
+-  (*close_event) (grub_efi_event_t event);
++  (__grub_efi_api *close_event) (grub_efi_event_t event);
+ 
+   grub_efi_status_t
+-  (*check_event) (grub_efi_event_t event);
++  (__grub_efi_api *check_event) (grub_efi_event_t event);
+ 
+   grub_efi_status_t
+-  (*install_protocol_interface) (grub_efi_handle_t *handle,
+-				 grub_efi_guid_t *protocol,
+-				 grub_efi_interface_type_t protocol_interface_type,
+-				 void *protocol_interface);
++  (__grub_efi_api *install_protocol_interface) (grub_efi_handle_t *handle,
++						grub_efi_guid_t *protocol,
++						grub_efi_interface_type_t protocol_interface_type,
++						void *protocol_interface);
+ 
+   grub_efi_status_t
+-  (*reinstall_protocol_interface) (grub_efi_handle_t handle,
+-				   grub_efi_guid_t *protocol,
+-				   void *old_interface,
+-				   void *new_interface);
++  (__grub_efi_api *reinstall_protocol_interface) (grub_efi_handle_t handle,
++						  grub_efi_guid_t *protocol,
++						  void *old_interface,
++						  void *new_interface);
+ 
+   grub_efi_status_t
+-  (*uninstall_protocol_interface) (grub_efi_handle_t handle,
+-				   grub_efi_guid_t *protocol,
+-				   void *protocol_interface);
++  (__grub_efi_api *uninstall_protocol_interface) (grub_efi_handle_t handle,
++						  grub_efi_guid_t *protocol,
++						  void *protocol_interface);
+ 
+   grub_efi_status_t
+-  (*handle_protocol) (grub_efi_handle_t handle,
+-		      grub_efi_guid_t *protocol,
+-		      void **protocol_interface);
++  (__grub_efi_api *handle_protocol) (grub_efi_handle_t handle,
++				     grub_efi_guid_t *protocol,
++				     void **protocol_interface);
+ 
+   void *reserved;
+ 
+   grub_efi_status_t
+-  (*register_protocol_notify) (grub_efi_guid_t *protocol,
+-			       grub_efi_event_t event,
+-			       void **registration);
++  (__grub_efi_api *register_protocol_notify) (grub_efi_guid_t *protocol,
++					      grub_efi_event_t event,
++					      void **registration);
+ 
+   grub_efi_status_t
+-  (*locate_handle) (grub_efi_locate_search_type_t search_type,
+-		    grub_efi_guid_t *protocol,
+-		    void *search_key,
+-		    grub_efi_uintn_t *buffer_size,
+-		    grub_efi_handle_t *buffer);
++  (__grub_efi_api *locate_handle) (grub_efi_locate_search_type_t search_type,
++				   grub_efi_guid_t *protocol,
++				   void *search_key,
++				   grub_efi_uintn_t *buffer_size,
++				   grub_efi_handle_t *buffer);
+ 
+   grub_efi_status_t
+-  (*locate_device_path) (grub_efi_guid_t *protocol,
+-			 grub_efi_device_path_t **device_path,
+-			 grub_efi_handle_t *device);
++  (__grub_efi_api *locate_device_path) (grub_efi_guid_t *protocol,
++					grub_efi_device_path_t **device_path,
++					grub_efi_handle_t *device);
+ 
+   grub_efi_status_t
+-  (*install_configuration_table) (grub_efi_guid_t *guid, void *table);
++  (__grub_efi_api *install_configuration_table) (grub_efi_guid_t *guid,
++						 void *table);
+ 
+   grub_efi_status_t
+-  (*load_image) (grub_efi_boolean_t boot_policy,
+-		 grub_efi_handle_t parent_image_handle,
+-		 grub_efi_device_path_t *file_path,
+-		 void *source_buffer,
+-		 grub_efi_uintn_t source_size,
+-		 grub_efi_handle_t *image_handle);
++  (__grub_efi_api *load_image) (grub_efi_boolean_t boot_policy,
++				grub_efi_handle_t parent_image_handle,
++				grub_efi_device_path_t *file_path,
++				void *source_buffer,
++				grub_efi_uintn_t source_size,
++				grub_efi_handle_t *image_handle);
+ 
+   grub_efi_status_t
+-  (*start_image) (grub_efi_handle_t image_handle,
+-		  grub_efi_uintn_t *exit_data_size,
+-		  grub_efi_char16_t **exit_data);
++  (__grub_efi_api *start_image) (grub_efi_handle_t image_handle,
++				 grub_efi_uintn_t *exit_data_size,
++				 grub_efi_char16_t **exit_data);
+ 
+   grub_efi_status_t
+-  (*exit) (grub_efi_handle_t image_handle,
+-	   grub_efi_status_t exit_status,
+-	   grub_efi_uintn_t exit_data_size,
+-	   grub_efi_char16_t *exit_data);
++  (__grub_efi_api *exit) (grub_efi_handle_t image_handle,
++			  grub_efi_status_t exit_status,
++			  grub_efi_uintn_t exit_data_size,
++			  grub_efi_char16_t *exit_data);
+ 
+   grub_efi_status_t
+-  (*unload_image) (grub_efi_handle_t image_handle);
++  (__grub_efi_api *unload_image) (grub_efi_handle_t image_handle);
+ 
+   grub_efi_status_t
+-  (*exit_boot_services) (grub_efi_handle_t image_handle,
+-			 grub_efi_uintn_t map_key);
++  (__grub_efi_api *exit_boot_services) (grub_efi_handle_t image_handle,
++					grub_efi_uintn_t map_key);
+ 
+   grub_efi_status_t
+-  (*get_next_monotonic_count) (grub_efi_uint64_t *count);
++  (__grub_efi_api *get_next_monotonic_count) (grub_efi_uint64_t *count);
+ 
+   grub_efi_status_t
+-  (*stall) (grub_efi_uintn_t microseconds);
++  (__grub_efi_api *stall) (grub_efi_uintn_t microseconds);
+ 
+   grub_efi_status_t
+-  (*set_watchdog_timer) (grub_efi_uintn_t timeout,
+-			 grub_efi_uint64_t watchdog_code,
+-			 grub_efi_uintn_t data_size,
+-			 grub_efi_char16_t *watchdog_data);
++  (__grub_efi_api *set_watchdog_timer) (grub_efi_uintn_t timeout,
++					grub_efi_uint64_t watchdog_code,
++					grub_efi_uintn_t data_size,
++					grub_efi_char16_t *watchdog_data);
+ 
+   grub_efi_status_t
+-  (*connect_controller) (grub_efi_handle_t controller_handle,
+-			 grub_efi_handle_t *driver_image_handle,
+-			 grub_efi_device_path_protocol_t *remaining_device_path,
+-			 grub_efi_boolean_t recursive);
++  (__grub_efi_api *connect_controller) (grub_efi_handle_t controller_handle,
++					grub_efi_handle_t *driver_image_handle,
++					grub_efi_device_path_protocol_t *remaining_device_path,
++					grub_efi_boolean_t recursive);
+ 
+   grub_efi_status_t
+-  (*disconnect_controller) (grub_efi_handle_t controller_handle,
+-			    grub_efi_handle_t driver_image_handle,
+-			    grub_efi_handle_t child_handle);
++  (__grub_efi_api *disconnect_controller) (grub_efi_handle_t controller_handle,
++					   grub_efi_handle_t driver_image_handle,
++					   grub_efi_handle_t child_handle);
+ 
+   grub_efi_status_t
+-  (*open_protocol) (grub_efi_handle_t handle,
+-		    grub_efi_guid_t *protocol,
+-		    void **protocol_interface,
+-		    grub_efi_handle_t agent_handle,
+-		    grub_efi_handle_t controller_handle,
+-		    grub_efi_uint32_t attributes);
++  (__grub_efi_api *open_protocol) (grub_efi_handle_t handle,
++				   grub_efi_guid_t *protocol,
++				   void **protocol_interface,
++				   grub_efi_handle_t agent_handle,
++				   grub_efi_handle_t controller_handle,
++				   grub_efi_uint32_t attributes);
+ 
+   grub_efi_status_t
+-  (*close_protocol) (grub_efi_handle_t handle,
+-		     grub_efi_guid_t *protocol,
+-		     grub_efi_handle_t agent_handle,
+-		     grub_efi_handle_t controller_handle);
++  (__grub_efi_api *close_protocol) (grub_efi_handle_t handle,
++				    grub_efi_guid_t *protocol,
++				    grub_efi_handle_t agent_handle,
++				    grub_efi_handle_t controller_handle);
+ 
+   grub_efi_status_t
+-  (*open_protocol_information) (grub_efi_handle_t handle,
+-				grub_efi_guid_t *protocol,
+-				grub_efi_open_protocol_information_entry_t **entry_buffer,
+-				grub_efi_uintn_t *entry_count);
++  (__grub_efi_api *open_protocol_information) (grub_efi_handle_t handle,
++					       grub_efi_guid_t *protocol,
++					       grub_efi_open_protocol_information_entry_t **entry_buffer,
++					       grub_efi_uintn_t *entry_count);
+ 
+   grub_efi_status_t
+-  (*protocols_per_handle) (grub_efi_handle_t handle,
+-			   grub_efi_packed_guid_t ***protocol_buffer,
+-			   grub_efi_uintn_t *protocol_buffer_count);
++  (__grub_efi_api *protocols_per_handle) (grub_efi_handle_t handle,
++					  grub_efi_packed_guid_t ***protocol_buffer,
++					  grub_efi_uintn_t *protocol_buffer_count);
+ 
+   grub_efi_status_t
+-  (*locate_handle_buffer) (grub_efi_locate_search_type_t search_type,
+-			   grub_efi_guid_t *protocol,
+-			   void *search_key,
+-			   grub_efi_uintn_t *no_handles,
+-			   grub_efi_handle_t **buffer);
++  (__grub_efi_api *locate_handle_buffer) (grub_efi_locate_search_type_t search_type,
++					  grub_efi_guid_t *protocol,
++					  void *search_key,
++					  grub_efi_uintn_t *no_handles,
++					  grub_efi_handle_t **buffer);
+ 
+   grub_efi_status_t
+-  (*locate_protocol) (grub_efi_guid_t *protocol,
+-		      void *registration,
+-		      void **protocol_interface);
++  (__grub_efi_api *locate_protocol) (grub_efi_guid_t *protocol,
++				     void *registration,
++				     void **protocol_interface);
+ 
+   grub_efi_status_t
+-  (*install_multiple_protocol_interfaces) (grub_efi_handle_t *handle, ...);
++  (__grub_efi_api *install_multiple_protocol_interfaces) (grub_efi_handle_t *handle, ...);
+ 
+   grub_efi_status_t
+-  (*uninstall_multiple_protocol_interfaces) (grub_efi_handle_t handle, ...);
++  (__grub_efi_api *uninstall_multiple_protocol_interfaces) (grub_efi_handle_t handle, ...);
+ 
+   grub_efi_status_t
+-  (*calculate_crc32) (void *data,
+-		      grub_efi_uintn_t data_size,
+-		      grub_efi_uint32_t *crc32);
++  (__grub_efi_api *calculate_crc32) (void *data,
++				     grub_efi_uintn_t data_size,
++				     grub_efi_uint32_t *crc32);
+ 
+   void
+-  (*copy_mem) (void *destination, void *source, grub_efi_uintn_t length);
++  (__grub_efi_api *copy_mem) (void *destination, void *source, grub_efi_uintn_t length);
+ 
+   void
+-  (*set_mem) (void *buffer, grub_efi_uintn_t size, grub_efi_uint8_t value);
++  (__grub_efi_api *set_mem) (void *buffer, grub_efi_uintn_t size, grub_efi_uint8_t value);
+ };
+ typedef struct grub_efi_boot_services grub_efi_boot_services_t;
+ 
+@@ -1338,61 +1339,61 @@ struct grub_efi_runtime_services
+   grub_efi_table_header_t hdr;
+ 
+   grub_efi_status_t
+-  (*get_time) (grub_efi_time_t *time,
+-	       grub_efi_time_capabilities_t *capabilities);
++  (__grub_efi_api *get_time) (grub_efi_time_t *time,
++			      grub_efi_time_capabilities_t *capabilities);
+ 
+   grub_efi_status_t
+-  (*set_time) (grub_efi_time_t *time);
++  (__grub_efi_api *set_time) (grub_efi_time_t *time);
+ 
+   grub_efi_status_t
+-  (*get_wakeup_time) (grub_efi_boolean_t *enabled,
+-		      grub_efi_boolean_t *pending,
+-		      grub_efi_time_t *time);
++  (__grub_efi_api *get_wakeup_time) (grub_efi_boolean_t *enabled,
++				     grub_efi_boolean_t *pending,
++				     grub_efi_time_t *time);
+ 
+   grub_efi_status_t
+-  (*set_wakeup_time) (grub_efi_boolean_t enabled,
+-		      grub_efi_time_t *time);
++  (__grub_efi_api *set_wakeup_time) (grub_efi_boolean_t enabled,
++				     grub_efi_time_t *time);
+ 
+   grub_efi_status_t
+-  (*set_virtual_address_map) (grub_efi_uintn_t memory_map_size,
+-			      grub_efi_uintn_t descriptor_size,
+-			      grub_efi_uint32_t descriptor_version,
+-			      grub_efi_memory_descriptor_t *virtual_map);
++  (__grub_efi_api *set_virtual_address_map) (grub_efi_uintn_t memory_map_size,
++					     grub_efi_uintn_t descriptor_size,
++					     grub_efi_uint32_t descriptor_version,
++					     grub_efi_memory_descriptor_t *virtual_map);
+ 
+   grub_efi_status_t
+-  (*convert_pointer) (grub_efi_uintn_t debug_disposition, void **address);
++  (__grub_efi_api *convert_pointer) (grub_efi_uintn_t debug_disposition, void **address);
+ 
+ #define GRUB_EFI_GLOBAL_VARIABLE_GUID \
+   { 0x8BE4DF61, 0x93CA, 0x11d2, { 0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03, 0x2B, 0x8C }}
+ 
+ 
+   grub_efi_status_t
+-  (*get_variable) (grub_efi_char16_t *variable_name,
+-		   const grub_efi_guid_t *vendor_guid,
+-		   grub_efi_uint32_t *attributes,
+-		   grub_efi_uintn_t *data_size,
+-		   void *data);
++  (__grub_efi_api *get_variable) (grub_efi_char16_t *variable_name,
++				  const grub_efi_guid_t *vendor_guid,
++				  grub_efi_uint32_t *attributes,
++				  grub_efi_uintn_t *data_size,
++				  void *data);
+ 
+   grub_efi_status_t
+-  (*get_next_variable_name) (grub_efi_uintn_t *variable_name_size,
+-			     grub_efi_char16_t *variable_name,
+-			     grub_efi_guid_t *vendor_guid);
++  (__grub_efi_api *get_next_variable_name) (grub_efi_uintn_t *variable_name_size,
++					    grub_efi_char16_t *variable_name,
++					    grub_efi_guid_t *vendor_guid);
+ 
+   grub_efi_status_t
+-  (*set_variable) (grub_efi_char16_t *variable_name,
+-		   const grub_efi_guid_t *vendor_guid,
+-		   grub_efi_uint32_t attributes,
+-		   grub_efi_uintn_t data_size,
+-		   void *data);
++  (__grub_efi_api *set_variable) (grub_efi_char16_t *variable_name,
++				  const grub_efi_guid_t *vendor_guid,
++				  grub_efi_uint32_t attributes,
++				  grub_efi_uintn_t data_size,
++				  void *data);
+ 
+   grub_efi_status_t
+-  (*get_next_high_monotonic_count) (grub_efi_uint32_t *high_count);
++  (__grub_efi_api *get_next_high_monotonic_count) (grub_efi_uint32_t *high_count);
+ 
+   void
+-  (*reset_system) (grub_efi_reset_type_t reset_type,
+-		   grub_efi_status_t reset_status,
+-		   grub_efi_uintn_t data_size,
+-		   grub_efi_char16_t *reset_data);
++  (__grub_efi_api *reset_system) (grub_efi_reset_type_t reset_type,
++				  grub_efi_status_t reset_status,
++				  grub_efi_uintn_t data_size,
++				  grub_efi_char16_t *reset_data);
+ };
+ typedef struct grub_efi_runtime_services grub_efi_runtime_services_t;
+ 
+@@ -1410,33 +1411,42 @@ struct grub_efi_serial_io_interface
+ {
+   grub_efi_uint32_t revision;
+   void (*reset) (void);
+-  grub_efi_status_t (*set_attributes) (struct grub_efi_serial_io_interface *this,
+-				       grub_efi_uint64_t speed,
+-				       grub_efi_uint32_t fifo_depth,
+-				       grub_efi_uint32_t timeout,
+-				       grub_efi_parity_type_t parity,
+-				       grub_uint8_t word_len,
+-				       grub_efi_stop_bits_t stop_bits);
+-  grub_efi_status_t (*set_control_bits) (struct grub_efi_serial_io_interface *this,
+-					 grub_efi_uint32_t flags);
+-  void (*get_control_bits) (void);
+-  grub_efi_status_t (*write) (struct grub_efi_serial_io_interface *this,
+-			      grub_efi_uintn_t *buf_size,
+-			      void *buffer);
+-  grub_efi_status_t (*read) (struct grub_efi_serial_io_interface *this,
+-			     grub_efi_uintn_t *buf_size,
+-			     void *buffer);
++
++  grub_efi_status_t
++  (__grub_efi_api *set_attributes) (struct grub_efi_serial_io_interface *this,
++				    grub_efi_uint64_t speed,
++				    grub_efi_uint32_t fifo_depth,
++				    grub_efi_uint32_t timeout,
++				    grub_efi_parity_type_t parity,
++				    grub_uint8_t word_len,
++				    grub_efi_stop_bits_t stop_bits);
++
++  grub_efi_status_t
++  (__grub_efi_api *set_control_bits) (struct grub_efi_serial_io_interface *this,
++				      grub_efi_uint32_t flags);
++
++  void (__grub_efi_api *get_control_bits) (void);
++
++  grub_efi_status_t
++  (__grub_efi_api *write) (struct grub_efi_serial_io_interface *this,
++			   grub_efi_uintn_t *buf_size,
++			   void *buffer);
++
++  grub_efi_status_t
++  (__grub_efi_api *read) (struct grub_efi_serial_io_interface *this,
++			  grub_efi_uintn_t *buf_size,
++			  void *buffer);
  };
  
-+extern grub_err_t
-+grub_cmd_linux_x86_legacy (grub_command_t cmd, int argc, char *argv[]);
-+
-+extern grub_err_t
-+grub_cmd_initrd_x86_legacy (grub_command_t cmd, int argc, char *argv[]);
-+
- static grub_efi_status_t __grub_efi_api
- grub_efi_initrd_load_file2 (grub_efi_load_file2_t *this,
-                             grub_efi_device_path_t *device_path,
-@@ -125,6 +131,7 @@ grub_arch_efi_linux_load_image_header (grub_file_t file,
-   return GRUB_ERR_NONE;
- }
- 
-+#if !defined(__i386__) && !defined(__x86_64__)
- static grub_err_t
- finalize_params_linux (void)
+ struct grub_efi_simple_input_interface
  {
-@@ -169,6 +176,7 @@ failure:
-   grub_fdt_unload();
-   return grub_error(GRUB_ERR_BAD_OS, "failed to install/update FDT");
- }
-+#endif
+   grub_efi_status_t
+-  (*reset) (struct grub_efi_simple_input_interface *this,
+-	    grub_efi_boolean_t extended_verification);
++  (__grub_efi_api *reset) (struct grub_efi_simple_input_interface *this,
++			   grub_efi_boolean_t extended_verification);
  
- grub_err_t
- grub_arch_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
-@@ -231,8 +239,10 @@ grub_arch_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
- static grub_err_t
- grub_linux_boot (void)
+   grub_efi_status_t
+-  (*read_key_stroke) (struct grub_efi_simple_input_interface *this,
+-		      grub_efi_input_key_t *key);
++  (__grub_efi_api *read_key_stroke) (struct grub_efi_simple_input_interface *this,
++				     grub_efi_input_key_t *key);
+ 
+   grub_efi_event_t wait_for_key;
+ };
+@@ -1448,77 +1458,77 @@ struct grub_efi_key_data {
+ };
+ typedef struct grub_efi_key_data grub_efi_key_data_t;
+ 
+-typedef grub_efi_status_t (*grub_efi_key_notify_function_t) (
++typedef grub_efi_status_t (__grub_efi_api *grub_efi_key_notify_function_t) (
+ 	grub_efi_key_data_t *key_data
+ 	);
+ 
+ struct grub_efi_simple_text_input_ex_interface
  {
-+#if !defined(__i386__) && !defined(__x86_64__)
-   if (finalize_params_linux () != GRUB_ERR_NONE)
-     return grub_errno;
-+#endif
+   grub_efi_status_t
+-  (*reset) (struct grub_efi_simple_text_input_ex_interface *this,
+-	    grub_efi_boolean_t extended_verification);
++  (__grub_efi_api *reset) (struct grub_efi_simple_text_input_ex_interface *this,
++			   grub_efi_boolean_t extended_verification);
  
-   return (grub_arch_efi_linux_boot_image((grub_addr_t)kernel_addr,
-                                           kernel_size, linux_args));
-@@ -253,7 +263,9 @@ grub_linux_unload (void)
-   if (kernel_addr)
-     grub_efi_free_pages ((grub_addr_t) kernel_addr,
- 			 GRUB_EFI_BYTES_TO_PAGES (kernel_size));
-+#if !defined(__i386__) && !defined(__x86_64__)
-   grub_fdt_unload ();
-+#endif
+   grub_efi_status_t
+-  (*read_key_stroke) (struct grub_efi_simple_text_input_ex_interface *this,
+-		      grub_efi_key_data_t *key_data);
++  (__grub_efi_api *read_key_stroke) (struct grub_efi_simple_text_input_ex_interface *this,
++				     grub_efi_key_data_t *key_data);
  
-   if (initrd_lf2_handle != NULL)
-     {
-@@ -269,6 +281,7 @@ grub_linux_unload (void)
-   return GRUB_ERR_NONE;
- }
+   grub_efi_event_t wait_for_key;
  
-+#if !defined(__i386__) && !defined(__x86_64__)
- /*
-  * As per linux/Documentation/arm/Booting
-  * ARM initrd needs to be covered by kernel linear mapping,
-@@ -304,6 +317,7 @@ allocate_initrd_mem (int initrd_pages)
- 				       GRUB_EFI_ALLOCATE_MAX_ADDRESS,
- 				       GRUB_EFI_LOADER_DATA);
- }
-+#endif
+   grub_efi_status_t
+-  (*set_state) (struct grub_efi_simple_text_input_ex_interface *this,
+-	        grub_efi_key_toggle_state_t *key_toggle_state);
++  (__grub_efi_api *set_state) (struct grub_efi_simple_text_input_ex_interface *this,
++			       grub_efi_key_toggle_state_t *key_toggle_state);
  
- static grub_efi_status_t __grub_efi_api
- grub_efi_initrd_load_file2 (grub_efi_load_file2_t *this,
-@@ -345,7 +359,7 @@ static grub_err_t
- grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
- 		 int argc, char *argv[])
+   grub_efi_status_t
+-  (*register_key_notify) (struct grub_efi_simple_text_input_ex_interface *this,
+-			  grub_efi_key_data_t *key_data,
+-			  grub_efi_key_notify_function_t key_notification_function,
+-			  void **notify_handle);
++  (__grub_efi_api *register_key_notify) (struct grub_efi_simple_text_input_ex_interface *this,
++					 grub_efi_key_data_t *key_data,
++					 grub_efi_key_notify_function_t key_notification_function,
++					 void **notify_handle);
+ 
+   grub_efi_status_t
+-  (*unregister_key_notify) (struct grub_efi_simple_text_input_ex_interface *this,
+-			    void *notification_handle);
++  (__grub_efi_api *unregister_key_notify) (struct grub_efi_simple_text_input_ex_interface *this,
++					   void *notification_handle);
+ };
+ typedef struct grub_efi_simple_text_input_ex_interface grub_efi_simple_text_input_ex_interface_t;
+ 
+ struct grub_efi_simple_text_output_interface
  {
--  int initrd_size, initrd_pages;
-+  int __attribute__ ((unused)) initrd_size, initrd_pages;
-   void *initrd_mem = NULL;
-   grub_efi_boot_services_t *b = grub_efi_system_table->boot_services;
-   grub_efi_status_t status;
-@@ -356,6 +370,11 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-       goto fail;
-     }
+   grub_efi_status_t
+-  (*reset) (struct grub_efi_simple_text_output_interface *this,
+-	    grub_efi_boolean_t extended_verification);
++  (__grub_efi_api *reset) (struct grub_efi_simple_text_output_interface *this,
++			   grub_efi_boolean_t extended_verification);
  
-+#if defined(__i386__) || defined(__x86_64__)
-+  if (!initrd_use_loadfile2)
-+    return grub_cmd_initrd_x86_legacy (cmd, argc, argv);
-+#endif
+   grub_efi_status_t
+-  (*output_string) (struct grub_efi_simple_text_output_interface *this,
+-		    grub_efi_char16_t *string);
++  (__grub_efi_api *output_string) (struct grub_efi_simple_text_output_interface *this,
++				   grub_efi_char16_t *string);
+ 
+   grub_efi_status_t
+-  (*test_string) (struct grub_efi_simple_text_output_interface *this,
+-		  grub_efi_char16_t *string);
++  (__grub_efi_api *test_string) (struct grub_efi_simple_text_output_interface *this,
++				 grub_efi_char16_t *string);
+ 
+   grub_efi_status_t
+-  (*query_mode) (struct grub_efi_simple_text_output_interface *this,
+-		 grub_efi_uintn_t mode_number,
+-		 grub_efi_uintn_t *columns,
+-		 grub_efi_uintn_t *rows);
++  (__grub_efi_api *query_mode) (struct grub_efi_simple_text_output_interface *this,
++				grub_efi_uintn_t mode_number,
++				grub_efi_uintn_t *columns,
++				grub_efi_uintn_t *rows);
+ 
+   grub_efi_status_t
+-  (*set_mode) (struct grub_efi_simple_text_output_interface *this,
+-	       grub_efi_uintn_t mode_number);
++  (__grub_efi_api *set_mode) (struct grub_efi_simple_text_output_interface *this,
++			      grub_efi_uintn_t mode_number);
+ 
+   grub_efi_status_t
+-  (*set_attributes) (struct grub_efi_simple_text_output_interface *this,
+-		     grub_efi_uintn_t attribute);
++  (__grub_efi_api *set_attributes) (struct grub_efi_simple_text_output_interface *this,
++				    grub_efi_uintn_t attribute);
+ 
+   grub_efi_status_t
+-  (*clear_screen) (struct grub_efi_simple_text_output_interface *this);
++  (__grub_efi_api *clear_screen) (struct grub_efi_simple_text_output_interface *this);
+ 
+   grub_efi_status_t
+-  (*set_cursor_position) (struct grub_efi_simple_text_output_interface *this,
+-			  grub_efi_uintn_t column,
+-			  grub_efi_uintn_t row);
++  (__grub_efi_api *set_cursor_position) (struct grub_efi_simple_text_output_interface *this,
++					 grub_efi_uintn_t column,
++					 grub_efi_uintn_t row);
+ 
+   grub_efi_status_t
+-  (*enable_cursor) (struct grub_efi_simple_text_output_interface *this,
+-		    grub_efi_boolean_t visible);
++  (__grub_efi_api *enable_cursor) (struct grub_efi_simple_text_output_interface *this,
++				   grub_efi_boolean_t visible);
+ 
+   grub_efi_simple_text_output_mode_t *mode;
+ };
+@@ -1619,23 +1629,23 @@ struct grub_efi_loaded_image
+   grub_efi_memory_type_t image_code_type;
+   grub_efi_memory_type_t image_data_type;
+ 
+-  grub_efi_status_t (*unload) (grub_efi_handle_t image_handle);
++  grub_efi_status_t (__grub_efi_api *unload) (grub_efi_handle_t image_handle);
+ };
+ typedef struct grub_efi_loaded_image grub_efi_loaded_image_t;
+ 
+ struct grub_efi_disk_io
+ {
+   grub_efi_uint64_t revision;
+-  grub_efi_status_t (*read) (struct grub_efi_disk_io *this,
+-			     grub_efi_uint32_t media_id,
+-			     grub_efi_uint64_t offset,
+-			     grub_efi_uintn_t buffer_size,
+-			     void *buffer);
+-  grub_efi_status_t (*write) (struct grub_efi_disk_io *this,
+-			     grub_efi_uint32_t media_id,
+-			     grub_efi_uint64_t offset,
+-			     grub_efi_uintn_t buffer_size,
+-			     void *buffer);
++  grub_efi_status_t (__grub_efi_api *read) (struct grub_efi_disk_io *this,
++					    grub_efi_uint32_t media_id,
++					    grub_efi_uint64_t offset,
++					    grub_efi_uintn_t buffer_size,
++					    void *buffer);
++  grub_efi_status_t (__grub_efi_api *write) (struct grub_efi_disk_io *this,
++					     grub_efi_uint32_t media_id,
++					     grub_efi_uint64_t offset,
++					     grub_efi_uintn_t buffer_size,
++					     void *buffer);
+ };
+ typedef struct grub_efi_disk_io grub_efi_disk_io_t;
+ 
+@@ -1699,41 +1709,60 @@ enum
+ struct grub_efi_simple_network
+ {
+   grub_uint64_t revision;
+-  grub_efi_status_t (*start) (struct grub_efi_simple_network *this);
+-  grub_efi_status_t (*stop) (struct grub_efi_simple_network *this);
+-  grub_efi_status_t (*initialize) (struct grub_efi_simple_network *this,
+-				   grub_efi_uintn_t extra_rx,
+-				   grub_efi_uintn_t extra_tx);
+-  void (*reset) (void);
+-  grub_efi_status_t (*shutdown) (struct grub_efi_simple_network *this);
+-  grub_efi_status_t (*receive_filters) (struct grub_efi_simple_network *this,
+-					grub_uint32_t enable,
+-					grub_uint32_t disable,
+-					grub_efi_boolean_t reset_mcast_filter,
+-					grub_efi_uintn_t mcast_filter_count,
+-					grub_efi_mac_address_t *mcast_filter);
+-  void (*station_address) (void);
+-  void (*statistics) (void);
+-  void (*mcastiptomac) (void);
+-  void (*nvdata) (void);
+-  grub_efi_status_t (*get_status) (struct grub_efi_simple_network *this,
+-				   grub_uint32_t *int_status,
+-				   void **txbuf);
+-  grub_efi_status_t (*transmit) (struct grub_efi_simple_network *this,
+-				 grub_efi_uintn_t header_size,
+-				 grub_efi_uintn_t buffer_size,
+-				 void *buffer,
+-				 grub_efi_mac_t *src_addr,
+-				 grub_efi_mac_t *dest_addr,
+-				 grub_efi_uint16_t *protocol);
+-  grub_efi_status_t (*receive) (struct grub_efi_simple_network *this,
+-				grub_efi_uintn_t *header_size,
+-				grub_efi_uintn_t *buffer_size,
+-				void *buffer,
+-				grub_efi_mac_t *src_addr,
+-				grub_efi_mac_t *dest_addr,
+-				grub_uint16_t *protocol);
+-  void (*waitforpacket) (void);
 +
-   if (!loaded)
-     {
-       grub_error (GRUB_ERR_BAD_ARGUMENT,
-@@ -391,6 +410,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-       return GRUB_ERR_NONE;
-     }
- 
-+#if !defined(__i386__) && !defined(__x86_64__)
-   initrd_size = grub_get_initrd_size (&initrd_ctx);
-   grub_dprintf ("linux", "Loading initrd\n");
- 
-@@ -410,6 +430,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-   initrd_end = initrd_start + initrd_size;
-   grub_dprintf ("linux", "[addr=%p, size=0x%x]\n",
- 		(void *) initrd_start, initrd_size);
-+#endif
- 
-  fail:
-   grub_initrd_close (&initrd_ctx);
-@@ -442,7 +463,24 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-   kernel_size = grub_file_size (file);
- 
-   if (grub_arch_efi_linux_load_image_header (file, &lh) != GRUB_ERR_NONE)
-+#if !defined(__i386__) && !defined(__x86_64__)
-     goto fail;
-+#else
-+    goto fallback;
++  grub_efi_status_t
++  (__grub_efi_api *start) (struct grub_efi_simple_network *this);
 +
-+  if (!initrd_use_loadfile2)
-+    {
-+      /*
-+       * This is a EFI stub image but it is too old to implement the LoadFile2
-+       * based initrd loading scheme, and Linux/x86 does not support the DT
-+       * based method either. So fall back to the x86-specific loader that
-+       * enters Linux in EFI mode but without going through its EFI stub.
-+       */
-+fallback:
-+      grub_file_close (file);
-+      return grub_cmd_linux_x86_legacy (cmd, argc, argv);
-+    }
-+#endif
- 
-   grub_loader_unset();
- 
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-index c2385d0a561a8fc4..997647a33326eeb8 100644
---- a/grub-core/loader/i386/linux.c
-+++ b/grub-core/loader/i386/linux.c
-@@ -1136,6 +1136,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-   return grub_errno;
- }
- 
-+#ifndef GRUB_MACHINE_EFI
- static grub_command_t cmd_linux, cmd_initrd;
- 
- GRUB_MOD_INIT(linux)
-@@ -1152,3 +1153,10 @@ GRUB_MOD_FINI(linux)
-   grub_unregister_command (cmd_linux);
-   grub_unregister_command (cmd_initrd);
- }
-+#else
-+extern grub_err_t __attribute__((alias("grub_cmd_linux")))
-+grub_cmd_linux_x86_legacy (grub_command_t cmd, int argc, char *argv[]);
++  grub_efi_status_t
++  (__grub_efi_api *stop) (struct grub_efi_simple_network *this);
 +
-+extern grub_err_t __attribute__((alias("grub_cmd_initrd")))
-+grub_cmd_initrd_x86_legacy (grub_command_t cmd, int argc, char *argv[]);
-+#endif
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index 7c12cb9aa91040e0..d3b96761947a0944 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -113,12 +113,12 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_handle_t hnd,
- #if defined(__arm__) || defined(__aarch64__) || defined(__riscv) || defined(__loongarch__)
- void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
- grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
-+#endif
- #include <grub/file.h>
- grub_err_t grub_arch_efi_linux_load_image_header(grub_file_t file,
-                                                 struct linux_arch_kernel_header *lh);
- grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
-                                            char *args);
--#endif
++  grub_efi_status_t
++  (__grub_efi_api *initialize) (struct grub_efi_simple_network *this,
++				grub_efi_uintn_t extra_rx,
++				grub_efi_uintn_t extra_tx);
++
++  void (__grub_efi_api *reset) (void);
++
++  grub_efi_status_t
++  (__grub_efi_api *shutdown) (struct grub_efi_simple_network *this);
++
++  grub_efi_status_t
++  (__grub_efi_api *receive_filters) (struct grub_efi_simple_network *this,
++				     grub_uint32_t enable,
++				     grub_uint32_t disable,
++				     grub_efi_boolean_t reset_mcast_filter,
++				     grub_efi_uintn_t mcast_filter_count,
++				     grub_efi_mac_address_t *mcast_filter);
++
++  void (__grub_efi_api *station_address) (void);
++  void (__grub_efi_api *statistics) (void);
++  void (__grub_efi_api *mcastiptomac) (void);
++  void (__grub_efi_api *nvdata) (void);
++
++  grub_efi_status_t
++  (__grub_efi_api *get_status) (struct grub_efi_simple_network *this,
++				grub_uint32_t *int_status,
++				void **txbuf);
++
++  grub_efi_status_t
++  (__grub_efi_api *transmit) (struct grub_efi_simple_network *this,
++			      grub_efi_uintn_t header_size,
++			      grub_efi_uintn_t buffer_size,
++			      void *buffer,
++			      grub_efi_mac_t *src_addr,
++			      grub_efi_mac_t *dest_addr,
++			      grub_efi_uint16_t *protocol);
++
++  grub_efi_status_t
++  (__grub_efi_api *receive) (struct grub_efi_simple_network *this,
++			     grub_efi_uintn_t *header_size,
++			     grub_efi_uintn_t *buffer_size,
++			     void *buffer,
++			     grub_efi_mac_t *src_addr,
++			     grub_efi_mac_t *dest_addr,
++			     grub_uint16_t *protocol);
++
++  void (__grub_efi_api *waitforpacket) (void);
+   struct grub_efi_simple_network_mode *mode;
+ };
+ typedef struct grub_efi_simple_network grub_efi_simple_network_t;
+@@ -1743,25 +1772,25 @@ struct grub_efi_block_io
+ {
+   grub_efi_uint64_t revision;
+   grub_efi_block_io_media_t *media;
+-  grub_efi_status_t (*reset) (struct grub_efi_block_io *this,
+-			      grub_efi_boolean_t extended_verification);
+-  grub_efi_status_t (*read_blocks) (struct grub_efi_block_io *this,
+-				    grub_efi_uint32_t media_id,
+-				    grub_efi_lba_t lba,
+-				    grub_efi_uintn_t buffer_size,
+-				    void *buffer);
+-  grub_efi_status_t (*write_blocks) (struct grub_efi_block_io *this,
+-				     grub_efi_uint32_t media_id,
+-				     grub_efi_lba_t lba,
+-				     grub_efi_uintn_t buffer_size,
+-				     void *buffer);
+-  grub_efi_status_t (*flush_blocks) (struct grub_efi_block_io *this);
++  grub_efi_status_t (__grub_efi_api *reset) (struct grub_efi_block_io *this,
++					     grub_efi_boolean_t extended_verification);
++  grub_efi_status_t (__grub_efi_api *read_blocks) (struct grub_efi_block_io *this,
++						   grub_efi_uint32_t media_id,
++						   grub_efi_lba_t lba,
++						   grub_efi_uintn_t buffer_size,
++						   void *buffer);
++  grub_efi_status_t (__grub_efi_api *write_blocks) (struct grub_efi_block_io *this,
++						    grub_efi_uint32_t media_id,
++						    grub_efi_lba_t lba,
++						    grub_efi_uintn_t buffer_size,
++						    void *buffer);
++  grub_efi_status_t (__grub_efi_api *flush_blocks) (struct grub_efi_block_io *this);
+ };
+ typedef struct grub_efi_block_io grub_efi_block_io_t;
  
- grub_addr_t grub_efi_modules_addr (void);
+ struct grub_efi_shim_lock_protocol
+ {
+-  grub_efi_status_t (*verify) (void *buffer, grub_uint32_t size);
++  grub_efi_status_t (__grub_efi_api *verify) (void *buffer, grub_uint32_t size);
+ };
+ typedef struct grub_efi_shim_lock_protocol grub_efi_shim_lock_protocol_t;
  
+@@ -1769,13 +1798,13 @@ typedef grub_efi_guid_t grub_efi_rng_algorithm_t;
+ 
+ struct grub_efi_rng_protocol
+ {
+-  grub_efi_status_t (*get_info) (struct grub_efi_rng_protocol *this,
+-				 grub_efi_uintn_t *rng_algorithm_list_size,
+-				 grub_efi_rng_algorithm_t *rng_algorithm_list);
+-  grub_efi_status_t (*get_rng) (struct grub_efi_rng_protocol *this,
+-				grub_efi_rng_algorithm_t *rng_algorithm,
+-				grub_efi_uintn_t rng_value_length,
+-				grub_efi_uint8_t *rng_value);
++  grub_efi_status_t (__grub_efi_api *get_info) (struct grub_efi_rng_protocol *this,
++						grub_efi_uintn_t *rng_algorithm_list_size,
++						grub_efi_rng_algorithm_t *rng_algorithm_list);
++  grub_efi_status_t (__grub_efi_api *get_rng) (struct grub_efi_rng_protocol *this,
++					       grub_efi_rng_algorithm_t *rng_algorithm,
++					       grub_efi_uintn_t rng_value_length,
++					       grub_efi_uint8_t *rng_value);
+ };
+ typedef struct grub_efi_rng_protocol grub_efi_rng_protocol_t;
+ 
+diff --git a/include/grub/efi/tpm.h b/include/grub/efi/tpm.h
+index ec39725c00abd1b9..6c6802ee594ed945 100644
+--- a/include/grub/efi/tpm.h
++++ b/include/grub/efi/tpm.h
+@@ -62,42 +62,42 @@ typedef struct tdTCG_PCR_EVENT TCG_PCR_EVENT;
+ 
+ struct grub_efi_tpm_protocol
+ {
+-  grub_efi_status_t (*status_check) (struct grub_efi_tpm_protocol *this,
+-				     TCG_EFI_BOOT_SERVICE_CAPABILITY *
+-				     ProtocolCapability,
+-				     grub_efi_uint32_t *TCGFeatureFlags,
+-				     grub_efi_physical_address_t *
+-				     EventLogLocation,
+-				     grub_efi_physical_address_t *
+-				     EventLogLastEntry);
+-  grub_efi_status_t (*hash_all) (struct grub_efi_tpm_protocol *this,
+-				 grub_efi_uint8_t *HashData,
+-				 grub_efi_uint64_t HashLen,
+-				 grub_efi_uint32_t AlgorithmId,
+-				 grub_efi_uint64_t *HashedDataLen,
+-				 grub_efi_uint8_t **HashedDataResult);
+-  grub_efi_status_t (*log_event) (struct grub_efi_tpm_protocol *this,
+-				  TCG_PCR_EVENT *TCGLogData,
+-				  grub_efi_uint32_t *EventNumber,
+-				  grub_efi_uint32_t Flags);
+-  grub_efi_status_t (*pass_through_to_tpm) (struct grub_efi_tpm_protocol *
+-					    this,
+-					    grub_efi_uint32_t
+-					    TpmInputParameterBlockSize,
+-					    grub_efi_uint8_t *
+-					    TpmInputParameterBlock,
+-					    grub_efi_uint32_t
+-					    TpmOutputParameterBlockSize,
+-					    grub_efi_uint8_t *
+-					    TpmOutputParameterBlock);
+-  grub_efi_status_t (*log_extend_event) (struct grub_efi_tpm_protocol *this,
+-					 grub_efi_physical_address_t HashData,
+-					 grub_efi_uint64_t HashDataLen,
+-					 grub_efi_uint32_t AlgorithmId,
+-					 TCG_PCR_EVENT *TCGLogData,
+-					 grub_efi_uint32_t *EventNumber,
+-					 grub_efi_physical_address_t *
+-					 EventLogLastEntry);
++  grub_efi_status_t
++  (__grub_efi_api *status_check) (struct grub_efi_tpm_protocol *this,
++				  TCG_EFI_BOOT_SERVICE_CAPABILITY *ProtocolCapability,
++				  grub_efi_uint32_t *TCGFeatureFlags,
++				  grub_efi_physical_address_t *EventLogLocation,
++				  grub_efi_physical_address_t *EventLogLastEntry);
++
++  grub_efi_status_t
++  (__grub_efi_api *hash_all) (struct grub_efi_tpm_protocol *this,
++			      grub_efi_uint8_t *HashData,
++			      grub_efi_uint64_t HashLen,
++			      grub_efi_uint32_t AlgorithmId,
++			      grub_efi_uint64_t *HashedDataLen,
++			      grub_efi_uint8_t **HashedDataResult);
++
++  grub_efi_status_t
++  (__grub_efi_api *log_event) (struct grub_efi_tpm_protocol *this,
++			       TCG_PCR_EVENT *TCGLogData,
++			       grub_efi_uint32_t *EventNumber,
++			       grub_efi_uint32_t Flags);
++
++  grub_efi_status_t
++  (__grub_efi_api *pass_through_to_tpm) (struct grub_efi_tpm_protocol *this,
++					 grub_efi_uint32_t TpmInputParameterBlockSize,
++					 grub_efi_uint8_t *TpmInputParameterBlock,
++					 grub_efi_uint32_t TpmOutputParameterBlockSize,
++					 grub_efi_uint8_t *TpmOutputParameterBlock);
++
++  grub_efi_status_t
++  (__grub_efi_api *log_extend_event) (struct grub_efi_tpm_protocol *this,
++				      grub_efi_physical_address_t HashData,
++				      grub_efi_uint64_t HashDataLen,
++				      grub_efi_uint32_t AlgorithmId,
++				      TCG_PCR_EVENT *TCGLogData,
++				      grub_efi_uint32_t *EventNumber,
++				      grub_efi_physical_address_t *EventLogLastEntry);
+ };
+ 
+ typedef struct grub_efi_tpm_protocol grub_efi_tpm_protocol_t;
+@@ -151,46 +151,43 @@ typedef struct tdEFI_TCG2_EVENT EFI_TCG2_EVENT;
+ 
+ struct grub_efi_tpm2_protocol
+ {
+-  grub_efi_status_t (*get_capability) (struct grub_efi_tpm2_protocol *this,
+-				       EFI_TCG2_BOOT_SERVICE_CAPABILITY *
+-				       ProtocolCapability);
+-  grub_efi_status_t (*get_event_log) (struct grub_efi_tpm2_protocol *this,
+-				      EFI_TCG2_EVENT_LOG_FORMAT
+-				      EventLogFormat,
+-				      grub_efi_physical_address_t *
+-				      EventLogLocation,
+-				      grub_efi_physical_address_t *
+-				      EventLogLastEntry,
+-				      grub_efi_boolean_t * EventLogTruncated);
+-  grub_efi_status_t (*hash_log_extend_event) (struct grub_efi_tpm2_protocol *
+-					      this, grub_efi_uint64_t Flags,
+-					      grub_efi_physical_address_t
+-					      DataToHash,
+-					      grub_efi_uint64_t DataToHashLen,
+-					      EFI_TCG2_EVENT *EfiTcgEvent);
+-  grub_efi_status_t (*submit_command) (struct grub_efi_tpm2_protocol *this,
+-				       grub_efi_uint32_t
+-				       InputParameterBlockSize,
+-				       grub_efi_uint8_t *InputParameterBlock,
+-				       grub_efi_uint32_t
+-				       OutputParameterBlockSize,
+-				       grub_efi_uint8_t *
+-				       OutputParameterBlock);
+-  grub_efi_status_t (*get_active_pcr_banks) (struct grub_efi_tpm2_protocol *
+-					     this,
+-					     grub_efi_uint32_t *
+-					     ActivePcrBanks);
+-  grub_efi_status_t (*set_active_pcr_banks) (struct grub_efi_tpm2_protocol *
+-					     this,
+-					     grub_efi_uint32_t
+-					     ActivePcrBanks);
+-  grub_efi_status_t (*get_result_of_set_active_pcr_banks) (struct
+-							   grub_efi_tpm2_protocol
+-							   *this,
+-							   grub_efi_uint32_t *
+-							   OperationPresent,
+-							   grub_efi_uint32_t *
+-							   Response);
++  grub_efi_status_t
++  (__grub_efi_api *get_capability) (struct grub_efi_tpm2_protocol *this,
++				    EFI_TCG2_BOOT_SERVICE_CAPABILITY *ProtocolCapability);
++
++  grub_efi_status_t
++  (__grub_efi_api *get_event_log) (struct grub_efi_tpm2_protocol *this,
++				   EFI_TCG2_EVENT_LOG_FORMAT EventLogFormat,
++				   grub_efi_physical_address_t *EventLogLocation,
++				   grub_efi_physical_address_t *EventLogLastEntry,
++				   grub_efi_boolean_t *EventLogTruncated);
++
++  grub_efi_status_t
++  (__grub_efi_api *hash_log_extend_event) (struct grub_efi_tpm2_protocol *this,
++					   grub_efi_uint64_t Flags,
++					   grub_efi_physical_address_t DataToHash,
++					   grub_efi_uint64_t DataToHashLen,
++					   EFI_TCG2_EVENT *EfiTcgEvent);
++
++  grub_efi_status_t
++  (__grub_efi_api *submit_command) (struct grub_efi_tpm2_protocol *this,
++				    grub_efi_uint32_t InputParameterBlockSize,
++				    grub_efi_uint8_t *InputParameterBlock,
++				    grub_efi_uint32_t OutputParameterBlockSize,
++				    grub_efi_uint8_t *OutputParameterBlock);
++
++  grub_efi_status_t
++  (__grub_efi_api *get_active_pcr_banks) (struct grub_efi_tpm2_protocol *this,
++				          grub_efi_uint32_t *ActivePcrBanks);
++
++  grub_efi_status_t
++  (__grub_efi_api *set_active_pcr_banks) (struct grub_efi_tpm2_protocol *this,
++					  grub_efi_uint32_t ActivePcrBanks);
++
++  grub_efi_status_t
++  (__grub_efi_api *get_result_of_set_active_pcr_banks) (struct grub_efi_tpm2_protocol *this,
++							grub_efi_uint32_t *OperationPresent,
++							grub_efi_uint32_t *Response);
+ };
+ 
+ typedef struct grub_efi_tpm2_protocol grub_efi_tpm2_protocol_t;
 -- 
 2.39.2
 
