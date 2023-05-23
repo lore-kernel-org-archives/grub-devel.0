@@ -1,51 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q1NJU-0005V9-Fc
+	id 1q1NJU-0005VE-K9
 	for mharc-grub-devel@gnu.org; Tue, 23 May 2023 04:24:12 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1q1NJS-0005Uh-L2
- for grub-devel@gnu.org; Tue, 23 May 2023 04:24:10 -0400
-Received: from dfw.source.kernel.org ([139.178.84.217])
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1q1NJT-0005Uq-27
+ for grub-devel@gnu.org; Tue, 23 May 2023 04:24:11 -0400
+Received: from dfw.source.kernel.org ([2604:1380:4641:c500::1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1q1NJQ-0006J6-Qv
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1q1NJQ-0006Jh-Qr
  for grub-devel@gnu.org; Tue, 23 May 2023 04:24:10 -0400
 Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
  (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by dfw.source.kernel.org (Postfix) with ESMTPS id 24E4A62F31;
- Tue, 23 May 2023 08:24:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E04CC433EF;
- Tue, 23 May 2023 08:23:59 +0000 (UTC)
+ by dfw.source.kernel.org (Postfix) with ESMTPS id 29E7B630AF;
+ Tue, 23 May 2023 08:24:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 947FEC433D2;
+ Tue, 23 May 2023 08:24:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1684830240;
- bh=PQ6f2uJdcsQcNUrBBC4fraxyB+JP53KAZMkAwFQwalg=;
- h=From:To:Cc:Subject:Date:From;
- b=edV4UsNc5BZXTDX3mi1ChRTTxJT4AvfdJeLBszSniOOfrBRVjAWcq8HO9jNbQ5NAz
- b9zZjRY1eM/pGGovl4JzDf0vgx6HLf0DPPxhx4bY/RYd76oVsYlm7a7F5DhLSXN+K9
- erv9MYdlbtkMjm4B0TDkfBz4U5p/6daf++vh1uJIYhxGaEPNA3gWkpJAXixO0+kb1R
- NVWsLw8b7Ys4nT3ilETBiW1ld3uwz/aukBNY2glY3WbubLuluiUZcto1bE8+iYTUCd
- YwHOGcyoXPuzxsMcOrcE7r5qFz/3wdMCz2Emyva7pZlSG9aTmVtx6wE0DF8jsLKoym
- T5SQXWYvPFY6w==
+ s=k20201202; t=1684830246;
+ bh=wwf3ShidNQrJImXU8LPTNQV17y3/xzsvI0i99N8eJAU=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=czW8nNgEeBCamadF/xLwwcPny4VemQS6X6oQ6qplBbpWvnV4ED5OUYxUqD7gJ3l7E
+ Kt1PFz7D7OX3jj35DP73cNsH2lyAAyNXzGJjiLif5Jna6i08cSypTOz8ZVe3sLuz81
+ DWSMVv6PRw8QvRICk1QDNDnKoAs++J/i36jzhXtq8PblrVxfC2bhkFg6frBacA7f8O
+ RLFW74JzH1Qxmir1RtLmarftN2QOa9ieHwLSuxoVbyt7o9XySnUTZJXVRMivrGq51D
+ eqqHxq/NcmarFGFwjxsNiZyE+fErwXJx7eubYrZZ1qG8x50p1PG5c4p3BKC0Pn2D8r
+ xvF/WEQu/usdQ==
 From: Ard Biesheuvel <ardb@kernel.org>
 To: grub-devel@gnu.org
 Cc: Ard Biesheuvel <ardb@kernel.org>, Daniel Kiper <daniel.kiper@oracle.com>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v3 0/5] efi: Implement generic EFI boot for x86
-Date: Tue, 23 May 2023 10:23:50 +0200
-Message-Id: <20230523082355.690271-1-ardb@kernel.org>
+Subject: [PATCH v3 4/5] efi: Remove x86_64 call wrappers
+Date: Tue, 23 May 2023 10:23:54 +0200
+Message-Id: <20230523082355.690271-5-ardb@kernel.org>
 X-Mailer: git-send-email 2.39.2
+In-Reply-To: <20230523082355.690271-1-ardb@kernel.org>
+References: <20230523082355.690271-1-ardb@kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3135; i=ardb@kernel.org;
- h=from:subject; bh=PQ6f2uJdcsQcNUrBBC4fraxyB+JP53KAZMkAwFQwalg=;
- b=owGbwMvMwCFmkMcZplerG8N4Wi2JISWnQmT/l6D4Zv/fu+9P5tjkPGNh9xZ765U5vxjO9i3et
- /lA5+ODHaUsDGIcDLJiiiwCs/++23l6olSt8yxZmDmsTCBDGLg4BWAiaUcZ/mlukw9tmeb8d3ab
- U2KJvKiG6tXq2LvLqub+E1ySGFlxt5vhf05o0wo3s9jwrYn6JYX/+LSX6nY/eytovlxT78n91a+
- YuAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8389; i=ardb@kernel.org;
+ h=from:subject; bh=wwf3ShidNQrJImXU8LPTNQV17y3/xzsvI0i99N8eJAU=;
+ b=owGbwMvMwCFmkMcZplerG8N4Wi2JISWnQjIiNsjcsHmKUe3zpKquRyWHpvUILWJ6kFiyQaLAR
+ 0S4bm9HKQuDGAeDrJgii8Dsv+92np4oVes8SxZmDisTyBAGLk4BmIjkUob/Dq+7hRmkGEXeJyho
+ l3x3y5276KNSlfPGjAlFt+TTCt45MzKcU7ukc+ZJ1LmE2AWnskKD+EMurJHzrP37JDvx5Z/bWrK
+ cAA==
 X-Developer-Key: i=ardb@kernel.org; a=openpgp;
  fpr=F43D03328115A198C90016883D200E9CA6329909
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=139.178.84.217; envelope-from=ardb@kernel.org;
- helo=dfw.source.kernel.org
+Received-SPF: pass client-ip=2604:1380:4641:c500::1;
+ envelope-from=ardb@kernel.org; helo=dfw.source.kernel.org
 X-Spam_score_int: -70
 X-Spam_score: -7.1
 X-Spam_bar: -------
@@ -65,76 +67,247 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 May 2023 08:24:10 -0000
+X-List-Received-Date: Tue, 23 May 2023 08:24:11 -0000
 
-Switch the i386-efi and x86_64-efi builds to the generic EFI loader,
-which enters the Linux kernel via the EFI stub and provides the initrd
-via the LoadFile2 protocol. This unifies x86 with other EFI
-architectures, and removes the dependency on the setup header and struct
-bootparams.
+The call wrappers are no longer needed now that GCC can generate
+function calls using MS calling convention, so let's get rid of them.
 
-Do some preparatory cleanup first, so we no longer need to rely on the
-MS to SysV calling convention translation code.
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+---
+ grub-core/Makefile.core.def          |   1 -
+ grub-core/kern/x86_64/efi/callwrap.S | 129 --------------------
+ include/grub/efi/api.h               |  73 -----------
+ 3 files changed, 203 deletions(-)
 
-Changes since v2:
-- rebase onto latest master, which has the Loongarch changes
-- retain Itanium support for now
-- simplify the fallback logic - attempt to load the image as usual, and
-  fallback on failure or if the image does not implement LoadFile2
-
-Changes since v1:
-- drop Itanium support, which is a maintenance burden as it shares the
-  EFI code with other architectures, but does not have a EFI stub in
-  Linux, and there is no way to test whether our changes break the boot
-  for it or not;
-- enable generic EFI for i386 as well
-- wire up the existing x86 code as a fallback for kernels that lack EFI
-  stub or LoadFile2 support. This removes the need for additional
-  changes to support v5.8 or older kernels.
-
-Cc: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Glenn Washburn <development@efficientek.com>
-
-Ard Biesheuvel (5):
-  efi: Make EFI PXE protocol methods non-callable
-  efi: Add calling convention annotation to all prototypes
-  efi: Drop all uses of efi_call_XX wrappers
-  efi: Remove x86_64 call wrappers
-  efi: Use generic EFI loader for x86_64 and i386
-
- grub-core/Makefile.core.def           |   3 +-
- grub-core/commands/acpi.c             |   8 +-
- grub-core/commands/efi/efitextmode.c  |   8 +-
- grub-core/commands/efi/lsefi.c        |   5 +-
- grub-core/commands/efi/tpm.c          |  21 +-
- grub-core/disk/efi/efidisk.c          |   7 +-
- grub-core/kern/arm/efi/init.c         |  12 +-
- grub-core/kern/efi/efi.c              |  56 +-
- grub-core/kern/efi/init.c             |  15 +-
- grub-core/kern/efi/mm.c               |  17 +-
- grub-core/kern/i386/efi/tsc.c         |   2 +-
- grub-core/kern/ia64/efi/init.c        |  14 +-
- grub-core/kern/loongarch64/efi/init.c |  10 +-
- grub-core/kern/x86_64/efi/callwrap.S  | 129 ----
- grub-core/lib/efi/datetime.c          |   9 +-
- grub-core/lib/efi/halt.c              |   4 +-
- grub-core/lib/efi/relocator.c         |   6 +-
- grub-core/loader/efi/appleloader.c    |   8 +-
- grub-core/loader/efi/chainloader.c    |  20 +-
- grub-core/loader/efi/linux.c          |  40 +-
- grub-core/loader/i386/linux.c         |   8 +
- grub-core/mmap/efi/mmap.c             |  16 +-
- grub-core/net/drivers/efi/efinet.c    |  26 +-
- grub-core/term/efi/console.c          |  29 +-
- grub-core/term/efi/serial.c           |  18 +-
- grub-core/video/efi_gop.c             |  18 +-
- grub-core/video/efi_uga.c             |   8 +-
- include/grub/efi/api.h                | 666 +++++++++-----------
- include/grub/efi/efi.h                |   2 +-
- include/grub/efi/tpm.h                | 149 +++--
- 30 files changed, 600 insertions(+), 734 deletions(-)
- delete mode 100644 grub-core/kern/x86_64/efi/callwrap.S
-
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index c69c4a3321d27ecd..1d88c4d1c2555f7f 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -236,7 +236,6 @@ kernel = {
+ 
+   x86_64 = kern/x86_64/dl.c;
+   x86_64_xen = kern/x86_64/dl.c;
+-  x86_64_efi = kern/x86_64/efi/callwrap.S;
+   x86_64_efi = kern/i386/efi/init.c;
+   x86_64_efi = bus/pci.c;
+ 
+diff --git a/grub-core/kern/x86_64/efi/callwrap.S b/grub-core/kern/x86_64/efi/callwrap.S
+deleted file mode 100644
+index 1337fd9fc823f8a4..0000000000000000
+--- a/grub-core/kern/x86_64/efi/callwrap.S
++++ /dev/null
+@@ -1,129 +0,0 @@
+-/* callwrap.S - wrapper for x86_64 efi calls */
+-/*
+- *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2006,2007,2009  Free Software Foundation, Inc.
+- *
+- *  GRUB is free software: you can redistribute it and/or modify
+- *  it under the terms of the GNU General Public License as published by
+- *  the Free Software Foundation, either version 3 of the License, or
+- *  (at your option) any later version.
+- *
+- *  GRUB is distributed in the hope that it will be useful,
+- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- *  GNU General Public License for more details.
+- *
+- *  You should have received a copy of the GNU General Public License
+- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+- */
+-
+-#include <config.h>
+-#include <grub/symbol.h>
+-
+-/*
+- * x86_64 uses registry to pass parameters. Unfortunately, gcc and efi use
+- * different call conversion, so we need to do some conversion.
+- *
+- * gcc:
+- *   %rdi,  %rsi,  %rdx,  %rcx, %r8, %r9, 8(%rsp), 16(%rsp), ...
+- *
+- * efi:
+- *   %rcx,  %rdx,  %r8,  %r9,  32(%rsp), 40(%rsp), 48(%rsp), ...
+- *
+- */
+-
+-        .file   "callwrap.S"
+-        .text
+-
+-FUNCTION(efi_wrap_0)
+-	subq $40, %rsp
+-	call *%rdi
+-	addq $40, %rsp
+-	ret
+-
+-FUNCTION(efi_wrap_1)
+-	subq $40, %rsp
+-	mov  %rsi, %rcx
+-	call *%rdi
+-	addq $40, %rsp
+-	ret
+-
+-FUNCTION(efi_wrap_2)
+-	subq $40, %rsp
+-	mov  %rsi, %rcx
+-	call *%rdi
+-	addq $40, %rsp
+-	ret
+-
+-FUNCTION(efi_wrap_3)
+-	subq $40, %rsp
+-	mov  %rcx, %r8
+-	mov  %rsi, %rcx
+-	call *%rdi
+-	addq $40, %rsp
+-	ret
+-
+-FUNCTION(efi_wrap_4)
+-	subq $40, %rsp
+-	mov %r8, %r9
+-	mov %rcx, %r8
+-	mov %rsi, %rcx
+-	call *%rdi
+-	addq $40, %rsp
+-	ret
+-
+-FUNCTION(efi_wrap_5)
+-	subq $40, %rsp
+-	mov %r9, 32(%rsp)
+-	mov %r8, %r9
+-	mov %rcx, %r8
+-	mov %rsi, %rcx
+-	call *%rdi
+-	addq $40, %rsp
+-	ret
+-
+-FUNCTION(efi_wrap_6)
+-	subq $56, %rsp
+-	mov 56+8(%rsp), %rax
+-	mov %rax, 40(%rsp)
+-	mov %r9, 32(%rsp)
+-	mov %r8, %r9
+-	mov %rcx, %r8
+-	mov %rsi, %rcx
+-	call *%rdi
+-	addq $56, %rsp
+-	ret
+-
+-FUNCTION(efi_wrap_7)
+-	subq $88, %rsp
+-	mov 88+16(%rsp), %rax
+-	mov %rax, 48(%rsp)
+-	mov 88+8(%rsp), %rax
+-	mov %rax, 40(%rsp)
+-	mov %r9, 32(%rsp)
+-	mov %r8, %r9
+-	mov %rcx, %r8
+-	mov %rsi, %rcx
+-	call *%rdi
+-	addq $88, %rsp
+-	ret
+-
+-FUNCTION(efi_wrap_10)
+-	subq $88, %rsp
+-	mov 88+40(%rsp), %rax
+-	mov %rax, 72(%rsp)
+-	mov 88+32(%rsp), %rax
+-	mov %rax, 64(%rsp)
+-	mov 88+24(%rsp), %rax
+-	mov %rax, 56(%rsp)
+-	mov 88+16(%rsp), %rax
+-	mov %rax, 48(%rsp)
+-	mov 88+8(%rsp), %rax
+-	mov %rax, 40(%rsp)
+-	mov %r9, 32(%rsp)
+-	mov %r8, %r9
+-	mov %rcx, %r8
+-	mov %rsi, %rcx
+-	call *%rdi
+-	addq $88, %rsp
+-	ret
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index ebfa6c40fba34eae..fb881ae12d5ae73a 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -1824,77 +1824,4 @@ struct initrd_media_device_path {
+ } GRUB_PACKED;
+ typedef struct initrd_media_device_path initrd_media_device_path_t;
+ 
+-#if (GRUB_TARGET_SIZEOF_VOID_P == 4) || defined (__ia64__) \
+-  || defined (__aarch64__) || defined (__MINGW64__) || defined (__CYGWIN__) \
+-  || defined(__riscv) || defined (__loongarch__)
+-
+-#define efi_call_0(func)		(func)()
+-#define efi_call_1(func, a)		(func)(a)
+-#define efi_call_2(func, a, b)		(func)(a, b)
+-#define efi_call_3(func, a, b, c)	(func)(a, b, c)
+-#define efi_call_4(func, a, b, c, d)	(func)(a, b, c, d)
+-#define efi_call_5(func, a, b, c, d, e)	(func)(a, b, c, d, e)
+-#define efi_call_6(func, a, b, c, d, e, f) (func)(a, b, c, d, e, f)
+-#define efi_call_7(func, a, b, c, d, e, f, g) (func)(a, b, c, d, e, f, g)
+-#define efi_call_10(func, a, b, c, d, e, f, g, h, i, j)	(func)(a, b, c, d, e, f, g, h, i, j)
+-
+-#else
+-
+-#define efi_call_0(func) \
+-  efi_wrap_0(func)
+-#define efi_call_1(func, a) \
+-  efi_wrap_1(func, (grub_uint64_t) (a))
+-#define efi_call_2(func, a, b) \
+-  efi_wrap_2(func, (grub_uint64_t) (a), (grub_uint64_t) (b))
+-#define efi_call_3(func, a, b, c) \
+-  efi_wrap_3(func, (grub_uint64_t) (a), (grub_uint64_t) (b), \
+-	     (grub_uint64_t) (c))
+-#define efi_call_4(func, a, b, c, d) \
+-  efi_wrap_4(func, (grub_uint64_t) (a), (grub_uint64_t) (b), \
+-	     (grub_uint64_t) (c), (grub_uint64_t) (d))
+-#define efi_call_5(func, a, b, c, d, e)	\
+-  efi_wrap_5(func, (grub_uint64_t) (a), (grub_uint64_t) (b), \
+-	     (grub_uint64_t) (c), (grub_uint64_t) (d), (grub_uint64_t) (e))
+-#define efi_call_6(func, a, b, c, d, e, f) \
+-  efi_wrap_6(func, (grub_uint64_t) (a), (grub_uint64_t) (b), \
+-	     (grub_uint64_t) (c), (grub_uint64_t) (d), (grub_uint64_t) (e), \
+-	     (grub_uint64_t) (f))
+-#define efi_call_7(func, a, b, c, d, e, f, g) \
+-  efi_wrap_7(func, (grub_uint64_t) (a), (grub_uint64_t) (b), \
+-	     (grub_uint64_t) (c), (grub_uint64_t) (d), (grub_uint64_t) (e), \
+-	     (grub_uint64_t) (f), (grub_uint64_t) (g))
+-#define efi_call_10(func, a, b, c, d, e, f, g, h, i, j) \
+-  efi_wrap_10(func, (grub_uint64_t) (a), (grub_uint64_t) (b), \
+-	      (grub_uint64_t) (c), (grub_uint64_t) (d), (grub_uint64_t) (e), \
+-	      (grub_uint64_t) (f), (grub_uint64_t) (g),	(grub_uint64_t) (h), \
+-	      (grub_uint64_t) (i), (grub_uint64_t) (j))
+-
+-grub_uint64_t EXPORT_FUNC(efi_wrap_0) (void *func);
+-grub_uint64_t EXPORT_FUNC(efi_wrap_1) (void *func, grub_uint64_t arg1);
+-grub_uint64_t EXPORT_FUNC(efi_wrap_2) (void *func, grub_uint64_t arg1,
+-                                       grub_uint64_t arg2);
+-grub_uint64_t EXPORT_FUNC(efi_wrap_3) (void *func, grub_uint64_t arg1,
+-                                       grub_uint64_t arg2, grub_uint64_t arg3);
+-grub_uint64_t EXPORT_FUNC(efi_wrap_4) (void *func, grub_uint64_t arg1,
+-                                       grub_uint64_t arg2, grub_uint64_t arg3,
+-                                       grub_uint64_t arg4);
+-grub_uint64_t EXPORT_FUNC(efi_wrap_5) (void *func, grub_uint64_t arg1,
+-                                       grub_uint64_t arg2, grub_uint64_t arg3,
+-                                       grub_uint64_t arg4, grub_uint64_t arg5);
+-grub_uint64_t EXPORT_FUNC(efi_wrap_6) (void *func, grub_uint64_t arg1,
+-                                       grub_uint64_t arg2, grub_uint64_t arg3,
+-                                       grub_uint64_t arg4, grub_uint64_t arg5,
+-                                       grub_uint64_t arg6);
+-grub_uint64_t EXPORT_FUNC(efi_wrap_7) (void *func, grub_uint64_t arg1,
+-                                       grub_uint64_t arg2, grub_uint64_t arg3,
+-                                       grub_uint64_t arg4, grub_uint64_t arg5,
+-                                       grub_uint64_t arg6, grub_uint64_t arg7);
+-grub_uint64_t EXPORT_FUNC(efi_wrap_10) (void *func, grub_uint64_t arg1,
+-                                        grub_uint64_t arg2, grub_uint64_t arg3,
+-                                        grub_uint64_t arg4, grub_uint64_t arg5,
+-                                        grub_uint64_t arg6, grub_uint64_t arg7,
+-                                        grub_uint64_t arg8, grub_uint64_t arg9,
+-                                        grub_uint64_t arg10);
+-#endif
+-
+ #endif /* ! GRUB_EFI_API_HEADER */
 -- 
 2.39.2
 
