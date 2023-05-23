@@ -1,80 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q1FLi-0005ur-MS
-	for mharc-grub-devel@gnu.org; Mon, 22 May 2023 19:53:58 -0400
+	id 1q1NJU-0005V9-Fc
+	for mharc-grub-devel@gnu.org; Tue, 23 May 2023 04:24:12 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1q1FLf-0005tp-QF
- for grub-devel@gnu.org; Mon, 22 May 2023 19:53:56 -0400
-Received: from mx0b-00069f02.pphosted.com ([205.220.177.32])
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1q1NJS-0005Uh-L2
+ for grub-devel@gnu.org; Tue, 23 May 2023 04:24:10 -0400
+Received: from dfw.source.kernel.org ([139.178.84.217])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1q1FLd-0002yg-HK
- for grub-devel@gnu.org; Mon, 22 May 2023 19:53:55 -0400
-Received: from pps.filterd (m0333520.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 34MKNu9m019624; Mon, 22 May 2023 23:53:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=from : to : cc :
- subject : date : message-id : mime-version : content-transfer-encoding;
- s=corp-2023-03-30; bh=6/yNibWX7ahRZWcQODlUXQ3qID4H3EJI9yANYCcxC5k=;
- b=ADUlplamhhlVxstCxVHS4RVndYFhwn9Ihd41FE+ns8EsI80dFxqmign9pcFD2E3tAjyd
- GKuNL+HNc2DB0OLPLyblMiZz0Zr2MVTFlhlltWLE2S3M6f6RLw8CsN+5KgLvPtg6MBCc
- PxR4FBqZ+AuEd4iEB1zTH8hiYBHDaPkIcx56WPDM7REKF2GmcCmjOfb4WFSXPz8Hyhz+
- fyecX+0lN0H6//8mXtX8esmhWvi5LUGO4Og3+TRjwb+nVto9DgOUzweJQSrmsXdxNHlR
- r+y1VW6bWOatn7qyjfeMjQ3f0jzrfcG/bBKaBUwzKuGSRs86H5uc5MHhX4aPK3u6sgRE 4A== 
-Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta01.appoci.oracle.com [130.35.100.223])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3qpp8cbxqt-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 22 May 2023 23:53:49 +0000
-Received: from pps.filterd
- (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.19/8.17.1.19)
- with ESMTP id 34MMFJIh024394; Mon, 22 May 2023 23:53:49 GMT
-Received: from pps.reinject (localhost [127.0.0.1])
- by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
- 3qqk8tm62c-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 22 May 2023 23:53:49 +0000
-Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 34MNnwEf039666;
- Mon, 22 May 2023 23:53:48 GMT
-Received: from localhost
- (lidochen-ol8-1.allregionaliads.osdevelopmeniad.oraclevcn.com
- [100.100.250.72])
- by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id
- 3qqk8tm628-1; Mon, 22 May 2023 23:53:48 +0000
-From: Lidong Chen <lidong.chen@oracle.com>
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1q1NJQ-0006J6-Qv
+ for grub-devel@gnu.org; Tue, 23 May 2023 04:24:10 -0400
+Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ (No client certificate requested)
+ by dfw.source.kernel.org (Postfix) with ESMTPS id 24E4A62F31;
+ Tue, 23 May 2023 08:24:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E04CC433EF;
+ Tue, 23 May 2023 08:23:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
+ s=k20201202; t=1684830240;
+ bh=PQ6f2uJdcsQcNUrBBC4fraxyB+JP53KAZMkAwFQwalg=;
+ h=From:To:Cc:Subject:Date:From;
+ b=edV4UsNc5BZXTDX3mi1ChRTTxJT4AvfdJeLBszSniOOfrBRVjAWcq8HO9jNbQ5NAz
+ b9zZjRY1eM/pGGovl4JzDf0vgx6HLf0DPPxhx4bY/RYd76oVsYlm7a7F5DhLSXN+K9
+ erv9MYdlbtkMjm4B0TDkfBz4U5p/6daf++vh1uJIYhxGaEPNA3gWkpJAXixO0+kb1R
+ NVWsLw8b7Ys4nT3ilETBiW1ld3uwz/aukBNY2glY3WbubLuluiUZcto1bE8+iYTUCd
+ YwHOGcyoXPuzxsMcOrcE7r5qFz/3wdMCz2Emyva7pZlSG9aTmVtx6wE0DF8jsLKoym
+ T5SQXWYvPFY6w==
+From: Ard Biesheuvel <ardb@kernel.org>
 To: grub-devel@gnu.org
-Cc: daniel.kiper@oracle.com, mlewando@redhat.com, rharwood@pm.me,
- lidong.chen@oracle.com
-Subject: [PATCH 1/1] xfs: Fix issues found while fuzzing the XFS filesystem
-Date: Mon, 22 May 2023 23:53:48 +0000
-Message-Id: <20230522235348.936698-1-lidong.chen@oracle.com>
-X-Mailer: git-send-email 2.31.1
+Cc: Ard Biesheuvel <ardb@kernel.org>, Daniel Kiper <daniel.kiper@oracle.com>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v3 0/5] efi: Implement generic EFI boot for x86
+Date: Tue, 23 May 2023 10:23:50 +0200
+Message-Id: <20230523082355.690271-1-ardb@kernel.org>
+X-Mailer: git-send-email 2.39.2
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3135; i=ardb@kernel.org;
+ h=from:subject; bh=PQ6f2uJdcsQcNUrBBC4fraxyB+JP53KAZMkAwFQwalg=;
+ b=owGbwMvMwCFmkMcZplerG8N4Wi2JISWnQmT/l6D4Zv/fu+9P5tjkPGNh9xZ765U5vxjO9i3et
+ /lA5+ODHaUsDGIcDLJiiiwCs/++23l6olSt8yxZmDmsTCBDGLg4BWAiaUcZ/mlukw9tmeb8d3ab
+ U2KJvKiG6tXq2LvLqub+E1ySGFlxt5vhf05o0wo3s9jwrYn6JYX/+LSX6nY/eytovlxT78n91a+
+ YuAA=
+X-Developer-Key: i=ardb@kernel.org; a=openpgp;
+ fpr=F43D03328115A198C90016883D200E9CA6329909
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.254,Aquarius:18.0.957,Hydra:6.0.573,FMLib:17.11.176.26
- definitions=2023-05-22_18,2023-05-22_03,2023-05-22_02
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
- phishscore=0 mlxscore=0
- mlxlogscore=999 bulkscore=0 malwarescore=0 suspectscore=0 spamscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2304280000
- definitions=main-2305220201
-X-Proofpoint-ORIG-GUID: 4ARo52rVTVjKfOwOkVwMqoxVTNtGwUMe
-X-Proofpoint-GUID: 4ARo52rVTVjKfOwOkVwMqoxVTNtGwUMe
-Received-SPF: pass client-ip=205.220.177.32;
- envelope-from=lidong.chen@oracle.com; helo=mx0b-00069f02.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
+Received-SPF: pass client-ip=139.178.84.217; envelope-from=ardb@kernel.org;
+ helo=dfw.source.kernel.org
+X-Spam_score_int: -70
+X-Spam_score: -7.1
+X-Spam_bar: -------
+X-Spam_report: (-7.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_HI=-5, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -87,119 +65,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 May 2023 23:53:57 -0000
+X-List-Received-Date: Tue, 23 May 2023 08:24:10 -0000
 
-From: Darren Kenny <darren.kenny@oracle.com>
+Switch the i386-efi and x86_64-efi builds to the generic EFI loader,
+which enters the Linux kernel via the EFI stub and provides the initrd
+via the LoadFile2 protocol. This unifies x86 with other EFI
+architectures, and removes the dependency on the setup header and struct
+bootparams.
 
-While performing fuzz testing with XFS filesystem images with ASAN
-enabled, several issues were found where the memory accesses are made
-beyond the data that is allocated into the struct grub_xfs_data
-structure's data field.
+Do some preparatory cleanup first, so we no longer need to rely on the
+MS to SysV calling convention translation code.
 
-The existing stucture didn't store the size of the memory allocted into
-the buffer in the data field and had no way to check it. To resolve
-these issues, the data size is stored to enable accesses into the data
-buffer.
+Changes since v2:
+- rebase onto latest master, which has the Loongarch changes
+- retain Itanium support for now
+- simplify the fallback logic - attempt to load the image as usual, and
+  fallback on failure or if the image does not implement LoadFile2
 
-With these checks in place, the fuzzing corpus no longer cause any
-crashes.
+Changes since v1:
+- drop Itanium support, which is a maintenance burden as it shares the
+  EFI code with other architectures, but does not have a EFI stub in
+  Linux, and there is no way to test whether our changes break the boot
+  for it or not;
+- enable generic EFI for i386 as well
+- wire up the existing x86 code as a fallback for kernels that lack EFI
+  stub or LoadFile2 support. This removes the need for additional
+  changes to support v5.8 or older kernels.
 
-Signed-off-by: Darren Kenny <darren.kenny@oracle.com>
-Signed-off-by: Robbie Harwood <rharwood@pm.me>
-Signed-off-by: Marta Lewandowska <mlewando@redhat.com>
-Signed-off-by: Lidong Chen <lidong.chen@oracle.com>
----
- grub-core/fs/xfs.c | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+Cc: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: Glenn Washburn <development@efficientek.com>
 
-diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
-index d6de7f1a2..a0aaa3aa8 100644
---- a/grub-core/fs/xfs.c
-+++ b/grub-core/fs/xfs.c
-@@ -239,6 +239,7 @@ struct grub_fshelp_node
- 
- struct grub_xfs_data
- {
-+  grub_size_t datasize;
-   struct grub_xfs_sblock sblock;
-   grub_disk_t disk;
-   int pos;
-@@ -608,8 +609,20 @@ grub_xfs_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
-     }
-   else if (node->inode.format == XFS_INODE_FORMAT_EXT)
-     {
-+      grub_addr_t exts_end = 0;
-+      grub_addr_t data_end = 0;
-+
-       nrec = grub_be_to_cpu32 (node->inode.nextents);
-       exts = (struct grub_xfs_extent *) grub_xfs_inode_data(&node->inode);
-+
-+      if (grub_mul(sizeof(struct grub_xfs_extent), nrec, &exts_end) ||
-+	  grub_add((grub_addr_t)node->data, exts_end, &exts_end) ||
-+	  grub_add((grub_addr_t)node->data, node->data->datasize, &data_end) ||
-+	  exts_end > data_end)
-+        {
-+	  grub_error (GRUB_ERR_BAD_FS, "Invalid number of XFS exts");
-+	  return 0;
-+        }
-     }
-   else
-     {
-@@ -799,6 +812,12 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
- 	    grub_uint8_t *inopos = grub_xfs_inline_de_inopos(dir->data, de);
- 	    grub_uint8_t c;
- 
-+	    if ((inopos + (smallino?4:8)) >
-+		(grub_uint8_t*)dir + grub_xfs_fshelp_size(dir->data))
-+	      {
-+		return grub_error (GRUB_ERR_BAD_FS, "not a correct XFS inode");
-+	      }
-+
- 	    /* inopos might be unaligned.  */
- 	    if (smallino)
- 	      ino = (((grub_uint32_t) inopos[0]) << 24)
-@@ -825,6 +844,12 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
- 	    de->name[de->len] = c;
- 
- 	    de = grub_xfs_inline_next_de(dir->data, head, de);
-+
-+	    if ((grub_uint8_t*)de >= (grub_uint8_t*)dir + grub_xfs_fshelp_size(dir->data))
-+	      {
-+		return grub_error (GRUB_ERR_BAD_FS, "invalid XFS directory entry");
-+	      }
-+
- 	  }
- 	break;
-       }
-@@ -890,6 +915,10 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
- 		  }
- 
- 		filename = (char *)(direntry + 1);
-+		if (filename + direntry->len - 1 > (char *) tail)
-+		  {
-+		    return grub_error (GRUB_ERR_BAD_FS, "invalid XFS directory entry");
-+		  }
- 		/* The byte after the filename is for the filetype, padding, or
- 		   tag, which is not used by GRUB.  So it can be overwritten. */
- 		filename[direntry->len] = '\0';
-@@ -934,6 +963,8 @@ grub_xfs_mount (grub_disk_t disk)
-   if (!data)
-     return 0;
- 
-+  data->datasize = sizeof (struct grub_xfs_data);
-+
-   grub_dprintf("xfs", "Reading sb\n");
-   /* Read the superblock.  */
-   if (grub_disk_read (disk, 0, 0,
-@@ -955,6 +986,7 @@ grub_xfs_mount (grub_disk_t disk)
-   if (! data)
-     goto fail;
- 
-+  data->datasize = sz;
-   data->diropen.data = data;
-   data->diropen.ino = grub_be_to_cpu64(data->sblock.rootino);
-   data->diropen.inode_read = 1;
+Ard Biesheuvel (5):
+  efi: Make EFI PXE protocol methods non-callable
+  efi: Add calling convention annotation to all prototypes
+  efi: Drop all uses of efi_call_XX wrappers
+  efi: Remove x86_64 call wrappers
+  efi: Use generic EFI loader for x86_64 and i386
+
+ grub-core/Makefile.core.def           |   3 +-
+ grub-core/commands/acpi.c             |   8 +-
+ grub-core/commands/efi/efitextmode.c  |   8 +-
+ grub-core/commands/efi/lsefi.c        |   5 +-
+ grub-core/commands/efi/tpm.c          |  21 +-
+ grub-core/disk/efi/efidisk.c          |   7 +-
+ grub-core/kern/arm/efi/init.c         |  12 +-
+ grub-core/kern/efi/efi.c              |  56 +-
+ grub-core/kern/efi/init.c             |  15 +-
+ grub-core/kern/efi/mm.c               |  17 +-
+ grub-core/kern/i386/efi/tsc.c         |   2 +-
+ grub-core/kern/ia64/efi/init.c        |  14 +-
+ grub-core/kern/loongarch64/efi/init.c |  10 +-
+ grub-core/kern/x86_64/efi/callwrap.S  | 129 ----
+ grub-core/lib/efi/datetime.c          |   9 +-
+ grub-core/lib/efi/halt.c              |   4 +-
+ grub-core/lib/efi/relocator.c         |   6 +-
+ grub-core/loader/efi/appleloader.c    |   8 +-
+ grub-core/loader/efi/chainloader.c    |  20 +-
+ grub-core/loader/efi/linux.c          |  40 +-
+ grub-core/loader/i386/linux.c         |   8 +
+ grub-core/mmap/efi/mmap.c             |  16 +-
+ grub-core/net/drivers/efi/efinet.c    |  26 +-
+ grub-core/term/efi/console.c          |  29 +-
+ grub-core/term/efi/serial.c           |  18 +-
+ grub-core/video/efi_gop.c             |  18 +-
+ grub-core/video/efi_uga.c             |   8 +-
+ include/grub/efi/api.h                | 666 +++++++++-----------
+ include/grub/efi/efi.h                |   2 +-
+ include/grub/efi/tpm.h                | 149 +++--
+ 30 files changed, 600 insertions(+), 734 deletions(-)
+ delete mode 100644 grub-core/kern/x86_64/efi/callwrap.S
+
 -- 
-2.39.1
+2.39.2
 
 
