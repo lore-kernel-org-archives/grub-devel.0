@@ -1,41 +1,81 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q4li4-000697-7e
-	for mharc-grub-devel@gnu.org; Thu, 01 Jun 2023 13:03:36 -0400
+	id 1q4nNm-0002rO-Ta
+	for mharc-grub-devel@gnu.org; Thu, 01 Jun 2023 14:50:47 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1q4li2-00068s-Cl
- for grub-devel@gnu.org; Thu, 01 Jun 2023 13:03:34 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1q4li0-0004HB-DR
- for grub-devel@gnu.org; Thu, 01 Jun 2023 13:03:34 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:39150 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2189772AbjFARD3 (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 1 Jun 2023 19:03:29 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 1 Jun 2023 19:03:28 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Xiaotian Wu <wuxiaotian@loongson.cn>
-Cc: grub-devel@gnu.org, git@xen0n.name, chenhuacai@kernel.org
-Subject: Re: [PATCH] loongarch64: add relaxation support
-Message-ID: <20230601170328.ktcj2chtrx5xgwg6@tomti.i.net-space.pl>
-References: <20230525130519.12457-1-wuxiaotian@loongson.cn>
+ (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
+ id 1q4nNZ-0002p5-MP
+ for grub-devel@gnu.org; Thu, 01 Jun 2023 14:50:45 -0400
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
+ id 1q4nNS-0006FW-0b
+ for grub-devel@gnu.org; Thu, 01 Jun 2023 14:50:30 -0400
+Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
+ 351E47uG030625 for <grub-devel@gnu.org>; Thu, 1 Jun 2023 18:50:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=from : to : cc :
+ subject : date : message-id : mime-version : content-transfer-encoding;
+ s=corp-2023-03-30; bh=f9PKqrB7Ka+6RuOjFg3xczzDJ5o82JTcJhMBEA8lz/4=;
+ b=jNrTJYiHtocsCNGC79zLJE6CSmL5CescRHe0DCfLEJoeE3nYQnBZ/E4gbO8hHpwHaCpv
+ SxzE5fmHKKAQDk1ltlHSkExPhpyu/K8ZhaPUzKxTYTYZGlQFrdWwublT6Z6TY49mmcqn
+ uYzisTX/GSQ6bwXEHL919jddnQQ6DGXSfwABNX5shu2wMfk/xjGFzT+1f8+WLrWAZv4x
+ ddT7o5tPs4fm8GOTxZXC2rfFqONiHn1wSH0kZipENuGGkjxBS8tQdT4ED9e1Qo6kNNRV
+ xZ9/rmrzbQSK6eF8ohkjwqsw9ikzJooCoJTkdYSM/zHto5yZixVuAkxaB0hcC8x6/40p vA== 
+Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta02.appoci.oracle.com [147.154.114.232])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3qvhmesfpd-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Thu, 01 Jun 2023 18:50:21 +0000
+Received: from pps.filterd
+ (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (8.17.1.19/8.17.1.19)
+ with ESMTP id 351HE50T019715
+ for <grub-devel@gnu.org>; Thu, 1 Jun 2023 18:50:20 GMT
+Received: from pps.reinject (localhost [127.0.0.1])
+ by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
+ 3qu8a7uhf6-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Thu, 01 Jun 2023 18:50:20 +0000
+Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 351ImXYL021441
+ for <grub-devel@gnu.org>; Thu, 1 Jun 2023 18:50:20 GMT
+Received: from localhost
+ (lidochen-ol8-1.allregionaliads.osdevelopmeniad.oraclevcn.com
+ [100.100.250.72])
+ by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id
+ 3qu8a7uheg-1; Thu, 01 Jun 2023 18:50:20 +0000
+From: Lidong Chen <lidong.chen@oracle.com>
+To: grub-devel@gnu.org
+Cc: daniel.kiper@oracle.com, lidong.chen@oracle.com
+Subject: [PATCH 1/1] fs/udf: Fix out of bounds access
+Date: Thu,  1 Jun 2023 18:50:19 +0000
+Message-Id: <97ee94e6423f8128ee81c1d29dd38cb6caabe3c6.1685643940.git.lidong.chen@oracle.com>
+X-Mailer: git-send-email 2.31.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20230525130519.12457-1-wuxiaotian@loongson.cn>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.254,Aquarius:18.0.957,Hydra:6.0.573,FMLib:17.11.176.26
+ definitions=2023-06-01_08,2023-05-31_03,2023-05-22_02
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+ malwarescore=0 phishscore=0
+ bulkscore=0 adultscore=0 mlxscore=0 suspectscore=0 mlxlogscore=999
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2304280000
+ definitions=main-2306010163
+X-Proofpoint-ORIG-GUID: AgWQ_34MyY3HFxTsdwJvCUL_Ng6aavdk
+X-Proofpoint-GUID: AgWQ_34MyY3HFxTsdwJvCUL_Ng6aavdk
+Received-SPF: pass client-ip=205.220.177.32;
+ envelope-from=lidong.chen@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -48,119 +88,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Jun 2023 17:03:34 -0000
+X-List-Received-Date: Thu, 01 Jun 2023 18:50:45 -0000
 
-On Thu, May 25, 2023 at 09:05:20PM +0800, Xiaotian Wu wrote:
-> The toolchain for the loongarch architecture will contain a series of patches [1]
-> in the next release to add relaxation support for the LoongArch.
->
-> In order for the new toolchain to compile grub 2.12, support for relocation types
-> such as R_LARCH_B16, R_LARCH_B21 and R_LARCH_RELAX to be added.
+Implemented a boundary check before advancing the allocation
+descriptors pointer.
 
-s/to be added/have to be added/?
+Signed-off-by: Lidong Chen <lidong.chen@oracle.com>
+---
+ grub-core/fs/udf.c | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
-> [1]: https://sourceware.org/pipermail/binutils/2023-May/127539.html
->
-> Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
-> ---
->  grub-core/kern/loongarch64/dl.c        | 17 ++++++++++++++
->  grub-core/kern/loongarch64/dl_helper.c | 32 +++++++++++++++++++++++++-
->  include/grub/elf.h                     |  3 +++
->  include/grub/loongarch64/reloc.h       |  2 ++
->  util/grub-mkimagexx.c                  | 24 ++++++++++++++++++-
->  util/grub-module-verifier.c            |  3 +++
->  6 files changed, 79 insertions(+), 2 deletions(-)
->
-> diff --git a/grub-core/kern/loongarch64/dl.c b/grub-core/kern/loongarch64/dl.c
-> index 43080e72e..4341bf5e4 100644
-> --- a/grub-core/kern/loongarch64/dl.c
-> +++ b/grub-core/kern/loongarch64/dl.c
-> @@ -87,11 +87,28 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
->  	  }
->  	  break;
->  	case R_LARCH_MARK_LA:
-> +	case R_LARCH_RELAX:
->  	  break;
->  	case R_LARCH_SOP_PUSH_PCREL:
->  	case R_LARCH_SOP_PUSH_PLT_PCREL:
->  	  grub_loongarch64_sop_push (&stack, sym_addr - (grub_uint64_t)place);
->  	  break;
-> +	case R_LARCH_B16:
-> +	  {
-> +	    grub_uint32_t *abs_place = place;
-> +	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
-> +
-> +	    grub_loongarch64_b16 (abs_place, off);
-> +	  }
-> +	  break;
-> +	case R_LARCH_B21:
-> +	  {
-> +	    grub_uint32_t *abs_place = place;
-> +	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
-> +
-> +	    grub_loongarch64_b21 (abs_place, off);
-> +	  }
-> +	  break;
->  	case R_LARCH_B26:
->  	  {
->  	    grub_uint32_t *abs_place = place;
-> diff --git a/grub-core/kern/loongarch64/dl_helper.c b/grub-core/kern/loongarch64/dl_helper.c
-> index e8ec1219f..4d8d83a7e 100644
-> --- a/grub-core/kern/loongarch64/dl_helper.c
-> +++ b/grub-core/kern/loongarch64/dl_helper.c
-> @@ -200,12 +200,42 @@ grub_loongarch64_sop_32_s_0_10_10_16_s2 (grub_loongarch64_stack_t stack,
->    *place =(*place) | ((a >> 18) & 0x3ff);
->  }
->
-> +void grub_loongarch64_b16 (grub_uint32_t *place, grub_int64_t offset)
-> +{
-> +  grub_uint32_t val;
-> +  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfc0003ff);
-> +
-> +  grub_dprintf ("dl", "  reloc_b16 %p %c= 0x%llx\n",
-> +		place, offset > 0 ? '+' : '-',
-> +		offset < 0 ? (long long) -(unsigned long long) offset : offset);
+diff --git a/grub-core/fs/udf.c b/grub-core/fs/udf.c
+index 12e88ab62..2359222eb 100644
+--- a/grub-core/fs/udf.c
++++ b/grub-core/fs/udf.c
+@@ -458,6 +458,7 @@ grub_udf_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+   char *ptr;
+   grub_ssize_t len;
+   grub_disk_addr_t filebytes;
++  char *end_ptr;
+ 
+   switch (U16 (node->block.fe.tag.tag_ident))
+     {
+@@ -476,9 +477,17 @@ grub_udf_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+       return 0;
+     }
+ 
++  end_ptr = (char *) node + get_fshelp_size (node->data);
++
+   if ((U16 (node->block.fe.icbtag.flags) & GRUB_UDF_ICBTAG_FLAG_AD_MASK)
+       == GRUB_UDF_ICBTAG_FLAG_AD_SHORT)
+     {
++      if ((end_ptr - ptr) < (grub_ssize_t) sizeof (struct grub_udf_short_ad))
++	{
++	  grub_error (GRUB_ERR_BAD_FS, "corrupted UDF file system");
++	  return 0;
++	}
++
+       struct grub_udf_short_ad *ad = (struct grub_udf_short_ad *) ptr;
+ 
+       filebytes = fileblock * U32 (node->data->lvd.bsize);
+@@ -528,10 +537,23 @@ grub_udf_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+ 	  filebytes -= adlen;
+ 	  ad++;
+ 	  len -= sizeof (struct grub_udf_short_ad);
++
++	  if ((char *) ad >= end_ptr ||
++	      (end_ptr - (char *) ad) < (grub_ssize_t) sizeof (struct grub_udf_short_ad))
++	    {
++	      grub_error (GRUB_ERR_BAD_FS, "corrupted UDF file system");
++	      return 0;
++	    }
+ 	}
+     }
+   else
+     {
++      if ((end_ptr - ptr) < (grub_ssize_t) sizeof (struct grub_udf_long_ad))
++	{
++	  grub_error (GRUB_ERR_BAD_FS, "corrupted UDF file system");
++	  return 0;
++	}
++
+       struct grub_udf_long_ad *ad = (struct grub_udf_long_ad *) ptr;
+ 
+       filebytes = fileblock * U32 (node->data->lvd.bsize);
+@@ -583,6 +605,13 @@ grub_udf_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
+ 	  filebytes -= adlen;
+ 	  ad++;
+ 	  len -= sizeof (struct grub_udf_long_ad);
++
++	  if ((char *) ad >= end_ptr ||
++	      (end_ptr - (char *) ad) < (grub_ssize_t) sizeof (struct grub_udf_long_ad))
++	    {
++	      grub_error (GRUB_ERR_BAD_FS, "corrupted UDF file system");
++	      return 0;
++	    }
+ 	}
+     }
+ 
+@@ -602,6 +631,7 @@ grub_udf_read_file (grub_fshelp_node_t node,
+     case GRUB_UDF_ICBTAG_FLAG_AD_IN_ICB:
+       {
+ 	char *ptr;
++	char *end_ptr = (char *) node + get_fshelp_size (node->data);
+ 
+ 	ptr = ((U16 (node->block.fe.tag.tag_ident) == GRUB_UDF_TAG_IDENT_FE) ?
+ 	       ((char *) &node->block.fe.ext_attr[0]
+@@ -609,6 +639,12 @@ grub_udf_read_file (grub_fshelp_node_t node,
+ 	       ((char *) &node->block.efe.ext_attr[0]
+                 + U32 (node->block.efe.ext_attr_length)));
+ 
++	if (ptr > end_ptr || (ptr + pos) > end_ptr || (ptr + pos + len) > end_ptr)
++	  {
++	    grub_error (GRUB_ERR_BAD_FS, "corrupted UDF file system");
++	    return 0;
++	  }
++
+ 	grub_memcpy (buf, ptr + pos, len);
+ 
+ 	return len;
+-- 
+2.39.1
 
-Why do not use proper PRIxGRUB_INT64_T, etc. format specifiers? Then probably
-you can drop these strange casts. Or at least cast to grub_* types. If both
-do not work please add a comment why these casts are needed.
-
-> +  val = ((offset >> 2) & 0xffff) << 10;
-> +
-> +  *place &= insmask;
-> +  *place |= grub_cpu_to_le32 (val) & ~insmask;
-> +}
-> +
-> +void grub_loongarch64_b21 (grub_uint32_t *place, grub_int64_t offset)
-> +{
-> +  grub_uint32_t val;
-> +  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfc0003e0);
-> +
-> +  grub_dprintf ("dl", "  reloc_b21 %p %c= 0x%llx\n",
-> +		place, offset > 0 ? '+' : '-',
-> +		offset < 0 ? (long long) -(unsigned long long) offset : offset);
-
-Ditto and below please...
-
-> +  val = ((offset >> 18) & 0x1f) | (((offset >> 2) & 0xffff) << 10);
-
-Please define constants where possible. If not please add a comment what is
-happening here and what these values mean. These kind of problems should
-be fixed everywhere in this patch.
-
-> +  *place &= insmask;
-> +  *place |= grub_cpu_to_le32 (val) & ~insmask;
-> +}
-> +
->  void grub_loongarch64_b26 (grub_uint32_t *place, grub_int64_t offset)
->  {
->    grub_uint32_t val;
->    const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfc000000);
->
-> -  grub_dprintf ("dl", "  reloc_xxxx64 %p %c= 0x%llx\n",
-> +  grub_dprintf ("dl", "  reloc_b26 %p %c= 0x%llx\n",
->  		place, offset > 0 ? '+' : '-',
->  		offset < 0 ? (long long) -(unsigned long long) offset : offset);
-
-Daniel
 
