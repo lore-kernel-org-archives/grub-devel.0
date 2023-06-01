@@ -1,40 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q42tw-0000hY-Cm
-	for mharc-grub-devel@gnu.org; Tue, 30 May 2023 13:12:52 -0400
+	id 1q4Xrb-0002kp-8E
+	for mharc-grub-devel@gnu.org; Wed, 31 May 2023 22:16:31 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1q42tu-0000gv-Sy
- for grub-devel@gnu.org; Tue, 30 May 2023 13:12:50 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1q42ts-0000Xj-RE
- for grub-devel@gnu.org; Tue, 30 May 2023 13:12:50 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:59854 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2142972AbjE3RMp (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 30 May 2023 19:12:45 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Tue, 30 May 2023 19:12:44 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Oliver Steffen <osteffen@redhat.com>
-Cc: grub-devel@gnu.org, Gerd Hoffmann <kraxel@redhat.com>
-Subject: Re: [PATCH v9 00/11] Add basic Boot Loader Interface support
-Message-ID: <20230530171244.nexevhqtxqnoe2ak@tomti.i.net-space.pl>
-References: <20230526113552.555635-1-osteffen@redhat.com>
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1q4XrZ-0002kZ-CX
+ for grub-devel@gnu.org; Wed, 31 May 2023 22:16:29 -0400
+Received: from mail-qv1-xf29.google.com ([2607:f8b0:4864:20::f29])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1q4XrW-0006gX-QF
+ for grub-devel@gnu.org; Wed, 31 May 2023 22:16:29 -0400
+Received: by mail-qv1-xf29.google.com with SMTP id
+ 6a1803df08f44-6260de7cfaeso3939356d6.2
+ for <grub-devel@gnu.org>; Wed, 31 May 2023 19:16:25 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1685585784;
+ x=1688177784; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=NJmcr+yDaDNsnFcoKbxj7W9y/W3fzbBcUrg4Lsm6bVc=;
+ b=VjwioQO3n2hEeUETkJ/cHn+T6AuWkX1q35XcRDaMYs48R2/hVv8vEx7ZTi6wsG4UrA
+ 2CIBiEBug/FJofoDRsIMWpjbkn249FtfbkTCN8eXWHhBJRFWfjmo9KBoD8j/pND5PuOp
+ 78ZnWnDzeC1WlnOuthzHxwtidnVDy+Bvhj9NsB/t6rNCwdikOLC4evYC192MJ8cPi4N1
+ api08TieaOxHigBSkTGr8y9hazi2+wjI27u/rKlbXCtlk8oJFW0TCwJVBQOLKDtmNOHn
+ u9vxAdqKVQxLD1nYbHur1t49NK2/KGsJ9dwypv6jyRPkg0FsQ2JXIl3qckbdcfFBrCuY
+ 2vJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20221208; t=1685585784; x=1688177784;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=NJmcr+yDaDNsnFcoKbxj7W9y/W3fzbBcUrg4Lsm6bVc=;
+ b=XHDBZvLDxQ1t+LE0ur9KShvqVYibswmuUUADDXy2EiP7BHXGWNhROupRS/eahRqcrk
+ eaWaee98sNNV9mifzHQRfLapEicLQ0tlKIawxkhMoWsDPRaFw5tKGNEEesVMIzFTfHUV
+ uPIHw1pCKWzMGgTIT6xKXJOMfq531Z+mRVxW7LezXhHKG1o3AUG/Z8S7yRwjDqCcAUQN
+ 8VXRgeLdomy15Jkxz5tI/+US4cG2jhke/9z7dU1b9dK0siqFs4uCTbRcVsDDOcgpf2sH
+ sbEmL2AqdXhtoYx+eMQ+FtnVJLvn57AFIDI9k7xq8Hm6Acdqm9PVxarZ6MqreAISh2V2
+ 5tqg==
+X-Gm-Message-State: AC+VfDwrRF9dIY/YcxYF37ywXSOzUfMmMXMw60S3/4UKWlAppogti4wQ
+ H8LNDW48Jo8H0Cd7R0cLmnMCswJD09N+f+x9EuM=
+X-Google-Smtp-Source: ACHHUZ6d9jbnUS4UwZccTzGFVWRLXTCtlbDJ6t6W0umstkuuN3E7NgTFrXjiHmXC/DG32p1vOVGAEQ==
+X-Received: by 2002:ad4:4ea1:0:b0:626:c42:c2fd with SMTP id
+ ed1-20020ad44ea1000000b006260c42c2fdmr9238350qvb.19.1685585783883; 
+ Wed, 31 May 2023 19:16:23 -0700 (PDT)
+Received: from localhost.localdomain ([199.58.83.12])
+ by smtp.gmail.com with ESMTPSA id
+ ea4-20020ad458a4000000b006238c53744dsm4593520qvb.62.2023.05.31.19.16.21
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 31 May 2023 19:16:22 -0700 (PDT)
+From: Glenn Washburn <development@efficientek.com>
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Peter Jones <pjones@redhat.com>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v2] gdb: Add gdbinfo command for printing the load address of
+ the EFI application
+Date: Wed, 31 May 2023 21:15:28 -0500
+Message-Id: <20230601021528.115675-1-development@efficientek.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20230526113552.555635-1-osteffen@redhat.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f29;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf29.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -48,166 +81,259 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 May 2023 17:12:51 -0000
+X-List-Received-Date: Thu, 01 Jun 2023 02:16:29 -0000
 
-On Fri, May 26, 2023 at 01:35:41PM +0200, Oliver Steffen wrote:
-> This is a step towards supporting unified kernel images (UKI) in Grub.
->
-> Add a new module named bli.  It implements a small but quite useful part
-> of the Boot Loader Interface [0].  This interface uses EFI variables for
-> communication between the boot loader and the operating system.
->
-> This module sets two EFI variables under the vendor GUID
-> 4a67b082-0a4c-41cf-b6c7-440b29bb8c4f:
->
-> - LoaderInfo: contains GRUB + <version number>.
->   This allows the running operating system to identify the boot loader
->   used during boot.
->
-> - LoaderDevicePartUUID: contains the partition UUID of the
->   EFI System Partition (ESP). This is used by
->   systemd-gpt-auto-generator [1] to find the root partitions (and
->   others too), via partition type IDs [2]. This is especially useful for
->   UKIs, where the kernel command line is fixed and usually does not
->   contain any information about the root partition.
->
-> This module is only available on EFI platforms.
->
-> This series also unifies the GUID implementations and introduces a
-> printf format specifier for them: %pG.
->
-> [0] https://systemd.io/BOOT_LOADER_INTERFACE/
-> [1] https://www.freedesktop.org/software/systemd/man/systemd-gpt-auto-generator.html
-> [2] https://uapi-group.org/specifications/specs/discoverable_partitions_specification/
->
-> v9:
-> - Rebase to latest master branch
-> - Fix error handling in bli.c: get_part_uuid()
->   And with that fix the NULL pointer issue discovered by Coverity
-> - Add NULL checks to grub_device_close() and grub_disk_close()
->   These are not strictly needed anymore with the changed error handling
->   in get_part_uuid().
->   I leave the fate of this patch at the maintainer's discretion.
->
-> v8:
-> - https://mail.gnu.org/archive/html/grub-devel/2023-05/msg00128.html
-> - Rebase to latest master branch
-> - Fix the documentation build (I hope)
-> - Fix build on arm
-> - Make more grub_guid instances 'static'
-> - Move endian conversion back out of the grub_guid printf code
->
-> v7:
-> - https://mail.gnu.org/archive/html/grub-devel/2023-05/msg00005.html
-> - Add a "Modules" chapter to the documentation and describe the bli
->   module there
-> - Reword some section headings in the documentation
->
-> v6:
-> - https://mail.gnu.org/archive/html/grub-devel/2023-04/msg00068.html
-> - Initialize the Boot Loader Interface on module load and remove the bli
->   command.
-> - Extract code for grub_efi_set_variable_to_string()
-> - Improve error messages in the bli module
-> - Improve GUID printing code
->
-> v5:
-> - https://mail.gnu.org/archive/html/grub-devel/2023-03/msg00120.html
-> - Replace more grub_*_guid with the new grub_guid struct
->
-> v4:
-> - https://mail.gnu.org/archive/html/grub-devel/2023-03/msg00058.html
-> - Place grub_utf8_to_utf16_alloc() in kern/misc.c and use it in kern/efi.c
-> - bli: rework partition GUID code, improve error reporting
-> - Add documentation for the bli module
-> - Address other comments
->
-> v3:
-> - https://mail.gnu.org/archive/html/grub-devel/2023-03/msg00008.html
-> - Unify GUID implementations for GPT and EFI
-> - Add printf format specifier for GUIDs, drop guid print function from
->   v2.
-> - WIP/Please comment: Started extracting utf8->utf16 code.  Where should
->   this go?
-> - Address other comments
->
-> v2:
-> - https://mail.gnu.org/archive/html/grub-devel/2023-02/msg00099.html
-> - Addressed comments from Daniel
-> - Added a print function for gpt guids`
-> - Added integer overflow check in UTF16 conversion
-> - Added config drop-in file that loads the module on EFI
->
-> v1:
-> - https://mail.gnu.org/archive/html/grub-devel/2023-01/msg00104.html
->
->
-> Oliver Steffen (11):
->   efi: Add grub_efi_set_variable_with_attributes()
->   Unify GUID types
->   kern/misc: Add a format specifier GUIDs
->   grub-core: Make use of guid printf format specifier
->   types.h: Add GRUB_SSIZE_MAX
->   kern/misc, kern/efi: Extract UTF-8 to UTF-16 code
->   efi: Add grub_efi_set_variable_to_string()
->   docs: Reword section headings
->   kern: check for NULL when closing devices and disks
->   Add a module for the Boot Loader Interface
->   util/grub.d: Activate bli module on EFI
->
->  Makefile.util.def                    |   6 ++
->  docs/grub.texi                       |  43 +++++++---
->  grub-core/Makefile.core.def          |   6 ++
->  grub-core/commands/acpi.c            |   4 +-
->  grub-core/commands/bli.c             | 122 +++++++++++++++++++++++++++
->  grub-core/commands/efi/efifwsetup.c  |   4 +-
->  grub-core/commands/efi/loadbios.c    |  14 +--
->  grub-core/commands/efi/lsefi.c       |  17 +---
->  grub-core/commands/efi/lsefisystab.c |  10 +--
->  grub-core/commands/efi/lssal.c       |   4 +-
->  grub-core/commands/efi/smbios.c      |  12 +--
->  grub-core/commands/efi/tpm.c         |   6 +-
->  grub-core/commands/probe.c           |  14 ++-
->  grub-core/disk/efi/efidisk.c         |   4 +-
->  grub-core/disk/ldm.c                 |   2 +-
->  grub-core/efiemu/i386/pc/cfgtables.c |   6 +-
->  grub-core/efiemu/main.c              |   4 +-
->  grub-core/efiemu/runtime/efiemu.c    |  14 +--
->  grub-core/kern/device.c              |   3 +
->  grub-core/kern/disk.c                |   4 +
->  grub-core/kern/efi/acpi.c            |  12 +--
->  grub-core/kern/efi/efi.c             | 109 ++++++++++++------------
->  grub-core/kern/efi/fdt.c             |   2 +-
->  grub-core/kern/efi/init.c            |   2 +-
->  grub-core/kern/efi/sb.c              |   4 +-
->  grub-core/kern/misc.c                | 113 ++++++++++++++++++++-----
->  grub-core/loader/efi/fdt.c           |   2 +-
->  grub-core/loader/efi/linux.c         |   4 +-
->  grub-core/loader/i386/xnu.c          |  13 +--
->  grub-core/loader/ia64/efi/linux.c    |   2 +-
->  grub-core/net/drivers/efi/efinet.c   |   4 +-
->  grub-core/partmap/gpt.c              |   4 +-
->  grub-core/term/efi/console.c         |   2 +-
->  grub-core/term/efi/serial.c          |   2 +-
->  grub-core/video/efi_gop.c            |   8 +-
->  grub-core/video/efi_uga.c            |   2 +-
->  include/grub/efi/api.h               |  69 ++++++---------
->  include/grub/efi/efi.h               |  23 +++--
->  include/grub/efiemu/efiemu.h         |  10 +--
->  include/grub/efiemu/runtime.h        |   2 +-
->  include/grub/gpt_partition.h         |  13 +--
->  include/grub/misc.h                  |   3 +
->  include/grub/types.h                 |  11 +++
->  util/grub-install.c                  |   2 +-
->  util/grub-probe.c                    |   2 +-
->  util/grub.d/25_bli.in                |  24 ++++++
->  46 files changed, 487 insertions(+), 256 deletions(-)
->  create mode 100644 grub-core/commands/bli.c
->  create mode 100644 util/grub.d/25_bli.in
+EFI firmware determines where to load the GRUB EFI at runtime, and so the
+addresses of debug symbols are not known ahead of time. There is a command
+defined in the gdb_grub script which will load the debug symbols at the
+appropriate addresses, if given given the application load address for GRUB.
+So add a command named "gdbinfo" to allow the user to print this GDB command
+string with the application load address on-demand. For the outputted GDB
+command to have any effect when entered into a GDB session, GDB should have
+been started with the script as an argument to the -x option or sourced into
+an active GDB session before running the outputted command.
 
-For all the patches Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
+Documentation for the gdbinfo command is also added.
 
-Thank you for adding this feature!
+Co-developed-by: Peter Jones <pjones@redhat.com>
+Signed-off-by: Peter Jones <pjones@redhat.com>
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+Range-diff against v1:
+1:  1d438175061f ! 1:  24106a4ff806 gdb: Add gdbinfo command for printing the load address of the EFI application
+    @@ grub-core/kern/efi/init.c: grub_addr_t grub_modbase;
+           messages.  */
+        grub_console_init ();
+     @@ grub-core/kern/efi/init.c: grub_efi_init (void)
+    - 	      0, 0, 0, NULL);
+    +   grub_efi_system_table->boot_services->set_watchdog_timer (0, 0, 0, NULL);
+      
+        grub_efidisk_init ();
+     +
+    @@ include/grub/efi/debug.h (new)
+     +#endif /* ! GRUB_EFI_DEBUG_HEADER */
+     
+      ## include/grub/efi/efi.h ##
+    -@@ include/grub/efi/efi.h: grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
+    +@@ include/grub/efi/efi.h: grub_err_t grub_arch_efi_linux_load_image_header(grub_file_t file,
+    + grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
+                                                 char *args);
+    - #endif
+      
+     -grub_addr_t grub_efi_modules_addr (void);
+     +grub_addr_t grub_efi_section_addr (const char *section);
 
-Daniel
+ docs/grub.texi              | 13 ++++++++++++
+ grub-core/Makefile.core.def |  1 +
+ grub-core/kern/efi/debug.c  | 38 ++++++++++++++++++++++++++++++++++
+ grub-core/kern/efi/efi.c    |  4 ++--
+ grub-core/kern/efi/init.c   |  5 ++++-
+ include/grub/efi/debug.h    | 41 +++++++++++++++++++++++++++++++++++++
+ include/grub/efi/efi.h      |  2 +-
+ 7 files changed, 100 insertions(+), 4 deletions(-)
+ create mode 100644 grub-core/kern/efi/debug.c
+ create mode 100644 include/grub/efi/debug.h
+
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 7ab1e0ab40ef..5fb074f66869 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -4301,6 +4301,7 @@ you forget a command, you can run the command @command{help}
+ * export::                      Export an environment variable
+ * false::                       Do nothing, unsuccessfully
+ * fwsetup::                     Reboot into the firmware setup menu
++* gdbinfo::                     Provide info for debugging with GDB
+ * gettext::                     Translate a string
+ * gptsync::                     Fill an MBR based on GPT entries
+ * halt::                        Shut down your computer
+@@ -4833,6 +4834,18 @@ exit successfully if so.
+ @end deffn
+ 
+ 
++@node gdbinfo
++@subsection gdbinfo
++
++@deffn Command gdbinfo
++Output text to be used as a GDB command for a GDB session using the gdb_grub
++script and attached to a running GRUB instance. The GDB command that is
++output will tell GDB how to load debugging symbols to their proper runtime
++address. Currently this is only available for EFI platforms. See the Debugging
++in the developer documentation for more information.
++@end deffn
++
++
+ @node gettext
+ @subsection gettext
+ 
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 04549e868591..784f0a2136c2 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -211,6 +211,7 @@ kernel = {
+ 
+   efi = disk/efi/efidisk.c;
+   efi = kern/efi/efi.c;
++  efi = kern/efi/debug.c;
+   efi = kern/efi/init.c;
+   efi = kern/efi/mm.c;
+   efi = term/efi/console.c;
+diff --git a/grub-core/kern/efi/debug.c b/grub-core/kern/efi/debug.c
+new file mode 100644
+index 000000000000..506ad90dca06
+--- /dev/null
++++ b/grub-core/kern/efi/debug.c
+@@ -0,0 +1,38 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++/* debug.c - aides for debugging the EFI application */
++
++#include <grub/efi/debug.h>
++#include <grub/command.h>
++#include <grub/i18n.h>
++
++static grub_err_t
++grub_cmd_gdbinfo (struct grub_command *cmd __attribute__ ((unused)),
++		  int argc __attribute__ ((unused)),
++		  char **args __attribute__ ((unused)))
++{
++  grub_efi_print_gdb_info ();
++  return 0;
++}
++
++void
++grub_efi_register_debug_commands (void)
++{
++  grub_register_command_lockdown ("gdbinfo", grub_cmd_gdbinfo, 0,
++				  N_("Print infomation useful for GDB debugging"));
++}
+diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+index 0e1ccf65ad2e..974fed8cb55c 100644
+--- a/grub-core/kern/efi/efi.c
++++ b/grub-core/kern/efi/efi.c
+@@ -303,7 +303,7 @@ grub_efi_get_variable (const char *var, const grub_efi_guid_t *guid,
+ /* Search the mods section from the PE32/PE32+ image. This code uses
+    a PE32 header, but should work with PE32+ as well.  */
+ grub_addr_t
+-grub_efi_modules_addr (void)
++grub_efi_section_addr (const char *section_name)
+ {
+   grub_efi_loaded_image_t *image;
+   struct grub_msdos_image_header *header;
+@@ -332,7 +332,7 @@ grub_efi_modules_addr (void)
+        i < coff_header->num_sections;
+        i++, section++)
+     {
+-      if (grub_strcmp (section->name, "mods") == 0)
++      if (grub_strcmp (section->name, section_name) == 0)
+ 	break;
+     }
+ 
+diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
+index e873ef5298ff..ae8c2e1e499b 100644
+--- a/grub-core/kern/efi/init.c
++++ b/grub-core/kern/efi/init.c
+@@ -19,6 +19,7 @@
+ 
+ #include <grub/efi/efi.h>
+ #include <grub/efi/console.h>
++#include <grub/efi/debug.h>
+ #include <grub/efi/disk.h>
+ #include <grub/efi/sb.h>
+ #include <grub/lockdown.h>
+@@ -104,7 +105,7 @@ grub_addr_t grub_modbase;
+ void
+ grub_efi_init (void)
+ {
+-  grub_modbase = grub_efi_modules_addr ();
++  grub_modbase = grub_efi_section_addr ("mods");
+   /* First of all, initialize the console so that GRUB can display
+      messages.  */
+   grub_console_init ();
+@@ -127,6 +128,8 @@ grub_efi_init (void)
+   grub_efi_system_table->boot_services->set_watchdog_timer (0, 0, 0, NULL);
+ 
+   grub_efidisk_init ();
++
++  grub_efi_register_debug_commands ();
+ }
+ 
+ void (*grub_efi_net_config) (grub_efi_handle_t hnd,
+diff --git a/include/grub/efi/debug.h b/include/grub/efi/debug.h
+new file mode 100644
+index 000000000000..c2d2a03b06f1
+--- /dev/null
++++ b/include/grub/efi/debug.h
+@@ -0,0 +1,41 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2022  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++/* debug.h - declare variables and functions for EFI debugging support */
++
++#ifndef GRUB_EFI_DEBUG_HEADER
++#define GRUB_EFI_DEBUG_HEADER	1
++
++#include <grub/efi/efi.h>
++#include <grub/misc.h>
++
++
++void grub_efi_register_debug_commands (void);
++
++static inline void
++grub_efi_print_gdb_info (void)
++{
++  grub_addr_t text;
++
++  text = grub_efi_section_addr (".text");
++  if (!text)
++    return;
++
++  grub_printf ("dynamic_load_symbols %p\n", (void *)text);
++}
++
++#endif /* ! GRUB_EFI_DEBUG_HEADER */
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index 7071b8dc9783..5ec5af71eeb6 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -127,7 +127,7 @@ grub_err_t grub_arch_efi_linux_load_image_header(grub_file_t file,
+ grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
+                                            char *args);
+ 
+-grub_addr_t grub_efi_modules_addr (void);
++grub_addr_t grub_efi_section_addr (const char *section);
+ 
+ void grub_efi_mm_init (void);
+ void grub_efi_mm_fini (void);
+-- 
+2.34.1
+
 
