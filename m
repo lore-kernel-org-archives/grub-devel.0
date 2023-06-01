@@ -1,68 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q4Xrb-0002kp-8E
-	for mharc-grub-devel@gnu.org; Wed, 31 May 2023 22:16:31 -0400
+	id 1q4Zkc-0007el-5z
+	for mharc-grub-devel@gnu.org; Thu, 01 Jun 2023 00:17:26 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1q4XrZ-0002kZ-CX
- for grub-devel@gnu.org; Wed, 31 May 2023 22:16:29 -0400
-Received: from mail-qv1-xf29.google.com ([2607:f8b0:4864:20::f29])
+ id 1q4Zka-0007eO-DD
+ for grub-devel@gnu.org; Thu, 01 Jun 2023 00:17:24 -0400
+Received: from mail-qt1-x834.google.com ([2607:f8b0:4864:20::834])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1q4XrW-0006gX-QF
- for grub-devel@gnu.org; Wed, 31 May 2023 22:16:29 -0400
-Received: by mail-qv1-xf29.google.com with SMTP id
- 6a1803df08f44-6260de7cfaeso3939356d6.2
- for <grub-devel@gnu.org>; Wed, 31 May 2023 19:16:25 -0700 (PDT)
+ id 1q4ZkY-0006Dy-5y
+ for grub-devel@gnu.org; Thu, 01 Jun 2023 00:17:24 -0400
+Received: by mail-qt1-x834.google.com with SMTP id
+ d75a77b69052e-3f8008cb772so2832491cf.3
+ for <grub-devel@gnu.org>; Wed, 31 May 2023 21:17:21 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1685585784;
- x=1688177784; 
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1685593040;
+ x=1688185040; 
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=NJmcr+yDaDNsnFcoKbxj7W9y/W3fzbBcUrg4Lsm6bVc=;
- b=VjwioQO3n2hEeUETkJ/cHn+T6AuWkX1q35XcRDaMYs48R2/hVv8vEx7ZTi6wsG4UrA
- 2CIBiEBug/FJofoDRsIMWpjbkn249FtfbkTCN8eXWHhBJRFWfjmo9KBoD8j/pND5PuOp
- 78ZnWnDzeC1WlnOuthzHxwtidnVDy+Bvhj9NsB/t6rNCwdikOLC4evYC192MJ8cPi4N1
- api08TieaOxHigBSkTGr8y9hazi2+wjI27u/rKlbXCtlk8oJFW0TCwJVBQOLKDtmNOHn
- u9vxAdqKVQxLD1nYbHur1t49NK2/KGsJ9dwypv6jyRPkg0FsQ2JXIl3qckbdcfFBrCuY
- 2vJg==
+ bh=ToTmKd4mZ0dv21AUDtkyaULL4mtNq1VttlRke7p+vCw=;
+ b=p+RJ2/3ffRAZsAlvTZiuwdHsqkjFuuM0MLV+uCYqy0s4v3t/Uy8lwH/vYixX26Mcy8
+ JzHTNImabDCj8o8Ep4PpdkHJiOJPnAnZjA5w8WjZzpSciBkTeyxUl0nyYHsSFcWzO3Bc
+ Qqn5gdYeeX3lEPi/2RiqZMhJ/Ktfcod2yclu9Sz5kpej8LMaLpHckQzU1tZqNonNtN1H
+ qMrSyfETxmapJWMCRam2Yx6mt4KPiw4Fk5wrAuvZBiWucQ8GTfqquKTtxHR4g9VX6MvD
+ EHq0vKZgY+o0TN37gHI5HMdxC95Z2eU2Aw8naoXMVgz1Oz+c6oXfgxNCQ1vASrdTWP40
+ GGJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1685585784; x=1688177784;
+ d=1e100.net; s=20221208; t=1685593040; x=1688185040;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=NJmcr+yDaDNsnFcoKbxj7W9y/W3fzbBcUrg4Lsm6bVc=;
- b=XHDBZvLDxQ1t+LE0ur9KShvqVYibswmuUUADDXy2EiP7BHXGWNhROupRS/eahRqcrk
- eaWaee98sNNV9mifzHQRfLapEicLQ0tlKIawxkhMoWsDPRaFw5tKGNEEesVMIzFTfHUV
- uPIHw1pCKWzMGgTIT6xKXJOMfq531Z+mRVxW7LezXhHKG1o3AUG/Z8S7yRwjDqCcAUQN
- 8VXRgeLdomy15Jkxz5tI/+US4cG2jhke/9z7dU1b9dK0siqFs4uCTbRcVsDDOcgpf2sH
- sbEmL2AqdXhtoYx+eMQ+FtnVJLvn57AFIDI9k7xq8Hm6Acdqm9PVxarZ6MqreAISh2V2
- 5tqg==
-X-Gm-Message-State: AC+VfDwrRF9dIY/YcxYF37ywXSOzUfMmMXMw60S3/4UKWlAppogti4wQ
- H8LNDW48Jo8H0Cd7R0cLmnMCswJD09N+f+x9EuM=
-X-Google-Smtp-Source: ACHHUZ6d9jbnUS4UwZccTzGFVWRLXTCtlbDJ6t6W0umstkuuN3E7NgTFrXjiHmXC/DG32p1vOVGAEQ==
-X-Received: by 2002:ad4:4ea1:0:b0:626:c42:c2fd with SMTP id
- ed1-20020ad44ea1000000b006260c42c2fdmr9238350qvb.19.1685585783883; 
- Wed, 31 May 2023 19:16:23 -0700 (PDT)
+ bh=ToTmKd4mZ0dv21AUDtkyaULL4mtNq1VttlRke7p+vCw=;
+ b=MhYZSEjDSLYmR6AMDMapvoVJXFq8iygoDqczdHqkCCEtGBFsgfkmlHfE3z/maptJpx
+ CNGa53UVvm2YsbfoN20KBX+AcWEUV0Fy5qDQjm2GGBnvPAiahLZk9dBJpnVwtM4RE9+e
+ dcrfnDxAL4PT+P38VFF3Pl1QajKeLNGHuJIgds1w0qSVQKRYSENilaAJZKHy69oS7vNj
+ 2U6kfrqIw955vqQB1v8Soomr2m7JW/47mrZLfIVrqfURCn7OmLvsVPmfsBnduapnRREH
+ Ij0LKTXxRnF2CegXXyhf8AvDo7ZleM5q8bbdwzq68j42HQE81nkp0HEU3Ju+N1tjXPr2
+ uVqg==
+X-Gm-Message-State: AC+VfDzU1gZzNehsBmA8P26kHHrpaXGWS2LCtju+re+lq7id5yx8K74E
+ kwZdbCzHvnF3O+BLv9oBperqnpCqbz9oX8biaQc=
+X-Google-Smtp-Source: ACHHUZ7BpHSzwWkEkzIEgIXQyXwlJBJPkdrSCNzhOHxzNg9VYZTswYtxtcfnlyx9gpOV4AInj3lRuA==
+X-Received: by 2002:a05:622a:1aa4:b0:3f6:a965:3359 with SMTP id
+ s36-20020a05622a1aa400b003f6a9653359mr9602579qtc.47.1685593040305; 
+ Wed, 31 May 2023 21:17:20 -0700 (PDT)
 Received: from localhost.localdomain ([199.58.83.12])
  by smtp.gmail.com with ESMTPSA id
- ea4-20020ad458a4000000b006238c53744dsm4593520qvb.62.2023.05.31.19.16.21
+ j29-20020ac84c9d000000b003f38aabb88asm6966908qtv.20.2023.05.31.21.17.18
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 31 May 2023 19:16:22 -0700 (PDT)
+ Wed, 31 May 2023 21:17:19 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
-Cc: Peter Jones <pjones@redhat.com>,
+Cc: Ard Biesheuvel <ardb@kernel.org>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v2] gdb: Add gdbinfo command for printing the load address of
- the EFI application
-Date: Wed, 31 May 2023 21:15:28 -0500
-Message-Id: <20230601021528.115675-1-development@efficientek.com>
+Subject: [PATCH v2 0/2] EFI chainloader improvement
+Date: Wed, 31 May 2023 23:16:24 -0500
+Message-Id: <cover.1685592596.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f29;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf29.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::834;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x834.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -81,258 +80,133 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Jun 2023 02:16:29 -0000
+X-List-Received-Date: Thu, 01 Jun 2023 04:17:24 -0000
 
-EFI firmware determines where to load the GRUB EFI at runtime, and so the
-addresses of debug symbols are not known ahead of time. There is a command
-defined in the gdb_grub script which will load the debug symbols at the
-appropriate addresses, if given given the application load address for GRUB.
-So add a command named "gdbinfo" to allow the user to print this GDB command
-string with the application load address on-demand. For the outputted GDB
-command to have any effect when entered into a GDB session, GDB should have
-been started with the script as an argument to the -x option or sourced into
-an active GDB session before running the outputted command.
+Changes since v1:
+ * Rebase onto latest master
+ * Change logic: The device path argument to image load changed back to the way
+   it was originally where the argument is set to the device path that $root
+   resolves to. If $root does not resolve or is not a device, the argument
+   will be NULL as allowed for in the spec. By setting $root to the device of
+   the chainloaded file, v1 behavior can be had. So this is more versatile
+   behavior.
+ * Minor rewording of metadata.
 
-Documentation for the gdbinfo command is also added.
+This series improves the EFI chainloader. I've noticed for a while now that
+chainloading would fail when root=memdisk. It didn't really make sense because
+I was specifying the image to chainload as device+path, so why would it care
+about what my root was. But I noticed that if I changed the root to the device
+the image file was located on, then chainloading worked. The second patch
+fixes this by removing some previous assumptions that I don't believe are
+valid (eg. that LoadImage needs a valid device path).
 
-Co-developed-by: Peter Jones <pjones@redhat.com>
-Signed-off-by: Peter Jones <pjones@redhat.com>
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
+Glenn
+
+Glenn Washburn (2):
+  docs: Document extra arguments to chainloader on EFI
+  efi/chainloader: Do not require a $root visible to EFI firmware when
+    chainloading
+
+ docs/grub.texi                     |  7 +++++--
+ grub-core/loader/efi/chainloader.c | 28 +++++++++++++---------------
+ 2 files changed, 18 insertions(+), 17 deletions(-)
+
 Range-diff against v1:
-1:  1d438175061f ! 1:  24106a4ff806 gdb: Add gdbinfo command for printing the load address of the EFI application
-    @@ grub-core/kern/efi/init.c: grub_addr_t grub_modbase;
-           messages.  */
-        grub_console_init ();
-     @@ grub-core/kern/efi/init.c: grub_efi_init (void)
-    - 	      0, 0, 0, NULL);
-    +   grub_efi_system_table->boot_services->set_watchdog_timer (0, 0, 0, NULL);
-      
-        grub_efidisk_init ();
-     +
-    @@ include/grub/efi/debug.h (new)
-     +#endif /* ! GRUB_EFI_DEBUG_HEADER */
+2:  04edeb1d7fd0 ! 1:  d1fc25518bfc docs: Document that extra arguments to chainloader on EFI
+    @@ Metadata
+     Author: Glenn Washburn <development@efficientek.com>
      
-      ## include/grub/efi/efi.h ##
-    -@@ include/grub/efi/efi.h: grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
-    +@@ include/grub/efi/efi.h: grub_err_t grub_arch_efi_linux_load_image_header(grub_file_t file,
-    + grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
-                                                 char *args);
-    - #endif
+      ## Commit message ##
+    -    docs: Document that extra arguments to chainloader on EFI
+    +    docs: Document extra arguments to chainloader on EFI
+     
+         Extra arguments given to chainloader on EFI platforms will be sent to
+         the chainloaded application. Also, minor edit in the chainloading section
+    @@ Commit message
+         necessarily in real mode (which does not exist on some achitectures).
+     
+      ## docs/grub.texi ##
+    -@@ docs/grub.texi: information.
+    +@@ docs/grub.texi: invoke shutdown machinery.
+      Operating systems that do not support Multiboot and do not have specific
+      support in GRUB (specific support is available for Linux, FreeBSD, NetBSD
+      and OpenBSD) must be chain-loaded, which involves loading another boot
+1:  eed74ee4b128 ! 2:  c17d3a8a0fe0 efi/chainloader: Do not require a valid $root when chainloading
+    @@ Metadata
+     Author: Glenn Washburn <development@efficientek.com>
+     
+      ## Commit message ##
+    -    efi/chainloader: Do not require a valid $root when chainloading
+    +    efi/chainloader: Do not require a $root visible to EFI firmware when chainloading
+     
+         The EFI chainloader checks that a device path can be created for the $root
+         device before allowing chainloading to a given file. This is probably to
+    @@ Commit message
+         that is accessible by the firmware, eg. (hd0,1)/efi/boot.efi, would
+         fail when root is a location inaccessible by the firmware, eg. memdisk.
+     
+    -    Use GRUB_EFI_BYTES_TO_PAGES() instead of donig the calculation explicitly.
+    +    Use GRUB_EFI_BYTES_TO_PAGES() instead of doing the calculation explicitly.
+     
+         Add comment noting the section where the load options for the chainloaded
+         EFI application is constructed.
+    @@ grub-core/loader/efi/chainloader.c
+      #include <grub/i18n.h>
+      #include <grub/net.h>
+     @@ grub-core/loader/efi/chainloader.c: grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
+    -   if (! file)
+    -     goto fail;
       
-     -grub_addr_t grub_efi_modules_addr (void);
-     +grub_addr_t grub_efi_section_addr (const char *section);
-
- docs/grub.texi              | 13 ++++++++++++
- grub-core/Makefile.core.def |  1 +
- grub-core/kern/efi/debug.c  | 38 ++++++++++++++++++++++++++++++++++
- grub-core/kern/efi/efi.c    |  4 ++--
- grub-core/kern/efi/init.c   |  5 ++++-
- include/grub/efi/debug.h    | 41 +++++++++++++++++++++++++++++++++++++
- include/grub/efi/efi.h      |  2 +-
- 7 files changed, 100 insertions(+), 4 deletions(-)
- create mode 100644 grub-core/kern/efi/debug.c
- create mode 100644 include/grub/efi/debug.h
-
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 7ab1e0ab40ef..5fb074f66869 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -4301,6 +4301,7 @@ you forget a command, you can run the command @command{help}
- * export::                      Export an environment variable
- * false::                       Do nothing, unsuccessfully
- * fwsetup::                     Reboot into the firmware setup menu
-+* gdbinfo::                     Provide info for debugging with GDB
- * gettext::                     Translate a string
- * gptsync::                     Fill an MBR based on GPT entries
- * halt::                        Shut down your computer
-@@ -4833,6 +4834,18 @@ exit successfully if so.
- @end deffn
- 
- 
-+@node gdbinfo
-+@subsection gdbinfo
-+
-+@deffn Command gdbinfo
-+Output text to be used as a GDB command for a GDB session using the gdb_grub
-+script and attached to a running GRUB instance. The GDB command that is
-+output will tell GDB how to load debugging symbols to their proper runtime
-+address. Currently this is only available for EFI platforms. See the Debugging
-+in the developer documentation for more information.
-+@end deffn
-+
-+
- @node gettext
- @subsection gettext
- 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 04549e868591..784f0a2136c2 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -211,6 +211,7 @@ kernel = {
- 
-   efi = disk/efi/efidisk.c;
-   efi = kern/efi/efi.c;
-+  efi = kern/efi/debug.c;
-   efi = kern/efi/init.c;
-   efi = kern/efi/mm.c;
-   efi = term/efi/console.c;
-diff --git a/grub-core/kern/efi/debug.c b/grub-core/kern/efi/debug.c
-new file mode 100644
-index 000000000000..506ad90dca06
---- /dev/null
-+++ b/grub-core/kern/efi/debug.c
-@@ -0,0 +1,38 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+/* debug.c - aides for debugging the EFI application */
-+
-+#include <grub/efi/debug.h>
-+#include <grub/command.h>
-+#include <grub/i18n.h>
-+
-+static grub_err_t
-+grub_cmd_gdbinfo (struct grub_command *cmd __attribute__ ((unused)),
-+		  int argc __attribute__ ((unused)),
-+		  char **args __attribute__ ((unused)))
-+{
-+  grub_efi_print_gdb_info ();
-+  return 0;
-+}
-+
-+void
-+grub_efi_register_debug_commands (void)
-+{
-+  grub_register_command_lockdown ("gdbinfo", grub_cmd_gdbinfo, 0,
-+				  N_("Print infomation useful for GDB debugging"));
-+}
-diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index 0e1ccf65ad2e..974fed8cb55c 100644
---- a/grub-core/kern/efi/efi.c
-+++ b/grub-core/kern/efi/efi.c
-@@ -303,7 +303,7 @@ grub_efi_get_variable (const char *var, const grub_efi_guid_t *guid,
- /* Search the mods section from the PE32/PE32+ image. This code uses
-    a PE32 header, but should work with PE32+ as well.  */
- grub_addr_t
--grub_efi_modules_addr (void)
-+grub_efi_section_addr (const char *section_name)
- {
-   grub_efi_loaded_image_t *image;
-   struct grub_msdos_image_header *header;
-@@ -332,7 +332,7 @@ grub_efi_modules_addr (void)
-        i < coff_header->num_sections;
-        i++, section++)
-     {
--      if (grub_strcmp (section->name, "mods") == 0)
-+      if (grub_strcmp (section->name, section_name) == 0)
- 	break;
-     }
- 
-diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
-index e873ef5298ff..ae8c2e1e499b 100644
---- a/grub-core/kern/efi/init.c
-+++ b/grub-core/kern/efi/init.c
-@@ -19,6 +19,7 @@
- 
- #include <grub/efi/efi.h>
- #include <grub/efi/console.h>
-+#include <grub/efi/debug.h>
- #include <grub/efi/disk.h>
- #include <grub/efi/sb.h>
- #include <grub/lockdown.h>
-@@ -104,7 +105,7 @@ grub_addr_t grub_modbase;
- void
- grub_efi_init (void)
- {
--  grub_modbase = grub_efi_modules_addr ();
-+  grub_modbase = grub_efi_section_addr ("mods");
-   /* First of all, initialize the console so that GRUB can display
-      messages.  */
-   grub_console_init ();
-@@ -127,6 +128,8 @@ grub_efi_init (void)
-   grub_efi_system_table->boot_services->set_watchdog_timer (0, 0, 0, NULL);
- 
-   grub_efidisk_init ();
-+
-+  grub_efi_register_debug_commands ();
- }
- 
- void (*grub_efi_net_config) (grub_efi_handle_t hnd,
-diff --git a/include/grub/efi/debug.h b/include/grub/efi/debug.h
-new file mode 100644
-index 000000000000..c2d2a03b06f1
---- /dev/null
-+++ b/include/grub/efi/debug.h
-@@ -0,0 +1,41 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+/* debug.h - declare variables and functions for EFI debugging support */
-+
-+#ifndef GRUB_EFI_DEBUG_HEADER
-+#define GRUB_EFI_DEBUG_HEADER	1
-+
-+#include <grub/efi/efi.h>
-+#include <grub/misc.h>
-+
-+
-+void grub_efi_register_debug_commands (void);
-+
-+static inline void
-+grub_efi_print_gdb_info (void)
-+{
-+  grub_addr_t text;
-+
-+  text = grub_efi_section_addr (".text");
-+  if (!text)
-+    return;
-+
-+  grub_printf ("dynamic_load_symbols %p\n", (void *)text);
-+}
-+
-+#endif /* ! GRUB_EFI_DEBUG_HEADER */
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index 7071b8dc9783..5ec5af71eeb6 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -127,7 +127,7 @@ grub_err_t grub_arch_efi_linux_load_image_header(grub_file_t file,
- grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
-                                            char *args);
- 
--grub_addr_t grub_efi_modules_addr (void);
-+grub_addr_t grub_efi_section_addr (const char *section);
- 
- void grub_efi_mm_init (void);
- void grub_efi_mm_fini (void);
+    --  /* Get the root device's device path.  */
+    --  dev = grub_device_open (0);
+    +   /* Get the root device's device path.  */
+    +   dev = grub_device_open (0);
+     -  if (! dev)
+     -    goto fail;
+     -
+    -+  dev = file->device;
+    -   if (dev->disk)
+    +-  if (dev->disk)
+    ++  if (dev == NULL)
+    ++    ;
+    ++  else if (dev->disk)
+          dev_handle = grub_efidisk_get_device_handle (dev->disk);
+        else if (dev->net && dev->net->server)
+    +     {
+     @@ grub-core/loader/efi/chainloader.c: grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
+        if (dev_handle)
+          dp = grub_efi_get_device_path (dev_handle);
+    @@ grub-core/loader/efi/chainloader.c: grub_cmd_chainloader (grub_command_t cmd __a
+     -  pages = (((grub_efi_uintn_t) size + ((1 << 12) - 1)) >> 12);
+     +  pages = (grub_efi_uintn_t) GRUB_EFI_BYTES_TO_PAGES (size);
+      
+    -   status = efi_call_4 (b->allocate_pages, GRUB_EFI_ALLOCATE_ANY_PAGES,
+    +   status = b->allocate_pages (GRUB_EFI_ALLOCATE_ANY_PAGES,
+      			      GRUB_EFI_LOADER_CODE,
+     @@ grub-core/loader/efi/chainloader.c: grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
+          }
+    @@ grub-core/loader/efi/chainloader.c: grub_cmd_chainloader (grub_command_t cmd __a
+        if (argc > 1)
+          {
+            int i, len;
+    -@@ grub-core/loader/efi/chainloader.c: grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
+    -     }
+    - 
+    -   grub_file_close (file);
+    --  grub_device_close (dev);
+    - 
+    -   /* We're finished with the source image buffer and file path now. */
+    -   efi_call_2 (b->free_pages, address, pages);
+    -@@ grub-core/loader/efi/chainloader.c: grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
+    - 
+    -  fail:
+    - 
+    --  if (dev)
+    --    grub_device_close (dev);
+    --
+    -   if (file)
+    -     grub_file_close (file);
+    - 
 -- 
 2.34.1
 
