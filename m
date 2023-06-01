@@ -1,59 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q4coc-0002Tm-VA
-	for mharc-grub-devel@gnu.org; Thu, 01 Jun 2023 03:33:46 -0400
+	id 1q4ctK-0006EU-6B
+	for mharc-grub-devel@gnu.org; Thu, 01 Jun 2023 03:38:38 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1q4coa-0002TS-MH
- for grub-devel@gnu.org; Thu, 01 Jun 2023 03:33:44 -0400
-Received: from dfw.source.kernel.org ([2604:1380:4641:c500::1])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1q4coY-0007iu-I4
- for grub-devel@gnu.org; Thu, 01 Jun 2023 03:33:44 -0400
-Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
- (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
- (No client certificate requested)
- by dfw.source.kernel.org (Postfix) with ESMTPS id 3B621641ED
- for <grub-devel@gnu.org>; Thu,  1 Jun 2023 07:33:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EF27C433A1
- for <grub-devel@gnu.org>; Thu,  1 Jun 2023 07:33:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1685604819;
- bh=uCB6filxnbKqpfX6hUN4D8875d6GXIBouNoxCu4/O0k=;
- h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
- b=F2Ncw4t6iKfnPREUUrwRa1thBjb0g21q/4O0Zdg3v594AtkASDFmvOlIY5OLwFtXD
- GvhS8Aq+5wUT98sO/5PTrTSraDAXVoJaojb2mhtT512dOznW9vHX8R55lVPqqOP8nw
- 24xwO/H5yAdv/hkPBJGzPLmmFzu+2u1X1snWESFJ9rhIxqVAj73bJ/FDn/bWVd8QaJ
- Lqi6TUCM/rIGJHfThaNXgDb5rFWaAUHj+GtbWRD5mM8D+0z7XqB/NbsdB9VJrnf0K8
- XtgsdFOo7j0yRdeQD94pEmWlpzocg1tCiaEPhyC92Z5ODPnysUx9G0mtrihNgDyzqD
- Ht7ludu/98/Cw==
-Received: by mail-lj1-f180.google.com with SMTP id
- 38308e7fff4ca-2af2e908163so6776051fa.2
- for <grub-devel@gnu.org>; Thu, 01 Jun 2023 00:33:39 -0700 (PDT)
-X-Gm-Message-State: AC+VfDysy4v3pei166jvWGAT9ZS66ZBueNoH6QTaBjPvnHf6T/+4LdZa
- 5IdPawuIf+wenyZmYcckSZS7bMO+0U3GyjXWMqA=
-X-Google-Smtp-Source: ACHHUZ70vMg+dZeO6wcv2G8rbTnzYQwqKyOlaA2a7WGE+RmSRPBfZ0jltiJu9ndChH9/FTWtAxCLfeiVaBE3Jk+4ZBY=
-X-Received: by 2002:a2e:b2c8:0:b0:2af:1adb:1726 with SMTP id
- 8-20020a2eb2c8000000b002af1adb1726mr4215955ljz.38.1685604817598; Thu, 01 Jun
- 2023 00:33:37 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <alex.kanavin@gmail.com>)
+ id 1q4ctI-0006BQ-UX
+ for grub-devel@gnu.org; Thu, 01 Jun 2023 03:38:36 -0400
+Received: from mail-ed1-x529.google.com ([2a00:1450:4864:20::529])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <alex.kanavin@gmail.com>)
+ id 1q4ctB-0000MD-QQ
+ for grub-devel@gnu.org; Thu, 01 Jun 2023 03:38:35 -0400
+Received: by mail-ed1-x529.google.com with SMTP id
+ 4fb4d7f45d1cf-510f525e06cso837999a12.2
+ for <grub-devel@gnu.org>; Thu, 01 Jun 2023 00:38:29 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20221208; t=1685605108; x=1688197108;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=4LizH6MHzuHTDiHA7ONsB7rJtg0ukwEH+ZJGrd31/Zg=;
+ b=ZT1B8CZPhgD2Vcfaxxz6U0J9P3IaE7msFzixavnUXEBVtBeF1wRnDHG/ygNdC7jhqV
+ T7Kj5eoTbw2V7XywuUAzP+RjJsflQT2X62LRGo0VzlDbnIb91dFJMogS+CNRWeYycymm
+ LsvfiCLmCwzlS1UpdiwqIHeKo2gnp7A23lshy2IdDZ1ZKHeGfXr3iAswYdM7Om6cGAXw
+ MsOos68KGxk7+umKvuoZXw0iGdFbrOtzbUqB9/XjK2eJJ3Ea2I285irfAaQPh174CHUv
+ Kkh7lHpe3I++tmEj+u0eeFtnkabrWUuFYhuNLbDc2mu1XE/zKzOGH/+Ic4GZ8FqH/iGd
+ NMPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20221208; t=1685605108; x=1688197108;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=4LizH6MHzuHTDiHA7ONsB7rJtg0ukwEH+ZJGrd31/Zg=;
+ b=TCD/H63c1A7BwBimrGFUnVdAtY70TnquT9i/dliFxvgOnnuRRblUnTHhXx6UP+6bM7
+ fZlqR1h1tEQ9oYdkgLUaS7tgLmP788VgY0kuxhrmcdlR3+qxFhn92rVbVt9X0Kebdi3T
+ AbA7sjiUU7S1z3nxCEFdX2mZe7PkklZxgiL8LQcvDleFJHgFFXLmXM7qWwoZfO6wknf6
+ gOX7hM4hPgTg7+Ei4avaO6JC30JD9k8/R62nQ20oAuoKvU5AnDblXiGK0VwAErlB3WHO
+ QTsBnmKrZNiR13OSH5RLwGkQAvXU2Ck3JgG3Zzrh8DjwLTa72ceq8qhN+iT4/KRXt2YE
+ RosA==
+X-Gm-Message-State: AC+VfDwv33vcac9q4QI8gFtlHsimqCe/WJf8uCTXaPVYMHZUN+/QpYf4
+ xyK7qfOjCCG+U+FbxKKQmHliO5Kbei2wMw==
+X-Google-Smtp-Source: ACHHUZ5ggoUHm66YsM2tW+3siZXYYqMXvSldq4jPO8xaTyacc44ykH3tq3k4S3KRfoBnU2hYUi+AuA==
+X-Received: by 2002:a17:907:162c:b0:974:4f34:b04a with SMTP id
+ hb44-20020a170907162c00b009744f34b04amr378769ejc.34.1685605107466; 
+ Thu, 01 Jun 2023 00:38:27 -0700 (PDT)
+Received: from Zen2.lab.linutronix.de. (drugstore.linutronix.de.
+ [80.153.143.164]) by smtp.gmail.com with ESMTPSA id
+ m13-20020a170906160d00b0095342bfb701sm10340175ejd.16.2023.06.01.00.38.27
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 01 Jun 2023 00:38:27 -0700 (PDT)
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+X-Google-Original-From: Alexander Kanavin <alex@linutronix.de>
+To: grub-devel@gnu.org
+Cc: Alexander Kanavin <alex@linutronix.de>
+Subject: [PATCH 1/3] gentpl.py: ensure output is deterministic
+Date: Thu,  1 Jun 2023 09:38:18 +0200
+Message-Id: <20230601073820.307470-1-alex@linutronix.de>
+X-Mailer: git-send-email 2.30.2
 MIME-Version: 1.0
-References: <cover.1685592596.git.development@efficientek.com>
-In-Reply-To: <cover.1685592596.git.development@efficientek.com>
-From: Ard Biesheuvel <ardb@kernel.org>
-Date: Thu, 1 Jun 2023 09:33:25 +0200
-X-Gmail-Original-Message-ID: <CAMj1kXEw5+L3MYiR9dt1rqBdRSgWNe4pePRgSYT1zfU36Zn7RQ@mail.gmail.com>
-Message-ID: <CAMj1kXEw5+L3MYiR9dt1rqBdRSgWNe4pePRgSYT1zfU36Zn7RQ@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] EFI chainloader improvement
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2604:1380:4641:c500::1;
- envelope-from=ardb@kernel.org; helo=dfw.source.kernel.org
-X-Spam_score_int: -45
-X-Spam_score: -4.6
-X-Spam_bar: ----
-X-Spam_report: (-4.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.163,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::529;
+ envelope-from=alex.kanavin@gmail.com; helo=mail-ed1-x529.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -67,40 +79,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Jun 2023 07:33:44 -0000
+X-List-Received-Date: Thu, 01 Jun 2023 07:38:37 -0000
 
-On Thu, 1 Jun 2023 at 06:17, Glenn Washburn <development@efficientek.com> wrote:
->
-> Changes since v1:
->  * Rebase onto latest master
->  * Change logic: The device path argument to image load changed back to the way
->    it was originally where the argument is set to the device path that $root
->    resolves to. If $root does not resolve or is not a device, the argument
->    will be NULL as allowed for in the spec. By setting $root to the device of
->    the chainloaded file, v1 behavior can be had. So this is more versatile
->    behavior.
->  * Minor rewording of metadata.
->
-> This series improves the EFI chainloader. I've noticed for a while now that
-> chainloading would fail when root=memdisk. It didn't really make sense because
-> I was specifying the image to chainload as device+path, so why would it care
-> about what my root was. But I noticed that if I changed the root to the device
-> the image file was located on, then chainloading worked. The second patch
-> fixes this by removing some previous assumptions that I don't believe are
-> valid (eg. that LoadImage needs a valid device path).
->
+The output of the SOURCES lines in grub-core/Makefile.core.am, generated
+from grub-core/Makefile.core.def with gentpl.py is not deterministic due to
+missing sorting of the list used to generate it. Add such a sort.
 
-I don't think it ultimately matters that much what the device path is
-when you provide the image via buffer+size, but I will note that the
-generic EFI linux loader handles this case by constructing a 'memory
-mapped' device path (in grub_arch_efi_linux_boot_image()), which just
-describes a range of memory.
+Signed-off-by: Alexander Kanavin <alex@linutronix.de>
+---
+ gentpl.py | 1 +
+ 1 file changed, 1 insertion(+)
 
-However, given that the device path in question is not installed on a
-handle, I'm not even sure whether creating that memory mapped device
-path serves any purpose tbh.
+diff --git a/gentpl.py b/gentpl.py
+index d0470b3b2..bfab2113a 100644
+--- a/gentpl.py
++++ b/gentpl.py
+@@ -569,6 +569,7 @@ def foreach_platform_value(defn, platform, suffix, closure):
+     for group in RMAP[platform]:
+         for value in defn.find_all(group + suffix):
+             r.append(closure(value))
++    r.sort()
+     return ''.join(r)
+ 
+ def platform_conditional(platform, closure):
+-- 
+2.30.2
 
-So this approach seems perfectly reasonable to me.
-
-Reviewed-by: Ard Biesheuvel <ardb@kernel.org>
 
