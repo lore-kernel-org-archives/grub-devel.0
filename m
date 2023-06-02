@@ -1,81 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q59Cx-0007a0-Gr
-	for mharc-grub-devel@gnu.org; Fri, 02 Jun 2023 14:09:03 -0400
+	id 1q5BC6-0001Om-T8
+	for mharc-grub-devel@gnu.org; Fri, 02 Jun 2023 16:16:19 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1q59Cw-0007Zp-HZ
- for grub-devel@gnu.org; Fri, 02 Jun 2023 14:09:02 -0400
-Received: from mx0b-00069f02.pphosted.com ([205.220.177.32])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1q59Cu-000727-5U
- for grub-devel@gnu.org; Fri, 02 Jun 2023 14:09:02 -0400
-Received: from pps.filterd (m0246630.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 352Hf6s1023436; Fri, 2 Jun 2023 18:08:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=from : to : cc :
- subject : date : message-id : mime-version : content-transfer-encoding;
- s=corp-2023-03-30; bh=ZFmBftwK286CjfjbLLjpnytSIrgUJafFFA8+10UhsNg=;
- b=vJplfRVXfzrnhnctGrsXzJk7eozB9IGOnN7SM/HO9XFeaj8p8s8EXMx5hZJmfyYnJbIr
- j/6nf9ex5oSxUCbaxhh9C5TGqzmYhSYL+ZdgOrREGqR8wwx0iAR7CFbSrop9dNUWzahQ
- I1fDko+pennehYifxlFPq/NPxKs4x94uUiSgDeW2ZPlxKGu4bIcpgkeSlQf4rMxoSLYs
- scDWBRF5tAxSwIa5kixxonZ/A/caCTykH7HThuJMxB49Yqva4jKVt79wf7u2PXx2uj76
- dWnaq8su6xa60uaOshSOktywKnxBUBOX5tby7tmlDI5M+qt/F01WOXiKpkiVHxWw+lZQ kg== 
-Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta02.appoci.oracle.com [147.154.18.20])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3qvhwwkc34-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 02 Jun 2023 18:08:57 +0000
-Received: from pps.filterd
- (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.19/8.17.1.19)
- with ESMTP id 352I3rQj031872; Fri, 2 Jun 2023 18:08:45 GMT
-Received: from pps.reinject (localhost [127.0.0.1])
- by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
- 3qu8qdeh73-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 02 Jun 2023 18:08:44 +0000
-Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 352I8iux037983;
- Fri, 2 Jun 2023 18:08:44 GMT
-Received: from localhost
- (lidochen-ol8-1.allregionaliads.osdevelopmeniad.oraclevcn.com
- [100.100.250.72])
- by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id
- 3qu8qdeh6t-1; Fri, 02 Jun 2023 18:08:44 +0000
-From: Lidong Chen <lidong.chen@oracle.com>
-To: grub-devel@gnu.org
-Cc: daniel.kiper@oracle.com, mlewando@redhat.com, darren.kenny@oracle.com,
- lidong.chen@oracle.com
-Subject: [PATCH v2 1/1] xfs: Fix issues found while fuzzing the XFS filesystem
-Date: Fri,  2 Jun 2023 18:08:44 +0000
-Message-Id: <20230602180844.172279-1-lidong.chen@oracle.com>
-X-Mailer: git-send-email 2.31.1
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1q5BC5-0001Nu-Lf
+ for grub-devel@gnu.org; Fri, 02 Jun 2023 16:16:17 -0400
+Received: from mail-qt1-x82a.google.com ([2607:f8b0:4864:20::82a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1q5BC2-00057y-Gs
+ for grub-devel@gnu.org; Fri, 02 Jun 2023 16:16:17 -0400
+Received: by mail-qt1-x82a.google.com with SMTP id
+ d75a77b69052e-3f7f864525fso24985951cf.1
+ for <grub-devel@gnu.org>; Fri, 02 Jun 2023 13:16:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1685736972;
+ x=1688328972; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=/Kz+JwjyQLKPU9KMeTIO6LLM6nJO491VC1OiOAv7oLw=;
+ b=4zSonC2NYsHxi7XV9XSj9orf4n//txGLCp7nOr5DxwmDwJBRPIwwv07hYrzrI09YBj
+ HEXPgnU3TUddMwTbtqdErPoYBpSJX585rYmyDIJ1FfU5AcNCPdYf0TDxj/SiyGYa5uT5
+ zk2nmmfWhpr1M/p4Xbi0eZNarIKS2+SC7AV0P+oSf231QMsX/x7IFLswvyehbCZZBybG
+ 2M8YM7+0ulyQpYpHieGJOYXJEkq2mTk+YyfSLA2NYml0LjULIzDSxYmyDthyopiDIUkw
+ Ge/OBQv6qyTlYjKExseML2bD4qPh/oyRFFKjwye5hPejM8VFY+1KIiZ1FoDKG15E6gX/
+ hQxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20221208; t=1685736972; x=1688328972;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=/Kz+JwjyQLKPU9KMeTIO6LLM6nJO491VC1OiOAv7oLw=;
+ b=NBzWtmdDXTx+V+qPkG+dk1HoSxaCVJ/LAqPkBJBnnq6MvLFxkBUdY/i5koieWw0mJz
+ Po9+uNjF3QLqQ+LWg4yuZojtaCjlxpTCxhjVgqWJui4XwyzZF5ifoGdWMz4h+yBdIjkP
+ DOkYz38XgGoYC+13loDJK0nzWUCpgkZPqysRditcqjYgjBbNfN+p1mh6L3YLJZO/feAJ
+ s+tfQVdPsNTtmg2jfIrz95X26mGO2aknPEteqnPE4Pk+hpbH8pSC7fxlI36fTcwsjniE
+ 0yfMyYhgeKtm1A5P7YMqtfA0ZB2CWyQQhhItcC6NfmiVpinFMQhHJwDg9Gxpq/hFkI2A
+ ZeXg==
+X-Gm-Message-State: AC+VfDzufmSOcZvBuj/RGZ5IWqFq90MBTIPI0FbwgqQdBOUjb4vD+oAm
+ 24NbV/NhJ8s2Z/SALiqKquE3TV6GQvmNoooKlHE=
+X-Google-Smtp-Source: ACHHUZ4SODyB6wUgk91SnImG/pQ0smxju9o0TeJiRZO9BZzhKOIRUkLIZfGf+1xNvzDVMJZjI3EeQA==
+X-Received: by 2002:ac8:7d45:0:b0:3f5:3f0f:3744 with SMTP id
+ h5-20020ac87d45000000b003f53f0f3744mr19162222qtb.52.1685736971596; 
+ Fri, 02 Jun 2023 13:16:11 -0700 (PDT)
+Received: from localhost.localdomain ([199.58.83.12])
+ by smtp.gmail.com with ESMTPSA id
+ r3-20020ac85203000000b003f6b58b986fsm1181613qtn.41.2023.06.02.13.16.09
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 02 Jun 2023 13:16:10 -0700 (PDT)
+From: Glenn Washburn <development@efficientek.com>
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v2] docs: Add debugging chapter to development documentation
+Date: Fri,  2 Jun 2023 15:15:52 -0500
+Message-Id: <20230602201552.160967-1-development@efficientek.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.254,Aquarius:18.0.957,Hydra:6.0.573,FMLib:17.11.176.26
- definitions=2023-06-02_14,2023-06-02_02,2023-05-22_02
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
- mlxscore=0 mlxlogscore=999
- suspectscore=0 malwarescore=0 adultscore=0 phishscore=0 spamscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2304280000
- definitions=main-2306020139
-X-Proofpoint-ORIG-GUID: fRh1RZbLFW6z4iXDmTozZl3cCuYW426W
-X-Proofpoint-GUID: fRh1RZbLFW6z4iXDmTozZl3cCuYW426W
-Received-SPF: pass client-ip=205.220.177.32;
- envelope-from=lidong.chen@oracle.com; helo=mx0b-00069f02.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82a;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82a.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -88,113 +79,277 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Jun 2023 18:09:02 -0000
+X-List-Received-Date: Fri, 02 Jun 2023 20:16:17 -0000
 
-From: Darren Kenny <darren.kenny@oracle.com>
+Debugging GRUB can be tricky and require arcane knowledge. This will
+help those unfamiliar with the process to get started debugging GRUB
+with less effort.
 
-While performing fuzz testing with XFS filesystem images with ASAN
-enabled, several issues were found where the memory accesses are made
-beyond the data that is allocated into the struct grub_xfs_data
-structure's data field.
-
-The existing stucture didn't store the size of the memory allocated into
-the buffer in the data field and had no way to check it. To resolve
-these issues, the data size is stored to enable checks into the data
-buffer.
-
-With these checks in place, the fuzzing corpus no longer cause any
-crashes.
-
-Signed-off-by: Darren Kenny <darren.kenny@oracle.com>
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
-Signed-off-by: Marta Lewandowska <mlewando@redhat.com>
-Signed-off-by: Lidong Chen <lidong.chen@oracle.com>
+Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/fs/xfs.c | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+Range-diff against v1:
+1:  24680ea61004 ! 1:  e602b68f4ee8 docs: Add debugging chapter to development documentation
+    @@ docs/grub-dev.texi: cp minilzo-2.10/*.[hc] grub-core/lib/minilzo
+     +@samp{Loading driver at 0x00006AEE000 EntryPoint=0x00006AEE756}. This
+     +means that the GRUB2 EFI application was loaded at @samp{0x00006AEE000} and
+     +its .text section is at @samp{0x00006AEE756}.
+    ++
+    ++@node Using the gdbinfo command
+    ++@subsection Using the gdbinfo command
+    ++
+    ++On EFI platforms the command @command{gdbinfo} will output a string that
+    ++is to be run in a GDB session running with the @file{gdb_grub} GDB script.
+    ++
+     +
+      @node Porting
+      @chapter Porting
 
-diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
-index d6de7f1a2..72051eb5e 100644
---- a/grub-core/fs/xfs.c
-+++ b/grub-core/fs/xfs.c
-@@ -239,6 +239,7 @@ struct grub_fshelp_node
+ docs/grub-dev.texi | 224 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 224 insertions(+)
+
+diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+index 31eb99ea2994..188ca9c7ca6e 100644
+--- a/docs/grub-dev.texi
++++ b/docs/grub-dev.texi
+@@ -79,6 +79,7 @@ This edition documents version @value{VERSION}.
+ * Contributing Changes::
+ * Setting up and running test suite::
+ * Updating External Code::
++* Debugging::
+ * Porting::
+ * Error Handling::
+ * Stack and heap size::
+@@ -595,6 +596,229 @@ cp minilzo-2.10/*.[hc] grub-core/lib/minilzo
+ rm -r minilzo-2.10*
+ @end example
  
- struct grub_xfs_data
- {
-+  grub_size_t data_size;
-   struct grub_xfs_sblock sblock;
-   grub_disk_t disk;
-   int pos;
-@@ -608,8 +609,20 @@ grub_xfs_read_block (grub_fshelp_node_t node, grub_disk_addr_t fileblock)
-     }
-   else if (node->inode.format == XFS_INODE_FORMAT_EXT)
-     {
-+      grub_addr_t exts_end = 0;
-+      grub_addr_t data_end = 0;
++@node Debugging
++@chapter Debugging
 +
-       nrec = grub_be_to_cpu32 (node->inode.nextents);
-       exts = (struct grub_xfs_extent *) grub_xfs_inode_data(&node->inode);
++GRUB2 can be difficult to debug because it runs on the bare-metal and thus
++does not have the debugging facilities normally provided by an operating
++system. This chapter aims to provide useful information on some ways to
++debug GRUB2 for some architectures. It by no means intends to be exhaustive.
++The focus will be one x86_64 and i386 architectures. Luckily for some issues
++virtual machines have made the ability to debug GRUB2 much easier, and this
++chapter will focus debugging via the QEMU virtual machine. We will not be
++going over debugging of the userland tools (eg. grub-install), there are
++many tutorials on debugging programs in userland.
 +
-+      if (grub_mul (sizeof (struct grub_xfs_extent), nrec, &exts_end) ||
-+	  grub_add ((grub_addr_t) node->data, exts_end, &exts_end) ||
-+	  grub_add ((grub_addr_t) node->data, node->data->data_size, &data_end) ||
-+	  exts_end > data_end)
-+	{
-+	  grub_error (GRUB_ERR_BAD_FS, "invalid number of XFS extents");
-+	  return 0;
-+	}
-     }
-   else
-     {
-@@ -799,6 +812,9 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
- 	    grub_uint8_t *inopos = grub_xfs_inline_de_inopos(dir->data, de);
- 	    grub_uint8_t c;
++You will need GDB and the QEMU binaries for your system, on Debian these
++can be installed with the @samp{gdb} and @samp{qemu-system-x86} packages.
++Also it is assumed that you have already successfully compiled GRUB2 from
++source for the target specified in the section below and have some
++familiarity with GDB. When GRUB2 is built it will create many different
++binaries. The ones of concern will be in the @file{grub-core}
++directory of the GRUB2 build dir. To aide in debugging we will want the
++debugging symbols generated during the build because these symbols are not
++kept in the binaries which get installed to the boot location. The build
++process outputs two sets of binaries, one without symbols which gets executed
++at boot, and another set of ELF images with debugging symbols. The built
++images with debugging symbols will have a @file{.image} suffix, and the ones
++without a @file{.img} suffix. Similarly, loadable modules with debugging
++symbols will have a @file{.module} suffix, and ones without a @file{.mod}
++suffix. In the case of the kernel the binary with symbols is named
++@file{kernel.exec}.
++
++In the following sections, information will be provided on debugging on
++various targets using @command{gdb} and the @samp{gdb_grub} GDB script.
++
++@menu
++* i386-pc::
++* x86_64-efi::
++@end menu
++
++@node i386-pc
++@section i386-pc
++
++The i386-pc target is a good place to start when first debugging GRUB2
++because in some respects its easier than EFI platforms. The reason being
++that the initial load address is always known in advance. To start
++debugging GRUB2 first QEMU must be started in GDB stub mode. The following
++command is a simple illustration:
++
++@example
++qemu-system-i386 -drive file=disk.img,format=raw \
++    -device virtio-scsi-pci,id=scsi0 -S -s
++@end example
++
++This will start a QEMU instance booting from @file{disk.img}. It will pause
++at start waiting for a GDB instance to attach to it. You should change
++@file{disk.img} to something more appropriate. A block device can be used,
++but you may need to run QEMU as a privileged user.
++
++To connect to this QEMU instance with GDB, the @code{target remote} GDB
++command must be used. We also need to load a binary image, preferably with
++symbols. This can be done using the GDB command @code{file kernel.exec}, if
++GDB is started from the @file{grub-core} directory in the GRUB2 build
++directory. GRUB2 developers have made this more simple by including a GDB
++script which does much of the setup. This file at @file{grub-core/gdb_grub}
++of the build directory and is also installed via @command{make install}.
++If not building GRUB, the distribution may have a package which installs
++this GDB script along with debug symbol binaries, such as Debian's
++@samp{grub-pc-dbg} package. The GDB scripts is intended to by used
++like so, assuming:
++
++@example
++cd $(dirname /path/to/script/gdb_grub)
++gdb -x gdb_grub
++@end example
++
++Once GDB has been started with the @file{gdb_grub} script it will
++automatically connect to the QEMU instance. You can then do things you
++normally would in GDB like set a break point on @var{grub_main}.
++
++Setting breakpoints in modules is trickier since they haven't been loaded
++yet and are loaded at addresses determined at runtime. The module could be
++loaded to different addresses in different QEMU instances. The debug symbols
++in the modules @file{.module} binary, thus are always wrong, and GDB needs
++to be told where to load the symbols to. But this must happen at runtime
++after GRUB2 has determined where the module will get loaded. Luckily the
++@file{gdb_grub} script takes care of this with the @command{runtime_load_module}
++command, which configures GDB to watch for GRUB2 module loading and when
++it does add the module symbols with the appropriate offset.
++
++@node x86_64-efi
++@section x86_64-efi
++
++Using GDB to debug GRUB2 for the x86_64-efi target has some similarities with
++the i386-pc target. Please read be familiar with the @ref{i386-pc} section
++when reading this one. Extra care must be used to run QEMU such that it boots
++a UEFI firmware. This usually involves either using the @samp{-bios} option
++with a UEFI firmware blob (eg. @file{OVMF.fd}) or loading the firmware via
++pflash. This document will not go further into how to do this as there are
++ample resource on the web.
++
++Like all EFI implementations, on x86_64-efi the (U)EFI firmware that loads
++the GRUB2 EFI application determines at runtime where the application will
++be loaded. This means that we do not know where to tell GDB to load the
++symbols for the GRUB2 core until the (U)EFI firmware determines it. There are
++two good ways of figuring this out when running in QEMU: use a @ref{OVMF debug log,
++debug build of OVMF} and check the debug log or have GRUB2 say where it is
++loaded. Neither of these are ideal because they both generally give the
++information after GRUB2 is already running, which makes debugging early boot
++infeasible. Technically, the first method does give the load address before
++GRUB2 is run, but without debugging the EFI firmware with symbols, the author
++currently does not know how to cause the OVMF firmware to pause at that point
++to use the load address before GRUB2 is run.
++
++Even after getting the application load address, the loading of core symbols
++is complicated by the fact that the debugging symbols for the kernel are in
++an ELF binary named @file{kernel.exec} while what is in memory are sections
++for the PE32+ EFI binary. When @command{grub-mkimage} creates the PE32+
++binary it condenses several segments from the ELF kernel binary into one
++.data section in the PE32+ binary. This must be taken into account to
++properly load the other non-text sections. Otherwise, GDB will work as
++expected when breaking on functions, but, for instance, global variables
++will point to the wrong address in memory and thus give incorrect values
++(which can be difficult to debug).
++
++The calculating of the correct offsets for sections when loading symbol
++files are taken care of when loading the kernel symbols via the user-defined
++GDB command @command{dynamic_load_kernel_exec_symbols}, which takes one
++argument, the address where the text section is loaded, as determined by
++one of the methods above. Alternatively, the command @command{dynamic_load_symbols}
++with the text section address as an agrument can be called to load the
++kernel symbols and setup loading the module symbols as they are loaded at
++runtime.
++
++In the author's experience, when debugging with QEMU and OVMF, to have
++debugging symbols loaded at the start of GRUB2 execution the GRUB2 EFI
++application must be run via QEMU at least once prior in order to get the
++load address. Two methods for obtaining the load address are described in
++two subsections below. Generally speaking, the load address does not change
++between QEMU runs. There are exceptions to this, namely that different
++GRUB2 EFI applications can be run at different addresses. Also, its been
++observed that after running the EFI application for the first time, the
++second run will some times have a different load address, but subsequent
++runs of the same EFI application will have the same load address as the
++second run. And its a near certainty that if the GRUB EFI binary has changed,
++eg. been recompiled, the load address will also be different.
++
++This ability to predict what the load address will be allows one to assume
++the load address on subsequent runs and thus load the symbols before GRUB2
++starts. The following command illustrates this, assuming that QEMU is
++running and waiting for a debugger connection and the current working
++directory is where @file{gdb_grub} resides:
++
++@example
++gdb -x gdb_grub -ex 'dynamic_load_symbols @var{address of .text section}'
++@end example
++
++If you load the symbols in this manner and, after continuing execution, do
++not see output showing the loading of modules symbol, then its very likely
++that the load address was incorrect.
++
++Another thing to be aware of is how the loading of the GRUB image by the
++firmware affects previously set software breakpoints. On x86 platforms,
++software breakpoints are implemented by GDB by writing a special processor
++instruction at the location of the desired breakpoint. This special instruction
++when executed will stop the program execution and hand control to the
++debugger, GDB. GDB will first saves the instruction bytes that will be
++overwritten at the breakpoint, and will put them back when the breakpoint
++is hit. If GRUB is being run for the first time in QEMU, the firmware will
++be loading the GRUB image into memory where every byte is already set to 0.
++This means that if a breakpoint is set before GRUB is loaded, GDB will save
++the 0-byte(s) where the the special instruction will go. Then when the firmware
++loads the GRUB image and because it is unaware of the debugger, it will
++write the GRUB image to memory, overwriting anything that was there previously,
++notably in this case the instruction that implements the software breakpoint.
++This will be confusing for the person using GDB because GDB will show the
++breakpoint as set, but the brekapoint will never be hit. Furthermore, GDB
++then becomes confused, such that even deleting an recreating the breakpoint
++will not create usable breakpoints. The @file{gdb_grub} script takes care of
++this by saving the breakpoints just before they are overwritten, and then
++restores them at the start of GRUB execution. So breakpoints for GRUB can be
++set before GRUB is loaded, but be mindful of this effect if you are confused
++as to why breakpoints are not getting hit.
++
++Also note, that hardware breakpoints do not suffer this problem. They are
++implemented by having the breakpoint address in special debug registers on
++the CPU. So they can always be set freely without regard to whether GRUB has
++been loaded or not. The reason that hardware breakpoints aren't always used
++is because there are a limited number of them, usually around 4 on various
++CPUs, and specifically exactly 4 for x86 CPUs. The @file{gdb_grub} script
++goes out of its way to not use hardware breakpoints internally and when
++needed use them as short a time as possible, thus allowing the user to have a
++maximal number at their disposal.
++
++@node OVMF debug log
++@subsection OVMF debug log
++
++In order to get the GRUB2 load address from OVMF, first, a debug build
++of OVMF must be obtained (@uref{https://github.com/retrage/edk2-nightly/raw/master/bin/DEBUGX64_OVMF.fd,
++here is one} which is not officially recommended). OVMF will output debug
++messages to a special serial device, which we must add to QEMU. The following
++QEMU command will run the debug OVMF and write the debug messages to a
++file named @file{debug.log}. It is assumed that @file{disk.img} is a disk
++image or block device that is setup to boot GRUB2 EFI.
++
++@example
++qemu-system-x86_64 -bios /path/to/debug/OVMF.fd \
++    -drive file=disk.img,format=raw \
++    -device virtio-scsi-pci,id=scsi0 \
++    -debugcon file:debug.log -global isa-debugcon.iobase=0x402
++@end example
++
++If GRUB2 was started by the (U)EFI firmware, then in the @file{debug.log}
++file one of the last lines should be a log message like:
++@samp{Loading driver at 0x00006AEE000 EntryPoint=0x00006AEE756}. This
++means that the GRUB2 EFI application was loaded at @samp{0x00006AEE000} and
++its .text section is at @samp{0x00006AEE756}.
++
++@node Using the gdbinfo command
++@subsection Using the gdbinfo command
++
++On EFI platforms the command @command{gdbinfo} will output a string that
++is to be run in a GDB session running with the @file{gdb_grub} GDB script.
++
++
+ @node Porting
+ @chapter Porting
  
-+	    if ((inopos + (smallino?4:8)) > (grub_uint8_t*) dir + grub_xfs_fshelp_size (dir->data))
-+	      return grub_error (GRUB_ERR_BAD_FS, "not a correct XFS inode");
-+
- 	    /* inopos might be unaligned.  */
- 	    if (smallino)
- 	      ino = (((grub_uint32_t) inopos[0]) << 24)
-@@ -825,6 +841,10 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
- 	    de->name[de->len] = c;
- 
- 	    de = grub_xfs_inline_next_de(dir->data, head, de);
-+
-+	    if ((grub_uint8_t *) de >= (grub_uint8_t *) dir + grub_xfs_fshelp_size (dir->data))
-+	      return grub_error (GRUB_ERR_BAD_FS, "invalid XFS directory entry");
-+
- 	  }
- 	break;
-       }
-@@ -890,6 +910,9 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
- 		  }
- 
- 		filename = (char *)(direntry + 1);
-+		if (filename + direntry->len - 1 > (char *) tail)
-+		  return grub_error (GRUB_ERR_BAD_FS, "invalid XFS directory entry");
-+
- 		/* The byte after the filename is for the filetype, padding, or
- 		   tag, which is not used by GRUB.  So it can be overwritten. */
- 		filename[direntry->len] = '\0';
-@@ -934,6 +957,8 @@ grub_xfs_mount (grub_disk_t disk)
-   if (!data)
-     return 0;
- 
-+  data->data_size = sizeof (struct grub_xfs_data);
-+
-   grub_dprintf("xfs", "Reading sb\n");
-   /* Read the superblock.  */
-   if (grub_disk_read (disk, 0, 0,
-@@ -955,6 +980,7 @@ grub_xfs_mount (grub_disk_t disk)
-   if (! data)
-     goto fail;
- 
-+  data->data_size = sz;
-   data->diropen.data = data;
-   data->diropen.ino = grub_be_to_cpu64(data->sblock.rootino);
-   data->diropen.inode_read = 1;
 -- 
-2.39.1
+2.34.1
 
 
