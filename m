@@ -1,58 +1,78 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q6MXJ-0002bf-7M
-	for mharc-grub-devel@gnu.org; Mon, 05 Jun 2023 22:35:05 -0400
+	id 1q6PXw-0003RW-Kc
+	for mharc-grub-devel@gnu.org; Tue, 06 Jun 2023 01:47:56 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1q6MXB-0002ay-G0
- for grub-devel@gnu.org; Mon, 05 Jun 2023 22:34:57 -0400
-Received: from mail.loongson.cn ([114.242.206.163])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1q6MX8-0003tx-0Z
- for grub-devel@gnu.org; Mon, 05 Jun 2023 22:34:57 -0400
-Received: from loongson.cn (unknown [10.40.24.15])
- by gateway (Coremail) with SMTP id _____8Axe_I9m35kelcAAA--.1363S3;
- Tue, 06 Jun 2023 10:34:37 +0800 (CST)
-Received: from loongson-pc.loongson.cn (unknown [10.40.24.15])
- by localhost.localdomain (Coremail) with SMTP id
- AQAAf8AxJeQ3m35knKQBAA--.7313S3; 
- Tue, 06 Jun 2023 10:34:36 +0800 (CST)
-From: Xiaotian Wu <wuxiaotian@loongson.cn>
-To: grub-devel@gnu.org
-Cc: git@xen0n.name, chenhuacai@kernel.org, Xiaotian Wu <wuxiaotian@loongson.cn>
-Subject: [PATCH v1 1/1] loongarch: add relaxation support
-Date: Tue,  6 Jun 2023 10:34:06 +0800
-Message-Id: <20230606023405.938-2-wuxiaotian@loongson.cn>
-X-Mailer: git-send-email 2.20.1
-In-Reply-To: <20230606023405.938-1-wuxiaotian@loongson.cn>
-References: <20230606023405.938-1-wuxiaotian@loongson.cn>
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1q6PXv-0003RL-4r
+ for grub-devel@gnu.org; Tue, 06 Jun 2023 01:47:55 -0400
+Received: from mail-qt1-x82c.google.com ([2607:f8b0:4864:20::82c])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1q6PXs-0001ak-4Y
+ for grub-devel@gnu.org; Tue, 06 Jun 2023 01:47:54 -0400
+Received: by mail-qt1-x82c.google.com with SMTP id
+ d75a77b69052e-3f9b1f43bd0so2693531cf.0
+ for <grub-devel@gnu.org>; Mon, 05 Jun 2023 22:47:49 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1686030469;
+ x=1688622469; 
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=517aO9P6VDb7gUA9mzJDbeHNj6cv9Arhw2fMyftv5xE=;
+ b=XIP0XP/z6/s/YRSufzxg3DV6LBfE8XDhbSoJgBDLQFubQK97gK5mbG5BUjYcn774iZ
+ QpkzfATCuazpb60yAddYwVxfLECWFVDOcHInYM/fDZ0Nv6iUQfwCgah/oFeO+JCtDz0g
+ Un/qTIeyLhI7XDVzFIhgkkIelmhwHrwrZ1mGjZYi0R5OmTm9Kgs0o80w0c3KvZzsbwu4
+ HNmdMVpf/20yT3EeXG1sQdRPCNz3SVMKgRdjMNjHjXOEFuJDosev2SFil+1ygt2245ls
+ MJNBpyj5g0UnDR6eAPjEUzKrcXqSsVP9RkkIB0ETJ7BFi/4iWlFib5BXMLH196RXMTne
+ y3GA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20221208; t=1686030469; x=1688622469;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=517aO9P6VDb7gUA9mzJDbeHNj6cv9Arhw2fMyftv5xE=;
+ b=egwe2cETfXg2OYlEXURQsQEkFqahbqzc9AyDRRDmhRu9Y862pRFL4tdyrW0OLdgYVG
+ JXostboCyb3r7ZkVzwjHUCbr8l30oGgoX86TQVL74faVQvSGg9vYhMZOwC9aEyAxHPZV
+ s+t8v13vEYwPsCgE7aQqQLBFpDxYANybQq5aEX1IeOCF9ZBSW1/HG8BVkIlo8c9rOy1K
+ BeKKsi3TGKqy+DHZTUCqIBaDOBs4r/9p/+ajTcSUuJLDDnLsMwBJtntyv6sGLPEOFL+k
+ LTOypQ/XOL6dMPOBVHTjGJQuoCrBgHVunk+Em2Kn3RADWIN0mOsOlJK+Da1Gwx4q7E7Q
+ gsbQ==
+X-Gm-Message-State: AC+VfDwHemzUKod+rWSqtLPr2DJ78ZIS8I0QNFWvgLV/JzBJOheEI4vY
+ vas8/DvVhUvLt2PRrwT/7t6V1w==
+X-Google-Smtp-Source: ACHHUZ4cs3arJ3tkn355dsBnMT4p8OnAlSL98BLptc073J8Hwp6PIn9cJVGyvrfOjKCTaJXaaSxRGQ==
+X-Received: by 2002:a05:622a:95:b0:3f9:a639:5eed with SMTP id
+ o21-20020a05622a009500b003f9a6395eedmr994210qtw.11.1686030468498; 
+ Mon, 05 Jun 2023 22:47:48 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([199.58.83.10])
+ by smtp.gmail.com with ESMTPSA id
+ n24-20020ac86758000000b003e39106bdb2sm5335982qtp.31.2023.06.05.22.47.47
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 05 Jun 2023 22:47:48 -0700 (PDT)
+Date: Tue, 6 Jun 2023 00:47:34 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH v2] docs: Add debugging chapter to development
+ documentation
+Message-ID: <20230606004734.5d038861@crass-HP-ZBook-15-G2>
+In-Reply-To: <ZHw9Wh1VyEFmDmNv@dj3ntoo>
+References: <20230602201552.160967-1-development@efficientek.com>
+ <ZHw9Wh1VyEFmDmNv@dj3ntoo>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.0 (GTK 3.24.34; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8AxJeQ3m35knKQBAA--.7313S3
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQAOCGR90IALMwAIs+
-X-Coremail-Antispam: 1Uk129KBj93XoW3uFWxGF1xXF45AF48Zw15WrX_yoWkur13pr
- ZIvr4Sgr48JF9rGr4kJr95Zws8Zws7WrW7tFy3Kr10krW0vr97Cry7JryIkF4Uuw1jyF1F
- vrnrWr48u3ZrXrcCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
- sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
- 0xBIdaVrnRJUUUkFb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
- IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
- e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
- 0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
- xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
- 1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv
- 67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
- Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
- 6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
- vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
- 42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6x
- kF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07UNvtZUUUUU=
-Received-SPF: pass client-ip=114.242.206.163;
- envelope-from=wuxiaotian@loongson.cn; helo=mail.loongson.cn
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::82c;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x82c.google.com
+X-Spam_score_int: 14
+X-Spam_score: 1.4
+X-Spam_bar: +
+X-Spam_report: (1.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_SBL_CSS=3.335, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -65,332 +85,351 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Jun 2023 02:34:57 -0000
+X-List-Received-Date: Tue, 06 Jun 2023 05:47:55 -0000
 
-Add R_LARCH_B16, R_LARCH_B21 and R_LARCH_RELAX relocation types to support LoongArch relaxation.
+On Sun, 4 Jun 2023 02:29:30 -0500
+Oskari Pirhonen <xxc3ncoredxx@gmail.com> wrote:
 
-https://sourceware.org/git/?p=binutils-gdb.git;a=commit;h=56576f4a722b7398d35802ecf7d4185c27d6d69b
-https://github.com/loongson/la-abi-specs/blob/release/laelf.adoc#relocations
+> This looks useful, thanks!
+> 
+> Some minor things I found when (quickly) reading through it:
 
-Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
----
- grub-core/kern/loongarch64/dl.c        | 21 +++++++-
- grub-core/kern/loongarch64/dl_helper.c | 72 ++++++++++++++++++++++++--
- include/grub/elf.h                     |  3 ++
- include/grub/loongarch64/reloc.h       |  6 ++-
- util/grub-mkimagexx.c                  | 28 ++++++++--
- util/grub-module-verifier.c            |  3 ++
- 6 files changed, 122 insertions(+), 11 deletions(-)
+Thanks for proof reading this! I'll make all the changes you've
+suggested. You're right I'd forgotten that "its" is the possessive
+version, not "it's". The one thing I'd point out is that "it's" can
+mean either "it is" or "it has". So "it's" can be either present or past
+tense, which is how I was using it in that one instance below. I
+will change it to "it has" as you suggested anyway because it can
+prevent confusion.
 
-diff --git a/grub-core/kern/loongarch64/dl.c b/grub-core/kern/loongarch64/dl.c
-index 43080e72e..c22d2bd52 100644
---- a/grub-core/kern/loongarch64/dl.c
-+++ b/grub-core/kern/loongarch64/dl.c
-@@ -87,11 +87,28 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
- 	  }
- 	  break;
- 	case R_LARCH_MARK_LA:
-+	case R_LARCH_RELAX:
- 	  break;
- 	case R_LARCH_SOP_PUSH_PCREL:
- 	case R_LARCH_SOP_PUSH_PLT_PCREL:
- 	  grub_loongarch64_sop_push (&stack, sym_addr - (grub_uint64_t)place);
- 	  break;
-+	case R_LARCH_B16:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
-+
-+	    grub_loongarch64_b16 (abs_place, off);
-+	  }
-+	  break;
-+	case R_LARCH_B21:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
-+
-+	    grub_loongarch64_b21 (abs_place, off);
-+	  }
-+	  break;
- 	case R_LARCH_B26:
- 	  {
- 	    grub_uint32_t *abs_place = place;
-@@ -109,13 +126,13 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
- 	case R_LARCH_ABS64_LO20:
- 	  {
- 	    grub_uint32_t *abs_place = place;
--	    grub_loongarch64_xxx64_lo20 (abs_place, sym_addr);
-+	    grub_loongarch64_abs64_lo20 (abs_place, sym_addr);
- 	  }
- 	  break;
- 	case R_LARCH_ABS64_HI12:
- 	  {
- 	    grub_uint32_t *abs_place = place;
--	    grub_loongarch64_xxx64_hi12 (abs_place, sym_addr);
-+	    grub_loongarch64_abs64_hi12 (abs_place, sym_addr);
- 	  }
- 	  break;
- 	case R_LARCH_PCALA_HI20:
-diff --git a/grub-core/kern/loongarch64/dl_helper.c b/grub-core/kern/loongarch64/dl_helper.c
-index cda1a53c8..2809eeb7f 100644
---- a/grub-core/kern/loongarch64/dl_helper.c
-+++ b/grub-core/kern/loongarch64/dl_helper.c
-@@ -24,6 +24,10 @@
- #include <grub/i18n.h>
- #include <grub/loongarch64/reloc.h>
- 
-+/*
-+ * LoongArch relocations documentation:
-+ * https://github.com/loongson/la-abi-specs/blob/release/laelf.adoc#relocations
-+ */
- static void grub_loongarch64_stack_push (grub_loongarch64_stack_t stack, grub_uint64_t x);
- static grub_uint64_t grub_loongarch64_stack_pop (grub_loongarch64_stack_t stack);
- 
-@@ -200,14 +204,58 @@ grub_loongarch64_sop_32_s_0_10_10_16_s2 (grub_loongarch64_stack_t stack,
-   *place =(*place) | ((a >> 18) & 0x3ff);
- }
- 
-+/*
-+ * B16 relocation for the 18-bit PC-relative jump
-+ * (*(uint32_t *) PC) [25 ... 10] = (S+A-PC) [17 ... 2]
-+ */
-+void grub_loongarch64_b16 (grub_uint32_t *place, grub_int64_t offset)
-+{
-+  grub_uint32_t val;
-+  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfc0003ff);
-+
-+  grub_dprintf ("dl", "  reloc_b16 %p %c= 0x%"PRIxGRUB_INT64_T"\n",
-+		place, offset > 0 ? '+' : '-',
-+		offset < 0 ? (grub_int64_t) -(grub_uint64_t) offset : offset);
-+
-+  val = ((offset >> 2) & 0xffff) << 10;
-+
-+  *place &= insmask;
-+  *place |= grub_cpu_to_le32 (val) & ~insmask;
-+}
-+
-+/*
-+ * B21 relocation for the 23-bit PC-relative jump
-+ * (*(uint32_t *) PC) [4 ... 0] = (S+A-PC) [22 ... 18]
-+ * (*(uint32_t *) PC) [25 ... 10] = (S+A-PC) [17 ... 2]
-+ */
-+void grub_loongarch64_b21 (grub_uint32_t *place, grub_int64_t offset)
-+{
-+  grub_uint32_t val;
-+  const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfc0003e0);
-+
-+  grub_dprintf ("dl", "  reloc_b21 %p %c= 0x%"PRIxGRUB_INT64_T"\n",
-+		place, offset > 0 ? '+' : '-',
-+		offset < 0 ? (grub_int64_t) -(grub_uint64_t) offset : offset);
-+
-+  val = ((offset >> 18) & 0x1f) | (((offset >> 2) & 0xffff) << 10);
-+
-+  *place &= insmask;
-+  *place |= grub_cpu_to_le32 (val) & ~insmask;
-+}
-+
-+/*
-+ * B26 relocation for the 28-bit PC-relative jump
-+ * (*(uint32_t *) PC) [9 ... 0] = (S+A-PC) [27 ... 18]
-+ * (*(uint32_t *) PC) [25 ... 10] = (S+A-PC) [17 ... 2]
-+ */
- void grub_loongarch64_b26 (grub_uint32_t *place, grub_int64_t offset)
- {
-   grub_uint32_t val;
-   const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfc000000);
- 
--  grub_dprintf ("dl", "  reloc_xxxx64 %p %c= 0x%llx\n",
-+  grub_dprintf ("dl", "  reloc_b26 %p %c= 0x%"PRIxGRUB_INT64_T"\n",
- 		place, offset > 0 ? '+' : '-',
--		offset < 0 ? (long long) -(unsigned long long) offset : offset);
-+		offset < 0 ? (grub_int64_t) -(grub_uint64_t) offset : offset);
- 
-   val = ((offset >> 18) & 0x3ff) | (((offset >> 2) & 0xffff) << 10);
- 
-@@ -215,6 +263,10 @@ void grub_loongarch64_b26 (grub_uint32_t *place, grub_int64_t offset)
-   *place |= grub_cpu_to_le32 (val) & ~insmask;
- }
- 
-+/*
-+ * ABS_HI20/PCALA_HI20 relocations for 32/64-bit absolute address/PC-relative offset
-+ * (*(uint32_t *) PC) [24 ... 5] = (S+A) [31 ... 12]
-+ */
- void grub_loongarch64_xxx_hi20 (grub_uint32_t *place, grub_int64_t offset)
- {
-   const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfe00001f);
-@@ -227,6 +279,10 @@ void grub_loongarch64_xxx_hi20 (grub_uint32_t *place, grub_int64_t offset)
-   *place |= grub_cpu_to_le32 (val) & ~insmask;
- }
- 
-+/*
-+ * ABS_LO12/PCALA_LO12 relocations for 32/64-bit absolute address
-+ * (*(uint32_t *) PC) [21 ... 10] = (S+A) [11 ... 0]
-+ */
- void grub_loongarch64_xxx_lo12 (grub_uint32_t *place, grub_int64_t offset)
- {
-   const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xffc003ff);
-@@ -235,7 +291,11 @@ void grub_loongarch64_xxx_lo12 (grub_uint32_t *place, grub_int64_t offset)
-   *place |= grub_cpu_to_le32 (offset << 10) & ~insmask;
- }
- 
--void grub_loongarch64_xxx64_hi12 (grub_uint32_t *place, grub_int64_t offset)
-+/*
-+ * ABS64_HI12 relocation for the 64-bit absolute address
-+ * (*(uint32_t *) PC) [21 ... 10] = (S+A) [63 ... 52]
-+ */
-+void grub_loongarch64_abs64_hi12 (grub_uint32_t *place, grub_int64_t offset)
- {
-   const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xffc003ff);
-   grub_uint32_t val;
-@@ -247,7 +307,11 @@ void grub_loongarch64_xxx64_hi12 (grub_uint32_t *place, grub_int64_t offset)
-   *place |= grub_cpu_to_le32 (val) & ~insmask;
- }
- 
--void grub_loongarch64_xxx64_lo20 (grub_uint32_t *place, grub_int64_t offset)
-+/*
-+ * ABS64_LO20 relocation for the 64-bit absolute address
-+ * (*(uint32_t *) PC) [24 ... 5] = (S+A) [51 ... 32]
-+ */
-+void grub_loongarch64_abs64_lo20 (grub_uint32_t *place, grub_int64_t offset)
- {
-   const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfe00001f);
-   grub_uint32_t val;
-diff --git a/include/grub/elf.h b/include/grub/elf.h
-index bd313a70b..12349c9e4 100644
---- a/include/grub/elf.h
-+++ b/include/grub/elf.h
-@@ -2558,6 +2558,8 @@ typedef Elf32_Addr Elf32_Conflict;
- #define R_LARCH_SOP_POP_32_S_5_20	      43
- #define R_LARCH_SOP_POP_32_S_0_5_10_16_S2     44
- #define R_LARCH_SOP_POP_32_S_0_10_10_16_S2    45
-+#define R_LARCH_B16	                      64
-+#define R_LARCH_B21	                      65
- #define R_LARCH_B26			      66
- #define R_LARCH_ABS_HI20		      67
- #define R_LARCH_ABS_LO12		      68
-@@ -2565,6 +2567,7 @@ typedef Elf32_Addr Elf32_Conflict;
- #define R_LARCH_ABS64_HI12		      70
- #define R_LARCH_PCALA_HI20		      71
- #define R_LARCH_PCALA_LO12		      72
-+#define R_LARCH_RELAX	                      100
- 
- extern grub_err_t grub_elf32_get_shnum (Elf32_Ehdr *e, Elf32_Shnum *shnum);
- extern grub_err_t grub_elf32_get_shstrndx (Elf32_Ehdr *e, Elf32_Word *shstrndx);
-diff --git a/include/grub/loongarch64/reloc.h b/include/grub/loongarch64/reloc.h
-index dec7a6b36..01d4f6831 100644
---- a/include/grub/loongarch64/reloc.h
-+++ b/include/grub/loongarch64/reloc.h
-@@ -57,11 +57,13 @@ void grub_loongarch64_sop_32_s_0_5_10_16_s2  (grub_loongarch64_stack_t stack,
- void grub_loongarch64_sop_32_s_0_10_10_16_s2 (grub_loongarch64_stack_t stack,
- 					      grub_uint64_t *place);
- 
-+void grub_loongarch64_b16	  (grub_uint32_t *place, grub_int64_t offset);
-+void grub_loongarch64_b21	  (grub_uint32_t *place, grub_int64_t offset);
- void grub_loongarch64_b26	  (grub_uint32_t *place, grub_int64_t offset);
- void grub_loongarch64_xxx_hi20	  (grub_uint32_t *place, grub_int64_t offset);
- void grub_loongarch64_xxx_lo12	  (grub_uint32_t *place, grub_int64_t offset);
--void grub_loongarch64_xxx64_hi12  (grub_uint32_t *place, grub_int64_t offset);
--void grub_loongarch64_xxx64_lo20  (grub_uint32_t *place, grub_int64_t offset);
-+void grub_loongarch64_abs64_hi12  (grub_uint32_t *place, grub_int64_t offset);
-+void grub_loongarch64_abs64_lo20  (grub_uint32_t *place, grub_int64_t offset);
- 
- #define GRUB_LOONGARCH64_RELOCATION(STACK, PLACE, OFFSET)	\
-   case R_LARCH_SOP_PUSH_ABSOLUTE:				\
-diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
-index e7d5bc631..04c74d226 100644
---- a/util/grub-mkimagexx.c
-+++ b/util/grub-mkimagexx.c
-@@ -1144,6 +1144,7 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct section_metadata *smd,
- 		     }
- 		     break;
- 		   case R_LARCH_MARK_LA:
-+		   case R_LARCH_RELAX:
- 		     break;
- 		   case R_LARCH_SOP_PUSH_PCREL:
- 		   case R_LARCH_SOP_PUSH_PLT_PCREL:
-@@ -1152,11 +1153,29 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct section_metadata *smd,
- 						  +offset
- 						  +image_target->vaddr_offset));
- 		     break;
-+		   case R_LARCH_B16:
-+		     {
-+		       grub_int64_t off;
-+
-+		       off = sym_addr - pc;
-+
-+		       grub_loongarch64_b16 (t32, off);
-+		     }
-+		     break;
-+		   case R_LARCH_B21:
-+		     {
-+		       grub_int64_t off;
-+
-+		       off = sym_addr - pc;
-+
-+		       grub_loongarch64_b21 (t32, off);
-+		     }
-+		     break;
- 		   case R_LARCH_B26:
- 		     {
- 		       grub_int64_t off;
- 
--		       off = sym_addr - target_section_addr - offset - image_target->vaddr_offset;
-+		       off = sym_addr - pc;
- 
- 		       grub_loongarch64_b26 (t32, off);
- 		     }
-@@ -1165,10 +1184,10 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct section_metadata *smd,
- 		     grub_loongarch64_xxx_hi20 (t32, sym_addr);
- 		     break;
- 		   case R_LARCH_ABS64_LO20:
--		     grub_loongarch64_xxx64_lo20 (t32, sym_addr);
-+		     grub_loongarch64_abs64_lo20 (t32, sym_addr);
- 		     break;
- 		   case R_LARCH_ABS64_HI12:
--		     grub_loongarch64_xxx64_hi12 (t32, sym_addr);
-+		     grub_loongarch64_abs64_hi12 (t32, sym_addr);
- 		     break;
- 		   case R_LARCH_PCALA_HI20:
- 		     {
-@@ -1777,6 +1796,8 @@ translate_relocation_pe (struct translate_context *ctx,
- 	case R_LARCH_SOP_POP_32_S_5_20:
- 	case R_LARCH_SOP_POP_32_S_0_5_10_16_S2:
- 	case R_LARCH_SOP_POP_32_S_0_10_10_16_S2:
-+	case R_LARCH_B16:
-+	case R_LARCH_B21:
- 	case R_LARCH_B26:
- 	case R_LARCH_ABS_HI20:
- 	case R_LARCH_ABS_LO12:
-@@ -1784,6 +1805,7 @@ translate_relocation_pe (struct translate_context *ctx,
- 	case R_LARCH_ABS64_HI12:
- 	case R_LARCH_PCALA_HI20:
- 	case R_LARCH_PCALA_LO12:
-+	case R_LARCH_RELAX:
- 	  grub_util_info ("  %s:  not adding fixup: 0x%08x : 0x%08x",
- 			  __FUNCTION__,
- 			  (unsigned int) addr,
-diff --git a/util/grub-module-verifier.c b/util/grub-module-verifier.c
-index 91d9e8f88..3d4c9a14b 100644
---- a/util/grub-module-verifier.c
-+++ b/util/grub-module-verifier.c
-@@ -140,6 +140,8 @@ struct grub_module_verifier_arch archs[] = {
-       R_LARCH_SOP_POP_32_S_5_20,
-       R_LARCH_SOP_POP_32_S_0_5_10_16_S2,
-       R_LARCH_SOP_POP_32_S_0_10_10_16_S2,
-+      R_LARCH_B16,
-+      R_LARCH_B21,
-       R_LARCH_B26,
-       R_LARCH_ABS_HI20,
-       R_LARCH_ABS_LO12,
-@@ -147,6 +149,7 @@ struct grub_module_verifier_arch archs[] = {
-       R_LARCH_ABS64_HI12,
-       R_LARCH_PCALA_HI20,
-       R_LARCH_PCALA_LO12,
-+      R_LARCH_RELAX,
-       -1
-     }, (int[]){
-       -1
--- 
-2.40.1
+Glenn
 
+> 
+> On Fri, Jun 02, 2023 at 15:15:52 -0500, Glenn Washburn wrote:
+> > Debugging GRUB can be tricky and require arcane knowledge. This will
+> > help those unfamiliar with the process to get started debugging GRUB
+> > with less effort.
+> > 
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> > Range-diff against v1:
+> > 1:  24680ea61004 ! 1:  e602b68f4ee8 docs: Add debugging chapter to
+> > development documentation @@ docs/grub-dev.texi: cp
+> > minilzo-2.10/*.[hc] grub-core/lib/minilzo +@samp{Loading driver at
+> > 0x00006AEE000 EntryPoint=0x00006AEE756}. This +means that the GRUB2
+> > EFI application was loaded at @samp{0x00006AEE000} and +its .text
+> > section is at @samp{0x00006AEE756}. ++
+> >     ++@node Using the gdbinfo command
+> >     ++@subsection Using the gdbinfo command
+> >     ++
+> >     ++On EFI platforms the command @command{gdbinfo} will output a
+> > string that ++is to be run in a GDB session running with the
+> > @file{gdb_grub} GDB script. ++
+> >      +
+> >       @node Porting
+> >       @chapter Porting
+> > 
+> >  docs/grub-dev.texi | 224
+> > +++++++++++++++++++++++++++++++++++++++++++++ 1 file changed, 224
+> > insertions(+)
+> > 
+> > diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+> > index 31eb99ea2994..188ca9c7ca6e 100644
+> > --- a/docs/grub-dev.texi
+> > +++ b/docs/grub-dev.texi
+> > @@ -79,6 +79,7 @@ This edition documents version @value{VERSION}.
+> >  * Contributing Changes::
+> >  * Setting up and running test suite::
+> >  * Updating External Code::
+> > +* Debugging::
+> >  * Porting::
+> >  * Error Handling::
+> >  * Stack and heap size::
+> > @@ -595,6 +596,229 @@ cp minilzo-2.10/*.[hc] grub-core/lib/minilzo
+> >  rm -r minilzo-2.10*
+> >  @end example
+> >  
+> > +@node Debugging
+> > +@chapter Debugging
+> > +
+> > +GRUB2 can be difficult to debug because it runs on the bare-metal
+> > and thus +does not have the debugging facilities normally provided
+> > by an operating +system. This chapter aims to provide useful
+> > information on some ways to +debug GRUB2 for some architectures. It
+> > by no means intends to be exhaustive. +The focus will be one x86_64
+> > and i386 architectures. Luckily for some issues +virtual machines
+> > have made the ability to debug GRUB2 much easier, and this +chapter
+> > will focus debugging via the QEMU virtual machine. We will not be
+> > +going over debugging of the userland tools (eg. grub-install),
+> > there are +many tutorials on debugging programs in userland. +
+> > +You will need GDB and the QEMU binaries for your system, on Debian
+> > these +can be installed with the @samp{gdb} and
+> > @samp{qemu-system-x86} packages. +Also it is assumed that you have
+> > already successfully compiled GRUB2 from +source for the target
+> > specified in the section below and have some +familiarity with GDB.
+> > When GRUB2 is built it will create many different +binaries. The
+> > ones of concern will be in the @file{grub-core} +directory of the
+> > GRUB2 build dir. To aide in debugging we will want the +debugging
+> > symbols generated during the build because these symbols are not
+> > +kept in the binaries which get installed to the boot location. The
+> > build +process outputs two sets of binaries, one without symbols
+> > which gets executed +at boot, and another set of ELF images with
+> > debugging symbols. The built +images with debugging symbols will
+> > have a @file{.image} suffix, and the ones +without a @file{.img}
+> > suffix. Similarly, loadable modules with debugging +symbols will
+> > have a @file{.module} suffix, and ones without a @file{.mod}
+> > +suffix. In the case of the kernel the binary with symbols is named
+> > +@file{kernel.exec}. + +In the following sections, information will
+> > be provided on debugging on +various targets using @command{gdb}
+> > and the @samp{gdb_grub} GDB script. +
+> > +@menu
+> > +* i386-pc::
+> > +* x86_64-efi::
+> > +@end menu
+> > +
+> > +@node i386-pc
+> > +@section i386-pc
+> > +
+> > +The i386-pc target is a good place to start when first debugging
+> > GRUB2 +because in some respects its easier than EFI platforms. The
+> > reason being
+> 
+> Change "its easier" to "it's easier".
+> 
+> > +that the initial load address is always known in advance. To start
+> > +debugging GRUB2 first QEMU must be started in GDB stub mode. The
+> > following +command is a simple illustration:
+> > +
+> > +@example
+> > +qemu-system-i386 -drive file=disk.img,format=raw \
+> > +    -device virtio-scsi-pci,id=scsi0 -S -s
+> > +@end example
+> > +
+> > +This will start a QEMU instance booting from @file{disk.img}. It
+> > will pause +at start waiting for a GDB instance to attach to it.
+> > You should change +@file{disk.img} to something more appropriate. A
+> > block device can be used, +but you may need to run QEMU as a
+> > privileged user. +
+> > +To connect to this QEMU instance with GDB, the @code{target
+> > remote} GDB +command must be used. We also need to load a binary
+> > image, preferably with +symbols. This can be done using the GDB
+> > command @code{file kernel.exec}, if +GDB is started from the
+> > @file{grub-core} directory in the GRUB2 build +directory. GRUB2
+> > developers have made this more simple by including a GDB +script
+> > which does much of the setup. This file at
+> > @file{grub-core/gdb_grub} +of the build directory and is also
+> > installed via @command{make install}. +If not building GRUB, the
+> > distribution may have a package which installs +this GDB script
+> > along with debug symbol binaries, such as Debian's
+> > +@samp{grub-pc-dbg} package. The GDB scripts is intended to by used
+> > +like so, assuming: + +@example
+> > +cd $(dirname /path/to/script/gdb_grub)
+> > +gdb -x gdb_grub
+> > +@end example
+> > +
+> > +Once GDB has been started with the @file{gdb_grub} script it will
+> > +automatically connect to the QEMU instance. You can then do things
+> > you +normally would in GDB like set a break point on
+> > @var{grub_main}. +
+> > +Setting breakpoints in modules is trickier since they haven't been
+> > loaded +yet and are loaded at addresses determined at runtime. The
+> > module could be +loaded to different addresses in different QEMU
+> > instances. The debug symbols +in the modules @file{.module} binary,
+> > thus are always wrong, and GDB needs +to be told where to load the
+> > symbols to. But this must happen at runtime +after GRUB2 has
+> > determined where the module will get loaded. Luckily the
+> > +@file{gdb_grub} script takes care of this with the
+> > @command{runtime_load_module} +command, which configures GDB to
+> > watch for GRUB2 module loading and when +it does add the module
+> > symbols with the appropriate offset. + +@node x86_64-efi
+> > +@section x86_64-efi
+> > +
+> > +Using GDB to debug GRUB2 for the x86_64-efi target has some
+> > similarities with +the i386-pc target. Please read be familiar with
+> > the @ref{i386-pc} section +when reading this one. Extra care must
+> > be used to run QEMU such that it boots
+> 
+> I would write something like:
+> 
+>     Please read and familiarize yourself with the @ref{i386-pc}
+> section before reading this one.
+> 
+> > +a UEFI firmware. This usually involves either using the
+> > @samp{-bios} option +with a UEFI firmware blob (eg. @file{OVMF.fd})
+> > or loading the firmware via +pflash. This document will not go
+> > further into how to do this as there are +ample resource on the web.
+> > +
+> > +Like all EFI implementations, on x86_64-efi the (U)EFI firmware
+> > that loads +the GRUB2 EFI application determines at runtime where
+> > the application will +be loaded. This means that we do not know
+> > where to tell GDB to load the +symbols for the GRUB2 core until the
+> > (U)EFI firmware determines it. There are +two good ways of figuring
+> > this out when running in QEMU: use a @ref{OVMF debug log, +debug
+> > build of OVMF} and check the debug log or have GRUB2 say where it is
+> 
+> I might put a comma between the two methods to more clearly separate
+> them visually due to the "and" in the first one:
+> 
+>     ... and check the debug log, or have GRUB2 say ...
+> 
+> But I believe it is still grammatically correct without the comma.
+> 
+> > +loaded. Neither of these are ideal because they both generally
+> > give the +information after GRUB2 is already running, which makes
+> > debugging early boot +infeasible. Technically, the first method
+> > does give the load address before +GRUB2 is run, but without
+> > debugging the EFI firmware with symbols, the author +currently does
+> > not know how to cause the OVMF firmware to pause at that point +to
+> > use the load address before GRUB2 is run. +
+> > +Even after getting the application load address, the loading of
+> > core symbols +is complicated by the fact that the debugging symbols
+> > for the kernel are in +an ELF binary named @file{kernel.exec} while
+> > what is in memory are sections +for the PE32+ EFI binary. When
+> > @command{grub-mkimage} creates the PE32+ +binary it condenses
+> > several segments from the ELF kernel binary into one +.data section
+> > in the PE32+ binary. This must be taken into account to +properly
+> > load the other non-text sections. Otherwise, GDB will work as
+> > +expected when breaking on functions, but, for instance, global
+> > variables +will point to the wrong address in memory and thus give
+> > incorrect values +(which can be difficult to debug). +
+> > +The calculating of the correct offsets for sections when loading
+> > symbol +files are taken care of when loading the kernel symbols via
+> > the user-defined +GDB command
+> > @command{dynamic_load_kernel_exec_symbols}, which takes one
+> > +argument, the address where the text section is loaded, as
+> > determined by +one of the methods above. Alternatively, the command
+> > @command{dynamic_load_symbols} +with the text section address as an
+> > agrument can be called to load the +kernel symbols and setup
+> > loading the module symbols as they are loaded at +runtime. +
+> > +In the author's experience, when debugging with QEMU and OVMF, to
+> > have +debugging symbols loaded at the start of GRUB2 execution the
+> > GRUB2 EFI +application must be run via QEMU at least once prior in
+> > order to get the +load address. Two methods for obtaining the load
+> > address are described in +two subsections below. Generally
+> > speaking, the load address does not change +between QEMU runs.
+> > There are exceptions to this, namely that different +GRUB2 EFI
+> > applications can be run at different addresses. Also, its been
+> > +observed that after running the EFI application for the first
+> > time, the
+> 
+> This should probably be "Also, it has been observed" instead of "Also,
+> its [sic] been observed" due to the past tense "observed".
+> 
+> > +second run will some times have a different load address, but
+> > subsequent +runs of the same EFI application will have the same
+> > load address as the +second run. And its a near certainty that if
+> > the GRUB EFI binary has changed,
+> 
+> Change "its a near certainty" to "it's a near certainty".
+> 
+> > +eg. been recompiled, the load address will also be different.
+> > +
+> > +This ability to predict what the load address will be allows one
+> > to assume +the load address on subsequent runs and thus load the
+> > symbols before GRUB2 +starts. The following command illustrates
+> > this, assuming that QEMU is +running and waiting for a debugger
+> > connection and the current working +directory is where
+> > @file{gdb_grub} resides: +
+> > +@example
+> > +gdb -x gdb_grub -ex 'dynamic_load_symbols @var{address of .text
+> > section}' +@end example
+> > +
+> > +If you load the symbols in this manner and, after continuing
+> > execution, do +not see output showing the loading of modules
+> > symbol, then its very likely
+> 
+> Change "its very" to "it's very".
+> 
+> > +that the load address was incorrect.
+> > +
+> > +Another thing to be aware of is how the loading of the GRUB image
+> > by the +firmware affects previously set software breakpoints. On
+> > x86 platforms, +software breakpoints are implemented by GDB by
+> > writing a special processor +instruction at the location of the
+> > desired breakpoint. This special instruction +when executed will
+> > stop the program execution and hand control to the +debugger, GDB.
+> > GDB will first saves the instruction bytes that will be
+> > +overwritten at the breakpoint, and will put them back when the
+> > breakpoint +is hit. If GRUB is being run for the first time in
+> > QEMU, the firmware will
+> 
+> I would write something like:
+> 
+>     GDB will first save the instruction bytes that are overwritten at
+>     the breakpoint and will put them back when the breakpoint is hit.
+> 
+> They key part being "will first save" instead of "will first saves".
+> 
+> - Oskari
+> 
+> PS: I make the "its/it's" mistake quite often myself because of the
+> pattern where "X's" is generally the possessive form of "X".
+> 
+> > +be loading the GRUB image into memory where every byte is already
+> > set to 0. +This means that if a breakpoint is set before GRUB is
+> > loaded, GDB will save +the 0-byte(s) where the the special
+> > instruction will go. Then when the firmware +loads the GRUB image
+> > and because it is unaware of the debugger, it will +write the GRUB
+> > image to memory, overwriting anything that was there previously,
+> > +notably in this case the instruction that implements the software
+> > breakpoint. +This will be confusing for the person using GDB
+> > because GDB will show the +breakpoint as set, but the brekapoint
+> > will never be hit. Furthermore, GDB +then becomes confused, such
+> > that even deleting an recreating the breakpoint +will not create
+> > usable breakpoints. The @file{gdb_grub} script takes care of +this
+> > by saving the breakpoints just before they are overwritten, and
+> > then +restores them at the start of GRUB execution. So breakpoints
+> > for GRUB can be +set before GRUB is loaded, but be mindful of this
+> > effect if you are confused +as to why breakpoints are not getting
+> > hit. + +Also note, that hardware breakpoints do not suffer this
+> > problem. They are +implemented by having the breakpoint address in
+> > special debug registers on +the CPU. So they can always be set
+> > freely without regard to whether GRUB has +been loaded or not. The
+> > reason that hardware breakpoints aren't always used +is because
+> > there are a limited number of them, usually around 4 on various
+> > +CPUs, and specifically exactly 4 for x86 CPUs. The @file{gdb_grub}
+> > script +goes out of its way to not use hardware breakpoints
+> > internally and when +needed use them as short a time as possible,
+> > thus allowing the user to have a +maximal number at their disposal.
+> > + +@node OVMF debug log +@subsection OVMF debug log
+> > +
+> > +In order to get the GRUB2 load address from OVMF, first, a debug
+> > build +of OVMF must be obtained
+> > (@uref{https://github.com/retrage/edk2-nightly/raw/master/bin/DEBUGX64_OVMF.fd,
+> > +here is one} which is not officially recommended). OVMF will
+> > output debug +messages to a special serial device, which we must
+> > add to QEMU. The following +QEMU command will run the debug OVMF
+> > and write the debug messages to a +file named @file{debug.log}. It
+> > is assumed that @file{disk.img} is a disk +image or block device
+> > that is setup to boot GRUB2 EFI. + +@example
+> > +qemu-system-x86_64 -bios /path/to/debug/OVMF.fd \
+> > +    -drive file=disk.img,format=raw \
+> > +    -device virtio-scsi-pci,id=scsi0 \
+> > +    -debugcon file:debug.log -global isa-debugcon.iobase=0x402
+> > +@end example
+> > +
+> > +If GRUB2 was started by the (U)EFI firmware, then in the
+> > @file{debug.log} +file one of the last lines should be a log
+> > message like: +@samp{Loading driver at 0x00006AEE000
+> > EntryPoint=0x00006AEE756}. This +means that the GRUB2 EFI
+> > application was loaded at @samp{0x00006AEE000} and +its .text
+> > section is at @samp{0x00006AEE756}. +
+> > +@node Using the gdbinfo command
+> > +@subsection Using the gdbinfo command
+> > +
+> > +On EFI platforms the command @command{gdbinfo} will output a
+> > string that +is to be run in a GDB session running with the
+> > @file{gdb_grub} GDB script. +
+> > +
+> >  @node Porting
+> >  @chapter Porting
+> >  
+> > -- 
+> > 2.34.1
+> > 
+> > 
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
 
