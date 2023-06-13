@@ -1,51 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q95Z2-0005bl-GD
-	for mharc-grub-devel@gnu.org; Tue, 13 Jun 2023 11:04:08 -0400
+	id 1q99lv-0004m2-7K
+	for mharc-grub-devel@gnu.org; Tue, 13 Jun 2023 15:33:43 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <didier@slint.fr>) id 1q95Yw-0005Bt-Eg
- for grub-devel@gnu.org; Tue, 13 Jun 2023 11:04:02 -0400
-Received: from darkstar.slint.fr ([172.105.89.79])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <didier@slint.fr>) id 1q95Yu-0000H2-4I
- for grub-devel@gnu.org; Tue, 13 Jun 2023 11:04:02 -0400
-Received: from [192.168.0.12] (unknown [88.176.55.76])
- by darkstar.slint.fr (Postfix) with ESMTPSA id 3659FE719A
- for <grub-devel@gnu.org>; Tue, 13 Jun 2023 15:46:49 +0200 (CEST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=slint.fr; s=default;
- t=1686664009; bh=BMOjvoE4f81LAe/kVh46Q8nCYeXCImjfm5kz+TzMbIQ=;
- h=Date:Subject:To:References:From:In-Reply-To:From;
- b=Nxmk780DOH7Ult4l4+aWrC2PIZkG2PP5ttRkVEGLQybvTG2nBUwuTf0apVATIv04G
- i0OFIu3rHihUpH61LUdm6eKRlal9sr6gl82m63KghBiEW75lY4yXKw5nD/EdkLhdM5
- ZIoOEvH03gIEY0iI07Bk4uT27c/7OtShCUOTbMZu/JIuZ84ApMVoNiNxTwjVT5Q8lU
- RutogyV5t6j1OiI7ddYYuzCnd15vKEe+MTUsjIZsCYRi/ugU97Zfjf7StXnb/gO49k
- serSkl5qiyupkhnlDqq9+yUtBpr0vDN38DAqSIWMDVRGXt1tzb35sRSWgQzbhNW57o
- FuVTlspDdNAyA==
-Message-ID: <fb8a9f6d-e50c-dc47-fcd8-5333575f83a7@slint.fr>
-Date: Tue, 13 Jun 2023 16:49:24 +0200
+ (Exim 4.90_1) (envelope-from <keescook@chromium.org>)
+ id 1q99lt-0004lo-Gy
+ for grub-devel@gnu.org; Tue, 13 Jun 2023 15:33:41 -0400
+Received: from mail-oi1-x233.google.com ([2607:f8b0:4864:20::233])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <keescook@chromium.org>)
+ id 1q99lr-0004HA-N0
+ for grub-devel@gnu.org; Tue, 13 Jun 2023 15:33:41 -0400
+Received: by mail-oi1-x233.google.com with SMTP id
+ 5614622812f47-394c7ba4cb5so2662767b6e.1
+ for <grub-devel@gnu.org>; Tue, 13 Jun 2023 12:33:38 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=chromium.org; s=google; t=1686684817; x=1689276817;
+ h=in-reply-to:content-disposition:mime-version:references:message-id
+ :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to;
+ bh=1iJKtkyHB6GsPw13gDq5H6XYiUqs1rfBeCtdwnPj+fo=;
+ b=I/CAfT6Vi49A4NbM76yod1fNSr2JHqNdn3b8AqQa+27craf/3gMwvHuIghce7r+fwC
+ p1/EHlQPWEcMaq1Ja0vtOJH02ULiImrOEiOZlC0TyxNWOg0BHM84u0ky0/r5Ra0QZHDn
+ vZuTeWI5S4zKT+lPcfTAELw+2sOJCYJD6zvpI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20221208; t=1686684817; x=1689276817;
+ h=in-reply-to:content-disposition:mime-version:references:message-id
+ :subject:cc:to:from:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=1iJKtkyHB6GsPw13gDq5H6XYiUqs1rfBeCtdwnPj+fo=;
+ b=hb6qUAdbjrxWtp/7PG8BbmE2eH/1fCta1aSLKGHlyks5dfpbTf+jv9OL5ETaaZmYLL
+ aXQbzp42EaC7air5PpzCDkujq8U8pWvPcd2UfZ6w074Uc7mr7F8d25CkAlPnNJ7stIIc
+ MMuSq4oENe+BFmjJm/l8VD17x7oxUQGdVbL6qY/ACeB8zkKSl+WMrNl/Ym4S7VbeeSik
+ 7Zu4gi260Ss/x2LExabBf/T/xA35dfBlo6p/YceSNClixyWFou4JGNvrcDvOZ5LjJuBw
+ JF0L1EF1pRTamT+gU80FAUNmpbRhs7wi+jqfThGacFFU081ZGtdng7xl7dARB5CKPMmv
+ oL6w==
+X-Gm-Message-State: AC+VfDyOBu2L5CnPI6y9w94LXzZsLV95R72YsoHiBbfKEoL+A86iSlU6
+ lZ6ntgc/MV6rZrdZXyEBv0vKcg==
+X-Google-Smtp-Source: ACHHUZ6BPFR/e2zDM+4ykcfY22k4S2dIit4fIj2q5dKlDBE6WC7CJqdJ/3qLFidf/vb3QWODB2Xn8A==
+X-Received: by 2002:aca:230b:0:b0:394:4642:7148 with SMTP id
+ e11-20020aca230b000000b0039446427148mr8089570oie.48.1686684817675; 
+ Tue, 13 Jun 2023 12:33:37 -0700 (PDT)
+Received: from www.outflux.net (198-0-35-241-static.hfc.comcastbusiness.net.
+ [198.0.35.241]) by smtp.gmail.com with ESMTPSA id
+ u10-20020a170902bf4a00b001b2063d43a7sm10569219pls.249.2023.06.13.12.33.36
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 13 Jun 2023 12:33:37 -0700 (PDT)
+Date: Tue, 13 Jun 2023 12:33:36 -0700
+From: Kees Cook <keescook@chromium.org>
+To: Julian Andres Klode <julian.klode@canonical.com>
+Cc: grub-devel@gnu.org, Daniel Axtens <dja@axtens.net>
+Subject: Re: [PATCH] Generalize MD_MAX_DISKS to GRUB_MDRAID_MAX_DISKS
+Message-ID: <202306131233.AFBB8FF7C@keescook>
+References: <20230613125448.2099443-1-julian.klode@canonical.com>
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.11.2
-Subject: Re: [PATCH v2 0/5] loongarch: add relaxation support
-To: grub-devel@gnu.org
-References: <20230607073456.32648-1-wuxiaotian@loongson.cn>
- <766b31b261723f18adf89a3ac4aca28237a2020b.camel@xry111.site>
- <9a692f9e93330fa23be636dc2f4bb625367ba91b.camel@loongson.cn>
- <757c7640-e39d-112e-526b-0630458587b2@xen0n.name>
- <df5c78208becda9e7f7153d54d5c1c7ced923610.camel@xry111.site>
- <20230612132941.fiov2i7olijnaolx@tomti.i.net-space.pl>
-Content-Language: en-US
-From: Didier Spaier <didier@slint.fr>
-In-Reply-To: <20230612132941.fiov2i7olijnaolx@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=172.105.89.79; envelope-from=didier@slint.fr;
- helo=darkstar.slint.fr
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
- DKIM_SIGNED=0.1, NICE_REPLY_A=-0.098, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20230613125448.2099443-1-julian.klode@canonical.com>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::233;
+ envelope-from=keescook@chromium.org; helo=mail-oi1-x233.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -59,12 +77,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Jun 2023 15:04:03 -0000
+X-List-Received-Date: Tue, 13 Jun 2023 19:33:41 -0000
 
+On Tue, Jun 13, 2023 at 02:54:48PM +0200, Julian Andres Klode wrote:
+> Move the constant from getroot.c to disk.h and then reuse
+> it place of the hardcoded 1024 limit in diskfilter.
+> 
+> Fixes: 2a5e3c1f2 (disk/diskfilter: Don't make a RAID array with more than 1024 disks)
+> Cc: Daniel Axtens <dja@axtens.net>
+> Cc: Kees Cook <keescook@chromium.org>
 
-Le 12/06/2023 à 15:29, Daniel Kiper a écrit :
-> I am going to do code freeze this week...
+Yup, looks good to me. Thanks!
 
-Will the Argon2i and Argon2id key derival functions be supported in the new
-release? I have not be able to find a commit about that, maybe I missed it?
+Reviewed-by: Kees Cook <keescook@chromium.org>
+
+-Kees
+
+> ---
+>  grub-core/disk/diskfilter.c     |  4 ++--
+>  grub-core/osdep/linux/getroot.c | 12 ++----------
+>  include/grub/disk.h             | 10 ++++++++++
+>  3 files changed, 14 insertions(+), 12 deletions(-)
+> 
+> diff --git a/grub-core/disk/diskfilter.c b/grub-core/disk/diskfilter.c
+> index 1c568927b..61a311efd 100644
+> --- a/grub-core/disk/diskfilter.c
+> +++ b/grub-core/disk/diskfilter.c
+> @@ -1046,8 +1046,8 @@ grub_diskfilter_make_raid (grub_size_t uuidlen, char *uuid, int nmemb,
+>    struct grub_diskfilter_pv *pv;
+>    grub_err_t err;
+>  
+> -  /* We choose not to support more than 1024 disks. */
+> -  if (nmemb < 1 || nmemb > 1024)
+> +  /* We choose not to support more than the specified number of disks. */
+> +  if (nmemb < 1 || nmemb > GRUB_MDRAID_MAX_DISKS)
+>      {
+>        grub_free (uuid);
+>        return NULL;
+> diff --git a/grub-core/osdep/linux/getroot.c b/grub-core/osdep/linux/getroot.c
+> index 9cf037ec2..7dd775d2a 100644
+> --- a/grub-core/osdep/linux/getroot.c
+> +++ b/grub-core/osdep/linux/getroot.c
+> @@ -44,6 +44,7 @@
+>  
+>  #include <grub/mm.h>
+>  #include <grub/misc.h>
+> +#include <grub/disk.h>
+>  #include <grub/emu/misc.h>
+>  #include <grub/emu/hostdisk.h>
+>  #include <grub/emu/getroot.h>
+> @@ -130,15 +131,6 @@ struct mountinfo_entry
+>    char fstype[ESCAPED_PATH_MAX + 1], device[ESCAPED_PATH_MAX + 1];
+>  };
+>  
+> -/*
+> - * GET_DISK_INFO nr_disks (total count) does not map to disk.number,
+> - * which is an internal kernel index. Instead, do what mdadm does
+> - * and keep scanning until we find enough valid disks. The limit is
+> - * copied from there, which notes that it is sufficiently high given
+> - * that the on-disk metadata for v1.x can only support 1920.
+> - */
+> -#define MD_MAX_DISKS       4096
+> -
+>  static char **
+>  grub_util_raid_getmembers (const char *name, int bootable)
+>  {
+> @@ -176,7 +168,7 @@ grub_util_raid_getmembers (const char *name, int bootable)
+>    devicelist = xcalloc (info.nr_disks + 1, sizeof (char *));
+>  
+>    remaining = info.nr_disks;
+> -  for (i = 0, j = 0; i < MD_MAX_DISKS && remaining > 0; i++)
+> +  for (i = 0, j = 0; i < GRUB_MDRAID_MAX_DISKS && remaining > 0; i++)
+>      {
+>        disk.number = i;
+>        ret = ioctl (fd, GET_DISK_INFO, &disk);
+> diff --git a/include/grub/disk.h b/include/grub/disk.h
+> index 071b2f7df..cbd05e9c7 100644
+> --- a/include/grub/disk.h
+> +++ b/include/grub/disk.h
+> @@ -172,6 +172,16 @@ typedef struct grub_disk_memberlist *grub_disk_memberlist_t;
+>  /* The maximum number of disk caches.  */
+>  #define GRUB_DISK_CACHE_NUM	1021
+>  
+> +/* The maximum number of disks in an mdraid device.
+> + *
+> + * GET_DISK_INFO nr_disks (total count) does not map to disk.number,
+> + * which is an internal kernel index. Instead, do what mdadm does
+> + * and keep scanning until we find enough valid disks. The limit is
+> + * copied from there, which notes that it is sufficiently high given
+> + * that the on-disk metadata for v1.x can only support 1920.
+> + */
+> +#define GRUB_MDRAID_MAX_DISKS	4096
+> +
+>  /* The size of a disk cache in 512B units. Must be at least as big as the
+>     largest supported sector size, currently 16K.  */
+>  #define GRUB_DISK_CACHE_BITS	6
+> -- 
+> 2.40.1
+> 
+
+-- 
+Kees Cook
 
