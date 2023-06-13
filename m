@@ -1,33 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q91qF-0004Xa-80
-	for mharc-grub-devel@gnu.org; Tue, 13 Jun 2023 07:05:39 -0400
+	id 1q92NG-0006Xy-9h
+	for mharc-grub-devel@gnu.org; Tue, 13 Jun 2023 07:39:46 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1q91qD-0004XS-Nk
- for grub-devel@gnu.org; Tue, 13 Jun 2023 07:05:37 -0400
+ id 1q92N9-0006Rx-OV
+ for grub-devel@gnu.org; Tue, 13 Jun 2023 07:39:39 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1q91q7-0002eM-Th
- for grub-devel@gnu.org; Tue, 13 Jun 2023 07:05:37 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:57920 "EHLO
+ id 1q92N7-0001vJ-5o
+ for grub-devel@gnu.org; Tue, 13 Jun 2023 07:39:38 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:57954 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2181823AbjFMLFI (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 13 Jun 2023 13:05:08 +0200
+ id S2189032AbjFMLjd (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 13 Jun 2023 13:39:33 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 13 Jun 2023 13:05:06 +0200
+Date: Tue, 13 Jun 2023 13:39:32 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Qiumiao Zhang <zhangqiumiao1@huawei.com>
-Cc: fengtao40@huawei.com, yanan@huawei.com, grub-devel@gnu.org
-Subject: Re: [PATCH] kern/acpi: use xsdt_addr if present
-Message-ID: <20230613110506.53pwyndxjtzqlaee@tomti.i.net-space.pl>
-References: <20230613032051.1780-1-zhangqiumiao1@huawei.com>
+To: Xiaotian Wu <wuxiaotian@loongson.cn>
+Cc: grub-devel@gnu.org, git@xen0n.name, chenhuacai@kernel.org,
+ xry111@xry111.site, mengqinggang@loongson.cn
+Subject: Re: [PATCH v3 5/5] loongarch: Use the -mno-relax cflags for gcc
+Message-ID: <20230613113932.wihsyi35hdsbhpbx@tomti.i.net-space.pl>
+References: <20230613090634.21834-1-wuxiaotian@loongson.cn>
+ <20230613090634.21834-6-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20230613032051.1780-1-zhangqiumiao1@huawei.com>
+In-Reply-To: <20230613090634.21834-6-wuxiaotian@loongson.cn>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,17 +50,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Jun 2023 11:05:37 -0000
+X-List-Received-Date: Tue, 13 Jun 2023 11:39:42 -0000
 
-On Tue, Jun 13, 2023 at 11:20:51AM +0800, Qiumiao Zhang via Grub-devel wrote:
-> According to the ACPI specification, in ACPI 2.0 or later, an ACPI-compatible OS must use the XSDT if present.
-> So, we should use xsdt_addr instead of rsdt_addr if xsdt_addr is valid.
+On Tue, Jun 13, 2023 at 05:06:35PM +0800, Xiaotian Wu wrote:
+> Because the binutils of the loongarch architecture adds relaxation support [1],
+> the next version of binutils will not be able to build grub.
 >
-> Signed-off-by: Qiumiao Zhang <zhangqiumiao1@huawei.com>
+> So we use the -mno-relax cflags to disable gcc to generate relaxation
+> relocations to enhance the compatibility of grub.
+>
+> [1]: https://sourceware.org/git/?p=binutils-gdb.git;a=commit;h=56576f4a722b7398d35802ecf7d4185c27d6d69b
+>
+> Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
+> ---
+>  configure.ac | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+>
+> diff --git a/configure.ac b/configure.ac
+> index d9f088d12..cd3cc6ba8 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -874,6 +874,18 @@ if test "x$target_cpu" = xloongarch64; then
+>      TARGET_CFLAGS="$TARGET_CFLAGS -mno-explicit-relocs -fno-plt"
+>      TARGET_CCASFLAGS="$TARGET_CCASFLAGS -mno-explicit-relocs -fno-plt"
+>    fi
+> +
+> +  AC_CACHE_CHECK([whether _mno_relax works], [grub_cv_cc_mno_relax], [
+> +    CFLAGS="$TARGET_CFLAGS -mno-relax -Werror"
+> +    AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+> +	[grub_cv_cc_mno_relax=yes],
+> +	[grub_cv_cc_mno_relax=no])
+> +  ])
+> +  if test "x$grub_cv_cc_mno_relax" = xyes; then
+> +    TARGET_CFLAGS="$TARGET_CFLAGS -mno-relax"
+> +    TARGET_CCASFLAGS="$TARGET_CCASFLAGS -mno-relax"
+> +  fi
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-
-Thank you for fixing both ACPI XSDT/RSDT issues.
+Could not you reuse sparc64 code which is ~100 lines below? If not
+please make loongarch code as similar as possible to the sparc64 one.
 
 Daniel
 
