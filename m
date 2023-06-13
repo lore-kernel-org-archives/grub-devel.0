@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q900E-0004ZJ-Pr
-	for mharc-grub-devel@gnu.org; Tue, 13 Jun 2023 05:07:50 -0400
+	id 1q901s-0005MQ-LF
+	for mharc-grub-devel@gnu.org; Tue, 13 Jun 2023 05:09:32 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1q900D-0004Yu-BL
- for grub-devel@gnu.org; Tue, 13 Jun 2023 05:07:49 -0400
+ id 1q901k-000597-OT
+ for grub-devel@gnu.org; Tue, 13 Jun 2023 05:09:26 -0400
 Received: from mail.loongson.cn ([114.242.206.163])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1q9003-0000l9-2R
- for grub-devel@gnu.org; Tue, 13 Jun 2023 05:07:49 -0400
+ (envelope-from <wuxiaotian@loongson.cn>) id 1q901F-0000vV-Tf
+ for grub-devel@gnu.org; Tue, 13 Jun 2023 05:09:23 -0400
 Received: from loongson.cn (unknown [10.40.24.15])
- by gateway (Coremail) with SMTP id _____8Bxa+q1MYhkg4kEAA--.9560S3;
- Tue, 13 Jun 2023 17:07:01 +0800 (CST)
+ by gateway (Coremail) with SMTP id _____8DxyOmwMYhke4kEAA--.9670S3;
+ Tue, 13 Jun 2023 17:06:56 +0800 (CST)
 Received: from loongson-pc.loongson.cn (unknown [10.40.24.15])
  by localhost.localdomain (Coremail) with SMTP id
- AQAAf8CxhuSoMYhkhcEYAA--.5331S4; 
- Tue, 13 Jun 2023 17:07:00 +0800 (CST)
+ AQAAf8CxhuSoMYhkhcEYAA--.5331S3; 
+ Tue, 13 Jun 2023 17:06:54 +0800 (CST)
 From: Xiaotian Wu <wuxiaotian@loongson.cn>
 To: grub-devel@gnu.org
 Cc: git@xen0n.name, chenhuacai@kernel.org, xry111@xry111.site,
  mengqinggang@loongson.cn, Xiaotian Wu <wuxiaotian@loongson.cn>,
  Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v3 2/5] loongarch: Optimize code using pc variable
-Date: Tue, 13 Jun 2023 17:06:32 +0800
-Message-Id: <20230613090634.21834-3-wuxiaotian@loongson.cn>
+Subject: [PATCH v3 1/5] Use the correct format specifier for formatted output
+Date: Tue, 13 Jun 2023 17:06:31 +0800
+Message-Id: <20230613090634.21834-2-wuxiaotian@loongson.cn>
 X-Mailer: git-send-email 2.20.1
 In-Reply-To: <20230613090634.21834-1-wuxiaotian@loongson.cn>
 References: <20230613090634.21834-1-wuxiaotian@loongson.cn>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8CxhuSoMYhkhcEYAA--.5331S4
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQABCGSHCwEdNAAAsI
-X-Coremail-Antispam: 1Uk129KBj9xXoWrKF1xXw4rAFWDXrW7Ar15WrX_yoWxtrg_Aa
- 4xtFWkWF4UXFyxKw43AF4SqFs2yw1rZF1UWr4xArn7Xw4UZan0yry7AFs8CrnxGFZrC3sI
- ywn7Jrs8C3WUKosvyTuYvTs0mTUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUj1kv1TuYvT
- s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
- cSsGvfJTRUUUb28YFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
- vaj40_Wr0E3s1l1IIY67AEw4v_JrI_Jryl8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
- w2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
- W8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
- 6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
- Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE
- 14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
- 0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
- 7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
- C0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
- 04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7
- CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jOdb8UUUUU=
+X-CM-TRANSID: AQAAf8CxhuSoMYhkhcEYAA--.5331S3
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQABCGSHCwEdMAAAsM
+X-Coremail-Antispam: 1Uk129KBj93XoW7uw4DJw45Jr1xCw4fCw4kuFX_yoW8CF43pF
+ ZrWry3KF4fJF1UCa1qvas8Xr4jyw4DWF13WFZ5Gw4YkrWqyr1xJayUAF1Iga1Uuw42kF1j
+ vas8tayI9a4kGabCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+ sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+ 0xBIdaVrnRJUUUk2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+ IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+ e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+ 0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+ xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
+ 1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv
+ 67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
+ Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+ 6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
+ vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
+ 42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
+ kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUwMKuUUUUU
 Received-SPF: pass client-ip=114.242.206.163;
  envelope-from=wuxiaotian@loongson.cn; helo=mail.loongson.cn
 X-Spam_score_int: -18
@@ -67,29 +67,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Jun 2023 09:07:49 -0000
+X-List-Received-Date: Tue, 13 Jun 2023 09:09:26 -0000
 
-We already have the pc variable, no need to calculate it again.
+Use "PRIxGRUB_INT64_T" format specifier for "grub_int64_t" type, and drop the
+casts code.
 
 Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- util/grub-mkimagexx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ grub-core/kern/arm64/dl_helper.c       | 4 ++--
+ grub-core/kern/loongarch64/dl_helper.c | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
-index e7d5bc631..a3ab04eb1 100644
---- a/util/grub-mkimagexx.c
-+++ b/util/grub-mkimagexx.c
-@@ -1156,7 +1156,7 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct section_metadata *smd,
- 		     {
- 		       grub_int64_t off;
+diff --git a/grub-core/kern/arm64/dl_helper.c b/grub-core/kern/arm64/dl_helper.c
+index cf7d432a3..10e3d1ec2 100644
+--- a/grub-core/kern/arm64/dl_helper.c
++++ b/grub-core/kern/arm64/dl_helper.c
+@@ -46,9 +46,9 @@ grub_arm64_set_xxxx26_offset (grub_uint32_t *place, grub_int64_t offset)
+ {
+   const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfc000000);
  
--		       off = sym_addr - target_section_addr - offset - image_target->vaddr_offset;
-+		       off = sym_addr - pc;
+-  grub_dprintf ("dl", "  reloc_xxxx64 %p %c= 0x%llx\n",
++  grub_dprintf ("dl", "  reloc_xxxx64 %p %c= 0x%" PRIxGRUB_INT64_T "\n",
+ 		place, offset > 0 ? '+' : '-',
+-		offset < 0 ? (long long) -(unsigned long long) offset : offset);
++		offset < 0 ? -offset : offset);
  
- 		       grub_loongarch64_b26 (t32, off);
- 		     }
+   *place &= insmask;
+   *place |= grub_cpu_to_le32 (offset >> 2) & ~insmask;
+diff --git a/grub-core/kern/loongarch64/dl_helper.c b/grub-core/kern/loongarch64/dl_helper.c
+index cda1a53c8..e869ce9ac 100644
+--- a/grub-core/kern/loongarch64/dl_helper.c
++++ b/grub-core/kern/loongarch64/dl_helper.c
+@@ -205,9 +205,9 @@ void grub_loongarch64_b26 (grub_uint32_t *place, grub_int64_t offset)
+   grub_uint32_t val;
+   const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfc000000);
+ 
+-  grub_dprintf ("dl", "  reloc_xxxx64 %p %c= 0x%llx\n",
++  grub_dprintf ("dl", "  reloc_b26 %p %c= 0x%" PRIxGRUB_INT64_T "\n",
+ 		place, offset > 0 ? '+' : '-',
+-		offset < 0 ? (long long) -(unsigned long long) offset : offset);
++		offset < 0 ? -offset : offset);
+ 
+   val = ((offset >> 18) & 0x3ff) | (((offset >> 2) & 0xffff) << 10);
+ 
 -- 
 2.40.1
 
