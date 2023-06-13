@@ -1,34 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q91kv-0004HL-73
-	for mharc-grub-devel@gnu.org; Tue, 13 Jun 2023 07:00:09 -0400
+	id 1q91qF-0004Xa-80
+	for mharc-grub-devel@gnu.org; Tue, 13 Jun 2023 07:05:39 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1q91ks-0004H8-6G
- for grub-devel@gnu.org; Tue, 13 Jun 2023 07:00:06 -0400
+ id 1q91qD-0004XS-Nk
+ for grub-devel@gnu.org; Tue, 13 Jun 2023 07:05:37 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1q91kl-0001jp-3e
- for grub-devel@gnu.org; Tue, 13 Jun 2023 07:00:04 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:57912 "EHLO
+ id 1q91q7-0002eM-Th
+ for grub-devel@gnu.org; Tue, 13 Jun 2023 07:05:37 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:57920 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2141381AbjFMK7t (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 13 Jun 2023 12:59:49 +0200
+ id S2181823AbjFMLFI (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 13 Jun 2023 13:05:08 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 13 Jun 2023 12:59:47 +0200
+Date: Tue, 13 Jun 2023 13:05:06 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Qiumiao Zhang via Grub-devel <grub-devel@gnu.org>
-Cc: Qiumiao Zhang <zhangqiumiao1@huawei.com>, fengtao40@huawei.com,
- yanan@huawei.com
-Subject: Re: [PATCH v2] commands/acpi: use xsdt_addr if present
-Message-ID: <20230613105947.r7i3q2wv6aa46k63@tomti.i.net-space.pl>
-References: <20230613031736.1716-1-zhangqiumiao1@huawei.com>
+To: Qiumiao Zhang <zhangqiumiao1@huawei.com>
+Cc: fengtao40@huawei.com, yanan@huawei.com, grub-devel@gnu.org
+Subject: Re: [PATCH] kern/acpi: use xsdt_addr if present
+Message-ID: <20230613110506.53pwyndxjtzqlaee@tomti.i.net-space.pl>
+References: <20230613032051.1780-1-zhangqiumiao1@huawei.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20230613031736.1716-1-zhangqiumiao1@huawei.com>
+In-Reply-To: <20230613032051.1780-1-zhangqiumiao1@huawei.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,15 +48,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Jun 2023 11:00:07 -0000
+X-List-Received-Date: Tue, 13 Jun 2023 11:05:37 -0000
 
-On Tue, Jun 13, 2023 at 11:17:36AM +0800, Qiumiao Zhang via Grub-devel wrote:
+On Tue, Jun 13, 2023 at 11:20:51AM +0800, Qiumiao Zhang via Grub-devel wrote:
 > According to the ACPI specification, in ACPI 2.0 or later, an ACPI-compatible OS must use the XSDT if present.
 > So, we should use xsdt_addr instead of rsdt_addr if xsdt_addr is valid.
 >
 > Signed-off-by: Qiumiao Zhang <zhangqiumiao1@huawei.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+Thank you for fixing both ACPI XSDT/RSDT issues.
 
 Daniel
 
