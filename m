@@ -1,60 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q901s-0005MQ-LF
-	for mharc-grub-devel@gnu.org; Tue, 13 Jun 2023 05:09:32 -0400
+	id 1q90Tn-00050x-O9
+	for mharc-grub-devel@gnu.org; Tue, 13 Jun 2023 05:38:23 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1q901k-000597-OT
- for grub-devel@gnu.org; Tue, 13 Jun 2023 05:09:26 -0400
-Received: from mail.loongson.cn ([114.242.206.163])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1q901F-0000vV-Tf
- for grub-devel@gnu.org; Tue, 13 Jun 2023 05:09:23 -0400
-Received: from loongson.cn (unknown [10.40.24.15])
- by gateway (Coremail) with SMTP id _____8DxyOmwMYhke4kEAA--.9670S3;
- Tue, 13 Jun 2023 17:06:56 +0800 (CST)
-Received: from loongson-pc.loongson.cn (unknown [10.40.24.15])
- by localhost.localdomain (Coremail) with SMTP id
- AQAAf8CxhuSoMYhkhcEYAA--.5331S3; 
- Tue, 13 Jun 2023 17:06:54 +0800 (CST)
-From: Xiaotian Wu <wuxiaotian@loongson.cn>
-To: grub-devel@gnu.org
-Cc: git@xen0n.name, chenhuacai@kernel.org, xry111@xry111.site,
- mengqinggang@loongson.cn, Xiaotian Wu <wuxiaotian@loongson.cn>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v3 1/5] Use the correct format specifier for formatted output
-Date: Tue, 13 Jun 2023 17:06:31 +0800
-Message-Id: <20230613090634.21834-2-wuxiaotian@loongson.cn>
-X-Mailer: git-send-email 2.20.1
-In-Reply-To: <20230613090634.21834-1-wuxiaotian@loongson.cn>
-References: <20230613090634.21834-1-wuxiaotian@loongson.cn>
+ (Exim 4.90_1) (envelope-from <git@xen0n.name>) id 1q90Tk-00050L-Qm
+ for grub-devel@gnu.org; Tue, 13 Jun 2023 05:38:20 -0400
+Received: from mail.xen0n.name ([115.28.160.31] helo=mailbox.box.xen0n.name)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <git@xen0n.name>) id 1q90Tb-0005NW-46
+ for grub-devel@gnu.org; Tue, 13 Jun 2023 05:38:20 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=xen0n.name; s=mail;
+ t=1686649055; bh=ewFlDRSUVOlJZfYd0dilHFGg8jbDY1SyUenVIvy+2m0=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=N5wZt/3z/7Eh0GZJL+nmwU7z38FZKXwjsoQPBVeqP0s4sC2xnxB6CrqCtkpyuis+2
+ TXt5jUg0zPgTfQkxq5XDGsU44ge56fqjIP4uBh7FMKL3P9aMvPISVTJmJC3n8gCKjL
+ 9HYUYhZiifx+oJsFyzMNdhqzV5Dt7QFnNSmLp7hQ=
+Received: from [100.100.34.13] (unknown [220.248.53.61])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits))
+ (No client certificate requested)
+ by mailbox.box.xen0n.name (Postfix) with ESMTPSA id BF820600AE;
+ Tue, 13 Jun 2023 17:37:35 +0800 (CST)
+Message-ID: <45c5f4e7-4f98-dda4-6694-c1d5842e76c3@xen0n.name>
+Date: Tue, 13 Jun 2023 17:37:35 +0800
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: AQAAf8CxhuSoMYhkhcEYAA--.5331S3
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQABCGSHCwEdMAAAsM
-X-Coremail-Antispam: 1Uk129KBj93XoW7uw4DJw45Jr1xCw4fCw4kuFX_yoW8CF43pF
- ZrWry3KF4fJF1UCa1qvas8Xr4jyw4DWF13WFZ5Gw4YkrWqyr1xJayUAF1Iga1Uuw42kF1j
- vas8tayI9a4kGabCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
- sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
- 0xBIdaVrnRJUUUk2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
- IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
- e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
- 0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
- xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
- 1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv
- 67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
- Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
- 6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
- vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
- 42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
- kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUwMKuUUUUU
-Received-SPF: pass client-ip=114.242.206.163;
- envelope-from=wuxiaotian@loongson.cn; helo=mail.loongson.cn
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:102.0)
+ Gecko/20100101 Thunderbird/102.12.0
+Subject: Re: [PATCH v3 5/5] loongarch: Use the -mno-relax cflags for gcc
+Content-Language: en-US
+To: Xiaotian Wu <wuxiaotian@loongson.cn>, grub-devel@gnu.org
+Cc: git@xen0n.name, chenhuacai@kernel.org, xry111@xry111.site,
+ mengqinggang@loongson.cn
+References: <20230613090634.21834-1-wuxiaotian@loongson.cn>
+ <20230613090634.21834-6-wuxiaotian@loongson.cn>
+From: WANG Xuerui <git@xen0n.name>
+In-Reply-To: <20230613090634.21834-6-wuxiaotian@loongson.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=115.28.160.31; envelope-from=git@xen0n.name;
+ helo=mailbox.box.xen0n.name
+X-Spam_score_int: -21
+X-Spam_score: -2.2
+X-Spam_bar: --
+X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.096,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -67,51 +58,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Jun 2023 09:09:26 -0000
+X-List-Received-Date: Tue, 13 Jun 2023 09:38:21 -0000
 
-Use "PRIxGRUB_INT64_T" format specifier for "grub_int64_t" type, and drop the
-casts code.
 
-Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
----
- grub-core/kern/arm64/dl_helper.c       | 4 ++--
- grub-core/kern/loongarch64/dl_helper.c | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/grub-core/kern/arm64/dl_helper.c b/grub-core/kern/arm64/dl_helper.c
-index cf7d432a3..10e3d1ec2 100644
---- a/grub-core/kern/arm64/dl_helper.c
-+++ b/grub-core/kern/arm64/dl_helper.c
-@@ -46,9 +46,9 @@ grub_arm64_set_xxxx26_offset (grub_uint32_t *place, grub_int64_t offset)
- {
-   const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfc000000);
- 
--  grub_dprintf ("dl", "  reloc_xxxx64 %p %c= 0x%llx\n",
-+  grub_dprintf ("dl", "  reloc_xxxx64 %p %c= 0x%" PRIxGRUB_INT64_T "\n",
- 		place, offset > 0 ? '+' : '-',
--		offset < 0 ? (long long) -(unsigned long long) offset : offset);
-+		offset < 0 ? -offset : offset);
- 
-   *place &= insmask;
-   *place |= grub_cpu_to_le32 (offset >> 2) & ~insmask;
-diff --git a/grub-core/kern/loongarch64/dl_helper.c b/grub-core/kern/loongarch64/dl_helper.c
-index cda1a53c8..e869ce9ac 100644
---- a/grub-core/kern/loongarch64/dl_helper.c
-+++ b/grub-core/kern/loongarch64/dl_helper.c
-@@ -205,9 +205,9 @@ void grub_loongarch64_b26 (grub_uint32_t *place, grub_int64_t offset)
-   grub_uint32_t val;
-   const grub_uint32_t insmask = grub_cpu_to_le32_compile_time (0xfc000000);
- 
--  grub_dprintf ("dl", "  reloc_xxxx64 %p %c= 0x%llx\n",
-+  grub_dprintf ("dl", "  reloc_b26 %p %c= 0x%" PRIxGRUB_INT64_T "\n",
- 		place, offset > 0 ? '+' : '-',
--		offset < 0 ? (long long) -(unsigned long long) offset : offset);
-+		offset < 0 ? -offset : offset);
- 
-   val = ((offset >> 18) & 0x3ff) | (((offset >> 2) & 0xffff) << 10);
- 
--- 
-2.40.1
+On 2023/6/13 17:06, Xiaotian Wu wrote:
+> Because the binutils of the loongarch architecture adds relaxation support [1],
+> the next version of binutils will not be able to build grub.
 
+We can simplify the sentence a bit, like "A working grub cannot be built 
+with upcoming binutils and gcc, because linker relaxation was added [1] 
+causing new unsupported relocations to appear in modules".
+
+> 
+> So we use the -mno-relax cflags to disable gcc to generate relaxation
+> relocations to enhance the compatibility of grub.
+
+Better mention the justification for not enabling relaxation, i.e. 
+because bootloaders are not exactly performance-sensitive code.
+
+Also we can make the sentence more natural, like "So we pass -mno-relax 
+to gcc if it is supported, to disable relaxation and make grub 
+forward-compatible with new toolchains".
+
+> 
+> [1]: https://sourceware.org/git/?p=binutils-gdb.git;a=commit;h=56576f4a722b7398d35802ecf7d4185c27d6d69b
+> 
+> Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
+> ---
+>   configure.ac | 12 ++++++++++++
+>   1 file changed, 12 insertions(+)
+> 
+> diff --git a/configure.ac b/configure.ac
+> index d9f088d12..cd3cc6ba8 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -874,6 +874,18 @@ if test "x$target_cpu" = xloongarch64; then
+>       TARGET_CFLAGS="$TARGET_CFLAGS -mno-explicit-relocs -fno-plt"
+>       TARGET_CCASFLAGS="$TARGET_CCASFLAGS -mno-explicit-relocs -fno-plt"
+>     fi
+> +
+> +  AC_CACHE_CHECK([whether _mno_relax works], [grub_cv_cc_mno_relax], [
+
+I don't have a strong opinion as to whether a justification should be 
+put here above the check though.
+
+> +    CFLAGS="$TARGET_CFLAGS -mno-relax -Werror"
+> +    AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+> +	[grub_cv_cc_mno_relax=yes],
+> +	[grub_cv_cc_mno_relax=no])
+> +  ])
+> +  if test "x$grub_cv_cc_mno_relax" = xyes; then
+> +    TARGET_CFLAGS="$TARGET_CFLAGS -mno-relax"
+> +    TARGET_CCASFLAGS="$TARGET_CCASFLAGS -mno-relax"
+> +  fi
+> +
+>     TARGET_CFLAGS="$TARGET_CFLAGS -Wa,-mla-global-with-abs"
+>     TARGET_CCASFLAGS="$TARGET_CCASFLAGS -Wa,-mla-global-with-abs"
+>   fi
 
