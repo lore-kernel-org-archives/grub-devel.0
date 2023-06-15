@@ -1,65 +1,78 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q9cLk-0004uP-Ng
-	for mharc-grub-devel@gnu.org; Wed, 14 Jun 2023 22:04:36 -0400
+	id 1q9gN4-0003l6-QQ
+	for mharc-grub-devel@gnu.org; Thu, 15 Jun 2023 02:22:14 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
- id 1q9cLi-0004u7-Hk
- for grub-devel@gnu.org; Wed, 14 Jun 2023 22:04:34 -0400
-Received: from mail.loongson.cn ([114.242.206.163])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wuxiaotian@loongson.cn>) id 1q9cLf-0000g7-NL
- for grub-devel@gnu.org; Wed, 14 Jun 2023 22:04:34 -0400
-Received: from loongson.cn (unknown [10.40.24.10])
- by gateway (Coremail) with SMTP id _____8AxX+upcYpk5l8FAA--.11479S3;
- Thu, 15 Jun 2023 10:04:26 +0800 (CST)
-Received: from [10.40.24.10] (unknown [10.40.24.10])
- by localhost.localdomain (Coremail) with SMTP id
- AQAAf8CxvsqncYpkOkwbAA--.10225S2; 
- Thu, 15 Jun 2023 10:04:23 +0800 (CST)
-Message-ID: <570a20a56d7db3dbd81d36ac5a72124cb881fe71.camel@loongson.cn>
-Subject: Re: [PATCH v3 5/5] loongarch: Use the -mno-relax cflags for gcc
-From: Xiaotian Wu <wuxiaotian@loongson.cn>
-To: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
- <dkiper@net-space.pl>
-Cc: Xi Ruoyao <xry111@xry111.site>, git@xen0n.name, chenhuacai@kernel.org, 
- mengqinggang@loongson.cn
-Date: Thu, 15 Jun 2023 10:04:23 +0800
-In-Reply-To: <bb3582b5120d595d945b96f44c8edd9595f6d673.camel@xry111.site>
-References: <20230613090634.21834-1-wuxiaotian@loongson.cn>
- <20230613090634.21834-6-wuxiaotian@loongson.cn>
- <20230613113932.wihsyi35hdsbhpbx@tomti.i.net-space.pl>
- <bb3582b5120d595d945b96f44c8edd9595f6d673.camel@xry111.site>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.46.4 
+ (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
+ id 1q9gN2-0003kv-QJ
+ for grub-devel@gnu.org; Thu, 15 Jun 2023 02:22:13 -0400
+Received: from mail-lf1-x12a.google.com ([2a00:1450:4864:20::12a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
+ id 1q9gMx-0001Tc-5R
+ for grub-devel@gnu.org; Thu, 15 Jun 2023 02:22:10 -0400
+Received: by mail-lf1-x12a.google.com with SMTP id
+ 2adb3069b0e04-4f640e48bc3so9777010e87.2
+ for <grub-devel@gnu.org>; Wed, 14 Jun 2023 23:22:06 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20221208; t=1686810125; x=1689402125;
+ h=in-reply-to:content-disposition:mime-version:references
+ :mail-followup-to:message-id:subject:cc:to:from:date:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=n5EdFkLuDjwk6DEOvO/RwoDMtEAblE622WRfI4SyyaE=;
+ b=aDpS9/t73htVuOfYOT/i0edEEQuz3cLw5QTeVLUia4A/AGaAtw95MERnl8LpZXeHQ1
+ VmwNFNfz/jAV+dh8AkEXKgbdHK3XFIX3b4QYspa0UtslrDd894mfC1Jg01S7TBSslLy7
+ /lArIp/7qpmj+rwL0CgqPLbA23WGfqcL+ZS1SJD42nz3z19lNH2pAXUgTreVg6n4o5OJ
+ z75IzSX/6GZKmabC2fUHmejeBXr04+XPsBWMY/F+/gpkTX0NNRcOq84u73brbnN4KaMg
+ IfXo4bz51glv/aShJYhWTDTLa9QDADAWVZHI6vK0RPqsfLy2lFftkRxfmAJEl+KdwE35
+ 7A7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20221208; t=1686810125; x=1689402125;
+ h=in-reply-to:content-disposition:mime-version:references
+ :mail-followup-to:message-id:subject:cc:to:from:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=n5EdFkLuDjwk6DEOvO/RwoDMtEAblE622WRfI4SyyaE=;
+ b=kKm/O2tM3khBlMrC6H/YLL8IvwGTxocs67dYPx/gyGnzMZYhEPBTXCyaM4AvN2SPfg
+ yL/eLgkg9UTynNBs3eORBN0b/22MzRp5eMzjBxsukIb+hY09R6s4CXJXbow8kKNtMPOG
+ +TCs9O8EVHac5ZERQCyuzqyKc1QwUNai6wVY4KsYYryS91lwsLlaef3yi8QWOCvi+30U
+ cdDPS98XlP5zjDsB9cZMapgnAG8CuAwrydRoC2TnRHebmcyM0ko11/Cl2DZSQ9q5OMh8
+ Jw1+fmhwS/qlkHAQUMzJ+vhyw0DFO2tBXnjWVb0n988b+KE5AAX0YJaVbbzcN4uij6Ww
+ s97g==
+X-Gm-Message-State: AC+VfDzyuknN2wiIXuZj8AFWzDGURMv3v7uZk3ryGAIvRusBATM+hS61
+ oM8vjEXUzMEg1S25YTgmkFtftZQSqZ4=
+X-Google-Smtp-Source: ACHHUZ5qrJdSk49HAkMj4VsderZ7jWTNKamnuB3+jcns/N7cb5MAF4Nmm7ylSF8i+D+2Z/X8Kyzitw==
+X-Received: by 2002:a19:3854:0:b0:4f6:16f9:a037 with SMTP id
+ d20-20020a193854000000b004f616f9a037mr8149827lfj.69.1686810124132; 
+ Wed, 14 Jun 2023 23:22:04 -0700 (PDT)
+Received: from dj3ntoo (220.sub-97-147-16.myvzw.com. [97.147.16.220])
+ by smtp.gmail.com with ESMTPSA id
+ z13-20020ac25ded000000b004f4589808ddsm2413867lfq.305.2023.06.14.23.22.01
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 14 Jun 2023 23:22:03 -0700 (PDT)
+Date: Thu, 15 Jun 2023 01:21:57 -0500
+From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH v3] docs: Add debugging chapter to development
+ documentation
+Message-ID: <ZIquBbQsf53q6NYb@dj3ntoo>
+Mail-Followup-To: Glenn Washburn <development@efficientek.com>,
+ grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+References: <20230606054839.212197-1-development@efficientek.com>
 MIME-Version: 1.0
-X-CM-TRANSID: AQAAf8CxvsqncYpkOkwbAA--.10225S2
-X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQADCGSJrgIL6wACsp
-X-Coremail-Antispam: 1Uk129KBj93XoWxCF17JF1DWryxJw4Dur13KFX_yoW5Wrykpa
- 97G3W3ta4Uur1rurnIyF1UXayYy3s5Ja4Utr40qr48Xa9rArySgFW09r9Yga4DAan7GrWj
- vFy0g3ZrursxAacCm3ZEXasCq-sJn29KB7ZKAUJUUUU7529EdanIXcx71UUUUU7KY7ZEXa
- sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
- 0xBIdaVrnRJUUUvKb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
- IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
- e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
- 0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
- 6r4j6r4UJwAaw2AFwI0_Jrv_JF1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0c
- Ia020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_
- Jw1lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrw
- CF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUXVWU
- AwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1V
- AFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xII
- jxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4
- A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU
- 0xZFpf9x07jeQ6JUUUUU=
-Received-SPF: pass client-ip=114.242.206.163;
- envelope-from=wuxiaotian@loongson.cn; helo=mail.loongson.cn
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature"; boundary="XzSEr49fHCefsqCN"
+Content-Disposition: inline
+In-Reply-To: <20230606054839.212197-1-development@efficientek.com>
+Received-SPF: pass client-ip=2a00:1450:4864:20::12a;
+ envelope-from=xxc3ncoredxx@gmail.com; helo=mail-lf1-x12a.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -72,90 +85,526 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Jun 2023 02:04:34 -0000
+X-List-Received-Date: Thu, 15 Jun 2023 06:22:13 -0000
 
-=E5=9C=A8 2023-06-13=E6=98=9F=E6=9C=9F=E4=BA=8C=E7=9A=84 20:09 +0800=EF=BC=
-=8CXi Ruoyao via Grub-devel=E5=86=99=E9=81=93=EF=BC=9A
-> On Tue, 2023-06-13 at 13:39 +0200, Daniel Kiper wrote:
-> > On Tue, Jun 13, 2023 at 05:06:35PM +0800, Xiaotian Wu wrote:
-> > > Because the binutils of the loongarch architecture adds
-> > > relaxation
-> > > support [1],
-> > > the next version of binutils will not be able to build grub.
-> > >=20
-> > > So we use the -mno-relax cflags to disable gcc to generate
-> > > relaxation
-> > > relocations to enhance the compatibility of grub.
-> > >=20
-> > > [1]:
-> > > https://sourceware.org/git/?p=3Dbinutils-gdb.git;a=3Dcommit;h=3D56576=
-f4a722b7398d35802ecf7d4185c27d6d69b
-> > >=20
-> > > Signed-off-by: Xiaotian Wu <wuxiaotian@loongson.cn>
-> > > ---
-> > > =C2=A0configure.ac | 12 ++++++++++++
-> > > =C2=A01 file changed, 12 insertions(+)
-> > >=20
-> > > diff --git a/configure.ac b/configure.ac
-> > > index d9f088d12..cd3cc6ba8 100644
-> > > --- a/configure.ac
-> > > +++ b/configure.ac
-> > > @@ -874,6 +874,18 @@ if test "x$target_cpu" =3D xloongarch64; then
-> > > =C2=A0=C2=A0=C2=A0=C2=A0 TARGET_CFLAGS=3D"$TARGET_CFLAGS -mno-explici=
-t-relocs -fno-plt"
-> > > =C2=A0=C2=A0=C2=A0=C2=A0 TARGET_CCASFLAGS=3D"$TARGET_CCASFLAGS -mno-e=
-xplicit-relocs -
-> > > fno-
-> > > plt"
-> > > =C2=A0=C2=A0 fi
-> > > +
-> > > +=C2=A0 AC_CACHE_CHECK([whether _mno_relax works],
-> > > [grub_cv_cc_mno_relax], [
-> > > +=C2=A0=C2=A0=C2=A0 CFLAGS=3D"$TARGET_CFLAGS -mno-relax -Werror"
-> > > +=C2=A0=C2=A0=C2=A0 AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
-> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0[grub_cv_cc_mno_relax=3Dye=
-s],
-> > > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0[grub_cv_cc_mno_relax=3Dno=
-])
-> > > +=C2=A0 ])
-> > > +=C2=A0 if test "x$grub_cv_cc_mno_relax" =3D xyes; then
-> > > +=C2=A0=C2=A0=C2=A0 TARGET_CFLAGS=3D"$TARGET_CFLAGS -mno-relax"
-> > > +=C2=A0=C2=A0=C2=A0 TARGET_CCASFLAGS=3D"$TARGET_CCASFLAGS -mno-relax"
-> > > +=C2=A0 fi
-> >=20
-> > Could not you reuse sparc64 code which is ~100 lines below? If not
-> > please make loongarch code as similar as possible to the sparc64
-> > one.
+
+--XzSEr49fHCefsqCN
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+Oops, apologies for the late reply. Reading through it again, I found a
+few more small nits:
+
+On Tue, Jun 06, 2023 at 00:48:39 -0500, Glenn Washburn wrote:
+> Debugging GRUB can be tricky and require arcane knowledge. This will
+> help those unfamiliar with the process to get started debugging GRUB
+> with less effort.
 >=20
-> More important reason is we need to try -Wa,-mno-relax along with -
-> mno-
-> relax, like SPARC64.=C2=A0 GCC 13 and earlier does not accept -mno-relax,
-> but
-> the assembler itself can still generate R_LARCH_RELAX etc.=C2=A0 So if a
-> distro uses GCC 13 alongside Binutils 2.41, we'll need -Wa,-mno-
-> relax.
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+> Changes from v1:
+>  * Add gdbinfo section
+> ---
+> Interdiff against v2:
+>   diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+>   index 188ca9c7ca6e..72470b42c61a 100644
+>   --- a/docs/grub-dev.texi
+>   +++ b/docs/grub-dev.texi
+>   @@ -638,7 +638,7 @@ various targets using @command{gdb} and the @samp{g=
+db_grub} GDB script.
+>    @section i386-pc
+>   =20
+>    The i386-pc target is a good place to start when first debugging GRUB2
+>   -because in some respects its easier than EFI platforms. The reason bei=
+ng
+>   +because in some respects it's easier than EFI platforms. The reason be=
+ing
+>    that the initial load address is always known in advance. To start
+>    debugging GRUB2 first QEMU must be started in GDB stub mode. The follo=
+wing
+>    command is a simple illustration:
+>   @@ -688,11 +688,11 @@ it does add the module symbols with the appropria=
+te offset.
+>    @section x86_64-efi
+>   =20
+>    Using GDB to debug GRUB2 for the x86_64-efi target has some similariti=
+es with
+>   -the i386-pc target. Please read be familiar with the @ref{i386-pc} sec=
+tion
+>   -when reading this one. Extra care must be used to run QEMU such that i=
+t boots
+>   -a UEFI firmware. This usually involves either using the @samp{-bios} o=
+ption
+>   -with a UEFI firmware blob (eg. @file{OVMF.fd}) or loading the firmware=
+ via
+>   -pflash. This document will not go further into how to do this as there=
+ are
+>   +the i386-pc target. Please read and familiarize yourself with the @ref=
+{i386-pc}
+>   +section when reading this one. Extra care must be used to run QEMU suc=
+h that it
+>   +boots a UEFI firmware. This usually involves either using the @samp{-b=
+ios}
+>   +option with a UEFI firmware blob (eg. @file{OVMF.fd}) or loading the f=
+irmware
+>   +via pflash. This document will not go further into how to do this as t=
+here are
+>    ample resource on the web.
+>   =20
+>    Like all EFI implementations, on x86_64-efi the (U)EFI firmware that l=
+oads
+>   @@ -700,7 +700,7 @@ the GRUB2 EFI application determines at runtime whe=
+re the application will
+>    be loaded. This means that we do not know where to tell GDB to load the
+>    symbols for the GRUB2 core until the (U)EFI firmware determines it. Th=
+ere are
+>    two good ways of figuring this out when running in QEMU: use a @ref{OV=
+MF debug log,
+>   -debug build of OVMF} and check the debug log or have GRUB2 say where i=
+t is
+>   +debug build of OVMF} and check the debug log, or have GRUB2 say where =
+it is
+>    loaded. Neither of these are ideal because they both generally give the
+>    information after GRUB2 is already running, which makes debugging earl=
+y boot
+>    infeasible. Technically, the first method does give the load address b=
+efore
+>   @@ -734,11 +734,11 @@ application must be run via QEMU at least once pr=
+ior in order to get the
+>    load address. Two methods for obtaining the load address are described=
+ in
+>    two subsections below. Generally speaking, the load address does not c=
+hange
+>    between QEMU runs. There are exceptions to this, namely that different
+>   -GRUB2 EFI applications can be run at different addresses. Also, its be=
+en
+>   +GRUB2 EFI applications can be run at different addresses. Also, it has=
+ been
+>    observed that after running the EFI application for the first time, the
+>    second run will some times have a different load address, but subseque=
+nt
+>    runs of the same EFI application will have the same load address as the
+>   -second run. And its a near certainty that if the GRUB EFI binary has c=
+hanged,
+>   +second run. And it's a near certainty that if the GRUB EFI binary has =
+changed,
+>    eg. been recompiled, the load address will also be different.
+>   =20
+>    This ability to predict what the load address will be allows one to as=
+sume
+>   @@ -752,7 +752,7 @@ gdb -x gdb_grub -ex 'dynamic_load_symbols @var{addr=
+ess of .text section}'
+>    @end example
+>   =20
+>    If you load the symbols in this manner and, after continuing execution=
+, do
+>   -not see output showing the loading of modules symbol, then its very li=
+kely
+>   +not see output showing the loading of modules symbol, then it is very =
+likely
+>    that the load address was incorrect.
+>   =20
+>    Another thing to be aware of is how the loading of the GRUB image by t=
+he
+>   @@ -760,8 +760,8 @@ firmware affects previously set software breakpoint=
+s. On x86 platforms,
+>    software breakpoints are implemented by GDB by writing a special proce=
+ssor
+>    instruction at the location of the desired breakpoint. This special in=
+struction
+>    when executed will stop the program execution and hand control to the
+>   -debugger, GDB. GDB will first saves the instruction bytes that will be
+>   -overwritten at the breakpoint, and will put them back when the breakpo=
+int
+>   +debugger, GDB. GDB will first save the instruction bytes that are
+>   +overwritten at the breakpoint and will put them back when the breakpoi=
+nt
+>    is hit. If GRUB is being run for the first time in QEMU, the firmware =
+will
+>    be loading the GRUB image into memory where every byte is already set =
+to 0.
+>    This means that if a breakpoint is set before GRUB is loaded, GDB will=
+ save
 >=20
-> Note that Binutils 2.41 will be released in Feb 2024 but GCC 14 will
-> be
-> released in mid 2024 (Apr to Jun) so it can be expected that some
-> distros will really use Binutils 2.41 and GCC 13.
-
-Code for sparc64 cannot be reused.
-Because sparc64 sets LDFLAGS, and loongarch needs to set CFLAGS.
-If only LDFLAGS is used on loongarch, gcc still generates .o files with
-RELAX.
-
-This point was also mentioned in mengqinggang's email:
-https://lists.gnu.org/archive/html/grub-devel/2023-06/msg00062.html
-
+>  docs/grub-dev.texi | 224 +++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 224 insertions(+)
 >=20
+> diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+> index 31eb99ea2994..72470b42c61a 100644
+> --- a/docs/grub-dev.texi
+> +++ b/docs/grub-dev.texi
+> @@ -79,6 +79,7 @@ This edition documents version @value{VERSION}.
+>  * Contributing Changes::
+>  * Setting up and running test suite::
+>  * Updating External Code::
+> +* Debugging::
+>  * Porting::
+>  * Error Handling::
+>  * Stack and heap size::
+> @@ -595,6 +596,229 @@ cp minilzo-2.10/*.[hc] grub-core/lib/minilzo
+>  rm -r minilzo-2.10*
+>  @end example
+> =20
+> +@node Debugging
+> +@chapter Debugging
+> +
+> +GRUB2 can be difficult to debug because it runs on the bare-metal and th=
+us
+> +does not have the debugging facilities normally provided by an operating
+> +system. This chapter aims to provide useful information on some ways to
+> +debug GRUB2 for some architectures. It by no means intends to be exhaust=
+ive.
+> +The focus will be one x86_64 and i386 architectures. Luckily for some is=
+sues
+> +virtual machines have made the ability to debug GRUB2 much easier, and t=
+his
+> +chapter will focus debugging via the QEMU virtual machine. We will not be
+> +going over debugging of the userland tools (eg. grub-install), there are
+> +many tutorials on debugging programs in userland.
+> +
+> +You will need GDB and the QEMU binaries for your system, on Debian these
+> +can be installed with the @samp{gdb} and @samp{qemu-system-x86} packages.
+> +Also it is assumed that you have already successfully compiled GRUB2 from
+> +source for the target specified in the section below and have some
+> +familiarity with GDB. When GRUB2 is built it will create many different
+> +binaries. The ones of concern will be in the @file{grub-core}
+> +directory of the GRUB2 build dir. To aide in debugging we will want the
+> +debugging symbols generated during the build because these symbols are n=
+ot
+> +kept in the binaries which get installed to the boot location. The build
+> +process outputs two sets of binaries, one without symbols which gets exe=
+cuted
+> +at boot, and another set of ELF images with debugging symbols. The built
+> +images with debugging symbols will have a @file{.image} suffix, and the =
+ones
+> +without a @file{.img} suffix. Similarly, loadable modules with debugging
+> +symbols will have a @file{.module} suffix, and ones without a @file{.mod}
+> +suffix. In the case of the kernel the binary with symbols is named
+> +@file{kernel.exec}.
+> +
+> +In the following sections, information will be provided on debugging on
+> +various targets using @command{gdb} and the @samp{gdb_grub} GDB script.
+> +
+> +@menu
+> +* i386-pc::
+> +* x86_64-efi::
+> +@end menu
+> +
+> +@node i386-pc
+> +@section i386-pc
+> +
+> +The i386-pc target is a good place to start when first debugging GRUB2
+> +because in some respects it's easier than EFI platforms. The reason being
+> +that the initial load address is always known in advance. To start
+> +debugging GRUB2 first QEMU must be started in GDB stub mode. The followi=
+ng
+> +command is a simple illustration:
+> +
+> +@example
+> +qemu-system-i386 -drive file=3Ddisk.img,format=3Draw \
+> +    -device virtio-scsi-pci,id=3Dscsi0 -S -s
+> +@end example
+> +
+> +This will start a QEMU instance booting from @file{disk.img}. It will pa=
+use
+> +at start waiting for a GDB instance to attach to it. You should change
+> +@file{disk.img} to something more appropriate. A block device can be use=
+d,
+> +but you may need to run QEMU as a privileged user.
+> +
+> +To connect to this QEMU instance with GDB, the @code{target remote} GDB
+> +command must be used. We also need to load a binary image, preferably wi=
+th
+> +symbols. This can be done using the GDB command @code{file kernel.exec},=
+ if
+> +GDB is started from the @file{grub-core} directory in the GRUB2 build
+> +directory. GRUB2 developers have made this more simple by including a GDB
+> +script which does much of the setup. This file at @file{grub-core/gdb_gr=
+ub}
+> +of the build directory and is also installed via @command{make install}.
+
+This sentence is definitely missing an "is" or similar, but I'd write
+something like:
+
+    This file is at grub-core/gdb_grub in the build directory
+
+> +If not building GRUB, the distribution may have a package which installs
+> +this GDB script along with debug symbol binaries, such as Debian's
+> +@samp{grub-pc-dbg} package. The GDB scripts is intended to by used
+
+If it's just a single script, this should be:
+
+    The GDB script is intended to by used
+
+> +like so, assuming:
+
+Did you forget to state what the assumption is?
+
+> +
+> +@example
+> +cd $(dirname /path/to/script/gdb_grub)
+> +gdb -x gdb_grub
+> +@end example
+> +
+> +Once GDB has been started with the @file{gdb_grub} script it will
+> +automatically connect to the QEMU instance. You can then do things you
+> +normally would in GDB like set a break point on @var{grub_main}.
+> +
+> +Setting breakpoints in modules is trickier since they haven't been loaded
+> +yet and are loaded at addresses determined at runtime. The module could =
+be
+> +loaded to different addresses in different QEMU instances. The debug sym=
+bols
+> +in the modules @file{.module} binary, thus are always wrong, and GDB nee=
+ds
+> +to be told where to load the symbols to. But this must happen at runtime
+> +after GRUB2 has determined where the module will get loaded. Luckily the
+> +@file{gdb_grub} script takes care of this with the @command{runtime_load=
+_module}
+> +command, which configures GDB to watch for GRUB2 module loading and when
+> +it does add the module symbols with the appropriate offset.
+> +
+> +@node x86_64-efi
+> +@section x86_64-efi
+> +
+> +Using GDB to debug GRUB2 for the x86_64-efi target has some similarities=
+ with
+> +the i386-pc target. Please read and familiarize yourself with the @ref{i=
+386-pc}
+> +section when reading this one. Extra care must be used to run QEMU such =
+that it
+> +boots a UEFI firmware. This usually involves either using the @samp{-bio=
+s}
+> +option with a UEFI firmware blob (eg. @file{OVMF.fd}) or loading the fir=
+mware
+> +via pflash. This document will not go further into how to do this as the=
+re are
+> +ample resource on the web.
+> +
+> +Like all EFI implementations, on x86_64-efi the (U)EFI firmware that loa=
+ds
+> +the GRUB2 EFI application determines at runtime where the application wi=
+ll
+> +be loaded. This means that we do not know where to tell GDB to load the
+> +symbols for the GRUB2 core until the (U)EFI firmware determines it. Ther=
+e are
+> +two good ways of figuring this out when running in QEMU: use a @ref{OVMF=
+ debug log,
+> +debug build of OVMF} and check the debug log, or have GRUB2 say where it=
+ is
+> +loaded. Neither of these are ideal because they both generally give the
+> +information after GRUB2 is already running, which makes debugging early =
+boot
+> +infeasible. Technically, the first method does give the load address bef=
+ore
+> +GRUB2 is run, but without debugging the EFI firmware with symbols, the a=
+uthor
+> +currently does not know how to cause the OVMF firmware to pause at that =
+point
+> +to use the load address before GRUB2 is run.
+> +
+> +Even after getting the application load address, the loading of core sym=
+bols
+> +is complicated by the fact that the debugging symbols for the kernel are=
+ in
+> +an ELF binary named @file{kernel.exec} while what is in memory are secti=
+ons
+> +for the PE32+ EFI binary. When @command{grub-mkimage} creates the PE32+
+> +binary it condenses several segments from the ELF kernel binary into one
+> +.data section in the PE32+ binary. This must be taken into account to
+> +properly load the other non-text sections. Otherwise, GDB will work as
+> +expected when breaking on functions, but, for instance, global variables
+> +will point to the wrong address in memory and thus give incorrect values
+> +(which can be difficult to debug).
+> +
+> +The calculating of the correct offsets for sections when loading symbol
+> +files are taken care of when loading the kernel symbols via the user-def=
+ined
+
+This sentence feels a bit clumsy. I'd write something like:
+
+    Calculating the correct offsets for sections is taken care of
+    automatically when loading the kernel symbols via the
+    user-defined...
+
+I was originally going to suggest "section offsets" here too, but I'm
+not confident that it couldn't potentially mean something else in this
+context.
+
+> +GDB command @command{dynamic_load_kernel_exec_symbols}, which takes one
+> +argument, the address where the text section is loaded, as determined by
+
+I would personally drop the second comma in "argument, ... as determined
+by".
+
+> +one of the methods above. Alternatively, the command @command{dynamic_lo=
+ad_symbols}
+> +with the text section address as an agrument can be called to load the
+> +kernel symbols and setup loading the module symbols as they are loaded at
+
+"setup" should probably be "set up".
+
+> +runtime.
+> +
+> +In the author's experience, when debugging with QEMU and OVMF, to have
+> +debugging symbols loaded at the start of GRUB2 execution the GRUB2 EFI
+> +application must be run via QEMU at least once prior in order to get the
+> +load address. Two methods for obtaining the load address are described in
+> +two subsections below. Generally speaking, the load address does not cha=
+nge
+> +between QEMU runs. There are exceptions to this, namely that different
+> +GRUB2 EFI applications can be run at different addresses. Also, it has b=
+een
+> +observed that after running the EFI application for the first time, the
+> +second run will some times have a different load address, but subsequent
+
+"some times" should probably be "sometimes".
+
+> +runs of the same EFI application will have the same load address as the
+> +second run. And it's a near certainty that if the GRUB EFI binary has ch=
+anged,
+> +eg. been recompiled, the load address will also be different.
+> +
+> +This ability to predict what the load address will be allows one to assu=
+me
+> +the load address on subsequent runs and thus load the symbols before GRU=
+B2
+> +starts. The following command illustrates this, assuming that QEMU is
+> +running and waiting for a debugger connection and the current working
+> +directory is where @file{gdb_grub} resides:
+> +
+> +@example
+> +gdb -x gdb_grub -ex 'dynamic_load_symbols @var{address of .text section}'
+> +@end example
+> +
+> +If you load the symbols in this manner and, after continuing execution, =
+do
+> +not see output showing the loading of modules symbol, then it is very li=
+kely
+
+Would this make more sense as "showing the module symbols loading"?
+
+> +that the load address was incorrect.
+> +
+> +Another thing to be aware of is how the loading of the GRUB image by the
+> +firmware affects previously set software breakpoints. On x86 platforms,
+> +software breakpoints are implemented by GDB by writing a special process=
+or
+> +instruction at the location of the desired breakpoint. This special inst=
+ruction
+> +when executed will stop the program execution and hand control to the
+> +debugger, GDB. GDB will first save the instruction bytes that are
+> +overwritten at the breakpoint and will put them back when the breakpoint
+> +is hit. If GRUB is being run for the first time in QEMU, the firmware wi=
+ll
+> +be loading the GRUB image into memory where every byte is already set to=
+ 0.
+> +This means that if a breakpoint is set before GRUB is loaded, GDB will s=
+ave
+> +the 0-byte(s) where the the special instruction will go. Then when the f=
+irmware
+> +loads the GRUB image and because it is unaware of the debugger, it will
+> +write the GRUB image to memory, overwriting anything that was there prev=
+iously,
+> +notably in this case the instruction that implements the software breakp=
+oint.
+
+I would probably split "notably in this case ..." off into its own
+sentence.
+
+> +This will be confusing for the person using GDB because GDB will show the
+> +breakpoint as set, but the brekapoint will never be hit. Furthermore, GDB
+> +then becomes confused, such that even deleting an recreating the breakpo=
+int
+> +will not create usable breakpoints. The @file{gdb_grub} script takes car=
+e of
+> +this by saving the breakpoints just before they are overwritten, and then
+> +restores them at the start of GRUB execution. So breakpoints for GRUB ca=
+n be
+> +set before GRUB is loaded, but be mindful of this effect if you are conf=
+used
+> +as to why breakpoints are not getting hit.
+> +
+> +Also note, that hardware breakpoints do not suffer this problem. They are
+> +implemented by having the breakpoint address in special debug registers =
+on
+> +the CPU. So they can always be set freely without regard to whether GRUB=
+ has
+> +been loaded or not. The reason that hardware breakpoints aren't always u=
+sed
+> +is because there are a limited number of them, usually around 4 on vario=
+us
+> +CPUs, and specifically exactly 4 for x86 CPUs. The @file{gdb_grub} script
+> +goes out of its way to not use hardware breakpoints internally and when
+> +needed use them as short a time as possible, thus allowing the user to h=
+ave a
+
+I'd write this as:
+
+    The gdb_grub script goes out of its way to avoid using hardware
+    breakpoints internally, and when needed, uses them as briefly as
+    possible, thus allowing the user...
+
+> +maximal number at their disposal.
+> +
+> +@node OVMF debug log
+> +@subsection OVMF debug log
+> +
+> +In order to get the GRUB2 load address from OVMF, first, a debug build
+> +of OVMF must be obtained (@uref{https://github.com/retrage/edk2-nightly/=
+raw/master/bin/DEBUGX64_OVMF.fd,
+> +here is one} which is not officially recommended). OVMF will output debug
+> +messages to a special serial device, which we must add to QEMU. The foll=
+owing
+> +QEMU command will run the debug OVMF and write the debug messages to a
+> +file named @file{debug.log}. It is assumed that @file{disk.img} is a disk
+> +image or block device that is setup to boot GRUB2 EFI.
+
+This "setup" should probably be "set up" as well.
+
+- Oskari
+
+> +
+> +@example
+> +qemu-system-x86_64 -bios /path/to/debug/OVMF.fd \
+> +    -drive file=3Ddisk.img,format=3Draw \
+> +    -device virtio-scsi-pci,id=3Dscsi0 \
+> +    -debugcon file:debug.log -global isa-debugcon.iobase=3D0x402
+> +@end example
+> +
+> +If GRUB2 was started by the (U)EFI firmware, then in the @file{debug.log}
+> +file one of the last lines should be a log message like:
+> +@samp{Loading driver at 0x00006AEE000 EntryPoint=3D0x00006AEE756}. This
+> +means that the GRUB2 EFI application was loaded at @samp{0x00006AEE000} =
+and
+> +its .text section is at @samp{0x00006AEE756}.
+> +
+> +@node Using the gdbinfo command
+> +@subsection Using the gdbinfo command
+> +
+> +On EFI platforms the command @command{gdbinfo} will output a string that
+> +is to be run in a GDB session running with the @file{gdb_grub} GDB scrip=
+t.
+> +
+> +
+>  @node Porting
+>  @chapter Porting
+> =20
 > --=20
-> Xi Ruoyao <xry111@xry111.site>
-> School of Aerospace Science and Technology, Xidian University
+> 2.34.1
 >=20
 
---=20
-Best Regards
-Xiaotian Wu
+--XzSEr49fHCefsqCN
+Content-Type: application/pgp-signature; name="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCZIquAAAKCRCp8he9GGIf
+EbWLAQCP42svtcvbJRX+D3pBVMkZ3ofRfN+hw4Ze0q5k9SS5QgEA5EkF9oxAks5y
+TfiYKmbW9N/dpNHhT4dKAyNK+7/wfwc=
+=QWD8
+-----END PGP SIGNATURE-----
+
+--XzSEr49fHCefsqCN--
 
