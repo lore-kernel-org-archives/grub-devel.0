@@ -1,35 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1q9kvq-0002G4-0k
-	for mharc-grub-devel@gnu.org; Thu, 15 Jun 2023 07:14:26 -0400
+	id 1q9lC0-00056o-Eg
+	for mharc-grub-devel@gnu.org; Thu, 15 Jun 2023 07:31:08 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1q9kvp-0002Fs-0E
- for grub-devel@gnu.org; Thu, 15 Jun 2023 07:14:25 -0400
+ id 1q9lBy-00056Y-Af
+ for grub-devel@gnu.org; Thu, 15 Jun 2023 07:31:06 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1q9kvn-0002Ww-H7
- for grub-devel@gnu.org; Thu, 15 Jun 2023 07:14:24 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:32980 "EHLO
+ id 1q9lBv-0004Ox-87
+ for grub-devel@gnu.org; Thu, 15 Jun 2023 07:31:06 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:32994 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2181823AbjFOLOK (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 15 Jun 2023 13:14:10 +0200
+ id S2175790AbjFOLbA (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 15 Jun 2023 13:31:00 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 15 Jun 2023 13:14:08 +0200
+Date: Thu, 15 Jun 2023 13:30:58 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Julian Andres Klode <julian.klode@canonical.com>,
- Daniel Axtens <dja@axtens.net>
-Subject: Re: [PATCH] Generalize MD_MAX_DISKS to GRUB_MDRAID_MAX_DISKS
-Message-ID: <20230615111408.267uffi3gcctb6u6@tomti.i.net-space.pl>
-References: <20230613125448.2099443-1-julian.klode@canonical.com>
- <202306131233.AFBB8FF7C@keescook>
+To: =?utf-8?Q?Micha=C5=82?= Grzelak <mchl.grzlk@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] tpm: Enable boot despite unknown firmware failure
+Message-ID: <20230615113058.oj3g2ylc7gik7kkw@tomti.i.net-space.pl>
+References: <20230614145929.4172-1-mchl.grzlk@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <202306131233.AFBB8FF7C@keescook>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20230614145929.4172-1-mchl.grzlk@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,24 +49,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Jun 2023 11:14:25 -0000
+X-List-Received-Date: Thu, 15 Jun 2023 11:31:06 -0000
 
-On Tue, Jun 13, 2023 at 12:33:36PM -0700, Kees Cook wrote:
-> On Tue, Jun 13, 2023 at 02:54:48PM +0200, Julian Andres Klode wrote:
-> > Move the constant from getroot.c to disk.h and then reuse
-> > it place of the hardcoded 1024 limit in diskfilter.
-> >
-> > Fixes: 2a5e3c1f2 (disk/diskfilter: Don't make a RAID array with more than 1024 disks)
-> > Cc: Daniel Axtens <dja@axtens.net>
-> > Cc: Kees Cook <keescook@chromium.org>
+On Wed, Jun 14, 2023 at 04:59:29PM +0200, Michał Grzelak wrote:
+> Currently booting the system is prevented when call to EFI firmware
+> hash_log_extend_event() returns unknown error. Solve this by following
+> convention used in commit a4356538d (commands/tpm: Don't propagate
+> measurement failures to the verifiers layer).
 >
-> Yup, looks good to me. Thanks!
+> Let the system to be bootable by default when unknown TPM error is
+> encountered. Make grub_tpm_is_fail_fatal() global and move its body to
+> efi/tpm.c. Check environment variable tpm_fail_fatal to fallback to
+> previous behaviour.
 >
-> Reviewed-by: Kees Cook <keescook@chromium.org>
+> Signed-off-by: Michał Grzelak <mchl.grzlk@gmail.com>
+> ---
+>  grub-core/commands/efi/tpm.c | 10 +++++++++-
+>  grub-core/commands/tpm.c     | 11 ++---------
+>  include/grub/tpm.h           |  1 +
+>  3 files changed, 12 insertions(+), 10 deletions(-)
+>
+> diff --git a/grub-core/commands/efi/tpm.c b/grub-core/commands/efi/tpm.c
+> index c616768f9..05f3064f7 100644
+> --- a/grub-core/commands/efi/tpm.c
+> +++ b/grub-core/commands/efi/tpm.c
+> @@ -18,6 +18,7 @@
+>   *  EFI TPM support code.
+>   */
+>
+> +#include <grub/env.h>
+>  #include <grub/err.h>
+>  #include <grub/i18n.h>
+>  #include <grub/efi/api.h>
+> @@ -146,7 +147,8 @@ grub_efi_log_event_status (grub_efi_status_t status)
+>      case GRUB_EFI_NOT_FOUND:
+>        return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
+>      default:
+> -      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("unknown TPM error"));
+> +      return grub_error (grub_tpm_is_fail_fatal () ? GRUB_ERR_UNKNOWN_DEVICE
+> +                         : GRUB_ERR_NONE, N_("unknown TPM error"));
+>      }
+>  }
+>
+> @@ -266,6 +268,12 @@ grub_cc_log_event (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
+>      grub_efi_log_event_status (status);
+>  }
+>
+> +bool
+> +grub_tpm_is_fail_fatal (void)
+> +{
+> +  return grub_env_get_bool ("tpm_fail_fatal", false);
+> +}
+> +
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+This function should be defined in the include/grub/tpm.h as
 
-Thank you for fixing this issue.
+static inline bool
+is_tpm_fail_fatal (void)
+{
+  return grub_env_get_bool ("tpm_fail_fatal", false);
+}
+
+Of course you should include grub/env.h there too. And probably docs excerpt
+introduced by commit a4356538d should be generalized a bit too...
+
+Otherwise patch LGTM...
 
 Daniel
 
