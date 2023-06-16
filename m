@@ -1,82 +1,85 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qA7QO-0000oz-IB
-	for mharc-grub-devel@gnu.org; Fri, 16 Jun 2023 07:15:28 -0400
+	id 1qA82Y-000814-8X
+	for mharc-grub-devel@gnu.org; Fri, 16 Jun 2023 07:54:54 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
- id 1qA7QJ-0000oU-QJ
- for grub-devel@gnu.org; Fri, 16 Jun 2023 07:15:26 -0400
-Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122])
+ id 1qA82V-00080k-VH
+ for grub-devel@gnu.org; Fri, 16 Jun 2023 07:54:51 -0400
+Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
- id 1qA7QH-0005NJ-89
- for grub-devel@gnu.org; Fri, 16 Jun 2023 07:15:23 -0400
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com
- [209.85.218.69])
+ id 1qA82T-0005ha-6F
+ for grub-devel@gnu.org; Fri, 16 Jun 2023 07:54:51 -0400
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com
+ [209.85.218.72])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id BE83B3F15F
- for <grub-devel@gnu.org>; Fri, 16 Jun 2023 11:15:15 +0000 (UTC)
+ by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id BAFC23F04C
+ for <grub-devel@gnu.org>; Fri, 16 Jun 2023 11:54:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1686914115;
- bh=HWFiHJq99b4hAVQymKW1Zb2TWu+ellEx2gvwBQtRO68=;
- h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
- b=GF0k8SJXDM3eOVG5Q9EnftrAWn7kl8qXqpnRDzW+wuiNkIJwFWicupvF2wDeaMzP7
- syJfd20seEC8BxbiV4kiG8ID9kLVt7vYVkEYKszm1mEsTgEI9JLcR+/Yz91bY85s7J
- MUrCc47MRxSfK8gS7WcDvsZoJV6OqeBXqu8q4O+oCQ2eo382B/8/eQHGlgpa5QSzxu
- nFfhkikgOZEL8b/nB94rLD/52ncEJ6LGxZHf4njZtFYH+ZOhw3TeD1TCO2ZRfuLN0y
- 9Pw8L540Ckib4U9r6nQPmmsuwlZbqIHKKwGyMeFfObWLDwz4Ypi6zJMvF3bLPOOvQp
- tFamL60gBK6LA==
-Received: by mail-ej1-f69.google.com with SMTP id
- a640c23a62f3a-9828220e322so44130366b.1
- for <grub-devel@gnu.org>; Fri, 16 Jun 2023 04:15:15 -0700 (PDT)
+ s=20210705; t=1686916486;
+ bh=DWOKyraA8IKn16FX37qMG2At1VkqxCm25HP5oArH7VI=;
+ h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
+ MIME-Version;
+ b=b6PM150XqYXb9u23+sAoqmID+YvdsZGyhBSVsxqF4BMeErwqXe1CGGk+cFFUZsHEB
+ mtzA5I79gnzs33FhPfKS5/Nfxd2U9N6593uBSDXV040RAXcb24xtyoxnxJ8Uex1isE
+ fi6T/GbO9jU/qcQtKnPz8ylJp2Eug5bgdrWDVhvzYnHHRjcKiYxGGBSnwH9lw82EP/
+ WOuk7EC9usi9Cuqd0n+UV6NO+c8gpHKgpwN0dCS4zqZv3oGBuLArDg7TiquW4n7QNg
+ BNxY+kVXqIqOOgZjbB18+MaTeeSBMf14VnNFgYI2A2ZE+OuIe+AbjEgQxmOg8AWcJT
+ 2jKsjbB5Sb29Q==
+Received: by mail-ej1-f72.google.com with SMTP id
+ a640c23a62f3a-98296b202fbso47553466b.0
+ for <grub-devel@gnu.org>; Fri, 16 Jun 2023 04:54:46 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1686914115; x=1689506115;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=HWFiHJq99b4hAVQymKW1Zb2TWu+ellEx2gvwBQtRO68=;
- b=FaoOqAIEM8Ka9wqziI7zla5gCCAVE1IwlxVkLkDZYgKRU/wbxmuOp3VFjEqc1Ojh6Z
- BPrW83/vv+4VuYFSjfYRDiqWIeuC8pDjueuZAjkzW37dKIB5V4e2Zs+7hiQPwWMiqKdi
- Bq7vinhNIhlgxtSKd5zRghlAsnUn3w6HkjgJeNRGq2eLCaYrZj+wMlvdkxIvaAliXiEl
- pTofOMNHdUw5FtVfRWnnJX7xLGxOU5kTUZnQ7CKdyxWf0ibRfl0BBmdshWykNH2KNs55
- DWLfEaZ53TcwSfOeo3r4nc7vpfoJEphj1Onbzmd54GXBNksEJj5USRbwCTT5jIOzF8rn
- jgyw==
-X-Gm-Message-State: AC+VfDzN5gPcXA62yEOIli0ithygxg7LC6hO9IGpGQhGDPykAM1HAuTh
- lMkNEeKcTuaDJ5fUsrLEAf89zW8gi66H1tNQap75xnj5XeytdBQsj7McjQY5L+Q3ye5K+usBLer
- O0/FJ679nV0Ln1csBeD3Li7E0XJhkQJND1sdi
-X-Received: by 2002:a17:907:7b96:b0:973:9f60:c57e with SMTP id
- ne22-20020a1709077b9600b009739f60c57emr2040768ejc.2.1686914114929; 
- Fri, 16 Jun 2023 04:15:14 -0700 (PDT)
-X-Google-Smtp-Source: ACHHUZ6R+ykIO/BZqR8yS6eekFbvHEm0+Krxp/KSOwgh78hJhs8qTPK4e1w/Ia5fUzf8wkOlCwQA6g==
-X-Received: by 2002:a17:907:7b96:b0:973:9f60:c57e with SMTP id
- ne22-20020a1709077b9600b009739f60c57emr2040749ejc.2.1686914114489; 
- Fri, 16 Jun 2023 04:15:14 -0700 (PDT)
+ d=1e100.net; s=20221208; t=1686916486; x=1689508486;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=DWOKyraA8IKn16FX37qMG2At1VkqxCm25HP5oArH7VI=;
+ b=ZjiWx8v8ZLxs4QcD58geXopOBRdOqnktBTPFvGmeEsjsTiTfkqOfZNw07xuGSXOEz0
+ 2R3yhuUYqicpbyirUubw32KQqOnER//qBhg6ONrxvTC9Nx3EfH+fVjuWplJmnyUO86tV
+ 9eYJGff4oZZDUd7rd3xryfapCK8hNU4cGPVqk1hz1trPW7rxd8qIiZTvjGB5EVHORuA7
+ Uyg+y+UI9sLNysNCkzUaXrU6mGcsJk6/IR+y5LK8nmg0mvCEQ26CckL1oA0zSbPfGdik
+ G3khdb4vGWJxGBrv6B+5zyKM+0yuBpqvjkDdDeyGTOPqjRiD45jEd62Jjl0He5zvCDs/
+ EANg==
+X-Gm-Message-State: AC+VfDxTIWUlUIZDiMDoRJZr1w8uMNoZ/9yUt6Sm6tMAoBdXSeh2UwzO
+ iCumfKUwRQe6hd0iNgV1Dqw7fqscoT9dO2dhPK5GWntt8Wts7eNFLUszdeNJ2d0U4opZeKfTBMj
+ mtOThfwi1rLI1CTMM6BIlLMBFya7mB3gCDFew
+X-Received: by 2002:a17:907:d93:b0:966:5035:6973 with SMTP id
+ go19-20020a1709070d9300b0096650356973mr1791993ejc.50.1686916485637; 
+ Fri, 16 Jun 2023 04:54:45 -0700 (PDT)
+X-Google-Smtp-Source: ACHHUZ61gPXg2nFJfXZ1gxnL7zMq+n9rzFK3wVa+jWI1e67YJ78uLp6X0vynyTVqpx7WoPPQM8fx/g==
+X-Received: by 2002:a17:907:d93:b0:966:5035:6973 with SMTP id
+ go19-20020a1709070d9300b0096650356973mr1791977ejc.50.1686916485171; 
+ Fri, 16 Jun 2023 04:54:45 -0700 (PDT)
 Received: from jak-t14-g3.. ([2a02:908:2812:7d20::e336])
  by smtp.gmail.com with ESMTPSA id
- oq26-20020a170906cc9a00b0098656c57d19sm445583ejb.20.2023.06.16.04.15.13
+ si5-20020a170906cec500b0098638cdb8b0sm806378ejb.158.2023.06.16.04.54.44
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 16 Jun 2023 04:15:13 -0700 (PDT)
+ Fri, 16 Jun 2023 04:54:44 -0700 (PDT)
 From: Julian Andres Klode <julian.klode@canonical.com>
 To: grub-devel@gnu.org
 Cc: Julian Andres Klode <julian.klode@canonical.com>
-Subject: [PATCH] grub-emu: Add SDL2 support
-Date: Fri, 16 Jun 2023 13:14:47 +0200
-Message-Id: <20230616111447.1159119-1-julian.klode@canonical.com>
+Subject: [PATCH v1a] grub-emu: Add SDL2 support
+Date: Fri, 16 Jun 2023 13:52:27 +0200
+Message-Id: <20230616115224.1358204-1-julian.klode@canonical.com>
 X-Mailer: git-send-email 2.40.1
+In-Reply-To: <20230616111447.1159119-1-julian.klode@canonical.com>
+References: 
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.122;
+Received-SPF: pass client-ip=185.125.188.123;
  envelope-from=julian.klode@canonical.com;
- helo=smtp-relay-internal-0.canonical.com
+ helo=smtp-relay-internal-1.canonical.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
 X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -89,7 +92,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Jun 2023 11:15:26 -0000
+X-List-Received-Date: Fri, 16 Jun 2023 11:54:52 -0000
 
 So all we did with the surface in SDL1 was split into window,
 surface, renderer, and texture. Instead of drawing into the
@@ -101,55 +104,119 @@ us to keep most of the code the same. The SDL1 code has been adjusted
 to refer to `surface` instead of `window` when trying to access the
 properties of the surface.
 
-The configure script is changed to prefer SDL2 over SDL1 if available,
-the detection of SDL2 is done using the pkg-config file. This does
-not allow explicit choosing of SDL2 vs SDL1, but seems like it will
-be less confusing as time goes on and you get SDL3 and so on.
+This approaches the configuration by adding a new  --enable-grub-emu-sdl2
+argument. If set to yes, or auto detected, it disables SDL1 support
+automatically.
+
+This duplicates the `sdl` module block in Makefile.core.def which may
+be something to be aware of, but we also don't want to build separate
+module.
 
 Bug-Debian: https://bugs.debian.org/1038035
 Signed-off-by: Julian Andres Klode <julian.klode@canonical.com>
 ---
- configure.ac                |  22 +++++---
- grub-core/Makefile.core.def |   5 +-
+ configure.ac                |  34 ++++++++++++
+ grub-core/Makefile.am       |   3 +
+ grub-core/Makefile.core.def |  12 +++-
  grub-core/video/emu/sdl.c   | 108 +++++++++++++++++++++++++++++-------
  include/grub/sdl.h          |  16 +++++-
- 4 files changed, 119 insertions(+), 32 deletions(-)
+ 5 files changed, 150 insertions(+), 23 deletions(-)
 
 diff --git a/configure.ac b/configure.ac
-index d9f088d12..ed5673534 100644
+index d9f088d12..7747582df 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -1578,15 +1578,19 @@ if test "$platform" = emu; then
-   fi
-   [if [ x"$grub_emu_sdl_excuse" = x ]; then
-     # Check for libSDL libraries.]
--AC_CHECK_LIB([SDL], [SDL_Init], [LIBSDL="-lSDL"],
--    [grub_emu_sdl_excuse=["libSDL libraries are required to build \`grub-emu' with SDL support"]])
--    AC_SUBST([LIBSDL])
--  [fi]
--
--  [if [ x"$grub_emu_sdl_excuse" = x ]; then
--    # Check for headers.]
--    AC_CHECK_HEADERS([SDL/SDL.h], [],
--      [grub_emu_sdl_excuse=["libSDL header file is required to build \`grub-emu' with SDL support"]])
+@@ -1563,6 +1563,10 @@ else
+ fi
+ AC_SUBST([BOOT_TIME_STATS])
+ 
++AC_ARG_ENABLE([grub-emu-sdl2],
++	      [AS_HELP_STRING([--enable-grub-emu-sdl2],
++                             [build and install the `grub-emu' debugging utility with SDL2 support (default=guessed)])])
++
+ AC_ARG_ENABLE([grub-emu-sdl],
+ 	      [AS_HELP_STRING([--enable-grub-emu-sdl],
+                              [build and install the `grub-emu' debugging utility with SDL support (default=guessed)])])
+@@ -1572,6 +1576,28 @@ AC_ARG_ENABLE([grub-emu-pci],
+                              [build and install the `grub-emu' debugging utility with PCI support (potentially dangerous) (default=no)])])
+ 
+ if test "$platform" = emu; then
++  if test x"$enable_grub_emu_sdl2" = xno ; then
++    grub_emu_sdl2_excuse="explicitly disabled"
++  fi
++  [if [ x"$grub_emu_sdl2_excuse" = x ]; then
++    # Check for libSDL libraries.]
 +  PKG_CHECK_MODULES([SDL2], [sdl2], [
 +            AC_DEFINE([HAVE_SDL2], [1], [Define to 1 if you have SDL2 library.])
-+            AC_SUBST(HAVE_SDL2)], [
-+    AC_CHECK_LIB([SDL], [SDL_Init], [LIBSDL="-lSDL"],
-+        [grub_emu_sdl_excuse=["libSDL libraries are required to build \`grub-emu' with SDL support"]])
-+        AC_SUBST([LIBSDL])
++            AC_SUBST(HAVE_SDL2)],
++            [grub_emu_sdl2_excuse="libSDL2 libraries are required to build \`grub-emu' with SDL2 support"])
++  [fi]
++  if test x"enable_grub_emu_sdl2" = xyes && test x"$grub_emu_sdl2_excuse" != x ; then
++  AC_MSG_ERROR([SDL2 support for grub-emu was explicitly requested but can't be compiled ($grub_emu_sdl2_excuse)])
++  fi
++  if test x"$grub_emu_sdl2_excuse" = x ; then
++    enable_grub_emu_sdl2=yes
++  else
++    enable_grub_emu_sdl2=no
++  fi
++  if test x"$enable_grub_emu_sdl2" = xyes ; then
++    grub_emu_sdl_excuse="disabled by sdl2"
++  fi
 +
-+      [if [ x"$grub_emu_sdl_excuse" = x ]; then
-+        # Check for headers.]
-+        AC_CHECK_HEADERS([SDL/SDL.h], [],
-+          [grub_emu_sdl_excuse=["libSDL header file is required to build \`grub-emu' with SDL support"]])
-+      [fi]
-+  ])
-   [fi]
  
-   if test x"enable_grub_emu_sdl" = xyes && test x"$grub_emu_sdl_excuse" != x ; then
+   if test x"$enable_grub_emu_sdl" = xno ; then
+     grub_emu_sdl_excuse="explicitly disabled"
+@@ -1620,12 +1646,14 @@ AC_CHECK_LIB([SDL], [SDL_Init], [LIBSDL="-lSDL"],
+     enable_grub_emu_pci=no
+   fi
+ 
++  AC_SUBST([enable_grub_emu_sdl2])
+   AC_SUBST([enable_grub_emu_sdl])
+   AC_SUBST([enable_grub_emu_pci])
+ 
+ else
+ 
+   # Ignore --enable-emu-* if platform is not emu
++  enable_grub_emu_sdl2=no
+   enable_grub_emu_sdl=no
+   enable_grub_emu_pci=no
+ fi
+@@ -2052,6 +2080,7 @@ AM_CONDITIONAL([COND_HOST_XNU], [test x$host_kernel = xxnu])
+ AM_CONDITIONAL([COND_HOST_ILLUMOS], [test x$host_kernel = xillumos])
+ 
+ AM_CONDITIONAL([COND_MAN_PAGES], [test x$cross_compiling = xno -a x$HELP2MAN != x])
++AM_CONDITIONAL([COND_GRUB_EMU_SDL2], [test x$enable_grub_emu_sdl2 = xyes])
+ AM_CONDITIONAL([COND_GRUB_EMU_SDL], [test x$enable_grub_emu_sdl = xyes])
+ AM_CONDITIONAL([COND_GRUB_EMU_PCI], [test x$enable_grub_emu_pci = xyes])
+ AM_CONDITIONAL([COND_GRUB_MKFONT], [test x$enable_grub_mkfont = xyes])
+@@ -2130,6 +2159,11 @@ echo "*******************************************************"
+ echo GRUB2 will be compiled with following components:
+ echo Platform: "$target_cpu"-"$platform"
+ if [ x"$platform" = xemu ]; then
++if [ x"$grub_emu_sdl2_excuse" = x ]; then
++echo SDL2 support for grub-emu: Yes
++else
++echo SDL2 support for grub-emu: No "($grub_emu_sdl2_excuse)"
++fi
+ if [ x"$grub_emu_sdl_excuse" = x ]; then
+ echo SDL support for grub-emu: Yes
+ else
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
+index d32f2b662..f0cb2f2cc 100644
+--- a/grub-core/Makefile.am
++++ b/grub-core/Makefile.am
+@@ -317,6 +317,9 @@ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/emu/exec.h
+ if COND_GRUB_EMU_SDL
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/sdl.h
+ endif
++if COND_GRUB_EMU_SDL2
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/sdl.h
++endif
+ if COND_GRUB_EMU_PCI
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/libpciaccess.h
+ endif
 diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index e458aa665..100829853 100644
+index e458aa665..d2cf29584 100644
 --- a/grub-core/Makefile.core.def
 +++ b/grub-core/Makefile.core.def
 @@ -418,7 +418,7 @@ program = {
@@ -170,14 +237,21 @@ index e458aa665..100829853 100644
  
    enable = emu;
  };
-@@ -2323,6 +2323,7 @@ module = {
-   emu = video/emu/sdl.c;
-   enable = emu;
+@@ -2325,6 +2325,14 @@ module = {
    condition = COND_GRUB_EMU_SDL;
-+  cflags = '$(SDL2_CFLAGS)';
  };
  
++module = {
++  name = sdl;
++  emu = video/emu/sdl.c;
++  enable = emu;
++  condition = COND_GRUB_EMU_SDL2;
++  cflags = '$(SDL2_CFLAGS)';
++};
++
  module = {
+   name = datehook;
+   common = hook/datehook.c;
 diff --git a/grub-core/video/emu/sdl.c b/grub-core/video/emu/sdl.c
 index 0ebab6f57..93fb83da0 100644
 --- a/grub-core/video/emu/sdl.c
