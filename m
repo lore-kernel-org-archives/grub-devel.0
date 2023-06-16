@@ -1,86 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qA83H-0008Kz-F6
-	for mharc-grub-devel@gnu.org; Fri, 16 Jun 2023 07:55:39 -0400
+	id 1qA8Ve-0005op-Ku
+	for mharc-grub-devel@gnu.org; Fri, 16 Jun 2023 08:24:58 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
- id 1qA83E-0008IT-Qx
- for grub-devel@gnu.org; Fri, 16 Jun 2023 07:55:37 -0400
-Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122])
+ (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1qA8Vd-0005of-92
+ for grub-devel@gnu.org; Fri, 16 Jun 2023 08:24:57 -0400
+Received: from mx.mylinuxtime.de ([2a01:4f8:13a:16c2::25])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
- id 1qA83B-0006Ad-B4
- for grub-devel@gnu.org; Fri, 16 Jun 2023 07:55:35 -0400
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com
- [209.85.218.69])
+ (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1qA8Vb-0003IS-FG
+ for grub-devel@gnu.org; Fri, 16 Jun 2023 08:24:56 -0400
+Received: from leda.eworm.net
+ (p200300CF2f043900094c7CB47800a7D9.dip0.t-ipconnect.de
+ [IPv6:2003:cf:2f04:3900:94c:7cb4:7800:a7d9])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 26FEC3F10B
- for <grub-devel@gnu.org>; Fri, 16 Jun 2023 11:55:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1686916531;
- bh=9f2aUKdnmHjuRSIoi8OBV/QZdo/Dl472tHwjOshLmqo=;
- h=Date:From:To:Subject:Message-ID:References:MIME-Version:
- Content-Type:In-Reply-To;
- b=GZ5b0YYGyK34Vf4bh9Wk2WeLDw2kWk1RIUzQeMgXNPKC4tW/PoBEUwAYEFGVfrnny
- bm+RBFSMhsnSuTj/WEJWrBvrWZXT97Q/Jjwny/CQA6grV34QVatEAzugU7fHn47WLZ
- e7ZQ1yS+WU9Y5E9pkI/pWQvAb3Ueuvi106Qpwvc6Jj69fHHsPIKihJtCr3DDUTW7us
- Mw+wMb0w6M3AtYt+JS/b+ajMPNXDo2Cu59T7GHqPiV+Jw1HJMJhYq55ksdrgDpvRjY
- y66vwFG+m8ysEq7EXkx0f9jFjtMH4RUcIRZgO5XQlINXH/xu1LH/8gsVh8mSUPA6ZU
- XNNa2E3rYQIcQ==
-Received: by mail-ej1-f69.google.com with SMTP id
- a640c23a62f3a-9715654aba1so84838566b.0
- for <grub-devel@gnu.org>; Fri, 16 Jun 2023 04:55:31 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1686916530; x=1689508530;
- h=in-reply-to:content-disposition:mime-version:references
- :accept-language:message-id:subject:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=9f2aUKdnmHjuRSIoi8OBV/QZdo/Dl472tHwjOshLmqo=;
- b=CkOTNRMldOhXiqHibKY3jdCmRXIXmsbS6MZQacD8poTYb6dAblEQ5e+czTqsuvFN8Z
- LkoufJgZIt0PqAVgdoQ5TW30iUTbIj43a+bTTUWaS788xqNA31o08NVqBG1b5SYxfoeY
- PzB5oT1rd34ypkh8Rid1Fgbev6tKklsJ5syGMMXSHNC/lwCZ9jy3R+2QW3xMrTYJZPa/
- uKIKNISIE9zdyDXzXLf4ja/hnmnB4HwUwkpXNrjPEkp0dIJfkO3eEwhFxnJrMDo/c7bW
- 7DvGF04TZ0AAtgi2BNRrEKCnmQ7K7hHwITIkb3jIHT+YtJ8tBkKj+eWb0B4nj2a1b6jr
- OrNg==
-X-Gm-Message-State: AC+VfDyNWUxEtkfoe8Pz9Rnjr0JGJgoySvvv4qpU/ubqjnJGcHXJ8VEQ
- 5Z6zQzjrwyKnYWn5oPyu7o/GHCnQ8nZ9WxpimWlc/0niKmv25yCJbRMSPCe/lwhItQk9r0HQly+
- OWlpWba8kJmY4Ca8LIRoFhsmnW82NaizAijeV
-X-Received: by 2002:a17:907:7f13:b0:982:909c:3616 with SMTP id
- qf19-20020a1709077f1300b00982909c3616mr1245311ejc.22.1686916530576; 
- Fri, 16 Jun 2023 04:55:30 -0700 (PDT)
-X-Google-Smtp-Source: ACHHUZ6hsyJdsu0wni0WoieEPgIVhHJ9m4QH91fLiWXcoHYLG5NOCHqLGEOSKCTG06lnIyx9OqksIQ==
-X-Received: by 2002:a17:907:7f13:b0:982:909c:3616 with SMTP id
- qf19-20020a1709077f1300b00982909c3616mr1245301ejc.22.1686916530165; 
- Fri, 16 Jun 2023 04:55:30 -0700 (PDT)
-Received: from jak-t14-g3 ([2a02:908:2812:7d20::e336])
- by smtp.gmail.com with ESMTPSA id
- u16-20020a1709064ad000b009828e26e519sm2663654ejt.122.2023.06.16.04.55.29
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 16 Jun 2023 04:55:29 -0700 (PDT)
-Date: Fri, 16 Jun 2023 13:55:28 +0200
-From: Julian Andres Klode <julian.klode@canonical.com>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH v1a] grub-emu: Add SDL2 support
-Message-ID: <20230616115528.u774z7fyoobouyda@jak-t14-g3>
-Accept-Language: de-DE, de, en-GB, en-US, en
-References: <20230616111447.1159119-1-julian.klode@canonical.com>
- <20230616115224.1358204-1-julian.klode@canonical.com>
+ key-exchange ECDHE (P-256) server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by mx.mylinuxtime.de (Postfix) with ESMTPSA id 979A61EFDA8;
+ Fri, 16 Jun 2023 14:24:52 +0200 (CEST)
+Date: Fri, 16 Jun 2023 14:24:51 +0200
+From: Christian Hesse <list@eworm.de>
+To: Robin Candau <antiz@archlinux.org>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, Ard Biesheuvel
+ <ardb@kernel.org>, The development of GNU GRUB <grub-devel@gnu.org>, Glenn
+ Washburn <development@efficientek.com>
+Subject: Re: [PATCH v4 3/5] efi: Drop all uses of efi_call_XX wrappers
+Message-ID: <20230616142451.61938270@leda.eworm.net>
+In-Reply-To: <a80c10ba-9d4f-ec85-6ddb-6f0c52c6b6b5@archlinux.org>
+References: <20230523153145.822782-1-ardb@kernel.org>
+ <20230523153145.822782-4-ardb@kernel.org>
+ <20230612191953.740546c8@leda.eworm.net>
+ <ZIdslzoT4Ke6N/67@tomti.i.net-space.pl>
+ <706ea8ac-16c3-4985-b6dd-f8c3326b712f@archlinux.org>
+ <ZInZnxU6+hoIXKzC@tomti.i.net-space.pl>
+ <ZIsondJJsDD10q4I@tomti.i.net-space.pl>
+ <20230615233640.3b707d76@leda.eworm.net>
+ <e242772d-4e8b-3885-e74c-d7aebb5ee7ef@archlinux.org>
+ <ZIw6+OlOsLww+Ivw@tomti.i.net-space.pl>
+ <a80c10ba-9d4f-ec85-6ddb-6f0c52c6b6b5@archlinux.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; x86_64-pc-linux-gnu)
+X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCveE/XdbL,L!{)6v%x4<jA|JaB-SKm74~Wa1m;
+ |\QFlOg>\Bt!b#{; dS&h"7l=ow'^({02!2%XOugod|u*mYBVm-OS:VpZ"ZrRA4[Q&zye,^j;
+ ftj!Hxx\1@; LM)Pz)|B%1#sfF; s; ,N?*K*^)
+Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUZFRFENy6KVTKEd23CiGHeqofJvrX4+vdHgItOAAAACXBIWXMAAA3XAAAN1wFCKJt4AAACUklEQVQ4y2VUTZeqMAxNxXG2Io5uGd64L35unbF9ax0b3OLxgFs4PcLff0lBHeb1QIq5uelNCEJNq/TIFGyeC+iugH0WJr+B1MvzWASpuP4CYHOB0VfoDdddwA7OIFQIEHjXDiCtV5e9QX0WMu8AG0mB7g7WP4GqeqVdsi4vv/5kFBvaF/zD7zDquL4DxbrDGDyAsgNYOsJOYzth4Q9ZF6iLV+6TLAT1pi2kuvgAtZxSjoG8cL+8vIn251uoe1OOEWwbIPU04gHsmMsoxyyhYsD2FdIigF1yxaVbBuSOCAlCoX324I7wNMhrO1bhOLsRoA6DC6wQ5eQiSG5BiWQfM4gN+uItQTRDMaJUhVbGyKWCuaaUGSVFVKpl4PdoDn3yY8J+YxQxyhlHfoYOyPgyDcO+cSQK6Bvabjcy2nwRo3pxgA8jslnCuYw23ESOzHAPYwo4ITNQMaOO+RGPEGhSlPEZBh2jmBEjQ5cKbxmr0ruAe/WCriUxW76I8T3h7vqY5VR5wXLdERodg2rHEzdxxk5KpXTL4FwnarvndKM5/MWDY5CuBBdQ+3/0ivsUJHicuHd+Xh3jOdBL+FjSGq4SPCwco+orpWlERRTNo7BHCvbNXFVSIQMp+P5QsIL9upmr8kMTUOfxEHoanwzKRcNAe76WbjBwex/RkdHu48xT5YqP70DaMOhBcTHmAVDxLaBdle93oJy1QKFUh2GXT4am+YH/GGel1CeI98GdMXsytjCKIq/9cMrlgxFCROv+3/BU1fijNpcVD6DxE8VfLBaxUGr1D5usgDYdjwiPAAAAAElFTkSuQmCC
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20230616115224.1358204-1-julian.klode@canonical.com>
-Received-SPF: pass client-ip=185.125.188.122;
- envelope-from=julian.klode@canonical.com;
- helo=smtp-relay-internal-0.canonical.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+Content-Type: multipart/signed; boundary="Sig_/1Bu1tgLpLXimYJS9ny2jWuK";
+ protocol="application/pgp-signature"; micalg=pgp-sha256
+Received-SPF: pass client-ip=2a01:4f8:13a:16c2::25; envelope-from=list@eworm.de;
+ helo=mx.mylinuxtime.de
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -94,31 +64,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Jun 2023 11:55:38 -0000
+X-List-Received-Date: Fri, 16 Jun 2023 12:24:57 -0000
 
-On Fri, Jun 16, 2023 at 01:52:27PM +0200, Julian Andres Klode wrote:
-> So all we did with the surface in SDL1 was split into window,
-> surface, renderer, and texture. Instead of drawing into the
-> surface and then flipping, you build your pixels, then update
-> a texture, and then copy the texture to the renderer.
-> 
-> Here we use an empty RGB surface to hold our Pixels, which enables
-> us to keep most of the code the same. The SDL1 code has been adjusted
-> to refer to `surface` instead of `window` when trying to access the
-> properties of the surface.
-> 
-> This approaches the configuration by adding a new  --enable-grub-emu-sdl2
-> argument. If set to yes, or auto detected, it disables SDL1 support
-> automatically.
-> 
-> This duplicates the `sdl` module block in Makefile.core.def which may
-> be something to be aware of, but we also don't want to build separate
-> module.
+--Sig_/1Bu1tgLpLXimYJS9ny2jWuK
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-So now we have both approaches for configure.ac, I'm really not sure
-what to prefer and leave it up to reviews.
+Robin Candau <antiz@archlinux.org> on Fri, 2023/06/16 12:48:
+> Le 16/06/2023 =C3=A0 12:35, Daniel Kiper a =C3=A9crit=C2=A0:
+> > On Fri, Jun 16, 2023 at 09:15:19AM +0200, Robin Candau wrote: =20
+> >> Le 15/06/2023 =C3=A0 23:36, Christian Hesse a =C3=A9crit=C2=A0: =20
+> >>> Daniel Kiper <daniel.kiper@oracle.com> on Thu, 2023/06/15 17:05: =20
+> >>>>> It looks I was able to reproduce this problem. I will be checking w=
+hat
+> >>>>> is going on in following days... =20
+> >>>> Here [1] is the fix. Please test... =20
+> >>> Works for me, thanks! =20
+> >> Works for me as well, thanks! =20
+> > Cool! Thanks for doing tests!
+> >
+> > Christian, Robin, may I add Tested-by tag on your behalf to the patch?
+>
+> Fine by me ;)
 
--- 
-debian developer - deb.li/jak | jak-linux.org - free software dev
-ubuntu core developer                              i speak de, en
+Sure, same for me! :)
+
+Thanks a lot!
+--=20
+main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH"
+"CX:;",b;for(a/*    Best regards             my address:    */=3D0;b=3Dc[a+=
++];)
+putchar(b-1/(/*    Chris            cc -ox -xc - && ./x    */b/42*2-3)*42);}
+
+--Sig_/1Bu1tgLpLXimYJS9ny2jWuK
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAEBCAAdFiEEXHmveYAHrRp+prOviUUh18yA9HYFAmSMVJMACgkQiUUh18yA
+9HaYzAgAiNiuSxhvHbbBZqOH3ekHOHBudCtghSkncKBvclkeiYAha7QmqdbpcRKa
++kgG7JfjT0cz9tNyORVYe8pgnkYjK37mwcEpeK5nedFk6GMsgf8UiSK5fksodAA4
+wGKDiwzbdb3rQ5JhVMIwRs7V2DecvEUvSfT1FYT4uMKc6bjga/3ndT4ODyG7LMf/
+0gi1+jUcM+O43+ItnDtQ7W3YGdkATVk8W6ilwJ4kpAOeKMpYtxaagiYBBf9rPdZX
+WAVSHHs01vNBqSrT7UP9FK9vetPYv6pEHk3NoddQj6cQ85Vyp/lKzPD8rt6zB2p9
+mpDAV3E4TZsBTnEq3Dx3AsIOoa4lkQ==
+=I++U
+-----END PGP SIGNATURE-----
+
+--Sig_/1Bu1tgLpLXimYJS9ny2jWuK--
 
