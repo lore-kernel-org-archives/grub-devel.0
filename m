@@ -1,85 +1,87 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qA82Y-000814-8X
-	for mharc-grub-devel@gnu.org; Fri, 16 Jun 2023 07:54:54 -0400
+	id 1qA83H-0008Kz-F6
+	for mharc-grub-devel@gnu.org; Fri, 16 Jun 2023 07:55:39 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
- id 1qA82V-00080k-VH
- for grub-devel@gnu.org; Fri, 16 Jun 2023 07:54:51 -0400
-Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123])
+ id 1qA83E-0008IT-Qx
+ for grub-devel@gnu.org; Fri, 16 Jun 2023 07:55:37 -0400
+Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
- id 1qA82T-0005ha-6F
- for grub-devel@gnu.org; Fri, 16 Jun 2023 07:54:51 -0400
-Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com
- [209.85.218.72])
+ id 1qA83B-0006Ad-B4
+ for grub-devel@gnu.org; Fri, 16 Jun 2023 07:55:35 -0400
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com
+ [209.85.218.69])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id BAFC23F04C
- for <grub-devel@gnu.org>; Fri, 16 Jun 2023 11:54:46 +0000 (UTC)
+ by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 26FEC3F10B
+ for <grub-devel@gnu.org>; Fri, 16 Jun 2023 11:55:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1686916486;
- bh=DWOKyraA8IKn16FX37qMG2At1VkqxCm25HP5oArH7VI=;
- h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
- MIME-Version;
- b=b6PM150XqYXb9u23+sAoqmID+YvdsZGyhBSVsxqF4BMeErwqXe1CGGk+cFFUZsHEB
- mtzA5I79gnzs33FhPfKS5/Nfxd2U9N6593uBSDXV040RAXcb24xtyoxnxJ8Uex1isE
- fi6T/GbO9jU/qcQtKnPz8ylJp2Eug5bgdrWDVhvzYnHHRjcKiYxGGBSnwH9lw82EP/
- WOuk7EC9usi9Cuqd0n+UV6NO+c8gpHKgpwN0dCS4zqZv3oGBuLArDg7TiquW4n7QNg
- BNxY+kVXqIqOOgZjbB18+MaTeeSBMf14VnNFgYI2A2ZE+OuIe+AbjEgQxmOg8AWcJT
- 2jKsjbB5Sb29Q==
-Received: by mail-ej1-f72.google.com with SMTP id
- a640c23a62f3a-98296b202fbso47553466b.0
- for <grub-devel@gnu.org>; Fri, 16 Jun 2023 04:54:46 -0700 (PDT)
+ s=20210705; t=1686916531;
+ bh=9f2aUKdnmHjuRSIoi8OBV/QZdo/Dl472tHwjOshLmqo=;
+ h=Date:From:To:Subject:Message-ID:References:MIME-Version:
+ Content-Type:In-Reply-To;
+ b=GZ5b0YYGyK34Vf4bh9Wk2WeLDw2kWk1RIUzQeMgXNPKC4tW/PoBEUwAYEFGVfrnny
+ bm+RBFSMhsnSuTj/WEJWrBvrWZXT97Q/Jjwny/CQA6grV34QVatEAzugU7fHn47WLZ
+ e7ZQ1yS+WU9Y5E9pkI/pWQvAb3Ueuvi106Qpwvc6Jj69fHHsPIKihJtCr3DDUTW7us
+ Mw+wMb0w6M3AtYt+JS/b+ajMPNXDo2Cu59T7GHqPiV+Jw1HJMJhYq55ksdrgDpvRjY
+ y66vwFG+m8ysEq7EXkx0f9jFjtMH4RUcIRZgO5XQlINXH/xu1LH/8gsVh8mSUPA6ZU
+ XNNa2E3rYQIcQ==
+Received: by mail-ej1-f69.google.com with SMTP id
+ a640c23a62f3a-9715654aba1so84838566b.0
+ for <grub-devel@gnu.org>; Fri, 16 Jun 2023 04:55:31 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1686916486; x=1689508486;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=DWOKyraA8IKn16FX37qMG2At1VkqxCm25HP5oArH7VI=;
- b=ZjiWx8v8ZLxs4QcD58geXopOBRdOqnktBTPFvGmeEsjsTiTfkqOfZNw07xuGSXOEz0
- 2R3yhuUYqicpbyirUubw32KQqOnER//qBhg6ONrxvTC9Nx3EfH+fVjuWplJmnyUO86tV
- 9eYJGff4oZZDUd7rd3xryfapCK8hNU4cGPVqk1hz1trPW7rxd8qIiZTvjGB5EVHORuA7
- Uyg+y+UI9sLNysNCkzUaXrU6mGcsJk6/IR+y5LK8nmg0mvCEQ26CckL1oA0zSbPfGdik
- G3khdb4vGWJxGBrv6B+5zyKM+0yuBpqvjkDdDeyGTOPqjRiD45jEd62Jjl0He5zvCDs/
- EANg==
-X-Gm-Message-State: AC+VfDxTIWUlUIZDiMDoRJZr1w8uMNoZ/9yUt6Sm6tMAoBdXSeh2UwzO
- iCumfKUwRQe6hd0iNgV1Dqw7fqscoT9dO2dhPK5GWntt8Wts7eNFLUszdeNJ2d0U4opZeKfTBMj
- mtOThfwi1rLI1CTMM6BIlLMBFya7mB3gCDFew
-X-Received: by 2002:a17:907:d93:b0:966:5035:6973 with SMTP id
- go19-20020a1709070d9300b0096650356973mr1791993ejc.50.1686916485637; 
- Fri, 16 Jun 2023 04:54:45 -0700 (PDT)
-X-Google-Smtp-Source: ACHHUZ61gPXg2nFJfXZ1gxnL7zMq+n9rzFK3wVa+jWI1e67YJ78uLp6X0vynyTVqpx7WoPPQM8fx/g==
-X-Received: by 2002:a17:907:d93:b0:966:5035:6973 with SMTP id
- go19-20020a1709070d9300b0096650356973mr1791977ejc.50.1686916485171; 
- Fri, 16 Jun 2023 04:54:45 -0700 (PDT)
-Received: from jak-t14-g3.. ([2a02:908:2812:7d20::e336])
+ d=1e100.net; s=20221208; t=1686916530; x=1689508530;
+ h=in-reply-to:content-disposition:mime-version:references
+ :accept-language:message-id:subject:to:from:date:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=9f2aUKdnmHjuRSIoi8OBV/QZdo/Dl472tHwjOshLmqo=;
+ b=CkOTNRMldOhXiqHibKY3jdCmRXIXmsbS6MZQacD8poTYb6dAblEQ5e+czTqsuvFN8Z
+ LkoufJgZIt0PqAVgdoQ5TW30iUTbIj43a+bTTUWaS788xqNA31o08NVqBG1b5SYxfoeY
+ PzB5oT1rd34ypkh8Rid1Fgbev6tKklsJ5syGMMXSHNC/lwCZ9jy3R+2QW3xMrTYJZPa/
+ uKIKNISIE9zdyDXzXLf4ja/hnmnB4HwUwkpXNrjPEkp0dIJfkO3eEwhFxnJrMDo/c7bW
+ 7DvGF04TZ0AAtgi2BNRrEKCnmQ7K7hHwITIkb3jIHT+YtJ8tBkKj+eWb0B4nj2a1b6jr
+ OrNg==
+X-Gm-Message-State: AC+VfDyNWUxEtkfoe8Pz9Rnjr0JGJgoySvvv4qpU/ubqjnJGcHXJ8VEQ
+ 5Z6zQzjrwyKnYWn5oPyu7o/GHCnQ8nZ9WxpimWlc/0niKmv25yCJbRMSPCe/lwhItQk9r0HQly+
+ OWlpWba8kJmY4Ca8LIRoFhsmnW82NaizAijeV
+X-Received: by 2002:a17:907:7f13:b0:982:909c:3616 with SMTP id
+ qf19-20020a1709077f1300b00982909c3616mr1245311ejc.22.1686916530576; 
+ Fri, 16 Jun 2023 04:55:30 -0700 (PDT)
+X-Google-Smtp-Source: ACHHUZ6hsyJdsu0wni0WoieEPgIVhHJ9m4QH91fLiWXcoHYLG5NOCHqLGEOSKCTG06lnIyx9OqksIQ==
+X-Received: by 2002:a17:907:7f13:b0:982:909c:3616 with SMTP id
+ qf19-20020a1709077f1300b00982909c3616mr1245301ejc.22.1686916530165; 
+ Fri, 16 Jun 2023 04:55:30 -0700 (PDT)
+Received: from jak-t14-g3 ([2a02:908:2812:7d20::e336])
  by smtp.gmail.com with ESMTPSA id
- si5-20020a170906cec500b0098638cdb8b0sm806378ejb.158.2023.06.16.04.54.44
+ u16-20020a1709064ad000b009828e26e519sm2663654ejt.122.2023.06.16.04.55.29
+ for <grub-devel@gnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 16 Jun 2023 04:54:44 -0700 (PDT)
+ Fri, 16 Jun 2023 04:55:29 -0700 (PDT)
+Date: Fri, 16 Jun 2023 13:55:28 +0200
 From: Julian Andres Klode <julian.klode@canonical.com>
 To: grub-devel@gnu.org
-Cc: Julian Andres Klode <julian.klode@canonical.com>
-Subject: [PATCH v1a] grub-emu: Add SDL2 support
-Date: Fri, 16 Jun 2023 13:52:27 +0200
-Message-Id: <20230616115224.1358204-1-julian.klode@canonical.com>
-X-Mailer: git-send-email 2.40.1
-In-Reply-To: <20230616111447.1159119-1-julian.klode@canonical.com>
-References: 
+Subject: Re: [PATCH v1a] grub-emu: Add SDL2 support
+Message-ID: <20230616115528.u774z7fyoobouyda@jak-t14-g3>
+Accept-Language: de-DE, de, en-GB, en-US, en
+References: <20230616111447.1159119-1-julian.klode@canonical.com>
+ <20230616115224.1358204-1-julian.klode@canonical.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=185.125.188.123;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20230616115224.1358204-1-julian.klode@canonical.com>
+Received-SPF: pass client-ip=185.125.188.122;
  envelope-from=julian.klode@canonical.com;
- helo=smtp-relay-internal-1.canonical.com
+ helo=smtp-relay-internal-0.canonical.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
 X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -92,395 +94,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Jun 2023 11:54:52 -0000
+X-List-Received-Date: Fri, 16 Jun 2023 11:55:38 -0000
 
-So all we did with the surface in SDL1 was split into window,
-surface, renderer, and texture. Instead of drawing into the
-surface and then flipping, you build your pixels, then update
-a texture, and then copy the texture to the renderer.
+On Fri, Jun 16, 2023 at 01:52:27PM +0200, Julian Andres Klode wrote:
+> So all we did with the surface in SDL1 was split into window,
+> surface, renderer, and texture. Instead of drawing into the
+> surface and then flipping, you build your pixels, then update
+> a texture, and then copy the texture to the renderer.
+> 
+> Here we use an empty RGB surface to hold our Pixels, which enables
+> us to keep most of the code the same. The SDL1 code has been adjusted
+> to refer to `surface` instead of `window` when trying to access the
+> properties of the surface.
+> 
+> This approaches the configuration by adding a new  --enable-grub-emu-sdl2
+> argument. If set to yes, or auto detected, it disables SDL1 support
+> automatically.
+> 
+> This duplicates the `sdl` module block in Makefile.core.def which may
+> be something to be aware of, but we also don't want to build separate
+> module.
 
-Here we use an empty RGB surface to hold our Pixels, which enables
-us to keep most of the code the same. The SDL1 code has been adjusted
-to refer to `surface` instead of `window` when trying to access the
-properties of the surface.
+So now we have both approaches for configure.ac, I'm really not sure
+what to prefer and leave it up to reviews.
 
-This approaches the configuration by adding a new  --enable-grub-emu-sdl2
-argument. If set to yes, or auto detected, it disables SDL1 support
-automatically.
-
-This duplicates the `sdl` module block in Makefile.core.def which may
-be something to be aware of, but we also don't want to build separate
-module.
-
-Bug-Debian: https://bugs.debian.org/1038035
-Signed-off-by: Julian Andres Klode <julian.klode@canonical.com>
----
- configure.ac                |  34 ++++++++++++
- grub-core/Makefile.am       |   3 +
- grub-core/Makefile.core.def |  12 +++-
- grub-core/video/emu/sdl.c   | 108 +++++++++++++++++++++++++++++-------
- include/grub/sdl.h          |  16 +++++-
- 5 files changed, 150 insertions(+), 23 deletions(-)
-
-diff --git a/configure.ac b/configure.ac
-index d9f088d12..7747582df 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -1563,6 +1563,10 @@ else
- fi
- AC_SUBST([BOOT_TIME_STATS])
- 
-+AC_ARG_ENABLE([grub-emu-sdl2],
-+	      [AS_HELP_STRING([--enable-grub-emu-sdl2],
-+                             [build and install the `grub-emu' debugging utility with SDL2 support (default=guessed)])])
-+
- AC_ARG_ENABLE([grub-emu-sdl],
- 	      [AS_HELP_STRING([--enable-grub-emu-sdl],
-                              [build and install the `grub-emu' debugging utility with SDL support (default=guessed)])])
-@@ -1572,6 +1576,28 @@ AC_ARG_ENABLE([grub-emu-pci],
-                              [build and install the `grub-emu' debugging utility with PCI support (potentially dangerous) (default=no)])])
- 
- if test "$platform" = emu; then
-+  if test x"$enable_grub_emu_sdl2" = xno ; then
-+    grub_emu_sdl2_excuse="explicitly disabled"
-+  fi
-+  [if [ x"$grub_emu_sdl2_excuse" = x ]; then
-+    # Check for libSDL libraries.]
-+  PKG_CHECK_MODULES([SDL2], [sdl2], [
-+            AC_DEFINE([HAVE_SDL2], [1], [Define to 1 if you have SDL2 library.])
-+            AC_SUBST(HAVE_SDL2)],
-+            [grub_emu_sdl2_excuse="libSDL2 libraries are required to build \`grub-emu' with SDL2 support"])
-+  [fi]
-+  if test x"enable_grub_emu_sdl2" = xyes && test x"$grub_emu_sdl2_excuse" != x ; then
-+  AC_MSG_ERROR([SDL2 support for grub-emu was explicitly requested but can't be compiled ($grub_emu_sdl2_excuse)])
-+  fi
-+  if test x"$grub_emu_sdl2_excuse" = x ; then
-+    enable_grub_emu_sdl2=yes
-+  else
-+    enable_grub_emu_sdl2=no
-+  fi
-+  if test x"$enable_grub_emu_sdl2" = xyes ; then
-+    grub_emu_sdl_excuse="disabled by sdl2"
-+  fi
-+
- 
-   if test x"$enable_grub_emu_sdl" = xno ; then
-     grub_emu_sdl_excuse="explicitly disabled"
-@@ -1620,12 +1646,14 @@ AC_CHECK_LIB([SDL], [SDL_Init], [LIBSDL="-lSDL"],
-     enable_grub_emu_pci=no
-   fi
- 
-+  AC_SUBST([enable_grub_emu_sdl2])
-   AC_SUBST([enable_grub_emu_sdl])
-   AC_SUBST([enable_grub_emu_pci])
- 
- else
- 
-   # Ignore --enable-emu-* if platform is not emu
-+  enable_grub_emu_sdl2=no
-   enable_grub_emu_sdl=no
-   enable_grub_emu_pci=no
- fi
-@@ -2052,6 +2080,7 @@ AM_CONDITIONAL([COND_HOST_XNU], [test x$host_kernel = xxnu])
- AM_CONDITIONAL([COND_HOST_ILLUMOS], [test x$host_kernel = xillumos])
- 
- AM_CONDITIONAL([COND_MAN_PAGES], [test x$cross_compiling = xno -a x$HELP2MAN != x])
-+AM_CONDITIONAL([COND_GRUB_EMU_SDL2], [test x$enable_grub_emu_sdl2 = xyes])
- AM_CONDITIONAL([COND_GRUB_EMU_SDL], [test x$enable_grub_emu_sdl = xyes])
- AM_CONDITIONAL([COND_GRUB_EMU_PCI], [test x$enable_grub_emu_pci = xyes])
- AM_CONDITIONAL([COND_GRUB_MKFONT], [test x$enable_grub_mkfont = xyes])
-@@ -2130,6 +2159,11 @@ echo "*******************************************************"
- echo GRUB2 will be compiled with following components:
- echo Platform: "$target_cpu"-"$platform"
- if [ x"$platform" = xemu ]; then
-+if [ x"$grub_emu_sdl2_excuse" = x ]; then
-+echo SDL2 support for grub-emu: Yes
-+else
-+echo SDL2 support for grub-emu: No "($grub_emu_sdl2_excuse)"
-+fi
- if [ x"$grub_emu_sdl_excuse" = x ]; then
- echo SDL support for grub-emu: Yes
- else
-diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
-index d32f2b662..f0cb2f2cc 100644
---- a/grub-core/Makefile.am
-+++ b/grub-core/Makefile.am
-@@ -317,6 +317,9 @@ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/emu/exec.h
- if COND_GRUB_EMU_SDL
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/sdl.h
- endif
-+if COND_GRUB_EMU_SDL2
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/sdl.h
-+endif
- if COND_GRUB_EMU_PCI
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/libpciaccess.h
- endif
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index e458aa665..d2cf29584 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -418,7 +418,7 @@ program = {
- 
-   ldadd = 'kernel.exec$(EXEEXT)';
-   ldadd = '$(MODULE_FILES)';
--  ldadd = 'lib/gnulib/libgnu.a $(LIBINTL) $(LIBUTIL) $(LIBSDL) $(LIBUSB) $(LIBPCIACCESS) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM)';
-+  ldadd = 'lib/gnulib/libgnu.a $(LIBINTL) $(LIBUTIL) $(LIBSDL) $(SDL2_LIBS) $(LIBUSB) $(LIBPCIACCESS) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM)';
- 
-   enable = emu;
- };
-@@ -430,7 +430,7 @@ program = {
-   emu_nodist = symlist.c;
- 
-   ldadd = 'kernel.exec$(EXEEXT)';
--  ldadd = 'lib/gnulib/libgnu.a $(LIBINTL) $(LIBUTIL) $(LIBSDL) $(LIBUSB) $(LIBPCIACCESS) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM)';
-+  ldadd = 'lib/gnulib/libgnu.a $(LIBINTL) $(LIBUTIL) $(LIBSDL) $(SDL2_LIBS) $(LIBUSB) $(LIBPCIACCESS) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM)';
- 
-   enable = emu;
- };
-@@ -2325,6 +2325,14 @@ module = {
-   condition = COND_GRUB_EMU_SDL;
- };
- 
-+module = {
-+  name = sdl;
-+  emu = video/emu/sdl.c;
-+  enable = emu;
-+  condition = COND_GRUB_EMU_SDL2;
-+  cflags = '$(SDL2_CFLAGS)';
-+};
-+
- module = {
-   name = datehook;
-   common = hook/datehook.c;
-diff --git a/grub-core/video/emu/sdl.c b/grub-core/video/emu/sdl.c
-index 0ebab6f57..93fb83da0 100644
---- a/grub-core/video/emu/sdl.c
-+++ b/grub-core/video/emu/sdl.c
-@@ -18,6 +18,9 @@
- 
- #define grub_video_render_target grub_video_fbrender_target
- 
-+#include <config-util.h>
-+#include <config.h>
-+
- #include <grub/err.h>
- #include <grub/types.h>
- #include <grub/dl.h>
-@@ -25,11 +28,23 @@
- #include <grub/mm.h>
- #include <grub/video.h>
- #include <grub/video_fb.h>
-+#ifdef HAVE_SDL2
-+#include <SDL2/SDL.h>
-+#else
- #include <SDL/SDL.h>
-+#endif
- 
- GRUB_MOD_LICENSE ("GPLv3+");
- 
-+#ifdef HAVE_SDL2
-+static SDL_Window *window = 0;
-+static SDL_Surface *surface = 0;
-+static SDL_Texture *texture = 0;
-+static SDL_Renderer *renderer = 0;
-+#else
- static SDL_Surface *window = 0;
-+static SDL_Surface *surface = 0;
-+#endif
- static struct grub_video_render_target *sdl_render_target;
- static struct grub_video_mode_info mode_info;
- 
-@@ -91,6 +106,34 @@ grub_video_sdl_setup (unsigned int width, unsigned int height,
-       height = 600;
-     }
- 
-+#ifdef HAVE_SDL2
-+  (void) mode_mask; // We can't specify this in SDL2
-+  window = SDL_CreateWindow ("grub-emu",
-+			     SDL_WINDOWPOS_UNDEFINED,
-+			     SDL_WINDOWPOS_UNDEFINED,
-+			     width, height, flags);
-+  if (! window)
-+    return grub_error (GRUB_ERR_BAD_DEVICE, "Couldn't open window: %s",
-+		       SDL_GetError ());
-+  renderer = SDL_CreateRenderer (window, -1, 0);
-+  if (! renderer)
-+    return grub_error (GRUB_ERR_BAD_DEVICE, "Couldn't open renderer: %s",
-+		       SDL_GetError ());
-+  texture = SDL_CreateTexture (renderer,
-+			       SDL_PIXELFORMAT_ARGB8888,
-+			       SDL_TEXTUREACCESS_STREAMING,
-+			       width, height);
-+  if (! texture)
-+    return grub_error (GRUB_ERR_BAD_DEVICE, "Couldn't create texture: %s",
-+		       SDL_GetError ());
-+
-+  // An empty surface that acts as the pixel buffer, the texture will receive the pixels
-+  // from here.
-+  surface = SDL_CreateRGBSurface (0, width, height, depth, 0, 0, 0, 0);
-+  if (! surface)
-+    return grub_error (GRUB_ERR_BAD_DEVICE, "Couldn't open surface: %s",
-+		       SDL_GetError ());
-+#else
-   if ((mode_type & GRUB_VIDEO_MODE_TYPE_DOUBLE_BUFFERED)
-       || !(mode_mask & GRUB_VIDEO_MODE_TYPE_DOUBLE_BUFFERED))
-     flags |= SDL_DOUBLEBUF;
-@@ -102,51 +145,55 @@ grub_video_sdl_setup (unsigned int width, unsigned int height,
-     return grub_error (GRUB_ERR_BAD_DEVICE, "Couldn't open window: %s",
- 		       SDL_GetError ());
- 
-+  surface = window;
-+#endif
-   grub_memset (&sdl_render_target, 0, sizeof (sdl_render_target));
- 
--  mode_info.width = window->w;
--  mode_info.height = window->h;
-   mode_info.mode_type = 0;
--  if (window->flags & SDL_DOUBLEBUF)
-+  mode_info.width = surface->w;
-+  mode_info.height = surface->h;
-+#ifndef HAVE_SDL2
-+  if (surface->flags & SDL_DOUBLEBUF)
-     mode_info.mode_type
-       |= GRUB_VIDEO_MODE_TYPE_DOUBLE_BUFFERED;
--  if (window->format->palette)
-+#endif
-+  if (surface->format->palette)
-     mode_info.mode_type |= GRUB_VIDEO_MODE_TYPE_INDEX_COLOR;
-   else
-     mode_info.mode_type |= GRUB_VIDEO_MODE_TYPE_RGB;
- 
--  mode_info.bpp = window->format->BitsPerPixel;
--  mode_info.bytes_per_pixel = window->format->BytesPerPixel;
--  mode_info.pitch = window->pitch;
-+  mode_info.bpp = surface->format->BitsPerPixel;
-+  mode_info.bytes_per_pixel = surface->format->BytesPerPixel;
-+  mode_info.pitch = surface->pitch;
- 
-   /* In index color mode, number of colors.  In RGB mode this is 256.  */
--  if (window->format->palette)
-+  if (surface->format->palette)
-     mode_info.number_of_colors
--      = 1 << window->format->BitsPerPixel;
-+      = 1 << surface->format->BitsPerPixel;
-   else
-     mode_info.number_of_colors = 256;
- 
--  if (! window->format->palette)
-+  if (! surface->format->palette)
-     {
-       mode_info.red_mask_size
--	= get_mask_size (window->format->Rmask >> window->format->Rshift);
--      mode_info.red_field_pos = window->format->Rshift;
-+	= get_mask_size (surface->format->Rmask >> surface->format->Rshift);
-+      mode_info.red_field_pos = surface->format->Rshift;
-       mode_info.green_mask_size
--	= get_mask_size (window->format->Gmask >> window->format->Gshift);
--      mode_info.green_field_pos = window->format->Gshift;
-+	= get_mask_size (surface->format->Gmask >> surface->format->Gshift);
-+      mode_info.green_field_pos = surface->format->Gshift;
-       mode_info.blue_mask_size
--	= get_mask_size (window->format->Bmask >> window->format->Bshift);
--      mode_info.blue_field_pos = window->format->Bshift;
-+	= get_mask_size (surface->format->Bmask >> surface->format->Bshift);
-+      mode_info.blue_field_pos = surface->format->Bshift;
-       mode_info.reserved_mask_size
--	= get_mask_size (window->format->Amask >> window->format->Ashift);
--      mode_info.reserved_field_pos = window->format->Ashift;
-+	= get_mask_size (surface->format->Amask >> surface->format->Ashift);
-+      mode_info.reserved_field_pos = surface->format->Ashift;
-       mode_info.blit_format
- 	= grub_video_get_blit_format (&mode_info);
-     }
- 
-   err = grub_video_fb_create_render_target_from_pointer (&sdl_render_target,
- 							 &mode_info,
--							 window->pixels);
-+							 surface->pixels);
-   if (err)
-     return err;
- 
-@@ -163,7 +210,7 @@ grub_video_sdl_set_palette (unsigned int start, unsigned int count,
-                             struct grub_video_palette_data *palette_data)
- {
-   unsigned i;
--  if (window->format->palette)
-+  if (surface->format->palette)
-     {
-       SDL_Color *tmp;
-       if (start >= mode_info.number_of_colors)
-@@ -178,9 +225,17 @@ grub_video_sdl_set_palette (unsigned int start, unsigned int count,
- 	  tmp[i].r = palette_data[i].r;
- 	  tmp[i].g = palette_data[i].g;
- 	  tmp[i].b = palette_data[i].b;
-+#ifdef HAVE_SDL2
-+	  tmp[i].a = palette_data[i].a;
-+#else
- 	  tmp[i].unused = palette_data[i].a;
-+#endif
- 	}
-+#ifdef HAVE_SDL2
-+      SDL_SetPaletteColors (surface->format->palette, tmp, 0 /* firstcolor */, count);
-+#else
-       SDL_SetColors (window, tmp, start, count);
-+#endif
-       grub_free (tmp);
-     }
- 
-@@ -190,9 +245,22 @@ grub_video_sdl_set_palette (unsigned int start, unsigned int count,
- static grub_err_t
- grub_video_sdl_swap_buffers (void)
- {
-+#ifdef HAVE_SDL2
-+  if (SDL_UpdateTexture (texture, NULL, surface->pixels, surface->w * sizeof (Uint32)) < 0)
-+    return grub_error (GRUB_ERR_BAD_DEVICE, "couldn't update texture: %s",
-+		       SDL_GetError ());
-+  if (SDL_RenderClear (renderer) < 0)
-+    return grub_error (GRUB_ERR_BAD_DEVICE, "couldn't clear renderer: %s",
-+		       SDL_GetError ());
-+  if (SDL_RenderCopy (renderer, texture, NULL, NULL) < 0)
-+    return grub_error (GRUB_ERR_BAD_DEVICE, "couldn't copy texture to renderer: %s",
-+		       SDL_GetError ());
-+  SDL_RenderPresent (renderer);
-+#else
-   if (SDL_Flip (window) < 0)
-     return grub_error (GRUB_ERR_BAD_DEVICE, "couldn't swap buffers: %s",
- 		       SDL_GetError ());
-+#endif
-   return GRUB_ERR_NONE;
- }
- 
-diff --git a/include/grub/sdl.h b/include/grub/sdl.h
-index e4efdc9b1..8f10b8817 100644
---- a/include/grub/sdl.h
-+++ b/include/grub/sdl.h
-@@ -15,10 +15,24 @@
-  *  You should have received a copy of the GNU General Public License
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
-+#include <config-util.h>
- 
- void EXPORT_FUNC (SDL_Quit) (void);
--void EXPORT_FUNC (SDL_SetColors) (void);
- void EXPORT_FUNC (SDL_Init) (void);
- void EXPORT_FUNC (SDL_GetError) (void);
-+#ifdef HAVE_SDL2
-+void EXPORT_FUNC (SDL_CreateWindow) (void);
-+void EXPORT_FUNC (SDL_GetWindowSurface) (void);
-+void EXPORT_FUNC (SDL_CreateRenderer) (void);
-+void EXPORT_FUNC (SDL_CreateRGBSurface) (void);
-+void EXPORT_FUNC (SDL_CreateTexture) (void);
-+void EXPORT_FUNC (SDL_UpdateTexture) (void);
-+void EXPORT_FUNC (SDL_SetPaletteColors) (void);
-+void EXPORT_FUNC (SDL_RenderClear) (void);
-+void EXPORT_FUNC (SDL_RenderCopy) (void);
-+void EXPORT_FUNC (SDL_RenderPresent) (void);
-+#else
- void EXPORT_FUNC (SDL_Flip) (void);
-+void EXPORT_FUNC (SDL_SetColors) (void);
- void EXPORT_FUNC (SDL_SetVideoMode) (void);
-+#endif
 -- 
-2.40.1
-
+debian developer - deb.li/jak | jak-linux.org - free software dev
+ubuntu core developer                              i speak de, en
 
