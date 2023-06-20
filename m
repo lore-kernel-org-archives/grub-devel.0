@@ -1,71 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qB60U-0008VM-7Y
-	for mharc-grub-devel@gnu.org; Sun, 18 Jun 2023 23:56:47 -0400
+	id 1qBfKv-0007Na-0M
+	for mharc-grub-devel@gnu.org; Tue, 20 Jun 2023 13:40:13 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1qB60R-0008VA-9p
- for grub-devel@gnu.org; Sun, 18 Jun 2023 23:56:43 -0400
-Received: from mail-lf1-x135.google.com ([2a00:1450:4864:20::135])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1qB60P-0002ov-Av
- for grub-devel@gnu.org; Sun, 18 Jun 2023 23:56:43 -0400
-Received: by mail-lf1-x135.google.com with SMTP id
- 2adb3069b0e04-4f004cc54f4so3777664e87.3
- for <grub-devel@gnu.org>; Sun, 18 Jun 2023 20:56:40 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1687146999; x=1689738999;
- h=content-disposition:mime-version:mail-followup-to:message-id
- :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to;
- bh=RG8I+l6TClO9yAupeFtgx0XeN2m0SMRqX63G/eWC9mM=;
- b=Wv57v8oZ01/iFuZGP0rI07olISJGV0zapRtEMnoqq/56Vhk5N/iokjNhjrQtXXFWMD
- Ew5SNraHOVCv5jxkIP7F3s5MbwT8R9SBQaEUaxSVqM31Am66EhxY4xBLWgeLSt85BHFd
- WhYHcv1i65YCjYkgVeYOktegQ79wX8oN9uEVRtrce9wzhP9V7NE1xJPUCCFFiGqAS+CP
- EcAJIr+FyiD9/QZf2M3V4imaIdNYGonzLNEj71knJ+27LG1jnyeughMqM1reecWz9SdO
- ZS1/fqR2WzVlg0ceG9HGx4BRRvdbLNW8BsIYofUi53IN2BW99lHzpxGMaymdUfkKDapJ
- z/8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1687146999; x=1689738999;
- h=content-disposition:mime-version:mail-followup-to:message-id
- :subject:cc:to:from:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to;
- bh=RG8I+l6TClO9yAupeFtgx0XeN2m0SMRqX63G/eWC9mM=;
- b=bR1aLklLSK9SzG0VqdTzQvTL9Ec5TAGtx/n0D5X3quD8Rejw1CRLGvdHg+NBxoFKTM
- 3xdQNENNcyU7BhXe1/YO7jLKbDbSs+s10YZ1CkgX/3MHP7SURJ/wa9TUVWD4ptSD9N+j
- FXlCzWgKGOQ5hzHboUFtLK0yw8FBr7ebTE5W0eDFHAnx7yc/3tphAsKl/TRy+s6hXw9A
- vh+/EvoU1HZpl8JqDZMb36sAOWxWaUnGjc9Jkz5p1KyM/LppsuXGTMiHs5dejlYEAL34
- KzwHCKurZjfkEL298MIf11vEn/HG0HRImEQR+gmvbrigld/yXCibUN+g3HEhNhgUGCNE
- L7TQ==
-X-Gm-Message-State: AC+VfDy5u6nlrmHmgtrY5YBum0fTIEB9955zxWo6O3+gAbVtetzQaPQy
- pigPxYxR05QQg3edKJHQFaFCS4VXg/w=
-X-Google-Smtp-Source: ACHHUZ4l4/E2KHZ/iq5t8gvZ8wvhnunW/MsbNAfqweCKLWCSeuFMJIZIjIq7OYVQtaeQa9RpoTrjXw==
-X-Received: by 2002:a05:6512:110a:b0:4f8:5e8b:5ec8 with SMTP id
- l10-20020a056512110a00b004f85e8b5ec8mr2252106lfg.9.1687146998295; 
- Sun, 18 Jun 2023 20:56:38 -0700 (PDT)
-Received: from dj3ntoo (220.sub-97-147-16.myvzw.com. [97.147.16.220])
- by smtp.gmail.com with ESMTPSA id
- v11-20020a056512096b00b004f64582a6e6sm4096949lft.207.2023.06.18.20.56.35
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 18 Jun 2023 20:56:37 -0700 (PDT)
-Date: Sun, 18 Jun 2023 22:56:31 -0500
-From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
-To: grub-devel@gnu.org
-Cc: development@efficientek.com, dkiper@net-space.pl
-Subject: [PATCH] docs: Minor edits to debugging chapter
-Message-ID: <ZI_R7wFDILwOcBzK@dj3ntoo>
-Mail-Followup-To: grub-devel@gnu.org, development@efficientek.com,
- dkiper@net-space.pl
+ (Exim 4.90_1) (envelope-from <pjones@redhat.com>) id 1qBfKs-0007MT-Ss
+ for grub-devel@gnu.org; Tue, 20 Jun 2023 13:40:11 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <pjones@redhat.com>) id 1qBfKq-0001M3-CL
+ for grub-devel@gnu.org; Tue, 20 Jun 2023 13:40:10 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1687282801;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=m2bgIXvHnvoUgwB79ZxK35YiacF4M3uU0gJanUWkRhA=;
+ b=PnSgfSv5pWBS0eL37Q17FpYQbLUy2VgdDdoPGgOz9HXkmEk4uU3r/GQwib6/DAy3ya+aK6
+ wPEinEwxJqD4y5Of4R8JnauLV88fCqkPLCXw4NVLkCP2KzzoupBoP0jd0jQAQc24mKexA5
+ zuLLguEBBr5phvITDiwAcETIHcSyCHg=
+Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
+ [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-164-wMJfag6TOAe470oxN2ScWw-1; Tue, 20 Jun 2023 13:38:39 -0400
+X-MC-Unique: wMJfag6TOAe470oxN2ScWw-1
+Received: from smtp.corp.redhat.com (int-mx09.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.9])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id 85AD890A908;
+ Tue, 20 Jun 2023 17:38:38 +0000 (UTC)
+Received: from redhat.com (unknown [10.2.16.209])
+ by smtp.corp.redhat.com (Postfix) with ESMTPS id 2124D492B01;
+ Tue, 20 Jun 2023 17:38:38 +0000 (UTC)
+Date: Tue, 20 Jun 2023 13:38:36 -0400
+From: Peter Jones <pjones@redhat.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: antiz@archlinux.org, ardb@kernel.org, development@efficientek.com, 
+ list@eworm.de
+Subject: Re: [PATCH] efi: Add missing __grub_efi_api attributes
+Message-ID: <2f50c26c-da56-4824-86a9-15dbb699b4f2@uncooperative.org>
+References: <20230615144500.13001-1-daniel.kiper@oracle.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+In-Reply-To: <20230615144500.13001-1-daniel.kiper@oracle.com>
+X-Scanned-By: MIMEDefang 3.1 on 10.11.54.9
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Received-SPF: pass client-ip=2a00:1450:4864:20::135;
- envelope-from=xxc3ncoredxx@gmail.com; helo=mail-lf1-x135.google.com
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=pjones@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -80,111 +68,221 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Jun 2023 03:56:43 -0000
+X-List-Received-Date: Tue, 20 Jun 2023 17:40:11 -0000
 
-Small set of wording and grammatical edits which did not make it in time
-for the original review of the chapter.
+On Thu, Jun 15, 2023 at 04:45:00PM +0200, Daniel Kiper wrote:
+> The commit bb4aa6e06 (efi: Drop all uses of efi_call_XX() wrappers) did
+> not add some __grub_efi_api attributes to the EFI calls. Lack of them
+> led to hangs on x86_64-efi target. So, let's add missing __grub_efi_api
+> attributes.
+> 
+> Fixes: bb4aa6e06 (efi: Drop all uses of efi_call_XX() wrappers)
+> 
+> Reported-by: Christian Hesse <list@eworm.de>
+> Reported-by: Robin Candau <antiz@archlinux.org>
+> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Signed-off-by: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
----
- docs/grub-dev.texi | 39 +++++++++++++++++++--------------------
- 1 file changed, 19 insertions(+), 20 deletions(-)
+These all look like correct additions to me.
 
-diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
-index 72470b42c..05a19c26d 100644
---- a/docs/grub-dev.texi
-+++ b/docs/grub-dev.texi
-@@ -658,11 +658,11 @@ command must be used. We also need to load a binary image, preferably with
- symbols. This can be done using the GDB command @code{file kernel.exec}, if
- GDB is started from the @file{grub-core} directory in the GRUB2 build
- directory. GRUB2 developers have made this more simple by including a GDB
--script which does much of the setup. This file at @file{grub-core/gdb_grub}
--of the build directory and is also installed via @command{make install}.
-+script which does much of the setup. This file is at @file{grub-core/gdb_grub}
-+in the build directory and is also installed via @command{make install}.
- If not building GRUB, the distribution may have a package which installs
- this GDB script along with debug symbol binaries, such as Debian's
--@samp{grub-pc-dbg} package. The GDB scripts is intended to by used
-+@samp{grub-pc-dbg} package. The GDB script is intended to be used
- like so, assuming:
- 
- @example
-@@ -719,14 +719,13 @@ expected when breaking on functions, but, for instance, global variables
- will point to the wrong address in memory and thus give incorrect values
- (which can be difficult to debug).
- 
--The calculating of the correct offsets for sections when loading symbol
--files are taken care of when loading the kernel symbols via the user-defined
--GDB command @command{dynamic_load_kernel_exec_symbols}, which takes one
--argument, the address where the text section is loaded, as determined by
--one of the methods above. Alternatively, the command @command{dynamic_load_symbols}
--with the text section address as an agrument can be called to load the
--kernel symbols and setup loading the module symbols as they are loaded at
--runtime.
-+Calculating the correct offsets for sections is taken care of automatically
-+when loading the kernel symbols via the user-defined GDB command
-+@command{dynamic_load_kernel_exec_symbols}, which takes one argument, the
-+address where the text section is loaded as determined by one of the methods
-+above. Alternatively, the command @command{dynamic_load_symbols} with the text
-+section address as an agrument can be called to load the kernel symbols and set
-+up loading the module symbols as they are loaded at runtime.
- 
- In the author's experience, when debugging with QEMU and OVMF, to have
- debugging symbols loaded at the start of GRUB2 execution the GRUB2 EFI
-@@ -736,7 +735,7 @@ two subsections below. Generally speaking, the load address does not change
- between QEMU runs. There are exceptions to this, namely that different
- GRUB2 EFI applications can be run at different addresses. Also, it has been
- observed that after running the EFI application for the first time, the
--second run will some times have a different load address, but subsequent
-+second run will sometimes have a different load address, but subsequent
- runs of the same EFI application will have the same load address as the
- second run. And it's a near certainty that if the GRUB EFI binary has changed,
- eg. been recompiled, the load address will also be different.
-@@ -752,7 +751,7 @@ gdb -x gdb_grub -ex 'dynamic_load_symbols @var{address of .text section}'
- @end example
- 
- If you load the symbols in this manner and, after continuing execution, do
--not see output showing the loading of modules symbol, then it is very likely
-+not see output showing the module symbols loading, then it is very likely
- that the load address was incorrect.
- 
- Another thing to be aware of is how the loading of the GRUB image by the
-@@ -767,8 +766,8 @@ be loading the GRUB image into memory where every byte is already set to 0.
- This means that if a breakpoint is set before GRUB is loaded, GDB will save
- the 0-byte(s) where the the special instruction will go. Then when the firmware
- loads the GRUB image and because it is unaware of the debugger, it will
--write the GRUB image to memory, overwriting anything that was there previously,
--notably in this case the instruction that implements the software breakpoint.
-+write the GRUB image to memory, overwriting anything that was there previously.
-+Notably in this case the instruction that implements the software breakpoint.
- This will be confusing for the person using GDB because GDB will show the
- breakpoint as set, but the brekapoint will never be hit. Furthermore, GDB
- then becomes confused, such that even deleting an recreating the breakpoint
-@@ -783,10 +782,10 @@ implemented by having the breakpoint address in special debug registers on
- the CPU. So they can always be set freely without regard to whether GRUB has
- been loaded or not. The reason that hardware breakpoints aren't always used
- is because there are a limited number of them, usually around 4 on various
--CPUs, and specifically exactly 4 for x86 CPUs. The @file{gdb_grub} script
--goes out of its way to not use hardware breakpoints internally and when
--needed use them as short a time as possible, thus allowing the user to have a
--maximal number at their disposal.
-+CPUs, and specifically exactly 4 for x86 CPUs. The @file{gdb_grub} script goes
-+out of its way to avoid using hardware breakpoints internally, and when needed,
-+uses them as briefly as possible, thus allowing the user to have a maximal
-+number at their disposal.
- 
- @node OVMF debug log
- @subsection OVMF debug log
-@@ -797,7 +796,7 @@ here is one} which is not officially recommended). OVMF will output debug
- messages to a special serial device, which we must add to QEMU. The following
- QEMU command will run the debug OVMF and write the debug messages to a
- file named @file{debug.log}. It is assumed that @file{disk.img} is a disk
--image or block device that is setup to boot GRUB2 EFI.
-+image or block device that is set up to boot GRUB2 EFI.
- 
- @example
- qemu-system-x86_64 -bios /path/to/debug/OVMF.fd \
+Reviewed-by: Peter Jones <pjones@redhat.com>
+
+> ---
+>  include/grub/efi/cc.h              | 30 ++++++++++++++--------------
+>  include/grub/efi/console_control.h | 16 +++++++--------
+>  include/grub/efi/graphics_output.h | 32 +++++++++++++++---------------
+>  include/grub/efi/uga_draw.h        | 40 +++++++++++++++++++-------------------
+>  4 files changed, 59 insertions(+), 59 deletions(-)
+> 
+> diff --git a/include/grub/efi/cc.h b/include/grub/efi/cc.h
+> index 896030689..978e0cdfe 100644
+> --- a/include/grub/efi/cc.h
+> +++ b/include/grub/efi/cc.h
+> @@ -124,27 +124,27 @@ typedef struct grub_efi_cc_boot_service_capability grub_efi_cc_boot_service_capa
+>  struct grub_efi_cc_protocol
+>  {
+>    grub_efi_status_t
+> -  (*get_capability) (struct grub_efi_cc_protocol *this,
+> -		     grub_efi_cc_boot_service_capability_t *ProtocolCapability);
+> +  (__grub_efi_api *get_capability) (struct grub_efi_cc_protocol *this,
+> +				    grub_efi_cc_boot_service_capability_t *ProtocolCapability);
+>  
+>    grub_efi_status_t
+> -  (*get_event_log) (struct grub_efi_cc_protocol *this,
+> -		    grub_efi_cc_event_log_format_t EventLogFormat,
+> -		    grub_efi_physical_address_t *EventLogLocation,
+> -		    grub_efi_physical_address_t *EventLogLastEntry,
+> -		    grub_efi_boolean_t *EventLogTruncated);
+> +  (__grub_efi_api *get_event_log) (struct grub_efi_cc_protocol *this,
+> +				   grub_efi_cc_event_log_format_t EventLogFormat,
+> +				   grub_efi_physical_address_t *EventLogLocation,
+> +				   grub_efi_physical_address_t *EventLogLastEntry,
+> +				   grub_efi_boolean_t *EventLogTruncated);
+>  
+>    grub_efi_status_t
+> -  (*hash_log_extend_event) (struct grub_efi_cc_protocol *this,
+> -			    grub_efi_uint64_t Flags,
+> -			    grub_efi_physical_address_t DataToHash,
+> -			    grub_efi_uint64_t DataToHashLen,
+> -			    grub_efi_cc_event_t *EfiCcEvent);
+> +  (__grub_efi_api *hash_log_extend_event) (struct grub_efi_cc_protocol *this,
+> +					   grub_efi_uint64_t Flags,
+> +					   grub_efi_physical_address_t DataToHash,
+> +					   grub_efi_uint64_t DataToHashLen,
+> +					   grub_efi_cc_event_t *EfiCcEvent);
+>  
+>    grub_efi_status_t
+> -  (*map_pcr_to_mr_index) (struct grub_efi_cc_protocol *this,
+> -			  grub_efi_uint32_t PcrIndex,
+> -			  grub_efi_cc_mr_index_t *MrIndex);
+> +  (__grub_efi_api *map_pcr_to_mr_index) (struct grub_efi_cc_protocol *this,
+> +					 grub_efi_uint32_t PcrIndex,
+> +					 grub_efi_cc_mr_index_t *MrIndex);
+>  };
+>  typedef struct grub_efi_cc_protocol grub_efi_cc_protocol_t;
+>  
+> diff --git a/include/grub/efi/console_control.h b/include/grub/efi/console_control.h
+> index bb5fd038e..008ac5896 100644
+> --- a/include/grub/efi/console_control.h
+> +++ b/include/grub/efi/console_control.h
+> @@ -41,18 +41,18 @@ typedef enum grub_efi_screen_mode grub_efi_screen_mode_t;
+>  struct grub_efi_console_control_protocol
+>  {
+>    grub_efi_status_t
+> -  (*get_mode) (struct grub_efi_console_control_protocol *this,
+> -	       grub_efi_screen_mode_t *mode,
+> -	       grub_efi_boolean_t *uga_exists,
+> -	       grub_efi_boolean_t *std_in_locked);
+> +  (__grub_efi_api *get_mode) (struct grub_efi_console_control_protocol *this,
+> +			      grub_efi_screen_mode_t *mode,
+> +			      grub_efi_boolean_t *uga_exists,
+> +			      grub_efi_boolean_t *std_in_locked);
+>  
+>    grub_efi_status_t
+> -  (*set_mode) (struct grub_efi_console_control_protocol *this,
+> -	       grub_efi_screen_mode_t mode);
+> +  (__grub_efi_api *set_mode) (struct grub_efi_console_control_protocol *this,
+> +			      grub_efi_screen_mode_t mode);
+>  
+>    grub_efi_status_t
+> -  (*lock_std_in) (struct grub_efi_console_control_protocol *this,
+> -		  grub_efi_char16_t *password);
+> +  (__grub_efi_api *lock_std_in) (struct grub_efi_console_control_protocol *this,
+> +				 grub_efi_char16_t *password);
+>  };
+>  typedef struct grub_efi_console_control_protocol grub_efi_console_control_protocol_t;
+>  
+> diff --git a/include/grub/efi/graphics_output.h b/include/grub/efi/graphics_output.h
+> index e4388127c..044e786b8 100644
+> --- a/include/grub/efi/graphics_output.h
+> +++ b/include/grub/efi/graphics_output.h
+> @@ -83,26 +83,26 @@ struct grub_efi_gop_mode
+>  struct grub_efi_gop;
+>  
+>  typedef grub_efi_status_t
+> -(*grub_efi_gop_query_mode_t) (struct grub_efi_gop *this,
+> -			      grub_efi_uint32_t mode_number,
+> -			      grub_efi_uintn_t *size_of_info,
+> -			      struct grub_efi_gop_mode_info **info);
+> +(__grub_efi_api *grub_efi_gop_query_mode_t) (struct grub_efi_gop *this,
+> +					     grub_efi_uint32_t mode_number,
+> +					     grub_efi_uintn_t *size_of_info,
+> +					     struct grub_efi_gop_mode_info **info);
+>  
+>  typedef grub_efi_status_t
+> -(*grub_efi_gop_set_mode_t) (struct grub_efi_gop *this,
+> -			    grub_efi_uint32_t mode_number);
+> +(__grub_efi_api *grub_efi_gop_set_mode_t) (struct grub_efi_gop *this,
+> +					   grub_efi_uint32_t mode_number);
+>  
+>  typedef grub_efi_status_t
+> -(*grub_efi_gop_blt_t) (struct grub_efi_gop *this,
+> -		       void *buffer,
+> -		       grub_efi_uintn_t operation,
+> -		       grub_efi_uintn_t sx,
+> -		       grub_efi_uintn_t sy,
+> -		       grub_efi_uintn_t dx,
+> -		       grub_efi_uintn_t dy,
+> -		       grub_efi_uintn_t width,
+> -		       grub_efi_uintn_t height,
+> -		       grub_efi_uintn_t delta);
+> +(__grub_efi_api *grub_efi_gop_blt_t) (struct grub_efi_gop *this,
+> +				      void *buffer,
+> +				      grub_efi_uintn_t operation,
+> +				      grub_efi_uintn_t sx,
+> +				      grub_efi_uintn_t sy,
+> +				      grub_efi_uintn_t dx,
+> +				      grub_efi_uintn_t dy,
+> +				      grub_efi_uintn_t width,
+> +				      grub_efi_uintn_t height,
+> +				      grub_efi_uintn_t delta);
+>  
+>  struct grub_efi_gop
+>  {
+> diff --git a/include/grub/efi/uga_draw.h b/include/grub/efi/uga_draw.h
+> index a31f2672e..1ea157a7e 100644
+> --- a/include/grub/efi/uga_draw.h
+> +++ b/include/grub/efi/uga_draw.h
+> @@ -46,30 +46,30 @@ struct grub_efi_uga_pixel
+>  struct grub_efi_uga_draw_protocol
+>  {
+>    grub_efi_status_t
+> -  (*get_mode) (struct grub_efi_uga_draw_protocol *this,
+> -	       grub_uint32_t *width,
+> -	       grub_uint32_t *height,
+> -	       grub_uint32_t *depth,
+> -	       grub_uint32_t *refresh_rate);
+> +  (__grub_efi_api *get_mode) (struct grub_efi_uga_draw_protocol *this,
+> +			      grub_uint32_t *width,
+> +			      grub_uint32_t *height,
+> +			      grub_uint32_t *depth,
+> +			      grub_uint32_t *refresh_rate);
+>  
+>    grub_efi_status_t
+> -  (*set_mode) (struct grub_efi_uga_draw_protocol *this,
+> -	       grub_uint32_t width,
+> -	       grub_uint32_t height,
+> -	       grub_uint32_t depth,
+> -	       grub_uint32_t refresh_rate);
+> +  (__grub_efi_api *set_mode) (struct grub_efi_uga_draw_protocol *this,
+> +			      grub_uint32_t width,
+> +			      grub_uint32_t height,
+> +			      grub_uint32_t depth,
+> +			      grub_uint32_t refresh_rate);
+>  
+>    grub_efi_status_t
+> -  (*blt) (struct grub_efi_uga_draw_protocol *this,
+> -	  struct grub_efi_uga_pixel *blt_buffer,
+> -	  enum grub_efi_uga_blt_operation blt_operation,
+> -	  grub_efi_uintn_t src_x,
+> -	  grub_efi_uintn_t src_y,
+> -	  grub_efi_uintn_t dest_x,
+> -	  grub_efi_uintn_t dest_y,
+> -	  grub_efi_uintn_t width,
+> -	  grub_efi_uintn_t height,
+> -	  grub_efi_uintn_t delta);
+> +  (__grub_efi_api *blt) (struct grub_efi_uga_draw_protocol *this,
+> +			 struct grub_efi_uga_pixel *blt_buffer,
+> +			 enum grub_efi_uga_blt_operation blt_operation,
+> +			 grub_efi_uintn_t src_x,
+> +			 grub_efi_uintn_t src_y,
+> +			 grub_efi_uintn_t dest_x,
+> +			 grub_efi_uintn_t dest_y,
+> +			 grub_efi_uintn_t width,
+> +			 grub_efi_uintn_t height,
+> +			 grub_efi_uintn_t delta);
+>  };
+>  typedef struct grub_efi_uga_draw_protocol grub_efi_uga_draw_protocol_t;
+>  
+> -- 
+> 2.11.0
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
 -- 
-2.39.3
+        Peter
 
 
