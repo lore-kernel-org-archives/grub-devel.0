@@ -1,41 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qBxo3-0006or-AY
-	for mharc-grub-devel@gnu.org; Wed, 21 Jun 2023 09:23:31 -0400
+	id 1qByDB-0001Az-KA
+	for mharc-grub-devel@gnu.org; Wed, 21 Jun 2023 09:49:31 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qBxo1-0006ng-Hd
- for grub-devel@gnu.org; Wed, 21 Jun 2023 09:23:29 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qBxny-00062S-IN
- for grub-devel@gnu.org; Wed, 21 Jun 2023 09:23:29 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:43834 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2192649AbjFUNXV (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 21 Jun 2023 15:23:21 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Wed, 21 Jun 2023 15:23:20 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: vincent@cojot.name
-Cc: grub-devel@gnu.org
-Subject: Re: GRUB 2.02 and APFS filesystems causing boot-time issue
-Message-ID: <20230621132320.ouyaejhlz62m6goj@tomti.i.net-space.pl>
-References: <17244732-1d2b-f508-09ef-45f95257dcb3@cojot.name>
+ (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1qByD9-00016l-TM
+ for grub-devel@gnu.org; Wed, 21 Jun 2023 09:49:27 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <kraxel@redhat.com>) id 1qByD8-0001Ee-1X
+ for grub-devel@gnu.org; Wed, 21 Jun 2023 09:49:27 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1687355364;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=QlUboH3uws0VvQJ6t71zyCKNGIUCCYdRPGi23cqi9MU=;
+ b=I1rpqyTtzU1H7A0cAeCFt2cT5ydGF0Ef88+jXRi9ofDjjg0C5pBieLBNp4VuIZIDxVyJDY
+ xyU3R6WZgZIISOrbtU2VXurSGrhamt09Gthy1HiRNmZ3ySXMEh9Gv7KO5V+ux2k25NBRm2
+ AS9/7kooFEHPnl54L0kCEdfUABC9iS0=
+Received: from mimecast-mx02.redhat.com (mimecast-mx02.redhat.com
+ [66.187.233.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-15-o4QPMpLyO5Oan1zh25VS-A-1; Wed, 21 Jun 2023 09:49:23 -0400
+X-MC-Unique: o4QPMpLyO5Oan1zh25VS-A-1
+Received: from smtp.corp.redhat.com (int-mx03.intmail.prod.int.rdu2.redhat.com
+ [10.11.54.3])
+ (using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+ (No client certificate requested)
+ by mimecast-mx02.redhat.com (Postfix) with ESMTPS id A2FD3104458C;
+ Wed, 21 Jun 2023 13:49:22 +0000 (UTC)
+Received: from sirius.home.kraxel.org (unknown [10.39.192.126])
+ by smtp.corp.redhat.com (Postfix) with ESMTPS id 5B5FE112132C;
+ Wed, 21 Jun 2023 13:49:22 +0000 (UTC)
+Received: by sirius.home.kraxel.org (Postfix, from userid 1000)
+ id E83AD1800381; Wed, 21 Jun 2023 15:49:20 +0200 (CEST)
+Date: Wed, 21 Jun 2023 15:49:20 +0200
+From: Gerd Hoffmann <kraxel@redhat.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Julian Andres Klode <julian.klode@canonical.com>
+Subject: Re: [PATCH v2 2/2] grub-emu: Add SDL2 support
+Message-ID: <n3bf7u365acx5j7web7jvuhjuzq3iphnmw27erepttlpzy2fbl@mefgctjeyahq>
+References: <20230621131414.2952851-1-julian.klode@canonical.com>
+ <20230621131414.2952851-3-julian.klode@canonical.com>
 MIME-Version: 1.0
+In-Reply-To: <20230621131414.2952851-3-julian.klode@canonical.com>
+X-Scanned-By: MIMEDefang 3.1 on 10.11.54.3
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <17244732-1d2b-f508-09ef-45f95257dcb3@cojot.name>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=kraxel@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -48,60 +71,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Jun 2023 13:23:29 -0000
+X-List-Received-Date: Wed, 21 Jun 2023 13:49:28 -0000
 
-Hi,
+On Wed, Jun 21, 2023 at 03:14:17PM +0200, Julian Andres Klode wrote:
+> So all we did with the surface in SDL1 was split into window,
+> surface, renderer, and texture. Instead of drawing into the
+> surface and then flipping, you build your pixels, then update
+> a texture, and then copy the texture to the renderer.
+> 
+> Here we use an empty RGB surface to hold our Pixels, which enables
+> us to keep most of the code the same. The SDL1 code has been adjusted
+> to refer to `surface` instead of `window` when trying to access the
+> properties of the surface.
+> 
+> This approaches the configuration by adding a new  --enable-grub-emu-sdl2
+> argument. If set to yes, or auto detected, it disables SDL1 support
+> automatically.
+> 
+> This duplicates the `sdl` module block in Makefile.core.def which may
+> be something to be aware of, but we also don't want to build separate
+> module.
 
-On Thu, Jun 15, 2023 at 06:16:07PM -0400, vincent@cojot.name wrote:
-> Hi all,
->
-> I'm new to this list and I hope it's the right place to ask for help..
->
-> I'd like to better understand how to rebuild grubx64.efi from upstream
-> source so I could give a try at fixing the issue I've come across:
->
-> https://bugzilla.redhat.com/show_bug.cgi?id=1524685
->
-> https://savannah.gnu.org/bugs/?64304
->
-> Long story short: the simple presence of an APFS filesystem on any disk in
-> an x86_64 system makes GRUB spit out errors (as if multiple disks were
-> unreadable). The machine still boots fine (after pressing 'q') but the
-> process requires human intervention on every reboot.
->
-> The machine in question is a Mac Pro (Later 2013) but at this point I'm
-> pretty sure it's a software problem since changing the partition type of the
-> APFS partition to something else makes GRUB happy again.
->
-> This system uses UEFI and the Linux boot entry shows this:
->
-> [root@neraka ~]# efibootmgr -v|grep shim
-> Boot0000* Red Hat Enterprise Linux HD(2,GPT,d36bfc93-9920-4346-9c56-bd7c57bdb0bb,0x1000,0x3f800)/File(\EFI\redhat\shimx64.efi)
->
-> Is my interpretation of the issue correct? Something causes GRUB to get
-> confused when it probes/enumerates the partition and it fails in shimx64.efi
-> (a signed grubx64.efi rebuild)
->
-> Since shimx64.efi is a signed binary which would not possible for me to
-> rebuild, am I correct to think that I instead want to boot grubx64.efi an
-> learn how to rebuild it (with efibootmgr it would be easy to add another
-> entry pointing to that binary and try to boot from it).
+I'm wondering if it makes sense to keep SDL1 support at all?
 
-shimx64.efi calls grubx64.efi from ESP. But you are right, you have to
-rebuild grubx64.efi. Though it should be signed too. Or disable UEFI
-Secure Boot for testing and development.
+SDL2 was released almost 10 years ago, I'd suggest to just do a hard
+switch from SDL1 to SDL2 instead of supporting both.
 
-> I would love to have a few pointers, Thank you. (I've done some 'C' and
-> 'ASM' in my past lives so I hope that will be enough... ) :)
+take care,
+  Gerd
 
-The INSTALL file in the GRUB source should have all info which you need
-to build your own GRUB binary. The upstream source code is here [1].
-Please remember that (unfortunately) GRUB from Red Hat differs in many
-aspects from the GRUB upstream.
-
-If you still have any questions drop us a line.
-
-Daniel
-
-[1] http://git.savannah.gnu.org/gitweb/?p=grub.git&view=view+git+repository
 
