@@ -1,76 +1,153 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qCMqq-00024W-UU
-	for mharc-grub-devel@gnu.org; Thu, 22 Jun 2023 12:08:04 -0400
+	id 1qCNpL-0007RW-MV
+	for mharc-grub-devel@gnu.org; Thu, 22 Jun 2023 13:10:35 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qCMqo-00023R-J0
- for grub-devel@gnu.org; Thu, 22 Jun 2023 12:08:02 -0400
-Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qCMqm-0007Xv-AR
- for grub-devel@gnu.org; Thu, 22 Jun 2023 12:08:02 -0400
-Received: by mail-pf1-x436.google.com with SMTP id
- d2e1a72fcca58-666e5f0d60bso3750273b3a.3
- for <grub-devel@gnu.org>; Thu, 22 Jun 2023 09:07:59 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1qCNpJ-0007QF-Ne
+ for grub-devel@gnu.org; Thu, 22 Jun 2023 13:10:34 -0400
+Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1qCNpH-0003aW-Mf
+ for grub-devel@gnu.org; Thu, 22 Jun 2023 13:10:33 -0400
+Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
+ 35MGPIEX025422; Thu, 22 Jun 2023 17:10:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : references : content-type : in-reply-to :
+ mime-version; s=corp-2023-03-30;
+ bh=REtLky/ogM6YJRZNA3SGHQEwGpp/1FBHTUYjm17Z71w=;
+ b=Z7A4FnoC8vc8CrbYGRt9RQC4pByHhYdNWnlkyukMCOXth6tFkQE0UyRqkAnRpoAfKvN0
+ YGDhQzxcFfbODQesASOnaxxuPHEM55OCIgdAoHCFdPgB3swyzFg/Rs4Ouo6R3owO3Kbs
+ NL5S0+wMvQVZcVdS96WHrowHtGjFU+1IWZijZekiWZ4ZPpBllau6edACQGkdd3WYqTXU
+ uBV0/o7HO3z/3GO6rSu7l25A/oi/ymRsH8Eih+JpKCsDvCv115T4zxgp1NSc515Tct4J
+ oZ2hC8OoWRF+G1emgH7tqFmamYSpKeT+9SAIqknlGFQz21DEZKJgnpbFpQMH5hu7+LBC uw== 
+Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
+ (iadpaimrmta02.appoci.oracle.com [147.154.18.20])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3r95cu28w3-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Thu, 22 Jun 2023 17:10:26 +0000
+Received: from pps.filterd
+ (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+ by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.19/8.17.1.19)
+ with ESMTP id 35MFoR3e029599; Thu, 22 Jun 2023 17:10:24 GMT
+Received: from nam11-dm6-obe.outbound.protection.outlook.com
+ (mail-dm6nam11lp2172.outbound.protection.outlook.com [104.47.57.172])
+ by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
+ 3r939dvgp2-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Thu, 22 Jun 2023 17:10:24 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=WHLpZIZbIHMcXNCVcqsadBukdsbYaISVcPur7niIQ43FWGjP50RGGs/MWNfRhbk2fkYkHRG+OvRc9IcEcs56DSpnpaztaoAPgpg/hciNRfqNdFZPAB4Oa29Ou+9oGQfW6us110bjJk0nD7h0adXIL34+ooSM6DoxnVVt9a+LqJI25iVoTjXiIiJyv/N4CbZ7ufKVPGU6gfyjDuCcv/6MgfDX1Rg0BA1+ZHHV08IJ2lr89hElDCJngQuv3ohPmqE6l2Zn4baSIDDp95ansQW7I9VvUpmDzgWucFGs7ZVP710k68ZtAA/f1rv345SNI8F+9IsUyyDv6o4YWuxt/HU1kg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=REtLky/ogM6YJRZNA3SGHQEwGpp/1FBHTUYjm17Z71w=;
+ b=CzoEWiQMxi7IatuwmgHQFhGJzg/p/HLwPIM0HboS6yDOLWeuMhjbtq5c2+wSkjLemvUSqAVdIHNpjzzYg8W7+EgISj8LAHlNPX3fID8XTeZzpGaB8ij1yDMOdqSaRviS1vp9UL9/LO5xPxmkV/Z8Kmy3VFTpCM8hXleC6ePk/Xd1ii9dtNf8WZ3kATSDATORNINBf7mgf8u40UkAzHHPQPGoRizp7XRXWXdWKjZoOU/5IhM50ulZsRKlSA0pLVS/6W5fAlFgqt+IByA6Y1fesxOJdLQk+STJsJMXj/U9aimeGCBr/YEZtBaoON6WQcz2l2xF5hleSzNYNfEqXofMOA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1687450078;
- x=1690042078; 
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=OBZccGymua2GoSb/gXaaXNU6BBDrhzXxO8d78BaF3l4=;
- b=rMc5DIGSJ3HqyySvwHxS9Pmb1ykzPniiTgPx8xcuOWrukI+24TX0ajldBCKwpPFAVJ
- LFQeWgxGBb1LH2rFvdbKR7r9zwpC44d2fZggDkVv4l+sp+zRDigkJt9MHXSe3DxLIB8M
- eBosPnI2Ifs1Wf4TVO5LVaLO4f5p0XMmgkgvCOF0xJcdDcC5oxLUjU7dQ4u7YPwsCHNp
- +cBVnGC57YJ/xACJH921uDSHGP8ZzrQvkU16D2bLEYfZhDBYTuDtNqk6jKd/pS8DN4YJ
- jfp9bnAmjqhedJo9Xjz9ffbZHO3BubhrXY0Ug0x2dWlPkN+UsV2K7DVn12HVEvdqraai
- 7RAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1687450078; x=1690042078;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=OBZccGymua2GoSb/gXaaXNU6BBDrhzXxO8d78BaF3l4=;
- b=MmJrudbNY4TKTMEXSP/Lgj+WjmE2b5rfk4bUo1h9Taw77zFK8QyVBMOXK65959s4lN
- QgzP4Ur5gk9SkjfwNtH7BXLO3Jkt08DUlUdvAPzo5koyookJ7o8Ot0oogr89oKmtQ6pa
- 5HchAkqRcfZ7UBE4wcDQh/f4IKvp4vu3BB4XEzKq44PadJvXViDHbsdmQ+oHW+eYylf4
- LRKUtFbg/qNZm/czzjJoy5pPFA2Gvf+pSwxigNyurOtiG672HBD3DxbrBG74q7Kp8zgk
- a+rcLrkh57YEnqsLU+YyH0rJBF0wuydqekgFx6piRRAHlq7yG5+S+VCbhQuTc+UvmTYt
- xi3A==
-X-Gm-Message-State: AC+VfDyypyLo5glETkOw0G9awXavy6o5Z9W2jjU946IcAUb10leBDw1x
- b7TWMlsaaBaLLUBCOtvTTti4eg==
-X-Google-Smtp-Source: ACHHUZ67VccoQpF/qpmllpCcVfSAUV/gVS3wZySOJvwVRGkvzj52QPGiL9mRfulC4fDqIOquA/VMyA==
-X-Received: by 2002:a05:6a00:1a42:b0:662:f0d0:a77d with SMTP id
- h2-20020a056a001a4200b00662f0d0a77dmr14504240pfv.30.1687450077855; 
- Thu, 22 Jun 2023 09:07:57 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id
- t4-20020a63f344000000b0052c22778e64sm4941431pgj.66.2023.06.22.09.07.55
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 22 Jun 2023 09:07:57 -0700 (PDT)
-Date: Thu, 22 Jun 2023 11:07:40 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
-Cc: grub-devel@gnu.org, dkiper@net-space.pl
-Subject: Re: [PATCH] docs: Minor edits to debugging chapter
-Message-ID: <20230622110740.30c15b91@crass-HP-ZBook-15-G2>
-In-Reply-To: <ZI_R7wFDILwOcBzK@dj3ntoo>
-References: <ZI_R7wFDILwOcBzK@dj3ntoo>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.37; x86_64-pc-linux-gnu)
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=REtLky/ogM6YJRZNA3SGHQEwGpp/1FBHTUYjm17Z71w=;
+ b=aw+FKTuUzjSlPNI/tcO4h5iRwQl1C2K1OgF0U7GbOPbr3ctrUb1vbwwBKn86tnvbDv0/0HpsjGRSqvTFWGYUCgxHMgk5TVWWsQcMIq81S0Dlgxj0juc2w7HghXICyNOAlbEM8Yve0jIUYT/M+QxeQqzPgKdLzwWuAqQOjH4ksr0=
+Received: from DS7PR10MB5974.namprd10.prod.outlook.com (2603:10b6:8:9e::10) by
+ DS0PR10MB7090.namprd10.prod.outlook.com (2603:10b6:8:141::15) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.6521.23; Thu, 22 Jun 2023 17:10:23 +0000
+Received: from DS7PR10MB5974.namprd10.prod.outlook.com
+ ([fe80::5f73:d40d:7c42:4a76]) by DS7PR10MB5974.namprd10.prod.outlook.com
+ ([fe80::5f73:d40d:7c42:4a76%4]) with mapi id 15.20.6521.023; Thu, 22 Jun 2023
+ 17:10:23 +0000
+Date: Thu, 22 Jun 2023 13:15:05 -0400
+From: Alec Brown <alec.r.brown@oracle.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org, development@efficientek.com
+Subject: Re: [PATCH] bootstrap: Fix patching warnings
+Message-ID: <ZJSBmUGWf49tHa+2@alec-orcl>
+References: <20230615144709.13102-1-daniel.kiper@oracle.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20230615144709.13102-1-daniel.kiper@oracle.com>
+X-ClientProxiedBy: DS7PR03CA0100.namprd03.prod.outlook.com
+ (2603:10b6:5:3b7::15) To DS7PR10MB5974.namprd10.prod.outlook.com
+ (2603:10b6:8:9e::10)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::436;
- envelope-from=development@efficientek.com; helo=mail-pf1-x436.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS7PR10MB5974:EE_|DS0PR10MB7090:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3d9deb1f-0aab-45d3-fbf3-08db7343908f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: mLRxRH8R1cxnLj5olXmhNAQBRapu8e8DOb8K5y8MFayZr/Ve+u+pFBopj2t3xcbOycTLhVGooLW63HLFfCq6zf/laGD9N2EMGOODGhAs6pJIFfUk5FY/oTjJSa53WwQxK6pl6fESRFEvdyaOZlmino1RP/0aoF3abACtuSlWJPfGtHhkT7ZGcZ2RPqkNYs/9kSzAXoydKeU1DrsBxrDXqulwpvEDHJWzLv79HAaaWvCYAI+Ljiw4MkNZ9yiEMEploBbsyCq9OPECkfgAEz8fzBak9aVkvZoPil0xS0XOft8zmDPHAdP4BEdPWBRDN7h06mbZVyFmgS+IC2d4MxbuPdxG0g/ozhnvQI4fnceTgm0krN0ieBiQ0CUEQgeFTXhNj8rU+AnEEM9xZn7+uehUxUZtQE3M6XdCv9KVxpUfe9HVYf83SOyTSi0Q++HUXtaOKyh2LQHV9ol0M1eiur7xs7DgK2tFzbXCAe6EWlu/a0xfh1u+ELbvhH5CIfN73DiEcWgnscPnH+bOW6adPVpZRUk7I32sb2On0vPDJ9p2m1/E+v+rwSbJW72qdhDQbWLUgtb3YDIrwqhDCophyVvKHTKZwyw0X5mmWBeWowEMc+4=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS7PR10MB5974.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230028)(7916004)(39860400002)(376002)(136003)(366004)(396003)(346002)(451199021)(2906002)(33716001)(66946007)(6486002)(66476007)(66556008)(4326008)(478600001)(6666004)(6636002)(316002)(86362001)(186003)(6512007)(83380400001)(26005)(6506007)(38100700002)(9686003)(6862004)(5660300002)(8936002)(41300700001)(8676002)(67856001);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?VfzcDNFgo521eF9dbny7XtWa21BRc48rb6nMM3/D5FioXzuZdTsT/kuwwY1u?=
+ =?us-ascii?Q?ADaMAeSU/T5HvPfNDtk9cRtQT7p6MpZkBuqtBo8rvrMHHtP+vaHKW0tqjIDF?=
+ =?us-ascii?Q?sRIS5HaLbzX7AWL4L6Cx1NkNppBi1EIxCqYnyEHmfCdaZC1154xnFrHrWUnx?=
+ =?us-ascii?Q?CNs6A7DkUjZkwF7G2ZriAB9zB1Wy3s1fn4CE63gWt/wfkUNv8n9a4L4/6wdH?=
+ =?us-ascii?Q?/yxXjM4Lj5XH6wpaCy4szTP16pfrhDiKuUuO1LIZnm+M1CB2X7QGqKb6c5pM?=
+ =?us-ascii?Q?0kw7+0z2B5L473nc683Ty0twj08qZA95flYDaeRtwUeeVBR3ckSlAAeeXNqC?=
+ =?us-ascii?Q?Z9fpiI7t5AkxHv0qoXauwMiI2XO5lS9FK0gImhHCCa3jwFxjaZNITp1EWqnj?=
+ =?us-ascii?Q?ltxkPM01Zz05h4kiZedz0JhXusy5sg5ODQCuisXYqh9m+4+O21pilv0oj1JJ?=
+ =?us-ascii?Q?oZXZwqJw0adWo/hV+dPK9vE8t8yzNWtue8oC1MRbZYdZ2k5s80YI4Z94j4+R?=
+ =?us-ascii?Q?QFTG85bXChQm1XXKiCHD7SGr9GQWy20qxs/MkHGwaftIac2IJBXJ/QwFxSyt?=
+ =?us-ascii?Q?0A3bib09CLtztiFksVQ5k+SEQ1g7FLZST3mvh9O4hEMKULiHyXa5k9trShs6?=
+ =?us-ascii?Q?aWhVhHGjf3Nrimt8fO4eEb9+IVDiBoS6nW92iZS5kDr4V9HwvKJ8VAJJY9rp?=
+ =?us-ascii?Q?f+3uyp5AsY3T98T2KxvTowgmVOABWIpjJutwm6MjonMtfrmhbp10neciBLd9?=
+ =?us-ascii?Q?96LBDPxD6/O2rViKVJ3zNusK6C85Hjz6zFUozazmDXiEVMTjnydjYr5eFi4Y?=
+ =?us-ascii?Q?zcyYcbPAdfZPIcx6B1xAB3vI30nyDUiEDhXk4yhgXH/kGeFY8s5N7T9c1QU6?=
+ =?us-ascii?Q?a7jrXbI5Sm/iOXKvOwNudd+GTiszI9U7i8Fo/l6B8lmBE/rNbDT+D/nOB/9l?=
+ =?us-ascii?Q?3kuS5QGmAM1zro99K6W15hMiXfKdLzyA4VzC0GAnADb/wgNcPWhaUZF1lJ8o?=
+ =?us-ascii?Q?I/Ipl93PdrF9m11OFPFBTSptGjn/XcidKqu8FCbxLLB3XrtiDOH+Ll/cglFT?=
+ =?us-ascii?Q?YKvsIWXLLMh5qv/t1YcYu3jxGDkV8Pb1yZCRQbWZrQlpF8VV6JlK3CYcUulU?=
+ =?us-ascii?Q?18zDntOacBV50SijsUy029o7ItyG/TSNtyShQT09BC0hgPFm0Bzj4aSDf8hX?=
+ =?us-ascii?Q?7gPJTiFS+qGEhc66XSas0thIMYuAyrky58e75oDmTvX+AJpzijxBZPGI6Ow/?=
+ =?us-ascii?Q?+8FFuiWr9HJeetQIbuLTYwd7teabXjbyTzOopiA4rstKMDJJDyjZ9ERmaHMP?=
+ =?us-ascii?Q?ToObyUvVys2OVu7fgPSeEHDdRaDhlXoPO4LI7akxfoHiAzmtYgBZSyAfLc89?=
+ =?us-ascii?Q?Q1oFkgkhpWL5S6649G9brlCXCQFb4MD0SnnvzBizHZ2j7RP6kViJ8VvVJcB+?=
+ =?us-ascii?Q?LqFtPJkIvBZq3NQOzdKF+qRqJ51Wvv053guq4LQz5l6a/Nn0VPVrYeiA8oJR?=
+ =?us-ascii?Q?gOLUlvf+dE6HUw9gjvnd34XdKYwFxXUd26zv0/v6sNdC7YKlAoHFeAKYc4jU?=
+ =?us-ascii?Q?K7RCB5VdN+6xV2x1C+yP5e9T3aaYMUhYUfRpVWeV?=
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: Ae0sFIyNYVyNhPVnXNiKZg9Nm4J7kIFefT6HSwh2ZUA07QcPdecfz2nTxUadnS97mMmIqm0MttApUkGfUGJVFOTaYLnyjlJpWHRzFf7s873V1HZVC6qhME7gI6ff1iCfkfp8QLDi5oAMP0Dplo5w1MOnN6Wr783fm+VMWOGbzY63pPBlaY0VIk0CaJR2p6YHZ1I2o1yyrGJuR0wEnCCM/L1hlKW3cSDYjXk5yDx9WErV4hhIGmRtp+AbPRwkQYonkcct76a3twTEDYZR6pJ+sLxWivSWsWADqEqd8gGFvpKtvjkFXNJn4Jl12el3w8hWQF0g1yZMhNAfFMC5IFi4/0f4FfOF59DuS4rh8kdSVI9pFVcnpvs2qJVAser4Q1XpEJqMMNoGJyObxI6DQQAy5MylQKErvOGJ4Jd3zPg5YkQgpLOlYsCE8tebiigIneObmA2LG98o/Uw3RFxrFBk1RpSfAuXMcbRS89kFNpyp1IjNrtBKDeSZqem+5ctDvtF7Ns1N/ztAuA22V0LS6e+VEloP6oYF3p5l3tvADP19n014sfcIJlibtxJXSNBX/OrsRg74QlwSF1mIbi8Nm0Mqwpr7lOPjejOK3hmZ3q7pamKRpigYAWD0fb8oQZVbgRQpt8e3BJm+njBD+JLoYr0YxpE3u+Ny/MQxjfWEdkX613gf48NEr8NZ6DCnFLEcs9nBjTE/6nJnFQGxVp/qbnPjzzUjy/Q93v2xS1QJsvju102ntVTV48GsJSDSTeYAB3hV3RqYy76H0s/1uvZMfzTiBDykpVTiUi2kY0201qhtZ+c=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3d9deb1f-0aab-45d3-fbf3-08db7343908f
+X-MS-Exchange-CrossTenant-AuthSource: DS7PR10MB5974.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Jun 2023 17:10:23.0101 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: w/E7+iPVDT05dwQgjGRmMhPAe/ZCXrXrliQ3BObHaGdvejAB5EgrX1hO0Xoloymp0TTmytAKyOnw4h61fgsc0A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR10MB7090
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.254,Aquarius:18.0.957,Hydra:6.0.591,FMLib:17.11.176.26
+ definitions=2023-06-22_12,2023-06-22_02,2023-05-22_02
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
+ malwarescore=0
+ mlxlogscore=999 suspectscore=0 spamscore=0 adultscore=0 phishscore=0
+ mlxscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2305260000 definitions=main-2306220146
+X-Proofpoint-GUID: JvirgSMYowwOx3o41WeLNfzXU_QnMotX
+X-Proofpoint-ORIG-GUID: JvirgSMYowwOx3o41WeLNfzXU_QnMotX
+Received-SPF: pass client-ip=205.220.165.32;
+ envelope-from=alec.r.brown@oracle.com; helo=mx0a-00069f02.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -83,135 +160,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Jun 2023 16:08:02 -0000
+X-List-Received-Date: Thu, 22 Jun 2023 17:10:35 -0000
 
-On Sun, 18 Jun 2023 22:56:31 -0500
-Oskari Pirhonen <xxc3ncoredxx@gmail.com> wrote:
-
-> Small set of wording and grammatical edits which did not make it in time
-> for the original review of the chapter.
+On Thu, Jun 15, 2023 at 04:47:09PM +0200, Daniel Kiper wrote:
+> Currently bootstrap complains in the following way when
+> patching gnulib files:
 > 
-> Signed-off-by: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+>   patching file argp-help.c
+>   Hunk #1 succeeded at 52 (offset 1 line).
+>   Hunk #2 succeeded at 1548 (offset 115 lines).
+>   patching file mbswidth.c
+>   patching file mbswidth.h
+>   Hunk #1 succeeded at 40 (offset -5 lines).
+> 
+> Let's fix it by amending line numbers in the patch.
+> 
+> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+Looks good to me!
+
+Reviewed-by: Alec Brown <alec.r.brown@oracle.com>
+
 > ---
->  docs/grub-dev.texi | 39 +++++++++++++++++++--------------------
->  1 file changed, 19 insertions(+), 20 deletions(-)
+>  grub-core/lib/gnulib-patches/fix-width.patch | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 > 
-> diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
-> index 72470b42c..05a19c26d 100644
-> --- a/docs/grub-dev.texi
-> +++ b/docs/grub-dev.texi
-> @@ -658,11 +658,11 @@ command must be used. We also need to load a binary image, preferably with
->  symbols. This can be done using the GDB command @code{file kernel.exec}, if
->  GDB is started from the @file{grub-core} directory in the GRUB2 build
->  directory. GRUB2 developers have made this more simple by including a GDB
-> -script which does much of the setup. This file at @file{grub-core/gdb_grub}
-> -of the build directory and is also installed via @command{make install}.
-> +script which does much of the setup. This file is at @file{grub-core/gdb_grub}
-> +in the build directory and is also installed via @command{make install}.
->  If not building GRUB, the distribution may have a package which installs
->  this GDB script along with debug symbol binaries, such as Debian's
-> -@samp{grub-pc-dbg} package. The GDB scripts is intended to by used
-> +@samp{grub-pc-dbg} package. The GDB script is intended to be used
->  like so, assuming:
->  
->  @example
-> @@ -719,14 +719,13 @@ expected when breaking on functions, but, for instance, global variables
->  will point to the wrong address in memory and thus give incorrect values
->  (which can be difficult to debug).
->  
-> -The calculating of the correct offsets for sections when loading symbol
-> -files are taken care of when loading the kernel symbols via the user-defined
-> -GDB command @command{dynamic_load_kernel_exec_symbols}, which takes one
-> -argument, the address where the text section is loaded, as determined by
-> -one of the methods above. Alternatively, the command @command{dynamic_load_symbols}
-> -with the text section address as an agrument can be called to load the
-> -kernel symbols and setup loading the module symbols as they are loaded at
-> -runtime.
-> +Calculating the correct offsets for sections is taken care of automatically
-> +when loading the kernel symbols via the user-defined GDB command
-> +@command{dynamic_load_kernel_exec_symbols}, which takes one argument, the
-> +address where the text section is loaded as determined by one of the methods
-> +above. Alternatively, the command @command{dynamic_load_symbols} with the text
-> +section address as an agrument can be called to load the kernel symbols and set
-> +up loading the module symbols as they are loaded at runtime.
->  
->  In the author's experience, when debugging with QEMU and OVMF, to have
->  debugging symbols loaded at the start of GRUB2 execution the GRUB2 EFI
-> @@ -736,7 +735,7 @@ two subsections below. Generally speaking, the load address does not change
->  between QEMU runs. There are exceptions to this, namely that different
->  GRUB2 EFI applications can be run at different addresses. Also, it has been
->  observed that after running the EFI application for the first time, the
-> -second run will some times have a different load address, but subsequent
-> +second run will sometimes have a different load address, but subsequent
->  runs of the same EFI application will have the same load address as the
->  second run. And it's a near certainty that if the GRUB EFI binary has changed,
->  eg. been recompiled, the load address will also be different.
-> @@ -752,7 +751,7 @@ gdb -x gdb_grub -ex 'dynamic_load_symbols @var{address of .text section}'
->  @end example
->  
->  If you load the symbols in this manner and, after continuing execution, do
-> -not see output showing the loading of modules symbol, then it is very likely
-> +not see output showing the module symbols loading, then it is very likely
->  that the load address was incorrect.
->  
->  Another thing to be aware of is how the loading of the GRUB image by the
-> @@ -767,8 +766,8 @@ be loading the GRUB image into memory where every byte is already set to 0.
->  This means that if a breakpoint is set before GRUB is loaded, GDB will save
->  the 0-byte(s) where the the special instruction will go. Then when the firmware
->  loads the GRUB image and because it is unaware of the debugger, it will
-> -write the GRUB image to memory, overwriting anything that was there previously,
-> -notably in this case the instruction that implements the software breakpoint.
-> +write the GRUB image to memory, overwriting anything that was there previously.
-> +Notably in this case the instruction that implements the software breakpoint.
-
-This is not a complete sentence (where is the verb?). The sentence is
-kind of long, which be what you're trying to change. The phrase
-starting with "notably" is a parenthetical phrase. Perhaps it would
-be more readable to replace the comma (which is nonetheless correct)
-with an emdash (my preference) or put in parenthesis (other ways of
-denoting parenthetical phrases).
-
->  This will be confusing for the person using GDB because GDB will show the
->  breakpoint as set, but the brekapoint will never be hit. Furthermore, GDB
->  then becomes confused, such that even deleting an recreating the breakpoint
-> @@ -783,10 +782,10 @@ implemented by having the breakpoint address in special debug registers on
->  the CPU. So they can always be set freely without regard to whether GRUB has
->  been loaded or not. The reason that hardware breakpoints aren't always used
->  is because there are a limited number of them, usually around 4 on various
-> -CPUs, and specifically exactly 4 for x86 CPUs. The @file{gdb_grub} script
-> -goes out of its way to not use hardware breakpoints internally and when
-> -needed use them as short a time as possible, thus allowing the user to have a
-> -maximal number at their disposal.
-> +CPUs, and specifically exactly 4 for x86 CPUs. The @file{gdb_grub} script goes
-> +out of its way to avoid using hardware breakpoints internally, and when needed,
-
-s/, and when/and, when/ would be correct.
-
-The "when needed" is a dependent clause and should be grouped
-accordingly for clarity. The comma before the and is optional and
-uneeded for this conjunction.
-
-> +uses them as briefly as possible, thus allowing the user to have a maximal
-> +number at their disposal.
-
-Perhaps to be more clear the "when needed" should come after "possible"
-with no commas.
-
->  
->  @node OVMF debug log
->  @subsection OVMF debug log
-> @@ -797,7 +796,7 @@ here is one} which is not officially recommended). OVMF will output debug
->  messages to a special serial device, which we must add to QEMU. The following
->  QEMU command will run the debug OVMF and write the debug messages to a
->  file named @file{debug.log}. It is assumed that @file{disk.img} is a disk
-> -image or block device that is setup to boot GRUB2 EFI.
-> +image or block device that is set up to boot GRUB2 EFI.
->  
->  @example
->  qemu-system-x86_64 -bios /path/to/debug/OVMF.fd \
-
-There's a couple of changes that are a matter of personal preference,
-but I'm okay with those changes. Thanks for proof reading this.
-
-Glenn
+> diff --git a/grub-core/lib/gnulib-patches/fix-width.patch b/grub-core/lib/gnulib-patches/fix-width.patch
+> index 0a208ad08..15f091c0d 100644
+> --- a/grub-core/lib/gnulib-patches/fix-width.patch
+> +++ b/grub-core/lib/gnulib-patches/fix-width.patch
+> @@ -143,7 +143,7 @@ diff --git a/lib/argp-help.c b/lib/argp-help.c
+>  index e5375a0f0..5d8f451ec 100644
+>  --- a/lib/argp-help.c
+>  +++ b/lib/argp-help.c
+> -@@ -51,6 +51,7 @@
+> +@@ -52,6 +52,7 @@
+>   #include "argp.h"
+>   #include "argp-fmtstream.h"
+>   #include "argp-namefrob.h"
+> @@ -151,7 +151,7 @@ index e5375a0f0..5d8f451ec 100644
+>   
+>   #ifndef SIZE_MAX
+>   # define SIZE_MAX ((size_t) -1)
+> -@@ -1432,7 +1433,7 @@ argp_args_usage (const struct argp *argp, const struct argp_state *state,
+> +@@ -1547,7 +1548,7 @@ argp_args_usage (const struct argp *argp, const struct argp_state *state,
+>   
+>         /* Manually do line wrapping so that it (probably) won't get wrapped at
+>            any embedded spaces.  */
+> @@ -204,7 +204,7 @@ diff --git a/lib/mbswidth.h b/lib/mbswidth.h
+>  index 2b5c53c37..45a123e63 100644
+>  --- a/lib/mbswidth.h
+>  +++ b/lib/mbswidth.h
+> -@@ -45,6 +45,10 @@ extern "C" {
+> +@@ -40,6 +40,10 @@ extern "C" {
+>      control characters and 1 otherwise.  */
+>   #define MBSW_REJECT_UNPRINTABLE 2
+>   
+> -- 
+> 2.11.0
+> 
 
