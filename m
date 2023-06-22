@@ -1,33 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qCJWu-0000US-HF
-	for mharc-grub-devel@gnu.org; Thu, 22 Jun 2023 08:35:16 -0400
+	id 1qCJfL-0002NL-DK
+	for mharc-grub-devel@gnu.org; Thu, 22 Jun 2023 08:43:59 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qCJWs-0000Tu-Kc
- for grub-devel@gnu.org; Thu, 22 Jun 2023 08:35:14 -0400
+ id 1qCJfJ-0002Md-HO
+ for grub-devel@gnu.org; Thu, 22 Jun 2023 08:43:57 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qCJWq-00008n-VA
- for grub-devel@gnu.org; Thu, 22 Jun 2023 08:35:14 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:48654 "EHLO
+ id 1qCJfH-0001Gp-Ri
+ for grub-devel@gnu.org; Thu, 22 Jun 2023 08:43:57 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:48704 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2155834AbjFVMfE (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 22 Jun 2023 14:35:04 +0200
+ id S2141381AbjFVMnw (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 22 Jun 2023 14:43:52 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 22 Jun 2023 14:34:55 +0200
+Date: Thu, 22 Jun 2023 14:43:51 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Julian Andres Klode <julian.klode@canonical.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2 0/2] grub-emu: Add SDL2 support
-Message-ID: <20230622123455.mtxpep5kwr7co4nn@tomti.i.net-space.pl>
+To: Gerd Hoffmann <kraxel@redhat.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Julian Andres Klode <julian.klode@canonical.com>
+Subject: Re: [PATCH v2 2/2] grub-emu: Add SDL2 support
+Message-ID: <20230622124351.l2qd77eygoxy6rqq@tomti.i.net-space.pl>
 References: <20230621131414.2952851-1-julian.klode@canonical.com>
+ <20230621131414.2952851-3-julian.klode@canonical.com>
+ <n3bf7u365acx5j7web7jvuhjuzq3iphnmw27erepttlpzy2fbl@mefgctjeyahq>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20230621131414.2952851-1-julian.klode@canonical.com>
+In-Reply-To: <n3bf7u365acx5j7web7jvuhjuzq3iphnmw27erepttlpzy2fbl@mefgctjeyahq>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -48,49 +51,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Jun 2023 12:35:14 -0000
+X-List-Received-Date: Thu, 22 Jun 2023 12:43:57 -0000
 
-On Wed, Jun 21, 2023 at 03:14:13PM +0200, Julian Andres Klode wrote:
-> This is version 2 of the patch series, addressing the
-> review from v1a.
->
-> It's split in two batches to first change the sdl code
-> to match the coding style and then introduce the sdl2
-> support in the correct style, to avoid having unrelated
-> style changes in the latter patch making it harder to read.
->
-> I have not addressed the SDL2_LIBS vs LIBSDL2 controversy
-> in the code:
->
-> On Wed, Jun 21, 2023 at 02:24:56PM +0200, Daniel Kiper wrote:
-> > On Fri, Jun 16, 2023 at 01:52:27PM +0200, Julian Andres Klode wrote:
-> > > diff --git a/grub-core/Makefile.core.def
-> > > b/grub-core/Makefile.core.def
-> > > index e458aa665..d2cf29584 100644
-> > > --- a/grub-core/Makefile.core.def
-> > > +++ b/grub-core/Makefile.core.def
-> > > @@ -418,7 +418,7 @@ program = {
-> > >
-> > >    ldadd = 'kernel.exec$(EXEEXT)';
-> > >    ldadd = '$(MODULE_FILES)';
-> > > -  ldadd = 'lib/gnulib/libgnu.a $(LIBINTL) $(LIBUTIL) $(LIBSDL)
-> > > $(LIBUSB) $(LIBPCIACCESS) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR)
-> > > $(LIBGEOM)';
-> > > +  ldadd = 'lib/gnulib/libgnu.a $(LIBINTL) $(LIBUTIL) $(LIBSDL)
-> > > $(SDL2_LIBS) $(LIBUSB) $(LIBPCIACCESS) $(LIBDEVMAPPER) $(LIBZFS)
-> > > $(LIBNVPAIR) $(LIBGEOM)';
+On Wed, Jun 21, 2023 at 03:49:20PM +0200, Gerd Hoffmann wrote:
+> On Wed, Jun 21, 2023 at 03:14:17PM +0200, Julian Andres Klode wrote:
+> > So all we did with the surface in SDL1 was split into window,
+> > surface, renderer, and texture. Instead of drawing into the
+> > surface and then flipping, you build your pixels, then update
+> > a texture, and then copy the texture to the renderer.
 > >
-> > s/SDL2_LIBS/LIBSDL2/? If possible stick to the naming convention here.
+> > Here we use an empty RGB surface to hold our Pixels, which enables
+> > us to keep most of the code the same. The SDL1 code has been adjusted
+> > to refer to `surface` instead of `window` when trying to access the
+> > properties of the surface.
+> >
+> > This approaches the configuration by adding a new  --enable-grub-emu-sdl2
+> > argument. If set to yes, or auto detected, it disables SDL1 support
+> > automatically.
+> >
+> > This duplicates the `sdl` module block in Makefile.core.def which may
+> > be something to be aware of, but we also don't want to build separate
+> > module.
 >
-> The libs expand from pkg-config call, compare FUSE_LIBS, there's also
-> SDL2_CPPFLAGS and so on or something. I don't think adding a 2nd
-> variable with the same content adds value.
+> I'm wondering if it makes sense to keep SDL1 support at all?
+>
+> SDL2 was released almost 10 years ago, I'd suggest to just do a hard
+> switch from SDL1 to SDL2 instead of supporting both.
 
-This is what I expected to some extent. So, leave it as is...
-
-For all patches Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
-
-Thank you for adding SDL2 support!
+If it does not cost a lot I would support both. When it starts getting
+a pain to do so we can drop SDL1 support.
 
 Daniel
 
