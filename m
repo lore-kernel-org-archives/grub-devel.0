@@ -1,67 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qCknD-00055U-SG
-	for mharc-grub-devel@gnu.org; Fri, 23 Jun 2023 13:41:58 -0400
+	id 1qCmug-0001ga-DR
+	for mharc-grub-devel@gnu.org; Fri, 23 Jun 2023 15:57:46 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1qCknA-000554-IB
- for grub-devel@gnu.org; Fri, 23 Jun 2023 13:41:52 -0400
-Received: from dfw.source.kernel.org ([139.178.84.217])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1qCkn8-0001Wo-Gh
- for grub-devel@gnu.org; Fri, 23 Jun 2023 13:41:52 -0400
-Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits))
- (No client certificate requested)
- by dfw.source.kernel.org (Postfix) with ESMTPS id 9A1B561AED
- for <grub-devel@gnu.org>; Fri, 23 Jun 2023 17:41:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ECC4C433C9
- for <grub-devel@gnu.org>; Fri, 23 Jun 2023 17:41:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1687542108;
- bh=/tmIGxwaPHHQ8z/nk1tt4jMnaosdhQsyvTXe3mA8La8=;
- h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
- b=eBa7OKeQk7c1tSSEo9zMymp+QmQloaTnzq8QXH9Mmb6ORAZK1qloIOk158HuCwdux
- AJ2mtSGkvAc/3gOoNBLSppIIzX+jW5f60sDqoT58YmQZb8ODqhQ413j65vyku2qvMZ
- WNeQF3khmPuZ2zqTVLTbSMLzLnMpud7t+FziHNH18Q4UfVky5cs/WD0MwM4cPNNtmB
- C+bRf+r5OoxueAcmSqmbC4F622GLkJMEFbUdpK4HyPH+iQnqGA6fsRxPgLDGZePQgF
- N68oB955h4E4XFegNpcO5BjbjQBYf9iLpuePrLXgMDHkK0Ocg04HRTb6DzkH7n0xLT
- tzBgwxsSPuWjQ==
-Received: by mail-lf1-f45.google.com with SMTP id
- 2adb3069b0e04-4f4b2bc1565so1278313e87.2
- for <grub-devel@gnu.org>; Fri, 23 Jun 2023 10:41:47 -0700 (PDT)
-X-Gm-Message-State: AC+VfDzO0VVMU2OO8na69O9JjhDEHD4/jfzdZaYLzjB3v74Z6PE4wI/m
- gVLgdq7MgMRRPdbC4VheMut2GTdCZDBELX5K4yE=
-X-Google-Smtp-Source: ACHHUZ4/kulyB3zJetkCxsrGAPTcpUd445nBbW/suJg1J6fWv4o7kTYUbqug/10fK3N9uEKViN5FuwPU1oMMOBkZo9A=
-X-Received: by 2002:a05:6512:340f:b0:4f5:1418:e230 with SMTP id
- i15-20020a056512340f00b004f51418e230mr15162312lfr.52.1687542106005; Fri, 23
- Jun 2023 10:41:46 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <tobias.powalowski@googlemail.com>)
+ id 1qCmue-0001gR-SP
+ for grub-devel@gnu.org; Fri, 23 Jun 2023 15:57:44 -0400
+Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <tobias.powalowski@googlemail.com>)
+ id 1qCmuZ-0006x1-6S
+ for grub-devel@gnu.org; Fri, 23 Jun 2023 15:57:44 -0400
+Received: by mail-pg1-x530.google.com with SMTP id
+ 41be03b00d2f7-54fd4a7ce25so160173a12.0
+ for <grub-devel@gnu.org>; Fri, 23 Jun 2023 12:57:38 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=googlemail.com; s=20221208; t=1687550257; x=1690142257;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=1lGLy+45GnqwiWNY3q4xa255/A6jjVaTdaoq8bu3IVY=;
+ b=rDWMqTKNUtkbH86husigsKOLWtFRmI7+qOu2kgfeaDS4+V2UkMhis6G96/J9Dy0+iX
+ E4tEkUGh26VcodGHw0LssilnR57K9SRfXdB/CmzixCOj8eHPLNzcWLEsRJNHJLzRMJp4
+ sFDGsy6yScAQYvIJMFEdR40yZ5/ddYtWVoauvuFlOzHiPsKoIzrzhjYFLEmDXglzzKLJ
+ kSEKM7its7K60DEcM2rE8B8HO9JyYezbL+O5uecp0ufzXpfkrCUPQsRS0fZlQRyP/ZJO
+ UxNvp6XFtmeiKGlm5yLahV9c3ZUrutYmYY5Hi8rx4gKu85bby0MzyJmGgBLDIuMqYR/O
+ syLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20221208; t=1687550257; x=1690142257;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=1lGLy+45GnqwiWNY3q4xa255/A6jjVaTdaoq8bu3IVY=;
+ b=VuEz18o/D4T8Yi6VgF9EiXG3puHJPm9xTatDi8ohvAkFx3ZMoAxdAz0bf13UnmyNIx
+ 9Dqkd1MFGP8sN/GQW9AiSAGk9nlcyZUNNeNsZuGuIbTrYFSa6Vt1hr9BG54Z4KgF3HUD
+ foOzbPEojchC07kx3BUwZk8pzi+Wo4rHLZR93UaWl/b7tZa/vFYR1bgHcOMfr/duHG6J
+ MLhzgmoRM5jhZpYxIjano2RxU2vPGsW0w6KJsbuAlvosPkAxQ/tZ4yTYxd4XkKKpVR4o
+ s6vbVmSo1KYVtaqCftQ/oStoJj+iz3I+decX6yoHn22OLdgM5oKxKjHy2dRsq3dsWuVV
+ ZjiQ==
+X-Gm-Message-State: AC+VfDxX140KXalYK7HeeQNB93uEeRgXnfcfVLKZzkpqXL7pi0PoDSfD
+ CmUaZYFMkw1ofDpenIkElmokW1sPpbW1VSovc/M=
+X-Google-Smtp-Source: ACHHUZ7aciGs/L8D1NJdjrUMX7KcArE+gjhVEUQn7E4e3rqJNX2ZRrqoWaPGubHgnTX5Fz1RSFxf8C+D4LmLgiWpqEQ=
+X-Received: by 2002:a17:90b:1b0c:b0:252:b342:a84a with SMTP id
+ nu12-20020a17090b1b0c00b00252b342a84amr26135338pjb.0.1687550256863; Fri, 23
+ Jun 2023 12:57:36 -0700 (PDT)
 MIME-Version: 1.0
 References: <CAHfPjO9XLrVO-rDtdxN2MwwuruZ7dg3OsSFSeo8p6JRiAxJwxg@mail.gmail.com>
  <CAHfPjO8Lenvw9OmHQWVfT9BQei2GqJn8z0WH+nN28rWC+kgduA@mail.gmail.com>
  <CAHfPjO_DDmgyA33+3ie97+Bw+dCSL_k7AwSsgW=etSV7AS2kNQ@mail.gmail.com>
  <20230623140230.vjk7b72qe32gsi5e@tomti.i.net-space.pl>
  <CAHfPjO9dP4hO24M8qkhZO7w+HvB58RZYak268XZrenSx4jBpeQ@mail.gmail.com>
-In-Reply-To: <CAHfPjO9dP4hO24M8qkhZO7w+HvB58RZYak268XZrenSx4jBpeQ@mail.gmail.com>
-From: Ard Biesheuvel <ardb@kernel.org>
-Date: Fri, 23 Jun 2023 19:41:34 +0200
-X-Gmail-Original-Message-ID: <CAMj1kXGhLgXWDBvMDOzxQVqtsdzVUPAKOkeObOuSWpjr8vFgTw@mail.gmail.com>
-Message-ID: <CAMj1kXGhLgXWDBvMDOzxQVqtsdzVUPAKOkeObOuSWpjr8vFgTw@mail.gmail.com>
+ <CAMj1kXGhLgXWDBvMDOzxQVqtsdzVUPAKOkeObOuSWpjr8vFgTw@mail.gmail.com>
+In-Reply-To: <CAMj1kXGhLgXWDBvMDOzxQVqtsdzVUPAKOkeObOuSWpjr8vFgTw@mail.gmail.com>
+From: Tobias Powalowski <tobias.powalowski@googlemail.com>
+Date: Fri, 23 Jun 2023 21:57:25 +0200
+Message-ID: <CAHfPjO_EwqrBwz+DZX=pGcGt9rW=2C76qhyEzSWBbZMC0jio1w@mail.gmail.com>
 Subject: Re: Bad shim signature on kernel loading with patchset from
  25.05.2023 and up
-To: Tobias Powalowski <tobias.powalowski@googlemail.com>
+To: Ard Biesheuvel <ardb@kernel.org>
 Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org, 
  Daniel Kiper <daniel.kiper@oracle.com>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=139.178.84.217; envelope-from=ardb@kernel.org;
- helo=dfw.source.kernel.org
-X-Spam_score_int: -70
-X-Spam_score: -7.1
-X-Spam_bar: -------
-X-Spam_report: (-7.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_HI=-5, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: multipart/alternative; boundary="00000000000099dee405fed16960"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::530;
+ envelope-from=tobias.powalowski@googlemail.com; helo=mail-pg1-x530.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -74,65 +81,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Jun 2023 17:41:52 -0000
+X-List-Received-Date: Fri, 23 Jun 2023 19:57:45 -0000
 
-On Fri, 23 Jun 2023 at 16:18, Tobias Powalowski
-<tobias.powalowski@googlemail.com> wrote:
->
-> Am Fr., 23. Juni 2023 um 16:02 Uhr schrieb Daniel Kiper <dkiper@net-space.pl>:
->>
->> On Thu, Jun 22, 2023 at 11:40:47AM +0200, Tobias Powalowski via Grub-devel wrote:
->> > Hi tackled it down to this commit:
->> > https://git.savannah.gnu.org/cgit/grub.git/commit/
->> > ?id=6a080b9cde0be5d08b71daf17a806067e32fc13f
->>
->> I hope you run the GRUB with this [1] patch. If not please use the
->> latest upstream master. It has the patch in.
->>
->> It would be nice if you could give us more information about your shim,
->> GRUB and kernel versions too.
->>
->> Daniel
->>
->> [1] https://lists.gnu.org/archive/html/grub-devel/2023-06/msg00092.html
->
-> Hi,
-> shim and mokmanager is from fedora's signed shim 15.4/15.6 (does not matter both versions don't work) from here:
-> https://kojipkgs.fedoraproject.org/packages/shim/
->
-> Kernel is our latest Arch Linux linux 6.3.9-arch1-1
-> The kernel image is not signed. Enrolling the kernel hash through MOK manager does not make it bootable anymore,
-> reverting back to grub version grub-2.06.r533.g78bc9a9b2 makes it bootable.
->
-> Current broken grub is in our core repository:
-> grub 2.06.r566.g857af0e17-1
-> All git compiled versions after my mentioned commit are not working, Daniel your mentioned patch was always applied.
+--00000000000099dee405fed16960
+Content-Type: text/plain; charset="UTF-8"
 
-Could you please try applying the hunk below?
+Hi,
+no that patch does not solve the issue for me, still getting shim bad
+signature error.
+greetings
+tpowa
+-- 
+Tobias Powalowski
+Arch Linux Developer & Package Maintainer (tpowa)
+https://www.archlinux.org <http://www.archlinux.org>
+tpowa@archlinux.org
+Archboot Developer
+https://archboot.com
 
-diff --git a/grub-core/loader/efi/linux.c b/grub-core/loader/efi/linux.c
-index c1eef7c9865f5d0d..49b16933809dbf44 100644
---- a/grub-core/loader/efi/linux.c
-+++ b/grub-core/loader/efi/linux.c
-@@ -18,6 +18,7 @@
+St. Martin-Apotheke
+Herzog-Georg-Str. 25
+89415 Lauingen
+https://www.st-martin-apo.de
+info@st-martin-apo.de
 
- #include <grub/charset.h>
- #include <grub/command.h>
-+#include <grub/env.h>
- #include <grub/err.h>
- #include <grub/file.h>
- #include <grub/fdt.h>
-@@ -458,6 +459,11 @@ grub_cmd_linux (grub_command_t cmd __attribute__
-((unused)),
+--00000000000099dee405fed16960
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-   grub_dl_ref (my_mod);
+<div dir=3D"ltr"><div>Hi,</div><div>no that patch does not solve the issue =
+for me, still getting shim bad signature error.</div><div>greetings</div><d=
+iv>tpowa</div><span class=3D"gmail_signature_prefix">-- </span><br><div dir=
+=3D"ltr" class=3D"gmail_signature"><div dir=3D"ltr">Tobias Powalowski<div>A=
+rch Linux Developer &amp; Package Maintainer (tpowa)</div><div><a href=3D"h=
+ttp://www.archlinux.org" target=3D"_blank">https://www.archlinux.org</a></d=
+iv><div><a href=3D"mailto:tpowa@archlinux.org" target=3D"_blank">tpowa@arch=
+linux.org</a></div><div>Archboot Developer</div><div><a href=3D"https://arc=
+hboot.com" target=3D"_blank">https://archboot.com</a></div><div><br></div><=
+div>St. Martin-Apotheke</div><div>Herzog-Georg-Str. 25</div><div>89415 Laui=
+ngen</div><div><a href=3D"https://www.st-martin-apo.de" target=3D"_blank">h=
+ttps://www.st-martin-apo.de</a></div><div><a href=3D"mailto:info@st-martin-=
+apo.de" target=3D"_blank">info@st-martin-apo.de</a></div></div></div></div>
 
-+#if defined(__i386__)  || defined(__x86_64__)
-+  if (grub_env_get ("shim_lock") != NULL)
-+    return grub_cmd_linux_x86_legacy (cmd, argc, argv);
-+#endif
-+
-   if (argc == 0)
-     {
-       grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+--00000000000099dee405fed16960--
 
