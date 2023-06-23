@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qCfsu-0003Go-Ss
-	for mharc-grub-devel@gnu.org; Fri, 23 Jun 2023 08:27:28 -0400
+	id 1qCh2P-0006hA-UK
+	for mharc-grub-devel@gnu.org; Fri, 23 Jun 2023 09:41:22 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <roger.sewell@cantab.net>)
- id 1qCdDD-0001xb-F2
- for grub-devel@gnu.org; Fri, 23 Jun 2023 05:36:15 -0400
-Received: from mta01.prd.rdg.aluminati.org ([94.76.243.214])
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1qCh2J-0006de-Mj
+ for grub-devel@gnu.org; Fri, 23 Jun 2023 09:41:16 -0400
+Received: from dfw.source.kernel.org ([139.178.84.217])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <roger.sewell@cantab.net>)
- id 1qCdDA-0001b2-KI
- for grub-devel@gnu.org; Fri, 23 Jun 2023 05:36:14 -0400
-Received: from mta01.prd.rdg.aluminati.org (localhost [127.0.0.1])
- by mta01.prd.rdg.aluminati.org (Postfix) with ESMTP id 3F760203E2
- for <grub-devel@gnu.org>; Fri, 23 Jun 2023 10:28:29 +0100 (BST)
-Authentication-Results: mta01.prd.rdg.aluminati.org; dkim=pass (2048-bit key;
- unprotected) header.d=cantab.net header.i=@cantab.net header.a=rsa-sha256
- header.s=dkim header.b=LFTjSdey; dkim-atps=neutral
-Received: from localhost (localhost [127.0.0.1])
- by mta01.prd.rdg.aluminati.org (Postfix) with ESMTP id 3C89C203AD
- for <grub-devel@gnu.org>; Fri, 23 Jun 2023 10:28:29 +0100 (BST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=cantab.net; h=
- user-agent:message-id:date:date:x-mailer:subject:subject:from
- :from:received:received:received; s=dkim; t=1687512508; bh=VJvXw
- fp+W+zxXfnvn9e2pEavkZ43lBlg5Dfu03WPW+s=; b=LFTjSdey2Sio7kxjjfDY+
- alSsm+vvoAjYU+Iszsm/KPL0JMD1eFDYtxeLi3K89mQvKLU9sO7Qp8MCP0GCMhRz
- MhatmmEAhJKMjzlo04hJVKg14UT9aBmUrdELwiAbJ2WkHqVAjL/KDlsrQH0oQDc2
- wAW3Ux7NvEpadAxRVOwneV4ti6IGHfH2fYZ1TBoApPGwsb4wCV/dFg5J0qoNtsk0
- qvKd59N6g16LxP4geP9D8lSeUOnN0N/ArvAzBGp0FgOYAVOs9UCqd9KK26E8wy8R
- isc5Rqxx8BprUd2eU5oX3UC8HeLYrkPE7NJRQququ9q7+XUMP3HSYEwu1PIn/Yk+
- A==
-X-Quarantine-ID: <RYwYKMoTM7Q4>
-X-Virus-Scanned: Debian amavisd-new at mta01.prd.rdg.aluminati.org
-Received: from mta.aluminati.local ([127.0.0.1])
- by localhost (mta01.prd.rdg.aluminati.org [127.0.0.1]) (amavisd-new,
- port 10026) with ESMTP id RYwYKMoTM7Q4 for <grub-devel@gnu.org>;
- Fri, 23 Jun 2023 10:28:28 +0100 (BST)
-Received: from revelation.localdomain (static-87-75-118-217.vodafonexdsl.co.uk
- [87.75.118.217])
- by svc01-1.prd.rdg.aluminati.org (Postfix) with ESMTPSA id 49BC61C0002
- for <grub-devel@gnu.org>; Fri, 23 Jun 2023 10:28:28 +0100 (BST)
-Received: by revelation.localdomain (Postfix, from userid 1000)
- id 71714C0BC0; Fri, 23 Jun 2023 10:28:27 +0100 (BST)
-From: Roger Sewell <roger.sewell@cantab.net>
-To: <grub-devel@gnu.org>
-Subject: Any chance you could explain why ... ?
-X-Mailer: MH-E 8.6+git; GNU Mailutils 3.13; GNU Emacs 27.2
-Date: Fri, 23 Jun 2023 10:28:27 +0100
-Message-ID: <20230623102827.5514@revelation.broadband>
-User-Agent: MH (GNU Mailutils 3.13)
-Received-SPF: pass client-ip=94.76.243.214;
- envelope-from=roger.sewell@cantab.net; helo=mta01.prd.rdg.aluminati.org
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1qCh2G-0001o9-Iz
+ for grub-devel@gnu.org; Fri, 23 Jun 2023 09:41:15 -0400
+Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits))
+ (No client certificate requested)
+ by dfw.source.kernel.org (Postfix) with ESMTPS id 5DE9861A2A
+ for <grub-devel@gnu.org>; Fri, 23 Jun 2023 13:41:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3B11C433CA
+ for <grub-devel@gnu.org>; Fri, 23 Jun 2023 13:41:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
+ s=k20201202; t=1687527668;
+ bh=xU6tzXl3jAaDCdFvoe8njfcmRkK/Go7niAtpWjkm7k8=;
+ h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
+ b=Akm+yTDzdUwK+ZzwKCvVobymOpixIc0IqT2mz/OWoL/nSawAkuxmcXgZDtLKZmUZj
+ bpkwvKkVl9RImVNeGzeFAQtevuk1kq1eGsEhsrIAUFOhWVHOmkUfCyuE5/YEzwgsOf
+ hEkchyEnhS8HnIeXgGolmGql4LpptJR03nFViR9ZZPQLh7MphBkZxxX2kMpvO4Vrz3
+ oR/L3RFlUSYobdE2PduJsycApHIZhC1tcOAuhMLO8AqcOtIb6RWQsVtPUwa4rhieU0
+ 2EWzC3uANnEa5uyPERFTZ/UvDWoma0m8l+Vd1n3a74bRUoaGFRO90w7DzlECX+AMZr
+ xVZXdyNlMolhw==
+Received: by mail-lf1-f52.google.com with SMTP id
+ 2adb3069b0e04-4f875b267d9so849792e87.1
+ for <grub-devel@gnu.org>; Fri, 23 Jun 2023 06:41:08 -0700 (PDT)
+X-Gm-Message-State: AC+VfDyiIddybfbYJX+u8kPH/1JJa1AE5Ziq3BicLqL5rfduL1c3+yO1
+ Z9LQ9aXE6XWSEjFlkRYyt9G+0IoecwNJpDn6U3g=
+X-Google-Smtp-Source: ACHHUZ517Zj+K1SEfU1aLZ5dsnUnRyaCJLbodiF0Okrb+NskVjN1CmsDi7dNHquEfYdfWD+lmbCWoEEBfl3a7XMhq+0=
+X-Received: by 2002:a19:e011:0:b0:4f8:5886:186d with SMTP id
+ x17-20020a19e011000000b004f85886186dmr12321854lfg.9.1687527666724; Fri, 23
+ Jun 2023 06:41:06 -0700 (PDT)
+MIME-Version: 1.0
+References: <CAHfPjO9XLrVO-rDtdxN2MwwuruZ7dg3OsSFSeo8p6JRiAxJwxg@mail.gmail.com>
+ <CAHfPjO8Lenvw9OmHQWVfT9BQei2GqJn8z0WH+nN28rWC+kgduA@mail.gmail.com>
+ <CAHfPjO_DDmgyA33+3ie97+Bw+dCSL_k7AwSsgW=etSV7AS2kNQ@mail.gmail.com>
+In-Reply-To: <CAHfPjO_DDmgyA33+3ie97+Bw+dCSL_k7AwSsgW=etSV7AS2kNQ@mail.gmail.com>
+From: Ard Biesheuvel <ardb@kernel.org>
+Date: Fri, 23 Jun 2023 15:40:55 +0200
+X-Gmail-Original-Message-ID: <CAMj1kXGy70WSX3ZMbNAq2gsKGmPEOESOVYONQ=EyU1nwoQNK2w@mail.gmail.com>
+Message-ID: <CAMj1kXGy70WSX3ZMbNAq2gsKGmPEOESOVYONQ=EyU1nwoQNK2w@mail.gmail.com>
+Subject: Re: Bad shim signature on kernel loading with patchset from
+ 25.05.2023 and up
+To: Tobias Powalowski <tobias.powalowski@googlemail.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=139.178.84.217; envelope-from=ardb@kernel.org;
+ helo=dfw.source.kernel.org
+X-Spam_score_int: -70
+X-Spam_score: -7.1
+X-Spam_bar: -------
+X-Spam_report: (-7.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_HI=-5, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Fri, 23 Jun 2023 08:27:26 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -71,37 +71,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Jun 2023 09:36:15 -0000
+X-List-Received-Date: Fri, 23 Jun 2023 13:41:17 -0000
 
+On Thu, 22 Jun 2023 at 11:41, Tobias Powalowski
+<tobias.powalowski@googlemail.com> wrote:
+>
+> Hi tackled it down to this commit:
+> https://git.savannah.gnu.org/cgit/grub.git/commit/?id=6a080b9cde0be5d08b71daf17a806067e32fc13f
+> starting with this commit shim verification fails for kernel hash with bad shim verification and makes Secure Boot impossible.
 
-Hello,
+Could you elaborate on your setup? How are you signing and
+authenticating the kernel image?
 
-I have observed some behaviour I don't understand using grub2
-1:2.06-46.el9.rocky.0.1 and two different disk drives, and wonder
-whether you are able to educate me as to why this might be happening.
-
-One drive is a Western Digital Blue WD5000LPCX 500 GB SATA3 5400 rpm
-6 GB/s laptop drive with 16 GB cache, which I will call the "slow" drive.
-
-The other is a much older Savvio 10K5 ST9800605SS 300 GB SAS 10000 rpm
-6 GB/s server drive with 64 GB cache, which I will call the "fast" drive.
-
-When booting Rocky Linux 9.1 from the slow drive it takes about 70
-seconds longer than from the fast drive.
-
-On investigation, using separate grub commands from the grub shell,
-almost the entire extra time is taken in the initrd command. However,
-what I totally don't understand is that the time during which the drive
-activity light is on (during the initrd command) is the same with the
-fast drive and the slow drive - about one second in both cases.
-
-Why should it then take a further 69 seconds if the initramfs file has
-been loaded from the slow drive compared with if it has been loaded from
-the fast drive ?
-
-This has me totally mystified - any light you can shed would be
-extremely welcome.
-
-With thanks in advance,
-Roger Sewell.
+GRUB calls LoadImage/StartImage, and these calls will be intercepted
+by shim to implement its own authentication. The expectation here is
+that the kernel's PE image is signed with a MOK key.
 
