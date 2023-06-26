@@ -1,70 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qDnlK-0002rp-Gd
-	for mharc-grub-devel@gnu.org; Mon, 26 Jun 2023 11:04:18 -0400
+	id 1qDpln-0003Qq-83
+	for mharc-grub-devel@gnu.org; Mon, 26 Jun 2023 13:12:55 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1qDnlJ-0002rf-1j
- for grub-devel@gnu.org; Mon, 26 Jun 2023 11:04:17 -0400
-Received: from dfw.source.kernel.org ([2604:1380:4641:c500::1])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1qDnlH-0003v2-Bx
- for grub-devel@gnu.org; Mon, 26 Jun 2023 11:04:16 -0400
-Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits))
- (No client certificate requested)
- by dfw.source.kernel.org (Postfix) with ESMTPS id 5F11660C08
- for <grub-devel@gnu.org>; Mon, 26 Jun 2023 15:04:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1F4FC433CB
- for <grub-devel@gnu.org>; Mon, 26 Jun 2023 15:04:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1687791852;
- bh=k3APLAYe8VBQc3oftrvXggthvy/9iGQDDWtmtYuu4UY=;
- h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
- b=O3US6APVYbFinw98B2hB+zafwGfwB51iNdAAVahu8GP5YLchYlNX1UCjSl8xroJzP
- HXxrF1h/2XAwmbMgRCY0/uQU/yf08rwogp1CDgMepyOo4h5Ork9y4e9vbMX5BGKEW5
- 7tbRqndi38hZqRcdxdjsTQUoT/AWCsA5wE0M7oW3tevbnJVMnO+xV9DOZiHxo5olTq
- 8TadedgybndY2IAfllC684dzURxftlPtEHMwYCfybkhYzAT73QtW8RGt3kSK5JDMio
- 1RpIFC2g1ZqTC6qf6h3+hhonEBoZwL30NrZacfegjpR5sr72mZSRc4wZyVGqa9+dzx
- Gj6BnAjkRPwQg==
-Received: by mail-lf1-f48.google.com with SMTP id
- 2adb3069b0e04-4f973035d60so4196263e87.3
- for <grub-devel@gnu.org>; Mon, 26 Jun 2023 08:04:12 -0700 (PDT)
-X-Gm-Message-State: AC+VfDzAb9odr1fu2hNidBO8+fKrHaWxkD2FwEdKS0hvuDNv87DlV5s9
- YxJ18vk+ylTzE/eYNcNIMdDCU22n8tpi087oaxo=
-X-Google-Smtp-Source: ACHHUZ4S7xZAujj8r2MDfOpS0DBEetzkvNsbC9ds8Bg71k/b+Ehy8yzjczqC4VWFSud596pOVp0cWDqRm+qmT1Z86ps=
-X-Received: by 2002:a05:6512:1c7:b0:4f8:6255:9e78 with SMTP id
- f7-20020a05651201c700b004f862559e78mr14358345lfp.60.1687791850758; Mon, 26
- Jun 2023 08:04:10 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qDple-0003Jc-BI
+ for grub-devel@gnu.org; Mon, 26 Jun 2023 13:12:50 -0400
+Received: from mail-ua1-x932.google.com ([2607:f8b0:4864:20::932])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qDplb-0007ME-A9
+ for grub-devel@gnu.org; Mon, 26 Jun 2023 13:12:45 -0400
+Received: by mail-ua1-x932.google.com with SMTP id
+ a1e0cc1a2514c-76d846a4b85so1081481241.1
+ for <grub-devel@gnu.org>; Mon, 26 Jun 2023 10:12:42 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1687799561;
+ x=1690391561; 
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=/TD40NDtIAkICR7SM2Y6c21H9eKv6HF/A8RqIpe3ozI=;
+ b=IjN3b2OTI1wuqt2rGBmouQxsAfg2tmsmwBGqQWyV787niASaRvmD71Iko03R2lzy+Z
+ h8ElmiB/fRTOEv9O+SwOrK6k3jyvx3qgecW9D9nWSxcJWNlR/hbH5yvMMC/NPGXojzSW
+ Jm+PEmC7FuioKZJN+QdAuri4hM1NKrZh03dDOeZUVBsgJl96HNgt45KOmATFsVZtmYKU
+ y6XYFuXa5RliTWdq+fF6aNH7d4R6sc4+lACYs2cPF4jtvns2vyyXgMRgFabXwTvRyHmI
+ bvAd9KXK4z0nvCNBYG0cWkGSL71i9CsYmk5WUfNOtH587fVp2tXRkJBOeuRaGYYNaDI5
+ WIng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20221208; t=1687799561; x=1690391561;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=/TD40NDtIAkICR7SM2Y6c21H9eKv6HF/A8RqIpe3ozI=;
+ b=UcCZiruX50rCueLj7cjICQzzQ10igw1NfOaBc5p8G81VjAKh+sPLQv8wLuzKWkjK5M
+ Qb0j7CnzDuvZ5WERocZhJsix6/4uwVwF0rZT3fRGeqb2rElH3mUMhAiZOOCnriUewjt6
+ 49402tVpZZYi+lwbICaVfnD9UqwsmnnBfS+ovc9D4rK/p47WjikF3/SufuZvIywSVSsm
+ LQKv4eEc7SPeYsmkWwgW3pjHDU6lYGncBugqC4LyY2ToIDIrdPisHiSrJPX//UmX7qX6
+ CStyiCTEbPAlIXUimtOyNgzueSdG+00vALVoHZCRpj9yYlYPIx/QGQ2uvtmteeHihCjB
+ 3wiQ==
+X-Gm-Message-State: AC+VfDwpgwfgKaSauNUeBUOX7lrYNci7061bvG1A8uhQLUKReC9MkW53
+ r1JiPjyipMz+063qXu6EQiLEMQ==
+X-Google-Smtp-Source: ACHHUZ5xWsoAW1L6xlOkkvsdLFy4mk2TtrX99dcX2b9N4WkE2SersEOEoIBMXvXgcTvcl3UySNrz3g==
+X-Received: by 2002:a67:ff10:0:b0:440:b9d8:f5d0 with SMTP id
+ v16-20020a67ff10000000b00440b9d8f5d0mr9618235vsp.35.1687799561426; 
+ Mon, 26 Jun 2023 10:12:41 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
+ by smtp.gmail.com with ESMTPSA id
+ g27-20020a67d49b000000b00440a4536855sm295040vsj.25.2023.06.26.10.12.40
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 26 Jun 2023 10:12:41 -0700 (PDT)
+Date: Mon, 26 Jun 2023 12:12:33 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+Cc: grub-devel@gnu.org, dkiper@net-space.pl
+Subject: Re: [PATCH v2] docs: Minor edits to debugging chapter
+Message-ID: <20230626121233.0e082ae5@crass-HP-ZBook-15-G2>
+In-Reply-To: <ZJiVPZNkp-xH0tco@dj3ntoo>
+References: <ZJiVPZNkp-xH0tco@dj3ntoo>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.37; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-References: <CAHfPjO9XLrVO-rDtdxN2MwwuruZ7dg3OsSFSeo8p6JRiAxJwxg@mail.gmail.com>
- <CAChj19NW+TsbNC0ZfDQ4czpqeAzKimVU-xiE2xWa3EnN1OW5Xg@mail.gmail.com>
- <CAHfPjO_O1RvU_oKQDrhfLMZUkd2_dMSxi2tPGr2KEFF-srs=Eg@mail.gmail.com>
- <20230626122835.ezpunlwozix2pcy6@tomti.i.net-space.pl>
- <CAHfPjO_n2oaZoLHb_0_dw0cm8=1BRrPLwx_PQkHLp=UPXw3xnA@mail.gmail.com>
- <20230626135612.74gm5owbxccjjjhe@tomti.i.net-space.pl>
- <CAMj1kXEKOi9dvUathOM5C+diRt9O5G6_8KaX_EOgReivObkxFw@mail.gmail.com>
- <20230626141352.dxeyixnxtwj66neo@tomti.i.net-space.pl>
-In-Reply-To: <20230626141352.dxeyixnxtwj66neo@tomti.i.net-space.pl>
-From: Ard Biesheuvel <ardb@kernel.org>
-Date: Mon, 26 Jun 2023 17:03:58 +0200
-X-Gmail-Original-Message-ID: <CAMj1kXGsGQV-kcngS20jWLPUs8Zx-8Rv_bP6=aJ-iOQNbFghhg@mail.gmail.com>
-Message-ID: <CAMj1kXGsGQV-kcngS20jWLPUs8Zx-8Rv_bP6=aJ-iOQNbFghhg@mail.gmail.com>
-Subject: Re: Bad shim signature on kernel loading with patchset from
- 25.05.2023 and up
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Tobias Powalowski <tobias.powalowski@googlemail.com>, grub-devel@gnu.org, 
- Thomas Frauendorfer <thomas.frauendorfer@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2604:1380:4641:c500::1;
- envelope-from=ardb@kernel.org; helo=dfw.source.kernel.org
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::932;
+ envelope-from=development@efficientek.com; helo=mail-ua1-x932.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -77,29 +83,147 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Jun 2023 15:04:17 -0000
+X-List-Received-Date: Mon, 26 Jun 2023 17:12:53 -0000
 
-On Mon, 26 Jun 2023 at 16:14, Daniel Kiper <dkiper@net-space.pl> wrote:
->
-> On Mon, Jun 26, 2023 at 03:58:15PM +0200, Ard Biesheuvel wrote:
-> > On Mon, 26 Jun 2023 at 15:56, Daniel Kiper <dkiper@net-space.pl> wrote:
-> > >
-> > > On Mon, Jun 26, 2023 at 03:14:18PM +0200, Tobias Powalowski via Grub-devel wrote:
-> > > > Am Mo., 26. Juni 2023 um 14:28 Uhr schrieb Daniel Kiper <dkiper@net-space.pl>:
-> > > >      Hey,
-> > > >
-> > > >      Thomas, good point. I completely missed that.
-> > > >
-> > > >      Tobias, please try Ard patch with the change suggested by Thomas. If
-> > > >      you
-> > > >      have not done that yet...
-> > > >
-> >
-> > Which change is that? I am seeing only half of the discussion.
->
-> Sorry, removal of unnecessary __grub_efi_api from the verify function of
-> grub_efi_shim_lock_protocol. Here are details [1].
->
+On Sun, 25 Jun 2023 14:27:57 -0500
+Oskari Pirhonen <xxc3ncoredxx@gmail.com> wrote:
 
-Ugh, really? EFI protocols using SysV calling convention? What a mess.
+> Small set of wording and grammatical edits which did not make it in time
+> for the original review of the chapter.
+
+LGTM.
+
+Reviewed-by: Glenn Washburn <development@efficientek.com>
+
+Glenn
+
+> 
+> Signed-off-by: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+> ---
+> v2:
+> - apply Glenn's suggestions
+> 
+> Interdiff against v1:
+>   diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+>   index 05a19c26d..0834ca562 100644
+>   --- a/docs/grub-dev.texi
+>   +++ b/docs/grub-dev.texi
+>   @@ -766,8 +766,8 @@ be loading the GRUB image into memory where every byte is already set to 0.
+>    This means that if a breakpoint is set before GRUB is loaded, GDB will save
+>    the 0-byte(s) where the the special instruction will go. Then when the firmware
+>    loads the GRUB image and because it is unaware of the debugger, it will
+>   -write the GRUB image to memory, overwriting anything that was there previously.
+>   -Notably in this case the instruction that implements the software breakpoint.
+>   +write the GRUB image to memory, overwriting anything that was there previously ---
+>   +notably in this case the instruction that implements the software breakpoint.
+>    This will be confusing for the person using GDB because GDB will show the
+>    breakpoint as set, but the brekapoint will never be hit. Furthermore, GDB
+>    then becomes confused, such that even deleting an recreating the breakpoint
+>   @@ -783,8 +783,8 @@ the CPU. So they can always be set freely without regard to whether GRUB has
+>    been loaded or not. The reason that hardware breakpoints aren't always used
+>    is because there are a limited number of them, usually around 4 on various
+>    CPUs, and specifically exactly 4 for x86 CPUs. The @file{gdb_grub} script goes
+>   -out of its way to avoid using hardware breakpoints internally, and when needed,
+>   -uses them as briefly as possible, thus allowing the user to have a maximal
+>   +out of its way to avoid using hardware breakpoints internally and uses them as
+>   +briefly as possible when needed, thus allowing the user to have a maximal
+>    number at their disposal.
+>    
+>    @node OVMF debug log
+> 
+>  docs/grub-dev.texi | 37 ++++++++++++++++++-------------------
+>  1 file changed, 18 insertions(+), 19 deletions(-)
+> 
+> diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+> index 72470b42c..0834ca562 100644
+> --- a/docs/grub-dev.texi
+> +++ b/docs/grub-dev.texi
+> @@ -658,11 +658,11 @@ command must be used. We also need to load a binary image, preferably with
+>  symbols. This can be done using the GDB command @code{file kernel.exec}, if
+>  GDB is started from the @file{grub-core} directory in the GRUB2 build
+>  directory. GRUB2 developers have made this more simple by including a GDB
+> -script which does much of the setup. This file at @file{grub-core/gdb_grub}
+> -of the build directory and is also installed via @command{make install}.
+> +script which does much of the setup. This file is at @file{grub-core/gdb_grub}
+> +in the build directory and is also installed via @command{make install}.
+>  If not building GRUB, the distribution may have a package which installs
+>  this GDB script along with debug symbol binaries, such as Debian's
+> -@samp{grub-pc-dbg} package. The GDB scripts is intended to by used
+> +@samp{grub-pc-dbg} package. The GDB script is intended to be used
+>  like so, assuming:
+>  
+>  @example
+> @@ -719,14 +719,13 @@ expected when breaking on functions, but, for instance, global variables
+>  will point to the wrong address in memory and thus give incorrect values
+>  (which can be difficult to debug).
+>  
+> -The calculating of the correct offsets for sections when loading symbol
+> -files are taken care of when loading the kernel symbols via the user-defined
+> -GDB command @command{dynamic_load_kernel_exec_symbols}, which takes one
+> -argument, the address where the text section is loaded, as determined by
+> -one of the methods above. Alternatively, the command @command{dynamic_load_symbols}
+> -with the text section address as an agrument can be called to load the
+> -kernel symbols and setup loading the module symbols as they are loaded at
+> -runtime.
+> +Calculating the correct offsets for sections is taken care of automatically
+> +when loading the kernel symbols via the user-defined GDB command
+> +@command{dynamic_load_kernel_exec_symbols}, which takes one argument, the
+> +address where the text section is loaded as determined by one of the methods
+> +above. Alternatively, the command @command{dynamic_load_symbols} with the text
+> +section address as an agrument can be called to load the kernel symbols and set
+> +up loading the module symbols as they are loaded at runtime.
+>  
+>  In the author's experience, when debugging with QEMU and OVMF, to have
+>  debugging symbols loaded at the start of GRUB2 execution the GRUB2 EFI
+> @@ -736,7 +735,7 @@ two subsections below. Generally speaking, the load address does not change
+>  between QEMU runs. There are exceptions to this, namely that different
+>  GRUB2 EFI applications can be run at different addresses. Also, it has been
+>  observed that after running the EFI application for the first time, the
+> -second run will some times have a different load address, but subsequent
+> +second run will sometimes have a different load address, but subsequent
+>  runs of the same EFI application will have the same load address as the
+>  second run. And it's a near certainty that if the GRUB EFI binary has changed,
+>  eg. been recompiled, the load address will also be different.
+> @@ -752,7 +751,7 @@ gdb -x gdb_grub -ex 'dynamic_load_symbols @var{address of .text section}'
+>  @end example
+>  
+>  If you load the symbols in this manner and, after continuing execution, do
+> -not see output showing the loading of modules symbol, then it is very likely
+> +not see output showing the module symbols loading, then it is very likely
+>  that the load address was incorrect.
+>  
+>  Another thing to be aware of is how the loading of the GRUB image by the
+> @@ -767,7 +766,7 @@ be loading the GRUB image into memory where every byte is already set to 0.
+>  This means that if a breakpoint is set before GRUB is loaded, GDB will save
+>  the 0-byte(s) where the the special instruction will go. Then when the firmware
+>  loads the GRUB image and because it is unaware of the debugger, it will
+> -write the GRUB image to memory, overwriting anything that was there previously,
+> +write the GRUB image to memory, overwriting anything that was there previously ---
+>  notably in this case the instruction that implements the software breakpoint.
+>  This will be confusing for the person using GDB because GDB will show the
+>  breakpoint as set, but the brekapoint will never be hit. Furthermore, GDB
+> @@ -783,10 +782,10 @@ implemented by having the breakpoint address in special debug registers on
+>  the CPU. So they can always be set freely without regard to whether GRUB has
+>  been loaded or not. The reason that hardware breakpoints aren't always used
+>  is because there are a limited number of them, usually around 4 on various
+> -CPUs, and specifically exactly 4 for x86 CPUs. The @file{gdb_grub} script
+> -goes out of its way to not use hardware breakpoints internally and when
+> -needed use them as short a time as possible, thus allowing the user to have a
+> -maximal number at their disposal.
+> +CPUs, and specifically exactly 4 for x86 CPUs. The @file{gdb_grub} script goes
+> +out of its way to avoid using hardware breakpoints internally and uses them as
+> +briefly as possible when needed, thus allowing the user to have a maximal
+> +number at their disposal.
+>  
+>  @node OVMF debug log
+>  @subsection OVMF debug log
+> @@ -797,7 +796,7 @@ here is one} which is not officially recommended). OVMF will output debug
+>  messages to a special serial device, which we must add to QEMU. The following
+>  QEMU command will run the debug OVMF and write the debug messages to a
+>  file named @file{debug.log}. It is assumed that @file{disk.img} is a disk
+> -image or block device that is setup to boot GRUB2 EFI.
+> +image or block device that is set up to boot GRUB2 EFI.
+>  
+>  @example
+>  qemu-system-x86_64 -bios /path/to/debug/OVMF.fd \
 
