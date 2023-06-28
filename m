@@ -1,34 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qEUO5-0006uY-TG
-	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 08:35:09 -0400
+	id 1qEUOk-00075Y-4O
+	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 08:35:50 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qEUNz-0006qJ-Cu
- for grub-devel@gnu.org; Wed, 28 Jun 2023 08:35:03 -0400
+ id 1qEUOi-000752-Pa
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 08:35:48 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qEUNx-0001Fi-K5
- for grub-devel@gnu.org; Wed, 28 Jun 2023 08:35:03 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:36272 "EHLO
+ id 1qEUOh-0001pj-EI
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 08:35:48 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:36274 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2193474AbjF1Me3 (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 28 Jun 2023 14:34:29 +0200
+ id S2193474AbjF1Mfo (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 28 Jun 2023 14:35:44 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 28 Jun 2023 14:34:28 +0200
+Date: Wed, 28 Jun 2023 14:35:43 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
-Cc: Oskari Pirhonen <xxc3ncoredxx@gmail.com>, grub-devel@gnu.org
-Subject: Re: [PATCH v2] docs: Minor edits to debugging chapter
-Message-ID: <20230628123428.6fbsb6upfk254tzl@tomti.i.net-space.pl>
-References: <ZJiVPZNkp-xH0tco@dj3ntoo>
- <20230626121233.0e082ae5@crass-HP-ZBook-15-G2>
+Cc: grub-devel@gnu.org, Ard Biesheuvel <ardb@kernel.org>
+Subject: Re: [PATCH v2] efi: Print EFI status as hex number instead of uint
+Message-ID: <20230628123543.4aejpw6slkujnnsa@tomti.i.net-space.pl>
+References: <20230628061948.416712-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20230626121233.0e082ae5@crass-HP-ZBook-15-G2>
+In-Reply-To: <20230628061948.416712-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,18 +48,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jun 2023 12:35:04 -0000
+X-List-Received-Date: Wed, 28 Jun 2023 12:35:49 -0000
 
-On Mon, Jun 26, 2023 at 12:12:33PM -0500, Glenn Washburn wrote:
-> On Sun, 25 Jun 2023 14:27:57 -0500
-> Oskari Pirhonen <xxc3ncoredxx@gmail.com> wrote:
+On Wed, Jun 28, 2023 at 01:19:48AM -0500, Glenn Washburn wrote:
+> EFI status codes are of different classes depending on the first byte and
+> all error status codes defined in appendix D of the main spec start from 1
+> and have the high bit set. When printing as a uint, the decimal is a very
+> large number that needs have the high bit cleared get the spec error code.
+> This can be easily visually done by a human if the number is printed as hex.
 >
-> > Small set of wording and grammatical edits which did not make it in time
-> > for the original review of the chapter.
->
-> LGTM.
->
-> Reviewed-by: Glenn Washburn <development@efficientek.com>
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
