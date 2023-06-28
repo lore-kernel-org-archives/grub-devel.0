@@ -1,71 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qEPlQ-0003J3-3H
-	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 03:38:56 -0400
+	id 1qEPlT-0003Jm-8g
+	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 03:38:59 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qEPlO-0003Ia-Ku
- for grub-devel@gnu.org; Wed, 28 Jun 2023 03:38:54 -0400
-Received: from mail-vk1-xa34.google.com ([2607:f8b0:4864:20::a34])
+ id 1qEPlR-0003JQ-Fh
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 03:38:57 -0400
+Received: from mail-vk1-xa32.google.com ([2607:f8b0:4864:20::a32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qEPlN-0002Nr-5b
- for grub-devel@gnu.org; Wed, 28 Jun 2023 03:38:54 -0400
-Received: by mail-vk1-xa34.google.com with SMTP id
- 71dfb90a1353d-47184397ab4so518335e0c.1
- for <grub-devel@gnu.org>; Wed, 28 Jun 2023 00:38:52 -0700 (PDT)
+ id 1qEPlP-0002OW-VY
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 03:38:57 -0400
+Received: by mail-vk1-xa32.google.com with SMTP id
+ 71dfb90a1353d-47147ebb849so1505368e0c.3
+ for <grub-devel@gnu.org>; Wed, 28 Jun 2023 00:38:55 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1687937931;
- x=1690529931; 
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1687937934;
+ x=1690529934; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=rOq22fRmsQvh15Ktgo62KD8R3EtFIFXGYWnt76OVJk0=;
- b=qaQXOvT/mEI1UNLoI6EOAZLnsvhj/nv/qYn9GyexHwbPb92fqT++lTJ4SH8tIaWVoH
- +5arE/+tU54r1ZtyFlVbJHAdIobv273zbt+Eq8tSI3VUfdwwhnNdroTzkYnSZ/s+RvpE
- RvSaRCG9638oinqT27iiIOLLc+X5ol484hyTS57NsAnbBwigR7S0rx1US00MbBUtUBc3
- AI34T2BXrGwcLtULgJh7k/VhmFZzmBqjlCr6476hXquQiLvgCIBkLUeAian3ibKb4wdE
- 8RZ+3PoNQtQFIYGHqZVncC5MiSeIz3Jog4uKHOOLgIkApliYvLedCLtDgAB9WihJvDMr
- gnxQ==
+ bh=E8ZmrZ5GiG0lQFBc7NhWsq0Z5l3O9+W2kzWhL/pJki4=;
+ b=PH1kRwIfoB/cZ/CUE31tjLm/Du4C1YA9GZVNG5EADHXxzz4jzCWsk2g9HyNW8svJLZ
+ HqoWWqd8GbEBlUND3WCV9txYv+b/JXyPDaCJ8J2MQSQWt2UpI0eHBaTBup3rgOTn3Ah6
+ GxeqgcD9HtC60LAVRRCk9t+P8JT3FVSQefYQ66WUJUR+LVbB6yh75iNzwC6rRoe55Nak
+ utO4alhrkIaARJ1rXPgdZVtuuqnhxYDkcmHP0OmbMg9y58WVEyZJTbs+2DDbUOPU/JKT
+ X+caAnaf+e4ptXzZ8vN5oz1OXYdXxgL6AzpjMG4cWAGNsDuiKW+4wJdoyJ4/frB8wy3E
+ VscQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1687937931; x=1690529931;
+ d=1e100.net; s=20221208; t=1687937934; x=1690529934;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=rOq22fRmsQvh15Ktgo62KD8R3EtFIFXGYWnt76OVJk0=;
- b=GwmoAXYDV99sVcqPL5kdty7NVjbhsbsWm3JMoqbiRDD6ejpJbfIIy4PaBRqKkodMJJ
- IJzBbRO6JOsNDgjyw0tcIic5roSm2ku5uvTqK8PEqBL+G0Duj9C+d9Eirsi94MTMJ5eL
- CIiYr7x8iQBpO2AeSGl7tOf31GuxRvjzlU9Irm9gW1SPqE3uyS7CDdFQ4yLOPHzTWTAD
- o/zuJ96bNC4XBOmo4drqNe9/GvtA9H6VOHmhla3qfHu94w7deZi9sprobON4//BF0NhM
- 6gJtvihSj9dqKNK73WA9si6L3z5A3d1g4mp9VgqF7GxxMTQTMoMlryvpvdg4HR6qXybv
- 3Nug==
-X-Gm-Message-State: AC+VfDzFnStLaEW7cAdXXlx12c33zyiTpGXCQykgkpj5X2eOI+KNv1Zr
- 5zc8M0M4TLw8PFaOwf1fF9NVh3msB92wFKKQh9GXlw==
-X-Google-Smtp-Source: ACHHUZ4wuLR/Yw3zzSAqv340GS/1nkQZOnkXDAwQXQ1vz5MSrxyD09tZROr2n2vbQhexym2yrnArFw==
-X-Received: by 2002:ac5:cfe6:0:b0:458:8ee3:cad9 with SMTP id
- m38-20020ac5cfe6000000b004588ee3cad9mr177498vkf.8.1687937931765; 
- Wed, 28 Jun 2023 00:38:51 -0700 (PDT)
+ bh=E8ZmrZ5GiG0lQFBc7NhWsq0Z5l3O9+W2kzWhL/pJki4=;
+ b=UQoB6T29QEH7cTntQlJJ98rwgcFZwdDrlypBPW8cA7iYiVGL5Ex21nZeKLS8ijGq08
+ mfTrReeUteR/EFNrH4s9R7h5qzu5opC1CQaPMhpnMxM3pdP2XvIIjiaLigvgaGwcPJ4D
+ B6pRL7EawRY//2BktaEUHL7/3xsQQ7sUeYyiMZnjRA8z7WmMybfuphQc/DTqjZyErBzj
+ MShh2KH3+TgAHfvQ834AGR2fSByK3XC/vWnH5CNXzeCyoS5iZw+zNgb+8TnkoRvZmAw0
+ IXgPndKA/eMUMld2Bw1oRQNWk0BIlvePl6xI9ZygbQ15VEZWMl4K6dpuCuo0SGUjfoxt
+ 3bYw==
+X-Gm-Message-State: AC+VfDxK3tiEGmDMGAgnlFZegZNmE6x/xTT/F9WgHkuxuv/Q8mLBycGd
+ JNGY6I5KbXZiKypli7XYPrZoLbprtPDe92c+mZ6jqw==
+X-Google-Smtp-Source: ACHHUZ6jgQHWtKpu6lmd3OtYQSYjQnB5KlTQ8KkrnSwBS2WJf/24K4+s5DP/viJYycm3dHVPKVJE1g==
+X-Received: by 2002:a1f:3dd8:0:b0:465:ddcc:c0ec with SMTP id
+ k207-20020a1f3dd8000000b00465ddccc0ecmr11310601vka.0.1687937934536; 
+ Wed, 28 Jun 2023 00:38:54 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- t126-20020a1f7884000000b00456bc456eaasm1860329vkc.8.2023.06.28.00.38.49
+ t126-20020a1f7884000000b00456bc456eaasm1860329vkc.8.2023.06.28.00.38.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 28 Jun 2023 00:38:50 -0700 (PDT)
+ Wed, 28 Jun 2023 00:38:52 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Gary Lin <glin@suse.com>,
 	Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 2/3] include/grub/types.h: Add PRI*GRUB_OFFSET and
- PRI*GRUB_DISK_ADDR
-Date: Wed, 28 Jun 2023 02:38:23 -0500
-Message-Id: <c761613275d5867337a259144730bb1f28fa4af5.1687937299.git.development@efficientek.com>
+Subject: [PATCH 3/3] loader/linux: Print debug message for each generated newc
+ path generated
+Date: Wed, 28 Jun 2023 02:38:24 -0500
+Message-Id: <77f50efea25c7e63c99513008748e6db2d2eb0fb.1687937299.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1687937299.git.development@efficientek.com>
 References: <cover.1687937299.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a34;
- envelope-from=development@efficientek.com; helo=mail-vk1-xa34.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a32;
+ envelope-from=development@efficientek.com; helo=mail-vk1-xa32.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -84,36 +84,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jun 2023 07:38:54 -0000
-
-These are currently always the same as PRI*GRUB_UINT64_T, but they may
-not be in the future.
+X-List-Received-Date: Wed, 28 Jun 2023 07:38:57 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- include/grub/types.h | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ grub-core/loader/linux.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/include/grub/types.h b/include/grub/types.h
-index 9f43a5580935..0d96006fe2a2 100644
---- a/include/grub/types.h
-+++ b/include/grub/types.h
-@@ -182,10 +182,13 @@ typedef grub_uint64_t grub_properly_aligned_t;
- #define GRUB_PROPERLY_ALIGNED_ARRAY(name, size) grub_properly_aligned_t name[((size) + sizeof (grub_properly_aligned_t) - 1) / sizeof (grub_properly_aligned_t)]
- 
- /* The type for representing a file offset.  */
--typedef grub_uint64_t	grub_off_t;
-+typedef grub_uint64_t		grub_off_t;
-+#define PRIxGRUB_OFFSET		PRIxGRUB_UINT64_T
-+#define PRIuGRUB_OFFSET		PRIuGRUB_UINT64_T
- 
- /* The type for representing a disk block address.  */
--typedef grub_uint64_t	grub_disk_addr_t;
-+typedef grub_uint64_t		grub_disk_addr_t;
-+#define PRIxGRUB_DISK_ADDR	PRIxGRUB_UINT64_T
- 
- /* Byte-orders.  */
- static inline grub_uint16_t grub_swap_bytes16(grub_uint16_t _x)
+diff --git a/grub-core/loader/linux.c b/grub-core/loader/linux.c
+index cb2c3f6e4f06..35ad6bf19460 100644
+--- a/grub-core/loader/linux.c
++++ b/grub-core/loader/linux.c
+@@ -64,6 +64,7 @@ make_header (grub_uint8_t *ptr,
+   struct newc_head *head = (struct newc_head *) ptr;
+   grub_uint8_t *optr;
+   grub_size_t oh = 0;
++  grub_dprintf ("linux", "newc: Creating path '%s', mode=%s%o, size=%"PRIuGRUB_OFFSET"\n", name, (mode == 0) ? "" : "0", mode, fsize);
+   grub_memcpy (head->magic, "070701", 6);
+   set_field (head->ino, 0);
+   set_field (head->mode, mode);
+@@ -106,6 +107,7 @@ insert_dir (const char *name, struct dir **root,
+   struct dir *cur, **head = root;
+   const char *cb, *ce = name;
+   *size = 0;
++
+   while (1)
+     {
+       for (cb = ce; *cb == '/'; cb++);
+@@ -137,7 +139,6 @@ insert_dir (const char *name, struct dir **root,
+ 		grub_free (n);
+ 		return grub_errno;
+ 	      }
+-	      grub_dprintf ("linux", "Creating directory %s, %s\n", name, ce);
+ 	      ptr = make_header (ptr, tmp_name, ce - name + 1,
+ 				 040777, 0);
+ 	      grub_free (tmp_name);
 -- 
 2.34.1
 
