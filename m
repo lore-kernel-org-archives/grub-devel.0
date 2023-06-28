@@ -1,51 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qEWv4-0007V6-0y
-	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 11:17:22 -0400
+	id 1qEWxk-0000qU-DT
+	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 11:20:08 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1qEWv3-0007Uv-6r
- for grub-devel@gnu.org; Wed, 28 Jun 2023 11:17:21 -0400
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1qEWxi-0000qK-FX
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 11:20:06 -0400
 Received: from dfw.source.kernel.org ([2604:1380:4641:c500::1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1qEWv1-0000Ct-GO
- for grub-devel@gnu.org; Wed, 28 Jun 2023 11:17:20 -0400
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1qEWxg-0001LW-IR
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 11:20:06 -0400
 Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits))
  (No client certificate requested)
- by dfw.source.kernel.org (Postfix) with ESMTPS id 370E661343
- for <grub-devel@gnu.org>; Wed, 28 Jun 2023 15:17:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1F0EC433CB
- for <grub-devel@gnu.org>; Wed, 28 Jun 2023 15:17:16 +0000 (UTC)
+ by dfw.source.kernel.org (Postfix) with ESMTPS id A55CE6135B
+ for <grub-devel@gnu.org>; Wed, 28 Jun 2023 15:20:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9613FC433D9
+ for <grub-devel@gnu.org>; Wed, 28 Jun 2023 15:20:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1687965436;
- bh=2O1cYOCtymPk6/pg1bM0Yg1pwTXEM0elpowa3Y9Bwh0=;
+ s=k20201202; t=1687965602;
+ bh=DS2Yrl1pALAb7iEDG/CH+byAma56x6fa5Bri3ZR3eBY=;
  h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
- b=D02xXKqe0H8aQi/2e4GOHKzn3nqoOjhqCJybnu+Bkwz5uytTRB5xEt5rDQu9TNEjy
- hKUhXnkkrU3qpuoJslSOjPjgDdMdxPkB7dRrHa+1PPNtK9TxNypB7O9oNBCvZ9ZDzj
- X6qiY4ctiMfA+SwQ2eBThX0qz7nr4UXBvapHgVlIf4x8o0B3VsRpJf+UVkXhkB7iyM
- A4ACi12Ey3aPaw3s3MjRgbXP/k0ThN32ZKovUoh40U+TsqVzixe5cjbixzTdZrnSZB
- klNaeeOw6TiyTQI/ai8jx1hveRdaUm6NExWt+nntuHAdttOzhdmN7Ofi/S/1fdOaiB
- /wvTqDYN1lPTw==
-Received: by mail-lf1-f45.google.com with SMTP id
- 2adb3069b0e04-4fb8ede27eeso1695699e87.0
- for <grub-devel@gnu.org>; Wed, 28 Jun 2023 08:17:16 -0700 (PDT)
-X-Gm-Message-State: AC+VfDxWyfW/GlK3l9DfeLNGUBzV29/2CVc82m1wH28ysoSwYlc0LFwt
- FIPQoLRtdvn+vMbb/4bWYri8kZwMMfgx1rOUoR0=
-X-Google-Smtp-Source: ACHHUZ5ww6szTqCW8kkGsa4WmPia7CSUkDXj+bwb3f6qsGoc4JpKkv9GJs2pub33s84wjLsrtq7Z4706I98La8qum6I=
-X-Received: by 2002:a19:8c17:0:b0:4f4:dbcc:54da with SMTP id
- o23-20020a198c17000000b004f4dbcc54damr20515429lfd.27.1687965434676; Wed, 28
- Jun 2023 08:17:14 -0700 (PDT)
+ b=Zs1bJd4AE90v7Sb+cVec6XkQ4JPLTYCl39GZ5dtvyHBdsyb1E+dfPPuTmvdroeSC5
+ XpWdriri7rRvz3+M2N5WFozuNJkX5Q5vL+zMTK1p9sL1ATYS1Tx6mIwX+Sy5yo9Xt7
+ rF3jTj/P3Ncu8q3bIZrtKtSa6pcWMarRWcfTUR1cZnjlL1adfm7g73fNiMotxlk7Xb
+ xXPNbSXMyl/eYXorAr0JP1qU69m+yAg4GVan134dUI3ErdCSopAdZgbANdDnAECmZ+
+ ajzdMpykRd6Ue2sQQr3NfteUyXerUc/6GU4xhlgLvWyfwXfII7X0o1NxSCjhe8a+QG
+ 5avwkFDd5vzOg==
+Received: by mail-lf1-f46.google.com with SMTP id
+ 2adb3069b0e04-4fb761efa7aso5357474e87.0
+ for <grub-devel@gnu.org>; Wed, 28 Jun 2023 08:20:02 -0700 (PDT)
+X-Gm-Message-State: AC+VfDxsAdgIvxbxTZ7fJGiBFEn1MxJ0WbglI4WMbL21iTa74qBIbFR2
+ 3QGfsH9rXjTRhlQL8S7v4lJ2fRGdG0oe43gygbs=
+X-Google-Smtp-Source: ACHHUZ7R2P0zudNJH+6NsCMwWIa88sCG9cPDIChuuJ6ygoaCYkOzqZU9DeKnxMD/14Fj5hOKjU7KndJFjoCz+fW1/Pg=
+X-Received: by 2002:a19:5f07:0:b0:4dd:9f86:859d with SMTP id
+ t7-20020a195f07000000b004dd9f86859dmr20016074lfb.13.1687965600517; Wed, 28
+ Jun 2023 08:20:00 -0700 (PDT)
 MIME-Version: 1.0
 References: <20230628132915.28651-1-daniel.kiper@oracle.com>
- <20230628132915.28651-2-daniel.kiper@oracle.com>
-In-Reply-To: <20230628132915.28651-2-daniel.kiper@oracle.com>
+ <20230628132915.28651-3-daniel.kiper@oracle.com>
+In-Reply-To: <20230628132915.28651-3-daniel.kiper@oracle.com>
 From: Ard Biesheuvel <ardb@kernel.org>
-Date: Wed, 28 Jun 2023 17:17:03 +0200
-X-Gmail-Original-Message-ID: <CAMj1kXG=Ok-y1esunJv+3gxNe1Z20ioyJ_Yc6Zk2c82uAAZp2Q@mail.gmail.com>
-Message-ID: <CAMj1kXG=Ok-y1esunJv+3gxNe1Z20ioyJ_Yc6Zk2c82uAAZp2Q@mail.gmail.com>
-Subject: Re: [PATCH 1/2] efi: Drop __grub_efi_api attribute from
- shim_lock->verify() call
+Date: Wed, 28 Jun 2023 17:19:49 +0200
+X-Gmail-Original-Message-ID: <CAMj1kXEWwP_FG5-NsAqXKx8fjGha5M1+0HF=WNUuYysoKyjvNw@mail.gmail.com>
+Message-ID: <CAMj1kXEWwP_FG5-NsAqXKx8fjGha5M1+0HF=WNUuYysoKyjvNw@mail.gmail.com>
+Subject: Re: [PATCH 2/2] efi: Fallback to legacy mode if shim is loaded on x86
+ archs
 To: Daniel Kiper <daniel.kiper@oracle.com>
 Cc: grub-devel@gnu.org, development@efficientek.com, 
  dimitri.ledkov@canonical.com, julian.klode@canonical.com, mjg59@srcf.ucam.org, 
@@ -73,36 +73,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jun 2023 15:17:21 -0000
+X-List-Received-Date: Wed, 28 Jun 2023 15:20:06 -0000
 
 On Wed, 28 Jun 2023 at 15:29, Daniel Kiper <daniel.kiper@oracle.com> wrote:
 >
-> ... because (surprisingly) it uses System V AMD64 ABI on x86-64
-> architecture...
+> The LoadImage() provided by the shim does not consult MOK when loading
+> an image. So, simply signature verification fails when it should not.
+> This means we cannot use Linux EFI stub to start the kernel when the
+> shim is loaded. We have to fallback to legacy mode on x86 architectures.
+> This is not possible on other architectures due to lack of legacy mode.
 >
-> Fixes: 6a080b9cd (efi: Add calling convention annotation to all prototypes)
+> This is workaround which should disappear when the shim provides
+> LoadImage() which looks up MOK during signature verification.
+>
+> On the occasion align constants in include/grub/efi/sb.h.
 >
 > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-
-Acked-by: Ard Biesheuvel <ardb@kernel.org>
-
 > ---
->  include/grub/efi/api.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  grub-core/kern/efi/sb.c      | 10 ++++++++++
+>  grub-core/loader/efi/linux.c | 13 +++++++++++++
+>  include/grub/efi/sb.h        |  5 ++++-
+>  3 files changed, 27 insertions(+), 1 deletion(-)
 >
-> diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-> index 16161e1f0..f3c50ed5d 100644
-> --- a/include/grub/efi/api.h
-> +++ b/include/grub/efi/api.h
-> @@ -1777,7 +1777,7 @@ typedef struct grub_efi_block_io grub_efi_block_io_t;
+> diff --git a/grub-core/kern/efi/sb.c b/grub-core/kern/efi/sb.c
+> index 80cfa0888..60550a6da 100644
+> --- a/grub-core/kern/efi/sb.c
+> +++ b/grub-core/kern/efi/sb.c
+> @@ -32,6 +32,8 @@
 >
->  struct grub_efi_shim_lock_protocol
->  {
-> -  grub_efi_status_t (__grub_efi_api *verify) (void *buffer, grub_uint32_t size);
-> +  grub_efi_status_t (*verify) (void *buffer, grub_uint32_t size);
->  };
->  typedef struct grub_efi_shim_lock_protocol grub_efi_shim_lock_protocol_t;
+>  static grub_guid_t shim_lock_guid = GRUB_EFI_SHIM_LOCK_GUID;
 >
+> +static bool shim_lock_enabled = false;
+> +
+>  /*
+>   * Determine whether we're in secure boot mode.
+>   *
+> @@ -215,6 +217,14 @@ grub_shim_lock_verifier_setup (void)
+>    /* Enforce shim_lock_verifier. */
+>    grub_verifier_register (&shim_lock_verifier);
+>
+> +  shim_lock_enabled = true;
+> +
+>    grub_env_set ("shim_lock", "y");
+>    grub_env_export ("shim_lock");
+>  }
+> +
+> +bool
+> +grub_is_shim_lock_enabled (void)
+> +{
+> +  return shim_lock_enabled;
+> +}
+> diff --git a/grub-core/loader/efi/linux.c b/grub-core/loader/efi/linux.c
+> index c1eef7c98..5fb2ad01f 100644
+> --- a/grub-core/loader/efi/linux.c
+> +++ b/grub-core/loader/efi/linux.c
+> @@ -29,6 +29,7 @@
+>  #include <grub/efi/fdtload.h>
+>  #include <grub/efi/memory.h>
+>  #include <grub/efi/pe32.h>
+> +#include <grub/efi/sb.h>
+>  #include <grub/i18n.h>
+>  #include <grub/lib/cmdline.h>
+>  #include <grub/verify.h>
+> @@ -458,6 +459,18 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+>
+>    grub_dl_ref (my_mod);
+>
+> +#if defined(__i386__) || defined(__x86_64__)
+> +  if (grub_is_shim_lock_enabled () == true)
+> +    {
+> +      err = grub_cmd_linux_x86_legacy (cmd, argc, argv);
+> +
+
+Even if we only have a fallback on x86, we may encounter this
+condition on other architectures too, so I think the check should be
+generic, and only the fallback specific.
+
+Not sure what to do on other architecures, though - there is no
+backward compatibility concern here (at least not wrt users of
+mainline GRUB), so we could still *try* to use the firmware's
+loadimage/startimage, but perhaps issue a diagnostic message at the
+very least?
+
+
+> +      if (err == GRUB_ERR_NONE)
+> +       return GRUB_ERR_NONE;
+> +      else
+> +       goto fail;
+> +    }
+> +#endif
+> +
+>    if (argc == 0)
+>      {
+>        grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+> diff --git a/include/grub/efi/sb.h b/include/grub/efi/sb.h
+> index 30c4335bb..49a9ad01c 100644
+> --- a/include/grub/efi/sb.h
+> +++ b/include/grub/efi/sb.h
+> @@ -22,7 +22,7 @@
+>  #include <grub/types.h>
+>  #include <grub/dl.h>
+>
+> -#define GRUB_EFI_SECUREBOOT_MODE_UNSET 0
+> +#define GRUB_EFI_SECUREBOOT_MODE_UNSET         0
+>  #define GRUB_EFI_SECUREBOOT_MODE_UNKNOWN       1
+>  #define GRUB_EFI_SECUREBOOT_MODE_DISABLED      2
+>  #define GRUB_EFI_SECUREBOOT_MODE_ENABLED       3
+> @@ -31,6 +31,9 @@
+>  extern grub_uint8_t
+>  EXPORT_FUNC (grub_efi_get_secureboot) (void);
+>
+> +extern bool
+> +EXPORT_FUNC (grub_is_shim_lock_enabled) (void);
+> +
+>  extern void
+>  grub_shim_lock_verifier_setup (void);
+>  #else
 > --
 > 2.11.0
 >
