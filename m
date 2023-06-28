@@ -1,70 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qES8S-0003KX-1b
-	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 06:10:52 -0400
+	id 1qES9w-0004nU-Ao
+	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 06:12:24 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qES8Q-0003KE-GA
- for grub-devel@gnu.org; Wed, 28 Jun 2023 06:10:50 -0400
-Received: from mail-vs1-xe2d.google.com ([2607:f8b0:4864:20::e2d])
+ id 1qES9u-0004mD-Pj
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 06:12:22 -0400
+Received: from mail-vk1-xa32.google.com ([2607:f8b0:4864:20::a32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qES8P-0008CK-0R
- for grub-devel@gnu.org; Wed, 28 Jun 2023 06:10:50 -0400
-Received: by mail-vs1-xe2d.google.com with SMTP id
- ada2fe7eead31-440bb9bad3cso1585936137.0
- for <grub-devel@gnu.org>; Wed, 28 Jun 2023 03:10:48 -0700 (PDT)
+ id 1qES9s-0008Rl-UW
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 06:12:22 -0400
+Received: by mail-vk1-xa32.google.com with SMTP id
+ 71dfb90a1353d-471b1ba1a7dso2008205e0c.2
+ for <grub-devel@gnu.org>; Wed, 28 Jun 2023 03:12:20 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1687947047;
- x=1690539047; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=7k2aUMYPqqI/H/RdxmLjqZIw3LkW25PapLp3icUsWjQ=;
- b=JXs4AIVBqmHaEzF1NXFAuec5gav+9rwAd8dfyQT+M5IRgSNAF9Y9TSRD/0Unf8Lw6T
- 9cPj0LiejGOot1GjMuEWbH+E9tkYqtgff51A0ca2t53xlA5f0IE3JmEEuJWXR+xL/022
- 6fYtQ+geXBgAvEzmvegnuSnrH2M7KpYj9bajLvKjDUm+kmOcILjy/zCMJp23Oe6W/ihl
- xUIzcJWUHtcHwjm8U905OvA6GwA7o76ADdO2HggUeH/bCaig/rNvfqMjd3SpGsXlfqBf
- iImJfgXFXzwRWgPCInE+ZWNGj7zxEZlzea8FUoSdkQOgFxsjQjq53UjbDPHZptF+zHHE
- doDw==
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1687947139;
+ x=1690539139; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=mC5gfrgBsqZ6Du/qjThwMKK9os8r2lPQ6EJUFO6v2GM=;
+ b=cE+6ZTSEDuHUFEfQSWNg+Y56lxW/FGggE/RZxTmez5i6X7UkjfIpv5OETcU9cwJfoW
+ tu59LTfd/wuLo/UCNguOzLW00/j1pHT8HvEaHEXrxpvVYF0IKRiiK3rdQLgU9Qhbzprr
+ wM1vgkPu+TebXmlZcLzQS+QgTn9cVk+K4qnY8D0n6lDjUKB5n+nCVigNfm/EKathTS9u
+ mnUYVjlvOhzLW6C+zVcQt4cAIugNDTbaH4ZmPLrpaRuCEzkia3NrXr3HHQ3HXTqZKb9T
+ 70KD1JFb7dCHYN+s+BMLIfn3b+X2mtU4VA4iKl16OWM1iHfsNbmW2ACSDxmIGuAXIFjd
+ NEmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1687947047; x=1690539047;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=7k2aUMYPqqI/H/RdxmLjqZIw3LkW25PapLp3icUsWjQ=;
- b=dW6eOP7U0msxSWcqxEnq6HfjXmVBpaVfuVqxMXFa9CMz/vAeoJ8LHxOAqPp1PYvq9E
- jUMQ6m7Kozq4M3jqcWvTYbK98Rz3fqvglZx0ahI1qWZUir+dOt4urkexrEGWNzKWfy2i
- ueMux4dE7007HvaSdS1lJSMoP8YexIcN3VZUJauRZSQ0m5dUVxeNYNBQh8qECB9RQuky
- ETjXdTEy5RQ5T/J4zRnGJegaNB6VUPekLP6aEvJas9zNIzazOd6zYNmFbrr9ac0roc2+
- W6fOV2msUTIo928Z0ziX5T1g2FEsmNVvdkpRix8mXBn4LOSzH0ViBbITnvo4jOAMGhFf
- UuOQ==
-X-Gm-Message-State: AC+VfDwqvL5P0H2SDrXZIQmVI0CzWSqq77Z719h+AKScEvgTh+4rbVML
- TYDn8Nfsr+ZquZ6y1OFRdTphxd/tWG+EJYbAGsJP+g==
-X-Google-Smtp-Source: ACHHUZ5iZY1zwgecW4aV0LMi/N+KCjeUSTOnROmAeTAAZmyCnq/Q6DPBStQYNlOmTaEx0LPXPSHqIg==
-X-Received: by 2002:a67:ed4c:0:b0:43f:561c:2ea3 with SMTP id
- m12-20020a67ed4c000000b0043f561c2ea3mr13078063vsp.21.1687947047671; 
- Wed, 28 Jun 2023 03:10:47 -0700 (PDT)
+ d=1e100.net; s=20221208; t=1687947139; x=1690539139;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=mC5gfrgBsqZ6Du/qjThwMKK9os8r2lPQ6EJUFO6v2GM=;
+ b=EkcR+DDKaY2YvyAIdR110ukfiPkJx0G+RGRWMM+NYGVXR0xJOyeNm4DQYrDQT7zG6H
+ t6tsfmYQTQffkwJseAety/wgNeYbs0b89PPYA8KLCpcXB90CuhmEDEV1oSp03t7XSx9m
+ 8OB7K+SfaBOHofw7yOpaxiy957IhXlF68aQ6rxVvh2IQgpdOlBApqk03sv55z21Ny6ab
+ xMloRipV4qPb7ukdQOiAY7MMhJARQuWq9BHrANSEOfMAlGiVwWLUAdo7U3gSeOwjZImZ
+ a+y/OEI1GVPGvdGL0yT2Qmu/oBpxXpu2WTLrgBIkklsIWB+34wJpF+uB6nJq9rzav1oA
+ Vsiw==
+X-Gm-Message-State: AC+VfDzfF0eqprmIA4CzxSdWQbx0bIte3uvzItzmDLKHgA1rbTnLMlWf
+ HDaTdIpefubKX6ALYKiGB8pDLPGMJWyyQEkX1+9UDA==
+X-Google-Smtp-Source: ACHHUZ51cnhOJut6e2IpSN717GDfeSbU17qEI7GGOZAxIZo8Rh8ux0uHNc8Ib+J7bzpPZCw4dbzNAw==
+X-Received: by 2002:a1f:434b:0:b0:46e:72c6:3369 with SMTP id
+ q72-20020a1f434b000000b0046e72c63369mr16621394vka.11.1687947139400; 
+ Wed, 28 Jun 2023 03:12:19 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- g4-20020ab016c4000000b0078cc4e0d7e3sm1833211uaf.27.2023.06.28.03.10.43
+ g200-20020a1f9dd1000000b0047cdf4481f4sm1304940vke.26.2023.06.28.03.12.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 28 Jun 2023 03:10:45 -0700 (PDT)
+ Wed, 28 Jun 2023 03:12:18 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Oskari Pirhonen <xxc3ncoredxx@gmail.com>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 4/4] docs: Add missing assumption
-Date: Wed, 28 Jun 2023 05:10:10 -0500
-Message-Id: <55ae30ed48857e8a969ef468a184f901f47a972e.1687946750.git.development@efficientek.com>
+Subject: [PATCH] docs: Improve initrd documentation
+Date: Wed, 28 Jun 2023 05:12:04 -0500
+Message-Id: <20230628101204.570808-1-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cover.1687946750.git.development@efficientek.com>
-References: <cover.1687946750.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e2d;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe2d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a32;
+ envelope-from=development@efficientek.com; helo=mail-vk1-xa32.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -83,34 +80,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jun 2023 10:10:50 -0000
+X-List-Received-Date: Wed, 28 Jun 2023 10:12:23 -0000
 
-Also reword a prior sentence to be more clear.
+Remove reference to "initial ramdisk" and replace with "initrd". This then
+covers the case of ramdisk and ramfs, which is the usual method with kernels
+2.6 and greater. Add sentence with URL to initrd documentation Linux kernel.
+Also, add a section documenting how to have the initrd command generate a
+new-style initrd via a specially crafted argument and include an example.
 
-Fixes: 5a3d2b4742df (docs: Add debugging chapter to development documentation)
+Update initrd16 to refer to the initrd section and make note that initrd16
+is only on the pc platform.
+
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- docs/grub-dev.texi | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ docs/grub.texi | 46 ++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 40 insertions(+), 6 deletions(-)
 
-diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
-index 72470b42c61a..a26171237d6a 100644
---- a/docs/grub-dev.texi
-+++ b/docs/grub-dev.texi
-@@ -660,10 +660,11 @@ GDB is started from the @file{grub-core} directory in the GRUB2 build
- directory. GRUB2 developers have made this more simple by including a GDB
- script which does much of the setup. This file at @file{grub-core/gdb_grub}
- of the build directory and is also installed via @command{make install}.
--If not building GRUB, the distribution may have a package which installs
-+When using a pre-built GRUB, the distribution may have a package which installs
- this GDB script along with debug symbol binaries, such as Debian's
- @samp{grub-pc-dbg} package. The GDB scripts is intended to by used
--like so, assuming:
-+like so, assuming that @samp{/path/to/script} is the path to the directory
-+containing the gdb_grub script and debug symbol files:
+diff --git a/docs/grub.texi b/docs/grub.texi
+index b39b72230c6f..bea86669191b 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -4076,10 +4076,43 @@ load a defective boot loader, such as SCO UnixWare 7.1.
+ @subsection initrd
  
- @example
- cd $(dirname /path/to/script/gdb_grub)
+ @deffn Command initrd file [file @dots{}]
+-Load, in order, all initial ramdisks for a Linux kernel image, and set
+-the appropriate parameters in the Linux setup area in memory.  This may only
+-be used after the @command{linux} command (@pxref{linux}) has been run.  See
+-also @ref{GNU/Linux}.
++Load, in order, all initrds for a Linux kernel image, and set the
++appropriate parameters in the Linux setup area in memory.  This may only
++be used after the @command{linux} command (@pxref{linux}) has been run.
++See @ref{GNU/Linux} for more info on booting GNU/Linux.  For more
++information on initrds see the GNU/Linux kernel
++@uref{https://docs.kernel.org/filesystems/ramfs-rootfs-initramfs.html,
++documentation} on them.
++
++A new-style initrd (for kernels greater than 2.6) containing one file
++with leading path components can also be generated at run time. This
++can be done by prefixing an argument with @code{newc:} followed by the
++path of the file in the new initrd, a @code{:}, and then the GRUB file
++path to the file data to be be included.
++
++For example:
++@example
++initrd newc:/etc/ssh/config:(hd0,2)/home/user/.ssh/config \
++       newc:/etc/ssh/ssh_host_rsa_key:/etc/ssh/ssh_host_rsa_key \
++       /boot/initrd.gz \
++       newc:/init:/home/user/init.fixed
++@end example
++
++This command will generate two new-style initrds on the fly. The first
++contains the path @samp{/etc/ssh/config} with the contents of
++@samp{(hd0,2)/home/user/.ssh/config} and the path
++@samp{/etc/ssh/ssh_host_rsa_key} with the contents of
++@samp{/etc/ssh/ssh_host_rsa_key} on the @var{root} device. Parent directory
++paths will automatically be generated as needed. This first generated initrd
++will then have @samp{/boot/initrd.gz} concatenated after it. Next, another
++new-style archive will be generated with the contents of @samp{/home/user/init.fixed}
++in the path @samp{/init} and appended to the previous concatenation. Finally,
++the result will be sent to the kernel when booted.
++
++Keep in mind that paths that comes later will take precendence. So in the
++example above, the generated path @samp{/init} will overwrite any @samp{/init}
++in @samp{/boot/initrd.gz}. This can be useful when changing the main initrd
++is undesirable or difficult.
+ @end deffn
+ 
+ 
+@@ -4090,9 +4123,10 @@ also @ref{GNU/Linux}.
+ Load, in order, all initial ramdisks for a Linux kernel image to be booted in
+ 16-bit mode, and set the appropriate parameters in the Linux setup area in
+ memory.  This may only be used after the @command{linux16} command
+-(@pxref{linux16}) has been run.  See also @ref{GNU/Linux}.
++(@pxref{linux16}) has been run.  See also @ref{GNU/Linux} and the @command{initrd}
++(@pxref{initrd}) for more details.
+ 
+-This command is only available on x86 systems.
++This command is only available on the pc platform for x86 systems.
+ @end deffn
+ 
+ 
 -- 
 2.34.1
 
