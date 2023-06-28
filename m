@@ -1,67 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qEPte-0007u4-IV
-	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 03:47:26 -0400
+	id 1qES8A-0003Fh-Fs
+	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 06:10:34 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qEPtc-0007qt-MD
- for grub-devel@gnu.org; Wed, 28 Jun 2023 03:47:24 -0400
-Received: from mail-vk1-xa2f.google.com ([2607:f8b0:4864:20::a2f])
+ id 1qES88-0003F6-RW
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 06:10:32 -0400
+Received: from mail-vs1-xe2f.google.com ([2607:f8b0:4864:20::e2f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qEPta-0004kY-Od
- for grub-devel@gnu.org; Wed, 28 Jun 2023 03:47:24 -0400
-Received: by mail-vk1-xa2f.google.com with SMTP id
- 71dfb90a1353d-47169fc1a40so1968369e0c.0
- for <grub-devel@gnu.org>; Wed, 28 Jun 2023 00:47:22 -0700 (PDT)
+ id 1qES86-000881-Nm
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 06:10:32 -0400
+Received: by mail-vs1-xe2f.google.com with SMTP id
+ ada2fe7eead31-443571eda4dso1300833137.2
+ for <grub-devel@gnu.org>; Wed, 28 Jun 2023 03:10:29 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1687938441;
- x=1690530441; 
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1687947028;
+ x=1690539028; 
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=bSpH/4OMb06ysC9MHNUIcYDpeIDaxsu+kHjk3Mcvz6U=;
- b=QtfpYm2xIYk99hwsCBWYEKyl1MJ+WLlgMRODp4SBDPrU9tkDzVJCE/baFibKyjcZRc
- vLMY8tIrJ/2cKcpiepRdvRRifN2KZwRFA0rOMgH4voE09GHl/d+ENW38CUtoh5LGDgfg
- bx9+UBW58yQMW3OPHvPHkZQpoRYvl9Z1kzM+QmOmuTRYn36BJbKKHKK53nQj2CKYkwAz
- 8b3w6tEHF5o1xpKADkd2nC5R7kGm2uILBGWjhBc4RhMcQCPc73QoW2AcppXMhrQzT4zI
- DtedV6rMDUPomgHUWrn6Ni8+41tAXL/wwxCdSynIJCMoMI2YGv/xpUXDXjE0LcfoBfZq
- FcGA==
+ bh=u+1OlP5O4DKbpBsF6jQyUFnKe/r7KS5hAmZPBLgjfOI=;
+ b=vzqBloftt8STFKUqPi+J4SuMcU4ryUbUHrZ9EjqHvpLH1I8pRRPRcxl/BCsPU7XG90
+ yXo9mun1eu3/8lBA3kJxAa03kdNtUb97Zs94HaF7kbUYz+zJItpZk7V94/soVhQfNAuh
+ hxSPlmOKEmdQYO3kXqiu690c3sgVt/RyUo9l/YMG2oazpjr9fDEtBsnrjjDbhghmEWL/
+ vIStHPxKLpJ20ksIsU41W6hQvnXsUZNnlsF6RpKFLGehcNuy5lWcgnb7E+kQpqNRCSkQ
+ d6BRr6eV/jlPUnCGauUJ/33GiZEnoomuLPGFkHQzDMvCXFMFHkqI3phsjcjRACU9A1fy
+ sZTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1687938441; x=1690530441;
+ d=1e100.net; s=20221208; t=1687947028; x=1690539028;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=bSpH/4OMb06ysC9MHNUIcYDpeIDaxsu+kHjk3Mcvz6U=;
- b=BFODFmehNvtbfQ7GRol0dswCGEJqFWT9WdJpPRrE4pqX1Vj2uKky+JVXA7U+9BOY20
- quEJuKuGwvTtkSfYY+D9/7h7ygFX7v7zgEC2AhLPrUdaHzNVURL9KteotmKzCrHt+Hos
- YHGuwWlLUOqPpRiWMYrkTn1lkcgHIGwlmH7QZ6cV/eEaK8h3GK7rb2/YiTO62/K6R07k
- pkvY7qrjV3M1kUP+Te2gH4F+o+OvplVEO7EP+5/i3fBSACpWZAJ2eUnHAjRz47/MkC55
- TOvpeStpFtxDtTlK9wP6SvdbLw1O/Ei+rrgc7vCzVHhNSWla1qya6HnAaZCdxX7Zr303
- ou/w==
-X-Gm-Message-State: AC+VfDz5NzUykZ7H9ZlTuwxtO0wieaut5wxR3WGDW2RJO7gnRFDZTz09
- Mj01sAU6XSNjcCO9fVe3Bj44qxE9QBn1jLEsSpkRcw==
-X-Google-Smtp-Source: ACHHUZ6pQYtE00+OphCWGnyA03C6cC+y3OSAGRuPp13tZi0Hv4zrR/7Evwfx9PXtLgYuYc7SEMcSvw==
-X-Received: by 2002:a1f:41c9:0:b0:471:b14a:fc48 with SMTP id
- o192-20020a1f41c9000000b00471b14afc48mr15136729vka.13.1687938441241; 
- Wed, 28 Jun 2023 00:47:21 -0700 (PDT)
+ bh=u+1OlP5O4DKbpBsF6jQyUFnKe/r7KS5hAmZPBLgjfOI=;
+ b=aywprFvdmkV/cCsrVT3gYnz5+uGuMyaWuKKY7lvljVR6dvXDAQKnMTr7FArlb9rfbg
+ wBZvQ5l4N+RlMQscx0NNLfarw3+CdxNjRJdByvSU+Q3em7174DN1dIimFCsuC3oHK2+k
+ wgujzugXg1qyV1CwTE60YF+9HYiqaZKFhblrM0mA+AznJatauwKwwSxADfeqgrLkRfNj
+ CxY5j9vfuv8TAiLZ1sUBVyu4sWB0c46iJ2/cpnAucyHY6xwFEvY5HpQNVAwS2k1Hyr0K
+ zMOmAyyiwMSULTDKWUldYHfc+c4XUUFPvUfiC+WfmKimzsW/AceYSASiAy87gYuHt9iw
+ sDNw==
+X-Gm-Message-State: AC+VfDxTSPqGx+BsWJK3twzBha90w1xxoBqZ2L8Kk5KZTpMXkFnUx1fH
+ hpiI6l7NHLLnzZ0cycN3cS9ecTdrcDNNDViaJyBRbA==
+X-Google-Smtp-Source: ACHHUZ7qKTmNjzGxAUH6VUwbFWsBYtJq7wfcsLd+/ihwss/IPSznUQkyVhnd1KIJnseLohdHFRPQuQ==
+X-Received: by 2002:a67:f759:0:b0:443:66b9:b8e4 with SMTP id
+ w25-20020a67f759000000b0044366b9b8e4mr4960942vso.34.1687947028663; 
+ Wed, 28 Jun 2023 03:10:28 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- w204-20020a1f94d5000000b00465ddffdbb3sm1839699vkd.19.2023.06.28.00.47.18
+ g4-20020ab016c4000000b0078cc4e0d7e3sm1833211uaf.27.2023.06.28.03.10.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 28 Jun 2023 00:47:19 -0700 (PDT)
+ Wed, 28 Jun 2023 03:10:24 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] term/serial: Use grub_strncpy instead of grub_snprintf when
- only copying string
-Date: Wed, 28 Jun 2023 02:47:09 -0500
-Message-Id: <20230628074709.485597-1-development@efficientek.com>
+Cc: Oskari Pirhonen <xxc3ncoredxx@gmail.com>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH 0/4] Various corrections
+Date: Wed, 28 Jun 2023 05:10:06 -0500
+Message-Id: <cover.1687946750.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a2f;
- envelope-from=development@efficientek.com; helo=mail-vk1-xa2f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::e2f;
+ envelope-from=development@efficientek.com; helo=mail-vs1-xe2f.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -80,36 +80,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jun 2023 07:47:25 -0000
+X-List-Received-Date: Wed, 28 Jun 2023 10:10:33 -0000
 
-Using grub_strncpy() instead of grub_snprintf() is less overhead and
-indicates clearly that the dest should be the same string as the source.
+These are all fairly trivial changes, so I lumped them together.
 
-Also fix indentation.
+Glenn
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- grub-core/term/serial.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Glenn Washburn (4):
+  misc: Fix typo
+  misc: Add space after comma in function argument list
+  docs: Minor corrections
+  docs: Add missing assumption
 
-diff --git a/grub-core/term/serial.c b/grub-core/term/serial.c
-index 69fc0600f622..869555430153 100644
---- a/grub-core/term/serial.c
-+++ b/grub-core/term/serial.c
-@@ -257,10 +257,10 @@ grub_cmd_serial (grub_extcmd_context_t ctxt, int argc, char **args)
-     {
-       if (grub_strncmp (state[OPTION_PORT].arg, "mmio,", sizeof ("mmio,") - 1) == 0 ||
- 	  grub_strncmp (state[OPTION_PORT].arg, "pci,", sizeof ("pci,") - 1) == 0)
--          grub_snprintf (pname, sizeof (pname), "%s", state[1].arg);
-+	grub_strncpy (pname, state[1].arg, sizeof (pname));
-       else
--          grub_snprintf (pname, sizeof (pname), "port%lx",
--                         grub_strtoul (state[1].arg, 0, 0));
-+	grub_snprintf (pname, sizeof (pname), "port%lx",
-+		       grub_strtoul (state[1].arg, 0, 0));
-       name = pname;
-     }
- 
+ docs/grub-dev.texi          |  5 +++--
+ docs/grub.texi              |  4 ++--
+ grub-core/commands/regexp.c |  2 +-
+ grub-core/kern/misc.c       | 14 +++++++-------
+ 4 files changed, 13 insertions(+), 12 deletions(-)
+
 -- 
 2.34.1
 
