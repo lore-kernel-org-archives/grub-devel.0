@@ -1,67 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qEPlM-0003I6-U4
-	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 03:38:52 -0400
+	id 1qEPlP-0003Ii-2H
+	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 03:38:55 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qEPlK-0003Hx-VH
- for grub-devel@gnu.org; Wed, 28 Jun 2023 03:38:51 -0400
-Received: from mail-vk1-xa2a.google.com ([2607:f8b0:4864:20::a2a])
+ id 1qEPlN-0003ID-4Q
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 03:38:53 -0400
+Received: from mail-vk1-xa36.google.com ([2607:f8b0:4864:20::a36])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qEPlJ-0002Ln-7R
- for grub-devel@gnu.org; Wed, 28 Jun 2023 03:38:50 -0400
-Received: by mail-vk1-xa2a.google.com with SMTP id
- 71dfb90a1353d-47148f11fe6so2143944e0c.2
- for <grub-devel@gnu.org>; Wed, 28 Jun 2023 00:38:48 -0700 (PDT)
+ id 1qEPlL-0002Lz-Ea
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 03:38:52 -0400
+Received: by mail-vk1-xa36.google.com with SMTP id
+ 71dfb90a1353d-4717a29e19bso2172335e0c.3
+ for <grub-devel@gnu.org>; Wed, 28 Jun 2023 00:38:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1687937927;
- x=1690529927; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=N8eU5Y3zvVqXswBvxnobuT69co5G4JYaSAmSxL4HP5I=;
- b=aiRDsXZPKMH87SXx2ICgM207Pb7ggBtWXRneoTCs+w1QXktBJwSKrJ3hpZQLrspubM
- AmSgf0ysNuVK1MJ9LXR4III8NZ+YsPWKvV53nTjPmaPq39J5Vl0CyqjpjrGn0P5ytY+w
- zW7fG+WUhWfDLMbd+hX9uAWlCiEvsH/IHqkgqUGHUf3+ZNSYOPdF7GE2whISzgKSKW0m
- hz3uVONtUW57NKq8AtSdtLDciGo39/s6uVCbk3RQtrOiNMPq2aBXQQ92NHxJmYtXaJ8T
- +xn5GAbY4zeMlQVhb3Jp9p5DPt+wGiE+gYjBOHcjyL1osLuQa8QL7fLdJZiUiK8qiUnN
- hZpw==
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1687937929;
+ x=1690529929; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=xGEdwnL6c9C/+AlUZ4IhmKf2HNYpwPI0jSGEX+eTN+g=;
+ b=UEP+RsbWTsa+IlOeonq54UBKnbNDIAjrsTPAjNrcM6jLto1HL44PQLrFu2BBYeDSvM
+ JyIvmL1SyRxQNw5lOW+KHutKu0H11GXSqmJIatESye5E78ffkh9Jfc3TVElNhZU4L8uG
+ WUAllUNLsUee5ltrtgR6ux0AppSBIkfai1tfgb9SQBgyU0dthYaZOBDReWoyMB+KNTk+
+ 52J8pz6A88AFp6RPWncvl0ULQDtePRXhGX75T8DxF3F/cShLveZSqoWo6krYuw5Uo9w2
+ 5edT1lQieuuIYjAVL9dAzLe9vaBpVwPq3qNTQClMF5WpBkujNDd8k6EJj682SdZDW4PX
+ W1Ug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1687937927; x=1690529927;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=N8eU5Y3zvVqXswBvxnobuT69co5G4JYaSAmSxL4HP5I=;
- b=dYwh1gaQ8fDDVn2cUxHF2o4wmhYtMYXXoZszn/c1KF7CR+rBfsBCBcn8RpcVGDY4tL
- UXDmdQ8ZnZuyV3t5r3uC5d3oWDrqq8jtQhLL9fohVlCeA+Uc2UdIrpxo8wj+Tdvo1Su2
- yHUFRvhiRfidK1Q3ZkTJuGaO6AJ+wFP7rp246yFRmWJ38eMAdb17s0G9VT2DbI0Oldr1
- H0+Bi3G2osgP/QwlHJYmv5t3w69mY5jn8FJmHFg+siNX6t/A3m8G/m5UFsY/DKUsV6/3
- V8ctiug95vMM7e4u4sMsGtZEuZltQ59Up2iFzusIqlDRwluOY1NLh13GQOsMjV/b3rE8
- N5bg==
-X-Gm-Message-State: AC+VfDxJWaQ3Cr218/mnwuFe6JettR/z3PenwbxiXlO8YkviNfHLCyDE
- JIMnqGiB0EXfv+29v+3CUYtFyoMvD7sBINhnJtZAkA==
-X-Google-Smtp-Source: ACHHUZ7N8Uha6Q9a6kgdlbFtcYCIKtXqFEnlBO0klHtjLaWfqR9a9OducDDRcHuPbIeV9f7XY4m0mw==
-X-Received: by 2002:a1f:bd88:0:b0:46e:8e97:5e50 with SMTP id
- n130-20020a1fbd88000000b0046e8e975e50mr16667542vkf.15.1687937926892; 
- Wed, 28 Jun 2023 00:38:46 -0700 (PDT)
+ d=1e100.net; s=20221208; t=1687937929; x=1690529929;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=xGEdwnL6c9C/+AlUZ4IhmKf2HNYpwPI0jSGEX+eTN+g=;
+ b=Fir+J5Pe+Z+0sc2YS69jU9mcHeBNIbTNEcuQMllaz7itNTnWKoywYPFDiKK2rq+Crh
+ /c7reixPNeVJZn/ZXN7P+92/xNngwmOm2MC6D7oQ/Y6AUfJhQzBdXRkHH0enX5JHUIXl
+ KQyQxPX8hEohB6jXvC/z+iXS7Hgr5Q/cybpKC1HgsqDHJQXbgpeziZ+b2OLdOFC+AbiD
+ Gx8OdrkQwXfU5Y4e2u5j0JI8HnORcMENawrA5XZx6JtSQWamhWI3DP0u0Zs7tWkKOUHX
+ ljGqEOgc5fe8sNxi+h0T4nND0qVTnyoe1PsQpgYNyViqgbuvb0VHP/ZS4E642gph7BES
+ 8Teg==
+X-Gm-Message-State: AC+VfDyYPe11qCaI2+yS/O0MJH9h6tKdCo7thnLLOR6aEP/IaV1o2nmz
+ gYtWokeX4McCDFN5CHuS469LxLinkef9XpBgpohLGQ==
+X-Google-Smtp-Source: ACHHUZ5TLE50tVVm6uawwMLyPehSdQXajVYMDIAbPpebyngnuB2sfi7SMNyArfFuO5NuOG6I7MwByQ==
+X-Received: by 2002:a1f:5c08:0:b0:457:d0f:37bf with SMTP id
+ q8-20020a1f5c08000000b004570d0f37bfmr16381027vkb.16.1687937929535; 
+ Wed, 28 Jun 2023 00:38:49 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- t126-20020a1f7884000000b00456bc456eaasm1860329vkc.8.2023.06.28.00.38.44
+ t126-20020a1f7884000000b00456bc456eaasm1860329vkc.8.2023.06.28.00.38.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 28 Jun 2023 00:38:45 -0700 (PDT)
+ Wed, 28 Jun 2023 00:38:48 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Gary Lin <glin@suse.com>,
 	Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 0/3] Improve newc generation logging
-Date: Wed, 28 Jun 2023 02:38:21 -0500
-Message-Id: <cover.1687937299.git.development@efficientek.com>
+Subject: [PATCH 1/3] misc: Support octal printf format code
+Date: Wed, 28 Jun 2023 02:38:22 -0500
+Message-Id: <5b104e48886087330007fd835a29450c3d3cc03b.1687937299.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <cover.1687937299.git.development@efficientek.com>
+References: <cover.1687937299.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a2a;
- envelope-from=development@efficientek.com; helo=mail-vk1-xa2a.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a36;
+ envelope-from=development@efficientek.com; helo=mail-vk1-xa36.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -80,29 +83,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jun 2023 07:38:51 -0000
+X-List-Received-Date: Wed, 28 Jun 2023 07:38:53 -0000
 
-The first two patches stand on their own, but are needed for the last patch.
-The first patch adds the support for the %o format specifier, which prints
-numbers in octal. The second patch was something Daniel requested in reply
-to a different patch, adding PRI* macros for types grub_off_t and
-grub_disk_addr_t. And the last patch improves the logging when generating
-newc archives on the fly. Now all paths generated will be logged with their
-size and mode.
+Also add parenthesis to nested terciary operator to improve clarity.
 
-Glenn
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ grub-core/kern/misc.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-Glenn Washburn (3):
-  misc: Support octal printf format code
-  include/grub/types.h: Add PRI*GRUB_OFFSET and PRI*GRUB_DISK_ADDR
-  loader/linux: Print debug message for each generated newc path
-    generated
-
- grub-core/kern/misc.c    | 13 +++++++++++--
- grub-core/loader/linux.c |  3 ++-
- include/grub/types.h     |  7 +++++--
- 3 files changed, 18 insertions(+), 5 deletions(-)
-
+diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
+index 977535282a33..739cc56691a1 100644
+--- a/grub-core/kern/misc.c
++++ b/grub-core/kern/misc.c
+@@ -666,7 +666,7 @@ grub_divmod64 (grub_uint64_t n, grub_uint64_t d, grub_uint64_t *r)
+ static inline char *
+ grub_lltoa (char *str, int c, unsigned long long n)
+ {
+-  unsigned base = ((c == 'x') || (c == 'X')) ? 16 : 10;
++  unsigned base = ((c == 'x') || (c == 'X')) ? 16 : ((c == 'o') ? 8 : 10);
+   char *p;
+ 
+   if ((long long) n < 0 && c == 'd')
+@@ -681,9 +681,15 @@ grub_lltoa (char *str, int c, unsigned long long n)
+     do
+       {
+ 	unsigned d = (unsigned) (n & 0xf);
+-	*p++ = (d > 9) ? d + ((c == 'x') ? 'a' : 'A') - 10 : d + '0';
++	*p++ = (d > 9) ? (d + ((c == 'x') ? 'a' : 'A') - 10) : d + '0';
+       }
+     while (n >>= 4);
++  else if (base == 8)
++    do
++      {
++	*p++ = ((unsigned) (n & 0x7)) + '0';
++      }
++    while (n >>= 3);
+   else
+     /* BASE == 10 */
+     do
+@@ -782,6 +788,7 @@ parse_printf_arg_fmt (const char *fmt0, struct printf_args *args,
+ 	case 'X':
+ 	case 'u':
+ 	case 'd':
++	case 'o':
+ 	case 'c':
+ 	case 'C':
+ 	case 's':
+@@ -880,6 +887,7 @@ parse_printf_arg_fmt (const char *fmt0, struct printf_args *args,
+ 	{
+ 	case 'x':
+ 	case 'X':
++	case 'o':
+ 	case 'u':
+ 	  args->ptr[curn].type = UNSIGNED_INT + longfmt;
+ 	  break;
+@@ -1089,6 +1097,7 @@ grub_vsnprintf_real (char *str, grub_size_t max_len, const char *fmt0,
+ 	case 'X':
+ 	case 'u':
+ 	case 'd':
++	case 'o':
+ 	  write_number (str, &count, max_len, format1, rightfill, zerofill, c, curarg);
+ 	  break;
+ 
 -- 
 2.34.1
 
