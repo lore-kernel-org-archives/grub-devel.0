@@ -1,66 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qEOa2-0000qy-Aw
-	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 02:23:06 -0400
+	id 1qEPYz-0006SM-U4
+	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 03:26:08 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qEOa1-0000qZ-DL
- for grub-devel@gnu.org; Wed, 28 Jun 2023 02:23:05 -0400
-Received: from mail-oa1-x2b.google.com ([2001:4860:4864:20::2b])
+ id 1qEPYv-0006QQ-9d
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 03:26:01 -0400
+Received: from mail-vk1-xa31.google.com ([2607:f8b0:4864:20::a31])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qEOZz-0006NK-PK
- for grub-devel@gnu.org; Wed, 28 Jun 2023 02:23:05 -0400
-Received: by mail-oa1-x2b.google.com with SMTP id
- 586e51a60fabf-1b055511b85so1663260fac.2
- for <grub-devel@gnu.org>; Tue, 27 Jun 2023 23:23:03 -0700 (PDT)
+ id 1qEPYr-0004os-PS
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 03:26:01 -0400
+Received: by mail-vk1-xa31.google.com with SMTP id
+ 71dfb90a1353d-47169fc1a40so1961705e0c.0
+ for <grub-devel@gnu.org>; Wed, 28 Jun 2023 00:25:36 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1687933382;
- x=1690525382; 
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1687937135;
+ x=1690529135; 
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=ezPLH3fxbe1EGpUXCtVfWNtS8ueb9kEVBCIg9C2KjEA=;
- b=odEY6LEytVTIo7brwe88rc5pnx777gm5RzzEL72aF2EV7eoR5MzS3flo0RorMhXD0D
- 4NbbVMVRNagk1DtluSHoAJm7F8Ng4iGDi/UjDYfziVepExtXRbE85uEsA8Fs8qFj/Eh+
- WagQZGr6h8OFByxjtExUdjEm2fl8DdpVaCnlkKBgb7H+k/ypWGeS/bc/8c0Vf64mB4dK
- VZe7E1xAFp9K+GEziVkt4aAdh8VvwkxjL01rLpoMDGIXFWa7dTQHKb2/SQCENdjGUMwQ
- VjbYuuTqvYwnbmXUeVY90cuYpaMzQNXgS1DQrYPEp3f4hxpmxkiutSe+Wqre0AtNnDb8
- 6bTA==
+ bh=7tnLCNalNTNTkJWnAiHAzLxBKMnoz0hZ6fVAdAZ3D70=;
+ b=EPxM79qjfhOD01A3bkHvQ/YVecLMG11pZztmIZOc1WzQI4tyWlk5dRwttTnF9a3Mb4
+ 30UrUuV6K9bQq+kfIV0tmAbFyKxbmJCZ39i9iw5Y/tH/LiIBjr6N+/MFNpytWq3KS3Yx
+ nParJeLMr4CWdEPVweDhep5EPKlfkS6AXYKD5sUvb5FwVw/g3lGp3yonyBT2dCWlL/3v
+ 6acqps3owTwYBtxt+eAZnuLcDUHgZlCuZ/oC4+Ffa7UCGCPL8F89zGu4uIDpm35hrOhF
+ cwJFNOYVYkAYOlnDjuJcCi+H5PKPhB79++PeBlViyABqIy0VltMiWeagNhN4QLfKFoTe
+ z6Wg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1687933382; x=1690525382;
+ d=1e100.net; s=20221208; t=1687937135; x=1690529135;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=ezPLH3fxbe1EGpUXCtVfWNtS8ueb9kEVBCIg9C2KjEA=;
- b=E610WknM0oh46N7KzDG8xZYjwa9WFqh7Y6JpSXjfT68SIBtA89HZuB/xIur+lVJHzl
- l7SY+6j54b2ijlsM2UgSFS7PG6zEJHXdA/pHmq8DkeU0QVmkaDY4aHq7udJhvqZy28E0
- UFdzwpRFv+OvUc54MI8ihwwpDADlLokgfJra/VUV2W7EPrq1Fm+LlHP+sCvU8Dp9NWei
- or67Fy/kCXtwfdVgKRU4yygubFThccFnEEwIPEm+0SppVcmVxZfHEzWJJKoa8+5GHRjC
- iifVZ1SsX3lTKrmzDpcM0ZP8K/fDMS6ftMIO1UprrX50KEAKHRS1hqaBZwz9nxTzwsRm
- fPGg==
-X-Gm-Message-State: AC+VfDzxxSo3M0jFr1glNiQXdZGkTcW9XUEEY6BN6NE2yfbqc8J0sHem
- RyzO4sqc7n4sMEplua8SRNJi5BEoiHJz/r+l9FxHlA==
-X-Google-Smtp-Source: ACHHUZ6ltGU6BK7QXNS5/EPeKRFKIF7vlro0oIpLONR3Tv/90BzaSnBqs4mY/EHCptXdazUTCLmmyA==
-X-Received: by 2002:a05:6870:7381:b0:1b0:3a8c:a7fe with SMTP id
- z1-20020a056870738100b001b03a8ca7femr5893603oam.30.1687933381993; 
- Tue, 27 Jun 2023 23:23:01 -0700 (PDT)
+ bh=7tnLCNalNTNTkJWnAiHAzLxBKMnoz0hZ6fVAdAZ3D70=;
+ b=BIm7Z5QXSG1ThXBqPvXUnqQrTB0QE7S3ikRdQjMDvuL+iRoMY04Jw07QA1OtcPpZpU
+ mQ6HCSQAGZR7WeM1SCs1bxvTp8/ZpD41A5nfnGixlGLlzA9Vi6FakzM+574F+Fu8I05N
+ DjFWcC1q7HNWBvyeT8oeoFbkGHlRfbuVUsjQFVpDSixLoXiNZI/ZhWKjG55WU4e5bf+f
+ 1bBC5Pdw8uEO6dhPdk1VaT6n0cn9HG6T8wChI7eJjfA1m4HNy8gNGx9w9y+XGuG/IwAF
+ d/WBd5HPlR+BO1otYbUuhreeAamrSmUEaHyR8QXRK6t09qNrLrgzwP9tF9H4EJk4lvsl
+ nrOA==
+X-Gm-Message-State: AC+VfDwhXIfcvopIiChpnEt8uqTK48l50SA/JjO54yeoTH41q9kQCtH7
+ nI1M9lK1dmZHU8ylAFMGo36dyVwA1YNEWKOHNIQPOQ==
+X-Google-Smtp-Source: ACHHUZ4WbqPAkISxEdZsc3/vnb+uFGrxX2CGvIMrWypTeLhyXpoVxhY+ht7Vrs1ahBgm+Je1GVQL0Q==
+X-Received: by 2002:a1f:5ec4:0:b0:471:8ca7:88b4 with SMTP id
+ s187-20020a1f5ec4000000b004718ca788b4mr15191048vkb.9.1687937134777; 
+ Wed, 28 Jun 2023 00:25:34 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- ld17-20020a0568702b1100b001a66847f5e4sm6038773oab.19.2023.06.27.23.22.59
+ e8-20020a1f1e08000000b0045a2a4c9cb9sm1868582vke.34.2023.06.28.00.25.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 27 Jun 2023 23:23:01 -0700 (PDT)
+ Wed, 28 Jun 2023 00:25:33 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] efi: Fix formatting and remove unneeded parenthesis
-Date: Wed, 28 Jun 2023 01:22:40 -0500
-Message-Id: <20230628062240.417710-1-development@efficientek.com>
+Subject: [PATCH] loader/linux: Only emit newc directory once
+Date: Wed, 28 Jun 2023 02:25:16 -0500
+Message-Id: <20230628072516.481118-1-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2001:4860:4864:20::2b;
- envelope-from=development@efficientek.com; helo=mail-oa1-x2b.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a31;
+ envelope-from=development@efficientek.com; helo=mail-vk1-xa31.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,28 +79,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jun 2023 06:23:05 -0000
+X-List-Received-Date: Wed, 28 Jun 2023 07:26:01 -0000
 
+When creating at runtime a newc initrd via arguments to initrd with "newc:"
+prefixes, only emit a directory path record once. The original code
+intended to do that by bailing out of emiting the record when the record
+to be created matches an existing record. However, this does not happen
+because grub_memcmp() is improperly checked.
+
+Generating duplicate newc directory records does not cause any problems
+because the linux unpacker will skip it once it sees the directory already
+exists. This fix saves a little processing and makes the generated newc
+cpio archive a little smaller.
+
+Fixes: 92750e4c60 (Add ability to generate newc additions on runtime.)
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/loader/efi/linux.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ grub-core/loader/linux.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/grub-core/loader/efi/linux.c b/grub-core/loader/efi/linux.c
-index 3a910b565007..43c4e2d3dcac 100644
---- a/grub-core/loader/efi/linux.c
-+++ b/grub-core/loader/efi/linux.c
-@@ -251,8 +251,8 @@ grub_linux_boot (void)
-     return grub_errno;
- #endif
+diff --git a/grub-core/loader/linux.c b/grub-core/loader/linux.c
+index 3948302d2c43..cb2c3f6e4f06 100644
+--- a/grub-core/loader/linux.c
++++ b/grub-core/loader/linux.c
+@@ -114,7 +114,7 @@ insert_dir (const char *name, struct dir **root,
+ 	break;
  
--  return (grub_arch_efi_linux_boot_image((grub_addr_t)kernel_addr,
--                                          kernel_size, linux_args));
-+  return grub_arch_efi_linux_boot_image ((grub_addr_t) kernel_addr,
-+					 kernel_size, linux_args);
- }
- 
- static grub_err_t
+       for (cur = *root; cur; cur = cur->next)
+-	if (grub_memcmp (cur->name, cb, ce - cb)
++	if (grub_memcmp (cur->name, cb, ce - cb) == 0
+ 	    && cur->name[ce - cb] == 0)
+ 	  break;
+       if (!cur)
 -- 
 2.34.1
 
