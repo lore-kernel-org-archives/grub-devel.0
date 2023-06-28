@@ -1,66 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qEPZf-0006eC-PB
-	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 03:26:48 -0400
+	id 1qEPlM-0003I6-U4
+	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 03:38:52 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qEPZd-0006e1-WC
- for grub-devel@gnu.org; Wed, 28 Jun 2023 03:26:46 -0400
-Received: from mail-vs1-xe29.google.com ([2607:f8b0:4864:20::e29])
+ id 1qEPlK-0003Hx-VH
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 03:38:51 -0400
+Received: from mail-vk1-xa2a.google.com ([2607:f8b0:4864:20::a2a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qEPZc-0005Lu-GE
- for grub-devel@gnu.org; Wed, 28 Jun 2023 03:26:45 -0400
-Received: by mail-vs1-xe29.google.com with SMTP id
- ada2fe7eead31-440954dc5fcso1850455137.2
- for <grub-devel@gnu.org>; Wed, 28 Jun 2023 00:26:44 -0700 (PDT)
+ id 1qEPlJ-0002Ln-7R
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 03:38:50 -0400
+Received: by mail-vk1-xa2a.google.com with SMTP id
+ 71dfb90a1353d-47148f11fe6so2143944e0c.2
+ for <grub-devel@gnu.org>; Wed, 28 Jun 2023 00:38:48 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1687937203;
- x=1690529203; 
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1687937927;
+ x=1690529927; 
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=8uAq7q68kwMAfhxYbFgWBYEhoacO9Wsu1jmCg3SYXJc=;
- b=KoRIOqcC/DSjUqvf0x4o3FsHO/nahqRlrQZuh6uAXSGE8zfp2jmX1T9ndLugZiohBy
- Hzj+6yw8luWWAY4bnZBp2QhDBIlRmZxNCanEaL0r++Yv7PRVvcReiltNFKzpAqzz9txP
- oYdcfb/GUxC5BEAwqXj4lcXL0eESFLsU9XVexR5YN/3/VvMOeLJ2oLA8OUbKrfkkbPu2
- 6cYUHanaiKRIrSxyY/0WJNUuWqS+PUDLNnX17Kzv3FxF2c7739j0ZCHqryU4biFRbkfT
- qcP5PWJkDS9IFi7apJksWxEtu1J/z2eh9yXMbxtBnvBG+9Q9+48boheJ6v7gYtzgHKj2
- V8/Q==
+ bh=N8eU5Y3zvVqXswBvxnobuT69co5G4JYaSAmSxL4HP5I=;
+ b=aiRDsXZPKMH87SXx2ICgM207Pb7ggBtWXRneoTCs+w1QXktBJwSKrJ3hpZQLrspubM
+ AmSgf0ysNuVK1MJ9LXR4III8NZ+YsPWKvV53nTjPmaPq39J5Vl0CyqjpjrGn0P5ytY+w
+ zW7fG+WUhWfDLMbd+hX9uAWlCiEvsH/IHqkgqUGHUf3+ZNSYOPdF7GE2whISzgKSKW0m
+ hz3uVONtUW57NKq8AtSdtLDciGo39/s6uVCbk3RQtrOiNMPq2aBXQQ92NHxJmYtXaJ8T
+ +xn5GAbY4zeMlQVhb3Jp9p5DPt+wGiE+gYjBOHcjyL1osLuQa8QL7fLdJZiUiK8qiUnN
+ hZpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1687937203; x=1690529203;
+ d=1e100.net; s=20221208; t=1687937927; x=1690529927;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=8uAq7q68kwMAfhxYbFgWBYEhoacO9Wsu1jmCg3SYXJc=;
- b=HanGNnLsDdKpKZJzEc6xOps5uH4PwE+5/BLd90FjSuuYugHKI/MA4NYuvJWxgw+14j
- 8OsRzeU+KBY+LXW6MD1X8CrZHKC1t9tnkblvuHi5BUN1cL2Bs7g9U6Rnw+q0JPy2xjes
- Y2j5i9dtze41K9tN6H0xdh1MG14bdbQRQNoxqFl0Jo2l0JV6Wnp3TGf+Omg6x3+z61GZ
- E05L+QW07lHlMmhWFKRtzbCEUMQ/w4SCSu+dAnVukYdMSiP9LlNLFCmX41eXJr+bA/9K
- hJnDta4Zc7+BWngGfl1JhACOU56gzNtC9DDEs+UgNnMUEKypELaSIbUDDIbLtpNurce3
- o7bg==
-X-Gm-Message-State: AC+VfDz5spv/e9cATMKR+EmoKEjc8KEd4mOwhIngK6NTr70GhmrysFbu
- alzn3zbmP/iMZxu5OnJdmN7CWrIrSnyd0rKgVhzEDA==
-X-Google-Smtp-Source: ACHHUZ4FSXybQkjvAhlbXID4gqgWHlDdd1W57auL2MJIXu+CXLgzHK2jFPwsj+oXHqZPobxO26v/mA==
-X-Received: by 2002:a67:db0a:0:b0:443:7c38:303a with SMTP id
- z10-20020a67db0a000000b004437c38303amr2377417vsj.3.1687937203055; 
- Wed, 28 Jun 2023 00:26:43 -0700 (PDT)
+ bh=N8eU5Y3zvVqXswBvxnobuT69co5G4JYaSAmSxL4HP5I=;
+ b=dYwh1gaQ8fDDVn2cUxHF2o4wmhYtMYXXoZszn/c1KF7CR+rBfsBCBcn8RpcVGDY4tL
+ UXDmdQ8ZnZuyV3t5r3uC5d3oWDrqq8jtQhLL9fohVlCeA+Uc2UdIrpxo8wj+Tdvo1Su2
+ yHUFRvhiRfidK1Q3ZkTJuGaO6AJ+wFP7rp246yFRmWJ38eMAdb17s0G9VT2DbI0Oldr1
+ H0+Bi3G2osgP/QwlHJYmv5t3w69mY5jn8FJmHFg+siNX6t/A3m8G/m5UFsY/DKUsV6/3
+ V8ctiug95vMM7e4u4sMsGtZEuZltQ59Up2iFzusIqlDRwluOY1NLh13GQOsMjV/b3rE8
+ N5bg==
+X-Gm-Message-State: AC+VfDxJWaQ3Cr218/mnwuFe6JettR/z3PenwbxiXlO8YkviNfHLCyDE
+ JIMnqGiB0EXfv+29v+3CUYtFyoMvD7sBINhnJtZAkA==
+X-Google-Smtp-Source: ACHHUZ7N8Uha6Q9a6kgdlbFtcYCIKtXqFEnlBO0klHtjLaWfqR9a9OducDDRcHuPbIeV9f7XY4m0mw==
+X-Received: by 2002:a1f:bd88:0:b0:46e:8e97:5e50 with SMTP id
+ n130-20020a1fbd88000000b0046e8e975e50mr16667542vkf.15.1687937926892; 
+ Wed, 28 Jun 2023 00:38:46 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- e22-20020a67d816000000b004438d78c0c5sm39980vsj.32.2023.06.28.00.26.40
+ t126-20020a1f7884000000b00456bc456eaasm1860329vkc.8.2023.06.28.00.38.44
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 28 Jun 2023 00:26:42 -0700 (PDT)
+ Wed, 28 Jun 2023 00:38:45 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] gitignore: Ignore python bytecode files
-Date: Wed, 28 Jun 2023 02:26:27 -0500
-Message-Id: <20230628072627.481276-1-development@efficientek.com>
+Cc: Gary Lin <glin@suse.com>,
+	Glenn Washburn <development@efficientek.com>
+Subject: [PATCH 0/3] Improve newc generation logging
+Date: Wed, 28 Jun 2023 02:38:21 -0500
+Message-Id: <cover.1687937299.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::e29;
- envelope-from=development@efficientek.com; helo=mail-vs1-xe29.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a2a;
+ envelope-from=development@efficientek.com; helo=mail-vk1-xa2a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,28 +80,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Jun 2023 07:26:46 -0000
+X-List-Received-Date: Wed, 28 Jun 2023 07:38:51 -0000
 
-Python bytecode files, which end in .pyc, may be generated by the build
-system as needed and should not go into the git repository.
+The first two patches stand on their own, but are needed for the last patch.
+The first patch adds the support for the %o format specifier, which prints
+numbers in octal. The second patch was something Daniel requested in reply
+to a different patch, adding PRI* macros for types grub_off_t and
+grub_disk_addr_t. And the last patch improves the logging when generating
+newc archives on the fly. Now all paths generated will be logged with their
+size and mode.
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- .gitignore | 1 +
- 1 file changed, 1 insertion(+)
+Glenn
 
-diff --git a/.gitignore b/.gitignore
-index 4064d3d1ec89..11fcecf5c40b 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -16,6 +16,7 @@
- *.o
- *.pf2
- *.pp
-+*.pyc
- *.trs
- *~
- .deps-core/
+Glenn Washburn (3):
+  misc: Support octal printf format code
+  include/grub/types.h: Add PRI*GRUB_OFFSET and PRI*GRUB_DISK_ADDR
+  loader/linux: Print debug message for each generated newc path
+    generated
+
+ grub-core/kern/misc.c    | 13 +++++++++++--
+ grub-core/loader/linux.c |  3 ++-
+ include/grub/types.h     |  7 +++++--
+ 3 files changed, 18 insertions(+), 5 deletions(-)
+
 -- 
 2.34.1
 
