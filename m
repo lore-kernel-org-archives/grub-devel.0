@@ -1,63 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qEHyO-0006qw-Oe
-	for mharc-grub-devel@gnu.org; Tue, 27 Jun 2023 19:19:48 -0400
+	id 1qEOXK-0007RG-QA
+	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2023 02:20:20 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qEHyK-0006qc-Np
- for grub-devel@gnu.org; Tue, 27 Jun 2023 19:19:44 -0400
-Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qEOXB-0007Lh-GR
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 02:20:13 -0400
+Received: from mail-ot1-x332.google.com ([2607:f8b0:4864:20::332])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qEHyI-0000yf-K8
- for grub-devel@gnu.org; Tue, 27 Jun 2023 19:19:44 -0400
-Received: by mail-wm1-x32e.google.com with SMTP id
- 5b1f17b1804b1-3fa96fd79feso32959565e9.2
- for <grub-devel@gnu.org>; Tue, 27 Jun 2023 16:19:41 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qEOX9-00057a-NE
+ for grub-devel@gnu.org; Wed, 28 Jun 2023 02:20:09 -0400
+Received: by mail-ot1-x332.google.com with SMTP id
+ 46e09a7af769-6b71ee710edso4724675a34.2
+ for <grub-devel@gnu.org>; Tue, 27 Jun 2023 23:20:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1687907980; x=1690499980;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=KGJJciar8Qd0yYxe4v5O24D6+P/SJbwkTrfh7qy01cU=;
- b=TADzvfHLrUAOnrUGULwcTMJwd8y0rxSRfJT4OIAT4D25/obHQTqW9HBZR1r70X8ZMO
- iCNVLx6d/73FQb3rPuzBF0fdvvCbdx9q80pSl/GynDMzGye36elEMQsvlUeJCENlaEw9
- kXWgXrAHZbV/mQZ2VxqZxOAaJTaLZjHzoaAeh5dlEIfYFMpqX2UyLv6USmXbsMpuKzsn
- 9pfMp6TVIe8KPpXzvIhMgYPtC7R2cgtSndh67HpKJ1cIIXx2a1PmdcZegmSnLPxabdR2
- fsYQgOQic5u1mykKoj0m0v2e0AeKw7O70Xh/jgV3e91+S3a6i1BYqgfR+ykAb0ogJxGX
- gGzw==
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1687933205;
+ x=1690525205; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=ncsPqPOjlJ9O7H0UkL41ZGui/CNtWu2xRWxF3uWGXZI=;
+ b=iZ2xYm4Twvcu4T0qVO0OOF9qGSiYKfxoO9XLgKGkAmHcjW1EmnjI9FYdrWlYQgfeE3
+ evoeeIKziU2OylUcWoB9oyvPYgr0bzwDMHTE+fzd35N9VDD12XmKTWWh9KRSKfxFIVKp
+ n21KH1zbf4Ct0Vkgvtmmv8587Ply96J3u8fbdF6d57cPA4WyyQ50T9ZZa0vK3NnAjte2
+ EgnXsICVgnfD8MHqU5EwSMiJSaw8kxBi3vyED+f1uDYiYdHvVS9MAaCMznwP3dVSji4m
+ 6YrEji1bOx/YDiBsFEjNhWZjHaAlqdiu3lNlwGW9YANLIPE03nYlQSdanIAs+7+vTH3P
+ Pd3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1687907980; x=1690499980;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=KGJJciar8Qd0yYxe4v5O24D6+P/SJbwkTrfh7qy01cU=;
- b=VrU+fNnEoT38XrhxcyyyLqpXZw/DBl0jGnYfbshLqsrLnE3F+EueV+UmQnVg1UUtXN
- xgviFCH6d5CCJa3zda5S9zfD2UmOtYKX2uiIXFnderlApMQXLG0w1YBDpgrM2SDn6hhJ
- aD8y7N2XOrZP9itBJj6orIkztP96Yjck8j4zD7GiNucZaOxsX+5ZqYTq/SgmuEJraURk
- bfnraRpLKLb+dDGVnWaBGkf2rebe6DWX8USGfZBS41GEQqWCw8DK8XK2Mk2LmLVu1lOV
- So9wF7oTBsTYrXDQGUcvZbRhgJo5hjxQKK3X8LLVPHT4y5JrBirKTlS0iKBDeAP/zTB3
- B0VA==
-X-Gm-Message-State: AC+VfDzeSZVSKKqFwi4wh3Oo0opobeQPdXeqtdOHA0IAdKl076YGIuhQ
- QA/8TxT+toUZpydeUmdsnYME9vn66I/U+aH+QCXB0NB+xUE=
-X-Google-Smtp-Source: ACHHUZ4Ek6qPsERnizMLhwjIa4uLercF8kQDGx7yApCIs1QKzwMAQd+KG+W/qCkmNXjrPxJeo+2jNciQqFEiOWdlbjc=
-X-Received: by 2002:a05:600c:acd:b0:3fa:9850:8b12 with SMTP id
- c13-20020a05600c0acd00b003fa98508b12mr4941668wmr.21.1687907979764; Tue, 27
- Jun 2023 16:19:39 -0700 (PDT)
+ d=1e100.net; s=20221208; t=1687933205; x=1690525205;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=ncsPqPOjlJ9O7H0UkL41ZGui/CNtWu2xRWxF3uWGXZI=;
+ b=HggjftGUfsojoj6bZdcs+b94EfKacntuTVP49/yvXyTt2LeGAZXa4FJnfBA8PA3m+w
+ f+qN2E4U7mrJKbLKjQW3PJS/lxdeTZoX20r+YJlL1K2HRKpbMaO//fm4nRFNeetr2m+a
+ giVIV/YGrXnRmq5z5Qd06LhFGVqCkdRMA7K9uAqEvZjUf9S1uVJDBxSZeGQfOVqcQuOz
+ Dau0LyBXVM1o/WaPaHGgZLhZSAKQxNwyh+sAlll6GanBWILAIjVryVH/A+IygmZijEnE
+ OS9L6JUeG/wEAgRFud1H7nTT2Qlxnh/WuF8bBrT+Bj874gyEdMBd7UyFTGq8yUxPeKf4
+ FIEw==
+X-Gm-Message-State: AC+VfDz+uE/3HQbgMjvaDXHOb3l4FjeZwMoqFflJNOfc96bwXzSaBvvK
+ nyZ8sAEk+n1pjks6sEaPeCcVga+VttiLP1dX6UzxDg==
+X-Google-Smtp-Source: ACHHUZ7qlztOFpXqWg8ijl+xWAdFZKSTts1S013jAQ6aixV5I5EO+8Iahzy2ZqQ00j7V8zksyElQVg==
+X-Received: by 2002:a4a:e509:0:b0:558:a4cd:8813 with SMTP id
+ r9-20020a4ae509000000b00558a4cd8813mr25099212oot.9.1687933205038; 
+ Tue, 27 Jun 2023 23:20:05 -0700 (PDT)
+Received: from localhost.localdomain ([37.218.244.249])
+ by smtp.gmail.com with ESMTPSA id
+ q6-20020a9d6646000000b006b871010cb1sm1075771otm.46.2023.06.27.23.20.02
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 27 Jun 2023 23:20:04 -0700 (PDT)
+From: Glenn Washburn <development@efficientek.com>
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Ard Biesheuvel <ardb@kernel.org>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v2] efi: Print EFI status as hex number instead of uint
+Date: Wed, 28 Jun 2023 01:19:48 -0500
+Message-Id: <20230628061948.416712-1-development@efficientek.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-References: <20230627191852.17504-1-development@efficientek.com>
- <CAMj1kXGmSr1=X2_0f9yDfnXF6XeMSNVKV+Z5j2xF7W0DusnR6Q@mail.gmail.com>
-In-Reply-To: <CAMj1kXGmSr1=X2_0f9yDfnXF6XeMSNVKV+Z5j2xF7W0DusnR6Q@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Wed, 28 Jun 2023 01:19:27 +0200
-Message-ID: <CAEaD8JOUsCiAYKanDyK6Nnmp9=wkEqttHra08+orYs-Obj+Lbw@mail.gmail.com>
-Subject: Re: [PATCH] efi: Print EFI status as hex number instead of uint
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="0000000000008c299705ff24b313"
-Received-SPF: pass client-ip=2a00:1450:4864:20::32e;
- envelope-from=phcoder@gmail.com; helo=mail-wm1-x32e.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::332;
+ envelope-from=development@efficientek.com; helo=mail-ot1-x332.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -71,142 +80,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Jun 2023 23:19:46 -0000
+X-List-Received-Date: Wed, 28 Jun 2023 06:20:14 -0000
 
---0000000000008c299705ff24b313
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+EFI status codes are of different classes depending on the first byte and
+all error status codes defined in appendix D of the main spec start from 1
+and have the high bit set. When printing as a uint, the decimal is a very
+large number that needs have the high bit cleared get the spec error code.
+This can be easily visually done by a human if the number is printed as hex.
 
-Le mar. 27 juin 2023, 22:47, Ard Biesheuvel <ardb@kernel.org> a =C3=A9crit =
-:
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ grub-core/loader/efi/linux.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> On Tue, 27 Jun 2023 at 21:19, Glenn Washburn
-> <development@efficientek.com> wrote:
-> >
-> > EFI status codes are of different classes depending on the first byte a=
-nd
-> > all error status codes defined in appendix D of the main spec start fro=
-m
-> 1
-> > and have the high bit set. When printing as a uint, the decimal is a ve=
-ry
-> > large number that needs have the high bit cleared get the spec error
-> code.
-> > This can be easily visually done by a human if the number is printed as
-> hex.
-> >
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  grub-core/loader/efi/linux.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/grub-core/loader/efi/linux.c b/grub-core/loader/efi/linux.=
-c
-> > index c1eef7c9865f..ca6f60519d73 100644
-> > --- a/grub-core/loader/efi/linux.c
-> > +++ b/grub-core/loader/efi/linux.c
-> > @@ -234,7 +234,7 @@ grub_arch_efi_linux_boot_image (grub_addr_t addr,
-> grub_size_t size, char *args)
-> >    status =3D b->start_image (image_handle, 0, NULL);
-> >
-> >    /* When successful, not reached */
-> > -  grub_error (GRUB_ERR_BAD_OS, "start_image() returned %"
-> PRIuGRUB_EFI_UINTN_T, status);
-> > +  grub_error (GRUB_ERR_BAD_OS, "start_image() returned %"
-> PRIxGRUB_EFI_UINTN_T, status);
->
-> Maybe add the 0x prefix to the format string as well?
->
+diff --git a/grub-core/loader/efi/linux.c b/grub-core/loader/efi/linux.c
+index c1eef7c9865f..3a910b565007 100644
+--- a/grub-core/loader/efi/linux.c
++++ b/grub-core/loader/efi/linux.c
+@@ -234,7 +234,7 @@ grub_arch_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
+   status = b->start_image (image_handle, 0, NULL);
+ 
+   /* When successful, not reached */
+-  grub_error (GRUB_ERR_BAD_OS, "start_image() returned %" PRIuGRUB_EFI_UINTN_T, status);
++  grub_error (GRUB_ERR_BAD_OS, "start_image() returned 0x%" PRIxGRUB_EFI_UINTN_T, status);
+   grub_efi_free_pages ((grub_addr_t) loaded_image->load_options,
+ 		       GRUB_EFI_BYTES_TO_PAGES (loaded_image->load_options_size));
+ unload:
+-- 
+2.34.1
 
-Agreed. Otherwise distinguishing old version with decimal and new with hex
-from bug reports will be a problem
-
->
-> >    grub_efi_free_pages ((grub_addr_t) loaded_image->load_options,
-> >                        GRUB_EFI_BYTES_TO_PAGES
-> (loaded_image->load_options_size));
-> >  unload:
-> > --
-> > 2.34.1
-> >
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---0000000000008c299705ff24b313
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">Le mar. 27 juin 2023, 22:47, Ard Biesheuvel &lt;<a hre=
-f=3D"mailto:ardb@kernel.org">ardb@kernel.org</a>&gt; a =C3=A9crit=C2=A0:<br=
-></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-=
-left:1px #ccc solid;padding-left:1ex">On Tue, 27 Jun 2023 at 21:19, Glenn W=
-ashburn<br>
-&lt;<a href=3D"mailto:development@efficientek.com" target=3D"_blank" rel=3D=
-"noreferrer">development@efficientek.com</a>&gt; wrote:<br>
-&gt;<br>
-&gt; EFI status codes are of different classes depending on the first byte =
-and<br>
-&gt; all error status codes defined in appendix D of the main spec start fr=
-om 1<br>
-&gt; and have the high bit set. When printing as a uint, the decimal is a v=
-ery<br>
-&gt; large number that needs have the high bit cleared get the spec error c=
-ode.<br>
-&gt; This can be easily visually done by a human if the number is printed a=
-s hex.<br>
-&gt;<br>
-&gt; Signed-off-by: Glenn Washburn &lt;<a href=3D"mailto:development@effici=
-entek.com" target=3D"_blank" rel=3D"noreferrer">development@efficientek.com=
-</a>&gt;<br>
-&gt; ---<br>
-&gt;=C2=A0 grub-core/loader/efi/linux.c | 2 +-<br>
-&gt;=C2=A0 1 file changed, 1 insertion(+), 1 deletion(-)<br>
-&gt;<br>
-&gt; diff --git a/grub-core/loader/efi/linux.c b/grub-core/loader/efi/linux=
-.c<br>
-&gt; index c1eef7c9865f..ca6f60519d73 100644<br>
-&gt; --- a/grub-core/loader/efi/linux.c<br>
-&gt; +++ b/grub-core/loader/efi/linux.c<br>
-&gt; @@ -234,7 +234,7 @@ grub_arch_efi_linux_boot_image (grub_addr_t addr, =
-grub_size_t size, char *args)<br>
-&gt;=C2=A0 =C2=A0 status =3D b-&gt;start_image (image_handle, 0, NULL);<br>
-&gt;<br>
-&gt;=C2=A0 =C2=A0 /* When successful, not reached */<br>
-&gt; -=C2=A0 grub_error (GRUB_ERR_BAD_OS, &quot;start_image() returned %&qu=
-ot; PRIuGRUB_EFI_UINTN_T, status);<br>
-&gt; +=C2=A0 grub_error (GRUB_ERR_BAD_OS, &quot;start_image() returned %&qu=
-ot; PRIxGRUB_EFI_UINTN_T, status);<br>
-<br>
-Maybe add the 0x prefix to the format string as well?<br></blockquote></div=
-></div><div dir=3D"auto"><br></div><div dir=3D"auto">Agreed. Otherwise dist=
-inguishing old version with decimal and new with hex from bug reports will =
-be a problem=C2=A0</div><div dir=3D"auto"><div class=3D"gmail_quote"><block=
-quote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc=
- solid;padding-left:1ex">
-<br>
-&gt;=C2=A0 =C2=A0 grub_efi_free_pages ((grub_addr_t) loaded_image-&gt;load_=
-options,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 GRUB_EFI_BYTES_TO_PAGES (loaded_image-&gt;load_options_size))=
-;<br>
-&gt;=C2=A0 unload:<br>
-&gt; --<br>
-&gt; 2.34.1<br>
-&gt;<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div></div></div>
-
---0000000000008c299705ff24b313--
 
