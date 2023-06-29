@@ -1,43 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qEw2F-0004cF-Hy
-	for mharc-grub-devel@gnu.org; Thu, 29 Jun 2023 14:06:33 -0400
+	id 1qEw7y-0006Yx-1R
+	for mharc-grub-devel@gnu.org; Thu, 29 Jun 2023 14:12:22 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qEw2C-0004Yo-QU
- for grub-devel@gnu.org; Thu, 29 Jun 2023 14:06:24 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qEw25-0007Do-J3
- for grub-devel@gnu.org; Thu, 29 Jun 2023 14:06:24 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:42498 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2187092AbjF2SGF (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 29 Jun 2023 20:06:05 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 29 Jun 2023 20:06:02 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
-Cc: Glenn Washburn <development@efficientek.com>, grub-devel@gnu.org
-Subject: Re: [PATCH 4/4] docs: Add missing assumption
-Message-ID: <20230629180602.czzbzvzli4mdwwi2@tomti.i.net-space.pl>
-References: <cover.1687946750.git.development@efficientek.com>
- <55ae30ed48857e8a969ef468a184f901f47a972e.1687946750.git.development@efficientek.com>
- <ZJz4fbLtJHtjIgOu@dj3ntoo>
+ (Exim 4.90_1) (envelope-from <mchl.grzlk@gmail.com>)
+ id 1qEw7x-0006Yn-AT
+ for grub-devel@gnu.org; Thu, 29 Jun 2023 14:12:21 -0400
+Received: from mail-lf1-x12d.google.com ([2a00:1450:4864:20::12d])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <mchl.grzlk@gmail.com>)
+ id 1qEw7u-0000eH-Tu
+ for grub-devel@gnu.org; Thu, 29 Jun 2023 14:12:21 -0400
+Received: by mail-lf1-x12d.google.com with SMTP id
+ 2adb3069b0e04-4fb7373dd35so1214689e87.1
+ for <grub-devel@gnu.org>; Thu, 29 Jun 2023 11:12:18 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20221208; t=1688062337; x=1690654337;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=kfT7Sxkl2dxUh38a6kVBVfAeuqDKlNKczjHt9LofFwA=;
+ b=LfOrw/dmGw01anDsAZjq4t+IYCuIQhXE/05qky48yGB93ZWP4mI0j5yHujqd3UYfNq
+ kSrxQEFJBltXyjUv4seCDUr6HKYtLvdrTdeZU1OdbmejEeVEiH0R+hBweOoWGtuxScWS
+ em2w331L/PNFP8qrFCRQHdLyipt1/nWKUgjlAjw+EXL4A33Lnylio1ZkT7NU/q6Ou9dm
+ cq60NNNCgsXz8GTl9DTwQlEmiUyZ/ubSdP6KWzWBkGXyXfxAcJKuIX2CUmKk1AyudOLE
+ x6r3v3tXPDgUWHuV6ohkFc+3cgUOzIbm9ssh1IW278UorgHJdXJoMm1dZGiZTasJu2Os
+ KGHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20221208; t=1688062337; x=1690654337;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=kfT7Sxkl2dxUh38a6kVBVfAeuqDKlNKczjHt9LofFwA=;
+ b=Vym1Dybb5UaNz0zOXeFFFHDUz8+UPIUz70GBENjDgDKAMJzQebYUEjd5L2lfiliDdt
+ BQ+whtUfpgSgsVCwrrSZ/BsD50FC+vgEAUYP7NQIlwdiz25+BYkh4WhCF0l/SKM+txxK
+ 6M4+HU16OBV4G/UJbbrmM15wQ7v0fIhWKSiZKFsaU6w78XAFq/PVlffjZp/m3x3nDGWS
+ OTCnI+Yxsb6exwRqJXcJdSySqk/+sUHVb5/JpXeNy6XdsBmtvft+kBIDRhVY7ecqc1pr
+ 4II5NmJpHelSYnXK3Qp3V+BIL197DHfKfJQsJyhuEjBfe60H/+BePvtyRmRdRGezRuY1
+ MzdA==
+X-Gm-Message-State: AC+VfDww9E5/f3iQg+lYnlLUKlK8f6sJTuE2KOH7utsn3ilxUFzAc1bi
+ s4JHOTlv6dIpM9GE9hfbKVU162IbMpQ=
+X-Google-Smtp-Source: ACHHUZ41tV44WM1+08NSAHal42cXhvff00BzbrUqCesTC87AGzWfOzH8MrtuaAahuHdRNSBfe8z8lw==
+X-Received: by 2002:a05:6512:3405:b0:4f8:7041:e46a with SMTP id
+ i5-20020a056512340500b004f87041e46amr1676473lfr.18.1688062336617; 
+ Thu, 29 Jun 2023 11:12:16 -0700 (PDT)
+Received: from fedora.36 ([77.252.47.190]) by smtp.gmail.com with ESMTPSA id
+ l8-20020ac24a88000000b004f84b36a24fsm2415149lfp.51.2023.06.29.11.12.15
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 29 Jun 2023 11:12:16 -0700 (PDT)
+From: =?UTF-8?q?Micha=C5=82=20Grzelak?= <mchl.grzlk@gmail.com>
+To: grub-devel@gnu.org
+Cc: =?UTF-8?q?Micha=C5=82=20Grzelak?= <mchl.grzlk@gmail.com>
+Subject: [PATCH] configure.ac: Fix typo by adding missing $
+Date: Thu, 29 Jun 2023 20:11:04 +0200
+Message-Id: <20230629181103.4744-1-mchl.grzlk@gmail.com>
+X-Mailer: git-send-email 2.37.3
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ZJz4fbLtJHtjIgOu@dj3ntoo>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::12d;
+ envelope-from=mchl.grzlk@gmail.com; helo=mail-lf1-x12d.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HK_RANDOM_ENVFROM=0.001, HK_RANDOM_FROM=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -50,45 +79,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Jun 2023 18:06:25 -0000
+X-List-Received-Date: Thu, 29 Jun 2023 18:12:21 -0000
 
-On Wed, Jun 28, 2023 at 10:20:29PM -0500, Oskari Pirhonen wrote:
-> On Wed, Jun 28, 2023 at 05:10:10 -0500, Glenn Washburn wrote:
-> > Also reword a prior sentence to be more clear.
-> >
-> > Fixes: 5a3d2b4742df (docs: Add debugging chapter to development documentation)
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  docs/grub-dev.texi | 5 +++--
-> >  1 file changed, 3 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
-> > index 72470b42c61a..a26171237d6a 100644
-> > --- a/docs/grub-dev.texi
-> > +++ b/docs/grub-dev.texi
-> > @@ -660,10 +660,11 @@ GDB is started from the @file{grub-core} directory in the GRUB2 build
-> >  directory. GRUB2 developers have made this more simple by including a GDB
-> >  script which does much of the setup. This file at @file{grub-core/gdb_grub}
-> >  of the build directory and is also installed via @command{make install}.
-> > -If not building GRUB, the distribution may have a package which installs
-> > +When using a pre-built GRUB, the distribution may have a package which installs
-> >  this GDB script along with debug symbol binaries, such as Debian's
-> >  @samp{grub-pc-dbg} package. The GDB scripts is intended to by used
-> > -like so, assuming:
-> > +like so, assuming that @samp{/path/to/script} is the path to the directory
-> > +containing the gdb_grub script and debug symbol files:
-> >
-> >  @example
-> >  cd $(dirname /path/to/script/gdb_grub)
-> > --
-> > 2.34.1
-> >
->
-> This patch does not apply on top of my docs fixes from earlier. So one
-> of us will have to rebase, depending on which patch goes in the tree
-> first.
+During configuration of sdl, variable enable_grub_emu_sdl is checked
+whether to throw an error message. Howerever, error could not happen
+because two unequal strings were compared. Fix this by referencing
+value of enable_grub_emu_sdl, not name.
 
-Oskari, your patch will go first.
+Signed-off-by: Michał Grzelak <mchl.grzlk@gmail.com>
+---
+ configure.ac | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Daniel
+diff --git a/configure.ac b/configure.ac
+index 9d7854d35..278e5a81f 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -1638,7 +1638,7 @@ AC_CHECK_LIB([SDL], [SDL_Init], [LIBSDL="-lSDL"],
+       [grub_emu_sdl_excuse=["libSDL header file is required to build \`grub-emu' with SDL support"]])
+   [fi]
+ 
+-  if test x"enable_grub_emu_sdl" = xyes && test x"$grub_emu_sdl_excuse" != x ; then
++  if test x"$enable_grub_emu_sdl" = xyes && test x"$grub_emu_sdl_excuse" != x ; then
+     AC_MSG_ERROR([SDL support for grub-emu was explicitly requested but can't be compiled ($grub_emu_sdl_excuse)])
+   fi
+   if test x"$grub_emu_sdl_excuse" = x ; then
+-- 
+2.37.3
+
 
