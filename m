@@ -1,81 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qF334-0003SL-1M
-	for mharc-grub-devel@gnu.org; Thu, 29 Jun 2023 21:35:46 -0400
+	id 1qF8zv-0007I5-0B
+	for mharc-grub-devel@gnu.org; Fri, 30 Jun 2023 03:56:55 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qF32z-0003S5-FZ
- for grub-devel@gnu.org; Thu, 29 Jun 2023 21:35:41 -0400
-Received: from mail-ua1-x92e.google.com ([2607:f8b0:4864:20::92e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qF32x-0004g5-FD
- for grub-devel@gnu.org; Thu, 29 Jun 2023 21:35:41 -0400
-Received: by mail-ua1-x92e.google.com with SMTP id
- a1e0cc1a2514c-791b8500a21so450401241.2
- for <grub-devel@gnu.org>; Thu, 29 Jun 2023 18:35:38 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1688088937;
- x=1690680937; 
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=uzKRKv+6H8gBj08Ytf14Lus1E4p/YJXvn3zhm2kk9rw=;
- b=MaWZHJ383cO14l9zwxMlXiUfRuJL0EXPGHnm91AsNqXNom8GrkumVGRs0q2rL0Xklo
- sNcwa6HgF0/m1ffLfFMD3bG4Y8x0K3LN5Jorn0ym1o5PngVS1JME+NRCmLjgSMeZRgwp
- TTI9Vie9mlLAAeCe3e1f6j/GdknPglhoPrj4dEGFcXpq4pyGaXEXW2jVGg04Bek2ii97
- pxymADVyeHEpCkjNCwH7lVwqZUDsiDsgfKNha9KkuQMEq3UxFrHW6+ge+lzV8WHWfZi5
- IBQWMm63LW1CNKNbIpDsN/wsBGIBg1WxTvUyOvClM4HxfQ9a0LgSYXexf9NnJyy5G8MN
- 9W3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1688088937; x=1690680937;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=uzKRKv+6H8gBj08Ytf14Lus1E4p/YJXvn3zhm2kk9rw=;
- b=PqdxYQI7t9UKFMY2wpESHm+dvUPwrgx22yCcL11ce/QnwlLXOcIeugngHOiceEdsKX
- qo1mJDbwfQWezRfjc7pTGJdVZj+abDKzJs7W2uYu1vNvTtnpMSENcQ/7pHdSRQOnn71W
- ziCqwwsfAAb/DNBZO1m0XfCHbpOCQNDF2L/IbCiJ6MwaKzfsSafdvSq+/i9lZnH3oLmt
- h09oI4UQrZnnBuJK7EnxYg3FFAg4AIrv8V2AdrV8+GTHY7Y/77KX8GfFNdSGupgOsn4S
- +CTA5csIhw7ifgLzq7Y7Zc+uwstEzHClex6FLML5f9wkbShBpH3TGUfXhB4gaxAPunNE
- F8wg==
-X-Gm-Message-State: ABy/qLbmWWtrGGd57tPNV/sx6XGqxaOVG68YHIp+fC6OH6xnzKruoUFJ
- htO4p0LEhb9XgcVzfuP1+OHf3g==
-X-Google-Smtp-Source: APBJJlE3vlIJTl4PMf1SH4phNyaD3De0p66S72idwCswsu903Ph6d2NqCPNfGPuq+8W8tHSTjcnl8g==
-X-Received: by 2002:a67:f811:0:b0:443:83ef:1913 with SMTP id
- l17-20020a67f811000000b0044383ef1913mr853548vso.8.1688088937488; 
- Thu, 29 Jun 2023 18:35:37 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
- by smtp.gmail.com with ESMTPSA id
- o12-20020a67e14c000000b00440acda11e6sm2437012vsl.21.2023.06.29.18.35.35
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 29 Jun 2023 18:35:37 -0700 (PDT)
-Date: Thu, 29 Jun 2023 20:35:17 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org, ardb@kernel.org, dimitri.ledkov@canonical.com,
- julian.klode@canonical.com, mjg59@srcf.ucam.org, pjones@redhat.com,
- rshailu.yash@gmail.com, tobias.powalowski@googlemail.com,
- thomas.frauendorfer@gmail.com
-Subject: Re: [PATCH v2 1/2] efi: Drop __grub_efi_api attribute from
- shim_lock->verify() call
-Message-ID: <20230629203517.786136fa@crass-HP-ZBook-15-G2>
-In-Reply-To: <20230629180232.1023-2-daniel.kiper@oracle.com>
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1qF8zs-0007Hs-VG
+ for grub-devel@gnu.org; Fri, 30 Jun 2023 03:56:53 -0400
+Received: from dfw.source.kernel.org ([2604:1380:4641:c500::1])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1qF8zq-0005av-LM
+ for grub-devel@gnu.org; Fri, 30 Jun 2023 03:56:52 -0400
+Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits))
+ (No client certificate requested)
+ by dfw.source.kernel.org (Postfix) with ESMTPS id 11A9C616F5
+ for <grub-devel@gnu.org>; Fri, 30 Jun 2023 07:56:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05AD2C433CC
+ for <grub-devel@gnu.org>; Fri, 30 Jun 2023 07:56:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
+ s=k20201202; t=1688111808;
+ bh=+Dnt5bpAG6cVCydIyQAiWnezZ6GXH8lILHhGuFR9WX0=;
+ h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
+ b=jOnkWBMZms+nc/gkfpMZ8Mg3PbeFlJajANb7lM6GQJk3yKQSvjPThVr8IP1cCRp+5
+ i4aVgoysWFL5H1hVeTJDoxNRCEsc9NKILdn8GibApNNCzVOfjqkPMpbsoeQ6x6OmVc
+ JRpZcSL8Pb89+d2ED7EEwK8zvwOoJOpSmJqYj3+GgAeJRmNn/soGaUy7oi4/g48Gzd
+ srEvEZ7lweTCHMYl9xMazgQI5pS3mQunTy6w6KKjiQJ2+PZ833+djJmX+GSDtuut4z
+ /w/QN0HMp3PG0zuccv8SKp1oQiirVJIFsOKxLdpdLq5SCt52uWvrlBVHb+4STFHgK9
+ CYXgt0EFFtKQA==
+Received: by mail-lf1-f44.google.com with SMTP id
+ 2adb3069b0e04-4fba74870abso33128e87.0
+ for <grub-devel@gnu.org>; Fri, 30 Jun 2023 00:56:47 -0700 (PDT)
+X-Gm-Message-State: ABy/qLabmYakqVD4OeuAxm6fdOjREb0NCUBPSp5PWQM477bgc77XYq/x
+ 6C4Sdqy4UoVnE6EyQdL5mSCTsgvkSuD1sKi105s=
+X-Google-Smtp-Source: APBJJlF6n6lQ4FdCviMgCP7LTNQC6woXyMcHSs6ED5FECiPjmzAmb29U0y5ZymC+sXurbh4zYtf0KnzxNYWD2JiB5D4=
+X-Received: by 2002:a19:675a:0:b0:4f8:6d99:f4f3 with SMTP id
+ e26-20020a19675a000000b004f86d99f4f3mr1479025lfj.52.1688111805899; Fri, 30
+ Jun 2023 00:56:45 -0700 (PDT)
+MIME-Version: 1.0
 References: <20230629180232.1023-1-daniel.kiper@oracle.com>
  <20230629180232.1023-2-daniel.kiper@oracle.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.37; x86_64-pc-linux-gnu)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::92e;
- envelope-from=development@efficientek.com; helo=mail-ua1-x92e.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ <20230629203517.786136fa@crass-HP-ZBook-15-G2>
+In-Reply-To: <20230629203517.786136fa@crass-HP-ZBook-15-G2>
+From: Ard Biesheuvel <ardb@kernel.org>
+Date: Fri, 30 Jun 2023 09:56:33 +0200
+X-Gmail-Original-Message-ID: <CAMj1kXHeS2dxasmr4DxZD1iakCEEUGeYMRxs=Fv2Ebd2tRSHHw@mail.gmail.com>
+Message-ID: <CAMj1kXHeS2dxasmr4DxZD1iakCEEUGeYMRxs=Fv2Ebd2tRSHHw@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] efi: Drop __grub_efi_api attribute from
+ shim_lock->verify() call
+To: development@efficientek.com
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org, 
+ dimitri.ledkov@canonical.com, julian.klode@canonical.com, mjg59@srcf.ucam.org, 
+ pjones@redhat.com, rshailu.yash@gmail.com, tobias.powalowski@googlemail.com, 
+ thomas.frauendorfer@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2604:1380:4641:c500::1;
+ envelope-from=ardb@kernel.org; helo=dfw.source.kernel.org
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -88,48 +74,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Jun 2023 01:35:45 -0000
+X-List-Received-Date: Fri, 30 Jun 2023 07:56:53 -0000
 
-On Thu, 29 Jun 2023 20:02:31 +0200
-Daniel Kiper <daniel.kiper@oracle.com> wrote:
+On Fri, 30 Jun 2023 at 03:35, Glenn Washburn
+<development@efficientek.com> wrote:
+>
+> On Thu, 29 Jun 2023 20:02:31 +0200
+> Daniel Kiper <daniel.kiper@oracle.com> wrote:
+>
+> > ... because (surprisingly) it uses System V AMD64 ABI on x86-64
+> > architecture...
+> >
+> > Fixes: 6a080b9cd (efi: Add calling convention annotation to all prototypes)
+> >
+> > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+> > Acked-by: Ard Biesheuvel <ardb@kernel.org>
+> > ---
+> >  include/grub/efi/api.h | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+> > index 16161e1f0..f3c50ed5d 100644
+> > --- a/include/grub/efi/api.h
+> > +++ b/include/grub/efi/api.h
+> > @@ -1777,7 +1777,7 @@ typedef struct grub_efi_block_io grub_efi_block_io_t;
+> >
+> >  struct grub_efi_shim_lock_protocol
+> >  {
+> > -  grub_efi_status_t (__grub_efi_api *verify) (void *buffer, grub_uint32_t size);
+> > +  grub_efi_status_t (*verify) (void *buffer, grub_uint32_t size);
+>
+> I would suggest adding a comment above this line, something like:
+>
+>   The shim_lock_protcol uses System V AMD64 ABI on x86-64 as specified
+>   in __insert specification reference here__, unlike most UEFI protocol
+>   methods, which use the MSABI calling convention.
+>
+> I may have some details wrong in the above, so change as needed. Also,
+> I'm confused by your commit message. If this is only on x86-64, what
+> about the other EFI architectures? This change's contents suggest it
+> applies to all of them. Or is the shim lock protocol itself limited to
+> x86-64 architectures?
+>
 
-> ... because (surprisingly) it uses System V AMD64 ABI on x86-64
-> architecture...
-> 
-> Fixes: 6a080b9cd (efi: Add calling convention annotation to all prototypes)
-> 
-> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> Acked-by: Ard Biesheuvel <ardb@kernel.org>
-> ---
->  include/grub/efi/api.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-> index 16161e1f0..f3c50ed5d 100644
-> --- a/include/grub/efi/api.h
-> +++ b/include/grub/efi/api.h
-> @@ -1777,7 +1777,7 @@ typedef struct grub_efi_block_io grub_efi_block_io_t;
->  
->  struct grub_efi_shim_lock_protocol
->  {
-> -  grub_efi_status_t (__grub_efi_api *verify) (void *buffer, grub_uint32_t size);
-> +  grub_efi_status_t (*verify) (void *buffer, grub_uint32_t size);
 
-I would suggest adding a comment above this line, something like:
+Conceptually, it applies to all architectures. However, x86_64 is the
+only architecture where the EFI calling convention deviates from the
+Linux/SysV calling convention, which is what GRUB uses internally.
 
-  The shim_lock_protcol uses System V AMD64 ABI on x86-64 as specified
-  in __insert specification reference here__, unlike most UEFI protocol
-  methods, which use the MSABI calling convention.
-
-I may have some details wrong in the above, so change as needed. Also,
-I'm confused by your commit message. If this is only on x86-64, what
-about the other EFI architectures? This change's contents suggest it
-applies to all of them. Or is the shim lock protocol itself limited to
-x86-64 architectures?
-
-Glenn
-
->  };
->  typedef struct grub_efi_shim_lock_protocol grub_efi_shim_lock_protocol_t;
->  
+For this reason, __grub_efi_api expands to an empty string on non-x86
+architectures (on 32-bit x86, it expands to regparm(0) but this should
+be the default in any case)
 
