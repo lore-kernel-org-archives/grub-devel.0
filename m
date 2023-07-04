@@ -1,64 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qGIQf-0006h8-Lt
-	for mharc-grub-devel@gnu.org; Mon, 03 Jul 2023 08:13:18 -0400
+	id 1qGUQI-0004sp-TQ
+	for mharc-grub-devel@gnu.org; Mon, 03 Jul 2023 21:01:43 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1qGIQX-0006eU-3a
- for grub-devel@gnu.org; Mon, 03 Jul 2023 08:13:10 -0400
-Received: from dfw.source.kernel.org ([139.178.84.217])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1qGIQV-0006Q3-C6
- for grub-devel@gnu.org; Mon, 03 Jul 2023 08:13:08 -0400
-Received: from smtp.kernel.org (relay.kernel.org [52.25.139.140])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits))
- (No client certificate requested)
- by dfw.source.kernel.org (Postfix) with ESMTPS id 4B63E60F12
- for <grub-devel@gnu.org>; Mon,  3 Jul 2023 12:12:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3562AC43391
- for <grub-devel@gnu.org>; Mon,  3 Jul 2023 12:12:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1688386378;
- bh=dLnbxx41BgRWH0W7fwN1p7vqpKDnEH+ezyWf/mE1Fdc=;
- h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
- b=A0L4DQVBWcwQBTCC/k+FjXSCbTu4597XzKiazbnyvVWBIgtB08iQpJIcTX2lmu7DA
- rJLhCYAEBWtnUVRhEq5bKkStmfjZw9SWsHaEEe4LArz77ooKiZiakWMI+pdaDCLDJ1
- QVyu6vKh1EJfT2i2CcPa586OUxex+UU7XKwHsn8RNJbtoeg4ApbOoXV4uXETrgLhjB
- 9x2ERZ2uE2xPAL9OX4hrnVfTm/XfgoBYOBL/YV/hDqcKmMEIoNiTvpg9maJA+e2Y93
- aMApKAd3l0CR4D94OhZjwBL8WN/kub0G7lDwLjr0dn0+ZtixNe2maBeNZuJeCKPuI8
- VQZltCB6bwCjA==
-Received: by mail-lf1-f46.google.com with SMTP id
- 2adb3069b0e04-4fba1288bbdso5375274e87.1
- for <grub-devel@gnu.org>; Mon, 03 Jul 2023 05:12:58 -0700 (PDT)
-X-Gm-Message-State: ABy/qLajYxfNNLVq+0+wCGFCvteKaXZIEPtvdduda1dsKMkxmItilzmz
- t+ZGKANYd0EUSWMmAgUrq/I+haire37Mn/j4zLE=
-X-Google-Smtp-Source: APBJJlEQS/Ogy/Yl8rQ4sqPIpzg1gt7g4pzRjkNerFql1czAMS2aZr0cCN1QiwVnR51JfF0MIcWNeWxB44skAW8R2SU=
-X-Received: by 2002:a05:6512:2013:b0:4fa:b380:4c03 with SMTP id
- a19-20020a056512201300b004fab3804c03mr7187661lfb.56.1688386376185; Mon, 03
- Jul 2023 05:12:56 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qGUQF-0004sa-8v
+ for grub-devel@gnu.org; Mon, 03 Jul 2023 21:01:39 -0400
+Received: from mail-ot1-x335.google.com ([2607:f8b0:4864:20::335])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qGUQD-0006ft-Bq
+ for grub-devel@gnu.org; Mon, 03 Jul 2023 21:01:38 -0400
+Received: by mail-ot1-x335.google.com with SMTP id
+ 46e09a7af769-6b73a2d622dso3208277a34.0
+ for <grub-devel@gnu.org>; Mon, 03 Jul 2023 18:01:36 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1688432495;
+ x=1691024495; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=HTKjlksW9CZ1PBDkHc/wfq4V3mb8hdwuaK7XROhjHeQ=;
+ b=RVgM//GbFVO5EDDDxfQJjeY2tINzWPvzI4pvCnCUVSFgwIjdHOCjsW7Pb8GhepowXn
+ dMnfU4D2uxQcm/oA/ow/io26r7TZerupTuc2wBjmDqpGJ+7eDCek55p4FGEDKDGCSMfx
+ t1hx5Y2rENuBTAN0HpUbKhVCOUZYtJ29KnFTKUqsJUh+ygxKczfLHqG1FrhgRVLeQcrr
+ sT6c2aQ2W+rgq8yOJRpFZnzBp8sSl3DZo/Ck0u2q4Ulw3VBhQNdZMb3ifBbOyxyxGw5p
+ X95cEac2T59wOcSRpZjth7XjIXvYd6+swgSAVjYR5EiiSZZG+zxhk+b7SSYfSPrTfkdr
+ sgqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20221208; t=1688432495; x=1691024495;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=HTKjlksW9CZ1PBDkHc/wfq4V3mb8hdwuaK7XROhjHeQ=;
+ b=FRedSl06cvCIHSl48e89yJL5Ttk9+vD2VYJyzLsw7Xruk3skgn67vU/cvwyaJZ7xh7
+ 8mn7N0zOnutM0Oi7FdehWGEtDF5NPQfU6UI4y4uo7EXdIv0lOrtKKXJw2Z1ggmqkliKh
+ bNWwM4KvT1wclz40lKCmCvl4IYH1c9tf150fg2rPlgC7FCdTfIVxxR0ByS9DeMvDEwxq
+ sJJBHlQigfmrOf5A+BQKaPMrXMxSVVAXK1unIh7XWUGVgm3te8rsuWT3eVqVib7oeuJT
+ IL3tMu0uN6qEIAw50qPk1Bmo6BIpkyKVgdkoXr8TEkV+BcyOzUpSXLAEwGMVbotdRzwu
+ 5QQA==
+X-Gm-Message-State: AC+VfDxAvH9lfH8r/jwjNvo7Gv3n7I/5Vb/UVMsMdelzn5BVsPZL0Ob1
+ B264uOeo7EsIJyKGBDATh4urfRFyV0mPraTiw0o=
+X-Google-Smtp-Source: ACHHUZ4tHSlJAPG3lwQiMKv7IB2xgqLkFrHvAsCU38FanBZIl7j+Ufwm9Rv9dFnzNMXPPL6AYGcsPQ==
+X-Received: by 2002:a9d:77cb:0:b0:6b7:52e3:7ae0 with SMTP id
+ w11-20020a9d77cb000000b006b752e37ae0mr6222476otl.15.1688432495416; 
+ Mon, 03 Jul 2023 18:01:35 -0700 (PDT)
+Received: from localhost.localdomain ([185.220.103.12])
+ by smtp.gmail.com with ESMTPSA id
+ t19-20020a05683014d300b006b87f593877sm5515709otq.37.2023.07.03.18.01.32
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 03 Jul 2023 18:01:34 -0700 (PDT)
+From: Glenn Washburn <development@efficientek.com>
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Oskari Pirhonen <xxc3ncoredxx@gmail.com>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v2] docs: Add missing assumption
+Date: Mon,  3 Jul 2023 20:01:15 -0500
+Message-Id: <20230704010115.1231933-1-development@efficientek.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-References: <20230630140215.13465-1-daniel.kiper@oracle.com>
-In-Reply-To: <20230630140215.13465-1-daniel.kiper@oracle.com>
-From: Ard Biesheuvel <ardb@kernel.org>
-Date: Mon, 3 Jul 2023 14:12:44 +0200
-X-Gmail-Original-Message-ID: <CAMj1kXFzC3RqsbTwMxm0asdZhd=XLOAc06-5BafdH0VRrks-bg@mail.gmail.com>
-Message-ID: <CAMj1kXFzC3RqsbTwMxm0asdZhd=XLOAc06-5BafdH0VRrks-bg@mail.gmail.com>
-Subject: Re: [PATCH v3 0/2] efi: Secure Boot fixes
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org, development@efficientek.com, 
- dimitri.ledkov@canonical.com, julian.klode@canonical.com, mjg59@srcf.ucam.org, 
- pjones@redhat.com, rshailu.yash@gmail.com, tobias.powalowski@googlemail.com, 
- thomas.frauendorfer@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=139.178.84.217; envelope-from=ardb@kernel.org;
- helo=dfw.source.kernel.org
-X-Spam_score_int: -70
-X-Spam_score: -7.1
-X-Spam_bar: -------
-X-Spam_report: (-7.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_HI=-5, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::335;
+ envelope-from=development@efficientek.com; helo=mail-ot1-x335.google.com
+X-Spam_score_int: 14
+X-Spam_score: 1.4
+X-Spam_bar: +
+X-Spam_report: (1.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_SBL_CSS=3.335, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -71,32 +80,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 03 Jul 2023 12:13:10 -0000
+X-List-Received-Date: Tue, 04 Jul 2023 01:01:39 -0000
 
-On Fri, 30 Jun 2023 at 16:02, Daniel Kiper <daniel.kiper@oracle.com> wrote:
->
-> Hi,
->
-> Here are two fixes for Secure Boot issues reported recently. This version of
-> patch set adds comment to shim_lock->verify() function prototype and updates
-> patch #1 commit message as it was suggested by Glenn. Please review and test.
->
-> Daniel
->
-> Daniel Kiper (2):
->       efi: Drop __grub_efi_api attribute from shim_lock->verify() function
->       efi: Fallback to legacy mode if shim is loaded on x86 archs
->
+Also reword a prior sentence to be more clear.
 
-For the series,
+Fixes: 5a3d2b4742df (docs: Add debugging chapter to development documentation)
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+Changes from v1:
+ * Rebased onto latest master
+---
+ docs/grub-dev.texi | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Reviewed-by: Ard Biesheuvel <ardb@kernel.org>
+diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+index 0834ca562ad6..84d19dece9d6 100644
+--- a/docs/grub-dev.texi
++++ b/docs/grub-dev.texi
+@@ -660,10 +660,11 @@ GDB is started from the @file{grub-core} directory in the GRUB2 build
+ directory. GRUB2 developers have made this more simple by including a GDB
+ script which does much of the setup. This file is at @file{grub-core/gdb_grub}
+ in the build directory and is also installed via @command{make install}.
+-If not building GRUB, the distribution may have a package which installs
++When using a pre-built GRUB, the distribution may have a package which installs
+ this GDB script along with debug symbol binaries, such as Debian's
+-@samp{grub-pc-dbg} package. The GDB script is intended to be used
+-like so, assuming:
++@samp{grub-pc-dbg} package. The GDB scripts is intended to by used
++like so, assuming that @samp{/path/to/script} is the path to the directory
++containing the gdb_grub script and debug symbol files:
+ 
+ @example
+ cd $(dirname /path/to/script/gdb_grub)
+-- 
+2.34.1
 
-
->  grub-core/kern/efi/sb.c      | 10 ++++++++++
->  grub-core/loader/efi/linux.c | 17 +++++++++++++++++
->  include/grub/efi/api.h       |  6 +++++-
->  include/grub/efi/sb.h        |  5 ++++-
->  4 files changed, 36 insertions(+), 2 deletions(-)
->
 
