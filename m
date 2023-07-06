@@ -1,32 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qHWpk-0005Er-HD
-	for mharc-grub-devel@gnu.org; Thu, 06 Jul 2023 17:48:16 -0400
+	id 1qHWps-0005Il-Fw
+	for mharc-grub-devel@gnu.org; Thu, 06 Jul 2023 17:48:25 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <iam@valdikss.org.ru>)
- id 1qHWpj-0005Ef-8p
- for grub-devel@gnu.org; Thu, 06 Jul 2023 17:48:15 -0400
+ id 1qHWpl-0005FL-WF
+ for grub-devel@gnu.org; Thu, 06 Jul 2023 17:48:20 -0400
 Received: from mail.valdk.tel ([185.177.150.13])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <iam@valdikss.org.ru>)
- id 1qHWpg-0007uo-3n
- for grub-devel@gnu.org; Thu, 06 Jul 2023 17:48:15 -0400
+ id 1qHWpk-00080b-CO
+ for grub-devel@gnu.org; Thu, 06 Jul 2023 17:48:17 -0400
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 23660BF2B0B
- for <grub-devel@gnu.org>; Fri,  7 Jul 2023 00:48:04 +0300 (MSK)
+ with ESMTPSA id 01CCBBF2B0E
+ for <grub-devel@gnu.org>; Fri,  7 Jul 2023 00:48:13 +0300 (MSK)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valdikss.org.ru;
- s=msrv; t=1688680084; h=from:subject:date:message-id:to:mime-version:
- content-transfer-encoding; bh=JQCrFklYE1DySmbj4ahsrhhd5tGsXG/1XW8IWRhutUY=;
- b=UMWPGd3VYi+DqoBqtzrt5hjVht35QEOFudjVXYtJAKkvOcvU1uk/Z9gBr7eF5SI42Cm387
- UNzIvBQsf/rST32jIH5tjUK4klb0qtvJISR8q4wuRvBxlspEHIXwjohxcCUd/HRSUtpKsw
- kq1ylru8WPP8tzQq46+m7LFhcP+1rTY5IVD1gU+9hGZBhzh8IKKTBuoi9UpputB+XspR+d
- o6wv8h4HqK+gET1CQ2KX/a20zBed1PkYn3q2emVMQY9JlydInbq41Cs7Bn7CZSGn9QurIh
- QpDQooF9yrRdCrosOe3uV7aVhAQ4fahUbj1FdBQKxEi7S/rjku/X/QW4xUnsTQ==
+ s=msrv; t=1688680094; h=from:subject:date:message-id:to:mime-version:
+ content-transfer-encoding:in-reply-to:references;
+ bh=vmR+UkmcSQx73vs+8VFNIkVzl10MnafW72nCHe5LEvw=;
+ b=FQ1pGKzsruRQQZJWP/76OnSj9hWkcxOROjlP5Cg7an6Cu7r9iMN5PU2b3qqd7v9BdyDA/X
+ Z/oj6YXdNTygrmOyUgdndVryNF1NoKU9K26y7K5ebJfMumKY4YOaNSmxjE7VJxBoeftOSa
+ 7SPTs9NuoXdx+qG/2ilz2HHVhuSDaUo7jL5O1Yo77ixoZrJqxQ6Njb94o726lKQuNOP8+e
+ mw6XfjQRRb+phCm6pIoBicLReMIEj3e+kHrKqnt0QruzMEvnXhPdAl/LIKd4F6eqmnj0Wq
+ LQk3nAgkUpKB2AWPVMQvLdOduHVaDYUV9FKMt3PIP9MgNlcPnSaGYKVfqy3H/w==
 From: ValdikSS <iam@valdikss.org.ru>
 To: grub-devel@gnu.org
-Subject: [PATCH 0/2] disk: use maximum number of sectors for LBA
-Date: Fri,  7 Jul 2023 00:39:46 +0300
-Message-ID: <20230706214750.74065-1-iam@valdikss.org.ru>
+Subject: [PATCH 2/2] disk: increase sector size up to 127 for LBA reads
+Date: Fri,  7 Jul 2023 00:39:48 +0300
+Message-ID: <20230706214750.74065-3-iam@valdikss.org.ru>
+In-Reply-To: <20230706214750.74065-1-iam@valdikss.org.ru>
+References: <20230706214750.74065-1-iam@valdikss.org.ru>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
@@ -50,17 +53,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Jul 2023 21:48:15 -0000
+X-List-Received-Date: Thu, 06 Jul 2023 21:48:20 -0000
 
-GRUB2 limits number of sectors read at once in LBA mode to the
-number reported in CHS disk geometry by BIOS.
-This is unnecessary, as IBM/MS INT13 Extensions allows reading
-up to 127 sectors in a single call.
+According to Wikipedia and various sources, the recommended
+value for LBA read using IBM/MS INT13 Extensions is 127 sectors.
+---
+ include/grub/disk.h | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-This fixes greatly increased boot times on WYSE C10LE x86 thin
-client with Phoenix bios.
-
-See: https://lists.gnu.org/archive/html/grub-devel/2023-07/msg00001.html
-
+diff --git a/include/grub/disk.h b/include/grub/disk.h
+index be032a72c..608deb034 100644
+--- a/include/grub/disk.h
++++ b/include/grub/disk.h
+@@ -184,14 +184,14 @@ typedef struct grub_disk_memberlist *grub_disk_memberlist_t;
+ #define GRUB_MDRAID_MAX_DISKS	4096
+ 
+ /* The size of a disk cache in 512B units. Must be at least as big as the
+-   largest supported sector size, currently 16K.  */
+-#define GRUB_DISK_CACHE_BITS	6
++   largest supported sector size, currently 64K.  */
++#define GRUB_DISK_CACHE_BITS	7
+ #define GRUB_DISK_CACHE_SIZE	(1 << GRUB_DISK_CACHE_BITS)
+ 
+ #define GRUB_DISK_MAX_MAX_AGGLOMERATE ((1 << (30 - GRUB_DISK_CACHE_BITS - GRUB_DISK_SECTOR_BITS)) - 1)
+ 
+ /* Maximum number of sectors to read in LBA mode at once */
+-#define GRUB_DISK_MAX_LBA_SECTORS 63
++#define GRUB_DISK_MAX_LBA_SECTORS 127
+ 
+ /* Return value of grub_disk_native_sectors() in case disk size is unknown. */
+ #define GRUB_DISK_SIZE_UNKNOWN	 0xffffffffffffffffULL
+-- 
+2.41.0
 
 
