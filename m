@@ -1,32 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qHWUF-00026d-UN
-	for mharc-grub-devel@gnu.org; Thu, 06 Jul 2023 17:26:03 -0400
+	id 1qHWbq-0003S7-Je
+	for mharc-grub-devel@gnu.org; Thu, 06 Jul 2023 17:33:54 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <iam@valdikss.org.ru>)
- id 1qHWUE-00026V-RI
- for grub-devel@gnu.org; Thu, 06 Jul 2023 17:26:03 -0400
+ id 1qHWbo-0003Rp-4k
+ for grub-devel@gnu.org; Thu, 06 Jul 2023 17:33:52 -0400
 Received: from mail.valdk.tel ([185.177.150.13])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <iam@valdikss.org.ru>)
- id 1qHWUC-0007o0-RG
- for grub-devel@gnu.org; Thu, 06 Jul 2023 17:26:02 -0400
+ id 1qHWbm-0001vc-4s
+ for grub-devel@gnu.org; Thu, 06 Jul 2023 17:33:51 -0400
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id B6671BF29EB
- for <grub-devel@gnu.org>; Fri,  7 Jul 2023 00:25:48 +0300 (MSK)
+ with ESMTPSA id 444D2BF2A5F
+ for <grub-devel@gnu.org>; Fri,  7 Jul 2023 00:33:45 +0300 (MSK)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valdikss.org.ru;
- s=msrv; t=1688678749; h=from:subject:date:message-id:to:mime-version:
- content-transfer-encoding; bh=WtbqrQtDwwOscvcpBNdUDAZf/Pmpy1oGTEWUAVbgbYU=;
- b=05jciD5Ldrhjnp0JAyyVh6rUB7kvPeBNQo5ZewodvKceOhXFu0/mqjJZW0l9S1/ixtqqnu
- 0YbzG45oLx61h9rcD25VISkeDv0rMWpk/GhNwY044f0aozvxEaldVGZf3aZ6AhkNi5Cx+p
- cU/ni0bit6cuYgUWBzRTF5wG3ySgKpZT0mkGh8JywcUUJj1INA9LmXeTQUoQqiE6td819R
- qrHdSB/JxtdS0gn6feVCIWNwzD+64ly59gTEWCtL63r44RlM4hCdeaB0JzIbpLX+G9i9Eg
- il4eVg7fdv4W4KeVPhwfwkIZeK8kMThdtQYUqQoNA1ed1uZlGRqRsAZVM5Bedg==
+ s=msrv; t=1688679225; h=from:subject:date:message-id:to:mime-version:
+ content-transfer-encoding; bh=hgZpj1337ColNDdvjNTrXb2hpIR4ZgiseJNPNumRVw8=;
+ b=DgIWdOtG7zZdx7OF3I+DNUebJjb0cm+oIjvOP0CRFrzdPOuXu21HoGxyrMSBpovH83Pbgx
+ /kWFpMQZRsXFpUxfVvgP7prj1qaBHEiN6+dpXnjmfC3KJ+zcmQ6cY6uvykgXF6GzTuVTJQ
+ QordW8krmyEeJJyesaw4F6CVKD4DxaRaL6aFBOZ0hCx0tMmT8DduWmpxwAP+iGZHFieK0N
+ SLySK0NuBJBRfnYg7+QsjPLQnzS87TuHo1jiCuqT44eT5hP9O7p+wKUBggGAKvmTnRT7iJ
+ NeZAUDnsu6FZCYkV4z7Zi/RDGntc2Nw4a8QYgzQbRv2IBnwKq0cLSWCAd0aMkQ==
 From: ValdikSS <iam@valdikss.org.ru>
 To: grub-devel@gnu.org
-Subject: [PATCH] i386: flush cache only on VIA C3 and earlier
-Date: Fri,  7 Jul 2023 00:25:36 +0300
-Message-ID: <20230706212542.73251-1-iam@valdikss.org.ru>
+Subject: [PATCH v2] i386: flush cache only on VIA C3 and earlier
+Date: Fri,  7 Jul 2023 00:33:32 +0300
+Message-ID: <20230706213340.73858-1-iam@valdikss.org.ru>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
@@ -50,11 +50,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Jul 2023 21:26:03 -0000
+X-List-Received-Date: Thu, 06 Jul 2023 21:33:52 -0000
 
 The code used to flush the cache on VIA processors unconditionally,
 which is excessive.
-Check for cpuid family and execute wbinvd only on C7 and earlier.
+Check for cpuid family and execute wbinvd only on C3 and earlier.
 
 See: https://savannah.gnu.org/bugs/?45149
 See: commit 25492a0f047cb7a6583ae195568599c296a604d6
