@@ -1,40 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qHWps-0005Il-Fw
-	for mharc-grub-devel@gnu.org; Thu, 06 Jul 2023 17:48:25 -0400
+	id 1qHWpu-0005JF-Lo
+	for mharc-grub-devel@gnu.org; Thu, 06 Jul 2023 17:48:26 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <iam@valdikss.org.ru>)
- id 1qHWpl-0005FL-WF
- for grub-devel@gnu.org; Thu, 06 Jul 2023 17:48:20 -0400
-Received: from mail.valdk.tel ([185.177.150.13])
+ id 1qHWpk-0005F5-Lf
+ for grub-devel@gnu.org; Thu, 06 Jul 2023 17:48:16 -0400
+Received: from mail.valdk.tel ([2a02:e00:ffe7:c::2])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <iam@valdikss.org.ru>)
- id 1qHWpk-00080b-CO
- for grub-devel@gnu.org; Thu, 06 Jul 2023 17:48:17 -0400
+ id 1qHWpi-0007yZ-Pr
+ for grub-devel@gnu.org; Thu, 06 Jul 2023 17:48:16 -0400
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 01CCBBF2B0E
- for <grub-devel@gnu.org>; Fri,  7 Jul 2023 00:48:13 +0300 (MSK)
+ with ESMTPSA id 8D159BF2B0C
+ for <grub-devel@gnu.org>; Fri,  7 Jul 2023 00:48:11 +0300 (MSK)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valdikss.org.ru;
- s=msrv; t=1688680094; h=from:subject:date:message-id:to:mime-version:
+ s=msrv; t=1688680091; h=from:subject:date:message-id:to:mime-version:
  content-transfer-encoding:in-reply-to:references;
- bh=vmR+UkmcSQx73vs+8VFNIkVzl10MnafW72nCHe5LEvw=;
- b=FQ1pGKzsruRQQZJWP/76OnSj9hWkcxOROjlP5Cg7an6Cu7r9iMN5PU2b3qqd7v9BdyDA/X
- Z/oj6YXdNTygrmOyUgdndVryNF1NoKU9K26y7K5ebJfMumKY4YOaNSmxjE7VJxBoeftOSa
- 7SPTs9NuoXdx+qG/2ilz2HHVhuSDaUo7jL5O1Yo77ixoZrJqxQ6Njb94o726lKQuNOP8+e
- mw6XfjQRRb+phCm6pIoBicLReMIEj3e+kHrKqnt0QruzMEvnXhPdAl/LIKd4F6eqmnj0Wq
- LQk3nAgkUpKB2AWPVMQvLdOduHVaDYUV9FKMt3PIP9MgNlcPnSaGYKVfqy3H/w==
+ bh=9T/0dgnZ3zuv6F1OksAPe9grj7ewQ8Z/9tNtYhmUK70=;
+ b=7GWgj4kh2AtZcirYq0V8mjigyTBsjqqH2YwgzncUVHMTkFY7a8Zbl223KwTR9R5OFdMmiB
+ o0opJ+EA4HywnH0JZweWzbCv/TVnyaAY17bjD2UEgO4Cz/dleirwh9ErByIhl5FT5jjXNN
+ dzXsmpM4h7ckhLjiUnz+mqjjqmi5UxHeMhZaSOVMMc2yUqdKEpb//CV9P0Y8+ZUS7C7bXM
+ jAS1HcRkmhtexHlTCGv5/0yiWatbOZQy1nC1fuM4sb38nA6sqYReffRb2G4KhAdEK1oXaD
+ nK50nYDUzGlJgJ9Nu1qfAuLSK0uGC4InPXNZs3ITO7pie/cL1b4UI9ubQpDgWA==
 From: ValdikSS <iam@valdikss.org.ru>
 To: grub-devel@gnu.org
-Subject: [PATCH 2/2] disk: increase sector size up to 127 for LBA reads
-Date: Fri,  7 Jul 2023 00:39:48 +0300
-Message-ID: <20230706214750.74065-3-iam@valdikss.org.ru>
+Subject: [PATCH 1/2] disk: read up to 63 sectors in LBA mode
+Date: Fri,  7 Jul 2023 00:39:47 +0300
+Message-ID: <20230706214750.74065-2-iam@valdikss.org.ru>
 In-Reply-To: <20230706214750.74065-1-iam@valdikss.org.ru>
 References: <20230706214750.74065-1-iam@valdikss.org.ru>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
-Received-SPF: pass client-ip=185.177.150.13; envelope-from=iam@valdikss.org.ru;
- helo=mail.valdk.tel
+Received-SPF: pass client-ip=2a02:e00:ffe7:c::2;
+ envelope-from=iam@valdikss.org.ru; helo=mail.valdk.tel
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -53,36 +53,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Jul 2023 21:48:20 -0000
+X-List-Received-Date: Thu, 06 Jul 2023 21:48:16 -0000
 
-According to Wikipedia and various sources, the recommended
-value for LBA read using IBM/MS INT13 Extensions is 127 sectors.
+There's no need to obey CHS layout restrictions for LBA reads
+on LBA disks, it only slows down booting process.
+
+See: https://lists.gnu.org/archive/html/grub-devel/2023-07/msg00001.html
 ---
- include/grub/disk.h | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ grub-core/disk/i386/pc/biosdisk.c | 5 ++++-
+ include/grub/disk.h               | 3 +++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
+diff --git a/grub-core/disk/i386/pc/biosdisk.c b/grub-core/disk/i386/pc/biosdisk.c
+index f9362d17c..1d6788950 100644
+--- a/grub-core/disk/i386/pc/biosdisk.c
++++ b/grub-core/disk/i386/pc/biosdisk.c
+@@ -471,7 +471,7 @@ grub_biosdisk_rw (int cmd, grub_disk_t disk,
+       struct grub_biosdisk_dap *dap;
+ 
+       dap = (struct grub_biosdisk_dap *) (GRUB_MEMORY_MACHINE_SCRATCH_ADDR
+-					  + (data->sectors
++					  + (GRUB_DISK_MAX_LBA_SECTORS
+ 					     << disk->log_sector_size));
+       dap->length = sizeof (*dap);
+       dap->reserved = 0;
+@@ -561,6 +561,9 @@ get_safe_sectors (grub_disk_t disk, grub_disk_addr_t sector)
+   struct grub_biosdisk_data *data = disk->data;
+   grub_uint32_t sectors = data->sectors;
+ 
++  if (data->flags & GRUB_BIOSDISK_FLAG_LBA)
++    sectors = GRUB_DISK_MAX_LBA_SECTORS;
++
+   /* OFFSET = SECTOR % SECTORS */
+   grub_divmod64 (sector, sectors, &offset);
+ 
 diff --git a/include/grub/disk.h b/include/grub/disk.h
-index be032a72c..608deb034 100644
+index a4b5d13f3..be032a72c 100644
 --- a/include/grub/disk.h
 +++ b/include/grub/disk.h
-@@ -184,14 +184,14 @@ typedef struct grub_disk_memberlist *grub_disk_memberlist_t;
- #define GRUB_MDRAID_MAX_DISKS	4096
- 
- /* The size of a disk cache in 512B units. Must be at least as big as the
--   largest supported sector size, currently 16K.  */
--#define GRUB_DISK_CACHE_BITS	6
-+   largest supported sector size, currently 64K.  */
-+#define GRUB_DISK_CACHE_BITS	7
- #define GRUB_DISK_CACHE_SIZE	(1 << GRUB_DISK_CACHE_BITS)
+@@ -190,6 +190,9 @@ typedef struct grub_disk_memberlist *grub_disk_memberlist_t;
  
  #define GRUB_DISK_MAX_MAX_AGGLOMERATE ((1 << (30 - GRUB_DISK_CACHE_BITS - GRUB_DISK_SECTOR_BITS)) - 1)
  
- /* Maximum number of sectors to read in LBA mode at once */
--#define GRUB_DISK_MAX_LBA_SECTORS 63
-+#define GRUB_DISK_MAX_LBA_SECTORS 127
- 
++/* Maximum number of sectors to read in LBA mode at once */
++#define GRUB_DISK_MAX_LBA_SECTORS 63
++
  /* Return value of grub_disk_native_sectors() in case disk size is unknown. */
  #define GRUB_DISK_SIZE_UNKNOWN	 0xffffffffffffffffULL
+ 
 -- 
 2.41.0
 
