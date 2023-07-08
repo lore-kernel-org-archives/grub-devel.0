@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qI8Kg-0000s2-A3
-	for mharc-grub-devel@gnu.org; Sat, 08 Jul 2023 09:50:42 -0400
+	id 1qI8M8-0001ii-DK
+	for mharc-grub-devel@gnu.org; Sat, 08 Jul 2023 09:52:12 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qI8Ke-0000ru-Tl
- for grub-devel@gnu.org; Sat, 08 Jul 2023 09:50:40 -0400
-Received: from mail-vk1-xa2f.google.com ([2607:f8b0:4864:20::a2f])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qI8M3-0001eu-Ez
+ for grub-devel@gnu.org; Sat, 08 Jul 2023 09:52:08 -0400
+Received: from mail-qk1-x72e.google.com ([2607:f8b0:4864:20::72e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qI8Kd-0008E9-1I
- for grub-devel@gnu.org; Sat, 08 Jul 2023 09:50:40 -0400
-Received: by mail-vk1-xa2f.google.com with SMTP id
- 71dfb90a1353d-47e2df3c418so1119346e0c.3
- for <grub-devel@gnu.org>; Sat, 08 Jul 2023 06:50:34 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qI8M1-0000GL-TX
+ for grub-devel@gnu.org; Sat, 08 Jul 2023 09:52:07 -0400
+Received: by mail-qk1-x72e.google.com with SMTP id
+ af79cd13be357-7659cb9c42aso248368685a.3
+ for <grub-devel@gnu.org>; Sat, 08 Jul 2023 06:52:05 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1688824233; x=1691416233;
+ d=gmail.com; s=20221208; t=1688824324; x=1691416324;
  h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
  :date:message-id:reply-to;
- bh=yPnpuhbkYJYZlEgF+SzMsLRW4bIhijHaJ/nctB3o3uk=;
- b=fH6MarSUi+3ams/bPJT2jp8q0yE0r5nhECY/0dDplcYQPx2ZS6P6GgO/CxrVjxeRbv
- mXP1tyVMwOo77/sa0THE225sMH2NADxcW0sJLUEqjwxxPewsg+NVP9A61O3oQcE3tv3c
- DZk5rKwhSAcYaGcWuCp2LYjjW+heqTFZLxdAKZoietuyLqtdAh5UDqUr82yUDOMeOA3f
- fCGwOz+YlA/N0UVnLKBevrA99RS5wNLZ5jcWqiEon1BbmYMbr9jTMpjNIdQgiyvQYQuS
- DxWI84D24J87ovvDFX8OqhetV9jmhCgKmHvt9pJIfsaBvF06l5sk8A+IXbQnLschbIgF
- fFIA==
+ bh=mRY/zs4vh+03KVRGQhWRTvVgSQQcm4Hfrzz59q2XPO0=;
+ b=B+sTA5Ew0C8FtigwLcmWk/NSQbvOjHEPancQDZHBWydNAnr8hE1o0jGEnwM/kPw/pz
+ wnoLC6u0o/v7G2QYFF5OCkUXooJRSX4kY2jyD+Az//8WNDlnwY1Z3qfVtq36bKQnUdHQ
+ qsC2kA1sX3eGFdxZxcvfp2S4gcTH556XyIpM3ooGIQNxGgkEcOlFR3LSphzl5+qIjwRs
+ aPVFu/WG1rYivLsLduRMkxwVgE1usDIveY2eSmevRgyoujw4McLIXoRH9Kq2ktf6zNud
+ 5ElUbNxplPzECOVvwSlML9pWvuVdNZE5CVIbGfwRkgh1xSDaFJ2rMRZqEMEJwOi0+RNh
+ RduQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1688824233; x=1691416233;
+ d=1e100.net; s=20221208; t=1688824324; x=1691416324;
  h=to:subject:message-id:date:from:mime-version:x-gm-message-state
  :from:to:cc:subject:date:message-id:reply-to;
- bh=yPnpuhbkYJYZlEgF+SzMsLRW4bIhijHaJ/nctB3o3uk=;
- b=TCvFU5hMHBI2An1K76enwSp9jvooaQ6G8di7ofCW+Syo8eApQuMvGlk0xKZ9WI0oFk
- niwiumXOEuqBKZBB/SMneGJ5LUFEqL00RYn+zVASWDdYvYF4edXy1/3Ls0TxtJrDnLxV
- f0zKc9tXQ3fF3AoZY9lfxfezVQGjFjcCWSOqgFe0/LUglKofu7CriRxdSBDKVipZ8vdF
- LsonRXFiTgtLUKBMjpIEKfZK9ne/QxACPSbNKD7/HVM14ojSwiPxG25zHY9IS7gUTKc7
- jxiWOleMXqRdPffsulrJJ6AYcmTl25GGC7oEDXlgmmiXLiVSkuTrdihjun+iLQWMM89T
- 0bmg==
-X-Gm-Message-State: ABy/qLYUpWlluE04NlXxL2pBQNkuXxPLQAq8W2Av4ecLy4kiGMr9H+Br
- fyMUyzD/rRTmJiN5vWP5mpOrrplcVE7bX3Q7ef3sjcRMzWk=
-X-Google-Smtp-Source: APBJJlHWjYBNo2dVg0xYCtOwOX0WClgBRbC6wjtaL6dIteiRA/0cpkQG4Fe75aNpqt7362U9vryVoxuH3Y7jABpGoIE=
-X-Received: by 2002:a1f:6050:0:b0:47e:2477:91f8 with SMTP id
- u77-20020a1f6050000000b0047e247791f8mr4756571vkb.13.1688824232956; Sat, 08
- Jul 2023 06:50:32 -0700 (PDT)
+ bh=mRY/zs4vh+03KVRGQhWRTvVgSQQcm4Hfrzz59q2XPO0=;
+ b=K6zl03KHGblcUjz8Pa1rFyLurptZu2nc8o6GlNDuYW0wfhj7xSezBQFBN6/qsVIcx7
+ VagEQP55tMA4TmLz205ZvghSBduOdDMP9xJmYbBSLQ7QYYX9OYrV1ZYAHNIw55I0G/M+
+ xP4+R2MZaCjWb+zMLF8fhjtZ9HddWWnTuORowV48o4JdlMWMJWQduySL1mfpOt1ebO9V
+ C8lqciwxYefbxxOuiOu+aAXlzhmgMypwFszvMiWNYwwQErTpHgo7k+VSEpsOgXR21C5C
+ xTQGF3yt9ZdabqAXbM8RXfBKqhZCHb1gjLPWVrQWjI5q9C3CCAdfCXwsy797e+DW6R+X
+ ICqA==
+X-Gm-Message-State: ABy/qLa4+iUE8VKaTB3MLI9hUkayih1w6zQ2CDq6ohQUosNZAro1Kk3a
+ LrG3qsMswu+gsHhJLWpDCH0O+uQrTR+v9oWHbzsRJYPk1+E=
+X-Google-Smtp-Source: APBJJlELWr0aA0tJmagf9ecHOzKdRRUoyF3Ijn6lF+R72IbXEcl7MI7c5oqxHDAR3HIqS6Q118V0m2Tyb5T4aDOEdyg=
+X-Received: by 2002:a37:2cc1:0:b0:765:a651:a11d with SMTP id
+ s184-20020a372cc1000000b00765a651a11dmr8363465qkh.36.1688824324111; Sat, 08
+ Jul 2023 06:52:04 -0700 (PDT)
 MIME-Version: 1.0
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Sat, 8 Jul 2023 15:50:23 +0200
-Message-ID: <CAEaD8JOMWWTKgaKwg95WaheiB=Ch9UkCLp=+=DLMHmUv9GoeWA@mail.gmail.com>
-Subject: [PATCH] Fix 64-bit FreeBSD booting on BIOS
+Date: Sat, 8 Jul 2023 15:51:54 +0200
+Message-ID: <CAEaD8JOypiUfb-4zF3geK3QcEnEnWUZBdwds2EdJ9L9fmrvBcQ@mail.gmail.com>
+Subject: [PATCH 0/4] ZFS fixes
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="0000000000007e6f1a05fffa087c"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a2f;
- envelope-from=phcoder@gmail.com; helo=mail-vk1-xa2f.google.com
+Content-Type: multipart/alternative; boundary="000000000000ed43e005fffa0dc2"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::72e;
+ envelope-from=phcoder@gmail.com; helo=mail-qk1-x72e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -68,46 +68,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Jul 2023 13:50:41 -0000
+X-List-Received-Date: Sat, 08 Jul 2023 13:52:10 -0000
 
---0000000000007e6f1a05fffa087c
-Content-Type: multipart/alternative; boundary="0000000000007e6f1805fffa087a"
-
---0000000000007e6f1805fffa087a
+--000000000000ed43e005fffa0dc2
 Content-Type: text/plain; charset="UTF-8"
 
+My GhostBSD partition has triggered few bugs in GRUB ZFS code. Here are the
+fixes
 
-
---0000000000007e6f1805fffa087a
+--000000000000ed43e005fffa0dc2
 Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-<div dir="auto"></div>
+<div dir=3D"auto">My GhostBSD partition has triggered few bugs in GRUB ZFS =
+code. Here are the fixes=C2=A0</div>
 
---0000000000007e6f1805fffa087a--
-
---0000000000007e6f1a05fffa087c
-Content-Type: text/x-diff; charset="US-ASCII"; 
-	name="0001-relocator-Fix-incorrect-instruction-on-32-to-64-bit-.patch"
-Content-Disposition: attachment; 
-	filename="0001-relocator-Fix-incorrect-instruction-on-32-to-64-bit-.patch"
-Content-Transfer-Encoding: base64
-Content-ID: <18935c487419cd1f1ec1>
-X-Attachment-Id: 18935c487419cd1f1ec1
-
-RnJvbSA1NzcyNWI3MTk3YmJiNTk2NGFmY2JmNjEwNTQ5NTUxZTIwYzE3OWFlIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBWbGFkaW1pciBTZXJiaW5lbmtvIDxwaGNvZGVyQGdtYWlsLmNv
-bT4KRGF0ZTogU2F0LCA4IEp1bCAyMDIzIDA3OjE2OjIyICswMjAwClN1YmplY3Q6IFtQQVRDSF0g
-cmVsb2NhdG9yOiBGaXggaW5jb3JyZWN0IGluc3RydWN0aW9uIG9uIDMyLXRvLTY0IGJpdCBib290
-CgpUaGlzIGhhcyBicm9rZW4gNjQtYml0IEZyZWVCU0Qgb24gQklPUyBzaW5jZSA4MDk0OGY1MzJk
-CgpTaWduZWQtb2ZmLWJ5OiBWbGFkaW1pciBTZXJiaW5lbmtvIDxwaGNvZGVyQGdtYWlsLmNvbT4K
-LS0tCiBncnViLWNvcmUvbGliL2kzODYvcmVsb2NhdG9yNjQuUyB8IDIgKy0KIDEgZmlsZSBjaGFu
-Z2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQoKZGlmZiAtLWdpdCBhL2dydWItY29y
-ZS9saWIvaTM4Ni9yZWxvY2F0b3I2NC5TIGIvZ3J1Yi1jb3JlL2xpYi9pMzg2L3JlbG9jYXRvcjY0
-LlMKaW5kZXggMDBiZjMxNTk5Li5jODA1MzhlN2UgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9saWIv
-aTM4Ni9yZWxvY2F0b3I2NC5TCisrKyBiL2dydWItY29yZS9saWIvaTM4Ni9yZWxvY2F0b3I2NC5T
-CkBAIC0xNTEsNyArMTUxLDcgQEAgVkFSSUFCTEUoZ3J1Yl9yZWxvY2F0b3I2NF9yZHgpCiAKICNp
-ZiBkZWZpbmVkIChfX0FQUExFX18pIHx8ICFkZWZpbmVkIChfX3g4Nl82NF9fKQogCS5ieXRlIDB4
-ZmYsIDB4MjUKLQkucXVhZCAwCisJLmxvbmcgMAogI2Vsc2UKIAlqbXAgKkxPQ0FMKGp1bXBfYWRk
-cikgKCVyaXApCiAjZW5kaWYKLS0gCjIuMzkuMgoK
---0000000000007e6f1a05fffa087c--
+--000000000000ed43e005fffa0dc2--
 
