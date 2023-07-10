@@ -1,69 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qIvhq-00036S-R6
-	for mharc-grub-devel@gnu.org; Mon, 10 Jul 2023 14:33:54 -0400
+	id 1qIxNi-0003N3-OT
+	for mharc-grub-devel@gnu.org; Mon, 10 Jul 2023 16:21:14 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qIvhg-00035B-MZ
- for grub-devel@gnu.org; Mon, 10 Jul 2023 14:33:50 -0400
-Received: from mail-vk1-xa2d.google.com ([2607:f8b0:4864:20::a2d])
+ id 1qIxNf-0003Mm-Ih
+ for grub-devel@gnu.org; Mon, 10 Jul 2023 16:21:12 -0400
+Received: from mail-vk1-xa34.google.com ([2607:f8b0:4864:20::a34])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qIvhd-0006LT-99
- for grub-devel@gnu.org; Mon, 10 Jul 2023 14:33:44 -0400
-Received: by mail-vk1-xa2d.google.com with SMTP id
- 71dfb90a1353d-471b3ad20e1so1309817e0c.1
- for <grub-devel@gnu.org>; Mon, 10 Jul 2023 11:33:38 -0700 (PDT)
+ id 1qIxNd-0006xa-F8
+ for grub-devel@gnu.org; Mon, 10 Jul 2023 16:21:11 -0400
+Received: by mail-vk1-xa34.google.com with SMTP id
+ 71dfb90a1353d-47e3026ca12so1476755e0c.3
+ for <grub-devel@gnu.org>; Mon, 10 Jul 2023 13:21:09 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1689014017;
- x=1691606017; 
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1689020468;
+ x=1691612468; 
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=I3qMvcPX3BCFgkELpHZhgkDPLsBXg3CJhTM5sZJOQLc=;
- b=dx3ub+sL7eAqVfdSxwScv3aYS7c/9oUGjhWmuq/WUWDL/mITHhlERPnwsVoVaDV+jm
- W5ijijPo0sdxbW5ZWwr/bPGUAx7mWdrK424NuY1HijJW/5B9PPnaEhC6lVb7axnXC+5k
- pzSzBnqOirC499I45E51pmQuh4Muk63EE9HU1Q+v1M8W16xudrJwG7Jvo2SBarMQYKYz
- v5DMwyt/3GqsnbP/zHxwdKN8ftzahW0Gu4v1T+GsPClW6TAbltilnVMjlWgIB77gPdVA
- F8tSL8WuWtb8oj1jD0imDJWyKs8wg0eWFrRbQGn9bHxv7mYA20jlnNX9KvUNBao+5Yqe
- NhGA==
+ bh=1DM4p+ax1byT/mrYKutfgBrkz4Rq//2w5SrFB5ptPYw=;
+ b=w4+tORP2jo4gtDXG6raaRZyPyWNzFY9OtSQEHhxpkn84X2FTQXzSBXdLMxW8nei7lc
+ BuNz2FXPo4dhd1C7KFlCn4VPASisXhnpagQmI5Uu9XHFZ/2dUH179oY5+UOErEBBzRpH
+ tM8HYBXUO8yiAISd0JNESq/uGL8mV7rzBFSTvSltn/wrscSNi4zvH3mULDKKQ9Duj0xA
+ IXYYe9VWacTyh3p6i79Ir5cHGikLj9hR1Ase0xLuVjmV1MEtPLw4tqhp4ZGf2Ovm8SUQ
+ c2DxkeM3aLdfFjUsZw6FpteHadCd+BVwNNFnH0i/d9Co38q+NtIOT8AiVA1l/L7ZrmEq
+ kiXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1689014017; x=1691606017;
+ d=1e100.net; s=20221208; t=1689020468; x=1691612468;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=I3qMvcPX3BCFgkELpHZhgkDPLsBXg3CJhTM5sZJOQLc=;
- b=b+WLeoE23MY/QriUmvZKzm3zTFZ3C/seJumZj+BEoY5FGImEl1w4gDtMuVPGaBG2uP
- dJB2I7sTbqARCVM3Ur4JzsehhB1j1j7sFdOtPkeAhZ6qru/8KlL2ZOH7O0m3OgcNKxq/
- 1Za6xoJTFh70PrOukKptHlnd0LPAZUvcdguj70iTLoI1wrok+wNqSa8MXIl7kjgh3Z3K
- JYJy8fM1XzwAQWv/BXcEI/9wKfi5XU+KmrHfD0a6J8ESHcSgVbWzavqqA1dFqF5CjzV1
- 3xmDiNNIXPh/mCEZliJjFbRjJVQY6oDmiVtZuS/zoCZep6uDIKEQm/q+0Djgmib5rUB2
- 9dAw==
-X-Gm-Message-State: ABy/qLbgJMv9rPc6MI4MWfi8It11SSmsY4yoy058w6i6GvDjqfpQzJ7N
- PIc9dCeusaSVa9F6GKWaE7PHFx1V/nT07Q0+cr8=
-X-Google-Smtp-Source: APBJJlGSofsVSNtFhpqU5s3mEraWF6iKGsv0eHfauZKYQGErLj1HeGW3guVjmg57qsozr+/kPVvbVw==
-X-Received: by 2002:a1f:6086:0:b0:471:8787:2c6c with SMTP id
- u128-20020a1f6086000000b0047187872c6cmr4369462vkb.6.1689014017191; 
- Mon, 10 Jul 2023 11:33:37 -0700 (PDT)
+ bh=1DM4p+ax1byT/mrYKutfgBrkz4Rq//2w5SrFB5ptPYw=;
+ b=NJwex7u1pNowe/jCpoo4MTZ5DjHe/l2IyAyvMuKdHo240L7Wu6DAS6/6tYr6h1pM+a
+ by1Bz1rkJT4dihghnBTwJeN/CZEUaN0DsRurehwmbcn/uZ/p2L8NYgPTMvINCVSFrgVL
+ Qqal7mtH77EL+cL56RqlY/1MQXogpMWkl3yb1fSfjPSOfmOIHCxCTF8XhQCD6ZNKS0wJ
+ j3kbnvt7E8P9wJjSlXL/aobHSw2k+FH/NCDQtfkAkoQiX3YsLx9UMDMSlJvC0BQxB0FZ
+ 7CHGWdyrovXAKAEu5zxQup/ubGEfeZ7RT6RD0fsVxWOgU4wVAveZia/T9rbvb7/9lyS5
+ XZjg==
+X-Gm-Message-State: ABy/qLZV8y+QMgx38eUwRHpxQ0P0owY6yGwGV6QSnmZy2vfN+vTTc9DN
+ g+m3NB9x/I5wGzy8xPOyCWQFgkAkRePwN4sAZH8=
+X-Google-Smtp-Source: APBJJlHn0Ci+3BXZPWbFWy2MEL8tiJQPWQvggFGlCPbNEGs8CnYuZaLvhZPHTujH+Kgo6sHoagXvbg==
+X-Received: by 2002:a1f:e086:0:b0:47e:30a:c7bc with SMTP id
+ x128-20020a1fe086000000b0047e030ac7bcmr5360121vkg.12.1689020467707; 
+ Mon, 10 Jul 2023 13:21:07 -0700 (PDT)
 Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- d28-20020ac5c55c000000b0045a9340a704sm50139vkl.42.2023.07.10.11.33.34
+ j6-20020ac5ccc6000000b004532e881807sm80301vkn.18.2023.07.10.13.21.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 10 Jul 2023 11:33:36 -0700 (PDT)
+ Mon, 10 Jul 2023 13:21:06 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>,
- Ard Biesheuvel <ardb@kernel.org>, Atish Patra <atishp@atishpatra.org>,
- Nikita Ermakov <arei@altlinux.org>, Xiaotian Wu <wuxiaotian@loongson.cn>,
- "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [RFC PATCH] efi: Add build error for new EFI arches that do not
- specify INITRD_MAX_ADDRESS_OFFSET
-Date: Mon, 10 Jul 2023 13:33:29 -0500
-Message-Id: <20230710183329.1452486-1-development@efficientek.com>
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Patrick Steinhardt <ps@pks.im>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v2] luks2: Add support for LUKS2 in (proc)/luks_script
+Date: Mon, 10 Jul 2023 15:20:48 -0500
+Message-Id: <20230710202048.1458370-1-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a2d;
- envelope-from=development@efficientek.com; helo=mail-vk1-xa2d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a34;
+ envelope-from=development@efficientek.com; helo=mail-vk1-xa34.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -82,76 +80,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Jul 2023 18:33:52 -0000
+X-List-Received-Date: Mon, 10 Jul 2023 20:21:12 -0000
 
-Non-x86 EFI architectures were using a INITRD_MAX_ADDRESS_OFFSET defined
-by the aarch64 architecture. This seems to generally work, as in no one
-has complained about this. However, the code is misleading. Architectures
-should explicitly set INITRD_MAX_ADDRESS_OFFSET. To avoid breaking current
-EFI architectures, set to GRUB_EFI_MAX_USABLE_ADDRESS, effectively allowing
-the entire address range. New architectures will fail to build until this
-macro is set.
+The sector size in bytes is added to each line and it is allowed to be 5
+decimal digits long, which covers the most common cases of 512 and 4096
+byte sectors with space for an additional digit as future-proofing. The
+size allocation is updated to reflect this additional field, allow up to
+5 characters and 1 space added.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
-My reading of a reply on the list[1] is that RISCV has no limit for the
-initrd. But I think it would be good to point to documentation describing
-limitations as in the ARM comments.
+Range-diff against v1:
+1:  14160a8991f6 ! 1:  dbf695eef1ab luks2: Add support for LUKS2 in (proc)/luks_script
+    @@ grub-core/disk/cryptodisk.c: luks_script_get (grub_size_t *sz)
+     -	grub_snprintf (ptr, 21, "%" PRIuGRUB_UINT64_T " ", i->offset_sectors);
+     -	while (*ptr)
+     -	  ptr++;
+    -+	ptr += grub_snprintf (ptr, 21, "%" PRIuGRUB_UINT64_T " ",
+    ++	ptr += grub_snprintf (ptr, 21, "%" PRIxGRUB_OFFSET " ",
+     +			      i->offset_sectors);
+    -+	ptr += grub_snprintf (ptr, 7, "%d ", 1 << i->log_sector_size);
+    ++	ptr += grub_snprintf (ptr, 7, "%u ", 1 << i->log_sector_size);
+      	for (iptr = i->cipher->cipher->name; *iptr; iptr++)
+      	  *ptr++ = grub_tolower (*iptr);
+      	switch (i->mode)
 
-Glenn
+ grub-core/disk/cryptodisk.c | 28 ++++++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-[1] https://lists.gnu.org/archive/html/grub-devel/2021-07/msg00001.html
----
- grub-core/loader/efi/linux.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
-
-diff --git a/grub-core/loader/efi/linux.c b/grub-core/loader/efi/linux.c
-index ab8fb35adb05..8f5460ba11e0 100644
---- a/grub-core/loader/efi/linux.c
-+++ b/grub-core/loader/efi/linux.c
-@@ -28,6 +28,7 @@
- #include <grub/efi/efi.h>
- #include <grub/efi/fdtload.h>
- #include <grub/efi/memory.h>
-+#include <grub/cpu/efi/memory.h>
- #include <grub/efi/pe32.h>
- #include <grub/efi/sb.h>
- #include <grub/i18n.h>
-@@ -290,21 +291,30 @@ grub_linux_unload (void)
- }
+diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+index 34b67a705fbc..7f3170abc887 100644
+--- a/grub-core/disk/cryptodisk.c
++++ b/grub-core/disk/cryptodisk.c
+@@ -1478,12 +1478,22 @@ luks_script_get (grub_size_t *sz)
+   *sz = 0;
  
- #if !defined(__i386__) && !defined(__x86_64__)
-+#if defined (__arm__)
- /*
-  * As per linux/Documentation/arm/Booting
-  * ARM initrd needs to be covered by kernel linear mapping,
-  * so place it in the first 512MB of DRAM.
-- *
-+ */
-+#define INITRD_MAX_ADDRESS_OFFSET (512U * 1024 * 1024)
-+#elif defined (__aarch64__)
-+/*
-  * As per linux/Documentation/arm64/booting.txt
-  * ARM64 initrd needs to be contained entirely within a 1GB aligned window
-  * of up to 32GB of size that covers the kernel image as well.
-  * Since the EFI stub loader will attempt to load the kernel near start of
-  * RAM, place the buffer in the first 32GB of RAM.
-  */
--#ifdef __arm__
--#define INITRD_MAX_ADDRESS_OFFSET (512U * 1024 * 1024)
--#else /* __aarch64__ */
- #define INITRD_MAX_ADDRESS_OFFSET (32ULL * 1024 * 1024 * 1024)
-+#elif defined (__ia64__) || defined (__riscv) || defined (__loongarch_lp64)
-+/*
-+ * There has been no investigation into constraints on the initrd address
-+ * for these platforms. Allow all the available address space for now.
-+ */
-+#define INITRD_MAX_ADDRESS_OFFSET GRUB_EFI_MAX_USABLE_ADDRESS
-+#else
-+#error "Unknown INITRD_MAX_ADDRESS_OFFSET for architecture"
- #endif
+   for (i = cryptodisk_list; i != NULL; i = i->next)
+-    if (grub_strcmp (i->modname, "luks") == 0)
++    if (grub_strcmp (i->modname, "luks") == 0 ||
++	grub_strcmp (i->modname, "luks2") == 0)
+       {
+-	size += sizeof ("luks_mount ");
++	size += grub_strlen (i->modname);
++	size += sizeof ("_mount");
+ 	size += grub_strlen (i->uuid);
+ 	size += grub_strlen (i->cipher->cipher->name);
+-	size += 54;
++	/*
++	 * Add space in the line for (in order) spaces, cipher mode, cipher IV
++	 * mode, sector offset, sector size and the trailing newline. This is
++	 * an upper bound on the size of this data. There are 16 extra bytes
++	 * in an earlier version of this code that are unaccounted for. It is
++	 * left in the calculations in case it is needed. At worst, its short-
++	 * lived wasted space.
++	 */
++	size += 5 + 5 + 8 + 20 + 5 + 1 + 16;
+ 	if (i->essiv_hash)
+ 	  size += grub_strlen (i->essiv_hash->name);
+ 	size += i->keysize * 2;
+@@ -1496,16 +1506,18 @@ luks_script_get (grub_size_t *sz)
+   ptr = ret;
  
- /*
+   for (i = cryptodisk_list; i != NULL; i = i->next)
+-    if (grub_strcmp (i->modname, "luks") == 0)
++    if (grub_strcmp (i->modname, "luks") == 0 ||
++	grub_strcmp (i->modname, "luks2") == 0)
+       {
+ 	unsigned j;
+ 	const char *iptr;
+-	ptr = grub_stpcpy (ptr, "luks_mount ");
++	ptr = grub_stpcpy (ptr, i->modname);
++	ptr = grub_stpcpy (ptr, "_mount ");
+ 	ptr = grub_stpcpy (ptr, i->uuid);
+ 	*ptr++ = ' ';
+-	grub_snprintf (ptr, 21, "%" PRIuGRUB_UINT64_T " ", i->offset_sectors);
+-	while (*ptr)
+-	  ptr++;
++	ptr += grub_snprintf (ptr, 21, "%" PRIxGRUB_OFFSET " ",
++			      i->offset_sectors);
++	ptr += grub_snprintf (ptr, 7, "%u ", 1 << i->log_sector_size);
+ 	for (iptr = i->cipher->cipher->name; *iptr; iptr++)
+ 	  *ptr++ = grub_tolower (*iptr);
+ 	switch (i->mode)
 -- 
 2.34.1
 
