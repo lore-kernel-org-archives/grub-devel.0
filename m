@@ -1,77 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qJ3da-0001fW-TC
-	for mharc-grub-devel@gnu.org; Mon, 10 Jul 2023 23:02:02 -0400
+	id 1qJ49p-0000kr-Sb
+	for mharc-grub-devel@gnu.org; Mon, 10 Jul 2023 23:35:23 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qJ3dZ-0001fB-Kk
- for grub-devel@gnu.org; Mon, 10 Jul 2023 23:02:01 -0400
-Received: from mail-vk1-xa32.google.com ([2607:f8b0:4864:20::a32])
+ (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
+ id 1qJ49g-0000hc-Cd
+ for grub-devel@gnu.org; Mon, 10 Jul 2023 23:35:13 -0400
+Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qJ3dY-0006T8-7T
- for grub-devel@gnu.org; Mon, 10 Jul 2023 23:02:01 -0400
-Received: by mail-vk1-xa32.google.com with SMTP id
- 71dfb90a1353d-47fb52612b7so68605e0c.2
- for <grub-devel@gnu.org>; Mon, 10 Jul 2023 20:01:59 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
+ id 1qJ49c-0006k4-Sb
+ for grub-devel@gnu.org; Mon, 10 Jul 2023 23:35:12 -0400
+Received: by mail-wr1-x42a.google.com with SMTP id
+ ffacd0b85a97d-31441bc0092so5131759f8f.1
+ for <grub-devel@gnu.org>; Mon, 10 Jul 2023 20:35:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1689044519;
- x=1691636519; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=5FO+wY8NWwo5fek6Ajlvv602mqY7aoSlCKP+iAi3jUQ=;
- b=xFaEZkVj6wobB9THtsLFz4MwClH0mCtCCusI55uRL49MfA626eb5i88bc+ltDwXJgT
- zbv2PtPHcVUaBNPlhQDk50CdlB9OGXtQ9kMVeV39jQrc27g1CMlNXplYExxKb/BpNAi5
- g2id6+jRF6yJlbLEiuRLW1CJPhoABWKmM43AsPlv39KpNWlDvVgfNLQe10Axf+4xFHj5
- fV3oDE3uLGJw6xW1Mtoqp55BZ8Rk87skBXm6CAtZSAB/Kh4Tp9eGAsjA8+xROO6dK9p/
- HRIkLZQkHCfGvwZB7wn/FaDCQSVZLWbANvsJE3FK/UGS3cccwx9YTTbOtdYlBExAPscW
- 2EZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1689044519; x=1691636519;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ d=gmail.com; s=20221208; t=1689046505; x=1691638505;
+ h=in-reply-to:content-disposition:mime-version:references
+ :mail-followup-to:message-id:subject:cc:to:from:date:from:to:cc
  :subject:date:message-id:reply-to;
- bh=5FO+wY8NWwo5fek6Ajlvv602mqY7aoSlCKP+iAi3jUQ=;
- b=cuSoexf8zk13o2o02bqohSWhyeRAq4W9yH4iTvyU1j9rAeJ6O5Ktq99ehxDUpDcPzm
- /ZMcYT/Hm5TDV/Y7d4AJLx+hpeT0raDAsGpIXSPF5YBYCK9eBt4LaVGF2paws/V+LVdc
- VEV/Fe3ueCkjwW1NCj77N/5GYvskDcmTXjq9Fp09EC3ax42lV9eouKPC5JHsQA9Di68U
- Th7gLshFJ1joqEL/+thwsFW3JcIn5Ng11oHOp9ki7EkwKEnvKY4E1TsCjPgXzetkLx0T
- JsGtqmXBEsHmFE0iEJmFtN0uOcpOEdMviLXaalGCgMvPz1XKRhP6MsgIeBs1I31LPQs2
- 4ZIA==
-X-Gm-Message-State: ABy/qLZb2smclZMXrEGsOwABeTsasuHksMcjK8xYRp0RKzXsUbf1CCoJ
- CLJk9H6QgsezxCLFC20S/9B806P6y9JOuIq1zSE=
-X-Google-Smtp-Source: APBJJlGCLS9Kp1c5DtZw4z/dj/w1dp66k0o3S8oTFbRBHcqWKWjXq5zulnbrW+0Se0YsTWvVojBePA==
-X-Received: by 2002:a67:ff91:0:b0:443:8eab:c664 with SMTP id
- v17-20020a67ff91000000b004438eabc664mr5978743vsq.13.1689044518976; 
- Mon, 10 Jul 2023 20:01:58 -0700 (PDT)
-Received: from localhost.localdomain ([37.218.244.249])
+ bh=r8lypEc5PpW7eTBMF/dd3nwqMgherEk/nAapZNdwCGM=;
+ b=qjxCRdEVWo8GnIGGXNGmVMxWHLJ9OlxpZMElZZk3yYiBBkU9cnCI7cNfn5FMMQg5XJ
+ YLbLfh1c/Spl/N4EkipW/4lTmRO0GlpZoXCHBbsZlZ4ZWQz7K0nECqfQifxvWZyurAy8
+ GJ0xrSBb5J6r7wygLL+YsD+hbxrSaX5ihlWeYOMzLz6HRpL02KKp8c27JgWS/oj4Vsbw
+ H4RKimEH5ogeH9iFq7eBTPeXBalhryJDYGnm5nGG2hT/Ym+M3oop9Gz4EFb7MgmiWk2r
+ kMrfiiJkwEIoXWzmo3IhnSjkNQL6aR0qNFEokHbIiOXTVEwmsRx0InJ2+oJNcvAn+dCo
+ nYFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20221208; t=1689046505; x=1691638505;
+ h=in-reply-to:content-disposition:mime-version:references
+ :mail-followup-to:message-id:subject:cc:to:from:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=r8lypEc5PpW7eTBMF/dd3nwqMgherEk/nAapZNdwCGM=;
+ b=DbTNv/CRptkEMG58p1213GqoPYcHnCEz6stqtN+8x6r8KmUs3X8NHk+RB62xwLssiw
+ YZ/vY5TJG2StPzxolYyw8DIeUwnqJYQ3FS9sLdQknFp1PQI3Ewjj/oY9EOjbBoNQwgrD
+ 8ySpoksZjkjDvcJFbhD7fl7Bjh9los39h8KMemhVOchzQsBycyxwRmdRk+X7oOFhQSiI
+ rtpEEPYmw1HuQOWNyX8HVMCHupBPc3AWsRs01aJl28hGvsPvxhlJ9FlSTRX5/QhTrVRy
+ FxvsAMn23apyEqw4prihKvjNRRdDoc+AiOuH6NAYyT+Z0z8sJqRU7xi+FcC1ZrlUv9u0
+ 3P8Q==
+X-Gm-Message-State: ABy/qLZOJuKFNyaajgy/ZRIjC6lWzEt25GorVsPtRyXCzsInR4VA670V
+ cgIwnIySOT7xHSzb01Dpg+kaSy1Cvls=
+X-Google-Smtp-Source: APBJJlHSl3EzSHwTee4SICXSGaz5+vI/rve1+lL0uZsvMcfgweXAm7XMrk7MWlEBhNe06AFH04S59g==
+X-Received: by 2002:adf:d08a:0:b0:314:f18:bc66 with SMTP id
+ y10-20020adfd08a000000b003140f18bc66mr12235348wrh.68.1689046504491; 
+ Mon, 10 Jul 2023 20:35:04 -0700 (PDT)
+Received: from dj3ntoo (140.sub-75-226-201.myvzw.com. [75.226.201.140])
  by smtp.gmail.com with ESMTPSA id
- w21-20020ab055d5000000b00789a6c15851sm114480uaa.13.2023.07.10.20.01.57
+ t16-20020a5d49d0000000b003143bb5ecd5sm985355wrs.69.2023.07.10.20.35.02
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 10 Jul 2023 20:01:58 -0700 (PDT)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <dkiper@net-space.pl>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 4/4] tests/util/grub-shell-luks-tester: Allow
- GRUB_SHELL_LUKS_DEFAULT_DEBUG and GRUB_TEST_DEFAULT_DEBUG to specify the
- debug level to grub-shell
-Date: Mon, 10 Jul 2023 22:01:19 -0500
-Message-Id: <a09b7a386c00c06c861af24eb9a5c55a42536b3f.1689044372.git.development@efficientek.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cover.1689044372.git.development@efficientek.com>
-References: <cover.1689044372.git.development@efficientek.com>
+ Mon, 10 Jul 2023 20:35:03 -0700 (PDT)
+Date: Mon, 10 Jul 2023 22:34:58 -0500
+From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH v3] docs: Add missing assumption
+Message-ID: <ZKzN4mrRY6wcr9IM@dj3ntoo>
+Mail-Followup-To: Glenn Washburn <development@efficientek.com>,
+ grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+References: <20230710171448.1450168-1-development@efficientek.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a32;
- envelope-from=development@efficientek.com; helo=mail-vk1-xa32.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature"; boundary="90RYy2tk49XjcdF0"
+Content-Disposition: inline
+In-Reply-To: <20230710171448.1450168-1-development@efficientek.com>
+Received-SPF: pass client-ip=2a00:1450:4864:20::42a;
+ envelope-from=xxc3ncoredxx@gmail.com; helo=mail-wr1-x42a.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -84,36 +84,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 11 Jul 2023 03:02:01 -0000
+X-List-Received-Date: Tue, 11 Jul 2023 03:35:14 -0000
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- tests/util/grub-shell-luks-tester.in | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/tests/util/grub-shell-luks-tester.in b/tests/util/grub-shell-luks-tester.in
-index 18920619a10a..850a20d6a7a8 100644
---- a/tests/util/grub-shell-luks-tester.in
-+++ b/tests/util/grub-shell-luks-tester.in
-@@ -37,6 +37,8 @@ keyfile_offset=
- keyfile_size=
- KEYFILE_SIZE_MAX=4096
- 
-+debug="${GRUB_SHELL_LUKS_DEFAULT_DEBUG:-$GRUB_TEST_DEFAULT_DEBUG}"
-+
- # Usage: usage
- # Print the usage.
- usage () {
-@@ -350,7 +352,7 @@ if [ -n "$detached_header" ]; then
- fi
- 
- # Run the test in grub-shell
--@builddir@/grub-shell ${debug:+--debug} $grub_shell_opts \
-+@builddir@/grub-shell ${debug:+--debug=$debug} $grub_shell_opts \
-     --modules="$modules" --qemu-opts="$qemuopts" \
-     --files="${grub_testvars}=${testvars}" "$testcase" \
-     >$testoutput
--- 
-2.34.1
+--90RYy2tk49XjcdF0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
+On Mon, Jul 10, 2023 at 12:14:48 -0500, Glenn Washburn wrote:
+> Also reword a prior sentence to be more clear.
+>=20
+> Fixes: 5a3d2b4742df (docs: Add debugging chapter to development documenta=
+tion)
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+> v3: Fix rebase merge error (scripts -> script)
+> v2: rebase
+> ---
+>  docs/grub-dev.texi | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+> index 0834ca562ad6..f7c944dc9e20 100644
+> --- a/docs/grub-dev.texi
+> +++ b/docs/grub-dev.texi
+> @@ -660,10 +660,11 @@ GDB is started from the @file{grub-core} directory =
+in the GRUB2 build
+>  directory. GRUB2 developers have made this more simple by including a GDB
+>  script which does much of the setup. This file is at @file{grub-core/gdb=
+_grub}
+>  in the build directory and is also installed via @command{make install}.
+> -If not building GRUB, the distribution may have a package which installs
+> +When using a pre-built GRUB, the distribution may have a package which i=
+nstalls
+>  this GDB script along with debug symbol binaries, such as Debian's
+> -@samp{grub-pc-dbg} package. The GDB script is intended to be used
+> -like so, assuming:
+> +@samp{grub-pc-dbg} package. The GDB script is intended to by used
+
+Aw man, it seems to have picked up the original "by" which was changed
+to "be". Looking back at v2 it was there as well, but I only commented
+on the "script/scripts" portion. My bad on that.
+
+Thanks for putting up with all these tiny changes. I've made sure to
+read over it multiple times. The next one should be the final one.
+
+- Oskari
+
+> +like so, assuming that @samp{/path/to/script} is the path to the directo=
+ry
+> +containing the gdb_grub script and debug symbol files:
+> =20
+>  @example
+>  cd $(dirname /path/to/script/gdb_grub)
+> --=20
+> 2.34.1
+>=20
+
+--90RYy2tk49XjcdF0
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCZKzN3QAKCRCp8he9GGIf
+Ef+dAPwPBW9Tg0kxXw1dUE3ZRVtLIp98uJaF7b+OhrUEjPkTBwEAz3wmcjVHBvRZ
+0IZxhza8yZI5wysmVdCEnd5IBbG85Ag=
+=3sRj
+-----END PGP SIGNATURE-----
+
+--90RYy2tk49XjcdF0--
 
