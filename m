@@ -1,47 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qJDZW-0006Cx-NK
-	for mharc-grub-devel@gnu.org; Tue, 11 Jul 2023 09:38:30 -0400
+	id 1qJGU4-0003Aa-Ed
+	for mharc-grub-devel@gnu.org; Tue, 11 Jul 2023 12:45:04 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <cyan@cyano.uk>) id 1qJDZV-0006Bd-BI
- for grub-devel@gnu.org; Tue, 11 Jul 2023 09:38:29 -0400
-Received: from jupiter.guys.cyano.uk ([45.63.120.176])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <cyan@cyano.uk>) id 1qJDZT-0001dS-47
- for grub-devel@gnu.org; Tue, 11 Jul 2023 09:38:28 -0400
-Message-ID: <84e90f38-bc75-3725-333e-a529fa60dfa1@cyano.uk>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cyano.uk; s=dkim;
- t=1689082639;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=i2tlz85CuZBw6C5xXos+0GQUjECQ0UOR49lrPOJDhZE=;
- b=s5IeYJSjZtbB4OP5sB6qOkQEu7QjNtkpqqtXtGck46Pnac2TJmaJZNvQ/tBlvlL7vYGxcS
- MbWSHkd+F41I5WhTdVAmuHEylKQcC+DMcSBiDgEPx29/4KhvVCqQFFf9CdIoupwX+uN0Nv
- admyIR5WHbHIVhLFr7jZeBvqiWFqduwhlNyyHlyG2JRFidYknd/ZjiytpDZeL4ZNndD06n
- AzgJodLqyGZfy1CspJE0n060uyEG5U0df67MN8yCJcueNXB8x+AzU72i5d97HrQQRLHHIK
- 02mMCtbV6Jrg8sIHlvRDPFOpR2eAFW3VPFJJMWSMbREVw2DzauetUf4nE7PJAg==
-Date: Tue, 11 Jul 2023 21:37:15 +0800
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qJGU1-0003AE-VE
+ for grub-devel@gnu.org; Tue, 11 Jul 2023 12:45:02 -0400
+Received: from mail-vk1-xa33.google.com ([2607:f8b0:4864:20::a33])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qJGTz-0005An-TL
+ for grub-devel@gnu.org; Tue, 11 Jul 2023 12:45:01 -0400
+Received: by mail-vk1-xa33.google.com with SMTP id
+ 71dfb90a1353d-47e4521e5baso2238626e0c.1
+ for <grub-devel@gnu.org>; Tue, 11 Jul 2023 09:44:59 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1689093899;
+ x=1691685899; 
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=qAJgjl17kbiN/REjNwrhx9Doov1Qtw9Sg8s2WvE8V1c=;
+ b=2MiUenJA3c/lwRYt1TNNN9UzvhuX4jE9qVYQzyBHz3cuQOn/dfPjy70VIGT2v9mbtV
+ yr4/w5h6wbpc8dS6eHNTg4OOYsQ7DzIwfqtkCw6lmdzyAD6zI4hzrSc7IplUulfKUCSI
+ ZFGIl4qA4Z82CBG41GfwTraEcicJdoogp++YosuHHF1DN2UzfXqMc/P37E4oFX/K68D3
+ AdM4qncaFY2DG4enqNcfMEVR2YN9P6qfrBXJ0kV34+EznrsW+a61yKWPVmGex9XI8lV/
+ pO1pJy/Fs6PgYwqIWwPivRwSG9lDr752xFIdB9OvbZSh1YEHSfSXksg/18l5/2bfYjJm
+ oj8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20221208; t=1689093899; x=1691685899;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=qAJgjl17kbiN/REjNwrhx9Doov1Qtw9Sg8s2WvE8V1c=;
+ b=BT8JcI7YCi+s+4MCzWLzaBbnD2CYVCiWzzK9xolEcCzKAtvldpJVxtdeAHhg48nU7g
+ ihcQYfGNQAcZcSvNoScQ3q1tQpx3R2XUDT2XB8mACC/8PGpRylY64Ez/2clKJKNxrwcY
+ lTB2yxdsMCPffI28EY0uEse4v8eEsaUhmKPlrsGtA6jswbobXUgWBM2MQr11OM7sYWtM
+ LzjG73j94w5TQARbJYpn6cnRuWk2K0lkHUNDkPf+cWnA1U6yhxrd16mPJkBkwEjrH0ET
+ xVRysgBRiPOux0ji2ymkTBMDbI14VgEQ0brBD1XCDZuqavWVz7CIP1MZEH2+Nl37e2Ze
+ jzaw==
+X-Gm-Message-State: ABy/qLYtiTN2XIeClb3K5xzyexjwIyPKE6nBe0dm5fQxLwBWqRZGnoHl
+ uoJXhfI2mQ8YJxOrPg+LgK9WEA==
+X-Google-Smtp-Source: APBJJlGVKn+PsxjWSJoOi88zBt3m1wJBM5S1dWIboskcBeKry+Rvvo5G0XYSKXD+eGAco2rDlTi+XA==
+X-Received: by 2002:a1f:59c4:0:b0:471:8ca7:88c3 with SMTP id
+ n187-20020a1f59c4000000b004718ca788c3mr8115806vkb.6.1689093898863; 
+ Tue, 11 Jul 2023 09:44:58 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
+ by smtp.gmail.com with ESMTPSA id
+ n20-20020ac5c894000000b00471ba5b8734sm260791vkl.48.2023.07.11.09.44.57
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 11 Jul 2023 09:44:58 -0700 (PDT)
+Date: Tue, 11 Jul 2023 11:44:52 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, dkiper@net-space.pl,
+ osteffen@redhat.com
+Subject: Re: [PATCH] util/grub.d/25_bli.in: fix shebang on unmerged-usr
+Message-ID: <20230711114452.368ade5d@crass-HP-ZBook-15-G2>
+In-Reply-To: <ZKzgz8PhpYaIArK0@dj3ntoo>
+References: <ZKzgz8PhpYaIArK0@dj3ntoo>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.37; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Subject: Re: How to detect the amount of RAM on non-EFI platforms?
-Content-Language: en-US
-To: grub-devel@gnu.org
-References: <a91129c1-d459-bcce-83c9-2ccf8e214e5e@cyano.uk>
-From: Cyan Yang <cyan@cyano.uk>
-In-Reply-To: <a91129c1-d459-bcce-83c9-2ccf8e214e5e@cyano.uk>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Authentication-Results: jupiter.guys.cyano.uk;
- auth=pass smtp.mailfrom=cyan@cyano.uk
-X-Spamd-Bar: /
-Received-SPF: pass client-ip=45.63.120.176; envelope-from=cyan@cyano.uk;
- helo=jupiter.guys.cyano.uk
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a33;
+ envelope-from=development@efficientek.com; helo=mail-vk1-xa33.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -55,31 +84,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 11 Jul 2023 13:38:29 -0000
+X-List-Received-Date: Tue, 11 Jul 2023 16:45:02 -0000
 
-Hi again,
+On Mon, 10 Jul 2023 23:55:43 -0500
+Oskari Pirhonen <xxc3ncoredxx@gmail.com> wrote:
 
-On 2023/7/11 10:08, Cyan via Grub-devel wrote:
-
-> static int
-> traverse_mmap_hook (grub_uint64_t addr, grub_uint64_t size, grub_memory_type_t type,
->                     void *data __attribute__ ((unused)))
-> {
->   total_mem_bytes += size;
-> }
+> On an unmerged-usr system, grub-mkconfig errors out with the following
+> error due to /usr/bin/sh not existing:
 > 
+> /usr/sbin/grub-mkconfig: /etc/grub.d/25_bli: /usr/bin/sh: bad interpreter: No such file or directory
+> 
+> Use a /bin/sh shebang to fix the error as well as match the other
+> existing files.
+> 
+> Signed-off-by: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+> ---
+>  util/grub.d/25_bli.in | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/util/grub.d/25_bli.in b/util/grub.d/25_bli.in
+> index 6e4538716..26e27a019 100644
+> --- a/util/grub.d/25_bli.in
+> +++ b/util/grub.d/25_bli.in
+> @@ -1,4 +1,4 @@
+> -#!/usr/bin/sh
+> +#! /bin/sh
+>  set -e
+>  
+>  # grub-mkconfig helper script.
 
-I discovered a huge problem in my hook function: missing a return at the end of the hook function.
-Without this return the hook function will execute only once. 
-And, regions with type GRUB_MEMORY_RESERVED should be skipped. So the hook function body should look like this:
+Reviewed-by: Glenn Washburn <development@efficientek.com>
 
-if (type != GRUB_MEMORY_RESERVED) {
-  total_mem_bytes += size;
-}
-return GRUB_ERR_NONE;
+Glenn
 
-After this change the result looks fine.
-
-Regards,
-Cinhi
 
