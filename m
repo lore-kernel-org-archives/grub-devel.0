@@ -1,50 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qK9QL-0001oD-Hp
-	for mharc-grub-devel@gnu.org; Thu, 13 Jul 2023 23:24:53 -0400
+	id 1qKC2f-0000xN-SI
+	for mharc-grub-devel@gnu.org; Fri, 14 Jul 2023 02:12:40 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <cyan@cyano.uk>) id 1qK9QJ-0001o3-ME
- for grub-devel@gnu.org; Thu, 13 Jul 2023 23:24:51 -0400
-Received: from jupiter.guys.cyano.uk ([45.63.120.176])
+ (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
+ id 1qKC2V-0000td-7K
+ for grub-devel@gnu.org; Fri, 14 Jul 2023 02:12:29 -0400
+Received: from smtp-relay-canonical-1.canonical.com ([185.125.188.121])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <cyan@cyano.uk>) id 1qK9QH-0008NJ-So
- for grub-devel@gnu.org; Thu, 13 Jul 2023 23:24:51 -0400
-Message-ID: <812cd4da-9b3b-edbe-23e4-208bb4b5d926@cyano.uk>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cyano.uk; s=dkim;
- t=1689305020;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=FpbEBaD0NCDmm35R62zR+GT6OcUR/07Du6LaQDVyHX8=;
- b=QFic6Tp7zq710aLt7jLbElY4Ir9c/cKxxwMGegaipS91W2mKrGDOfWIBjBQCcknr+TVKCb
- nB18uxl9KI5nt63Utq98dxhWV3rpAFdSVSIWe2c6BV8N34F/4UTWsivO2SUjJfPv9miD3I
- fQnPmho1ZzfyyTQZEd+yIm861W3b1N6o8pkTi9CArrT8U0R4O6QndDhW7hsMDB8qVpZBPc
- nK5we1rPzjRF24knSBkuDGoctMqsuHV1egoqK1XHp9I1zctdjfYRw+opb8gU7zxvGE8Kt0
- RQHWs9PelLY9Qs6W5bSfc3PZNXxoslZg7uKYXzy8GGITOBstDwVVZQn+Q3aU7w==
-Date: Fri, 14 Jul 2023 11:23:31 +0800
+ (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
+ id 1qKC2L-0006M6-Tq
+ for grub-devel@gnu.org; Fri, 14 Jul 2023 02:12:26 -0400
+Received: from LT2ubnt.fritz.box (ip-084-119-033-219.um24.pools.vodafone-ip.de
+ [84.119.33.219])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-canonical-1.canonical.com (Postfix) with ESMTPSA id 5D65F3F16F; 
+ Fri, 14 Jul 2023 06:12:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1689315134;
+ bh=BX3BgxnCQt9gb/woZlFLHEG0RJMoD9vr+rUXfoEKRvw=;
+ h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
+ b=W2fxDRLTSPWa5rZgkVhG5w7PZgSQms/a8gAkiTvVcf9L7AhIzvpzBi4yul13QkReH
+ pUqatlBnhKoV9d1vHGAy2nzaT67YOmReBuxpT2pgRmmCNhZo2vWehOumeoj/AbHy1s
+ eoqzTjyZGHsIO6iGGW04WUOcanTT57Ve98VqaO9+9LZVmCRwroPQy7/cfb+v8+5Jml
+ oEPj85SVTkGoSDwY7oIYxc9vsNF7df+c2Bks2jcz9CP1wJf4gz+mRT59jrMzsabplZ
+ EKv56aqXoUwOaiJfVEX26Qz7YY+FC/A3or6P/yONq54VmVk8XNGWuDED4pfq5KCp6/
+ O64jSfdbl7ARQ==
+From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: GRUB development <grub-devel@gnu.org>,
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Subject: [PATCH 1/1] commands/efi/lsefisystab: human readable revision
+Date: Fri, 14 Jul 2023 08:12:30 +0200
+Message-Id: <20230714061230.226382-1-heinrich.schuchardt@canonical.com>
+X-Mailer: git-send-email 2.40.1
 MIME-Version: 1.0
-Subject: Re: How to detect the amount of RAM on non-EFI platforms?
-Content-Language: en-US
-To: grub-devel@gnu.org
-References: <a91129c1-d459-bcce-83c9-2ccf8e214e5e@cyano.uk>
- <84e90f38-bc75-3725-333e-a529fa60dfa1@cyano.uk>
- <20230713183845.fdijjaxm4vqdnmjj@tomti.i.net-space.pl>
-From: Cyan <cyan@cyano.uk>
-In-Reply-To: <20230713183845.fdijjaxm4vqdnmjj@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Authentication-Results: jupiter.guys.cyano.uk;
- auth=pass smtp.mailfrom=cyan@cyano.uk
-X-Spamd-Bar: /
-Received-SPF: pass client-ip=45.63.120.176; envelope-from=cyan@cyano.uk;
- helo=jupiter.guys.cyano.uk
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=185.125.188.121;
+ envelope-from=heinrich.schuchardt@canonical.com;
+ helo=smtp-relay-canonical-1.canonical.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -57,62 +60,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Jul 2023 03:24:51 -0000
+X-List-Received-Date: Fri, 14 Jul 2023 06:12:31 -0000
 
-Hi Daniel,
+Print the UEFI specification revision in human readable form, e.g.
+2.10 instead of 00020064 and 2.3.1 instead of 0002001f.
 
-On 7/14/23 02:38, Daniel Kiper wrote:
-> On Tue, Jul 11, 2023 at 09:37:15PM +0800, Cyan Yang via Grub-devel wrote:
->
-> You are mixing enum and int types. The function should return 0 here.
->
+See UEFI 2.10 specification, chapter 4.2.1 EFI_TABLE_HEADER
 
-Yes, the hook function should return zero instead of enum vaule
-GRUB_ERR_NONE.
+Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+---
+ grub-core/commands/efi/lsefisystab.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
+diff --git a/grub-core/commands/efi/lsefisystab.c b/grub-core/commands/efi/lsefisystab.c
+index 79ccee12a..ffb24fc3b 100644
+--- a/grub-core/commands/efi/lsefisystab.c
++++ b/grub-core/commands/efi/lsefisystab.c
+@@ -64,12 +64,18 @@ grub_cmd_lsefisystab (struct grub_command *cmd __attribute__ ((unused)),
+ 		      char **args __attribute__ ((unused)))
+ {
+   const grub_efi_system_table_t *st = grub_efi_system_table;
++  const grub_efi_uint32_t major_rev = st->hdr.revision >> 16;
++  const grub_efi_uint32_t minor_rev_upper = (st->hdr.revision & 0xffff) / 10;
++  const grub_efi_uint32_t minor_rev_lower = (st->hdr.revision & 0xffff) % 10;
+   grub_efi_configuration_table_t *t;
+   unsigned int i;
+ 
+   grub_printf ("Address: %p\n", st);
+-  grub_printf ("Signature: %016" PRIxGRUB_UINT64_T " revision: %08x\n",
+-	       st->hdr.signature, st->hdr.revision);
++  grub_printf ("Signature: %016" PRIxGRUB_UINT64_T " revision: %u.%u",
++	       st->hdr.signature, major_rev, minor_rev_upper);
++  if (minor_rev_lower)
++     grub_printf (".%u", minor_rev_lower);
++  grub_printf ("\n");
+   {
+     char *vendor;
+     grub_uint16_t *vendor_utf16;
+-- 
+2.40.1
 
-> Anyway, I think it would be nice if you could upstream this module.
-> Potentially other people may find it useful.
->
-
-Thanks for the suggestion, and yes I was planning to upstream this
-module. However, a serious issue have been discovered during the initial
-test, made me concerning that this way of presenting the amount of
-physical memory should not be considered as the primary way:
-
-When running on a VM it did not report the real amount of system memory.
-A few hundred KiB of memory was left undetected, probably reserved by
-firmware or hardware.
-
-Here's an example, on a Virtualbox VM:
-
-grub> phymem
-The total system memory is 8191 MiB (8589539328 bytes).
-
-while allocated RAM for the VM is 8192MiB (8589934592 Bytes).
-
-Users usually expect the real amount, which should be a multiple of e.g.
-2MiB or even bigger. My code[1] is currently rounding the result to the
-closest multiple of 2MiB or 128MiB, which depends on platform. The
-number is totally an assumption, and there's a chance that some systems
-can reserve more than that.
-
-So basically there are two options:
-
-1. We detect the amount of system memory by traversing the GRUB memory
-map, return it as is, do not process the result. Downside of this is,
-that users who write scripts should pay attention to the possible
-"cutout", to avoid using a multiple of 1MiB while doing comparisons:
-
-# This should be avoided if we choose the first option
-if [ $total_mem -lt 8192 ] ; then
-	
-2. Provide a more accurate way of detecting the amount of physical
-memory. Downside of this is there will be more code to write, and more
-lot more work to do, as the detection logic probably is platform dependent.
-
-Thanks,
-Cinhi
-
-[1]: https://github.com/AOSC-Dev/grub/tree/grub-2.06-aosc
 
