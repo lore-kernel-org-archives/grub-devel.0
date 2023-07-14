@@ -1,65 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qKJPY-0005o9-AX
-	for mharc-grub-devel@gnu.org; Fri, 14 Jul 2023 10:04:44 -0400
+	id 1qKPSv-0000D2-Dp
+	for mharc-grub-devel@gnu.org; Fri, 14 Jul 2023 16:32:37 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qKJPV-0005nn-H1
- for grub-devel@gnu.org; Fri, 14 Jul 2023 10:04:41 -0400
-Received: from mail-io1-xd36.google.com ([2607:f8b0:4864:20::d36])
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qKPSt-0000Ct-Rr
+ for grub-devel@gnu.org; Fri, 14 Jul 2023 16:32:35 -0400
+Received: from mail-ua1-x92c.google.com ([2607:f8b0:4864:20::92c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qKJPT-0002PJ-Q0
- for grub-devel@gnu.org; Fri, 14 Jul 2023 10:04:41 -0400
-Received: by mail-io1-xd36.google.com with SMTP id
- ca18e2360f4ac-783549ef058so72736039f.2
- for <grub-devel@gnu.org>; Fri, 14 Jul 2023 07:04:39 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qKPSr-0006Bl-N6
+ for grub-devel@gnu.org; Fri, 14 Jul 2023 16:32:35 -0400
+Received: by mail-ua1-x92c.google.com with SMTP id
+ a1e0cc1a2514c-791a0651fa3so859542241.0
+ for <grub-devel@gnu.org>; Fri, 14 Jul 2023 13:32:32 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1689343478; x=1691935478;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=pZYEu5j30f57vfgf4FWL4vfBfFDgp1Z+9MTpITno44E=;
- b=nGO5rhffY2/WpgErmGHjHfgLNNfuTQmdetIA11TDsF5xzRQ2F3HUTRwduGD2j5K76/
- iGbz6KPc0Dg8GziCmJ6mgf1lO/q5A1eCP2Kjh5W4VE4HqD2Ttk6eNQfJTC3H2vu5lczB
- UOYfR8FvjR5EA0P/Jt8rq085cZ8dzrTcZt8EBLah07QrqEfwroPQ1gixyehEe4ZpB0r7
- EISpNqW/VAkvs+qNCHgDylo25eNaOFZSUMhdnzOuSR81a5qS0OoZuP3B8qYwW1piNhhc
- NkK73RQgMy29bqeV6CPRPoIE5Ns+3Xy5F0QmIaqZxF/SZQgZMdDJJXtmYoO+sfjVcgru
- pUSw==
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1689366750;
+ x=1691958750; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=f5Kp5wdRB0/YrpJiBpkngtAz3wSBt83rYSKIgpEhsF8=;
+ b=oj0C3oHJvGebH4Tv3HgDT43eNCH9Piczq4nbqZ78pAsuqcWLLFC8VN1LlTEg0DBGYk
+ 5En/9kmQ+nBGRVq70j2AVfdAlHk90Bb5Et+AmzBmKCSU95IWGMWn9N0sRmoqoLi05Cj8
+ zR7TFDPGjJW+/EunDdAsG7i7sqDa7ytll2gLW1tJ0ef8H6B6B5VTJAMofNy6GTLQh3sK
+ YoSMA/I9dhR/RXc7fh64Rc4Ig/dO8Ty3v7GV3r2jHsmK4aNSSeon0+cJGufMCawgv5kE
+ 4BzCV4tA8SPMUfRhcgoPZo6Qe/W5LD1G0p6lCKw49a0suLJSubsbyDYdHAhbgYiKWa1p
+ 2uqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1689343478; x=1691935478;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=pZYEu5j30f57vfgf4FWL4vfBfFDgp1Z+9MTpITno44E=;
- b=T309ww+EaxWARD4RzzOkQKkRKbL3h2gKBXOEWo04IXgdxqyrNQ8QiQE13pmoNK7Njm
- PCDjAZCvcq5Y4DF5xg2bZ/NhH07kW02WxsAxrRSS9zMBtvlplDgh3CbXzjgEiV/DVJZx
- Zsgdx/uy9Nb19HuonfhCzB2h4xSjJUOUqu4MTAt1X0HK5EKT+2G9njNGVc72qaCPZTU9
- 9WdqHvhAE6ZD0ShiARme9jkXe/xfnH5Tq05K3RVYqLV6nSPyLXPb57VS+A1GeIz3UDX4
- QAAl27Q55aFNQMrdTHBw5/41NeCfg0IQl9QQBA9q51oMcXs7OeCa0kn2CUmewiiQQgE3
- 1EOg==
-X-Gm-Message-State: ABy/qLZe+XEXV5Qfrl7919JzlHPf8PlTVLp5c9cg7ZDn+iErdUh12dgC
- wt/3j/elAse/JzbjGZTvhC0OBoB2fahvBpKjmgN8cFsYd+GJIA==
-X-Google-Smtp-Source: APBJJlEiYH1TiK3dQDvU86yvllnEPK9g7hkXG6+DOEkHvjftcK8uQICD72/0yBH+2yqEe8ROOIVtzk+bIszM6CJlRIo=
-X-Received: by 2002:a6b:760e:0:b0:786:7100:72de with SMTP id
- g14-20020a6b760e000000b00786710072demr4748777iom.16.1689343478081; Fri, 14
- Jul 2023 07:04:38 -0700 (PDT)
+ d=1e100.net; s=20221208; t=1689366750; x=1691958750;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=f5Kp5wdRB0/YrpJiBpkngtAz3wSBt83rYSKIgpEhsF8=;
+ b=dKOh8ljhX4KugjEF6Uapjw1Qi5QH4mBOun5xeGImLdFIS6JH7adFVZ5IvbTGBVMUCn
+ PErJTpIhSg7Dje24a2/IiNCEjLHZC2xiaLjaShTSrbaYIoV/QRttZjFFKdFHbxTcKUYr
+ coyj6GedRwPubcI2LzJUCSv/CmF22dOvIRZQZUrxot9QDiCu5jK5Cedrw/+FQk8McR0F
+ QphI4jZuxr+XibJb4LVJe+2xWo7KaUjSjtg1rbdzSsBMBkyHZaALr8Ya5NpRmXJbOSXQ
+ 6yT9BQnVTb3xRUsHJphIvALawOYykWt7C55zd+BOP2EEFeni9B0U2dha3aWAJNnJQjUi
+ SaZQ==
+X-Gm-Message-State: ABy/qLZDb/TkbAX+EptvSqRkwR47DXDM4EmlIhIVS2wdtzO9DMNlZYQu
+ uE5EPHOpJIAhXT3VIb2EHdJ+roGyczwDg0s5RHWFnQ==
+X-Google-Smtp-Source: APBJJlGy69uuaeC3gdP4HmosftfdLC5yiscjj6NhcZlMNJEdzUuBVtPcnlKkgbZ4z8GXatkxwRfpPg==
+X-Received: by 2002:a67:f9c3:0:b0:443:6cba:b1b0 with SMTP id
+ c3-20020a67f9c3000000b004436cbab1b0mr3967715vsq.19.1689366750472; 
+ Fri, 14 Jul 2023 13:32:30 -0700 (PDT)
+Received: from localhost.localdomain ([199.58.83.12])
+ by smtp.gmail.com with ESMTPSA id
+ d1-20020a0cdb01000000b0063659410b04sm4178615qvk.107.2023.07.14.13.32.28
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 14 Jul 2023 13:32:29 -0700 (PDT)
+From: Glenn Washburn <development@efficientek.com>
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Glenn Washburn <development@efficientek.com>
+Subject: [PATCH] acpi: Use options enum to index command options
+Date: Fri, 14 Jul 2023 15:32:04 -0500
+Message-Id: <20230714203204.1778539-1-development@efficientek.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-References: <a91129c1-d459-bcce-83c9-2ccf8e214e5e@cyano.uk>
- <84e90f38-bc75-3725-333e-a529fa60dfa1@cyano.uk>
- <20230713183845.fdijjaxm4vqdnmjj@tomti.i.net-space.pl>
- <812cd4da-9b3b-edbe-23e4-208bb4b5d926@cyano.uk>
-In-Reply-To: <812cd4da-9b3b-edbe-23e4-208bb4b5d926@cyano.uk>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 14 Jul 2023 16:04:27 +0200
-Message-ID: <CAEaD8JMGjvm4A0J2PiKfg-4SRY+SFCTyzWDbaiy-0a_tyKn2tw@mail.gmail.com>
-Subject: Re: How to detect the amount of RAM on non-EFI platforms?
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="000000000000ea2dfa060072ed9c"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::d36;
- envelope-from=phcoder@gmail.com; helo=mail-io1-xd36.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::92c;
+ envelope-from=development@efficientek.com; helo=mail-ua1-x92c.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -73,172 +79,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Jul 2023 14:04:42 -0000
+X-List-Received-Date: Fri, 14 Jul 2023 20:32:36 -0000
 
---000000000000ea2dfa060072ed9c
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ grub-core/commands/acpi.c | 46 +++++++++++++++++++++++++--------------
+ 1 file changed, 30 insertions(+), 16 deletions(-)
 
-Le ven. 14 juil. 2023, 05:25, Cyan via Grub-devel <grub-devel@gnu.org> a
-=C3=A9crit :
+diff --git a/grub-core/commands/acpi.c b/grub-core/commands/acpi.c
+index 1c034463cf0f..31fc60e2cb26 100644
+--- a/grub-core/commands/acpi.c
++++ b/grub-core/commands/acpi.c
+@@ -38,6 +38,20 @@
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
++enum
++  {
++    OPTION_EXCLUDE,
++    OPTION_LOAD_ONLY,
++    OPTION_V1,
++    OPTION_V2,
++    OPTION_OEMID,
++    OPTION_OEMTABLE,
++    OPTION_OEMTABLEREV,
++    OPTION_OEMTABLECREATOR,
++    OPTION_OEMTABLECREATORREV,
++    OPTION_NO_EBDA
++  };
++
+ static const struct grub_arg_option options[] = {
+   {"exclude", 'x', 0,
+    N_("Don't load host tables specified by comma-separated list."),
+@@ -497,14 +511,14 @@ grub_cmd_acpi (struct grub_extcmd_context *ctxt, int argc, char **args)
+       /* RSDT consists of header and an array of 32-bit pointers. */
+       struct grub_acpi_table_header *rsdt;
+ 
+-      exclude = state[0].set ? grub_strdup (state[0].arg) : 0;
++      exclude = state[OPTION_EXCLUDE].set ? grub_strdup (state[OPTION_EXCLUDE].arg) : 0;
+       if (exclude)
+ 	{
+ 	  for (ptr = exclude; *ptr; ptr++)
+ 	    *ptr = grub_tolower (*ptr);
+ 	}
+ 
+-      load_only = state[1].set ? grub_strdup (state[1].arg) : 0;
++      load_only = state[OPTION_EXCLUDE].set ? grub_strdup (state[OPTION_EXCLUDE].arg) : 0;
+       if (load_only)
+ 	{
+ 	  for (ptr = load_only; *ptr; ptr++)
+@@ -612,26 +626,26 @@ grub_cmd_acpi (struct grub_extcmd_context *ctxt, int argc, char **args)
+     }
+ 
+   /* Does user specify versions to generate? */
+-  if (state[2].set || state[3].set)
++  if (state[OPTION_V1].set || state[OPTION_V2].set)
+     {
+-      rev1 = state[2].set;
+-      if (state[3].set)
++      rev1 = state[OPTION_V1].set;
++      if (state[OPTION_V2].set)
+ 	rev2 = rev2 ? : 2;
+       else
+ 	rev2 = 0;
+     }
+ 
+   /* Does user override root header information? */
+-  if (state[4].set)
+-    grub_strncpy (root_oemid, state[4].arg, sizeof (root_oemid));
+-  if (state[5].set)
+-    grub_strncpy (root_oemtable, state[5].arg, sizeof (root_oemtable));
+-  if (state[6].set)
+-    root_oemrev = grub_strtoul (state[6].arg, 0, 0);
+-  if (state[7].set)
+-    grub_strncpy (root_creator_id, state[7].arg, sizeof (root_creator_id));
+-  if (state[8].set)
+-    root_creator_rev = grub_strtoul (state[8].arg, 0, 0);
++  if (state[OPTION_OEMID].set)
++    grub_strncpy (root_oemid, state[OPTION_OEMID].arg, sizeof (root_oemid));
++  if (state[OPTION_OEMTABLE].set)
++    grub_strncpy (root_oemtable, state[OPTION_OEMTABLE].arg, sizeof (root_oemtable));
++  if (state[OPTION_OEMTABLEREV].set)
++    root_oemrev = grub_strtoul (state[OPTION_OEMTABLEREV].arg, 0, 0);
++  if (state[OPTION_OEMTABLECREATOR].set)
++    grub_strncpy (root_creator_id, state[OPTION_OEMTABLECREATOR].arg, sizeof (root_creator_id));
++  if (state[OPTION_OEMTABLECREATORREV].set)
++    root_creator_rev = grub_strtoul (state[OPTION_OEMTABLECREATORREV].arg, 0, 0);
+ 
+   /* Load user tables */
+   for (i = 0; i < argc; i++)
+@@ -747,7 +761,7 @@ grub_cmd_acpi (struct grub_extcmd_context *ctxt, int argc, char **args)
+   acpi_tables = 0;
+ 
+ #if defined (__i386__) || defined (__x86_64__)
+-  if (! state[9].set)
++  if (! state[OPTION_NO_EBDA].set)
+     {
+       grub_err_t err;
+       err = grub_acpi_create_ebda ();
+-- 
+2.34.1
 
-> Hi Daniel,
->
-> On 7/14/23 02:38, Daniel Kiper wrote:
-> > On Tue, Jul 11, 2023 at 09:37:15PM +0800, Cyan Yang via Grub-devel wrot=
-e:
-> >
-> > You are mixing enum and int types. The function should return 0 here.
-> >
->
-> Yes, the hook function should return zero instead of enum vaule
-> GRUB_ERR_NONE.
->
->
-> > Anyway, I think it would be nice if you could upstream this module.
-> > Potentially other people may find it useful.
-> >
->
-> Thanks for the suggestion, and yes I was planning to upstream this
-> module. However, a serious issue have been discovered during the initial
-> test, made me concerning that this way of presenting the amount of
-> physical memory should not be considered as the primary way:
->
-> When running on a VM it did not report the real amount of system memory.
-> A few hundred KiB of memory was left undetected, probably reserved by
-> firmware or hardware.
->
-> Here's an example, on a Virtualbox VM:
->
-> grub> phymem
-> The total system memory is 8191 MiB (8589539328 bytes).
->
-> while allocated RAM for the VM is 8192MiB (8589934592 Bytes).
->
-> Users usually expect the real amount, which should be a multiple of e.g.
-> 2MiB or even bigger. My code[1] is currently rounding the result to the
-> closest multiple of 2MiB or 128MiB, which depends on platform. The
-> number is totally an assumption, and there's a chance that some systems
-> can reserve more than that.
->
-> So basically there are two options:
->
-> 1. We detect the amount of system memory by traversing the GRUB memory
-> map, return it as is, do not process the result. Downside of this is,
-> that users who write scripts should pay attention to the possible
-> "cutout", to avoid using a multiple of 1MiB while doing comparisons:
->
-> # This should be avoided if we choose the first option
-> if [ $total_mem -lt 8192 ] ; then
->
-> 2. Provide a more accurate way of detecting the amount of physical
-> memory. Downside of this is there will be more code to write, and more
-> lot more work to do, as the detection logic probably is platform dependen=
-t.
->
-Just add an option to consider "reserved" memory as available. User's
-choice. Fire you it's a single if.
-
->
-> Thanks,
-> Cinhi
->
-> [1]: https://github.com/AOSC-Dev/grub/tree/grub-2.06-aosc
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---000000000000ea2dfa060072ed9c
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">Le ven. 14 juil. 2023, 05:25, Cyan via Grub-devel &lt;=
-<a href=3D"mailto:grub-devel@gnu.org">grub-devel@gnu.org</a>&gt; a =C3=A9cr=
-it=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 =
-.8ex;border-left:1px #ccc solid;padding-left:1ex">Hi Daniel,<br>
-<br>
-On 7/14/23 02:38, Daniel Kiper wrote:<br>
-&gt; On Tue, Jul 11, 2023 at 09:37:15PM +0800, Cyan Yang via Grub-devel wro=
-te:<br>
-&gt;<br>
-&gt; You are mixing enum and int types. The function should return 0 here.<=
-br>
-&gt;<br>
-<br>
-Yes, the hook function should return zero instead of enum vaule<br>
-GRUB_ERR_NONE.<br>
-<br>
-<br>
-&gt; Anyway, I think it would be nice if you could upstream this module.<br=
->
-&gt; Potentially other people may find it useful.<br>
-&gt;<br>
-<br>
-Thanks for the suggestion, and yes I was planning to upstream this<br>
-module. However, a serious issue have been discovered during the initial<br=
->
-test, made me concerning that this way of presenting the amount of<br>
-physical memory should not be considered as the primary way:<br>
-<br>
-When running on a VM it did not report the real amount of system memory.<br=
->
-A few hundred KiB of memory was left undetected, probably reserved by<br>
-firmware or hardware.<br>
-<br>
-Here&#39;s an example, on a Virtualbox VM:<br>
-<br>
-grub&gt; phymem<br>
-The total system memory is 8191 MiB (8589539328 bytes).<br>
-<br>
-while allocated RAM for the VM is 8192MiB (8589934592 Bytes).<br>
-<br>
-Users usually expect the real amount, which should be a multiple of e.g.<br=
->
-2MiB or even bigger. My code[1] is currently rounding the result to the<br>
-closest multiple of 2MiB or 128MiB, which depends on platform. The<br>
-number is totally an assumption, and there&#39;s a chance that some systems=
-<br>
-can reserve more than that.<br>
-<br>
-So basically there are two options:<br>
-<br>
-1. We detect the amount of system memory by traversing the GRUB memory<br>
-map, return it as is, do not process the result. Downside of this is,<br>
-that users who write scripts should pay attention to the possible<br>
-&quot;cutout&quot;, to avoid using a multiple of 1MiB while doing compariso=
-ns:<br>
-<br>
-# This should be avoided if we choose the first option<br>
-if [ $total_mem -lt 8192 ] ; then<br>
-<br>
-2. Provide a more accurate way of detecting the amount of physical<br>
-memory. Downside of this is there will be more code to write, and more<br>
-lot more work to do, as the detection logic probably is platform dependent.=
-<br></blockquote></div></div><div dir=3D"auto">Just add an option to consid=
-er &quot;reserved&quot; memory as available. User&#39;s choice. Fire you it=
-&#39;s a single if.=C2=A0</div><div dir=3D"auto"><div class=3D"gmail_quote"=
-><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1=
-px #ccc solid;padding-left:1ex">
-<br>
-Thanks,<br>
-Cinhi<br>
-<br>
-[1]: <a href=3D"https://github.com/AOSC-Dev/grub/tree/grub-2.06-aosc" rel=
-=3D"noreferrer noreferrer" target=3D"_blank">https://github.com/AOSC-Dev/gr=
-ub/tree/grub-2.06-aosc</a><br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div></div></div>
-
---000000000000ea2dfa060072ed9c--
 
