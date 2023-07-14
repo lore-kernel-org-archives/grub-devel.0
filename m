@@ -1,40 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qK1VY-0002Bh-Nj
-	for mharc-grub-devel@gnu.org; Thu, 13 Jul 2023 14:57:44 -0400
+	id 1qK9QL-0001oD-Hp
+	for mharc-grub-devel@gnu.org; Thu, 13 Jul 2023 23:24:53 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qK1VV-0002BP-G0
- for grub-devel@gnu.org; Thu, 13 Jul 2023 14:57:41 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qK1VS-0007rl-Qu
- for grub-devel@gnu.org; Thu, 13 Jul 2023 14:57:40 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:34130 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2194391AbjGMS5b (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 13 Jul 2023 20:57:31 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 13 Jul 2023 20:57:28 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v2] luks2: Add support for LUKS2 in (proc)/luks_script
-Message-ID: <20230713185728.jie4odhil3uczbcy@tomti.i.net-space.pl>
-References: <20230710202048.1458370-1-development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <cyan@cyano.uk>) id 1qK9QJ-0001o3-ME
+ for grub-devel@gnu.org; Thu, 13 Jul 2023 23:24:51 -0400
+Received: from jupiter.guys.cyano.uk ([45.63.120.176])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <cyan@cyano.uk>) id 1qK9QH-0008NJ-So
+ for grub-devel@gnu.org; Thu, 13 Jul 2023 23:24:51 -0400
+Message-ID: <812cd4da-9b3b-edbe-23e4-208bb4b5d926@cyano.uk>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cyano.uk; s=dkim;
+ t=1689305020;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=FpbEBaD0NCDmm35R62zR+GT6OcUR/07Du6LaQDVyHX8=;
+ b=QFic6Tp7zq710aLt7jLbElY4Ir9c/cKxxwMGegaipS91W2mKrGDOfWIBjBQCcknr+TVKCb
+ nB18uxl9KI5nt63Utq98dxhWV3rpAFdSVSIWe2c6BV8N34F/4UTWsivO2SUjJfPv9miD3I
+ fQnPmho1ZzfyyTQZEd+yIm861W3b1N6o8pkTi9CArrT8U0R4O6QndDhW7hsMDB8qVpZBPc
+ nK5we1rPzjRF24knSBkuDGoctMqsuHV1egoqK1XHp9I1zctdjfYRw+opb8gU7zxvGE8Kt0
+ RQHWs9PelLY9Qs6W5bSfc3PZNXxoslZg7uKYXzy8GGITOBstDwVVZQn+Q3aU7w==
+Date: Fri, 14 Jul 2023 11:23:31 +0800
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20230710202048.1458370-1-development@efficientek.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+Subject: Re: How to detect the amount of RAM on non-EFI platforms?
+Content-Language: en-US
+To: grub-devel@gnu.org
+References: <a91129c1-d459-bcce-83c9-2ccf8e214e5e@cyano.uk>
+ <84e90f38-bc75-3725-333e-a529fa60dfa1@cyano.uk>
+ <20230713183845.fdijjaxm4vqdnmjj@tomti.i.net-space.pl>
+From: Cyan <cyan@cyano.uk>
+In-Reply-To: <20230713183845.fdijjaxm4vqdnmjj@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Authentication-Results: jupiter.guys.cyano.uk;
+ auth=pass smtp.mailfrom=cyan@cyano.uk
+X-Spamd-Bar: /
+Received-SPF: pass client-ip=45.63.120.176; envelope-from=cyan@cyano.uk;
+ helo=jupiter.guys.cyano.uk
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -48,93 +57,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Jul 2023 18:57:41 -0000
+X-List-Received-Date: Fri, 14 Jul 2023 03:24:51 -0000
 
-On Mon, Jul 10, 2023 at 03:20:48PM -0500, Glenn Washburn wrote:
-> The sector size in bytes is added to each line and it is allowed to be 5
-> decimal digits long, which covers the most common cases of 512 and 4096
-> byte sectors with space for an additional digit as future-proofing. The
-> size allocation is updated to reflect this additional field, allow up to
-> 5 characters and 1 space added.
+Hi Daniel,
 
-You say "1 space added" here...
-
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
-> Range-diff against v1:
-> 1:  14160a8991f6 ! 1:  dbf695eef1ab luks2: Add support for LUKS2 in (proc)/luks_script
->     @@ grub-core/disk/cryptodisk.c: luks_script_get (grub_size_t *sz)
->      -	grub_snprintf (ptr, 21, "%" PRIuGRUB_UINT64_T " ", i->offset_sectors);
->      -	while (*ptr)
->      -	  ptr++;
->     -+	ptr += grub_snprintf (ptr, 21, "%" PRIuGRUB_UINT64_T " ",
->     ++	ptr += grub_snprintf (ptr, 21, "%" PRIxGRUB_OFFSET " ",
->      +			      i->offset_sectors);
->     -+	ptr += grub_snprintf (ptr, 7, "%d ", 1 << i->log_sector_size);
->     ++	ptr += grub_snprintf (ptr, 7, "%u ", 1 << i->log_sector_size);
->       	for (iptr = i->cipher->cipher->name; *iptr; iptr++)
->       	  *ptr++ = grub_tolower (*iptr);
->       	switch (i->mode)
+On 7/14/23 02:38, Daniel Kiper wrote:
+> On Tue, Jul 11, 2023 at 09:37:15PM +0800, Cyan Yang via Grub-devel wrote:
 >
->  grub-core/disk/cryptodisk.c | 28 ++++++++++++++++++++--------
->  1 file changed, 20 insertions(+), 8 deletions(-)
+> You are mixing enum and int types. The function should return 0 here.
 >
-> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> index 34b67a705fbc..7f3170abc887 100644
-> --- a/grub-core/disk/cryptodisk.c
-> +++ b/grub-core/disk/cryptodisk.c
-> @@ -1478,12 +1478,22 @@ luks_script_get (grub_size_t *sz)
->    *sz = 0;
+
+Yes, the hook function should return zero instead of enum vaule
+GRUB_ERR_NONE.
+
+
+> Anyway, I think it would be nice if you could upstream this module.
+> Potentially other people may find it useful.
 >
->    for (i = cryptodisk_list; i != NULL; i = i->next)
-> -    if (grub_strcmp (i->modname, "luks") == 0)
-> +    if (grub_strcmp (i->modname, "luks") == 0 ||
-> +	grub_strcmp (i->modname, "luks2") == 0)
->        {
-> -	size += sizeof ("luks_mount ");
-> +	size += grub_strlen (i->modname);
-> +	size += sizeof ("_mount");
->  	size += grub_strlen (i->uuid);
->  	size += grub_strlen (i->cipher->cipher->name);
-> -	size += 54;
-> +	/*
-> +	 * Add space in the line for (in order) spaces, cipher mode, cipher IV
-> +	 * mode, sector offset, sector size and the trailing newline. This is
 
-... and "trailing newline" here. Something is off...
+Thanks for the suggestion, and yes I was planning to upstream this
+module. However, a serious issue have been discovered during the initial
+test, made me concerning that this way of presenting the amount of
+physical memory should not be considered as the primary way:
 
-> +	 * an upper bound on the size of this data. There are 16 extra bytes
-> +	 * in an earlier version of this code that are unaccounted for. It is
-> +	 * left in the calculations in case it is needed. At worst, its short-
-> +	 * lived wasted space.
-> +	 */
-> +	size += 5 + 5 + 8 + 20 + 5 + 1 + 16;
->  	if (i->essiv_hash)
->  	  size += grub_strlen (i->essiv_hash->name);
->  	size += i->keysize * 2;
-> @@ -1496,16 +1506,18 @@ luks_script_get (grub_size_t *sz)
->    ptr = ret;
->
->    for (i = cryptodisk_list; i != NULL; i = i->next)
-> -    if (grub_strcmp (i->modname, "luks") == 0)
-> +    if (grub_strcmp (i->modname, "luks") == 0 ||
-> +	grub_strcmp (i->modname, "luks2") == 0)
->        {
->  	unsigned j;
->  	const char *iptr;
-> -	ptr = grub_stpcpy (ptr, "luks_mount ");
-> +	ptr = grub_stpcpy (ptr, i->modname);
-> +	ptr = grub_stpcpy (ptr, "_mount ");
->  	ptr = grub_stpcpy (ptr, i->uuid);
->  	*ptr++ = ' ';
-> -	grub_snprintf (ptr, 21, "%" PRIuGRUB_UINT64_T " ", i->offset_sectors);
-> -	while (*ptr)
-> -	  ptr++;
-> +	ptr += grub_snprintf (ptr, 21, "%" PRIxGRUB_OFFSET " ",
-> +			      i->offset_sectors);
+When running on a VM it did not report the real amount of system memory.
+A few hundred KiB of memory was left undetected, probably reserved by
+firmware or hardware.
 
-I think this change begs for separate patch. Or at least explanation in
-the commit message. And you do not need wrap the line here...
+Here's an example, on a Virtualbox VM:
 
-Daniel
+grub> phymem
+The total system memory is 8191 MiB (8589539328 bytes).
+
+while allocated RAM for the VM is 8192MiB (8589934592 Bytes).
+
+Users usually expect the real amount, which should be a multiple of e.g.
+2MiB or even bigger. My code[1] is currently rounding the result to the
+closest multiple of 2MiB or 128MiB, which depends on platform. The
+number is totally an assumption, and there's a chance that some systems
+can reserve more than that.
+
+So basically there are two options:
+
+1. We detect the amount of system memory by traversing the GRUB memory
+map, return it as is, do not process the result. Downside of this is,
+that users who write scripts should pay attention to the possible
+"cutout", to avoid using a multiple of 1MiB while doing comparisons:
+
+# This should be avoided if we choose the first option
+if [ $total_mem -lt 8192 ] ; then
+	
+2. Provide a more accurate way of detecting the amount of physical
+memory. Downside of this is there will be more code to write, and more
+lot more work to do, as the detection logic probably is platform dependent.
+
+Thanks,
+Cinhi
+
+[1]: https://github.com/AOSC-Dev/grub/tree/grub-2.06-aosc
 
