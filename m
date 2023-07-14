@@ -1,66 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qKPTp-0000Pa-Uq
-	for mharc-grub-devel@gnu.org; Fri, 14 Jul 2023 16:33:33 -0400
+	id 1qKPYO-0001Xc-1C
+	for mharc-grub-devel@gnu.org; Fri, 14 Jul 2023 16:38:16 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qKPTo-0000PC-1C
- for grub-devel@gnu.org; Fri, 14 Jul 2023 16:33:32 -0400
-Received: from mail-qv1-xf2c.google.com ([2607:f8b0:4864:20::f2c])
+ id 1qKPYM-0001XP-2L
+ for grub-devel@gnu.org; Fri, 14 Jul 2023 16:38:14 -0400
+Received: from mail-qk1-x72c.google.com ([2607:f8b0:4864:20::72c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qKPTm-0000vJ-Lk
- for grub-devel@gnu.org; Fri, 14 Jul 2023 16:33:31 -0400
-Received: by mail-qv1-xf2c.google.com with SMTP id
- 6a1803df08f44-63770af327fso13814416d6.2
- for <grub-devel@gnu.org>; Fri, 14 Jul 2023 13:33:30 -0700 (PDT)
+ id 1qKPYJ-0001sb-JG
+ for grub-devel@gnu.org; Fri, 14 Jul 2023 16:38:13 -0400
+Received: by mail-qk1-x72c.google.com with SMTP id
+ af79cd13be357-7659dc74d91so237016285a.0
+ for <grub-devel@gnu.org>; Fri, 14 Jul 2023 13:38:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1689366809;
- x=1691958809; 
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1689367089;
+ x=1691959089; 
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=iypwNepaHRA212FQL+btRYcYERC2zEn7HNFiLPsDtks=;
- b=ey+/xo0RlNrLtbGDN4VxrxlyUMe01L5e+7ZtKmd4+FXNPAUFlB/KVMGVu9Op9tH6JA
- gBTuOGU1ylsXUPZm5EuQz/KLZ01LT6KwVp++BEIjLSEjh+XzcdUtfbSu1wmrnJJ5mczq
- R2yivHIx2wwA2looarN6+h6gCncB+7RRiaaJKdNiu6G2I68UeXC7puYvtU+YEXYNxzod
- hSm6il5iTMvGxwXp4AdmjBlaUvd5YIVFtXpvhRWLW//y9NxC126z/8b2DpNW3fRJdT1w
- anYxCNWgLOGwKkJ6/omOuKimyNBKt83JV+ARJaG8feBLLmU6Dv/HIoq4+ZK6Je4w323p
- KjIw==
+ bh=WV2YUQPzB5BVye3d1cU+o3oLMdR/m37wt4akjf1Z8wY=;
+ b=OqhSRbs5f9mRaYC6f0Ol2hsaOrfNHMrhTzM42iv8+QdSzJiUP++fI7P78voXAbTa4c
+ kMBsBbck4xYKGhtzQ6mLte9tYxs+ZxxT7RLDc3J2vQ5B2gbjB0KsTJAL1BQZIIdrd5YE
+ 6uPpnU7i1UX9r647OSIgUFhEH84XJvUNyBt18TbFWRby9InozJxJuFUnpfwPgYJEh1VC
+ Dnu4qYyonuclLfn3Qpp25ANPGm0oOTmP1XEUJA5Lt5EgbU60smPQyFJRNdEJX8pV66Np
+ qsJk8KQWr4ZXuxAWZtOwS8IPHUIhb4Jqxid90x/mZkZCwkwA2bWj2C/YV5jGXd2IYyAa
+ X0SA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1689366809; x=1691958809;
+ d=1e100.net; s=20221208; t=1689367089; x=1691959089;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=iypwNepaHRA212FQL+btRYcYERC2zEn7HNFiLPsDtks=;
- b=bfIM1nbuYR73bpkElXpvXSlXlkrJm6WiZDnVBtkozDHTfgZqI/1dP2MEuMR1pmCh/c
- l8+pw7cCqRJaeaUFwN/t2GSzqGY+oMIL09d0A12I8SN9msJDBo6l9BXP3cU0Q+y04qsk
- m4nhUvkMeYpgyyOQlqOaaLUBgB0PIvxH5/9TCTccwgNjf77nLCR1qnZAiebn/plfm0iM
- YFw721pj8ySu7vTfgXkgeTgR3BmH6cfyvxlgIYr5SBUiTpEUOa8dIrkCR4lnBqTP1Cm0
- IT70gCvCcq1plwrA4BeLRUu1u0zYEfU3QkOcVxK7q6DlFRk8w7dupaw2L2VhqH0yuQUJ
- i+3Q==
-X-Gm-Message-State: ABy/qLaQJTNoJyR6Gr+/FQtLWHViwVCqNh03Meo6dKPdElbE3jWyTRxs
- fCAF9MxjMdTF/QWyN4d1cuioOlT9CNEc3lWuoiPyUg==
-X-Google-Smtp-Source: APBJJlG6HB173W4Xoh8ldCvu02jZbUKZnqnjzZahVU6TMX4YDEx+G6WPdF9EMWsdBLGoMsxPyW4T7w==
-X-Received: by 2002:a0c:a889:0:b0:630:21a6:bb5e with SMTP id
- x9-20020a0ca889000000b0063021a6bb5emr4630349qva.30.1689366809080; 
- Fri, 14 Jul 2023 13:33:29 -0700 (PDT)
+ bh=WV2YUQPzB5BVye3d1cU+o3oLMdR/m37wt4akjf1Z8wY=;
+ b=WGLK+NtjrzSo2myItrUqbZDEErbFw3JnHOtGHVQ6GFXgSyBlVGdamHchXIJzkYwDBH
+ 1DYV7iL3K7XXaiEftzleJ86WU//YI8yrqpd1qDDvueKYTAyPQCp6XkjovPiGjlGOZnpA
+ HRKxtlsa5jCgwuciwabavFm4zJgN/6c/j3iItwLO+FMCthA628a2XiLuPmjw2uOtnnMY
+ q7oM3AFB7r1WlZj/eNBamFdjhdV9I+z604bQ30oXgpKpsBK7Dq13acoN1VV/JUVXaIZT
+ XiOza8vpCeUFknnPWY/rYDd3/zGmkKmYSgpoCbpoZrE6n5aB1K9y9vG7mTRPaJk6ITy4
+ hJIg==
+X-Gm-Message-State: ABy/qLZn/q4Bx5+DCOFoSJ5fVy5+Y6dc2Vx/Fz0+d9L/lFm3N49z6bUX
+ wB3qNVLRU8A7UpNyDMli9Yi82XjCizegJSYwvaOf0g==
+X-Google-Smtp-Source: APBJJlFz0xhT/BfA0l6gmUIcYAcNbQHb5Dwy9sIQWTAtv6FliWxiD1xjLjKon2zeGww6+bvI3c/8Vw==
+X-Received: by 2002:a37:b484:0:b0:765:9c48:a930 with SMTP id
+ d126-20020a37b484000000b007659c48a930mr5899606qkf.67.1689367089066; 
+ Fri, 14 Jul 2023 13:38:09 -0700 (PDT)
 Received: from localhost.localdomain ([199.58.83.12])
  by smtp.gmail.com with ESMTPSA id
- u14-20020a0c8dce000000b00632191a70a2sm4219166qvb.103.2023.07.14.13.33.27
+ u14-20020a05620a120e00b00767b24f68edsm4110767qkj.62.2023.07.14.13.38.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 14 Jul 2023 13:33:28 -0700 (PDT)
+ Fri, 14 Jul 2023 13:38:08 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org,
 	Daniel Kiper <dkiper@net-space.pl>
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] term/serial: Ensure proper NULL termination after grub_strncpy
-Date: Fri, 14 Jul 2023 15:33:19 -0500
-Message-Id: <20230714203319.1778630-1-development@efficientek.com>
+Subject: [PATCH] misc: Add grub_sprintf() C99/POSIX non-conformance comment
+Date: Fri, 14 Jul 2023 15:38:00 -0500
+Message-Id: <20230714203800.1779660-1-development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2c;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf2c.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::72c;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x72c.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,34 +79,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Jul 2023 20:33:32 -0000
+X-List-Received-Date: Fri, 14 Jul 2023 20:38:14 -0000
 
-A large enough argument to the --port option could cause a string buffer
-to be not NULL terminated because grub_strncpy() does not guarantee NULL
-termination if copied string is longer than max characters to copy.
+Make clear that grub_sprintf() does not conform to C99/POSIX. It returns
+the number of bytes written, even when n is less than the length of the
+fully formatted string.
 
-Fixes: 712309eaae04 (term/serial: Use grub_strncpy() instead of grub_snprintf() when only copying string)
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/term/serial.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ grub-core/kern/misc.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/grub-core/term/serial.c b/grub-core/term/serial.c
-index 869555430153..8260dcb7a87a 100644
---- a/grub-core/term/serial.c
-+++ b/grub-core/term/serial.c
-@@ -257,7 +257,10 @@ grub_cmd_serial (grub_extcmd_context_t ctxt, int argc, char **args)
-     {
-       if (grub_strncmp (state[OPTION_PORT].arg, "mmio,", sizeof ("mmio,") - 1) == 0 ||
- 	  grub_strncmp (state[OPTION_PORT].arg, "pci,", sizeof ("pci,") - 1) == 0)
--	grub_strncpy (pname, state[1].arg, sizeof (pname));
-+	{
-+	  grub_strncpy (pname, state[1].arg, sizeof (pname));
-+	  pname[sizeof (pname) - 1] = '\0';
-+	}
-       else
- 	grub_snprintf (pname, sizeof (pname), "port%lx",
- 		       grub_strtoul (state[1].arg, 0, 0));
+diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
+index 2890aad49fa7..634bf1441c63 100644
+--- a/grub-core/kern/misc.c
++++ b/grub-core/kern/misc.c
+@@ -983,6 +983,7 @@ write_number (char *str, grub_size_t *count, grub_size_t max_len, grub_size_t fo
+       write_char (str, count, max_len, zerofill);
+ }
+ 
++/* See grub_snprintf for details of non-compliance to C99 and POSIX */
+ static int
+ grub_vsnprintf_real (char *str, grub_size_t max_len, const char *fmt0,
+ 		     struct printf_args *args)
+@@ -1204,6 +1205,14 @@ grub_vsnprintf (char *str, grub_size_t n, const char *fmt, va_list ap)
+   return ret < n ? ret : n;
+ }
+ 
++/*
++ * Note: grub_snprintf does not conform to C99 nor the POSIX specs.
++ * Specifically, it returns the number of bytes written, minus the NULL
++ * byte. Whereas, the specs say that the return value should be the
++ * number of bytes that *would* be written if n were sufficiently large
++ * to contain the formatted output. This only matters when n is smaller
++ * than the formatted string.
++ */
+ int
+ grub_snprintf (char *str, grub_size_t n, const char *fmt, ...)
+ {
 -- 
 2.34.1
 
