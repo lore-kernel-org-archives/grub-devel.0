@@ -1,76 +1,84 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qKPjP-0003M5-CI
-	for mharc-grub-devel@gnu.org; Fri, 14 Jul 2023 16:49:39 -0400
+	id 1qKPzU-0006b1-Vk
+	for mharc-grub-devel@gnu.org; Fri, 14 Jul 2023 17:06:17 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qKPjN-0003Lm-O4
- for grub-devel@gnu.org; Fri, 14 Jul 2023 16:49:37 -0400
-Received: from mail-qt1-x833.google.com ([2607:f8b0:4864:20::833])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qKPjM-0004ez-5Q
- for grub-devel@gnu.org; Fri, 14 Jul 2023 16:49:37 -0400
-Received: by mail-qt1-x833.google.com with SMTP id
- d75a77b69052e-401e23045beso18771711cf.0
- for <grub-devel@gnu.org>; Fri, 14 Jul 2023 13:49:35 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1689367775;
- x=1691959775; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=U1G7GFhMj7WJDOSmGtXdWPcS/4/Mh34O7LOkqHDiaIc=;
- b=1unbEg6abe6bduzdP967/tRIA2GNdeIC82TT8ImuCt+Tyoa2izQmaKSTigsqanAXZn
- EdDNB7EBQ+N/RJO5MAnS0nSatkUcp9c8RDfime16412CR16J+FxufY9yvSo4MNkQ/lUO
- COhANKn8l5fgOqpPxLq5xqu3vO2ThExczFAL4we1HJUMQE24vmFpr5hzleqpGBuJ+EXC
- hFAqfxwD9D5kCA8t2O9OcghkjkyBQXmvYzbcgKucfRSzTN+oOFZosolftNqooFiQVvwo
- qyvXhVbtmzV444gTdO5pYdih9znY9P23DB5uMs1mhja8+IO8coxtNDJ1XdOzl0mKu8XD
- 7mjA==
+ (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
+ id 1qKPzO-0006ag-6j
+ for grub-devel@gnu.org; Fri, 14 Jul 2023 17:06:11 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
+ id 1qKPzK-0007bJ-MC
+ for grub-devel@gnu.org; Fri, 14 Jul 2023 17:06:09 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1689368763;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=/k5ZgSSefErpDepT9f0EOB8YJoSKegS0gtJbQafSJww=;
+ b=CFY64ofDU5xh3cW2iYCFLDWwpzgr3chP3xiXhZewk7Zdg8+zlfhWRZtY1TyJWEtp1m16Jc
+ ov5dLqiEbBkvroGBpreCWAA25xe01xICKCvW+71QzAbbvpH3WCK7lYTEex/kT+HFnHjV/3
+ qHJOWfK4K3BdtoPVloK6o5ugce1KRdY=
+Received: from mail-lf1-f70.google.com (mail-lf1-f70.google.com
+ [209.85.167.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-257-XUnFPOM_P1mRsqt-T0Vuvg-1; Fri, 14 Jul 2023 17:04:15 -0400
+X-MC-Unique: XUnFPOM_P1mRsqt-T0Vuvg-1
+Received: by mail-lf1-f70.google.com with SMTP id
+ 2adb3069b0e04-4fbcdca8f29so2063780e87.2
+ for <grub-devel@gnu.org>; Fri, 14 Jul 2023 14:04:15 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1689367775; x=1691959775;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=U1G7GFhMj7WJDOSmGtXdWPcS/4/Mh34O7LOkqHDiaIc=;
- b=IpOZ1RHfV6jdvH7hfkuf+McZjcYq1yONV9vrMb3hTOC8pvUITnH8iuBmNxl24hCsu8
- xWCTLpOdK4UfzpHF0YFIY9M5aGngVc5Dd3ZkZaF+GR4kMyNPjSloboGboTx0RMb074OU
- RrWVGSAySywe+uLqZkQy08Sv1TZH2MUEAdWrrVL6wlzMxLlv4YfXTlo0PcliP5Jtp6AS
- L4zWZtiNVKC+8XxgiC15Ov/4UyQEHwfGKbAJWQnAGnDkrFm+CkhC8O0R17nu1m82URV4
- m9RgVAmFG5uqaD6U7lN4r8BbO/Lv97t627I/YqnjOR07meEXjeXiZcgVB8yIVFh33teL
- k44g==
-X-Gm-Message-State: ABy/qLbV+gsLrdDgL17E0H4soeyT/rP6su2S4eh5LmmkObb3Q5wIaOnn
- CBQSQCiW/UANtVoJ0xDac3HOYC74ZL7r2hz7M+zHHg==
-X-Google-Smtp-Source: APBJJlHrppqctllG/1iaJ8CdKwDMTTO4xtcWDj8hkVQVMkcatqP8fkElh4i6nrMo1N8EcnIITIrj+w==
-X-Received: by 2002:a05:622a:291:b0:400:aa47:a4a1 with SMTP id
- z17-20020a05622a029100b00400aa47a4a1mr7722785qtw.25.1689367774900; 
- Fri, 14 Jul 2023 13:49:34 -0700 (PDT)
-Received: from localhost.localdomain ([199.58.83.12])
- by smtp.gmail.com with ESMTPSA id
- g2-20020ac87d02000000b0040328b5fbe2sm1426120qtb.58.2023.07.14.13.49.32
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 14 Jul 2023 13:49:34 -0700 (PDT)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <dkiper@net-space.pl>
-Cc: Patrick Steinhardt <ps@pks.im>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v3 2/2] cryptodisk: Add support for LUKS2 in (proc)/luks_script
-Date: Fri, 14 Jul 2023 15:49:18 -0500
-Message-Id: <fe0164ae1db09587b3a61e0c448db13c58dda0ae.1689367560.git.development@efficientek.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cover.1689367560.git.development@efficientek.com>
-References: <cover.1689367560.git.development@efficientek.com>
+ d=1e100.net; s=20221208; t=1689368654; x=1691960654;
+ h=cc:to:subject:message-id:date:user-agent:from:references
+ :in-reply-to:mime-version:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=/k5ZgSSefErpDepT9f0EOB8YJoSKegS0gtJbQafSJww=;
+ b=HN4RUz9vf+ENp3lBRYLwWtJXftBpgwtiVOfnBCbealML92rUFkD/VHb4LfHe1aOKUl
+ kP/TEPLPQehmnr5gHbMbSc+t6ndGUVu2hZDABRYZHxK6JBcLxUKRQM/z/+g79qngJoev
+ 6H/Kh9c/Er82fzYH8a1nEI/sebJlVdE8zCljd8OGySgZjxmhLGfXwqe1ynPyeAGiZ4fj
+ 7V/c7uvsHl1CKkHR5Icn9ryrri8niGkqiogi20BgYEzcFWSQXGDPN0Ipo4qy/0xzNdPK
+ 0bSZXYethYj8ihN1SGUT+QN1SJ74CeAHb/Xg0Dz+0kshuEtrKLyYsBR8hkSMGt5t6EK5
+ mirg==
+X-Gm-Message-State: ABy/qLatdfBMxRt9qe//fRCIVyzh0acGweAl4WnJJD4wyf/yPnSv0Mvk
+ iW/pkvqzxnDNlmpqAYM9WzNYCuDY3/N6sVLpfYcySmYHBA3/DNLxyNuiieVS7687d5jmKBqpHz4
+ 3Pmu6T8Dr3kWEtU/e1Wr09sqxNnU=
+X-Received: by 2002:ac2:58ed:0:b0:4f8:7568:e94b with SMTP id
+ v13-20020ac258ed000000b004f87568e94bmr4034788lfo.56.1689368654250; 
+ Fri, 14 Jul 2023 14:04:14 -0700 (PDT)
+X-Google-Smtp-Source: APBJJlF7LNg75YaxyuTr56yZMoLrRAJvuJub8N6FVzO6/QcmEjZf9JnPpqfLpB1ZeXq6ysVksUl2o3PI5ext3DiMZwA=
+X-Received: by 2002:ac2:58ed:0:b0:4f8:7568:e94b with SMTP id
+ v13-20020ac258ed000000b004f87568e94bmr4034780lfo.56.1689368653887; Fri, 14
+ Jul 2023 14:04:13 -0700 (PDT)
+Received: from 567203818698 named unknown by gmailapi.google.com with
+ HTTPREST; Fri, 14 Jul 2023 14:04:13 -0700
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::833;
- envelope-from=development@efficientek.com; helo=mail-qt1-x833.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+In-Reply-To: <20230713181640.3zn2ygkgls74qz2s@tomti.i.net-space.pl>
+References: <ZKzgz8PhpYaIArK0@dj3ntoo>
+ <20230711114452.368ade5d@crass-HP-ZBook-15-G2>
+ <20230713181640.3zn2ygkgls74qz2s@tomti.i.net-space.pl>
+From: Oliver Steffen <osteffen@redhat.com>
+User-Agent: alot/0.8.1
+Date: Fri, 14 Jul 2023 14:04:13 -0700
+Message-ID: <CA+bRGFq-me=_ous-9mGSL3OUbsw-5=Qoi0uBDxaf-NLqZVOXYQ@mail.gmail.com>
+Subject: Re: [PATCH] util/grub.d/25_bli.in: fix shebang on unmerged-usr
+To: Daniel Kiper <dkiper@net-space.pl>,
+ Glenn Washburn <development@efficientek.com>
+Cc: Oskari Pirhonen <xxc3ncoredxx@gmail.com>, 
+ The development of GNU GRUB <grub-devel@gnu.org>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=osteffen@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -83,72 +91,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Jul 2023 20:49:38 -0000
+X-List-Received-Date: Fri, 14 Jul 2023 21:06:13 -0000
 
-The sector size in bytes is added to each line and it is allowed to be 6
-decimal digits long, which covers the most common cases of 512 and 4096
-byte sectors with space for two additional digits as future-proofing. The
-size allocation is updated to reflect this additional field. Also make
-clearer the size allocation calculation.
+Quoting Daniel Kiper (2023-07-13 20:16:40)
+> On Tue, Jul 11, 2023 at 11:44:52AM -0500, Glenn Washburn wrote:
+> > On Mon, 10 Jul 2023 23:55:43 -0500
+> > Oskari Pirhonen <xxc3ncoredxx@gmail.com> wrote:
+> >
+> > > On an unmerged-usr system, grub-mkconfig errors out with the following
+> > > error due to /usr/bin/sh not existing:
+> > >
+> > > /usr/sbin/grub-mkconfig: /etc/grub.d/25_bli: /usr/bin/sh: bad interpreter: No such file or directory
+> > >
+> > > Use a /bin/sh shebang to fix the error as well as match the other
+> > > existing files.
+> > >
+> > > Signed-off-by: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+> > > ---
+> > >  util/grub.d/25_bli.in | 2 +-
+> > >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > >
+> > > diff --git a/util/grub.d/25_bli.in b/util/grub.d/25_bli.in
+> > > index 6e4538716..26e27a019 100644
+> > > --- a/util/grub.d/25_bli.in
+> > > +++ b/util/grub.d/25_bli.in
+> > > @@ -1,4 +1,4 @@
+> > > -#!/usr/bin/sh
+> > > +#! /bin/sh
+> > >  set -e
+> > >
+> > >  # grub-mkconfig helper script.
+> >
+> > Reviewed-by: Glenn Washburn <development@efficientek.com>
+>
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+>
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- grub-core/disk/cryptodisk.c | 24 +++++++++++++++++++-----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+Yeah, /bin/sh sounds much better.  Thanks for fixing this.
 
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index c62656a0faea..066cec566aec 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -1478,12 +1478,22 @@ luks_script_get (grub_size_t *sz)
-   *sz = 0;
- 
-   for (i = cryptodisk_list; i != NULL; i = i->next)
--    if (grub_strcmp (i->modname, "luks") == 0)
-+    if (grub_strcmp (i->modname, "luks") == 0 ||
-+	grub_strcmp (i->modname, "luks2") == 0)
-       {
--	size += sizeof ("luks_mount ");
-+	size += grub_strlen (i->modname);
-+	size += sizeof ("_mount");
- 	size += grub_strlen (i->uuid);
- 	size += grub_strlen (i->cipher->cipher->name);
--	size += 54;
-+	/*
-+	 * Add space in the line for (in order) spaces, cipher mode, cipher IV
-+	 * mode, sector offset, sector size and the trailing newline. This is
-+	 * an upper bound on the size of this data. There are 15 extra bytes
-+	 * in an earlier version of this code that are unaccounted for. It is
-+	 * left in the calculations in case it is needed. At worst, its short-
-+	 * lived wasted space.
-+	 */
-+	size += 5 + 5 + 8 + 20 + 6 + 1 + 15;
- 	if (i->essiv_hash)
- 	  size += grub_strlen (i->essiv_hash->name);
- 	size += i->keysize * 2;
-@@ -1496,15 +1506,19 @@ luks_script_get (grub_size_t *sz)
-   ptr = ret;
- 
-   for (i = cryptodisk_list; i != NULL; i = i->next)
--    if (grub_strcmp (i->modname, "luks") == 0)
-+    if (grub_strcmp (i->modname, "luks") == 0 ||
-+	grub_strcmp (i->modname, "luks2") == 0)
-       {
- 	unsigned j;
- 	const char *iptr;
--	ptr = grub_stpcpy (ptr, "luks_mount ");
-+	ptr = grub_stpcpy (ptr, i->modname);
-+	ptr = grub_stpcpy (ptr, "_mount ");
- 	ptr = grub_stpcpy (ptr, i->uuid);
- 	*ptr++ = ' ';
- 	ptr += grub_snprintf (ptr, 21, "%" PRIxGRUB_OFFSET, i->offset_sectors);
- 	*ptr++ = ' ';
-+	ptr += grub_snprintf (ptr, 7, "%u", 1 << i->log_sector_size);
-+	*ptr++ = ' ';
- 	for (iptr = i->cipher->cipher->name; *iptr; iptr++)
- 	  *ptr++ = grub_tolower (*iptr);
- 	switch (i->mode)
--- 
-2.34.1
+Reviewed-by: Oliver Steffen <osteffen@redhat.com>
 
 
