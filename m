@@ -1,48 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qKzBF-0002BF-Ft
-	for mharc-grub-devel@gnu.org; Sun, 16 Jul 2023 06:40:45 -0400
+	id 1qL4JG-0000dW-Aq
+	for mharc-grub-devel@gnu.org; Sun, 16 Jul 2023 12:09:22 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <damien@zamaudio.com>)
- id 1qKzBD-0002Ak-P0
- for grub-devel@gnu.org; Sun, 16 Jul 2023 06:40:43 -0400
-Received: from mail-40136.proton.ch ([185.70.40.136])
+ (Exim 4.90_1) (envelope-from <zhaoyifan@sjtu.edu.cn>)
+ id 1qL4JF-0000dM-7V
+ for grub-devel@gnu.org; Sun, 16 Jul 2023 12:09:21 -0400
+Received: from smtp232.sjtu.edu.cn ([202.120.2.232])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <damien@zamaudio.com>)
- id 1qKzBA-0004rs-KG
- for grub-devel@gnu.org; Sun, 16 Jul 2023 06:40:43 -0400
-Date: Sun, 16 Jul 2023 10:40:29 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=zamaudio.com;
- s=protonmail3; t=1689504037; x=1689763237;
- bh=GBhgwhf4umIplM07dsbLoW7j9/nGZk4KoOHVJdR7zOA=;
- h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
- Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
- b=FEAgNn1RAcT86thYuMCQS5cKs1uk+462fFpG2Gi94h30C5w8i0ygG6Lv6j4Jja/JT
- tukA7gPt3ILk2ZMeO6fygxuEdOhNF00boVyZa4IAES2f99vgHthBjx/EMETk165LGb
- 6je0pSzLUVQGZurGLJXD3YEEiAv3VBMCZcayhLD6S3Rr+sFElqHzvW7XQc+NpR5J+/
- jb4KMTZ2Tc6CJaBrSOKU2EFe5gy9IMkLu0IhwC5fqyD/r9wbyXLxKyxx6S3g6Ghho5
- aNo1xNKS4D7eq2zkBoY3f4W3w5//hwjQAOXGNLwRWcSdQnDDK82T4fh8wCKg3ckRgk
- ydLDX/JQPiMIw==
+ (Exim 4.90_1) (envelope-from <zhaoyifan@sjtu.edu.cn>)
+ id 1qL4JC-0003Wj-DC
+ for grub-devel@gnu.org; Sun, 16 Jul 2023 12:09:20 -0400
+Received: from proxy188.sjtu.edu.cn (smtp188.sjtu.edu.cn [202.120.2.188])
+ by smtp232.sjtu.edu.cn (Postfix) with ESMTPS id 162B81004350F;
+ Mon, 17 Jul 2023 00:03:34 +0800 (CST)
+Received: from zhaoyf.ipads-lab.se.sjtu.edu.cn (unknown [202.120.40.82])
+ by proxy188.sjtu.edu.cn (Postfix) with ESMTPSA id 87BE137C8BE;
+ Mon, 17 Jul 2023 00:03:30 +0800 (CST)
+From: Yifan Zhao <zhaoyifan@sjtu.edu.cn>
 To: grub-devel@gnu.org
-From: Damien Zammit <damien@zamaudio.com>
-Cc: bug-hurd@gnu.org
-Subject: [PATCH v2 grub] hurdhelper: Add helper for loading GNU/Hurd multiboot
- modules
-Message-ID: <20230716104020.1416219-1-damien@zamaudio.com>
-Feedback-ID: 43209410:user:proton
+Cc: hsiangkao@linux.alibaba.com, jefflexu@linux.alibaba.com,
+ Yifan Zhao <zhaoyifan@sjtu.edu.cn>
+Subject: [PATCH 2/2] fs/erofs: Add tests for EROFS in grub-fs-tester
+Date: Mon, 17 Jul 2023 00:03:27 +0800
+Message-ID: <20230716160329.24991-1-zhaoyifan@sjtu.edu.cn>
+X-Mailer: git-send-email 2.41.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=185.70.40.136; envelope-from=damien@zamaudio.com;
- helo=mail-40136.proton.ch
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=unavailable autolearn_force=no
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=202.120.2.232; envelope-from=zhaoyifan@sjtu.edu.cn;
+ helo=smtp232.sjtu.edu.cn
+X-Spam_score_int: -3
+X-Spam_score: -0.4
+X-Spam_bar: /
+X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_SORBS_WEB=1.5,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -55,324 +48,181 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Jul 2023 10:40:44 -0000
+X-List-Received-Date: Sun, 16 Jul 2023 16:09:21 -0000
 
-This adds a new grub module called hurdhelper.
+In this patch, three tests of EROFS are introduced and they cover
+compact, extended and chunk-based inodes, respectively.
 
-This module simplifies the loading of hurd multiboot modules
-by allowing them to be loaded in one line (in order of loading).
+The current release of erofs_utils does not support variable block sizes
+yet. We will add the corresponding test cases once a subsequent version
+is released.
 
-A typical use case would be:
-
- grub> insmod hurdhelper
- grub> multiboot /boot/gnumach-1.8-486-dbg.gz root=3Dpart:2:device:wd0 noid=
-e
- grub> hurdmodules pci-arbiter acpi rumpdisk ext2fs exec
- grub> boot
-
-This could, for example, allow hurd to be booted from the grub shell manual=
-ly
-without remembering and typing dozens of commands.
-
-Signed-off-by: Damien Zammit <damien@zamaudio.com>
+Signed-off-by: Yifan Zhao <zhaoyifan@sjtu.edu.cn>
 ---
- grub-core/Makefile.core.def   |   8 ++
- grub-core/loader/hurdhelper.c | 201 ++++++++++++++++++++++++++++++++++
- grub-core/loader/multiboot.c  |   6 +
- include/grub/multiboot.h      |   1 +
- include/grub/multiboot2.h     |   1 +
- 5 files changed, 217 insertions(+)
- create mode 100644 grub-core/loader/hurdhelper.c
+To test erofs, run `make TESTS=erofs_test check` (maybe need sudo).
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 8022e1c0a..f2cdc3008 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -1788,6 +1788,14 @@ module =3D {
-   enable =3D i386_xen_pvh;
+ .gitignore                   |  1 +
+ Makefile.util.def            |  6 ++++++
+ tests/erofs_test.in          | 20 ++++++++++++++++++++
+ tests/util/grub-fs-tester.in | 32 +++++++++++++++++++++++++-------
+ 4 files changed, 52 insertions(+), 7 deletions(-)
+ create mode 100644 tests/erofs_test.in
+
+diff --git a/.gitignore b/.gitignore
+index 11fcecf5c..4c1f91db8 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -104,6 +104,7 @@ widthspec.bin
+ /docs/version-dev.texi
+ /docs/version.texi
+ /ehci_test
++/erofs_test
+ /example_grub_script_test
+ /example_scripted_test
+ /example_unit_test
+diff --git a/Makefile.util.def b/Makefile.util.def
+index ca2a32a7f..4d6125c1b 100644
+--- a/Makefile.util.def
++++ b/Makefile.util.def
+@@ -764,6 +764,12 @@ script = {
+   dependencies = 'garbage-gen$(BUILD_EXEEXT)';
  };
-=20
-+module =3D {
-+  name =3D hurdhelper;
-+  common =3D loader/hurdhelper.c;
-+  enable =3D x86;
-+  enable =3D i386_pc;
-+  enable =3D i386_multiboot;
+ 
++script = {
++  testcase = native;
++  name = erofs_test;
++  common = tests/erofs_test.in;
 +};
 +
- module =3D {
-   name =3D xen_boot;
-   arm64 =3D loader/arm64/xen_boot.c;
-diff --git a/grub-core/loader/hurdhelper.c b/grub-core/loader/hurdhelper.c
+ script = {
+   testcase = native;
+   name = ext234_test;
+diff --git a/tests/erofs_test.in b/tests/erofs_test.in
 new file mode 100644
-index 000000000..bc25a6b7a
+index 000000000..51111627a
 --- /dev/null
-+++ b/grub-core/loader/hurdhelper.c
-@@ -0,0 +1,201 @@
-+/* hurdhelper.c - helper for loading GNU/Hurd multiboot modules. */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2022  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
++++ b/tests/erofs_test.in
+@@ -0,0 +1,20 @@
++#!@BUILD_SHEBANG@
 +
-+#include <grub/loader.h>
-+#include <grub/command.h>
-+#ifdef GRUB_USE_MULTIBOOT2
-+#include <grub/multiboot2.h>
-+#define GRUB_MULTIBOOT(x) grub_multiboot2_ ## x
-+#else
-+#include <grub/multiboot.h>
-+#define GRUB_MULTIBOOT(x) grub_multiboot_ ## x
-+#endif
-+#include <grub/cpu/multiboot.h>
-+#include <grub/memory.h>
-+#include <grub/dl.h>
-+#include <grub/err.h>
++set -e
 +
-+#define MBI_STRLEN 512
++if [ "x$EUID" = "x" ] ; then
++  EUID=`id -u`
++fi
 +
-+#define HURD_FS_PARAMS1=09=09"--multiboot-command-line=3D${kernel-command-=
-line}"
-+#define HURD_FS_PARAMS2=09=09"--store-type=3Dtyped"
-+#define HURD_FS_PARAMS3=09=09"${root}"
-+#define HURD_HOST_PRIV=09=09"--host-priv-port=3D${host-port}"
-+#define HURD_DEV_MASTER=09=09"--device-master-port=3D${device-port}"
-+#define HURD_PREFIX=09=09"/hurd/"
-+#define LIB_PREFIX=09=09"/lib/"
-+#define FS_TASK=09=09=09"ext2fs"
-+#define EXEC_TASK=09=09"exec"
-+#define LD_SO_1=09=09=09"ld.so.1"
-+#define STATIC_SUFFIX=09=09".static"
++if [ "$EUID" != 0 ] ; then
++   exit 99
++fi
 +
-+GRUB_MOD_LICENSE ("GPLv3+");
++if ! which mkfs.erofs >/dev/null 2>&1; then
++   echo "mkfs.erofs not installed; cannot test erofs."
++   exit 99
++fi
 +
-+static grub_dl_t my_mod;
-+
-+static int
-+is_fs_task (char *arg)
-+{
-+  if (!grub_strncmp(arg, FS_TASK, 6))
-+    return 1;
-+  else
-+    return 0;
-+}
-+
-+static int
-+is_exec_task (char *arg)
-+{
-+  if (!grub_strncmp(arg, EXEC_TASK, 4))
-+    return 1;
-+  else
-+    return 0;
-+}
-+
-+static const char *
-+lookup_suffix (char *arg)
-+{
-+  if (is_exec_task(arg))
-+    return "";
-+  else
-+    return STATIC_SUFFIX;
-+}
-+
-+static int
-+zalloc_array(char *base[], int members, int size)
-+{
-+  int i;
-+
-+  for (i =3D 0; i < members; i++)
-+    {
-+      base[i] =3D grub_zalloc(size);
-+      if (!base[i])
-+        goto free_and_fail;
-+    }
-+  return 0;
-+
-+free_and_fail:
-+  for (i--; i > 0; i--)
-+    grub_free(base[i]);
-+  return 1;
-+}
-+
-+static grub_err_t
-+grub_cmd_hurdmodules (grub_command_t cmd __attribute__ ((unused)),
-+=09=09      int argc, char *argv[])
-+{
-+  int err;
-+
-+  if (argc < 2)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("minimum two filenames ex=
-pected"));
-+
-+  /* first module has different args */
-+  {
-+    char *new_argv[10];
-+    err =3D zalloc_array(new_argv, 10, MBI_STRLEN);
-+    if (err)
-+      return grub_error (GRUB_ERR_OUT_OF_MEMORY, "can't create array for h=
-urdhelper");
-+    grub_snprintf(new_argv[0], MBI_STRLEN, "%s%s%s", HURD_PREFIX, argv[0],=
- lookup_suffix(argv[0]));
-+    grub_snprintf(new_argv[1], MBI_STRLEN, "%s", argv[0]);
-+    grub_snprintf(new_argv[2], MBI_STRLEN, "%s", HURD_HOST_PRIV);
-+    grub_snprintf(new_argv[3], MBI_STRLEN, "%s", HURD_DEV_MASTER);
-+    grub_snprintf(new_argv[4], MBI_STRLEN, "%s", is_fs_task(argv[0]) ? HUR=
-D_FS_PARAMS1 : "");
-+    grub_snprintf(new_argv[5], MBI_STRLEN, "--next-task=3D${%s-task}", arg=
-v[1]);
-+    grub_snprintf(new_argv[6], MBI_STRLEN, "%s", is_fs_task(argv[0]) ? HUR=
-D_FS_PARAMS2 : "");
-+    grub_snprintf(new_argv[7], MBI_STRLEN, "%s", is_fs_task(argv[0]) ? HUR=
-D_FS_PARAMS3 : "");
-+    grub_snprintf(new_argv[8], MBI_STRLEN, "$(task-create)");
-+    grub_snprintf(new_argv[9], MBI_STRLEN, "$(task-resume)");
-+    err =3D GRUB_MULTIBOOT (cmd_module) (10, new_argv);
-+    grub_free(new_argv[0]);
-+    grub_free(new_argv[1]);
-+    grub_free(new_argv[2]);
-+    grub_free(new_argv[3]);
-+    grub_free(new_argv[4]);
-+    grub_free(new_argv[5]);
-+    grub_free(new_argv[6]);
-+    grub_free(new_argv[7]);
-+    grub_free(new_argv[8]);
-+    grub_free(new_argv[9]);
-+    if (err)
-+      return err;
-+  }
-+
-+  argc--;
-+  argv++;
-+  for (; argc > 1 && !is_exec_task(argv[0]); argc--, argv++)
-+    {
-+      char *new_argv[7];
-+      err =3D zalloc_array(new_argv, 7, MBI_STRLEN);
-+      if (err)
-+        return grub_error (GRUB_ERR_OUT_OF_MEMORY, "can't create array for=
- hurdhelper");
-+      grub_snprintf(new_argv[0], MBI_STRLEN, "%s%s%s", HURD_PREFIX, argv[0=
-], lookup_suffix(argv[0]));
-+      grub_snprintf(new_argv[1], MBI_STRLEN, "%s", argv[0]);
-+      grub_snprintf(new_argv[2], MBI_STRLEN, "%s", is_fs_task(argv[0]) ? H=
-URD_FS_PARAMS1 : "");
-+      grub_snprintf(new_argv[3], MBI_STRLEN, "--next-task=3D${%s-task}", a=
-rgv[1]);
-+      grub_snprintf(new_argv[4], MBI_STRLEN, "%s", is_fs_task(argv[0]) ? H=
-URD_FS_PARAMS2 : "");
-+      grub_snprintf(new_argv[5], MBI_STRLEN, "%s", is_fs_task(argv[0]) ? H=
-URD_FS_PARAMS3 : "");
-+      grub_snprintf(new_argv[6], MBI_STRLEN, "$(%s-task=3Dtask-create)", a=
-rgv[0]);
-+      err =3D GRUB_MULTIBOOT (cmd_module) (7, new_argv);
-+      grub_free(new_argv[0]);
-+      grub_free(new_argv[1]);
-+      grub_free(new_argv[2]);
-+      grub_free(new_argv[3]);
-+      grub_free(new_argv[4]);
-+      grub_free(new_argv[5]);
-+      grub_free(new_argv[6]);
-+      if (err)
-+        return err;
-+    }
-+
-+  /* exec module has different args */
-+  {
-+    char *new_argv[4];
-+    err =3D zalloc_array(new_argv, 4, MBI_STRLEN);
-+    if (err)
-+      return grub_error (GRUB_ERR_OUT_OF_MEMORY, "can't create array for h=
-urdhelper");
-+    grub_snprintf(new_argv[0], MBI_STRLEN, "%s%s", LIB_PREFIX, LD_SO_1);
-+    grub_snprintf(new_argv[1], MBI_STRLEN, "%s", EXEC_TASK);
-+    grub_snprintf(new_argv[2], MBI_STRLEN, "%s%s", HURD_PREFIX, EXEC_TASK)=
-;
-+    grub_snprintf(new_argv[3], MBI_STRLEN, "$(%s-task=3Dtask-create)", EXE=
-C_TASK);
-+    err =3D GRUB_MULTIBOOT (cmd_module) (4, new_argv);
-+    grub_free(new_argv[0]);
-+    grub_free(new_argv[1]);
-+    grub_free(new_argv[2]);
-+    grub_free(new_argv[3]);
-+    if (err)
-+      return err;
-+  }
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_command_t cmd_hurdmodules;
-+
-+GRUB_MOD_INIT(hurdhelper)
-+{
-+  cmd_hurdmodules =3D
-+    grub_register_command ("hurdmodules", grub_cmd_hurdmodules,
-+=09=09=09   0, N_("Load a HURD of multiboot modules."));
-+
-+  my_mod =3D mod;
-+}
-+
-+GRUB_MOD_FINI(hurdhelper)
-+{
-+  grub_unregister_command (cmd_hurdmodules);
-+}
-diff --git a/grub-core/loader/multiboot.c b/grub-core/loader/multiboot.c
-index facb13f3d..1edb9048d 100644
---- a/grub-core/loader/multiboot.c
-+++ b/grub-core/loader/multiboot.c
-@@ -440,6 +440,12 @@ grub_cmd_module (grub_command_t cmd __attribute__ ((un=
-used)),
-   return GRUB_ERR_NONE;
- }
-=20
-+grub_err_t
-+GRUB_MULTIBOOT (cmd_module) (int argc, char *argv[])
-+{
-+  return grub_cmd_module (NULL, argc, argv);
-+}
-+
- static grub_command_t cmd_multiboot, cmd_module;
-=20
- GRUB_MOD_INIT(multiboot)
-diff --git a/include/grub/multiboot.h b/include/grub/multiboot.h
-index bd0a9873e..d801c5ecd 100644
---- a/include/grub/multiboot.h
-+++ b/include/grub/multiboot.h
-@@ -46,6 +46,7 @@ void grub_multiboot_free_mbi (void);
- grub_err_t grub_multiboot_init_mbi (int argc, char *argv[]);
- grub_err_t grub_multiboot_add_module (grub_addr_t start, grub_size_t size,
- =09=09=09=09      int argc, char *argv[]);
-+grub_err_t grub_multiboot_cmd_module (int argc, char *argv[]);
- void grub_multiboot_set_bootdev (void);
- void
- grub_multiboot_add_elfsyms (grub_size_t num, grub_size_t entsize,
-diff --git a/include/grub/multiboot2.h b/include/grub/multiboot2.h
-index 502d34ef1..6f790863c 100644
---- a/include/grub/multiboot2.h
-+++ b/include/grub/multiboot2.h
-@@ -38,6 +38,7 @@ void grub_multiboot2_free_mbi (void);
- grub_err_t grub_multiboot2_init_mbi (int argc, char *argv[]);
- grub_err_t grub_multiboot2_add_module (grub_addr_t start, grub_size_t size=
-,
- =09=09=09=09      int argc, char *argv[]);
-+grub_err_t grub_multiboot2_cmd_module (int argc, char *argv[]);
- void grub_multiboot2_set_bootdev (void);
- void
- grub_multiboot2_add_elfsyms (grub_size_t num, grub_size_t entsize,
---=20
-2.40.1
-
++"@builddir@/grub-fs-tester" erofs_compact
++"@builddir@/grub-fs-tester" erofs_extended
++"@builddir@/grub-fs-tester" erofs_chunk
+diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
+index ea8b2d1f6..9d643a7b6 100644
+--- a/tests/util/grub-fs-tester.in
++++ b/tests/util/grub-fs-tester.in
+@@ -227,6 +227,10 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 	xsquash*)
+ 	    MINBLKSIZE=4096
+ 	    MAXBLKSIZE=1048576;;
++	x"erofs_"*)
++		MINBLKSIZE=4096
++		MAXBLKSIZE=4096
++		;;
+ 	xxfs|xf2fs)
+ 	    MINBLKSIZE=$SECSIZE
+ 	    # OS Limitation: GNU/Linux doesn't accept > 4096
+@@ -382,8 +386,8 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 		    FSLABEL="g;/_é䏌䐓䏕䎛䎾䏴кит u"
+ 		    #FSLABEL="g;/_é莭莽😁кит u"
+ 		    ;;
+-		# FS LIMITATION: reiserfs, extN and jfs label is at most 16 UTF-8 characters
+-		x"reiserfs_old" | x"reiserfs" | x"ext"* | x"lvm"* | x"luks"* | x"mdraid"* | x"jfs" | x"jfs_caseins")
++		# FS LIMITATION: reiserfs, extN, jfs and erofs label is at most 16 UTF-8 characters
++		x"reiserfs_old" | x"reiserfs" | x"ext"* | x"lvm"* | x"luks"* | x"mdraid"* | x"jfs" | x"jfs_caseins" | x"erofs_"*)
+ 		    FSLABEL="g;/éт 莭😁";;
+ 		# FS LIMITATION: No underscore, space, semicolon, slash or international characters in UFS* in label. Limited to 32 UTF-8 characters
+ 		x"ufs1" | x"ufs1_sun" | x"ufs2")
+@@ -661,7 +665,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 		x"tarfs" | x"cpio_"*| x"ziso9660" | x"romfs" | x"squash4_"*\
+ 		    | x"iso9660" | xjoliet | xrockridge | xrockridge_joliet \
+ 		    | x"iso9660_1999" | xjoliet_1999 | xrockridge_1999 \
+-		    | xrockridge_joliet_1999)
++		    | xrockridge_joliet_1999 | x"erofs_"*)
+ 		    MNTPOINTRW="$MASTER"
+ 		    MNTPOINTRO="$MASTER"
+ 		    mkdir -p "$MASTER";;
+@@ -805,7 +809,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 		    sleep 1
+ 		    "zfs" create "$FSLABEL"/"grub fs"
+ 		    sleep 1;;
+-		x"tarfs" | x"cpio_"* | x"iso9660" | xjoliet | xrockridge | xrockridge_joliet | x"iso9660_1999" | xjoliet_1999 | xrockridge_1999 | xrockridge_joliet_1999 | x"ziso9660" | x"romfs" | x"squash4_"*)
++		x"tarfs" | x"cpio_"* | x"iso9660" | xjoliet | xrockridge | xrockridge_joliet | x"iso9660_1999" | xjoliet_1999 | xrockridge_1999 | xrockridge_joliet_1999 | x"ziso9660" | x"romfs" | x"squash4_"* | x"erofs_"*)
+ 		    INSTDEVICE=/dev/null;;
+ 		x"reiserfs")
+ 		    "mkfs.reiserfs" --format=3.6 -b $BLKSIZE -l "$FSLABEL" -q "${MOUNTDEVICE}" ;;
+@@ -990,7 +994,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 		x"zfs"*)
+ 		    OSDIR="grub fs/"
+ 		    GRUBDIR="($GRUBDEVICE)/grub fs@";;
+-		x"tarfs" | x"cpio_"* | x"iso9660" | xjoliet | xrockridge | xrockridge_joliet | x"iso9660_1999" | xjoliet_1999 | xrockridge_1999 | xrockridge_joliet_1999 | x"ziso9660" | x"romfs" | x"squash4_"* | xafs)
++		x"tarfs" | x"cpio_"* | x"iso9660" | xjoliet | xrockridge | xrockridge_joliet | x"iso9660_1999" | xjoliet_1999 | xrockridge_1999 | xrockridge_joliet_1999 | x"ziso9660" | x"romfs" | x"squash4_"* | xafs | x"erofs_"*)
+ 		    ;;
+ 		*)
+ 		    if ! mount -t "$MOUNTFS" "${MOUNTDEVICE}" "$MNTPOINTRW" -o ${MOUNTOPTS}${SELINUXOPTS}rw  ; then
+@@ -1116,6 +1120,18 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 		xsquash4_*)
+ 		    echo mksquashfs "$MASTER" "${FSIMAGEP}0.img" -always-use-fragments -comp "${fs/squash4_/}" -b $BLKSIZE
+ 		    mksquashfs "$MASTER" "${FSIMAGEP}0.img" -always-use-fragments -comp "${fs/squash4_/}" -b $BLKSIZE ;;
++		x"erofs_compact")
++			echo mkfs.erofs -Eforce-inode-compact -L "$FSLABEL" "${FSIMAGEP}0.img" "$MNTPOINTRW"
++			mkfs.erofs -Eforce-inode-compact -L "$FSLABEL" "${FSIMAGEP}0.img" "$MNTPOINTRW"
++			;;
++		x"erofs_extended")
++			echo mkfs.erofs -Eforce-inode-extended -L "$FSLABEL" "${FSIMAGEP}0.img" "$MNTPOINTRW"
++			mkfs.erofs -Eforce-inode-extended -L "$FSLABEL" "${FSIMAGEP}0.img" "$MNTPOINTRW"
++			;;
++		x"erofs_chunk")
++			echo mkfs.erofs --chunksize=1048576 -L "$FSLABEL" "${FSIMAGEP}0.img" "$MNTPOINTRW"
++			mkfs.erofs --chunksize=1048576 -L "$FSLABEL" "${FSIMAGEP}0.img" "$MNTPOINTRW"
++			;;
+ 		x"bfs")
+ 		    sleep 1
+ 		    fusermount -u "$MNTPOINTRW"
+@@ -1187,6 +1203,8 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 		    ;;
+ 		xsquash4_*)
+ 		    ;;
++		x"erofs_"*)
++			;;
+ 		xlvm*)
+ 		    vgchange -a y grub_test
+ 		    sleep 1
+@@ -1624,7 +1642,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 			sleep 1;
+ 		    done
+ 		    sleep 5;;
+-		x"tarfs" | x"cpio_"* | xrockridge | xjoliet | xrockridge_joliet | x"ziso9660" | x"romfs" | x"squash4_"* | xiso9660 | xiso9660_1999 | xrockridge_1999 | xjoliet_1999 | xrockridge_joliet_1999)
++		x"tarfs" | x"cpio_"* | xrockridge | xjoliet | xrockridge_joliet | x"ziso9660" | x"romfs" | x"squash4_"* | xiso9660 | xiso9660_1999 | xrockridge_1999 | xjoliet_1999 | xrockridge_joliet_1999 | x"erofs_"*)
+ 		    rm -rf "$MNTPOINTRW";;
+ 		x"afs")
+ 		    rm -rf "$MNTPOINTRO"
+@@ -1651,7 +1669,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+ 		    ;;
+ 	    esac
+ 	    case x"$fs" in
+-		x"tarfs" | x"cpio_"* | x"iso9660" | xrockridge | xjoliet | xrockridge_joliet | x"ziso9660" | x"romfs" | x"squash4_"* | x"iso9660_1999" | xrockridge_1999 | xjoliet_1999 | xrockridge_joliet_1999) ;;
++		x"tarfs" | x"cpio_"* | x"iso9660" | xrockridge | xjoliet | xrockridge_joliet | x"ziso9660" | x"romfs" | x"squash4_"* | x"iso9660_1999" | xrockridge_1999 | xjoliet_1999 | xrockridge_joliet_1999 | x"erofs_"*) ;;
+ 		*)
+ 		    for lodev in $LODEVICES; do
+ 			while ! losetup -d "$lodev"; do
+-- 
+2.41.0
 
 
