@@ -1,101 +1,78 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qLjuE-0000ah-VH
-	for mharc-grub-devel@gnu.org; Tue, 18 Jul 2023 08:34:18 -0400
+	id 1qLs7e-00052v-7j
+	for mharc-grub-devel@gnu.org; Tue, 18 Jul 2023 17:20:42 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tobias.powalowski@googlemail.com>)
- id 1qLjuC-0000aN-IA
- for grub-devel@gnu.org; Tue, 18 Jul 2023 08:34:16 -0400
-Received: from mail-ej1-x62f.google.com ([2a00:1450:4864:20::62f])
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qLs7a-00050N-Pt
+ for grub-devel@gnu.org; Tue, 18 Jul 2023 17:20:40 -0400
+Received: from mail-lf1-x136.google.com ([2a00:1450:4864:20::136])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <tobias.powalowski@googlemail.com>)
- id 1qLju9-0002Am-KO
- for grub-devel@gnu.org; Tue, 18 Jul 2023 08:34:16 -0400
-Received: by mail-ej1-x62f.google.com with SMTP id
- a640c23a62f3a-98502b12fd4so120328066b.1
- for <grub-devel@gnu.org>; Tue, 18 Jul 2023 05:34:12 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qLs7X-0007ec-W0
+ for grub-devel@gnu.org; Tue, 18 Jul 2023 17:20:38 -0400
+Received: by mail-lf1-x136.google.com with SMTP id
+ 2adb3069b0e04-4fb9ae4cef6so10182096e87.3
+ for <grub-devel@gnu.org>; Tue, 18 Jul 2023 14:20:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=googlemail.com; s=20221208; t=1689683650; x=1690288450;
- h=content-transfer-encoding:autocrypt:subject:from:to
- :content-language:user-agent:mime-version:date:message-id:from:to:cc
- :subject:date:message-id:reply-to;
- bh=a2wDe07klCCtGNCsMVGhLBYAlL6b7zoytXn+iRMl8vU=;
- b=cnSepAg2yqQbU2eWJxmsgzbzJ4rmCE0vkDSEDlQQhp+oEcngHbacCSHvlO2hqnATR4
- HoE8uSmjt/oSuNremT1qugEypMLDqRXod/ld/PjZRERgxFVcKQq20n5YcuplHlVErp+N
- 1/dNjQ/MKjntckibDAXkCcCWtv7JzJGddZ2MaBnrSz9bWvRs4mvrBALYbx5grxElFZA/
- eYKRfIjHcZzvrId2sVlwldlVMbxb9f73CRJV3na0/KGKmtDrjxIspsW/N4YKsmKcl4gl
- KPNGL9wvjubhheOFBpv3L6+QI1m0DT0tM5mXhIW/00JoQHLirKGRwJECPGzgV0KGW8cC
- pIrw==
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1689715230;
+ x=1692307230; 
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=lX02y2H+J8Q/LWHeLj12J3pBY9fYvxlBvma8JaVuzwI=;
+ b=OTxYqUI30+b+nbjwPagdb7xF3dD0CHXqQNC9bJ0FedY37U35sGBGN43WQ4hYVKIhal
+ Zuk86QVsTAxnVj2COQ0COMB4ni5oqugQkfjcNoMTbl3iGWbMvCz20GYPJXbpnratsz6l
+ KDMSVgwMWHl9jxQKE82LyHljqhSu47BcM+RNfH7zn6S2ybu4wFFDQgIpLHX6HnHEKzCL
+ DiyOjsMUMrFpWX8u2J+KfvtbGLbt4TJyUvtYNuRRgfJlgXetgltCU3yF+ejBJ7Sd1aUD
+ CcX63QtvDY6YPXMA1/+1ZkDyM3qT5hrNsnhS2ftZrq/FM10ZBtzrSADZRcAG1PaOh6sM
+ b8ug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1689683650; x=1690288450;
- h=content-transfer-encoding:autocrypt:subject:from:to
- :content-language:user-agent:mime-version:date:message-id
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=a2wDe07klCCtGNCsMVGhLBYAlL6b7zoytXn+iRMl8vU=;
- b=YHz/IPbTufX/Nv9J1FizT9XgJ6/Lynf+D/Gr+ms9ap67NxL3zJUR1VnwUQIQNDG5kE
- o3ZyDW9EFPd9T5c6VdJ652RH3/pKURQX9bv29T25H25knHwQwkhzG6CexxMKf2/Q3XUn
- imsw2M32cyx/trQjGlKtv2NS2YUXidqeOCsEaz2eObfTUeciALyIuHQIakaQWaE4u6m8
- KR287mI5z4RjG67hxIS3izao6gkDekBBBPWdANDSjBIaSp4eMJalrG1SCoySGUxVaRZ5
- ZaOgrM+t2kkwA5VRFKzo1sXuS09d5F9k+K+Wmro7Fk+AmDmC59qI3i/rinOBIJ1j76J7
- G4UQ==
-X-Gm-Message-State: ABy/qLahPbYfjTn4dUvxkFdri3ULWeE2lzxOPRZ2OtYeHK2S+/I29VNc
- 9aWzi+98lrusmFUOgzXnavu6wluOKSynDmY3
-X-Google-Smtp-Source: APBJJlEDOahBfFcBK4K8qdQlvwG1r4VziGlTfWLYJmYUuOC6lfdkZKGKcHQUP8Ym1jAjoGg10byNJg==
-X-Received: by 2002:a17:906:739c:b0:988:815c:ba09 with SMTP id
- f28-20020a170906739c00b00988815cba09mr6506235ejl.4.1689683650004; 
- Tue, 18 Jul 2023 05:34:10 -0700 (PDT)
-Received: from [10.89.63.70] (p4fe0f3cd.dip0.t-ipconnect.de. [79.224.243.205])
+ d=1e100.net; s=20221208; t=1689715230; x=1692307230;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=lX02y2H+J8Q/LWHeLj12J3pBY9fYvxlBvma8JaVuzwI=;
+ b=enwAhQIT4epUZN3Oz4SQD1tFY9SV4GCiWT4NfUs8cjpAfrgYM8k7xgvLvpbl/CMAqc
+ L/N/E7pE7e8X6bW2N1t4lFWlE/WAzpyemmoMGLagQzwjQALK1CHA4g1Vw+PLkI6ulFqX
+ xRfdnId7mldNFSPCYP6+HlJF48TJlF+mPvOTRm/aDvvcnGHyfTI2AJwC7oUYVzElHOQD
+ Y91B2d7QWd4tanI4k3DCAPcUeTvlkAtexqN7DHuGRVcLizglIbRKZSrClA3fXVAWhyG+
+ cwngNIUoAP4lNIEuxIsrmBKbcm6n8biEJFQN8blmOjUAkze+oSfrJl5qROpJzhWE10B/
+ vS6w==
+X-Gm-Message-State: ABy/qLadOjeXU7deRGH70ajCfFCwiCq1/GmxvxLt/WUsz1vZU8LI5KGn
+ 1Mv76/ylzJmikRhIMS0Y1LBq1o40wRqleqmfX1A=
+X-Google-Smtp-Source: APBJJlEiCLr9m8UGNOfagMFaxw1bWBX/D7Fp8RoaYq1B+5DCHSzP76Zovr73H3V7dwkN65Baquxa1Q==
+X-Received: by 2002:a05:6512:1093:b0:4fb:cc99:4e90 with SMTP id
+ j19-20020a056512109300b004fbcc994e90mr12061035lfg.37.1689715229611; 
+ Tue, 18 Jul 2023 14:20:29 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- b11-20020a1709063f8b00b009944e955e19sm978086ejj.30.2023.07.18.05.34.09
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 18 Jul 2023 05:34:09 -0700 (PDT)
-Message-ID: <be29634a-5c70-05c6-b728-8e1e4da983fb@googlemail.com>
-Date: Tue, 18 Jul 2023 14:34:08 +0200
+ j19-20020ac253b3000000b004fb964d48e6sm613118lfh.95.2023.07.18.14.20.27
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 18 Jul 2023 14:20:29 -0700 (PDT)
+Date: Tue, 18 Jul 2023 16:20:12 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+Cc: Ard Biesheuvel <ardb@kernel.org>, Chris Coulson
+ <chris.coulson@canonical.com>, Peter Jones <pjones@redhat.com>
+Subject: Re: [RFC PATCH] efi: Disable stack smashing protection on
+ grub_efi_init()
+Message-ID: <20230718162012.1b619ed8@crass-HP-ZBook-15-G2>
+In-Reply-To: <20230718054714.3090126-1-development@efficientek.com>
+References: <20230718054714.3090126-1-development@efficientek.com>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.37; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US, de-DE
-To: grub-devel@gnu.org
-From: Tobias Powalowski <tobias.powalowski@googlemail.com>
-Subject: bli module inclusion gives me just black screen on real hardware
-Autocrypt: addr=tobias.powalowski@googlemail.com; keydata=
- xsBNBE4j2kMBCADIc5H8FTVyhxTV1ucwPYD16xFm2ksvoIxRqUU60OJSoUIN14J9aUrpa226
- P1MDnuUnnYeOq4OEP+N1I+CyfhhdldfaXMS5weEILDrWNSYof5R3y4gHc5cqTdoxqcw8VO4n
- 9WDS9bYh2y8hXOutKpij+DKmdG7TD71dBIu3pIFACsTmN990LDzTdBn1gznmBHU3qEnYy6YN
- V62t9hHTh8I3i1Qty0diLfLXhHkmEP2hdZ2hAW8qkxXPSAgqzcij6bqzXaIEtPIPZq9g5yLI
- N5jq1zprSZ7rxkjYw9nRl/C0OYWzB2Fu8h4kwK9ay+Kb7uyVs8W+13kfPp/23akLKc1nABEB
- AAHNNFRvYmlhcyBQb3dhbG93c2tpIDx0b2JpYXMucG93YWxvd3NraUBnb29nbGVtYWlsLmNv
- bT7CwNIEEwEIAIYFgmLJeDkECwkIBwkQdx32Yn7faB9HFAAAAAAAHgAgc2FsdEBub3RhdGlv
- bnMuc2VxdW9pYS1wZ3Aub3Jn3lzsTJodXa4iAHOuS+AXVbfyQcYAgueL7KMTfXCdJUIDFQgK
- BBYCAwECF4ACGwMCHgEWIQRbfj+3G38QMpocA6t3HfZift9oHwAAnccH/3shtmvo0UJ6jYNM
- V3s4GCZTvtTNMt2wPWMcN+TfByFfju1Gp+JF08IlP20jSXtxe2A3tsUt30zUVa0vFRuJwcHW
- RMx3yvT9xpIHY0N6axkV8JdibCXIy2bPU7RtxgbpWlNzdzyYVrSPqROoHfZcd8n1HGb6//m3
- MHOJnGipO7gHn+pgzyLHRkcqAaSssH4vhnd7q1fIY+Nxi0Ct9xZ+ZiHPWfvKdU89IfzAGC8H
- 5kou0Kqb7cW/WUaygDIom0Rhed1aG0BVK6ZpMajEb990Pe1/X0SzPtPzLQCEC70erSJ1dRLy
- bZmK9KkYvz1MG1m8lIRxw8VFoSNiIq3nD+whSJzOwE0ETiPaQwEIALiTKWbjLeBkbyfQ3Nqp
- 3tTCGfGmsfAdP5YzZtI01pFq1PVYtsCO09Sitxlo37IukDBfIp1KvOpKCAOvDQvpCIYkMehq
- C8vrjmRxYVe2wjRe9QSQ3UNbVP4pEAUUe9jj3h+EDazwNkHBZUf8ps8p2CzBtezRXhDckBqp
- cacrpvOYsR1OWzV4ARu/QS/5HDzMzY75FL5ms08v4UXAM2kjV5wNMUl0silDwEB+oej5Piht
- xGrqCGTsDMHU3McLL1aNFuMKKyZixxaHnk9kPS/xwWd/KnCjLWUV8EtfGt0b1zOwSnPnMFgZ
- K5KEx2Tr9rXYGXRW/9Qt8LltwIAM8up2BbsAEQEAAcLAvgQYAQgAcgWCYsl4OQkQdx32Yn7f
- aB9HFAAAAAAAHgAgc2FsdEBub3RhdGlvbnMuc2VxdW9pYS1wZ3Aub3Jn5EnEZyR1I6mUNjYl
- r8+ud2+SBPaGL1bNdTTpNSBovKMCGwwWIQRbfj+3G38QMpocA6t3HfZift9oHwAAVggH/1cE
- NNnXQy73l3bjfpGPlPMdP7OEPOgrmHAPnSH8hKrcjm6KMFnwansP/MRmAsphHZ6eXKzuJM2t
- Xpoe42Ikp2QQC/fC6glCU3D8HTXciNXdRUYEbYoZIXxyYx+0F4GzoJqc5hpdno/8NjpbKbFj
- WCD4bjJJ/WC2d1LPuB0mz4njMaKOlLJMMJo4oAcTWGzVEiITF/nHagSoGS6bSBxF1QE36kTh
- pz0bVKfwlxgfCwLoqVHO8QMSZ8V7S1EhN2qd2PCOx1uRA95ShACh1UggbgqGGQRgGKnuRvZ2
- R+F5fiya9va1HLXsYfCbgX5HEAG3dcLteyNHLyuJuXnK4D+BuXM=
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::62f;
- envelope-from=tobias.powalowski@googlemail.com; helo=mail-ej1-x62f.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2a00:1450:4864:20::136;
+ envelope-from=development@efficientek.com; helo=mail-lf1-x136.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -108,37 +85,114 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Jul 2023 12:34:16 -0000
+X-List-Received-Date: Tue, 18 Jul 2023 21:20:41 -0000
 
-Hi,
+On Tue, 18 Jul 2023 00:47:14 -0500
+Glenn Washburn <development@efficientek.com> wrote:
 
-I tried to add the bli module to my standalone grub for my project. In 
-qemu testing all is fine, if trying to boot it on real hardware gives me 
-just a blank screen and game over.
+> GCC is electing to instrument grub_efi_init() to give it stack smashing
+> protection when configuring with --enable-stack-protector on the x86_64-efi
+> target. In the function prologue, the canary at the top of the stack frame
+> is set to the value of the stack guard. And in the epilogue, the canary is
+> checked to verify if it is equal to the guard and if not to call the stack
+> check fail function. The issue is that grub_efi_init() sets up the guard
+> by initializing it with random bytes, if the firmware supports the RNG
+> protocol. So in its prologue the canary will be set with the value of the
+> uninitialized guard, likely NULL bytes. Then the guard is initialized, and
+> finally the epilogue checks the canary against the guard, which will almost
+> certainly be different. This causes the code path for a smashed stack to be
+> taken, causing the machine to print out a message that stack smashing was
+> detected, wait 5 seconds, and then reboot. Disable grub_efi_init()
+> instrumentation so there is no stack smashing false positive generated.
+> 
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+> I recently discovered that my OVMF (debian version 2020.11-2+deb11u1) was
+> not initializing the stack guard because the firmware was did enable support
+> for the RNG protocol. It turns out that the RNG protocol is not enabled
+> unless a source of randomness is found, which can be added with the QEMU
+> arguments "-device virtio-rng-pci". This issue did not occur when the
+> guard was not initialized in grub_efi_init() because the uninitialized
+> value of the guard would be used for the canary, and sinice nothing changed,
+> the canary and guard would be the same at the end of grub_efi_init().
+> 
+> Initially to solve this, I tried to set the canary in grub_efi_init() after
+> the guard gets initialized. The problem I ran into is that gcc outputs
+> instructions that use the base pointer register as a general purpose
+> register. I couldn't come up with another method of generically figuring
+> out where the start of the frame was so that I could set the canary. The
+> rsp register is offset by the functions local variables which are variable
+> as code is inlined or otherwise changes. Knowing the offset of the stack
+> pointer to the frame start, I could properly set the canary. But again,
 
-Used grub version is 2.12rc1.
+I was limiting my thinking to having the frame detection be solely
+within grub_efi_init(). I can think of a couple other options, but they
+are kludges, and may not be as applicable to non-x86.
 
-Any ideas?
+ 1. From the caller of grub_efi_init(), pass in the value of %esp as an
+    argument via an asm statement. This requires changing the
+    declaration to "void grub_efi_init (grub_addr_t *frame_base). Then
+    add frame_base-2 should be the canary.
+    * I mainly don't like this because changing the declaration is ugly.
 
-thanks.
+ 2. Similar to (1), but store in unused register and then use asm in
+    grub_efi_init() to get at the value.
+    * This seems hacky, since this is effectively passing an extra
+       argument that is invisible C function declaration.
 
-greetings
+ 3. Similar to (1), but in caller store %esp to a global variable and
+    then read global from grub_efi_init().
+    * Less hacky, but still kinda hacky and requires an unnecessary
+      memory write.
 
-tpowa
+ 4. Statically initialize guard to unique value. Then in
+    stack_protector_init() search stack memory for value with
+    statically initialized guard value and assume if found that its a
+    canary. Once found the canary, overwrite it with the new random
+    guard value. The stack is short at this point, so we can limit the
+    search to say 8 pointer sizes.
+    * I have changes that implementing this and it works. This is fairly
+      clean, in that no asm calls are needed, but its still kinda hacky
+      in that it only checks up to a certain depth, which might not be
+      enough if the code (radically) changes. My working implementation
+      assumes that the canary has pointer size alignment, which may not
+      be true on some platforms(?).
 
--- 
-Tobias Powalowski
-Arch Linux Developer (tpowa)
-https://www.archlinux.org
-tpowa@archlinux.org
+Of these, I like (4) the best, as it involves no inline assembly and
+feels minimally intrusive.
 
-Archboot Developer
-https://archboot.com
+Glenn
 
-St. Martin-Apotheke
-Herzog-Georg-Str. 25
-89415 Lauingen
-https://www.st-martin-apo.de
-info@st-martin-apo.de
-
+> if local variables are added or subtracted, including in inlined functions
+> called, that offset will need to be regenerated. And its fragile because
+> different verions of GCC or optimization levels may change this offset also.
+> 
+> If there was a robust way to set the canary, I think that would be preferable
+> so that we can get stack smashing support on the function. Any one have ideas?
+> 
+> Another thing that has troubled me is why has no one else seen this behavior
+> in the last several years that this code has been active? Do distros already
+> have a patch for this? Is the RNG protocol supported by virtual no bare
+> metal firmwares? I don't hit this issue on test machine, so I'm lead to
+> believe that it must not support the RNG protocol (but I've yet to check).
+> Are there other explanations for this that I'm missing?
+> 
+> Glenn
+> ---
+>  grub-core/kern/efi/init.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
+> index 6fe1ff8c868e..e759cc315b85 100644
+> --- a/grub-core/kern/efi/init.c
+> +++ b/grub-core/kern/efi/init.c
+> @@ -102,7 +102,7 @@ stack_protector_init (void)
+>  
+>  grub_addr_t grub_modbase;
+>  
+> -void
+> +__attribute__ ((__optimize__ ("-fno-stack-protector"))) void
+>  grub_efi_init (void)
+>  {
+>    grub_modbase = grub_efi_section_addr ("mods");
 
