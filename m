@@ -1,78 +1,81 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qM08x-00077y-Ej
-	for mharc-grub-devel@gnu.org; Wed, 19 Jul 2023 01:54:35 -0400
+	id 1qM72L-0005aj-JC
+	for mharc-grub-devel@gnu.org; Wed, 19 Jul 2023 09:16:14 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1qM08t-00077T-If
- for grub-devel@gnu.org; Wed, 19 Jul 2023 01:54:31 -0400
-Received: from mail-lj1-x22f.google.com ([2a00:1450:4864:20::22f])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1qM08q-0007mG-R8
- for grub-devel@gnu.org; Wed, 19 Jul 2023 01:54:30 -0400
-Received: by mail-lj1-x22f.google.com with SMTP id
- 38308e7fff4ca-2b6f97c7115so96539711fa.2
- for <grub-devel@gnu.org>; Tue, 18 Jul 2023 22:54:27 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1689746065; x=1690350865;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date:from:to:cc
- :subject:date:message-id:reply-to;
- bh=XaydWIm0hhqTY/Vmz0/+iBC3BzlZqHchRCXW+wLkaPw=;
- b=NQGH8BXgcBCByRIZj7nyhqxEvP5Neuli2iVIsFmqqD2SBC4iSlUnythMaMYEKfI3t9
- mAQQehJU3PeOQzt9hm89WWzHSgmDp8HL+8M8REkw+R9GAnLfOYs6SEgY2RIPb++Zfnds
- 1pvpvrW7l+8Cm9R3TJQzBaUvG2ltdGDcQPaiD9prggdY+Mt/NEtZrMCSP8ISjmQoiuYC
- gGir2YMr1zM0RAfyihEffzGOoJ7EtokAjb30qwB24uT9KaL76QGuSwAxQqxRLDtv8AVZ
- VF1zU/fQ477LU4NaEfd8ZAruPSAm97MXY/e4W2gm0V3liUi5fT/dCnOs/gtp1e89CwnO
- EhJA==
+ (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
+ id 1qM72I-0005Z2-IA
+ for grub-devel@gnu.org; Wed, 19 Jul 2023 09:16:10 -0400
+Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
+ id 1qM72F-0002w2-Kt
+ for grub-devel@gnu.org; Wed, 19 Jul 2023 09:16:09 -0400
+Received: from mail-lf1-f70.google.com (mail-lf1-f70.google.com
+ [209.85.167.70])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 10BEB3F0F7
+ for <grub-devel@gnu.org>; Wed, 19 Jul 2023 13:16:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1689772564;
+ bh=JpMzdH07xWkVLYkUJJB1fq46k1bVaYs3dn9jU72uqVs=;
+ h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
+ b=K4scjVRaVuQAaL0ibcNwcerp5vOuiWaXdpr5ccpgRR5XiKUuxRQtR06rseSddl7Xd
+ FjMQhghK96U9LUR1U5CvNiDVWUTDp1w7sJgXN5GT8c7QDyuQx03fcBbdYNkDl6SCm4
+ 5kvlasFRPAyxbQ74tlT9xNPWTdgAEq1AbteeHuUa3n6OWjuwYauonRiVm5yB2huVnl
+ Yk7DhEhsPPnye67fGzJNao1Dg3fd8XjGEvKnHghDuEKIkGbYUn2/DurGVKuc4HAG+V
+ H9wG2Jl2wdWiQv4q8YUzxx6bZv0/VivBwhEgFXydb1EyazyT75Wa//5XVMp8QvhntC
+ m510I4wUAKVNw==
+Received: by mail-lf1-f70.google.com with SMTP id
+ 2adb3069b0e04-4fbe4f88b67so5987798e87.0
+ for <grub-devel@gnu.org>; Wed, 19 Jul 2023 06:16:04 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1689746065; x=1690350865;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=XaydWIm0hhqTY/Vmz0/+iBC3BzlZqHchRCXW+wLkaPw=;
- b=AyJg6Zjc+sMk/vmZkzTxpXfSxQTJFE6ZZgSglHNons1pA81m+SK4dnqsD26h8YlAtf
- Tqjt3NIEfHTpTBNCUyNmQsI78k6nJcrlnOxtH8GQrgHXq+28jzGAzEwFJ7v7RDh60j/Q
- N5SatF/Lftb7aBkJDSqaeU1CWhXmE1yJ/Va1VgkxKrhk3seBE/zCpY0+XYW5NGArXwF2
- Qox5d5KHlvwbS6pFh6IcUvG/1Pd/8JALURplkHZ/1NrANdFIyvgCANwakDY9WSttPyzo
- T/LhVBzSdcF6zfWi3ea6Gog56O7DTtjA6joTgp+Ey4gIQ/PPATBMlT7ivjRz17JeLrWk
- vnFg==
-X-Gm-Message-State: ABy/qLal4agR7PotdeiqBuv/OFbqLvDokS7gk68ubETVjPtG4gCpCXvZ
- W7Xz2LrQoGKYPAtVOWAd5bKuvT0ARo0=
-X-Google-Smtp-Source: APBJJlHvtN7SKasECfqgHDyQ9kxjp1p0YShoY9uJ+zJD+Oe1amkkJ3/lnYBqEXgG/Ps2MIHrDMKfxg==
-X-Received: by 2002:a2e:9d4b:0:b0:2b9:4811:2b6 with SMTP id
- y11-20020a2e9d4b000000b002b9481102b6mr4171298ljj.48.1689746065131; 
- Tue, 18 Jul 2023 22:54:25 -0700 (PDT)
-Received: from dj3ntoo (140.sub-75-226-201.myvzw.com. [75.226.201.140])
+ d=1e100.net; s=20221208; t=1689772563; x=1690377363;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=JpMzdH07xWkVLYkUJJB1fq46k1bVaYs3dn9jU72uqVs=;
+ b=j5ET2KN1U+PPviifyzqklUOcWVvCWeiAlG38xLODqAUWKrfYMpWoWjJFXDWOhb3JqM
+ uuZMfB1733xXQ0BTduxj2r7jKZKIk4cgH+vyNXW/3bkBQK6fWCGtkr17vkW0nqy9+J+w
+ xwi0pmMVDCb9tPPFu3I4OvLWpHMKUsgwgd4jsknQR5Covbdy4uW2vz13eqdI5IPGsMdM
+ QbDutVfhrqqyAgnhFoPz3+2Xn+o1anEVcJmjW362ai8DZlZ30Ipi95zNm5VJxRIV5IDE
+ /Tbdc24LaXpW1rkBDpPo4SDgf3ZMzNXwtd1jtk0UCRT9ZZs/kDszj/tqBzdOSfyPSF4n
+ Etqw==
+X-Gm-Message-State: ABy/qLZ4LklYNk1CDCiLZ5RJZi06oSmBL+ZmYeDqI42CU/OvJ3Q0gYfB
+ 4bWw6xNP6jqxs91JhBbPOy+woqOd52pww/P1eQiNWq64HP0Eq9Attr0ZcAIUDB44yn3y2MOy118
+ xvGlWnKsjFSW9gpYaHniiOpDc4u2i3vJGzBbX
+X-Received: by 2002:a05:6512:110e:b0:4fb:8771:e898 with SMTP id
+ l14-20020a056512110e00b004fb8771e898mr2242712lfg.15.1689772562903; 
+ Wed, 19 Jul 2023 06:16:02 -0700 (PDT)
+X-Google-Smtp-Source: APBJJlG2spAB09zxk3OUZBSxLggch9e/2HgWCmz+vLxymjzdVNgaAJ2LKIqy8omhilzBCZNPNztuDg==
+X-Received: by 2002:a05:6512:110e:b0:4fb:8771:e898 with SMTP id
+ l14-20020a056512110e00b004fb8771e898mr2242677lfg.15.1689772562369; 
+ Wed, 19 Jul 2023 06:16:02 -0700 (PDT)
+Received: from jak-t14-g3.. ([2a02:908:2812:7d20::34d9])
  by smtp.gmail.com with ESMTPSA id
- o21-20020a17090637d500b0098e025cda3bsm1848232ejc.141.2023.07.18.22.54.22
+ l12-20020a1ced0c000000b003fc00212c1esm1680112wmh.28.2023.07.19.06.16.01
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 18 Jul 2023 22:54:24 -0700 (PDT)
-Date: Wed, 19 Jul 2023 00:54:19 -0500
-From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
-To: Glenn Washburn <development@efficientek.com>
-Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
-Subject: Re: backtrace command broken on x86_64-efi in QEMU
-Message-ID: <ZLd6iyHNFBMMAFxW@dj3ntoo>
-Mail-Followup-To: Glenn Washburn <development@efficientek.com>,
- Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
-References: <20230717160709.768f2396@crass-HP-ZBook-15-G2>
- <ZLYSy-wm6qhKFgCy@dj3ntoo>
- <20230718163044.50cf52af@crass-HP-ZBook-15-G2>
+ Wed, 19 Jul 2023 06:16:01 -0700 (PDT)
+From: Julian Andres Klode <julian.klode@canonical.com>
+To: grub-devel@gnu.org
+Cc: Julian Andres Klode <julian.klode@canonical.com>
+Subject: [PATCH] efi: Set shim_lock_enabled even if validation is disabled
+Date: Wed, 19 Jul 2023 15:16:00 +0200
+Message-Id: <20230719131600.95029-1-julian.klode@canonical.com>
+X-Mailer: git-send-email 2.40.1
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="/xkotsKVD7U2KwQg"
-Content-Disposition: inline
-In-Reply-To: <20230718163044.50cf52af@crass-HP-ZBook-15-G2>
-Received-SPF: pass client-ip=2a00:1450:4864:20::22f;
- envelope-from=xxc3ncoredxx@gmail.com; helo=mail-lj1-x22f.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=185.125.188.122;
+ envelope-from=julian.klode@canonical.com;
+ helo=smtp-relay-internal-0.canonical.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -86,120 +89,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Jul 2023 05:54:32 -0000
+X-List-Received-Date: Wed, 19 Jul 2023 13:16:10 -0000
 
+If validation has been disabled via MokSbState, secure boot on the
+firmware is still enabled, and the kernel fails to boot.
 
---/xkotsKVD7U2KwQg
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+This is a bit hacky, because shim_lock is not *fully* enabled, but
+it triggers the right code paths.
 
-On Tue, Jul 18, 2023 at 16:30:44 -0500, Glenn Washburn wrote:
-> On Mon, 17 Jul 2023 23:19:23 -0500
-> Oskari Pirhonen <xxc3ncoredxx@gmail.com> wrote:
->=20
-> > On Mon, Jul 17, 2023 at 16:07:09 -0500, Glenn Washburn wrote:
-> > > I haven't run this on real hardware, but I would guess it would exhib=
-it
-> > > the same behavior. Here's the output I get:
-> > >=20
-> > > grub> insmod backtrace
-> > > grub> backtrace
-> > > 0x41: 0x0 (0x0,0x0,0x0)
-> > > Invalid stack frame at 0x41 (0xc00002)
-> > >=20
-> >=20
-> > I rebooted into the GRUB console on my machine and ran the same set of
-> > commands. It seems to just hang. I left it for about 10 minutes before I
-> > force rebooted.
->=20
-> Thanks for verifying this on real hardware. To be clear, you get no
-> output and it just hangs, or you get the output above and then it
-> hangs?
->=20
+Ultimately, all this will be resolved by shim gaining it's own image
+loading and starting protocol, so this is more a temporary workaround.
 
-Correct, no output.
+Fixes: 6425c12cd (efi: Fallback to legacy mode if shim is loaded on x86 archs)
 
-> It doesn't hang in QEMU (maybe just by chance). I initially thought this
-> was partially related to this code not taking stack smashing
-> instrumentation into account. But it doesn't look like GCC is
-> instrumenting any of those module functions, and I got similar behavior
-> when built without stack smashing support. I think the root issue as
-> I'm seeing it is that %rbp is being used by GCC as a general register,
-> not as the base pointer for a frame, but this code assumes it does.
->=20
-> I'm guessing that for you grub_backtrace_pointer() was called with a
-> NULL argument (%rbp was 0) or something else random that caused a
-> read fault which is not handled by GRUB.
->=20
+Signed-off-by: Julian Andres Klode <julian.klode@canonical.com>
+---
+ grub-core/kern/efi/sb.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-That was my hunch as well when I looked at the backtrace.c. Didn't think
-about GCC maybe using it for itself, but I did figure it was probably
-getting messed up somehow.
+diff --git a/grub-core/kern/efi/sb.c b/grub-core/kern/efi/sb.c
+index 60550a6da..ea15d4514 100644
+--- a/grub-core/kern/efi/sb.c
++++ b/grub-core/kern/efi/sb.c
+@@ -95,6 +95,7 @@ grub_efi_get_secureboot (void)
+   if (!(attr & GRUB_EFI_VARIABLE_RUNTIME_ACCESS) && *moksbstate == 1)
+     {
+       secureboot = GRUB_EFI_SECUREBOOT_MODE_DISABLED;
++      shim_lock_enabled = true;
+       goto out;
+     }
+ 
+-- 
+2.40.1
 
-> >=20
-> > Running 2.12~rc1 on x86_64-efi installed through Gentoo.
->=20
-> Out of curiosity, what configure options is Gentoo building GRUB with?
->=20
-
-This is what it seems to be:
-
-/var/tmp/portage/sys-boot/grub-2.12_rc1-r1/work/grub-2.12~rc1/configure
-    --prefix=3D/usr
-    --build=3Dx86_64-pc-linux-gnu
-    --host=3Dx86_64-pc-linux-gnu
-    --mandir=3D/usr/share/man
-    --infodir=3D/usr/share/info
-    --datadir=3D/usr/share
-    --sysconfdir=3D/etc
-    --localstatedir=3D/var/lib
-    --disable-dependency-tracking
-    --disable-silent-rules
-    --docdir=3D/usr/share/doc/grub-2.12_rc1-r1
-    --htmldir=3D/usr/share/doc/grub-2.12_rc1-r1/html
-    --disable-werror
-    --program-prefix=3D
-    --libdir=3D/usr/lib
-    --disable-device-mapper
-    --disable-grub-mount
-    --enable-nls
-    --enable-grub-themes
-    --disable-grub-mkfont
-    --disable-libzfs
-    --disable-grub-emu-sdl
-    --with-platform=3Defi
-    --disable-efiemu
-
-Similar for i386-pc (it gets built for both by default). Some of the
-options are set based on USE flags.
-
-For some additional reading, you can find the `emerge --info` output for
-GRUB [1], the ebuild itself [2], and the build.log (only the configure
-stage) [3] linked below.
-
-In the build.log, feel free to ignore any mention of "Connection
-refused". That is simply due to the Portage job server not being
-accessible because this was done manually and not as part of a normal
-package installation.
-
-- Oskari
-
-[1]: https://gist.github.com/xxc3nsoredxx/af58c17e392d4bcbfb2aee6fc501ee3d
-[2]: https://gitweb.gentoo.org/repo/gentoo.git/tree/sys-boot/grub/grub-2.12=
-_rc1-r1.ebuild?id=3D71cf29063b3a3fb9d7b548d7ed50d62f1e8845a5
-[3]: https://gist.github.com/xxc3nsoredxx/db543d21e9c6bdf666bc58ab4215c59c
-
---/xkotsKVD7U2KwQg
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCZLd6hgAKCRCp8he9GGIf
-ESa0AQDxn0tVbeMJJK0PJQ0e7GX3sJ2GDJcoiPyiQTxNz5fymgD+I18HDQIxqX/3
-VOteRP9bcy68rzeqnBy1lyRyoIw0igg=
-=ceIx
------END PGP SIGNATURE-----
-
---/xkotsKVD7U2KwQg--
 
