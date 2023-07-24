@@ -1,73 +1,82 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qNBoH-00012y-35
-	for mharc-grub-devel@gnu.org; Sat, 22 Jul 2023 08:34:09 -0400
+	id 1qNxEr-0005G7-Ce
+	for mharc-grub-devel@gnu.org; Mon, 24 Jul 2023 11:12:45 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1qNBoE-00012h-7m
- for grub-devel@gnu.org; Sat, 22 Jul 2023 08:34:06 -0400
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1qNBoB-00039H-9D
- for grub-devel@gnu.org; Sat, 22 Jul 2023 08:34:06 -0400
-Received: by mail-wm1-x329.google.com with SMTP id
- 5b1f17b1804b1-3fd2f298712so1453335e9.2
- for <grub-devel@gnu.org>; Sat, 22 Jul 2023 05:34:00 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=akeo.ie; s=google; t=1690029240; x=1690634040;
- h=content-transfer-encoding:in-reply-to:from:content-language
- :references:to:subject:user-agent:mime-version:date:message-id:from
- :to:cc:subject:date:message-id:reply-to;
- bh=gucIovezmfoLMYvhXyCgaN0YOTyFfPa7GUrb+yM+xus=;
- b=XG4ZxF9nPz3prArrkwge5vk4Y7f8U9nk3xUHNJeQw8LOFTKyckrxPDvyIMPFO37pNj
- ZdQ3ESoWentCnyBT2r5j5KFL65FCrP1QIkVY8ym8gZPZV0OKfARbJi0iFiuxmfz5E0sw
- LpPAENC7e4+g6uDKFG1u/ZF121bk4Q6xPB9Xc=
+ (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
+ id 1qNxEq-0005Fy-Hr
+ for grub-devel@gnu.org; Mon, 24 Jul 2023 11:12:44 -0400
+Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
+ id 1qNxEn-00071E-9c
+ for grub-devel@gnu.org; Mon, 24 Jul 2023 11:12:43 -0400
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com
+ [209.85.218.69])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 361073F17B
+ for <grub-devel@gnu.org>; Mon, 24 Jul 2023 15:12:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1690211558;
+ bh=O7tFCQ0CGlT3q1bzMjYo7kyd4dnVNf7ZEpA8886iF/A=;
+ h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
+ b=tXBMbzyHDsSagHaKilh84W65TMNhi0vETdD+kbwR0bPDOTsOsl1VcuLTK0cm8L+J7
+ BOcpByhkbZCjdaR3LTNo+B/LNIT3vXy4W8zm1q4lHUBRESnyg4Zilz7OEPwwa1cOdd
+ k2rFc4mIIcIo6MVlYqxtWouJflFxbMte89PTrSf1DxlZkTdqyu4mfi6HljN94rofKp
+ xfn7W4OrZI7qbpCqCJ4bhj4UBA9ID+6NG1q04CW/S31h4nwoA+7ilEh+TxNG6tAQvO
+ IdMyYRN4EXSETZxbL5nlBEvLle1kXgOc/l9zpwQyuooxEuO7kxlhIcrkmnFllxkRM1
+ RKOvoR5RgHtcQ==
+Received: by mail-ej1-f69.google.com with SMTP id
+ a640c23a62f3a-987e47d2e81so394217066b.1
+ for <grub-devel@gnu.org>; Mon, 24 Jul 2023 08:12:38 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1690029240; x=1690634040;
- h=content-transfer-encoding:in-reply-to:from:content-language
- :references:to:subject:user-agent:mime-version:date:message-id
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=gucIovezmfoLMYvhXyCgaN0YOTyFfPa7GUrb+yM+xus=;
- b=LkwRfHVQvn5vcdv9xOMQs9nWY2sg6XSvYu1Wgu1tkbv0oLFpyk32HqAdBlHlLcVFvP
- pNxuioCkAaENfyBTKF898tRRkWX0kEPC6Remulxk6QM8Zn8e8zIiXUvAsPuNAC6VRdHN
- xpBHu4Pd43nnecmruDAuwMMWtn19W96QkidOpX8WOXsWwo74NDGN/xrQafnE4l2RfqXc
- LJ8u78mHLy2Js+Ei6Qo7VU9rPtKoT1ovn+Q1xlRaxNsJ4aM7dRMC8vxVAjEPclRS0T9C
- N3JX8EUpcJRvjIfEuUI5NdiQkV1bZCxr263KZTCYMhrO3KkNJAfOsTYAWi+c0lean6zi
- RpOg==
-X-Gm-Message-State: ABy/qLY8dCeKm8xefHBjStpODskugMGIXcSeBXYpPmK6nr1OmaIsGBMt
- I7XeT50VgRoR+L4GjPyTjHZ59UOf43TqpPKjA44=
-X-Google-Smtp-Source: APBJJlG8tEUFIpj8LXqqToC4reratda/7+6Uk9hvMWPo4Pi28HZMORgNKMk0u7D3Szi1vROUrnWjBg==
-X-Received: by 2002:a05:600c:b57:b0:3fb:ab76:164b with SMTP id
- k23-20020a05600c0b5700b003fbab76164bmr3018230wmr.13.1690029239610; 
- Sat, 22 Jul 2023 05:33:59 -0700 (PDT)
-Received: from [10.0.0.104] (ip-84-203-14-170.broadband.digiweb.ie.
- [84.203.14.170]) by smtp.gmail.com with ESMTPSA id
- n19-20020a7bc5d3000000b003fc02e8ea68sm8181603wmk.13.2023.07.22.05.33.59
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sat, 22 Jul 2023 05:33:59 -0700 (PDT)
-Message-ID: <9176fa5d-a199-bfe7-a36a-3ba7396ba5ec@akeo.ie>
-Date: Sat, 22 Jul 2023 13:33:58 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Gecko/20100101
- Thunderbird/102.13.0
-Subject: Re: grub FTBFS on ia64: awk: ./genmoddep.awk: line 106: function
- asorti never defined
+ d=1e100.net; s=20221208; t=1690211556; x=1690816356;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=O7tFCQ0CGlT3q1bzMjYo7kyd4dnVNf7ZEpA8886iF/A=;
+ b=edCBs8KghOClv12EJSqlmYnrBBJEA/gwOqhydCJuT2gYsHbrkfvXa8kogcKHEvOY9G
+ ZCH/pZp0na06SvxI+Ro/H7tfMZpkzPycKbOF1oe4g8YQNF3vaX3w8O6yTu7eMSeTzkCJ
+ y+JYIPNwGZi4IhrryoDCbdGLfnEJCFZCyopMs2Rf+8Ux9cGicUl12PrJ+5P/kK2CBkW+
+ rA7+PN7XS6Cu1JPrbKS/A88l1Yxe22j6Q5yR/WAe+YtR2ELYv08aaeQ0cj7zOqfmHz67
+ oWePnUy9o1yGE6rC7tv40eS66NwFnCSVPvK/YGqJMLAiAhaZ6o4+yWfep4W2Pg4kEPkT
+ dpoA==
+X-Gm-Message-State: ABy/qLbIzeiyQh6fcrp/ofk2h3+gQUsuczOKKVgHsFoKLMvZxeMZ7XIk
+ Bh11vtvgZuINiHcTGuUWcnwPmqkSDAENrnf+uNtMVB9a+F1Rtcg4pDmrK7mP6bZs1OWovoRjQyp
+ QRPl8SxXtLkJS3RavmVIo1+PPgeLLkZqa06PX
+X-Received: by 2002:a17:907:78c5:b0:973:daa0:2f6 with SMTP id
+ kv5-20020a17090778c500b00973daa002f6mr10797514ejc.3.1690211556472; 
+ Mon, 24 Jul 2023 08:12:36 -0700 (PDT)
+X-Google-Smtp-Source: APBJJlGwrP+eCTVxH9gPqxJFGkw9d+uiYX5pDyvvnNyTg5CkxsupGxFAkHCWyzfWJEvX92tvPMO4GQ==
+X-Received: by 2002:a17:907:78c5:b0:973:daa0:2f6 with SMTP id
+ kv5-20020a17090778c500b00973daa002f6mr10797496ejc.3.1690211556197; 
+ Mon, 24 Jul 2023 08:12:36 -0700 (PDT)
+Received: from jak-t14-g3.. ([2a02:908:2812:7d20:9b3e:59b2:370:6aa])
+ by smtp.gmail.com with ESMTPSA id
+ l17-20020a1709061c5100b009888aa1da11sm6806724ejg.188.2023.07.24.08.12.35
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 24 Jul 2023 08:12:35 -0700 (PDT)
+From: Julian Andres Klode <julian.klode@canonical.com>
 To: grub-devel@gnu.org
-References: <473c3635068d314941bdbd13f4577c19fc766935.camel@physik.fu-berlin.de>
- <692a5774c7ccb70a16cfcb68faddd03d6dd4bc37.camel@physik.fu-berlin.de>
-Content-Language: en-GB
-From: Pete Batard <pete@akeo.ie>
-In-Reply-To: <692a5774c7ccb70a16cfcb68faddd03d6dd4bc37.camel@physik.fu-berlin.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::329; envelope-from=pete@akeo.ie;
- helo=mail-wm1-x329.google.com
-X-Spam_score_int: -21
-X-Spam_score: -2.2
-X-Spam_bar: --
-X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.091,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+Cc: Julian Andres Klode <julian.klode@canonical.com>
+Subject: [RFC PATCH] efi: Provide wrappers for load_image, start_image,
+ unload_image
+Date: Mon, 24 Jul 2023 17:12:34 +0200
+Message-Id: <20230724151234.4137071-1-julian.klode@canonical.com>
+X-Mailer: git-send-email 2.40.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=185.125.188.123;
+ envelope-from=julian.klode@canonical.com;
+ helo=smtp-relay-internal-1.canonical.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -81,18 +90,215 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 22 Jul 2023 12:34:06 -0000
+X-List-Received-Date: Mon, 24 Jul 2023 15:12:44 -0000
 
-Hi Adrian,
+These can be used to register a different implementation later,
+for example, when shim provides a protocol with those functions.
 
-On 2023.07.22 11:25, John Paul Adrian Glaubitz wrote:
-> OK, seems like this was just related to mawk vs. gawk. Builds fine with gawk.
+---
+ grub-core/kern/efi/efi.c           | 56 ++++++++++++++++++++++++++++++
+ grub-core/loader/efi/chainloader.c | 13 +++----
+ grub-core/loader/efi/linux.c       | 10 +++---
+ include/grub/efi/efi.h             | 37 ++++++++++++++++++++
+ 4 files changed, 103 insertions(+), 13 deletions(-)
 
-Yes, this is what I also reported in an earlier post to this list:
-https://lists.gnu.org/archive/html/grub-devel/2023-07/msg00047.html
-
-Regards,
-
-/Pete
+diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
+index a2afd8de9..cdc6f3605 100644
+--- a/grub-core/kern/efi/efi.c
++++ b/grub-core/kern/efi/efi.c
+@@ -1031,3 +1031,59 @@ grub_efi_compare_device_paths (const grub_efi_device_path_t *dp1,
+ 
+   return 0;
+ }
++
++static const grub_efi_loader_t *override_loader = NULL;
++grub_err_t
++grub_efi_register_loader (const grub_efi_loader_t *loader)
++{
++  if (override_loader != NULL)
++    return grub_error (GRUB_ERR_BUG, "trying to register different loader");
++  override_loader = loader;
++  return GRUB_ERR_NONE;
++}
++
++grub_err_t
++grub_efi_unregister_loader (const grub_efi_loader_t *loader)
++{
++  if (loader != override_loader)
++    return grub_error (GRUB_ERR_BUG, "trying to unregister different loader");
++
++  override_loader = NULL;
++  return GRUB_ERR_NONE;
++}
++
++grub_efi_status_t
++grub_efi_load_image (grub_efi_boolean_t boot_policy,
++		     grub_efi_handle_t parent_image_handle,
++		     grub_efi_device_path_t *file_path, void *source_buffer,
++		     grub_efi_uintn_t source_size,
++		     grub_efi_handle_t *image_handle)
++{
++  if (override_loader != NULL)
++    return override_loader->load_image (boot_policy, parent_image_handle,
++					file_path, source_buffer, source_size,
++					image_handle);
++  return grub_efi_system_table->boot_services->load_image (
++      boot_policy, parent_image_handle, file_path, source_buffer, source_size,
++      image_handle);
++}
++
++grub_efi_status_t
++grub_efi_start_image (grub_efi_handle_t image_handle,
++		      grub_efi_uintn_t *exit_data_size,
++		      grub_efi_char16_t **exit_data)
++{
++  if (override_loader != NULL)
++    return override_loader->start_image (image_handle, exit_data_size,
++					 exit_data);
++  return grub_efi_system_table->boot_services->start_image (
++      image_handle, exit_data_size, exit_data);
++}
++
++grub_efi_status_t
++grub_efi_unload_image (grub_efi_handle_t image_handle)
++{
++  if (override_loader != NULL)
++    return override_loader->unload_image (image_handle);
++  return grub_efi_system_table->boot_services->unload_image (image_handle);
++}
+diff --git a/grub-core/loader/efi/chainloader.c b/grub-core/loader/efi/chainloader.c
+index 1de98f783..eb833b678 100644
+--- a/grub-core/loader/efi/chainloader.c
++++ b/grub-core/loader/efi/chainloader.c
+@@ -50,14 +50,12 @@ grub_chainloader_unload (void *context)
+ {
+   grub_efi_handle_t image_handle = (grub_efi_handle_t) context;
+   grub_efi_loaded_image_t *loaded_image;
+-  grub_efi_boot_services_t *b;
+ 
+   loaded_image = grub_efi_get_loaded_image (image_handle);
+   if (loaded_image != NULL)
+     grub_free (loaded_image->load_options);
+ 
+-  b = grub_efi_system_table->boot_services;
+-  b->unload_image (image_handle);
++  grub_efi_unload_image (image_handle);
+ 
+   grub_dl_unref (my_mod);
+   return GRUB_ERR_NONE;
+@@ -73,7 +71,7 @@ grub_chainloader_boot (void *context)
+   grub_efi_char16_t *exit_data = NULL;
+ 
+   b = grub_efi_system_table->boot_services;
+-  status = b->start_image (image_handle, &exit_data_size, &exit_data);
++  status = grub_efi_start_image (image_handle, &exit_data_size, &exit_data);
+   if (status != GRUB_EFI_SUCCESS)
+     {
+       if (exit_data)
+@@ -343,9 +341,8 @@ grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
+     }
+ #endif
+ 
+-  status = b->load_image (0, grub_efi_image_handle, file_path,
+-			  boot_image, size,
+-			  &image_handle);
++  status = grub_efi_load_image (0, grub_efi_image_handle, file_path,
++				boot_image, size, &image_handle);
+   if (status != GRUB_EFI_SUCCESS)
+     {
+       if (status == GRUB_EFI_OUT_OF_RESOURCES)
+@@ -422,7 +419,7 @@ grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
+     b->free_pages (address, pages);
+ 
+   if (image_handle != NULL)
+-    b->unload_image (image_handle);
++    grub_efi_unload_image (image_handle);
+ 
+   grub_dl_unref (my_mod);
+ 
+diff --git a/grub-core/loader/efi/linux.c b/grub-core/loader/efi/linux.c
+index 43c4e2d3d..0e575b4eb 100644
+--- a/grub-core/loader/efi/linux.c
++++ b/grub-core/loader/efi/linux.c
+@@ -204,9 +204,9 @@ grub_arch_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
+   mempath[1].header.length = sizeof (grub_efi_device_path_t);
+ 
+   b = grub_efi_system_table->boot_services;
+-  status = b->load_image (0, grub_efi_image_handle,
+-			  (grub_efi_device_path_t *) mempath,
+-			  (void *) addr, size, &image_handle);
++  status = grub_efi_load_image (0, grub_efi_image_handle,
++				(grub_efi_device_path_t *)mempath,
++				(void *)addr, size, &image_handle);
+   if (status != GRUB_EFI_SUCCESS)
+     return grub_error (GRUB_ERR_BAD_OS, "cannot load image");
+ 
+@@ -231,14 +231,14 @@ grub_arch_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
+ 			    (grub_uint8_t *) args, len, NULL);
+ 
+   grub_dprintf ("linux", "starting image %p\n", image_handle);
+-  status = b->start_image (image_handle, 0, NULL);
++  status = grub_efi_start_image (image_handle, 0, NULL);
+ 
+   /* When successful, not reached */
+   grub_error (GRUB_ERR_BAD_OS, "start_image() returned 0x%" PRIxGRUB_EFI_UINTN_T, status);
+   grub_efi_free_pages ((grub_addr_t) loaded_image->load_options,
+ 		       GRUB_EFI_BYTES_TO_PAGES (loaded_image->load_options_size));
+ unload:
+-  b->unload_image (image_handle);
++  grub_efi_unload_image (image_handle);
+ 
+   return grub_errno;
+ }
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index 572f7135f..a6aab7c13 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -129,6 +129,43 @@ grub_err_t grub_arch_efi_linux_load_image_header(grub_file_t file,
+ grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
+                                            char *args);
+ 
++grub_efi_status_t 
++EXPORT_FUNC (grub_efi_load_image) (grub_efi_boolean_t boot_policy,
++				   grub_efi_handle_t parent_image_handle,
++				   grub_efi_device_path_t *file_path,
++				   void *source_buffer, grub_efi_uintn_t source_size,
++				   grub_efi_handle_t *image_handle);
++
++grub_efi_status_t
++EXPORT_FUNC (grub_efi_start_image) (grub_efi_handle_t image_handle,
++				    grub_efi_uintn_t *exit_data_size,
++				    grub_efi_char16_t **exit_data);
++
++grub_efi_status_t
++EXPORT_FUNC (grub_efi_unload_image) (grub_efi_handle_t image_handle);
++
++typedef struct grub_efi_loader
++{
++  grub_efi_status_t (*load_image) (grub_efi_boolean_t boot_policy,
++				   grub_efi_handle_t parent_image_handle,
++				   grub_efi_device_path_t *file_path,
++				   void *source_buffer,
++				   grub_efi_uintn_t source_size,
++				   grub_efi_handle_t *image_handle);
++
++  grub_efi_status_t (*start_image) (grub_efi_handle_t image_handle,
++				    grub_efi_uintn_t *exit_data_size,
++				    grub_efi_char16_t **exit_data);
++
++  grub_efi_status_t (*unload_image) (grub_efi_handle_t image_handle);
++} grub_efi_loader_t;
++
++grub_err_t
++EXPORT_FUNC (grub_efi_register_loader) (const grub_efi_loader_t *loader);
++
++grub_err_t
++EXPORT_FUNC (grub_efi_unregister_loader) (const grub_efi_loader_t *loader);
++
+ grub_addr_t grub_efi_section_addr (const char *section);
+ 
+ void grub_efi_mm_init (void);
+-- 
+2.40.1
 
 
