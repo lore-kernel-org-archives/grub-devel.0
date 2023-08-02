@@ -1,80 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qPpgp-0007iO-0S
-	for mharc-grub-devel@gnu.org; Sat, 29 Jul 2023 15:33:23 -0400
+	id 1qR0Ci-000815-Ug
+	for mharc-grub-devel@gnu.org; Tue, 01 Aug 2023 20:59:08 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1qPpgn-0007hl-7Z
- for grub-devel@gnu.org; Sat, 29 Jul 2023 15:33:21 -0400
-Received: from mail-ej1-x62a.google.com ([2a00:1450:4864:20::62a])
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qR0Ce-00080r-A5
+ for grub-devel@gnu.org; Tue, 01 Aug 2023 20:59:04 -0400
+Received: from mail-oa1-x34.google.com ([2001:4860:4864:20::34])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1qPpgl-0005Po-AD
- for grub-devel@gnu.org; Sat, 29 Jul 2023 15:33:21 -0400
-Received: by mail-ej1-x62a.google.com with SMTP id
- a640c23a62f3a-99bcf2de59cso489981366b.0
- for <grub-devel@gnu.org>; Sat, 29 Jul 2023 12:33:18 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qR0Cb-0004TY-VF
+ for grub-devel@gnu.org; Tue, 01 Aug 2023 20:59:04 -0400
+Received: by mail-oa1-x34.google.com with SMTP id
+ 586e51a60fabf-1bb5c259b44so4600388fac.1
+ for <grub-devel@gnu.org>; Tue, 01 Aug 2023 17:59:00 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1690659197; x=1691263997;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date:from:to:cc
- :subject:date:message-id:reply-to;
- bh=sgL8IO1bS0ZzvHtBo9bC5NUU7EcNj3PpAyMC4V/PrEQ=;
- b=EL8MOtN7XjitsvZgNgLDujiFXEgNhrL1pRdWkxkef+Ll9ITPSAqJvprvKX+Vgjb/WZ
- 8SWihIrUuYaBFab5sKD4M22c/2kfCEqg3SuCkQa86cVLC/r/fz9mquIG+LGEvV9ledra
- rJdDkmE23lgvSaXl9+Mdr+xNAR4NJyR1jrf0c28ogOAxe0nWpf5pxbx/Gr8jNl8fOosA
- wlQPS9ahAnrMbgwix+C1Qby1FX9MYzT2L2JwQYyxrBpOr+MnmvFm+ZsJeIR1RzoM5tR0
- vAtW5vlvdN5ow3xPg7GgWoN51d5IC+j/+prD0Yjr70j1Y1iAWNtYxiuj/DwVZGdhr8hX
- vAlA==
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1690937939;
+ x=1691542739; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=45tDQj2Z7rMYkGg4N18YmjV/N7ZRhTDKKJIQ38kX4wQ=;
+ b=kiaX67iIOqJaDHddhPGIqDKOGXlT6FYzj3J92t2ZIUZJBT5TgOKbVjvZgygp4aMMJP
+ Vh4kU7fGViSlfqIZgCEa9cxFspdU5gcH0qz6Y/xbzHO3OR0nSi7Ts/RGJlTu51SES4lM
+ x83+WVy4S9fFhyDihBSBGe6UJBZSTXwgZTW6JTu93fc0nkWEJ1zGoGA/NSG9PenQJV6M
+ lkJOBc/ZJWT3iFZIpdgdVA1WFUpgYhJK1BiJEgan1CpRQ5MpNVyIdfkGp0EyfCACnKIV
+ ZEP4/VspEu6jCIiApZwahTdHaqojWCC3lU9O9cxnA7sT/YgQPQKZhJL4eqSeD8Vykkd+
+ UNJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1690659197; x=1691263997;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=sgL8IO1bS0ZzvHtBo9bC5NUU7EcNj3PpAyMC4V/PrEQ=;
- b=ctIF88kY6hAhyhIndXKkNtSWDqywtbfvTFWzZc9BgA8N6+ql22/C37Q4P1d6SJq5SE
- XAI0cni0XmaWN7rVKnZfbqhKajBdqwFI4xK30tL7rRzbJjacoxMwggck0L9Ycf5TVuZD
- dohOdA7MWLfjzFU+dWWeoL4zUbzmcZOVUOVj4d/vmRtHH5zAakMtZHL5u26cPdkFDXyG
- LRzKEAsbDOix06yO+Fh7jCQqR64spogOXeSOFFV9vNejr3Zyegz0ZHz82WJkS2peU544
- bwdKTDvmviHOgEEjZ2IAV4K7UYmEDublchd5l2DHnLZN5paDmEz9UzVWOYwjlJUDzuGJ
- c14w==
-X-Gm-Message-State: ABy/qLZ5iKXqt7v2uMUpsz+49dzhD0RxI2Jvd9wUOJ5mpfl7V0JLiwzs
- MRRhP2PAH+lmBBqYqKt2kYs=
-X-Google-Smtp-Source: APBJJlEJruZdcqs9k9j8dvowTPmfKplUnCMgPFCKFXJZPwDX+DHTKU6sjmH1sT04MkZseg6otQidqg==
-X-Received: by 2002:a17:907:774d:b0:98e:3cef:68ff with SMTP id
- kx13-20020a170907774d00b0098e3cef68ffmr2803786ejc.43.1690659196564; 
- Sat, 29 Jul 2023 12:33:16 -0700 (PDT)
-Received: from dj3ntoo (140.sub-75-226-201.myvzw.com. [75.226.201.140])
+ d=1e100.net; s=20221208; t=1690937939; x=1691542739;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=45tDQj2Z7rMYkGg4N18YmjV/N7ZRhTDKKJIQ38kX4wQ=;
+ b=CjvwQNKeCjIAyDf4U+dDjA3uuSkz/ACCr9t+vHqp58h5wDs1MmNdQLFeqN6+JT9PbF
+ FVlKF2gODBDXWtYVh6nyW3dKCBmw2VpQ6Sm7OoSOv/+ftkC3/63A6lFrF1+ycV0flrOI
+ 0/8wd/h49ekIhYO+44qUyffDE3k4jsLQzdMlpTZMfQP0ao4nb3fwj87wz/AtCnv7HzGN
+ +KVFehWhodCEeIQxyVyO6Mpwif10SFHFjCFFCHRhS9A/hRiqnJcM7Iti6OSCaemhMn4M
+ oZkeH68nLHATIvtTHNXVTFQfUcvFlJ7M0L93MZJL8kqJmjc+y6Dms8A3BdlzHal0LC5/
+ SCkg==
+X-Gm-Message-State: ABy/qLbvAu43jkfcnBfnZXrHmyY/rHQxm4WdwhwrUSSTWXv+VJcR1uqW
+ V7C2mZN1GLzL5WD4h5kAjP3Arp+8B3fycqCXJ88=
+X-Google-Smtp-Source: APBJJlGwcG450XAaebfeT6aIMbVSITE5pAErdp36kKYl1D75QSP/9YR3r+TmZYdy6zV1kMDRWMk9eQ==
+X-Received: by 2002:a05:6870:fb8f:b0:1b3:f1f7:999e with SMTP id
+ kv15-20020a056870fb8f00b001b3f1f7999emr15884725oab.45.1690937939237; 
+ Tue, 01 Aug 2023 17:58:59 -0700 (PDT)
+Received: from localhost.localdomain ([37.218.244.249])
  by smtp.gmail.com with ESMTPSA id
- dk8-20020a170906f0c800b00992f2befcbcsm3621378ejb.180.2023.07.29.12.33.14
+ g1-20020a056870340100b001bec2a8f4e3sm3481436oah.14.2023.08.01.17.58.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 29 Jul 2023 12:33:16 -0700 (PDT)
-Date: Sat, 29 Jul 2023 14:33:10 -0500
-From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-Cc: Glenn Washburn <development@efficientek.com>,
- Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
-Subject: Re: [PATCH] docs: Improve initrd documentation
-Message-ID: <ZMVpdsWy9RQLVPWR@dj3ntoo>
-Mail-Followup-To: Paul Menzel <pmenzel@molgen.mpg.de>,
- Glenn Washburn <development@efficientek.com>,
- Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
-References: <20230628101204.570808-1-development@efficientek.com>
- <b8892604-fc7a-73fd-1497-6e156d5eca8b@molgen.mpg.de>
+ Tue, 01 Aug 2023 17:58:58 -0700 (PDT)
+From: Glenn Washburn <development@efficientek.com>
+To: grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: Oskari Pirhonen <xxc3ncoredxx@gmail.com>,
+ Paul Menzel <pmenzel@molgen.mpg.de>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v3] docs: Improve initrd documentation
+Date: Tue,  1 Aug 2023 19:58:51 -0500
+Message-Id: <20230802005851.2256674-1-development@efficientek.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="bEImHlK9mCMTOApJ"
-Content-Disposition: inline
-In-Reply-To: <b8892604-fc7a-73fd-1497-6e156d5eca8b@molgen.mpg.de>
-Received-SPF: pass client-ip=2a00:1450:4864:20::62a;
- envelope-from=xxc3ncoredxx@gmail.com; helo=mail-ej1-x62a.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2001:4860:4864:20::34;
+ envelope-from=development@efficientek.com; helo=mail-oa1-x34.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -87,175 +81,143 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Jul 2023 19:33:21 -0000
+X-List-Received-Date: Wed, 02 Aug 2023 00:59:05 -0000
 
+A list of improvements:
+ * Remove reference to "initial ramdisk" and replace with "initrd". This
+   then covers the case of ramdisk and ramfs, which is the usual method
+   with kernels 2.6 and newer.
+ * Add sentence with URL to initrd documentation Linux kernel.
+ * Add a section documenting how to have the initrd command generate a
+   new-style initrd via a specially crafted argument and include an example.
+ * Update initrd16 to refer to the initrd section and make note that
+   initrd16 is only on the pc platform.
 
---bEImHlK9mCMTOApJ
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+Reviewed-by: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
+Range-diff against v2:
+1:  28cda0c394d6 ! 1:  d6ca60159b40 docs: Improve initrd documentation
+    @@ Metadata
+      ## Commit message ##
+         docs: Improve initrd documentation
+     
+    -    Remove reference to "initial ramdisk" and replace with "initrd". This then
+    -    covers the case of ramdisk and ramfs, which is the usual method with kernels
+    -    2.6 and greater. Add sentence with URL to initrd documentation Linux kernel.
+    -    Also, add a section documenting how to have the initrd command generate a
+    -    new-style initrd via a specially crafted argument and include an example.
+    +    A list of improvements:
+    +     * Remove reference to "initial ramdisk" and replace with "initrd". This
+    +       then covers the case of ramdisk and ramfs, which is the usual method
+    +       with kernels 2.6 and newer.
+    +     * Add sentence with URL to initrd documentation Linux kernel.
+    +     * Add a section documenting how to have the initrd command generate a
+    +       new-style initrd via a specially crafted argument and include an example.
+    +     * Update initrd16 to refer to the initrd section and make note that
+    +       initrd16 is only on the pc platform.
+     
+    -    Update initrd16 to refer to the initrd section and make note that initrd16
+    -    is only on the pc platform.
+    +    Signed-off-by: Glenn Washburn <development@efficientek.com>
+    +    Reviewed-by: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+    +    Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
+     
+      ## docs/grub.texi ##
+     @@ docs/grub.texi: load a defective boot loader, such as SCO UnixWare 7.1.
+    @@ docs/grub.texi: load a defective boot loader, such as SCO UnixWare 7.1.
+     +See @ref{GNU/Linux} for more info on booting GNU/Linux.  For more
+     +information on initrds see the GNU/Linux kernel
+     +@uref{https://docs.kernel.org/filesystems/ramfs-rootfs-initramfs.html,
+    -+documentation} on them.
+    ++documentation}.
+     +
+     +A new-style initrd (for kernels newer than 2.6) containing one file
+     +with leading path components can also be generated at run time. This
+    @@ docs/grub.texi: load a defective boot loader, such as SCO UnixWare 7.1.
+     +in the path @samp{/init} and appended to the previous concatenation. Finally,
+     +the result will be sent to the kernel when booted.
+     +
+    -+Keep in mind that paths that comes later will take precendence. So in the
+    ++Keep in mind that paths that come later will take precedence. So in the
+     +example above, the generated path @samp{/init} will overwrite any @samp{/init}
+     +in @samp{/boot/initrd.gz}. This can be useful when changing the main initrd
+     +is undesirable or difficult.
 
-On Sat, Jul 29, 2023 at 07:28:40 +0200, Paul Menzel wrote:
-> Dear Glenn,
->=20
->=20
-> Thank you for all your work on GRUB.
->=20
-> Am 28.06.23 um 12:12 schrieb Glenn Washburn:
-> > Remove reference to "initial ramdisk" and replace with "initrd". This t=
-hen
-> > covers the case of ramdisk and ramfs, which is the usual method with ke=
-rnels
-> > 2.6 and greater. Add sentence with URL to initrd documentation Linux ke=
-rnel.
-> > Also, add a section documenting how to have the initrd command generate=
- a
-> > new-style initrd via a specially crafted argument and include an exampl=
-e.
->=20
-> (I=E2=80=99d format this as a list.)
->=20
-> >=20
-> > Update initrd16 to refer to the initrd section and make note that initr=
-d16
-> > is only on the pc platform.
-> >=20
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >   docs/grub.texi | 46 ++++++++++++++++++++++++++++++++++++++++------
-> >   1 file changed, 40 insertions(+), 6 deletions(-)
-> >=20
-> > diff --git a/docs/grub.texi b/docs/grub.texi
-> > index b39b72230c6f..bea86669191b 100644
-> > --- a/docs/grub.texi
-> > +++ b/docs/grub.texi
-> > @@ -4076,10 +4076,43 @@ load a defective boot loader, such as SCO UnixW=
-are 7.1.
-> >   @subsection initrd
-> >  =20
-> >   @deffn Command initrd file [file @dots{}]
-> > -Load, in order, all initial ramdisks for a Linux kernel image, and set
-> > -the appropriate parameters in the Linux setup area in memory.  This ma=
-y only
-> > -be used after the @command{linux} command (@pxref{linux}) has been run=
-=2E  See
-> > -also @ref{GNU/Linux}.
-> > +Load, in order, all initrds for a Linux kernel image, and set the
-> > +appropriate parameters in the Linux setup area in memory.  This may on=
-ly
-> > +be used after the @command{linux} command (@pxref{linux}) has been run.
-> > +See @ref{GNU/Linux} for more info on booting GNU/Linux.  For more
-> > +information on initrds see the GNU/Linux kernel
-> > +@uref{https://docs.kernel.org/filesystems/ramfs-rootfs-initramfs.html,
-> > +documentation} on them.
->=20
-> The =E2=80=9Con them=E2=80=9D at the end sounds like a leftover. But I am=
- no native speaker.
->=20
+ docs/grub.texi | 48 +++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 41 insertions(+), 7 deletions(-)
 
-The "on them" is fine IMO because it clarifies what part of the
-documentation is being referred to. In info(1), the sentence gets
-rendered as:
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 730e8c8d75a4..1d2f0a3d04fe 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -4076,10 +4076,43 @@ load a defective boot loader, such as SCO UnixWare 7.1.
+ @subsection initrd
+ 
+ @deffn Command initrd file [file @dots{}]
+-Load, in order, all initial ramdisks for a Linux kernel image, and set
+-the appropriate parameters in the Linux setup area in memory.  This may only
+-be used after the @command{linux} command (@pxref{linux}) has been run.  See
+-also @ref{GNU/Linux}.
++Load, in order, all initrds for a Linux kernel image, and set the
++appropriate parameters in the Linux setup area in memory.  This may only
++be used after the @command{linux} command (@pxref{linux}) has been run.
++See @ref{GNU/Linux} for more info on booting GNU/Linux.  For more
++information on initrds see the GNU/Linux kernel
++@uref{https://docs.kernel.org/filesystems/ramfs-rootfs-initramfs.html,
++documentation}.
++
++A new-style initrd (for kernels newer than 2.6) containing one file
++with leading path components can also be generated at run time. This
++can be done by prefixing an argument with @code{newc:} followed by the
++path of the file in the new initrd, a @code{:}, and then the GRUB file
++path to the file data to be be included.
++
++For example:
++@example
++initrd newc:/etc/ssh/config:(hd0,2)/home/user/.ssh/config \
++       newc:/etc/ssh/ssh_host_rsa_key:/etc/ssh/ssh_host_rsa_key \
++       /boot/initrd.gz \
++       newc:/init:/home/user/init.fixed
++@end example
++
++This command will generate two new-style initrds on the fly. The first
++contains the path @samp{/etc/ssh/config} with the contents of
++@samp{(hd0,2)/home/user/.ssh/config} and the path
++@samp{/etc/ssh/ssh_host_rsa_key} with the contents of
++@samp{/etc/ssh/ssh_host_rsa_key} on the @var{root} device. Parent directory
++paths will automatically be generated as needed. This first generated initrd
++will then have @samp{/boot/initrd.gz} concatenated after it. Next, another
++new-style archive will be generated with the contents of @samp{/home/user/init.fixed}
++in the path @samp{/init} and appended to the previous concatenation. Finally,
++the result will be sent to the kernel when booted.
++
++Keep in mind that paths that come later will take precedence. So in the
++example above, the generated path @samp{/init} will overwrite any @samp{/init}
++in @samp{/boot/initrd.gz}. This can be useful when changing the main initrd
++is undesirable or difficult.
+ @end deffn
+ 
+ 
+@@ -4087,12 +4120,13 @@ also @ref{GNU/Linux}.
+ @subsection initrd16
+ 
+ @deffn Command initrd16 file [file @dots{}]
+-Load, in order, all initial ramdisks for a Linux kernel image to be booted in
++Load, in order, all initrds for a Linux kernel image to be booted in
+ 16-bit mode, and set the appropriate parameters in the Linux setup area in
+ memory.  This may only be used after the @command{linux16} command
+-(@pxref{linux16}) has been run.  See also @ref{GNU/Linux}.
++(@pxref{linux16}) has been run.  See also @ref{GNU/Linux} and the @command{initrd}
++command (@pxref{initrd}) for more details on arguments.
+ 
+-This command is only available on x86 systems.
++This command is only available on the pc platform for x86 systems.
+ @end deffn
+ 
+ 
+-- 
+2.34.1
 
-    For more information on initrds see the GNU/Linux kernel
-    documentation ($URL) on them.
-
-But, according to the texinfo docs, for HTML it gets rendered without
-the inline URL.
-
-It's just a matter of personal preference I guess. I have no strong
-opinion in either direction.
-
-> > +
-> > +A new-style initrd (for kernels greater than 2.6) containing one file
-> > +with leading path components can also be generated at run time. This
-> > +can be done by prefixing an argument with @code{newc:} followed by the
-> > +path of the file in the new initrd, a @code{:}, and then the GRUB file
-> > +path to the file data to be be included.
-> > +
-> > +For example:
-> > +@example
-> > +initrd newc:/etc/ssh/config:(hd0,2)/home/user/.ssh/config \
-> > +       newc:/etc/ssh/ssh_host_rsa_key:/etc/ssh/ssh_host_rsa_key \
-> > +       /boot/initrd.gz \
-> > +       newc:/init:/home/user/init.fixed
-> > +@end example
-> > +
-> > +This command will generate two new-style initrds on the fly. The first
-> > +contains the path @samp{/etc/ssh/config} with the contents of
-> > +@samp{(hd0,2)/home/user/.ssh/config} and the path
-> > +@samp{/etc/ssh/ssh_host_rsa_key} with the contents of
-> > +@samp{/etc/ssh/ssh_host_rsa_key} on the @var{root} device. Parent dire=
-ctory
-> > +paths will automatically be generated as needed. This first generated =
-initrd
-> > +will then have @samp{/boot/initrd.gz} concatenated after it. Next, ano=
-ther
-> > +new-style archive will be generated with the contents of @samp{/home/u=
-ser/init.fixed}
-> > +in the path @samp{/init} and appended to the previous concatenation. F=
-inally,
-> > +the result will be sent to the kernel when booted.
-> > +
-> > +Keep in mind that paths that comes later will take precendence. So in =
-the
->=20
-> 1.  come later
-> 2.  precedence
->=20
-
-Good catch.
-
-> > +example above, the generated path @samp{/init} will overwrite any @sam=
-p{/init}
-> > +in @samp{/boot/initrd.gz}. This can be useful when changing the main i=
-nitrd
-> > +is undesirable or difficult.
-> >   @end deffn
->=20
-> (Today I learned something new. Nice feature.)
->=20
-> >  =20
-> >  =20
-> > @@ -4090,9 +4123,10 @@ also @ref{GNU/Linux}.
-> >   Load, in order, all initial ramdisks for a Linux kernel image to be b=
-ooted in
-> >   16-bit mode, and set the appropriate parameters in the Linux setup ar=
-ea in
-> >   memory.  This may only be used after the @command{linux16} command
-> > -(@pxref{linux16}) has been run.  See also @ref{GNU/Linux}.
-> > +(@pxref{linux16}) has been run.  See also @ref{GNU/Linux} and the @com=
-mand{initrd}
-> > +(@pxref{initrd}) for more details.
-> >  =20
-> > -This command is only available on x86 systems.
-> > +This command is only available on the pc platform for x86 systems.
-> >   @end deffn
->=20
-> Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
->=20
-
-A v2 was posted July 3 [1], could you re-comment on there?
-
-- Oskari
-
-[1]: https://lists.gnu.org/archive/html/grub-devel/2023-07/msg00007.html
-
->=20
-> Kind regards,
->=20
-> Paul
-
---bEImHlK9mCMTOApJ
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCZMVpcgAKCRCp8he9GGIf
-EVQJAP9zIa9eEjoNiidotlLs1x6WPZ93EdMHQ6AzhDE+r+YFOQD/UjNKRUsqx9N4
-F1TKYq9AY99M9TD/Vkp3RZiwmRbv9Q4=
-=e20P
------END PGP SIGNATURE-----
-
---bEImHlK9mCMTOApJ--
 
