@@ -1,92 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qRE5j-00010h-Nv
-	for mharc-grub-devel@gnu.org; Wed, 02 Aug 2023 11:48:51 -0400
+	id 1qRMKO-0004ne-PW
+	for mharc-grub-devel@gnu.org; Wed, 02 Aug 2023 20:36:32 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1qRE5c-000107-K6
- for grub-devel@gnu.org; Wed, 02 Aug 2023 11:48:44 -0400
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stefanb@linux.ibm.com>)
- id 1qRE5a-00089w-1l
- for grub-devel@gnu.org; Wed, 02 Aug 2023 11:48:44 -0400
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 372FfsWF008568; Wed, 2 Aug 2023 15:48:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=from : to : cc : subject
- : date : message-id : content-transfer-encoding : mime-version; s=pp1;
- bh=NXt2F286DfRwcezlod94lbyoLwMOpYdpqaXd10UN3Dc=;
- b=Y7C4h7QVu78RlYobj+ETskTz9mYFutQKq6P7Y7mGrCw2pF4fyyYEDhXZSoR+tnWXliHu
- cSHqgefpv1ou9cChpzfH5eMxrwHoKOsf82AvVb4LvIT2Sj/93qoxzBElALTis03CqFzy
- PGYAs47t2dFQSZMIkazuPKCkkvGLTm9dw947/xkjKaoFTpj1wjKyIDQMjiCscrgIUQzY
- ICkJdjSHN6TPcw6jFgJgS6Uk9xvKwnQodl4aQ2MGGzzEf9r9Qx9yLHTlQu7w8rH2nsvX
- 0M0S3T8VO8bEciNrUxOKBBBMjNEZzgxaI8J1XykpQZ1HMqkULufinPqlSGbXBH0ou3Dd 8A== 
-Received: from ppma22.wdc07v.mail.ibm.com
- (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3s7t0w06kk-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 02 Aug 2023 15:48:35 +0000
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma22.wdc07v.mail.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id
- 372F1Ydb017041; Wed, 2 Aug 2023 15:48:34 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
- by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 3s5dfydyvj-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Wed, 02 Aug 2023 15:48:34 +0000
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com
- [10.241.53.102])
- by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 372FmWbt3015338
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 2 Aug 2023 15:48:32 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 242515803F;
- Wed,  2 Aug 2023 15:48:32 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 9F0BE58056;
- Wed,  2 Aug 2023 15:48:31 +0000 (GMT)
-Received: from sbct-3.pok.ibm.com (unknown [9.47.158.153])
- by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Wed,  2 Aug 2023 15:48:31 +0000 (GMT)
-From: Stefan Berger <stefanb@linux.ibm.com>
-To: grub-devel@gnu.org
-Cc: dkiper@net-space.pl, Stefan Berger <stefanb@linux.ibm.com>,
- Hari Bathini <hbathini@linux.ibm.com>,
- Pavithra Prakash <pavrampu@in.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>,
- Carolyn Scherrer <cpscherr@us.ibm.com>,
- Mahesh Salgaonkar <mahesh@linux.ibm.com>,
- Sourabh Jain <sourabhjain@linux.ibm.com>
-Subject: [PATCH] kern/ieee1275/init: ppc64: Restrict high memory in presence
- of fadump
-Date: Wed,  2 Aug 2023 11:48:18 -0400
-Message-ID: <20230802154819.1171435-1-stefanb@linux.ibm.com>
-X-Mailer: git-send-email 2.41.0
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: ON76qELavh1wiaL5KAiAc6FMEypg9b5G
-X-Proofpoint-GUID: ON76qELavh1wiaL5KAiAc6FMEypg9b5G
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-UnRewURL: 0 URL was un-rewritten
+ (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
+ id 1qRMKM-0004nL-Iv
+ for grub-devel@gnu.org; Wed, 02 Aug 2023 20:36:30 -0400
+Received: from mail-yb1-xb2d.google.com ([2607:f8b0:4864:20::b2d])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
+ id 1qRMKK-0005HE-Aa
+ for grub-devel@gnu.org; Wed, 02 Aug 2023 20:36:29 -0400
+Received: by mail-yb1-xb2d.google.com with SMTP id
+ 3f1490d57ef6-d13e0bfbbcfso666856276.0
+ for <grub-devel@gnu.org>; Wed, 02 Aug 2023 17:36:27 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20221208; t=1691022987; x=1691627787;
+ h=in-reply-to:content-disposition:mime-version:references
+ :mail-followup-to:message-id:subject:cc:to:from:date:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=cbrNoRdDnR2eZFYXkLSmQm09IpuWl98qZcG0q29PTzM=;
+ b=EOws4O8LHLBBSimkO7XaQQE+bo/bo7fGJP4SUO9kRPqUxB4JmBhHcU2Y+erGfkPpzz
+ HlqjEE1nk5MXD9LbOk8qQylx+Q4i9th5CadFgUWRElElEnlxl9ETHzqG1canSE6/Bfq8
+ 0JHA3vFRjO0zPUsUsgMmwN074SE1sO+TkTPQqtQpPlRMqjNaoyYeTgySXKb2pYUsrm5F
+ chpgLNLhh7MLKeUl7phwvL0ERpvIPbXsgNXj+oYxaeoS89Fsg9/NBa/rzhBA0++llwve
+ CyatMVs56er9XvKHXPMr/JuU3lfMz2Ofhe3DRdZ258R9tFhHk9LhmxYkWPNeUl2Xhsyd
+ kQ5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20221208; t=1691022987; x=1691627787;
+ h=in-reply-to:content-disposition:mime-version:references
+ :mail-followup-to:message-id:subject:cc:to:from:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=cbrNoRdDnR2eZFYXkLSmQm09IpuWl98qZcG0q29PTzM=;
+ b=JKUuLhl1aKMQjVP2mlYTWKa4u1wPSHo69Tp2mAQwFDDVEaxEf+QiQr4Fai7JOHeba0
+ kQAR+LOc4EJcpVmt6uJj1OfuHjQtIGqU/m8P1qD6Lc5r5po4P+GAJqRH0BeFdSxpJ4mV
+ kRlpeNJNmH/e6HggJKlaXLyvykY6R5VoPf880FbBvsB5OHDJNSawD8qSY/ia6+HrjtjS
+ wx/pi4eQ9H2NrAFwIhqg54aLLnNG41U5FQErY0krOClDI4stK+Mec2vyDav9+Orl72dT
+ gWEraBvgd0fm76EukFw/DC2UMnRw6YAC/NpwTH3nO0j5Y5tTXkAR8DUGXC2lUwq7cXqy
+ cBNw==
+X-Gm-Message-State: ABy/qLbVCVAZsi6OuoygJCbDHU8BUSqTXE73cO1FtARVCghztT2x46py
+ n7IMg5W3K18q7oGmCNbUYkV4DhDEAo97gg==
+X-Google-Smtp-Source: APBJJlGqkYi2b7WX8pVw4vX1palm0PLfGec4+wRk2LDTuPRZpjt2iEyUZAwAAVg7/xCYO60TawM6YQ==
+X-Received: by 2002:a05:6902:1885:b0:cb7:a41e:be58 with SMTP id
+ cj5-20020a056902188500b00cb7a41ebe58mr22208362ybb.23.1691022986891; 
+ Wed, 02 Aug 2023 17:36:26 -0700 (PDT)
+Received: from dj3ntoo ([2607:fb90:8a00:9934:c0ca:305c:eb69:3157])
+ by smtp.gmail.com with ESMTPSA id
+ z13-20020a25ad8d000000b00d0c698ed6b6sm4176852ybi.41.2023.08.02.17.36.24
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 02 Aug 2023 17:36:25 -0700 (PDT)
+Date: Wed, 2 Aug 2023 19:36:22 -0500
+From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH] docs: Group usage of user-space utilities into single
+ chapter
+Message-ID: <ZMr2hg2Kabzd26Oe@dj3ntoo>
+Mail-Followup-To: Glenn Washburn <development@efficientek.com>,
+ grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+References: <20230726184724.1286479-1-development@efficientek.com>
 MIME-Version: 1.0
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.254,Aquarius:18.0.957,Hydra:6.0.591,FMLib:17.11.176.26
- definitions=2023-08-02_12,2023-08-01_01,2023-05-22_02
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 adultscore=0
- impostorscore=0 malwarescore=0 bulkscore=0 priorityscore=1501 mlxscore=0
- spamscore=0 lowpriorityscore=0 phishscore=0 mlxlogscore=999 suspectscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2306200000
- definitions=main-2308020138
-Received-SPF: pass client-ip=148.163.156.1; envelope-from=stefanb@linux.ibm.com;
- helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature"; boundary="E0D73HyXmtsMwEPU"
+Content-Disposition: inline
+In-Reply-To: <20230726184724.1286479-1-development@efficientek.com>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b2d;
+ envelope-from=xxc3ncoredxx@gmail.com; helo=mail-yb1-xb2d.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_MSPIKE_H5=0.001,
- RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -100,230 +85,165 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Aug 2023 15:48:45 -0000
+X-List-Received-Date: Thu, 03 Aug 2023 00:36:30 -0000
 
-When a kernel dump is present then restrict the high memory regions to
-avoid allocating memory where the kernel dump resides. Use the
-ibm,kernel-dump node under /rtas to determine whether a kernel dump exists
-and up to which limit grub can use available memory. Set the
-upper_mem_limit to the size of the kernel dump section of type
-'REAL_MODE_REGION' and therefore only allow grub's memory usage for high
-addresses from RMO_ADDR_MAX to 'upper_mem_limit'. This means that grub can
-use high memory in the range of RMO_ADDR_MAX (768MB) to upper_mem_limit and
-the kernel-dump memory regions above 'upper_mem_limit' remain untouched.
-This change has no effect on memory allocations below 'linux_rmo_save'
-(typically at 640MB).
 
-Also, fall back to allocating below rmo_linux_save in case the chunk of
-memory there would be larger than the chunk of memory above RMO_ADDR_MAX.
-This can for example occur if a free memory area is found starting at 300MB
-extending up to 1GB but a kernel dump is located at 768MB and therefore
-does not allow the allocation of the high memory area but requiring to use
-the chunk starting at 300MB to avoid an unnecessary out-of-memory
-condition.
+--E0D73HyXmtsMwEPU
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Stefan Berger <stefanb@linux.ibm.com>
-Reviewed-by: Hari Bathini <hbathini@linux.ibm.com>
-Cc: Pavithra Prakash <pavrampu@in.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Carolyn Scherrer <cpscherr@us.ibm.com>
-Cc: Mahesh Salgaonkar <mahesh@linux.ibm.com>
-Cc: Sourabh Jain <sourabhjain@linux.ibm.com>
----
- grub-core/kern/ieee1275/init.c | 145 ++++++++++++++++++++++++++++++++-
- 1 file changed, 143 insertions(+), 2 deletions(-)
+On Wed, Jul 26, 2023 at 13:47:24 -0500, Glenn Washburn wrote:
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
 
-diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
-index bd9a4804b..ed609070a 100644
---- a/grub-core/kern/ieee1275/init.c
-+++ b/grub-core/kern/ieee1275/init.c
-@@ -17,6 +17,8 @@
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
- 
-+#include <stddef.h> /* offsetof() */
-+
- #include <grub/kernel.h>
- #include <grub/dl.h>
- #include <grub/disk.h>
-@@ -196,6 +198,96 @@ grub_claim_heap (void)
- #else
- /* Helpers for mm on powerpc. */
- 
-+/* ibm,kernel-dump data structures */
-+struct kd_section
-+{
-+  grub_uint32_t flags;
-+  grub_uint16_t src_datatype;
-+#define KD_SRC_DATATYPE_REAL_MODE_REGION  0x0011
-+  grub_uint16_t error_flags;
-+  grub_uint64_t src_address;
-+  grub_uint64_t num_bytes;
-+  grub_uint64_t act_bytes;
-+  grub_uint64_t dst_address;
-+} GRUB_PACKED;
-+
-+#define MAX_KD_SECTIONS 10
-+
-+struct kernel_dump
-+{
-+  grub_uint32_t format;
-+  grub_uint16_t num_sections;
-+  grub_uint16_t status_flags;
-+  grub_uint32_t offset_1st_section;
-+  grub_uint32_t num_blocks;
-+  grub_uint64_t start_block;
-+  grub_uint64_t num_blocks_avail;
-+  grub_uint32_t offet_path_string;
-+  grub_uint32_t max_time_allowed;
-+  struct kd_section kds[MAX_KD_SECTIONS]; /* offset_1st_section should point to kds[0] */
-+} GRUB_PACKED;
-+
-+/*
-+ * Determine if a kernel dump exists and if it does, then determine the highest
-+ * address that grub can use for memory allocations.
-+ * The caller must have initialized *highest to rmo_top. *highest will not
-+ * be modified if no kernel dump is found.
-+ */
-+static int
-+check_kernel_dump (grub_uint64_t *highest)
-+{
-+  struct kernel_dump kernel_dump;
-+  grub_ssize_t kernel_dump_size;
-+  grub_ieee1275_phandle_t rtas;
-+  struct kd_section *kds;
-+  grub_size_t i;
-+
-+  /* If there's a kernel-dump it must have at least one section */
-+  if (grub_ieee1275_finddevice ("/rtas", &rtas) ||
-+      grub_ieee1275_get_property (rtas, "ibm,kernel-dump", &kernel_dump,
-+                                  sizeof (kernel_dump), &kernel_dump_size) ||
-+      kernel_dump_size <= (grub_ssize_t) offsetof (struct kernel_dump, kds[1]))
-+    return 0;
-+
-+  kernel_dump_size = grub_min (kernel_dump_size, (grub_ssize_t) sizeof (kernel_dump));
-+
-+  if (grub_be_to_cpu32 (kernel_dump.format) != 1)
-+    {
-+      grub_printf (_("Error: ibm,kernel-dump has an unexpected format version '%u'\n"),
-+                   grub_be_to_cpu32 (kernel_dump.format));
-+      return 0;
-+    }
-+
-+  if (grub_be_to_cpu16 (kernel_dump.num_sections) > MAX_KD_SECTIONS)
-+    {
-+      grub_printf (_("Error: Too many kernel dump sections: %d\n"),
-+                   grub_be_to_cpu32 (kernel_dump.num_sections));
-+      return 0;
-+    }
-+
-+  for (i = 0; i < grub_be_to_cpu16 (kernel_dump.num_sections); i++)
-+    {
-+      kds = (struct kd_section *) ((grub_addr_t) &kernel_dump +
-+                                   grub_be_to_cpu32 (kernel_dump.offset_1st_section) +
-+                                   i * sizeof (struct kd_section));
-+      /* sanity check the address is within the 'kernel_dump' struct */
-+      if ((grub_addr_t) kds > (grub_addr_t) &kernel_dump + kernel_dump_size + sizeof (*kds))
-+        {
-+          grub_printf (_("Error: 'kds' address beyond last available section\n"));
-+          return 0;
-+        }
-+
-+      if ((grub_be_to_cpu16 (kds->src_datatype) == KD_SRC_DATATYPE_REAL_MODE_REGION) &&
-+          (grub_be_to_cpu64 (kds->src_address) == 0))
-+        {
-+          *highest = grub_min (*highest, grub_be_to_cpu64 (kds->num_bytes));
-+          break;
-+        }
-+    }
-+
-+  return 1;
-+}
-+
- /*
-  * How much memory does OF believe exists in total?
-  *
-@@ -275,10 +367,31 @@ regions_claim (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
-    *
-    * Finally, we also want to make sure that when grub loads the kernel,
-    * it isn't going to use up all the memory we're trying to reserve! So
--   * enforce our entire RUNTIME_MIN_SPACE here:
-+   * enforce our entire RUNTIME_MIN_SPACE here (no fadump):
-+   *
-+   * | Top of memory == upper_mem_limit -|
-+   * |                                   |
-+   * |             available             |
-+   * |                                   |
-+   * |----------     768 MB    ----------|
-+   * |                                   |
-+   * |              reserved             |
-+   * |                                   |
-+   * |--- 768 MB - runtime min space  ---|
-+   * |                                   |
-+   * |             available             |
-+   * |                                   |
-+   * |----------      0 MB     ----------|
-+   *
-+   * In case fadump is used, we allow the following:
-    *
-    * |---------- Top of memory ----------|
-    * |                                   |
-+   * |             unavailable           |
-+   * |         (kernel dump area)        |
-+   * |                                   |
-+   * |--------- upper_mem_limit ---------|
-+   * |                                   |
-    * |             available             |
-    * |                                   |
-    * |----------     768 MB    ----------|
-@@ -333,17 +446,45 @@ regions_claim (grub_uint64_t addr, grub_uint64_t len, grub_memory_type_t type,
-         }
-       else
-         {
-+          grub_uint64_t upper_mem_limit = rmo_top;
-+          grub_uint64_t orig_addr = addr;
-+          int has_kernel_dump;
-+
-+          has_kernel_dump = check_kernel_dump (&upper_mem_limit);
-+
-           /*
-            * we order these cases to prefer higher addresses and avoid some
-            * splitting issues
-+           * The following shows the order of variables:
-+           *  no   kernel dump: linux_rmo_save < RMO_ADDR_MAX <= upper_mem_limit == rmo_top
-+           *  with kernel dump: liuxx_rmo_save < RMO_ADDR_MAX <= upper_mem_limit <= rmo_top
-            */
--          if (addr < RMO_ADDR_MAX && (addr + len) > RMO_ADDR_MAX)
-+          if (addr < RMO_ADDR_MAX && (addr + len) > RMO_ADDR_MAX && upper_mem_limit >= RMO_ADDR_MAX)
-             {
-               grub_dprintf ("ieee1275",
-                             "adjusting region for RUNTIME_MIN_SPACE: (%llx -> %llx) -> (%llx -> %llx)\n",
-                             addr, addr + len, RMO_ADDR_MAX, addr + len);
-               len = (addr + len) - RMO_ADDR_MAX;
-               addr = RMO_ADDR_MAX;
-+
-+              /* We must not exceed the upper_mem_limit (assuming it's >= RMO_ADDR_MAX) */
-+              if (addr + len > upper_mem_limit)
-+                {
-+                  /* take the bigger chunk from either below linux_rmo_save or above upper_mem_limit */
-+                  len = upper_mem_limit - addr;
-+                  if (orig_addr < linux_rmo_save && linux_rmo_save - orig_addr > len)
-+                    {
-+                      /* lower part is bigger */
-+                      addr = orig_addr;
-+                      len = linux_rmo_save - addr;
-+                    }
-+
-+                  grub_dprintf ("ieee1275", "re-adjusted region to: (%llx -> %llx)\n",
-+                                addr, addr + len);
-+
-+                  if (len == 0)
-+                    return 0;
-+                }
-             }
-           else if ((addr < linux_rmo_save) && ((addr + len) > linux_rmo_save))
-             {
--- 
-2.25.1
+I really like this.
 
+Reviewed-by: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+
+- Oskari
+
+> ---
+>  docs/grub.texi | 42 +++++++++++++++++++++++++-----------------
+>  1 file changed, 25 insertions(+), 17 deletions(-)
+>=20
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index fe94ef9e94fc..dae10621b99f 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -104,15 +104,7 @@ This edition documents version @value{VERSION}.
+>  * Platform-specific operations:: Platform-specific operations
+>  * Supported kernels::           Supported kernels
+>  * Troubleshooting::             Error messages produced by GRUB
+> -* Invoking grub-install::       How to use the GRUB installer
+> -* Invoking grub-mkconfig::      Generate a GRUB configuration file
+> -* Invoking grub-mkpasswd-pbkdf2::
+> -                                Generate GRUB password hashes
+> -* Invoking grub-mkrelpath::     Make system path relative to its root
+> -* Invoking grub-mkrescue::      Make a GRUB rescue image
+> -* Invoking grub-mount::         Mount a file system using GRUB
+> -* Invoking grub-probe::         Probe device information for GRUB
+> -* Invoking grub-script-check::  Check GRUB script file for syntax errors
+> +* User-space utilities::        Usage of user-space utilities
+>  * Obtaining and Building GRUB:: How to obtain and build GRUB
+>  * Reporting bugs::              Where you should send a bug report
+>  * Future::                      Some future plans on GRUB
+> @@ -7034,8 +7026,24 @@ entry which claims partition start at block 0. Thi=
+s change will not hamper
+>  bootability on other machines.
+> =20
+> =20
+> +@node User-space utilities
+> +@chapter User-space utilities
+> +
+> +@menu
+> +* Invoking grub-install::       How to use the GRUB installer
+> +* Invoking grub-mkconfig::      Generate a GRUB configuration file
+> +* Invoking grub-mkpasswd-pbkdf2::
+> +                                Generate GRUB password hashes
+> +* Invoking grub-mkrelpath::     Make system path relative to its root
+> +* Invoking grub-mkrescue::      Make a GRUB rescue image
+> +* Invoking grub-mount::         Mount a file system using GRUB
+> +* Invoking grub-probe::         Probe device information for GRUB
+> +* Invoking grub-script-check::  Check GRUB script file for syntax errors
+> +@end menu
+> +
+> +
+>  @node Invoking grub-install
+> -@chapter Invoking grub-install
+> +@section Invoking grub-install
+> =20
+>  The program @command{grub-install} generates a GRUB core image using
+>  @command{grub-mkimage} and installs it on your system.  You must specify=
+ the
+> @@ -7101,7 +7109,7 @@ outside of the MBR.  Disable the Reed-Solomon codes=
+ with this option.
+>  @end table
+> =20
+>  @node Invoking grub-mkconfig
+> -@chapter Invoking grub-mkconfig
+> +@section Invoking grub-mkconfig
+> =20
+>  The program @command{grub-mkconfig} generates a configuration file for G=
+RUB
+>  (@pxref{Simple configuration}).
+> @@ -7127,7 +7135,7 @@ it to standard output.
+> =20
+> =20
+>  @node Invoking grub-mkpasswd-pbkdf2
+> -@chapter Invoking grub-mkpasswd-pbkdf2
+> +@section Invoking grub-mkpasswd-pbkdf2
+> =20
+>  The program @command{grub-mkpasswd-pbkdf2} generates password hashes for
+>  GRUB (@pxref{Security}).
+> @@ -7155,7 +7163,7 @@ Length of the salt.  Defaults to 64.
+> =20
+> =20
+>  @node Invoking grub-mkrelpath
+> -@chapter Invoking grub-mkrelpath
+> +@section Invoking grub-mkrelpath
+> =20
+>  The program @command{grub-mkrelpath} makes a file system path relative to
+>  the root of its containing file system.  For instance, if @file{/usr} is=
+ a
+> @@ -7182,7 +7190,7 @@ Print the version number of GRUB and exit.
+> =20
+> =20
+>  @node Invoking grub-mkrescue
+> -@chapter Invoking grub-mkrescue
+> +@section Invoking grub-mkrescue
+> =20
+>  The program @command{grub-mkrescue} generates a bootable GRUB rescue ima=
+ge
+>  (@pxref{Making a GRUB bootable CD-ROM}).
+> @@ -7240,7 +7248,7 @@ built-in default.
+> =20
+> =20
+>  @node Invoking grub-mount
+> -@chapter Invoking grub-mount
+> +@section Invoking grub-mount
+> =20
+>  The program @command{grub-mount} performs a read-only mount of any file
+>  system or file system image that GRUB understands, using GRUB's file sys=
+tem
+> @@ -7327,7 +7335,7 @@ Print verbose messages.
+> =20
+> =20
+>  @node Invoking grub-probe
+> -@chapter Invoking grub-probe
+> +@section Invoking grub-probe
+> =20
+>  The program @command{grub-probe} probes device information for a given p=
+ath
+>  or device.
+> @@ -7413,7 +7421,7 @@ Print verbose messages.
+> =20
+> =20
+>  @node Invoking grub-script-check
+> -@chapter Invoking grub-script-check
+> +@section Invoking grub-script-check
+> =20
+>  The program @command{grub-script-check} takes a GRUB script file
+>  (@pxref{Shell-like scripting}) and checks it for syntax errors, similar =
+to
+> --=20
+> 2.34.1
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+--E0D73HyXmtsMwEPU
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCZMr2ggAKCRCp8he9GGIf
+EVBbAP9e+EgoHGnnPJs8oETiOmJu6ze8fMw3iiMSHg4QFCZEygEA/+zmOagomVHb
+cA/yZ0d0O6uLbvqV3sD6XDYr+tDuKgQ=
+=jYZV
+-----END PGP SIGNATURE-----
+
+--E0D73HyXmtsMwEPU--
 
