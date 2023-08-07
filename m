@@ -1,77 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1qRlWN-0000IZ-W5
-	for mharc-grub-devel@gnu.org; Thu, 03 Aug 2023 23:30:36 -0400
+	id 1qSujo-0005rf-VI
+	for mharc-grub-devel@gnu.org; Mon, 07 Aug 2023 03:33:13 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1qRlWM-0000II-JK
- for grub-devel@gnu.org; Thu, 03 Aug 2023 23:30:34 -0400
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1qRlWL-0005vR-5F
- for grub-devel@gnu.org; Thu, 03 Aug 2023 23:30:34 -0400
-Received: by mail-wm1-x32d.google.com with SMTP id
- 5b1f17b1804b1-3fbc63c2e84so16853185e9.3
- for <grub-devel@gnu.org>; Thu, 03 Aug 2023 20:30:32 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1691119831; x=1691724631;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date:from:to:cc
- :subject:date:message-id:reply-to;
- bh=rSrtUZgzrNxeWUTScxp/PMcVGCQ7BSPBJF1l50b3ZI8=;
- b=K1F8SYDTJ2U9eqW6tsaB3UPZRxf5u754StsiRTtb+e64QyGtl1mVTEvtW4YXCs3Dfy
- GEX+OAdFbqy4bktXTjulthTrKwsnuT2ZFENgIq5ynK9jt9uR7rpU2u92rxI1Q8MUCrwz
- jDX3rsnbc6uj6qplNVMxJhrpmX/M02A5gBXI+aA+ZRfkwW6YK60cG/uQMyQHB1NSonwC
- Pi9OOVi5zmyZbMaIdNUz1aOvncJ+Kq8U+/YDwlz9QfxvsvTCQ5HpToRMlZgOGFdjthuk
- CpPl8I0UgjjjcHl/kUX11SzfRC4YyAZZgIrY0KuEqVnJPqSnrGU66aygiST/d6wZhX0d
- zVmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1691119831; x=1691724631;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=rSrtUZgzrNxeWUTScxp/PMcVGCQ7BSPBJF1l50b3ZI8=;
- b=DnRCTU1rqv82KNSxOTiwZ2Xha/5hnO4jjMnnRPBZKXpY+zzDSdqusRX9ZhRJsAJNQ0
- 0qJo34/GSgxn9tlnL4NEJNROoZWsArvWezKV4XUta+QmKaKsCf7IktU5tZ/TwcTP9Pau
- OiS8gApp41J4SZsoyzEjXLymaQP0s0KS14GWG+zUogmjFcYCfxrNTjuZlVNBPGhCHS3p
- MBRIsJDsmBkrQBGAm92796zxQeNiMIGycLbCJRjrwc04eODzlntrls0e4zR2RshvtCmn
- Yh/P8JYTXajDb3g8KX0K0gwzmSlPdjKucbdu8VEO3358xVOyjt+Cz4TvdFW2m3GcC/Kv
- z2aQ==
-X-Gm-Message-State: AOJu0YwoHMnEM+2dVKMvlvFpi8TIInvbhSFJh6azPF0GVPHsueKc7bMD
- 4S6lJ+pkQ7mS9apuckzEUzw=
-X-Google-Smtp-Source: AGHT+IGXB+sDblknCT1JVvQPYQeu9CYNDi2iltkcW5LtL3bwxHqnQgBROIdVSwd/l67Xq/PrWjif7A==
-X-Received: by 2002:a5d:46c9:0:b0:314:3fc0:ba82 with SMTP id
- g9-20020a5d46c9000000b003143fc0ba82mr311136wrs.37.1691119830735; 
- Thu, 03 Aug 2023 20:30:30 -0700 (PDT)
-Received: from dj3ntoo (140.sub-75-226-201.myvzw.com. [75.226.201.140])
- by smtp.gmail.com with ESMTPSA id
- l8-20020a05600012c800b003112f836d4esm1311888wrx.85.2023.08.03.20.30.27
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Aug 2023 20:30:29 -0700 (PDT)
-Date: Thu, 3 Aug 2023 22:30:23 -0500
-From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
-To: Glenn Washburn <development@efficientek.com>
-Cc: helpdesk@kernel.org, grub-devel@gnu.org
-Subject: Re: Adding grub-devel@gnu.org to lore.kernel.org
-Message-ID: <ZMxwz5EbwMtWnRXa@dj3ntoo>
-Mail-Followup-To: Glenn Washburn <development@efficientek.com>,
- helpdesk@kernel.org, grub-devel@gnu.org
-References: <20230802215929.5d911c10@crass-HP-ZBook-15-G2>
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1qSujm-0005rQ-48
+ for grub-devel@gnu.org; Mon, 07 Aug 2023 03:33:10 -0400
+Received: from mx3.molgen.mpg.de ([141.14.17.11])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1qSujj-0000gV-Oq
+ for grub-devel@gnu.org; Mon, 07 Aug 2023 03:33:09 -0400
+Received: from [192.168.0.2] (ip5f5ae974.dynamic.kabel-deutschland.de
+ [95.90.233.116])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested) (Authenticated sender: pmenzel)
+ by mx.molgen.mpg.de (Postfix) with ESMTPSA id 7A72E61E5FE01;
+ Mon,  7 Aug 2023 09:32:50 +0200 (CEST)
+Message-ID: <78db8e99-a303-4fb4-8218-ff3200e328e1@molgen.mpg.de>
+Date: Mon, 7 Aug 2023 09:32:49 +0200
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="NWOI/DKOWeOLQeKz"
-Content-Disposition: inline
-In-Reply-To: <20230802215929.5d911c10@crass-HP-ZBook-15-G2>
-Received-SPF: pass client-ip=2a00:1450:4864:20::32d;
- envelope-from=xxc3ncoredxx@gmail.com; helo=mail-wm1-x32d.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: grub-devel@gnu.org
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+Cc: Robbie Harwood <rharwood@redhat.com>
+Subject: =?UTF-8?Q?grub-core/lib/gnulib/argp=2Eh=3A529=3A6=3A_error=3A_?=
+ =?UTF-8?B?4oCYX0dMX0FUVFJJQlVURV9TUEVDX1BSSU5URl9TWVNURU3igJkgaXMgYW4gdW5y?=
+ =?UTF-8?Q?ecognized_format_function_type_=5B-Werror=3Dformat=3D=5D?=
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
+ helo=mx3.molgen.mpg.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -84,33 +50,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Aug 2023 03:30:34 -0000
+X-List-Received-Date: Mon, 07 Aug 2023 07:33:11 -0000
+
+Dear GRUB folks,
 
 
---NWOI/DKOWeOLQeKz
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On Debian sid/unstable with *gcc-12* 12.3.0-7, *gcc-13* 13.2.0-1, and 
+*clang* 1:14.0-55.7, since commit 2b7902459803 (gnulib: Update gnulib 
+version and drop most gnulib patches), I am unable to build GRUB for the 
+platform *coreboot* [1]:
 
-On Wed, Aug 02, 2023 at 21:59:29 -0500, Glenn Washburn wrote:
-> It would be great to have grub-devel@gnu.org added to lore.kernel.org.
+```
+$ git clean -dfx && ./configure --with-platform=coreboot && make -j4 
+default_payload.elf
+[…]
+*******************************************************
+GRUB2 will be compiled with following components:
+Platform: i386-coreboot
+With devmapper support: No (need libdevmapper header)
+With memory debugging: No
+With disk cache statistics: No
+With boot time statistics: No
+efiemu runtime: Yes
+grub-mkfont: Yes
+grub-mount: No (need fuse or fuse3 libraries)
+starfield theme: No (No DejaVu found)
+With libzfs support: No (need zfs library)
+Build-time grub-mkfont: Yes
+With unifont from /usr/share/fonts/X11/misc/unifont.pcf.gz
+With liblzma from -llzma (support for XZ-compressed mips images)
+With stack smashing protector: No
+*******************************************************
 
-Yes please!
+real	0m23,192s
+user	0m15,074s
+sys	0m6,481s
+gcc -DHAVE_CONFIG_H -I.  -Wall -W -DGRUB_UTIL=1 -D_FILE_OFFSET_BITS=64 
+-I./include -DGRUB_FILE=\"util/grub-mkstandalone.c\" -I. -I. -I. -I. 
+-I./include -I./include -I./grub-core/lib/libgcrypt-grub/src/ 
+-I./grub-core/lib/gnulib -I./grub-core/lib/gnulib 
+-D_FILE_OFFSET_BITS=64 -std=gnu99 -fno-common  -Wall -W -Wshadow 
+-Wpointer-arith -Wundef -Wchar-subscripts -Wcomment 
+-Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero 
+-Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2k 
+-Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Wmain 
+-Wmissing-braces -Wmissing-format-attribute -Wmultichar -Wparentheses 
+-Wreturn-type -Wsequence-point -Wshadow -Wsign-compare -Wswitch 
+-Wtrigraphs -Wunknown-pragmas -Wunused -Wunused-function -Wunused-label 
+-Wunused-parameter -Wunused-value  -Wunused-variable -Wwrite-strings 
+-Wnested-externs -Wstrict-prototypes -Wcast-align  -Wextra -Wattributes 
+-Wendif-labels -Winit-self -Wint-to-pointer-cast -Winvalid-pch 
+-Wmissing-field-initializers -Wnonnull -Woverflow -Wvla 
+-Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros 
+-Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs 
+-Wmissing-prototypes -Wmissing-declarations -Wformat=2 -Werror 
+-Wno-undef -Wno-sign-compare -Wno-unused -Wno-unused-parameter 
+-Wno-redundant-decls -Wno-unreachable-code -Wno-conversion   -MT 
+util/grub_mkstandalone-grub-mkstandalone.o -MD -MP -MF 
+util/.deps-util/grub_mkstandalone-grub-mkstandalone.Tpo -c -o 
+util/grub_mkstandalone-grub-mkstandalone.o `test -f 
+'util/grub-mkstandalone.c' || echo './'`util/grub-mkstandalone.c
+In file included from util/grub-mkstandalone.c:29:
+./grub-core/lib/gnulib/argp.h:529:6: error: 
+‘_GL_ATTRIBUTE_SPEC_PRINTF_SYSTEM’ is an unrecognized format function 
+type [-Werror=format=]
+   529 |      ;
+       |      ^
+./grub-core/lib/gnulib/argp.h:537:6: error: 
+‘_GL_ATTRIBUTE_SPEC_PRINTF_SYSTEM’ is an unrecognized format function 
+type [-Werror=format=]
+   537 |      ;
+       |      ^
+./grub-core/lib/gnulib/argp.h:555:6: error: 
+‘_GL_ATTRIBUTE_SPEC_PRINTF_SYSTEM’ is an unrecognized format function 
+type [-Werror=format=]
+   555 |      ;
+       |      ^
+./grub-core/lib/gnulib/argp.h:564:6: error: 
+‘_GL_ATTRIBUTE_SPEC_PRINTF_SYSTEM’ is an unrecognized format function 
+type [-Werror=format=]
+   564 |      ;
+       |      ^
+cc1: all warnings being treated as errors
+make: *** [Makefile:10872: util/grub_mkstandalone-grub-mkstandalone.o] 
+Fehler 1
+```
 
-Viewing threads on lore is a much better experience than the current
-mailman web archive.
+Building the default platform first
 
-- Oskari
+     git clean -dfx && ./bootstrap && ./configure && make
 
---NWOI/DKOWeOLQeKz
-Content-Type: application/pgp-signature; name="signature.asc"
+then the build for the platform *coreboot* succeeds:
 
------BEGIN PGP SIGNATURE-----
+     make clean && ./configure --with-platform=coreboot && make
 
-iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCZMxwywAKCRCp8he9GGIf
-ESOMAP9A4tj/3Rb36BvpRQp0xYyNOwpLoKv/0K4nz1jL69X1zAD/WiqDfBsp3dIQ
-8eiOYvGs5mc3tndLtoOWz+rnvbrs/A4=
-=EenZ
------END PGP SIGNATURE-----
 
---NWOI/DKOWeOLQeKz--
+Kind regards,
+
+Paul
 
