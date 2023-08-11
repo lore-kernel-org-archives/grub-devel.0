@@ -4,77 +4,71 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 199B4C001B0
-	for <grub-devel@archiver.kernel.org>; Fri, 11 Aug 2023 22:23:27 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id B546FC001B0
+	for <grub-devel@archiver.kernel.org>; Fri, 11 Aug 2023 23:58:21 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qUaX5-0002Mz-7S; Fri, 11 Aug 2023 18:22:59 -0400
+	id 1qUc13-0007jQ-M9; Fri, 11 Aug 2023 19:58:01 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qUaX2-0002Mp-PB
- for grub-devel@gnu.org; Fri, 11 Aug 2023 18:22:56 -0400
-Received: from mail-ot1-x333.google.com ([2607:f8b0:4864:20::333])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qUc10-0007i1-8r
+ for grub-devel@gnu.org; Fri, 11 Aug 2023 19:57:58 -0400
+Received: from mail-vk1-xa29.google.com ([2607:f8b0:4864:20::a29])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qUaX0-0001IF-9F
- for grub-devel@gnu.org; Fri, 11 Aug 2023 18:22:55 -0400
-Received: by mail-ot1-x333.google.com with SMTP id
- 46e09a7af769-6bd0c953fd9so2102124a34.3
- for <grub-devel@gnu.org>; Fri, 11 Aug 2023 15:22:52 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qUc0x-0000Mr-2B
+ for grub-devel@gnu.org; Fri, 11 Aug 2023 19:57:57 -0400
+Received: by mail-vk1-xa29.google.com with SMTP id
+ 71dfb90a1353d-48711283853so1031129e0c.0
+ for <grub-devel@gnu.org>; Fri, 11 Aug 2023 16:57:54 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1691792571;
- x=1692397371; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=Hy/RqfyLBZACZ331q+m4UKtY22PqmnhFWg/5uITQlNk=;
- b=2emvSXMOcMhrLtpaRmeTLSXcIq1t2loMvkkq55R3NHrLSd1mnUmQSHns3QifAzn1+/
- KqlLowmXTGRgM0Jqc4cevkGnhEZ06ZstiDV9WDt3TZYoxfDBrNLfpqMNs6zzPFmeYrpO
- M1Nud8PEauH6MaVwZsWJHNv9w5iKCSnzfPSNa9QpUucTQI/wY8BaiiplZw2Z7xuFlNyY
- 97PT+1TkSgRd/hg/o+fxl8XgsR04VPR6jWGUy9zkT98oPVZSSvxQmmF7KpRLCA1cUHU3
- YMHngOlZvqjQCv7/pCNjDdNVuC+8VjC78VcSyVjW5oAkhlUfLEp4xZpsXTdc/XhjZoqB
- tr3g==
+ d=gmail.com; s=20221208; t=1691798273; x=1692403073;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=hkZMbernHZWbW4vv75rN75s89pSciFyLVxEU1xMFhNU=;
+ b=aff84J3H0cAZXak3Z575wrvYlv4P5pAJV3zF3XVNQ9nGm99YUpAd3MMfVXeRU7Urs3
+ ++RPsK8/Hb4Ly5VobTjDnKsazyL5EhwKjPDEA0y7yTVLOS0iIRbwGyTwOodSU3GhJMY3
+ h2NEFcAQ22tx73b0YWjZeU5JnS2njprNt5Lm6feqRzbLHRBAsblIoqm8NFQsuplmPzcz
+ 3MDw2kOgUhXpB41qyKhoaFFLP5D9Vbs/C17sDSCzWUkdslkU2AGET27yCurLczBqOf34
+ tMYN9YnwXadvmBG9k/tNChbR7hmeH21mmuGhWcd1SLIDpQ766TCl6w66qNBJAIaD8ydZ
+ txsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1691792571; x=1692397371;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ d=1e100.net; s=20221208; t=1691798273; x=1692403073;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=Hy/RqfyLBZACZ331q+m4UKtY22PqmnhFWg/5uITQlNk=;
- b=OVb0wIO2sUZPKrwowszr5XuhBCxy308X/89V1WX154UmaV30cZe1Q9lKNcPHAqmeK6
- yoMpPZiF3gKOxxc959JFm0JjdyVcyhaR8IaKew1rIEwslfMQ4Lownpc4KwEFxS/gUPl6
- zeCHiB6RDmTdGy29WaSVlcboaL1ZZ0UJijeh/lYxjllLGy4kITHz0ME7za6q49BbHHZ3
- h2V1hwq0bcpb9nm9Uhj3JFHx7eRwIcqKUWqDPmd3lzRnMUr3JI+Gl/a1MlqPscsfUW26
- ENd530g+8nt2RapcQor7uGJu7ltzC14om3IrmWeFIp0nlPufHUASXK4vlgAxs0Tx6XUd
- InYA==
-X-Gm-Message-State: AOJu0YzMFF7tTW0pS1qW+kCPLFWO4vQ8u+DYEmUifo/7Bba9kIPQygS5
- 0R3/qI9faZ+jOSzbE2zR4XxMAYE0zF8Ho3nx6LM=
-X-Google-Smtp-Source: AGHT+IENLPwfvlVbKtGOsOuED66ZdddiKNy6DuUR7s/qi1JPfdoNoaYGfjtkx4GD2qLam75yYK/S5A==
-X-Received: by 2002:a05:6870:8549:b0:1be:f7d9:c0df with SMTP id
- w9-20020a056870854900b001bef7d9c0dfmr2830772oaj.10.1691792570963; 
- Fri, 11 Aug 2023 15:22:50 -0700 (PDT)
-Received: from localhost.localdomain ([37.218.244.249])
- by smtp.gmail.com with ESMTPSA id
- e4-20020a056870c34400b001bb7a3ab484sm2437906oak.16.2023.08.11.15.22.46
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Aug 2023 15:22:50 -0700 (PDT)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>,
- Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [RFC PATCH] configure: Enable -fno-omit-frame-pointer for backtrace
- module
-Date: Fri, 11 Aug 2023 17:22:25 -0500
-Message-Id: <20230811222225.1647858-1-development@efficientek.com>
-X-Mailer: git-send-email 2.34.1
+ bh=hkZMbernHZWbW4vv75rN75s89pSciFyLVxEU1xMFhNU=;
+ b=hhs+ToO2b/Ydc4Nac3u/NWI2ggCvGPjUWT5idWgEZiMC+o5jUZhJg78iem8Frqb4EP
+ NSueRb74wS+Q76v1+YyJM7DcnZa98NpyPqXhgLOU7PMlX8A6PDeX31LFSFRwK20Hll1f
+ 16MJhHTw3IOJDOucBULy/w1Gf4cULfNCXnfe8gNuZpWk4G0VRe+hDM71OrVX9+YQSvL/
+ XKcA0jKPR9UtXlCtKoz9jQ7k88/wnzXcjPT5KTfIPqMJzsE04c37MWwg8w3MntxkKEfY
+ ptGWA5egkQGBio7rx2tQ/n6l0ePzX7WC+boYR2WTYORjzkwR0/nchhjBTsN61c6FJKgG
+ m6tA==
+X-Gm-Message-State: AOJu0YySrItZJ6ESVdKSD+joJJNXi1Oi0WgKAP93zDN8kev77ainN+HU
+ fuDrCWdxMt+/HWP48fHRJ0cNJgChvcd5Z3WtKxg=
+X-Google-Smtp-Source: AGHT+IGtjVjZ7yfNQHkxsFnNyyTlqJtPNvIFBpwcFqqvZ8+hnnPbye8olPDOuijmTr4gMHNLJFzRCf0xkT+7jubbStc=
+X-Received: by 2002:a1f:3dce:0:b0:487:110d:78a9 with SMTP id
+ k197-20020a1f3dce000000b00487110d78a9mr4205323vka.7.1691798272976; Fri, 11
+ Aug 2023 16:57:52 -0700 (PDT)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::333;
- envelope-from=development@efficientek.com; helo=mail-ot1-x333.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+References: <20230811222225.1647858-1-development@efficientek.com>
+In-Reply-To: <20230811222225.1647858-1-development@efficientek.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Sat, 12 Aug 2023 01:57:42 +0200
+Message-ID: <CAEaD8JMCc0Kjg0Xgs40DJhrBNfeoAOMK+CaQfkdgp5jg=TYy8w@mail.gmail.com>
+Subject: Re: [RFC PATCH] configure: Enable -fno-omit-frame-pointer for
+ backtrace module
+To: Glenn Washburn <development@efficientek.com>
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+ Daniel Kiper <dkiper@net-space.pl>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a29;
+ envelope-from=phcoder@gmail.com; helo=mail-vk1-xa29.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -89,61 +83,225 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============8118102698037357369=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-VGhlIGJhY2t0cmFjZSBtb2R1bGUgaXMgd3JpdHRlbiBhc3N1bWluZyB0aGF0IHRoZSBmcmFtZSBw
-b2ludGVyIGlzIGluICVlYnAuCkJ5IGRlZmF1bHQsIC1PcyBvcHRpbWl6YXRpb24gbGV2ZWwgaXMg
-dXNlZCwgd2hpY2ggZW5hYmxlcyB0aGUgZ2NjIG9wdGlvbgotZm9taXQtZnJhbWUtcG9pbnRlci4g
-VGhpcyBicmVhayB0aGUgYmFja3RyYWNlIGZ1bmN0aW9uYWxpdHkuIEVuYWJsaW5nCnRoaXMgbWF5
-IGNhdXNlIGFuIHVubm90aWNlYWJsZSBwZXJmb3JtYW5jZSBjb3N0IGFuZCB2aXJ0dWFsbHkgbm8g
-c2l6ZQppbmNyZWFzZS4KClNpZ25lZC1vZmYtYnk6IEdsZW5uIFdhc2hidXJuIDxkZXZlbG9wbWVu
-dEBlZmZpY2llbnRlay5jb20+Ci0tLQpUaGUgYmFja3RyYWNlIGNvbW1hbmQgb24geDg2XzY0IGFu
-ZCBwcm9iYWJseSBpMzg2IGlzIGJyb2tlbiBkdWUgdG8gdGhlCmFib3ZlIHJhdGlvbmFsZS4gSSd2
-ZSBub3QgdmVyaWZpZWQsIGJ1dCBwcmVzdW1hYmx5IHRoZSBiYWNrdHJhY2UgdGhhdCB1c2VkCnRv
-IGJlIHByaW50ZWQgZm9yIGFuIHVuaGFuZGxlZCBDUFUgZXhjZXB0aW9uIGlzIGFsc28gYnJva2Vu
-LiBEbyBhbnkgZGlzdHJvcwpoYW5kbGUgdGhpcz8KCkNvbnNpZGVyaW5nIHRoYXQgKHRvIG15IGtu
-b3dsZWRnZSkgbm8gb25lIGhhcyBjb21wbGFpbmVkIGFib3V0IHRoaXMgaW4gdGhlCm92ZXIgMTMg
-eWVhcnMgdGhhdCAtT3MgaGFzIGJlZW4gdXNlZCwgaGFzIHRoaXMgY29kZSBhY3R1YWxseSBiZWVu
-IHVzZWZ1bD8KSXMgaXQgd29ydGggZGlzYWJsaW5nIC1mb21pdC1mcmFtZS1wb2ludGVyPyBUaG91
-Z2gsIEkgZG9uJ3Qgc2VlIG11Y2ggZG93bnNpZGUKcmlnaHQgbm93IGluIGRpc2FibGluZyBpdC4g
-QWx0ZXJuYXRpdmVseSwgd2UgY291bGQgZGlzYWJsZS9yZW1vdmUgdGhlCmJhY2t0cmFjZSBjb2Rl
-LiBJIHRoaW5rIGl0IHdvdWxkIGJlIG5pY2UgdG8ga2VlcCBpdCBhbmQgaGF2ZSBpdCB3b3JraW5n
-LgoKTm93YWRheXMsIHByZXN1bWFibHkgUUVNVSBtYWtlcyB0aGUgR0RCIHN0dWIgcmFyZWx5IHVz
-ZWQgYXMgSSBpbWFnaW5lIG1vc3QKYXJlIGRldmVsb3BpbmcgaW4gYSB2aXJ1YWwgbWFjaGluZS4g
-QWxzbywgdGhlIEdEQiBzdHViIGRvZXMgbm90IHdvcmsgaW4gVUVGSQpzbyBpZiBhbnlvbmUgaXMg
-dXNpbmcgaXQgb24gcmVhbCBoYXJkd2FyZSwgdGhleSBhcmUgZG9pbmcgc28gb24gcHJldHR5IG9s
-ZAptYWNoaW5lcy4gVGhlIGxhY2sgb2YgYSBHREIgc3R1YiBkb2VzIG5vdCBzZWVtIHRvIGJlIGEg
-cGFpbiBwb2ludCBiZWNhdXNlCm5vIG9uZSBoYXMgZ290IGl0IHdvcmtpbmcgb24gVUVGSS4KClRo
-aXMgcGF0Y2ggZ2V0cyB0aGUgYmFja3RyYWNlIGNvbW1hbmQgd29ya2luZyBvbiB4ODZfNjQtZWZp
-IGluIFFFTVUgZm9yIG1lLgpIb3dldmVyLCBpdCBoYW5ncyB3aGVuIHJ1biBvbiBteSBsYXB0b3Au
-IE5vdCBzdXJlIHdoYXQncyBnb2luZyBvbiB0aGVyZS4KCkFsc28sIEkndmUgbm90aWNlZCB0aGF0
-IHJlY2VudHMgYnVpbGRzIGhhdmUgY2F1c2VkIGEgYmlnIHNsb3cgZG93biBpbiB0aGUKYWxyZWFk
-eSBzbG93IExVS1MgdW5sb2NrIGNvZGUgb24gcmVhbCBoYXJkd2FyZSwgYnV0IG5vdCBub3RpY2Vh
-YmxlIGluIFFFTVUuCkl0IHNlZW1zIHRvIG9jY3VyIHdpdGggYW5kIHdpdGhvdXQgdGhpcyBwYXRj
-aC4gSSBtZW50aW9uIHRoaXMgaWYgb3RoZXJzCndvdWxkIGJlIGludGVyZXN0ZWQgaW4gdGVzdGlu
-ZyB0aGlzLgoKR2xlbm4KLS0tCiBjb25maWd1cmUuYWMgfCAxMyArKysrKysrKysrKysrCiAxIGZp
-bGUgY2hhbmdlZCwgMTMgaW5zZXJ0aW9ucygrKQoKZGlmZiAtLWdpdCBhL2NvbmZpZ3VyZS5hYyBi
-L2NvbmZpZ3VyZS5hYwppbmRleCAyNzhlNWE4MWY4MDUuLjU0NWNmNjljMjcyYSAxMDA2NDQKLS0t
-IGEvY29uZmlndXJlLmFjCisrKyBiL2NvbmZpZ3VyZS5hYwpAQCAtMTAyMCw2ICsxMDIwLDE5IEBA
-IGlmIHRlc3QgeCIkdGFyZ2V0X2NwdSIgPSB4c3BhcmM2NCA7IHRoZW4KICAgVEFSR0VUX0xERkxB
-R1M9IiRUQVJHRVRfTERGTEFHUyAkZ3J1Yl9jdl90YXJnZXRfY2NfbW5vX3JlbGF4IgogZmkKIAor
-IyBUaGUgYmFja3RyYWNlIG1vZHVsZSByZWxpZXMgb24gZnJhbWUgcG9pbnRlcnMgYW5kIHRoZSBk
-ZWZhdWx0IG9wdGltaXphdGlvbgorIyBsZXZlbCwgLU9zLCBvbWl0cyB0aGVtLiBNYWtlIHN1cmUg
-dGhleSBhcmUgZW5hYmxlZC4KK0FDX0NBQ0hFX0NIRUNLKFt3aGV0aGVyIC1mbm8tb21pdC1mcmFt
-ZS1wb2ludGVyIHdvcmtzXSwgW2dydWJfY3ZfY2NfZm5vX29taXRfZnJhbWVfcG9pbnRlcl0sIFsK
-KyAgQ0ZMQUdTPSIkVEFSR0VUX0NGTEFHUyAtZm5vLW9taXQtZnJhbWUtcG9pbnRlciIKKyAgQUNf
-Q09NUElMRV9JRkVMU0UoW0FDX0xBTkdfUFJPR1JBTShbW11dLCBbW11dKV0sCisgICAgICBbZ3J1
-Yl9jdl9jY19mbm9fb21pdF9mcmFtZV9wb2ludGVyPXllc10sCisgICAgICBbZ3J1Yl9jdl9jY19m
-bm9fb21pdF9mcmFtZV9wb2ludGVyPW5vXSkKK10pCisKK2lmIHRlc3QgIngkZ3J1Yl9jdl9jY19m
-bm9fb21pdF9mcmFtZV9wb2ludGVyIiA9IHh5ZXM7IHRoZW4KKyAgVEFSR0VUX0NGTEFHUz0iJFRB
-UkdFVF9DRkxBR1MgLWZuby1vbWl0LWZyYW1lLXBvaW50ZXIiCitmaQorCiAjIEJ5IGRlZmF1bHQs
-IEdDQyA0LjQgZ2VuZXJhdGVzIC5laF9mcmFtZSBzZWN0aW9ucyBjb250YWluaW5nIHVud2luZAog
-IyBpbmZvcm1hdGlvbiBpbiBzb21lIGNhc2VzIHdoZXJlIGl0IHByZXZpb3VzbHkgZGlkIG5vdC4g
-R1JVQiBkb2Vzbid0IG5lZWQKICMgdGhlc2UgYW5kIHRoZXkganVzdCB1c2UgdXAgdml0YWwgc3Bh
-Y2UuIFJlc3RvcmUgdGhlIG9sZCBjb21waWxlcgotLSAKMi4zNC4xCgoKX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QK
-R3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZv
-L2dydWItZGV2ZWwK
+--===============8118102698037357369==
+Content-Type: multipart/alternative; boundary="00000000000017aba00602ae7be6"
+
+--00000000000017aba00602ae7be6
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Le sam. 12 ao=C3=BBt 2023, 00:22, Glenn Washburn <development@efficientek.c=
+om> a
+=C3=A9crit :
+
+> The backtrace module is written assuming that the frame pointer is in %eb=
+p.
+> By default, -Os optimization level is used, which enables the gcc option
+> -fomit-frame-pointer. This break the backtrace functionality. Enabling
+> this may cause an unnoticeable performance cost and virtually no size
+> increase.
+>
+Do you have numbers on core.img size on i386-pc?
+
+>
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+> The backtrace command on x86_64 and probably i386 is broken due to the
+> above rationale. I've not verified, but presumably the backtrace that use=
+d
+> to be printed for an unhandled CPU exception is also broken. Do any distr=
+os
+> handle this?
+>
+> Considering that (to my knowledge) no one has complained about this in th=
+e
+> over 13 years that -Os has been used, has this code actually been useful?
+> Is it worth disabling -fomit-frame-pointer? Though, I don't see much
+> downside
+> right now in disabling it. Alternatively, we could disable/remove the
+> backtrace code. I think it would be nice to keep it and have it working.
+>
+> Nowadays, presumably QEMU makes the GDB stub rarely used as I imagine mos=
+t
+> are developing in a virual machine. Also, the GDB stub does not work in
+> UEFI
+> so if anyone is using it on real hardware, they are doing so on pretty ol=
+d
+> machines. The lack of a GDB stub does not seem to be a pain point because
+> no one has got it working on UEFI.
+>
+> This patch gets the backtrace command working on x86_64-efi in QEMU for m=
+e.
+> However, it hangs when run on my laptop. Not sure what's going on there.
+>
+> Also, I've noticed that recents builds have caused a big slow down in the
+> already slow LUKS unlock code on real hardware, but not noticeable in QEM=
+U.
+> It seems to occur with and without this patch. I mention this if others
+> would be interested in testing this.
+>
+> Glenn
+> ---
+>  configure.ac | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
+>
+> diff --git a/configure.ac b/configure.ac
+> index 278e5a81f805..545cf69c272a 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -1020,6 +1020,19 @@ if test x"$target_cpu" =3D xsparc64 ; then
+>    TARGET_LDFLAGS=3D"$TARGET_LDFLAGS $grub_cv_target_cc_mno_relax"
+>  fi
+>
+> +# The backtrace module relies on frame pointers and the default
+> optimization
+> +# level, -Os, omits them. Make sure they are enabled.
+> +AC_CACHE_CHECK([whether -fno-omit-frame-pointer works],
+> [grub_cv_cc_fno_omit_frame_pointer], [
+> +  CFLAGS=3D"$TARGET_CFLAGS -fno-omit-frame-pointer"
+> +  AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+> +      [grub_cv_cc_fno_omit_frame_pointer=3Dyes],
+> +      [grub_cv_cc_fno_omit_frame_pointer=3Dno])
+> +])
+> +
+> +if test "x$grub_cv_cc_fno_omit_frame_pointer" =3D xyes; then
+> +  TARGET_CFLAGS=3D"$TARGET_CFLAGS -fno-omit-frame-pointer"
+> +fi
+> +
+>  # By default, GCC 4.4 generates .eh_frame sections containing unwind
+>  # information in some cases where it previously did not. GRUB doesn't ne=
+ed
+>  # these and they just use up vital space. Restore the old compiler
+> --
+> 2.34.1
+>
+>
+
+--00000000000017aba00602ae7be6
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">Le sam. 12 ao=C3=BBt 2023, 00:22, Glenn Washburn &lt;<=
+a href=3D"mailto:development@efficientek.com">development@efficientek.com</=
+a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=
+=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">The back=
+trace module is written assuming that the frame pointer is in %ebp.<br>
+By default, -Os optimization level is used, which enables the gcc option<br=
+>
+-fomit-frame-pointer. This break the backtrace functionality. Enabling<br>
+this may cause an unnoticeable performance cost and virtually no size<br>
+increase.<br></blockquote></div></div><div dir=3D"auto">Do you have numbers=
+ on core.img size on i386-pc?</div><div dir=3D"auto"><div class=3D"gmail_qu=
+ote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-le=
+ft:1px #ccc solid;padding-left:1ex">
+<br>
+Signed-off-by: Glenn Washburn &lt;<a href=3D"mailto:development@efficientek=
+.com" target=3D"_blank" rel=3D"noreferrer">development@efficientek.com</a>&=
+gt;<br>
+---<br>
+The backtrace command on x86_64 and probably i386 is broken due to the<br>
+above rationale. I&#39;ve not verified, but presumably the backtrace that u=
+sed<br>
+to be printed for an unhandled CPU exception is also broken. Do any distros=
+<br>
+handle this?<br>
+<br>
+Considering that (to my knowledge) no one has complained about this in the<=
+br>
+over 13 years that -Os has been used, has this code actually been useful?<b=
+r>
+Is it worth disabling -fomit-frame-pointer? Though, I don&#39;t see much do=
+wnside<br>
+right now in disabling it. Alternatively, we could disable/remove the<br>
+backtrace code. I think it would be nice to keep it and have it working.<br=
+>
+<br>
+Nowadays, presumably QEMU makes the GDB stub rarely used as I imagine most<=
+br>
+are developing in a virual machine. Also, the GDB stub does not work in UEF=
+I<br>
+so if anyone is using it on real hardware, they are doing so on pretty old<=
+br>
+machines. The lack of a GDB stub does not seem to be a pain point because<b=
+r>
+no one has got it working on UEFI.<br>
+<br>
+This patch gets the backtrace command working on x86_64-efi in QEMU for me.=
+<br>
+However, it hangs when run on my laptop. Not sure what&#39;s going on there=
+.<br>
+<br>
+Also, I&#39;ve noticed that recents builds have caused a big slow down in t=
+he<br>
+already slow LUKS unlock code on real hardware, but not noticeable in QEMU.=
+<br>
+It seems to occur with and without this patch. I mention this if others<br>
+would be interested in testing this.<br>
+<br>
+Glenn<br>
+---<br>
+=C2=A0<a href=3D"http://configure.ac" rel=3D"noreferrer noreferrer" target=
+=3D"_blank">configure.ac</a> | 13 +++++++++++++<br>
+=C2=A01 file changed, 13 insertions(+)<br>
+<br>
+diff --git a/<a href=3D"http://configure.ac" rel=3D"noreferrer noreferrer" =
+target=3D"_blank">configure.ac</a> b/<a href=3D"http://configure.ac" rel=3D=
+"noreferrer noreferrer" target=3D"_blank">configure.ac</a><br>
+index 278e5a81f805..545cf69c272a 100644<br>
+--- a/<a href=3D"http://configure.ac" rel=3D"noreferrer noreferrer" target=
+=3D"_blank">configure.ac</a><br>
++++ b/<a href=3D"http://configure.ac" rel=3D"noreferrer noreferrer" target=
+=3D"_blank">configure.ac</a><br>
+@@ -1020,6 +1020,19 @@ if test x&quot;$target_cpu&quot; =3D xsparc64 ; then=
+<br>
+=C2=A0 =C2=A0TARGET_LDFLAGS=3D&quot;$TARGET_LDFLAGS $grub_cv_target_cc_mno_=
+relax&quot;<br>
+=C2=A0fi<br>
+<br>
++# The backtrace module relies on frame pointers and the default optimizati=
+on<br>
++# level, -Os, omits them. Make sure they are enabled.<br>
++AC_CACHE_CHECK([whether -fno-omit-frame-pointer works], [grub_cv_cc_fno_om=
+it_frame_pointer], [<br>
++=C2=A0 CFLAGS=3D&quot;$TARGET_CFLAGS -fno-omit-frame-pointer&quot;<br>
++=C2=A0 AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],<br>
++=C2=A0 =C2=A0 =C2=A0 [grub_cv_cc_fno_omit_frame_pointer=3Dyes],<br>
++=C2=A0 =C2=A0 =C2=A0 [grub_cv_cc_fno_omit_frame_pointer=3Dno])<br>
++])<br>
++<br>
++if test &quot;x$grub_cv_cc_fno_omit_frame_pointer&quot; =3D xyes; then<br>
++=C2=A0 TARGET_CFLAGS=3D&quot;$TARGET_CFLAGS -fno-omit-frame-pointer&quot;<=
+br>
++fi<br>
++<br>
+=C2=A0# By default, GCC 4.4 generates .eh_frame sections containing unwind<=
+br>
+=C2=A0# information in some cases where it previously did not. GRUB doesn&#=
+39;t need<br>
+=C2=A0# these and they just use up vital space. Restore the old compiler<br=
+>
+-- <br>
+2.34.1<br>
+<br>
+</blockquote></div></div></div>
+
+--00000000000017aba00602ae7be6--
+
+
+--===============8118102698037357369==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============8118102698037357369==--
+
