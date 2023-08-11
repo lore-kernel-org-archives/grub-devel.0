@@ -4,39 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id D79DCEB64DD
-	for <grub-devel@archiver.kernel.org>; Fri, 11 Aug 2023 15:57:34 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id A925FC0015E
+	for <grub-devel@archiver.kernel.org>; Fri, 11 Aug 2023 16:04:29 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qUUVz-0003p8-0f; Fri, 11 Aug 2023 11:57:27 -0400
+	id 1qUUcb-0000pQ-PW; Fri, 11 Aug 2023 12:04:17 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qUUVx-0003ol-Nn
- for grub-devel@gnu.org; Fri, 11 Aug 2023 11:57:25 -0400
+ id 1qUUca-0000oq-3G
+ for grub-devel@gnu.org; Fri, 11 Aug 2023 12:04:16 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qUUVw-0007dz-D2
- for grub-devel@gnu.org; Fri, 11 Aug 2023 11:57:25 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:44334 "EHLO
+ id 1qUUcY-00008e-Gs
+ for grub-devel@gnu.org; Fri, 11 Aug 2023 12:04:15 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:44340 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2183245AbjHKP5W (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 11 Aug 2023 17:57:22 +0200
+ id S2193988AbjHKQEL (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 11 Aug 2023 18:04:11 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 11 Aug 2023 17:57:21 +0200
+Date: Fri, 11 Aug 2023 18:04:10 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>, grub-devel@gnu.org
-Subject: Re: [PATCH] docs: Group usage of user-space utilities into single
- chapter
-Message-ID: <20230811155721.sdprk56l3syy5bod@tomti.i.net-space.pl>
-References: <20230726184724.1286479-1-development@efficientek.com>
- <ZMr2hg2Kabzd26Oe@dj3ntoo>
+To: Qiumiao Zhang <zhangqiumiao1@huawei.com>
+Cc: fengtao40@huawei.com, yanan@huawei.com, grub-devel@gnu.org
+Subject: Re: [PATCH] util/grub-mount: fix memory leak in fuse_getattr
+Message-ID: <20230811160410.jkecw7twgopdvoeb@tomti.i.net-space.pl>
+References: <20230725031859.920-1-zhangqiumiao1@huawei.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <ZMr2hg2Kabzd26Oe@dj3ntoo>
+In-Reply-To: <20230725031859.920-1-zhangqiumiao1@huawei.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -63,12 +62,9 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gV2VkLCBBdWcgMDIsIDIwMjMgYXQgMDc6MzY6MjJQTSAtMDUwMCwgT3NrYXJpIFBpcmhvbmVu
-IHdyb3RlOgo+IE9uIFdlZCwgSnVsIDI2LCAyMDIzIGF0IDEzOjQ3OjI0IC0wNTAwLCBHbGVubiBX
-YXNoYnVybiB3cm90ZToKPiA+IFNpZ25lZC1vZmYtYnk6IEdsZW5uIFdhc2hidXJuIDxkZXZlbG9w
-bWVudEBlZmZpY2llbnRlay5jb20+Cj4KPiBJIHJlYWxseSBsaWtlIHRoaXMuCj4KPiBSZXZpZXdl
-ZC1ieTogT3NrYXJpIFBpcmhvbmVuIDx4eGMzbmNvcmVkeHhAZ21haWwuY29tPgoKUmV2aWV3ZWQt
-Ynk6IERhbmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFp
-bGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1h
-bi9saXN0aW5mby9ncnViLWRldmVsCg==
+T24gVHVlLCBKdWwgMjUsIDIwMjMgYXQgMTE6MTg6NTlBTSArMDgwMCwgUWl1bWlhbyBaaGFuZyB2
+aWEgR3J1Yi1kZXZlbCB3cm90ZToKPiBTaWduZWQtb2ZmLWJ5OiBRaXVtaWFvIFpoYW5nIDx6aGFu
+Z3FpdW1pYW8xQGh1YXdlaS5jb20+CgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwu
+a2lwZXJAb3JhY2xlLmNvbT4KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUu
+b3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
