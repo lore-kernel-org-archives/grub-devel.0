@@ -4,38 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id A925FC0015E
-	for <grub-devel@archiver.kernel.org>; Fri, 11 Aug 2023 16:04:29 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id BA975C0015E
+	for <grub-devel@archiver.kernel.org>; Fri, 11 Aug 2023 16:14:34 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qUUcb-0000pQ-PW; Fri, 11 Aug 2023 12:04:17 -0400
+	id 1qUUmK-0006G9-MR; Fri, 11 Aug 2023 12:14:20 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qUUca-0000oq-3G
- for grub-devel@gnu.org; Fri, 11 Aug 2023 12:04:16 -0400
+ id 1qUUm5-000630-Av
+ for grub-devel@gnu.org; Fri, 11 Aug 2023 12:14:10 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qUUcY-00008e-Gs
- for grub-devel@gnu.org; Fri, 11 Aug 2023 12:04:15 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:44340 "EHLO
+ id 1qUUm0-00029N-VC
+ for grub-devel@gnu.org; Fri, 11 Aug 2023 12:14:02 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:44360 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2193988AbjHKQEL (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 11 Aug 2023 18:04:11 +0200
+ id S2197656AbjHKQN6 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 11 Aug 2023 18:13:58 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 11 Aug 2023 18:04:10 +0200
+Date: Fri, 11 Aug 2023 18:13:57 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Qiumiao Zhang <zhangqiumiao1@huawei.com>
-Cc: fengtao40@huawei.com, yanan@huawei.com, grub-devel@gnu.org
-Subject: Re: [PATCH] util/grub-mount: fix memory leak in fuse_getattr
-Message-ID: <20230811160410.jkecw7twgopdvoeb@tomti.i.net-space.pl>
-References: <20230725031859.920-1-zhangqiumiao1@huawei.com>
+To: Tobias Powalowski <tobias.powalowski@googlemail.com>, osteffen@redhat.com
+Cc: grub-devel@gnu.org
+Subject: Re: bli module inclusion gives me just black screen on real hardware
+Message-ID: <20230811161357.f5wd7f5sjw2y7zce@tomti.i.net-space.pl>
+References: <be29634a-5c70-05c6-b728-8e1e4da983fb@googlemail.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20230725031859.920-1-zhangqiumiao1@huawei.com>
+In-Reply-To: <be29634a-5c70-05c6-b728-8e1e4da983fb@googlemail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -62,9 +62,16 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVHVlLCBKdWwgMjUsIDIwMjMgYXQgMTE6MTg6NTlBTSArMDgwMCwgUWl1bWlhbyBaaGFuZyB2
-aWEgR3J1Yi1kZXZlbCB3cm90ZToKPiBTaWduZWQtb2ZmLWJ5OiBRaXVtaWFvIFpoYW5nIDx6aGFu
-Z3FpdW1pYW8xQGh1YXdlaS5jb20+CgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwu
-a2lwZXJAb3JhY2xlLmNvbT4KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUu
-b3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+SGksCgpTb3JyeSBmb3IgbGF0ZSByZXBseSBidXQgSSB3YXMgb24gdmFjYXRpb24uLi4KCk9uIFR1
+ZSwgSnVsIDE4LCAyMDIzIGF0IDAyOjM0OjA4UE0gKzAyMDAsIFRvYmlhcyBQb3dhbG93c2tpIHZp
+YSBHcnViLWRldmVsIHdyb3RlOgo+IEhpLAo+Cj4gSSB0cmllZCB0byBhZGQgdGhlIGJsaSBtb2R1
+bGUgdG8gbXkgc3RhbmRhbG9uZSBncnViIGZvciBteSBwcm9qZWN0LiBJbiBxZW11Cj4gdGVzdGlu
+ZyBhbGwgaXMgZmluZSwgaWYgdHJ5aW5nIHRvIGJvb3QgaXQgb24gcmVhbCBoYXJkd2FyZSBnaXZl
+cyBtZSBqdXN0IGEKPiBibGFuayBzY3JlZW4gYW5kIGdhbWUgb3Zlci4KPgo+IFVzZWQgZ3J1YiB2
+ZXJzaW9uIGlzIDIuMTJyYzEuCj4KPiBBbnkgaWRlYXM/CgpBZGRpbmcgT2xpdmVyIHdobyBpcyBv
+cmlnaW5hbCBhdXRob3Igb2YgdGhpcyBtb2R1bGUuIFBsZWFzZSBhbHdheXMgQ0MKb3JpZ2luYWwg
+YXV0aG9ycyBvZiB0aGUgcGF0Y2hlcyB3aGljaCBtYWtlIHJlZ3Jlc3Npb25zLgoKT2xpdmVyLCBj
+b3VsZCB5b3UgaGVscCB3aXRoIHRoYXQ/CgpEYW5pZWwKCl9fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2
+ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRl
+dmVsCg==
