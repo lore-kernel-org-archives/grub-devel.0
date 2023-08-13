@@ -4,139 +4,78 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 99A0FC0015E
-	for <grub-devel@archiver.kernel.org>; Sat, 12 Aug 2023 23:02:39 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id EF142EB64DD
+	for <grub-devel@archiver.kernel.org>; Sun, 13 Aug 2023 03:28:22 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qUxcb-0007Te-Gi; Sat, 12 Aug 2023 19:02:13 -0400
+	id 1qV1lZ-0005iH-Lb; Sat, 12 Aug 2023 23:27:45 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pmsjt@texair.net>) id 1qUxcZ-0007TD-Gz
- for grub-devel@gnu.org; Sat, 12 Aug 2023 19:02:11 -0400
-Received: from mail-sn1nam02on20707.outbound.protection.outlook.com
- ([2a01:111:f400:7ea9::707]
- helo=NAM02-SN1-obe.outbound.protection.outlook.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pmsjt@texair.net>) id 1qUxcX-0005kF-7s
- for grub-devel@gnu.org; Sat, 12 Aug 2023 19:02:11 -0400
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=cushVmjIUDOcyc0A6IttbpyyLow02oan/gE2ojF1j1CM6R3TXRhJoi5DopxLgY3SkSlsE10Kq+yz+wWdqjYjchdNW8h9uPnkG2M00+93pqddQZFXQNEvgiRhoFuB9syhel+PrzbgYsVwbD3E6PeuFdA+xzfxknjPANhL7RZ+eynaVNAVO9RIc/Z3F51O3RJid0JCU/6Tfnn3uL48AElUF1AB6mgTAXME5RSnEJZNljPijJKOzo0FCobinXk5pRopPVzGZIOa+INhBDrNKmcAd/aPowCK8WTyiZoetQpYJj5y3hCVyk5qX9EMkPqzHmgmXmUaDJeY2h+UA+yypB/pUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yGfGFY/8CGKh0aIcc3+eK1PGUs/My5ChZcIB11ZmC+8=;
- b=Wy1alxaTFyhWV22g3BP4Yu3DktZUWyXMe5q69v3sTCJs5U/LeLhxyx2qylGToikxULoD8ZxpMNhR4/h0l9gsOMit7sFZElibeG9Kcehv9J9trYtNglsziHLfsn+bMPlse/hu9IcBfyy2H2XvxXISPgZSrSyWrCdAq34gDtqr+pTVE3b2ayKlAqcwPgtgkhwsbqIOw/lYJTYxOEXVzgSayO5CBHcURS5EIy1ESorNHICDQVej6AZ6801UisfOeEU62W70UIqPopwaS2dVYUxJoSGRg/VeshwPKETV3z9FJn5vlaM5GdjLGLXdz4+e3lpyFzh+O4UBZqwfRvMjoDcIMA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=texair.net; dmarc=pass action=none header.from=texair.net;
- dkim=pass header.d=texair.net; arc=none
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qV1lX-0005hu-7i
+ for grub-devel@gnu.org; Sat, 12 Aug 2023 23:27:43 -0400
+Received: from mail-ua1-x92e.google.com ([2607:f8b0:4864:20::92e])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qV1lV-0003SH-5c
+ for grub-devel@gnu.org; Sat, 12 Aug 2023 23:27:42 -0400
+Received: by mail-ua1-x92e.google.com with SMTP id
+ a1e0cc1a2514c-79a46f02d45so1002492241.0
+ for <grub-devel@gnu.org>; Sat, 12 Aug 2023 20:27:40 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=texair.onmicrosoft.com; s=selector2-texair-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yGfGFY/8CGKh0aIcc3+eK1PGUs/My5ChZcIB11ZmC+8=;
- b=fqJYYrX68Iv31LFH7mnI4/HKqxW+5Y/M8xS1A71XjFlhIxJcqsB++b1tq7ODqXKjZs2/5FWg83hgJSPWr/06xBp7PV1QhT6ZuScT6Lrc+SkXAJrtS2z7HfVNJgCFfDLt9xNkc4qZERopELvaguqcYC/v4np7LvlwdPcqp2T8+9Q=
-Received: from CO1PR13MB4870.namprd13.prod.outlook.com (2603:10b6:303:fb::20)
- by SA1PR13MB6077.namprd13.prod.outlook.com (2603:10b6:806:326::21)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.6678.22; Sat, 12 Aug
- 2023 22:57:02 +0000
-Received: from CO1PR13MB4870.namprd13.prod.outlook.com
- ([fe80::83fa:73a0:1274:d83c]) by CO1PR13MB4870.namprd13.prod.outlook.com
- ([fe80::83fa:73a0:1274:d83c%4]) with mapi id 15.20.6678.022; Sat, 12 Aug 2023
- 22:57:01 +0000
-From: Pedro Miguel Justo <pmsjt@texair.net>
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-CC: The development of GNU GRUB <grub-devel@gnu.org>, Oliver Steffen
- <osteffen@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, Frank Scheiner
- <frank.scheiner@web.de>, "phcoder@gmail.com" <phcoder@gmail.com>
-Subject: Re: [PATCH v9 02/11] Unify GUID types
-Thread-Topic: [PATCH v9 02/11] Unify GUID types
-Thread-Index: AQHZzC5ikNOV4ngCbk++vpqWn2aG36/k8HAAgABI+oCAAbz7AIAAUcwA
-Date: Sat, 12 Aug 2023 22:57:00 +0000
-Message-ID: <19827704-4CB4-4A5C-A84E-5EB035112AE2@texair.net>
+ d=gmail.com; s=20221208; t=1691897260; x=1692502060;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=TotIcwbxvg4fi4TZq7tKMBMxfdmlI/kqXXy9GjfVHyI=;
+ b=anfIw5R9oaiv95eH7EW/BkC7iemd28wJ7SqsXUBVRKQAkW9h3NwiLQ+UV6bFZg1EIF
+ CqwskQgPSAeLSIgyVRCKJz/Ha/RwBo8YrXbfkmVWl4ekO7jkpCmnHlrr8G79UsPf8G2P
+ UJDvKspMw2Ll0Tnq5wszVN7PPF3Gf+m4iZonUxNd1AqSrVP6jv9RHVVHhiiO5YQ1uWqP
+ rgGAqQT1iq342bjRJXu2CKaziI3vgJXrHuLeaKt10MrEDbGRS3bebQ23PKeNYg4BhqK9
+ YWMjmJdXxjdfbWIqHRtq2EsKrfoV2DvxzpTaNOXn0ovQEXvfRzHW0Gc1HkeQ5v0JiCj2
+ pGQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20221208; t=1691897260; x=1692502060;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=TotIcwbxvg4fi4TZq7tKMBMxfdmlI/kqXXy9GjfVHyI=;
+ b=YDDkVUy+d4sors+uGm68ltaXhN73PkgJpLKkvcPtdJph0+qGV+e80TMnRaaXtbp8XT
+ j+x4n10Il7LphMhsMo1GwCWFjVoqjLJ7W8uCY2dY6q4DzekUch5MXvXAlBPRkKYPO5B9
+ /nGS0z7PREt7tklTV5efx9S4Eb1vOYQVPghGk63x24QrEX5KZjgwBhwbP+HOCtqFaA87
+ dGz/80l42IOVhOvrozxw5P+tp78dC5vLFYDcg/gIg/WwZNklSIFMGfrmlMrsloMLjH3a
+ TSLkmrwm6qrak4shFAyHvPDv4kDYAGJZFrEEGPBHERDiIo18iteu+XQtPhQpQ5RNL+03
+ yZbA==
+X-Gm-Message-State: AOJu0YxLbHVjIw5e3iU1YRmiHl222Llw/hZReYFhBrtxD1R1qKz+JxYH
+ vG4z4JakGsQMQsHYh5efERsWknoREAVU9XCiD0g=
+X-Google-Smtp-Source: AGHT+IF97ERGKJjICAzKpwtpHhH9suhnCmu34r3Luh/bw4zPfvN2lEoTqUB006R9guXDsr0Tay31nDVaWzaQrfZJu40=
+X-Received: by 2002:a1f:bd49:0:b0:487:1bc8:4638 with SMTP id
+ n70-20020a1fbd49000000b004871bc84638mr7729406vkf.0.1691897259585; Sat, 12 Aug
+ 2023 20:27:39 -0700 (PDT)
+MIME-Version: 1.0
 References: <20230526113552.555635-1-osteffen@redhat.com>
  <20230526113552.555635-3-osteffen@redhat.com>
  <85b914645481aaa4f2aa7a57a1d62468ee53d667.camel@physik.fu-berlin.de>
  <CA+bRGFoULdFycPnkWOJ_Ye=dJ8stHEfgy0wtiBzZ0GMohKccLA@mail.gmail.com>
  <20230811153125.zaqel24evn2n7uez@tomti.i.net-space.pl>
  <289a65b30aa855ab3131d186149063391248ed0a.camel@physik.fu-berlin.de>
-In-Reply-To: <289a65b30aa855ab3131d186149063391248ed0a.camel@physik.fu-berlin.de>
-Accept-Language: en-US, en-GB
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-mailer: Apple Mail (2.3731.700.6)
-authentication-results: dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=texair.net;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO1PR13MB4870:EE_|SA1PR13MB6077:EE_
-x-ms-office365-filtering-correlation-id: 2fca9c76-46d1-4de4-d516-08db9b877050
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
-x-microsoft-antispam-message-info: MfXbwieXWzoeAh3NscMh8CbZm41sPLT5bmmVw8LxCV0t4GxK052ED8rN7oMkkchAhXN4XANYOmW7t67U8y9CxNPCCFozdYM6lEXOGyFCtGdNeSStE1SRM9FNJ+lrWxOEH1ajtvtZUsmBSQ0Mn/HkopDH62NNwnTR7OBuCGGFonlUEc0Edws3zJj9yoKTfW/6iQCJlVApC0xX+cFDyIzD+v0mEGdzypoyKkamolOhyhiZprxA5NEgcghqNR90RxD73+VLTNmhWTb1MKvab1/XrbXxACSBKALuCpPJzWfts4aJ8DiRUfVnTOjtQ1mi/0o6tuQ+FDJMtlphsSjfsG+gjy5DUhZi2sUZK1KqsCtkpmI+an9QPKc3OuZ3Pwt1of9kuSElCIyq1dRZ6AnD0+e4Y56jfyfd1/xgYC6f6zMQ/EjNIGVapZHEVj0N16Smg99Ogul+k/CQ8rchGsoM3O7xQ2Y5PmoqETyvP1XWO2vV4OSHiuJ5FEP2gGhUAI+ZsYspAfOGrNmd82zv1gsZhukIc15nb/0bAyA/8AVWwsnyAaVt3pGcO7aF79aDYYRIPEYlxfjHx8lXjQxq7DTWvQVrViszVOgTrNHzz85ZuYOhZ0zscrDXQ3oc2MEKccdd3e/piSsKKKqlziFqQMFsADtWAWooJsxj4XSYLYIUXQjG1qG6mb/aLia86uj0G7g7HvJh/jQMfixbFtrVR25hS4NH7g==
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR13MB4870.namprd13.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230028)(39830400003)(396003)(136003)(366004)(346002)(376002)(186006)(1800799006)(451199021)(66946007)(66446008)(66476007)(66556008)(41300700001)(53546011)(316002)(54906003)(76116006)(6916009)(6486002)(6506007)(64756008)(478600001)(5660300002)(2616005)(4326008)(8676002)(8936002)(2906002)(6512007)(83380400001)(91956017)(71200400001)(38070700005)(38100700002)(66899021)(122000001)(33656002)(86362001)(36756003)(45980500001);
- DIR:OUT; SFP:1102; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?RnQ0c09CV0hqZnZTZHU1REUzbFJoOC92NWdwbUhnVmJTZElwWkhIUVlRcGFN?=
- =?utf-8?B?NlpLSFBGWlQ2Tks2a1FNMk1iNU9DWjcrNzM0S2tINlE0aGRaZXFBSHZiNUFp?=
- =?utf-8?B?MnVDckkzUkFNam16VjE5WTQvNmxGa3kvZ0wzemRvaWRLK3FaVTl6TjJvcTBp?=
- =?utf-8?B?UWRFeC96eVJPWlR3bkMwZDFhaGR4RG5GWkpuaUhvSzJWK1MwWjBnMHExclpL?=
- =?utf-8?B?d0V2Nnp4bGphZkM4YXYxVndZcDZqVXlEYTQ1NGdmT1YwdVJFWFBiNVA5bkNN?=
- =?utf-8?B?ek53eFIrNy96L3F3VE5RZENJcm5JN2J6ZWthc0w4YzAxcURDMzRnRURNMG9H?=
- =?utf-8?B?cFVDcHg1aHQ5ZHBHTitkdkRaMjJWWDZqWGRZTnZxS0VNR1NkSHVzNm5WMGc4?=
- =?utf-8?B?M2lXbDNYMjhwajdpV1FmSkttZVM0OHIveVhXNFF2R2xYTE9MVUhJQURTRVpU?=
- =?utf-8?B?azA1SE1vczNoSWd4WDZKd00yWFFnMEZGUmRqdjliSFozTFBRVVFZZitMbGhy?=
- =?utf-8?B?Tm54MTR5VGViVDA3OWlSbGkvTElEVisrVmxoQ1QrRWswNStOTmZOZHkrNGo5?=
- =?utf-8?B?MEhSeDBUR0UrVEt0alIwTjFrQTg3em11VVk2UWhXTkxKY011c2ZnalZ0RzVr?=
- =?utf-8?B?ejhtOThRdzBWckJKVHlmc0tBekN5TzQwRDM2TWtJVk9kbi9lZ2pyMU1NczJz?=
- =?utf-8?B?Vk9laXRLcVlKUGpyb0pESStJcU00V2VSVnBGU0ZHQUpCeWJBV2NwU2dNblBs?=
- =?utf-8?B?VTZoTHVwQXhBb1FYdEhIdVR3MnFBbm9FL3RBak8zS2JjdXM4emRtK1VYRHVp?=
- =?utf-8?B?L1JUZ0UxYy9uZ2lHdFFxQy8rdHZqVktCRHJ1WkdQZEd3K2V4b3hveFZDUnQx?=
- =?utf-8?B?dkJiTjY3WUFqTTlhZkxneWxiTkM3b0Z0M3hPWVFpNVhWMFJZTlhUdUlEWXdq?=
- =?utf-8?B?T2xUYS9NUUg0aGJBRWNVVFhscGdITHUyYjhoYXdZYStPUXBseHAvSU40UVQ4?=
- =?utf-8?B?bS9lQzVvL2lUd3VsVkw5WFVTRS9jbCtZaE9wTVJlNWVWVEh1TVdzK1BPQUph?=
- =?utf-8?B?Y1RLdGcvcEcyYTlDSmlZUHNwa0ZkNEZFU3NVRjlua2owK1pNSVpmOFVjSlF6?=
- =?utf-8?B?ajhlZXNSQzlCc2RsNkVSN2hvODdFRnBqTHhEY08zSytkTnhpWGJOcCtCUk9u?=
- =?utf-8?B?ZlVmc3RZSmV5UlF3MjBvSWlXbHZRU1l6bWhUWksra2NybWc1NmF2eERwN1Ns?=
- =?utf-8?B?N21Yemw4UVlkVjVSLzdGUyszZmtWY2NlVEx5VUNsZUxONGpxK0R3cHk2R1k1?=
- =?utf-8?B?VWhSdkVxbjBJcnVlNExJZjV2ZjRJN2Y4RXhoTjdXRFExK3dOZStCNjF6TDBM?=
- =?utf-8?B?RG54czdYMnZOaGl1dzYyZHhPcjRRQ0VsSDJNS0FJWWJTc0N5SFZQeWlkRXJl?=
- =?utf-8?B?QUVNeWhpVWRZeXpFVkZRSmwyZm9Ja1lmM2V1VnU1MHVDSDN3TVdXZk93ckNI?=
- =?utf-8?B?a0k2Wmc0aFJaQ1RJUW9rekJWNWRxMFNCektRa1FIdjZuVDJ4dUhsUnFRWHh1?=
- =?utf-8?B?VzI3aFYzQ1ZWZmFRMDdTenl0TENFK1czSDMvZFpWQnovS1lyR3k1dDFLdkVR?=
- =?utf-8?B?eHYrNXRIVnEyVlVQNklhUzFlQWZQRVhsc3VmRjNwbzFGK2lYeVphQVRpTVd4?=
- =?utf-8?B?T1NJRm9TQTlycTNpYVN6ZGhDdkQ5d09kM1k0WDZXUno1MEZ6SVZ3dUZCL1M5?=
- =?utf-8?B?andjYXlBL1QwMU9xSGJNcXBpNFlpMHVZY2NXQjg2bWhOb0RlQWhic2FxL3I4?=
- =?utf-8?B?b2VLa1B2UjBwdTZLRytXUGlQRUIzb01NWUxlTE9BanNIS1JWQi8rbzhXNTYx?=
- =?utf-8?B?UmlPWjhTUkZkMGdNVE9uNnExZXFQZUg2ZTljTWxkdVVCM25RN0UvTlZEd1BX?=
- =?utf-8?B?c2N3ZUNaelRnWEtxdWVwY05kc29xUVRpL216UTloQnhOZWR2dFhmK2FZRktL?=
- =?utf-8?B?dSt6MTJ5SFNtelFNWktCWS9IRHUvQ0dFd3RicDFkMlhuYkhmRHRnQmJWaGpX?=
- =?utf-8?B?UXRIQWZraStvQW5HZmhqdWVFRU1wWmdSWmdNVVR0N2N2eGhUcXNRREtrUDNS?=
- =?utf-8?B?MmtFZ0phbXRaeEo4eHZIZVV6UGNzc2dLb1NkU1piVUlMMVo5UTBOSHIzclQ1?=
- =?utf-8?Q?jZy5k5ofAgSFyIfEmBiIsYwc14YtElgLH/M4biG9gxk2?=
-Content-ID: <C37BD80F6AC3AD4F96B343A23885F3EF@namprd13.prod.outlook.com>
-MIME-Version: 1.0
-X-OriginatorOrg: texair.net
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR13MB4870.namprd13.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2fca9c76-46d1-4de4-d516-08db9b877050
-X-MS-Exchange-CrossTenant-originalarrivaltime: 12 Aug 2023 22:57:00.9733 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 0b6628c1-b69a-4bbc-a568-13d205085e0d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: +ONSZeoDl/unofKKR+/pkvDJN4550ndMAO5dfYTSHUrCeXd1XC2FWo9f/QPaE6Wic87aaQ5x7rr20T1mJj7qYA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR13MB6077
-Received-SPF: pass client-ip=2a01:111:f400:7ea9::707;
- envelope-from=pmsjt@texair.net;
- helo=NAM02-SN1-obe.outbound.protection.outlook.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, SPF_HELO_PASS=-0.001,
+ <19827704-4CB4-4A5C-A84E-5EB035112AE2@texair.net>
+In-Reply-To: <19827704-4CB4-4A5C-A84E-5EB035112AE2@texair.net>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Sun, 13 Aug 2023 05:27:30 +0200
+Message-ID: <CAEaD8JNEv-osZt4hig31KLy6aU7iuF_cv6LnGLtjDrUW-Kz4JA@mail.gmail.com>
+Subject: Re: [PATCH v9 02/11] Unify GUID types
+To: Pedro Miguel Justo <pmsjt@texair.net>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
+ The development of GNU GRUB <grub-devel@gnu.org>,
+ Oliver Steffen <osteffen@redhat.com>, 
+ Gerd Hoffmann <kraxel@redhat.com>, Frank Scheiner <frank.scheiner@web.de>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::92e;
+ envelope-from=phcoder@gmail.com; helo=mail-ua1-x92e.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -151,91 +90,353 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============1693141875055477213=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-DQoNCj4gT24gQXVnIDEyLCAyMDIzLCBhdCAxMTowNCwgSm9obiBQYXVsIEFkcmlhbiBHbGF1Yml0
-eiA8Z2xhdWJpdHpAcGh5c2lrLmZ1LWJlcmxpbi5kZT4gd3JvdGU6DQo+IA0KPiBIaSBEYW5pZWwh
-DQo+IA0KPiBPbiBGcmksIDIwMjMtMDgtMTEgYXQgMTc6MzEgKzAyMDAsIERhbmllbCBLaXBlciB3
-cm90ZToNCj4+IE9uIEZyaSwgQXVnIDExLCAyMDIzIGF0IDA0OjEwOjE0QU0gLTA3MDAsIE9saXZl
-ciBTdGVmZmVuIHdyb3RlOg0KPj4+IFF1b3RpbmcgSm9obiBQYXVsIEFkcmlhbiBHbGF1Yml0eiAo
-MjAyMy0wOC0xMSAxMDozMjoxNykNCj4+Pj4gSGkgT2xpdmVyIQ0KPj4+PiANCj4+Pj4gT24gRnJp
-LCAyMDIzLTA1LTI2IGF0IDEzOjM1ICswMjAwLCBPbGl2ZXIgU3RlZmZlbiB3cm90ZToNCj4+Pj4+
-IFRoZXJlIGFyZSAzIGltcGxlbWVudGF0aW9ucyBvZiBhIEdVSUQgaW4gR3J1Yi4gUmVwbGFjZSB0
-aGVtIHdpdGggYQ0KPj4+Pj4gY29tbW9uIG9uZSwgcGxhY2VkIGluIHR5cGVzLmguDQo+Pj4+PiAN
-Cj4+Pj4+IEl0IHVzZXMgdGhlICJwYWNrZWQiIGZsYXZvciBvZiB0aGUgR1VJRCBzdHJ1Y3RzLCB0
-aGUgYWxpZ25tZW50IGF0dHJpYnV0ZQ0KPj4+Pj4gaXMgZHJvcHBlZCwgc2luY2UgaXQgaXMgbm90
-IHJlcXVpcmVkLg0KPj4+Pj4gDQo+Pj4+PiBTaWduZWQtb2ZmLWJ5OiBPbGl2ZXIgU3RlZmZlbiA8
-b3N0ZWZmZW5AcmVkaGF0LmNvbT4NCj4+Pj4+IFJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRh
-bmllbC5raXBlckBvcmFjbGUuY29tPg0KPj4gDQo+PiBbLi4uXQ0KPj4gDQo+Pj4+IEFjY29yZGlu
-ZyB0byBbMV0sIHRoaXMgY2hhbmdlIGJyb2tlIEdSVUIgb24gaWE2NDoNCj4+Pj4gDQo+Pj4+IFdl
-bGNvbWUgdG8gR1JVQiENCj4+Pj4gDQo+Pj4+IDcgMCAweDAwMDA2QiAweDAwMDAwMDAwMDAwMDAw
-MUUgdW5leHBlY3RlZCB0cmFwDQo+Pj4+IDcgMCAweDAwMDA2NiAweDAwMDAwMDAwMDAwMDAwMUUg
-dHJhcCB0YWtlbiwgbnVtYmVyIGluIGV4dCBQRQ0KPj4+PiA3IDAgMHgwMDAwM0MgMHgwMDAwMDAw
-MDAwMDA1QTAwIHRyYXAgdGFrZW4sIG9mZnNldCBpbiBleHQgUEUNCj4+Pj4gDQo+Pj4+IEkgYXNz
-dW1lIHRoaXMgaXMgYmVjYXVzZSBvZiB0aGUgc3RyaWN0IGFsaWdubWVudCByZXF1aXJlbWVudHMg
-b24gaWE2NC4NCj4+Pj4gDQo+Pj4+IENvdWxkIHlvdSBoYXZlIGEgbG9vaz8NCj4+PiANCj4+PiBJ
-IGFtIHZlcnkgc29ycnkgZm9yIHRoaXMgbWlzdGFrZS4NCj4+PiBNeSBnb2FsIHdhcyB0byB1bmlm
-eSB0aGUgdHdvIEdVSUQgdHlwZXMgd2UgaGFkIGluIGdydWIgYnV0IEkgbWlzc2VkIHRoZQ0KPj4+
-IGZhY3QgdGhhdCBpbiBteSAic29sdXRpb24iIHRoZSBhbGlnbm1lbnRzIGFyZSBub3QgY29ycmVj
-dCBpbiBhbGwgY2FzZXMuDQo+Pj4gDQo+Pj4gVGhlIHF1aWNrZXN0IHdheSBvdXQgY291bGQgYmUg
-dG8gcmV2ZXJ0IHRoZSBHVUlEIHVuaWZpY2F0aW9uIGFuZCBwcmludGYNCj4+PiBmb3JtYXQgc3Bl
-Y2lmaWVyIGNvbW1pdHM6DQo+Pj4gDQo+Pj4gNmFkMTE2ZTVmIGd1aWQ6IE1ha2UgdXNlIG9mIEdV
-SUQgcHJpbnRmIGZvcm1hdCBzcGVjaWZpZXINCj4+PiBmODJkYmYyYmQga2Vybi9taXNjOiBBZGQg
-YSBmb3JtYXQgc3BlY2lmaWVyIEdVSURzDQo+Pj4gMDZlZGQ0MGRiIGd1aWQ6IFVuaWZ5IEdVSUQg
-dHlwZXMNCj4+PiANCj4+PiBBbmQgdXNlIHRoZSBleHBsaWNpdCwgbG9uZy13aW5kZWQgZm9ybWF0
-IHN0cmluZyBmb3IgcHJpbnRpbmcgdGhlIEdVSUQNCj4+PiBpbiB0aGUgYmxpIG1vZHVsZSBpbnN0
-ZWFkIChhZGRlZCBpbiB0aGUgY29tbWl0cyBmb2xsb3dpbmcgdGhvc2UpLg0KPj4+IA0KPj4+IEkg
-YW0gb3BlbiB0byBzdWdnZXN0aW9ucyAvIGNvbW1lbnRzLg0KPj4gDQo+PiBBZHJpYW4sIGNvdWxk
-IHlvdSBjaGVjayB3aGF0IHdpbGwgaGFwcGVuIHdoZW4geW91IGFkZCBhbGlnbm1lbnQgdG8gdGhl
-DQo+PiBncnViX2d1aWRfdCBhcyBpdCB3YXMgc3VnZ2VzdGVkIGJ5IEZyYW5rIGhlcmUgWzJdPw0K
-Pj4gDQo+PiBQZXJzb25hbGx5IEkgd291bGQgYXZvaWQgYWRkaW5nIGFub3RoZXIgR1VJRCB0eXBl
-IHdpdGgganVzdCBhbGlnbm1lbnQNCj4+IHJlcXVpcmVtZW50IGFzIHRoZSBkaWZmZXJlbmNlLiBN
-YWtpbmcgb25lIEdVSUQgdHlwZSB3aXRoIGFsd2F5cyBlbmZvcmNlZA0KPj4gYWxpZ25tZW50IHNo
-b3VsZCBub3QgY29zdCB1cyBhIGxvdC4gT3Igd2UgY2FuIGVuZm9yY2UgYWxpZ25tZW50IG9uIEVG
-SQ0KPj4gcGxhdGZvcm1zIG9ubHkuDQo+IA0KPiBNeSBJdGFuaXVtIGhhcmR3YXJlIGlzIG5vdCBh
-dmFpbGFibGUgZm9yIGJvb3Rsb2FkZXIgdGVzdHMgYXQgdGhlIG1vbWVudCwgc28gSSB3b3VsZA0K
-PiBsaWtlIHRvIGFzayBQZWRybyBNaWd1ZWwgSnVzdG8gb3IgRnJhbmsgU2NoZWluZXIgdG8gdGVz
-dCB0aGUgcHJvcG9zZWQgZml4Lg0KDQoNClRoZSByZWFzb24gdGhhdCBiZWZvcmUgdGhpcyB1bmlm
-aWNhdGlvbiB0aGVyZSB3ZXJlIGEgcGFja2VkIGFuZCBhbGlnbmVkIHR5cGVzIHN1Z2dlc3QgdGhh
-dCB0aGUgcGFja2VkIHR5cGUgd2FzIG5lY2Vzc2FyeSBpbiBzb21lIGNhc2VzLiBGcmFuayBoYWQg
-c2hhcmVkIHRoZSBjb25jZXJuIGFnYWluc3QgaGlzIG93biBzdWdnZXN0aW9uIHRoYXQgY2hhbmdp
-bmcgdGhlIHVuaWZpZWQgdHlwZSB0byBiZSBhbGlnbmVkIChhcyBvcHBvc2l0ZSB0byBwYWNrZWQp
-IHdvdWxkIGxpa2VseSByZWdyZXNzIHRoZSBjYXNlcyB3aGVyZSB0aGUgcGFja2VkIG1pZ2h0IGJl
-IG5lZWRlZC9leHBlY3RlZC4NCg0KSnVzdCBmb3Iga2lja3MsIEkgZ2F2ZSBpdCBhIHRyeToNCg0K
-YGBgDQpkaWZmIC0tZ2l0IGEvaW5jbHVkZS9ncnViL3R5cGVzLmggYi9pbmNsdWRlL2dydWIvdHlw
-ZXMuaA0KaW5kZXggMGQ5NjAwNmZlLi5mZjQxNWM5NzAgMTAwNjQ0DQotLS0gYS9pbmNsdWRlL2dy
-dWIvdHlwZXMuaA0KKysrIGIvaW5jbHVkZS9ncnViL3R5cGVzLmgNCkBAIC0zNzYsNyArMzc2LDcg
-QEAgc3RydWN0IGdydWJfZ3VpZA0KICAgZ3J1Yl91aW50MTZfdCBkYXRhMjsNCiAgIGdydWJfdWlu
-dDE2X3QgZGF0YTM7DQogICBncnViX3VpbnQ4X3QgZGF0YTRbOF07DQotfSBHUlVCX1BBQ0tFRDsN
-Cit9IF9fYXR0cmlidXRlX18gKChhbGlnbmVkKDgpKSk7DQogdHlwZWRlZiBzdHJ1Y3QgZ3J1Yl9n
-dWlkIGdydWJfZ3VpZF90Ow0KIA0KICNlbmRpZiAvKiAhIEdSVUJfVFlQRVNfSEVBREVSICovDQpg
-YGANCg0KQXMgaHlwb3RoZXNpemVkLCB0aGVyZSBhcmUgcGxhY2VzIHdoZXJlIHRoZXNlIHN0cnVj
-dHMgKG5vdyB1bmlmaWVkKSBhcmUgZXhwZWN0ZWQgdG8gYmUgcGFja2VkLCBtZWFuaW5nIHRvIGhh
-dmUgYW4gYWxpZ25tZW50IG9mIDEgKGV2ZW4gc21hbGxlciB0aGFuIHRoZSBuYXR1cmFsIGFsaWdu
-bWVudCBvZiBpdHMgbGFyZ2VyIG1lbWJlcikuDQoNCk9uZSBvZiB0aGUgY2FzZXMgd2hlcmUgdGhl
-IGRlcGVuZGVuY3kgaXMgcHJlc2VudCBpcyBpbiB0aGUgZ3J1Yl9ncHRfcGFydGVudHJ5IHN0cnVj
-dHVyZS4gVGhpcyBzdHJ1Y3R1cmUgaXMgcGFja2VkIGFuZCBpbmNsdWRlcyBhIEdVSUQgZmllbGQu
-IE9uZSBzdHJ1Y3Qgb2YgYW4gZW5mb3JjZWQgYWxpZ25tZW50IOKAmW7igJkgY2Fubm90IGhvc3Qg
-YSBtZW1iZXIgd2l0aCBlbmZvcmNlZCBhbGlnbm1lbnQg4oCYbeKAmSB3aGVyZSBtID4gbi4gVGh1
-cywgYW4gOCBieXRlIGFsaWduZWQgZ3J1Yl9ndWlkIGNhbm5vdCBiZSBob3N0ZWQgaW5zaWRlIGEg
-MSBieXRlIGFsaWduZWQgZ3J1Yl9ncHRfcGFydGVudHJ5Og0KDQpgYGANCkluIGZpbGUgaW5jbHVk
-ZWQgZnJvbSBncnViLWNvcmUvZGlzay9sZG0uYzoyNjoNCi4vaW5jbHVkZS9ncnViL2dwdF9wYXJ0
-aXRpb24uaDo3MDoxOiBlcnJvcjogYWxpZ25tZW50IDEgb2Yg4oCYc3RydWN0IGdydWJfZ3B0X3Bh
-cnRlbnRyeeKAmSBpcyBsZXNzIHRoYW4gOCBbLVdlcnJvcj1wYWNrZWQtbm90LWFsaWduZWRdDQog
-ICA3MCB8IH0gR1JVQl9QQUNLRUQ7DQogICAgICB8IF4NCi4vaW5jbHVkZS9ncnViL2dwdF9wYXJ0
-aXRpb24uaDo3MDoxOiBlcnJvcjogYWxpZ25tZW50IDEgb2Yg4oCYc3RydWN0IGdydWJfZ3B0X3Bh
-cnRlbnRyeeKAmSBpcyBsZXNzIHRoYW4gOCBbLVdlcnJvcj1wYWNrZWQtbm90LWFsaWduZWRdDQpg
-YGANCg0KTm93LCB3ZSBjb3VsZCBnbyB0aGlzIHJhYmJpdCBob2xlIG9uIGFuZCB0cnkgdG8gaGFj
-ayBncnViX2dwdF9wYXJ0ZW50cnksIG9yIHNwZWNpYWwtY2FzZSB0aGUgR1VJRCBpbnNpZGUgZ3J1
-Yl9ncHRfcGFydGVudHJ5IHRvIGJlIHBhY2tlZOKApiBidXQgYXQgd2hpY2ggcG9pbnQgd2lsbCBJ
-IGp1c3QgZW5kIHVwIHdpdGggdGhlIHRoaW5nIHdlIHdlcmUgdHJ5aW5nIHRvIGF2b2lkOiBtb3Jl
-IHRoYW4gb25lIGRlZmluaXRpb24gb2YgR1VJRD8NCg0KPiANCj4gVGhhbmtzLA0KPiBBZHJpYW4N
-Cj4gDQo+IC0tIA0KPiAuJydgLiAgSm9obiBQYXVsIEFkcmlhbiBHbGF1Yml0eg0KPiA6IDonIDog
-IERlYmlhbiBEZXZlbG9wZXINCj4gYC4gYCcgICBQaHlzaWNpc3QNCj4gIGAtICAgIEdQRzogNjJG
-RiA4QTc1IDg0RTAgMjk1NiA5NTQ2ICAwMDA2IDc0MjYgM0IzNyBGNUI1IEY5MTMNCg0KX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWls
-aW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFu
-L2xpc3RpbmZvL2dydWItZGV2ZWwK
+--===============1693141875055477213==
+Content-Type: multipart/alternative; boundary="0000000000002778ea0602c587c0"
+
+--0000000000002778ea0602c587c0
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Le dim. 13 ao=C3=BBt 2023, 00:57, Pedro Miguel Justo <pmsjt@texair.net> a =
+=C3=A9crit :
+
+>
+>
+> > On Aug 12, 2023, at 11:04, John Paul Adrian Glaubitz <
+> glaubitz@physik.fu-berlin.de> wrote:
+> >
+> > Hi Daniel!
+> >
+> > On Fri, 2023-08-11 at 17:31 +0200, Daniel Kiper wrote:
+> >> On Fri, Aug 11, 2023 at 04:10:14AM -0700, Oliver Steffen wrote:
+> >>> Quoting John Paul Adrian Glaubitz (2023-08-11 10:32:17)
+> >>>> Hi Oliver!
+> >>>>
+> >>>> On Fri, 2023-05-26 at 13:35 +0200, Oliver Steffen wrote:
+> >>>>> There are 3 implementations of a GUID in Grub. Replace them with a
+> >>>>> common one, placed in types.h.
+> >>>>>
+> >>>>> It uses the "packed" flavor of the GUID structs, the alignment
+> attribute
+> >>>>> is dropped, since it is not required.
+> >>>>>
+> >>>>> Signed-off-by: Oliver Steffen <osteffen@redhat.com>
+> >>>>> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> >>
+> >> [...]
+> >>
+> >>>> According to [1], this change broke GRUB on ia64:
+> >>>>
+> >>>> Welcome to GRUB!
+> >>>>
+> >>>> 7 0 0x00006B 0x000000000000001E unexpected trap
+> >>>> 7 0 0x000066 0x000000000000001E trap taken, number in ext PE
+> >>>> 7 0 0x00003C 0x0000000000005A00 trap taken, offset in ext PE
+> >>>>
+> >>>> I assume this is because of the strict alignment requirements on ia6=
+4.
+> >>>>
+> >>>> Could you have a look?
+> >>>
+> >>> I am very sorry for this mistake.
+> >>> My goal was to unify the two GUID types we had in grub but I missed t=
+he
+> >>> fact that in my "solution" the alignments are not correct in all case=
+s.
+> >>>
+> >>> The quickest way out could be to revert the GUID unification and prin=
+tf
+> >>> format specifier commits:
+> >>>
+> >>> 6ad116e5f guid: Make use of GUID printf format specifier
+> >>> f82dbf2bd kern/misc: Add a format specifier GUIDs
+> >>> 06edd40db guid: Unify GUID types
+> >>>
+> >>> And use the explicit, long-winded format string for printing the GUID
+> >>> in the bli module instead (added in the commits following those).
+> >>>
+> >>> I am open to suggestions / comments.
+> >>
+> >> Adrian, could you check what will happen when you add alignment to the
+> >> grub_guid_t as it was suggested by Frank here [2]?
+> >>
+> >> Personally I would avoid adding another GUID type with just alignment
+> >> requirement as the difference. Making one GUID type with always enforc=
+ed
+> >> alignment should not cost us a lot. Or we can enforce alignment on EFI
+> >> platforms only.
+> >
+> > My Itanium hardware is not available for bootloader tests at the moment=
+,
+> so I would
+> > like to ask Pedro Miguel Justo or Frank Scheiner to test the proposed
+> fix.
+>
+>
+> The reason that before this unification there were a packed and aligned
+> types suggest that the packed type was necessary in some cases. Frank had
+> shared the concern against his own suggestion that changing the unified
+> type to be aligned (as opposite to packed) would likely regress the cases
+> where the packed might be needed/expected.
+>
+> Just for kicks, I gave it a try:
+>
+> ```
+> diff --git a/include/grub/types.h b/include/grub/types.h
+> index 0d96006fe..ff415c970 100644
+> --- a/include/grub/types.h
+> +++ b/include/grub/types.h
+> @@ -376,7 +376,7 @@ struct grub_guid
+>    grub_uint16_t data2;
+>    grub_uint16_t data3;
+>    grub_uint8_t data4[8];
+> -} GRUB_PACKED;
+> +} __attribute__ ((aligned(8)));
+>  typedef struct grub_guid grub_guid_t;
+>
+>  #endif /* ! GRUB_TYPES_HEADER */
+> ```
+>
+> As hypothesized, there are places where these structs (now unified) are
+> expected to be packed, meaning to have an alignment of 1 (even smaller th=
+an
+> the natural alignment of its larger member).
+>
+> One of the cases where the dependency is present is in the
+> grub_gpt_partentry structure. This structure is packed and includes a GUI=
+D
+> field. One struct of an enforced alignment =E2=80=99n=E2=80=99 cannot hos=
+t a member with
+> enforced alignment =E2=80=98m=E2=80=99 where m > n. Thus, an 8 byte align=
+ed grub_guid
+> cannot be hosted inside a 1 byte aligned grub_gpt_partentry:
+>
+
+grub_gpt_partentry doesn't need
+
+GRUB_PACKED. To be on a safe side we can
+
+add compile time assert on its size
+
+
+
+> ```
+> In file included from grub-core/disk/ldm.c:26:
+> ./include/grub/gpt_partition.h:70:1: error: alignment 1 of =E2=80=98struc=
+t
+> grub_gpt_partentry=E2=80=99 is less than 8 [-Werror=3Dpacked-not-aligned]
+>    70 | } GRUB_PACKED;
+>       | ^
+> ./include/grub/gpt_partition.h:70:1: error: alignment 1 of =E2=80=98struc=
+t
+> grub_gpt_partentry=E2=80=99 is less than 8 [-Werror=3Dpacked-not-aligned]
+> ```
+>
+> Now, we could go this rabbit hole on and try to hack grub_gpt_partentry,
+> or special-case the GUID inside grub_gpt_partentry to be packed=E2=80=A6 =
+but at
+> which point will I just end up with the thing we were trying to avoid: mo=
+re
+> than one definition of GUID?
+>
+> >
+> > Thanks,
+> > Adrian
+> >
+> > --
+> > .''`.  John Paul Adrian Glaubitz
+> > : :' :  Debian Developer
+> > `. `'   Physicist
+> >  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+>
+>
+
+--0000000000002778ea0602c587c0
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">Le dim. 13 ao=C3=BBt 2023, 00:57, Pedro Miguel Justo &=
+lt;<a href=3D"mailto:pmsjt@texair.net">pmsjt@texair.net</a>&gt; a =C3=A9cri=
+t=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .=
+8ex;border-left:1px #ccc solid;padding-left:1ex"><br>
+<br>
+&gt; On Aug 12, 2023, at 11:04, John Paul Adrian Glaubitz &lt;<a href=3D"ma=
+ilto:glaubitz@physik.fu-berlin.de" target=3D"_blank" rel=3D"noreferrer">gla=
+ubitz@physik.fu-berlin.de</a>&gt; wrote:<br>
+&gt; <br>
+&gt; Hi Daniel!<br>
+&gt; <br>
+&gt; On Fri, 2023-08-11 at 17:31 +0200, Daniel Kiper wrote:<br>
+&gt;&gt; On Fri, Aug 11, 2023 at 04:10:14AM -0700, Oliver Steffen wrote:<br=
+>
+&gt;&gt;&gt; Quoting John Paul Adrian Glaubitz (2023-08-11 10:32:17)<br>
+&gt;&gt;&gt;&gt; Hi Oliver!<br>
+&gt;&gt;&gt;&gt; <br>
+&gt;&gt;&gt;&gt; On Fri, 2023-05-26 at 13:35 +0200, Oliver Steffen wrote:<b=
+r>
+&gt;&gt;&gt;&gt;&gt; There are 3 implementations of a GUID in Grub. Replace=
+ them with a<br>
+&gt;&gt;&gt;&gt;&gt; common one, placed in types.h.<br>
+&gt;&gt;&gt;&gt;&gt; <br>
+&gt;&gt;&gt;&gt;&gt; It uses the &quot;packed&quot; flavor of the GUID stru=
+cts, the alignment attribute<br>
+&gt;&gt;&gt;&gt;&gt; is dropped, since it is not required.<br>
+&gt;&gt;&gt;&gt;&gt; <br>
+&gt;&gt;&gt;&gt;&gt; Signed-off-by: Oliver Steffen &lt;<a href=3D"mailto:os=
+teffen@redhat.com" target=3D"_blank" rel=3D"noreferrer">osteffen@redhat.com=
+</a>&gt;<br>
+&gt;&gt;&gt;&gt;&gt; Reviewed-by: Daniel Kiper &lt;<a href=3D"mailto:daniel=
+.kiper@oracle.com" target=3D"_blank" rel=3D"noreferrer">daniel.kiper@oracle=
+.com</a>&gt;<br>
+&gt;&gt; <br>
+&gt;&gt; [...]<br>
+&gt;&gt; <br>
+&gt;&gt;&gt;&gt; According to [1], this change broke GRUB on ia64:<br>
+&gt;&gt;&gt;&gt; <br>
+&gt;&gt;&gt;&gt; Welcome to GRUB!<br>
+&gt;&gt;&gt;&gt; <br>
+&gt;&gt;&gt;&gt; 7 0 0x00006B 0x000000000000001E unexpected trap<br>
+&gt;&gt;&gt;&gt; 7 0 0x000066 0x000000000000001E trap taken, number in ext =
+PE<br>
+&gt;&gt;&gt;&gt; 7 0 0x00003C 0x0000000000005A00 trap taken, offset in ext =
+PE<br>
+&gt;&gt;&gt;&gt; <br>
+&gt;&gt;&gt;&gt; I assume this is because of the strict alignment requireme=
+nts on ia64.<br>
+&gt;&gt;&gt;&gt; <br>
+&gt;&gt;&gt;&gt; Could you have a look?<br>
+&gt;&gt;&gt; <br>
+&gt;&gt;&gt; I am very sorry for this mistake.<br>
+&gt;&gt;&gt; My goal was to unify the two GUID types we had in grub but I m=
+issed the<br>
+&gt;&gt;&gt; fact that in my &quot;solution&quot; the alignments are not co=
+rrect in all cases.<br>
+&gt;&gt;&gt; <br>
+&gt;&gt;&gt; The quickest way out could be to revert the GUID unification a=
+nd printf<br>
+&gt;&gt;&gt; format specifier commits:<br>
+&gt;&gt;&gt; <br>
+&gt;&gt;&gt; 6ad116e5f guid: Make use of GUID printf format specifier<br>
+&gt;&gt;&gt; f82dbf2bd kern/misc: Add a format specifier GUIDs<br>
+&gt;&gt;&gt; 06edd40db guid: Unify GUID types<br>
+&gt;&gt;&gt; <br>
+&gt;&gt;&gt; And use the explicit, long-winded format string for printing t=
+he GUID<br>
+&gt;&gt;&gt; in the bli module instead (added in the commits following thos=
+e).<br>
+&gt;&gt;&gt; <br>
+&gt;&gt;&gt; I am open to suggestions / comments.<br>
+&gt;&gt; <br>
+&gt;&gt; Adrian, could you check what will happen when you add alignment to=
+ the<br>
+&gt;&gt; grub_guid_t as it was suggested by Frank here [2]?<br>
+&gt;&gt; <br>
+&gt;&gt; Personally I would avoid adding another GUID type with just alignm=
+ent<br>
+&gt;&gt; requirement as the difference. Making one GUID type with always en=
+forced<br>
+&gt;&gt; alignment should not cost us a lot. Or we can enforce alignment on=
+ EFI<br>
+&gt;&gt; platforms only.<br>
+&gt; <br>
+&gt; My Itanium hardware is not available for bootloader tests at the momen=
+t, so I would<br>
+&gt; like to ask Pedro Miguel Justo or Frank Scheiner to test the proposed =
+fix.<br>
+<br>
+<br>
+The reason that before this unification there were a packed and aligned typ=
+es suggest that the packed type was necessary in some cases. Frank had shar=
+ed the concern against his own suggestion that changing the unified type to=
+ be aligned (as opposite to packed) would likely regress the cases where th=
+e packed might be needed/expected.<br>
+<br>
+Just for kicks, I gave it a try:<br>
+<br>
+```<br>
+diff --git a/include/grub/types.h b/include/grub/types.h<br>
+index 0d96006fe..ff415c970 100644<br>
+--- a/include/grub/types.h<br>
++++ b/include/grub/types.h<br>
+@@ -376,7 +376,7 @@ struct grub_guid<br>
+=C2=A0 =C2=A0grub_uint16_t data2;<br>
+=C2=A0 =C2=A0grub_uint16_t data3;<br>
+=C2=A0 =C2=A0grub_uint8_t data4[8];<br>
+-} GRUB_PACKED;<br>
++} __attribute__ ((aligned(8)));<br>
+=C2=A0typedef struct grub_guid grub_guid_t;<br>
+<br>
+=C2=A0#endif /* ! GRUB_TYPES_HEADER */<br>
+```<br>
+<br>
+As hypothesized, there are places where these structs (now unified) are exp=
+ected to be packed, meaning to have an alignment of 1 (even smaller than th=
+e natural alignment of its larger member).<br>
+<br>
+One of the cases where the dependency is present is in the grub_gpt_partent=
+ry structure. This structure is packed and includes a GUID field. One struc=
+t of an enforced alignment =E2=80=99n=E2=80=99 cannot host a member with en=
+forced alignment =E2=80=98m=E2=80=99 where m &gt; n. Thus, an 8 byte aligne=
+d grub_guid cannot be hosted inside a 1 byte aligned grub_gpt_partentry:<br=
+></blockquote></div></div><div dir=3D"auto"><br></div><div dir=3D"auto"><pr=
+e style=3D"padding:0px;margin-top:0px;margin-bottom:0px;color:rgb(0,0,0);fo=
+nt-size:13.3333px;background-color:rgb(255,255,255)"><code>grub_gpt_partent=
+ry doesn&#39;t need </code></pre><pre style=3D"padding:0px;margin-top:0px;m=
+argin-bottom:0px;color:rgb(0,0,0);font-size:13.3333px;background-color:rgb(=
+255,255,255)"><code>GRUB_PACKED. To be on a safe side we can</code></pre><p=
+re style=3D"padding:0px;margin-top:0px;margin-bottom:0px;color:rgb(0,0,0);f=
+ont-size:13.3333px;background-color:rgb(255,255,255)">add compile time asse=
+rt on its size</pre></div><div dir=3D"auto"><br></div><div dir=3D"auto"><di=
+v class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0=
+ 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+<br>
+```<br>
+In file included from grub-core/disk/ldm.c:26:<br>
+./include/grub/gpt_partition.h:70:1: error: alignment 1 of =E2=80=98struct =
+grub_gpt_partentry=E2=80=99 is less than 8 [-Werror=3Dpacked-not-aligned]<b=
+r>
+=C2=A0 =C2=A070 | } GRUB_PACKED;<br>
+=C2=A0 =C2=A0 =C2=A0 | ^<br>
+./include/grub/gpt_partition.h:70:1: error: alignment 1 of =E2=80=98struct =
+grub_gpt_partentry=E2=80=99 is less than 8 [-Werror=3Dpacked-not-aligned]<b=
+r>
+```<br>
+<br>
+Now, we could go this rabbit hole on and try to hack grub_gpt_partentry, or=
+ special-case the GUID inside grub_gpt_partentry to be packed=E2=80=A6 but =
+at which point will I just end up with the thing we were trying to avoid: m=
+ore than one definition of GUID?<br>
+<br>
+&gt; <br>
+&gt; Thanks,<br>
+&gt; Adrian<br>
+&gt; <br>
+&gt; -- <br>
+&gt; .&#39;&#39;`.=C2=A0 John Paul Adrian Glaubitz<br>
+&gt; : :&#39; :=C2=A0 Debian Developer<br>
+&gt; `. `&#39;=C2=A0 =C2=A0Physicist<br>
+&gt;=C2=A0 `-=C2=A0 =C2=A0 GPG: 62FF 8A75 84E0 2956 9546=C2=A0 0006 7426 3B=
+37 F5B5 F913<br>
+<br>
+</blockquote></div></div></div>
+
+--0000000000002778ea0602c587c0--
+
+
+--===============1693141875055477213==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============1693141875055477213==--
+
