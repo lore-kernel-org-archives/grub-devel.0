@@ -4,38 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2A496C001B0
-	for <grub-devel@archiver.kernel.org>; Mon, 14 Aug 2023 14:11:00 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 78941C04A6A
+	for <grub-devel@archiver.kernel.org>; Mon, 14 Aug 2023 14:14:31 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qVYHR-0000hZ-0t; Mon, 14 Aug 2023 10:10:50 -0400
+	id 1qVYKm-0001kS-Kp; Mon, 14 Aug 2023 10:14:17 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qVYHK-0000hD-2P
- for grub-devel@gnu.org; Mon, 14 Aug 2023 10:10:43 -0400
+ id 1qVYKO-0001a4-F2
+ for grub-devel@gnu.org; Mon, 14 Aug 2023 10:13:53 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qVYHH-0001pY-Q6
- for grub-devel@gnu.org; Mon, 14 Aug 2023 10:10:40 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:50046 "EHLO
+ id 1qVYKN-0002Kt-4i
+ for grub-devel@gnu.org; Mon, 14 Aug 2023 10:13:52 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50048 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2198091AbjHNOKf (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 14 Aug 2023 16:10:35 +0200
+ id S2198097AbjHNONr (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 14 Aug 2023 16:13:47 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 14 Aug 2023 16:10:34 +0200
+Date: Mon, 14 Aug 2023 16:13:46 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] commands/ls: Send correct dirname to print funcions
-Message-ID: <20230814141034.rxze7cogmijemb7e@tomti.i.net-space.pl>
-References: <20230814061653.1859106-1-development@efficientek.com>
+Subject: Re: [PATCH] commands/ls: Print ???????????? if unable to get file size
+Message-ID: <20230814141346.4ea5w3qfj3xmtv7c@tomti.i.net-space.pl>
+References: <20230814062029.1859249-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20230814061653.1859106-1-development@efficientek.com>
+In-Reply-To: <20230814062029.1859249-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -62,16 +62,12 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBBdWcgMTQsIDIwMjMgYXQgMDE6MTY6NTNBTSAtMDUwMCwgR2xlbm4gV2FzaGJ1cm4g
-d3JvdGU6Cj4gRm9yIGVhY2ggbm9uLWRpcmVjdG9yeSBwYXRoIGFyZ3VtZW50IHRvIHRoZSBscyBj
-b21tYW5kLCB0aGUgZnVsbCBwYXRoIHdhcwo+IGJlaW5nIHNlbnQgdG8gdGhlIHByaW50IGZ1bmN0
-aW9ucywgaW5zdGVhZCBvZiB0aGUgZGlybmFtZS4gVGhlIGxvbmcgb3V0cHV0Cj4gcHJpbnQgZnVu
-Y3Rpb24gZXhwZWN0ZWQgZGlybmFtZSB0byBiZSB0aGUgZGlyZWN0b3J5IGNvbnRhaW5pbmcgdGhl
-IGZpbGUKPiBhbmQgc28gY291bGQgbm90IG9wZW4gdGhlIGZpbGUgdG8gZ2V0IHRoZSBmaWxlIHNp
-emUgYmVjYXVzZSB0aGUgZ2VuZXJhdGVkCj4gcGF0aCB3YXMgaW5jb3JyZWN0LiBUaGlzIGNhdXNl
-ZCB0aGUgb3V0cHV0IHRvIGJlIGEgYmxhbmsgbGluZS4KPgo+IFNpZ25lZC1vZmYtYnk6IEdsZW5u
-IFdhc2hidXJuIDxkZXZlbG9wbWVudEBlZmZpY2llbnRlay5jb20+CgpSZXZpZXdlZC1ieTogRGFu
-aWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3JhY2xlLmNvbT4KCkRhbmllbAoKX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxp
-c3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3Rp
-bmZvL2dydWItZGV2ZWwK
+T24gTW9uLCBBdWcgMTQsIDIwMjMgYXQgMDE6MjA6MjlBTSAtMDUwMCwgR2xlbm4gV2FzaGJ1cm4g
+d3JvdGU6Cj4gSW4gbG9uZyBsaXN0IG1vZGUsIGlmIHRoZSBmaWxlIGNhbiBub3QgYmUgb3BlbmVk
+LCB0aGUgZmlsZSBpcyBub3QgcHJpbnRlZC4KPiBJbnN0ZWFkLCBwcmludCB0aGUgZmlsZSBidXQg
+cHJpbnQgdGhlIHNpemUgYXMgPz8/Pz8/Pz8/Pz8/Lgo+Cj4gU2lnbmVkLW9mZi1ieTogR2xlbm4g
+V2FzaGJ1cm4gPGRldmVsb3BtZW50QGVmZmljaWVudGVrLmNvbT4KClJldmlld2VkLWJ5OiBEYW5p
+ZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFjbGUuY29tPgoKRGFuaWVsCgpfX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlz
+dApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGlu
+Zm8vZ3J1Yi1kZXZlbAo=
