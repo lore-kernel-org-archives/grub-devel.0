@@ -4,53 +4,55 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id A289DC001B0
-	for <grub-devel@archiver.kernel.org>; Mon, 14 Aug 2023 11:57:27 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 186F2C04A94
+	for <grub-devel@archiver.kernel.org>; Mon, 14 Aug 2023 12:38:01 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qVWBn-0007EB-Up; Mon, 14 Aug 2023 07:56:51 -0400
+	id 1qVWpI-0001yb-JM; Mon, 14 Aug 2023 08:37:40 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qVWBi-0007E0-Hl
- for grub-devel@gnu.org; Mon, 14 Aug 2023 07:56:46 -0400
-Received: from mail-vk1-xa33.google.com ([2607:f8b0:4864:20::a33])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qVWBf-0008M6-9N
- for grub-devel@gnu.org; Mon, 14 Aug 2023 07:56:45 -0400
-Received: by mail-vk1-xa33.google.com with SMTP id
- 71dfb90a1353d-487db6c9059so372505e0c.3
- for <grub-devel@gnu.org>; Mon, 14 Aug 2023 04:56:42 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <pmsjt@texair.net>) id 1qVWpF-0001yO-PV
+ for grub-devel@gnu.org; Mon, 14 Aug 2023 08:37:37 -0400
+Received: from mail-co1nam11on2097.outbound.protection.outlook.com
+ ([40.107.220.97] helo=NAM11-CO1-obe.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <pmsjt@texair.net>) id 1qVWpC-0004Zy-21
+ for grub-devel@gnu.org; Mon, 14 Aug 2023 08:37:37 -0400
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=ETTvP+5zIiCuZBmiEDRyLOdgi9iaHBecPSqyO8QQ/XQdFFewX572gzNFJPsk+KxmfFHncI9vu0h+6sTSiDlUq9gIPqH1CyoDBcf3vr+2hlvjbS0UhvV1OdScURJ6UBJrL/oa79xwMN1Dk6YHAV8sHM2skg4mLvQ/rOcWlQ1UH4IfFf5YpiPtR9M6oh0JaTamXN35a9cwvRn05p3sFuWDFEvVA9rJxSMKmJ24o99JBx/uVIi/jy67mfsW1s4YBSSaq8LQ4GPM5zXPaAUcINL8g1nhGOg0SXlzCFu4r0MFe+GUU0+VIlyqARGlb6vchn8geWbA7y5wj9xIWKOdr/L+ug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rzG2Qe0hG7Z8/pUz9DI3aHGyuvFaG5YTG3fY0jyv8rk=;
+ b=kDn0N7Kk66lzsF1K4VRJNeLJ9jmIO9tJMr4DasGjESQC4maUHKkhlf5LEHU7WLGZaAdS0MHvlAceMiBnbzjQdTV7Nbof+E1KpsadUx/WHCMKnow7Q0e46H3vgRMRq7/6hCkTjfdK1dJCftt8vPodJZ63/rUCbClVWwl3PwYVS4CrcIU24bU7BHWUf8hW4aKTa1zQXkKRpYGjks3u6DTp1rLDzNG+V+sxEEDE6Dl2hFAC34nTuSQj9S0pYfmudBJLrIobTMq2KpqNvVfNsAav2h9DF1Q5a7vdDDDJMxjrkruc7tFCIY3rGssjCjl03HfdsaxgYgevscgywc8zvliL5Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=texair.net; dmarc=pass action=none header.from=texair.net;
+ dkim=pass header.d=texair.net; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1692014202; x=1692619002;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=lky9JGyOa6BR4xPm+/0XjMpH7xYk/L4sdr31hgXCPHs=;
- b=eswWKbzzvbfxxO2gGUhYeJtSEyKzDtOOU0DKkAcJiGnfoUa38pk+t/zWKkdGljoYs0
- UIhuMiuBzz9UA5yorX2QMw2vO556sJsOgOlmIT1cNKwBoWS+u/LP4hLK82ekXvbO5P+v
- +wTzA2E6HqxCFf3+0Iyz7fsbJ7m/LC0rlMyyaNrLSQR1vJj71TdqQzKDBZrYKXXK69ip
- lacuvkT3mUabf4dpx2gPq2glDhljiU5tmBgxnxJNEZFB2ADYJ66Lk6XQtV7vxwccoFf5
- vGBTZj0VLPC5NhTFUdYAnirPZsMI/RtLw2J6/Km6dcoutid2O4wYHU9EO+Nsha9Ra6+Z
- 3Hlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1692014202; x=1692619002;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=lky9JGyOa6BR4xPm+/0XjMpH7xYk/L4sdr31hgXCPHs=;
- b=J8g4wEvAJ7c3Q+wuMon418RRTrkF+KX1WGgIuz8mHRuTRqLGdXFKVR9N6HWrMjKSsZ
- aXUDiuGOcHdGvXqARLfMc49GBI/tifjEIcElGAWdhDfYV9woGF5UFpQJImBf32YKxQCc
- D2SWsm1MpcQRbqJadawWSQUQn2WsTxSBfJ0O3D8ZDwH4GnJixr7qBawkCAtX3hk1Y/bY
- BJiiPoor2vRhaLgAwR3sUuWgcGwf+bP+Pm/FYT7n1bhh2ih1FEjPUDAzjfu+4hiZL2fp
- fLB2prJ8oJtK9DMcaKFIcmf77re7DG4Pfs+9W572+2IvmwzbU/QUbmGKbOxbHZOv6eYM
- AguA==
-X-Gm-Message-State: AOJu0Yz1btcKZBErVC47KJcnIVhyWdARTcmzALE3Lc0aQ/cp6UD1WWdb
- naECXS7Xqqm4NG17JRv64Z3F0q+dH4qbZ62vqe8=
-X-Google-Smtp-Source: AGHT+IHzSkaH+Y+tgMdWSBuc78YWEiqWIIMIchUlhmvh3ad8PPZfGUnLlERQCnl4t/1KXqKF+zihX6Q2as+3hk7Sf+M=
-X-Received: by 2002:a1f:ebc1:0:b0:486:8c1f:7eb6 with SMTP id
- j184-20020a1febc1000000b004868c1f7eb6mr8169431vkh.11.1692014201669; Mon, 14
- Aug 2023 04:56:41 -0700 (PDT)
-MIME-Version: 1.0
+ d=texair.onmicrosoft.com; s=selector2-texair-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rzG2Qe0hG7Z8/pUz9DI3aHGyuvFaG5YTG3fY0jyv8rk=;
+ b=nHt+hn1Y0oiuwfQ9JfjCEJ3N3Jbnv4MYemgxrJNv0PFP+LDZ0jzYkoWTEOJoChkgZczL3IQ6amqUO4z9hapqrmzyI2bBw8kvx5N3gDuIDCP4ixGyDxNSO5DZSUB7QZx41fPcBtCB6MOdW6bgMjQPEGf+p6nLofzB5VsVblXGnZA=
+Received: from CO1PR13MB4870.namprd13.prod.outlook.com (2603:10b6:303:fb::20)
+ by SN4PR13MB5357.namprd13.prod.outlook.com (2603:10b6:806:20a::8)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.6652.30; Mon, 14 Aug
+ 2023 12:37:27 +0000
+Received: from CO1PR13MB4870.namprd13.prod.outlook.com
+ ([fe80::83fa:73a0:1274:d83c]) by CO1PR13MB4870.namprd13.prod.outlook.com
+ ([fe80::83fa:73a0:1274:d83c%4]) with mapi id 15.20.6678.025; Mon, 14 Aug 2023
+ 12:37:27 +0000
+From: Pedro Miguel Justo <pmsjt@texair.net>
+To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+CC: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, The development
+ of GNU GRUB <grub-devel@gnu.org>, Oliver Steffen <osteffen@redhat.com>,
+ Gerd Hoffmann <kraxel@redhat.com>, Frank Scheiner <frank.scheiner@web.de>
+Subject: Re: [PATCH v9 02/11] Unify GUID types
+Thread-Topic: [PATCH v9 02/11] Unify GUID types
+Thread-Index: AQHZzC5ikNOV4ngCbk++vpqWn2aG36/k8HAAgABI+oCAAbz7AIAAUcwAgABLoACAAEhvgIABvxn9gAALLACAAA3YgIAAC3CU
+Date: Mon, 14 Aug 2023 12:37:26 +0000
+Message-ID: <DCF81D4A-D272-42E1-97DC-3EFE64B1C173@texair.net>
 References: <20230526113552.555635-1-osteffen@redhat.com>
  <20230526113552.555635-3-osteffen@redhat.com>
  <85b914645481aaa4f2aa7a57a1d62468ee53d667.camel@physik.fu-berlin.de>
@@ -62,24 +64,82 @@ References: <20230526113552.555635-1-osteffen@redhat.com>
  <CAEaD8JOWL9gyWt6qs36pDFioi3uE86YQhp=etjiR47qgJk6X1g@mail.gmail.com>
  <83564757-F050-4FEE-A994-7021DD40FF36@texair.net>
  <E0BA4DC3-CE2B-402F-80EF-BA0722ACC5B0@texair.net>
-In-Reply-To: <E0BA4DC3-CE2B-402F-80EF-BA0722ACC5B0@texair.net>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 14 Aug 2023 13:56:31 +0200
-Message-ID: <CAEaD8JOeQeAP7vB7gPTxnyJRhO4TJXWoxSXsO4Qh0Mp4xxKuCw@mail.gmail.com>
-Subject: Re: [PATCH v9 02/11] Unify GUID types
-To: Pedro Miguel Justo <pmsjt@texair.net>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
- The development of GNU GRUB <grub-devel@gnu.org>,
- Oliver Steffen <osteffen@redhat.com>, 
- Gerd Hoffmann <kraxel@redhat.com>, Frank Scheiner <frank.scheiner@web.de>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a33;
- envelope-from=phcoder@gmail.com; helo=mail-vk1-xa33.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ <CAEaD8JOeQeAP7vB7gPTxnyJRhO4TJXWoxSXsO4Qh0Mp4xxKuCw@mail.gmail.com>
+In-Reply-To: <CAEaD8JOeQeAP7vB7gPTxnyJRhO4TJXWoxSXsO4Qh0Mp4xxKuCw@mail.gmail.com>
+Accept-Language: en-US, en-GB
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=texair.net;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CO1PR13MB4870:EE_|SN4PR13MB5357:EE_
+x-ms-office365-filtering-correlation-id: bcbcbefc-242b-4039-50f5-08db9cc33793
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+x-microsoft-antispam-message-info: kSCKHD65R167vMApVz87bvEMG5efKT7m4W3IS7jTus3RmoyjpxdSvyU7DefQk2wJx3zILd4H/Jq4oYC1HyNDtVFc0TRwqH0KP3U5mbrFB9I2Wy507qLqSyyZfpscecL5rS9UIqvjSonQblh/Ba4F8MRFksReH/AknuPPYZzRXnhVArMadEFoJtUK3w6p3BkwDSLh62B3IcJcveaCFVDWPfUCpnG0DJ70xa9uDX7t+QD46bCyEMTYiLBZn1fdF9B/B8acuDxKDLT16+sI3oS/VKuC1YL8WhhuyNijkSHG6dyqFKymRxGztnLRI0a7E+CEVl/Di5EZxJXSeBxGz0Om1rwLFyG+PqScuTNihONjnPtLi4EE4TIrCSrBueVZ2h6Uk2zhIN4MeoHZXWlXWX38IiWMTQqR0Heg5uW2khGm0p97hTtyoJdEsQUOwzjS/MEz8s4NNoTziZBLehg2sy7vsd5AGudUtheCN3M/Dz7RCBgP7jYoMplhXLL09k8nCZv9r1YUWtE/vj0q0UdQQwRd0rbIIXcgbZDFcPuZbFaXoX0hipuYP71j2RJ2u+gnT2oE0MJGLd3rL8Hd/JK3iTRt90gEKhEX2qlLTnH+OR1g7K+M2zbx8bBMMloffJUbsMoV+lAwj0a+/5vZU+sxOtfEdNB2KDJwz0ioHvysp5ahIUSZovTs7cEk+Ec1/vCt7oTP4Q3ILxVB0lbv6GTa8RWRPA==
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CO1PR13MB4870.namprd13.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230028)(39830400003)(346002)(366004)(136003)(376002)(396003)(1800799006)(451199021)(186006)(478600001)(71200400001)(86362001)(966005)(54906003)(6486002)(66574015)(6506007)(2906002)(6512007)(2616005)(8936002)(53546011)(5660300002)(66556008)(316002)(6916009)(66476007)(76116006)(8676002)(66946007)(4326008)(66446008)(41300700001)(38070700005)(122000001)(38100700002)(64756008)(36756003)(33656002)(166002)(83380400001)(12101799016)(66899021)(45980500001);
+ DIR:OUT; SFP:1102; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?b2xnVlkrNnRFa0x1Z0dnc1ZHejJDZTZ5emM1OGFyblpNVmliZEYzdGhZVll5?=
+ =?utf-8?B?ZFJqamk4dlNKcUlKWENWazNTOWRuS2YxdjFjbjRWMGFaR2doZGk4dTBPaEc3?=
+ =?utf-8?B?YjZLYTRFd2g5OUpaLzJFdys0bU1LMnFpM0h3d0hZaktKK2FXdkFhUmd2Q3Bn?=
+ =?utf-8?B?S3BSQUVyUWVtcmJ4OGhpbTl3YU1FRE5LKzVLVHVHeFZzSWZYVTh2dmhXZnVl?=
+ =?utf-8?B?dEJFdDRnYlM1QUxxcXlIVG5lYkxDQlkwL3lQekg0ZzVMOFlCT3BSSkwxeUhO?=
+ =?utf-8?B?dzdlTGU3OW9lWGRkbi84TFBiYnRDZjRldlNxdUsvWXdFNlFrRmxXc2JkQmVN?=
+ =?utf-8?B?dW1tUy81TWhlTFp4RG90WGl6Z21ZZXhKVXJpMkdZQ1ozaXltZ1dOZjNhNFpL?=
+ =?utf-8?B?dXpxKytzVGkvOFdJQkxVdGFpN2xScmpLdkdZb2dkanJrc2tqZTVaVzdBTXRo?=
+ =?utf-8?B?NU51Wm43cTlIbjlpeTRtUnU4UFZUOEEvbU52OFlTTjBiajlja3NWZGUwbi9S?=
+ =?utf-8?B?RUVjaEQ1Tm00akltQVlaTEMvdDZ0bXZITEtPc3VXWG5wSFFNR0xkRzFlQm41?=
+ =?utf-8?B?cVUzMHBXZjI4eC9ZaE9uYnlJUnV2a3I0NEYvSUtoZE5UNk1oMVVwbG92cU8x?=
+ =?utf-8?B?VXM4UjVtTVZxVmhkWkNRYXdxR1gvWE54NHZhQ3pHU2JVelNCU2NlbUsvcXdG?=
+ =?utf-8?B?SjBTd0JaYTgxUm1nanExd3BkaG9BTXFVU2FSaDdUNW1jdUROTVNaWUhGUFZQ?=
+ =?utf-8?B?ZFBCTHphY3dLaVpJb1RQaEJRRk13ZWJ2eFBnaVBtY09XOEJvVkYyWkg0K1Bt?=
+ =?utf-8?B?c2Q1Zm9GUFVzMFZYQlFTb0I0TWVJeE52bGtRZzlSdy9JYnlSVWl0dzlUQllP?=
+ =?utf-8?B?L2I4cHJLaTZzbTRURG8yMFFKREFoWU5GZDAwdDRmWC9YdjlXSjUxenBZanV6?=
+ =?utf-8?B?SXB2TTNNVlhPL1NHNEo5SG0wN2tHNmZaTFJzbkIraE54aTdFSHVhUURlQnM1?=
+ =?utf-8?B?aW5xQUQyVEpnRENhdHF1Ymc0V2kwME03MDlCMVJnNjhEU3BBMlE4T3pOSWxK?=
+ =?utf-8?B?blhWRGhpeUNKajNEM09DbVhhUjlESzNQK09KcnpBSmltUG5PdW9lOXY3Q0xW?=
+ =?utf-8?B?OTYvU3cwaFQzc2E4dlFISnBlZllBUkJvNDAyUjRVaUQySzFJMWpsa1NkcVhm?=
+ =?utf-8?B?VkNtWE5DcTZ5NUhuM2tFakdxcGxGeW81b2gzOGdvVU45djJrQ0w4YnY4bTJt?=
+ =?utf-8?B?SnhRNlhVR0h4TzdVQnNQcnVPbWQ4U2d4am4vaHFENmU5WkMxaU50dTdadHJM?=
+ =?utf-8?B?cU9lU0pmWE9JZVl3azZYK1BrWkR3YTFQTUowM0tmZTJWUDBBMnN2ZE5YVThT?=
+ =?utf-8?B?cUpJU0lSeVh6MjUza3FPQ1c0aGZSNndlMmVXSk4zd1VlaDhmdXZsNUE2bVpz?=
+ =?utf-8?B?Qk1lOTZlVTBGWFVhQlVBMm5CTVhxRjNVdTE1N3F3WXJWdnNLcS9jRmp4V1Zp?=
+ =?utf-8?B?c3I5d3FFaWcyNFVBbFdqcGRFUzQ1QVhiSVZZcVprMTIrWnlQb294ZHZJMUxQ?=
+ =?utf-8?B?MUpibis1Z1pnRUpCRVdJa3ptWHpVSUtwcGxkUzlSaGlLN0tzTkxSSGxBbGpS?=
+ =?utf-8?B?RGl3c0V1YXBoUFQwYnhtazlvOXFGZm5KRGxuVWdpVk0wTzFJV0t0NnFubnQ5?=
+ =?utf-8?B?ZHJDK3BGUG5yOU1Ia2VlUHltS3g1SVlHOUh4UUVuYlhHRFovZmYwaGx4WTNE?=
+ =?utf-8?B?akwzM0RXd1lrN3lqMjFQUW9WRS9xbFR3VXVlZVpyb0VxeGlhKzFrck5DQXhs?=
+ =?utf-8?B?bEhTV3l2ZXdCSWZRYkp5bWhTMitmMEkydG1JSld5ZzBlYWpJb0crVkFZYWhm?=
+ =?utf-8?B?U2liSDRoVTRtdU1PcWhTdjV2cDc4SmE5eDkxajMycElaSmY1b0t5RElETlU5?=
+ =?utf-8?B?RWNwbU9yTnlUVUl6TDlxWG9MTnFJQzFqZkJLQjVvWVA0bjN0REpLb1JFbHN3?=
+ =?utf-8?B?Y0JMZTduTkVzVGJPSkxXMkdUL2dWZEsvU3FSS2ZLcnNXQ0pjRFM1SWd0Z0RO?=
+ =?utf-8?B?NW8vaTVjdE4rVTFkcGw3UkM0U1lVMG5SaU4rMkJQZU15cE9GZlhhQ0xMSUhN?=
+ =?utf-8?B?TURNSUFWT0xEeGlrRDZEL1dPaGpFTXUyN2tIUzB3dm5WVjlnRFEwNWt5V1BO?=
+ =?utf-8?Q?1rbZI9GLVAznGbiiG7UzYgpgsT9xeW/1nxtxgGkCpr1v?=
+MIME-Version: 1.0
+X-OriginatorOrg: texair.net
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR13MB4870.namprd13.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bcbcbefc-242b-4039-50f5-08db9cc33793
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Aug 2023 12:37:26.7338 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 0b6628c1-b69a-4bbc-a568-13d205085e0d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: uvrRmNVPen6TnhGyIxXkHog9GjKXJXaWlid+yIt/vdNzNagoCj1ucfa2Srv2GGhoeFT1aJ7yiukHUW2kAYhXdw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN4PR13MB5357
+Received-SPF: pass client-ip=40.107.220.97; envelope-from=pmsjt@texair.net;
+ helo=NAM11-CO1-obe.outbound.protection.outlook.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -94,576 +154,377 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============7419147856999869694=="
+Content-Type: multipart/mixed; boundary="===============4250416811281607153=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============7419147856999869694==
-Content-Type: multipart/alternative; boundary="000000000000720caf0602e0c1b0"
+--===============4250416811281607153==
+Content-Language: en-US
+Content-Type: multipart/alternative;
+	boundary="_000_DCF81D4AD27242E197DC3EFE64B1C173texairnet_"
 
---000000000000720caf0602e0c1b0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+--_000_DCF81D4AD27242E197DC3EFE64B1C173texairnet_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 
-I uploaded the entire branch (patches) to my GitHub copy:
-https://github.com/phcoder/GRUB/tree/rb1
+UGVyZmVjdCEgVGhhbmsgeW91Lg0KDQpPbiBBdWcgMTQsIDIwMjMsIGF0IDEyOjU2LCBWbGFkaW1p
+ciAncGhjb2RlcicgU2VyYmluZW5rbyA8cGhjb2RlckBnbWFpbC5jb20+IHdyb3RlOg0KDQrvu78N
+CkkgdXBsb2FkZWQgdGhlIGVudGlyZSBicmFuY2ggKHBhdGNoZXMpIHRvIG15IEdpdEh1YiBjb3B5
+OiBodHRwczovL2dpdGh1Yi5jb20vcGhjb2Rlci9HUlVCL3RyZWUvcmIxDQoNCkxlIGx1bi4gMTQg
+YW/Du3QgMjAyMywgMTM6MDcsIFBlZHJvIE1pZ3VlbCBKdXN0byA8cG1zanRAdGV4YWlyLm5ldDxt
+YWlsdG86cG1zanRAdGV4YWlyLm5ldD4+IGEgw6ljcml0IDoNCg0KSGkgVmxhZGltaXIuDQoNCkkg
+Z290IGEgY29ucGxpY3Qgd2hpbGUgYXBwbHlpbmcgMDAwMy4gT3V0IG9mIGV4cGVkaWVuY2UsIGlu
+c3RlYWQgb2YgbWUgdHJ5aW5nIHRvIHJlc29sdmUgdGhlIGNvbmZsaWN0LCBjYW4geW91IGp1c3Qg
+c2hhcmUgeW91ciBiYXNlbGluZSBjb21taXQjIG92ZXIgd2hpY2ggdGhlc2Ugd2lsbCBhcHBseSBj
+bGVhbmx5Pw0KDQpgYGANCnBtc2p0QGl0YW5pdW06fi9ncnViJCBwYXRjaCAtcDEgPCAuLi8wMDAx
+LUFkZC1taXNzaW5nLXN0YXRpYy1xdWFsaWZpZXIucGF0Y2gNCnBhdGNoaW5nIGZpbGUgZ3J1Yi1j
+b3JlL2NvbW1hbmRzL2VmaS9sc2VmaS5jDQpwbXNqdEBpdGFuaXVtOn4vZ3J1YiQgcGF0Y2ggLXAx
+IDwgLi4vMDAwMi1NYXJrLWdydWJfZ3B0X3BhcnRlbnRyeS1hcy1hbGlnbmVkLXRvLTgtYnl0ZXMu
+cGF0Y2gNCnBhdGNoaW5nIGZpbGUgaW5jbHVkZS9ncnViL2dwdF9wYXJ0aXRpb24uaA0KSHVuayAj
+MSBzdWNjZWVkZWQgYXQgNjcgKG9mZnNldCAtNyBsaW5lcykuDQpwbXNqdEBpdGFuaXVtOn4vZ3J1
+YiQgcGF0Y2ggLXAxIDwgLi4vMDAwMy1TcGxpdC1hbGlnbmVkLWFuZC1wYWNrZWQtZ3VpZHMucGF0
+Y2gNCnBhdGNoaW5nIGZpbGUgZ3J1Yi1jb3JlL2NvbW1hbmRzL2VmaS9sc2VmaS5jDQpwYXRjaGlu
+ZyBmaWxlIGdydWItY29yZS9lZmllbXUvcnVudGltZS9lZmllbXUuYw0KcGF0Y2hpbmcgZmlsZSBn
+cnViLWNvcmUva2Vybi9lZmkvZWZpLmMNCkh1bmsgIzEgRkFJTEVEIGF0IDEwMzkuDQoxIG91dCBv
+ZiAxIGh1bmsgRkFJTEVEIC0tIHNhdmluZyByZWplY3RzIHRvIGZpbGUgZ3J1Yi1jb3JlL2tlcm4v
+ZWZpL2VmaS5jLnJlag0KcGF0Y2hpbmcgZmlsZSBncnViLWNvcmUva2Vybi9taXNjLmMNCnBhdGNo
+aW5nIGZpbGUgZ3J1Yi1jb3JlL2xvYWRlci9pMzg2L3hudS5jDQpwYXRjaGluZyBmaWxlIGluY2x1
+ZGUvZ3J1Yi9lZmkvYXBpLmgNCnBhdGNoaW5nIGZpbGUgaW5jbHVkZS9ncnViL2VmaWVtdS9lZmll
+bXUuaA0KcGF0Y2hpbmcgZmlsZSBpbmNsdWRlL2dydWIvZWZpZW11L3J1bnRpbWUuaA0KcGF0Y2hp
+bmcgZmlsZSBpbmNsdWRlL2dydWIvdHlwZXMuaA0KYGBgDQoNCg0KDQpPbiBBdWcgMTQsIDIwMjMs
+IGF0IDAzOjI2LCBQZWRybyBNaWd1ZWwgSnVzdG8gPHBtc2p0QHRleGFpci5uZXQ8bWFpbHRvOnBt
+c2p0QHRleGFpci5uZXQ+PiB3cm90ZToNCg0KSGkgVmxhZGltaXIuDQoNClRoYW5rcyBmb3IgdGhl
+IGFuYWx5c2lzIGFuZCBmb3IgcHJvdmlkaW5nIHRoZSBjYW5kaWRhdGUgcGF0Y2hlcy4gSSdsbCBi
+ZSBhd2F5IGZyb20gbXkgY29tcHV0ZXIgZm9yIGEgY291cGxlIG9mIGRheXMgYnV0IHdpbGwgZ2l2
+ZSBpdCBhIHRyeSBhcyBzb29uIGFzIEkgY2FuIGZpbmQgYSBzbGl2ZXIgb2YgdGltZS4NCg0KUGVk
+cm8NCg0KT24gQXVnIDEzLCAyMDIzLCBhdCAwODo0NywgVmxhZGltaXIgJ3BoY29kZXInIFNlcmJp
+bmVua28gPHBoY29kZXJAZ21haWwuY29tPG1haWx0bzpwaGNvZGVyQGdtYWlsLmNvbT4+IHdyb3Rl
+Og0KDQrvu78NCkZ1bGwgYW5hbHlzaXM6IGdwdF9wYXJ0ZW50cnkgY2FuIGJlIG1hcmtlZCBhcyBh
+bGlnbmVkOC4gQnV0IGZvbGxvd2luZyBhcmUgcHJvYmxlbToNCiogcHJvdG9jb2xzX3Blcl9oYW5k
+bGUgbWF5IHJldHVybiB1bmFsaWduZWQgZ3VpZHMNCiogY29uZmlndXJhdGlvbl90YWJsZXMgYXJy
+YXkgbWF5IGJlIHVuYWxpZ25lZC4gT24gZWZpMzIgZXZlcnkgZW50cnkgaXMgMjAgYnl0ZXMsIHNv
+IGd1aWRzIGNhbid0IGJlIDgtYnl0ZSBhbGlnbmVkDQoqIFRoZSB3b3JzdCBvZmZlbmRlciBpcyBk
+ZXZpY2UgcGF0aCBhcyBpdCdzIHBhY2tlZCwgdW5wcmVkaWN0YWJsZSBhbmQgY29udGFpbnMgdXVp
+ZHMuDQoqIEVmaWVtdSBnZXRzIGd1aWQgYXMgYXJndW1lbnQgYW5kIHByb2JhYmx5IHNob3VsZCBi
+ZSBhYmxlIHRvIGhhbmRsZSB1bmFsaWduZWQgY2FzZS4gU28gZmFyIGl0J3MgeDg2IG9ubHkgYW5k
+IHdlIGhhdmUgbm8gbW14IGFuZCBjbyBzbyBpdCdzIG5vdCBhIHByb2JsZW0gcmlnaHQgbm93IHVu
+bGVzcyB3ZSBlbmFibGUgdWJzYW4uDQpBbGwgaW4gYWxsIHdlIGRvIG5lZWQgcGFja2VkIGd1aWQg
+dHlwZSB1bmxlc3MgdGhvc2UgYXJlIHJlc29sdmVkLiBJIGF0dGFjaCBwYXRjaGVzIGZvciB0ZXN0
+aW5nLiBJZiB0aGV5IHdvcmssIEknbGwgcmVhcnJhbmdlIHRoZW0gYSBiaXQNCg0KTGUgZGltLiAx
+MyBhb8O7dCAyMDIzLCAwNToyNywgVmxhZGltaXIgJ3BoY29kZXInIFNlcmJpbmVua28gPHBoY29k
+ZXJAZ21haWwuY29tPG1haWx0bzpwaGNvZGVyQGdtYWlsLmNvbT4+IGEgw6ljcml0IDoNCg0KDQpM
+ZSBkaW0uIDEzIGFvw7t0IDIwMjMsIDAwOjU3LCBQZWRybyBNaWd1ZWwgSnVzdG8gPHBtc2p0QHRl
+eGFpci5uZXQ8bWFpbHRvOnBtc2p0QHRleGFpci5uZXQ+PiBhIMOpY3JpdCA6DQoNCg0KPiBPbiBB
+dWcgMTIsIDIwMjMsIGF0IDExOjA0LCBKb2huIFBhdWwgQWRyaWFuIEdsYXViaXR6IDxnbGF1Yml0
+ekBwaHlzaWsuZnUtYmVybGluLmRlPG1haWx0bzpnbGF1Yml0ekBwaHlzaWsuZnUtYmVybGluLmRl
+Pj4gd3JvdGU6DQo+DQo+IEhpIERhbmllbCENCj4NCj4gT24gRnJpLCAyMDIzLTA4LTExIGF0IDE3
+OjMxICswMjAwLCBEYW5pZWwgS2lwZXIgd3JvdGU6DQo+PiBPbiBGcmksIEF1ZyAxMSwgMjAyMyBh
+dCAwNDoxMDoxNEFNIC0wNzAwLCBPbGl2ZXIgU3RlZmZlbiB3cm90ZToNCj4+PiBRdW90aW5nIEpv
+aG4gUGF1bCBBZHJpYW4gR2xhdWJpdHogKDIwMjMtMDgtMTEgMTA6MzI6MTcpDQo+Pj4+IEhpIE9s
+aXZlciENCj4+Pj4NCj4+Pj4gT24gRnJpLCAyMDIzLTA1LTI2IGF0IDEzOjM1ICswMjAwLCBPbGl2
+ZXIgU3RlZmZlbiB3cm90ZToNCj4+Pj4+IFRoZXJlIGFyZSAzIGltcGxlbWVudGF0aW9ucyBvZiBh
+IEdVSUQgaW4gR3J1Yi4gUmVwbGFjZSB0aGVtIHdpdGggYQ0KPj4+Pj4gY29tbW9uIG9uZSwgcGxh
+Y2VkIGluIHR5cGVzLmguDQo+Pj4+Pg0KPj4+Pj4gSXQgdXNlcyB0aGUgInBhY2tlZCIgZmxhdm9y
+IG9mIHRoZSBHVUlEIHN0cnVjdHMsIHRoZSBhbGlnbm1lbnQgYXR0cmlidXRlDQo+Pj4+PiBpcyBk
+cm9wcGVkLCBzaW5jZSBpdCBpcyBub3QgcmVxdWlyZWQuDQo+Pj4+Pg0KPj4+Pj4gU2lnbmVkLW9m
+Zi1ieTogT2xpdmVyIFN0ZWZmZW4gPG9zdGVmZmVuQHJlZGhhdC5jb208bWFpbHRvOm9zdGVmZmVu
+QHJlZGhhdC5jb20+Pg0KPj4+Pj4gUmV2aWV3ZWQtYnk6IERhbmllbCBLaXBlciA8ZGFuaWVsLmtp
+cGVyQG9yYWNsZS5jb208bWFpbHRvOmRhbmllbC5raXBlckBvcmFjbGUuY29tPj4NCj4+DQo+PiBb
+Li4uXQ0KPj4NCj4+Pj4gQWNjb3JkaW5nIHRvIFsxXSwgdGhpcyBjaGFuZ2UgYnJva2UgR1JVQiBv
+biBpYTY0Og0KPj4+Pg0KPj4+PiBXZWxjb21lIHRvIEdSVUIhDQo+Pj4+DQo+Pj4+IDcgMCAweDAw
+MDA2QiAweDAwMDAwMDAwMDAwMDAwMUUgdW5leHBlY3RlZCB0cmFwDQo+Pj4+IDcgMCAweDAwMDA2
+NiAweDAwMDAwMDAwMDAwMDAwMUUgdHJhcCB0YWtlbiwgbnVtYmVyIGluIGV4dCBQRQ0KPj4+PiA3
+IDAgMHgwMDAwM0MgMHgwMDAwMDAwMDAwMDA1QTAwIHRyYXAgdGFrZW4sIG9mZnNldCBpbiBleHQg
+UEUNCj4+Pj4NCj4+Pj4gSSBhc3N1bWUgdGhpcyBpcyBiZWNhdXNlIG9mIHRoZSBzdHJpY3QgYWxp
+Z25tZW50IHJlcXVpcmVtZW50cyBvbiBpYTY0Lg0KPj4+Pg0KPj4+PiBDb3VsZCB5b3UgaGF2ZSBh
+IGxvb2s/DQo+Pj4NCj4+PiBJIGFtIHZlcnkgc29ycnkgZm9yIHRoaXMgbWlzdGFrZS4NCj4+PiBN
+eSBnb2FsIHdhcyB0byB1bmlmeSB0aGUgdHdvIEdVSUQgdHlwZXMgd2UgaGFkIGluIGdydWIgYnV0
+IEkgbWlzc2VkIHRoZQ0KPj4+IGZhY3QgdGhhdCBpbiBteSAic29sdXRpb24iIHRoZSBhbGlnbm1l
+bnRzIGFyZSBub3QgY29ycmVjdCBpbiBhbGwgY2FzZXMuDQo+Pj4NCj4+PiBUaGUgcXVpY2tlc3Qg
+d2F5IG91dCBjb3VsZCBiZSB0byByZXZlcnQgdGhlIEdVSUQgdW5pZmljYXRpb24gYW5kIHByaW50
+Zg0KPj4+IGZvcm1hdCBzcGVjaWZpZXIgY29tbWl0czoNCj4+Pg0KPj4+IDZhZDExNmU1ZiBndWlk
+OiBNYWtlIHVzZSBvZiBHVUlEIHByaW50ZiBmb3JtYXQgc3BlY2lmaWVyDQo+Pj4gZjgyZGJmMmJk
+IGtlcm4vbWlzYzogQWRkIGEgZm9ybWF0IHNwZWNpZmllciBHVUlEcw0KPj4+IDA2ZWRkNDBkYiBn
+dWlkOiBVbmlmeSBHVUlEIHR5cGVzDQo+Pj4NCj4+PiBBbmQgdXNlIHRoZSBleHBsaWNpdCwgbG9u
+Zy13aW5kZWQgZm9ybWF0IHN0cmluZyBmb3IgcHJpbnRpbmcgdGhlIEdVSUQNCj4+PiBpbiB0aGUg
+YmxpIG1vZHVsZSBpbnN0ZWFkIChhZGRlZCBpbiB0aGUgY29tbWl0cyBmb2xsb3dpbmcgdGhvc2Up
+Lg0KPj4+DQo+Pj4gSSBhbSBvcGVuIHRvIHN1Z2dlc3Rpb25zIC8gY29tbWVudHMuDQo+Pg0KPj4g
+QWRyaWFuLCBjb3VsZCB5b3UgY2hlY2sgd2hhdCB3aWxsIGhhcHBlbiB3aGVuIHlvdSBhZGQgYWxp
+Z25tZW50IHRvIHRoZQ0KPj4gZ3J1Yl9ndWlkX3QgYXMgaXQgd2FzIHN1Z2dlc3RlZCBieSBGcmFu
+ayBoZXJlIFsyXT8NCj4+DQo+PiBQZXJzb25hbGx5IEkgd291bGQgYXZvaWQgYWRkaW5nIGFub3Ro
+ZXIgR1VJRCB0eXBlIHdpdGgganVzdCBhbGlnbm1lbnQNCj4+IHJlcXVpcmVtZW50IGFzIHRoZSBk
+aWZmZXJlbmNlLiBNYWtpbmcgb25lIEdVSUQgdHlwZSB3aXRoIGFsd2F5cyBlbmZvcmNlZA0KPj4g
+YWxpZ25tZW50IHNob3VsZCBub3QgY29zdCB1cyBhIGxvdC4gT3Igd2UgY2FuIGVuZm9yY2UgYWxp
+Z25tZW50IG9uIEVGSQ0KPj4gcGxhdGZvcm1zIG9ubHkuDQo+DQo+IE15IEl0YW5pdW0gaGFyZHdh
+cmUgaXMgbm90IGF2YWlsYWJsZSBmb3IgYm9vdGxvYWRlciB0ZXN0cyBhdCB0aGUgbW9tZW50LCBz
+byBJIHdvdWxkDQo+IGxpa2UgdG8gYXNrIFBlZHJvIE1pZ3VlbCBKdXN0byBvciBGcmFuayBTY2hl
+aW5lciB0byB0ZXN0IHRoZSBwcm9wb3NlZCBmaXguDQoNCg0KVGhlIHJlYXNvbiB0aGF0IGJlZm9y
+ZSB0aGlzIHVuaWZpY2F0aW9uIHRoZXJlIHdlcmUgYSBwYWNrZWQgYW5kIGFsaWduZWQgdHlwZXMg
+c3VnZ2VzdCB0aGF0IHRoZSBwYWNrZWQgdHlwZSB3YXMgbmVjZXNzYXJ5IGluIHNvbWUgY2FzZXMu
+IEZyYW5rIGhhZCBzaGFyZWQgdGhlIGNvbmNlcm4gYWdhaW5zdCBoaXMgb3duIHN1Z2dlc3Rpb24g
+dGhhdCBjaGFuZ2luZyB0aGUgdW5pZmllZCB0eXBlIHRvIGJlIGFsaWduZWQgKGFzIG9wcG9zaXRl
+IHRvIHBhY2tlZCkgd291bGQgbGlrZWx5IHJlZ3Jlc3MgdGhlIGNhc2VzIHdoZXJlIHRoZSBwYWNr
+ZWQgbWlnaHQgYmUgbmVlZGVkL2V4cGVjdGVkLg0KDQpKdXN0IGZvciBraWNrcywgSSBnYXZlIGl0
+IGEgdHJ5Og0KDQpgYGANCmRpZmYgLS1naXQgYS9pbmNsdWRlL2dydWIvdHlwZXMuaCBiL2luY2x1
+ZGUvZ3J1Yi90eXBlcy5oDQppbmRleCAwZDk2MDA2ZmUuLmZmNDE1Yzk3MCAxMDA2NDQNCi0tLSBh
+L2luY2x1ZGUvZ3J1Yi90eXBlcy5oDQorKysgYi9pbmNsdWRlL2dydWIvdHlwZXMuaA0KQEAgLTM3
+Niw3ICszNzYsNyBAQCBzdHJ1Y3QgZ3J1Yl9ndWlkDQogICBncnViX3VpbnQxNl90IGRhdGEyOw0K
+ICAgZ3J1Yl91aW50MTZfdCBkYXRhMzsNCiAgIGdydWJfdWludDhfdCBkYXRhNFs4XTsNCi19IEdS
+VUJfUEFDS0VEOw0KK30gX19hdHRyaWJ1dGVfXyAoKGFsaWduZWQoOCkpKTsNCiB0eXBlZGVmIHN0
+cnVjdCBncnViX2d1aWQgZ3J1Yl9ndWlkX3Q7DQoNCiAjZW5kaWYgLyogISBHUlVCX1RZUEVTX0hF
+QURFUiAqLw0KYGBgDQoNCkFzIGh5cG90aGVzaXplZCwgdGhlcmUgYXJlIHBsYWNlcyB3aGVyZSB0
+aGVzZSBzdHJ1Y3RzIChub3cgdW5pZmllZCkgYXJlIGV4cGVjdGVkIHRvIGJlIHBhY2tlZCwgbWVh
+bmluZyB0byBoYXZlIGFuIGFsaWdubWVudCBvZiAxIChldmVuIHNtYWxsZXIgdGhhbiB0aGUgbmF0
+dXJhbCBhbGlnbm1lbnQgb2YgaXRzIGxhcmdlciBtZW1iZXIpLg0KDQpPbmUgb2YgdGhlIGNhc2Vz
+IHdoZXJlIHRoZSBkZXBlbmRlbmN5IGlzIHByZXNlbnQgaXMgaW4gdGhlIGdydWJfZ3B0X3BhcnRl
+bnRyeSBzdHJ1Y3R1cmUuIFRoaXMgc3RydWN0dXJlIGlzIHBhY2tlZCBhbmQgaW5jbHVkZXMgYSBH
+VUlEIGZpZWxkLiBPbmUgc3RydWN0IG9mIGFuIGVuZm9yY2VkIGFsaWdubWVudCDigJlu4oCZIGNh
+bm5vdCBob3N0IGEgbWVtYmVyIHdpdGggZW5mb3JjZWQgYWxpZ25tZW50IOKAmG3igJkgd2hlcmUg
+bSA+IG4uIFRodXMsIGFuIDggYnl0ZSBhbGlnbmVkIGdydWJfZ3VpZCBjYW5ub3QgYmUgaG9zdGVk
+IGluc2lkZSBhIDEgYnl0ZSBhbGlnbmVkIGdydWJfZ3B0X3BhcnRlbnRyeToNCg0KDQpncnViX2dw
+dF9wYXJ0ZW50cnkgZG9lc24ndCBuZWVkDQoNCkdSVUJfUEFDS0VELiBUbyBiZSBvbiBhIHNhZmUg
+c2lkZSB3ZSBjYW4NCg0KYWRkIGNvbXBpbGUgdGltZSBhc3NlcnQgb24gaXRzIHNpemUNCg0KDQpg
+YGANCkluIGZpbGUgaW5jbHVkZWQgZnJvbSBncnViLWNvcmUvZGlzay9sZG0uYzoyNjoNCi4vaW5j
+bHVkZS9ncnViL2dwdF9wYXJ0aXRpb24uaDo3MDoxOiBlcnJvcjogYWxpZ25tZW50IDEgb2Yg4oCY
+c3RydWN0IGdydWJfZ3B0X3BhcnRlbnRyeeKAmSBpcyBsZXNzIHRoYW4gOCBbLVdlcnJvcj1wYWNr
+ZWQtbm90LWFsaWduZWRdDQogICA3MCB8IH0gR1JVQl9QQUNLRUQ7DQogICAgICB8IF4NCi4vaW5j
+bHVkZS9ncnViL2dwdF9wYXJ0aXRpb24uaDo3MDoxOiBlcnJvcjogYWxpZ25tZW50IDEgb2Yg4oCY
+c3RydWN0IGdydWJfZ3B0X3BhcnRlbnRyeeKAmSBpcyBsZXNzIHRoYW4gOCBbLVdlcnJvcj1wYWNr
+ZWQtbm90LWFsaWduZWRdDQpgYGANCg0KTm93LCB3ZSBjb3VsZCBnbyB0aGlzIHJhYmJpdCBob2xl
+IG9uIGFuZCB0cnkgdG8gaGFjayBncnViX2dwdF9wYXJ0ZW50cnksIG9yIHNwZWNpYWwtY2FzZSB0
+aGUgR1VJRCBpbnNpZGUgZ3J1Yl9ncHRfcGFydGVudHJ5IHRvIGJlIHBhY2tlZOKApiBidXQgYXQg
+d2hpY2ggcG9pbnQgd2lsbCBJIGp1c3QgZW5kIHVwIHdpdGggdGhlIHRoaW5nIHdlIHdlcmUgdHJ5
+aW5nIHRvIGF2b2lkOiBtb3JlIHRoYW4gb25lIGRlZmluaXRpb24gb2YgR1VJRD8NCg0KPg0KPiBU
+aGFua3MsDQo+IEFkcmlhbg0KPg0KPiAtLQ0KPiAuJydgLiAgSm9obiBQYXVsIEFkcmlhbiBHbGF1
+Yml0eg0KPiA6IDonIDogIERlYmlhbiBEZXZlbG9wZXINCj4gYC4gYCcgICBQaHlzaWNpc3QNCj4g
+IGAtICAgIEdQRzogNjJGRiA4QTc1IDg0RTAgMjk1NiA5NTQ2ICAwMDA2IDc0MjYgM0IzNyBGNUI1
+IEY5MTMNCg0KPDAwMDItTWFyay1ncnViX2dwdF9wYXJ0ZW50cnktYXMtYWxpZ25lZC10by04LWJ5
+dGVzLnBhdGNoPg0KPDAwMDEtQWRkLW1pc3Npbmctc3RhdGljLXF1YWxpZmllci5wYXRjaD4NCjww
+MDA0LUFkZC1jb21waWxlLXRpbWUtYXNzZXJ0cy1mb3ItZ3VpZC1hbmQtZ3B0X3BhcnRlbnRyeS0u
+cGF0Y2g+DQo8MDAwMy1TcGxpdC1hbGlnbmVkLWFuZC1wYWNrZWQtZ3VpZHMucGF0Y2g+DQo8MDAw
+NS1GaXgtdHlwby5wYXRjaD4NCg0K
 
-Le lun. 14 ao=C3=BBt 2023, 13:07, Pedro Miguel Justo <pmsjt@texair.net> a =
-=C3=A9crit :
+--_000_DCF81D4AD27242E197DC3EFE64B1C173texairnet_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
 
->
-> Hi Vladimir.
->
-> I got a conplict while applying 0003. Out of expedience, instead of me
-> trying to resolve the conflict, can you just share your baseline commit#
-> over which these will apply cleanly?
->
-> ```
-> pmsjt@itanium:~/grub$ patch -p1 <
-> ../0001-Add-missing-static-qualifier.patch
-> patching file grub-core/commands/efi/lsefi.c
-> pmsjt@itanium:~/grub$ patch -p1 <
-> ../0002-Mark-grub_gpt_partentry-as-aligned-to-8-bytes.patch
-> patching file include/grub/gpt_partition.h
-> Hunk #1 succeeded at 67 (offset -7 lines).
-> pmsjt@itanium:~/grub$ patch -p1 <
-> ../0003-Split-aligned-and-packed-guids.patch
-> patching file grub-core/commands/efi/lsefi.c
-> patching file grub-core/efiemu/runtime/efiemu.c
-> patching file grub-core/kern/efi/efi.c
-> Hunk #1 FAILED at 1039.
-> 1 out of 1 hunk FAILED -- saving rejects to file
-> grub-core/kern/efi/efi.c.rej
-> patching file grub-core/kern/misc.c
-> patching file grub-core/loader/i386/xnu.c
-> patching file include/grub/efi/api.h
-> patching file include/grub/efiemu/efiemu.h
-> patching file include/grub/efiemu/runtime.h
-> patching file include/grub/types.h
-> ```
->
->
->
-> On Aug 14, 2023, at 03:26, Pedro Miguel Justo <pmsjt@texair.net> wrote:
->
-> Hi Vladimir.
->
-> Thanks for the analysis and for providing the candidate patches. I'll be
-> away from my computer for a couple of days but will give it a try as soon
-> as I can find a sliver of time.
->
-> Pedro
->
-> On Aug 13, 2023, at 08:47, Vladimir 'phcoder' Serbinenko <
-> phcoder@gmail.com> wrote:
->
-> =EF=BB=BF
-> Full analysis: gpt_partentry can be marked as aligned8. But following are
-> problem:
-> * protocols_per_handle may return unaligned guids
-> * configuration_tables array may be unaligned. On efi32 every entry is 20
-> bytes, so guids can't be 8-byte aligned
-> * The worst offender is device path as it's packed, unpredictable and
-> contains uuids.
-> * Efiemu gets guid as argument and probably should be able to handle
-> unaligned case. So far it's x86 only and we have no mmx and co so it's no=
-t
-> a problem right now unless we enable ubsan.
-> All in all we do need packed guid type unless those are resolved. I attac=
-h
-> patches for testing. If they work, I'll rearrange them a bit
->
-> Le dim. 13 ao=C3=BBt 2023, 05:27, Vladimir 'phcoder' Serbinenko <
-> phcoder@gmail.com> a =C3=A9crit :
->
->>
->>
->> Le dim. 13 ao=C3=BBt 2023, 00:57, Pedro Miguel Justo <pmsjt@texair.net> =
-a
->> =C3=A9crit :
->>
->>>
->>>
->>> > On Aug 12, 2023, at 11:04, John Paul Adrian Glaubitz <
->>> glaubitz@physik.fu-berlin.de> wrote:
->>> >
->>> > Hi Daniel!
->>> >
->>> > On Fri, 2023-08-11 at 17:31 +0200, Daniel Kiper wrote:
->>> >> On Fri, Aug 11, 2023 at 04:10:14AM -0700, Oliver Steffen wrote:
->>> >>> Quoting John Paul Adrian Glaubitz (2023-08-11 10:32:17)
->>> >>>> Hi Oliver!
->>> >>>>
->>> >>>> On Fri, 2023-05-26 at 13:35 +0200, Oliver Steffen wrote:
->>> >>>>> There are 3 implementations of a GUID in Grub. Replace them with =
-a
->>> >>>>> common one, placed in types.h.
->>> >>>>>
->>> >>>>> It uses the "packed" flavor of the GUID structs, the alignment
->>> attribute
->>> >>>>> is dropped, since it is not required.
->>> >>>>>
->>> >>>>> Signed-off-by: Oliver Steffen <osteffen@redhat.com>
->>> >>>>> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
->>> >>
->>> >> [...]
->>> >>
->>> >>>> According to [1], this change broke GRUB on ia64:
->>> >>>>
->>> >>>> Welcome to GRUB!
->>> >>>>
->>> >>>> 7 0 0x00006B 0x000000000000001E unexpected trap
->>> >>>> 7 0 0x000066 0x000000000000001E trap taken, number in ext PE
->>> >>>> 7 0 0x00003C 0x0000000000005A00 trap taken, offset in ext PE
->>> >>>>
->>> >>>> I assume this is because of the strict alignment requirements on
->>> ia64.
->>> >>>>
->>> >>>> Could you have a look?
->>> >>>
->>> >>> I am very sorry for this mistake.
->>> >>> My goal was to unify the two GUID types we had in grub but I missed
->>> the
->>> >>> fact that in my "solution" the alignments are not correct in all
->>> cases.
->>> >>>
->>> >>> The quickest way out could be to revert the GUID unification and
->>> printf
->>> >>> format specifier commits:
->>> >>>
->>> >>> 6ad116e5f guid: Make use of GUID printf format specifier
->>> >>> f82dbf2bd kern/misc: Add a format specifier GUIDs
->>> >>> 06edd40db guid: Unify GUID types
->>> >>>
->>> >>> And use the explicit, long-winded format string for printing the GU=
-ID
->>> >>> in the bli module instead (added in the commits following those).
->>> >>>
->>> >>> I am open to suggestions / comments.
->>> >>
->>> >> Adrian, could you check what will happen when you add alignment to t=
-he
->>> >> grub_guid_t as it was suggested by Frank here [2]?
->>> >>
->>> >> Personally I would avoid adding another GUID type with just alignmen=
-t
->>> >> requirement as the difference. Making one GUID type with always
->>> enforced
->>> >> alignment should not cost us a lot. Or we can enforce alignment on E=
-FI
->>> >> platforms only.
->>> >
->>> > My Itanium hardware is not available for bootloader tests at the
->>> moment, so I would
->>> > like to ask Pedro Miguel Justo or Frank Scheiner to test the proposed
->>> fix.
->>>
->>>
->>> The reason that before this unification there were a packed and aligned
->>> types suggest that the packed type was necessary in some cases. Frank h=
-ad
->>> shared the concern against his own suggestion that changing the unified
->>> type to be aligned (as opposite to packed) would likely regress the cas=
-es
->>> where the packed might be needed/expected.
->>>
->>> Just for kicks, I gave it a try:
->>>
->>> ```
->>> diff --git a/include/grub/types.h b/include/grub/types.h
->>> index 0d96006fe..ff415c970 100644
->>> --- a/include/grub/types.h
->>> +++ b/include/grub/types.h
->>> @@ -376,7 +376,7 @@ struct grub_guid
->>>    grub_uint16_t data2;
->>>    grub_uint16_t data3;
->>>    grub_uint8_t data4[8];
->>> -} GRUB_PACKED;
->>> +} __attribute__ ((aligned(8)));
->>>  typedef struct grub_guid grub_guid_t;
->>>
->>>  #endif /* ! GRUB_TYPES_HEADER */
->>> ```
->>>
->>> As hypothesized, there are places where these structs (now unified) are
->>> expected to be packed, meaning to have an alignment of 1 (even smaller =
-than
->>> the natural alignment of its larger member).
->>>
->>> One of the cases where the dependency is present is in the
->>> grub_gpt_partentry structure. This structure is packed and includes a G=
-UID
->>> field. One struct of an enforced alignment =E2=80=99n=E2=80=99 cannot h=
-ost a member with
->>> enforced alignment =E2=80=98m=E2=80=99 where m > n. Thus, an 8 byte ali=
-gned grub_guid
->>> cannot be hosted inside a 1 byte aligned grub_gpt_partentry:
->>>
->>
->> grub_gpt_partentry doesn't need
->>
->> GRUB_PACKED. To be on a safe side we can
->>
->> add compile time assert on its size
->>
->>
->>
->>> ```
->>> In file included from grub-core/disk/ldm.c:26:
->>> ./include/grub/gpt_partition.h:70:1: error: alignment 1 of =E2=80=98str=
-uct
->>> grub_gpt_partentry=E2=80=99 is less than 8 [-Werror=3Dpacked-not-aligne=
-d]
->>>    70 | } GRUB_PACKED;
->>>       | ^
->>> ./include/grub/gpt_partition.h:70:1: error: alignment 1 of =E2=80=98str=
-uct
->>> grub_gpt_partentry=E2=80=99 is less than 8 [-Werror=3Dpacked-not-aligne=
-d]
->>> ```
->>>
->>> Now, we could go this rabbit hole on and try to hack grub_gpt_partentry=
-,
->>> or special-case the GUID inside grub_gpt_partentry to be packed=E2=80=
-=A6 but at
->>> which point will I just end up with the thing we were trying to avoid: =
-more
->>> than one definition of GUID?
->>>
->>> >
->>> > Thanks,
->>> > Adrian
->>> >
->>> > --
->>> > .''`.  John Paul Adrian Glaubitz
->>> > : :' :  Debian Developer
->>> > `. `'   Physicist
->>> >  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
->>>
->>> <0002-Mark-grub_gpt_partentry-as-aligned-to-8-bytes.patch>
-> <0001-Add-missing-static-qualifier.patch>
-> <0004-Add-compile-time-asserts-for-guid-and-gpt_partentry-.patch>
-> <0003-Split-aligned-and-packed-guids.patch>
-> <0005-Fix-typo.patch>
->
->
->
+PGh0bWw+DQo8aGVhZD4NCjxtZXRhIGh0dHAtZXF1aXY9IkNvbnRlbnQtVHlwZSIgY29udGVudD0i
+dGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04Ij4NCjwvaGVhZD4NCjxib2R5IGRpcj0iYXV0byI+DQo8
+ZGl2IGRpcj0ibHRyIj48L2Rpdj4NCjxkaXYgZGlyPSJsdHIiPlBlcmZlY3QhIFRoYW5rIHlvdS48
+L2Rpdj4NCjxkaXYgZGlyPSJsdHIiPjxicj4NCjxibG9ja3F1b3RlIHR5cGU9ImNpdGUiPk9uIEF1
+ZyAxNCwgMjAyMywgYXQgMTI6NTYsIFZsYWRpbWlyICdwaGNvZGVyJyBTZXJiaW5lbmtvICZsdDtw
+aGNvZGVyQGdtYWlsLmNvbSZndDsgd3JvdGU6PGJyPg0KPGJyPg0KPC9ibG9ja3F1b3RlPg0KPC9k
+aXY+DQo8YmxvY2txdW90ZSB0eXBlPSJjaXRlIj4NCjxkaXYgZGlyPSJsdHIiPu+7vw0KPGRpdiBk
+aXI9ImF1dG8iPkkgdXBsb2FkZWQgdGhlIGVudGlyZSBicmFuY2ggKHBhdGNoZXMpIHRvIG15IEdp
+dEh1YiBjb3B5OiZuYnNwOzxhIGhyZWY9Imh0dHBzOi8vZ2l0aHViLmNvbS9waGNvZGVyL0dSVUIv
+dHJlZS9yYjEiPmh0dHBzOi8vZ2l0aHViLmNvbS9waGNvZGVyL0dSVUIvdHJlZS9yYjE8L2E+PC9k
+aXY+DQo8YnI+DQo8ZGl2IGNsYXNzPSJnbWFpbF9xdW90ZSI+DQo8ZGl2IGRpcj0ibHRyIiBjbGFz
+cz0iZ21haWxfYXR0ciI+TGUgbHVuLiAxNCBhb8O7dCAyMDIzLCAxMzowNywgUGVkcm8gTWlndWVs
+IEp1c3RvICZsdDs8YSBocmVmPSJtYWlsdG86cG1zanRAdGV4YWlyLm5ldCI+cG1zanRAdGV4YWly
+Lm5ldDwvYT4mZ3Q7IGEgw6ljcml0Jm5ic3A7Ojxicj4NCjwvZGl2Pg0KPGJsb2NrcXVvdGUgY2xh
+c3M9ImdtYWlsX3F1b3RlIiBzdHlsZT0ibWFyZ2luOjAgMCAwIC44ZXg7Ym9yZGVyLWxlZnQ6MXB4
+ICNjY2Mgc29saWQ7cGFkZGluZy1sZWZ0OjFleCI+DQo8ZGl2IHN0eWxlPSJsaW5lLWJyZWFrOmFm
+dGVyLXdoaXRlLXNwYWNlIj4NCjxkaXY+PGJyPg0KPC9kaXY+DQpIaSBWbGFkaW1pci4NCjxkaXY+
+PGJyPg0KPC9kaXY+DQo8ZGl2PkkgZ290IGEgY29ucGxpY3Qgd2hpbGUgYXBwbHlpbmcgMDAwMy4g
+T3V0IG9mIGV4cGVkaWVuY2UsIGluc3RlYWQgb2YgbWUgdHJ5aW5nIHRvIHJlc29sdmUgdGhlIGNv
+bmZsaWN0LCBjYW4geW91IGp1c3Qgc2hhcmUgeW91ciBiYXNlbGluZSBjb21taXQjIG92ZXIgd2hp
+Y2ggdGhlc2Ugd2lsbCBhcHBseSBjbGVhbmx5PzwvZGl2Pg0KPGRpdj48YnI+DQo8L2Rpdj4NCjxk
+aXY+YGBgPC9kaXY+DQo8ZGl2Pg0KPGRpdj5wbXNqdEBpdGFuaXVtOn4vZ3J1YiQgcGF0Y2ggLXAx
+ICZsdDsgLi4vMDAwMS1BZGQtbWlzc2luZy1zdGF0aWMtcXVhbGlmaWVyLnBhdGNoJm5ic3A7PC9k
+aXY+DQo8ZGl2PnBhdGNoaW5nIGZpbGUgZ3J1Yi1jb3JlL2NvbW1hbmRzL2VmaS9sc2VmaS5jPC9k
+aXY+DQo8ZGl2PnBtc2p0QGl0YW5pdW06fi9ncnViJCBwYXRjaCAtcDEgJmx0OyAuLi8wMDAyLU1h
+cmstZ3J1Yl9ncHRfcGFydGVudHJ5LWFzLWFsaWduZWQtdG8tOC1ieXRlcy5wYXRjaCZuYnNwOzwv
+ZGl2Pg0KPGRpdj5wYXRjaGluZyBmaWxlIGluY2x1ZGUvZ3J1Yi9ncHRfcGFydGl0aW9uLmg8L2Rp
+dj4NCjxkaXY+SHVuayAjMSBzdWNjZWVkZWQgYXQgNjcgKG9mZnNldCAtNyBsaW5lcykuPC9kaXY+
+DQo8ZGl2PnBtc2p0QGl0YW5pdW06fi9ncnViJCBwYXRjaCAtcDEgJmx0OyAuLi8wMDAzLVNwbGl0
+LWFsaWduZWQtYW5kLXBhY2tlZC1ndWlkcy5wYXRjaCZuYnNwOzwvZGl2Pg0KPGRpdj5wYXRjaGlu
+ZyBmaWxlIGdydWItY29yZS9jb21tYW5kcy9lZmkvbHNlZmkuYzwvZGl2Pg0KPGRpdj5wYXRjaGlu
+ZyBmaWxlIGdydWItY29yZS9lZmllbXUvcnVudGltZS9lZmllbXUuYzwvZGl2Pg0KPGRpdj5wYXRj
+aGluZyBmaWxlIGdydWItY29yZS9rZXJuL2VmaS9lZmkuYzwvZGl2Pg0KPGRpdj5IdW5rICMxIEZB
+SUxFRCBhdCAxMDM5LjwvZGl2Pg0KPGRpdj4xIG91dCBvZiAxIGh1bmsgRkFJTEVEIC0tIHNhdmlu
+ZyByZWplY3RzIHRvIGZpbGUgZ3J1Yi1jb3JlL2tlcm4vZWZpL2VmaS5jLnJlajwvZGl2Pg0KPGRp
+dj5wYXRjaGluZyBmaWxlIGdydWItY29yZS9rZXJuL21pc2MuYzwvZGl2Pg0KPGRpdj5wYXRjaGlu
+ZyBmaWxlIGdydWItY29yZS9sb2FkZXIvaTM4Ni94bnUuYzwvZGl2Pg0KPGRpdj5wYXRjaGluZyBm
+aWxlIGluY2x1ZGUvZ3J1Yi9lZmkvYXBpLmg8L2Rpdj4NCjxkaXY+cGF0Y2hpbmcgZmlsZSBpbmNs
+dWRlL2dydWIvZWZpZW11L2VmaWVtdS5oPC9kaXY+DQo8ZGl2PnBhdGNoaW5nIGZpbGUgaW5jbHVk
+ZS9ncnViL2VmaWVtdS9ydW50aW1lLmg8L2Rpdj4NCjxkaXY+cGF0Y2hpbmcgZmlsZSBpbmNsdWRl
+L2dydWIvdHlwZXMuaDwvZGl2Pg0KPGRpdj5gYGA8L2Rpdj4NCjxkaXY+PGJyPg0KPC9kaXY+DQo8
+ZGl2Pjxicj4NCjwvZGl2Pg0KPGRpdj48YnI+DQo8YmxvY2txdW90ZSB0eXBlPSJjaXRlIj4NCjxk
+aXY+T24gQXVnIDE0LCAyMDIzLCBhdCAwMzoyNiwgUGVkcm8gTWlndWVsIEp1c3RvICZsdDs8YSBo
+cmVmPSJtYWlsdG86cG1zanRAdGV4YWlyLm5ldCIgdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9yZWZl
+cnJlciI+cG1zanRAdGV4YWlyLm5ldDwvYT4mZ3Q7IHdyb3RlOjwvZGl2Pg0KPGJyPg0KPGRpdj4N
+CjxkaXYgZGlyPSJhdXRvIj4NCjxkaXYgZGlyPSJsdHIiPjwvZGl2Pg0KPGRpdiBkaXI9Imx0ciI+
+SGkgVmxhZGltaXIuPC9kaXY+DQo8ZGl2IGRpcj0ibHRyIj48YnI+DQo8L2Rpdj4NCjxkaXYgZGly
+PSJsdHIiPlRoYW5rcyBmb3IgdGhlIGFuYWx5c2lzIGFuZCBmb3IgcHJvdmlkaW5nIHRoZSBjYW5k
+aWRhdGUgcGF0Y2hlcy4gSSdsbCBiZSBhd2F5IGZyb20gbXkgY29tcHV0ZXIgZm9yIGEgY291cGxl
+IG9mIGRheXMgYnV0IHdpbGwgZ2l2ZSBpdCBhIHRyeSBhcyBzb29uIGFzIEkgY2FuIGZpbmQgYSBz
+bGl2ZXIgb2YgdGltZS48L2Rpdj4NCjxkaXYgZGlyPSJsdHIiPjxicj4NCjwvZGl2Pg0KPGRpdiBk
+aXI9Imx0ciI+UGVkcm88L2Rpdj4NCjxkaXYgZGlyPSJsdHIiPjxicj4NCjxibG9ja3F1b3RlIHR5
+cGU9ImNpdGUiPk9uIEF1ZyAxMywgMjAyMywgYXQgMDg6NDcsIFZsYWRpbWlyICdwaGNvZGVyJyBT
+ZXJiaW5lbmtvICZsdDs8YSBocmVmPSJtYWlsdG86cGhjb2RlckBnbWFpbC5jb20iIHRhcmdldD0i
+X2JsYW5rIiByZWw9Im5vcmVmZXJyZXIiPnBoY29kZXJAZ21haWwuY29tPC9hPiZndDsgd3JvdGU6
+PGJyPg0KPGJyPg0KPC9ibG9ja3F1b3RlPg0KPC9kaXY+DQo8YmxvY2txdW90ZSB0eXBlPSJjaXRl
+Ij4NCjxkaXYgZGlyPSJsdHIiPu+7vw0KPGRpdiBkaXI9ImF1dG8iPkZ1bGwgYW5hbHlzaXM6IGdw
+dF9wYXJ0ZW50cnkgY2FuIGJlIG1hcmtlZCBhcyBhbGlnbmVkOC4gQnV0IGZvbGxvd2luZyBhcmUg
+cHJvYmxlbToNCjxkaXYgZGlyPSJhdXRvIj4qIHByb3RvY29sc19wZXJfaGFuZGxlIG1heSByZXR1
+cm4gdW5hbGlnbmVkIGd1aWRzPC9kaXY+DQo8ZGl2IGRpcj0iYXV0byI+KiBjb25maWd1cmF0aW9u
+X3RhYmxlcyBhcnJheSBtYXkgYmUgdW5hbGlnbmVkLiBPbiBlZmkzMiBldmVyeSBlbnRyeSBpcyAy
+MCBieXRlcywgc28gZ3VpZHMgY2FuJ3QgYmUgOC1ieXRlIGFsaWduZWQ8L2Rpdj4NCjxkaXYgZGly
+PSJhdXRvIj4qIFRoZSB3b3JzdCBvZmZlbmRlciBpcyBkZXZpY2UgcGF0aCBhcyBpdCdzIHBhY2tl
+ZCwgdW5wcmVkaWN0YWJsZSBhbmQgY29udGFpbnMgdXVpZHMuPC9kaXY+DQo8ZGl2IGRpcj0iYXV0
+byI+KiBFZmllbXUgZ2V0cyBndWlkIGFzIGFyZ3VtZW50IGFuZCBwcm9iYWJseSBzaG91bGQgYmUg
+YWJsZSB0byBoYW5kbGUgdW5hbGlnbmVkIGNhc2UuIFNvIGZhciBpdCdzIHg4NiBvbmx5IGFuZCB3
+ZSBoYXZlIG5vIG1teCBhbmQgY28gc28gaXQncyBub3QgYSBwcm9ibGVtIHJpZ2h0IG5vdyB1bmxl
+c3Mgd2UgZW5hYmxlIHVic2FuLjwvZGl2Pg0KPGRpdiBkaXI9ImF1dG8iPkFsbCBpbiBhbGwgd2Ug
+ZG8gbmVlZCBwYWNrZWQgZ3VpZCB0eXBlIHVubGVzcyB0aG9zZSBhcmUgcmVzb2x2ZWQuIEkgYXR0
+YWNoIHBhdGNoZXMgZm9yIHRlc3RpbmcuIElmIHRoZXkgd29yaywgSSdsbCByZWFycmFuZ2UgdGhl
+bSBhIGJpdDwvZGl2Pg0KPC9kaXY+DQo8YnI+DQo8ZGl2IGNsYXNzPSJnbWFpbF9xdW90ZSI+DQo8
+ZGl2IGRpcj0ibHRyIiBjbGFzcz0iZ21haWxfYXR0ciI+TGUgZGltLiAxMyBhb8O7dCAyMDIzLCAw
+NToyNywgVmxhZGltaXIgJ3BoY29kZXInIFNlcmJpbmVua28gJmx0OzxhIGhyZWY9Im1haWx0bzpw
+aGNvZGVyQGdtYWlsLmNvbSIgdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9yZWZlcnJlciI+cGhjb2Rl
+ckBnbWFpbC5jb208L2E+Jmd0OyBhIMOpY3JpdCZuYnNwOzo8YnI+DQo8L2Rpdj4NCjxibG9ja3F1
+b3RlIGNsYXNzPSJnbWFpbF9xdW90ZSIgc3R5bGU9Im1hcmdpbjowIDAgMCAuOGV4O2JvcmRlci1s
+ZWZ0OjFweCAjY2NjIHNvbGlkO3BhZGRpbmctbGVmdDoxZXgiPg0KPGRpdiBkaXI9ImF1dG8iPg0K
+PGRpdj48YnI+DQo8YnI+DQo8ZGl2IGNsYXNzPSJnbWFpbF9xdW90ZSI+DQo8ZGl2IGRpcj0ibHRy
+IiBjbGFzcz0iZ21haWxfYXR0ciI+TGUgZGltLiAxMyBhb8O7dCAyMDIzLCAwMDo1NywgUGVkcm8g
+TWlndWVsIEp1c3RvICZsdDs8YSBocmVmPSJtYWlsdG86cG1zanRAdGV4YWlyLm5ldCIgcmVsPSJu
+b3JlZmVycmVyIG5vcmVmZXJyZXIiIHRhcmdldD0iX2JsYW5rIj5wbXNqdEB0ZXhhaXIubmV0PC9h
+PiZndDsgYSDDqWNyaXQmbmJzcDs6PGJyPg0KPC9kaXY+DQo8YmxvY2txdW90ZSBjbGFzcz0iZ21h
+aWxfcXVvdGUiIHN0eWxlPSJtYXJnaW46MCAwIDAgLjhleDtib3JkZXItbGVmdDoxcHggI2NjYyBz
+b2xpZDtwYWRkaW5nLWxlZnQ6MWV4Ij4NCjxicj4NCjxicj4NCiZndDsgT24gQXVnIDEyLCAyMDIz
+LCBhdCAxMTowNCwgSm9obiBQYXVsIEFkcmlhbiBHbGF1Yml0eiAmbHQ7PGEgaHJlZj0ibWFpbHRv
+OmdsYXViaXR6QHBoeXNpay5mdS1iZXJsaW4uZGUiIHJlbD0ibm9yZWZlcnJlciBub3JlZmVycmVy
+IG5vcmVmZXJyZXIiIHRhcmdldD0iX2JsYW5rIj5nbGF1Yml0ekBwaHlzaWsuZnUtYmVybGluLmRl
+PC9hPiZndDsgd3JvdGU6PGJyPg0KJmd0OyA8YnI+DQomZ3Q7IEhpIERhbmllbCE8YnI+DQomZ3Q7
+IDxicj4NCiZndDsgT24gRnJpLCAyMDIzLTA4LTExIGF0IDE3OjMxICswMjAwLCBEYW5pZWwgS2lw
+ZXIgd3JvdGU6PGJyPg0KJmd0OyZndDsgT24gRnJpLCBBdWcgMTEsIDIwMjMgYXQgMDQ6MTA6MTRB
+TSAtMDcwMCwgT2xpdmVyIFN0ZWZmZW4gd3JvdGU6PGJyPg0KJmd0OyZndDsmZ3Q7IFF1b3Rpbmcg
+Sm9obiBQYXVsIEFkcmlhbiBHbGF1Yml0eiAoMjAyMy0wOC0xMSAxMDozMjoxNyk8YnI+DQomZ3Q7
+Jmd0OyZndDsmZ3Q7IEhpIE9saXZlciE8YnI+DQomZ3Q7Jmd0OyZndDsmZ3Q7IDxicj4NCiZndDsm
+Z3Q7Jmd0OyZndDsgT24gRnJpLCAyMDIzLTA1LTI2IGF0IDEzOjM1ICswMjAwLCBPbGl2ZXIgU3Rl
+ZmZlbiB3cm90ZTo8YnI+DQomZ3Q7Jmd0OyZndDsmZ3Q7Jmd0OyBUaGVyZSBhcmUgMyBpbXBsZW1l
+bnRhdGlvbnMgb2YgYSBHVUlEIGluIEdydWIuIFJlcGxhY2UgdGhlbSB3aXRoIGE8YnI+DQomZ3Q7
+Jmd0OyZndDsmZ3Q7Jmd0OyBjb21tb24gb25lLCBwbGFjZWQgaW4gdHlwZXMuaC48YnI+DQomZ3Q7
+Jmd0OyZndDsmZ3Q7Jmd0OyA8YnI+DQomZ3Q7Jmd0OyZndDsmZ3Q7Jmd0OyBJdCB1c2VzIHRoZSAm
+cXVvdDtwYWNrZWQmcXVvdDsgZmxhdm9yIG9mIHRoZSBHVUlEIHN0cnVjdHMsIHRoZSBhbGlnbm1l
+bnQgYXR0cmlidXRlPGJyPg0KJmd0OyZndDsmZ3Q7Jmd0OyZndDsgaXMgZHJvcHBlZCwgc2luY2Ug
+aXQgaXMgbm90IHJlcXVpcmVkLjxicj4NCiZndDsmZ3Q7Jmd0OyZndDsmZ3Q7IDxicj4NCiZndDsm
+Z3Q7Jmd0OyZndDsmZ3Q7IFNpZ25lZC1vZmYtYnk6IE9saXZlciBTdGVmZmVuICZsdDs8YSBocmVm
+PSJtYWlsdG86b3N0ZWZmZW5AcmVkaGF0LmNvbSIgcmVsPSJub3JlZmVycmVyIG5vcmVmZXJyZXIg
+bm9yZWZlcnJlciIgdGFyZ2V0PSJfYmxhbmsiPm9zdGVmZmVuQHJlZGhhdC5jb208L2E+Jmd0Ozxi
+cj4NCiZndDsmZ3Q7Jmd0OyZndDsmZ3Q7IFJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgJmx0Ozxh
+IGhyZWY9Im1haWx0bzpkYW5pZWwua2lwZXJAb3JhY2xlLmNvbSIgcmVsPSJub3JlZmVycmVyIG5v
+cmVmZXJyZXIgbm9yZWZlcnJlciIgdGFyZ2V0PSJfYmxhbmsiPmRhbmllbC5raXBlckBvcmFjbGUu
+Y29tPC9hPiZndDs8YnI+DQomZ3Q7Jmd0OyA8YnI+DQomZ3Q7Jmd0OyBbLi4uXTxicj4NCiZndDsm
+Z3Q7IDxicj4NCiZndDsmZ3Q7Jmd0OyZndDsgQWNjb3JkaW5nIHRvIFsxXSwgdGhpcyBjaGFuZ2Ug
+YnJva2UgR1JVQiBvbiBpYTY0Ojxicj4NCiZndDsmZ3Q7Jmd0OyZndDsgPGJyPg0KJmd0OyZndDsm
+Z3Q7Jmd0OyBXZWxjb21lIHRvIEdSVUIhPGJyPg0KJmd0OyZndDsmZ3Q7Jmd0OyA8YnI+DQomZ3Q7
+Jmd0OyZndDsmZ3Q7IDcgMCAweDAwMDA2QiAweDAwMDAwMDAwMDAwMDAwMUUgdW5leHBlY3RlZCB0
+cmFwPGJyPg0KJmd0OyZndDsmZ3Q7Jmd0OyA3IDAgMHgwMDAwNjYgMHgwMDAwMDAwMDAwMDAwMDFF
+IHRyYXAgdGFrZW4sIG51bWJlciBpbiBleHQgUEU8YnI+DQomZ3Q7Jmd0OyZndDsmZ3Q7IDcgMCAw
+eDAwMDAzQyAweDAwMDAwMDAwMDAwMDVBMDAgdHJhcCB0YWtlbiwgb2Zmc2V0IGluIGV4dCBQRTxi
+cj4NCiZndDsmZ3Q7Jmd0OyZndDsgPGJyPg0KJmd0OyZndDsmZ3Q7Jmd0OyBJIGFzc3VtZSB0aGlz
+IGlzIGJlY2F1c2Ugb2YgdGhlIHN0cmljdCBhbGlnbm1lbnQgcmVxdWlyZW1lbnRzIG9uIGlhNjQu
+PGJyPg0KJmd0OyZndDsmZ3Q7Jmd0OyA8YnI+DQomZ3Q7Jmd0OyZndDsmZ3Q7IENvdWxkIHlvdSBo
+YXZlIGEgbG9vaz88YnI+DQomZ3Q7Jmd0OyZndDsgPGJyPg0KJmd0OyZndDsmZ3Q7IEkgYW0gdmVy
+eSBzb3JyeSBmb3IgdGhpcyBtaXN0YWtlLjxicj4NCiZndDsmZ3Q7Jmd0OyBNeSBnb2FsIHdhcyB0
+byB1bmlmeSB0aGUgdHdvIEdVSUQgdHlwZXMgd2UgaGFkIGluIGdydWIgYnV0IEkgbWlzc2VkIHRo
+ZTxicj4NCiZndDsmZ3Q7Jmd0OyBmYWN0IHRoYXQgaW4gbXkgJnF1b3Q7c29sdXRpb24mcXVvdDsg
+dGhlIGFsaWdubWVudHMgYXJlIG5vdCBjb3JyZWN0IGluIGFsbCBjYXNlcy48YnI+DQomZ3Q7Jmd0
+OyZndDsgPGJyPg0KJmd0OyZndDsmZ3Q7IFRoZSBxdWlja2VzdCB3YXkgb3V0IGNvdWxkIGJlIHRv
+IHJldmVydCB0aGUgR1VJRCB1bmlmaWNhdGlvbiBhbmQgcHJpbnRmPGJyPg0KJmd0OyZndDsmZ3Q7
+IGZvcm1hdCBzcGVjaWZpZXIgY29tbWl0czo8YnI+DQomZ3Q7Jmd0OyZndDsgPGJyPg0KJmd0OyZn
+dDsmZ3Q7IDZhZDExNmU1ZiBndWlkOiBNYWtlIHVzZSBvZiBHVUlEIHByaW50ZiBmb3JtYXQgc3Bl
+Y2lmaWVyPGJyPg0KJmd0OyZndDsmZ3Q7IGY4MmRiZjJiZCBrZXJuL21pc2M6IEFkZCBhIGZvcm1h
+dCBzcGVjaWZpZXIgR1VJRHM8YnI+DQomZ3Q7Jmd0OyZndDsgMDZlZGQ0MGRiIGd1aWQ6IFVuaWZ5
+IEdVSUQgdHlwZXM8YnI+DQomZ3Q7Jmd0OyZndDsgPGJyPg0KJmd0OyZndDsmZ3Q7IEFuZCB1c2Ug
+dGhlIGV4cGxpY2l0LCBsb25nLXdpbmRlZCBmb3JtYXQgc3RyaW5nIGZvciBwcmludGluZyB0aGUg
+R1VJRDxicj4NCiZndDsmZ3Q7Jmd0OyBpbiB0aGUgYmxpIG1vZHVsZSBpbnN0ZWFkIChhZGRlZCBp
+biB0aGUgY29tbWl0cyBmb2xsb3dpbmcgdGhvc2UpLjxicj4NCiZndDsmZ3Q7Jmd0OyA8YnI+DQom
+Z3Q7Jmd0OyZndDsgSSBhbSBvcGVuIHRvIHN1Z2dlc3Rpb25zIC8gY29tbWVudHMuPGJyPg0KJmd0
+OyZndDsgPGJyPg0KJmd0OyZndDsgQWRyaWFuLCBjb3VsZCB5b3UgY2hlY2sgd2hhdCB3aWxsIGhh
+cHBlbiB3aGVuIHlvdSBhZGQgYWxpZ25tZW50IHRvIHRoZTxicj4NCiZndDsmZ3Q7IGdydWJfZ3Vp
+ZF90IGFzIGl0IHdhcyBzdWdnZXN0ZWQgYnkgRnJhbmsgaGVyZSBbMl0/PGJyPg0KJmd0OyZndDsg
+PGJyPg0KJmd0OyZndDsgUGVyc29uYWxseSBJIHdvdWxkIGF2b2lkIGFkZGluZyBhbm90aGVyIEdV
+SUQgdHlwZSB3aXRoIGp1c3QgYWxpZ25tZW50PGJyPg0KJmd0OyZndDsgcmVxdWlyZW1lbnQgYXMg
+dGhlIGRpZmZlcmVuY2UuIE1ha2luZyBvbmUgR1VJRCB0eXBlIHdpdGggYWx3YXlzIGVuZm9yY2Vk
+PGJyPg0KJmd0OyZndDsgYWxpZ25tZW50IHNob3VsZCBub3QgY29zdCB1cyBhIGxvdC4gT3Igd2Ug
+Y2FuIGVuZm9yY2UgYWxpZ25tZW50IG9uIEVGSTxicj4NCiZndDsmZ3Q7IHBsYXRmb3JtcyBvbmx5
+Ljxicj4NCiZndDsgPGJyPg0KJmd0OyBNeSBJdGFuaXVtIGhhcmR3YXJlIGlzIG5vdCBhdmFpbGFi
+bGUgZm9yIGJvb3Rsb2FkZXIgdGVzdHMgYXQgdGhlIG1vbWVudCwgc28gSSB3b3VsZDxicj4NCiZn
+dDsgbGlrZSB0byBhc2sgUGVkcm8gTWlndWVsIEp1c3RvIG9yIEZyYW5rIFNjaGVpbmVyIHRvIHRl
+c3QgdGhlIHByb3Bvc2VkIGZpeC48YnI+DQo8YnI+DQo8YnI+DQpUaGUgcmVhc29uIHRoYXQgYmVm
+b3JlIHRoaXMgdW5pZmljYXRpb24gdGhlcmUgd2VyZSBhIHBhY2tlZCBhbmQgYWxpZ25lZCB0eXBl
+cyBzdWdnZXN0IHRoYXQgdGhlIHBhY2tlZCB0eXBlIHdhcyBuZWNlc3NhcnkgaW4gc29tZSBjYXNl
+cy4gRnJhbmsgaGFkIHNoYXJlZCB0aGUgY29uY2VybiBhZ2FpbnN0IGhpcyBvd24gc3VnZ2VzdGlv
+biB0aGF0IGNoYW5naW5nIHRoZSB1bmlmaWVkIHR5cGUgdG8gYmUgYWxpZ25lZCAoYXMgb3Bwb3Np
+dGUgdG8gcGFja2VkKQ0KIHdvdWxkIGxpa2VseSByZWdyZXNzIHRoZSBjYXNlcyB3aGVyZSB0aGUg
+cGFja2VkIG1pZ2h0IGJlIG5lZWRlZC9leHBlY3RlZC48YnI+DQo8YnI+DQpKdXN0IGZvciBraWNr
+cywgSSBnYXZlIGl0IGEgdHJ5Ojxicj4NCjxicj4NCmBgYDxicj4NCmRpZmYgLS1naXQgYS9pbmNs
+dWRlL2dydWIvdHlwZXMuaCBiL2luY2x1ZGUvZ3J1Yi90eXBlcy5oPGJyPg0KaW5kZXggMGQ5NjAw
+NmZlLi5mZjQxNWM5NzAgMTAwNjQ0PGJyPg0KLS0tIGEvaW5jbHVkZS9ncnViL3R5cGVzLmg8YnI+
+DQorKysgYi9pbmNsdWRlL2dydWIvdHlwZXMuaDxicj4NCkBAIC0zNzYsNyArMzc2LDcgQEAgc3Ry
+dWN0IGdydWJfZ3VpZDxicj4NCiZuYnNwOyAmbmJzcDtncnViX3VpbnQxNl90IGRhdGEyOzxicj4N
+CiZuYnNwOyAmbmJzcDtncnViX3VpbnQxNl90IGRhdGEzOzxicj4NCiZuYnNwOyAmbmJzcDtncnVi
+X3VpbnQ4X3QgZGF0YTRbOF07PGJyPg0KLX0gR1JVQl9QQUNLRUQ7PGJyPg0KK30gX19hdHRyaWJ1
+dGVfXyAoKGFsaWduZWQoOCkpKTs8YnI+DQombmJzcDt0eXBlZGVmIHN0cnVjdCBncnViX2d1aWQg
+Z3J1Yl9ndWlkX3Q7PGJyPg0KPGJyPg0KJm5ic3A7I2VuZGlmIC8qICEgR1JVQl9UWVBFU19IRUFE
+RVIgKi88YnI+DQpgYGA8YnI+DQo8YnI+DQpBcyBoeXBvdGhlc2l6ZWQsIHRoZXJlIGFyZSBwbGFj
+ZXMgd2hlcmUgdGhlc2Ugc3RydWN0cyAobm93IHVuaWZpZWQpIGFyZSBleHBlY3RlZCB0byBiZSBw
+YWNrZWQsIG1lYW5pbmcgdG8gaGF2ZSBhbiBhbGlnbm1lbnQgb2YgMSAoZXZlbiBzbWFsbGVyIHRo
+YW4gdGhlIG5hdHVyYWwgYWxpZ25tZW50IG9mIGl0cyBsYXJnZXIgbWVtYmVyKS48YnI+DQo8YnI+
+DQpPbmUgb2YgdGhlIGNhc2VzIHdoZXJlIHRoZSBkZXBlbmRlbmN5IGlzIHByZXNlbnQgaXMgaW4g
+dGhlIGdydWJfZ3B0X3BhcnRlbnRyeSBzdHJ1Y3R1cmUuIFRoaXMgc3RydWN0dXJlIGlzIHBhY2tl
+ZCBhbmQgaW5jbHVkZXMgYSBHVUlEIGZpZWxkLiBPbmUgc3RydWN0IG9mIGFuIGVuZm9yY2VkIGFs
+aWdubWVudCDigJlu4oCZIGNhbm5vdCBob3N0IGEgbWVtYmVyIHdpdGggZW5mb3JjZWQgYWxpZ25t
+ZW50IOKAmG3igJkgd2hlcmUgbSAmZ3Q7IG4uIFRodXMsIGFuIDggYnl0ZQ0KIGFsaWduZWQgZ3J1
+Yl9ndWlkIGNhbm5vdCBiZSBob3N0ZWQgaW5zaWRlIGEgMSBieXRlIGFsaWduZWQgZ3J1Yl9ncHRf
+cGFydGVudHJ5Ojxicj4NCjwvYmxvY2txdW90ZT4NCjwvZGl2Pg0KPC9kaXY+DQo8ZGl2IGRpcj0i
+YXV0byI+PGJyPg0KPC9kaXY+DQo8ZGl2IGRpcj0iYXV0byI+DQo8cHJlIHN0eWxlPSJwYWRkaW5n
+OjBweDttYXJnaW4tdG9wOjBweDttYXJnaW4tYm90dG9tOjBweDtmb250LXNpemU6MTMuMzMzM3B4
+O2JhY2tncm91bmQtY29sb3I6cmdiKDI1NSwyNTUsMjU1KSI+PGNvZGU+Z3J1Yl9ncHRfcGFydGVu
+dHJ5IGRvZXNuJ3QgbmVlZCA8L2NvZGU+PC9wcmU+DQo8cHJlIHN0eWxlPSJwYWRkaW5nOjBweDtt
+YXJnaW4tdG9wOjBweDttYXJnaW4tYm90dG9tOjBweDtmb250LXNpemU6MTMuMzMzM3B4O2JhY2tn
+cm91bmQtY29sb3I6cmdiKDI1NSwyNTUsMjU1KSI+PGNvZGU+R1JVQl9QQUNLRUQuIFRvIGJlIG9u
+IGEgc2FmZSBzaWRlIHdlIGNhbjwvY29kZT48L3ByZT4NCjxwcmUgc3R5bGU9InBhZGRpbmc6MHB4
+O21hcmdpbi10b3A6MHB4O21hcmdpbi1ib3R0b206MHB4O2ZvbnQtc2l6ZToxMy4zMzMzcHg7YmFj
+a2dyb3VuZC1jb2xvcjpyZ2IoMjU1LDI1NSwyNTUpIj5hZGQgY29tcGlsZSB0aW1lIGFzc2VydCBv
+biBpdHMgc2l6ZTwvcHJlPg0KPC9kaXY+DQo8ZGl2IGRpcj0iYXV0byI+PGJyPg0KPC9kaXY+DQo8
+ZGl2IGRpcj0iYXV0byI+DQo8ZGl2IGNsYXNzPSJnbWFpbF9xdW90ZSI+DQo8YmxvY2txdW90ZSBj
+bGFzcz0iZ21haWxfcXVvdGUiIHN0eWxlPSJtYXJnaW46MCAwIDAgLjhleDtib3JkZXItbGVmdDox
+cHggI2NjYyBzb2xpZDtwYWRkaW5nLWxlZnQ6MWV4Ij4NCjxicj4NCmBgYDxicj4NCkluIGZpbGUg
+aW5jbHVkZWQgZnJvbSBncnViLWNvcmUvZGlzay9sZG0uYzoyNjo8YnI+DQouL2luY2x1ZGUvZ3J1
+Yi9ncHRfcGFydGl0aW9uLmg6NzA6MTogZXJyb3I6IGFsaWdubWVudCAxIG9mIOKAmHN0cnVjdCBn
+cnViX2dwdF9wYXJ0ZW50cnnigJkgaXMgbGVzcyB0aGFuIDggWy1XZXJyb3I9cGFja2VkLW5vdC1h
+bGlnbmVkXTxicj4NCiZuYnNwOyAmbmJzcDs3MCB8IH0gR1JVQl9QQUNLRUQ7PGJyPg0KJm5ic3A7
+ICZuYnNwOyAmbmJzcDsgfCBePGJyPg0KLi9pbmNsdWRlL2dydWIvZ3B0X3BhcnRpdGlvbi5oOjcw
+OjE6IGVycm9yOiBhbGlnbm1lbnQgMSBvZiDigJhzdHJ1Y3QgZ3J1Yl9ncHRfcGFydGVudHJ54oCZ
+IGlzIGxlc3MgdGhhbiA4IFstV2Vycm9yPXBhY2tlZC1ub3QtYWxpZ25lZF08YnI+DQpgYGA8YnI+
+DQo8YnI+DQpOb3csIHdlIGNvdWxkIGdvIHRoaXMgcmFiYml0IGhvbGUgb24gYW5kIHRyeSB0byBo
+YWNrIGdydWJfZ3B0X3BhcnRlbnRyeSwgb3Igc3BlY2lhbC1jYXNlIHRoZSBHVUlEIGluc2lkZSBn
+cnViX2dwdF9wYXJ0ZW50cnkgdG8gYmUgcGFja2Vk4oCmIGJ1dCBhdCB3aGljaCBwb2ludCB3aWxs
+IEkganVzdCBlbmQgdXAgd2l0aCB0aGUgdGhpbmcgd2Ugd2VyZSB0cnlpbmcgdG8gYXZvaWQ6IG1v
+cmUgdGhhbiBvbmUgZGVmaW5pdGlvbiBvZiBHVUlEPzxicj4NCjxicj4NCiZndDsgPGJyPg0KJmd0
+OyBUaGFua3MsPGJyPg0KJmd0OyBBZHJpYW48YnI+DQomZ3Q7IDxicj4NCiZndDsgLS0gPGJyPg0K
+Jmd0OyAuJydgLiZuYnNwOyBKb2huIFBhdWwgQWRyaWFuIEdsYXViaXR6PGJyPg0KJmd0OyA6IDon
+IDombmJzcDsgRGViaWFuIERldmVsb3Blcjxicj4NCiZndDsgYC4gYCcmbmJzcDsgJm5ic3A7UGh5
+c2ljaXN0PGJyPg0KJmd0OyZuYnNwOyBgLSZuYnNwOyAmbmJzcDsgR1BHOiA2MkZGIDhBNzUgODRF
+MCAyOTU2IDk1NDYmbmJzcDsgMDAwNiA3NDI2IDNCMzcgRjVCNSBGOTEzPGJyPg0KPGJyPg0KPC9i
+bG9ja3F1b3RlPg0KPC9kaXY+DQo8L2Rpdj4NCjwvZGl2Pg0KPC9ibG9ja3F1b3RlPg0KPC9kaXY+
+DQo8ZGl2PiZsdDswMDAyLU1hcmstZ3J1Yl9ncHRfcGFydGVudHJ5LWFzLWFsaWduZWQtdG8tOC1i
+eXRlcy5wYXRjaCZndDs8L2Rpdj4NCjxkaXY+Jmx0OzAwMDEtQWRkLW1pc3Npbmctc3RhdGljLXF1
+YWxpZmllci5wYXRjaCZndDs8L2Rpdj4NCjxkaXY+Jmx0OzAwMDQtQWRkLWNvbXBpbGUtdGltZS1h
+c3NlcnRzLWZvci1ndWlkLWFuZC1ncHRfcGFydGVudHJ5LS5wYXRjaCZndDs8L2Rpdj4NCjxkaXY+
+Jmx0OzAwMDMtU3BsaXQtYWxpZ25lZC1hbmQtcGFja2VkLWd1aWRzLnBhdGNoJmd0OzwvZGl2Pg0K
+PGRpdj4mbHQ7MDAwNS1GaXgtdHlwby5wYXRjaCZndDs8L2Rpdj4NCjwvZGl2Pg0KPC9ibG9ja3F1
+b3RlPg0KPC9kaXY+DQo8L2Rpdj4NCjwvYmxvY2txdW90ZT4NCjwvZGl2Pg0KPGJyPg0KPC9kaXY+
+DQo8L2Rpdj4NCjwvYmxvY2txdW90ZT4NCjwvZGl2Pg0KPC9kaXY+DQo8L2Jsb2NrcXVvdGU+DQo8
+L2JvZHk+DQo8L2h0bWw+DQo=
 
---000000000000720caf0602e0c1b0
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">I uploaded the entire branch (patches) to my GitHub copy:=
-=C2=A0<a href=3D"https://github.com/phcoder/GRUB/tree/rb1">https://github.c=
-om/phcoder/GRUB/tree/rb1</a></div><br><div class=3D"gmail_quote"><div dir=
-=3D"ltr" class=3D"gmail_attr">Le lun. 14 ao=C3=BBt 2023, 13:07, Pedro Migue=
-l Justo &lt;<a href=3D"mailto:pmsjt@texair.net">pmsjt@texair.net</a>&gt; a =
-=C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margi=
-n:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-
-
-
-<div style=3D"line-break:after-white-space">
-<div><br>
-</div>
-Hi Vladimir.
-<div><br>
-</div>
-<div>I got a conplict while applying 0003. Out of expedience, instead of me=
- trying to resolve the conflict, can you just share your baseline commit# o=
-ver which these will apply cleanly?</div>
-<div><br>
-</div>
-<div>```</div>
-<div>
-<div>pmsjt@itanium:~/grub$ patch -p1 &lt; ../0001-Add-missing-static-qualif=
-ier.patch=C2=A0</div>
-<div>patching file grub-core/commands/efi/lsefi.c</div>
-<div>pmsjt@itanium:~/grub$ patch -p1 &lt; ../0002-Mark-grub_gpt_partentry-a=
-s-aligned-to-8-bytes.patch=C2=A0</div>
-<div>patching file include/grub/gpt_partition.h</div>
-<div>Hunk #1 succeeded at 67 (offset -7 lines).</div>
-<div>pmsjt@itanium:~/grub$ patch -p1 &lt; ../0003-Split-aligned-and-packed-=
-guids.patch=C2=A0</div>
-<div>patching file grub-core/commands/efi/lsefi.c</div>
-<div>patching file grub-core/efiemu/runtime/efiemu.c</div>
-<div>patching file grub-core/kern/efi/efi.c</div>
-<div>Hunk #1 FAILED at 1039.</div>
-<div>1 out of 1 hunk FAILED -- saving rejects to file grub-core/kern/efi/ef=
-i.c.rej</div>
-<div>patching file grub-core/kern/misc.c</div>
-<div>patching file grub-core/loader/i386/xnu.c</div>
-<div>patching file include/grub/efi/api.h</div>
-<div>patching file include/grub/efiemu/efiemu.h</div>
-<div>patching file include/grub/efiemu/runtime.h</div>
-<div>patching file include/grub/types.h</div>
-<div>```</div>
-<div><br>
-</div>
-<div><br>
-</div>
-<div><br>
-<blockquote type=3D"cite">
-<div>On Aug 14, 2023, at 03:26, Pedro Miguel Justo &lt;<a href=3D"mailto:pm=
-sjt@texair.net" target=3D"_blank" rel=3D"noreferrer">pmsjt@texair.net</a>&g=
-t; wrote:</div>
-<br>
-<div>
-<div dir=3D"auto">
-<div dir=3D"ltr"></div>
-<div dir=3D"ltr">Hi Vladimir.</div>
-<div dir=3D"ltr"><br>
-</div>
-<div dir=3D"ltr">Thanks for the analysis and for providing the candidate pa=
-tches. I&#39;ll be away from my computer for a couple of days but will give=
- it a try as soon as I can find a sliver of time.</div>
-<div dir=3D"ltr"><br>
-</div>
-<div dir=3D"ltr">Pedro</div>
-<div dir=3D"ltr"><br>
-<blockquote type=3D"cite">On Aug 13, 2023, at 08:47, Vladimir &#39;phcoder&=
-#39; Serbinenko &lt;<a href=3D"mailto:phcoder@gmail.com" target=3D"_blank" =
-rel=3D"noreferrer">phcoder@gmail.com</a>&gt; wrote:<br>
-<br>
-</blockquote>
-</div>
-<blockquote type=3D"cite">
-<div dir=3D"ltr">=EF=BB=BF
-<div dir=3D"auto">Full analysis: gpt_partentry can be marked as aligned8. B=
-ut following are problem:
-<div dir=3D"auto">* protocols_per_handle may return unaligned guids</div>
-<div dir=3D"auto">* configuration_tables array may be unaligned. On efi32 e=
-very entry is 20 bytes, so guids can&#39;t be 8-byte aligned</div>
-<div dir=3D"auto">* The worst offender is device path as it&#39;s packed, u=
-npredictable and contains uuids.</div>
-<div dir=3D"auto">* Efiemu gets guid as argument and probably should be abl=
-e to handle unaligned case. So far it&#39;s x86 only and we have no mmx and=
- co so it&#39;s not a problem right now unless we enable ubsan.</div>
-<div dir=3D"auto">All in all we do need packed guid type unless those are r=
-esolved. I attach patches for testing. If they work, I&#39;ll rearrange the=
-m a bit</div>
-</div>
-<br>
-<div class=3D"gmail_quote">
-<div dir=3D"ltr" class=3D"gmail_attr">Le dim. 13 ao=C3=BBt 2023, 05:27, Vla=
-dimir &#39;phcoder&#39; Serbinenko &lt;<a href=3D"mailto:phcoder@gmail.com"=
- target=3D"_blank" rel=3D"noreferrer">phcoder@gmail.com</a>&gt; a =C3=A9cri=
-t=C2=A0:<br>
-</div>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-<div dir=3D"auto">
-<div><br>
-<br>
-<div class=3D"gmail_quote">
-<div dir=3D"ltr" class=3D"gmail_attr">Le dim. 13 ao=C3=BBt 2023, 00:57, Ped=
-ro Miguel Justo &lt;<a href=3D"mailto:pmsjt@texair.net" rel=3D"noreferrer n=
-oreferrer" target=3D"_blank">pmsjt@texair.net</a>&gt; a =C3=A9crit=C2=A0:<b=
-r>
-</div>
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-<br>
-<br>
-&gt; On Aug 12, 2023, at 11:04, John Paul Adrian Glaubitz &lt;<a href=3D"ma=
-ilto:glaubitz@physik.fu-berlin.de" rel=3D"noreferrer noreferrer noreferrer"=
- target=3D"_blank">glaubitz@physik.fu-berlin.de</a>&gt; wrote:<br>
-&gt; <br>
-&gt; Hi Daniel!<br>
-&gt; <br>
-&gt; On Fri, 2023-08-11 at 17:31 +0200, Daniel Kiper wrote:<br>
-&gt;&gt; On Fri, Aug 11, 2023 at 04:10:14AM -0700, Oliver Steffen wrote:<br=
->
-&gt;&gt;&gt; Quoting John Paul Adrian Glaubitz (2023-08-11 10:32:17)<br>
-&gt;&gt;&gt;&gt; Hi Oliver!<br>
-&gt;&gt;&gt;&gt; <br>
-&gt;&gt;&gt;&gt; On Fri, 2023-05-26 at 13:35 +0200, Oliver Steffen wrote:<b=
-r>
-&gt;&gt;&gt;&gt;&gt; There are 3 implementations of a GUID in Grub. Replace=
- them with a<br>
-&gt;&gt;&gt;&gt;&gt; common one, placed in types.h.<br>
-&gt;&gt;&gt;&gt;&gt; <br>
-&gt;&gt;&gt;&gt;&gt; It uses the &quot;packed&quot; flavor of the GUID stru=
-cts, the alignment attribute<br>
-&gt;&gt;&gt;&gt;&gt; is dropped, since it is not required.<br>
-&gt;&gt;&gt;&gt;&gt; <br>
-&gt;&gt;&gt;&gt;&gt; Signed-off-by: Oliver Steffen &lt;<a href=3D"mailto:os=
-teffen@redhat.com" rel=3D"noreferrer noreferrer noreferrer" target=3D"_blan=
-k">osteffen@redhat.com</a>&gt;<br>
-&gt;&gt;&gt;&gt;&gt; Reviewed-by: Daniel Kiper &lt;<a href=3D"mailto:daniel=
-.kiper@oracle.com" rel=3D"noreferrer noreferrer noreferrer" target=3D"_blan=
-k">daniel.kiper@oracle.com</a>&gt;<br>
-&gt;&gt; <br>
-&gt;&gt; [...]<br>
-&gt;&gt; <br>
-&gt;&gt;&gt;&gt; According to [1], this change broke GRUB on ia64:<br>
-&gt;&gt;&gt;&gt; <br>
-&gt;&gt;&gt;&gt; Welcome to GRUB!<br>
-&gt;&gt;&gt;&gt; <br>
-&gt;&gt;&gt;&gt; 7 0 0x00006B 0x000000000000001E unexpected trap<br>
-&gt;&gt;&gt;&gt; 7 0 0x000066 0x000000000000001E trap taken, number in ext =
-PE<br>
-&gt;&gt;&gt;&gt; 7 0 0x00003C 0x0000000000005A00 trap taken, offset in ext =
-PE<br>
-&gt;&gt;&gt;&gt; <br>
-&gt;&gt;&gt;&gt; I assume this is because of the strict alignment requireme=
-nts on ia64.<br>
-&gt;&gt;&gt;&gt; <br>
-&gt;&gt;&gt;&gt; Could you have a look?<br>
-&gt;&gt;&gt; <br>
-&gt;&gt;&gt; I am very sorry for this mistake.<br>
-&gt;&gt;&gt; My goal was to unify the two GUID types we had in grub but I m=
-issed the<br>
-&gt;&gt;&gt; fact that in my &quot;solution&quot; the alignments are not co=
-rrect in all cases.<br>
-&gt;&gt;&gt; <br>
-&gt;&gt;&gt; The quickest way out could be to revert the GUID unification a=
-nd printf<br>
-&gt;&gt;&gt; format specifier commits:<br>
-&gt;&gt;&gt; <br>
-&gt;&gt;&gt; 6ad116e5f guid: Make use of GUID printf format specifier<br>
-&gt;&gt;&gt; f82dbf2bd kern/misc: Add a format specifier GUIDs<br>
-&gt;&gt;&gt; 06edd40db guid: Unify GUID types<br>
-&gt;&gt;&gt; <br>
-&gt;&gt;&gt; And use the explicit, long-winded format string for printing t=
-he GUID<br>
-&gt;&gt;&gt; in the bli module instead (added in the commits following thos=
-e).<br>
-&gt;&gt;&gt; <br>
-&gt;&gt;&gt; I am open to suggestions / comments.<br>
-&gt;&gt; <br>
-&gt;&gt; Adrian, could you check what will happen when you add alignment to=
- the<br>
-&gt;&gt; grub_guid_t as it was suggested by Frank here [2]?<br>
-&gt;&gt; <br>
-&gt;&gt; Personally I would avoid adding another GUID type with just alignm=
-ent<br>
-&gt;&gt; requirement as the difference. Making one GUID type with always en=
-forced<br>
-&gt;&gt; alignment should not cost us a lot. Or we can enforce alignment on=
- EFI<br>
-&gt;&gt; platforms only.<br>
-&gt; <br>
-&gt; My Itanium hardware is not available for bootloader tests at the momen=
-t, so I would<br>
-&gt; like to ask Pedro Miguel Justo or Frank Scheiner to test the proposed =
-fix.<br>
-<br>
-<br>
-The reason that before this unification there were a packed and aligned typ=
-es suggest that the packed type was necessary in some cases. Frank had shar=
-ed the concern against his own suggestion that changing the unified type to=
- be aligned (as opposite to packed)
- would likely regress the cases where the packed might be needed/expected.<=
-br>
-<br>
-Just for kicks, I gave it a try:<br>
-<br>
-```<br>
-diff --git a/include/grub/types.h b/include/grub/types.h<br>
-index 0d96006fe..ff415c970 100644<br>
---- a/include/grub/types.h<br>
-+++ b/include/grub/types.h<br>
-@@ -376,7 +376,7 @@ struct grub_guid<br>
-=C2=A0 =C2=A0grub_uint16_t data2;<br>
-=C2=A0 =C2=A0grub_uint16_t data3;<br>
-=C2=A0 =C2=A0grub_uint8_t data4[8];<br>
--} GRUB_PACKED;<br>
-+} __attribute__ ((aligned(8)));<br>
-=C2=A0typedef struct grub_guid grub_guid_t;<br>
-<br>
-=C2=A0#endif /* ! GRUB_TYPES_HEADER */<br>
-```<br>
-<br>
-As hypothesized, there are places where these structs (now unified) are exp=
-ected to be packed, meaning to have an alignment of 1 (even smaller than th=
-e natural alignment of its larger member).<br>
-<br>
-One of the cases where the dependency is present is in the grub_gpt_partent=
-ry structure. This structure is packed and includes a GUID field. One struc=
-t of an enforced alignment =E2=80=99n=E2=80=99 cannot host a member with en=
-forced alignment =E2=80=98m=E2=80=99 where m &gt; n. Thus, an 8 byte
- aligned grub_guid cannot be hosted inside a 1 byte aligned grub_gpt_parten=
-try:<br>
-</blockquote>
-</div>
-</div>
-<div dir=3D"auto"><br>
-</div>
-<div dir=3D"auto">
-<pre style=3D"padding:0px;margin-top:0px;margin-bottom:0px;font-size:13.333=
-3px;background-color:rgb(255,255,255)"><code>grub_gpt_partentry doesn&#39;t=
- need </code></pre>
-<pre style=3D"padding:0px;margin-top:0px;margin-bottom:0px;font-size:13.333=
-3px;background-color:rgb(255,255,255)"><code>GRUB_PACKED. To be on a safe s=
-ide we can</code></pre>
-<pre style=3D"padding:0px;margin-top:0px;margin-bottom:0px;font-size:13.333=
-3px;background-color:rgb(255,255,255)">add compile time assert on its size<=
-/pre>
-</div>
-<div dir=3D"auto"><br>
-</div>
-<div dir=3D"auto">
-<div class=3D"gmail_quote">
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">
-<br>
-```<br>
-In file included from grub-core/disk/ldm.c:26:<br>
-./include/grub/gpt_partition.h:70:1: error: alignment 1 of =E2=80=98struct =
-grub_gpt_partentry=E2=80=99 is less than 8 [-Werror=3Dpacked-not-aligned]<b=
-r>
-=C2=A0 =C2=A070 | } GRUB_PACKED;<br>
-=C2=A0 =C2=A0 =C2=A0 | ^<br>
-./include/grub/gpt_partition.h:70:1: error: alignment 1 of =E2=80=98struct =
-grub_gpt_partentry=E2=80=99 is less than 8 [-Werror=3Dpacked-not-aligned]<b=
-r>
-```<br>
-<br>
-Now, we could go this rabbit hole on and try to hack grub_gpt_partentry, or=
- special-case the GUID inside grub_gpt_partentry to be packed=E2=80=A6 but =
-at which point will I just end up with the thing we were trying to avoid: m=
-ore than one definition of GUID?<br>
-<br>
-&gt; <br>
-&gt; Thanks,<br>
-&gt; Adrian<br>
-&gt; <br>
-&gt; -- <br>
-&gt; .&#39;&#39;`.=C2=A0 John Paul Adrian Glaubitz<br>
-&gt; : :&#39; :=C2=A0 Debian Developer<br>
-&gt; `. `&#39;=C2=A0 =C2=A0Physicist<br>
-&gt;=C2=A0 `-=C2=A0 =C2=A0 GPG: 62FF 8A75 84E0 2956 9546=C2=A0 0006 7426 3B=
-37 F5B5 F913<br>
-<br>
-</blockquote>
-</div>
-</div>
-</div>
-</blockquote>
-</div>
-<div>&lt;0002-Mark-grub_gpt_partentry-as-aligned-to-8-bytes.patch&gt;</div>
-<div>&lt;0001-Add-missing-static-qualifier.patch&gt;</div>
-<div>&lt;0004-Add-compile-time-asserts-for-guid-and-gpt_partentry-.patch&gt=
-;</div>
-<div>&lt;0003-Split-aligned-and-packed-guids.patch&gt;</div>
-<div>&lt;0005-Fix-typo.patch&gt;</div>
-</div>
-</blockquote>
-</div>
-</div>
-</blockquote>
-</div>
-<br>
-</div>
-</div>
-
-</blockquote></div>
-
---000000000000720caf0602e0c1b0--
+--_000_DCF81D4AD27242E197DC3EFE64B1C173texairnet_--
 
 
---===============7419147856999869694==
+--===============4250416811281607153==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -673,5 +534,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============7419147856999869694==--
+--===============4250416811281607153==--
 
