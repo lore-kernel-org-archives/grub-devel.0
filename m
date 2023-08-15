@@ -4,84 +4,93 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 13A72C001B0
-	for <grub-devel@archiver.kernel.org>; Tue, 15 Aug 2023 17:32:17 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 0E87DC001B0
+	for <grub-devel@archiver.kernel.org>; Tue, 15 Aug 2023 20:37:49 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qVxtb-0002s2-8b; Tue, 15 Aug 2023 13:31:55 -0400
+	id 1qW0nA-0006aW-GN; Tue, 15 Aug 2023 16:37:28 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qVxtZ-0002ru-IG
- for grub-devel@gnu.org; Tue, 15 Aug 2023 13:31:53 -0400
-Received: from mail-qk1-x72d.google.com ([2607:f8b0:4864:20::72d])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qVxtW-0001oC-MI
- for grub-devel@gnu.org; Tue, 15 Aug 2023 13:31:53 -0400
-Received: by mail-qk1-x72d.google.com with SMTP id
- af79cd13be357-7679ea01e16so441901085a.2
- for <grub-devel@gnu.org>; Tue, 15 Aug 2023 10:31:49 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1692120709;
- x=1692725509; 
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=qfsDk8xsnQm4gZAas78kOFdTkPaqC1RKrRmMXXKxbO4=;
- b=K83vl8gIP+J91h6Wc4mVwxTYahRTGv4AcQKPBBiaEnh7VW8tbdshE8VP10Hr0mhvVi
- HysWlG6nu5Esm0Bw3/xyXjWygZMBvfToPgGpHdOMeiathPC890ZOPXhCZcZAxNWbaB/J
- 0IEl7GjRrRGtGWGHRDRNYQCSu1o0CslDc/JX7QtdWFR0pLs0JE0d3chBFWDeqIVb3gPT
- Z4aATmYgqt9zKtJJITR/9jN+RSI9Mrl86AQUq6PiXW3p5BPt5u0jXlHcZ/3kBTMjsvf9
- Z/3fs0B8PFhTpLor+EiqCwh7AOFpxAKKZ4ClDNOANHh9GNTMIXiFN1kdlVCzz6I5xTfo
- ++IA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1692120709; x=1692725509;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=qfsDk8xsnQm4gZAas78kOFdTkPaqC1RKrRmMXXKxbO4=;
- b=K+6PVydh1lrm+mGlNOLREo41OHQScDxRS8ELZvBn/IqbUBPHZlRpEAcM+tVbr7yYZv
- jlMQjmctit6UkJqDmTl+XZyWF5a4aW4CUujfM6Xvtgc/0NPThDSykB84BBbrmV+QHslQ
- qEFyJ3YhEgNYd4VNGYV/P7sp2xOUpvcouamP9pd7TECRh54Qu4Qt5TnAkNrEO247/k/9
- F4ckLRPV9OeAQE5EEpPipdsGAcV/EeDZT1e3OVY0MLlGWsdHYxS7t1DBhYrbiIf7KEeY
- E7rJbFsuXN0HEr8Rt0V8KAHY2/VYoJ2L66Tqmke+0cYBQqt9s/BbSuFW84mwGA2x6nPW
- Gv7w==
-X-Gm-Message-State: AOJu0YwjDuIR16XmgXc20H/U9HqgOPoDBE6VgVpGVb8fOUNQ5Wzleikh
- r78hUzLErvBAhjzS8crIApqmXWknpCVNxhfEkB4=
-X-Google-Smtp-Source: AGHT+IFnk7uOGmHm2quuKsyuIrpq371t0i27Y75fdGOns32DnCkdeVR11bxXmVTZ9mU8zVIuP4JfnQ==
-X-Received: by 2002:a0c:f104:0:b0:641:b06b:a861 with SMTP id
- i4-20020a0cf104000000b00641b06ba861mr13980962qvl.16.1692120708848; 
- Tue, 15 Aug 2023 10:31:48 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.249])
- by smtp.gmail.com with ESMTPSA id
- z16-20020a0cda90000000b0063cf9478fddsm3156246qvj.128.2023.08.15.10.31.46
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Aug 2023 10:31:48 -0700 (PDT)
-Date: Tue, 15 Aug 2023 12:31:29 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Olaf Hering <olaf@aepfle.de>
+ (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1qW0n6-0006aG-GL
+ for grub-devel@gnu.org; Tue, 15 Aug 2023 16:37:24 -0400
+Received: from mo4-p00-ob.smtp.rzone.de ([81.169.146.220])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1qW0n3-00015G-SI
+ for grub-devel@gnu.org; Tue, 15 Aug 2023 16:37:24 -0400
+ARC-Seal: i=1; a=rsa-sha256; t=1692131836; cv=none;
+ d=strato.com; s=strato-dkim-0002;
+ b=G2cCTxdA6wbfWWZzWophW2BWxKJoYuAxgsXCVJUOxVYESYEFba5Z2cuM9+vxly2ZT+
+ CEQIq51PMEZWKI8pgAtBkIdsSs1unq/CEZY4dkPdC7KHPNr61//xUj5sZDEtKmpZNFcB
+ GuR+BMDQH06uIMFlsmr8BzUtZvX8h4F7WRK6ptYTLLHZLpPUNoJFupmqcrzVZQJopMNz
+ cdqMEgatUd/muXnRlFSKdrwwBwafaRVQMmI5oPjNFQknR5N1BfJtRvKLPID/wtXt8Szy
+ nI0uwQpjCvMvzOyEOV6WMv2Pu7MPxsm2Q6QSeHBbxYjEp9/0P7zMbX/6NGC6DQP+VdeV
+ eylw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1692131836;
+ s=strato-dkim-0002; d=strato.com;
+ h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
+ From:Subject:Sender;
+ bh=vFY1e5JEoens0y/oG/0wRs8jvNPq0C+m0cLZRvWiiGw=;
+ b=mY7FqYwJ+woPI52S2a0b2+9Ov7VG4Gs+xADWMGfwCa9FltFDtuincc366DljsWmEU2
+ V8Pug4abedSFeZDxw57x2FWBGncvmZ+Y5lr/PLtzIGIwMduJxnwY1CNN/aXv4yuJXVRN
+ 2GIm5TxuaiNARwUspv4PrFo2D8/O9FvHyRAiJCYa5CBXpyLLsMGDg43xQ6lSWWGKdLtr
+ CtsKHU4Mrcoolj43kRrJNf8cAB94QGdjfXg9IojnW8S4jckPVOeEZUszn5DAkjILur/j
+ e5aHi+B8y6C1xAgTyCgnyclw3ZagLf+b2s0DbdRRhuS3Bv/BLzsvz0iZqNQsWbdwU3CD
+ b5lQ==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo00
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1692131836;
+ s=strato-dkim-0002; d=aepfle.de;
+ h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
+ From:Subject:Sender;
+ bh=vFY1e5JEoens0y/oG/0wRs8jvNPq0C+m0cLZRvWiiGw=;
+ b=pGH0O+6Nv43qWLL7zFK04EfR6F4JeEa8HgDdWBsasvtP92DtdvaLyF+TEv/zINd/Pz
+ emt1jTlOzffq/PoNsaswRjFHOz0loDvasj8Xem8PqMfLp32W+61F99eVWdit6LXFjoGi
+ IdsS3yxEzlwOTiLRTL9bWqTp4lhH9uw7KIVeuJQRntkpQEA4I1Z9JMjMxlneyBKIjm8X
+ i7vFnUN/1UuBZwgPMRITMUgkQ9Mckgf1ccPZI5ebCTFuUUPBzbp8X0tq0lAtXvb+O6w5
+ ZV+CRXheU111Ic3L599SIQnevK0A5rJ/Sm4echKSI46qsNFG88OD6kXyVl7slnKZQVNg
+ RBHQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1692131836;
+ s=strato-dkim-0003; d=aepfle.de;
+ h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
+ From:Subject:Sender;
+ bh=vFY1e5JEoens0y/oG/0wRs8jvNPq0C+m0cLZRvWiiGw=;
+ b=CXHlWEdX8oxIyAAjDlNGgo1CY7vPmeFxipFm0efbLlis10P5ZZg4WN1SHXZC/oYkvJ
+ LjCBgVq0+hMf+P1ifnBg==
+X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QLpd5ylWvMDX3y/OuD5rXVisR5W0GIOBLsFlYBLP6a70ck8itmkUBIgogr7HPCVw=="
+Received: from sender by smtp.strato.de (RZmta 49.8.0 AUTH)
+ with ESMTPSA id n86f7az7FKbG0xi
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+ (Client did not present a certificate);
+ Tue, 15 Aug 2023 22:37:16 +0200 (CEST)
+Date: Tue, 15 Aug 2023 22:37:08 +0200
+From: Olaf Hering <olaf@aepfle.de>
+To: Glenn Washburn <development@efficientek.com>
 Cc: Daniel Kiper <dkiper@net-space.pl>, The development of GNU GRUB
  <grub-devel@gnu.org>, xxc3ncoredxx@gmail.com
 Subject: Re: [PATCH v3] docs: Add debugging chapter to development
  documentation
-Message-ID: <20230815123129.57bc8207@crass-HP-ZBook-15-G2>
-In-Reply-To: <20230815101407.6123b042.olaf@aepfle.de>
+Message-ID: <20230815223708.779e712d.olaf@aepfle.de>
+In-Reply-To: <20230815123129.57bc8207@crass-HP-ZBook-15-G2>
 References: <20230606054839.212197-1-development@efficientek.com>
  <ZIquBbQsf53q6NYb@dj3ntoo>
  <20230615110609.63hpjjf3kzfp3nye@tomti.i.net-space.pl>
  <20230815101407.6123b042.olaf@aepfle.de>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.37; x86_64-pc-linux-gnu)
+ <20230815123129.57bc8207@crass-HP-ZBook-15-G2>
+X-Mailer: Claws Mail 20230724T063118.58ae3d58 hat ein Softwareproblem,
+ kann man nichts machen.
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72d;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72d.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: none client-ip=81.169.146.220; envelope-from=olaf@aepfle.de;
+ helo=mo4-p00-ob.smtp.rzone.de
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -95,26 +104,65 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============3193968334757335783=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVHVlLCAxNSBBdWcgMjAyMyAxMDoxNDowNyArMDIwMApPbGFmIEhlcmluZyA8b2xhZkBhZXBm
-bGUuZGU+IHdyb3RlOgoKPiBUaHUsIDE1IEp1biAyMDIzIDEzOjA2OjA5ICswMjAwIERhbmllbCBL
-aXBlciA8ZGtpcGVyQG5ldC1zcGFjZS5wbD46Cj4gCj4gPiBSaWdodCBub3cgcGF0Y2ggaXMgaW4g
-dGhlIGdpdCByZXBvLiBJZiB5b3Ugd2FudCB0byBpbXByb3ZlIHRoYXQgcGFydCBvZgo+ID4gZG9j
-IHBsZWFzZSBzZW5kIGEgZml4IHRvIGdydWItZGV2ZWwgYW5kIENDIGludGVyZXN0ZWQgZm9sa3Mu
-Cj4gCj4gWWVhaCwgdGhhdCBpcyB2ZXJ5IHVuZm9ydHVuYXRlLCBiZWNhdXNlIGl0IGJyZWFrcyB0
-aGUgYnVpbGQ6Cj4gaHR0cHM6Ly9saXN0cy5nbnUub3JnL2FyY2hpdmUvaHRtbC9idWctZ3J1Yi8y
-MDIzLTA2L21zZzAwMDA2Lmh0bWwKPiAKPiA1YTNkMmI0NzQyZGZlNGJmZTJiNTFmN2I3MTJiYzEw
-N2Y3NWU4NGVkIGlzIHRoZSBmaXJzdCBiYWQgY29tbWl0Cj4gCj4gRm9yIHNvbWUgcmVhc29uIHRo
-ZXJlIGlzIG5vIC0tZGlzYWJsZS1kb2NzIGZvciBjb25maWd1cmU/CgpJJ20gbm90IHNlZWluZyB0
-aGlzIGlzc3VlIHdoZW4gYnVpbGRpbmcgb24gRGViaWFuIDExLiBJJ20gc3VjY2Vzc2Z1bGx5CmJ1
-aWxkaW5nIHRoZSBpbmZvLCBodG1sLCBhbmQgcGRmIGRvY3VtZW50YXRpb24gZnJvbSB0aGUgdGV4
-aSBmaWxlcwp1c2luZyBkZWJpYW5zIHRleGluZm8gcGFja2FnZSBhdCB2ZXJzaW9uIDYuNy4wLmRm
-c2cuMi02LiBBcmUgeW91IHN1cmUKeW91IGFyZSBidWlsZGluZyBmcm9tIGNsZWFuIHNvdXJjZXM/
-IFdoYXQgdmVyc2lvbiBvZiB0ZXhpbmZvIGFyZSB5b3UgYXQ/CgpHbGVubgoKCl9fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBs
-aXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0
-aW5mby9ncnViLWRldmVsCg==
+--===============3193968334757335783==
+Content-Type: multipart/signed; boundary="Sig_/ntx9E.Pm8KHUHf5p4_RClm7";
+ protocol="application/pgp-signature"; micalg=pgp-sha256
+Content-Transfer-Encoding: 7bit
+
+--Sig_/ntx9E.Pm8KHUHf5p4_RClm7
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+
+Tue, 15 Aug 2023 12:31:29 -0500 Glenn Washburn <development@efficientek.com=
+>:
+
+> I'm not seeing this issue when building on Debian 11. I'm successfully
+> building the info, html, and pdf documentation from the texi files
+> using debians texinfo package at version 6.7.0.dfsg.2-6. Are you sure
+> you are building from clean sources? What version of texinfo are you at?
+
+The sources are clean, makeinfo 4.13a is used.
+
+
+Olaf
+
+--Sig_/ntx9E.Pm8KHUHf5p4_RClm7
+Content-Type: application/pgp-signature
+Content-Description: Digitale Signatur von OpenPGP
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAmTb4fQACgkQ86SN7mm1
+DoCOvA/8D1Sxc2/fgJJ2Fk9kLE2wS75wVn7AyRwrRUFe4ODx+MyysoPH/uuU7o++
+twQ4HPurLsUtYiMex5SYcm6JAUAInVqQ1VOLiux7WVgL7EeUdAK2PNAL3fv+KVs0
+Z/eBTO/g63E/q6yMEkD1bTy+Nwe+GUwtwhhf6eOeqT3WtAlQ7mx9E9k9u/KhgVR+
+xa3uoJZo6ooRUpRa+4j8KpMWvnq1WNS+HjN5ULukOQgJjJ4FrUZ0FG+gM699Lsc1
+jV0BoxyFs98uexTQlaOzfGdlAmnnMDKkIyyBpxhme26pzZFLdPABW/pHq6XRCtxO
+O30RUBBVlpkvp5esR112N7fZh7BRQnJxO3CvqfQFdduLoqwpdquaIw+6eUtPdgsj
+hZsmcVmc81RrZJNbVzigk1eD+8VjPEGpb668q8b8K6biVCW4yS/hzGVqjQviuU3m
+77VMLeVP/9ivYI26QIj9PxzDG/xy6uRgqn0iqROPP9UtXNJEoufbWoHmwWBGk1dv
+DzijmzHxtOfHY1PMNdtjd3jzDVOnOB1f5//NhKzFifi/9JP5EulF7LjZPeDFM4iL
+JgG/hD5xS+qOj86wVBze6QK4A39MylvuSo2WP18oBHIAZR3oExgQOywy1w+lRYxQ
+FkNBScv5umAGTPtlihbGDwhOviyQFrhfWxtHK7qc8RRxUaAUCE0=
+=6/q8
+-----END PGP SIGNATURE-----
+
+--Sig_/ntx9E.Pm8KHUHf5p4_RClm7--
+
+
+--===============3193968334757335783==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============3193968334757335783==--
+
