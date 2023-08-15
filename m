@@ -4,78 +4,86 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 3C0CBC0015E
-	for <grub-devel@archiver.kernel.org>; Tue, 15 Aug 2023 14:05:09 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 66B89C0015E
+	for <grub-devel@archiver.kernel.org>; Tue, 15 Aug 2023 16:14:54 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qVuez-00080R-4q; Tue, 15 Aug 2023 10:04:37 -0400
+	id 1qVwgd-0003eN-Rz; Tue, 15 Aug 2023 12:14:27 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1)
- (envelope-from <prvs=584405d4c=anthony.perard@citrix.com>)
- id 1qVuew-0007zM-PY
- for grub-devel@gnu.org; Tue, 15 Aug 2023 10:04:34 -0400
-Received: from esa3.hc3370-68.iphmx.com ([216.71.145.155])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1)
- (envelope-from <prvs=584405d4c=anthony.perard@citrix.com>)
- id 1qVuet-0004GI-S0
- for grub-devel@gnu.org; Tue, 15 Aug 2023 10:04:34 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
- d=citrix.com; s=securemail; t=1692108271;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=L61VBjbHgYAWaLhbe0RDcIpnggj419KXF7XStv/nLOg=;
- b=cLQIlS2+JYHSaBsS+aV6+kwfyo9YPkCeeiIgnTrAOVNzD3pRFaj7sJY2
- XFjzqiof6l2sSzkahRzsGZRt6jxuiEGjm2KdeAs/vMY0N9rJbZIjseook
- CO5CB1SvJTt/kkOgNYPiZj2wUn9zT0Bdlq9ITV1jJr34WnFgi9IWHiqpT s=;
-Authentication-Results: esa3.hc3370-68.iphmx.com;
- dkim=none (message not signed) header.i=none
-X-SBRS: 4.0
-X-MesageID: 119549403
-X-Ironport-Server: esa3.hc3370-68.iphmx.com
-X-Remote-IP: 162.221.156.123
-X-Policy: $RELAYED
-IronPort-Data: A9a23:TqiQJKADwfjw4RVW/0Xjw5YqxClBgxIJ4kV8jS/XYbTApGgg1j1Sx
- 2QcWGmGOfmCZGWjLox0YNm1oE9UvMDWx4dqQQY4rX1jcSlH+JHPbTi7wuUcHAvJd5GeExg3h
- yk6QoOdRCzhZiaE/n9BCpC48T8nk/nOHuGmYAL9EngZbRd+Tys8gg5Ulec8g4p56fC0GArIs
- t7pyyHlEAbNNwVcbCRMsspvlDs15K6p4GNB4wRnDRx2lAS2e0c9Xcp3yZ6ZdxMUcqEMdsamS
- uDKyq2O/2+x13/B3fv8z94X2mVTKlLjFVDmZkh+AsBOsTAbzsAG6Y4pNeJ0VKtio27hc+ada
- jl6ncfYpQ8BZsUgkQmGOvVSO3kW0aZuoNcrLZUj2CA6IoKvn3bEmp1T4E8K0YIw/thIIWRX1
- fAjFhMNUxamucmb46iGVbw57igjBJGD0II3v3hhyXfSDOo8QICFSKLPjTNa9G5u3IYUR6+YP
- pdHL2M1N3wsYDUWUrsTIJs4gOevgGi5azBCoUiZjaE2/3LS3Ep6172F3N/9I4XbGJkEwh7Dz
- o7A12ilAjI1Fca79Reu3i6Bn8TCwWDEG7tHQdVU8dY12QbOlwT/EiY+WkGmq7y1h1CzX/pQL
- VFS/TAhxZXe72TyEIO7BUfh5ifZ4FhFAYE4//AGBB+lzpTrwwOAJmQ/cB1BVdoDiuQbZiYXy
- Qrc9z/2PgBHvLqQQHOb076bqzKuJCQYRVM/iT84oRgtuIe6/txq5v7bZpM6SfPu0IWpcd3l6
- 2rSxBXSkYn/miLiO0+T2VncywyhqZHSJuLezlWGBzn1hu+ViWPMWmBJ1bQ5xawdRGp6ZgPb1
- JThpyR5xLlXZaxhbATXHI0w8EiBvp5pygH0j191BIUG/D+w4XOldo04yGggdR0xaZZcKGawO
- RS7VeZtCHh7ZifCUEOKS9jpV5RCIVbIRLwJqcw4nvIRO8MsJWdrDQllZFKK3nCFraTfufhXB
- HtvSu71VSxyIf0+nFKLqxI1jedDKtYWmTmCGvgWDn2PjdKjWZJiYe5cbwTRML5ot/LsTce82
- 483CvZmAi53CIXWChQ7O6ZJRbzWBRDX3azLlvE=
-IronPort-HdrOrdr: A9a23:C7oKoKH7kUURr2BMpLqELMeALOsnbusQ8zAXPiBKJCC9E/bo8v
- xG+c5w6faaslkssR0b9+xoW5PwI080l6QU3WB5B97LMDUO0FHCEGgI1/qA/9SPIUzDHu4279
- YbT0B9YueAcGSTW6zBkXWF+9VL+qj5zEix792uq0uE1WtRGtldBwESMHf9LmRGADNoKLAeD5
- Sm6s9Ot1ObCA8qhpTSPAhiYwDbzee77a7bXQ==
-X-Talos-CUID: =?us-ascii?q?9a23=3AXoRb9GkgLp6TBobCeksTgvYKfxnXOXnj81fVOm+?=
- =?us-ascii?q?0MlhKSICTbGG71YB+rtU7zg=3D=3D?=
-X-Talos-MUID: 9a23:Em9cfwsJCJIMS/QVeM2niG1iF+hJ+YCSJWshzbgfkMTYdhMzAmLI
-X-IronPort-AV: E=Sophos;i="6.01,174,1684814400"; d="scan'208";a="119549403"
-To: <grub-devel@gnu.org>
-Subject: [PATCH] templates/linux_xen: Fix XSM entries generation
-Date: Tue, 15 Aug 2023 15:00:53 +0100
-Message-ID: <20230815140053.54547-1-anthony.perard@citrix.com>
-X-Mailer: git-send-email 2.39.2
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qVwgc-0003dq-3D
+ for grub-devel@gnu.org; Tue, 15 Aug 2023 12:14:26 -0400
+Received: from mail-vk1-xa2e.google.com ([2607:f8b0:4864:20::a2e])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qVwga-00075f-57
+ for grub-devel@gnu.org; Tue, 15 Aug 2023 12:14:25 -0400
+Received: by mail-vk1-xa2e.google.com with SMTP id
+ 71dfb90a1353d-4871f9928edso2732357e0c.1
+ for <grub-devel@gnu.org>; Tue, 15 Aug 2023 09:14:23 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20221208; t=1692116061; x=1692720861;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=cX3lul8kNCuqBknnEcCqq+3btqWBOLkvaTURrkiFmvM=;
+ b=Vqp4wQYYj5gC2xZh2clHY0BwU8jZdKamWP2ZX79ecSUCTAC+AU8EiflpSaFo8LhFK5
+ IAIfx4q0m+ymxbJIZ9lmV91WgMk3I9E9NX9pONHXs1CEFj763o6k1YEcg8RACtApoSRD
+ n9MSLL7ybgFdtrb+bs6t+OVZzIVQCAwn0cIkMvugA7f2TqMtbNXGXzIRFqwBjYLSZ7zX
+ otjXtak1LAHVncaKSOtqBLAJ+qv7Z2+iBI+FXui9zHmEPPVXBiexHZFkk42TwsG8QhoN
+ vIvLdacdTshWIxD3i+YKpa5+G/+1fCQtaYLUV+HteI+0C5pXYfOXz8wcDhTpNxooIuwU
+ cEYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20221208; t=1692116061; x=1692720861;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=cX3lul8kNCuqBknnEcCqq+3btqWBOLkvaTURrkiFmvM=;
+ b=XLwdv12Uf3IApfSt0q8jZCs5bhUSa87cGWnGpSD60nRjjItYol0QQMqMotcsMR6IRq
+ MIZ/s/WPlHZRIKJbGcWR6puuRMOLbfT6+YEkTYUCI+rj7YpL/pIrSi5B3jU7KvT3Tvlu
+ hR9OQdvP61BKxHOYP/7Es5es7pvJRKn7eFCp7iVqDw4Az4OmROzOpbnGw2SvdP/Y8mQ9
+ bb+LCnQPW7Ikqdg8frYcO40Bxfz11sLXK+KUm0+nluXn+JSd1TSxALvd5ib+WO0Lsqbv
+ EqUa6ONQWJlR1F+kp83q6bxNTG49i7CUatirMfKW1oqpJAy4mhhS3H10yb2lhBTYas8L
+ SpZA==
+X-Gm-Message-State: AOJu0YyoqcZ1M0NSymfZYf2Hap8gyY2J95E8ZMd5zFoyz6V/efdk/aX4
+ F6LbydwoBUwiY9szwLnl37RrvAnOSqGWL4IkVl0=
+X-Google-Smtp-Source: AGHT+IGRNk0PbouILS/Th8VXTOsHXeRhadwWgQYziUAI9dP5JglTWhOdhQrVUNlT1KNXniSM55jGIfTossBuMzMH9eg=
+X-Received: by 2002:a1f:bf50:0:b0:486:4b43:b94a with SMTP id
+ p77-20020a1fbf50000000b004864b43b94amr16005544vkf.6.1692116061480; Tue, 15
+ Aug 2023 09:14:21 -0700 (PDT)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=216.71.145.155;
- envelope-from=prvs=584405d4c=anthony.perard@citrix.com;
- helo=esa3.hc3370-68.iphmx.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.04,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_PASS=-0.001,
+References: <20230526113552.555635-1-osteffen@redhat.com>
+ <20230526113552.555635-3-osteffen@redhat.com>
+ <85b914645481aaa4f2aa7a57a1d62468ee53d667.camel@physik.fu-berlin.de>
+ <CA+bRGFoULdFycPnkWOJ_Ye=dJ8stHEfgy0wtiBzZ0GMohKccLA@mail.gmail.com>
+ <20230811153125.zaqel24evn2n7uez@tomti.i.net-space.pl>
+ <289a65b30aa855ab3131d186149063391248ed0a.camel@physik.fu-berlin.de>
+ <19827704-4CB4-4A5C-A84E-5EB035112AE2@texair.net>
+ <CAEaD8JNEv-osZt4hig31KLy6aU7iuF_cv6LnGLtjDrUW-Kz4JA@mail.gmail.com>
+ <CAEaD8JOWL9gyWt6qs36pDFioi3uE86YQhp=etjiR47qgJk6X1g@mail.gmail.com>
+ <CA+bRGFpXVmAobQQnSc0QvppQvcPG6HF1B1jGPbBPoNCZnWrP1w@mail.gmail.com>
+ <696c8040-44d8-725f-3f02-7d0293054478@web.de>
+ <CAEaD8JNFZD3uPk1sroKVyeqOeiVwj8HNJ+p99shE1rVVKJQVYA@mail.gmail.com>
+ <CAMj1kXFo8XcO4Ti+vtCQDg2wwd2uDCqrfWHj96H0ySB6jAHG2A@mail.gmail.com>
+ <6aacd9a6-3f15-5563-1371-233c22285ce4@redhat.com>
+In-Reply-To: <6aacd9a6-3f15-5563-1371-233c22285ce4@redhat.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Tue, 15 Aug 2023 18:14:11 +0200
+Message-ID: <CAEaD8JMX4yoDpkvvKkD-13sNdBCAD_5faFNufMSco=L+-Go9_w@mail.gmail.com>
+Subject: Re: [PATCH v9 02/11] Unify GUID types
+To: Laszlo Ersek <lersek@redhat.com>
+Cc: Ard Biesheuvel <ardb@kernel.org>, Frank Scheiner <frank.scheiner@web.de>, 
+ Oliver Steffen <osteffen@redhat.com>, 
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
+ The development of GNU GRUB <grub-devel@gnu.org>,
+ Gerd Hoffmann <kraxel@redhat.com>, Pedro Miguel Justo <pmsjt@texair.net>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a2e;
+ envelope-from=phcoder@gmail.com; helo=mail-vk1-xa2e.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -89,78 +97,236 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Anthony PERARD via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Anthony PERARD <anthony.perard@citrix.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============1150618200478334236=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-SXQgdHVybnMgb3V0IHRoYXQgc2V0dGluZyAkeGVuX3ZlcnNpb24gaW4gbGludXhfZW50cnlfeHNt
-KCkgb3ZlcnJpZGUKJHhlbl92ZXJzaW9uIGluIHRoZSBsb29wIG92ZXIgJHhlbl9saXN0LiBUaGlz
-IG1lYW5zIHRoYXQgb25seSBvbmUKZW50cnkgcGVyIFhlbiB2ZXJzaW9uIGlzIGdvaW5nIHRvIGVu
-YWJsZSBYU00sIGJ1dCBhbGwgZnVydGhlciBlbnRyaWVzCmFyZSBnb2luZyB0byBoYXZlICIoWFNN
-IGVuYWJsZWQpIiBpbiB0aGVpciB0aXRsZXMgd2l0aG91dCBlbmFibGluZwpYU00uCgpXaGVuIGEg
-InhlbnBvbGljeS0keGVuX3ZlcnNpb24iIGZpbGUgd2FzIGZvdW5kIGZvciB0aGUgY3VycmVudAok
-eGVuX3ZlcnNpb24sIGl0IHdvdWxkIGJlIG92ZXJ3cml0ZSAkeGVuX3ZlcnNpb24gdG8gYWRkICIo
-WFNNCmVuYWJsZWQpIiB0byB0aGUgbWVudSBlbnRyeSB0aXRsZS4gT25jZSBjaGFuZ2UsIHRoZSBu
-ZXh0IGNhbGwgdG8KbGludXhfZW50cnlfeHNtKCkgd291bGQgYWxzbyBoYXZlIHRoaXMgbW9kaWZp
-ZWQgJHhlbl92ZXJzaW9uIGFuZCB3b3VsZApsb29rIGZvciB0aGUgZmlsZSAieGVucG9saWN5LSoo
-WFNNIGVuYWJsZWQpIiBhbmQgZmFpbC4KClNpZ25lZC1vZmYtYnk6IEFudGhvbnkgUEVSQVJEIDxh
-bnRob255LnBlcmFyZEBjaXRyaXguY29tPgotLS0KIHV0aWwvZ3J1Yi5kLzIwX2xpbnV4X3hlbi5p
-biB8IDE2ICsrKysrKysrLS0tLS0tLS0KIDEgZmlsZSBjaGFuZ2VkLCA4IGluc2VydGlvbnMoKyks
-IDggZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLmQvMjBfbGludXhfeGVuLmlu
-IGIvdXRpbC9ncnViLmQvMjBfbGludXhfeGVuLmluCmluZGV4IGU0NmI3NTdkYS4uOTRkZDhiZTEz
-IDEwMDY0NAotLS0gYS91dGlsL2dydWIuZC8yMF9saW51eF94ZW4uaW4KKysrIGIvdXRpbC9ncnVi
-LmQvMjBfbGludXhfeGVuLmluCkBAIC05OCw3ICs5OCw3IEBAIGxpbnV4X2VudHJ5X3hzbSAoKQog
-ewogICBvcz0iJDEiCiAgIHZlcnNpb249IiQyIgotICB4ZW5fdmVyc2lvbj0iJDMiCisgIGVudHJ5
-X3hlbl92ZXJzaW9uPSIkMyIKICAgdHlwZT0iJDQiCiAgIGFyZ3M9IiQ1IgogICB4ZW5fYXJncz0i
-JDYiCkBAIC0xMDcsMjUgKzEwNywyNSBAQCBsaW51eF9lbnRyeV94c20gKCkKICAgIyBjb3JyZXNw
-b25kaW5nIHBvbGljeSBmaWxlLgogICB4ZW5wb2xpY3k9CiAgIGlmICR7eHNtfSA7IHRoZW4KLSAg
-ICAgIHhlbnBvbGljeT0ieGVucG9saWN5LSR4ZW5fdmVyc2lvbiIKKyAgICAgIHhlbnBvbGljeT0i
-eGVucG9saWN5LSRlbnRyeV94ZW5fdmVyc2lvbiIKICAgICAgIGlmIHRlc3QgISAtZSAiJHt4ZW5f
-ZGlybmFtZX0vJHt4ZW5wb2xpY3l9IiA7IHRoZW4KIAkgIHJldHVybgogICAgICAgZmkKICAgICAg
-IHhlbl9hcmdzPSIkeGVuX2FyZ3MgZmxhc2s9ZW5mb3JjaW5nIgotICAgICAgeGVuX3ZlcnNpb249
-IiQoZ2V0dGV4dF9wcmludGYgIiVzIChYU00gZW5hYmxlZCkiICIkeGVuX3ZlcnNpb24iKSIKLSAg
-ICAgICMgeGVuX3ZlcnNpb24gaXMgdXNlZCBmb3IgbWVzc2FnZXMgb25seTsgYWN0dWFsIGZpbGUg
-aXMgeGVuX2Jhc2VuYW1lCisgICAgICBlbnRyeV94ZW5fdmVyc2lvbj0iJChnZXR0ZXh0X3ByaW50
-ZiAiJXMgKFhTTSBlbmFibGVkKSIgIiRlbnRyeV94ZW5fdmVyc2lvbiIpIgorICAgICAgIyBlbnRy
-eV94ZW5fdmVyc2lvbiBpcyB1c2VkIGZvciBtZXNzYWdlcyBvbmx5OyBhY3R1YWwgZmlsZSBpcyB4
-ZW5fYmFzZW5hbWUKICAgZmkKICAgaWYgWyAteiAiJGJvb3RfZGV2aWNlX2lkIiBdOyB0aGVuCiAg
-ICAgICBib290X2RldmljZV9pZD0iJChncnViX2dldF9kZXZpY2VfaWQgIiR7R1JVQl9ERVZJQ0V9
-IikiCiAgIGZpCiAgIGlmIFsgeCR0eXBlICE9IHhzaW1wbGUgXSA7IHRoZW4KICAgICAgIGlmIFsg
-eCR0eXBlID0geHJlY292ZXJ5IF0gOyB0aGVuCi0JICB0aXRsZT0iJChnZXR0ZXh0X3ByaW50ZiAi
-JXMsIHdpdGggWGVuICVzIGFuZCBMaW51eCAlcyAocmVjb3ZlcnkgbW9kZSkiICIke29zfSIgIiR7
-eGVuX3ZlcnNpb259IiAiJHt2ZXJzaW9ufSIpIgorCSAgdGl0bGU9IiQoZ2V0dGV4dF9wcmludGYg
-IiVzLCB3aXRoIFhlbiAlcyBhbmQgTGludXggJXMgKHJlY292ZXJ5IG1vZGUpIiAiJHtvc30iICIk
-e2VudHJ5X3hlbl92ZXJzaW9ufSIgIiR7dmVyc2lvbn0iKSIKICAgICAgIGVsc2UKLQkgIHRpdGxl
-PSIkKGdldHRleHRfcHJpbnRmICIlcywgd2l0aCBYZW4gJXMgYW5kIExpbnV4ICVzIiAiJHtvc30i
-ICIke3hlbl92ZXJzaW9ufSIgIiR7dmVyc2lvbn0iKSIKKwkgIHRpdGxlPSIkKGdldHRleHRfcHJp
-bnRmICIlcywgd2l0aCBYZW4gJXMgYW5kIExpbnV4ICVzIiAiJHtvc30iICIke2VudHJ5X3hlbl92
-ZXJzaW9ufSIgIiR7dmVyc2lvbn0iKSIKICAgICAgIGZpCiAgICAgICByZXBsYWNlbWVudF90aXRs
-ZT0iJChlY2hvICJBZHZhbmNlZCBvcHRpb25zIGZvciAke09TfSIgfCBzZWQgJ3MsPiw+PixnJyk+
-JChlY2hvICIkdGl0bGUiIHwgc2VkICdzLD4sPj4sZycpIgotICAgICAgaWYgWyB4IlhlbiAke3hl
-bl92ZXJzaW9ufT4kdGl0bGUiID0geCIkR1JVQl9BQ1RVQUxfREVGQVVMVCIgXTsgdGhlbgorICAg
-ICAgaWYgWyB4IlhlbiAke2VudHJ5X3hlbl92ZXJzaW9ufT4kdGl0bGUiID0geCIkR1JVQl9BQ1RV
-QUxfREVGQVVMVCIgXTsgdGhlbgogICAgICAgICAgcXVvdGVkPSIkKGVjaG8gIiRHUlVCX0FDVFVB
-TF9ERUZBVUxUIiB8IGdydWJfcXVvdGUpIgogICAgICAgICAgdGl0bGVfY29ycmVjdGlvbl9jb2Rl
-PSIke3RpdGxlX2NvcnJlY3Rpb25fY29kZX1pZiBbIFwieFwkZGVmYXVsdFwiID0gJyRxdW90ZWQn
-IF07IHRoZW4gZGVmYXVsdD0nJChlY2hvICIkcmVwbGFjZW1lbnRfdGl0bGUiIHwgZ3J1Yl9xdW90
-ZSknOyBmaTsiCiAgICAgICAgICBncnViX3dhcm4gIiQoZ2V0dGV4dF9wcmludGYgIlBsZWFzZSBk
-b24ndCB1c2Ugb2xkIHRpdGxlIFxgJXMnIGZvciBHUlVCX0RFRkFVTFQsIHVzZSBcYCVzJyAoZm9y
-IHZlcnNpb25zIGJlZm9yZSAyLjAwKSBvciBcYCVzJyAoZm9yIDIuMDAgb3IgbGF0ZXIpIiAiJEdS
-VUJfQUNUVUFMX0RFRkFVTFQiICIkcmVwbGFjZW1lbnRfdGl0bGUiICJnbnVsaW51eC1hZHZhbmNl
-ZC0kYm9vdF9kZXZpY2VfaWQ+Z251bGludXgtJHZlcnNpb24tJHR5cGUtJGJvb3RfZGV2aWNlX2lk
-IikiCkBAIC0xNDMsNyArMTQzLDcgQEAgbGludXhfZW50cnlfeHNtICgpCiAgICAgcHJlcGFyZV9i
-b290X2NhY2hlPSIkKHByZXBhcmVfZ3J1Yl90b19hY2Nlc3NfZGV2aWNlICR7R1JVQl9ERVZJQ0Vf
-Qk9PVH0gfCBncnViX2FkZF90YWIpIgogICBmaQogICBwcmludGYgJyVzXG4nICIke3ByZXBhcmVf
-Ym9vdF9jYWNoZX0iIHwgc2VkICJzL14vJHN1Ym1lbnVfaW5kZW50YXRpb24vIgotICB4bWVzc2Fn
-ZT0iJChnZXR0ZXh0X3ByaW50ZiAiTG9hZGluZyBYZW4gJXMgLi4uIiAke3hlbl92ZXJzaW9ufSki
-CisgIHhtZXNzYWdlPSIkKGdldHRleHRfcHJpbnRmICJMb2FkaW5nIFhlbiAlcyAuLi4iICR7ZW50
-cnlfeGVuX3ZlcnNpb259KSIKICAgbG1lc3NhZ2U9IiQoZ2V0dGV4dF9wcmludGYgIkxvYWRpbmcg
-TGludXggJXMgLi4uIiAke3ZlcnNpb259KSIKICAgc2VkICJzL14vJHN1Ym1lbnVfaW5kZW50YXRp
-b24vIiA8PCBFT0YKIAllY2hvCSckKGVjaG8gIiR4bWVzc2FnZSIgfCBncnViX3F1b3RlKScKLS0g
-CkFudGhvbnkgUEVSQVJECgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBz
-Oi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+--===============1150618200478334236==
+Content-Type: multipart/alternative; boundary="000000000000c369e30602f8783f"
+
+--000000000000c369e30602f8783f
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Le mar. 15 ao=C3=BBt 2023, 14:00, Laszlo Ersek <lersek@redhat.com> a =C3=A9=
+crit :
+
+> On 8/15/23 10:17, Ard Biesheuvel wrote:
+> > On Tue, 15 Aug 2023 at 05:42, Vladimir 'phcoder' Serbinenko
+> > <phcoder@gmail.com> wrote:
+> >>>
+> >>> .
+> >>>
+> >>> Ard thinks that a 64 bit alignment for EFI GUIDs is a mistake - see [=
+1]
+> >>> and [2]. Hence Linux uses `__aligned(__alignof__(u32))` for
+> "efi_guid_t"
+> >>> since 2019.
+> >>
+> >>
+> >> My patch presents a reliability paradigm: accept all inputs, produce
+> outputs that are always aligned to 8-byte. It can make sense even though =
+I
+> agree that requiring 8-byte alignment for UUID is weird. Yet it's difficu=
+lt
+> to know if some obscure firmware does rely on it in some one in a thousan=
+d
+> edge case
+> >
+> > +1
+> >
+> > The Linux side change ensures that the OS does not present misaligned
+> > GUIDs to the firmware.
+> >
+> > The problem with 8-byte alignment is that it deviates from EDK2, and
+> > could result in struct layout changes due to padding.
+
+See my audit in previous message
+> > Given that EDK2
+
+> > uses 32-bit alignment only, some of the struct types it defines might
+> > suddenly need the __packed attribute on 32-bit builds if the alignment
+> > of the GUID type is increased to 64 bits.
+> >
+> > E.g.,
+> >
+> > struct {
+> >   void *
+> >   guid
+> > }
+> >
+> > will have no padding in 32-bit EDK2 based firmware builds, even if the
+> > spec claims that GUIDs are 64-bit aligned.
+> >
+
+Yes, this is weird but in case of reference implementation contradicting
+spec, then reference implementation takes priority in practice.
+
+>
+> > So the lowest risk change for Linux was to increase to 32-bit
+> > alignment, as it fixes any potential issues with misaligned
+> > load-multiple instructions on ARM, and other architectures don't care
+> > that much about alignment anyway.
+> >
+>
+> This is terrible.
+>
+> First, the Itanium firmware in question clearly enforces the 8-byte
+> alignment. (BTW, have we checked Itanium with a 4-byte but not 8-byte
+> alignment?)
+
+No, we didn't  AFAIK
+
+> specifies a binding for Itanium. And, we're having this discussion in
+> the first place because of Itanium. So we need to make up our minds
+> about adhering to the 8-byte alignment or not.
+>
+I'm biased towards allocating at 8-byte alignment but accepting any
+alignment
+
+>
+> Second, the fact that edk2 does not align EFI_GUID to 8 bytes, contrary
+> to the spec, is absolutely terrible. I don't understand then how it
+> worked on Itanium before Itanium support was killed.
+>
+No members in guid have uint64_t type so most likely only 32-bit alignment
+was used in most cases. 64-bit alignment allows accessing guid as 2
+uint64_t's but I doubt it was ever widely used. A rare use might still
+happen though.
+
+>
+> What I can imagine is the following situation:
+> - the UEFI spec does not match reality (the reference implementation),
+> and the actually required alignment is 4 bytes only
+> - Itanium is happy with the 4 bytes alignment too (IIUC grub's malloc
+> aligns at 1 byte by default, so the 4-byte alignment could still be
+> violated in practice)
+>
+grub-malloc is 16-byte aligned.
+The problem is that stack and static allocations are aligned only to type
+alignment.
+
+--000000000000c369e30602f8783f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">Le mar. 15 ao=C3=BBt 2023, 14:00, Laszlo Ersek &lt;<a =
+href=3D"mailto:lersek@redhat.com">lersek@redhat.com</a>&gt; a =C3=A9crit=C2=
+=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;=
+border-left:1px #ccc solid;padding-left:1ex">On 8/15/23 10:17, Ard Biesheuv=
+el wrote:<br>
+&gt; On Tue, 15 Aug 2023 at 05:42, Vladimir &#39;phcoder&#39; Serbinenko<br=
+>
+&gt; &lt;<a href=3D"mailto:phcoder@gmail.com" target=3D"_blank" rel=3D"nore=
+ferrer">phcoder@gmail.com</a>&gt; wrote:<br>
+&gt;&gt;&gt;<br>
+&gt;&gt;&gt; .<br>
+&gt;&gt;&gt;<br>
+&gt;&gt;&gt; Ard thinks that a 64 bit alignment for EFI GUIDs is a mistake =
+- see [1]<br>
+&gt;&gt;&gt; and [2]. Hence Linux uses `__aligned(__alignof__(u32))` for &q=
+uot;efi_guid_t&quot;<br>
+&gt;&gt;&gt; since 2019.<br>
+&gt;&gt;<br>
+&gt;&gt;<br>
+&gt;&gt; My patch presents a reliability paradigm: accept all inputs, produ=
+ce outputs that are always aligned to 8-byte. It can make sense even though=
+ I agree that requiring 8-byte alignment for UUID is weird. Yet it&#39;s di=
+fficult to know if some obscure firmware does rely on it in some one in a t=
+housand edge case<br>
+&gt; <br>
+&gt; +1<br>
+&gt; <br>
+&gt; The Linux side change ensures that the OS does not present misaligned<=
+br>
+&gt; GUIDs to the firmware.<br>
+&gt; <br>
+&gt; The problem with 8-byte alignment is that it deviates from EDK2, and<b=
+r>
+&gt; could result in struct layout changes due to padding.</blockquote></di=
+v></div><div dir=3D"auto">See my audit in previous message</div><div dir=3D=
+"auto">&gt; &gt; Given that EDK2</div><div dir=3D"auto"><div class=3D"gmail=
+_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border=
+-left:1px #ccc solid;padding-left:1ex">
+&gt; uses 32-bit alignment only, some of the struct types it defines might<=
+br>
+&gt; suddenly need the __packed attribute on 32-bit builds if the alignment=
+<br>
+&gt; of the GUID type is increased to 64 bits.<br>
+&gt; <br>
+&gt; E.g.,<br>
+&gt; <br>
+&gt; struct {<br>
+&gt;=C2=A0 =C2=A0void *<br>
+&gt;=C2=A0 =C2=A0guid<br>
+&gt; }<br>
+&gt; <br>
+&gt; will have no padding in 32-bit EDK2 based firmware builds, even if the=
+<br>
+&gt; spec claims that GUIDs are 64-bit aligned.<br>
+&gt;</blockquote></div></div><div dir=3D"auto">Yes, this is weird but in ca=
+se of reference implementation contradicting spec, then reference implement=
+ation takes priority in practice.</div><div dir=3D"auto"><div class=3D"gmai=
+l_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;borde=
+r-left:1px #ccc solid;padding-left:1ex"> <br>
+&gt; So the lowest risk change for Linux was to increase to 32-bit<br>
+&gt; alignment, as it fixes any potential issues with misaligned<br>
+&gt; load-multiple instructions on ARM, and other architectures don&#39;t c=
+are<br>
+&gt; that much about alignment anyway.<br>
+&gt; <br>
+<br>
+This is terrible.<br>
+<br>
+First, the Itanium firmware in question clearly enforces the 8-byte<br>
+alignment. (BTW, have we checked Itanium with a 4-byte but not 8-byte<br>
+alignment?)</blockquote></div></div><div dir=3D"auto">No, we didn&#39;t=C2=
+=A0 AFAIK</div><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote cla=
+ss=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pa=
+dding-left:1ex">
+specifies a binding for Itanium. And, we&#39;re having this discussion in<b=
+r>
+the first place because of Itanium. So we need to make up our minds<br>
+about adhering to the 8-byte alignment or not.<br></blockquote></div></div>=
+<div dir=3D"auto">I&#39;m biased towards allocating at 8-byte alignment but=
+ accepting any alignment=C2=A0</div><div dir=3D"auto"><div class=3D"gmail_q=
+uote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-l=
+eft:1px #ccc solid;padding-left:1ex">
+<br>
+Second, the fact that edk2 does not align EFI_GUID to 8 bytes, contrary<br>
+to the spec, is absolutely terrible. I don&#39;t understand then how it<br>
+worked on Itanium before Itanium support was killed.<br></blockquote></div>=
+</div><div dir=3D"auto">No members in guid have uint64_t type so most likel=
+y only 32-bit alignment was used in most cases. 64-bit alignment allows acc=
+essing guid as 2 uint64_t&#39;s but I doubt it was ever widely used. A rare=
+ use might still happen though.</div><div dir=3D"auto"><div class=3D"gmail_=
+quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-=
+left:1px #ccc solid;padding-left:1ex">
+<br>
+What I can imagine is the following situation:<br>
+- the UEFI spec does not match reality (the reference implementation),<br>
+and the actually required alignment is 4 bytes only<br>
+- Itanium is happy with the 4 bytes alignment too (IIUC grub&#39;s malloc<b=
+r>
+aligns at 1 byte by default, so the 4-byte alignment could still be<br>
+violated in practice)<br></blockquote></div></div><div dir=3D"auto">grub-ma=
+lloc is 16-byte aligned.</div><div dir=3D"auto">The problem is that stack a=
+nd static allocations are aligned only to type alignment.</div></div>
+
+--000000000000c369e30602f8783f--
+
+
+--===============1150618200478334236==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============1150618200478334236==--
+
