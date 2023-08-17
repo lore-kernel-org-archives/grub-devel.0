@@ -4,73 +4,80 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id BFE3FC2FC0E
-	for <grub-devel@archiver.kernel.org>; Thu, 17 Aug 2023 08:53:32 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 6FA8FEB64DD
+	for <grub-devel@archiver.kernel.org>; Thu, 17 Aug 2023 09:01:34 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qWYkn-00021P-CI; Thu, 17 Aug 2023 04:53:17 -0400
+	id 1qWYsc-0005D5-LT; Thu, 17 Aug 2023 05:01:22 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1qWYkl-00021D-Jy
- for grub-devel@gnu.org; Thu, 17 Aug 2023 04:53:15 -0400
-Received: from mo4-p00-ob.smtp.rzone.de ([85.215.255.24])
+ (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1qWYs9-0004uH-Cq
+ for grub-devel@gnu.org; Thu, 17 Aug 2023 05:01:15 -0400
+Received: from mo4-p00-ob.smtp.rzone.de ([85.215.255.20])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1qWYki-0000Ed-Fp
- for grub-devel@gnu.org; Thu, 17 Aug 2023 04:53:15 -0400
-ARC-Seal: i=1; a=rsa-sha256; t=1692262388; cv=none;
+ (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1qWYs6-0003SO-Nt
+ for grub-devel@gnu.org; Thu, 17 Aug 2023 05:00:53 -0400
+ARC-Seal: i=1; a=rsa-sha256; t=1692262846; cv=none;
  d=strato.com; s=strato-dkim-0002;
- b=LYF+qtphsgUiTqSitGpB2ihxM8OoxntHytLId2tORpoUo2QbXJ9eML+iHnex7t3zu9
- 0etFjWkMVMT+ceGO8UBZBytl+7MgmOlN/t015AXRl9mLn7oFVruUmcThtDQPhHPtqTy4
- 9jPdUHuWie2OyNbhnewY07xNbxnbp9P2vsEQnFa1mfJx15+JpKaKX3c+GR2S18qxSP3K
- IAtnjMgBmAnjJBspa3EFGjpL0Z973nlMmN6Jn0RLBf9iL0qaYoUOWcuRPhtXPRrrexgs
- 0ElbrpGjk8wFnK3QMN+PjgtxuKFTDA9nwj23OCYMlb1vFbLbQbPEhNYPkEFFzanET1Na
- jSPA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1692262388;
+ b=sGqc86WkP03ULM9eLcq4sSmFoj4qbXEKcbcuJ88A907614NrZoVRs6TpGAwC+Y39gs
+ XZdjehUbPl0yOCzrp0XpdTec/GDzx8QjZkGH9SxtcvdA8jFQNlzT7H1FbQCx2TQV0dGW
+ i7rP4y3fCWPT0UCRE2Ww/0WBPZUm95C9fz16+qc7PXlpm2ZX34+Td1fVAaiZP6EVgKsE
+ GUq4HMqel2lbdFUuMWsc10IHuoIoXpM4yKdIDJkHNErxX3940gwDcYx/wxTDBkxBli2g
+ ZSZEMC/eXMR4an8UsufnKKYn7VbBku2jneMIgr8kxaiEhxCubqCPdFYhNo46Bf5HQmCs
+ 7Kog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1692262846;
  s=strato-dkim-0002; d=strato.com;
- h=Message-ID:Subject:To:From:Date:Cc:Date:From:Subject:Sender;
- bh=9jd0KY3Rkj2oacko+sLDgM/B3XUChMIU8dGtvuNFN8o=;
- b=inXdKNwVWUasCDAEbCkv3ilNBy9TqONjJy9Ukvngb2Z2TIece3ubC44TtJarWLjqz1
- 2T3G+lDGU7YVkqx1RtKdmuYIXXFh7V3pxZhWBFdjm/zHKzuhjGyHT383t2U7wM+Fq2N/
- lQLYR51BAH2oK92YbaAE+WjaDCHTfkvKgjMut44lmVoJMyk4RCDRhzSfJ8UqpwKqhGMc
- ip73Cbu6tE2896wjymv1yAJnr604r0IrVAQJoW/Nsduc7eCeMcYnQwQCsSQZMn5rNa3a
- kstlbwsiEeEHN726NyJd43VdY4wRvnYj9TkOyYwmIQzLMQPAM8RWLowxeXjmyh22XGef
- A1yQ==
+ h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
+ From:Subject:Sender;
+ bh=EO73Yp5bSAqXoTbZBPX9LB6yS9c6mcAY+nS2PwTpKRY=;
+ b=GYRFWAy7dVMfM/FzvS8q2/ZEVgHMbbfB6yVdlNd419hCjTcXDiCbYALTYsu3eQyYvI
+ HM1lHZswyKdo1gm4E7w0yKojmg4zzyYsXB5Ui5WSx0TDwiLTwGFDhObCgfDDmknSv6mt
+ VV7pA3mpIm6jILaRsxCyvI6qqCrMWV5VDddHrQlh8j4w2be93y6IB/nEZXr0AJJZZjZA
+ 6YzBG3f9B1sbwKA1TqsdFjnorupNR+SSd+k3KYAV21+qEK7/k3nHsW6exsNoiBeSOPzP
+ sOU78dx5OgTKq/Ihx5DAd8/oD4/St+H3750aBrfOSvdEzf0eIk7QxCU5riXD6GqGNWAS
+ pB5Q==
 ARC-Authentication-Results: i=1; strato.com;
     arc=none;
     dkim=none
 X-RZG-CLASS-ID: mo00
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1692262388;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1692262846;
  s=strato-dkim-0002; d=aepfle.de;
- h=Message-ID:Subject:To:From:Date:Cc:Date:From:Subject:Sender;
- bh=9jd0KY3Rkj2oacko+sLDgM/B3XUChMIU8dGtvuNFN8o=;
- b=gRFwrkod5r12OZ+0IsWygdlx0+Z1AkEskInTsxQd24eMccpX4oPEoAlR66i1HacDXs
- quzgnXI2tC2W2R+csWWD9qTzxBnLEELMMQZ3aiObkoRctYIMaNR7s62GD0Y+UdL9tts4
- JTUnv+Kz2sUU1uf0QgY5JYp+Oyoqv42jDnPH8yZF2eFfapQ72PuvEd73I5QQWwKpk6di
- zpW7XCH7DGmqbER5JwCyNJBpjm/1aBXNSuBqTSUfYmZK3Fd8N8cxO0/lhuP+ND598wEf
- 3pTEGk46irGVUsAarYtUeqxZJryDnqlgBmC6dQU700zlLfcfwC20iqJ2TCf9WGRnLtyb
- agYA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1692262388;
+ h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
+ From:Subject:Sender;
+ bh=EO73Yp5bSAqXoTbZBPX9LB6yS9c6mcAY+nS2PwTpKRY=;
+ b=P8XkHDXxn/8OlkcJ0wTWZ2KrLVRJbraYPNVM5UbMWspbkn1wEjT05tgGeOGoBfr6Av
+ b+ELKUksgkxlMiRpbDcGWe+uZchNgRizPHizFwPYOjRdHh4x8WJyYb83BxM31b02FxAw
+ kL9v6hHUJu4MseRX9zIFliJlWVxOVnjg/Q57tAaasiT6TJ2xjFTqEjko3KvCTw4DjSLB
+ Bj4y486L5OBlsRzpbd3qD5QADWsVpIu3Ez5gFB+X38KAwfdWXy4mXUGEgWbVPVDAOsMg
+ fUzmx7kNeQ9MBlrwxQCK9OUZbBbJSM8BjRSp+wsPI7lfxxLTcOUo2p3Atl5OGyJGmFmx
+ 4gqQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1692262846;
  s=strato-dkim-0003; d=aepfle.de;
- h=Message-ID:Subject:To:From:Date:Cc:Date:From:Subject:Sender;
- bh=9jd0KY3Rkj2oacko+sLDgM/B3XUChMIU8dGtvuNFN8o=;
- b=kO+TQhxQfn5KazaTrIco8rXCJdHqbV3pDEpfAbBc9/MGjyfWCm630/fmla86sdEPXD
- RKsbmuLAE5KrOElc3WDg==
+ h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
+ From:Subject:Sender;
+ bh=EO73Yp5bSAqXoTbZBPX9LB6yS9c6mcAY+nS2PwTpKRY=;
+ b=RZhvx5WNJXtxix9p6qAekuCfz/xixFu1Yvr5KuEPNghGi/PnUCWaveZKyYGOeF6b79
+ UMWqED/86BZe+njsJKCQ==
 X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QLpd5ylWvMDX3y/OuD5rXVisR5W0GIOBLsFlYBLP6a70ck8itmkUBIgogr7HPCVw=="
 Received: from sender by smtp.strato.de (RZmta 49.6.6 AUTH)
- with ESMTPSA id tf602fz7H8r835k
+ with ESMTPSA id tf602fz7H90k38G
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
- (Client did not present a certificate) for <grub-devel@gnu.org>;
- Thu, 17 Aug 2023 10:53:08 +0200 (CEST)
-Date: Thu, 17 Aug 2023 10:52:58 +0200
+ (Client did not present a certificate);
+ Thu, 17 Aug 2023 11:00:46 +0200 (CEST)
+Date: Thu, 17 Aug 2023 11:00:44 +0200
 From: Olaf Hering <olaf@aepfle.de>
-To: grub-devel@gnu.org
-Subject: regression in cryptomount -u
-Message-ID: <20230817105037.13760a4a.olaf@aepfle.de>
+To: Glenn Washburn <development@efficientek.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH v1] readd build dependency for startup_raw.S
+Message-ID: <20230817110044.238d7c1a.olaf@aepfle.de>
+In-Reply-To: <20230816143343.324debe3@crass-HP-ZBook-15-G2>
+References: <20230816095501.18368-1-olaf@aepfle.de>
+ <20230816143343.324debe3@crass-HP-ZBook-15-G2>
 X-Mailer: Claws Mail 20230724T063118.58ae3d58 hat ein Softwareproblem,
  kann man nichts machen.
 MIME-Version: 1.0
-Received-SPF: none client-ip=85.215.255.24; envelope-from=olaf@aepfle.de;
+Received-SPF: none client-ip=85.215.255.20; envelope-from=olaf@aepfle.de;
  helo=mo4-p00-ob.smtp.rzone.de
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -92,81 +99,73 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============1578171747925180873=="
+Content-Type: multipart/mixed; boundary="===============7790144517703168724=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============1578171747925180873==
-Content-Type: multipart/signed; boundary="Sig_/bJu7tBaLXqougNtNsYQ1wee";
+--===============7790144517703168724==
+Content-Type: multipart/signed; boundary="Sig_/fixa6bKnxzrY7oJUORm5oNN";
  protocol="application/pgp-signature"; micalg=pgp-sha256
 Content-Transfer-Encoding: 7bit
 
---Sig_/bJu7tBaLXqougNtNsYQ1wee
+--Sig_/fixa6bKnxzrY7oJUORm5oNN
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 
-Prior commit 3cf2e848bc03 ("disk/cryptodisk: Allows UUIDs to be compared
-in a dash-insensitive manner") the grub.cfg below worked as expected:
-create a menu, which if selected tries to open the specified partition
-and does further processing. In case the passphrase was wrong, it would
-just return and offer the menu again.
+Wed, 16 Aug 2023 14:33:43 -0500 Glenn Washburn <development@efficientek.com=
+>:
 
-With the commit above, the specified partition is opened, but cryptomount
-returns an error. As a result no further processing is done, the menu is
-shown again. It needs to be selected once more to do the actual processing.
+> There's an extra 'd' in read in the subject line.
 
-This change works for me:
+Perhaps there is a better phrase to describe the act of adding something ba=
+ck?
 
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -1236,7 +1236,7 @@ grub_cryptodisk_scan_device (const char *name,
-   dev =3D grub_cryptodisk_scan_device_real (name, source, cargs);
-   if (dev)
-     {
--      ret =3D (cargs->search_uuid !=3D NULL && grub_strcasecmp (cargs->sea=
-rch_uuid, dev->uuid) =3D=3D 0);
-+      ret =3D cargs->search_uuid && !grub_uuidcasecmp(cargs->search_uuid, =
-dev->uuid, sizeof(dev->uuid));
-       goto cleanup;
-     }
-=20
+> I don't see this error when building any of the targets that I test.
 
+It is the result of my attempt to build just the required binaries, without=
+ docs.
+I came up with this:
+  git clean -dffx
+  bash bootstrap
+  mkdir .b
+  cd .b
+  ../configure [options]
+  make check
+  make -C grub-core install-platformDATA install-platformPROGRAMS
 
-submenu x {
-  insmod luks
-  if cryptomount -u ${uuid_without_dashes} ; then
-    do_work
-  fi
-}
+But thinking further about it, and as others have noted, the real fix would
+be to wade through all targets and express their dependencies properly.
+
+So, please disregard this change.
 
 
 Olaf
 
---Sig_/bJu7tBaLXqougNtNsYQ1wee
+--Sig_/fixa6bKnxzrY7oJUORm5oNN
 Content-Type: application/pgp-signature
 Content-Description: Digitale Signatur von OpenPGP
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAmTd3+oACgkQ86SN7mm1
-DoDKAg//avr0pfkkqmRmr1YM8HpECiC121kcdnpGJtYOe93rLaAYPtV49wSNdl33
-UIOxsZULAJNw4enXs59izPislM/QkzkkriG6Pf4DvAB6y56QB/eqZUqjZQ8R4boW
-23yZRIAbgfzOa1nhviIYbfYMvOTcJIIzC76NCkRDTqqnwi7s6DV46Nn3mdwEQzD0
-Thec4IKnJ2jJ7H6q/N5QbJiL8DQcZjM8GRh6vx8mQwbsmlHJk2avHJqebxnaOLOs
-h/PI+O3z91Ms5cG887uHsv/1DIOuasaBGry9GnV7wfd4fnNG4PSOJbVf6+5JJKgm
-86vHUlbGt52OfU/Mk8DwBq0+o5OjQd5Cs+CvOZ2PI9KH6JdrJIKaQO8SnmCareVo
-mdPZTTHfw+idJJYsWvnUkde7fBxG0ekt1Y8B+8xe4MGGwV/tgmGtQDdjvrZHvhQ2
-7wr62y1Y9QrbsvQ183a1cTcl465yhI+N4kCbSUbN+dB0ORRJp1EDMacm5K3QaJAb
-SdAmpYTlw453FhR4NW9smBN/cb58FsW28FVreoxhcZE7BxsuXJOsQZ3WMpb42f+E
-x03zkQAUTGrOxvNQSxI2BTofdeAQAnG5nwQ1DnxHoGZDgFDHl8SPvReXCn/WQ+84
-1g6ripcwXjw+WTSE6+DNDBgi36+8hyNOg2vFQcN/VZLHKWW4Uu8=
-=s9hR
+iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAmTd4bwACgkQ86SN7mm1
+DoA+XxAAiLnLQLaiUQ3n5AkunNHIEMFmac8DvpliRTRVYIREmZRP5ho9GW0mhhrb
+ND+MuL5tMv2hW/v4MWpZphCYeEgWaqtZi5NaKC25x554kM7XgVBtMoQvrvbF10iu
+lWiNNwoNQmru1tRzFYc26SY2mL98yhoRjswbEA/265aFIQla0j1pNTRR3uR4jrfz
+jxpH2ZNrcpEDeRe6gMxZ0v4KscacRf2p8qUTBYmIrHFQzeBRm/EVZfFSBQ1BtIBc
+uSfckjyGdOyHT/QnNDLRfK71EwVhsGINmoaRuSW6kYLQ7mHgcuqyRa443Vip0lAD
+udZ5fISPH4+TpszoWQiMvdSrVdHU333wGQeI9hQq6as5Kv3WYAthnyK+zYA4mGM8
+HhuXiJtndZvDL4K5pA7+9ZUd6zoy2z8duGHttcQwHrqZcKoNW64Vtcdni+SURkQ1
+HkFLmGqsZQ5LFSLpKW2XgLy++ffYrYlBLTC44lIUS242WNED9iEGcAj33wtD7/TG
+bOUczNZ/KUE66T3rCZKTS3cDeUc4cg8UMHfAe+9ZdQZAP1c6GzuRAdy3zHe45A2P
+DxssC8jTqQLCF+H+zNvL8784wtQ1g6UR6QUSRjc+JRTfE7dKv3e3+oYfoB/cJuOA
+3jWuhuSQZvY0x6/oJALP5E/4m65yOwrKQ0Gk9tOffrbz+bLkOA0=
+=UdhT
 -----END PGP SIGNATURE-----
 
---Sig_/bJu7tBaLXqougNtNsYQ1wee--
+--Sig_/fixa6bKnxzrY7oJUORm5oNN--
 
 
---===============1578171747925180873==
+--===============7790144517703168724==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -176,5 +175,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============1578171747925180873==--
+--===============7790144517703168724==--
 
