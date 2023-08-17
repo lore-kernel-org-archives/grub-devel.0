@@ -4,39 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 3DB99C3DA65
-	for <grub-devel@archiver.kernel.org>; Thu, 17 Aug 2023 17:54:57 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 8F045C3DA65
+	for <grub-devel@archiver.kernel.org>; Thu, 17 Aug 2023 17:55:32 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qWhCi-0001wI-JZ; Thu, 17 Aug 2023 13:54:40 -0400
+	id 1qWhDR-00027h-Fj; Thu, 17 Aug 2023 13:55:25 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qWhCd-0001vq-Ad
- for grub-devel@gnu.org; Thu, 17 Aug 2023 13:54:35 -0400
+ id 1qWhDM-00023D-Nj
+ for grub-devel@gnu.org; Thu, 17 Aug 2023 13:55:21 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qWhCY-0002Ib-Gv
- for grub-devel@gnu.org; Thu, 17 Aug 2023 13:54:35 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:34956 "EHLO
+ id 1qWhDK-0003Od-K7
+ for grub-devel@gnu.org; Thu, 17 Aug 2023 13:55:20 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:34958 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2198742AbjHQRyZ (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 17 Aug 2023 19:54:25 +0200
+ id S2198742AbjHQRzO (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 17 Aug 2023 19:55:14 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 17 Aug 2023 19:54:24 +0200
+Date: Thu, 17 Aug 2023 19:55:13 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] tests/util/grub-shell-luks-tester: Do not remove
- generated files when test fails to allow debugging
-Message-ID: <20230817175424.5ohuojnr65rsvf6w@tomti.i.net-space.pl>
-References: <20230814200010.1940804-1-development@efficientek.com>
+Subject: Re: [PATCH] tests/util/grub-shell: Convert spaces to TABs
+Message-ID: <20230817175513.qioknufpj7ssjs7p@tomti.i.net-space.pl>
+References: <20230814195900.1940764-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20230814200010.1940804-1-development@efficientek.com>
+In-Reply-To: <20230814195900.1940764-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -63,7 +62,7 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBBdWcgMTQsIDIwMjMgYXQgMDM6MDA6MTBQTSAtMDUwMCwgR2xlbm4gV2FzaGJ1cm4g
+T24gTW9uLCBBdWcgMTQsIDIwMjMgYXQgMDI6NTk6MDBQTSAtMDUwMCwgR2xlbm4gV2FzaGJ1cm4g
 d3JvdGU6Cj4gU2lnbmVkLW9mZi1ieTogR2xlbm4gV2FzaGJ1cm4gPGRldmVsb3BtZW50QGVmZmlj
 aWVudGVrLmNvbT4KClJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFj
 bGUuY29tPgoKRGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
