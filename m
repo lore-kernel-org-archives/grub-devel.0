@@ -4,77 +4,83 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 55F70EE4981
-	for <grub-devel@archiver.kernel.org>; Sat, 19 Aug 2023 06:59:52 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id D28D6EE49A5
+	for <grub-devel@archiver.kernel.org>; Sun, 20 Aug 2023 01:58:31 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qXFvo-0007xZ-Pp; Sat, 19 Aug 2023 02:59:32 -0400
+	id 1qXXhV-00050y-Fh; Sat, 19 Aug 2023 21:57:57 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qXFvm-0007x0-Sw
- for grub-devel@gnu.org; Sat, 19 Aug 2023 02:59:30 -0400
-Received: from mail-oi1-x22a.google.com ([2607:f8b0:4864:20::22a])
+ (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
+ id 1qXXhU-00050b-7n
+ for grub-devel@gnu.org; Sat, 19 Aug 2023 21:57:56 -0400
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1qXFvk-0006wr-Cw
- for grub-devel@gnu.org; Sat, 19 Aug 2023 02:59:30 -0400
-Received: by mail-oi1-x22a.google.com with SMTP id
- 5614622812f47-3a78a29bca3so1110129b6e.0
- for <grub-devel@gnu.org>; Fri, 18 Aug 2023 23:59:27 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
+ id 1qXXhR-00006X-84
+ for grub-devel@gnu.org; Sat, 19 Aug 2023 21:57:55 -0400
+Received: by mail-wm1-x333.google.com with SMTP id
+ 5b1f17b1804b1-3fe2fb9b4d7so20361105e9.1
+ for <grub-devel@gnu.org>; Sat, 19 Aug 2023 18:57:52 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1692428366;
- x=1693033166; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=QCTpKY5XaeezejRYjwBdxUa8Wlv/s+RIWnq6oA6zmKU=;
- b=UKr0EzmRx7r3AY+9pdfZD+JPHoY09tTJYri02pXzdbA3FNc62cWng8Bzis8VmQKvv7
- wAL9GP1Igg1z8CsONPj3fYsqCiDrzyrU2Hpum8vv3ARZvHvBR9CZrh3spRVYPVLgTod3
- CAcYwuZKnxBASSNrg9vWSxLv//gaiSp5u0rILMa3NeQedHSojjbDavM6ReX+L4QqM1f8
- t7XmYn2iG8i+IIP//p8RkoVoxGdgOdfXgju6nrVDsJ8VLNAet9ML9YAAddy7lIawVFVr
- CPPCHaRgigUILzE2p+u1WG1RJGMTog+vjWKQc2sSRlqJf4gSLwbrwLqeI/Bnn6QGAkeR
- YLpQ==
+ d=gmail.com; s=20221208; t=1692496671; x=1693101471;
+ h=in-reply-to:content-disposition:mime-version:references
+ :mail-followup-to:message-id:subject:cc:to:from:date:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=PTMiHBB/dTSciEO1F6Ki92ph/cLvMo6jA1AlbRlkRRs=;
+ b=XyeKHISCkd/Kgc/T/I4t11ub9Iv2c5LJ6NrkBjmrjLQ/O9E8MGRikhISrcP7vFAmws
+ Fvfwoy3d/WiQ48hEcPUe20nSiC+sAqhsJjPcxFHdzJdy6yx8Lq8s/OB2v24dDAkG/5TD
+ kUDT/MXEfajSqIgl1EPePrCeAmAlmlg7tbtxpvUry5VoATvgq/2pQxbkVcD53/jkzZ7Y
+ STWXuaeYpMSHvUH8dr7Gv08RG0IPt6aLdaExlXsGcXnjebHyvot/x6SbA6WVe+EluE2D
+ 0m8oHWTvHiSoRg8KF+4YWT0YpQ2DaISCJxK/o+uzYQ9BCqayx2pK6eeyQdr55bH+VevC
+ uV9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1692428366; x=1693033166;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=QCTpKY5XaeezejRYjwBdxUa8Wlv/s+RIWnq6oA6zmKU=;
- b=NX4D45YKUVqUHL9qcyPlnRIZqtQyi5H8ihP5uT4xzXre3t4vUxQsComslHNzF5uvOB
- f0Y+96QlJp1FNeuXTtX1iFUm55QOSA+rK/87DBWmUmt/lF50p+7wtnUebRhCfbbfKvkj
- UQdoxZ2NBUeG7neCohBbAVEzn6lsJ63jLugikzAP7HTwo9UcNPP8uzxYkn8Yfk8iAHYg
- /mFq8QV0/C7NpHcBpqjclNpCa8gpGJszTDCe396N5AEUvbemgEG78cInA6TM0M1O2f+c
- z7axMNVJIeUyTqjg7sFx9VMMriQjAFALruLg4ywOjTXh4CAcqs5M5MLjk1rFQl1rFO2H
- HkiA==
-X-Gm-Message-State: AOJu0YxvW5ljQOC58Grto57JbM/9danMz/BiopEN52OhGfqA7ujTPSD5
- CE04qR+89kYdwg8DPy9C5+QwUxa6GWhYslTTXkE=
-X-Google-Smtp-Source: AGHT+IGUe0rTfTC6bunnfafUfmUhrPudEqBxnQF4IbvuTSw6YkRz7B5c5Q+V4kMYBOxt236vymDQwg==
-X-Received: by 2002:a05:6808:181d:b0:3a7:500a:a481 with SMTP id
- bh29-20020a056808181d00b003a7500aa481mr2265251oib.3.1692428366405; 
- Fri, 18 Aug 2023 23:59:26 -0700 (PDT)
-Received: from localhost.localdomain ([199.254.238.56])
+ d=1e100.net; s=20221208; t=1692496671; x=1693101471;
+ h=in-reply-to:content-disposition:mime-version:references
+ :mail-followup-to:message-id:subject:cc:to:from:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=PTMiHBB/dTSciEO1F6Ki92ph/cLvMo6jA1AlbRlkRRs=;
+ b=YhsLSxw2BUonMNQQe5yiukzLrOAkU/ROyY71nyNDgDOuPtY74pzwTtBeyZkW/4xgHS
+ D1AT0iDWRq2mMzM8fWlX0DjpjtDrpiH5VnWuDZiEDsBr718ip6bL8710qnKFWNRO8mkJ
+ UURS2eahn02A65UW1g0QPOFPlw3/MFwMIkMZO+vQDHc3LLiXuXQZ/2OAUuYE7xjYrwPF
+ uvJ/UHUqB7AV3b47a/1Lh7ZtcBLHdzIVgHAguh/il7ykpg3+Dnzayjp6i25yUOrYo2l5
+ x3y0jcgxcTTrOscFmcRpgCqWSDzBbxCsw3nwe9/bWYM6HxIzEpQd3t4PJ0OO08cre0xV
+ NVWw==
+X-Gm-Message-State: AOJu0YyucYhusEwVnN+jY00Kfkk//4G99Tb5Z7RVHyuaQd9iwRcc8/Pt
+ tsucEmNkIoBGgxy8hV+Mogc473e5g8c=
+X-Google-Smtp-Source: AGHT+IENllG94ZtZi5Kgj6F8B9CtrPihjk1f5YKY0fnj2WVddlnZjRppqQr4x8GQrvnKdK5yP0FVjA==
+X-Received: by 2002:a05:600c:2218:b0:3fe:ad3:b072 with SMTP id
+ z24-20020a05600c221800b003fe0ad3b072mr2105717wml.17.1692496670877; 
+ Sat, 19 Aug 2023 18:57:50 -0700 (PDT)
+Received: from dj3ntoo (161.sub-97-139-114.myvzw.com. [97.139.114.161])
  by smtp.gmail.com with ESMTPSA id
- bq15-20020a05680823cf00b003a782e88fd9sm1615440oib.58.2023.08.18.23.59.23
+ y19-20020a1c4b13000000b003fbe4cecc3bsm11043862wma.16.2023.08.19.18.57.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Aug 2023 23:59:25 -0700 (PDT)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org,
-	Daniel Kiper <dkiper@net-space.pl>
-Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] tests/util/grub-shell-luks-tester: Allow setting timeout
-Date: Sat, 19 Aug 2023 01:59:17 -0500
-Message-Id: <20230819065917.2729694-1-development@efficientek.com>
-X-Mailer: git-send-email 2.34.1
+ Sat, 19 Aug 2023 18:57:50 -0700 (PDT)
+Date: Sat, 19 Aug 2023 20:57:45 -0500
+From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>,
+ Olaf Hering <olaf@aepfle.de>
+Subject: Re: [PATCH 1/2] docs: Use @pxref instead of @xref inside parenthesis
+Message-ID: <ZOFzGaOOvrEOyAdt@dj3ntoo>
+Mail-Followup-To: Glenn Washburn <development@efficientek.com>,
+ grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>,
+ Olaf Hering <olaf@aepfle.de>
+References: <cover.1692426184.git.development@efficientek.com>
+ <d85c7efc568196cd0e15f8d22bbdd6f81fd32a88.1692426184.git.development@efficientek.com>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::22a;
- envelope-from=development@efficientek.com; helo=mail-oi1-x22a.google.com
-X-Spam_score_int: 14
-X-Spam_score: 1.4
-X-Spam_bar: +
-X-Spam_report: (1.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_SBL_CSS=3.335, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+In-Reply-To: <d85c7efc568196cd0e15f8d22bbdd6f81fd32a88.1692426184.git.development@efficientek.com>
+Received-SPF: pass client-ip=2a00:1450:4864:20::333;
+ envelope-from=xxc3ncoredxx@gmail.com; helo=mail-wm1-x333.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -88,31 +94,98 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============2926893704785003190=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-QWxsb3cgdXNpbmcgdGhlIGVudnZhciBHUlVCX1NIRUxMX0xVS1NfVElNRU9VVCB0byBjaGFuZ2Ug
-dGhlIGRlZmF1bHQKdGltZW91dC4gSWYgbm90IHNwZWNpZmllZCwgdXNlIHZhbHVlIG9mIEdSVUJf
-U0hFTExfREVGQVVMVF9USU1FT1VULiBBbmQKaWYgdGhhdCBpcyBub3Qgc3BlY2lmaWVkLCBmYWxs
-YmFjayB0byBvcmlnaW5hbCA2MDBzIHRpbWVvdXQuCgpTaWduZWQtb2ZmLWJ5OiBHbGVubiBXYXNo
-YnVybiA8ZGV2ZWxvcG1lbnRAZWZmaWNpZW50ZWsuY29tPgotLS0KIHRlc3RzL3V0aWwvZ3J1Yi1z
-aGVsbC1sdWtzLXRlc3Rlci5pbiB8IDMgKystCiAxIGZpbGUgY2hhbmdlZCwgMiBpbnNlcnRpb25z
-KCspLCAxIGRlbGV0aW9uKC0pCgpkaWZmIC0tZ2l0IGEvdGVzdHMvdXRpbC9ncnViLXNoZWxsLWx1
-a3MtdGVzdGVyLmluIGIvdGVzdHMvdXRpbC9ncnViLXNoZWxsLWx1a3MtdGVzdGVyLmluCmluZGV4
-IDNmOWQxYmUxNzY0NC4uODkyNmNiYzk2ZWZhIDEwMDY0NAotLS0gYS90ZXN0cy91dGlsL2dydWIt
-c2hlbGwtbHVrcy10ZXN0ZXIuaW4KKysrIGIvdGVzdHMvdXRpbC9ncnViLXNoZWxsLWx1a3MtdGVz
-dGVyLmluCkBAIC0zOCw2ICszOCw3IEBAIGtleWZpbGVfc2l6ZT0KIEtFWUZJTEVfU0laRV9NQVg9
-NDA5NgogCiBkZWJ1Zz0iJHtHUlVCX1NIRUxMX0xVS1NfREVGQVVMVF9ERUJVRzotJEdSVUJfVEVT
-VF9ERUZBVUxUX0RFQlVHfSIKK0dSVUJfU0hFTExfTFVLU19USU1FT1VUPSR7R1JVQl9TSEVMTF9M
-VUtTX1RJTUVPVVQ6LSR7R1JVQl9TSEVMTF9ERUZBVUxUX1RJTUVPVVQ6LTYwMHN9fQogCiAjIFVz
-YWdlOiB1c2FnZQogIyBQcmludCB0aGUgdXNhZ2UuCkBAIC0xMzQsNyArMTM1LDcgQEAgZG9uZQog
-CiBbICIke2RlYnVnOi0wfSIgLWd0IDEgXSAmJiBzZXQgLXgKIAotZ3J1Yl9zaGVsbF9vcHRzPSIk
-Z3J1Yl9zaGVsbF9vcHRzIC0tdGltZW91dD02MDBzIgorZ3J1Yl9zaGVsbF9vcHRzPSIkZ3J1Yl9z
-aGVsbF9vcHRzIC0tdGltZW91dD0ke0dSVUJfU0hFTExfTFVLU19USU1FT1VUfSIKIAogaWYgWyAi
-JHtkZWJ1ZzotMH0iIC1ndCAyIF07IHRoZW4KICAgICBncnViX3NoZWxsX29wdHM9IiRncnViX3No
-ZWxsX29wdHMgLS1xZW11LW9wdHM9LW5vZ3JhcGhpYyIKLS0gCjIuMzQuMQoKCl9fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBs
-aXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0
-aW5mby9ncnViLWRldmVsCg==
+
+--===============2926893704785003190==
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="Njdg9bRx3OVlFZ7+"
+Content-Disposition: inline
+
+
+--Njdg9bRx3OVlFZ7+
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Sat, Aug 19, 2023 at 01:25:16 -0500, Glenn Washburn wrote:
+> The @xref command is meant to be used at the beginning of a sentence
+> because its expansion creates a "See " prefix. The @pxref expands with
+> a prefix of "see " and is meant to be used within parenthesis. This also
+> fixes an issue where there was a repeated "see" in the output.
+
+I'm not quite convinced this is correct.
+
+The original looks like this when viewed in info(1):
+
+    It will read all configuration scripts as if booting directly (see
+    *Note Loading an operating system directly::).
+
+With your patch applied it looks like this:
+
+    It will read all configuration scripts as if booting directly (*note
+    Loading an operating system directly::).
+
+According to Texinfo docs on @pxref [1], it will expand out to "see
+[...]" in a printed manual only. It even recommends using this to make
+it clear (and visible in info) that "see" is part of the rendered text:
+
+    see @ref{node-name}
+
+>=20
+> Reported-by: Olaf Hering <olaf@aepfle.de>
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>  docs/grub.texi | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index 61e9a0e9ebf8..8da5c3f359c5 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -956,7 +956,7 @@ information.
+>  @subsection Kexec with grub2-emu
+> =20
+>  GRUB can be run in userspace by invoking the grub2-emu tool. It will
+> -read all configuration scripts as if booting directly (see @xref{Loading
+> +read all configuration scripts as if booting directly (@pxref{Loading
+
+Making this "see @ref" instead of "@pxref" keeps the "see" when viewed
+in info and hopefully also fixes Olaf's "@xref in parentheses" issue:
+
+    It will read all configuration scripts as if booting directly (see
+    *note Loading an operating system directly::).
+
+- Oskari
+
+[1]: https://www.gnu.org/software/texinfo/manual/texinfo-html/_0040pxref.ht=
+ml
+
+--Njdg9bRx3OVlFZ7+
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCZOFzEgAKCRCp8he9GGIf
+EV8WAQDQYbYh/zq6t/tROpBujpRG3zRa2dwNU8ZUuuntvufFAwD9HLTHMJu62jfJ
+ckiYlDj7Xqnbqq/MT133/nb/pIUzqwQ=
+=gjVI
+-----END PGP SIGNATURE-----
+
+--Njdg9bRx3OVlFZ7+--
+
+
+--===============2926893704785003190==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============2926893704785003190==--
+
