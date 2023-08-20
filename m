@@ -4,76 +4,77 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id D28D6EE49A5
-	for <grub-devel@archiver.kernel.org>; Sun, 20 Aug 2023 01:58:31 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 7C083EE49A5
+	for <grub-devel@archiver.kernel.org>; Sun, 20 Aug 2023 02:15:24 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qXXhV-00050y-Fh; Sat, 19 Aug 2023 21:57:57 -0400
+	id 1qXXy4-0007Uy-5Q; Sat, 19 Aug 2023 22:15:04 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1qXXhU-00050b-7n
- for grub-devel@gnu.org; Sat, 19 Aug 2023 21:57:56 -0400
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+ id 1qXXy3-0007Uq-CJ
+ for grub-devel@gnu.org; Sat, 19 Aug 2023 22:15:03 -0400
+Received: from mail-lj1-x232.google.com ([2a00:1450:4864:20::232])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1qXXhR-00006X-84
- for grub-devel@gnu.org; Sat, 19 Aug 2023 21:57:55 -0400
-Received: by mail-wm1-x333.google.com with SMTP id
- 5b1f17b1804b1-3fe2fb9b4d7so20361105e9.1
- for <grub-devel@gnu.org>; Sat, 19 Aug 2023 18:57:52 -0700 (PDT)
+ id 1qXXy0-0002eZ-UQ
+ for grub-devel@gnu.org; Sat, 19 Aug 2023 22:15:02 -0400
+Received: by mail-lj1-x232.google.com with SMTP id
+ 38308e7fff4ca-2b95d5ee18dso34723411fa.1
+ for <grub-devel@gnu.org>; Sat, 19 Aug 2023 19:15:00 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1692496671; x=1693101471;
+ d=gmail.com; s=20221208; t=1692497699; x=1693102499;
  h=in-reply-to:content-disposition:mime-version:references
  :mail-followup-to:message-id:subject:cc:to:from:date:from:to:cc
  :subject:date:message-id:reply-to;
- bh=PTMiHBB/dTSciEO1F6Ki92ph/cLvMo6jA1AlbRlkRRs=;
- b=XyeKHISCkd/Kgc/T/I4t11ub9Iv2c5LJ6NrkBjmrjLQ/O9E8MGRikhISrcP7vFAmws
- Fvfwoy3d/WiQ48hEcPUe20nSiC+sAqhsJjPcxFHdzJdy6yx8Lq8s/OB2v24dDAkG/5TD
- kUDT/MXEfajSqIgl1EPePrCeAmAlmlg7tbtxpvUry5VoATvgq/2pQxbkVcD53/jkzZ7Y
- STWXuaeYpMSHvUH8dr7Gv08RG0IPt6aLdaExlXsGcXnjebHyvot/x6SbA6WVe+EluE2D
- 0m8oHWTvHiSoRg8KF+4YWT0YpQ2DaISCJxK/o+uzYQ9BCqayx2pK6eeyQdr55bH+VevC
- uV9w==
+ bh=U2pbIz14q0lMNEDlhUO27T16X2+Ln8SLZtZRZSMkQz0=;
+ b=l6OnQn7nAF0rTC7vPrZ6mUdGaIqr/AMWAY/8mExwG7mt24GDMPeHqstD8Pd7nqIB1g
+ rqULUPpIWbrZ3sN7SsYOrPpo/xxupLzPr206L9gxmSIr4PTAgaVITmq3Xr5Xn+kmVCNO
+ Xzqp9tud8FqCeYaaaE9UbTNeL7LPFdFWFYeetD/q7K3zIXqT+y10mw9wpr+5oxEVSWmR
+ 5dsNj4gK6jXk8T4tIBh3Ii9VxUT9Sl9r/YaOSjcA6Ojr7wWo5KRGw5sF2PhND9tuMc3Z
+ fJpYG/Xqy+ly0Thi4mua3kFCpPUi6FfblnPJ2WnOAwCJAgqTHTM/Y2kYWmO1IYJcWFCH
+ h3Wg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1692496671; x=1693101471;
+ d=1e100.net; s=20221208; t=1692497699; x=1693102499;
  h=in-reply-to:content-disposition:mime-version:references
  :mail-followup-to:message-id:subject:cc:to:from:date
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=PTMiHBB/dTSciEO1F6Ki92ph/cLvMo6jA1AlbRlkRRs=;
- b=YhsLSxw2BUonMNQQe5yiukzLrOAkU/ROyY71nyNDgDOuPtY74pzwTtBeyZkW/4xgHS
- D1AT0iDWRq2mMzM8fWlX0DjpjtDrpiH5VnWuDZiEDsBr718ip6bL8710qnKFWNRO8mkJ
- UURS2eahn02A65UW1g0QPOFPlw3/MFwMIkMZO+vQDHc3LLiXuXQZ/2OAUuYE7xjYrwPF
- uvJ/UHUqB7AV3b47a/1Lh7ZtcBLHdzIVgHAguh/il7ykpg3+Dnzayjp6i25yUOrYo2l5
- x3y0jcgxcTTrOscFmcRpgCqWSDzBbxCsw3nwe9/bWYM6HxIzEpQd3t4PJ0OO08cre0xV
- NVWw==
-X-Gm-Message-State: AOJu0YyucYhusEwVnN+jY00Kfkk//4G99Tb5Z7RVHyuaQd9iwRcc8/Pt
- tsucEmNkIoBGgxy8hV+Mogc473e5g8c=
-X-Google-Smtp-Source: AGHT+IENllG94ZtZi5Kgj6F8B9CtrPihjk1f5YKY0fnj2WVddlnZjRppqQr4x8GQrvnKdK5yP0FVjA==
-X-Received: by 2002:a05:600c:2218:b0:3fe:ad3:b072 with SMTP id
- z24-20020a05600c221800b003fe0ad3b072mr2105717wml.17.1692496670877; 
- Sat, 19 Aug 2023 18:57:50 -0700 (PDT)
+ bh=U2pbIz14q0lMNEDlhUO27T16X2+Ln8SLZtZRZSMkQz0=;
+ b=RIgdvJFj+IqNu03VSCkJUSo+STFAHMuxMztO30fbu6YqesKr/uSxRe+VCULGm+rDQs
+ ojPTGUXYthQaVh1ierQsTk57uxxQqcA8D5kEmV2gIcjN68ceGg8opcPrB7Abhjd5l8Gp
+ 6yEe72G5GJHa2yW2ft52wLKBRNHXkIVCkZgMvBKI9UZuEzkY63HAu+m0/8Flf/dLnyxL
+ pLhYsjMJEotpHeQdEH3Pm8SlFVEY14usdOp2t6fzd+JYfrjmRkIj8f9ZHQm8k+w6BQEt
+ 9vZLwiBtBUPxRj6KfeTN0lBxvP9p4Th2T3saFBXxCICpEUKFOiG61tEQjWNm8dfJ1u3i
+ oP1Q==
+X-Gm-Message-State: AOJu0Yyx0S62hvQJ83LWAwNTMHOUNkgOzD3+6FXW7sw7hBp+0bflMo3Y
+ JJsz36Ed/wA79OyE2ZL3kfUFqPyKC8w=
+X-Google-Smtp-Source: AGHT+IG1ABn9qW4xyC/M03D6QbIFvcbH8j4QDGDbzNFST1bJMgKbsN/fzGV3t8AyPPwybjb9r5G79Q==
+X-Received: by 2002:a2e:888f:0:b0:2b9:cd79:8f94 with SMTP id
+ k15-20020a2e888f000000b002b9cd798f94mr2229417lji.39.1692497698412; 
+ Sat, 19 Aug 2023 19:14:58 -0700 (PDT)
 Received: from dj3ntoo (161.sub-97-139-114.myvzw.com. [97.139.114.161])
  by smtp.gmail.com with ESMTPSA id
- y19-20020a1c4b13000000b003fbe4cecc3bsm11043862wma.16.2023.08.19.18.57.48
+ k26-20020a1709062a5a00b00997cce73cc7sm3755197eje.29.2023.08.19.19.14.55
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Aug 2023 18:57:50 -0700 (PDT)
-Date: Sat, 19 Aug 2023 20:57:45 -0500
+ Sat, 19 Aug 2023 19:14:57 -0700 (PDT)
+Date: Sat, 19 Aug 2023 21:14:52 -0500
 From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>,
  Olaf Hering <olaf@aepfle.de>
-Subject: Re: [PATCH 1/2] docs: Use @pxref instead of @xref inside parenthesis
-Message-ID: <ZOFzGaOOvrEOyAdt@dj3ntoo>
+Subject: Re: [PATCH 2/2] docs: Add menu to prevent older makeinfo versions
+ from failing
+Message-ID: <ZOF3HAXypjublPUm@dj3ntoo>
 Mail-Followup-To: Glenn Washburn <development@efficientek.com>,
  grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>,
  Olaf Hering <olaf@aepfle.de>
 References: <cover.1692426184.git.development@efficientek.com>
- <d85c7efc568196cd0e15f8d22bbdd6f81fd32a88.1692426184.git.development@efficientek.com>
+ <bb2ddd02946086678ce5716587cbc5d451f1d3dc.1692426184.git.development@efficientek.com>
 MIME-Version: 1.0
-In-Reply-To: <d85c7efc568196cd0e15f8d22bbdd6f81fd32a88.1692426184.git.development@efficientek.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::333;
- envelope-from=xxc3ncoredxx@gmail.com; helo=mail-wm1-x333.google.com
+In-Reply-To: <bb2ddd02946086678ce5716587cbc5d451f1d3dc.1692426184.git.development@efficientek.com>
+Received-SPF: pass client-ip=2a00:1450:4864:20::232;
+ envelope-from=xxc3ncoredxx@gmail.com; helo=mail-lj1-x232.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -94,90 +95,54 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============2926893704785003190=="
+Content-Type: multipart/mixed; boundary="===============4105533547264376474=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
 
---===============2926893704785003190==
+--===============4105533547264376474==
 Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="Njdg9bRx3OVlFZ7+"
+	protocol="application/pgp-signature"; boundary="7T+QTOlhiuAjIfhz"
 Content-Disposition: inline
 
 
---Njdg9bRx3OVlFZ7+
+--7T+QTOlhiuAjIfhz
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Aug 19, 2023 at 01:25:16 -0500, Glenn Washburn wrote:
-> The @xref command is meant to be used at the beginning of a sentence
-> because its expansion creates a "See " prefix. The @pxref expands with
-> a prefix of "see " and is meant to be used within parenthesis. This also
-> fixes an issue where there was a repeated "see" in the output.
-
-I'm not quite convinced this is correct.
-
-The original looks like this when viewed in info(1):
-
-    It will read all configuration scripts as if booting directly (see
-    *Note Loading an operating system directly::).
-
-With your patch applied it looks like this:
-
-    It will read all configuration scripts as if booting directly (*note
-    Loading an operating system directly::).
-
-According to Texinfo docs on @pxref [1], it will expand out to "see
-[...]" in a printed manual only. It even recommends using this to make
-it clear (and visible in info) that "see" is part of the rendered text:
-
-    see @ref{node-name}
-
+On Sat, Aug 19, 2023 at 01:25:17 -0500, Glenn Washburn wrote:
+> It has been reported that makeinfo version 4.13a complains and returns
+> error when menus for chapter structuring commands are not present. It
+> is also known that newer makeinfos, such as version 6.7, will create
+> default menus when needed. Since the menu will be created regardless,
+> explicitly create it to support older makeinfo versions. This also
+> enables building to be successful when an older makeinfo is installed
+> because in that case info files are attempted to be generated with the
+> "all" target.
 >=20
 > Reported-by: Olaf Hering <olaf@aepfle.de>
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->  docs/grub.texi | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/docs/grub.texi b/docs/grub.texi
-> index 61e9a0e9ebf8..8da5c3f359c5 100644
-> --- a/docs/grub.texi
-> +++ b/docs/grub.texi
-> @@ -956,7 +956,7 @@ information.
->  @subsection Kexec with grub2-emu
-> =20
->  GRUB can be run in userspace by invoking the grub2-emu tool. It will
-> -read all configuration scripts as if booting directly (see @xref{Loading
-> +read all configuration scripts as if booting directly (@pxref{Loading
 
-Making this "see @ref" instead of "@pxref" keeps the "see" when viewed
-in info and hopefully also fixes Olaf's "@xref in parentheses" issue:
-
-    It will read all configuration scripts as if booting directly (see
-    *note Loading an operating system directly::).
+Reviewed-by: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
 
 - Oskari
 
-[1]: https://www.gnu.org/software/texinfo/manual/texinfo-html/_0040pxref.ht=
-ml
-
---Njdg9bRx3OVlFZ7+
+--7T+QTOlhiuAjIfhz
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCZOFzEgAKCRCp8he9GGIf
-EV8WAQDQYbYh/zq6t/tROpBujpRG3zRa2dwNU8ZUuuntvufFAwD9HLTHMJu62jfJ
-ckiYlDj7Xqnbqq/MT133/nb/pIUzqwQ=
-=gjVI
+iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCZOF3EwAKCRCp8he9GGIf
+EexOAP9jI7VhYLAilGQbUxS+99tiNaadPma+i0Fc/2tbTDazAwD/WGYf9DTpd3EL
+LCN7WVEZ90fu78gtpbfUfoQizoU1SgQ=
+=lT//
 -----END PGP SIGNATURE-----
 
---Njdg9bRx3OVlFZ7+--
+--7T+QTOlhiuAjIfhz--
 
 
---===============2926893704785003190==
+--===============4105533547264376474==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -187,5 +152,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============2926893704785003190==--
+--===============4105533547264376474==--
 
