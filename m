@@ -4,69 +4,80 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 290FDEE49A6
-	for <grub-devel@archiver.kernel.org>; Mon, 21 Aug 2023 19:51:50 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id BE344EE4996
+	for <grub-devel@archiver.kernel.org>; Mon, 21 Aug 2023 19:53:16 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qYAw3-0004UL-Tq; Mon, 21 Aug 2023 15:51:35 -0400
+	id 1qYAxH-0004tH-7M; Mon, 21 Aug 2023 15:52:51 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qYAw1-0004UD-Ek
- for grub-devel@gnu.org; Mon, 21 Aug 2023 15:51:33 -0400
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qYAxE-0004s7-7W
+ for grub-devel@gnu.org; Mon, 21 Aug 2023 15:52:48 -0400
+Received: from mail-qv1-xf31.google.com ([2607:f8b0:4864:20::f31])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qYAvy-0007lu-Al
- for grub-devel@gnu.org; Mon, 21 Aug 2023 15:51:33 -0400
-Received: by mail-wm1-x333.google.com with SMTP id
- 5b1f17b1804b1-3feef504ccbso15135505e9.2
- for <grub-devel@gnu.org>; Mon, 21 Aug 2023 12:51:29 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1qYAxB-0007zm-G4
+ for grub-devel@gnu.org; Mon, 21 Aug 2023 15:52:47 -0400
+Received: by mail-qv1-xf31.google.com with SMTP id
+ 6a1803df08f44-649c6ea6e72so23397836d6.2
+ for <grub-devel@gnu.org>; Mon, 21 Aug 2023 12:52:44 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1692647487; x=1693252287;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=FoUMvwTw/UF+eg4RPGxS8pOxVtkbkS8Z7C2uETKcSCM=;
- b=qz4bpWdLK5lgr/lPpqgdfbf2+BTGJKi7FsJFdznSPuJvhf9Vo0xddNxOyWOWo26/BI
- STdFoK56Bvf5WdqC48/Rq9ZqcDm26Q0lljPEln74W2tJ7nuP9Od3kxI5PkNxJHSqE54a
- Kc3NhO2YWdvmlBAfT2Sv+lVWc5oIy0zhu3SpCPpcQhJUhkru8Tl51jXKzYxj9iBkiLgk
- XfjQN+1hz6REKYxQQ2i1u3qeEfWm8T8uen0llIboeouHvdbziTu5J79qyOwlaifK9wip
- JDhMa/Whb9rIkefjgJizu30U/ROICrDzeXmB8AiYFOPluwpZaeyBZOONptZHUwHzqDlG
- SSdQ==
+ d=efficientek-com.20221208.gappssmtp.com; s=20221208; t=1692647564;
+ x=1693252364; 
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=v1y26V47W9GlKKS9b2NrZynAiczmTFPmQBp6hlxbOEM=;
+ b=hXB83raXeKjFtTvdonFJe5T7mHsjo2l8g6xnhPkHUQ9HNAQ+iFOe2kg7iraKm0QttD
+ IVRugt4aiJ3DdteS9S3Zjzj23/Q87FhA3wnr+XOkBBN8DPM6Vg8mDayyZxlRGSEJa569
+ wvcEbw3K70JMW3eu9CYdN08fl6uBYLN0oFLO/+PvSjCEgYEzx0GDIz/HNMnOzPgxt0xD
+ 24GL/ORi+t87m1RFsoKovoht8o3wb/uIwiLSm5BVLNJ5XqbuXdV1k/5tbtpgAuCBUCgs
+ Jp8oV8UOFc+hIohuE6MdHIcuuvEmarkXmmD1ggbl3gHo6zZrcv8r2C2sJcx+xXYCfHJG
+ wLPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1692647487; x=1693252287;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=FoUMvwTw/UF+eg4RPGxS8pOxVtkbkS8Z7C2uETKcSCM=;
- b=Hkf6VoX32737aBaO6HrTX2IgPAVHikfTUgc0fYk0FFROWQd/rDl1Jfms2N4XaLY/pt
- 7PD0dLyFrg7M/JpVHurFLoZvqO2UI4XmcBE0mNwmfS0NBiSt0VV9iqu4Qc7zrReVcWNi
- F8U0SuqFpCNQcGEA0h/dTG7KBKLK8TsVuxZCFf/GcsZZZmkKeBQlDGHShuzikvEKir+m
- RWkzyvgHcTqZSgq21ttSI8sHsi7lCgosYXMnRYkv3mP0LN5ZRX3XzjegYxim6TOJvNph
- Qp8Y4AfsZ8gvHjUSnT/McgFV+JecMxsIYQNvtXARfSzRxbt4fXujnyxqht9o3AZ0I7X3
- 0JnQ==
-X-Gm-Message-State: AOJu0YyjDMQWSwh0y6b5d9L4KLli4/S8sMOGVjwgqGXnPkUqzE5IJkiz
- GEjTT9qZOVEkRKvlw41B7Oj+fIfoDRDRviLNRuKA5ffN7tU=
-X-Google-Smtp-Source: AGHT+IFmn64pIQ22IKW3hNyTQovWc5sixf3Azz4e2uAd1sIy1shbwdB14JoS+7D6B+BnJQAVSz9U7vSn+kwY+UWbh4I=
-X-Received: by 2002:a7b:c7d6:0:b0:3fe:46ea:62c6 with SMTP id
- z22-20020a7bc7d6000000b003fe46ea62c6mr5990521wmk.21.1692647486986; Mon, 21
- Aug 2023 12:51:26 -0700 (PDT)
+ d=1e100.net; s=20221208; t=1692647564; x=1693252364;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=v1y26V47W9GlKKS9b2NrZynAiczmTFPmQBp6hlxbOEM=;
+ b=I1uiM+Ruaqd3GmshYXa/CKWjVWX9WVPayOhuPqE4Hlvcx3BR7D8OJmiV0KE/Yt2TZd
+ zwFC99r6vEcuzV1Qm5PO0C3RlacEff5MB8piQFgTteiCZdnd4vtTgTmbKovnuk2c+RPc
+ AkZ0vUJCN/pTkqiUXIblx2RNfYWvyl+m15gEMKIJmvoBC+D0KYbmrwTY3l0Ge4zGRgR2
+ KHa63Qb4Vrj8P8xedwcbLP9TNVzoD94Xg05i5QBCMn2Sa3tafV7C/pzOlCIZs+F55qzf
+ xI9H4BAJ/AnCW4U0mzP98dENniFkTHSpH58GTcr+1dXA+va+Eyj5D6CO0Eg6BkecR3r7
+ Jz6Q==
+X-Gm-Message-State: AOJu0YzE9FZ+4duCGgxtpKDBi5U2qCXVV1YUwQb8aNgsmgyndfS4Twnc
+ uoLK2/65byWUijANJnZofhvy8CIcPkuX4uHzw7k=
+X-Google-Smtp-Source: AGHT+IE8NHvJerK6nvhcZ6WLZZUur5ia5OXfV+dwV9Z84Gvp0osc+hS2PWYwh9Y+mm1veQm6Imi6Wg==
+X-Received: by 2002:a0c:dc89:0:b0:64f:4bae:96c3 with SMTP id
+ n9-20020a0cdc89000000b0064f4bae96c3mr1072926qvk.5.1692647564115; 
+ Mon, 21 Aug 2023 12:52:44 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([199.254.238.56])
+ by smtp.gmail.com with ESMTPSA id
+ p6-20020a0ce186000000b0063f88855ef2sm3097890qvl.101.2023.08.21.12.52.41
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 21 Aug 2023 12:52:43 -0700 (PDT)
+Date: Mon, 21 Aug 2023 14:52:32 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Vitaly Kuzmichev <vitaly.kuzmichev@rtsoft.de>
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>, Daniel Kiper
+ <dkiper@net-space.pl>
+Subject: Re: GRUB 2.12~rc1 released
+Message-ID: <20230821145232.74730d28@crass-HP-ZBook-15-G2>
+In-Reply-To: <DB8PR10MB3308F1E85B743EAF04914F5D9419A@DB8PR10MB3308.EURPRD10.PROD.OUTLOOK.COM>
+References: <ZKwzVDESj5DM63Ba@tomti.i.net-space.pl>
+ <DB8PR10MB3308F1E85B743EAF04914F5D9419A@DB8PR10MB3308.EURPRD10.PROD.OUTLOOK.COM>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.37; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-References: <20230803132409.2259897-1-ardb@kernel.org>
- <CAMj1kXEkRSZvd-txte735EZSaB2ff-_Kh+TyYJSEmik=+kMDNg@mail.gmail.com>
-In-Reply-To: <CAMj1kXEkRSZvd-txte735EZSaB2ff-_Kh+TyYJSEmik=+kMDNg@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 21 Aug 2023 21:51:13 +0200
-Message-ID: <CAEaD8JPnHC+HkvqJww+97wEjFmb7_E2_sozDhH9LSPyv_GqfAA@mail.gmail.com>
-Subject: Re: [PATCH] loader/i386/linux: Prefer entry in long mode when booting
- via EFI
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::333;
- envelope-from=phcoder@gmail.com; helo=mail-wm1-x333.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f31;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf31.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -81,345 +92,53 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============4275929189853546223=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============4275929189853546223==
-Content-Type: multipart/alternative; boundary="000000000000311f960603743424"
-
---000000000000311f960603743424
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-I think we need to start having options to specify which entry to use. E.g
-linux --no-efi-stub /vmlinuz
-This is probably needed to support other users of Linux protocol
-
-
-Le lun. 21 ao=C3=BBt 2023, 20:12, Ard Biesheuvel <ardb@kernel.org> a =C3=A9=
-crit :
-
-> On Thu, 3 Aug 2023 at 15:24, Ard Biesheuvel <ardb@kernel.org> wrote:
-> >
-> > The x86_64 Linux kernel can be booted in 32-bit mode, in which case the
-> > startup code creates a set of preliminary page tables that map the firs=
-t
-> > 1GiB of physical memory 1:1, and enables paging. This is a prerequisite
-> > for 64-bit execution, and can therefore only be implemented in 32-bit
-> > code.
-> >
-> > The x86_64 Linux kernel can also be booted in 64-bit mode directly: thi=
-s
-> > implies that paging is already enabled, and it is the responsibility of
-> > the bootloader to ensure that the the active page tables cover the
-> > entire loaded image, including its BSS space, the size of which is
-> > described in the image's setup header.
-> >
-> > Given that the EFI spec mandates execution in long mode for x86_64, and
-> > stipulates that all system memory is mapped 1:1, the Linux/x86
-> > requirements for 64-bit entry can be met trivially when booting on
-> > x86_64 via EFI. So enter via the 64-bit entrypoint in this case.
-> >
-> > This involves inspecting the xloadflags field in the setup header to
-> > check whether the 64-bit entrypoint is supported. This field was
-> > introduced in Linux version v3.8 (early 2013)
-> >
-> > This change ensures that all EFI firmware tables and other assets passe=
-d
-> > by the firmware or bootloader in memory remain mapped and accessible
-> > throughout the early startup code. (Note that Linux's 32-bit startup
-> > code creates multiple shadow mappings of the first 1GiB of physical
-> > memory up to the 4 GiB mark so anything that resides there becomes
-> > inaccessible until the 64-bit startup code replaces the preliminary
-> > mappings with more accurate ones)
-> >
-> > Avoiding the drop out of long mode will also be needed to support
-> > upcoming CPU designs that no longer implement 32-bit mode at all (as
-> > recently announced by Intel [0])
-> >
-> > [0]
-> https://www.intel.com/content/www/us/en/developer/articles/technical/envi=
-sioning-future-simplified-architecture.html
-> >
-> > Cc: Daniel Kiper <daniel.kiper@oracle.com>
-> > Cc: Julian Andres Klode <julian.klode@canonical.com>
-> > Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
->
-> Ping?
->
-> > ---
-> >  grub-core/loader/i386/linux.c | 12 ++++++++++++
-> >  include/grub/i386/linux.h     | 15 +++++++++++++--
-> >  2 files changed, 25 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/grub-core/loader/i386/linux.c
-> b/grub-core/loader/i386/linux.c
-> > index 997647a33326eeb8..a83cc52a656d587b 100644
-> > --- a/grub-core/loader/i386/linux.c
-> > +++ b/grub-core/loader/i386/linux.c
-> > @@ -624,6 +624,18 @@ grub_linux_boot (void)
-> >    }
-> >  #endif
-> >
-> > +#if defined (GRUB_MACHINE_EFI) && defined (__x86_64__)
-> > +  if (grub_le_to_cpu16 (ctx.params->version) >=3D 0x020c &&
-> > +      (linux_params.xloadflags & LINUX_X86_XLF_KERNEL_64) !=3D 0)
-> > +    {
-> > +      struct grub_relocator64_efi_state state64;
-> > +
-> > +      state64.rsi =3D ctx.real_mode_target;
-> > +      state64.rip =3D ctx.params->code32_start +
-> LINUX_X86_STARTUP64_OFFSET;
-> > +      return grub_relocator64_efi_boot (relocator, state64);
-> > +    }
-> > +#endif
-> > +
-> >    /* FIXME.  */
-> >    /*  asm volatile ("lidt %0" : : "m" (idt_desc)); */
-> >    state.ebp =3D state.edi =3D state.ebx =3D 0;
-> > diff --git a/include/grub/i386/linux.h b/include/grub/i386/linux.h
-> > index 0fd6e1212fd2fa86..d4b550869534e255 100644
-> > --- a/include/grub/i386/linux.h
-> > +++ b/include/grub/i386/linux.h
-> > @@ -69,6 +69,16 @@
-> >  #define GRUB_LINUX_OFW_SIGNATURE       \
-> >    (' ' << 24 | 'W' << 16 | 'F' << 8 | 'O')
-> >
-> > +#define LINUX_X86_XLF_KERNEL_64                        (1<<0)
-> > +#define LINUX_X86_XLF_CAN_BE_LOADED_ABOVE_4G   (1<<1)
-> > +#define LINUX_X86_XLF_EFI_HANDOVER_32          (1<<2)
-> > +#define LINUX_X86_XLF_EFI_HANDOVER_64          (1<<3)
-> > +#define LINUX_X86_XLF_EFI_KEXEC                        (1<<4)
-> > +#define LINUX_X86_XLF_5LEVEL                   (1<<5)
-> > +#define LINUX_X86_XLF_5LEVEL_ENABLED           (1<<6)
-> > +
-> > +#define LINUX_X86_STARTUP64_OFFSET             0x200
-> > +
-> >  #ifndef ASM_FILE
-> >
-> >  #define GRUB_E820_RAM        1
-> > @@ -138,7 +148,7 @@ struct linux_i386_kernel_header
-> >    grub_uint32_t kernel_alignment;
-> >    grub_uint8_t relocatable;
-> >    grub_uint8_t min_alignment;
-> > -  grub_uint8_t pad[2];
-> > +  grub_uint16_t xloadflags;
-> >    grub_uint32_t cmdline_size;
-> >    grub_uint32_t hardware_subarch;
-> >    grub_uint64_t hardware_subarch_data;
-> > @@ -315,7 +325,8 @@ struct linux_kernel_params
-> >    grub_uint32_t initrd_addr_max;       /* Maximum initrd address */
-> >    grub_uint32_t kernel_alignment;      /* Alignment of the kernel */
-> >    grub_uint8_t relocatable_kernel;     /* Is the kernel relocatable */
-> > -  grub_uint8_t pad1[3];
-> > +  grub_uint8_t min_alignment;
-> > +  grub_uint16_t xloadflags;
-> >    grub_uint32_t cmdline_size;          /* Size of the kernel command
-> line */
-> >    grub_uint32_t hardware_subarch;
-> >    grub_uint64_t hardware_subarch_data;
-> > --
-> > 2.39.2
-> >
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---000000000000311f960603743424
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">I think we need to start having options to specify which =
-entry to use. E.g<div dir=3D"auto">linux --no-efi-stub /vmlinuz</div><div d=
-ir=3D"auto">This is probably needed to support other users of Linux protoco=
-l</div><div dir=3D"auto"><br></div></div><br><div class=3D"gmail_quote"><di=
-v dir=3D"ltr" class=3D"gmail_attr">Le lun. 21 ao=C3=BBt 2023, 20:12, Ard Bi=
-esheuvel &lt;<a href=3D"mailto:ardb@kernel.org">ardb@kernel.org</a>&gt; a =
-=C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margi=
-n:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">On Thu, 3 Aug 202=
-3 at 15:24, Ard Biesheuvel &lt;<a href=3D"mailto:ardb@kernel.org" target=3D=
-"_blank" rel=3D"noreferrer">ardb@kernel.org</a>&gt; wrote:<br>
-&gt;<br>
-&gt; The x86_64 Linux kernel can be booted in 32-bit mode, in which case th=
-e<br>
-&gt; startup code creates a set of preliminary page tables that map the fir=
-st<br>
-&gt; 1GiB of physical memory 1:1, and enables paging. This is a prerequisit=
-e<br>
-&gt; for 64-bit execution, and can therefore only be implemented in 32-bit<=
-br>
-&gt; code.<br>
-&gt;<br>
-&gt; The x86_64 Linux kernel can also be booted in 64-bit mode directly: th=
-is<br>
-&gt; implies that paging is already enabled, and it is the responsibility o=
-f<br>
-&gt; the bootloader to ensure that the the active page tables cover the<br>
-&gt; entire loaded image, including its BSS space, the size of which is<br>
-&gt; described in the image&#39;s setup header.<br>
-&gt;<br>
-&gt; Given that the EFI spec mandates execution in long mode for x86_64, an=
-d<br>
-&gt; stipulates that all system memory is mapped 1:1, the Linux/x86<br>
-&gt; requirements for 64-bit entry can be met trivially when booting on<br>
-&gt; x86_64 via EFI. So enter via the 64-bit entrypoint in this case.<br>
-&gt;<br>
-&gt; This involves inspecting the xloadflags field in the setup header to<b=
-r>
-&gt; check whether the 64-bit entrypoint is supported. This field was<br>
-&gt; introduced in Linux version v3.8 (early 2013)<br>
-&gt;<br>
-&gt; This change ensures that all EFI firmware tables and other assets pass=
-ed<br>
-&gt; by the firmware or bootloader in memory remain mapped and accessible<b=
-r>
-&gt; throughout the early startup code. (Note that Linux&#39;s 32-bit start=
-up<br>
-&gt; code creates multiple shadow mappings of the first 1GiB of physical<br=
->
-&gt; memory up to the 4 GiB mark so anything that resides there becomes<br>
-&gt; inaccessible until the 64-bit startup code replaces the preliminary<br=
->
-&gt; mappings with more accurate ones)<br>
-&gt;<br>
-&gt; Avoiding the drop out of long mode will also be needed to support<br>
-&gt; upcoming CPU designs that no longer implement 32-bit mode at all (as<b=
-r>
-&gt; recently announced by Intel [0])<br>
-&gt;<br>
-&gt; [0] <a href=3D"https://www.intel.com/content/www/us/en/developer/artic=
-les/technical/envisioning-future-simplified-architecture.html" rel=3D"noref=
-errer noreferrer" target=3D"_blank">https://www.intel.com/content/www/us/en=
-/developer/articles/technical/envisioning-future-simplified-architecture.ht=
-ml</a><br>
-&gt;<br>
-&gt; Cc: Daniel Kiper &lt;<a href=3D"mailto:daniel.kiper@oracle.com" target=
-=3D"_blank" rel=3D"noreferrer">daniel.kiper@oracle.com</a>&gt;<br>
-&gt; Cc: Julian Andres Klode &lt;<a href=3D"mailto:julian.klode@canonical.c=
-om" target=3D"_blank" rel=3D"noreferrer">julian.klode@canonical.com</a>&gt;=
-<br>
-&gt; Signed-off-by: Ard Biesheuvel &lt;<a href=3D"mailto:ardb@kernel.org" t=
-arget=3D"_blank" rel=3D"noreferrer">ardb@kernel.org</a>&gt;<br>
-<br>
-Ping?<br>
-<br>
-&gt; ---<br>
-&gt;=C2=A0 grub-core/loader/i386/linux.c | 12 ++++++++++++<br>
-&gt;=C2=A0 include/grub/i386/linux.h=C2=A0 =C2=A0 =C2=A0| 15 +++++++++++++-=
--<br>
-&gt;=C2=A0 2 files changed, 25 insertions(+), 2 deletions(-)<br>
-&gt;<br>
-&gt; diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/lin=
-ux.c<br>
-&gt; index 997647a33326eeb8..a83cc52a656d587b 100644<br>
-&gt; --- a/grub-core/loader/i386/linux.c<br>
-&gt; +++ b/grub-core/loader/i386/linux.c<br>
-&gt; @@ -624,6 +624,18 @@ grub_linux_boot (void)<br>
-&gt;=C2=A0 =C2=A0 }<br>
-&gt;=C2=A0 #endif<br>
-&gt;<br>
-&gt; +#if defined (GRUB_MACHINE_EFI) &amp;&amp; defined (__x86_64__)<br>
-&gt; +=C2=A0 if (grub_le_to_cpu16 (ctx.params-&gt;version) &gt;=3D 0x020c &=
-amp;&amp;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 (linux_params.xloadflags &amp; LINUX_X86_XLF_KER=
-NEL_64) !=3D 0)<br>
-&gt; +=C2=A0 =C2=A0 {<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 struct grub_relocator64_efi_state state64;<br>
-&gt; +<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 state64.rsi =3D ctx.real_mode_target;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 state64.rip =3D ctx.params-&gt;code32_start + LI=
-NUX_X86_STARTUP64_OFFSET;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 return grub_relocator64_efi_boot (relocator, sta=
-te64);<br>
-&gt; +=C2=A0 =C2=A0 }<br>
-&gt; +#endif<br>
-&gt; +<br>
-&gt;=C2=A0 =C2=A0 /* FIXME.=C2=A0 */<br>
-&gt;=C2=A0 =C2=A0 /*=C2=A0 asm volatile (&quot;lidt %0&quot; : : &quot;m&qu=
-ot; (idt_desc)); */<br>
-&gt;=C2=A0 =C2=A0 state.ebp =3D state.edi =3D state.ebx =3D 0;<br>
-&gt; diff --git a/include/grub/i386/linux.h b/include/grub/i386/linux.h<br>
-&gt; index 0fd6e1212fd2fa86..d4b550869534e255 100644<br>
-&gt; --- a/include/grub/i386/linux.h<br>
-&gt; +++ b/include/grub/i386/linux.h<br>
-&gt; @@ -69,6 +69,16 @@<br>
-&gt;=C2=A0 #define GRUB_LINUX_OFW_SIGNATURE=C2=A0 =C2=A0 =C2=A0 =C2=A0\<br>
-&gt;=C2=A0 =C2=A0 (&#39; &#39; &lt;&lt; 24 | &#39;W&#39; &lt;&lt; 16 | &#39=
-;F&#39; &lt;&lt; 8 | &#39;O&#39;)<br>
-&gt;<br>
-&gt; +#define LINUX_X86_XLF_KERNEL_64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (1&lt;&lt;0)<br>
-&gt; +#define LINUX_X86_XLF_CAN_BE_LOADED_ABOVE_4G=C2=A0 =C2=A0(1&lt;&lt;1)=
-<br>
-&gt; +#define LINUX_X86_XLF_EFI_HANDOVER_32=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 (1&lt;&lt;2)<br>
-&gt; +#define LINUX_X86_XLF_EFI_HANDOVER_64=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 (1&lt;&lt;3)<br>
-&gt; +#define LINUX_X86_XLF_EFI_KEXEC=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (1&lt;&lt;4)<br>
-&gt; +#define LINUX_X86_XLF_5LEVEL=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0(1&lt;&lt;5)<br>
-&gt; +#define LINUX_X86_XLF_5LEVEL_ENABLED=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0(1&lt;&lt;6)<br>
-&gt; +<br>
-&gt; +#define LINUX_X86_STARTUP64_OFFSET=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A00x200<br>
-&gt; +<br>
-&gt;=C2=A0 #ifndef ASM_FILE<br>
-&gt;<br>
-&gt;=C2=A0 #define GRUB_E820_RAM=C2=A0 =C2=A0 =C2=A0 =C2=A0 1<br>
-&gt; @@ -138,7 +148,7 @@ struct linux_i386_kernel_header<br>
-&gt;=C2=A0 =C2=A0 grub_uint32_t kernel_alignment;<br>
-&gt;=C2=A0 =C2=A0 grub_uint8_t relocatable;<br>
-&gt;=C2=A0 =C2=A0 grub_uint8_t min_alignment;<br>
-&gt; -=C2=A0 grub_uint8_t pad[2];<br>
-&gt; +=C2=A0 grub_uint16_t xloadflags;<br>
-&gt;=C2=A0 =C2=A0 grub_uint32_t cmdline_size;<br>
-&gt;=C2=A0 =C2=A0 grub_uint32_t hardware_subarch;<br>
-&gt;=C2=A0 =C2=A0 grub_uint64_t hardware_subarch_data;<br>
-&gt; @@ -315,7 +325,8 @@ struct linux_kernel_params<br>
-&gt;=C2=A0 =C2=A0 grub_uint32_t initrd_addr_max;=C2=A0 =C2=A0 =C2=A0 =C2=A0=
-/* Maximum initrd address */<br>
-&gt;=C2=A0 =C2=A0 grub_uint32_t kernel_alignment;=C2=A0 =C2=A0 =C2=A0 /* Al=
-ignment of the kernel */<br>
-&gt;=C2=A0 =C2=A0 grub_uint8_t relocatable_kernel;=C2=A0 =C2=A0 =C2=A0/* Is=
- the kernel relocatable */<br>
-&gt; -=C2=A0 grub_uint8_t pad1[3];<br>
-&gt; +=C2=A0 grub_uint8_t min_alignment;<br>
-&gt; +=C2=A0 grub_uint16_t xloadflags;<br>
-&gt;=C2=A0 =C2=A0 grub_uint32_t cmdline_size;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 /* Size of the kernel command line */<br>
-&gt;=C2=A0 =C2=A0 grub_uint32_t hardware_subarch;<br>
-&gt;=C2=A0 =C2=A0 grub_uint64_t hardware_subarch_data;<br>
-&gt; --<br>
-&gt; 2.39.2<br>
-&gt;<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
-
---000000000000311f960603743424--
-
-
---===============4275929189853546223==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============4275929189853546223==--
-
+T24gU3VuLCAyMCBBdWcgMjAyMyAxMjoyODo1NyArMDAwMApWaXRhbHkgS3V6bWljaGV2IDx2aXRh
+bHkua3V6bWljaGV2QHJ0c29mdC5kZT4gd3JvdGU6Cgo+IEhlbGxvIERhbmllbCwgSGVsbG8gR2xl
+bm4sCgpIaSBWaXRhbHksCgo+IAo+IEknbSBub3cgZmluYWxseSBjb21wbGV0aW5nIG15IHBhdGNo
+IGZvciBzZWFyY2ggY29tbWFuZCB0byBhZGQgc3VwcG9ydAo+IHRvIHNlYXJjaCBwYXJ0aXRpb24g
+ZGV2aWNlcyBieSBQQVJUVVVJRCwgd2hpY2ggSSBzdWJtaXR0ZWQgaW4gQXByIDIwMjEgWzFdLgo+
+IEkgYWxzbyBpbnRlZ3JhdGVkIHN1cHBvcnQgdG8gc2VhcmNoIGJ5IHBhcnRpdGlvbiBsYWJlbCBz
+dWJtaXR0ZWQgYnkgRGFuaWVsCj4gV2FnZW5rbmVjaHQgaW4gU2VwIDIwMjIgWzJdLgoKQXdlc29t
+ZSEgSSd2ZSBoYWQgb24gbXkgbGlzdCB0byBkbyB0aGlzIGFsc28sIGJ1dCBoYXZlbid0IGdvdHRl
+biB0byBpdC4KU28gdGhhbmsgeW91IQoKPiBJIChob3BlZnVsbHkpIGFkZHJlc3NlZCBhbGwgdGhl
+IHJldmlldyBwb2ludHMgcmFpc2VkIGZvciBib3RoIHBhdGNoZXMuCj4gSSBzcGxpdCBhbGwgdGhl
+IGNoYW5nZXMgaW50byBhIHNldCBvZiAxNiBwYXRjaGVzIHRvIGVhc2UgeW91ciByZXZpZXcuCgox
+NiBwYXRjaGVzIHNvdW5kcyBsaWtlIGEgbG90LiBEb2VzIGl0IG1ha2Ugc2Vuc2UgdG8gYnJlYWsg
+aXQgaW50byBzbwptYW55PyBJIGhhdmUgZm91bmQgdGhhdCBsYXJnZXIgcGF0Y2ggc2V0cyB0ZW5k
+IHRvIG1vdmUgbW9yZSBzbG93bHksIG9yCm5vdCBhdCBhbGwgb24gdGhpcyBsaXN0LiBJJ2Qgc3Vn
+Z2VzdCB5b3UgYnJlYWsgaXQgdXAgdG8gYXQgbGVhc3QgdHdvCnBhdGNoIHNlcmllcywgb25lIGZv
+ciBQQVJUVVVJRCBhbmQgb25lIGZvciBQQVJUTEFCRUwuCgo+IE15IHF1ZXN0aW9uIGlzIHdob3Vs
+ZCB5b3UgbGlrZSB0byByZXZpZXcgdGhlbSBub3cgYW5kIGluY2x1ZGUgaW4gdXBjb21pbmcKPiBH
+cnViIDIuMTIgcmVsZWFzZSwgb3Igc2hvdWxkIEkgc3VibWl0IHRoZSBwYXRjaHNldCBhZnRlciBy
+ZWxlYXNlPwoKSSB3b3VsZCBoYXZlIGxpa2VkIHRoaXMgZnVuY3Rpb25hbGl0eSB0byBiZSBpbiB0
+aGUgdXBjb21pbmcgcmVsZWFzZSwKZXNwZWNpYWxseSBjb25zaWRlcmluZyB0aGF0IGl0IHdpbGwg
+bGlrZWx5IGJlIGEgY291cGxlIHllYXJzIHVudGlsIHRoZQpuZXh0IHJlbGVhc2UuIEkgdGhpbmsg
+dGhlcmUgaXMgbGlrZWx5IGxlc3MgcmlzayBpbiB0aGVzZSBjaGFuZ2VzCmJlY2F1c2UgdGhleSBh
+ZGQgY29tcGFydG1lbnRhbGl6ZWQgbmV3IGZlYXR1cmVzIHRoYXQgc2hvdWxkIG5vdCBlZmZlY3QK
+Y3VycmVudCBmZWF0dXJlcy4gU28gaWYgaXRzIGJyb2tlbiwgdGhlbiBHUlVCIHdvbid0IGxvc2Ug
+YW55IGZlYXR1cmVzCml0IGRpZG4ndCBhbHJlYWR5IGhhdmUuIE9uIHRoZSBvdGhlciBoYW5kIGlm
+IGl0cyBicm9rZW4gaW4gYW4KZXhwbG9pdGFibGUgd2F5LCB0aGF0IHdvdWxkIGJlIHdvcnNlIHRo
+YW4gbm90IGluY2x1ZGluZyBpdC4gSSdkIHN1Z2dlc3QKc2VuZGluZyB0aGUgcGF0Y2hlcyBub3cg
+YW5kIEknbGwgdGFrZSBhIGxvb2sgYXQgdGhlbS4gSSBzdXNwZWN0IHRoZQpjaGFuY2VzIG9mIERh
+bmllbCB3YW50aW5nIHRvIGluY2x1ZGUgdGhlbSBhcmUgbm90IGdyZWF0LCBidXQgaW4gdGhhdApj
+YXNlIGl0IGNhbiBiZSBwaWNrZWQgYmFja3VwIGFmdGVyIHRoZSByZWxlYXNlIHdpdGggdGhlIHNl
+cmllcyBhbHJlYWR5CmluIHByb2dyZXNzLgoKPiBUaGVyZSB3ZXJlIHNvbWUgb3RoZXIgZmV3IGF0
+dGVtcHRzIHRvIGFkZCB0aGlzIGZ1bmN0aW9uYWxpdHkgdG8gR3J1YiBmcm9tCj4gZGlmZmVyZW50
+IHBlb3BsZSBzaW5jZSAyMDIxLCBJIHRoaW5rIHRoaXMgaXMgd29ydGggdG8gYmUgYWRkZWQgaW4g
+Mi4xMi4KCkkgdGhpbmsgdGhlIHBvaW50IGhlcmUsIGlmIEkgdW5kZXJzdGFuZCB5b3UgY29ycmVj
+dGx5LCBpcyB0aGF0IHNpbmNlCnRoaXMgaGFzIGJlZW4gc3VibWl0dGVkIGJlZm9yZSB0aGUgZmVh
+dHVyZSBmcmVlemUsIHRoYXQgaXQgbWlnaHQgYmUKZWxpZ2libGUgYXMgcGFydCBvZiB0aGUgZXhj
+ZXB0aW9uIHRvIHRoZSBmZWF0dXJlIGZyZWV6ZS4gSSB0aGluayBpdApkb2VzIGFkZCBhIGxpdHRs
+ZSB3ZWlnaHQsIGJ1dCBtYXkgYmUgbm90IGVub3VnaCBhbmQgcmVhbGx5IGRlcGVuZHMgb24KdGhl
+IG5hdHVyZSBvZiB0aGUgY2hhbmdlcyAoaG93IHJpc2t5IGFyZSB0aGV5PykuCgpHbGVubgoKPiAK
+PiBbMV0gaHR0cHM6Ly9saXN0cy5nbnUub3JnL2FyY2hpdmUvaHRtbC9ncnViLWRldmVsLzIwMjEt
+MDQvbXNnMDAwNTUuaHRtbAo+IFsyXSBodHRwczovL2xpc3RzLmdudS5vcmcvYXJjaGl2ZS9odG1s
+L2dydWItZGV2ZWwvMjAyMi0wOS9tc2cwMDA2NC5odG1sCj4gCj4gV2l0aCBCZXN0IFJlZ2FyZHMs
+Cj4gVml0YWx5Lgo+IAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8v
+bGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
