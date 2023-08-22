@@ -4,66 +4,66 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id CC92BEE49A5
-	for <grub-devel@archiver.kernel.org>; Tue, 22 Aug 2023 21:46:17 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id DD99EEE49A5
+	for <grub-devel@archiver.kernel.org>; Tue, 22 Aug 2023 21:48:56 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qYZCV-0003tj-GC; Tue, 22 Aug 2023 17:46:11 -0400
+	id 1qYZEg-0004Mh-OC; Tue, 22 Aug 2023 17:48:26 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qYZCR-0003r6-9n
- for grub-devel@gnu.org; Tue, 22 Aug 2023 17:46:08 -0400
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qYZEf-0004MO-RU
+ for grub-devel@gnu.org; Tue, 22 Aug 2023 17:48:25 -0400
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qYZCO-0002gD-GG
- for grub-devel@gnu.org; Tue, 22 Aug 2023 17:46:06 -0400
-Received: by mail-wm1-x329.google.com with SMTP id
- 5b1f17b1804b1-3ff0146dbd8so971325e9.1
- for <grub-devel@gnu.org>; Tue, 22 Aug 2023 14:46:04 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qYZEd-00037V-7a
+ for grub-devel@gnu.org; Tue, 22 Aug 2023 17:48:25 -0400
+Received: by mail-wm1-x32b.google.com with SMTP id
+ 5b1f17b1804b1-3fee5ddc23eso35135115e9.1
+ for <grub-devel@gnu.org>; Tue, 22 Aug 2023 14:48:22 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1692740762; x=1693345562;
+ d=gmail.com; s=20221208; t=1692740901; x=1693345701;
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=yGqUIN7EvCR8TeJfgjyUIrxM8hFOH+ZCDGtyUyQ2w68=;
- b=ImPNohtiW+1fmB3Gb6aJUhKf57+1us/J9ikuFFUDxqDwPtsDq9phAX5ywcWpmdetev
- uAEGKk7wuDsrFu8Eyuzo48X8dRqZuqUFRosYrN1npxxOUG9frph7UQh4wdFIO1z4RYkZ
- cmjAm9xMRi/RoM+UB2hSSHgfQEHvuMcn9zEVbRgSp6yZn8FET0xfNWsz4LVZh4sLpe0j
- a0ZT/Q4QbLBIWuW+OnNcbJYfNb3BwQMUARhfwDN1px1HYJ/+TnJVDfKKijWZCO4UxkF2
- zEHWS1X4J8kkoIVWqXeVy8cIR68lNIRCArlme3uN5WECag3kV9hIB8umGG0MCTbQKs8+
- Fs9Q==
+ bh=vLrW5mXLY4iKgQp+c1EurKRWAmG2izhb3CHseHtgf+w=;
+ b=J9dwQPhHjy8otDBfKD3hX8awhrmitBH6DaH//sG/KsPdEf/hY9k6WODz/zaEQz21NX
+ /TFX3LUyrFn4bCgf9NANlPRPrJE2dgTcH738F11B/2YMiUj69NNGYhUVkYUwEHOUaGz/
+ bnUYMOFGnDLhDpKrafleKQhuj4QO/6MJbUnURE4aTtx5LSx0meyYOnjLdotN/Ecfbg0D
+ ceflm/A7BYueCWX68yUnE+atU9d9fKw7p8/8YcYuMZmooqYDKLo9ymhv9rqwRCP4a3z0
+ 1BQZyyb9Q8MOU3AlHzECeB6TpAGFu7Lg2kPU3GMG9rxczb5XwqQScYmSsTmS0GXFPhtB
+ Om8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1692740762; x=1693345562;
+ d=1e100.net; s=20221208; t=1692740901; x=1693345701;
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=yGqUIN7EvCR8TeJfgjyUIrxM8hFOH+ZCDGtyUyQ2w68=;
- b=YowAMaLWR17uJOYNq7rmkOCgRr8/qGckzIsOg3wxR54sgyvF4Dj/HqpZZ6AfipLLwo
- aMeb6P5VG2dSs+SFRnGzhbFwRDmdx75H13vi1e6gsQc6w+bCekermIEIdqqd8QHShGnt
- 0yTWg6c6AZ8gsu4iVcUwHJHIUsw3wrkjcCHFQ6TYbTGBcHObYOwl1U3FnL2gVsmFmO3d
- 8nZKOVG+n3Cl1xcwFHJMMMBKItNr/3kkJNZ5n21/pqW+i+shMN+19DG/yO0tphASq3Hv
- yyI08lXcY9UKzOY5jWiAPuRtjv31KkcZoMdenwk361ofA/RQUbcszo3kLequvp/vWxjA
- rdPw==
-X-Gm-Message-State: AOJu0YxdR6XkSnVAwE8uwhBKXAH2SfoA1Yuz1YmceuQFEWOnOyfqsjwJ
- tAB3pg2r4y4OiHEF87fZ7Y2ajjOW0NXUc7kgEVB3NuYbJ92eKA==
-X-Google-Smtp-Source: AGHT+IFbwGJ2xhMgmq2OAsVV9XsyAzqyu66omcIUCQFvnzSZirVOPW19TBHxsUVqVx+1RyKVgNBmW64fvi5ENnWj7io=
-X-Received: by 2002:a05:600c:2307:b0:3fd:1cfa:939e with SMTP id
- 7-20020a05600c230700b003fd1cfa939emr8693035wmo.4.1692740762034; Tue, 22 Aug
- 2023 14:46:02 -0700 (PDT)
+ bh=vLrW5mXLY4iKgQp+c1EurKRWAmG2izhb3CHseHtgf+w=;
+ b=ELrBZt9jHPItTTUCgLQ8lQzlcFYowXdvpT5G8w6XTCM8ElFDFdEZeJUpngm4ltZ2+Y
+ pnikOPtI+p497PNgRSfCdnEcJlRrHFpoqpx0cJrOkdKOIHz6pUhs/bf/efxKjLUv2lMU
+ 03shzeRxXTvpbQltxqQVGfaxvM/C8JwuUotU+swz9RJoeGjafvhmtH4L4Tas+XlfKMm+
+ hmZ8fkAqxNiA/EnjL+OWgEL+/s/vY0BGjimb8eB7uVorFL7pdxOHnbXxdun8HGmBmrhl
+ HojtOQ+g6svbIV8d0nZiEm6j6dJ8DoBAOB4tY55bm5rIscQEfCvwbwQSOZdUCO0tzGv6
+ TWrA==
+X-Gm-Message-State: AOJu0Ywsr+nwhW0G2yIEY3PeRd+siRgQowBuqGYKbWbUalMptd5r54wa
+ phPw7J1JdZRAzlD1NwEQd2quoeLt85JGcxEsVEb+UqehDFxTNw==
+X-Google-Smtp-Source: AGHT+IG14lZAoYcAgoDlqahYbePwaA7Yzft64UV7RfVgghKWOPWWLdKlGWh70nuKKya1HUAz+IOmyfjl3DRaCMtnqm4=
+X-Received: by 2002:a7b:ce91:0:b0:3fa:991c:2af9 with SMTP id
+ q17-20020a7bce91000000b003fa991c2af9mr7988974wmj.16.1692740900787; Tue, 22
+ Aug 2023 14:48:20 -0700 (PDT)
 MIME-Version: 1.0
 References: <20230822213924.183321-1-vitaly.kuzmichev@rtsoft.de>
- <20230822213924.183321-15-vitaly.kuzmichev@rtsoft.de>
-In-Reply-To: <20230822213924.183321-15-vitaly.kuzmichev@rtsoft.de>
+ <20230822213924.183321-17-vitaly.kuzmichev@rtsoft.de>
+In-Reply-To: <20230822213924.183321-17-vitaly.kuzmichev@rtsoft.de>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 22 Aug 2023 23:45:50 +0200
-Message-ID: <CAEaD8JMw6SUFynT2qyxpZ9JeKWA_3Y3iaT0d93KTRSmSQUM3FQ@mail.gmail.com>
-Subject: Re: [PATCH v5 14/16] fs/fat: Simplify to use
+Date: Tue, 22 Aug 2023 23:48:08 +0200
+Message-ID: <CAEaD8JO+DgyjvCv_LWv-6VN=GoE3my=OtM6SW47hUsMFUhL-Sw@mail.gmail.com>
+Subject: Re: [PATCH v5 16/16] fs/ntfs: Simplify to use
  grub_utf16_to_utf8_alloc()
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::329;
- envelope-from=phcoder@gmail.com; helo=mail-wm1-x329.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32b;
+ envelope-from=phcoder@gmail.com; helo=mail-wm1-x32b.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -84,74 +84,60 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============4220465541313553649=="
+Content-Type: multipart/mixed; boundary="===============6519006580934721947=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============4220465541313553649==
-Content-Type: multipart/alternative; boundary="000000000000d164ee060389ebc5"
+--===============6519006580934721947==
+Content-Type: multipart/alternative; boundary="000000000000169b60060389f415"
 
---000000000000d164ee060389ebc5
+--000000000000169b60060389f415
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-LGTM
+Would it be easier to change all call sites to use utf16_to_utf8_alloc?
 
-Le mar. 22 ao=C3=BBt 2023, 23:41, Vitaly Kuzmichev <vitaly.kuzmichev@rtsoft=
+Le mar. 22 ao=C3=BBt 2023, 23:40, Vitaly Kuzmichev <vitaly.kuzmichev@rtsoft=
 .de>
 a =C3=A9crit :
 
-> Transform grub_fat_label() function to use grub_utf16_to_utf8_alloc()
-> helper function to convert volume label from UTF-16 to UTF-8.
+> Transform get_utf8() function to use grub_utf16_to_utf8_alloc()
+> helper function to convert strings from UTF-16 to UTF-8.
 >
 > Signed-off-by: Vitaly Kuzmichev <vitaly.kuzmichev@rtsoft.de>
 > ---
->  grub-core/fs/fat.c | 20 ++++++++------------
->  1 file changed, 8 insertions(+), 12 deletions(-)
+>  grub-core/fs/ntfs.c | 18 +-----------------
+>  1 file changed, 1 insertion(+), 17 deletions(-)
 >
-> diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
-> index 24d0b629b..64e9be80d 100644
-> --- a/grub-core/fs/fat.c
-> +++ b/grub-core/fs/fat.c
-> @@ -1157,23 +1157,19 @@ grub_fat_label (grub_device_t device, char **labe=
-l)
->        /* Volume label. */
->        if (dir.entry_type =3D=3D 0x83)
->         {
-> +         grub_uint8_t *p;
->           grub_size_t chc;
-> -         grub_uint16_t t[ARRAY_SIZE (dir.type_specific.volume_label.str)=
-];
-> -         grub_size_t i;
-> -         *label =3D grub_malloc (ARRAY_SIZE
-> (dir.type_specific.volume_label.str)
-> -                               * GRUB_MAX_UTF8_PER_UTF16 + 1);
-> -         if (!*label)
-> +
-> +         chc =3D grub_min(dir.type_specific.volume_label.character_count=
-,
-> +                        ARRAY_SIZE (dir.type_specific.volume_label.str))=
-;
-> +         p =3D grub_utf16_to_utf8_alloc (dir.type_specific.volume_label.=
-str,
-> +                                       chc, UTF16_LE);
-> +         if (!p)
->             {
->               grub_free (root.data);
->               return grub_errno;
->             }
-> -         chc =3D dir.type_specific.volume_label.character_count;
-> -         if (chc > ARRAY_SIZE (dir.type_specific.volume_label.str))
-> -           chc =3D ARRAY_SIZE (dir.type_specific.volume_label.str);
-> -         for (i =3D 0; i < chc; i++)
-> -           t[i] =3D grub_le_to_cpu16
-> (dir.type_specific.volume_label.str[i]);
-> -         *grub_utf16_to_utf8 ((grub_uint8_t *) *label, t,
-> -                              chc, UTF16_CPU) =3D '\0';
-> +         *label =3D (char *) p;
->         }
->      }
+> diff --git a/grub-core/fs/ntfs.c b/grub-core/fs/ntfs.c
+> index 1bee35e87..9258ea835 100644
+> --- a/grub-core/fs/ntfs.c
+> +++ b/grub-core/fs/ntfs.c
+> @@ -552,23 +552,7 @@ free_file (struct grub_ntfs_file *mft)
+>  static char *
+>  get_utf8 (grub_uint8_t *in, grub_size_t len)
+>  {
+> -  grub_uint8_t *buf;
+> -  grub_uint16_t *tmp;
+> -  grub_size_t i;
+> -
+> -  buf =3D grub_calloc (len, GRUB_MAX_UTF8_PER_UTF16 + 1);
+> -  tmp =3D grub_calloc (len, sizeof (tmp[0]));
+> -  if (!buf || !tmp)
+> -    {
+> -      grub_free (buf);
+> -      grub_free (tmp);
+> -      return NULL;
+> -    }
+> -  for (i =3D 0; i < len; i++)
+> -    tmp[i] =3D grub_le_to_cpu16 (grub_get_unaligned16 (in + 2 * i));
+> -  *grub_utf16_to_utf8 (buf, tmp, len, UTF16_CPU) =3D '\0';
+> -  grub_free (tmp);
+> -  return (char *) buf;
+> +  return (char *) grub_utf16_to_utf8_alloc (in, len, UTF16_LE);
+>  }
 >
+>  static int
 > --
 > 2.34.1
 >
@@ -162,76 +148,57 @@ str,
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---000000000000d164ee060389ebc5
+--000000000000169b60060389f415
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">LGTM</div><br><div class=3D"gmail_quote"><div dir=3D"ltr"=
- class=3D"gmail_attr">Le mar. 22 ao=C3=BBt 2023, 23:41, Vitaly Kuzmichev &l=
-t;<a href=3D"mailto:vitaly.kuzmichev@rtsoft.de">vitaly.kuzmichev@rtsoft.de<=
-/a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" styl=
-e=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Transfo=
-rm grub_fat_label() function to use grub_utf16_to_utf8_alloc()<br>
-helper function to convert volume label from UTF-16 to UTF-8.<br>
+<div dir=3D"auto"><div>Would it be easier to change all call sites to use u=
+tf16_to_utf8_alloc?<br><br><div class=3D"gmail_quote"><div dir=3D"ltr" clas=
+s=3D"gmail_attr">Le mar. 22 ao=C3=BBt 2023, 23:40, Vitaly Kuzmichev &lt;<a =
+href=3D"mailto:vitaly.kuzmichev@rtsoft.de">vitaly.kuzmichev@rtsoft.de</a>&g=
+t; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"=
+margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Transform ge=
+t_utf8() function to use grub_utf16_to_utf8_alloc()<br>
+helper function to convert strings from UTF-16 to UTF-8.<br>
 <br>
 Signed-off-by: Vitaly Kuzmichev &lt;<a href=3D"mailto:vitaly.kuzmichev@rtso=
 ft.de" target=3D"_blank" rel=3D"noreferrer">vitaly.kuzmichev@rtsoft.de</a>&=
 gt;<br>
 ---<br>
-=C2=A0grub-core/fs/fat.c | 20 ++++++++------------<br>
-=C2=A01 file changed, 8 insertions(+), 12 deletions(-)<br>
+=C2=A0grub-core/fs/ntfs.c | 18 +-----------------<br>
+=C2=A01 file changed, 1 insertion(+), 17 deletions(-)<br>
 <br>
-diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c<br>
-index 24d0b629b..64e9be80d 100644<br>
---- a/grub-core/fs/fat.c<br>
-+++ b/grub-core/fs/fat.c<br>
-@@ -1157,23 +1157,19 @@ grub_fat_label (grub_device_t device, char **label)=
+diff --git a/grub-core/fs/ntfs.c b/grub-core/fs/ntfs.c<br>
+index 1bee35e87..9258ea835 100644<br>
+--- a/grub-core/fs/ntfs.c<br>
++++ b/grub-core/fs/ntfs.c<br>
+@@ -552,23 +552,7 @@ free_file (struct grub_ntfs_file *mft)<br>
+=C2=A0static char *<br>
+=C2=A0get_utf8 (grub_uint8_t *in, grub_size_t len)<br>
+=C2=A0{<br>
+-=C2=A0 grub_uint8_t *buf;<br>
+-=C2=A0 grub_uint16_t *tmp;<br>
+-=C2=A0 grub_size_t i;<br>
+-<br>
+-=C2=A0 buf =3D grub_calloc (len, GRUB_MAX_UTF8_PER_UTF16 + 1);<br>
+-=C2=A0 tmp =3D grub_calloc (len, sizeof (tmp[0]));<br>
+-=C2=A0 if (!buf || !tmp)<br>
+-=C2=A0 =C2=A0 {<br>
+-=C2=A0 =C2=A0 =C2=A0 grub_free (buf);<br>
+-=C2=A0 =C2=A0 =C2=A0 grub_free (tmp);<br>
+-=C2=A0 =C2=A0 =C2=A0 return NULL;<br>
+-=C2=A0 =C2=A0 }<br>
+-=C2=A0 for (i =3D 0; i &lt; len; i++)<br>
+-=C2=A0 =C2=A0 tmp[i] =3D grub_le_to_cpu16 (grub_get_unaligned16 (in + 2 * =
+i));<br>
+-=C2=A0 *grub_utf16_to_utf8 (buf, tmp, len, UTF16_CPU) =3D &#39;\0&#39;;<br=
+>
+-=C2=A0 grub_free (tmp);<br>
+-=C2=A0 return (char *) buf;<br>
++=C2=A0 return (char *) grub_utf16_to_utf8_alloc (in, len, UTF16_LE);<br>
+=C2=A0}<br>
 <br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Volume label. */<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0if (dir.entry_type =3D=3D 0x83)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_uint8_t *p;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_size_t chc;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_uint16_t t[ARRAY_SIZE (dir.type_spe=
-cific.volume_label.str)];<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_size_t i;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*label =3D grub_malloc (ARRAY_SIZE (dir.=
-type_specific.volume_label.str)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* GRUB_MAX_UTF8_PER_UTF16 + 1);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!*label)<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0chc =3D grub_min(dir.type_specific.volum=
-e_label.character_count,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 ARRAY_SIZE (dir.type_specific.volume_label.str));<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0p =3D grub_utf16_to_utf8_alloc (dir.type=
-_specific.volume_label.str,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0chc, UTF1=
-6_LE);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!p)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_free (root.data);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return grub_errno;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0chc =3D dir.type_specific.volume_label.c=
-haracter_count;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (chc &gt; ARRAY_SIZE (dir.type_specif=
-ic.volume_label.str))<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0chc =3D ARRAY_SIZE (dir.type_spec=
-ific.volume_label.str);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0for (i =3D 0; i &lt; chc; i++)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0t[i] =3D grub_le_to_cpu16 (dir.ty=
-pe_specific.volume_label.str[i]);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*grub_utf16_to_utf8 ((grub_uint8_t *) *l=
-abel, t,<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 chc, UTF16_CPU) =3D &#39;\0&#39;;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*label =3D (char *) p;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-=C2=A0 =C2=A0 =C2=A0}<br>
-<br>
+=C2=A0static int<br>
 -- <br>
 2.34.1<br>
 <br>
@@ -243,12 +210,12 @@ Grub-devel@gnu.org</a><br>
 <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
 rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
 rub-devel</a><br>
-</blockquote></div>
+</blockquote></div></div></div>
 
---000000000000d164ee060389ebc5--
+--000000000000169b60060389f415--
 
 
---===============4220465541313553649==
+--===============6519006580934721947==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -258,5 +225,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============4220465541313553649==--
+--===============6519006580934721947==--
 
