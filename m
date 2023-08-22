@@ -4,62 +4,66 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 89142EE49A5
-	for <grub-devel@archiver.kernel.org>; Tue, 22 Aug 2023 21:44:23 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id CC92BEE49A5
+	for <grub-devel@archiver.kernel.org>; Tue, 22 Aug 2023 21:46:17 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qYZAe-0003EA-48; Tue, 22 Aug 2023 17:44:16 -0400
+	id 1qYZCV-0003tj-GC; Tue, 22 Aug 2023 17:46:11 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qYZAc-0003Dt-UV
- for grub-devel@gnu.org; Tue, 22 Aug 2023 17:44:14 -0400
-Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qYZCR-0003r6-9n
+ for grub-devel@gnu.org; Tue, 22 Aug 2023 17:46:08 -0400
+Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qYZAa-0002Bh-7H
- for grub-devel@gnu.org; Tue, 22 Aug 2023 17:44:14 -0400
-Received: by mail-wm1-x334.google.com with SMTP id
- 5b1f17b1804b1-3fef2f05356so21913805e9.0
- for <grub-devel@gnu.org>; Tue, 22 Aug 2023 14:44:11 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qYZCO-0002gD-GG
+ for grub-devel@gnu.org; Tue, 22 Aug 2023 17:46:06 -0400
+Received: by mail-wm1-x329.google.com with SMTP id
+ 5b1f17b1804b1-3ff0146dbd8so971325e9.1
+ for <grub-devel@gnu.org>; Tue, 22 Aug 2023 14:46:04 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1692740650; x=1693345450;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=88qAduBJEtn1/jT8dZsoca52rxdoDNo30NLJmrQTkog=;
- b=JCFoxaAxcE6REWbpXtE/tih6lza2P0sPZ3TC+7d5a7BIQx2DZ9NyzK6QDOer2F1vUo
- ZbwWdzpQSgJ6fb8rdLc1y6I0T7Ia2STkxb1gTRmBC8qlSauIkVig1tXOEq+5f+DhaAVb
- uu+8RxxAEp14OfKD4/uLzrbmwI5leK0Dp1H4Phok4icq42MrX5xJ3T3csenqKqZxV/J/
- PNCm/ZCMkdGS7iEUMmylvKY7g5Si/mdzXYsQfr0gTub/AH1wBXgVLiv8BDFcY6O+a0w0
- DnUsfosp9EZGiy7SU8IxA+QDoWwmOMk6wFOQhZU1aV1eLR5WtBGiR+wC3Zr5akCPJpIL
- hHoQ==
+ d=gmail.com; s=20221208; t=1692740762; x=1693345562;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=yGqUIN7EvCR8TeJfgjyUIrxM8hFOH+ZCDGtyUyQ2w68=;
+ b=ImPNohtiW+1fmB3Gb6aJUhKf57+1us/J9ikuFFUDxqDwPtsDq9phAX5ywcWpmdetev
+ uAEGKk7wuDsrFu8Eyuzo48X8dRqZuqUFRosYrN1npxxOUG9frph7UQh4wdFIO1z4RYkZ
+ cmjAm9xMRi/RoM+UB2hSSHgfQEHvuMcn9zEVbRgSp6yZn8FET0xfNWsz4LVZh4sLpe0j
+ a0ZT/Q4QbLBIWuW+OnNcbJYfNb3BwQMUARhfwDN1px1HYJ/+TnJVDfKKijWZCO4UxkF2
+ zEHWS1X4J8kkoIVWqXeVy8cIR68lNIRCArlme3uN5WECag3kV9hIB8umGG0MCTbQKs8+
+ Fs9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1692740650; x=1693345450;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=88qAduBJEtn1/jT8dZsoca52rxdoDNo30NLJmrQTkog=;
- b=bfytMxupmOJNkUYu23CCMzFOZdutqma6fARTeDKJIs/68KJ2/pyzaY2NP7Uy7Ezmdl
- gTZv5GzpKu2WbS3eSOKt6EqSiNoLQb6PrGn3AGFcmXkqt00wx1gDriT9JW5NuB+vxgos
- VxGo5mPogwa6JxE4g3+mLAQY3PGFXDQax/vI/JfMtQC+mzV7+XNX8At2uQzMM4lAboj3
- WDn2p9teGl9/Is/GyxyqxoslVmx1ruxR9k9HwDInOHHSU/7Od6iOxGw7aDR9mzkSJkGb
- naCQZPqIIhPuExDd7RW8bh+jD5S0Vf6iFyJlctyAtQA02dMOioZjb0CFCpeokDbuePun
- 5BLQ==
-X-Gm-Message-State: AOJu0YySMvYSQUXuw0YrYvyqWd3o83YB8pbNXHGzrvQzf2s/iLMKygPz
- x3n8WoAfRk16WcBqZlA76vFg3jWU5ZqVhfCA2KA9uvly570Opg==
-X-Google-Smtp-Source: AGHT+IGhOJ431+VRREV8deoCPgn9lGj6AqzCyUgUCgzz5Aqh5nKYQ6xblDvGEOGQIrYjBq6OcgawzqzFTzzCjDgqrGE=
-X-Received: by 2002:a7b:ce91:0:b0:3fe:2624:484e with SMTP id
- q17-20020a7bce91000000b003fe2624484emr8479374wmj.38.1692740649411; Tue, 22
- Aug 2023 14:44:09 -0700 (PDT)
+ d=1e100.net; s=20221208; t=1692740762; x=1693345562;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=yGqUIN7EvCR8TeJfgjyUIrxM8hFOH+ZCDGtyUyQ2w68=;
+ b=YowAMaLWR17uJOYNq7rmkOCgRr8/qGckzIsOg3wxR54sgyvF4Dj/HqpZZ6AfipLLwo
+ aMeb6P5VG2dSs+SFRnGzhbFwRDmdx75H13vi1e6gsQc6w+bCekermIEIdqqd8QHShGnt
+ 0yTWg6c6AZ8gsu4iVcUwHJHIUsw3wrkjcCHFQ6TYbTGBcHObYOwl1U3FnL2gVsmFmO3d
+ 8nZKOVG+n3Cl1xcwFHJMMMBKItNr/3kkJNZ5n21/pqW+i+shMN+19DG/yO0tphASq3Hv
+ yyI08lXcY9UKzOY5jWiAPuRtjv31KkcZoMdenwk361ofA/RQUbcszo3kLequvp/vWxjA
+ rdPw==
+X-Gm-Message-State: AOJu0YxdR6XkSnVAwE8uwhBKXAH2SfoA1Yuz1YmceuQFEWOnOyfqsjwJ
+ tAB3pg2r4y4OiHEF87fZ7Y2ajjOW0NXUc7kgEVB3NuYbJ92eKA==
+X-Google-Smtp-Source: AGHT+IFbwGJ2xhMgmq2OAsVV9XsyAzqyu66omcIUCQFvnzSZirVOPW19TBHxsUVqVx+1RyKVgNBmW64fvi5ENnWj7io=
+X-Received: by 2002:a05:600c:2307:b0:3fd:1cfa:939e with SMTP id
+ 7-20020a05600c230700b003fd1cfa939emr8693035wmo.4.1692740762034; Tue, 22 Aug
+ 2023 14:46:02 -0700 (PDT)
 MIME-Version: 1.0
 References: <20230822213924.183321-1-vitaly.kuzmichev@rtsoft.de>
- <20230822213924.183321-3-vitaly.kuzmichev@rtsoft.de>
-In-Reply-To: <20230822213924.183321-3-vitaly.kuzmichev@rtsoft.de>
+ <20230822213924.183321-15-vitaly.kuzmichev@rtsoft.de>
+In-Reply-To: <20230822213924.183321-15-vitaly.kuzmichev@rtsoft.de>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 22 Aug 2023 23:43:57 +0200
-Message-ID: <CAEaD8JNkFnuzS9YdbcwCjd=H50qbvOXMqf7PB_2hJgD0swvLeQ@mail.gmail.com>
-Subject: Re: [PATCH v5 02/16] partmap/msdos: Add grub_mbr_partition_get_uuid()
+Date: Tue, 22 Aug 2023 23:45:50 +0200
+Message-ID: <CAEaD8JMw6SUFynT2qyxpZ9JeKWA_3Y3iaT0d93KTRSmSQUM3FQ@mail.gmail.com>
+Subject: Re: [PATCH v5 14/16] fs/fat: Simplify to use
+ grub_utf16_to_utf8_alloc()
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::334;
- envelope-from=phcoder@gmail.com; helo=mail-wm1-x334.google.com
+Cc: Daniel Kiper <dkiper@net-space.pl>,
+ Glenn Washburn <development@efficientek.com>
+Received-SPF: pass client-ip=2a00:1450:4864:20::329;
+ envelope-from=phcoder@gmail.com; helo=mail-wm1-x329.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -80,99 +84,74 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============5275660013794982988=="
+Content-Type: multipart/mixed; boundary="===============4220465541313553649=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============5275660013794982988==
-Content-Type: multipart/alternative; boundary="0000000000001ae914060389e53e"
+--===============4220465541313553649==
+Content-Type: multipart/alternative; boundary="000000000000d164ee060389ebc5"
 
---0000000000001ae914060389e53e
+--000000000000d164ee060389ebc5
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Part_msdos size is critical as it's in critical supported configuration
-part_msdos+biosdisk+any FS. Please put it in a non-critical module
+LGTM
 
 Le mar. 22 ao=C3=BBt 2023, 23:41, Vitaly Kuzmichev <vitaly.kuzmichev@rtsoft=
 .de>
 a =C3=A9crit :
 
-> This patch adds a function to provide partition PARTUUID on MBR
-> formatted disks by extracting 32-bit disk signature code from MBR
-> at offset 0x01B8 and adding partition number to it, similarly to
-> 'blkid' output.
+> Transform grub_fat_label() function to use grub_utf16_to_utf8_alloc()
+> helper function to convert volume label from UTF-16 to UTF-8.
 >
 > Signed-off-by: Vitaly Kuzmichev <vitaly.kuzmichev@rtsoft.de>
 > ---
->  grub-core/partmap/msdos.c      | 32 ++++++++++++++++++++++++++++++++
->  include/grub/msdos_partition.h |  3 +++
->  2 files changed, 35 insertions(+)
+>  grub-core/fs/fat.c | 20 ++++++++------------
+>  1 file changed, 8 insertions(+), 12 deletions(-)
 >
-> diff --git a/grub-core/partmap/msdos.c b/grub-core/partmap/msdos.c
-> index c85bb74be..4ad9ea74f 100644
-> --- a/grub-core/partmap/msdos.c
-> +++ b/grub-core/partmap/msdos.c
-> @@ -24,12 +24,44 @@
->  #include <grub/misc.h>
->  #include <grub/dl.h>
->  #include <grub/i18n.h>
-> +#include <grub/i386/pc/boot.h>
->
->  GRUB_MOD_LICENSE ("GPLv3+");
->
->  static struct grub_partition_map grub_msdos_partition_map;
->
->
-> +char *
-> +grub_mbr_partition_get_uuid (grub_device_t dev)
-> +{
-> +  grub_disk_t disk;
-> +  grub_partition_t pt;
-> +  grub_uint32_t disk_uuid;
-> +  char *part_uuid =3D NULL;
+> diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
+> index 24d0b629b..64e9be80d 100644
+> --- a/grub-core/fs/fat.c
+> +++ b/grub-core/fs/fat.c
+> @@ -1157,23 +1157,19 @@ grub_fat_label (grub_device_t device, char **labe=
+l)
+>        /* Volume label. */
+>        if (dir.entry_type =3D=3D 0x83)
+>         {
+> +         grub_uint8_t *p;
+>           grub_size_t chc;
+> -         grub_uint16_t t[ARRAY_SIZE (dir.type_specific.volume_label.str)=
+];
+> -         grub_size_t i;
+> -         *label =3D grub_malloc (ARRAY_SIZE
+> (dir.type_specific.volume_label.str)
+> -                               * GRUB_MAX_UTF8_PER_UTF16 + 1);
+> -         if (!*label)
 > +
-> +  if (dev && dev->disk && dev->disk->partition &&
-> dev->disk->partition->partmap)
-> +    {
-> +      pt =3D dev->disk->partition;
-> +      if (grub_strcmp (pt->partmap->name, "msdos") =3D=3D 0)
-> +       {
-> +         disk =3D grub_disk_open (dev->disk->name);
-> +         if (disk && grub_disk_read (disk, 0,
-> +                                     GRUB_BOOT_MACHINE_WINDOWS_NT_MAGIC,
-> +                                     sizeof (disk_uuid), &disk_uuid) =3D=
-=3D 0)
-> +           part_uuid =3D grub_xasprintf ("%08x-%02x",
-> +                                       grub_le_to_cpu32 (disk_uuid),
-> +                                       pt->number + 1);
-> +         if (!part_uuid)
-> +           grub_error_push ();
-> +         grub_disk_close (disk);
-> +         if (!part_uuid)
-> +           grub_error_pop ();
-> +       }
-> +    }
-> +
-> +  return part_uuid;
-> +}
-> +
->  #ifdef GRUB_UTIL
->  #include <grub/emu/misc.h>
+> +         chc =3D grub_min(dir.type_specific.volume_label.character_count=
+,
+> +                        ARRAY_SIZE (dir.type_specific.volume_label.str))=
+;
+> +         p =3D grub_utf16_to_utf8_alloc (dir.type_specific.volume_label.=
+str,
+> +                                       chc, UTF16_LE);
+> +         if (!p)
+>             {
+>               grub_free (root.data);
+>               return grub_errno;
+>             }
+> -         chc =3D dir.type_specific.volume_label.character_count;
+> -         if (chc > ARRAY_SIZE (dir.type_specific.volume_label.str))
+> -           chc =3D ARRAY_SIZE (dir.type_specific.volume_label.str);
+> -         for (i =3D 0; i < chc; i++)
+> -           t[i] =3D grub_le_to_cpu16
+> (dir.type_specific.volume_label.str[i]);
+> -         *grub_utf16_to_utf8 ((grub_uint8_t *) *label, t,
+> -                              chc, UTF16_CPU) =3D '\0';
+> +         *label =3D (char *) p;
+>         }
+>      }
 >
-> diff --git a/include/grub/msdos_partition.h
-> b/include/grub/msdos_partition.h
-> index fdc2904d3..ff7600915 100644
-> --- a/include/grub/msdos_partition.h
-> +++ b/include/grub/msdos_partition.h
-> @@ -124,4 +124,7 @@ grub_partition_msdos_iterate (grub_disk_t disk,
->                               grub_partition_iterate_hook_t hook,
->                               void *hook_data);
->
-> +char *
-> +grub_mbr_partition_get_uuid (grub_device_t dev);
-> +
->  #endif /* ! GRUB_PC_PARTITION_HEADER */
 > --
 > 2.34.1
 >
@@ -183,108 +162,76 @@ a =C3=A9crit :
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---0000000000001ae914060389e53e
+--000000000000d164ee060389ebc5
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">Part_msdos size is critical as it&#39;s in critical suppo=
-rted configuration part_msdos+biosdisk+any FS. Please put it in a non-criti=
-cal module</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gm=
-ail_attr">Le mar. 22 ao=C3=BBt 2023, 23:41, Vitaly Kuzmichev &lt;<a href=3D=
-"mailto:vitaly.kuzmichev@rtsoft.de">vitaly.kuzmichev@rtsoft.de</a>&gt; a =
-=C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margi=
-n:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">This patch adds a=
- function to provide partition PARTUUID on MBR<br>
-formatted disks by extracting 32-bit disk signature code from MBR<br>
-at offset 0x01B8 and adding partition number to it, similarly to<br>
-&#39;blkid&#39; output.<br>
+<div dir=3D"auto">LGTM</div><br><div class=3D"gmail_quote"><div dir=3D"ltr"=
+ class=3D"gmail_attr">Le mar. 22 ao=C3=BBt 2023, 23:41, Vitaly Kuzmichev &l=
+t;<a href=3D"mailto:vitaly.kuzmichev@rtsoft.de">vitaly.kuzmichev@rtsoft.de<=
+/a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" styl=
+e=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Transfo=
+rm grub_fat_label() function to use grub_utf16_to_utf8_alloc()<br>
+helper function to convert volume label from UTF-16 to UTF-8.<br>
 <br>
 Signed-off-by: Vitaly Kuzmichev &lt;<a href=3D"mailto:vitaly.kuzmichev@rtso=
 ft.de" target=3D"_blank" rel=3D"noreferrer">vitaly.kuzmichev@rtsoft.de</a>&=
 gt;<br>
 ---<br>
-=C2=A0grub-core/partmap/msdos.c=C2=A0 =C2=A0 =C2=A0 | 32 ++++++++++++++++++=
-++++++++++++++<br>
-=C2=A0include/grub/msdos_partition.h |=C2=A0 3 +++<br>
-=C2=A02 files changed, 35 insertions(+)<br>
+=C2=A0grub-core/fs/fat.c | 20 ++++++++------------<br>
+=C2=A01 file changed, 8 insertions(+), 12 deletions(-)<br>
 <br>
-diff --git a/grub-core/partmap/msdos.c b/grub-core/partmap/msdos.c<br>
-index c85bb74be..4ad9ea74f 100644<br>
---- a/grub-core/partmap/msdos.c<br>
-+++ b/grub-core/partmap/msdos.c<br>
-@@ -24,12 +24,44 @@<br>
-=C2=A0#include &lt;grub/misc.h&gt;<br>
-=C2=A0#include &lt;grub/dl.h&gt;<br>
-=C2=A0#include &lt;grub/i18n.h&gt;<br>
-+#include &lt;grub/i386/pc/boot.h&gt;<br>
+diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c<br>
+index 24d0b629b..64e9be80d 100644<br>
+--- a/grub-core/fs/fat.c<br>
++++ b/grub-core/fs/fat.c<br>
+@@ -1157,23 +1157,19 @@ grub_fat_label (grub_device_t device, char **label)=
 <br>
-=C2=A0GRUB_MOD_LICENSE (&quot;GPLv3+&quot;);<br>
-<br>
-=C2=A0static struct grub_partition_map grub_msdos_partition_map;<br>
-<br>
-<br>
-+char *<br>
-+grub_mbr_partition_get_uuid (grub_device_t dev)<br>
-+{<br>
-+=C2=A0 grub_disk_t disk;<br>
-+=C2=A0 grub_partition_t pt;<br>
-+=C2=A0 grub_uint32_t disk_uuid;<br>
-+=C2=A0 char *part_uuid =3D NULL;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Volume label. */<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (dir.entry_type =3D=3D 0x83)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_uint8_t *p;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_size_t chc;<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_uint16_t t[ARRAY_SIZE (dir.type_spe=
+cific.volume_label.str)];<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_size_t i;<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*label =3D grub_malloc (ARRAY_SIZE (dir.=
+type_specific.volume_label.str)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* GRUB_MAX_UTF8_PER_UTF16 + 1);<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!*label)<br>
 +<br>
-+=C2=A0 if (dev &amp;&amp; dev-&gt;disk &amp;&amp; dev-&gt;disk-&gt;partiti=
-on &amp;&amp; dev-&gt;disk-&gt;partition-&gt;partmap)<br>
-+=C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 pt =3D dev-&gt;disk-&gt;partition;<br>
-+=C2=A0 =C2=A0 =C2=A0 if (grub_strcmp (pt-&gt;partmap-&gt;name, &quot;msdos=
-&quot;) =3D=3D 0)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0disk =3D grub_disk_open (dev-&gt;disk-&g=
-t;name);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (disk &amp;&amp; grub_disk_read (disk=
-, 0,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0chc =3D grub_min(dir.type_specific.volum=
+e_label.character_count,<br>
 +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0GRUB_BOOT_MACHIN=
-E_WINDOWS_NT_MAGIC,<br>
+=A0 =C2=A0 ARRAY_SIZE (dir.type_specific.volume_label.str));<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0p =3D grub_utf16_to_utf8_alloc (dir.type=
+_specific.volume_label.str,<br>
 +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0sizeof (disk_uui=
-d), &amp;disk_uuid) =3D=3D 0)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0part_uuid =3D grub_xasprintf (&qu=
-ot;%08x-%02x&quot;,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_le_t=
-o_cpu32 (disk_uuid),<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0pt-&gt;nu=
-mber + 1);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!part_uuid)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_error_push ();<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_disk_close (disk);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!part_uuid)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_error_pop ();<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
-+=C2=A0 =C2=A0 }<br>
-+<br>
-+=C2=A0 return part_uuid;<br>
-+}<br>
-+<br>
-=C2=A0#ifdef GRUB_UTIL<br>
-=C2=A0#include &lt;grub/emu/misc.h&gt;<br>
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0chc, UTF1=
+6_LE);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!p)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_free (root.data);<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return grub_errno;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0chc =3D dir.type_specific.volume_label.c=
+haracter_count;<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (chc &gt; ARRAY_SIZE (dir.type_specif=
+ic.volume_label.str))<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0chc =3D ARRAY_SIZE (dir.type_spec=
+ific.volume_label.str);<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0for (i =3D 0; i &lt; chc; i++)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0t[i] =3D grub_le_to_cpu16 (dir.ty=
+pe_specific.volume_label.str[i]);<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*grub_utf16_to_utf8 ((grub_uint8_t *) *l=
+abel, t,<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 chc, UTF16_CPU) =3D &#39;\0&#39;;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*label =3D (char *) p;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
+=C2=A0 =C2=A0 =C2=A0}<br>
 <br>
-diff --git a/include/grub/msdos_partition.h b/include/grub/msdos_partition.=
-h<br>
-index fdc2904d3..ff7600915 100644<br>
---- a/include/grub/msdos_partition.h<br>
-+++ b/include/grub/msdos_partition.h<br>
-@@ -124,4 +124,7 @@ grub_partition_msdos_iterate (grub_disk_t disk,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_partition_iterate_hook_t hook,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 void *hook_data);<br>
-<br>
-+char *<br>
-+grub_mbr_partition_get_uuid (grub_device_t dev);<br>
-+<br>
-=C2=A0#endif /* ! GRUB_PC_PARTITION_HEADER */<br>
 -- <br>
 2.34.1<br>
 <br>
@@ -298,10 +245,10 @@ rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
 rub-devel</a><br>
 </blockquote></div>
 
---0000000000001ae914060389e53e--
+--000000000000d164ee060389ebc5--
 
 
---===============5275660013794982988==
+--===============4220465541313553649==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -311,5 +258,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============5275660013794982988==--
+--===============4220465541313553649==--
 
