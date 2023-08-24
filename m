@@ -4,88 +4,61 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id AD4C9C27C40
-	for <grub-devel@archiver.kernel.org>; Thu, 24 Aug 2023 09:03:51 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id DB668C6FA8F
+	for <grub-devel@archiver.kernel.org>; Thu, 24 Aug 2023 13:04:59 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qZ6FZ-0006mg-Ek; Thu, 24 Aug 2023 05:03:33 -0400
+	id 1qZA0j-0003cn-Kb; Thu, 24 Aug 2023 09:04:29 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1qZ6FQ-0006lj-HV
- for grub-devel@gnu.org; Thu, 24 Aug 2023 05:03:24 -0400
-Received: from mo4-p00-ob.smtp.rzone.de ([81.169.146.217])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1qZ6FN-000621-QU
- for grub-devel@gnu.org; Thu, 24 Aug 2023 05:03:24 -0400
-ARC-Seal: i=1; a=rsa-sha256; t=1692867781; cv=none;
- d=strato.com; s=strato-dkim-0002;
- b=O9RominOdsFUyBDFQh1S2r23knCGsMoxFMQ2LowdZVnpKMi0xYAgnqTZjRX14ii1No
- JPpZcAq9i4CAxbG934zpMwKZXvhsouG4xrWklL9ljrkAWznrP1EZoDw42Qip+RaDObVZ
- f2wvR1xFd49/DfaVLe9/HTkrAA+SytELXa9/lmqtFU/Se3KK8D+C8o9TQn4nKykE4DXY
- gmb4tvmERtyjP0ggK46yvOU218sn/cMhjDznlBClL1w/fqHR3KXar/kL5dzfOKILwXLY
- CDsIH8mFNpSLogfuVdK6ZvC4Pq4AjKS5b1BgNygK9PFSwbc76cKxpmH892pgG5FCkRld
- Taiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1692867781;
- s=strato-dkim-0002; d=strato.com;
- h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
- From:Subject:Sender;
- bh=XzTYO9wU+2AVYIWOCUQ6R4W9vfRaAWZwTPFbmgKoKso=;
- b=m+ZAbQPliqZuxqy2Wa92gk3KeOp7eEW174GR4Uucw/AVheBxwHqfnFpUJ7KQxgWxA/
- hfaUonyAzcypG5o0qI5H7q8Yo6G1jCm43hmmpEJ2u7ijeV3fOEtA14kqWhHPZRHGBsoM
- d1+DmOrBJEC+yTBnAfk4rOT6+qO2sMSInn8Fimawii8uSmWxN8a9HJb/G396ivwQApZb
- EU3mx24uriStTXKEILMYTadXozK2y+Ty40Fb8w9vlEsD0CZfFnajBece+riWQxzOuLHf
- SiQuVsbwXoXkj77ifNJFh3JGYV0quM2SpLBYub1r1cpQW8ZAmJoMNPRJOMLS7TzIbw98
- yWtA==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo00
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1692867781;
- s=strato-dkim-0002; d=aepfle.de;
- h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
- From:Subject:Sender;
- bh=XzTYO9wU+2AVYIWOCUQ6R4W9vfRaAWZwTPFbmgKoKso=;
- b=P1RpWjswt8lR6rAuzmmCM/9TqvH4QXWiF0kF6mMBlwnmoqECmscAnwryJNGZIAh0gT
- TiGxrWk5u/ST++FiT3iu/bnbOg3FonyRg1HHOVmXOA3bNcPlxdpaPOx1Ev3XetNyygWi
- Dex0t/uwbMxtlCyAaWj3MY3QWmE3vkQGtQk+6Sebiea3PnSMdz82B85GXUfkdU7k9+rQ
- rli2S0OKA0nKSNbXMlQU5LbITPKC2D/iRautZ33x20TKx/KusaeaxWx0BIw65r+1wp52
- 5zSJsH3NoCzJWDehbjiaUZAbTz6H1Rc29HaHcM/OHL80+pOK/5H7Kmei/1sFhdaCPAwF
- LaXw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1692867781;
- s=strato-dkim-0003; d=aepfle.de;
- h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
- From:Subject:Sender;
- bh=XzTYO9wU+2AVYIWOCUQ6R4W9vfRaAWZwTPFbmgKoKso=;
- b=7RjeQ11OE7+MGw0ls+ZN8jVd8EhG3KuJUKgkLZ9Y3Bqdk300nNaGibURF0C5GX00pw
- 8NOB4yofX6ej4aVe6mDw==
-X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QLpd5ylWvMDX3y/OuD5rXVisR4ABCIbR/s8zIA1zUifO7+7vghc7XR7nT8G6VGcQ=="
-Received: from sender by smtp.strato.de (RZmta 49.8.1 AUTH)
- with ESMTPSA id gb2fcdz7O92xBiT
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
- (Client did not present a certificate);
- Thu, 24 Aug 2023 11:02:59 +0200 (CEST)
-Date: Thu, 24 Aug 2023 11:02:49 +0200
-From: Olaf Hering <olaf@aepfle.de>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>, Oskari Pirhonen
- <xxc3ncoredxx@gmail.com>
-Subject: Re: [PATCH v2 0/2] Fix documentation issues reported by Olaf
-Message-ID: <20230824110249.3b19f52c.olaf@aepfle.de>
-In-Reply-To: <cover.1692728553.git.development@efficientek.com>
-References: <cover.1692728553.git.development@efficientek.com>
-X-Mailer: Claws Mail 20230817T113819.a897c59c hat ein Softwareproblem,
- kann man nichts machen.
+ (Exim 4.90_1) (envelope-from <wuxiaotian@loongson.cn>)
+ id 1qZA0h-0003Zf-5N
+ for grub-devel@gnu.org; Thu, 24 Aug 2023 09:04:27 -0400
+Received: from mail.loongson.cn ([114.242.206.163])
+ by eggs.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <wuxiaotian@loongson.cn>) id 1qZA0c-0008Da-Jk
+ for grub-devel@gnu.org; Thu, 24 Aug 2023 09:04:26 -0400
+Received: from loongson.cn (unknown [10.40.24.15])
+ by gateway (Coremail) with SMTP id _____8DxfetJVedkOIcbAA--.54020S3;
+ Thu, 24 Aug 2023 21:04:10 +0800 (CST)
+Received: from loongson-pc.loongson.cn (unknown [10.40.24.15])
+ by localhost.localdomain (Coremail) with SMTP id
+ AQAAf8BxxsxIVedkEmdiAA--.19459S2; 
+ Thu, 24 Aug 2023 21:04:08 +0800 (CST)
+From: Xiaotian Wu <wuxiaotian@loongson.cn>
+To: grub-devel@gnu.org
+Cc: Xiaotian Wu <wuxiaotian@loongson.cn>
+Subject: [PATCH] LoongArch: Eliminate cmodel compilation warnings
+Date: Thu, 24 Aug 2023 21:04:01 +0800
+Message-Id: <20230824130400.5851-1-wuxiaotian@loongson.cn>
+X-Mailer: git-send-email 2.20.1
 MIME-Version: 1.0
-Received-SPF: none client-ip=81.169.146.217; envelope-from=olaf@aepfle.de;
- helo=mo4-p00-ob.smtp.rzone.de
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_NONE=0.001 autolearn=ham autolearn_force=no
+X-CM-TRANSID: AQAAf8BxxsxIVedkEmdiAA--.19459S2
+X-CM-SenderInfo: 5zx0xtprwlt0o6or00hjvr0hdfq/1tbiAQANCGTm2LMJvgAAsa
+X-Coremail-Antispam: 1Uk129KBj9xXoWruryUZF1DXryUXF13urW8Xwc_yoWfKFXE9a
+ 1kXryj93y5urZIkrZ8CFs5Wa40qF4xur1fZF4UKFW2kFy3Xw43Wwn2qFy7Xr18uayjqF9I
+ vrWxtr1kG3W2vosvyTuYvTs0mTUanT9S1TB71UUUUUUqnTZGkaVYY2UrUUUUj1kv1TuYvT
+ s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
+ cSsGvfJTRUUUbzAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
+ vaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+ w2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+ W8JVWxJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0
+ oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc02F4
+ 0EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_
+ Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxAIw28IcxkI7VAKI4
+ 8JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xv
+ wVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWUAwCIc40Y0x0EwIxGrwCI42IY6xIIjx
+ v20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20E
+ Y4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267
+ AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUzsqWUUUUU
+Received-SPF: pass client-ip=114.242.206.163;
+ envelope-from=wuxiaotian@loongson.cn; helo=mail.loongson.cn
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -99,62 +72,27 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============2726451908531534751=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============2726451908531534751==
-Content-Type: multipart/signed; boundary="Sig_/_6hbYdyHmMx9u+Nnd9Uy2j5";
- protocol="application/pgp-signature"; micalg=pgp-sha256
-Content-Transfer-Encoding: 7bit
-
---Sig_/_6hbYdyHmMx9u+Nnd9Uy2j5
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
-
-Tue, 22 Aug 2023 13:26:27 -0500 Glenn Washburn <development@efficientek.com=
->:
-
-> Olaf, would you see if this updated patch series fixes your issues?
-
-Yes, this fixes building the documentation in SLE12SP5. Thanks.
-
-
-Olaf
-
---Sig_/_6hbYdyHmMx9u+Nnd9Uy2j5
-Content-Type: application/pgp-signature
-Content-Description: Digitale Signatur von OpenPGP
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAmTnHLkACgkQ86SN7mm1
-DoCOAw/9FZOwATtKJkxlU7l4RUiVYw5bY0aakBz4rr0El/R2nT2TOxEw2E8Duegq
-Z1rwjsI1I40uPOmD1uM+ldsntiCen2+le0osMTV9AwIiqVVanzxcjgHCAc2nqlOa
-GMfjhm/F4LGzvRB0Xfo+dAKfwgFp4CJ5iL5lEOb4fx4wym1mQlO6O6mHcf7+1GMw
-LwPYvTMGQdiMwX06WMUaNd+b0/mcNBVH/d6MjsU6BwCXYwHKFSIJKnLWGPExCRoF
-TxFL1UmfttsBPDo1uOU7MtsnFGT1rSN2pXfvlI+VI/me8slxz0IK5LaaHmjiZaUd
-o9ecjri+GfxahWm0z9G2oXJCwqQdtsMwIgawE333h4OsCY77adkV04iFb6wO53wE
-z4EeQ4sHN8Ze0vmBk9e1NnEbqdT+7WF2MDyxu9TbkXr818qIwNsrFlz+jjOn/AAx
-EthboqQR25OSXQu3ly/dO0XYW6HBUhSrBsgYPEleWC2RaML80HyHTKF9CgoFf/V8
-fAkqG3HzGJgbJQwm13r7cy8DxmJP78+pwJMRyQbZaRIx8H1fBURt4eNTE6AkRjNc
-aeXSFKrQxNUnmXRCA7T7mcDVTUFovAnZ9oh88hNtVYVPaDpWfXgEhwYjwf6xwpID
-gW4juCBRwmU34g2+aTBcKGcoodMrNrnxpaT6QUgZBAYIatsWcWA=
-=PxlT
------END PGP SIGNATURE-----
-
---Sig_/_6hbYdyHmMx9u+Nnd9Uy2j5--
-
-
---===============2726451908531534751==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============2726451908531534751==--
-
+SW4gdGhlIGNvbmZpZ3VyZSBwaGFzZSwgdGhlICItbWNtb2RlbD1sYXJnZSIgQ0ZMQUdTIHBhc3Nl
+ZCB0aGUgdGVzdCwgYnV0CmJlY2F1c2UgaXQgaGFzIG5vdCBiZWVuIGltcGxlbWVudGVkIGluIGdj
+YywgdGhlIGZvbGxvd2luZyB3YXJuaW5nIHdpbGwgYXBwZWFyCndoZW4gY29tcGlsaW5nOgoKICAg
+IGdjYzogd2FybmluZzogJ2xhcmdlJyBpcyBub3Qgc3VwcG9ydGVkLCBub3cgY21vZGVsIGlzIHNl
+dCB0byAnbm9ybWFsJwotLS0KIGNvbmZpZ3VyZS5hYyB8IDMgKy0tCiAxIGZpbGUgY2hhbmdlZCwg
+MSBpbnNlcnRpb24oKyksIDIgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvY29uZmlndXJlLmFj
+IGIvY29uZmlndXJlLmFjCmluZGV4IDI3YzU5MThmYS4uYTVlNWY1NGNmIDEwMDY0NAotLS0gYS9j
+b25maWd1cmUuYWMKKysrIGIvY29uZmlndXJlLmFjCkBAIC0xMjYyLDggKzEyNjIsNyBAQCBBQ19T
+VUJTVChUQVJHRVRfTERGTEFHU19PTERNQUdJQykKIAogTERGTEFHUz0iJFRBUkdFVF9MREZMQUdT
+IgogCi1pZiB0ZXN0ICIkdGFyZ2V0X2NwdSIgPSB4ODZfNjQgfHwgdGVzdCAiJHRhcmdldF9jcHUi
+ID0gc3BhcmM2NCB8fCB0ZXN0ICIkdGFyZ2V0X2NwdSIgPSByaXNjdjY0IFwKLSAgfHwgdGVzdCAi
+JHRhcmdldF9jcHUiID0gbG9vbmdhcmNoNjQgOyB0aGVuCitpZiB0ZXN0ICIkdGFyZ2V0X2NwdSIg
+PSB4ODZfNjQgfHwgdGVzdCAiJHRhcmdldF9jcHUiID0gc3BhcmM2NCB8fCB0ZXN0ICIkdGFyZ2V0
+X2NwdSIgPSByaXNjdjY0IDsgdGhlbgogICAjIFVzZSBsYXJnZSBtb2RlbCB0byBzdXBwb3J0IDRH
+IG1lbW9yeQogICBBQ19DQUNIRV9DSEVDSyhbd2hldGhlciBvcHRpb24gLW1jbW9kZWw9bGFyZ2Ug
+d29ya3NdLCBncnViX2N2X2NjX21jbW9kZWwsIFsKICAgICBDRkxBR1M9IiRUQVJHRVRfQ0ZMQUdT
+IC1tY21vZGVsPWxhcmdlIgotLSAKMi40MS4wCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBn
+bnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
