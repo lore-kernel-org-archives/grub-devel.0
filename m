@@ -4,90 +4,58 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 57959C83F10
-	for <grub-devel@archiver.kernel.org>; Sun, 27 Aug 2023 12:10:03 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 4DEC3C83F12
+	for <grub-devel@archiver.kernel.org>; Mon, 28 Aug 2023 21:49:45 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qaEaL-0001JW-09; Sun, 27 Aug 2023 08:09:41 -0400
+	id 1qak70-00069P-MM; Mon, 28 Aug 2023 17:49:30 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1qaEaI-0001Ix-Qw
- for grub-devel@gnu.org; Sun, 27 Aug 2023 08:09:38 -0400
-Received: from out2-smtp.messagingengine.com ([66.111.4.26])
+ (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
+ id 1qak6y-000699-JE
+ for grub-devel@gnu.org; Mon, 28 Aug 2023 17:49:28 -0400
+Received: from smtp-relay-canonical-0.canonical.com ([185.125.188.120])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1qaEaF-0002MU-3l
- for grub-devel@gnu.org; Sun, 27 Aug 2023 08:09:38 -0400
-Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.nyi.internal (Postfix) with ESMTP id C2FDA5C009F;
- Sun, 27 Aug 2023 08:09:11 -0400 (EDT)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute3.internal (MEProxy); Sun, 27 Aug 2023 08:09:11 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
- :content-type:content-type:date:date:from:from:in-reply-to
- :in-reply-to:message-id:mime-version:references:reply-to:sender
- :subject:subject:to:to; s=fm1; t=1693138151; x=1693224551; bh=eE
- B6f3roWFeBPlmvUAQEeJMpVIietJ8yvO3uYM2knQU=; b=Lf06pEp1aBh8PbIBKS
- Dtcm68/2WdskrMmJHlJobeVirXrC19tK8gdQXSpW1P2gsJCS6SYb6KHwYa4STc2v
- AJGv8b0ueCStDftmC9Q1sGbWx553tNnp4GBSiih9Ue3y0TX8QDVmoECdfbRmv5WT
- WQj3S4RmGzEuWyraiNXKGPqR1OU9pFCDPSCwPTapRNV7U0qUBV8AoLbVOCtjHGUw
- tSvALo0G2/Vz4+ttKGcvDnfsDyDN90aYAJbNRWNRRFfJqOWeaJ/+vQQy9N/4H+xY
- CLnsUdAuY3cfRCPWrd8AQNtEkwAeIcoSJnacxrxqoMs/euJEDxGTqGQv9WOh7vCJ
- Wabw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-type:content-type:date:date
- :feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
- :message-id:mime-version:references:reply-to:sender:subject
- :subject:to:to:x-me-proxy:x-me-proxy:x-me-sender:x-me-sender
- :x-sasl-enc; s=fm1; t=1693138151; x=1693224551; bh=eEB6f3roWFeBP
- lmvUAQEeJMpVIietJ8yvO3uYM2knQU=; b=jKOah/S9c369ff6aBPAdj9dJ0MLm6
- zsMub5LG/qkKbsoFPHY7KTdpO0c6IdR7L1xyBgZ6RI5cTDYqtvDK7TzVBpDwUxbD
- TymXT5pldaXOQTpNjHoYUz4GtRFsmlA6TVMVyMZ8U4XRechM/wBsP/dQi4cyUS+9
- zvroUZfOjgww5dDUjOmMhjWTLN1taYFjRa+APEzrrtdMrI6wWyFu+e/X162R3dZQ
- lZKPVVYkiU7+eCUYON4s7B5Uzp4XsHZixyH4yB9kNNbVuN1nCde9QlI1N6YFMgyV
- ciSwlVonsmx+6mGTTwnl6j0ekRKMmpd/R+1o59BqMYeA5HmwqtpWIDcQA==
-X-ME-Sender: <xms:5zzrZKOJIIRTnuutSDmyR2uNv507Vkj_C8TH8xT7doXTYhMyzVAeQg>
- <xme:5zzrZI8ovQGAyCgUZ4hRD6hFcSMSzfnn1JWxO7Kz98cNNqFnhwsRZWTmUxXKFUwO6
- 2ISYiElF4wGbyb6Xg>
-X-ME-Received: <xmr:5zzrZBQXLw05mEjQFDFa3Vde8EggWWJw-lfiyvp-XbKAGPvRX9X0t-IaA0pvceh7DSO-ZpKML5jIFjxLucnJCHHh8RUxkT-K8sR-iSiHBt0>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedviedrudefvddggeelucetufdoteggodetrfdotf
- fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
- uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
- cujfgurhepfffhvfevuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
- ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvg
- hrnhepueektdevtdffveeljeetgfehheeigeekleduvdeffeeghefgledttdehjeelffet
- necuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhsse
- hpkhhsrdhimh
-X-ME-Proxy: <xmx:5zzrZKs3HM9radIbCepIkFCMOB1keGYk9v2_nyXdldUB2rlm1iGRSw>
- <xmx:5zzrZCca72A8pep1sgFopL8juNr3EvHeOMY6KFM5oT5IG1ym6LSM_g>
- <xmx:5zzrZO3IJ4ZDCpH_NpqHO09eHUWyX3HZFgKsJ1RARDCwPTwiFuNGmA>
- <xmx:5zzrZDqlfr1_xsO5R9UYyfyMgpdpNPJ0Lfqt-APgX3uSBSbaMHdRVQ>
-Feedback-ID: i197146af:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 27 Aug 2023 08:09:10 -0400 (EDT)
-Received: by pks.im (OpenSMTPD) with ESMTPSA id 6b34d939
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 27 Aug 2023 12:06:33 +0000 (UTC)
-Date: Sun, 27 Aug 2023 14:09:08 +0200
-From: Patrick Steinhardt <ps@pks.im>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>,
- Olaf Hering <olaf@aepfle.de>
-Subject: Re: [PATCH] disk/cryptodisk: Fix missing change when updating to use
- grub_uuidcasecmp
-Message-ID: <ZOs822picaQIaojg@ncase>
-References: <20230818172722.2698000-1-development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
+ id 1qak6v-0008R6-R9
+ for grub-devel@gnu.org; Mon, 28 Aug 2023 17:49:28 -0400
+Received: from LT2ubnt.fritz.box (ip-062-143-244-162.um16.pools.vodafone-ip.de
+ [62.143.244.162])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-canonical-0.canonical.com (Postfix) with ESMTPSA id 908093F20A; 
+ Mon, 28 Aug 2023 21:49:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1693259361;
+ bh=PHxzOP0PfyxNyOe0e+rIAPn0mc31cycCQhLrpQ2ok8E=;
+ h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
+ b=RKuB32y66bE/MKZsh8zZmLpUneG3EJ4CQQeBjc55PBBYOiS+8ycvqRu2+A5EizkfV
+ 9DSfh0EaGbohh2vXo7tIMgbJpsSFwDWYTNYLB8Dqoa98N1YE2NddZ79jFpsF8NHKen
+ 4EOIPqu6avTElBr8h5z3x66WEETOvKyhmzg+NAdvb52uajbkyy6lI5F8+xhpYjNjDx
+ vuRM8Cx1TUCF+B/3blf3clCVKFJY3e8a7wrO5UGSp203OvsqWh2GxrBOuDcmyYKRLG
+ 7tWbalqlFMhDGZ7fE0EdZAXhF89tcZPQKc2li26MmYMNU3urMP0sH8su0PHolcAdlu
+ 45pMehFH+eaqA==
+From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: GRUB development mailing list <grub-devel@gnu.org>,
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Subject: [PATCH 1/1] efi/gop: require shadow if PixelBltOnly
+Date: Mon, 28 Aug 2023 23:50:09 +0200
+Message-Id: <20230828215009.118241-1-heinrich.schuchardt@canonical.com>
+X-Mailer: git-send-email 2.40.1
 MIME-Version: 1.0
-In-Reply-To: <20230818172722.2698000-1-development@efficientek.com>
-Received-SPF: pass client-ip=66.111.4.26; envelope-from=ps@pks.im;
- helo=out2-smtp.messagingengine.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=-0.01, RCVD_IN_MSPIKE_WL=-0.01,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=185.125.188.120;
+ envelope-from=heinrich.schuchardt@canonical.com;
+ helo=smtp-relay-canonical-0.canonical.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -101,93 +69,31 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============3915814162843144785=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-
---===============3915814162843144785==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="/K5GGmspdLQbGhYk"
-Content-Disposition: inline
-
-
---/K5GGmspdLQbGhYk
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Fri, Aug 18, 2023 at 12:27:22PM -0500, Glenn Washburn wrote:
-> This was causing the cryptomount command to return failure even though
-> the crypto device was successfully added. Of course, this meant that any
-> script using the return code would behave unexpectedly.
->=20
-> Fixes: 3cf2e848bc03 (disk/cryptodisk: Allows UUIDs to be compared in a da=
-sh-insensitive manner)
->=20
-> Suggested-by: Olaf Hering <olaf@aepfle.de>
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-
-This change looks good to me, thanks!
-
-Reviewed-by: Patrich Steinhardt <ps@pks.im>
-
-> ---
->  grub-core/disk/cryptodisk.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->=20
-> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> index 34b67a705fbc..fb807e2a6a27 100644
-> --- a/grub-core/disk/cryptodisk.c
-> +++ b/grub-core/disk/cryptodisk.c
-> @@ -1236,7 +1236,8 @@ grub_cryptodisk_scan_device (const char *name,
->    dev =3D grub_cryptodisk_scan_device_real (name, source, cargs);
->    if (dev)
->      {
-> -      ret =3D (cargs->search_uuid !=3D NULL && grub_strcasecmp (cargs->s=
-earch_uuid, dev->uuid) =3D=3D 0);
-> +      ret =3D (cargs->search_uuid !=3D NULL
-> +	     && grub_uuidcasecmp (cargs->search_uuid, dev->uuid, sizeof (dev->u=
-uid)) =3D=3D 0);
->        goto cleanup;
->      }
-> =20
-> --=20
-> 2.34.1
->=20
-
---/K5GGmspdLQbGhYk
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmTrPOMACgkQVbJhu7ck
-PpTv1w//YBvi59VnrW64lQ14Bx6Bx4IXzw0uGHLd6XYpWnxJmDyl8C+yj+Mtyb3l
-VqcyUNIXuGLBG1lcS6W9iriCP/YRe0oNg4AhNVEl+6BaKHeXEy+JiN6P3TiDghQQ
-JFqXxN10H+YAmzCjaPhRZnXw6VpJAbHoj8DluHkBEgKspyiJN4eK3Kw3loUbn9KD
-7jV3YLmGeiM0bzt9/qKk6el5UErDC4zQdzO1qZvNuZO9ynXiVTvOFecLSBxtUs+m
-aUkhnBgLNDj9W2hgGf+Td7zy24GvVG2aiiQYAo5ZCENZGUhPwVIWmAn5vX7GOWFI
-gys86SFEDIpdg51J5dsw3GpHovnxF0Zqc58Brl6IFRFoHv/MuRK71CiJJ78dyLwV
-MfeJyGRmA0wvbjRvZP0D4O/SImjiLsX7ONHf5XIAvByDhJ3IKoSbYD+wjY7UBM4o
-wps0nbhs4zUYPzgRX+dr/XXJpcN7PTtfV0lfh4FMScCkJeZun8XIy137/Nh+z17J
-qH7rUgXkNtXsQn1SWLbTmK+aBAfgds/92MkFmIxpCDSHTChwQH9jia8lHEwZkGuM
-TgSmhjQ8SNs1Xs7SQv3vkJpEG15tirWzg7wTBSv5HIjuZwyB4sNVxEr0H1upkYdQ
-awZG1UnvdiAJewrtPIoUgNIa2rgUz98GzQxcxcqeeftRcGjfQT0=
-=PdJC
------END PGP SIGNATURE-----
-
---/K5GGmspdLQbGhYk--
-
-
---===============3915814162843144785==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============3915814162843144785==--
-
+SWYgdGhlIEVGSSBncmFwaGljcyBwaXhlbCBmb3JtYXQgaXMgUGl4ZWxCbHRPbmx5LCB3ZSBjYW5u
+b3Qgd3JpdGUgZGlyZWN0bHkKdG8gdGhlIGZyYW1lIGJ1ZmZlci4gV2UgbmVlZCB0aGUgc2hhZG93
+IGZyYW1lIGJ1ZmZlciB3aGljaCB3ZSBjb3B5IHZpYQp0aGUgQml0Qmx0IG9wZXJhdGlvbiB0byB0
+aGUgaGFyZHdhcmUuCgpJZiB0aGUgcGl4ZWwgZm9ybWF0IGlzIFBpeGVsQmx0T25seSBhbmQgYWxs
+b2NhdGlvbiBvZiB0aGUgc2hhZG93IGZyYW1lCmJ1ZmZlciBmYWlscywgd2UgbXVzdCByYWlzZSBh
+biBlcnJvciB0byBzaWduYWwgdGhhdCB0aGUgRUZJIEdPUCBwcm90b2NvbCBpcwpub3QgdXNhYmxl
+LgoKU2lnbmVkLW9mZi1ieTogSGVpbnJpY2ggU2NodWNoYXJkdCA8aGVpbnJpY2guc2NodWNoYXJk
+dEBjYW5vbmljYWwuY29tPgotLS0KIGdydWItY29yZS92aWRlby9lZmlfZ29wLmMgfCA0ICsrKysK
+IDEgZmlsZSBjaGFuZ2VkLCA0IGluc2VydGlvbnMoKykKCmRpZmYgLS1naXQgYS9ncnViLWNvcmUv
+dmlkZW8vZWZpX2dvcC5jIGIvZ3J1Yi1jb3JlL3ZpZGVvL2VmaV9nb3AuYwppbmRleCA3MjQ3YWVl
+YTcuLjA5ZWU3MWI0NSAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL3ZpZGVvL2VmaV9nb3AuYworKysg
+Yi9ncnViLWNvcmUvdmlkZW8vZWZpX2dvcC5jCkBAIC00ODAsNiArNDgwLDEwIEBAIGdydWJfdmlk
+ZW9fZ29wX3NldHVwICh1bnNpZ25lZCBpbnQgd2lkdGgsIHVuc2lnbmVkIGludCBoZWlnaHQsCiAg
+IGlmICghYnVmZmVyKQogICAgIHsKICAgICAgIGdydWJfZHByaW50ZiAoInZpZGVvIiwgIkdPUDog
+Y291bGRuJ3QgYWxsb2NhdGUgc2hhZG93XG4iKTsKKyAgICAgIGlmIChpbmZvLT5waXhlbF9mb3Jt
+YXQgPT0gR1JVQl9FRklfR09UX0JMVF9PTkxZKQorICAgICAgICB7CisgICAgICAgICAgcmV0dXJu
+IGdydWJfZXJyb3IgKEdSVUJfRVJSX09VVF9PRl9NRU1PUlksIE5fKCJvdXQgb2YgbWVtb3J5Iikp
+OworICAgICAgICB9CiAgICAgICBncnViX2Vycm5vID0gMDsKICAgICAgIGdydWJfdmlkZW9fZ29w
+X2ZpbGxfbW9kZV9pbmZvIChnb3AtPm1vZGUtPm1vZGUsIGluZm8sCiAJCQkJICAgICAmZnJhbWVi
+dWZmZXIubW9kZV9pbmZvKTsKLS0gCjIuNDAuMQoKCl9fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxA
+Z251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVs
+Cg==
