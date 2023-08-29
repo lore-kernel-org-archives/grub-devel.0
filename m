@@ -4,40 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 7DB8AC71153
-	for <grub-devel@archiver.kernel.org>; Tue, 29 Aug 2023 14:44:19 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id C43D4C71153
+	for <grub-devel@archiver.kernel.org>; Tue, 29 Aug 2023 14:58:20 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qazwm-00024T-K8; Tue, 29 Aug 2023 10:44:00 -0400
+	id 1qb0AB-0000KC-6Y; Tue, 29 Aug 2023 10:57:51 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qazwj-00022b-HL
- for grub-devel@gnu.org; Tue, 29 Aug 2023 10:43:57 -0400
+ id 1qb0A9-0000Ga-Ex
+ for grub-devel@gnu.org; Tue, 29 Aug 2023 10:57:49 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qazwf-0003as-HC
- for grub-devel@gnu.org; Tue, 29 Aug 2023 10:43:57 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:43922 "EHLO
+ id 1qb0A0-0001VO-KQ
+ for grub-devel@gnu.org; Tue, 29 Aug 2023 10:57:49 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:43934 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2193696AbjH2Onl (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 29 Aug 2023 16:43:41 +0200
+ id S2195147AbjH2O5c (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 29 Aug 2023 16:57:32 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 29 Aug 2023 16:43:39 +0200
+Date: Tue, 29 Aug 2023 16:57:27 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Olaf Hering <olaf@aepfle.de>
-Cc: Glenn Washburn <development@efficientek.com>, grub-devel@gnu.org,
- Oskari Pirhonen <xxc3ncoredxx@gmail.com>
-Subject: Re: [PATCH v2 0/2] Fix documentation issues reported by Olaf
-Message-ID: <20230829144339.6l6hdls32qve4h4b@tomti.i.net-space.pl>
-References: <cover.1692728553.git.development@efficientek.com>
- <20230824110249.3b19f52c.olaf@aepfle.de>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] tests/util/grub-shell-luks-tester: Allow setting timeout
+Message-ID: <20230829145727.4m7p7s2epjj3xz4u@tomti.i.net-space.pl>
+References: <20230819065917.2729694-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20230824110249.3b19f52c.olaf@aepfle.de>
+In-Reply-To: <20230819065917.2729694-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -64,13 +62,13 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVGh1LCBBdWcgMjQsIDIwMjMgYXQgMTE6MDI6NDlBTSArMDIwMCwgT2xhZiBIZXJpbmcgd3Jv
-dGU6Cj4gVHVlLCAyMiBBdWcgMjAyMyAxMzoyNjoyNyAtMDUwMCBHbGVubiBXYXNoYnVybiA8ZGV2
-ZWxvcG1lbnRAZWZmaWNpZW50ZWsuY29tPjoKPgo+ID4gT2xhZiwgd291bGQgeW91IHNlZSBpZiB0
-aGlzIHVwZGF0ZWQgcGF0Y2ggc2VyaWVzIGZpeGVzIHlvdXIgaXNzdWVzPwo+Cj4gWWVzLCB0aGlz
-IGZpeGVzIGJ1aWxkaW5nIHRoZSBkb2N1bWVudGF0aW9uIGluIFNMRTEyU1A1LiBUaGFua3MuCgpS
-ZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3JhY2xlLmNvbT4KCk9sYWYs
-IG1heSBJIGFkZCAiVGVzdGVkLWJ5IiBvbiB5b3VyIGJlaGFsZj8KCkRhbmllbAoKX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5n
-IGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xp
-c3RpbmZvL2dydWItZGV2ZWwK
+T24gU2F0LCBBdWcgMTksIDIwMjMgYXQgMDE6NTk6MTdBTSAtMDUwMCwgR2xlbm4gV2FzaGJ1cm4g
+d3JvdGU6Cj4gQWxsb3cgdXNpbmcgdGhlIGVudnZhciBHUlVCX1NIRUxMX0xVS1NfVElNRU9VVCB0
+byBjaGFuZ2UgdGhlIGRlZmF1bHQKPiB0aW1lb3V0LiBJZiBub3Qgc3BlY2lmaWVkLCB1c2UgdmFs
+dWUgb2YgR1JVQl9TSEVMTF9ERUZBVUxUX1RJTUVPVVQuIEFuZAo+IGlmIHRoYXQgaXMgbm90IHNw
+ZWNpZmllZCwgZmFsbGJhY2sgdG8gb3JpZ2luYWwgNjAwcyB0aW1lb3V0Lgo+Cj4gU2lnbmVkLW9m
+Zi1ieTogR2xlbm4gV2FzaGJ1cm4gPGRldmVsb3BtZW50QGVmZmljaWVudGVrLmNvbT4KClJldmll
+d2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFjbGUuY29tPgoKRGFuaWVsCgpf
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVs
+IG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21h
+aWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
