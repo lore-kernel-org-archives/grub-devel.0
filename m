@@ -4,39 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id A5D9BC6FA8F
-	for <grub-devel@archiver.kernel.org>; Tue, 29 Aug 2023 13:49:30 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 35961C83F12
+	for <grub-devel@archiver.kernel.org>; Tue, 29 Aug 2023 14:10:27 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qaz5d-0000vQ-AB; Tue, 29 Aug 2023 09:49:05 -0400
+	id 1qazQ2-0004e5-2s; Tue, 29 Aug 2023 10:10:12 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qaz5V-0000ou-MI
- for grub-devel@gnu.org; Tue, 29 Aug 2023 09:48:59 -0400
+ id 1qazPk-0004V9-FG
+ for grub-devel@gnu.org; Tue, 29 Aug 2023 10:09:54 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qaz5R-00066D-3S
- for grub-devel@gnu.org; Tue, 29 Aug 2023 09:48:55 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:43878 "EHLO
+ id 1qazPe-0006bM-9l
+ for grub-devel@gnu.org; Tue, 29 Aug 2023 10:09:52 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:43894 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2183245AbjH2Nsl (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 29 Aug 2023 15:48:41 +0200
+ id S2195131AbjH2OJm (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 29 Aug 2023 16:09:42 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 29 Aug 2023 15:48:40 +0200
+Date: Tue, 29 Aug 2023 16:09:41 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
- GRUB development mailing list <grub-devel@gnu.org>
-Subject: Re: [PATCH 1/1] efi/gop: require shadow if PixelBltOnly
-Message-ID: <20230829134840.uy5xyfyeufguaq6r@tomti.i.net-space.pl>
-References: <20230828215009.118241-1-heinrich.schuchardt@canonical.com>
+To: =?iso-8859-1?Q?St=E9phane?= Fontaine <esselfe16@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] fs/ext2: Ignore checksum seed incompat feature support
+Message-ID: <20230829140941.5l3ozucnhvgmggei@tomti.i.net-space.pl>
+References: <CA+pKbR=+so3KVAMR+hr34v_f6XB8fEgeJrpLqkNF3kY8++XDAQ@mail.gmail.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20230828215009.118241-1-heinrich.schuchardt@canonical.com>
+In-Reply-To: <CA+pKbR=+so3KVAMR+hr34v_f6XB8fEgeJrpLqkNF3kY8++XDAQ@mail.gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -63,16 +62,11 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBBdWcgMjgsIDIwMjMgYXQgMTE6NTA6MDlQTSArMDIwMCwgSGVpbnJpY2ggU2NodWNo
-YXJkdCB3cm90ZToKPiBJZiB0aGUgRUZJIGdyYXBoaWNzIHBpeGVsIGZvcm1hdCBpcyBQaXhlbEJs
-dE9ubHksIHdlIGNhbm5vdCB3cml0ZSBkaXJlY3RseQo+IHRvIHRoZSBmcmFtZSBidWZmZXIuIFdl
-IG5lZWQgdGhlIHNoYWRvdyBmcmFtZSBidWZmZXIgd2hpY2ggd2UgY29weSB2aWEKPiB0aGUgQml0
-Qmx0IG9wZXJhdGlvbiB0byB0aGUgaGFyZHdhcmUuCj4KPiBJZiB0aGUgcGl4ZWwgZm9ybWF0IGlz
-IFBpeGVsQmx0T25seSBhbmQgYWxsb2NhdGlvbiBvZiB0aGUgc2hhZG93IGZyYW1lCj4gYnVmZmVy
-IGZhaWxzLCB3ZSBtdXN0IHJhaXNlIGFuIGVycm9yIHRvIHNpZ25hbCB0aGF0IHRoZSBFRkkgR09Q
-IHByb3RvY29sIGlzCj4gbm90IHVzYWJsZS4KPgo+IFNpZ25lZC1vZmYtYnk6IEhlaW5yaWNoIFNj
-aHVjaGFyZHQgPGhlaW5yaWNoLnNjaHVjaGFyZHRAY2Fub25pY2FsLmNvbT4KClJldmlld2VkLWJ5
-OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFjbGUuY29tPgoKRGFuaWVsCgpfX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxp
-bmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4v
-bGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+T24gVGh1LCBBdWcgMjQsIDIwMjMgYXQgMDY6MDg6MTJQTSAtMDQwMCwgU3TDqXBoYW5lIEZvbnRh
+aW5lIHdyb3RlOgo+IFRoZSBwYXRjaCBoYWQgdG8gYmUgcmVnZW5lcmF0ZWQgZm9yIGdydWIgMi4w
+NgoKVGhlIEdSVUIgMi4wNiBpcyBubyBsb25nZXIgbWFpbnRhaW5lZCBieSB1cHN0cmVhbSBtYWlu
+dGFpbmVycyBkdWUgdG8KbGFjayBvZiByZXNvdXJjZXMuCgpUaGUgZml4IGlzIGluIHRoZSBsYXRl
+c3QgbWFzdGVyLgoKUGxlYXNlIHNlbmQgcGF0Y2hlcyB1c2luZyAiZ2l0IHNlbmQtZW1haWwiIG5l
+eHQgdGltZS4KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBz
+Oi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
