@@ -4,39 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 5A09FC71153
-	for <grub-devel@archiver.kernel.org>; Sat,  2 Sep 2023 18:28:52 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 11854C83F2C
+	for <grub-devel@archiver.kernel.org>; Sat,  2 Sep 2023 18:30:12 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qcVMK-0003Wm-IJ; Sat, 02 Sep 2023 14:28:36 -0400
+	id 1qcVNX-0004Lq-5J; Sat, 02 Sep 2023 14:29:51 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qcVMF-0003WG-Uv
- for grub-devel@gnu.org; Sat, 02 Sep 2023 14:28:32 -0400
+ id 1qcVNU-0004Lc-1e
+ for grub-devel@gnu.org; Sat, 02 Sep 2023 14:29:48 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qcVMD-0003Wd-Og
- for grub-devel@gnu.org; Sat, 02 Sep 2023 14:28:31 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:49984 "EHLO
+ id 1qcVNS-0003cd-2l
+ for grub-devel@gnu.org; Sat, 02 Sep 2023 14:29:47 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:49986 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2200376AbjIBS2U (ORCPT <rfc822;grub-devel@gnu.org>);
- Sat, 2 Sep 2023 20:28:20 +0200
+ id S2200376AbjIBS3m (ORCPT <rfc822;grub-devel@gnu.org>);
+ Sat, 2 Sep 2023 20:29:42 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Sat, 2 Sep 2023 20:28:16 +0200
+Date: Sat, 2 Sep 2023 20:29:40 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] tests/util/grub-shell: Enable RNG device to better test
- stack smashing
-Message-ID: <20230902182816.7lw6zvyv6xouo3t4@tomti.i.net-space.pl>
-References: <20230901045056.3461179-1-development@efficientek.com>
+Subject: Re: [PATCH] misc: Set grub_errno on all failures in grub_xvasprintf()
+Message-ID: <20230902182940.bgzne4pdrquu4zoe@tomti.i.net-space.pl>
+References: <20230902021624.3518323-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20230901045056.3461179-1-development@efficientek.com>
+In-Reply-To: <20230902021624.3518323-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -63,22 +62,25 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVGh1LCBBdWcgMzEsIDIwMjMgYXQgMTE6NTA6NTZQTSAtMDUwMCwgR2xlbm4gV2FzaGJ1cm4g
-d3JvdGU6Cj4gSW4gY2VydGFpbiBmaXJtd2FyZXMsIGVnLiBPVk1GLCB0aGUgUk5HIHByb3RvY29s
-IGlzIG5vdCBlbmFibGVkIHVubGVzcwo+IHRoZXJlIGlzIGFuIFJORyBkZXZpY2UuIFdoZW4gbm90
-IGVuYWJsZWQsIEdSVUIgZmFpbHMgdG8gaW5pdGlhbGl6ZSB0aGUKPiBzdGFjayBndWFyZCB3aXRo
-IHJhbmRvbSBieXRlcy4gRm9yIHRlc3RpbmcsIHRoaXMgaXMgbm90IGEgYmlnIGlzc3VlLCBidXQK
-PiB0aGVyZSBoYXZlIGJlZW4gYnVncyBmb3VuZCBpbiB0aGUgaW5pdGlhbGl6YXRpb24uIFNvIHR1
-cm4gdGhpcyBvbiBmb3IgRUZJCj4gcGxhdGZvcm1zIHRvIGNhdGNoIGFueSByZWdyZXNzaW9ucy4K
-Pgo+IFNpZ25lZC1vZmYtYnk6IEdsZW5uIFdhc2hidXJuIDxkZXZlbG9wbWVudEBlZmZpY2llbnRl
-ay5jb20+CgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3JhY2xlLmNv
-bT4KCj4gLS0tCj4gVGhpcyBwYXRjaCB3aWxsIHBvdGVudGlhbGx5IGNhdXNlIGEgbG90IG9mIGZh
-aWx1cmVzIG9uIEVGSSBwbGF0Zm9ybXMKPiBiZWNhdXNlIG9mIGEgYnVnIGluIHN0YWNrIHNtYXNo
-aW5nIGluaXRpYWxpemF0aW9uLCB3aGljaCB0aGUgbGlzdCBoYXMKPiBiZWVuIG5vdGlmaWVkIG9m
-LiBUaGlzIHBhdGNoIGlzIGluIHBhcnQgbWVhbnQgdG8gZXhlcmNpc2UgdGhhdCBidWcgYW5kCj4g
-YWxsb3dzIHN1Y2Nlc3NmdWwgdGVzdCBydW5zIHdoZW4gdGhhdCBidWcgaXMgZml4ZWQuCgpJIHdp
-bGwgcmV2aWV3IHRoZSBwYXRjaCBtZW50aW9uZWQgYWJvdmUgYW5kIHRoZW4gcHVzaCBib3RoIHBh
-dGNoZXMKdG9nZXRoZXIgdG8gbm90IGJyZWFrIHRlc3RzIGF0IHRoaXMgcG9pbnQuCgpEYW5pZWwK
-Cl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2
-ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcv
-bWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+T24gRnJpLCBTZXAgMDEsIDIwMjMgYXQgMDk6MTY6MjRQTSAtMDUwMCwgR2xlbm4gV2FzaGJ1cm4g
+d3JvdGU6Cj4gV2hlbiBmYWlsaW5nIHRvIGFsbG9jYXRlIHRoZSBwcmVhbGxvY2F0ZSBidWZmZXIs
+IGdydWJfeHZhc3ByaW50ZigpCj4gcmV0dXJucyBOVUxMLCBidXQgZG9lcyBub3Qgc2V0IGdydWJf
+ZXJybm8uIFJldHVybmluZyBOVUxMIGlzIHN1ZmZpY2llbnQKPiBmb3IgYSBjYWxsZXIgdG8gZGV0
+ZXJtaW5lIHRoZXJlIHdhcyBhbiBlcnJvci4gSG93ZXZlciwgc29tZSB1c2FnZXMgb2YKPiBncnVi
+X3h2YXNwcmludGYoKSBjaGVjayBmb3IgYSBOVUxMIHJldHVybiB2YWx1ZSBhbmQgdGhlbiByZXR1
+cm4KPiBncnViX2Vycm5vLCB3aGljaCBjb3VsZCByZXR1cm4gc29tZSBwcmV2aW91c2x5IHNldCBl
+cnJvciBjb2RlIG9yCj4gcG90ZW50aWFsbHkgZXZlbiBhIHN1Y2Nlc3MgY29kZS4KPgo+IFNpZ25l
+ZC1vZmYtYnk6IEdsZW5uIFdhc2hidXJuIDxkZXZlbG9wbWVudEBlZmZpY2llbnRlay5jb20+CgpS
+ZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3JhY2xlLmNvbT4KCj4gLS0t
+Cj4gIGdydWItY29yZS9rZXJuL21pc2MuYyB8IDEgKwo+ICAxIGZpbGUgY2hhbmdlZCwgMSBpbnNl
+cnRpb24oKykKPgo+IGRpZmYgLS1naXQgYS9ncnViLWNvcmUva2Vybi9taXNjLmMgYi9ncnViLWNv
+cmUva2Vybi9taXNjLmMKPiBpbmRleCBiNTcyNDlhY2I4MWIuLmFmYjQxYmQ2M2E2YSAxMDA2NDQK
+PiAtLS0gYS9ncnViLWNvcmUva2Vybi9taXNjLmMKPiArKysgYi9ncnViLWNvcmUva2Vybi9taXNj
+LmMKPiBAQCAtMTIzMiw2ICsxMjMyLDcgQEAgZ3J1Yl94dmFzcHJpbnRmIChjb25zdCBjaGFyICpm
+bXQsIHZhX2xpc3QgYXApCj4gICAgICAgIGlmICghcmV0KQo+ICAJewo+ICAJICBmcmVlX3ByaW50
+Zl9hcmdzICgmYXJncyk7Cj4gKwkgIGdydWJfZXJyb3IgKEdSVUJfRVJSX09VVF9PRl9NRU1PUlks
+ICJncnViX3h2YXNwcmludGYgZmFpbGVkIHRvIGFsbG9jYXRlIG1lbW9yeSBvZiBzaXplICUiIFBS
+SXVHUlVCX1NJWkUsIGFzKTsKCk5pdCwgcy9ncnViX3h2YXNwcmludGYvZ3J1Yl94dmFzcHJpbnRm
+KCkvLi4uCgpEYW5pZWwKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczov
+L2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
