@@ -4,58 +4,70 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id D9607CA0EF2
-	for <grub-devel@archiver.kernel.org>; Tue, 12 Sep 2023 15:11:44 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id F0EFAEE3F0D
+	for <grub-devel@archiver.kernel.org>; Tue, 12 Sep 2023 19:07:34 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qg52Y-0005U8-56; Tue, 12 Sep 2023 11:10:58 -0400
+	id 1qg8jA-00018o-1L; Tue, 12 Sep 2023 15:07:12 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <darkpenguin@posteo.de>)
- id 1qg52W-0005To-MO
- for grub-devel@gnu.org; Tue, 12 Sep 2023 11:10:56 -0400
-Received: from mout02.posteo.de ([185.67.36.66])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <darkpenguin@posteo.de>)
- id 1qg52T-0000eF-Io
- for grub-devel@gnu.org; Tue, 12 Sep 2023 11:10:56 -0400
-Received: from submission (posteo.de [185.67.36.169]) 
- by mout02.posteo.de (Postfix) with ESMTPS id EA402240103
- for <grub-devel@gnu.org>; Tue, 12 Sep 2023 17:10:50 +0200 (CEST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=posteo.de; s=2017;
- t=1694531450; bh=cm+GKcDsF4nDbli7cHAQ9G2NmU/udPcYS3qCVhqRPig=;
- h=Subject:To:From:Message-ID:Date:MIME-Version:
- Content-Transfer-Encoding:From;
- b=ixDbNpBN4cccegvty/ilvJClQp/2MDAIdoZKACRUKeqSc49XtxY2CpRT24TwllZPj
- 6cCyHkdB+1u8RjXKCQR6t15Cy0pIC0lsIN44++abV44UiB5kq9Gf5sibtom7qG3OMx
- MWRd0lRsC9VTRiFxq2fUx4SP3yyKCA3djWWSgHGlW/sBmqkuGSXONcibrxrsJxZVIY
- hlfhVw10iFASxWGUbxY/aKi9xYzbBEZLCoyQjM81EX2D5DrQ8KOuo4/IS/CmHAKGQ1
- pg/FcxgN4fL7FQ+FaoECislFGlvkGhldse3EdNsURPHU3rW2tTdOEKhO7cOwvw2CHW
- F7R8ntWasDSow==
-Received: from customer (localhost [127.0.0.1])
- by submission (posteo.de) with ESMTPSA id 4RlRqB3qL5z6twK
- for <grub-devel@gnu.org>; Tue, 12 Sep 2023 17:10:46 +0200 (CEST)
-Subject: Re: [PATCH] Add support for specifying the boot device by label
-To: grub-devel@gnu.org
-References: <28419e65-2e40-a4a4-b94f-aeacd62715c7@posteo.de>
- <ZP4xTIANFcFcXWvP@dj3ntoo> <8b5065c5-3b54-5ca0-96ce-38710dd0e18e@posteo.de>
- <ZP_S93dhPlQUs_km@dj3ntoo> <b00c32e6-7b0d-1f2c-0283-1e63f387ec06@posteo.de>
- <1866b3cf-2767-92ad-7f0c-5cd8cbb6520e@gmail.com>
-From: darkpenguin <darkpenguin@posteo.de>
-Message-ID: <e7ee5eb0-f497-10f2-938f-88ea4fb7f39e@posteo.de>
-Date: Tue, 12 Sep 2023 15:10:43 +0000
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qg8j9-00018e-DN
+ for grub-devel@gnu.org; Tue, 12 Sep 2023 15:07:11 -0400
+Received: from mail-vk1-xa30.google.com ([2607:f8b0:4864:20::a30])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qg8j6-0004P0-Lb
+ for grub-devel@gnu.org; Tue, 12 Sep 2023 15:07:11 -0400
+Received: by mail-vk1-xa30.google.com with SMTP id
+ 71dfb90a1353d-48feedb90d2so2273099e0c.1
+ for <grub-devel@gnu.org>; Tue, 12 Sep 2023 12:07:08 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20221208; t=1694545627; x=1695150427; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=qdHjuGFPc8Wr2+DgRQGQpUyn2G0rboM90amL6L1B6vw=;
+ b=nCl7rumZl8bwC2ABPr0OphuhqKmvUKrH/n31Jjn40zdG5ftDwSrOyEoS+eQjrC1ne2
+ a9OOYswndlSZJ6rvIvn0kvrbiyudUIQCtfPFkBppijI4TZ++tDAMuCr8QXIYl0nr1Lw+
+ Zfncbh/10IGM114yesJY4H291/35yKHcunqodimyWTsD/C06VL1tY+GKb8RtkdHWs6gk
+ LdTaZ9OAbjDy5nS0M4C6pnDUtf25wwMcJHj0WrsQnTULnCW4EM8sKJ8Dbm7Ggp+QH7Ny
+ JyZEvERq86qyPvkYPSUIoFaq3JwngqOVkjnHWuNvWvN/maz0QSlLYqyQ7pO6vXalGlUi
+ 3zUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1694545627; x=1695150427;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=qdHjuGFPc8Wr2+DgRQGQpUyn2G0rboM90amL6L1B6vw=;
+ b=PXf5N+Go/N0xKZZO7RiJJpKUNy3O1QbzFzKQrYalD9xem8gZVB3XS4uhTETWdZ6JTd
+ pqzIl91KaZDauk1ZSO4tByiHg0xoOoGaOy0WjOpaNXlASIMHaQ4MSDWrEHfsZlM1VcRU
+ WtkitPOuS0RWTsoffLqSYaCbctBWXRAmsAIsJykcrD7UT49akjUXOIJb0C+hIukoyjXa
+ 55IoPSBLXFeR77JF7aKr8ZwvbPKysTy/msuERRp8R/DPgQmpUcPfJgaZgnz0MRdAG6co
+ +g5gSs1oydTjsnqIe4+oFRIx02+mijHw0c/7wZoePVvJjiLVyyAB2qG6xVpvo/y9/Yxb
+ jCrg==
+X-Gm-Message-State: AOJu0YxdZk+/81nbWr1gEztGRw2l+eD9gaZIMCfUn4cjTH1z6JjDBPPQ
+ 4rHbFFHmRFHuAjsxGlr723DSdoxDzQ5/q9leUU18SxEHGZi1mA==
+X-Google-Smtp-Source: AGHT+IFskFaxg9NG8dC0p5vZmhqXyNYe6V8WXZcu/PbTmpqAmw+7GWJHyl4uIqTFTOfNG+xEwwqG7BKeULl2ihUEyKk=
+X-Received: by 2002:a1f:e681:0:b0:495:be1c:5be9 with SMTP id
+ d123-20020a1fe681000000b00495be1c5be9mr538749vkh.1.1694545626970; Tue, 12 Sep
+ 2023 12:07:06 -0700 (PDT)
 MIME-Version: 1.0
-In-Reply-To: <1866b3cf-2767-92ad-7f0c-5cd8cbb6520e@gmail.com>
-Received-SPF: pass client-ip=185.67.36.66; envelope-from=darkpenguin@posteo.de;
- helo=mout02.posteo.de
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <28419e65-2e40-a4a4-b94f-aeacd62715c7@posteo.de>
+ <20230911124430.330bc57b.olaf@aepfle.de>
+ <e54cbd26-3c11-59ba-1989-769d30990855@posteo.de>
+In-Reply-To: <e54cbd26-3c11-59ba-1989-769d30990855@posteo.de>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Tue, 12 Sep 2023 21:06:54 +0200
+Message-ID: <CAEaD8JNz0MQLRc-QoswQ4FewVKBC89Q--okKpPOnHfcr_ESZ0Q@mail.gmail.com>
+Subject: Re: [PATCH] Add support for specifying the boot device by label
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::a30;
+ envelope-from=phcoder@gmail.com; helo=mail-vk1-xa30.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -69,111 +81,162 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============4946512960922454376=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-CgpPbiAxMi8wOS8yMyAxNzowMiwgTmljaG9sYXMgVmluc29uIHdyb3RlOgo+IE9uIDkvMTIvMjMg
-MDM6NDIsIGRhcmtwZW5ndWluIHdyb3RlOgo+IAo+PiBPbiAxMi8wOS8yMyAwNjo1NCwgT3NrYXJp
-IFBpcmhvbmVuIHdyb3RlOgo+Pj4gT24gTW9uLCBTZXAgMTEsIDIwMjMgYXQgMDY6NDg6NTggKzAw
-MDAsIGRhcmtwZW5ndWluIHdyb3RlOgo+Pj4+Pj4gVGhlIGRlY2lzaW9uIHRvIHJldXNlIEdSVUJf
-RElTQUJMRV9MSU5VWF9VVUlEIHdhcyBiZWNhdXNlOgo+Pj4+Pj4gMSkgVGhpcyBpcyBtb3JlIG9m
-IGFuIGFkZGl0aW9uIG9uIHRvcCBvZiBVVUlEIHJhdGhlciB0aGFuICJkaXNhYmxpbmciCj4+Pj4+
-PiBpdCwgaXQgc3RpbGwgdXNlcyBVVUlEIGludGVybmFsbHksIGFuZCBpdCBmYWxscyBiYWNrIHRv
-IFVVSUQKPj4+Pj4+IDIpIEkgY291bGQgbm90IGNvbWUgdXAgd2l0aCBhIGJldHRlciB3YXkgdG8g
-ZG8gaXQKPj4+Pj4gSSdtIG5vdCBhIGZhbiBvZiBvdmVybG9hZGluZyBhICJkaXNhYmxlIiB2YXIg
-dG8gbWVhbiAidHJ5IHNvbWV0aGluZwo+Pj4+PiBlbHNlIGZpcnN0Ii4gU29tZXRoaW5nIGxpa2Ug
-R1JVQl9ESVNBQkxFX0xJTlVYX0xBQkVMIHdpdGggdGhlCj4+Pj4+IGFwcHJvcHJpYXRlIGxvZ2lj
-IHdvdWxkIG1ha2UgbW9yZSBzZW5zZSBJTU8uCj4+Pj4gVGhlbiBob3cgc2hvdWxkIHdlIGRvIGl0
-PyBJIHdvdWxkbid0IHdhbnQgdGhpcyB0byBiZSB0aGUgZGVmYXVsdAo+Pj4+IGJlaGF2aW91ciAt
-IGl0J3Mgb25seSB1c2VmdWwgaW4gc3BlY2lmaWMgY2FzZXMsIHNvIEkgdGhpbmsKPj4+PiBHUlVC
-X0RJU0FCTEVfTElOVVhfTEFCRUwgaXMgYSBiYWQgaWRlYS4gU28gdGhlbiB3ZSBoYXZlCj4+Pj4g
-R1JVQl9ESVNBQkxFX0xJTlVYX1VVSUQgYW5kIEdSVUJfRU5BQkxFX1RSWUlOR19MQUJFTF9CRUZP
-UkVfVVVJRCwgd2hpY2gKPj4+PiByZXF1aXJlcyBub3QgZGlzYWJsaW5nIFVVSUQuIFRoaXMgbG9v
-a3MgbXVjaCBtb3JlIGxpa2UgYSBtZXNzLgo+Pj4+Cj4+PiBHUlVCX0RJU0FCTEVfTElOVVhfTEFC
-RUwgY291bGQgYmUgZGVmYXVsdC10cnVlIGlmIGl0J3Mgb25seSB1c2VmdWwgaW4KPj4+IHNwZWNp
-ZmljIGNhc2VzIGxpa2UgeW91IHNheS4KPj4+Cj4+Pj4gTXkgcmVhc29uaW5nIHdhczogcHJldmlv
-dXNseSwgd2UgaGFkIHR3byBtb2RlcyAtICJ1c2UgVVVJRCIgYW5kICJkb24ndAo+Pj4+IHVzZSBV
-VUlEIi4gTm93IHdlIGFyZSBpbnRyb2R1Y2luZyBhIHRoaXJkIG1vcmUgLSAidHJ5IGxhYmVscywg
-dGhlbiB1c2UKPj4+PiBVVUlEIi4gSXQgZmVlbHMgbGlrZSB0aGUgbW9kZSBzaG91bGQgYmUgY29u
-dHJvbGxlZCBieSBvbmUgdmFyaWFibGUgdGhhdAo+Pj4+IGFjY2VwdHMgb25lIG9mIHRocmVlIHBv
-c3NpYmxlIHZhbHVlcy4gU2luY2UgcmVuYW1pbmcgdGhlIHZhcmlhYmxlIHRvCj4+Pj4gR1JVQl9M
-SU5VWF9NT0RFIHdvdWxkIGJlIHRvbyBtdWNoIG9mIGEgYnJlYWtpbmcgY2hhbmdlLCBtYXliZSB3
-ZSBzaG91bGQKPj4+PiBqdXN0IG1ha2UgdGhlIG9sZCBvbmUgYWNjZXB0IG9uZSBvZiB0aHJlZSBw
-b3NzaWJsZSB2YWx1ZXM/Cj4+Pj4gLSB0cnVlIC0gZW5hYmxlIFVVSUQKPj4+PiAtIExBQkVMIC0g
-ZW5hYmxlIFVVSUQsIGJ1dCB0cnkgbGFiZWxzIG9uIHRvcCBvZiBVVUlEIGZpcnN0Cj4+Pj4gLSBh
-bnl0aGluZyBlbHNlIC0gZG9uJ3QgdXNlIFVVSUQKPj4+Pgo+Pj4+IE1heWJlIGxhdGVyIHdlIGNh
-biBmaWd1cmUgb3V0IHRoZSBiZXN0IHdheSB0byBkbyB0aGlzIGJhc2VkIG9uIGZlZWRiYWNrLAo+
-Pj4+IGJ1dCB0byBtaW5pbWl6ZSBjaGFuZ2Ugd2hlbiBpbnRyb2R1Y2luZyBhIHByb29mLW9mLWNv
-bmNlcHQgZmVhdHVyZSwgdGhpcwo+Pj4+IHNlZW1zIG1vcmUgYXBwcm9wcmlhdGUsIGRvZXNuJ3Qg
-aXQ/Cj4+Pj4KPj4+IElzIHRoZXJlIGEgcmVhc29uIHVzaW5nIGxhYmVscyBjYW4ndCBiZSBhIHNl
-cGFyYXRlIHRoaXJkIG9wdGlvbj8KPj4+IENvbXBsZXRlbHkgZGlzdGluY3QgYW5kIG5vdCB0aWVk
-IHRvIFVVSUQncyBhdCBhbGwuIEkgaGF2ZW4ndCBwbGF5ZWQKPj4+IGFyb3VuZCB3aXRoIGl0LCB3
-aGVyZWFzIHlvdSBwcm9iYWJseSBoYXZlLgo+Pj4KPj4+IElmIHRoZXJlIGlzbid0IGEgbmVlZCB0
-byBoYXZlIHRoZW0gdG9nZXRoZXIsIHRoZW4gdGhlIHRoaXJkIG1vZGUgd291bGQKPj4+IGJlICJ1
-c2UgbGFiZWxzIiAoYW5kIHBvc3NpYmx5IGEgZm91cnRoIG9mICJ1c2UgbGFiZWxzIG9yIFVVSUQn
-cyIpLgo+Pj4KPj4+IC0gT3NrYXJpCj4+IEkgdGhpbmsgInRyeSBsYWJlbHMsIHRoZW4gZmFsbCBi
-YWNrIHRvIG5vdGhpbmciIG1ha2VzIG5vIHNlbnNlLiBUaGUgb25seQo+PiByZWFzb25hYmxlIGNv
-bmZpZ3VyYXRpb24gaXMgInRyeSBsYWJlbHMsIHRoZW4gZmFsbCBiYWNrIHRvIFVVSUQiLgo+PiBC
-ZWNhdXNlIHVubGlrZSBVVUlEcywgbGFiZWxzIGNhbiBlYXNpbHkgZmFpbCAodGhlcmUgY291bGQg
-YmUgbm8gbGFiZWwpLAo+PiBzbyB0aGVyZSBzaG91bGQgYmUgYSB2ZXJ5IHNlbnNpYmxlIGZhbGxi
-YWNrLgo+IAo+IFRoZSBzY2VuYXJpbyAidHJ5IGxhYmVscywgdGhlbiBmYWxsYmFjayB0byBub3Ro
-aW5nIiBtYWtlcyBubyBzZW5zZSAKPiBiZWNhdXNlIGl0J3Mgbm90IGEgdmFsaWQgc2NlbmFyaW8u
-IElmIGFsbCAqVVVJRCBvcHRpb25zIGFyZSBkaXNhYmxlZCwgCj4gR1JVQiBmYWxscyBiYWNrIHRv
-IGRldmljZSBuYW1lLiBNb3Jlb3ZlciwgdGhlIGNhc2Ugd2hlcmUgZXZlcnl0aGluZyBpcyAKPiBl
-bmFibGVkIGFsc28gbmVlZHMgdG8gYmUgY29uc2lkZXJlZC4KPiAKPiBBbnkgc3VwcG9ydGluZyBp
-bml0cmFtZnMgY2FuIGJvb3QtYnktbGFiZWwsIGJ1dCB3aGF0IGFib3V0IHRoZSBrZXJuZWw/ICAK
-PiBUdXJucyBvdXQgdGhlIGtlcm5lbCBzb3VyY2UgZmlsZSBpbml0L2RvX21vdW50cy5jIGxpc3Rz
-IGl0IGFzIHRoZSA5dGggCj4gdmFsaWQgYm9vdCBvcHRpb24uCj4gCj4gU2luY2UgYm90aCBrZXJu
-ZWwgYW5kIGluaXRyYW1mcyBzdXBwb3J0IGJvb3RpbmcgYnkgbGFiZWwsIHlvdSBuZWVkIGEgCj4g
-dmFyaWFibGUgdGhhdCBjYW4gaW5kZXBlbmRlbnRseSBlbmFibGUgYW5kIGRpc2FibGUgaXQuIEZv
-ciBjb21wYXRpYmlsaXR5IAo+IHdpdGggZXhpc3Rpbmcgc2V0dGluZ3MsIHRoaXMgdmFyaWFibGUg
-bmVlZHMgdG8gZGVmYXVsdCB0byBkaXNhYmxpbmcgCj4gYm9vdC1ieS1sYWJlbC4gVGhyZWUgcG9z
-c2libGUgbmFtZXMgZm9yIHRoZSB2YXJpYWJsZSBjb21lIHRvIG1pbmQ6IAo+IEdSVUJfRElTQUJM
-RV9MSU5VWF9MQUJFTCwgR1JVQl9FTkFCTEVfTElOVVhfTEFCRUwsIAo+IEdSVUJfUFJFRkVSX0xJ
-TlVYX0xBQkVMLiBJIGJlbGlldmUgdGhlIGZpcnN0IG5hbWUgd291bGQgYmUgdGhlIG1vc3QgCj4g
-Y29uc2lzdGVudCB3aXRoIGV4aXN0aW5nIEdSVUIgcHJhY3RpY2UuCj4gCj4gSG93IGRvZXMgdGhp
-cyB2YXJpYWJsZSBpbnRlcmFjdCB3aXRoIHRoZSBvdGhlciBvcHRpb25zPyBJZiBib3RoIGxhYmVs
-IAo+IGFuZCBVVUlEIGJvb3RpbmcgYXJlIGVuYWJsZWQsIGRvZXMgR1JVQiBnaXZlIHVwIGNvbXBs
-YWluaW5nIGFib3V0IAo+IGNvbmZsaWN0aW5nIHNldHRpbmdzPyBDZXJ0YWlubHkgYW4gb3B0aW9u
-LiBQZXJoYXBzIGl0IHByZWZlcnMgVVVJRCBvdmVyIAo+IGxhYmVscz8gVGhhdCdzIGFsc28gYW4g
-b3B0aW9uLiBIb3dldmVyLCB0aGlzIGlzIGEgZmVhdHVyZSB5b3Ugd2FudCwgc28gCj4gd2h5IG1h
-a2UgaXQgYW55IG1vcmUgZGlmZmljdWx0IHRvIHVzZSB0aGFuIHlvdSBoYXZlIHRvPyBNYWtlIAo+
-IGJvb3QtYnktbGFiZWwgdGhlIHByZWZlcnJlZCBtZXRob2Qgb3ZlciBldmVyeXRoaW5nIGVsc2Uh
-Cj4gCj4gTm93IHlvdSBqdXN0IG5lZWQgdG8gZGVzY3JpYmUgaG93IGFsbCB0aGVzZSBwaWVjZXMg
-aW50ZXJhY3QgaW4gYW4gCj4gZWFzeS10by11bmRlcnN0YW5kIG1hbm5lci4gVGhlIEdSVUJfRElT
-QUJMRV9MSU5VWF9QQVJUVVVJRCB1c2VzIGEgdGFibGUgCj4gaW4gdGhlIGhlbHAtdGV4dC4gUGVy
-aGFwcyBtb2RpZnlpbmcgdGhhdCB3b3VsZCBiZSBhIGdvb2Qgc3RhcnQuIEkgCj4gcmVjb21tZW5k
-IGRyYXdpbmcgdGhpcyB0YWJsZSBiZWZvcmUgbWFraW5nIGFueSBjb2RlIGNoYW5nZXMsIGFzIHRo
-ZSAKPiB0YWJsZSB3aWxsIGhlbHAgeW91IGJvdGggaW4gZGV2ZWxvcG1lbnQgYW5kIHRlc3Rpbmcu
-Cj4gCj4gCj4+IEJ1dCBiZXNpZGUgdGhhdCwgd2h5IGRvbid0IHdlIGp1c3QgdXNlIHdoYXRldmVy
-IGlzIHNwZWNpZmllZCBpbiBmc3RhYgo+PiBsaWtlIE9sYWYgc3VnZ2VzdGVkPyBEbyB3ZSByZWFs
-bHkgbmVlZCB0byBmaW5kIGEgbGFiZWwgc3BlY2lmaWVkIGluCj4+IGZzdGFiLCB0aGVuIGZpbmQg
-aXRzIGNvcnJlc3BvbmRpbmcgVVVJRCBvciBkZXZpY2UgYmFzZWQgb24gYSBzZXBhcmF0ZQo+PiBv
-cHRpb24gYW5kIHVzZSB0aGF0IGluc3RlYWQ/IFdlbGwsIG1heWJlIGRvaW5nIHRoaXMgb3B0aW9u
-YWxseSB3b3VsZG4ndAo+PiBodXJ0LCBidXQgbm90IGJ5IGRlZmF1bHQuCj4gCj4gQW5zd2VyZWQg
-aW4gYSBkaWZmZXJlbnQgcmVwbHksIGJ1dCBJJ2xsIHByb3ZpZGUgYSBzaG9ydCBzdW1tYXJ5IGhl
-cmUuIAo+IFdoZW4gL2V0Yy9mc3RhYiBpcyByZWFkLCBpdCBoYXMgYWNjZXNzIHRvIGFsbCBtb3Vu
-dGluZyBtZXRob2RzIHRoZSAKPiBzeXN0ZW0gc3VwcG9ydHMuIEF0IGJvb3QsIHRoZSBtb3VudGlu
-ZyBtZXRob2RzIGFyZSByZXN0cmljdGVkIHRvIHdoYXQgCj4gdGhlIGtlcm5lbCBvciBpbml0cmFt
-ZnMgc3VwcG9ydHMuIEl0J3MgcG9zc2libGUgdGhhdCB0aGUgbmVpdGhlciB0aGUgCj4ga2VybmVs
-IG5vciB0aGUgaW5pdHJhbWZzIHN1cHBvcnQgdGhlIG1ldGhvZCB3cml0dGVuIGluIC9ldGMvZnN0
-YWIuIEluIAo+IHRob3NlIGNhc2VzLCB1c2luZyB0aGUgbW91bnQgbWV0aG9kIG1lbnRpb25lZCBp
-biAvZXRjL2ZzdGFiIHdpbGwgY2F1c2UgYSAKPiBib290IGZhaWx1cmUuCgpXaGF0IGFyZSB0aGUg
-b3B0aW9ucyBzdXBwb3J0ZWQgYnkgbW91bnQsIHRoZSBrZXJuZWwgYW5kIGdydWI/IFNlZW1zIGxp
-a2UKbW9zdCBvZiB0aGVtIGFyZSBzdXBwb3J0ZWQgYnkgYWxsIHRocmVlLiBJZiB3aGF0ZXZlciBp
-cyBpbiBmc3RhYiBpcyBub3QKc3VwcG9ydGVkIGJ5IHRoZSBvdGhlciB0d28sIHRoZW4gb2J2aW91
-c2x5IGJvb3RpbmcgYnkgdGhhdCBpcyBub3QKc3VwcG9ydGVkLCBzbyBhIGZhbGxiYWNrIHNob3Vs
-ZCBiZSB1c2VkLiBUaGlzIGxvZ2ljIHdvdWxkIGJlIHNpbXBsZSB0bwp1bmRlcnN0YW5kLgoKQWx0
-ZXJuYXRpdmVseSwgdGhlcmUgY291bGQgYmUgb25lIG5ldyB2YXJpYWJsZSBHUlVCX0JPT1RfQlkg
-dGhhdApzcGVjaWZpZXMgYSBsaXN0IG9mIHdoYXQgdG8gdHJ5IGluIHdoYXQgb3JkZXIsIGFuZCBp
-ZiBwcmVzZW50LCBvdmVycmlkZXMKdGhlIGN1cnJlbnQgZGVmYXVsdCBiZWhhdmlvdXIgZm9yIGNv
-bXBhdGliaWxpdHk6CgpHUlVCX0JPT1RfQlk9ImxhYmVsLHV1aWQscGFydHV1aWQscGF0aCIKCkJ1
-dCBkb2luZyBpdCBhdXRvbWF0aWNhbGx5IHNlZW1zIG1vcmUgaW50dWl0aXZlIHRoYW4gYSBjb21w
-bGV4Cm11bHRpLXZhcmlhYmxlIHNldHVwIHRoYXQgcmVxdWlyZXMgdGFibGVzIGp1c3QgdG8gZXhw
-bGFpbiB0aGUgbG9naWMKYmVoaW5kIHNvbWV0aGluZyB0aGF0IGNvdWxkIGJlIGRvbmUgYXV0b21h
-dGljYWxseSB3aXRoIGEgc2ltcGxlIGZhbGxiYWNrCm9wdGlvbi4KCl9fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0Ckdy
-dWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9n
-cnViLWRldmVsCg==
+--===============4946512960922454376==
+Content-Type: multipart/alternative; boundary="00000000000026c16306052e266a"
+
+--00000000000026c16306052e266a
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Le lun. 11 sept. 2023, 13:16, darkpenguin <darkpenguin@posteo.de> a =C3=A9c=
+rit :
+
+> Hmmm, this is actually a good idea. Grub does determine the boot device
+> by analyzing fstab, doesn't it?
+
+
+No it doesn't
+
+Why does it then use either UUIDs or
+> device paths, based on a configuration in a separate file, instead of
+> simply reusing exactly what it has found specified in fstab? That would
+> have been understandable in the past, when maybe Grub did not support
+> UUIDs or labels, so the algorithm would have been "find the specified
+> device, then find its path and use that". But now we can simply reuse
+> exactly what's specified in fstab, can't we? (Though I'm afraid figuring
+> out that process is beyond my skill or capacity at the moment.)
+>
+>
+> On 11/09/23 14:44, Olaf Hering wrote:
+> > Sun, 10 Sep 2023 09:30:24 +0000 darkpenguin <darkpenguin@posteo.de>:
+> >
+> >> Specifying the boot device by its label rather than its UUID can be
+> >> pretty useful in various situations (e.g. multiple test VMs).
+> >
+> > Yes, this is very true.
+> >
+> > It is up to the local admin to decide how the various block devices
+> > are supposed to be mounted. The details how it must be done is
+> > configured by the local admin via the well establish file /etc/fstab,
+> > and of course other block device related configuration files.
+> >
+> > As you have noted, any such decision is outright ignored by grub2.
+> >
+> > So instead of adding more to the existing arrogance, please remove
+> > the offending code and implement something that respects the local
+> > configuration files.
+> >
+> > Thank you.
+> >
+> >
+> > Olaf
+> >
+> >
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--00000000000026c16306052e266a
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">Le lun. 11 sept. 2023, 13:16, darkpenguin &lt;<a href=
+=3D"mailto:darkpenguin@posteo.de">darkpenguin@posteo.de</a>&gt; a =C3=A9cri=
+t=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .=
+8ex;border-left:1px #ccc solid;padding-left:1ex">Hmmm, this is actually a g=
+ood idea. Grub does determine the boot device<br>
+by analyzing fstab, doesn&#39;t it? </blockquote></div></div><div dir=3D"au=
+to"><br></div><div dir=3D"auto">No it doesn&#39;t=C2=A0</div><div dir=3D"au=
+to"><br></div><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote clas=
+s=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pad=
+ding-left:1ex">Why does it then use either UUIDs or<br>
+device paths, based on a configuration in a separate file, instead of<br>
+simply reusing exactly what it has found specified in fstab? That would<br>
+have been understandable in the past, when maybe Grub did not support<br>
+UUIDs or labels, so the algorithm would have been &quot;find the specified<=
+br>
+device, then find its path and use that&quot;. But now we can simply reuse<=
+br>
+exactly what&#39;s specified in fstab, can&#39;t we? (Though I&#39;m afraid=
+ figuring<br>
+out that process is beyond my skill or capacity at the moment.)<br>
+<br>
+<br>
+On 11/09/23 14:44, Olaf Hering wrote:<br>
+&gt; Sun, 10 Sep 2023 09:30:24 +0000 darkpenguin &lt;<a href=3D"mailto:dark=
+penguin@posteo.de" target=3D"_blank" rel=3D"noreferrer">darkpenguin@posteo.=
+de</a>&gt;:<br>
+&gt; <br>
+&gt;&gt; Specifying the boot device by its label rather than its UUID can b=
+e<br>
+&gt;&gt; pretty useful in various situations (e.g. multiple test VMs).<br>
+&gt; <br>
+&gt; Yes, this is very true.<br>
+&gt; <br>
+&gt; It is up to the local admin to decide how the various block devices<br=
+>
+&gt; are supposed to be mounted. The details how it must be done is<br>
+&gt; configured by the local admin via the well establish file /etc/fstab,<=
+br>
+&gt; and of course other block device related configuration files.<br>
+&gt; <br>
+&gt; As you have noted, any such decision is outright ignored by grub2.<br>
+&gt; <br>
+&gt; So instead of adding more to the existing arrogance, please remove<br>
+&gt; the offending code and implement something that respects the local<br>
+&gt; configuration files.<br>
+&gt; <br>
+&gt; Thank you.<br>
+&gt; <br>
+&gt; <br>
+&gt; Olaf<br>
+&gt; <br>
+&gt; <br>
+&gt; <br>
+&gt; _______________________________________________<br>
+&gt; Grub-devel mailing list<br>
+&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"norefer=
+rer">Grub-devel@gnu.org</a><br>
+&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"n=
+oreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listi=
+nfo/grub-devel</a><br>
+&gt; <br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div></div></div>
+
+--00000000000026c16306052e266a--
+
+
+--===============4946512960922454376==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============4946512960922454376==--
+
