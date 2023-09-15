@@ -4,69 +4,42 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id EAEB4EED619
-	for <grub-devel@archiver.kernel.org>; Fri, 15 Sep 2023 17:16:09 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2D540CD37AD
+	for <grub-devel@archiver.kernel.org>; Fri, 15 Sep 2023 21:52:00 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qhCQ0-0005sn-EE; Fri, 15 Sep 2023 13:15:48 -0400
+	id 1qhGir-0005d8-5N; Fri, 15 Sep 2023 17:51:33 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qhCPz-0005lh-71
- for grub-devel@gnu.org; Fri, 15 Sep 2023 13:15:47 -0400
-Received: from mail-vk1-xa2a.google.com ([2607:f8b0:4864:20::a2a])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qhCPo-00038o-Nw
- for grub-devel@gnu.org; Fri, 15 Sep 2023 13:15:46 -0400
-Received: by mail-vk1-xa2a.google.com with SMTP id
- 71dfb90a1353d-493542a25dfso960246e0c.0
- for <grub-devel@gnu.org>; Fri, 15 Sep 2023 10:15:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1694798133; x=1695402933; darn=gnu.org;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=5GzSB8PGm2p8FRjtL2AQJr+0gtyb3mBhVbGoYyISBOU=;
- b=EOeZ/yoQufQyVoe8fPVLqYY8ICTT3LdDcS6oUMkrkU3BaitOAt4RtiT7DqvaPCn/kI
- /4hhY14pjgwZOVEOf6zSc3oWDEMibvsJs3KUTZ5NMV9uZKkfEpkic8q4o8g96IncPjm9
- jkY9WhlBXu7QkxsXNG3yEv2lZbHMebRYxIyrG5rUt2YM8V6vOB16SnHNangXBxfqSGZV
- dtH1FMupnKw/pWYiX3w1hVpGqHqDljk5PttTB7FU6qjb0mZoKvI0h3oP+/FLtjn0FdQZ
- yEXnCIuL+OQBwRQ1rXwFinbhh2v2v2MMoLJHf+iiZnR+y7yGIFMBhjs/I9SbOckGH8Q8
- n1EQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1694798133; x=1695402933;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=5GzSB8PGm2p8FRjtL2AQJr+0gtyb3mBhVbGoYyISBOU=;
- b=eU7+KT4CfERT6F6DsXmc61goJBfNK/zE3e1zhK+7yMjVHJNx9CZDP20b8aSxXDKSyp
- YGPlJp6ziAeFyGE6U7M+jrQ45pllIqhuSVI931ubICmziMRfQWdMnQUMJTYr7rObzcCE
- JjzyrDuVGcAoZCpQMpovipMthicy/ca7dLyrE0dSnNd6juiQYhnSrGAlK6kpILtmEk/w
- s28FQZO2uRn/+2JA7cFjDuGbdyzRQqkv3HL2GAwjlU1b7G+kqcL/F0ZjBihjrgTuxZWG
- QSOqe41hMQEIh8mXiuMkxYZAVvdDSlVRSBJ2Rfe2aiQvY23XABfPy8PFi+9WKx/NZDu1
- 7gqA==
-X-Gm-Message-State: AOJu0Yym9d+sWXf4AXb11NZp+VHArTB86O+5IQQoa5lvfWuGAnqk/xVp
- a2QAz0+/+IwDvWDuqEQGUxNu3/zZZ/7fGu4udhUVgjs941Y=
-X-Google-Smtp-Source: AGHT+IEUnn6s26f1buuT6btkChrxODjqQP9KzWRNy93OsywodqTDwOA1UGFW+rylrSJ/y8kGmAMzrNkDkQwYd86DTEo=
-X-Received: by 2002:a1f:c806:0:b0:496:295a:84e with SMTP id
- y6-20020a1fc806000000b00496295a084emr2500611vkf.8.1694798132978; Fri, 15 Sep
- 2023 10:15:32 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <nuxi@vault24.org>) id 1qhGio-0005ct-RD
+ for grub-devel@gnu.org; Fri, 15 Sep 2023 17:51:30 -0400
+Received: from pinero.vault24.org ([69.164.212.126])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_CHACHA20_POLY1305:256)
+ (Exim 4.90_1) (envelope-from <nuxi@vault24.org>) id 1qhGij-00042U-L8
+ for grub-devel@gnu.org; Fri, 15 Sep 2023 17:51:30 -0400
+Received: from feynman.vault24.org (unknown [76.20.183.4])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by pinero.vault24.org (Postfix) with ESMTPS id 367BE6126
+ for <grub-devel@gnu.org>; Fri, 15 Sep 2023 17:51:24 -0400 (EDT)
+Received: by feynman.vault24.org (Postfix, from userid 1000)
+ id 71B3F302DCAB; Fri, 15 Sep 2023 17:51:23 -0400 (EDT)
+From: Jon DeVree <nuxi@vault24.org>
+To: grub-devel@gnu.org
+Cc: Jon DeVree <nuxi@vault24.org>
+Subject: [PATCH v2] Fix XFS directory extent parsing
+Date: Fri, 15 Sep 2023 17:51:21 -0400
+Message-Id: <20230915215121.53937-1-nuxi@vault24.org>
+X-Mailer: git-send-email 2.40.1
 MIME-Version: 1.0
-References: <20230915041041.28315-1-nuxi@vault24.org>
- <CAEaD8JMn9f6_0YCh2DYTNOddi5rXYYNRV0iQM2ArpP27TVs5mA@mail.gmail.com>
- <ZQRjHEfFr-lKZAIp@feynman.vault24.org>
-In-Reply-To: <ZQRjHEfFr-lKZAIp@feynman.vault24.org>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 15 Sep 2023 19:15:23 +0200
-Message-ID: <CAEaD8JOkZUq_rNOR_74CJSC6SYcwsBKv=WyJYZVO4jaM+DgK1Q@mail.gmail.com>
-Subject: Re: [PATCH] Fix XFS directory extent parsing
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a2a;
- envelope-from=phcoder@gmail.com; helo=mail-vk1-xa2a.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=69.164.212.126; envelope-from=nuxi@vault24.org;
+ helo=pinero.vault24.org
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -81,153 +54,115 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============3701098674673747403=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============3701098674673747403==
-Content-Type: multipart/alternative; boundary="000000000000aeab6a060568f0bc"
-
---000000000000aeab6a060568f0bc
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Le ven. 15 sept. 2023, 15:59, Jon DeVree <nuxi@vault24.org> a =C3=A9crit :
-
-> On Fri, Sep 15, 2023 at 15:23:23 +0200, Vladimir 'phcoder' Serbinenko
-> wrote:
-> > > @@ -877,9 +883,8 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
-> > >           {
-> > >             struct grub_xfs_dir2_entry *direntry =3D
-> > >                                         grub_xfs_first_de(dir->data,
-> > > dirblock);
-> > > -           int entries;
-> > > -           struct grub_xfs_dirblock_tail *tail =3D
-> > > -                                       grub_xfs_dir_tail(dir->data,
-> > > dirblock);
-> > > +           int entries =3D -1;
-> > > +           char *end =3D dirblock + dirblk_size;
-> > >
-> >
-> > Is grub_xfs_dir_tail still used? If not we can remove it
-> >
->
-> yeah, that is still used. This line of code just got moved down a few
-> lines.
->
-> > > +               /* the expected number of directory entries is only
-> > > tracked for the
-> > > +                * single extent case */
-> > > +               if (grub_be_to_cpu32 (dir->inode.nextents) =3D=3D 1)
-> > >
-> > Small nit : byte-swap the const using grub_cpu_to_be32_compile_time
-> rather
-> > than the value.
-> >
->
-> You mean like this?
->
-> if (dir->inode.nextents =3D=3D grub_cpu_to_be32_compile_time (1))
->
-Yes
-
->
-> --
-> Jon
-> Doge Wrangler
-> X(7): A program for managing terminal windows. See also screen(1) and
-> tmux(1).
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---000000000000aeab6a060568f0bc
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">Le ven. 15 sept. 2023, 15:59, Jon DeVree &lt;<a href=
-=3D"mailto:nuxi@vault24.org">nuxi@vault24.org</a>&gt; a =C3=A9crit=C2=A0:<b=
-r></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border=
--left:1px #ccc solid;padding-left:1ex">On Fri, Sep 15, 2023 at 15:23:23 +02=
-00, Vladimir &#39;phcoder&#39; Serbinenko wrote:<br>
-&gt; &gt; @@ -877,9 +883,8 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,=
-<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0struct grub_xfs_di=
-r2_entry *direntry =3D<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0grub_xfs_first_de(dir-&gt;data,<br>
-&gt; &gt; dirblock);<br>
-&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0int entries;<br>
-&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0struct grub_xfs_dirbloc=
-k_tail *tail =3D<br>
-&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0grub_xfs_dir_tail(dir-&gt;data,<br>
-&gt; &gt; dirblock);<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0int entries =3D -1;<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0char *end =3D dirblock =
-+ dirblk_size;<br>
-&gt; &gt;<br>
-&gt; <br>
-&gt; Is grub_xfs_dir_tail still used? If not we can remove it<br>
-&gt; <br>
-<br>
-yeah, that is still used. This line of code just got moved down a few<br>
-lines.<br>
-<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* the ex=
-pected number of directory entries is only<br>
-&gt; &gt; tracked for the<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * single=
- extent case */<br>
-&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (grub_=
-be_to_cpu32 (dir-&gt;inode.nextents) =3D=3D 1)<br>
-&gt; &gt;<br>
-&gt; Small nit : byte-swap the const using grub_cpu_to_be32_compile_time ra=
-ther<br>
-&gt; than the value.<br>
-&gt; <br>
-<br>
-You mean like this?<br>
-<br>
-if (dir-&gt;inode.nextents =3D=3D grub_cpu_to_be32_compile_time (1))<br></b=
-lockquote></div></div><div dir=3D"auto">Yes</div><div dir=3D"auto"><div cla=
-ss=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 =
-.8ex;border-left:1px #ccc solid;padding-left:1ex">
-<br>
--- <br>
-Jon<br>
-Doge Wrangler<br>
-X(7): A program for managing terminal windows. See also screen(1) and tmux(=
-1).<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div></div></div>
-
---000000000000aeab6a060568f0bc--
-
-
---===============3701098674673747403==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============3701098674673747403==--
-
+VGhlIFhGUyBkaXJlY3RvcnkgZW50cnkgcGFyc2luZyBjb2RlIGhhcyBuZXZlciBiZWVuIGNvbXBs
+ZXRlbHkgY29ycmVjdApmb3IgZXh0ZW50IGJhc2VkIGRpcmVjdG9yaWVzLiBUaGUgcGFyc2VyIGNv
+cnJlY3RseSBoYW5kbGVzIHRoZSBjYXNlCndoZXJlIHRoZSBkaXJlY3RvcnkgaXMgY29udGFpbmVk
+IGluIGEgc2luZ2xlIGV4dGVudCwgYnV0IHRoZW4gbWlzdGFrZW5seQphc3N1bWVzIHRoZSBkYXRh
+IGJsb2NrcyBmb3IgdGhlIG11bHRpcGxlIGV4dGVudCBjYXNlIGFyZSBlYWNoIGlkZW50aWNhbAp0
+byB0aGUgc2luZ2xlIGV4dGVudCBjYXNlLiBUaGUgZGlmZmVyZW5jZSBpbiB0aGUgZm9ybWF0IG9m
+IHRoZSBkYXRhCmJsb2NrcyBiZXR3ZWVuIHRoZSB0d28gY2FzZXMgaXMgdGlueSBlbm91Z2ggdGhh
+dCBpdHMgZ29uZSB1bm5vdGljZWQgZm9yCmEgdmVyeSBsb25nIHRpbWUuCgpBIHJlY2VudCBjaGFu
+Z2UgaW50cm9kdWNlZCBzb21lIGFkZGl0aW9uYWwgYm91bmRzIGNoZWNraW5nIGludG8gdGhlIFhG
+UwpwYXJzZXIuIExpa2UgR1JVQidzIGV4aXN0aW5nIHBhcnNlciwgaXQgaXMgY29ycmVjdCBmb3Ig
+dGhlIHNpbmdsZSBleHRlbnQKY2FzZSBidXQgaW5jb3JyZWN0IGZvciB0aGUgbXVsdGlwbGUgZXh0
+ZW50IGNhc2UuIFdoZW4gcGFyc2luZyBhCmRpcmVjdG9yeSB3aXRoIG11bHRpcGxlIGV4dGVudHMs
+IHRoaXMgbmV3IGJvdW5kcyBjaGVja2luZyBpcyBzb21ldGltZXMKKGJ1dCBub3QgYWx3YXlzKSB0
+cmlwcGVkIGFuZCB0cmlnZ2VycyBhbiAiaW52YWxpZCBYRlMgZGlyZXRvcnkgZW50cnkiCmVycm9y
+LiBUaGlzIHByb2JhYmx5IHdvdWxkIGhhdmUgY29udGludWVkIHRvIGdvIHVubm90aWNlZCBidXQg
+dGhlCi9ib290L2dydWIvPGFyY2g+IGRpcmVjdG9yeSBpcyBsYXJnZSBlbm91Z2ggdGhhdCBpdCBv
+ZnRlbiBoYXMgbXVsdGlwbGUKZXh0ZW50cy4KClRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIHR3
+byBjYXNlcyBpcyB0aGF0IHdoZW4gdGhlcmUgYXJlIG11bHRpcGxlCmV4dGVudHMsIHRoZSBkYXRh
+IGJsb2NrcyBkbyBub3QgY29udGFpbiBhIHRyYWlsZXIgbm9yIGRvIHRoZXkgY29udGFpbgphbnkg
+bGVhZiBpbmZvcm1hdGlvbi4gVGhhdCBpbmZvcm1hdGlvbiBpcyBzdG9yZWQgaW4gYSBzZXBhcmF0
+ZSBzZXQgb2YKZXh0ZW50cyBkZWRpY2F0ZWQgdG8ganVzdCB0aGUgbGVhZiBpbmZvcm1hdGlvbi4g
+VGhlc2UgZXh0ZW50cyBjb21lIGFmdGVyCnRoZSBkaXJlY3RvcnkgZW50cnkgZXh0ZW50cyBhbmQg
+YXJlIG5vdCBpbmNsdWRlZCBpbiB0aGUgaW5vZGUgc2l6ZS4gU28KdGhlIGV4aXN0aW5nIHBhcnNl
+ciBhbHJlYWR5IGlnbm9yZXMgdGhlIGxlYWYgZXh0ZW50cy4KClRoZSBvbmx5IHJlYXNvbiB0byBy
+ZWFkIHRoZSB0cmFpbGVyL2xlYWYgaW5mb3JtYXRpb24gYXQgYWxsIGlzIHNvIHRoYXQKdGhlIHBh
+cnNlciBjYW4gYXZvaWQgbWlzaW50ZXJwcmV0aW5nIHRoYXQgZGF0YSBhcyBkaXJlY3RvcnkgZW50
+cmllcy4gU28KdGhpcyB1cGRhdGVzIHRoZSBwYXJzZXIgYXMgZm9sbG93czoKCkZvciB0aGUgc2lu
+Z2xlIGV4dGVudCBjYXNlIHRoZSBwYXJzZXIgZG9lc24ndCBjaGFuZ2UgbXVjaDoKMS4gUmVhZCB0
+aGUgc2l6ZSBvZiB0aGUgbGVhZiBpbmZvcm1hdGlvbiBmcm9tIHRoZSB0cmFpbGVyCjIuIFNldCB0
+aGUgZW5kIHBvaW50ZXIgZm9yIHRoZSBwYXJzZXIgdG8gdGhlIHN0YXJ0IG9mIHRoZSBsZWFmCiAg
+IGluZm9ybWF0aW9uLiAoVGhlIHByZXZpb3VzIGJvdW5kcyBjaGVja2luZyBzZXQgdGhlIGVuZCBw
+b2ludGVyIHRvIHRoZQogICBzdGFydCBvZiB0aGUgdHJhaWxlciwgc28gdGhpcyBpcyBhY3R1YWxs
+eSBhIHNtYWxsIGltcHJvdmVtZW50LikKMy4gU2V0IHRoZSBlbnRyaWVzIHZhcmlhYmxlIHRvIHRo
+ZSBleHBlY3RlZCBudW1iZXIgb2YgZGlyZWN0b3J5IGVudHJpZXMuCgpGb3IgdGhlIG11bHRpcGxl
+IGV4dGVudCBjYXNlOgoxLiBTZXQgdGhlIGVuZCBwb2ludGVyIHRvIHRoZSBlbmQgb2YgdGhlIGJs
+b2NrLgoyLiBEbyBub3Qgc2V0IHVwIHRoZSBlbnRyaWVzIHZhcmlhYmxlLiBGaWd1cmluZyBvdXQg
+aG93IG1hbnkgZW50cmllcyBhcmUKICAgaW4gZWFjaCBpbmRpdmlkdWFsIGJsb2NrIGlzIGNvbXBs
+ZXggYW5kIGRvZXMgbm90IHNlZW0gd29ydGggaXQgd2hlbgogICBpdCBhcHBlYXJzIHRvIGJlIHNh
+ZmUgdG8ganVzdCBpdGVyYXRlIG92ZXIgdGhlIGVudGlyZSBibG9jay4KCk5vdGVzOgoqIFdoZW4g
+dGhlcmUgaXMgb25seSBvbmUgZXh0ZW50IHRoZXJlIHdpbGwgb25seSBldmVyIGJlIG9uZSBibG9j
+ay4gSWYKICBtb3JlIHRoYW4gb25lIGJsb2NrIGlzIHJlcXVpcmVkIHRoZW4gWEZTIHdpbGwgYWx3
+YXlzIHN3aXRjaCB0byBob2xkaW5nCiAgbGVhZiBpbmZvcm1hdGlvbiBpbiBhIHNlcGFyYXRlIGV4
+dGVudC4KKiBCLXRyZWUgYmFzZWQgZGlyZWN0b3JpZXMgc2VlbXMgdG8gYmUgcGFyc2VkIHByb3Bl
+cmx5IGJ5IHRoZSBzYW1lIGNvZGUKICB0aGF0IGhhbmRsZXMgbXVsdGlwbGUgZXh0ZW50cy4gVGhp
+cyBpcyB1bmxpa2VseSB0byBldmVyIG9jY3VyIHdpdGhpbgogIC9ib290IHRob3VnaCBiZWNhdXNl
+IGl0cyBvbmx5IHVzZWQgd2hlbiB0aGVyZSBhcmUgYW4gZXh0cmVtZWx5IGxhcmdlCiAgbnVtYmVy
+IG9mIGRpcmVjdG9yeSBlbnRyaWVzLgoKRml4ZXM6IGVmNzg1MGM3NSAoZnMveGZzOiBGaXggaXNz
+dWVzIGZvdW5kIHdoaWxlIGZ1enppbmcgdGhlIFhGUyBmaWxlc3lzdGVtKQpGaXhlczogYjI0OTli
+MjljIChBZGRzIHN1cHBvcnQgZm9yIHRoZSBYRlMgZmlsZXN5c3RlbS4pCkZpeGVzOiBodHRwczov
+L3NhdmFubmFoLmdudS5vcmcvYnVncy8/NjQzNzYKClNpZ25lZC1vZmYtYnk6IEpvbiBEZVZyZWUg
+PG51eGlAdmF1bHQyNC5vcmc+Ci0tLQogZ3J1Yi1jb3JlL2ZzL3hmcy5jIHwgNTEgKysrKysrKysr
+KysrKysrKysrKysrKysrKysrKysrKysrLS0tLS0tLS0tLS0tLQogMSBmaWxlIGNoYW5nZWQsIDM3
+IGluc2VydGlvbnMoKyksIDE0IGRlbGV0aW9ucygtKQoKZGlmZiAtLWdpdCBhL2dydWItY29yZS9m
+cy94ZnMuYyBiL2dydWItY29yZS9mcy94ZnMuYwppbmRleCBiOTFjZDMyYjQuLmFjN2ZmMDM2NSAx
+MDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2ZzL3hmcy5jCisrKyBiL2dydWItY29yZS9mcy94ZnMuYwpA
+QCAtMjIzLDYgKzIyMywxMiBAQCBzdHJ1Y3QgZ3J1Yl94ZnNfaW5vZGUKIC8qIFNpemUgb2Ygc3Ry
+dWN0IGdydWJfeGZzX2lub2RlIHYyLCB1cCB0byB1bnVzZWQ0IG1lbWJlciBpbmNsdWRlZC4gKi8K
+ICNkZWZpbmUgWEZTX1YyX0lOT0RFX1NJWkUJKFhGU19WM19JTk9ERV9TSVpFIC0gNzYpCiAKK3N0
+cnVjdCBncnViX3hmc19kaXJfbGVhZl9lbnRyeQoreworICBncnViX3VpbnQzMl90IGhhc2h2YWw7
+CisgIGdydWJfdWludDMyX3QgYWRkcmVzczsKK30gR1JVQl9QQUNLRUQ7CisKIHN0cnVjdCBncnVi
+X3hmc19kaXJibG9ja190YWlsCiB7CiAgIGdydWJfdWludDMyX3QgbGVhZl9jb3VudDsKQEAgLTg3
+Nyw5ICs4ODMsOCBAQCBncnViX3hmc19pdGVyYXRlX2RpciAoZ3J1Yl9mc2hlbHBfbm9kZV90IGRp
+ciwKIAkgIHsKIAkgICAgc3RydWN0IGdydWJfeGZzX2RpcjJfZW50cnkgKmRpcmVudHJ5ID0KIAkJ
+CQkJZ3J1Yl94ZnNfZmlyc3RfZGUoZGlyLT5kYXRhLCBkaXJibG9jayk7Ci0JICAgIGludCBlbnRy
+aWVzOwotCSAgICBzdHJ1Y3QgZ3J1Yl94ZnNfZGlyYmxvY2tfdGFpbCAqdGFpbCA9Ci0JCQkJCWdy
+dWJfeGZzX2Rpcl90YWlsKGRpci0+ZGF0YSwgZGlyYmxvY2spOworCSAgICBpbnQgZW50cmllcyA9
+IC0xOworCSAgICBjaGFyICplbmQgPSBkaXJibG9jayArIGRpcmJsa19zaXplOwogCiAJICAgIG51
+bXJlYWQgPSBncnViX3hmc19yZWFkX2ZpbGUgKGRpciwgMCwgMCwKIAkJCQkJICBibGsgPDwgZGly
+YmxrX2xvZzIsCkBAIC04OTAsMTQgKzg5NSwyNyBAQCBncnViX3hmc19pdGVyYXRlX2RpciAoZ3J1
+Yl9mc2hlbHBfbm9kZV90IGRpciwKIAkgICAgICAgIHJldHVybiAwOwogCSAgICAgIH0KIAotCSAg
+ICBlbnRyaWVzID0gKGdydWJfYmVfdG9fY3B1MzIgKHRhaWwtPmxlYWZfY291bnQpCi0JCSAgICAg
+ICAtIGdydWJfYmVfdG9fY3B1MzIgKHRhaWwtPmxlYWZfc3RhbGUpKTsKKwkgICAgLyogbGVhZiBh
+bmQgdGFpbCBpbmZvcm1hdGlvbiBhcmUgb25seSBpbiB0aGUgZGF0YSBibG9jayBpZiB0aGUgbnVt
+YmVyCisJICAgICAqIG9mIGV4dGVudHMgaXMgMSAqLworCSAgICBpZiAoZGlyLT5pbm9kZS5uZXh0
+ZW50cyA9PSBncnViX2NwdV90b19iZTMyX2NvbXBpbGVfdGltZSAoMSkpCisJICAgICAgeworCQlz
+dHJ1Y3QgZ3J1Yl94ZnNfZGlyYmxvY2tfdGFpbCAqdGFpbCA9CisJCSAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICBncnViX3hmc19kaXJfdGFpbChkaXItPmRhdGEsIGRpcmJsb2NrKTsKKwkJ
+ZW5kID0gKGNoYXIgKil0YWlsOwogCi0JICAgIGlmICghZW50cmllcykKLQkgICAgICBjb250aW51
+ZTsKKwkJLyogc3VidHJhY3QgdGhlIHNwYWNlIHVzZWQgYnkgbGVhZiBub2RlcyAqLworCQllbmQg
+LT0gZ3J1Yl9iZV90b19jcHUzMiAodGFpbC0+bGVhZl9jb3VudCkgKgorCQkgICAgICAgc2l6ZW9m
+IChzdHJ1Y3QgZ3J1Yl94ZnNfZGlyX2xlYWZfZW50cnkpOworCisJCWVudHJpZXMgPSAoZ3J1Yl9i
+ZV90b19jcHUzMiAodGFpbC0+bGVhZl9jb3VudCkKKwkJICAgICAgICAgICAtIGdydWJfYmVfdG9f
+Y3B1MzIgKHRhaWwtPmxlYWZfc3RhbGUpKTsKKworCQlpZiAoIWVudHJpZXMpCisJCSAgY29udGlu
+dWU7CisJICAgICAgfQogCiAJICAgIC8qIEl0ZXJhdGUgb3ZlciBhbGwgZW50cmllcyB3aXRoaW4g
+dGhpcyBibG9jay4gICovCi0JICAgIHdoaWxlICgoY2hhciAqKWRpcmVudHJ5IDwgKGNoYXIgKil0
+YWlsKQorCSAgICB3aGlsZSAoKGNoYXIgKilkaXJlbnRyeSA8IChjaGFyICopZW5kKQogCSAgICAg
+IHsKIAkJZ3J1Yl91aW50OF90ICpmcmVldGFnOwogCQljaGFyICpmaWxlbmFtZTsKQEAgLTkxNyw3
+ICs5MzUsNyBAQCBncnViX3hmc19pdGVyYXRlX2RpciAoZ3J1Yl9mc2hlbHBfbm9kZV90IGRpciwK
+IAkJICB9CiAKIAkJZmlsZW5hbWUgPSAoY2hhciAqKShkaXJlbnRyeSArIDEpOwotCQlpZiAoZmls
+ZW5hbWUgKyBkaXJlbnRyeS0+bGVuIC0gMSA+IChjaGFyICopIHRhaWwpCisJCWlmIChmaWxlbmFt
+ZSArIGRpcmVudHJ5LT5sZW4gLSAxID4gKGNoYXIgKikgZW5kKQogCQkgIHJldHVybiBncnViX2Vy
+cm9yIChHUlVCX0VSUl9CQURfRlMsICJpbnZhbGlkIFhGUyBkaXJlY3RvcnkgZW50cnkiKTsKIAog
+CQkvKiBUaGUgYnl0ZSBhZnRlciB0aGUgZmlsZW5hbWUgaXMgZm9yIHRoZSBmaWxldHlwZSwgcGFk
+ZGluZywgb3IKQEAgLTkzMSwxMSArOTQ5LDE2IEBAIGdydWJfeGZzX2l0ZXJhdGVfZGlyIChncnVi
+X2ZzaGVscF9ub2RlX3QgZGlyLAogCQkgICAgcmV0dXJuIDE7CiAJCSAgfQogCi0JCS8qIENoZWNr
+IGlmIGxhc3QgZGlyZW50cnkgaW4gdGhpcyBibG9jayBpcwotCQkgICByZWFjaGVkLiAgKi8KLQkJ
+ZW50cmllcy0tOwotCQlpZiAoIWVudHJpZXMpCi0JCSAgYnJlYWs7CisJCS8qIHRoZSBleHBlY3Rl
+ZCBudW1iZXIgb2YgZGlyZWN0b3J5IGVudHJpZXMgaXMgb25seSB0cmFja2VkIGZvciB0aGUKKwkJ
+ICogc2luZ2xlIGV4dGVudCBjYXNlICovCisJCWlmIChkaXItPmlub2RlLm5leHRlbnRzID09IGdy
+dWJfY3B1X3RvX2JlMzJfY29tcGlsZV90aW1lICgxKSkKKwkJICB7CisJCSAgICAvKiBDaGVjayBp
+ZiBsYXN0IGRpcmVudHJ5IGluIHRoaXMgYmxvY2sgaXMKKwkJICAgICAgIHJlYWNoZWQuICAqLwor
+CQkgICAgZW50cmllcy0tOworCQkgICAgaWYgKCFlbnRyaWVzKQorCQkgICAgICBicmVhazsKKwkJ
+ICB9CiAKIAkJLyogU2VsZWN0IHRoZSBuZXh0IGRpcmVjdG9yeSBlbnRyeS4gICovCiAJCWRpcmVu
+dHJ5ID0gZ3J1Yl94ZnNfbmV4dF9kZShkaXItPmRhdGEsIGRpcmVudHJ5KTsKLS0gCjIuNDAuMQoK
+Cl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2
+ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcv
+bWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
