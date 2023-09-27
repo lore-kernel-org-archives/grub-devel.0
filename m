@@ -4,49 +4,59 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 5EFC1E810BB
-	for <grub-devel@archiver.kernel.org>; Wed, 27 Sep 2023 10:17:34 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id E7597E810CB
+	for <grub-devel@archiver.kernel.org>; Wed, 27 Sep 2023 11:05:57 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qlRbJ-0001RR-O6; Wed, 27 Sep 2023 06:17:01 -0400
+	id 1qlSMG-0001CE-MG; Wed, 27 Sep 2023 07:05:32 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qlRbE-0001QJ-IM
- for grub-devel@gnu.org; Wed, 27 Sep 2023 06:16:56 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qlRbC-0007kW-Mr
- for grub-devel@gnu.org; Wed, 27 Sep 2023 06:16:55 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:36436 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2203520AbjI0KQw (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 27 Sep 2023 12:16:52 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Wed, 27 Sep 2023 12:16:51 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: darkpenguin <darkpenguin@posteo.de>
-Cc: grub-devel@gnu.org
+ (Exim 4.90_1) (envelope-from <darkpenguin@posteo.de>)
+ id 1qlSME-0001BU-3T
+ for grub-devel@gnu.org; Wed, 27 Sep 2023 07:05:30 -0400
+Received: from mout02.posteo.de ([185.67.36.66])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <darkpenguin@posteo.de>)
+ id 1qlSMC-0003LG-0F
+ for grub-devel@gnu.org; Wed, 27 Sep 2023 07:05:29 -0400
+Received: from submission (posteo.de [185.67.36.169]) 
+ by mout02.posteo.de (Postfix) with ESMTPS id 9FECB240104
+ for <grub-devel@gnu.org>; Wed, 27 Sep 2023 13:05:23 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=posteo.de; s=2017;
+ t=1695812723; bh=Vs/vV+/qaWqr4LKmbIy7SGYoCFItkfHwCYG5gDdILX8=;
+ h=Subject:To:From:Message-ID:Date:MIME-Version:
+ Content-Transfer-Encoding:From;
+ b=nrEtnptypEgz+xcQXEbodJOgODUUH7bLXD2HHyKtFr+t11lFLaQh4eS5u/wIo5SG7
+ FPgpwNhhgdDB1X0p/k1NAPmaVSm+u7pN4BfJ3MjX/2D6RDGtBHfHthPOJYFdpf1U8p
+ hn7ELNeXFIs5EcvpnkBGu2RzNZ+D/pV9EeZbE4R/dVtUobae2oQOZdizr04RR6OTKQ
+ FEp8LeVLChefwheAVme0cr3RrUX7rwado2C1/qwKo5PDOTEStE7c7jQQoJAjWPff7x
+ 4YcK5kXK8Xlgz8E+2Rvo23xa2ZrMeFaJLVovJJLL+j2i/ArVr3KxMTR0v/wEKYQqaN
+ lwZsZ4YyRLx+A==
+Received: from customer (localhost [127.0.0.1])
+ by submission (posteo.de) with ESMTPSA id 4RwYg723kFz6v3P
+ for <grub-devel@gnu.org>; Wed, 27 Sep 2023 13:05:23 +0200 (CEST)
 Subject: Re: [PATCH] Add support for specifying the boot device by label
-Message-ID: <20230927101651.jseblagxziyunujp@tomti.i.net-space.pl>
+To: grub-devel@gnu.org
 References: <28419e65-2e40-a4a4-b94f-aeacd62715c7@posteo.de>
  <CAEaD8JOmzNpjx_N6WRHQHgFMAQwB6Q4Ywh9jjHotq-SV-KL0aw@mail.gmail.com>
  <daa84538-80ef-e215-015d-e59bbcb963d2@posteo.de>
  <19c6c708-8330-2d8e-7c92-8c9426d1bab5@posteo.de>
+ <20230927101651.jseblagxziyunujp@tomti.i.net-space.pl>
+From: darkpenguin <darkpenguin@posteo.de>
+Message-ID: <02478277-79c3-25e5-a7ca-10ce6db350f5@posteo.de>
+Date: Wed, 27 Sep 2023 11:05:19 +0000
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <19c6c708-8330-2d8e-7c92-8c9426d1bab5@posteo.de>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <20230927101651.jseblagxziyunujp@tomti.i.net-space.pl>
+Received-SPF: pass client-ip=185.67.36.66; envelope-from=darkpenguin@posteo.de;
+ helo=mout02.posteo.de
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -65,15 +75,20 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gV2VkLCBTZXAgMjcsIDIwMjMgYXQgMDY6NTE6MzhBTSArMDAwMCwgZGFya3Blbmd1aW4gd3Jv
-dGU6Cj4gSGVyZSBpcyBhbiB1cGRhdGVkIHBhdGNoIHRoYXQgdXNlcyBHUlVCX0VOQUJMRV9MSU5V
-WF9MQUJFTD10cnVlIGluc3RlYWQuCj4KPiBTdXBwb3J0aW5nIHdoaXRlc3BhY2Ugb3Igb3RoZXIg
-c3ltYm9scyBpbiB0aGUgbGFiZWwgZG9lc24ndCBtYWtlIHNlbnNlCj4gdW50aWwgd2UgY2FuIGZp
-Z3VyZSBvdXQgaG93IHRvIHByb3Blcmx5IHNwZWNpZnkgdGhlbSBpbiBncnViLmNmZyAtIHNvCj4g
-ZmFyLCBub3RoaW5nIEkndmUgdHJpZWQgd29ya3MgKGVzY2FwaW5nLCBxdW90aW5nLCAlMjAsIFx4
-MjApLgoKSSBzdWdnZXN0IHRvIHJlcG9zdCB0aGlzIHBhdGNoIHVzaW5nICJnaXQgZm9ybWF0LXBh
-dGNoIiBhbmQKImdpdCBzZW5kLWVtYWlsIiBjb21tYW5kcyB3aXRoIHByb3BlciBjb21taXQgbWVz
-c2FnZSBhbmQgQ0MKYWxsIHBlb3BsZSBpbnZvbHZlZCBpbiB0aGlzIHRocmVhZC4KCkRhbmllbAoK
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+T2gsIHNvIHRoYXQncyBob3cgeW91IHNlbmQgdGhlbSEgVGhhbmtzLCBJIGRpZCBub3Qga25vdyB0
+aGUgY29ycmVjdApwcm9jZWR1cmUuCgoKT24gMjcvMDkvMjMgMTQ6MTYsIERhbmllbCBLaXBlciB3
+cm90ZToKPiBPbiBXZWQsIFNlcCAyNywgMjAyMyBhdCAwNjo1MTozOEFNICswMDAwLCBkYXJrcGVu
+Z3VpbiB3cm90ZToKPj4gSGVyZSBpcyBhbiB1cGRhdGVkIHBhdGNoIHRoYXQgdXNlcyBHUlVCX0VO
+QUJMRV9MSU5VWF9MQUJFTD10cnVlIGluc3RlYWQuCj4+Cj4+IFN1cHBvcnRpbmcgd2hpdGVzcGFj
+ZSBvciBvdGhlciBzeW1ib2xzIGluIHRoZSBsYWJlbCBkb2Vzbid0IG1ha2Ugc2Vuc2UKPj4gdW50
+aWwgd2UgY2FuIGZpZ3VyZSBvdXQgaG93IHRvIHByb3Blcmx5IHNwZWNpZnkgdGhlbSBpbiBncnVi
+LmNmZyAtIHNvCj4+IGZhciwgbm90aGluZyBJJ3ZlIHRyaWVkIHdvcmtzIChlc2NhcGluZywgcXVv
+dGluZywgJTIwLCBceDIwKS4KPiAKPiBJIHN1Z2dlc3QgdG8gcmVwb3N0IHRoaXMgcGF0Y2ggdXNp
+bmcgImdpdCBmb3JtYXQtcGF0Y2giIGFuZAo+ICJnaXQgc2VuZC1lbWFpbCIgY29tbWFuZHMgd2l0
+aCBwcm9wZXIgY29tbWl0IG1lc3NhZ2UgYW5kIENDCj4gYWxsIHBlb3BsZSBpbnZvbHZlZCBpbiB0
+aGlzIHRocmVhZC4KPiAKPiBEYW5pZWwKPiAKPiBfX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fXwo+IEdydWItZGV2ZWwgbWFpbGluZyBsaXN0Cj4gR3J1Yi1kZXZl
+bEBnbnUub3JnCj4gaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1k
+ZXZlbAo+IAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18K
+R3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMu
+Z251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
