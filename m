@@ -4,64 +4,61 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 99B3BE82CA5
-	for <grub-devel@archiver.kernel.org>; Wed, 27 Sep 2023 15:23:30 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 6B773E82CA5
+	for <grub-devel@archiver.kernel.org>; Wed, 27 Sep 2023 15:24:10 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qlWNX-0007cu-Al; Wed, 27 Sep 2023 11:23:07 -0400
+	id 1qlWOP-0007z5-J9; Wed, 27 Sep 2023 11:24:01 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qlWNL-0007c3-T7
- for grub-devel@gnu.org; Wed, 27 Sep 2023 11:22:57 -0400
-Received: from mail-vk1-xa30.google.com ([2607:f8b0:4864:20::a30])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qlWOO-0007yw-NA
+ for grub-devel@gnu.org; Wed, 27 Sep 2023 11:24:00 -0400
+Received: from mail-ua1-x92e.google.com ([2607:f8b0:4864:20::92e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qlWNK-00021T-0I
- for grub-devel@gnu.org; Wed, 27 Sep 2023 11:22:55 -0400
-Received: by mail-vk1-xa30.google.com with SMTP id
- 71dfb90a1353d-493a661d7b6so8073556e0c.1
- for <grub-devel@gnu.org>; Wed, 27 Sep 2023 08:22:53 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qlWON-0002er-0N
+ for grub-devel@gnu.org; Wed, 27 Sep 2023 11:24:00 -0400
+Received: by mail-ua1-x92e.google.com with SMTP id
+ a1e0cc1a2514c-7aae07e7ba4so4523193241.1
+ for <grub-devel@gnu.org>; Wed, 27 Sep 2023 08:23:58 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1695828172; x=1696432972; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1695828238; x=1696433038; darn=gnu.org;
  h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :from:to:cc:subject:date:message-id:reply-to;
- bh=XYui0fc4vQKJkZ17G0d3/NBAuOp2b2dKuJ7acEoZ9Rw=;
- b=EtqKdI8H4FzhEMF2gYIycfTBv113o2peDxYNaJne93Gv9+5lfD1p5L4hr8kNL3hNZ1
- pILDKTFNlRUBU+acPztVrx8DEjtHbh0j1GtGGF6OE7qlRJ8YxwxgLiDCq5HtH+X8hVXP
- yfkZA0V9TEQFU8LnQQC3T2VpdsEyW8mwFQ6lH3LOB+IldccNf3yoQ/aZfrJgCGMCsqWQ
- yedcMbYBTbL1kXZhvnmP9iV+DE3Ycspa2bMGI6pLuwzKG3xmIHIvKLzS3TS+GjG2kNp6
- F1um3gvYMU1oXwgDoF6JbUv05C+So9BWeHkh3DWTz5BTbDS6IoMBpZEp9lgCfcUZlaxs
- SnZA==
+ bh=YQYS/pU7ernCbL5CLGYv/ub71GQlYPF+0tBgIuK/hQA=;
+ b=fzkoCnpF628JdADWSIwL+lmzMvNPey2Q10dmR4IBOwNY0wKOeUh0Z6/GangLkJXGzf
+ hecuPvQAdBCBnvnOtbaH/qM9vt20QLSz7nmWcUm4UrgtYpmaCR6EC+cYXJRmVEH0rlSG
+ XMJogFX+M25dI/7r7qJg1VfQZelv+fPtLUbURoorf7HepFGL328IFKp+QsxFfEpeSFS6
+ QzNmEA0Y8mSqrV1XXPLcdg+kXVwvj/7H/7Eel9XI5Cbzf/0GUbSknZ2V4syZXO8rmrKG
+ Ea2Uv1gJQrqg7QfHEklE7FNW2ACew+thzvdVFT1Hd1aujiRkxHa2mLE/2aZGlgmgzA5w
+ SytA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1695828172; x=1696432972;
+ d=1e100.net; s=20230601; t=1695828238; x=1696433038;
  h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=XYui0fc4vQKJkZ17G0d3/NBAuOp2b2dKuJ7acEoZ9Rw=;
- b=AXf+OhKsqUWb8LMLE+KCDt4vk6YoRcymOnDCRAOIGAdTk5r6x955qLIrEX02mdJNbC
- E2zI5blHoqhhXvdEKfVSIS/SzvD9RqxHj42gRmxholHLSUilrKx6rMIfoZuti0dhmY7T
- hztfOP+7hLcyB7tdwh/Yp6Zp4LPhKPezp9O96qGvdL+0oFiW/TALcTYYsb1am2D1fBVB
- QT1SFB9Ze4CrkGZMnHxU2x5CHd10q/PrD6AQD6apsRQmxBrZ08qBePOqf6Fe6ktUx/Bz
- 95TruiAXhmyJBisP+FmPvT65xefgOEvC7+COAoZxn2x9wru1Bk7hhujM3t4rXjNo7yq8
- kAVQ==
-X-Gm-Message-State: AOJu0YxHqyuxc6fqyRz1ak99jA/ZsFEQUNohAoDTCEK1FbAXrTYVur1L
- WC9AdBA+nui2O0PMLo4g6S7KDQ14gpFiPqtBcXrDRlPpJSwNMg==
-X-Google-Smtp-Source: AGHT+IEBZhZf4+njWwoKl7Qj1a54b9dGxo/ZKRg5Zu2s+KK28DRqAii0leir88o7+eVXwti/NvgSfPKhTf4+i2suzos=
-X-Received: by 2002:a05:6122:1798:b0:49a:a6c8:c815 with SMTP id
- o24-20020a056122179800b0049aa6c8c815mr949143vkf.6.1695828172316; Wed, 27 Sep
- 2023 08:22:52 -0700 (PDT)
+ bh=YQYS/pU7ernCbL5CLGYv/ub71GQlYPF+0tBgIuK/hQA=;
+ b=FlB4WasjeyVKKOBKLt/C2luARVxnfwsjPpnyP7Dxdwl8G+xTEM8s9JtfcVAmj0voHe
+ 6uVgI4MrWdFIH5No1VVLbefySwoS2OY5eivD+ffKfRznuoivh0lrLNO3/SLCzWUiiXVw
+ y7yjyGZXV0VicxSakligdwPwQeV164vJritIgiYzsRcgtIxA0fG7C+GywAEhwQS88Ora
+ zEbMjerw0nwURMQGKsu5yoRWjbQJIRJCUS8mXiV40dD02g0+qLWFxiEfLvVcpkA0tKxX
+ 9bdJz+sSg7/BkmqdTBt4Z+rDmb+h9IhVQGopeVkIU9I6lU3R6G2K3CtI4EVkLX/u9QWj
+ xPfw==
+X-Gm-Message-State: AOJu0YxCZiTMeCWsTOpvAOEcwDQdoPduQo3udJ+4xTMz/r6Km0uN0WxK
+ 94p2H+oc2+TS35wnIfds1s0qMxtYh2ZTteQQG09Ipqr257Jnkg==
+X-Google-Smtp-Source: AGHT+IE6tSx9NWBAzhc+AtCV4k5dcbhyw5tGX/6Hvu8mV9VfVMfo1nJPZcrdb7Ay5Y/UfodEiBp7/epFLlK/OGGhjNY=
+X-Received: by 2002:a05:6122:a1b:b0:49a:a773:fe80 with SMTP id
+ 27-20020a0561220a1b00b0049aa773fe80mr1877670vkn.2.1695828237763; Wed, 27 Sep
+ 2023 08:23:57 -0700 (PDT)
 MIME-Version: 1.0
-References: <28419e65-2e40-a4a4-b94f-aeacd62715c7@posteo.de>
- <CAEaD8JOmzNpjx_N6WRHQHgFMAQwB6Q4Ywh9jjHotq-SV-KL0aw@mail.gmail.com>
- <daa84538-80ef-e215-015d-e59bbcb963d2@posteo.de>
- <19c6c708-8330-2d8e-7c92-8c9426d1bab5@posteo.de>
-In-Reply-To: <19c6c708-8330-2d8e-7c92-8c9426d1bab5@posteo.de>
+References: <6bc32199-1d4e-c366-e589-2198804824b5@intel.com>
+In-Reply-To: <6bc32199-1d4e-c366-e589-2198804824b5@intel.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Wed, 27 Sep 2023 17:22:41 +0200
-Message-ID: <CAEaD8JPr-qStDjjtxVxy9OSY4YPGWYW3Oki3cAQnen1NJcatEA@mail.gmail.com>
-Subject: Re: [PATCH] Add support for specifying the boot device by label
+Date: Wed, 27 Sep 2023 17:23:47 +0200
+Message-ID: <CAEaD8JNJUBounwvMohdy7Fda6q=vgP6cBu2wAiTX1y6SDPBVZw@mail.gmail.com>
+Subject: Re: Relocation overflow on RISC-V with multi-range memory layout
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a30;
- envelope-from=phcoder@gmail.com; helo=mail-vk1-xa30.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::92e;
+ envelope-from=phcoder@gmail.com; helo=mail-ua1-x92e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -82,100 +79,64 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============6024764380406624258=="
+Content-Type: multipart/mixed; boundary="===============6437920819621189494=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============6024764380406624258==
-Content-Type: multipart/alternative; boundary="000000000000cfa680060658c3b4"
+--===============6437920819621189494==
+Content-Type: multipart/alternative; boundary="000000000000b64b17060658c75f"
 
---000000000000cfa680060658c3b4
+--000000000000b64b17060658c75f
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Le mer. 27 sept. 2023, 08:52, darkpenguin <darkpenguin@posteo.de> a =C3=A9c=
-rit :
+That is not the correct solution. Correct solution is to use trampoline
+facility like e.g. ppc does. Can you post the full reproduction
+instructions?
 
-> Here is an updated patch that uses GRUB_ENABLE_LINUX_LABEL=3Dtrue instead=
-.
->
-> Supporting whitespace or other symbols in the label doesn't make sense
-> until we can figure out how to properly specify them in grub.cfg - so
-> far, nothing I've tried works (escaping, quoting, %20, \x20).
->
-Escaping and quoting both work as long as escaping/quoting is propagated to
-actual generated grub.cfg
+Le lun. 25 sept. 2023, 10:53, Wu, Fei <fei2.wu@intel.com> a =C3=A9crit :
 
+> Hi All,
 >
+> I'm enabling PCIe passthrough on qemu riscv, the physical memory
+> range between 3GB and 4GB is reserved. Therefore if guest has 4GB ram,
+> two ranges are created as [2G, 3G) and [4G, 7G). More details can be
+> found here:
 >
-> ---
-> diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
-> index 32c480dae..fb5000d3f 100644
-> --- a/util/grub-mkconfig.in
-> +++ b/util/grub-mkconfig.in
-> @@ -244,6 +244,7 @@ export GRUB_DEFAULT \
->    GRUB_DISABLE_UUID \
->    GRUB_DISABLE_LINUX_UUID \
->    GRUB_DISABLE_LINUX_PARTUUID \
-> +  GRUB_ENABLE_LINUX_LABEL \
->    GRUB_DISABLE_RECOVERY \
->    GRUB_VIDEO_BACKEND \
->    GRUB_GFXMODE \
-> diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
-> index 08953287c..dd726c4b3 100644
-> --- a/util/grub-mkconfig_lib.in
-> +++ b/util/grub-mkconfig_lib.in
-> @@ -158,14 +158,22 @@ prepare_grub_to_access_device ()
->    fi
->    if [ "x${GRUB_DISABLE_UUID}" !=3D "xtrue" ] &&
-> fs_uuid=3D"`"${grub_probe}" --device $@ --target=3Dfs_uuid 2> /dev/null`"=
- ;
-> then
->      hints=3D"`"${grub_probe}" --device $@ --target=3Dhints_string 2>
-> /dev/null`" || hints=3D
-> +
-> +    if [ "x${GRUB_ENABLE_LINUX_LABEL}" =3D "xtrue" ] \
-> +        && [ -b "/dev/disk/by-label/$(blkid -l -t UUID=3D${fs_uuid} -s
-> LABEL -o value)" ]; then
-> +      device=3D"--label $(blkid -l -t UUID=3D${fs_uuid} -s LABEL -o valu=
-e)"
-> +    else
-> +      device=3D"--fs-uuid ${fs_uuid}"
-> +    fi
-> +
->      if [ "x$hints" !=3D x ]; then
->        echo "if [ x\$feature_platform_search_hint =3D xy ]; then"
-> -      echo "  search --no-floppy --fs-uuid --set=3Droot ${hints} ${fs_uu=
-id}"
-> +      echo "  search --no-floppy --set=3Droot ${hints} ${device}"
->        echo "else"
-> -      echo "  search --no-floppy --fs-uuid --set=3Droot ${fs_uuid}"
-> +      echo "  search --no-floppy --set=3Droot ${device}"
->        echo "fi"
->      else
-> -      echo "search --no-floppy --fs-uuid --set=3Droot ${fs_uuid}"
-> +      echo "search --no-floppy --set=3Droot ${device}"
->      fi
->    fi
->    IFS=3D"$old_ifs"
-> diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-> index cc393be7e..04b973fe7 100644
-> --- a/util/grub.d/10_linux.in
-> +++ b/util/grub.d/10_linux.in
-> @@ -61,6 +61,9 @@ if ( [ "x${GRUB_DEVICE_UUID}" =3D "x" ] && [
-> "x${GRUB_DEVICE_PARTUUID}" =3D "x" ] )
->  elif [ "x${GRUB_DEVICE_UUID}" =3D "x" ] \
->      || [ "x${GRUB_DISABLE_LINUX_UUID}" =3D "xtrue" ]; then
->    LINUX_ROOT_DEVICE=3DPARTUUID=3D${GRUB_DEVICE_PARTUUID}
-> +elif [ "x${GRUB_ENABLE_LINUX_LABEL}" =3D "xtrue" ] \
-> +    && [ -b "/dev/disk/by-label/$(blkid -l -t UUID=3D${GRUB_DEVICE_UUID}
-> -s LABEL -o value)" ]; then
-> +  LINUX_ROOT_DEVICE=3DLABEL=3D"$(blkid -l -t UUID=3D${GRUB_DEVICE_UUID} =
--s
-> LABEL -o value)"
->  else
->    LINUX_ROOT_DEVICE=3DUUID=3D${GRUB_DEVICE_UUID}
->  fi
+> https://lore.kernel.org/all/CAKmqyKMtAzt5saCUMd4vXYfgAQibpzQJAhtTSuSb+yeK=
+hcYpfw@mail.gmail.com/T/
+>
+> When run grub.efi from uefi shell, a relocation problem happened in
+> grub_arch_dl_relocate_symbols() of grub-core/kern/riscv/dl.c:
+>
+>         case R_RISCV_CALL:
+>         case R_RISCV_CALL_PLT:
+>           {
+>             grub_uint32_t *abs_place =3D place;
+>             grub_ssize_t off =3D sym_addr - (grub_addr_t) place;
+>             grub_uint32_t hi20, lo12;
+>
+>             if (off !=3D (grub_int32_t) off)
+>               return grub_error (GRUB_ERR_BAD_MODULE, "relocation
+> overflow");
+>
+> It requires `off' in the range of int32, but it's not enforced since the
+> >4GB memory can be used. I'm not familiar with grub, but this patch does
+> work for me:
+>
+> --- a/include/grub/riscv64/efi/memory.h
+> +++ b/include/grub/riscv64/efi/memory.h
+> @@ -1,6 +1,6 @@
+>  #ifndef GRUB_MEMORY_CPU_HEADER
+>  #include <grub/efi/memory.h>
+>
+> -#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffffffULL
+> +#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffULL
+>
+> Any comments?
+>
+> Thanks,
+> Fei.
 >
 > _______________________________________________
 > Grub-devel mailing list
@@ -183,123 +144,64 @@ id}"
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---000000000000cfa680060658c3b4
+--000000000000b64b17060658c75f
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">Le mer. 27 sept. 2023, 08:52, darkpenguin &lt;<a href=
-=3D"mailto:darkpenguin@posteo.de">darkpenguin@posteo.de</a>&gt; a =C3=A9cri=
-t=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .=
-8ex;border-left:1px #ccc solid;padding-left:1ex">Here is an updated patch t=
-hat uses GRUB_ENABLE_LINUX_LABEL=3Dtrue instead.<br>
+<div dir=3D"auto">That is not the correct solution. Correct solution is to =
+use trampoline facility like e.g. ppc does. Can you post the full reproduct=
+ion instructions?</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" clas=
+s=3D"gmail_attr">Le lun. 25 sept. 2023, 10:53, Wu, Fei &lt;<a href=3D"mailt=
+o:fei2.wu@intel.com">fei2.wu@intel.com</a>&gt; a =C3=A9crit=C2=A0:<br></div=
+><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1=
+px #ccc solid;padding-left:1ex">Hi All,<br>
 <br>
-Supporting whitespace or other symbols in the label doesn&#39;t make sense<=
+I&#39;m enabling PCIe passthrough on qemu riscv, the physical memory<br>
+range between 3GB and 4GB is reserved. Therefore if guest has 4GB ram,<br>
+two ranges are created as [2G, 3G) and [4G, 7G). More details can be<br>
+found here:<br>
+<a href=3D"https://lore.kernel.org/all/CAKmqyKMtAzt5saCUMd4vXYfgAQibpzQJAht=
+TSuSb+yeKhcYpfw@mail.gmail.com/T/" rel=3D"noreferrer noreferrer" target=3D"=
+_blank">https://lore.kernel.org/all/CAKmqyKMtAzt5saCUMd4vXYfgAQibpzQJAhtTSu=
+Sb+yeKhcYpfw@mail.gmail.com/T/</a><br>
+<br>
+When run grub.efi from uefi shell, a relocation problem happened in<br>
+grub_arch_dl_relocate_symbols() of grub-core/kern/riscv/dl.c:<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 case R_RISCV_CALL:<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 case R_RISCV_CALL_PLT:<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t *abs_place =3D plac=
+e;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_ssize_t off =3D sym_addr - (=
+grub_addr_t) place;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t hi20, lo12;<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (off !=3D (grub_int32_t) off)<=
 br>
-until we can figure out how to properly specify them in grub.cfg - so<br>
-far, nothing I&#39;ve tried works (escaping, quoting, %20, \x20).<br></bloc=
-kquote></div></div><div dir=3D"auto">Escaping and quoting both work as long=
- as escaping/quoting is propagated to actual generated grub.cfg</div><div d=
-ir=3D"auto"><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" st=
-yle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return grub_error (GRUB_ER=
+R_BAD_MODULE, &quot;relocation<br>
+overflow&quot;);<br>
 <br>
+It requires `off&#39; in the range of int32, but it&#39;s not enforced sinc=
+e the<br>
+&gt;4GB memory can be used. I&#39;m not familiar with grub, but this patch =
+does<br>
+work for me:<br>
 <br>
----<br>
-diff --git a/util/<a href=3D"http://grub-mkconfig.in" rel=3D"noreferrer nor=
-eferrer" target=3D"_blank">grub-mkconfig.in</a> b/util/<a href=3D"http://gr=
-ub-mkconfig.in" rel=3D"noreferrer noreferrer" target=3D"_blank">grub-mkconf=
-ig.in</a><br>
-index 32c480dae..fb5000d3f 100644<br>
---- a/util/<a href=3D"http://grub-mkconfig.in" rel=3D"noreferrer noreferrer=
-" target=3D"_blank">grub-mkconfig.in</a><br>
-+++ b/util/<a href=3D"http://grub-mkconfig.in" rel=3D"noreferrer noreferrer=
-" target=3D"_blank">grub-mkconfig.in</a><br>
-@@ -244,6 +244,7 @@ export GRUB_DEFAULT \<br>
-=C2=A0 =C2=A0GRUB_DISABLE_UUID \<br>
-=C2=A0 =C2=A0GRUB_DISABLE_LINUX_UUID \<br>
-=C2=A0 =C2=A0GRUB_DISABLE_LINUX_PARTUUID \<br>
-+=C2=A0 GRUB_ENABLE_LINUX_LABEL \<br>
-=C2=A0 =C2=A0GRUB_DISABLE_RECOVERY \<br>
-=C2=A0 =C2=A0GRUB_VIDEO_BACKEND \<br>
-=C2=A0 =C2=A0GRUB_GFXMODE \<br>
-diff --git a/util/<a href=3D"http://grub-mkconfig_lib.in" rel=3D"noreferrer=
- noreferrer" target=3D"_blank">grub-mkconfig_lib.in</a> b/util/<a href=3D"h=
-ttp://grub-mkconfig_lib.in" rel=3D"noreferrer noreferrer" target=3D"_blank"=
->grub-mkconfig_lib.in</a><br>
-index 08953287c..dd726c4b3 100644<br>
---- a/util/<a href=3D"http://grub-mkconfig_lib.in" rel=3D"noreferrer norefe=
-rrer" target=3D"_blank">grub-mkconfig_lib.in</a><br>
-+++ b/util/<a href=3D"http://grub-mkconfig_lib.in" rel=3D"noreferrer norefe=
-rrer" target=3D"_blank">grub-mkconfig_lib.in</a><br>
-@@ -158,14 +158,22 @@ prepare_grub_to_access_device ()<br>
-=C2=A0 =C2=A0fi<br>
-=C2=A0 =C2=A0if [ &quot;x${GRUB_DISABLE_UUID}&quot; !=3D &quot;xtrue&quot; =
-] &amp;&amp;<br>
-fs_uuid=3D&quot;`&quot;${grub_probe}&quot; --device $@ --target=3Dfs_uuid 2=
-&gt; /dev/null`&quot; ; then<br>
-=C2=A0 =C2=A0 =C2=A0hints=3D&quot;`&quot;${grub_probe}&quot; --device $@ --=
-target=3Dhints_string 2&gt;<br>
-/dev/null`&quot; || hints=3D<br>
-+<br>
-+=C2=A0 =C2=A0 if [ &quot;x${GRUB_ENABLE_LINUX_LABEL}&quot; =3D &quot;xtrue=
-&quot; ] \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 &amp;&amp; [ -b &quot;/dev/disk/by-label/$(blk=
-id -l -t UUID=3D${fs_uuid} -s<br>
-LABEL -o value)&quot; ]; then<br>
-+=C2=A0 =C2=A0 =C2=A0 device=3D&quot;--label $(blkid -l -t UUID=3D${fs_uuid=
-} -s LABEL -o value)&quot;<br>
-+=C2=A0 =C2=A0 else<br>
-+=C2=A0 =C2=A0 =C2=A0 device=3D&quot;--fs-uuid ${fs_uuid}&quot;<br>
-+=C2=A0 =C2=A0 fi<br>
-+<br>
-=C2=A0 =C2=A0 =C2=A0if [ &quot;x$hints&quot; !=3D x ]; then<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0echo &quot;if [ x\$feature_platform_search_hint =
-=3D xy ]; then&quot;<br>
--=C2=A0 =C2=A0 =C2=A0 echo &quot;=C2=A0 search --no-floppy --fs-uuid --set=
-=3Droot ${hints} ${fs_uuid}&quot;<br>
-+=C2=A0 =C2=A0 =C2=A0 echo &quot;=C2=A0 search --no-floppy --set=3Droot ${h=
-ints} ${device}&quot;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0echo &quot;else&quot;<br>
--=C2=A0 =C2=A0 =C2=A0 echo &quot;=C2=A0 search --no-floppy --fs-uuid --set=
-=3Droot ${fs_uuid}&quot;<br>
-+=C2=A0 =C2=A0 =C2=A0 echo &quot;=C2=A0 search --no-floppy --set=3Droot ${d=
-evice}&quot;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0echo &quot;fi&quot;<br>
-=C2=A0 =C2=A0 =C2=A0else<br>
--=C2=A0 =C2=A0 =C2=A0 echo &quot;search --no-floppy --fs-uuid --set=3Droot =
-${fs_uuid}&quot;<br>
-+=C2=A0 =C2=A0 =C2=A0 echo &quot;search --no-floppy --set=3Droot ${device}&=
-quot;<br>
-=C2=A0 =C2=A0 =C2=A0fi<br>
-=C2=A0 =C2=A0fi<br>
-=C2=A0 =C2=A0IFS=3D&quot;$old_ifs&quot;<br>
-diff --git a/util/grub.d/<a href=3D"http://10_linux.in" rel=3D"noreferrer n=
-oreferrer" target=3D"_blank">10_linux.in</a> b/util/grub.d/<a href=3D"http:=
-//10_linux.in" rel=3D"noreferrer noreferrer" target=3D"_blank">10_linux.in<=
-/a><br>
-index cc393be7e..04b973fe7 100644<br>
---- a/util/grub.d/<a href=3D"http://10_linux.in" rel=3D"noreferrer noreferr=
-er" target=3D"_blank">10_linux.in</a><br>
-+++ b/util/grub.d/<a href=3D"http://10_linux.in" rel=3D"noreferrer noreferr=
-er" target=3D"_blank">10_linux.in</a><br>
-@@ -61,6 +61,9 @@ if ( [ &quot;x${GRUB_DEVICE_UUID}&quot; =3D &quot;x&quot;=
- ] &amp;&amp; [<br>
-&quot;x${GRUB_DEVICE_PARTUUID}&quot; =3D &quot;x&quot; ] )<br>
-=C2=A0elif [ &quot;x${GRUB_DEVICE_UUID}&quot; =3D &quot;x&quot; ] \<br>
-=C2=A0 =C2=A0 =C2=A0|| [ &quot;x${GRUB_DISABLE_LINUX_UUID}&quot; =3D &quot;=
-xtrue&quot; ]; then<br>
-=C2=A0 =C2=A0LINUX_ROOT_DEVICE=3DPARTUUID=3D${GRUB_DEVICE_PARTUUID}<br>
-+elif [ &quot;x${GRUB_ENABLE_LINUX_LABEL}&quot; =3D &quot;xtrue&quot; ] \<b=
-r>
-+=C2=A0 =C2=A0 &amp;&amp; [ -b &quot;/dev/disk/by-label/$(blkid -l -t UUID=
-=3D${GRUB_DEVICE_UUID}<br>
--s LABEL -o value)&quot; ]; then<br>
-+=C2=A0 LINUX_ROOT_DEVICE=3DLABEL=3D&quot;$(blkid -l -t UUID=3D${GRUB_DEVIC=
-E_UUID} -s<br>
-LABEL -o value)&quot;<br>
-=C2=A0else<br>
-=C2=A0 =C2=A0LINUX_ROOT_DEVICE=3DUUID=3D${GRUB_DEVICE_UUID}<br>
-=C2=A0fi<br>
+--- a/include/grub/riscv64/efi/memory.h<br>
++++ b/include/grub/riscv64/efi/memory.h<br>
+@@ -1,6 +1,6 @@<br>
+=C2=A0#ifndef GRUB_MEMORY_CPU_HEADER<br>
+=C2=A0#include &lt;grub/efi/memory.h&gt;<br>
+<br>
+-#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffffffULL<br>
++#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffULL<br>
+<br>
+Any comments?<br>
+<br>
+Thanks,<br>
+Fei.<br>
 <br>
 _______________________________________________<br>
 Grub-devel mailing list<br>
@@ -308,12 +210,12 @@ Grub-devel@gnu.org</a><br>
 <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
 rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
 rub-devel</a><br>
-</blockquote></div></div></div>
+</blockquote></div>
 
---000000000000cfa680060658c3b4--
+--000000000000b64b17060658c75f--
 
 
---===============6024764380406624258==
+--===============6437920819621189494==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -323,5 +225,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============6024764380406624258==--
+--===============6437920819621189494==--
 
