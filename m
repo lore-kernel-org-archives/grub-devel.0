@@ -4,69 +4,42 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 12EF7E82CD6
-	for <grub-devel@archiver.kernel.org>; Wed, 27 Sep 2023 20:41:41 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id EE07DE80A8A
+	for <grub-devel@archiver.kernel.org>; Thu, 28 Sep 2023 00:45:18 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qlbLa-0001uB-QG; Wed, 27 Sep 2023 16:41:27 -0400
+	id 1qlf9M-0007ZG-29; Wed, 27 Sep 2023 20:45:05 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qlbLX-0001u1-6u
- for grub-devel@gnu.org; Wed, 27 Sep 2023 16:41:23 -0400
-Received: from mail-vk1-xa2b.google.com ([2607:f8b0:4864:20::a2b])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qlbLU-0004lY-It
- for grub-devel@gnu.org; Wed, 27 Sep 2023 16:41:22 -0400
-Received: by mail-vk1-xa2b.google.com with SMTP id
- 71dfb90a1353d-496d3e18f19so4669651e0c.2
- for <grub-devel@gnu.org>; Wed, 27 Sep 2023 13:41:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1695847279; x=1696452079; darn=gnu.org;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=DiM9T6HkSm0MBEiE5oUajKnhp4ubGWW/kUYhm1Dmlx4=;
- b=HnGNWU8cPhE97r/3SbOxV24eanQwPVAbSSLTb1zT8rb7u8Ek6B2kPXJtLo+vJLsVVr
- n81TVxL2PYOz5QPyQXGAirsMDGqHn41HgYtpcvrIfs07BA2tZ/JhRzC2RaJy1a6AMJaV
- 9qqY3RtlCmJr/hm2f2X3YDjGJvYQuCsv0xrBtCh7cWnfrHHf/BvoDsO+69Uxhvwjb6i7
- fuMqyWRyx6vR7rorEvl4dpSw7enFpPpFpIfsjEia9cxIYDjOqVBK8ZoTkqRIlPIDbpY8
- P5owYz7r55N30OK71a+vlDnY3k9xOc4+P2LwND1wiHMWtUS924wfxk/ytzulJwHgeTg5
- 4tug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1695847279; x=1696452079;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=DiM9T6HkSm0MBEiE5oUajKnhp4ubGWW/kUYhm1Dmlx4=;
- b=jxT+oMv8umqOfCfSwX+oi/EGwGbPwZlm8DZy6vy6C/lFbfUmvHRINDBeFGc3ri0Gfu
- MUobSHuoCCoNtd4liEmHSoU/O7WZXJuIvRpyHt7opnngjJH+le8Ip2lmfwCOKxuF8SBd
- 8Rb6H9VygzD+nRDLkKPOdb2iFJKRQPgeXwe9sR4pPKZ6cLkfgJdYwGBDB06gq/QU/gZ4
- 474ULS4EEPj94ZITmLSZkGfgf6pu/XRU81Ulh1nB6eNyMY/E+lW1gkHF8EjjymoRb3iq
- jJhk/Lekkb7288Nv8xD7oT310/KWxPyvSdFiv/bVielHF8TyTKqoRVwIO2C1+y0qI60M
- mXTw==
-X-Gm-Message-State: AOJu0YxZURHMvrSl0C/tHrZIdyNwDPUt6FL+bxPCwOSLH0xtVxqOMUUA
- 5kVsUX2vPFdD0Z7ulEkM5JoXaRznIwjG0T2a38X7KUC/gm3Yiw==
-X-Google-Smtp-Source: AGHT+IFbTqRu1LLia1ff+ZKv3Sc82LRCCw9trNcUyyOJjwFWVlwp0FF1CsmJaJmUb0PCQZdQXTns8sk4uRej2tnR5yI=
-X-Received: by 2002:a1f:6283:0:b0:495:dc43:7440 with SMTP id
- w125-20020a1f6283000000b00495dc437440mr3184733vkb.9.1695847278870; Wed, 27
- Sep 2023 13:41:18 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <nuxi@vault24.org>) id 1qlf9I-0007XA-CZ
+ for grub-devel@gnu.org; Wed, 27 Sep 2023 20:45:00 -0400
+Received: from pinero.vault24.org ([69.164.212.126])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_CHACHA20_POLY1305:256)
+ (Exim 4.90_1) (envelope-from <nuxi@vault24.org>) id 1qlf9G-0002j9-EC
+ for grub-devel@gnu.org; Wed, 27 Sep 2023 20:45:00 -0400
+Received: from feynman.vault24.org (unknown [IPv6:2601:40f:4000:c7d8::14])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by pinero.vault24.org (Postfix) with ESMTPS id AAB0B60C7
+ for <grub-devel@gnu.org>; Wed, 27 Sep 2023 20:44:56 -0400 (EDT)
+Received: by feynman.vault24.org (Postfix, from userid 1000)
+ id E78E6302DCAB; Wed, 27 Sep 2023 20:44:55 -0400 (EDT)
+From: Jon DeVree <nuxi@vault24.org>
+To: grub-devel@gnu.org
+Cc: Jon DeVree <nuxi@vault24.org>
+Subject: [PATCH v3] Fix XFS directory extent parsing
+Date: Wed, 27 Sep 2023 20:43:55 -0400
+Message-Id: <20230928004354.32685-1-nuxi@vault24.org>
+X-Mailer: git-send-email 2.40.1
 MIME-Version: 1.0
-References: <2dc8c8a0-c52a-4a1d-8112-a3a628df1df6@gmx.de>
- <20230927162523.664433-1-darkpenguin@posteo.de>
-In-Reply-To: <20230927162523.664433-1-darkpenguin@posteo.de>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Wed, 27 Sep 2023 22:41:07 +0200
-Message-ID: <CAEaD8JMrL3ih3HcnzSuk25EcEuPJLo1jWpXPeM3+vMEJSKqrsw@mail.gmail.com>
-Subject: Re: [PATCH] Allow specifying the boot device by its label instead of
- UUID
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::a2b;
- envelope-from=phcoder@gmail.com; helo=mail-vk1-xa2b.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=69.164.212.126; envelope-from=nuxi@vault24.org;
+ helo=pinero.vault24.org
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -81,154 +54,117 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============7226878278469836699=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============7226878278469836699==
-Content-Type: multipart/alternative; boundary="000000000000a6868706065d368e"
-
---000000000000a6868706065d368e
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Le mer. 27 sept. 2023, 18:26, darkpenguin <darkpenguin@posteo.de> a =C3=A9c=
-rit :
-
-> Here it is, as a single patch, and in reply to the corresponding thread
-> this time!
->
-> ---
->  util/grub-mkconfig.in     |  1 +
->  util/grub-mkconfig_lib.in | 14 +++++++++++---
->  util/grub.d/10_linux.in   |  3 +++
->  3 files changed, 15 insertions(+), 3 deletions(-)
->
-> diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
-> index 32c480dae..fb5000d3f 100644
-> --- a/util/grub-mkconfig.in
-> +++ b/util/grub-mkconfig.in
-> @@ -244,6 +244,7 @@ export GRUB_DEFAULT \
->    GRUB_DISABLE_UUID \
->    GRUB_DISABLE_LINUX_UUID \
->    GRUB_DISABLE_LINUX_PARTUUID \
-> +  GRUB_ENABLE_LINUX_LABEL \
->    GRUB_DISABLE_RECOVERY \
->    GRUB_VIDEO_BACKEND \
->    GRUB_GFXMODE \
-> diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
-> index 08953287c..dd726c4b3 100644
-> --- a/util/grub-mkconfig_lib.in
-> +++ b/util/grub-mkconfig_lib.in
-> @@ -158,14 +158,22 @@ prepare_grub_to_access_device ()
->    fi
->    if [ "x${GRUB_DISABLE_UUID}" !=3D "xtrue" ] && fs_uuid=3D"`"${grub_pro=
-be}"
-> --device $@ --target=3Dfs_uuid 2> /dev/null`" ; then
->      hints=3D"`"${grub_probe}" --device $@ --target=3Dhints_string 2>
-> /dev/null`" || hints=3D
-> +
-> +    if [ "x${GRUB_ENABLE_LINUX_LABEL}" =3D "xtrue" ] \
-> +        && [ -b "/dev/disk/by-label/$(blkid -l -t UUID=3D${fs_uuid} -s
-> LABEL -o value)" ]; then
-> +      device=3D"--label $(blkid -l -t UUID=3D${fs_uuid} -s LABEL -o valu=
-e)"
->
-
-When you're outputting labels please avoid using UUIDs for anything. One
-use case for labels is when for some reason you have 2 filesystems with the
-same UUID but different labels. Granted this is a rare use case but if we
-go label route at all we can cover it as well. You already have the name of
-the device node, so you can just use it.
-
->
-
->
-
---000000000000a6868706065d368e
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">Le mer. 27 sept. 2023, 18:26, darkpenguin &lt;<a href=
-=3D"mailto:darkpenguin@posteo.de">darkpenguin@posteo.de</a>&gt; a =C3=A9cri=
-t=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .=
-8ex;border-left:1px #ccc solid;padding-left:1ex">Here it is, as a single pa=
-tch, and in reply to the corresponding thread this time!<br>
-<br>
----<br>
-=C2=A0util/<a href=3D"http://grub-mkconfig.in" rel=3D"noreferrer noreferrer=
-" target=3D"_blank">grub-mkconfig.in</a>=C2=A0 =C2=A0 =C2=A0|=C2=A0 1 +<br>
-=C2=A0util/<a href=3D"http://grub-mkconfig_lib.in" rel=3D"noreferrer norefe=
-rrer" target=3D"_blank">grub-mkconfig_lib.in</a> | 14 +++++++++++---<br>
-=C2=A0util/grub.d/<a href=3D"http://10_linux.in" rel=3D"noreferrer noreferr=
-er" target=3D"_blank">10_linux.in</a>=C2=A0 =C2=A0|=C2=A0 3 +++<br>
-=C2=A03 files changed, 15 insertions(+), 3 deletions(-)<br>
-<br>
-diff --git a/util/<a href=3D"http://grub-mkconfig.in" rel=3D"noreferrer nor=
-eferrer" target=3D"_blank">grub-mkconfig.in</a> b/util/<a href=3D"http://gr=
-ub-mkconfig.in" rel=3D"noreferrer noreferrer" target=3D"_blank">grub-mkconf=
-ig.in</a><br>
-index 32c480dae..fb5000d3f 100644<br>
---- a/util/<a href=3D"http://grub-mkconfig.in" rel=3D"noreferrer noreferrer=
-" target=3D"_blank">grub-mkconfig.in</a><br>
-+++ b/util/<a href=3D"http://grub-mkconfig.in" rel=3D"noreferrer noreferrer=
-" target=3D"_blank">grub-mkconfig.in</a><br>
-@@ -244,6 +244,7 @@ export GRUB_DEFAULT \<br>
-=C2=A0 =C2=A0GRUB_DISABLE_UUID \<br>
-=C2=A0 =C2=A0GRUB_DISABLE_LINUX_UUID \<br>
-=C2=A0 =C2=A0GRUB_DISABLE_LINUX_PARTUUID \<br>
-+=C2=A0 GRUB_ENABLE_LINUX_LABEL \<br>
-=C2=A0 =C2=A0GRUB_DISABLE_RECOVERY \<br>
-=C2=A0 =C2=A0GRUB_VIDEO_BACKEND \<br>
-=C2=A0 =C2=A0GRUB_GFXMODE \<br>
-diff --git a/util/<a href=3D"http://grub-mkconfig_lib.in" rel=3D"noreferrer=
- noreferrer" target=3D"_blank">grub-mkconfig_lib.in</a> b/util/<a href=3D"h=
-ttp://grub-mkconfig_lib.in" rel=3D"noreferrer noreferrer" target=3D"_blank"=
->grub-mkconfig_lib.in</a><br>
-index 08953287c..dd726c4b3 100644<br>
---- a/util/<a href=3D"http://grub-mkconfig_lib.in" rel=3D"noreferrer norefe=
-rrer" target=3D"_blank">grub-mkconfig_lib.in</a><br>
-+++ b/util/<a href=3D"http://grub-mkconfig_lib.in" rel=3D"noreferrer norefe=
-rrer" target=3D"_blank">grub-mkconfig_lib.in</a><br>
-@@ -158,14 +158,22 @@ prepare_grub_to_access_device ()<br>
-=C2=A0 =C2=A0fi<br>
-=C2=A0 =C2=A0if [ &quot;x${GRUB_DISABLE_UUID}&quot; !=3D &quot;xtrue&quot; =
-] &amp;&amp; fs_uuid=3D&quot;`&quot;${grub_probe}&quot; --device $@ --targe=
-t=3Dfs_uuid 2&gt; /dev/null`&quot; ; then<br>
-=C2=A0 =C2=A0 =C2=A0hints=3D&quot;`&quot;${grub_probe}&quot; --device $@ --=
-target=3Dhints_string 2&gt; /dev/null`&quot; || hints=3D<br>
-+<br>
-+=C2=A0 =C2=A0 if [ &quot;x${GRUB_ENABLE_LINUX_LABEL}&quot; =3D &quot;xtrue=
-&quot; ] \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 &amp;&amp; [ -b &quot;/dev/disk/by-label/$(blk=
-id -l -t UUID=3D${fs_uuid} -s LABEL -o value)&quot; ]; then<br>
-+=C2=A0 =C2=A0 =C2=A0 device=3D&quot;--label $(blkid -l -t UUID=3D${fs_uuid=
-} -s LABEL -o value)&quot;<br></blockquote></div></div><div dir=3D"auto"><b=
-r></div><div dir=3D"auto">When you&#39;re outputting labels please avoid us=
-ing UUIDs for anything. One use case for labels is when for some reason you=
- have 2 filesystems with the same UUID but different labels. Granted this i=
-s a rare use case but if we go label route at all we can cover it as well. =
-You already have the name of the device node, so you can just use it.</div>=
-<div dir=3D"auto"><div class=3D"gmail_quote"><blockquote class=3D"gmail_quo=
-te" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"=
-></blockquote></div></div><div dir=3D"auto"><br></div><div dir=3D"auto"><di=
-v class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0=
- 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><br>
-</blockquote></div></div></div>
-
---000000000000a6868706065d368e--
-
-
---===============7226878278469836699==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============7226878278469836699==--
-
+VGhlIFhGUyBkaXJlY3RvcnkgZW50cnkgcGFyc2luZyBjb2RlIGhhcyBuZXZlciBiZWVuIGNvbXBs
+ZXRlbHkgY29ycmVjdApmb3IgZXh0ZW50IGJhc2VkIGRpcmVjdG9yaWVzLiBUaGUgcGFyc2VyIGNv
+cnJlY3RseSBoYW5kbGVzIHRoZSBjYXNlCndoZXJlIHRoZSBkaXJlY3RvcnkgaXMgY29udGFpbmVk
+IGluIGEgc2luZ2xlIGV4dGVudCwgYnV0IHRoZW4gbWlzdGFrZW5seQphc3N1bWVzIHRoZSBkYXRh
+IGJsb2NrcyBmb3IgdGhlIG11bHRpcGxlIGV4dGVudCBjYXNlIGFyZSBlYWNoIGlkZW50aWNhbAp0
+byB0aGUgc2luZ2xlIGV4dGVudCBjYXNlLiBUaGUgZGlmZmVyZW5jZSBpbiB0aGUgZm9ybWF0IG9m
+IHRoZSBkYXRhCmJsb2NrcyBiZXR3ZWVuIHRoZSB0d28gY2FzZXMgaXMgdGlueSBlbm91Z2ggdGhh
+dCBpdHMgZ29uZSB1bm5vdGljZWQgZm9yCmEgdmVyeSBsb25nIHRpbWUuCgpBIHJlY2VudCBjaGFu
+Z2UgaW50cm9kdWNlZCBzb21lIGFkZGl0aW9uYWwgYm91bmRzIGNoZWNraW5nIGludG8gdGhlIFhG
+UwpwYXJzZXIuIExpa2UgR1JVQidzIGV4aXN0aW5nIHBhcnNlciwgaXQgaXMgY29ycmVjdCBmb3Ig
+dGhlIHNpbmdsZSBleHRlbnQKY2FzZSBidXQgaW5jb3JyZWN0IGZvciB0aGUgbXVsdGlwbGUgZXh0
+ZW50IGNhc2UuIFdoZW4gcGFyc2luZyBhCmRpcmVjdG9yeSB3aXRoIG11bHRpcGxlIGV4dGVudHMs
+IHRoaXMgbmV3IGJvdW5kcyBjaGVja2luZyBpcyBzb21ldGltZXMKKGJ1dCBub3QgYWx3YXlzKSB0
+cmlwcGVkIGFuZCB0cmlnZ2VycyBhbiAiaW52YWxpZCBYRlMgZGlyZXRvcnkgZW50cnkiCmVycm9y
+LiBUaGlzIHByb2JhYmx5IHdvdWxkIGhhdmUgY29udGludWVkIHRvIGdvIHVubm90aWNlZCBidXQg
+dGhlCi9ib290L2dydWIvPGFyY2g+IGRpcmVjdG9yeSBpcyBsYXJnZSBlbm91Z2ggdGhhdCBpdCBv
+ZnRlbiBoYXMgbXVsdGlwbGUKZXh0ZW50cy4KClRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIHR3
+byBjYXNlcyBpcyB0aGF0IHdoZW4gdGhlcmUgYXJlIG11bHRpcGxlCmV4dGVudHMsIHRoZSBkYXRh
+IGJsb2NrcyBkbyBub3QgY29udGFpbiBhIHRyYWlsZXIgbm9yIGRvIHRoZXkgY29udGFpbgphbnkg
+bGVhZiBpbmZvcm1hdGlvbi4gVGhhdCBpbmZvcm1hdGlvbiBpcyBzdG9yZWQgaW4gYSBzZXBhcmF0
+ZSBzZXQgb2YKZXh0ZW50cyBkZWRpY2F0ZWQgdG8ganVzdCB0aGUgbGVhZiBpbmZvcm1hdGlvbi4g
+VGhlc2UgZXh0ZW50cyBjb21lIGFmdGVyCnRoZSBkaXJlY3RvcnkgZW50cnkgZXh0ZW50cyBhbmQg
+YXJlIG5vdCBpbmNsdWRlZCBpbiB0aGUgaW5vZGUgc2l6ZS4gU28KdGhlIGV4aXN0aW5nIHBhcnNl
+ciBhbHJlYWR5IGlnbm9yZXMgdGhlIGxlYWYgZXh0ZW50cy4KClRoZSBvbmx5IHJlYXNvbiB0byBy
+ZWFkIHRoZSB0cmFpbGVyL2xlYWYgaW5mb3JtYXRpb24gYXQgYWxsIGlzIHNvIHRoYXQKdGhlIHBh
+cnNlciBjYW4gYXZvaWQgbWlzaW50ZXJwcmV0aW5nIHRoYXQgZGF0YSBhcyBkaXJlY3RvcnkgZW50
+cmllcy4gU28KdGhpcyB1cGRhdGVzIHRoZSBwYXJzZXIgYXMgZm9sbG93czoKCkZvciB0aGUgc2lu
+Z2xlIGV4dGVudCBjYXNlIHRoZSBwYXJzZXIgZG9lc24ndCBjaGFuZ2UgbXVjaDoKMS4gUmVhZCB0
+aGUgc2l6ZSBvZiB0aGUgbGVhZiBpbmZvcm1hdGlvbiBmcm9tIHRoZSB0cmFpbGVyCjIuIFNldCB0
+aGUgZW5kIHBvaW50ZXIgZm9yIHRoZSBwYXJzZXIgdG8gdGhlIHN0YXJ0IG9mIHRoZSBsZWFmCiAg
+IGluZm9ybWF0aW9uLiAoVGhlIHByZXZpb3VzIGJvdW5kcyBjaGVja2luZyBzZXQgdGhlIGVuZCBw
+b2ludGVyIHRvIHRoZQogICBzdGFydCBvZiB0aGUgdHJhaWxlciwgc28gdGhpcyBpcyBhY3R1YWxs
+eSBhIHNtYWxsIGltcHJvdmVtZW50LikKMy4gU2V0IHRoZSBlbnRyaWVzIHZhcmlhYmxlIHRvIHRo
+ZSBleHBlY3RlZCBudW1iZXIgb2YgZGlyZWN0b3J5IGVudHJpZXMuCgpGb3IgdGhlIG11bHRpcGxl
+IGV4dGVudCBjYXNlOgoxLiBTZXQgdGhlIGVuZCBwb2ludGVyIHRvIHRoZSBlbmQgb2YgdGhlIGJs
+b2NrLgoyLiBEbyBub3Qgc2V0IHVwIHRoZSBlbnRyaWVzIHZhcmlhYmxlLiBGaWd1cmluZyBvdXQg
+aG93IG1hbnkgZW50cmllcyBhcmUKICAgaW4gZWFjaCBpbmRpdmlkdWFsIGJsb2NrIGlzIGNvbXBs
+ZXggYW5kIGRvZXMgbm90IHNlZW0gd29ydGggaXQgd2hlbgogICBpdCBhcHBlYXJzIHRvIGJlIHNh
+ZmUgdG8ganVzdCBpdGVyYXRlIG92ZXIgdGhlIGVudGlyZSBibG9jay4KCk5vdGVzOgoqIFdoZW4g
+dGhlcmUgaXMgb25seSBvbmUgZXh0ZW50IHRoZXJlIHdpbGwgb25seSBldmVyIGJlIG9uZSBibG9j
+ay4gSWYKICBtb3JlIHRoYW4gb25lIGJsb2NrIGlzIHJlcXVpcmVkIHRoZW4gWEZTIHdpbGwgYWx3
+YXlzIHN3aXRjaCB0byBob2xkaW5nCiAgbGVhZiBpbmZvcm1hdGlvbiBpbiBhIHNlcGFyYXRlIGV4
+dGVudC4KKiBCLXRyZWUgYmFzZWQgZGlyZWN0b3JpZXMgc2VlbXMgdG8gYmUgcGFyc2VkIHByb3Bl
+cmx5IGJ5IHRoZSBzYW1lIGNvZGUKICB0aGF0IGhhbmRsZXMgbXVsdGlwbGUgZXh0ZW50cy4gVGhp
+cyBpcyB1bmxpa2VseSB0byBldmVyIG9jY3VyIHdpdGhpbgogIC9ib290IHRob3VnaCBiZWNhdXNl
+IGl0cyBvbmx5IHVzZWQgd2hlbiB0aGVyZSBhcmUgYW4gZXh0cmVtZWx5IGxhcmdlCiAgbnVtYmVy
+IG9mIGRpcmVjdG9yeSBlbnRyaWVzLgoKRml4ZXM6IGVmNzg1MGM3NSAoZnMveGZzOiBGaXggaXNz
+dWVzIGZvdW5kIHdoaWxlIGZ1enppbmcgdGhlIFhGUyBmaWxlc3lzdGVtKQpGaXhlczogYjI0OTli
+MjljIChBZGRzIHN1cHBvcnQgZm9yIHRoZSBYRlMgZmlsZXN5c3RlbS4pCkZpeGVzOiBodHRwczov
+L3NhdmFubmFoLmdudS5vcmcvYnVncy8/NjQzNzYKClNpZ25lZC1vZmYtYnk6IEpvbiBEZVZyZWUg
+PG51eGlAdmF1bHQyNC5vcmc+Ci0tLQoKTm90ZXM6CiAgICBDaGFuZ2VzIGZyb20gdjI6CiAgICAq
+IEZpeCBib3VuZHMgY2hlY2sgb24gZmlsZW5hbWUKICAgIAogICAgQ2hhbmdlcyBmcm9tIHYxOgog
+ICAgKiBBZGRyZXNzIHJldmlldyBmZWVkYmFjawoKIGdydWItY29yZS9mcy94ZnMuYyB8IDUxICsr
+KysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKy0tLS0tLS0tLS0tLS0KIDEgZmlsZSBjaGFu
+Z2VkLCAzNyBpbnNlcnRpb25zKCspLCAxNCBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9ncnVi
+LWNvcmUvZnMveGZzLmMgYi9ncnViLWNvcmUvZnMveGZzLmMKaW5kZXggYjkxY2QzMmI0Li5hY2Rm
+YjFhN2IgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9mcy94ZnMuYworKysgYi9ncnViLWNvcmUvZnMv
+eGZzLmMKQEAgLTIyMyw2ICsyMjMsMTIgQEAgc3RydWN0IGdydWJfeGZzX2lub2RlCiAvKiBTaXpl
+IG9mIHN0cnVjdCBncnViX3hmc19pbm9kZSB2MiwgdXAgdG8gdW51c2VkNCBtZW1iZXIgaW5jbHVk
+ZWQuICovCiAjZGVmaW5lIFhGU19WMl9JTk9ERV9TSVpFCShYRlNfVjNfSU5PREVfU0laRSAtIDc2
+KQogCitzdHJ1Y3QgZ3J1Yl94ZnNfZGlyX2xlYWZfZW50cnkKK3sKKyAgZ3J1Yl91aW50MzJfdCBo
+YXNodmFsOworICBncnViX3VpbnQzMl90IGFkZHJlc3M7Cit9IEdSVUJfUEFDS0VEOworCiBzdHJ1
+Y3QgZ3J1Yl94ZnNfZGlyYmxvY2tfdGFpbAogewogICBncnViX3VpbnQzMl90IGxlYWZfY291bnQ7
+CkBAIC04NzcsOSArODgzLDggQEAgZ3J1Yl94ZnNfaXRlcmF0ZV9kaXIgKGdydWJfZnNoZWxwX25v
+ZGVfdCBkaXIsCiAJICB7CiAJICAgIHN0cnVjdCBncnViX3hmc19kaXIyX2VudHJ5ICpkaXJlbnRy
+eSA9CiAJCQkJCWdydWJfeGZzX2ZpcnN0X2RlKGRpci0+ZGF0YSwgZGlyYmxvY2spOwotCSAgICBp
+bnQgZW50cmllczsKLQkgICAgc3RydWN0IGdydWJfeGZzX2RpcmJsb2NrX3RhaWwgKnRhaWwgPQot
+CQkJCQlncnViX3hmc19kaXJfdGFpbChkaXItPmRhdGEsIGRpcmJsb2NrKTsKKwkgICAgaW50IGVu
+dHJpZXMgPSAtMTsKKwkgICAgY2hhciAqZW5kID0gZGlyYmxvY2sgKyBkaXJibGtfc2l6ZTsKIAog
+CSAgICBudW1yZWFkID0gZ3J1Yl94ZnNfcmVhZF9maWxlIChkaXIsIDAsIDAsCiAJCQkJCSAgYmxr
+IDw8IGRpcmJsa19sb2cyLApAQCAtODkwLDE0ICs4OTUsMjcgQEAgZ3J1Yl94ZnNfaXRlcmF0ZV9k
+aXIgKGdydWJfZnNoZWxwX25vZGVfdCBkaXIsCiAJICAgICAgICByZXR1cm4gMDsKIAkgICAgICB9
+CiAKLQkgICAgZW50cmllcyA9IChncnViX2JlX3RvX2NwdTMyICh0YWlsLT5sZWFmX2NvdW50KQot
+CQkgICAgICAgLSBncnViX2JlX3RvX2NwdTMyICh0YWlsLT5sZWFmX3N0YWxlKSk7CisJICAgIC8q
+IGxlYWYgYW5kIHRhaWwgaW5mb3JtYXRpb24gYXJlIG9ubHkgaW4gdGhlIGRhdGEgYmxvY2sgaWYg
+dGhlIG51bWJlcgorCSAgICAgKiBvZiBleHRlbnRzIGlzIDEgKi8KKwkgICAgaWYgKGRpci0+aW5v
+ZGUubmV4dGVudHMgPT0gZ3J1Yl9jcHVfdG9fYmUzMl9jb21waWxlX3RpbWUgKDEpKQorCSAgICAg
+IHsKKwkJc3RydWN0IGdydWJfeGZzX2RpcmJsb2NrX3RhaWwgKnRhaWwgPQorCQkgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgZ3J1Yl94ZnNfZGlyX3RhaWwoZGlyLT5kYXRhLCBkaXJibG9j
+ayk7CisJCWVuZCA9IChjaGFyICopdGFpbDsKIAotCSAgICBpZiAoIWVudHJpZXMpCi0JICAgICAg
+Y29udGludWU7CisJCS8qIHN1YnRyYWN0IHRoZSBzcGFjZSB1c2VkIGJ5IGxlYWYgbm9kZXMgKi8K
+KwkJZW5kIC09IGdydWJfYmVfdG9fY3B1MzIgKHRhaWwtPmxlYWZfY291bnQpICoKKwkJICAgICAg
+IHNpemVvZiAoc3RydWN0IGdydWJfeGZzX2Rpcl9sZWFmX2VudHJ5KTsKKworCQllbnRyaWVzID0g
+KGdydWJfYmVfdG9fY3B1MzIgKHRhaWwtPmxlYWZfY291bnQpCisJCSAgICAgICAgICAgLSBncnVi
+X2JlX3RvX2NwdTMyICh0YWlsLT5sZWFmX3N0YWxlKSk7CisKKwkJaWYgKCFlbnRyaWVzKQorCQkg
+IGNvbnRpbnVlOworCSAgICAgIH0KIAogCSAgICAvKiBJdGVyYXRlIG92ZXIgYWxsIGVudHJpZXMg
+d2l0aGluIHRoaXMgYmxvY2suICAqLwotCSAgICB3aGlsZSAoKGNoYXIgKilkaXJlbnRyeSA8IChj
+aGFyICopdGFpbCkKKwkgICAgd2hpbGUgKChjaGFyICopZGlyZW50cnkgPCAoY2hhciAqKWVuZCkK
+IAkgICAgICB7CiAJCWdydWJfdWludDhfdCAqZnJlZXRhZzsKIAkJY2hhciAqZmlsZW5hbWU7CkBA
+IC05MTcsNyArOTM1LDcgQEAgZ3J1Yl94ZnNfaXRlcmF0ZV9kaXIgKGdydWJfZnNoZWxwX25vZGVf
+dCBkaXIsCiAJCSAgfQogCiAJCWZpbGVuYW1lID0gKGNoYXIgKikoZGlyZW50cnkgKyAxKTsKLQkJ
+aWYgKGZpbGVuYW1lICsgZGlyZW50cnktPmxlbiAtIDEgPiAoY2hhciAqKSB0YWlsKQorCQlpZiAo
+ZmlsZW5hbWUgKyBkaXJlbnRyeS0+bGVuICsgMSA+IChjaGFyICopIGVuZCkKIAkJICByZXR1cm4g
+Z3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX0ZTLCAiaW52YWxpZCBYRlMgZGlyZWN0b3J5IGVudHJ5
+Iik7CiAKIAkJLyogVGhlIGJ5dGUgYWZ0ZXIgdGhlIGZpbGVuYW1lIGlzIGZvciB0aGUgZmlsZXR5
+cGUsIHBhZGRpbmcsIG9yCkBAIC05MzEsMTEgKzk0OSwxNiBAQCBncnViX3hmc19pdGVyYXRlX2Rp
+ciAoZ3J1Yl9mc2hlbHBfbm9kZV90IGRpciwKIAkJICAgIHJldHVybiAxOwogCQkgIH0KIAotCQkv
+KiBDaGVjayBpZiBsYXN0IGRpcmVudHJ5IGluIHRoaXMgYmxvY2sgaXMKLQkJICAgcmVhY2hlZC4g
+ICovCi0JCWVudHJpZXMtLTsKLQkJaWYgKCFlbnRyaWVzKQotCQkgIGJyZWFrOworCQkvKiB0aGUg
+ZXhwZWN0ZWQgbnVtYmVyIG9mIGRpcmVjdG9yeSBlbnRyaWVzIGlzIG9ubHkgdHJhY2tlZCBmb3Ig
+dGhlCisJCSAqIHNpbmdsZSBleHRlbnQgY2FzZSAqLworCQlpZiAoZGlyLT5pbm9kZS5uZXh0ZW50
+cyA9PSBncnViX2NwdV90b19iZTMyX2NvbXBpbGVfdGltZSAoMSkpCisJCSAgeworCQkgICAgLyog
+Q2hlY2sgaWYgbGFzdCBkaXJlbnRyeSBpbiB0aGlzIGJsb2NrIGlzCisJCSAgICAgICByZWFjaGVk
+LiAgKi8KKwkJICAgIGVudHJpZXMtLTsKKwkJICAgIGlmICghZW50cmllcykKKwkJICAgICAgYnJl
+YWs7CisJCSAgfQogCiAJCS8qIFNlbGVjdCB0aGUgbmV4dCBkaXJlY3RvcnkgZW50cnkuICAqLwog
+CQlkaXJlbnRyeSA9IGdydWJfeGZzX25leHRfZGUoZGlyLT5kYXRhLCBkaXJlbnRyeSk7Ci0tIAoy
+LjQwLjEKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpH
+cnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5n
+bnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
