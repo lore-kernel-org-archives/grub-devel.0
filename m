@@ -4,41 +4,39 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id EB1C1E71D4F
-	for <grub-devel@archiver.kernel.org>; Thu,  5 Oct 2023 16:15:05 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id A7516E7AD44
+	for <grub-devel@archiver.kernel.org>; Thu,  5 Oct 2023 16:20:26 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qoQzw-0001Jt-0D; Thu, 05 Oct 2023 12:14:48 -0400
+	id 1qoR5C-0001QN-2O; Thu, 05 Oct 2023 12:20:14 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qoQzs-0001JR-UL
- for grub-devel@gnu.org; Thu, 05 Oct 2023 12:14:45 -0400
+ id 1qoR4x-00019C-To
+ for grub-devel@gnu.org; Thu, 05 Oct 2023 12:20:00 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qoQzr-0002pU-DU
- for grub-devel@gnu.org; Thu, 05 Oct 2023 12:14:44 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:33958 "EHLO
+ id 1qoR4w-0005CR-8Q
+ for grub-devel@gnu.org; Thu, 05 Oct 2023 12:19:59 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:33974 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2204620AbjJEQOf (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 5 Oct 2023 18:14:35 +0200
+ id S2204348AbjJEQTy (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 5 Oct 2023 18:19:54 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 5 Oct 2023 18:14:34 +0200
+Date: Thu, 5 Oct 2023 18:19:53 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Ard Biesheuvel <ardb@kernel.org>,
- Chris Coulson <chris.coulson@canonical.com>,
- Peter Jones <pjones@redhat.com>
-Subject: Re: [RFC PATCH] efi: Disable stack smashing protection on
- grub_efi_init()
-Message-ID: <20231005161434.qwkw37l3dsmkceii@tomti.i.net-space.pl>
-References: <20230718054714.3090126-1-development@efficientek.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] term/serial: Ensure proper NULL termination after
+ grub_strncpy
+Message-ID: <20231005161953.gjmo34pka364izsv@tomti.i.net-space.pl>
+References: <20230714203319.1778630-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20230718054714.3090126-1-development@efficientek.com>
+In-Reply-To: <20230714203319.1778630-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -65,28 +63,15 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVHVlLCBKdWwgMTgsIDIwMjMgYXQgMTI6NDc6MTRBTSAtMDUwMCwgR2xlbm4gV2FzaGJ1cm4g
-d3JvdGU6Cj4gR0NDIGlzIGVsZWN0aW5nIHRvIGluc3RydW1lbnQgZ3J1Yl9lZmlfaW5pdCgpIHRv
-IGdpdmUgaXQgc3RhY2sgc21hc2hpbmcKPiBwcm90ZWN0aW9uIHdoZW4gY29uZmlndXJpbmcgd2l0
-aCAtLWVuYWJsZS1zdGFjay1wcm90ZWN0b3Igb24gdGhlIHg4Nl82NC1lZmkKPiB0YXJnZXQuIElu
-IHRoZSBmdW5jdGlvbiBwcm9sb2d1ZSwgdGhlIGNhbmFyeSBhdCB0aGUgdG9wIG9mIHRoZSBzdGFj
-ayBmcmFtZQo+IGlzIHNldCB0byB0aGUgdmFsdWUgb2YgdGhlIHN0YWNrIGd1YXJkLiBBbmQgaW4g
-dGhlIGVwaWxvZ3VlLCB0aGUgY2FuYXJ5IGlzCj4gY2hlY2tlZCB0byB2ZXJpZnkgaWYgaXQgaXMg
-ZXF1YWwgdG8gdGhlIGd1YXJkIGFuZCBpZiBub3QgdG8gY2FsbCB0aGUgc3RhY2sKPiBjaGVjayBm
-YWlsIGZ1bmN0aW9uLiBUaGUgaXNzdWUgaXMgdGhhdCBncnViX2VmaV9pbml0KCkgc2V0cyB1cCB0
-aGUgZ3VhcmQKPiBieSBpbml0aWFsaXppbmcgaXQgd2l0aCByYW5kb20gYnl0ZXMsIGlmIHRoZSBm
-aXJtd2FyZSBzdXBwb3J0cyB0aGUgUk5HCj4gcHJvdG9jb2wuIFNvIGluIGl0cyBwcm9sb2d1ZSB0
-aGUgY2FuYXJ5IHdpbGwgYmUgc2V0IHdpdGggdGhlIHZhbHVlIG9mIHRoZQo+IHVuaW5pdGlhbGl6
-ZWQgZ3VhcmQsIGxpa2VseSBOVUxMIGJ5dGVzLiBUaGVuIHRoZSBndWFyZCBpcyBpbml0aWFsaXpl
-ZCwgYW5kCj4gZmluYWxseSB0aGUgZXBpbG9ndWUgY2hlY2tzIHRoZSBjYW5hcnkgYWdhaW5zdCB0
-aGUgZ3VhcmQsIHdoaWNoIHdpbGwgYWxtb3N0Cj4gY2VydGFpbmx5IGJlIGRpZmZlcmVudC4gVGhp
-cyBjYXVzZXMgdGhlIGNvZGUgcGF0aCBmb3IgYSBzbWFzaGVkIHN0YWNrIHRvIGJlCj4gdGFrZW4s
-IGNhdXNpbmcgdGhlIG1hY2hpbmUgdG8gcHJpbnQgb3V0IGEgbWVzc2FnZSB0aGF0IHN0YWNrIHNt
-YXNoaW5nIHdhcwo+IGRldGVjdGVkLCB3YWl0IDUgc2Vjb25kcywgYW5kIHRoZW4gcmVib290LiBE
-aXNhYmxlIGdydWJfZWZpX2luaXQoKQo+IGluc3RydW1lbnRhdGlvbiBzbyB0aGVyZSBpcyBubyBz
-dGFjayBzbWFzaGluZyBmYWxzZSBwb3NpdGl2ZSBnZW5lcmF0ZWQuCj4KPiBTaWduZWQtb2ZmLWJ5
-OiBHbGVubiBXYXNoYnVybiA8ZGV2ZWxvcG1lbnRAZWZmaWNpZW50ZWsuY29tPgoKUmV2aWV3ZWQt
-Ynk6IERhbmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFp
-bGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1h
-bi9saXN0aW5mby9ncnViLWRldmVsCg==
+T24gRnJpLCBKdWwgMTQsIDIwMjMgYXQgMDM6MzM6MTlQTSAtMDUwMCwgR2xlbm4gV2FzaGJ1cm4g
+d3JvdGU6Cj4gQSBsYXJnZSBlbm91Z2ggYXJndW1lbnQgdG8gdGhlIC0tcG9ydCBvcHRpb24gY291
+bGQgY2F1c2UgYSBzdHJpbmcgYnVmZmVyCj4gdG8gYmUgbm90IE5VTEwgdGVybWluYXRlZCBiZWNh
+dXNlIGdydWJfc3RybmNweSgpIGRvZXMgbm90IGd1YXJhbnRlZSBOVUxMCj4gdGVybWluYXRpb24g
+aWYgY29waWVkIHN0cmluZyBpcyBsb25nZXIgdGhhbiBtYXggY2hhcmFjdGVycyB0byBjb3B5Lgo+
+Cj4gRml4ZXM6IDcxMjMwOWVhYWUwNCAodGVybS9zZXJpYWw6IFVzZSBncnViX3N0cm5jcHkoKSBp
+bnN0ZWFkIG9mIGdydWJfc25wcmludGYoKSB3aGVuIG9ubHkgY29weWluZyBzdHJpbmcpCj4gU2ln
+bmVkLW9mZi1ieTogR2xlbm4gV2FzaGJ1cm4gPGRldmVsb3BtZW50QGVmZmljaWVudGVrLmNvbT4K
+ClJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFjbGUuY29tPgoKRGFu
+aWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnVi
+LWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUu
+b3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
