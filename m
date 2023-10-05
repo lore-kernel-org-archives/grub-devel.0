@@ -4,38 +4,39 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1CEC3E7B614
-	for <grub-devel@archiver.kernel.org>; Thu,  5 Oct 2023 17:06:14 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 7FCF5E9271B
+	for <grub-devel@archiver.kernel.org>; Thu,  5 Oct 2023 17:39:24 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qoRnT-0008Ey-AB; Thu, 05 Oct 2023 13:05:59 -0400
+	id 1qoSJT-00030f-1T; Thu, 05 Oct 2023 13:39:03 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qoRnQ-0008C7-SK
- for grub-devel@gnu.org; Thu, 05 Oct 2023 13:05:57 -0400
+ id 1qoSJM-0002uM-VH
+ for grub-devel@gnu.org; Thu, 05 Oct 2023 13:38:57 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1qoRnP-0002g3-DV
- for grub-devel@gnu.org; Thu, 05 Oct 2023 13:05:56 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:34148 "EHLO
+ id 1qoSJ8-0003Bi-Me
+ for grub-devel@gnu.org; Thu, 05 Oct 2023 13:38:56 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:34254 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2204559AbjJERFw (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 5 Oct 2023 19:05:52 +0200
+ id S2204270AbjJERii (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 5 Oct 2023 19:38:38 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 5 Oct 2023 19:05:51 +0200
+Date: Thu, 5 Oct 2023 19:38:36 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: ValdikSS <iam@valdikss.org.ru>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 0/2] disk: use maximum number of sectors for LBA
-Message-ID: <20231005170551.zc5ad63t6wxvff4d@tomti.i.net-space.pl>
-References: <20230706214750.74065-1-iam@valdikss.org.ru>
+To: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+ GRUB development <grub-devel@gnu.org>
+Subject: Re: [PATCH 1/1] commands/efi/lsefisystab: human readable revision
+Message-ID: <20231005173836.n7i7obkwnt27rxta@tomti.i.net-space.pl>
+References: <20230714061230.226382-1-heinrich.schuchardt@canonical.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20230706214750.74065-1-iam@valdikss.org.ru>
+In-Reply-To: <20230714061230.226382-1-heinrich.schuchardt@canonical.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -62,17 +63,13 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gRnJpLCBKdWwgMDcsIDIwMjMgYXQgMTI6Mzk6NDZBTSArMDMwMCwgVmFsZGlrU1MgdmlhIEdy
-dWItZGV2ZWwgd3JvdGU6Cj4gR1JVQjIgbGltaXRzIG51bWJlciBvZiBzZWN0b3JzIHJlYWQgYXQg
-b25jZSBpbiBMQkEgbW9kZSB0byB0aGUKPiBudW1iZXIgcmVwb3J0ZWQgaW4gQ0hTIGRpc2sgZ2Vv
-bWV0cnkgYnkgQklPUy4KPiBUaGlzIGlzIHVubmVjZXNzYXJ5LCBhcyBJQk0vTVMgSU5UMTMgRXh0
-ZW5zaW9ucyBhbGxvd3MgcmVhZGluZwo+IHVwIHRvIDEyNyBzZWN0b3JzIGluIGEgc2luZ2xlIGNh
-bGwuCj4KPiBUaGlzIGZpeGVzIGdyZWF0bHkgaW5jcmVhc2VkIGJvb3QgdGltZXMgb24gV1lTRSBD
-MTBMRSB4ODYgdGhpbgoKcy9pbmNyZWFzZWQvZGVjcmVzZWQvPwoKPiBjbGllbnQgd2l0aCBQaG9l
-bml4IGJpb3MuCgpCb3RoIHBhdGNoZXMgbWlzcyBTaWduZWQtb2ZmLWJ5IGxpbmUuIEFkZGl0aW9u
-YWxseSwgcGxlYXNlIGFkZCBsaW5rcyB0bwpwYWdlcyB0byB0aGUgcGF0Y2ggIzIgd2hpY2ggc2F5
-IHRoYXQgIklCTS9NUyBJTlQxMyBFeHRlbnNpb25zIGFsbG93cwpyZWFkaW5nIHVwIHRvIDEyNyBz
-ZWN0b3JzIGluIGEgc2luZ2xlIGNhbGwiLgoKT3RoZXJ3aXNlIHBhdGNoZXMgTEdUTS4uLgoKRGFu
-aWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnVi
-LWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUu
-b3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+T24gRnJpLCBKdWwgMTQsIDIwMjMgYXQgMDg6MTI6MzBBTSArMDIwMCwgSGVpbnJpY2ggU2NodWNo
+YXJkdCB3cm90ZToKPiBQcmludCB0aGUgVUVGSSBzcGVjaWZpY2F0aW9uIHJldmlzaW9uIGluIGh1
+bWFuIHJlYWRhYmxlIGZvcm0sIGUuZy4KPiAyLjEwIGluc3RlYWQgb2YgMDAwMjAwNjQgYW5kIDIu
+My4xIGluc3RlYWQgb2YgMDAwMjAwMWYuCj4KPiBTZWUgVUVGSSAyLjEwIHNwZWNpZmljYXRpb24s
+IGNoYXB0ZXIgNC4yLjEgRUZJX1RBQkxFX0hFQURFUgo+Cj4gU2lnbmVkLW9mZi1ieTogSGVpbnJp
+Y2ggU2NodWNoYXJkdCA8aGVpbnJpY2guc2NodWNoYXJkdEBjYW5vbmljYWwuY29tPgoKUmV2aWV3
+ZWQtYnk6IERhbmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwg
+bWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFp
+bG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
