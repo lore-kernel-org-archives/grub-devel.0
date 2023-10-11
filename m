@@ -4,74 +4,72 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id E0BE9CD6E64
-	for <grub-devel@archiver.kernel.org>; Wed, 11 Oct 2023 12:42:59 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1BC28CD6E71
+	for <grub-devel@archiver.kernel.org>; Wed, 11 Oct 2023 13:51:23 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qqYXv-0005iY-R9; Wed, 11 Oct 2023 08:42:39 -0400
+	id 1qqZbh-00015r-8s; Wed, 11 Oct 2023 09:50:37 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jandryuk@gmail.com>)
- id 1qqYXu-0005hg-2y
- for grub-devel@gnu.org; Wed, 11 Oct 2023 08:42:38 -0400
-Received: from mail-ed1-x530.google.com ([2a00:1450:4864:20::530])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qqZbY-00014l-LJ
+ for grub-devel@gnu.org; Wed, 11 Oct 2023 09:50:28 -0400
+Received: from mail-pg1-x534.google.com ([2607:f8b0:4864:20::534])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <jandryuk@gmail.com>)
- id 1qqYXs-0002uY-7P
- for grub-devel@gnu.org; Wed, 11 Oct 2023 08:42:37 -0400
-Received: by mail-ed1-x530.google.com with SMTP id
- 4fb4d7f45d1cf-5384975e34cso12124315a12.0
- for <grub-devel@gnu.org>; Wed, 11 Oct 2023 05:42:35 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1qqZbV-0003OV-8H
+ for grub-devel@gnu.org; Wed, 11 Oct 2023 09:50:28 -0400
+Received: by mail-pg1-x534.google.com with SMTP id
+ 41be03b00d2f7-5a1d89ff4b9so107844a12.0
+ for <grub-devel@gnu.org>; Wed, 11 Oct 2023 06:50:24 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1697028154; x=1697632954; darn=gnu.org;
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:from:to:cc:subject:date
- :message-id:reply-to;
- bh=ZjRS2G3k3MreoJTgEFSNPHs0khpvnwd5Kw4neIn9CWE=;
- b=EicM6MdeT0BF3N0AQlWUH1FO9ggIEHMCiW1sCaRZv3dyW+9GNFzJro396U1/uvzbq2
- lp4XtGVjjkHQaYb5lRC+8J55PBGvjuBgcTbmVwuIGmvygSrESlSEQ0wKHKGqc9TRDK43
- YSZ+R1vjPVtbFlEllDkVC0eQAGZAhVnMSKFmh7z/gZk1D0O5hUkUFv4FzwKQcz5AcAwv
- 2yG+B/Kyk3o7zX+WRZKQk00O+wzQZXgrxfxp9rpuKCUBz5uHOhctqPz3/Qdr2jH6qbuV
- LKpYoFuNYtaUoNbCs0Y+HqhZWnKsRJ0gYm6714eKDx36eedLt+RMmXmI9oz2FUuQVwlj
- 7YMw==
+ d=gmail.com; s=20230601; t=1697032223; x=1697637023; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=wk/WwSZqyV7XEUI+2o5mzquEsIUUw7inUinNjGd6Mkg=;
+ b=Q/S4SdD3ZQUXs4AXAS/QWbIYRlApvV9nMElDZICgb1Ji1EqM1x90ixIesSHVm6EWTz
+ wCTmAI72vKuSpdA3b1F/oNT0G2+2qajJ0JW+MZYxQf44H8f9baVCEr5JXSZcNbAEGgqD
+ 3SEKQLbHhOMsg/vvYPr+4QXCl3O+zsmKy4mkxiQBhYAcZaF5CICl18nl1uAsBBg4NFxC
+ f8/tp8rYqy5Ect12cHfLyLdGsFjMTeC/UGjBtuIHQMCRvXGqosXfYUQfU8hQYSHnjH9v
+ m+VUq9E9lxWDjqZYQUPvFL62fTPVq2f7+jEkw03tl3d5g90F/4mtAnhfvLbsuzU7BQwq
+ A4Fg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1697028154; x=1697632954;
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=ZjRS2G3k3MreoJTgEFSNPHs0khpvnwd5Kw4neIn9CWE=;
- b=WHcOs4HVmd6LZ1GtoseaKq0TqhJYgbjAgGHuhYrFT0286RdVyfzVm39GAH4thxkFSH
- NkXiT/y9iUxtoXVqsaaqFSLv8szoTOh1VO079Bq/1qW/x3hO53w5IOuiPJfJUe5S47Xq
- zi2mRd00cU3QxfCj2xg0EHdyN50RAhJumJ/J5jHebKEeRltJ2hmw4F1E9zIz9/Gyhxqo
- gir3YElNHB1KJdgdOd/uKVhSE6RB8NoMhZuFASvcYofrQ+kHQOVWsbGnzJxSt1x6PuCg
- 4vvkoJ7OmP0ul3Z5emGPo6/rxSuCmewHhIs9a7SyQXONR7HIlAg5xcPYu7VfE42dlE6y
- xZYQ==
-X-Gm-Message-State: AOJu0YwEQ4vcVkVEDXSx7Ufvan+MzXJuyBqvXBtu2Zas27PfhrFcWJgf
- 1PhsL7EHc/FtkMzN+AOFZIo7pcLQFmV9t24Yl+g=
-X-Google-Smtp-Source: AGHT+IEoeNUKJ5IbwwlfBsNKePoa2UhQbWV8bgseiQYOOo8+6PaEIvyiH2lksu4UjL7p7jTgGuUI7Ez1i2xoZKa1Mic=
-X-Received: by 2002:aa7:d155:0:b0:530:d6e5:9229 with SMTP id
- r21-20020aa7d155000000b00530d6e59229mr18865764edo.10.1697028154242; Wed, 11
- Oct 2023 05:42:34 -0700 (PDT)
+ d=1e100.net; s=20230601; t=1697032223; x=1697637023;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=wk/WwSZqyV7XEUI+2o5mzquEsIUUw7inUinNjGd6Mkg=;
+ b=VsoDZ+GKPR0l5fMorDD8agJ64Ar1CkGzF1mTosRyJpF+x0CHNXOg5+smvQJw15c6c2
+ LRzRL82iCbkLdrZavo7UQdlldbDs/VC1P27+RepKz8qr3ndA4uRjBzcpL5D14xYL2Jtm
+ m66QNng/wQEpmxLs45WBxZaoRGCZLJkyVDQO6t5xlCUPJMLHfgpCZrhEndpHOgtcdAek
+ Xig4wh/whShMDUu20SOSEzrRpzJJVVKiVWp3/T/Hv/U0PzeFCDSvxNeZ9vh2TxNE09dY
+ 598UfOR9lGPjOW+IIjwBGlWW8tVRZxZaPhbnhIY4oyCKx+cQyJP2UjniMHNkhXDBnCGj
+ a9FQ==
+X-Gm-Message-State: AOJu0Yy/WQGYtLHrVgV6Z/uCJKyUVBWAdo5Y7ak9Q2VmJH7LDHxNiK9E
+ smB4vMe31z1o/A9fBQN8jG1jEBvkcfsrn7vvkxwTy5Thdx/JfA==
+X-Google-Smtp-Source: AGHT+IEORBaRDgawWOJg6ejxE533qUieO8Ed+IuS4HQxP75FYfb09EWMd0vS/e3ky0aUG9m9JuVyVhEpjqauB/qvPV4=
+X-Received: by 2002:a17:90b:3907:b0:273:e255:2235 with SMTP id
+ ob7-20020a17090b390700b00273e2552235mr15859052pjb.49.1697032223108; Wed, 11
+ Oct 2023 06:50:23 -0700 (PDT)
 MIME-Version: 1.0
-References: <20231010162424.35854-1-jandryuk@gmail.com>
- <20231010132346.192392f9@crass-HP-ZBook-15-G2>
-In-Reply-To: <20231010132346.192392f9@crass-HP-ZBook-15-G2>
-From: Jason Andryuk <jandryuk@gmail.com>
-Date: Wed, 11 Oct 2023 08:42:20 -0400
-Message-ID: <CAKf6xpuZeEVkAb+26e5oY8c7d4c6dT3d1+fbxgVHDSSh-8uL3w@mail.gmail.com>
-Subject: Re: [PATCH] gzio: Avoid spurious failures
-To: development@efficientek.com
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <dkiper@net-space.pl>
-Received-SPF: pass client-ip=2a00:1450:4864:20::530;
- envelope-from=jandryuk@gmail.com; helo=mail-ed1-x530.google.com
+References: <6bc32199-1d4e-c366-e589-2198804824b5@intel.com>
+ <CAEaD8JNJUBounwvMohdy7Fda6q=vgP6cBu2wAiTX1y6SDPBVZw@mail.gmail.com>
+ <91b9bb2e-61b1-9529-f6ce-95f40d9d45b1@intel.com>
+ <5b80a41e-9ff9-9ce2-c050-4410c66b9171@intel.com>
+In-Reply-To: <5b80a41e-9ff9-9ce2-c050-4410c66b9171@intel.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Wed, 11 Oct 2023 15:50:12 +0200
+Message-ID: <CAEaD8JNqMkhPkwLb+xf1c=2fsoixTuTcoWH-d75DcU+NqvGJHw@mail.gmail.com>
+Subject: Re: Relocation overflow on RISC-V with multi-range memory layout
+To: "Wu, Fei" <fei2.wu@intel.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::534;
+ envelope-from=phcoder@gmail.com; helo=mail-pg1-x534.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -86,81 +84,318 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============8468032036279300292=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-SGksIEdsZW5uLAoKT24gVHVlLCBPY3QgMTAsIDIwMjMgYXQgMjoyM+KAr1BNIEdsZW5uIFdhc2hi
-dXJuCjxkZXZlbG9wbWVudEBlZmZpY2llbnRlay5jb20+IHdyb3RlOgo+Cj4gT24gVHVlLCAxMCBP
-Y3QgMjAyMyAxMjoyNDoyNCAtMDQwMAo+IEphc29uIEFuZHJ5dWsgPGphbmRyeXVrQGdtYWlsLmNv
-bT4gd3JvdGU6Cj4KPiA+IGdydWJfZ3ppb19yZWFkX3JlYWwoKSB1c2VzIGdydWJfZXJybm8gdG8g
-aWRlbnRpZnkgZGVjb21wcmVzc2lvbiBmYWlsdXJlcwo+ID4gd2hlbiB0aGUgZnVuY3Rpb24gY29t
-cGxldGVzLiAgSXRzIGNhbGxlZXMgaW4gZ3ppby5jIGFyZSB2b2lkLXJldHVybmluZwo+ID4gZnVu
-Y3Rpb25zIHRoYXQgc2V0IGdydWJfZXJybm8gb24gdGhlaXIgZXhpdCBwYXRocy4KPiA+Cj4gPiBB
-IEZlZG9yYSAzOCBtYWNoaW5lIHdhcyBvYnNlcnZlZCB0byBmYWlsIGBtdWx0aWJvb3QyIC94ZW4u
-Z3pgIHdpdGgKPiA+ICJwcmVtYXR1cmUgZW5kIG9mIGZpbGUiLiAgeGVuLmd6IHdhcyB3ZWxsIGZv
-cm1lZCBhbmQgY291bGQgYmUKPiA+IHN1Y2Nlc3NmdWxseSBndW56aXAtZWQgaW4gTGludXguCj4g
-Pgo+ID4gVGhlIFRQTSBpcyBmbGFreSBhbmQgcHJvZHVjZXMgZXJyb3JzIHdoZW4gdGhlIHZlcmlm
-aWVyIHRyaWVzIHRvIGV4dGVuZAo+ID4gUENScyB3aXRoIG1lYXN1cmVtZW50cy4gIExvZ3Mgc2hv
-dyAiVW5rb3duIFRQTSBlcnJvciIgYW5kIGdydWJfZXJybm8gaXMKPiA+IHNldCB0byBHUlVCX0VS
-Ul9VTktOT1dOX0RFVklDRS4gIFRoaXMgcHJlLWV4aXN0aW5nIGdydWJfZXJybm8gY2F1c2VzIGFu
-Cj4gPiBvdGhlcndpc2Ugc3VjY2Vzc2Z1bCBncnViX2d6aW9fcmVhZF9yZWFsKCkgY2FsbCB0byBy
-ZXR1cm4gZXJyb3IuCj4gPgo+ID4gQ2xlYXIgZ3J1Yl9lcnJubyBhdCB0aGUgc3RhcnQgb2YgdGhl
-IGZ1bmN0aW9uIHRvIGF2b2lkIHN1Y2ggZXJyb3JzLgo+Cj4gVGhpcyBzZWVtcyB0byBiZSBhIHNv
-bWV3aGF0IGNvbW1vbiB0aGVtZS4gVGhpcyBpcyBzaW1pbGFyIHRvIHRoZSBpc3N1ZQo+IHRoYXQg
-SSBoYXZlIHNlZW4gaW4gZ3J1Yl9kaXNrX3JlYWQoKSAoc2VlIHRoZSBmaXJzdCBwYXRjaCBpbiB0
-aGUgIk1vcmUKPiBscyBpbXByb3ZlbWVudHMiIHNlcmllcykuIEkgdGhpbmsgR1JVQiBzaG91bGQg
-aGF2ZSBhbiBleHBsaWNpdCBwb2xpY3kKPiBhYm91dCBncnViX2Vycm5vIHVzYWdlLiBWbGFkaW1p
-ciBoYXMgc3RhdGVkICJXZSBnZW5lcmFsbHkgcHJlZmVyIHRvIGhhdmUKPiBncnViX3ByaW50X2Vy
-cm9yKCkgKGJldHRlcikgb3IgcmVzZXR0aW5nIGdyaWJfZXJybm8gYWZ0ZXIgdGhlIGVycm9yIGlz
-Cj4gcHJvZHVjZWQgcmF0aGVyIHRoYW4gYmxhbmtldGx5IHJlc2V0IGdydWJfZXJybm8gYXQgdGhl
-IGJlZ2lubmluZyIuIFRoYXQKPiB0aGVuIHN1Z2dlc3RzIHRoYXQgaXRzIHRoZSBjYWxsZXJzIHJl
-c3BvbnNpYmlsaXR5IHRvIGVuc3VyZSB0aGF0Cj4gZ3J1Yl9lcnJubyBpcyBjbGVhcmVkIGJlZm9y
-ZSB0aGUgY2FsbC4gSSBkb24ndCBwYXJ0aWN1bGFybHkgbGlrZSB0aGF0LAo+IGFzIGl0IHNlZW1z
-IG1vcmUgZWNvbm9taWNhbCBmb3IgZ3J1Yl9lcnJubyB0byBiZSBjbGVhcmVkIGluIHRoZSBjYWxs
-ZWUuCj4gU2luY2UgR1JVQiBzZWVtcyB0byB0cnkgdG8gYWJpZGUgYnkgc29tZSBQT1NJWC9HTlUg
-bGliYyBzZW1hbnRpY3MsIGl0Cj4gc2VlbXMgcmVhc29uYWJsZSB0byBtZSB0byB0cnkgdG8gb2Zm
-ZXIgdGhlIHNhbWUgYmVoYXZpb3IgYXMgbGliYydzCj4gZXJybm8uIFNvIGNhbGxlcidzIGNhbiBu
-b3QgZXhwZWN0IGdydWJfZXJybm8gdG8gYmUgcHJlc2VydmVkIGFjcm9zcwo+IGxpYnJhcnkgY2Fs
-bHMgKGllIGFsbCBleHBvcnRlZCBmdW5jdGlvbnMpLiBBbmQgdGhlIGNhbGxlZSBpcyBmcmVlIHRv
-Cj4gbW9kaWZ5IGdydWJfZXJybm8gYXQgd2lsbC4gSWYgdGhlIGNhbGxlciB3YW50cyB0byBwcmVz
-ZXJ2ZSBncnViX2Vycm5vCj4gYWNyb3NzIGV4cG9ydGVkIGZ1bmN0aW9uIGNhbGxzLCB0aGVuIHRo
-ZSBjYWxsZXIgc2hvdWxkIHNhdmUgZ3J1Yl9lcnJubwo+IGluIGEgbG9jYWwuCj4KPiBTbyBJJ20g
-Zm9yIHRoaXMgYXBwcm9hY2ggaW4gcHJpbmNpcGxlLgo+Cj4gPiBTaWduZWQtb2ZmLWJ5OiBKYXNv
-biBBbmRyeXVrIDxqYW5kcnl1a0BnbWFpbC5jb20+Cj4gPiAtLS0KPiA+ICBncnViLWNvcmUvaW8v
-Z3ppby5jIHwgOCArKysrKysrKwo+ID4gIDEgZmlsZSBjaGFuZ2VkLCA4IGluc2VydGlvbnMoKykK
-PiA+Cj4gPiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2lvL2d6aW8uYyBiL2dydWItY29yZS9pby9n
-emlvLmMKPiA+IGluZGV4IGNhOTM1NTc1MS4uMWUzMWE4MjU1IDEwMDY0NAo+ID4gLS0tIGEvZ3J1
-Yi1jb3JlL2lvL2d6aW8uYwo+ID4gKysrIGIvZ3J1Yi1jb3JlL2lvL2d6aW8uYwo+ID4gQEAgLTEy
-OTQsNiArMTI5NCwxNCBAQCBncnViX2d6aW9fcmVhZF9yZWFsIChncnViX2d6aW9fdCBnemlvLCBn
-cnViX29mZl90IG9mZnNldCwKPiA+ICB7Cj4gPiAgICBncnViX3NzaXplX3QgcmV0ID0gMDsKPiA+
-Cj4gPiArICAvKiBBdm9pZCBzcHVyaW91cyBmYWlsdXJlcyBvbiBleGl0IHdoZW4gZ3J1Yl9lcnJu
-byBpcyBhbHJlYWR5IHNldC4gKi8KPiA+ICsgIGlmIChncnViX2Vycm5vICE9IEdSVUJfRVJSX05P
-TkUpCj4gPiArICAgIHsKPiA+ICsgICAgICBncnViX2RwcmludGYgKCJnemlvIiwgIiVzOiBjbGVh
-cmluZyBwcmUtZXhpc2luZyBlcnJtc2cgJXNcbiIsCj4gPiArICAgICAgICAgICAgICAgICAgX19m
-dW5jX18sIGdydWJfZXJybXNnKTsKPiA+ICsgICAgICBncnViX2Vycm5vID0gR1JVQl9FUlJfTk9O
-RTsKPiA+ICsgICAgfQo+Cj4gSSB0aGluayBpdCBtYWtlcyBzZW5zZSB0byBtYWtlIHRoaXMgYW4g
-aW5saW5lIGNhbGxlZAo+ICJncnViX3ByaW50X3VuY2xlYXJlZF9lcnJvciIgb3Igc29tZXRoaW5n
-IG9mIHRoZSBsaWtlIHRvIGJlIHVzZWQgaW4KPiBvdGhlciBwbGFjZXMgd2hlcmUgdGhpcyBpcyBh
-cHByb3ByaWF0ZS4gQW5kIHRoZSBkZWJ1ZyBjb25kaXRpb25hbAo+IHNob3VsZCBiZSAiZXJybm8i
-IHNvIHdlIGNhbiBzZWUgd2hlcmUgdGhpcyBpcyBoYXBwZW5pbmcgaW4gb3RoZXIgYXJlYXMKPiBs
-aWtlIGdydWJfZGlza19yZWFkKCkgdG8gaGVscCBpbiBkZWJ1Z2dpbmcuIEkgc3VzcGVjdCB0aGlz
-IHR5cGUgb2YKPiBpc3N1ZSBoYXMgY2F1c2VkIHNvbWUgc3RyYW5nZSBiZWhhdmlvciBJJ3ZlIHNl
-ZW4gaW4gdGhlIHBhc3QuIEFsc28KPiB1c2luZyBhIGRpZmZlcmVudCBkZWJ1ZyBjb25kaXRpb25h
-bCBhbGxvd3MgdGhhdCB0eXBlIG9mIGlzc3VlIHRvIGJlCj4gaWdub3JlZCB3aXRob3V0IGlnbm9y
-aW5nIG90aGVyIGRlYnVnIG1lc3NhZ2VzIGZyb20sIGluIHRoaXMgY2FzZSwgZ3ppby4KPgo+IEFu
-ZCwgSSB3b3VsZCBoYXZlIHRoZSAiZ3J1Yl9lcnJubyA9IEdSVUJfRVJSX05PTkU7IiBvdXRzaWRl
-IHRoZSBpZgo+IGJsb2NrLCB3aGljaCBzaWduYWxzIHRoZSBleHBlY3RhdGlvbiB0aGF0IGdydWJf
-ZXJybm8gaXMgY2xlYXJlZAo+IHVuY29uZGl0aW9uYWxseSBtb3JlIGNsZWFybHkgKGlmIG9ubHkg
-c2xpZ2h0bHkpLiBJJ20ga2luZGEgYW1iaXZhbGVudAo+IGFib3V0IHRoaXMgdGhvdWdoLgoKSSB0
-aGluayB0aGlzIGFsbCBzb3VuZHMgZ29vZC4gIEhvd2V2ZXIsIEkgdGhpbmsgYGdydWJfY2xlYXJf
-ZXJybm9gIGlzCmEgYmV0dGVyIG5hbWUgc2luY2UgdGhhdCBpcyB0aGUgbWFpbiBwdXJwb3NlIG9m
-IHRoZSBmdW5jdGlvbi4gIE1heWJlCmBncnViX3Jlc2V0X2Vycm5vYC4gIFRoZSBkcHJpbnRmIGNh
-bGwgSSBtYWlubHkgYWRkZWQgYXMgYSBkZWJ1Z2dpbmcKYWlkIGFuZCBpc24ndCB0aGUgcHVycG9z
-ZSBvZiB0aGUgZnVuY3Rpb24uICBJbiB0aGUgKGhvcGVmdWxseSBzbWFsbCkKY2hhbmNlIHRoYXQg
-dGhlcmUgd2FzIGEgc3RhbGUsIHVucHJpbnRlZCB2YWx1ZSBpbiBncnViX2Vycm5vLCBpdCBzZWVt
-cwpiZXR0ZXIgdG8gcHJpbnQgaXQgb3V0IGJlZm9yZSBjbGVhcmluZy4KClJlZ2FyZHMsCkphc29u
-CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRl
-dmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3Jn
-L21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============8468032036279300292==
+Content-Type: multipart/alternative; boundary="000000000000d4b5190607711a46"
+
+--000000000000d4b5190607711a46
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Le mer. 11 oct. 2023, 12:20, Wu, Fei <fei2.wu@intel.com> a =C3=A9crit :
+
+> On 10/9/2023 11:14 AM, Wu, Fei wrote:
+> > On 9/27/2023 11:23 PM, Vladimir 'phcoder' Serbinenko wrote:
+> >> That is not the correct solution. Correct solution is to use trampolin=
+e
+> >> facility like e.g. ppc does. Can you post the full reproduction
+> >> instructions?
+> >>
+> Hi Vladimir,
+>
+> Could you please explain a little more about why this is not good, and
+> how does the trampoline address that? IIUC, x86_64 sets
+> GRUB_EFI_MAX_USABLE_ADDRESS to 0xffffffff for the same reason.
+>
+x86_64 reason is different. It's because some EFI implementations don't map
+RAM above 4GiB contrary to the spec.
+Trampolines are small piece of code that is inserted by linker to provide
+absolute jump. Trampolines are always allocated together with the module
+and so they are reachable by relative jump. Basically what they do then is:
+ptr=3D&symbol;
+return (*ptr) (...);
+On most platforms that translates to a load+register jump. Let me see if I
+can do it quickly. Will you be able to test?
+
+>
+> Thanks,
+> Fei.
+>
+> > 1. prepare the host for pcie passthrough, e.g. on ubuntu, put something
+> > like the following to kernel cmd, the pci ids are the pci devices to
+> > passthrough:
+> >       intel_iommu=3Don iommu=3Dpt vfio-pci.ids=3D10de:0f02,10de:0e08
+> >
+> > 2. apply the patch mentioned below to qemu commit ccb86f079a9e4
+> > 3. run qemu as follows:
+> >
+> > qemu-system-riscv64
+> >  -nographic \
+> >  -M virt,pflash0=3Dpflash0,pflash1=3Dpflash1,acpi=3Doff \
+> >  -m 3G -smp 2 \
+> >  -blockdev
+> > node-name=3Dpflash0,driver=3Dfile,read-only=3Don,filename=3DRISCV_VIRT_=
+CODE.fd \
+> >  -blockdev node-name=3Dpflash1,driver=3Dfile,filename=3DRISCV_VIRT_VARS=
+.fd \
+> >  -device vfio-pci,host=3D01:00.0 -device vfio-pci,host=3D01:00.1 \
+> >  -device virtio-blk-device,drive=3Dhd0 \
+> >  -drive file=3Dfat:rw:/home/wufei/src/fat,id=3Dhd0
+> >
+> > 4. build and put grub.efi to the directory 'fat'
+> > 5. on uefi shell, run grub.efi
+> >
+> > Thanks,
+> > Fei.
+> >
+> >> Le lun. 25 sept. 2023, 10:53, Wu, Fei <fei2.wu@intel.com
+> >> <mailto:fei2.wu@intel.com>> a =C3=A9crit :
+> >>
+> >>     Hi All,
+> >>
+> >>     I'm enabling PCIe passthrough on qemu riscv, the physical memory
+> >>     range between 3GB and 4GB is reserved. Therefore if guest has 4GB
+> ram,
+> >>     two ranges are created as [2G, 3G) and [4G, 7G). More details can =
+be
+> >>     found here:
+> >>
+> https://lore.kernel.org/all/CAKmqyKMtAzt5saCUMd4vXYfgAQibpzQJAhtTSuSb+yeK=
+hcYpfw@mail.gmail.com/T/
+> <
+> https://lore.kernel.org/all/CAKmqyKMtAzt5saCUMd4vXYfgAQibpzQJAhtTSuSb+yeK=
+hcYpfw@mail.gmail.com/T/
+> >
+> >>
+> >>     When run grub.efi from uefi shell, a relocation problem happened i=
+n
+> >>     grub_arch_dl_relocate_symbols() of grub-core/kern/riscv/dl.c:
+> >>
+> >>             case R_RISCV_CALL:
+> >>             case R_RISCV_CALL_PLT:
+> >>               {
+> >>                 grub_uint32_t *abs_place =3D place;
+> >>                 grub_ssize_t off =3D sym_addr - (grub_addr_t) place;
+> >>                 grub_uint32_t hi20, lo12;
+> >>
+> >>                 if (off !=3D (grub_int32_t) off)
+> >>                   return grub_error (GRUB_ERR_BAD_MODULE, "relocation
+> >>     overflow");
+> >>
+> >>     It requires `off' in the range of int32, but it's not enforced
+> since the
+> >>     >4GB memory can be used. I'm not familiar with grub, but this patc=
+h
+> does
+> >>     work for me:
+> >>
+> >>     --- a/include/grub/riscv64/efi/memory.h
+> >>     +++ b/include/grub/riscv64/efi/memory.h
+> >>     @@ -1,6 +1,6 @@
+> >>      #ifndef GRUB_MEMORY_CPU_HEADER
+> >>      #include <grub/efi/memory.h>
+> >>
+> >>     -#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffffffULL
+> >>     +#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffULL
+> >>
+> >>     Any comments?
+> >>
+> >>     Thanks,
+> >>     Fei.
+> >>
+> >>     _______________________________________________
+> >>     Grub-devel mailing list
+> >>     Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
+> >>     https://lists.gnu.org/mailman/listinfo/grub-devel
+> >>     <https://lists.gnu.org/mailman/listinfo/grub-devel>
+> >>
+> >>
+> >> _______________________________________________
+> >> Grub-devel mailing list
+> >> Grub-devel@gnu.org
+> >> https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+>
+>
+
+--000000000000d4b5190607711a46
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">Le mer. 11 oct. 2023, 12:20, Wu, Fei &lt;<a href=3D"ma=
+ilto:fei2.wu@intel.com">fei2.wu@intel.com</a>&gt; a =C3=A9crit=C2=A0:<br></=
+div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-lef=
+t:1px #ccc solid;padding-left:1ex">On 10/9/2023 11:14 AM, Wu, Fei wrote:<br=
+>
+&gt; On 9/27/2023 11:23 PM, Vladimir &#39;phcoder&#39; Serbinenko wrote:<br=
+>
+&gt;&gt; That is not the correct solution. Correct solution is to use tramp=
+oline<br>
+&gt;&gt; facility like e.g. ppc does. Can you post the full reproduction<br=
+>
+&gt;&gt; instructions?<br>
+&gt;&gt;<br>
+Hi Vladimir,<br>
+<br>
+Could you please explain a little more about why this is not good, and<br>
+how does the trampoline address that? IIUC, x86_64 sets<br>
+GRUB_EFI_MAX_USABLE_ADDRESS to 0xffffffff for the same reason.<br></blockqu=
+ote></div></div><div dir=3D"auto">x86_64 reason is different. It&#39;s beca=
+use some EFI implementations don&#39;t map RAM above 4GiB contrary to the s=
+pec.=C2=A0</div><div dir=3D"auto">Trampolines are small piece of code that =
+is inserted by linker to provide absolute jump. Trampolines are always allo=
+cated together with the module and so they are reachable by relative jump. =
+Basically what they do then is:</div><div dir=3D"auto">ptr=3D&amp;symbol;</=
+div><div dir=3D"auto">return (*ptr) (...);</div><div dir=3D"auto">On most p=
+latforms that translates to a load+register jump. Let me see if I can do it=
+ quickly. Will you be able to test?</div><div dir=3D"auto"><div class=3D"gm=
+ail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;bor=
+der-left:1px #ccc solid;padding-left:1ex">
+<br>
+Thanks,<br>
+Fei.<br>
+<br>
+&gt; 1. prepare the host for pcie passthrough, e.g. on ubuntu, put somethin=
+g<br>
+&gt; like the following to kernel cmd, the pci ids are the pci devices to<b=
+r>
+&gt; passthrough:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0intel_iommu=3Don iommu=3Dpt vfio-pci.ids=3D1=
+0de:0f02,10de:0e08<br>
+&gt; <br>
+&gt; 2. apply the patch mentioned below to qemu commit ccb86f079a9e4<br>
+&gt; 3. run qemu as follows:<br>
+&gt; <br>
+&gt; qemu-system-riscv64<br>
+&gt;=C2=A0 -nographic \<br>
+&gt;=C2=A0 -M virt,pflash0=3Dpflash0,pflash1=3Dpflash1,acpi=3Doff \<br>
+&gt;=C2=A0 -m 3G -smp 2 \<br>
+&gt;=C2=A0 -blockdev<br>
+&gt; node-name=3Dpflash0,driver=3Dfile,read-only=3Don,filename=3DRISCV_VIRT=
+_CODE.fd \<br>
+&gt;=C2=A0 -blockdev node-name=3Dpflash1,driver=3Dfile,filename=3DRISCV_VIR=
+T_VARS.fd \<br>
+&gt;=C2=A0 -device vfio-pci,host=3D01:00.0 -device vfio-pci,host=3D01:00.1 =
+\<br>
+&gt;=C2=A0 -device virtio-blk-device,drive=3Dhd0 \<br>
+&gt;=C2=A0 -drive file=3Dfat:rw:/home/wufei/src/fat,id=3Dhd0<br>
+&gt; <br>
+&gt; 4. build and put grub.efi to the directory &#39;fat&#39;<br>
+&gt; 5. on uefi shell, run grub.efi<br>
+&gt; <br>
+&gt; Thanks,<br>
+&gt; Fei.<br>
+&gt; <br>
+&gt;&gt; Le lun. 25 sept. 2023, 10:53, Wu, Fei &lt;<a href=3D"mailto:fei2.w=
+u@intel.com" target=3D"_blank" rel=3D"noreferrer">fei2.wu@intel.com</a><br>
+&gt;&gt; &lt;mailto:<a href=3D"mailto:fei2.wu@intel.com" target=3D"_blank" =
+rel=3D"noreferrer">fei2.wu@intel.com</a>&gt;&gt; a =C3=A9crit=C2=A0:<br>
+&gt;&gt;<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0Hi All,<br>
+&gt;&gt;<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0I&#39;m enabling PCIe passthrough on qemu riscv=
+, the physical memory<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0range between 3GB and 4GB is reserved. Therefor=
+e if guest has 4GB ram,<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0two ranges are created as [2G, 3G) and [4G, 7G)=
+. More details can be<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0found here:<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0<a href=3D"https://lore.kernel.org/all/CAKmqyKM=
+tAzt5saCUMd4vXYfgAQibpzQJAhtTSuSb+yeKhcYpfw@mail.gmail.com/T/" rel=3D"noref=
+errer noreferrer" target=3D"_blank">https://lore.kernel.org/all/CAKmqyKMtAz=
+t5saCUMd4vXYfgAQibpzQJAhtTSuSb+yeKhcYpfw@mail.gmail.com/T/</a> &lt;<a href=
+=3D"https://lore.kernel.org/all/CAKmqyKMtAzt5saCUMd4vXYfgAQibpzQJAhtTSuSb+y=
+eKhcYpfw@mail.gmail.com/T/" rel=3D"noreferrer noreferrer" target=3D"_blank"=
+>https://lore.kernel.org/all/CAKmqyKMtAzt5saCUMd4vXYfgAQibpzQJAhtTSuSb+yeKh=
+cYpfw@mail.gmail.com/T/</a>&gt;<br>
+&gt;&gt;<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0When run grub.efi from uefi shell, a relocation=
+ problem happened in<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0grub_arch_dl_relocate_symbols() of grub-core/ke=
+rn/riscv/dl.c:<br>
+&gt;&gt;<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 case R_RISCV_CALL:<=
+br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 case R_RISCV_CALL_P=
+LT:<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_=
+uint32_t *abs_place =3D place;<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_=
+ssize_t off =3D sym_addr - (grub_addr_t) place;<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_=
+uint32_t hi20, lo12;<br>
+&gt;&gt;<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (o=
+ff !=3D (grub_int32_t) off)<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 return grub_error (GRUB_ERR_BAD_MODULE, &quot;relocation<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0overflow&quot;);<br>
+&gt;&gt;<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0It requires `off&#39; in the range of int32, bu=
+t it&#39;s not enforced since the<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0&gt;4GB memory can be used. I&#39;m not familia=
+r with grub, but this patch does<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0work for me:<br>
+&gt;&gt;<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0--- a/include/grub/riscv64/efi/memory.h<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0+++ b/include/grub/riscv64/efi/memory.h<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0@@ -1,6 +1,6 @@<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0=C2=A0#ifndef GRUB_MEMORY_CPU_HEADER<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0=C2=A0#include &lt;grub/efi/memory.h&gt;<br>
+&gt;&gt;<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0-#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffff=
+ffffULL<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0+#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffff=
+ULL<br>
+&gt;&gt;<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0Any comments?<br>
+&gt;&gt;<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0Thanks,<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0Fei.<br>
+&gt;&gt;<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0_______________________________________________=
+<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0Grub-devel mailing list<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0<a href=3D"mailto:Grub-devel@gnu.org" target=3D=
+"_blank" rel=3D"noreferrer">Grub-devel@gnu.org</a> &lt;mailto:<a href=3D"ma=
+ilto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">Grub-devel@gn=
+u.org</a>&gt;<br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0<a href=3D"https://lists.gnu.org/mailman/listin=
+fo/grub-devel" rel=3D"noreferrer noreferrer" target=3D"_blank">https://list=
+s.gnu.org/mailman/listinfo/grub-devel</a><br>
+&gt;&gt;=C2=A0 =C2=A0 =C2=A0&lt;<a href=3D"https://lists.gnu.org/mailman/li=
+stinfo/grub-devel" rel=3D"noreferrer noreferrer" target=3D"_blank">https://=
+lists.gnu.org/mailman/listinfo/grub-devel</a>&gt;<br>
+&gt;&gt;<br>
+&gt;&gt;<br>
+&gt;&gt; _______________________________________________<br>
+&gt;&gt; Grub-devel mailing list<br>
+&gt;&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"nor=
+eferrer">Grub-devel@gnu.org</a><br>
+&gt;&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=
+=3D"noreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/=
+listinfo/grub-devel</a><br>
+&gt; <br>
+<br>
+</blockquote></div></div></div>
+
+--000000000000d4b5190607711a46--
+
+
+--===============8468032036279300292==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============8468032036279300292==--
+
