@@ -4,49 +4,54 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id B8D56CDB47E
-	for <grub-devel@archiver.kernel.org>; Thu, 12 Oct 2023 20:18:36 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 6C0DFCDB474
+	for <grub-devel@archiver.kernel.org>; Thu, 12 Oct 2023 20:50:29 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qr28H-0001sU-7B; Thu, 12 Oct 2023 16:18:09 -0400
+	id 1qr2dH-0001XF-Dv; Thu, 12 Oct 2023 16:50:11 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alx@kernel.org>) id 1qr28F-0001sB-IL
- for grub-devel@gnu.org; Thu, 12 Oct 2023 16:18:07 -0400
-Received: from sin.source.kernel.org ([2604:1380:40e1:4800::1])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <alx@kernel.org>) id 1qr28D-00008r-JO
- for grub-devel@gnu.org; Thu, 12 Oct 2023 16:18:07 -0400
-Received: from smtp.kernel.org (transwarp.subspace.kernel.org [100.75.92.58])
- by sin.source.kernel.org (Postfix) with ESMTP id D237ACE28A6
- for <grub-devel@gnu.org>; Thu, 12 Oct 2023 20:17:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBE50C433C8
- for <grub-devel@gnu.org>; Thu, 12 Oct 2023 20:17:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=k20201202; t=1697141866;
- bh=mDOfbZ/Jq87pVmVRsaByjtQ7wnQ+sEIPxel015fEPyQ=;
- h=Date:From:To:Subject:From;
- b=ZYpdAUPkRGY/e0AL11Dqfn22ynqgI1+MT6A/Fo24LUHUxGmJRDng27029HQCVuweb
- xHE7w0l+g7Yj7EPa3Qx1r3+wP3+LFBQR4iY5ukT4u/NYEYEac3AHhqAsexsEyvM61V
- 75lMT+LcPYl/cQa20WSFqH97VrHOesd1wajGr1gk7SFpjCHFSZzviK0YRYcpzCEgDW
- 2yV4N7axtwg0YhloSWl0oO0eYGKOBvIaNcdyuBb9/6Rfg2vf/OO5h9+YyWvxyFnbBf
- ZF+AM++WLdEE1Rnc0reNMtieIOsBlHLD+L0Q/0YKq4Sn+5IV0lwoSakl7jSCp8ogXs
- oI7QlfiuvmhJw==
-Date: Thu, 12 Oct 2023 22:17:43 +0200
-From: Alejandro Colomar <alx@kernel.org>
-To: grub-devel@gnu.org
-Subject: Form feed in source code
-Message-ID: <ZShUZ3lDN7pitdAs@debian>
+ (Exim 4.90_1) (envelope-from <arsen@aarsen.me>) id 1qr2dG-0001X3-2r
+ for grub-devel@gnu.org; Thu, 12 Oct 2023 16:50:10 -0400
+Received: from mout-p-103.mailbox.org ([80.241.56.161])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_CHACHA20_POLY1305:256)
+ (Exim 4.90_1) (envelope-from <arsen@aarsen.me>) id 1qr2dE-00066U-4j
+ for grub-devel@gnu.org; Thu, 12 Oct 2023 16:50:09 -0400
+Received: from smtp1.mailbox.org (smtp1.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4S61wl5Tkjz9sWm
+ for <grub-devel@gnu.org>; Thu, 12 Oct 2023 22:49:59 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aarsen.me; s=MBO0001; 
+ t=1697143799;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=hvt9h++i/OFialMXZvpnBnLkLVj1iLRLjkbq/gKwiVs=;
+ b=WSLxCNodHAEst/4DxFomuQJY6Q7AJff4axpzLKgUJXQZx7M6EzV3srLyU7b2FUyFdluQ3v
+ ChRvjrlPT9zEW2UGb8orM+R9tSen7lh+u7FqMSI6ZBsDvXMdpOoaYcyTE05lbuV0Zwbhvl
+ t0dTvAQ83hwDIMqIcWCDCHZSbFHbILP8/V6UTr30/QhMTpErLGvljwAr3eqolbVDmhl9kt
+ WHY8BXUN0rND/NT3sRjyiuPBOfbI+XtS0fKY9K/1T9pcK/PnojnGoK7/3KR9r6pSOattr9
+ pLxlzivJA7xVfCTiIj+CqHL+4EC/1odyRuXZmlq/2EivJYTZTmimMrmjYytFTA==
+References: <ZShUZ3lDN7pitdAs@debian>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Form feed in source code
+Date: Thu, 12 Oct 2023 22:49:22 +0200
+In-reply-to: <ZShUZ3lDN7pitdAs@debian>
+Message-ID: <86r0lzwop6.fsf@aarsen.me>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2604:1380:40e1:4800::1;
- envelope-from=alx@kernel.org; helo=sin.source.kernel.org
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+X-Rspamd-Queue-Id: 4S61wl5Tkjz9sWm
+Received-SPF: pass client-ip=80.241.56.161; envelope-from=arsen@aarsen.me;
+ helo=mout-p-103.mailbox.org
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -60,63 +65,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: =?utf-8?q?Arsen_Arsenovi=C4=87_via_Grub-devel?= <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============0244724723710144470=="
+Cc: Arsen =?utf-8?Q?Arsenovi=C4=87?= <arsen@aarsen.me>
+Content-Type: multipart/mixed; boundary="===============0416790724365454004=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
+--===============0416790724365454004==
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha512; protocol="application/pgp-signature"
 
---===============0244724723710144470==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="hDm0y4mBMiAJAEAd"
-Content-Disposition: inline
-
-
---hDm0y4mBMiAJAEAd
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
+--=-=-=
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 12 Oct 2023 22:17:43 +0200
-From: Alejandro Colomar <alx@kernel.org>
-To: grub-devel@gnu.org
-Subject: Form feed in source code
 
-Hi,
+Hi Alex,
 
-I've just downloaded to git repository, and found that there are form
-feeds ('\f') all around the code.  Are these on purpose, or are they
-accidental?  Would you want a patch for removing them?
+Alejandro Colomar <alx@kernel.org> writes:
 
-Thanks,
-Alex
+> I've just downloaded to git repository, and found that there are form
+> feeds ('\f') all around the code.  Are these on purpose, or are they
+> accidental?  Would you want a patch for removing them?
 
---=20
-<https://www.alejandro-colomar.es/>
+See the tail paragraph of
+https://www.gnu.org/prep/standards/html_node/Formatting.html
 
---hDm0y4mBMiAJAEAd
+Hope that helps, have a most lovely evening :-)
+=2D-=20
+Arsen Arsenovi=C4=87
+
+--=-=-=
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEE6jqH8KTroDDkXfJAnowa+77/2zIFAmUoVGcACgkQnowa+77/
-2zLZBw/+LlKPPm6YHBUoggLfwW2rcrSZNsCTyj/CfUTzrc+WUABPMSICTTYQxvuJ
-LAitEKdcCVQkIHpeIH6OZqA4aFJNlz2DZVQNWlbV7E4xIcpudzd/x687H+6pdEBM
-WDCpzzao6HHxBN07KPlwG7lcQElgJ0ZgXtKFGh4Ojo9tsOP5MQUc6paO/b341j0H
-OFXnb3eBdUKKf4LwPNiY3RgrPcq1dXG387Xrq+TYT3CYxCICgsMMbF3er7OUgqc+
-QQ1Z9k1oNgVYHyyGjz/X+M8pCpb/XSzgI29aMMZ+R+QFCUQz8gYL2h0b8nHbXdNn
-4sPhqLv6VKWYqO8zUTsY1wjnwSxF5t3OwWouGr3Tqu9nPoNxwGgasF8OzOCVxdHv
-STVzQ4Aidmk3xsitmmNlPuyTqHLs8WRlGCcu+IshzE9efFrQAP+O8V2gnUaluyUZ
-WNsV1dQJV05w1BpHLiGXq4jq9QiBUzzTtO8dMbhHXmWDOizpuBZ5/kt8CGimCXOi
-uiHvkbwyQRe4A3JjOCcvnqL/B1huYlZ5qcDtOdYOqlFFDfKbBLg8Xth1EgPuABql
-7MNi+1IIRfoi9ReT6qD2iNTzDfldJAsmzUWUqmlRn4sbRUmRqw8aWvHEF5pjs+xf
-NBR+JUJBBhcRu0mVoDjcTVXtlk79sQvfuRs6LSmZ1En4tC1GI9g=
-=6PxO
+iOYEARYKAI4WIQT+4rPRE/wAoxYtYGFSwpQwHqLEkwUCZShb9V8UgAAAAAAuAChp
+c3N1ZXItZnByQG5vdGF0aW9ucy5vcGVucGdwLmZpZnRoaG9yc2VtYW4ubmV0RkVF
+MkIzRDExM0ZDMDBBMzE2MkQ2MDYxNTJDMjk0MzAxRUEyQzQ5MxAcYXJzZW5AYWFy
+c2VuLm1lAAoJEFLClDAeosSTuPQA/iZXmPjdMG17GfhH/9ospP2Y5udeNKhDFHDG
+WiamL0eMAP9vJYAUTU4tqv8jN/DhZJa9NVXdvpDrEkFOnHoXpQjGBw==
+=xAtZ
 -----END PGP SIGNATURE-----
+--=-=-=--
 
---hDm0y4mBMiAJAEAd--
 
-
---===============0244724723710144470==
+--===============0416790724365454004==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -126,5 +120,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============0244724723710144470==--
+--===============0416790724365454004==--
 
