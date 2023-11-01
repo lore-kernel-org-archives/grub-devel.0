@@ -4,59 +4,92 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id A51AFC4332F
-	for <grub-devel@archiver.kernel.org>; Tue, 31 Oct 2023 21:44:34 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 686D6C4167B
+	for <grub-devel@archiver.kernel.org>; Wed,  1 Nov 2023 08:10:26 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1qxwXC-0003sT-Ts; Tue, 31 Oct 2023 17:44:27 -0400
+	id 1qy6ID-0001La-WD; Wed, 01 Nov 2023 04:09:38 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1qxwXB-0003sK-PN
- for grub-devel@gnu.org; Tue, 31 Oct 2023 17:44:25 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66])
+ (Exim 4.90_1) (envelope-from <mlewando@redhat.com>)
+ id 1qy6IB-0001LL-MF
+ for grub-devel@gnu.org; Wed, 01 Nov 2023 04:09:35 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1qxwXA-0001x4-F8
- for grub-devel@gnu.org; Tue, 31 Oct 2023 17:44:25 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.95) with esmtps (TLS1.3)
- tls TLS_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1qxwX9-003SeY-6p; Tue, 31 Oct 2023 22:44:23 +0100
-Received: from p5dc55299.dip0.t-ipconnect.de ([93.197.82.153]
- helo=[192.168.178.81]) by inpost2.zedat.fu-berlin.de (Exim 4.95)
- with esmtpsa (TLS1.3) tls TLS_AES_256_GCM_SHA384
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1qxwX8-0003XR-Uv; Tue, 31 Oct 2023 22:44:23 +0100
-Message-ID: <84737f5fcd0cdb93c5838715ed0a775c18150257.camel@physik.fu-berlin.de>
-Subject: Re: [PATCH 4/4] gpt: Add compile time asserts for guid and
- gpt_partentry sizes
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Tue, 31 Oct 2023 22:44:22 +0100
-In-Reply-To: <CAEaD8JPmmk+bu4mxTFGyOC0w-nas28RgBM=_5BYAqABUm0A15A@mail.gmail.com>
-References: <CAEaD8JPmmk+bu4mxTFGyOC0w-nas28RgBM=_5BYAqABUm0A15A@mail.gmail.com>
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; prefer-encrypt=mutual;
- keydata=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
-User-Agent: Evolution 3.50.1 
+ (Exim 4.90_1) (envelope-from <mlewando@redhat.com>)
+ id 1qy6I9-0006kt-Cq
+ for grub-devel@gnu.org; Wed, 01 Nov 2023 04:09:35 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1698826171;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=e0tS+1rsS/Bmtmp/TdGRgezqkKhHZ4A1VdhSpeeZhro=;
+ b=AxyaeRA+ZDTtFXoVqxaGnDGlSTcBmLQP/sUKvPrRtPz9kGVxhfvXPtsd3BN9J2yhhnFtDr
+ XAaYuDJ4K2mrm9PvSrCH9Md4eqcqNuApy2sXcu0hf3kpNbRM03dh/+E6fHqeRblxddRkyb
+ m8JO4HKj0PoKQ8thwUqZOv9d09RCcb8=
+Received: from mail-lj1-f198.google.com (mail-lj1-f198.google.com
+ [209.85.208.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-615-__9o9eP0OKuvn_ASH_LkMQ-1; Wed, 01 Nov 2023 04:09:29 -0400
+X-MC-Unique: __9o9eP0OKuvn_ASH_LkMQ-1
+Received: by mail-lj1-f198.google.com with SMTP id
+ 38308e7fff4ca-2c51e44a4dbso65323721fa.3
+ for <grub-devel@gnu.org>; Wed, 01 Nov 2023 01:09:29 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1698826168; x=1699430968;
+ h=in-reply-to:from:references:cc:to:content-language:subject
+ :user-agent:mime-version:date:message-id:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to;
+ bh=e0tS+1rsS/Bmtmp/TdGRgezqkKhHZ4A1VdhSpeeZhro=;
+ b=eS+SsAsOVuxpatXP8jxmRjXu6qB3cr1g8OJy6/Fw2+gCjPoIGxUmKQaeYnvxmAwXBE
+ ipT4DP+BZgNYbdKFP45MJi6JzXwNkzLcj2uk+ZZEBYI2Q1ZxiuCsGMGClifzBdHNEBQw
+ t7NlcbyTPvFrozKkobVvGldwGjnPQHk8IxpvVdaZrwaTN3g3IUgDMuwsLGEJOZh7rFiF
+ sLZN5ILHKWbKCXlf7CTmowgAMLiAsO9scLRM3aTQZsno+E/8vJb1jQ7FrE/mXasjqv/G
+ 0wEWv6BLemyRxsqidDwEuZT1u9+GiAMWRM7wqfMDPnTiLC5UA4olmzjNeNdSjmiNW4P8
+ 4Zgg==
+X-Gm-Message-State: AOJu0YzfpkHPazpS94M9PqX0rFg8My+f/ffPNJB+DcYh3S+myCyZ5Uhe
+ u/cmdeYFK0l10/PnypxeD9++fxiMkBe5RW7NFTqocw+nuaIBVP+JfOK8hZ7AdO0mSy/UR8wqyfo
+ GAvqwxEDvMCY=
+X-Received: by 2002:a2e:a7c3:0:b0:2c0:33be:3530 with SMTP id
+ x3-20020a2ea7c3000000b002c033be3530mr5073502ljp.45.1698826168570; 
+ Wed, 01 Nov 2023 01:09:28 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFchdCAsPUU+AYoENCezpmTcUvo1Id9zPZYJ0DZmgNnRlFnxSEKWVYHDUzYAkksWgilManQjQ==
+X-Received: by 2002:a2e:a7c3:0:b0:2c0:33be:3530 with SMTP id
+ x3-20020a2ea7c3000000b002c033be3530mr5073480ljp.45.1698826168198; 
+ Wed, 01 Nov 2023 01:09:28 -0700 (PDT)
+Received: from [10.202.144.205] (nat-pool-brq-u.redhat.com. [213.175.37.12])
+ by smtp.gmail.com with ESMTPSA id
+ v14-20020adfe4ce000000b0031980783d78sm3497959wrm.54.2023.11.01.01.09.27
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 01 Nov 2023 01:09:27 -0700 (PDT)
+Message-ID: <6ea12662-a8fe-3a0f-f11d-9f41078f8ab7@redhat.com>
+Date: Wed, 1 Nov 2023 09:09:26 +0100
 MIME-Version: 1.0
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 93.197.82.153
-X-ZEDAT-Hint: PO
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
+ Thunderbird/102.8.0
+Subject: Re: [PATCH] fs/xfs: add large extent counters incompat feature support
+To: Daniel Kiper <dkiper@net-space.pl>, ailiop@suse.com,
+ Andrey Albershteyn <aalbersh@redhat.com>
+Cc: grub-devel@gnu.org, sebastian@breakpoint.cc
+References: <20231026095339.31802-1-ailiop@suse.com>
+ <20231026155552.3907026-1-aalbersh@redhat.com>
+ <20231030184843.wa7rbswuljse7lmk@tomti.i.net-space.pl>
+From: Marta Lewandowska <mlewando@redhat.com>
+In-Reply-To: <20231030184843.wa7rbswuljse7lmk@tomti.i.net-space.pl>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=mlewando@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -55
+X-Spam_score: -5.6
+X-Spam_bar: -----
+X-Spam_report: (-5.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.481,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ HTML_MESSAGE=0.001, NICE_REPLY_A=-3.053, RCVD_IN_DNSWL_NONE=-0.0001,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -71,31 +104,135 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============9025046427740174182=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVHVlLCAyMDIzLTEwLTMxIGF0IDIwOjM1ICswMTAwLCBWbGFkaW1pciAncGhjb2RlcicgU2Vy
-YmluZW5rbyB3cm90ZToKCj4gV2l0aCBuZXcgYWxpZ25tZW50IHNwZWNpZmljYXRpb24gaXQncyBl
-YXN5IHRvIHNjcmV3IHVwLiBGb3J0dW5hdGVseSBpZiBpdAo+IGhhcHBlbnMgdGhlIHNpemUgd2ls
-bCBiZSBiaWdnZXIgdGhhbiBpbnRlbmRlZC4gQ29tcGlsZSB0aW1lIGFzc2VydCB3aWxsIGNhdGNo
-Cj4gdGhpcy4KPiAKPiBTaWduZWQtb2ZmLWJ5OiBWbGFkaW1pciBTZXJiaW5lbmtvIDxwaGNvZGVy
-QGdtYWlsLmNvbT4KPiAtLS0KPiAgZ3J1Yi1jb3JlL3BhcnRtYXAvZ3B0LmMgfCAzICsrKwo+ICAx
-IGZpbGUgY2hhbmdlZCwgMyBpbnNlcnRpb25zKCspCj4gCj4gZGlmZiAtLWdpdCBhL2dydWItY29y
-ZS9wYXJ0bWFwL2dwdC5jIGIvZ3J1Yi1jb3JlL3BhcnRtYXAvZ3B0LmMKPiBpbmRleCA4NzdjZWVm
-YzMuLjQyNmY2MTZhZSAxMDA2NDQKPiAtLS0gYS9ncnViLWNvcmUvcGFydG1hcC9ncHQuYwo+ICsr
-KyBiL2dydWItY29yZS9wYXJ0bWFwL2dwdC5jCj4gQEAgLTIyOSw2ICsyMjksOSBAQCBzdGF0aWMg
-c3RydWN0IGdydWJfcGFydGl0aW9uX21hcCBncnViX2dwdF9wYXJ0aXRpb25fbWFwID0KPiAgCj4g
-IEdSVUJfTU9EX0lOSVQocGFydF9ncHQpCj4gIHsKPiArICBDT01QSUxFX1RJTUVfQVNTRVJUKHNp
-emVvZihncnViX2d1aWRfdCkgPT0gMTYpOwo+ICsgIENPTVBJTEVfVElNRV9BU1NFUlQoc2l6ZW9m
-KGdydWJfcGFja2VkX2d1aWRfdCkgPT0gMTYpOwo+ICsgIENPTVBJTEVfVElNRV9BU1NFUlQoc2l6
-ZW9mKHN0cnVjdCBncnViX2dwdF9wYXJ0ZW50cnkpID09IDEyOCk7Cj4gICAgZ3J1Yl9wYXJ0aXRp
-b25fbWFwX3JlZ2lzdGVyICgmZ3J1Yl9ncHRfcGFydGl0aW9uX21hcCk7Cj4gIH0KPiAgCj4gLS0g
-Cj4gMi4zOS4yCj4gCgpUZXN0ZWQtYnk6IEpvaG4gUGF1bCBBZHJpYW4gR2xhdWJpdHogPGdsYXVi
-aXR6QHBoeXNpay5mdS1iZXJsaW4uZGU+CgotLSAKIC4nJ2AuICBKb2huIFBhdWwgQWRyaWFuIEds
-YXViaXR6CjogOicgOiAgRGViaWFuIERldmVsb3BlcgpgLiBgJyAgIFBoeXNpY2lzdAogIGAtICAg
-IEdQRzogNjJGRiA4QTc1IDg0RTAgMjk1NiA5NTQ2ICAwMDA2IDc0MjYgM0IzNyBGNUI1IEY5MTMK
-Cl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2
-ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcv
-bWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+This is a multi-part message in MIME format.
+--===============9025046427740174182==
+Content-Type: multipart/alternative;
+ boundary="------------JsPnh4xTB6w0lAR1daLzHill"
+Content-Language: en-US
+
+This is a multi-part message in MIME format.
+--------------JsPnh4xTB6w0lAR1daLzHill
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+I tested all new xfs patches together:
+fs/xfs: add large extent counters incompat feature support
+fs/xfs: Fix XFS directory extent parsing
+fs/xfs: Incorrect short form directory data boundary check
+
+on ppc64le, aarch64, x86 BIOS and UEFI, and basic installation and 
+booting tests passed.
+
+-marta
+
+On 10/30/23 19:48, Daniel Kiper wrote:
+> Hey,
+>
+> Adding Marta and Sebastian...
+>
+> On Thu, Oct 26, 2023 at 05:55:54PM +0200, Andrey Albershteyn wrote:
+>> haha what a chance!
+>>
+>> Just today I was working on the same thing, and have almost identical patch
+>> which I was about to send :)
+>>
+>> The patch looks good to me.
+>> Reviewed-by: Andrey Albershteyn<aalbersh@redhat.com>
+> Reviewed-by: Daniel Kiper<daniel.kiper@oracle.com>
+>
+> Marta, Sebastian, may I ask you to test this patch as well?
+>
+> Daniel
+>
+--------------JsPnh4xTB6w0lAR1daLzHill
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  </head>
+  <body>
+    <p><font size="2" face="Courier New, Courier, monospace">Hello,</font></p>
+    <font size="2" face="Courier New, Courier, monospace">I tested all
+      new xfs patches together:</font>
+    <div class="commit-subject"><font size="2" face="Courier New,
+        Courier, monospace">fs/xfs: add large extent counters incompat
+        feature support<br>
+      </font></div>
+    <div class="commit-subject"><font size="2" face="Courier New,
+        Courier, monospace">fs/xfs: Fix XFS directory extent parsing</font></div>
+    <div class="commit-subject"><font size="2" face="Courier New,
+        Courier, monospace">fs/xfs: Incorrect short form directory data
+        boundary check</font></div>
+    <div class="commit-subject"><font size="2" face="Courier New,
+        Courier, monospace"><br>
+      </font></div>
+    <div class="commit-subject"><font size="2" face="Courier New,
+        Courier, monospace">on ppc64le, aarch64, x86 BIOS and UEFI, and
+        basic installation and booting tests passed.</font></div>
+    <div class="commit-subject"><font size="2" face="Courier New,
+        Courier, monospace"><br>
+      </font></div>
+    <div class="commit-subject"><font size="2" face="Courier New,
+        Courier, monospace">-marta<br>
+      </font></div>
+    <div class="commit-subject"><font size="2" face="Courier New,
+        Courier, monospace"><br>
+      </font></div>
+    <p></p>
+    <div class="moz-cite-prefix">On 10/30/23 19:48, Daniel Kiper wrote:<br>
+    </div>
+    <blockquote type="cite"
+      cite="mid:20231030184843.wa7rbswuljse7lmk@tomti.i.net-space.pl">
+      <pre class="moz-quote-pre" wrap="">Hey,
+
+Adding Marta and Sebastian...
+
+On Thu, Oct 26, 2023 at 05:55:54PM +0200, Andrey Albershteyn wrote:
+</pre>
+      <blockquote type="cite">
+        <pre class="moz-quote-pre" wrap="">haha what a chance!
+
+Just today I was working on the same thing, and have almost identical patch
+which I was about to send :)
+
+The patch looks good to me.
+Reviewed-by: Andrey Albershteyn <a class="moz-txt-link-rfc2396E" href="mailto:aalbersh@redhat.com">&lt;aalbersh@redhat.com&gt;</a>
+</pre>
+      </blockquote>
+      <pre class="moz-quote-pre" wrap="">
+Reviewed-by: Daniel Kiper <a class="moz-txt-link-rfc2396E" href="mailto:daniel.kiper@oracle.com">&lt;daniel.kiper@oracle.com&gt;</a>
+
+Marta, Sebastian, may I ask you to test this patch as well?
+
+Daniel
+
+</pre>
+    </blockquote>
+  </body>
+</html>
+
+--------------JsPnh4xTB6w0lAR1daLzHill--
+
+
+
+--===============9025046427740174182==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============9025046427740174182==--
+
+
