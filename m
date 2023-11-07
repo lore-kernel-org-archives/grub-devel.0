@@ -4,32 +4,32 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 9DD3FC4332F
-	for <grub-devel@archiver.kernel.org>; Tue,  7 Nov 2023 19:22:55 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 07E33C4332F
+	for <grub-devel@archiver.kernel.org>; Tue,  7 Nov 2023 19:31:40 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1r0Red-0001cx-Fw; Tue, 07 Nov 2023 14:22:27 -0500
+	id 1r0RnF-0007iE-HF; Tue, 07 Nov 2023 14:31:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <sebastian@breakpoint.cc>)
- id 1r0Rea-0001as-TO
- for grub-devel@gnu.org; Tue, 07 Nov 2023 14:22:24 -0500
+ id 1r0RnD-0007ht-ED
+ for grub-devel@gnu.org; Tue, 07 Nov 2023 14:31:19 -0500
 Received: from chamillionaire.breakpoint.cc ([2a0a:51c0:0:237:300::1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <sebastian@breakpoint.cc>)
- id 1r0ReZ-00085T-DN
- for grub-devel@gnu.org; Tue, 07 Nov 2023 14:22:24 -0500
+ id 1r0Rn8-0001VH-Ec
+ for grub-devel@gnu.org; Tue, 07 Nov 2023 14:31:19 -0500
 Received: from bigeasy by Chamillionaire.breakpoint.cc with local (Exim 4.92)
  (envelope-from <sebastian@breakpoint.cc>)
- id 1r0ReT-000781-PR; Tue, 07 Nov 2023 20:22:17 +0100
-Date: Tue, 7 Nov 2023 20:22:17 +0100
+ id 1r0Rn4-0007C0-HY; Tue, 07 Nov 2023 20:31:10 +0100
+Date: Tue, 7 Nov 2023 20:31:10 +0100
 From: Sebastian Andrzej Siewior <sebastian@breakpoint.cc>
 To: Daniel Kiper <dkiper@net-space.pl>
 Cc: grub-devel@gnu.org, ailiop@suse.com,
  Andrey Albershteyn <aalbersh@redhat.com>, mlewando@redhat.com
 Subject: Re: [PATCH] fs/xfs: add large extent counters incompat feature support
-Message-ID: <20231107192217.7aXL5qxe@breakpoint.cc>
+Message-ID: <20231107193110.cmBWlSq4@breakpoint.cc>
 References: <20231026095339.31802-1-ailiop@suse.com>
  <20231026155552.3907026-1-aalbersh@redhat.com>
  <20231030184843.wa7rbswuljse7lmk@tomti.i.net-space.pl>
@@ -45,8 +45,8 @@ X-Spam_score_int: -41
 X-Spam_score: -4.2
 X-Spam_bar: ----
 X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01,
+ T_SPF_HELO_TEMPERROR=0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -68,7 +68,9 @@ Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 T24gMjAyMy0xMS0wNyAxOTo0NToyNCBbKzAxMDBdLCBEYW5pZWwgS2lwZXIgd3JvdGU6Cj4gPiBJ
 IGhhZCB0aGUgcHJldmlvdXMgdHdvIHBsdXMgdGhpcyBvbmUuIERpZCB0aGUgcHJldmlvdXMgdHdv
 IGdldCBtZXJnZWQgaW4KPiA+IHRoZSBtZWFpbnRpbWUgb3IgYXJlIHRoZXkgc3RpbGwgdW5kZXJl
-IHJldmlldz8KPiAKPiBJIG1lcmdlZCB0aGVtIGluIHRoZSBtZWFudGltZS4KClRoYW5rIHlvdS4K
+IHJldmlldz8KPiAKPiBJIG1lcmdlZCB0aGVtIGluIHRoZSBtZWFudGltZS4KCkkgZG9uJ3Qga25v
+dyBob3cgdGhpcyB3b3JrcyBidXQKCWh0dHBzOi8vc2F2YW5uYWguZ251Lm9yZy9idWdzLz82NDM3
+NgoKY291bGQgYmUgY2xvc2VkICh1bmxlc3MgYSByZWxlYXNlIGlzIHJlcXVpcmVkIG9yIHNvKS4K
 Cj4gRGFuaWVsCgpTZWJhc3RpYW4KCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
 X19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpo
 dHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
