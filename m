@@ -4,43 +4,39 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 10DF1C4332F
-	for <grub-devel@archiver.kernel.org>; Tue,  7 Nov 2023 18:46:09 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 4B13FC4332F
+	for <grub-devel@archiver.kernel.org>; Tue,  7 Nov 2023 18:49:07 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1r0R51-00038D-0d; Tue, 07 Nov 2023 13:45:39 -0500
+	id 1r0R6s-0005zO-GA; Tue, 07 Nov 2023 13:47:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1r0R4s-00031d-Vj
- for grub-devel@gnu.org; Tue, 07 Nov 2023 13:45:30 -0500
+ id 1r0R6p-0005jF-A3
+ for grub-devel@gnu.org; Tue, 07 Nov 2023 13:47:31 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1r0R4q-0001Pd-7I
- for grub-devel@gnu.org; Tue, 07 Nov 2023 13:45:29 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:39232 "EHLO
+ id 1r0R6n-0001cO-NR
+ for grub-devel@gnu.org; Tue, 07 Nov 2023 13:47:31 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:39248 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2195207AbjKGSpZ (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 7 Nov 2023 19:45:25 +0100
+ id S2195207AbjKGSr0 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 7 Nov 2023 19:47:26 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 7 Nov 2023 19:45:24 +0100
+Date: Tue, 7 Nov 2023 19:47:25 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Sebastian Andrzej Siewior <sebastian@breakpoint.cc>
-Cc: grub-devel@gnu.org, ailiop@suse.com,
- Andrey Albershteyn <aalbersh@redhat.com>, mlewando@redhat.com
+To: Philip Hands <phil@hands.com>
+Cc: grub-devel@gnu.org, ailiop@suse.com
 Subject: Re: [PATCH] fs/xfs: add large extent counters incompat feature support
-Message-ID: <20231107184524.45osyao6ayau436a@tomti.i.net-space.pl>
+Message-ID: <20231107184725.uuk4atupivwaquwr@tomti.i.net-space.pl>
 References: <20231026095339.31802-1-ailiop@suse.com>
- <20231026155552.3907026-1-aalbersh@redhat.com>
- <20231030184843.wa7rbswuljse7lmk@tomti.i.net-space.pl>
- <20231106181717.yhkhdygwdimfr7yc@tomti.i.net-space.pl>
- <20231106215300.OC12cUMb@breakpoint.cc>
+ <20231105073311.1625325-1-phil@hands.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20231106215300.OC12cUMb@breakpoint.cc>
+In-Reply-To: <20231105073311.1625325-1-phil@hands.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -67,14 +63,16 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBOb3YgMDYsIDIwMjMgYXQgMTA6NTM6MDBQTSArMDEwMCwgU2ViYXN0aWFuIEFuZHJ6
-ZWogU2lld2lvciB3cm90ZToKPiBPbiAyMDIzLTExLTA2IDE5OjE3OjE3IFsrMDEwMF0sIERhbmll
-bCBLaXBlciB3cm90ZToKPiA+IFNlYmFzdGlhbiwgZGlkIHlvdSBoYXZlIGEgY2hhbmNlIHRvIHRl
-c3QgdGhpcyBwYXRjaD8KPgo+IEp1c3QgZGlkIHNvLgo+Cj4gVGVzdGVkLWJ5OiBTZWJhc3RpYW4g
-QW5kcnplaiBTaWV3aW9yIDxzZWJhc3RpYW5AYnJlYWtwb2ludC5jYz4KCkNvb2whIFRoYW5rcyBh
-IGxvdCEKCj4gSSBoYWQgdGhlIHByZXZpb3VzIHR3byBwbHVzIHRoaXMgb25lLiBEaWQgdGhlIHBy
-ZXZpb3VzIHR3byBnZXQgbWVyZ2VkIGluCj4gdGhlIG1lYWludGltZSBvciBhcmUgdGhleSBzdGls
-bCB1bmRlcmUgcmV2aWV3PwoKSSBtZXJnZWQgdGhlbSBpbiB0aGUgbWVhbnRpbWUuCgpEYW5pZWwK
-Cl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2
-ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcv
-bWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+T24gU3VuLCBOb3YgMDUsIDIwMjMgYXQgMDg6MzM6MTFBTSArMDEwMCwgUGhpbGlwIEhhbmRzIHdy
+b3RlOgo+IEhhdmluZyBhcHBsaWVkIHRoZSBwYXRjaGVzIGZyb206Cj4KPiAgIDIwMjMxMDE4MDMw
+MzQ3LjM2MTc0LTEtbnV4aUB2YXVsdDI0Lm9yZwo+ICAgMjAyMzEwMjYwOTUzMzkuMzE4MDItMS1h
+aWxpb3BAc3VzZS5jb20KPgo+IGFuZCB0aGVuIHVzZWQgdGhlIHJlc3VsdCB0byBidWlsZCBEZWJp
+YW4tSW5zdGFsbGVyLCBhcyBzZWVuIGhlcmU6Cj4KPiAgIGh0dHBzOi8vc2Fsc2EuZGViaWFuLm9y
+Zy9waGlsaC9ncnViMi8tL3BpcGVsaW5lcy81OTYzNDYKPgo+IEQtSSdzIGFiaWxpdHkgdG8gaW5z
+dGFsbCBhIHN5c3RlbSB1c2luZyBhbiBYRlMgZmlsZSBzeXN0ZW0gaXMgcmVzdG9yZWQsCj4gYXMg
+aXMgdGhlIGFiaWxpdHkgb2YgdGhlIGluc3RhbGxlZCBncnViIHRvIHN1YnNlcXVlbnRseSBib290
+LAo+IGFzIHNlZW4gaGVyZToKPgo+ICAgaHR0cHM6Ly9vcGVucWEuZGViaWFuLm5ldC90ZXN0cy8y
+MDA1MDMKCkdyZWF0ISBUaGFua3MgYSBsb3QgZm9yIHRoZSByZXBvcnQhCgpEYW5pZWwKCl9fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFp
+bGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1h
+bi9saXN0aW5mby9ncnViLWRldmVsCg==
