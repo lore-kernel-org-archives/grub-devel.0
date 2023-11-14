@@ -4,71 +4,72 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 540B3C4332F
-	for <grub-devel@archiver.kernel.org>; Tue, 14 Nov 2023 16:46:06 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 5BF85C4332F
+	for <grub-devel@archiver.kernel.org>; Tue, 14 Nov 2023 18:22:35 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1r2wXW-0001Hz-7U; Tue, 14 Nov 2023 11:45:29 -0500
+	id 1r2y34-000636-IN; Tue, 14 Nov 2023 13:22:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1r2wXL-0001Dn-5r
- for grub-devel@gnu.org; Tue, 14 Nov 2023 11:45:16 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
- id 1r2wXA-0001Fh-Pg
- for grub-devel@gnu.org; Tue, 14 Nov 2023 11:45:14 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1699980302;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=GodlKd3S5lzwmLFhqGOV3pGN4FhaIefPAan7t1J4JIo=;
- b=X0OfiEGaXpeC4/XJyW1TAMhiRvbQz1Bd1OSUNxakSnfV8rby83taSZY1EQ/2tXQc4W4Vbx
- 0qoKBtPl95h+IND/JVoAR8dflpqE1ySmbL7QjoZClwFOrNdywjvLhYGulwqhXxi8ZloCHB
- ymrKbetHPKU7DB6+FsUUL/UtdBg8k1o=
-Received: from mimecast-mx02.redhat.com (mx-ext.redhat.com [66.187.233.73])
- by relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-112-s5ILbKg1Plmul0ahAqJqTg-1; Tue,
- 14 Nov 2023 11:44:59 -0500
-X-MC-Unique: s5ILbKg1Plmul0ahAqJqTg-1
-Received: from smtp.corp.redhat.com (int-mx03.intmail.prod.int.rdu2.redhat.com
- [10.11.54.3])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mimecast-mx02.redhat.com (Postfix) with ESMTPS id EB1751C068C6;
- Tue, 14 Nov 2023 16:44:58 +0000 (UTC)
-Received: from osteffen-laptop.redhat.com (unknown [10.39.192.148])
- by smtp.corp.redhat.com (Postfix) with ESMTP id 056C31121306;
- Tue, 14 Nov 2023 16:44:57 +0000 (UTC)
-From: Oliver Steffen <osteffen@redhat.com>
-To: grub-devel@gnu.org
-Cc: Daniel Axtens <dja@axtens.net>, Daniel Kiper <dkiper@net-space.pl>,
- Vladimir Serbinenko <phcoder@gmail.com>,
- Tobias Powalowski <tobias.powalowski@googlemail.com>,
- Oliver Steffen <osteffen@redhat.com>
-Subject: [PATCH 1/2] Allow explicit module dependencies
-Date: Tue, 14 Nov 2023 17:44:52 +0100
-Message-ID: <20231114164453.374438-2-osteffen@redhat.com>
-In-Reply-To: <20231114164453.374438-1-osteffen@redhat.com>
-References: <20231114164453.374438-1-osteffen@redhat.com>
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1r2y32-00062p-Lk
+ for grub-devel@gnu.org; Tue, 14 Nov 2023 13:22:04 -0500
+Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1r2y30-0004CW-UN
+ for grub-devel@gnu.org; Tue, 14 Nov 2023 13:22:04 -0500
+Received: by mail-pj1-x1031.google.com with SMTP id
+ 98e67ed59e1d1-28120aa1c24so4917176a91.0
+ for <grub-devel@gnu.org>; Tue, 14 Nov 2023 10:22:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1699986121; x=1700590921; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=UkLIiFUD4Zls1fjoFQCnt3yDxLFTuuRdh4Wn0Ut5IUs=;
+ b=WzTQo1m7Y7sIlV+0pJ48/kiJyT0BXkb05qgpC1c3VypBME2DA/+LRPDs8uwM50MMMk
+ zIDYA7kl+KSQo1L4UIDakQ8RgOiXl4+Ask3J25StqllntIcH3IMQt8AR+OO2jNjPSE8g
+ TmgjjWXXIr9w7sZFF8+wJ3wwG1k66q0ErQDILauahpik9qOdHcaTOneyAqiBbAbFT+F0
+ unTEvHD5vxp4dQzI63Cx/cvfwipIcffvW/oEYuAloebs+Yvzem8CNBtyOLCvmCsQ2tln
+ YIDlbNOK4nlUpEYkUl1Q1MQgr7o4hGnCk3sKxV1+CD1jTfhiXI4+JVQ7RQ1pmWawO0Pz
+ VhVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1699986121; x=1700590921;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=UkLIiFUD4Zls1fjoFQCnt3yDxLFTuuRdh4Wn0Ut5IUs=;
+ b=Cu+ns1Z5mMhL6kcWLzi3KR06ndBfxHSR9ZUEa4hs63OofNEmRMneuQf+GufqSClrAT
+ rwD3jxbMlYMhl7+hoFkZ3chlN2LQrqGIrEVhslL4TBb6LLiUsUkSJxkPHEFnn6qOTVck
+ 2GMQ5ep2q/SFC4vbY8FG6ghiqPu3RuWyiJxIuEh+e9eQOySiukvtSQVlFYfHK6gKdobO
+ YCwM+ByKRsI+DPJJcO2g7s8KSa8uaEloHYbxhok1IqpOZsTV8J8ipjXfdxlHUSGo5cnv
+ an/aIF1iPbt9g2gyO3WFNPBiOL54RVMqaAsfOC9QpG56DUSzA05pzCGtVS5rikqzYGRh
+ 2pVA==
+X-Gm-Message-State: AOJu0Yw7oFbj3z1M6z7o+qVbRooesGR71w312++IOki2HmT1O1rQ8Az0
+ /LJ/fFk60Kkag3AF3fsjZZ27e8PlbcV1twXdQcE=
+X-Google-Smtp-Source: AGHT+IFqIms8cZlM3pdD50JLmEoCELk/7hLnLyxbd8AS80CUK9JwJs+Mgcs6VZ/pGRRzi1ExYx/vhQERwHwaHd86pXs=
+X-Received: by 2002:a17:90a:188:b0:27d:c36:e12c with SMTP id
+ 8-20020a17090a018800b0027d0c36e12cmr8893518pjc.9.1699986120804; Tue, 14 Nov
+ 2023 10:22:00 -0800 (PST)
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.4.1 on 10.11.54.3
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=osteffen@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
+References: <20231114164453.374438-1-osteffen@redhat.com>
+In-Reply-To: <20231114164453.374438-1-osteffen@redhat.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Tue, 14 Nov 2023 19:21:49 +0100
+Message-ID: <CAEaD8JPEj5PU3_vN9N5hZ2R7Ra39pCPevXCXx+YNE6pKaCAQXQ@mail.gmail.com>
+Subject: Re: [PATCH 0/2] Bli: fix hidden module dependency
+To: Oliver Steffen <osteffen@redhat.com>
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+ Daniel Axtens <dja@axtens.net>, Daniel Kiper <dkiper@net-space.pl>,
+ Tobias Powalowski <tobias.powalowski@googlemail.com>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1031;
+ envelope-from=phcoder@gmail.com; helo=mail-pj1-x1031.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -82,51 +83,115 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============8708178997947052317=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-VGhlIGJ1aWxkIHN5c3RlbSBkZWR1Y2VzIGludGVyLW1vZHVsZSBkZXBlbmRlbmNpZXMgZnJvbSB0
-aGUgc3ltYm9scwpyZXF1aXJlZCBhbmQgZXhwb3J0ZWQgYnkgdGhlIG1vZHVsZXMuIFRoaXMgd29y
-a3Mgd2VsbCwgZXhjZXB0IGZvciBzb21lCnJhcmUgY2FzZXMgd2hlcmUgdGhlIGRlcGVuZGVuY3kg
-aXMgaW5kaXJlY3Qgb3IgaGlkZGVuLiBBIG1vZHVsZSBtaWdodApub3QgbWFrZSB1c2Ugb2YgYW55
-IGZ1bmN0aW9uIG9mIHNvbWUgb3RoZXIgbW9kdWxlLCBidXQgc3RpbGwgZXhwZWN0IGl0cwpmdW5j
-dGlvbmFsaXR5IHRvIGJlIGF2YWlsYWJsZSB0byBHcnViLgoKVG8gc29sdmUgdGhpcywgaW50cm9k
-dWNlIGEgbmV3IGZpbGUgKGN1cnJlbnRseSBlbXB0eSkgY2FsbGVkCmV4cGxpY2l0X2RlcGRlbmRl
-bmNpZXMubHN0IHRvIHRyYWNrIHRoZXNlIGNhc2VzIG1hbnVhbGx5LiBUaGlzIGZpbGUgZ2V0cwpw
-cm9jZXNzZWQgaW4gdGhlIHNhbWUgd2F5IGFzIHRoZSAoYXV0b21hdGljYWxseSBnZW5lcmF0ZWQp
-IHN5bWluZm8ubHN0LAptYWtpbmcgaXQgcG9zc2libGUgdG8gaW5qZWN0IGRhdGEgaW50byB0aGUg
-ZGVwZW5kZW5jeSByZXNvbHZlci4KCkFkZGl0aW9uYWxseSwgaW50cm9kdWNlIGEgbmV3IGtleXdv
-cmQgZm9yIHRoZSBzeW1pbmZvLmxzdCBzeW50YXg6CiJkZXBlbmRzIiBhbGxvd3Mgc3BlY2lmeWlu
-ZyBhIG1vZHVsZSBkZXBlbmRlbmN5IGRpcmVjdGx5OgoKICAgIGRlcGVuZHMgPG1vZHVsZT4gPGRl
-cGRlbmRlbmN5Pi4uLgoKU2lnbmVkLW9mZi1ieTogT2xpdmVyIFN0ZWZmZW4gPG9zdGVmZmVuQHJl
-ZGhhdC5jb20+Ci0tLQogZ3J1Yi1jb3JlL01ha2VmaWxlLmFtICAgICAgICAgICAgICAgfCA0ICsr
-LS0KIGdydWItY29yZS9leHBsaWNpdF9kZXBlbmRlbmNpZXMubHN0IHwgMAogZ3J1Yi1jb3JlL2dl
-bm1vZGRlcC5hd2sgICAgICAgICAgICAgfCA0ICsrKysKIDMgZmlsZXMgY2hhbmdlZCwgNiBpbnNl
-cnRpb25zKCspLCAyIGRlbGV0aW9ucygtKQogY3JlYXRlIG1vZGUgMTAwNjQ0IGdydWItY29yZS9l
-eHBsaWNpdF9kZXBlbmRlbmNpZXMubHN0CgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL01ha2VmaWxl
-LmFtIGIvZ3J1Yi1jb3JlL01ha2VmaWxlLmFtCmluZGV4IGYwY2IyZjJjYy4uOGMzYTdkODNiIDEw
-MDY0NAotLS0gYS9ncnViLWNvcmUvTWFrZWZpbGUuYW0KKysrIGIvZ3J1Yi1jb3JlL01ha2VmaWxl
-LmFtCkBAIC00NTIsOCArNDUyLDggQEAgY3J5cHRvLmxzdDogJChzcmNkaXIpL2xpYi9saWJnY3J5
-cHQtZ3J1Yi9jaXBoZXIvY3J5cHRvLmxzdAogcGxhdGZvcm1fREFUQSArPSBjcnlwdG8ubHN0CiBD
-TEVBTkZJTEVTICs9IGNyeXB0by5sc3QKIAotc3ltaW5mby5sc3Q6IGdlbnN5bWluZm8uc2gga2Vy
-bmVsX3N5bXMubHN0ICQoTU9EVUxFX0ZJTEVTKQotCWNhdCBrZXJuZWxfc3ltcy5sc3QgPiAkQC5u
-ZXcKK3N5bWluZm8ubHN0OiBnZW5zeW1pbmZvLnNoIGtlcm5lbF9zeW1zLmxzdCBleHBsaWNpdF9k
-ZXBlbmRlbmNpZXMubHN0ICQoTU9EVUxFX0ZJTEVTKQorCWNhdCBrZXJuZWxfc3ltcy5sc3QgZXhw
-bGljaXRfZGVwZW5kZW5jaWVzLmxzdCA+ICRALm5ldwogCWZvciBtIGluICQoTU9EVUxFX0ZJTEVT
-KTsgZG8gXAogCSAgc2ggJDwgJCRtID4+ICRALm5ldyB8fCBleGl0IDE7IFwKIAlkb25lCmRpZmYg
-LS1naXQgYS9ncnViLWNvcmUvZXhwbGljaXRfZGVwZW5kZW5jaWVzLmxzdCBiL2dydWItY29yZS9l
-eHBsaWNpdF9kZXBlbmRlbmNpZXMubHN0Cm5ldyBmaWxlIG1vZGUgMTAwNjQ0CmluZGV4IDAwMDAw
-MDAwMC4uZTY5ZGUyOWJiCmRpZmYgLS1naXQgYS9ncnViLWNvcmUvZ2VubW9kZGVwLmF3ayBiL2dy
-dWItY29yZS9nZW5tb2RkZXAuYXdrCmluZGV4IDI0NzQzNjM5Mi4uY2M5ODdhNTNhIDEwMDY0NAot
-LS0gYS9ncnViLWNvcmUvZ2VubW9kZGVwLmF3aworKysgYi9ncnViLWNvcmUvZ2VubW9kZGVwLmF3
-awpAQCAtMzEsNiArMzEsMTAgQEAgQkVHSU4gewogICAgICAgcHJpbnRmICIlcyBpbiAlcyBpcyBu
-b3QgZGVmaW5lZFxuIiwgJDMsICQyID4iL2Rldi9zdGRlcnIiOwogICAgICAgZXJyb3IrKzsKICAg
-ICB9CisgIH0gZWxzZSBpZiAoJDEgPT0gImRlcGVuZHMiKSB7CisgICAgZm9yIChpID0gMzsgaSA8
-PSBORjsgaSsrKSB7CisgICAgICBtb2R0YWJbJDJdID0gbW9kdGFiWyQyXSAiICIgJGk7CisgICAg
-fQogICB9CiAgIGVsc2UgewogICAgIHByaW50ZiAiZXJyb3I6ICV1OiB1bnJlY29nbml6ZWQgaW5w
-dXQgZm9ybWF0XG4iLCBOUiA+Ii9kZXYvc3RkZXJyIjsKLS0gCjIuNDEuMAoKCl9fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBs
-aXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0
-aW5mby9ncnViLWRldmVsCg==
+--===============8708178997947052317==
+Content-Type: multipart/alternative; boundary="000000000000da9130060a20dc71"
+
+--000000000000da9130060a20dc71
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+In general series looks good. Few comments:
+* I'm unsure about the name. It seems to suggest that people put the
+dependencies there by default while in fact it's the last place for it.
+Maybe extra_deps.lst?
+* EFI supports both GPT and msdos. GPT is a more common choice but I still
+think that a dependency on part_msdos is warranted
+* Please elaborate commit message as to why bli needs those mods rather
+than "not functions properly". Detail that it needs to identify partitions.
+
+
+Le mar. 14 nov. 2023, 17:45, Oliver Steffen <osteffen@redhat.com> a =C3=A9c=
+rit :
+
+> The bli module has a hidden/implicit dependency on the part_gpt module.
+> The part_gpt module has to be loaded before the bli module.
+> This dependency is not picked up automatically by the build system
+> because the bli module does not use any function of part_gpt. It just
+> expects Grub to be able to parse GPT formatted disks.
+>
+> This series introduces a mechanism that allows specifying module
+> dependencies explicitly in a new file called explicit_dependencies.lst.
+>
+> An explicit dependency is then added for the bli module on the part_gpt
+> module.
+>
+> Oliver Steffen (2):
+>   Allow explicit module dependencies
+>   bli: Add explicit dependency on the part_gpt module
+>
+>  grub-core/Makefile.am               | 4 ++--
+>  grub-core/explicit_dependencies.lst | 1 +
+>  grub-core/genmoddep.awk             | 4 ++++
+>  3 files changed, 7 insertions(+), 2 deletions(-)
+>  create mode 100644 grub-core/explicit_dependencies.lst
+>
+> --
+> 2.41.0
+>
+>
+
+--000000000000da9130060a20dc71
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div>In general series looks good. Few comments:<div dir=
+=3D"auto">* I&#39;m unsure about the name. It seems to suggest that people =
+put the dependencies there by default while in fact it&#39;s the last place=
+ for it. Maybe extra_deps.lst?</div><div dir=3D"auto">* EFI supports both G=
+PT and msdos. GPT is a more common choice but I still think that a dependen=
+cy on part_msdos is warranted=C2=A0</div><div dir=3D"auto">* Please elabora=
+te commit message as to why bli needs those mods rather than &quot;not func=
+tions properly&quot;. Detail that it needs to identify partitions.</div><br=
+><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">Le ma=
+r. 14 nov. 2023, 17:45, Oliver Steffen &lt;<a href=3D"mailto:osteffen@redha=
+t.com">osteffen@redhat.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote=
+ class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc soli=
+d;padding-left:1ex">The bli module has a hidden/implicit dependency on the =
+part_gpt module.<br>
+The part_gpt module has to be loaded before the bli module.<br>
+This dependency is not picked up automatically by the build system<br>
+because the bli module does not use any function of part_gpt. It just<br>
+expects Grub to be able to parse GPT formatted disks.<br>
+<br>
+This series introduces a mechanism that allows specifying module<br>
+dependencies explicitly in a new file called explicit_dependencies.lst.<br>
+<br>
+An explicit dependency is then added for the bli module on the part_gpt<br>
+module.<br>
+<br>
+Oliver Steffen (2):<br>
+=C2=A0 Allow explicit module dependencies<br>
+=C2=A0 bli: Add explicit dependency on the part_gpt module<br>
+<br>
+=C2=A0grub-core/Makefile.am=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0| 4 ++--<br>
+=C2=A0grub-core/explicit_dependencies.lst | 1 +<br>
+=C2=A0grub-core/genmoddep.awk=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0| 4 ++++<br>
+=C2=A03 files changed, 7 insertions(+), 2 deletions(-)<br>
+=C2=A0create mode 100644 grub-core/explicit_dependencies.lst<br>
+<br>
+-- <br>
+2.41.0<br>
+<br>
+</blockquote></div></div></div>
+
+--000000000000da9130060a20dc71--
+
+
+--===============8708178997947052317==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============8708178997947052317==--
+
