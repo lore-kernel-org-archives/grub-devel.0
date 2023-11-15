@@ -4,72 +4,89 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 5BF85C4332F
-	for <grub-devel@archiver.kernel.org>; Tue, 14 Nov 2023 18:22:35 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2C5E0C07548
+	for <grub-devel@archiver.kernel.org>; Wed, 15 Nov 2023 11:13:36 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1r2y34-000636-IN; Tue, 14 Nov 2023 13:22:06 -0500
+	id 1r3DpK-0004OC-6l; Wed, 15 Nov 2023 06:12:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1r2y32-00062p-Lk
- for grub-devel@gnu.org; Tue, 14 Nov 2023 13:22:04 -0500
-Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1r2y30-0004CW-UN
- for grub-devel@gnu.org; Tue, 14 Nov 2023 13:22:04 -0500
-Received: by mail-pj1-x1031.google.com with SMTP id
- 98e67ed59e1d1-28120aa1c24so4917176a91.0
- for <grub-devel@gnu.org>; Tue, 14 Nov 2023 10:22:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1699986121; x=1700590921; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=UkLIiFUD4Zls1fjoFQCnt3yDxLFTuuRdh4Wn0Ut5IUs=;
- b=WzTQo1m7Y7sIlV+0pJ48/kiJyT0BXkb05qgpC1c3VypBME2DA/+LRPDs8uwM50MMMk
- zIDYA7kl+KSQo1L4UIDakQ8RgOiXl4+Ask3J25StqllntIcH3IMQt8AR+OO2jNjPSE8g
- TmgjjWXXIr9w7sZFF8+wJ3wwG1k66q0ErQDILauahpik9qOdHcaTOneyAqiBbAbFT+F0
- unTEvHD5vxp4dQzI63Cx/cvfwipIcffvW/oEYuAloebs+Yvzem8CNBtyOLCvmCsQ2tln
- YIDlbNOK4nlUpEYkUl1Q1MQgr7o4hGnCk3sKxV1+CD1jTfhiXI4+JVQ7RQ1pmWawO0Pz
- VhVg==
+ (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
+ id 1r3DpH-0004Lc-41
+ for grub-devel@gnu.org; Wed, 15 Nov 2023 06:12:55 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
+ id 1r3DpC-0002Qy-KU
+ for grub-devel@gnu.org; Wed, 15 Nov 2023 06:12:54 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1700046768;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=7bJyIeiJlQPMumGJ4MGDW9VxUIxEHcKoNa6FzwYomyM=;
+ b=N/MPccwEvTbmu4+wLShGRU8DIFz5wHq7N17NasVT+I5Caagictfv7WPvz7Xo+lA4l46VA2
+ f91mhH5Hes69LkQQgD+5HUr/A5fFG4heGq92qmgbCi/Jh+cx8zKsdGWRtD5TEJLF7amjNj
+ oa33YH1IfK9VlKKzmAqNLMrLjC32Z/4=
+Received: from mail-lj1-f199.google.com (mail-lj1-f199.google.com
+ [209.85.208.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-589-_H2JArSCPViFONN5XZkfnQ-1; Wed, 15 Nov 2023 06:12:47 -0500
+X-MC-Unique: _H2JArSCPViFONN5XZkfnQ-1
+Received: by mail-lj1-f199.google.com with SMTP id
+ 38308e7fff4ca-2c83269c4ccso49645291fa.0
+ for <grub-devel@gnu.org>; Wed, 15 Nov 2023 03:12:46 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1699986121; x=1700590921;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=UkLIiFUD4Zls1fjoFQCnt3yDxLFTuuRdh4Wn0Ut5IUs=;
- b=Cu+ns1Z5mMhL6kcWLzi3KR06ndBfxHSR9ZUEa4hs63OofNEmRMneuQf+GufqSClrAT
- rwD3jxbMlYMhl7+hoFkZ3chlN2LQrqGIrEVhslL4TBb6LLiUsUkSJxkPHEFnn6qOTVck
- 2GMQ5ep2q/SFC4vbY8FG6ghiqPu3RuWyiJxIuEh+e9eQOySiukvtSQVlFYfHK6gKdobO
- YCwM+ByKRsI+DPJJcO2g7s8KSa8uaEloHYbxhok1IqpOZsTV8J8ipjXfdxlHUSGo5cnv
- an/aIF1iPbt9g2gyO3WFNPBiOL54RVMqaAsfOC9QpG56DUSzA05pzCGtVS5rikqzYGRh
- 2pVA==
-X-Gm-Message-State: AOJu0Yw7oFbj3z1M6z7o+qVbRooesGR71w312++IOki2HmT1O1rQ8Az0
- /LJ/fFk60Kkag3AF3fsjZZ27e8PlbcV1twXdQcE=
-X-Google-Smtp-Source: AGHT+IFqIms8cZlM3pdD50JLmEoCELk/7hLnLyxbd8AS80CUK9JwJs+Mgcs6VZ/pGRRzi1ExYx/vhQERwHwaHd86pXs=
-X-Received: by 2002:a17:90a:188:b0:27d:c36:e12c with SMTP id
- 8-20020a17090a018800b0027d0c36e12cmr8893518pjc.9.1699986120804; Tue, 14 Nov
- 2023 10:22:00 -0800 (PST)
+ d=1e100.net; s=20230601; t=1700046765; x=1700651565;
+ h=content-transfer-encoding:cc:to:subject:message-id:date:user-agent
+ :from:references:in-reply-to:mime-version:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to;
+ bh=7bJyIeiJlQPMumGJ4MGDW9VxUIxEHcKoNa6FzwYomyM=;
+ b=km4h/+5hWiooFw5ycAjFp0lAYyb+O3O+ZfFyEzjzPXW8Nai5y5pY0jTXLXBCyUf/6F
+ 0P0E6GKwJQLQFpkw9MHKH1RV3X35bblPuXb95SLV9SnJc7fzs2q8nyYVb8qLjQ/nL46w
+ IRAAXPyk005P7CviwlOVvUVfkfRjAF6v7DzKXZ2TTt4S2l2WL8QLfOpSgYryxPXz9sDL
+ bJkTVPvd4uVH5BdDLHZmYxv3m7YuA6UbBt8GgVevYXppGtjCK7y/RtfX6IqXRWFA+ce5
+ kmwR4MWM9/zcii5HzF6AfoF1GzBsDbSiMt3mWmmqmPdbeU2IYdW+ICrVY6c2AuzNOdFu
+ Esdg==
+X-Gm-Message-State: AOJu0YztM1HWVvjGqAtdE8/gc7JowZ+uQvCGMlITal1WpVepqUBmsQFj
+ +GlbTzGwzkKOaBK3lalDmpTy9XMY/rN/iwsKYEI9yZ14j07BLxWmABCQpuYbgWfIGvvyL99k6dY
+ cCKS2GlGDxyKzYUCHATYEdwIij+0=
+X-Received: by 2002:a05:651c:1214:b0:2c6:eea4:3cfb with SMTP id
+ i20-20020a05651c121400b002c6eea43cfbmr3863140lja.50.1700046765577; 
+ Wed, 15 Nov 2023 03:12:45 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IHYop+quwgfhdYHnD0HQBOPe5Hv8EtmYK/bv+T76crznMlgoV3HY42xlu/GeV4cbbsx3WoeUwE1B/7P1cdeiMo=
+X-Received: by 2002:a05:651c:1214:b0:2c6:eea4:3cfb with SMTP id
+ i20-20020a05651c121400b002c6eea43cfbmr3863118lja.50.1700046765180; Wed, 15
+ Nov 2023 03:12:45 -0800 (PST)
+Received: from 567203818698 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 15 Nov 2023 03:12:44 -0800
 MIME-Version: 1.0
+In-Reply-To: <CAEaD8JPEj5PU3_vN9N5hZ2R7Ra39pCPevXCXx+YNE6pKaCAQXQ@mail.gmail.com>
 References: <20231114164453.374438-1-osteffen@redhat.com>
-In-Reply-To: <20231114164453.374438-1-osteffen@redhat.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 14 Nov 2023 19:21:49 +0100
-Message-ID: <CAEaD8JPEj5PU3_vN9N5hZ2R7Ra39pCPevXCXx+YNE6pKaCAQXQ@mail.gmail.com>
+ <CAEaD8JPEj5PU3_vN9N5hZ2R7Ra39pCPevXCXx+YNE6pKaCAQXQ@mail.gmail.com>
+From: Oliver Steffen <osteffen@redhat.com>
+User-Agent: alot/0.8.1
+Date: Wed, 15 Nov 2023 03:12:44 -0800
+Message-ID: <CA+bRGFpyyMUkdyi4hCSmsV4qvoTMaNsrbZV72875iOLuR6PzGQ@mail.gmail.com>
 Subject: Re: [PATCH 0/2] Bli: fix hidden module dependency
-To: Oliver Steffen <osteffen@redhat.com>
+To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
 Cc: The development of GRUB 2 <grub-devel@gnu.org>,
  Daniel Axtens <dja@axtens.net>, Daniel Kiper <dkiper@net-space.pl>,
  Tobias Powalowski <tobias.powalowski@googlemail.com>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1031;
- envelope-from=phcoder@gmail.com; helo=mail-pj1-x1031.google.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=osteffen@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -83,115 +100,59 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============8708178997947052317=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============8708178997947052317==
-Content-Type: multipart/alternative; boundary="000000000000da9130060a20dc71"
-
---000000000000da9130060a20dc71
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-In general series looks good. Few comments:
-* I'm unsure about the name. It seems to suggest that people put the
-dependencies there by default while in fact it's the last place for it.
-Maybe extra_deps.lst?
-* EFI supports both GPT and msdos. GPT is a more common choice but I still
-think that a dependency on part_msdos is warranted
-* Please elaborate commit message as to why bli needs those mods rather
-than "not functions properly". Detail that it needs to identify partitions.
-
-
-Le mar. 14 nov. 2023, 17:45, Oliver Steffen <osteffen@redhat.com> a =C3=A9c=
-rit :
-
-> The bli module has a hidden/implicit dependency on the part_gpt module.
-> The part_gpt module has to be loaded before the bli module.
-> This dependency is not picked up automatically by the build system
-> because the bli module does not use any function of part_gpt. It just
-> expects Grub to be able to parse GPT formatted disks.
->
-> This series introduces a mechanism that allows specifying module
-> dependencies explicitly in a new file called explicit_dependencies.lst.
->
-> An explicit dependency is then added for the bli module on the part_gpt
-> module.
->
-> Oliver Steffen (2):
->   Allow explicit module dependencies
->   bli: Add explicit dependency on the part_gpt module
->
->  grub-core/Makefile.am               | 4 ++--
->  grub-core/explicit_dependencies.lst | 1 +
->  grub-core/genmoddep.awk             | 4 ++++
->  3 files changed, 7 insertions(+), 2 deletions(-)
->  create mode 100644 grub-core/explicit_dependencies.lst
->
-> --
-> 2.41.0
->
->
-
---000000000000da9130060a20dc71
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div>In general series looks good. Few comments:<div dir=
-=3D"auto">* I&#39;m unsure about the name. It seems to suggest that people =
-put the dependencies there by default while in fact it&#39;s the last place=
- for it. Maybe extra_deps.lst?</div><div dir=3D"auto">* EFI supports both G=
-PT and msdos. GPT is a more common choice but I still think that a dependen=
-cy on part_msdos is warranted=C2=A0</div><div dir=3D"auto">* Please elabora=
-te commit message as to why bli needs those mods rather than &quot;not func=
-tions properly&quot;. Detail that it needs to identify partitions.</div><br=
-><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">Le ma=
-r. 14 nov. 2023, 17:45, Oliver Steffen &lt;<a href=3D"mailto:osteffen@redha=
-t.com">osteffen@redhat.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote=
- class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc soli=
-d;padding-left:1ex">The bli module has a hidden/implicit dependency on the =
-part_gpt module.<br>
-The part_gpt module has to be loaded before the bli module.<br>
-This dependency is not picked up automatically by the build system<br>
-because the bli module does not use any function of part_gpt. It just<br>
-expects Grub to be able to parse GPT formatted disks.<br>
-<br>
-This series introduces a mechanism that allows specifying module<br>
-dependencies explicitly in a new file called explicit_dependencies.lst.<br>
-<br>
-An explicit dependency is then added for the bli module on the part_gpt<br>
-module.<br>
-<br>
-Oliver Steffen (2):<br>
-=C2=A0 Allow explicit module dependencies<br>
-=C2=A0 bli: Add explicit dependency on the part_gpt module<br>
-<br>
-=C2=A0grub-core/Makefile.am=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0| 4 ++--<br>
-=C2=A0grub-core/explicit_dependencies.lst | 1 +<br>
-=C2=A0grub-core/genmoddep.awk=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0| 4 ++++<br>
-=C2=A03 files changed, 7 insertions(+), 2 deletions(-)<br>
-=C2=A0create mode 100644 grub-core/explicit_dependencies.lst<br>
-<br>
--- <br>
-2.41.0<br>
-<br>
-</blockquote></div></div></div>
-
---000000000000da9130060a20dc71--
-
-
---===============8708178997947052317==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============8708178997947052317==--
-
+UXVvdGluZyBWbGFkaW1pciAncGhjb2RlcicgU2VyYmluZW5rbyAoMjAyMy0xMS0xNCAxOToyMTo0
+OSkKPiBJbiBnZW5lcmFsIHNlcmllcyBsb29rcyBnb29kLiBGZXcgY29tbWVudHM6Cj4gKiBJJ20g
+dW5zdXJlIGFib3V0IHRoZSBuYW1lLiBJdCBzZWVtcyB0byBzdWdnZXN0IHRoYXQgcGVvcGxlIHB1
+dCB0aGUKPiBkZXBlbmRlbmNpZXMgdGhlcmUgYnkgZGVmYXVsdCB3aGlsZSBpbiBmYWN0IGl0J3Mg
+dGhlIGxhc3QgcGxhY2UgZm9yIGl0LiBNYXliZQo+IGV4dHJhX2RlcHMubHN0Pwo+ClNvdW5kcyBn
+b29kIHRvIG1lLgoKQXJlIHdlIG9rIHdpdGggdGhlICcubHN0JyBleHRlbnNpb24/IEZpbGVzIG9m
+IHRoaXMgdHlwZSBhcmUgbGlzdGVkIGluCi5naXRpZ25vcmUgYW5kIHRoaXMgd291bGQgYmUgYW4g
+ZXhjZXB0aW9uLgoKPiAqIEVGSSBzdXBwb3J0cyBib3RoIEdQVCBhbmQgbXNkb3MuIEdQVCBpcyBh
+IG1vcmUgY29tbW9uIGNob2ljZSBidXQgSSBzdGlsbAo+IHRoaW5rIHRoYXQgYSBkZXBlbmRlbmN5
+IG9uIHBhcnRfbXNkb3MgaXMgd2FycmFudGVkCgpibGkgZG9lcyBub3QgbWFrZSB1c2Ugb2YgbXNk
+b3MgcGFydGl0aW9ucy4gSXQgaWdub3JlcyB0aGVtLgoKYmxpIGltcGxlbWVudHMgYSBzbWFsbCBw
+YXJ0IG9mIHRoZSBCb290IExvYWRlciBJbnRlcmZhY2Ugc3BlYyBbMV0sIGJ5CnNldHRpbmcgc29t
+ZSBFRkkgdmFyaWFibGVzIHRoYXQgYXJlIGxhdGVyIGNvbnN1bWVkIGJ5IHN5c3RlbWQuIE9uZSBv
+Zgp0aGVtIGNvbnRhaW5zIHRoZSBHUFQgVVVJRCBvZiB0aGUgRVNQL3RoZSBwYXJ0aXRpb24gdXNl
+ZCBkdXJpbmcgYm9vdC4KVGhpcyBpcyBuZWVkZWQgdG8gbWFrZSBzeXN0ZW1kJ3MgcGFydGl0aW9u
+IGF1dG9kZXRlY3Rpb24gd29yayBbMiwzXS4gQWxsCm9mIHRoaXMgaXMgYnVpbGQgYXJvdW5kIEdQ
+VCBhbmQgdXNlcyB0aGUgVVVJRHMgb2YgR1BUbSBhbmQgZG9lcyBub3Qgd29yawp3aXRoIG1zZG9z
+IGZvcm1hdHRlZCBkaXNrcy4KClsxXSBodHRwczovL3N5c3RlbWQuaW8vQk9PVF9MT0FERVJfSU5U
+RVJGQUNFLwpbMl0gaHR0cHM6Ly93d3cuZnJlZWRlc2t0b3Aub3JnL3NvZnR3YXJlL3N5c3RlbWQv
+bWFuL3N5c3RlbWQtZ3B0LWF1dG8tZ2VuZXJhdG9yLmh0bWwKWzNdIGh0dHBzOi8vdWFwaS1ncm91
+cC5vcmcvc3BlY2lmaWNhdGlvbnMvc3BlY3MvZGlzY292ZXJhYmxlX3BhcnRpdGlvbnNfc3BlY2lm
+aWNhdGlvbgoKPiAqIFBsZWFzZSBlbGFib3JhdGUgY29tbWl0IG1lc3NhZ2UgYXMgdG8gd2h5IGJs
+aSBuZWVkcyB0aG9zZSBtb2RzIHJhdGhlciB0aGFuCj4gIm5vdCBmdW5jdGlvbnMgcHJvcGVybHki
+LiBEZXRhaWwgdGhhdCBpdCBuZWVkcyB0byBpZGVudGlmeSBwYXJ0aXRpb25zLgoKSSBjYW4gZG8g
+dGhhdC4KYmxpIHRyaWVzIHRvIHJlYWQgdGhlIFVVSUQgb2YgdGhlIEVTUC90aGUgcGFydGl0aW9u
+IEdydWIgd2FzIGxvYWRlZApmcm9tLiBJZiB0aGF0IGlzIG5vdCBHUFQgb3Igb3RoZXJ3aXNlIG5v
+dCByZWFjaGFibGUsIHRoZW4gaXQgZG9lcyBub3QKc2V0IHRoZSBjb3JyZXNwb25kaW5nIEVGSSB2
+YXJpYWJsZSwgYnV0IGMKCj4gTGUgbWFyLiAxNCBub3YuIDIwMjMsIDE3OjQ1LCBPbGl2ZXIgU3Rl
+ZmZlbiA8b3N0ZWZmZW5AcmVkaGF0LmNvbT4gYSDDqWNyaXTCoDoKPgo+ICAgICBUaGUgYmxpIG1v
+ZHVsZSBoYXMgYSBoaWRkZW4vaW1wbGljaXQgZGVwZW5kZW5jeSBvbiB0aGUgcGFydF9ncHQgbW9k
+dWxlLgo+ICAgICBUaGUgcGFydF9ncHQgbW9kdWxlIGhhcyB0byBiZSBsb2FkZWQgYmVmb3JlIHRo
+ZSBibGkgbW9kdWxlLgo+ICAgICBUaGlzIGRlcGVuZGVuY3kgaXMgbm90IHBpY2tlZCB1cCBhdXRv
+bWF0aWNhbGx5IGJ5IHRoZSBidWlsZCBzeXN0ZW0KPiAgICAgYmVjYXVzZSB0aGUgYmxpIG1vZHVs
+ZSBkb2VzIG5vdCB1c2UgYW55IGZ1bmN0aW9uIG9mIHBhcnRfZ3B0LiBJdCBqdXN0Cj4gICAgIGV4
+cGVjdHMgR3J1YiB0byBiZSBhYmxlIHRvIHBhcnNlIEdQVCBmb3JtYXR0ZWQgZGlza3MuCj4KPiAg
+ICAgVGhpcyBzZXJpZXMgaW50cm9kdWNlcyBhIG1lY2hhbmlzbSB0aGF0IGFsbG93cyBzcGVjaWZ5
+aW5nIG1vZHVsZQo+ICAgICBkZXBlbmRlbmNpZXMgZXhwbGljaXRseSBpbiBhIG5ldyBmaWxlIGNh
+bGxlZCBleHBsaWNpdF9kZXBlbmRlbmNpZXMubHN0Lgo+Cj4gICAgIEFuIGV4cGxpY2l0IGRlcGVu
+ZGVuY3kgaXMgdGhlbiBhZGRlZCBmb3IgdGhlIGJsaSBtb2R1bGUgb24gdGhlIHBhcnRfZ3B0Cj4g
+ICAgIG1vZHVsZS4KPgo+ICAgICBPbGl2ZXIgU3RlZmZlbiAoMik6Cj4gICAgIMKgIEFsbG93IGV4
+cGxpY2l0IG1vZHVsZSBkZXBlbmRlbmNpZXMKPiAgICAgwqAgYmxpOiBBZGQgZXhwbGljaXQgZGVw
+ZW5kZW5jeSBvbiB0aGUgcGFydF9ncHQgbW9kdWxlCj4KPiAgICAgwqBncnViLWNvcmUvTWFrZWZp
+bGUuYW3CoCDCoCDCoCDCoCDCoCDCoCDCoCDCoHwgNCArKy0tCj4gICAgIMKgZ3J1Yi1jb3JlL2V4
+cGxpY2l0X2RlcGVuZGVuY2llcy5sc3QgfCAxICsKPiAgICAgwqBncnViLWNvcmUvZ2VubW9kZGVw
+LmF3a8KgIMKgIMKgIMKgIMKgIMKgIMKgfCA0ICsrKysKPiAgICAgwqAzIGZpbGVzIGNoYW5nZWQs
+IDcgaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkKPiAgICAgwqBjcmVhdGUgbW9kZSAxMDA2
+NDQgZ3J1Yi1jb3JlL2V4cGxpY2l0X2RlcGVuZGVuY2llcy5sc3QKPgo+ICAgICAtLQo+ICAgICAy
+LjQxLjAKPgo+CgpUaGFuayB5b3UgZm9yIHRoZSBjb21tZW50cyEKCk9saXZlcgoKCl9fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGlu
+ZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9s
+aXN0aW5mby9ncnViLWRldmVsCg==
