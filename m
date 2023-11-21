@@ -4,41 +4,42 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id C1C61C61D90
-	for <grub-devel@archiver.kernel.org>; Tue, 21 Nov 2023 15:49:28 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id D73EFC61D85
+	for <grub-devel@archiver.kernel.org>; Tue, 21 Nov 2023 15:51:32 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1r5Szm-0006ie-Nn; Tue, 21 Nov 2023 10:49:02 -0500
+	id 1r5T1g-0007lg-SJ; Tue, 21 Nov 2023 10:51:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1r5Szk-0006iP-Lp
- for grub-devel@gnu.org; Tue, 21 Nov 2023 10:49:00 -0500
+ id 1r5T1f-0007kk-4d
+ for grub-devel@gnu.org; Tue, 21 Nov 2023 10:50:59 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1r5Szj-0000sc-9q
- for grub-devel@gnu.org; Tue, 21 Nov 2023 10:49:00 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:44636 "EHLO
+ id 1r5T1d-0000sc-Tj
+ for grub-devel@gnu.org; Tue, 21 Nov 2023 10:50:58 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:44646 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2208612AbjKUPs4 (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 21 Nov 2023 16:48:56 +0100
+ id S2208612AbjKUPu5 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 21 Nov 2023 16:50:57 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 21 Nov 2023 16:48:55 +0100
+Date: Tue, 21 Nov 2023 16:50:56 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Stefan Berger <stefanb@linux.ibm.com>
 Cc: grub-devel@gnu.org, hbathini@linux.ibm.com, pavrampu@in.ibm.com,
  mpe@ellerman.id.au, cpscherr@us.ibm.com, mahesh@linux.ibm.com,
  sourabhjain@linux.ibm.com, avnish.chouhan@ibm.com
-Subject: Re: [PATCH v6 09/10] kern/ieee1275/init: ppc64: Fix a comment
-Message-ID: <20231121154855.jwras3nfmicatarm@tomti.i.net-space.pl>
+Subject: Re: [PATCH v6 10/10] kern/ieee1275/init: ppc64: Display
+ upper_mem_limit for debugging
+Message-ID: <20231121155056.bjzizlnqjsbmwvbm@tomti.i.net-space.pl>
 References: <20231120145007.2428394-1-stefanb@linux.ibm.com>
- <20231120145007.2428394-10-stefanb@linux.ibm.com>
+ <20231120145007.2428394-11-stefanb@linux.ibm.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20231120145007.2428394-10-stefanb@linux.ibm.com>
+In-Reply-To: <20231120145007.2428394-11-stefanb@linux.ibm.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -65,9 +66,12 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBOb3YgMjAsIDIwMjMgYXQgMDk6NTA6MDZBTSAtMDUwMCwgU3RlZmFuIEJlcmdlciB3
-cm90ZToKPiBTaWduZWQtb2ZmLWJ5OiBTdGVmYW4gQmVyZ2VyIDxzdGVmYW5iQGxpbnV4LmlibS5j
-b20+CgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3JhY2xlLmNvbT4K
-CkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18K
-R3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMu
-Z251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+T24gTW9uLCBOb3YgMjAsIDIwMjMgYXQgMDk6NTA6MDdBTSAtMDUwMCwgU3RlZmFuIEJlcmdlciB3
+cm90ZToKPiBEaXNwbGF5IHVwcGVyX21lbV9saW1pdCBhbmQgaXRzIHJvdW5kZWQtZG93biB2YWx1
+ZSBpbiBNaUIuCj4KPiBTaWduZWQtb2ZmLWJ5OiBTdGVmYW4gQmVyZ2VyIDxzdGVmYW5iQGxpbnV4
+LmlibS5jb20+CgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3JhY2xl
+LmNvbT4KCkkgd2lsbCBwdXNoIHRoaXMgcGF0Y2ggc2V0IHRvZ2V0aGVyIHdpdGggb3RoZXIgcGF0
+Y2hlcyB0aGlzIHdlZWsuCgpUaGFua3MsCgpEYW5pZWwKCl9fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2
+ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRl
+dmVsCg==
