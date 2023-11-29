@@ -4,39 +4,40 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id EA072C4167B
-	for <grub-devel@archiver.kernel.org>; Wed, 29 Nov 2023 19:27:48 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 9FB5FC4167B
+	for <grub-devel@archiver.kernel.org>; Wed, 29 Nov 2023 19:34:56 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1r8QDW-0005KZ-TJ; Wed, 29 Nov 2023 14:27:26 -0500
+	id 1r8QKL-0006Rv-0T; Wed, 29 Nov 2023 14:34:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1r8QDV-0005KH-4B
- for grub-devel@gnu.org; Wed, 29 Nov 2023 14:27:25 -0500
+ id 1r8QKI-0006Rj-HN
+ for grub-devel@gnu.org; Wed, 29 Nov 2023 14:34:26 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1r8QDT-0006Zn-PS
- for grub-devel@gnu.org; Wed, 29 Nov 2023 14:27:24 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:46312 "EHLO
+ id 1r8QKG-0007o0-W8
+ for grub-devel@gnu.org; Wed, 29 Nov 2023 14:34:26 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:46342 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2209459AbjK2T1X (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 29 Nov 2023 20:27:23 +0100
+ id S344289AbjK2TeW (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 29 Nov 2023 20:34:22 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 29 Nov 2023 20:27:21 +0100
+Date: Wed, 29 Nov 2023 20:34:21 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Mate Kukri <mate.kukri@canonical.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v4] grub-install: Delay copying files to {grubdir,
- platdir} after install_device was validated.
-Message-ID: <20231129192721.jam4kuzzbdu4jaf7@tomti.i.net-space.pl>
-References: <20231124083256.4140789-1-mate.kukri@canonical.com>
+To: Julian Andres Klode <julian.klode@canonical.com>
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
+ Michael Chang <mchang@suse.com>
+Subject: Re: [PATCH v2] efi: Set shim_lock_enabled even if validation is
+ disabled
+Message-ID: <20231129193421.ezcldu7zzgzzgdnx@tomti.i.net-space.pl>
+References: <20231121170959.520297-1-julian.klode@canonical.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20231124083256.4140789-1-mate.kukri@canonical.com>
+In-Reply-To: <20231121170959.520297-1-julian.klode@canonical.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -63,17 +64,19 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gRnJpLCBOb3YgMjQsIDIwMjMgYXQgMDg6MzI6NTdBTSArMDAwMCwgTWF0ZSBLdWtyaSB3cm90
-ZToKPiBQcmV2aW91c2x5IGdydWItaW5zdGFsbCBjb3BpZWQgbW9kdWxlcyB0byBncnViZGlyIGJl
-Zm9yZSBkb2luZyBhbnkgdmFsaWRhdGlvbiBvbgo+IHRoZSBpbnN0YWxsX2RldmljZS4KPgo+IFdo
-ZW4gZ3J1Yi1pbnN0YWxsIHdhcyBjYWxsZWQgd2l0aCBhbiBpbnZhbGlkIGluc3RhbGxfZGV2aWNl
-LCBtb2R1bGVzCj4gd2VyZSBhbHJlYWR5IGNvcGllZCB0byAvYm9vdCBiZWZvcmUgaXQgZm91bmQg
-b3V0IGFuZCB3YXMgZm9yY2VkIHRvIHJlbHkKPiBvbiBhdGV4aXQgcm9sbGJhY2suCj4KPiBUaGlz
-IHBhdGNoIGRlbGF5cyBjb3B5aW5nIHRoZSBtb2R1bGVzIGFmdGVyIGF0IGxlYXN0IHNvbWUgaW5z
-dGFsbF9kZXZpY2UKPiB2YWxpZGF0aW9uIHdhcyBkb25lLCBhbmQgdGh1cyByZWR1Y2VzIHJlbGlh
-bmNlIG9uIHN1Y2Nlc3NmdWwgcm9sbGJhY2suCj4KPiBTaWduZWQtb2ZmLWJ5OiBNYXRlIEt1a3Jp
-IDxtYXRlLmt1a3JpQGNhbm9uaWNhbC5jb20+CgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxk
-YW5pZWwua2lwZXJAb3JhY2xlLmNvbT4KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZl
-bEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2
-ZWwK
+T24gVHVlLCBOb3YgMjEsIDIwMjMgYXQgMDY6MDk6NTlQTSArMDEwMCwgSnVsaWFuIEFuZHJlcyBL
+bG9kZSB3cm90ZToKPiBJZiB2YWxpZGF0aW9uIGhhcyBiZWVuIGRpc2FibGVkIHZpYSBNb2tTYlN0
+YXRlLCBzZWN1cmUgYm9vdCBvbiB0aGUKPiBmaXJtd2FyZSBpcyBzdGlsbCBlbmFibGVkLCBhbmQg
+dGhlIGtlcm5lbCBmYWlscyB0byBib290Lgo+Cj4gVGhpcyBpcyBhIGJpdCBoYWNreSwgYmVjYXVz
+ZSBzaGltX2xvY2sgaXMgbm90ICpmdWxseSogZW5hYmxlZCwgYnV0Cj4gaXQgdHJpZ2dlcnMgdGhl
+IHJpZ2h0IGNvZGUgcGF0aHMuCj4KPiBVbHRpbWF0ZWx5LCBhbGwgdGhpcyB3aWxsIGJlIHJlc29s
+dmVkIGJ5IHNoaW0gZ2FpbmluZyBpdCdzIG93biBpbWFnZQo+IGxvYWRpbmcgYW5kIHN0YXJ0aW5n
+IHByb3RvY29sLCBzbyB0aGlzIGlzIG1vcmUgYSB0ZW1wb3Jhcnkgd29ya2Fyb3VuZC4KPgo+IEZp
+eGVzOiA2NDI1YzEyY2QgKGVmaTogRmFsbGJhY2sgdG8gbGVnYWN5IG1vZGUgaWYgc2hpbSBpcyBs
+b2FkZWQgb24geDg2IGFyY2hzKQo+Cj4gQ2M6IFBldGVyIEpvbmVzIDxwam9uZXNAcmVkaGF0LmNv
+bT4KPiBDYzogTWljaGFlbCBDaGFuZyA8bWNoYW5nQHN1c2UuY29tPgo+IFNpZ25lZC1vZmYtYnk6
+IEp1bGlhbiBBbmRyZXMgS2xvZGUgPGp1bGlhbi5rbG9kZUBjYW5vbmljYWwuY29tPgoKUmV2aWV3
+ZWQtYnk6IERhbmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwg
+bWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFp
+bG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
