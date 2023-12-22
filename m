@@ -4,87 +4,45 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 04BD2C41535
-	for <grub-devel@archiver.kernel.org>; Fri, 22 Dec 2023 06:46:47 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 529EBC41535
+	for <grub-devel@archiver.kernel.org>; Fri, 22 Dec 2023 14:19:17 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1rGZIN-00027z-BZ; Fri, 22 Dec 2023 01:46:07 -0500
+	id 1rGgMY-0004l8-Au; Fri, 22 Dec 2023 09:18:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1rGZIK-00027i-13
- for grub-devel@gnu.org; Fri, 22 Dec 2023 01:46:05 -0500
-Received: from mail-ed1-x530.google.com ([2a00:1450:4864:20::530])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1rGZII-0001Kw-Iq
- for grub-devel@gnu.org; Fri, 22 Dec 2023 01:46:03 -0500
-Received: by mail-ed1-x530.google.com with SMTP id
- 4fb4d7f45d1cf-5534abbc637so1778442a12.0
- for <grub-devel@gnu.org>; Thu, 21 Dec 2023 22:46:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1703227560; x=1703832360; darn=gnu.org;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date:from:to:cc
- :subject:date:message-id:reply-to;
- bh=NKrqBbw16y76iRSbgFCAD/E8kqxDqy261I5x+izNeig=;
- b=HWHpaiVB2v9fcgFO5bbozj7sg/wVxZmK9K1zQOyVvXcTq1u47Qd3Bw5DtNYJj7kO9i
- 1WKCQEJfuaIpVDXt1XFMAUR8omq+29VU1pNx8VpXKB96xbVqF/WRmacsgN73tLeIEDvz
- L7ayVVWFj0UB6d4cy4IVGN0MIMyA6x+FsMCRVhBCenqvn0vDYJ6+Gol8EQY8lRa1DFpi
- tI8l4oTGeOO7ealJQbsBvIjVcmLstGAnyA7vpUCcUWTKY25bP9ZK51t+TLoBvSTsfNN+
- 96Ef6tB5KU4w9fUA/eLSDJbJVLtwKYt01IMf2815K6NB1+612+hrQMpdLpF0mlGlBN8r
- +h/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1703227560; x=1703832360;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=NKrqBbw16y76iRSbgFCAD/E8kqxDqy261I5x+izNeig=;
- b=YWHjqHpIJ2KkHgTAlNULKPfQnk8+hYSzsZbuitm//fghNrU5uvyLwxCdjYNrhhBwX4
- ABD42QyZIH/UovrTEhfq8XK+VAs0rlrSwDWwP8pt0xQxzhgCDxMiWHqWCgpabSqWuLg2
- XmwN2Qa7Rj9DlNLwwGqJC1SBJrxflQ3pnlbyhnXzR/RcGMMgHSMy6x3IIi47fH4Yr/Jv
- eIBxG4DgRLJ7rqaIrdoAQoQ/MEiC0fBHia4FJu0xAOF2VRlST2DHTuZNU8jVcvhUgecm
- 8QvDM/XueTA13VNLhYOfY3AyYBU0lXkO6B094XRpn2BH3ZkIsPlVAU0lUdf1Bm5wCpOm
- Jk8Q==
-X-Gm-Message-State: AOJu0YxPBfCQdJayXP2vhklkGwaijAwywwBi+ytCtvDllOoTRYSZib3E
- wALiegPcCO9vZrSqpLZrSXauNjLtwNIiRw==
-X-Google-Smtp-Source: AGHT+IFJbfoeHd/YB6jPO0SwQVCMz4McTbw5JQCNMtQmXOrWORb9RJbaPG6U8P6VinXipMrsFXgK8Q==
-X-Received: by 2002:a17:906:5186:b0:a26:a631:f552 with SMTP id
- y6-20020a170906518600b00a26a631f552mr527283ejk.36.1703227560191; 
- Thu, 21 Dec 2023 22:46:00 -0800 (PST)
-Received: from dj3ntoo (70.sub-97-147-62.myvzw.com. [97.147.62.70])
- by smtp.gmail.com with ESMTPSA id
- e2-20020a170906374200b00a1d2b0d4500sm1750442ejc.168.2023.12.21.22.45.57
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 21 Dec 2023 22:45:59 -0800 (PST)
-Date: Fri, 22 Dec 2023 00:45:53 -0600
-From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
-To: Oliver Steffen <osteffen@redhat.com>
-Cc: Olaf Hering <olaf@aepfle.de>,
- The development of GNU GRUB <grub-devel@gnu.org>,
- dkiper@net-space.pl, mate.kukri@canonical.com
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1rGgMW-0004ku-Np
+ for grub-devel@gnu.org; Fri, 22 Dec 2023 09:18:52 -0500
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1rGgMU-0006EE-GD
+ for grub-devel@gnu.org; Fri, 22 Dec 2023 09:18:52 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:37784 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2208988AbjLVOSp (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 22 Dec 2023 15:18:45 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Fri, 22 Dec 2023 15:18:44 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: grub-devel@gnu.org, osteffen@redhat.com, mate.kukri@canonical.com
 Subject: Re: [PATCH] build: Include grub-core/extra_deps.lst in dist
-Message-ID: <ZYUwoR5PHYCiKBuy@dj3ntoo>
-Mail-Followup-To: Oliver Steffen <osteffen@redhat.com>,
- Olaf Hering <olaf@aepfle.de>,
- The development of GNU GRUB <grub-devel@gnu.org>,
- dkiper@net-space.pl, mate.kukri@canonical.com
-References: <ZYPmj-z84DpRk7OQ@dj3ntoo> <20231221101224.61f9121f.olaf@aepfle.de>
- <CA+bRGFrTfMU9mi6oo4rob5AEsPszY8zta01R=ZqeQRN=t=waNw@mail.gmail.com>
- <20231221115049.62388c0b.olaf@aepfle.de>
- <CA+bRGFqF2M_W0D17DgaDDeVr_c1Utp49=LfiigspopcSXa79sw@mail.gmail.com>
+Message-ID: <20231222141844.okcmcog7yw4ayp3g@tomti.i.net-space.pl>
+References: <ZYPmj-z84DpRk7OQ@dj3ntoo>
 MIME-Version: 1.0
-In-Reply-To: <CA+bRGFqF2M_W0D17DgaDDeVr_c1Utp49=LfiigspopcSXa79sw@mail.gmail.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::530;
- envelope-from=xxc3ncoredxx@gmail.com; helo=mail-ed1-x530.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Content-Disposition: inline
+In-Reply-To: <ZYPmj-z84DpRk7OQ@dj3ntoo>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -98,67 +56,22 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============8731487717782435847=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-
---===============8731487717782435847==
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="VqHotEh7zxLyCNHa"
-Content-Disposition: inline
-
-
---VqHotEh7zxLyCNHa
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Thu, Dec 21, 2023 at 03:07:16 -0800, Oliver Steffen wrote:
-> Quoting Olaf Hering (2023-12-21 11:50:49)
-> > Thu, 21 Dec 2023 02:42:46 -0800 Oliver Steffen <osteffen@redhat.com>:
-> >
-> > > Although its name suggests that it is a generated file (.lst ending!),
-> > > extra_deps.lst is actually tracked in git and is not generated by the
-> > > build system.
-> >
-> > I think a simple "echo 'content' > extra_deps.lst" in a Makefile would =
-do.
-> >
-> I am fine with getting rid of this file. My intention was to track the
-> module dependencies in an obviuos place and not lose it in one of the
-> endless Makefiles.
->=20
-
-I wonder if adding machinery which allows you to explicitly declare
-module dependencies in Makefile.core.def would be the best move going
-forward.
-
-- Oskari
-
---VqHotEh7zxLyCNHa
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCZYUwmwAKCRCp8he9GGIf
-EVIzAQDiG+THZzcrDq/crxRJH/K7fpIFVPYwiIikA0pMXmD6RwEAkIfFbDK1cDG1
-BK9o5XqP0P33Dk/iUxxvqACKbgLluAo=
-=ZhrN
------END PGP SIGNATURE-----
-
---VqHotEh7zxLyCNHa--
-
-
---===============8731487717782435847==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============8731487717782435847==--
-
+T24gVGh1LCBEZWMgMjEsIDIwMjMgYXQgMDE6MTc6MzVBTSAtMDYwMCwgT3NrYXJpIFBpcmhvbmVu
+IHdyb3RlOgo+IEZpeGVzIGJ1aWxkIGZhaWx1cmUgZHVlIHRvIHRoZSBleHRyYV9kZXBzLmxzdCBm
+aWxlIG5vdCBleGlzdGluZyBpbiB0aGUKPiB0YXJiYWxsLiBGb3VuZCB3aGlsZSB0cnlpbmcgdG8g
+cGFja2FnZSBHUlVCIDIuMTIgZm9yIEdlbnRvby4KPgo+IG1ha2VbM106ICoqKiBObyBydWxlIHRv
+IG1ha2UgdGFyZ2V0ICcvdmFyL3RtcC9wb3J0YWdlL3N5cy1ib290L2dydWItMi4xMi93b3JrL2dy
+dWItMi4xMi9ncnViLWNvcmUvZXh0cmFfZGVwcy5sc3QnLCBuZWVkZWQgYnkgJ3N5bWluZm8ubHN0
+Jy4gIFN0b3AuCj4KPiBGaXhlczogODlmYmUwY2FjIChncnViLWNvcmUvTWFrZWZpbGUuYW06IE1h
+a2UgcGF0aCB0byBleHRyYV9kZXBzLmxzdCByZWxhdGl2ZSB0byAkKHRvcF9zcmNkaXIpL2dydWIt
+Y29yZSkKPiBGaXhlczogMTU0ZGNiMWFlIChidWlsZDogQWxsb3cgZXhwbGljaXQgbW9kdWxlIGRl
+cGVuZGVuY2llcykKPgo+IFNpZ25lZC1vZmYtYnk6IE9za2FyaSBQaXJob25lbiA8eHhjM25jb3Jl
+ZHh4QGdtYWlsLmNvbT4KClJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBv
+cmFjbGUuY29tPgoKRGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0
+cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
