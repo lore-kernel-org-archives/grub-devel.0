@@ -4,84 +4,77 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id C3A88C3DA6E
-	for <grub-devel@archiver.kernel.org>; Sat, 23 Dec 2023 04:39:08 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 658A7C47072
+	for <grub-devel@archiver.kernel.org>; Sat, 23 Dec 2023 13:38:16 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1rGtmc-0005P4-U6; Fri, 22 Dec 2023 23:38:42 -0500
+	id 1rH2CL-0007De-F3; Sat, 23 Dec 2023 08:37:49 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1rGtmb-0005Of-0N
- for grub-devel@gnu.org; Fri, 22 Dec 2023 23:38:41 -0500
-Received: from mail-ej1-x62d.google.com ([2a00:1450:4864:20::62d])
+ (Exim 4.90_1) (envelope-from
+ <3YsiGZQgKCkEduge+jlwjrrjoh.frpjuxe-ghyhojqx.ruj@flex--ardb.bounces.google.com>)
+ id 1rH0Rr-0004Z5-V8
+ for grub-devel@gnu.org; Sat, 23 Dec 2023 06:45:48 -0500
+Received: from mail-wm1-x34a.google.com ([2a00:1450:4864:20::34a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <xxc3ncoredxx@gmail.com>)
- id 1rGtmZ-0001JC-6A
- for grub-devel@gnu.org; Fri, 22 Dec 2023 23:38:40 -0500
-Received: by mail-ej1-x62d.google.com with SMTP id
- a640c23a62f3a-a26db3be219so803466b.0
- for <grub-devel@gnu.org>; Fri, 22 Dec 2023 20:38:38 -0800 (PST)
+ (Exim 4.90_1) (envelope-from
+ <3YsiGZQgKCkEduge+jlwjrrjoh.frpjuxe-ghyhojqx.ruj@flex--ardb.bounces.google.com>)
+ id 1rH0Rp-0007Qs-4I
+ for grub-devel@gnu.org; Sat, 23 Dec 2023 06:45:43 -0500
+Received: by mail-wm1-x34a.google.com with SMTP id
+ 5b1f17b1804b1-40d4853b04eso11186205e9.0
+ for <grub-devel@gnu.org>; Sat, 23 Dec 2023 03:45:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1703306316; x=1703911116; darn=gnu.org;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date:from:to:cc
- :subject:date:message-id:reply-to;
- bh=1YzYHkDZ+ZhNmh2/OCsGqJl9axPpoeGMJGuSMMSIFSA=;
- b=HjknmQHnOa5U29pV8O6beDDVSeBGWujST70QkkHYCdBskH/Fgx+1nlPFFaAEcWNQ7N
- rNpajvgfDMClyqbCudAAbKIDFHbzMRyjnsbmmwpIGtSIBD2C845tWENcR+uEgkF0xJJM
- xfpl7hJwgGD81Ej95KHvWtelwWkQmYQnJ87p7/6U27DmY3Ic/Tbq5bddJy67ZWdOVvo9
- V0UeKJnCu9N9v6TvNWndnk2jiHqcvSvybSPPowUihP5umZnHo6aM6FCStevgBu3yYz1X
- x4rniACwxqI0U05BvvxTs/7r5SHZuV8kEYGVkOH5EKaxFas/3+x0vE2oFu41dAMzJcJr
- KM8Q==
+ d=google.com; s=20230601; t=1703331938; x=1703936738; darn=gnu.org;
+ h=cc:to:from:subject:message-id:mime-version:date:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=PiY6xjeeFKfjACuGpDAMo+gZIuuyjckMNmUrU82soDk=;
+ b=0Ny/qpgwJlp5OwSg1tOzGhBmImkgwr2ei6dvq2vlvjIXuGtGISWmzABY+yW/I1B2tZ
+ 8xiS1Z4BkJpXykL/APKIcNMIITpc66WGiDsTuIANeyMRZjaAjcNJkFgpipmHZDIQarX7
+ TfUcKAefQNIJNKN+fE2T6LO0efcKtAjiL/2iuDzehWBigk/wOPDZbVgF0++lOFV48eHT
+ rGeAmFaDwEt97nKavXPLgX8qfYC6/DBAdyU+iQZ3Z20dZsZ5yU9cKDqL6qOgOTweAvUs
+ EHCasi2ivH5OJuwwDl5rZ7QbrBJscMgk2eOTIJjKn22NrEI97i/RZ+R6bxBvUKj0GnQK
+ WWpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1703306316; x=1703911116;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=1YzYHkDZ+ZhNmh2/OCsGqJl9axPpoeGMJGuSMMSIFSA=;
- b=Nmed6aF1X+RqZHUPDGItZZaQtzqfIEpaKMez3MqIQwJrDCAy8gMaRlibK3eKO0uxKi
- eK67iR3IDl60upGTMIwHXC3bem6bSnU0kFJ/gDPb+H7FcAZ/9AB+jh6vEaw8rwWgtnO+
- GdFVBGyNDASnJV1UB6MX30+rhLioaxCv0HRVRYK4wQiDbwpWAp42Hzg3zEW6qP5/FFyT
- HO/a4JAiyS1jOrvUTqrDKsgyBHXk2L55VDXIo1HlC9ptzNJJeGhCjn1o5NWTceIFztPQ
- KVZ/qSZKUDwV+67KCqS21lDbsZIkB3za/nMtfkIbw2fS/AratdWou03BNkfcmKhVPTp5
- FLVg==
-X-Gm-Message-State: AOJu0YyrHKLEp+qSeZ6xlEtJy0sJI6b7x5xOWsjzrO+XScL9WT2G/G4r
- 3nheU/zd+IpX6ArlhdXDxSo=
-X-Google-Smtp-Source: AGHT+IEESPbUSP+fETtkPv0nCNi5x7kTs28IDomh82WuGD7lyZrqJJ/k3hHN9kueZqiG5eRF5y0tjA==
-X-Received: by 2002:a17:906:df52:b0:a19:a409:37dc with SMTP id
- if18-20020a170906df5200b00a19a40937dcmr2228522ejc.53.1703306316391; 
- Fri, 22 Dec 2023 20:38:36 -0800 (PST)
-Received: from dj3ntoo (70.sub-97-147-62.myvzw.com. [97.147.62.70])
- by smtp.gmail.com with ESMTPSA id
- wh15-20020a170906fd0f00b00a26b37e0e7fsm1547694ejb.60.2023.12.22.20.38.33
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 22 Dec 2023 20:38:35 -0800 (PST)
-Date: Fri, 22 Dec 2023 22:38:29 -0600
-From: Oskari Pirhonen <xxc3ncoredxx@gmail.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org, alexander.burmashev@oracle.com, phcoder@gmail.com,
- distributions@lists.linux.dev
-Subject: Re: GRUB 2.12 released
-Message-ID: <ZYZkRS-fBQR0pLD_@dj3ntoo>
-Mail-Followup-To: Daniel Kiper <daniel.kiper@oracle.com>,
- grub-devel@gnu.org, alexander.burmashev@oracle.com,
- phcoder@gmail.com, distributions@lists.linux.dev
-References: <ZYMgIWh22neEPu2y@tomti.i.net-space.pl> <ZYPpezkAFb3us9D2@dj3ntoo>
- <ZYW1rXvSjDAQMsiY@tomti.i.net-space.pl>
-MIME-Version: 1.0
-In-Reply-To: <ZYW1rXvSjDAQMsiY@tomti.i.net-space.pl>
-Received-SPF: pass client-ip=2a00:1450:4864:20::62d;
- envelope-from=xxc3ncoredxx@gmail.com; helo=mail-ej1-x62d.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ d=1e100.net; s=20230601; t=1703331938; x=1703936738;
+ h=cc:to:from:subject:message-id:mime-version:date:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=PiY6xjeeFKfjACuGpDAMo+gZIuuyjckMNmUrU82soDk=;
+ b=bIFA74zjM4D4913PkCfcqwgORURSapBh7IJicdxMdG1E4Kucvx9+9bX9Dp5wbDdeRy
+ 7HDybTmVOe1ye6uC0sFPMX9XTnps9rvbdIjcbnoXfaA7o/V25vWPteMHVahUFX+Ecu+N
+ pSK0tWC65j/aTZv+5VpuDOnZjViLocVvyIYrzBARGA3lijX3Fubm5JSFNGGe77s6PZ/S
+ npGVVN786V+Di//m/EGwm54N5RA6ZWB2XT6BfVNwZn4nlgaZSdlw84GyHq5ISviKbmyZ
+ mpSyx1HxcEFxItx2gWPSVDhmv3VekvznFvyBhS26+NDH3xBuUZEaHGfi6TZD1i3sCXud
+ O3AQ==
+X-Gm-Message-State: AOJu0Yy4uG34/AdZYodby87BxUsS7OTpSq9LmkxrbwTHR/NVaMsOCdiB
+ pQ25EFiCkeqqx7kzyelJmbjibpOwm9evzwMQ4QYay7luyrILqmlXHBBExsBFMlVWTI4E2G3zeRr
+ ZPgUs0R3BTYK1/WxUfwlS3bLu7YI9W9Qauvuj0XCfWzc2UZBgo8LSdCT2VA==
+X-Google-Smtp-Source: AGHT+IEPl/bYhTNgrhGkOQpGGHPfwfUdM/ZJA1S8c0LIhgRTiHupMMpCU/xDApBm+BTrxyLPKSt8m36J
+X-Received: from palermo.c.googlers.com
+ ([fda3:e722:ac3:cc00:28:9cb1:c0a8:118a])
+ (user=ardb job=sendgmr) by 2002:a05:600c:511d:b0:40b:415e:e157 with SMTP id
+ o29-20020a05600c511d00b0040b415ee157mr146953wms.2.1703331938294; Sat, 23 Dec
+ 2023 03:45:38 -0800 (PST)
+Date: Sat, 23 Dec 2023 12:45:35 +0100
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.43.0.472.g3155946c3a-goog
+Message-ID: <20231223114535.3866561-1-ardb+git@google.com>
+Subject: [PATCH] efi: Fix stack protector issues
+To: grub-devel@gnu.org
+Received-SPF: pass client-ip=2a00:1450:4864:20::34a;
+ envelope-from=3YsiGZQgKCkEduge+jlwjrrjoh.frpjuxe-ghyhojqx.ruj@flex--ardb.bounces.google.com;
+ helo=mail-wm1-x34a.google.com
+X-Spam_score_int: -95
+X-Spam_score: -9.6
+X-Spam_bar: ---------
+X-Spam_report: (-9.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ T_SCC_BODY_TEXT_LINE=-0.01,
+ USER_IN_DEF_DKIM_WL=-7.5 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Sat, 23 Dec 2023 08:37:47 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -93,102 +86,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Ard Biesheuvel via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============7088509303530001240=="
+Cc: Ard Biesheuvel <ardb+git@google.com>, dkiper@net-space.pl,
+ Ard Biesheuvel <ardb@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-
---===============7088509303530001240==
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="+ysAnYD1wH2/e1NM"
-Content-Disposition: inline
-
-
---+ysAnYD1wH2/e1NM
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Fri, Dec 22, 2023 at 17:13:33 +0100, Daniel Kiper wrote:
-> On Thu, Dec 21, 2023 at 01:30:03AM -0600, Oskari Pirhonen wrote:
-> > On Wed, Dec 20, 2023 at 18:10:57 +0100, Daniel Kiper wrote:
-> > > Hi all,
-> > >
-> > > GRUB maintainers are proud to announce GRUB 2.12 that has been just r=
-eleased.
-> > > You can find list of new features and major fixes since release 2.06 =
-in the
-> > > NEWS file.
-> > >
-> > > We would like to thank all the people who have contributed to the pro=
-ject.
-> > >
-> >
-> > First of all, congrats on releasing. It's been a long time in the
->=20
-> Thank you!
->=20
-> > making. But...
->=20
-> Yeah, I am not happy with that too. I hope we will be releasing yearly
-> starting from now and shorten release candence at point when it is
-> needed/possible/...
->=20
-
-This is good to hear. I know there's distro maintainers who don't enjoy
-having to keep large patch sets on top of the releases.
-
-> > > The tarball is available at https://ftp.gnu.org/gnu/grub/grub-2.12.ta=
-r.xz
-> > > and its signature at https://ftp.gnu.org/gnu/grub/grub-2.12.tar.xz.sig
-> > >
-> >
-> > The release tarball fails to build because the grub-core/extra_deps.lst
-> > file is not included in it. I just sent a patch which fixes it (at least
-> > on my end).
-> >
-> > Hopefully it works for others too and a new release can be made.
->=20
-> I have just pushed your patch. If more issues will pop up then maybe
-> I will cut a minor release.
->=20
-> Daniel
-
-CC'd distributions list in case there's people there who don't watch
-this list but might be interested in knowing why the release tarball
-fails.
-
-FYI for them, the missing file is grub-core/extra_deps.lst and, at the
-time of writing, contains the following line:
-
-    depends bli part_gpt
-
-- Oskari
-
---+ysAnYD1wH2/e1NM
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQQfOU+JeXjo4uxN6vCp8he9GGIfEQUCZYZkQAAKCRCp8he9GGIf
-EWo6AQDWzoZIwaRTSishNoKHGBvghriJ6HsDSes9nTAHxPutvgD+JO/uTvaUemwI
-tBCpYeLTn5UlZ5SxoDgJXEHH3x9TIg0=
-=cxPd
------END PGP SIGNATURE-----
-
---+ysAnYD1wH2/e1NM--
-
-
---===============7088509303530001240==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============7088509303530001240==--
-
+RnJvbTogQXJkIEJpZXNoZXV2ZWwgPGFyZGJAa2VybmVsLm9yZz4KClRoZSAnZ3JvdW5kIHRydXRo
+JyBzdGFjayBwcm90ZWN0b3IgY29va2llIHZhbHVlIGlzIGtlcHQgaW4gYSBnbG9iYWwKdmFyaWFi
+bGUsIGFuZCBsb2FkZWQgaW4gZXZlcnkgZnVuY3Rpb24gcHJvbG9ndWUgYW5kIGVwaWxvZ3VlIHRv
+IHN0b3JlCml0IGludG8gcmVzcC4gY29tcGFyZSBpdCB3aXRoIHRoZSBzdGFjayBzbG90IGhvbGRp
+bmcgdGhlIGNvb2tpZS4KCklmIHRoZSBjb21wYXJpc29uIGZhaWxzLCB0aGUgcHJvZ3JhbSBhYm9y
+dHMsIGFuZCB0aGlzIG1pZ2h0IG9jY3VyCnNwdXJpb3VzbHkgd2hlbiB0aGUgZ2xvYmFsIHZhcmlh
+YmxlIGNoYW5nZXMgdmFsdWVzIGJldHdlZW4gdGhlIGVudHJ5IGFuZApleGl0IG9mIGEgZnVuY3Rp
+b24uIFRoaXMgaW1wbGllcyB0aGF0IGFzc2lnbmluZyB0aGUgZ2xvYmFsIHZhcmlhYmxlIGF0CmJv
+b3QgbXVzdCBub3QgaW52b2x2ZSBhbnkgaW5zdHJ1bWVudGVkIGZ1bmN0aW9uIGNhbGxzLgoKU28g
+YXZvaWQgYW55IGZ1bmN0aW9uIGNhbGxzLCBpbmNsdWRpbmcgZ3J1Yl9tZW1jcHkoKSwgd2hpY2gg
+aXMKdW5uZWNlc3NhcnkgZ2l2ZW4gdGhhdCB0aGUgc3RhY2sgY29va2llIGlzIGFsd2F5cyBhIHN1
+aXRhYmx5IGFsaWduZWQKdmFyaWFibGUgb2YgdGhlIG5hdGl2ZSB3b3JkIHNpemUuCgpXaGlsZSBh
+dCBpdCwgbGVhdmUgdGhlIGxhc3QgYnl0ZSAweDAgdG8gYXZvaWQgaW5hZHZlcnRlbnQgdW5ib3Vu
+ZGVkCnN0cmluZ3Mgb24gdGhlIHN0YWNrLgoKTm90ZSB0aGF0IHRoZSB1c2Ugb2YgX19hdHRyaWJ1
+dGVfXygob3B0aW1pemUpKSBpcyBkZXNjcmliZWQgYXMKdW5zdWl0YWJsZSBmb3IgcHJvZHVjdGlv
+biB1c2UgaW4gdGhlIEdDQyBkb2N1bWVudGF0aW9uLCBzbyBsZXQncyBkcm9wCnRoaXMgYXMgd2Vs
+bCBub3cgdGhhdCBpdCBpcyBubyBsb25nZXIgbmVlZGVkLgoKU2lnbmVkLW9mZi1ieTogQXJkIEJp
+ZXNoZXV2ZWwgPGFyZGJAa2VybmVsLm9yZz4KLS0tCiBncnViLWNvcmUva2Vybi9lZmkvaW5pdC5j
+ICAgICAgfCAyNyArKysrKysrKy0tLS0tLS0tLS0tLS0tLS0tLS0KIGdydWItY29yZS9rZXJuL21h
+aW4uYyAgICAgICAgICB8ICA1ICsrKysrCiBpbmNsdWRlL2dydWIvc3RhY2tfcHJvdGVjdG9yLmgg
+fCAxMyArKysrKysrKysrKysrCiAzIGZpbGVzIGNoYW5nZWQsIDI2IGluc2VydGlvbnMoKyksIDE5
+IGRlbGV0aW9ucygtKQoKZGlmZiAtLWdpdCBhL2dydWItY29yZS9rZXJuL2VmaS9pbml0LmMgYi9n
+cnViLWNvcmUva2Vybi9lZmkvaW5pdC5jCmluZGV4IDZjNTRhZjZlNy4uMTYzNzA3N2UxIDEwMDY0
+NAotLS0gYS9ncnViLWNvcmUva2Vybi9lZmkvaW5pdC5jCisrKyBiL2dydWItY29yZS9rZXJuL2Vm
+aS9pbml0LmMKQEAgLTM5LDEyICszOSw2IEBAIHN0YXRpYyBncnViX2VmaV9jaGFyMTZfdCBzdGFj
+a19jaGtfZmFpbF9tc2dbXSA9CiAKIHN0YXRpYyBncnViX2d1aWRfdCBybmdfcHJvdG9jb2xfZ3Vp
+ZCA9IEdSVUJfRUZJX1JOR19QUk9UT0NPTF9HVUlEOwogCi0vKgotICogRG9uJ3QgcHV0IHRoaXMg
+b24gZ3J1Yl9lZmlfaW5pdCgpJ3MgbG9jYWwgc3RhY2sgdG8gYXZvaWQgaXQKLSAqIGdldHRpbmcg
+YSBzdGFjayBjaGVjay4KLSAqLwotc3RhdGljIGdydWJfZWZpX3VpbnQ4X3Qgc3RhY2tfY2hrX2d1
+YXJkX2J1ZlszMl07Ci0KIC8qIEluaXRpYWxpemUgY2FuYXJ5IGluIGNhc2UgdGhlcmUgaXMgbm8g
+Uk5HIHByb3RvY29sLiAqLwogZ3J1Yl9hZGRyX3QgX19zdGFja19jaGtfZ3VhcmQgPSAoZ3J1Yl9h
+ZGRyX3QpIEdSVUJfU1RBQ0tfUFJPVEVDVE9SX0lOSVQ7CiAKQEAgLTc3LDggKzcxLDggQEAgX19z
+dGFja19jaGtfZmFpbCAodm9pZCkKICAgd2hpbGUgKDEpOwogfQogCi1zdGF0aWMgdm9pZAotc3Rh
+Y2tfcHJvdGVjdG9yX2luaXQgKHZvaWQpCitncnViX2FkZHJfdAorZ3J1Yl9zdGFja19wcm90ZWN0
+b3JfaW5pdCAodm9pZCkKIHsKICAgZ3J1Yl9lZmlfcm5nX3Byb3RvY29sX3QgKnJuZzsKIApAQCAt
+ODcsMjMgKzgxLDIwIEBAIHN0YWNrX3Byb3RlY3Rvcl9pbml0ICh2b2lkKQogICBpZiAocm5nICE9
+IE5VTEwpCiAgICAgewogICAgICAgZ3J1Yl9lZmlfc3RhdHVzX3Qgc3RhdHVzOworICAgICAgZ3J1
+Yl9hZGRyX3QgZ3VhcmQgPSAwOwogCi0gICAgICBzdGF0dXMgPSBybmctPmdldF9ybmcgKHJuZywg
+TlVMTCwgc2l6ZW9mIChzdGFja19jaGtfZ3VhcmRfYnVmKSwKLQkJCSAgICAgc3RhY2tfY2hrX2d1
+YXJkX2J1Zik7CisgICAgICBzdGF0dXMgPSBybmctPmdldF9ybmcgKHJuZywgTlVMTCwgc2l6ZW9m
+IChndWFyZCkgLSAxLAorCQkgICAgICAgICAgICAgKGdydWJfZWZpX3VpbnQ4X3QgKikgJmd1YXJk
+KTsKICAgICAgIGlmIChzdGF0dXMgPT0gR1JVQl9FRklfU1VDQ0VTUykKLQlncnViX21lbWNweSAo
+Jl9fc3RhY2tfY2hrX2d1YXJkLCBzdGFja19jaGtfZ3VhcmRfYnVmLCBzaXplb2YgKF9fc3RhY2tf
+Y2hrX2d1YXJkKSk7CisJcmV0dXJuIGd1YXJkOwogICAgIH0KLX0KLSNlbHNlCi1zdGF0aWMgdm9p
+ZAotc3RhY2tfcHJvdGVjdG9yX2luaXQgKHZvaWQpCi17CisgIHJldHVybiAwOwogfQogI2VuZGlm
+CiAKIGdydWJfYWRkcl90IGdydWJfbW9kYmFzZTsKIAotX19hdHRyaWJ1dGVfXyAoKF9fb3B0aW1p
+emVfXyAoIi1mbm8tc3RhY2stcHJvdGVjdG9yIikpKSB2b2lkCit2b2lkCiBncnViX2VmaV9pbml0
+ICh2b2lkKQogewogICBncnViX21vZGJhc2UgPSBncnViX2VmaV9zZWN0aW9uX2FkZHIgKCJtb2Rz
+Iik7CkBAIC0xMTEsOCArMTAyLDYgQEAgZ3J1Yl9lZmlfaW5pdCAodm9pZCkKICAgICAgbWVzc2Fn
+ZXMuICAqLwogICBncnViX2NvbnNvbGVfaW5pdCAoKTsKIAotICBzdGFja19wcm90ZWN0b3JfaW5p
+dCAoKTsKLQogICAvKiBJbml0aWFsaXplIHRoZSBtZW1vcnkgbWFuYWdlbWVudCBzeXN0ZW0uICAq
+LwogICBncnViX2VmaV9tbV9pbml0ICgpOwogCmRpZmYgLS1naXQgYS9ncnViLWNvcmUva2Vybi9t
+YWluLmMgYi9ncnViLWNvcmUva2Vybi9tYWluLmMKaW5kZXggNzMxYzA3YzI5Li4xMjQ0ZmE4NGYg
+MTAwNjQ0Ci0tLSBhL2dydWItY29yZS9rZXJuL21haW4uYworKysgYi9ncnViLWNvcmUva2Vybi9t
+YWluLmMKQEAgLTI3MCw2ICsyNzAsMTEgQEAgZ3J1Yl9tYWluICh2b2lkKQogCiAgIGdydWJfYm9v
+dF90aW1lICgiQWZ0ZXIgbWFjaGluZSBpbml0LiIpOwogCisjaWZkZWYgR1JVQl9TVEFDS19QUk9U
+RUNUT1IKKyAgLyogVGhpcyBjYWxsIGNhbiBvbmx5IGJlIG1hZGUgZnJvbSBhIGZ1bmN0aW9uIHRo
+YXQgZG9lcyBub3QgcmV0dXJuLiAqLworICBncnViX3VwZGF0ZV9zdGFja19ndWFyZCAoKTsKKyNl
+bmRpZgorCiAgIC8qIFRoaXMgYnJlYWtzIGZsaWNrZXItZnJlZSBib290IG9uIEVGSSBzeXN0ZW1z
+LCBzbyBkaXNhYmxlIGl0IHRoZXJlLiAqLwogI2lmbmRlZiBHUlVCX01BQ0hJTkVfRUZJCiAgIC8q
+IEhlbGxvLiAgKi8KZGlmZiAtLWdpdCBhL2luY2x1ZGUvZ3J1Yi9zdGFja19wcm90ZWN0b3IuaCBi
+L2luY2x1ZGUvZ3J1Yi9zdGFja19wcm90ZWN0b3IuaAppbmRleCBjODhkYzAwYjUuLjkyMTJiYjRh
+NiAxMDA2NDQKLS0tIGEvaW5jbHVkZS9ncnViL3N0YWNrX3Byb3RlY3Rvci5oCisrKyBiL2luY2x1
+ZGUvZ3J1Yi9zdGFja19wcm90ZWN0b3IuaApAQCAtMjUsNiArMjUsMTkgQEAKICNpZmRlZiBHUlVC
+X1NUQUNLX1BST1RFQ1RPUgogZXh0ZXJuIGdydWJfYWRkcl90IEVYUE9SVF9WQVIgKF9fc3RhY2tf
+Y2hrX2d1YXJkKTsKIGV4dGVybiB2b2lkIF9fYXR0cmlidXRlX18gKChub3JldHVybikpIEVYUE9S
+VF9GVU5DIChfX3N0YWNrX2Noa19mYWlsKSAodm9pZCk7CisKK2dydWJfYWRkcl90CitncnViX3N0
+YWNrX3Byb3RlY3Rvcl9pbml0ICh2b2lkKTsKKworc3RhdGljIGlubGluZSBfX2F0dHJpYnV0ZV9f
+KChfX2Fsd2F5c19pbmxpbmVfXykpCit2b2lkIGdydWJfdXBkYXRlX3N0YWNrX2d1YXJkICh2b2lk
+KQoreworICBncnViX2FkZHJfdCBndWFyZDsKKworICBndWFyZCA9IGdydWJfc3RhY2tfcHJvdGVj
+dG9yX2luaXQgKCk7CisgIGlmIChndWFyZCkKKyAgICAgX19zdGFja19jaGtfZ3VhcmQgPSBndWFy
+ZDsKK30KICNlbmRpZgogCiAjZW5kaWYgLyogR1JVQl9TVEFDS19QUk9URUNUT1JfSCAqLwotLSAK
+Mi40My4wLjQ3Mi5nMzE1NTk0NmMzYS1nb29nCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBn
+bnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
