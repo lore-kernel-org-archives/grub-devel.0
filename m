@@ -4,79 +4,63 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 0A33BC3DA6E
-	for <grub-devel@archiver.kernel.org>; Mon,  1 Jan 2024 03:21:39 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 68CDFC47073
+	for <grub-devel@archiver.kernel.org>; Mon,  1 Jan 2024 16:37:35 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1rK8rf-0008Ub-U9; Sun, 31 Dec 2023 22:21:19 -0500
+	id 1rKLHo-0005GN-Bd; Mon, 01 Jan 2024 11:37:08 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1rK8rd-0008UC-Mu
- for grub-devel@gnu.org; Sun, 31 Dec 2023 22:21:17 -0500
-Received: from mail-lf1-x136.google.com ([2a00:1450:4864:20::136])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1rK8rc-0002tA-6O
- for grub-devel@gnu.org; Sun, 31 Dec 2023 22:21:17 -0500
-Received: by mail-lf1-x136.google.com with SMTP id
- 2adb3069b0e04-50e67f70f34so7236845e87.0
- for <grub-devel@gnu.org>; Sun, 31 Dec 2023 19:21:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20230601.gappssmtp.com; s=20230601; t=1704079274;
- x=1704684074; darn=gnu.org; 
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=nEovCA4UL7VJgvS/3EOxYukg6zaR2V7Aj2tgxXFfVRQ=;
- b=chLmmj4tUFRLPmjqju7GT4pNeABPMoOoWPnFmifcXpOuuKhNxosLJCttJEFNAlZWNj
- EwrS/bmTG3KGIYbuqLmryhR+W5D7nHKB8txNkTDVNmQqYFqo7FzpYlPq3ArjRY6mi+Di
- pXi/M3CNOPK9//U8q6cLFpowOQqxARcFUl8XrGIEeqibeFRTQo0fRrVoC4xUfeixMeMS
- V16Iyi0xX+/aECm1X5XZ4ehUtoUPT4RjCAf8IQZtOb96n/ncpkkPYC/P11fBAZ8aAf+g
- rinvTUGJ805kHEbFI1V8u7d15IoV5icfnjUIcXYl75Jj1W1rlgsLvG1bkkc5kFMrB7ld
- 2WUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1704079274; x=1704684074;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=nEovCA4UL7VJgvS/3EOxYukg6zaR2V7Aj2tgxXFfVRQ=;
- b=cO5A/oFVRlL0z9sHjSGTNz5waXgJIHZqvTyYCze8OwzNEOyJHHESJYDB/uNxyb5kQK
- ZBk/xPGm/avINseeyzqS2kW2USnxGXCQwNeopqVkGRz/aCyqj8tYiIqX5ZD8if4eE8i0
- F89dtzIpx8yuUCrPa2EipwDVaGMI5iSFDPliWVG5aHMQ3VSXOV0opu6xGJss3ecv1mxi
- TeNAtCek7uILUg80Zct+JZCPiEoja0nl/7iGXfQ/KSi/D9Q9ILGHh/YwqUt9B0QZCQQK
- D5Djj21ce8riP33y8ARoN1awG2LI8GX9Zhwx4tpSDvCUg5rAVcGPEnsL+atubrT/kdGq
- Dwiw==
-X-Gm-Message-State: AOJu0Yy+0uoQJzbhka+WvRhtcb7CD+N4jvAaHn2HbvQPB74ubGnR8Sdd
- a/b59eYLUnxKcioBSOzMkVQ1RrZUY+UJ
-X-Google-Smtp-Source: AGHT+IHwzxgedkMP6kr8eD4Wc97XwMev9YYnIp6OVZFfP7tUciYx4xQTiMzVf1+IGp540VL1n0XNBA==
-X-Received: by 2002:ac2:51a7:0:b0:50e:3b91:999e with SMTP id
- f7-20020ac251a7000000b0050e3b91999emr6285759lfk.104.1704079273943; 
- Sun, 31 Dec 2023 19:21:13 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([199.58.83.12])
- by smtp.gmail.com with ESMTPSA id
- ck15-20020a0564021c0f00b00555f908b2e4sm2779375edb.40.2023.12.31.19.21.12
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 31 Dec 2023 19:21:13 -0800 (PST)
-Date: Sun, 31 Dec 2023 21:21:04 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: Gary Lin <glin@suse.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
- <daniel.kiper@oracle.com>
-Subject: Re: [PATCH] tests: switch password quality check off for luks2 test
-Message-ID: <20231231212104.38278605@crass-HP-ZBook-15-G2>
-In-Reply-To: <20231229090820.31981-1-glin@suse.com>
-References: <20231229090820.31981-1-glin@suse.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.37; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <drummer@pobox.com>) id 1rKLHm-0005GB-Qi
+ for grub-devel@gnu.org; Mon, 01 Jan 2024 11:37:06 -0500
+Received: from pb-smtp21.pobox.com ([173.228.157.53])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <drummer@pobox.com>) id 1rKLHk-00044X-W9
+ for grub-devel@gnu.org; Mon, 01 Jan 2024 11:37:06 -0500
+Received: from pb-smtp21.pobox.com (unknown [127.0.0.1])
+ by pb-smtp21.pobox.com (Postfix) with ESMTP id 76CE826B6E;
+ Mon,  1 Jan 2024 11:37:03 -0500 (EST)
+ (envelope-from drummer@pobox.com)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed; d=pobox.com; h=message-id
+ :date:mime-version:subject:to:cc:references:from:in-reply-to
+ :content-type:content-transfer-encoding; s=sasl; bh=DTTOtZPTI2ib
+ ZcINgEg2claYVqTdYeu+dWOquu0V9cY=; b=h/C8eyf2M9JaAXg6R5UdlkQFAFth
+ zkGJ0dF5l3DZxzo9TS+Hi5FaQU8AxmIUfKMJLpzD95zITVWOaME2wg0EyD/Sjy8k
+ 6HO6mEsqLlddgj0VUeb36TxgRePUef3AsG0/pth2E9XmcYgbd6Ey8pm8jt3sMUhc
+ HXD1mW5j9Jx75Xw=
+Received: from pb-smtp21.sea.icgroup.com (unknown [127.0.0.1])
+ by pb-smtp21.pobox.com (Postfix) with ESMTP id 6F6F726B6D;
+ Mon,  1 Jan 2024 11:37:03 -0500 (EST)
+ (envelope-from drummer@pobox.com)
+Received: from [192.168.1.173] (unknown [96.240.1.124])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+ (No client certificate requested)
+ by pb-smtp21.pobox.com (Postfix) with ESMTPSA id 0287826B6A;
+ Mon,  1 Jan 2024 11:36:57 -0500 (EST)
+ (envelope-from drummer@pobox.com)
+Message-ID: <ad0cd194-2128-4577-a8fb-ff45d82e2698@pobox.com>
+Date: Mon, 1 Jan 2024 11:36:55 -0500
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::136;
- envelope-from=development@efficientek.com; helo=mail-lf1-x136.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+User-Agent: Mozilla Thunderbird
+Subject: Re: Severe bug in grub-2.12-for-windows
+To: development@efficientek.com
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Ard Biesheuvel <ardb+git@google.com>, Daniel Kiper <daniel.kiper@oracle.com>
+References: <92ef2aea-3848-4e64-94dd-a668bd99c2e5@pobox.com>
+ <20231231211826.34fc5126@crass-HP-ZBook-15-G2>
+Content-Language: en-US
+From: Dave Pickens <drummer@pobox.com>
+In-Reply-To: <20231231211826.34fc5126@crass-HP-ZBook-15-G2>
+X-Pobox-Relay-ID: FB5A2406-A8C3-11EE-8142-A19503B9AAD1-16937254!pb-smtp21.pobox.com
+Received-SPF: pass client-ip=173.228.157.53; envelope-from=drummer@pobox.com;
+ helo=pb-smtp21.pobox.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
+X-Spam_bar: --
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
+ MIME_HTML_ONLY=0.1, RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -91,35 +75,152 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============8499639799487522792=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gRnJpLCAyOSBEZWMgMjAyMyAxNzowODoyMCArMDgwMApHYXJ5IExpbiA8Z2xpbkBzdXNlLmNv
-bT4gd3JvdGU6Cgo+IFdoZW4gYWRkaW5nL2NoYW5naW5nIHRoZSBwYXNzd29yZCBmb3IgdGhlIGx1
-a3MyIHBhcnRpdGlvbiwgY3J5cHRzZXR1cAo+IG1heSByZWplY3QgdGhlIGNvbW1hbmQgZHVlIHRv
-IHRoZSB3ZWFrIHBhc3N3b3JkLiBTaW5jZSB0aGlzIGlzIG9ubHkgZm9yCj4gdGVzdGluZywgYWRk
-ICctLWZvcmNlLXBhc3N3b3JkJyB0byBzd2l0Y2ggcGFzc3dvcmQgcXVhbGl0eSBjaGVjayBvZmYg
-dG8KPiBhdm9pZCB0aGUgdW5leHBlY3RlZCBmYWlsdXJlLgoKVGhpcyB3YXMgY2F1Z2h0IGluIHRo
-ZSBmcyB0ZXN0cyBidXQgbm90IGFkZGVkIGhlcmUuIFRoYW5rcy4KClJldmlld2VkLWJ5OiBHbGVu
-biBXYXNoYnVybiA8ZGV2ZWxvcG1lbnRAZWZmaWNpZW50ZWsuY29tPgoKR2xlbm4KCj4gU2lnbmVk
-LW9mZi1ieTogR2FyeSBMaW4gPGdsaW5Ac3VzZS5jb20+Cj4gLS0tCj4gIHRlc3RzL2dydWJfY21k
-X2NyeXB0b21vdW50LmluIHwgMiArLQo+ICAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyks
-IDEgZGVsZXRpb24oLSkKPiAKPiBkaWZmIC0tZ2l0IGEvdGVzdHMvZ3J1Yl9jbWRfY3J5cHRvbW91
-bnQuaW4gYi90ZXN0cy9ncnViX2NtZF9jcnlwdG9tb3VudC5pbgo+IGluZGV4IDQ1NzhhYjcwOS4u
-ZjRkOGYzNTQ3IDEwMDY0NAo+IC0tLSBhL3Rlc3RzL2dydWJfY21kX2NyeXB0b21vdW50LmluCj4g
-KysrIGIvdGVzdHMvZ3J1Yl9jbWRfY3J5cHRvbW91bnQuaW4KPiBAQCAtMTczLDcgKzE3Myw3IEBA
-IGV2YWwgdGVzdGNhc2VfZmFpbCAiJ0xVS1MyIHRlc3Qgd2l0aCBhcmdvbjIgcGJrZGY6JyIgXAo+
-ICAjIEFkZCBnb29kIHBhc3N3b3JkIHRvIHNlY29uZCBzbG90IGFuZCBjaGFuZ2UgZmlyc3Qgc2xv
-dCB0byB1bmNoZWNrZWQgcGFzc3dvcmQKPiAgY3NzY3JpcHQ9YG1rdGVtcCAiJHtUTVBESVI6LS90
-bXB9L3RtcC5YWFhYWFhYWFhYImAgfHwgZXhpdCA5OQo+ICBjYXQgPiRjc3NjcmlwdCA8PCdFT0Yn
-Cj4gLSAgICBDU09QVFM9Ii0tcGJrZGYtZm9yY2UtaXRlcmF0aW9ucyAxMDAwIC0tcGJrZGY9cGJr
-ZGYyIgo+ICsgICAgQ1NPUFRTPSItLXBia2RmLWZvcmNlLWl0ZXJhdGlvbnMgMTAwMCAtLXBia2Rm
-PXBia2RmMiAtLWZvcmNlLXBhc3N3b3JkIgo+ICAgICAgY3J5cHRzZXR1cCAkQ1NPUFRTIC0ta2V5
-LWZpbGUgJGx1a3NrZXlmaWxlIGx1a3NBZGRLZXkgJGx1a3NkaXNrZmlsZSAkbHVrc2tleWZpbGUK
-PiAgICAgIGVjaG8gIm5ld3Bhc3MiIHwgY3J5cHRzZXR1cCAkQ1NPUFRTIC0ta2V5LWZpbGUgJGx1
-a3NrZXlmaWxlIC0ta2V5LXNsb3QgMCBsdWtzQ2hhbmdlS2V5ICRsdWtzZGlza2ZpbGUKPiAgRU9G
-CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRl
-dmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3Jn
-L21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============8499639799487522792==
+Content-Language: en-US
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF=
+-8">
+  </head>
+  <body>
+    <font size=3D"4">Hi Glenn,<br>
+      <br>
+      Some additional info that may give a clue about this issue.<br>
+      <br>
+      I have attached two additional files:<br>
+      <br>
+      output.genefi32.txt=C2=A0=C2=A0=C2=A0 output of grub-mkimage for EF=
+I 32 bit
+      i386-efi<br>
+      <br>
+      output.genbios.txt=C2=A0=C2=A0=C2=A0=C2=A0 output of grub-mkimage f=
+or non EFI=C2=A0 i386-pc<br>
+      <br>
+      I noted that the __stack_chk_guard output entries are quite
+      different in the working EFI 32 bit versus the failing EFI 64 bit
+      output.<br>
+      <br>
+      In the non EFI output, the __stack_chk_guard entries do not appear
+      at all. I expect this is normal.<br>
+      <br>
+      Many thanks,<br>
+      <br>
+      Dave<br>
+      <br>
+    </font><br>
+    <div class=3D"moz-cite-prefix">On 12/31/2023 10:18 PM, Glenn Washburn
+      wrote:<br>
+    </div>
+    <blockquote type=3D"cite"
+      cite=3D"mid:20231231211826.34fc5126@crass-HP-ZBook-15-G2">
+      <pre class=3D"moz-quote-pre" wrap=3D"">On Sun, 31 Dec 2023 13:10:47=
+ -0500
+Dave Pickens <a class=3D"moz-txt-link-rfc2396E" href=3D"mailto:drummer@po=
+box.com">&lt;drummer@pobox.com&gt;</a> wrote:
+
+</pre>
+      <blockquote type=3D"cite">
+        <pre class=3D"moz-quote-pre" wrap=3D"">Hi,
+
+I am the author of Grub2Win.
+
+In order to generate kernels from a Windows environment, I rely heavily o=
+n the Windows version (grub-2.12-for-windows)
+
+In testing, I have discovered that the EFI 64 bit kernel generated by the=
+ grub-mkimage.exe module will not boot.
+The EFI 32 bit and non EFI i386-pc kernels work well and boot with no pro=
+blem.
+
+I have submitted bug report #65072 with details, a screenshot and the scr=
+ipt used to generate the kernels.
+The text of the bug report is shown below.
+
+Any help from you would be greatly appreciated as I would like to include=
+ the 2.12 kernels in my software soon.
+
+Many thanks,
+
+Dave Pickens
+
+
+*************************************************************************=
+*********************
+
+
+I am testing the newly released version 2.12.
+
+Using grub-mkimage.exe to create a bootable 64 bit EFI kernel.
+
+When the kernel is loaded at boot time it gives message
+
+symbol '_stack_chk_guard' not found
+</pre>
+      </blockquote>
+      <pre class=3D"moz-quote-pre" wrap=3D"">
+I see in your output that grub-mkimage.exe is relocating the symbol
+"_stack_chk_guard", but I'm not sure why. GRUB uses a similarly named
+symbol that has two underscores in front, not one. So I'm guessing that
+something is eating the first underscore, probably in some name
+mangling that only happens on Windows. I see that there are other
+double underscore symbols that showup with one underscore. I wonder if
+this has to do with the compiler used to build the kernel.img.
+
+Daniel how is that executable built? Compiling on Windows or cross
+compiling? What compiler is used?
+
+I don't develop on Windows so I don't know how much more help I'll be
+here.
+
+</pre>
+      <blockquote type=3D"cite">
+        <pre class=3D"moz-quote-pre" wrap=3D"">
+See the attached screenshot.
+Then the kernel aborts.
+
+I was extremely careful when generating the kernel to ensure that the mat=
+ching libraries were used by the grub-mkimage command.
+The libraries and command are all in the same directory, so it is very un=
+likely that a mismatch occurred.
+
+This bug renders grub-2.12-for-windows useless.
+The kernel will not boot.
+
+I have also attached the Windows .bat script I used to generate the kerne=
+ls.
+
+Note: The 32 bit i386-efi and non EFI i386-pc kernels work fine.
+The problem is strictly with the 64 bit x86_64-efi kernel.
+</pre>
+      </blockquote>
+      <pre class=3D"moz-quote-pre" wrap=3D"">
+This I find surprising.
+
+Glenn
+
+</pre>
+    </blockquote>
+    <br>
+  </body>
+</html>
+
+
+--===============8499639799487522792==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============8499639799487522792==--
