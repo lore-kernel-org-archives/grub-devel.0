@@ -4,64 +4,89 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 68CDFC47073
-	for <grub-devel@archiver.kernel.org>; Mon,  1 Jan 2024 16:37:35 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 6EBEFC47073
+	for <grub-devel@archiver.kernel.org>; Mon,  1 Jan 2024 19:49:05 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1rKLHo-0005GN-Bd; Mon, 01 Jan 2024 11:37:08 -0500
+	id 1rKOH3-0006Zv-N8; Mon, 01 Jan 2024 14:48:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <drummer@pobox.com>) id 1rKLHm-0005GB-Qi
- for grub-devel@gnu.org; Mon, 01 Jan 2024 11:37:06 -0500
-Received: from pb-smtp21.pobox.com ([173.228.157.53])
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1rKOH2-0006Zi-Oj
+ for grub-devel@gnu.org; Mon, 01 Jan 2024 14:48:32 -0500
+Received: from out5-smtp.messagingengine.com ([66.111.4.29])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <drummer@pobox.com>) id 1rKLHk-00044X-W9
- for grub-devel@gnu.org; Mon, 01 Jan 2024 11:37:06 -0500
-Received: from pb-smtp21.pobox.com (unknown [127.0.0.1])
- by pb-smtp21.pobox.com (Postfix) with ESMTP id 76CE826B6E;
- Mon,  1 Jan 2024 11:37:03 -0500 (EST)
- (envelope-from drummer@pobox.com)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed; d=pobox.com; h=message-id
- :date:mime-version:subject:to:cc:references:from:in-reply-to
- :content-type:content-transfer-encoding; s=sasl; bh=DTTOtZPTI2ib
- ZcINgEg2claYVqTdYeu+dWOquu0V9cY=; b=h/C8eyf2M9JaAXg6R5UdlkQFAFth
- zkGJ0dF5l3DZxzo9TS+Hi5FaQU8AxmIUfKMJLpzD95zITVWOaME2wg0EyD/Sjy8k
- 6HO6mEsqLlddgj0VUeb36TxgRePUef3AsG0/pth2E9XmcYgbd6Ey8pm8jt3sMUhc
- HXD1mW5j9Jx75Xw=
-Received: from pb-smtp21.sea.icgroup.com (unknown [127.0.0.1])
- by pb-smtp21.pobox.com (Postfix) with ESMTP id 6F6F726B6D;
- Mon,  1 Jan 2024 11:37:03 -0500 (EST)
- (envelope-from drummer@pobox.com)
-Received: from [192.168.1.173] (unknown [96.240.1.124])
- (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
- (No client certificate requested)
- by pb-smtp21.pobox.com (Postfix) with ESMTPSA id 0287826B6A;
- Mon,  1 Jan 2024 11:36:57 -0500 (EST)
- (envelope-from drummer@pobox.com)
-Message-ID: <ad0cd194-2128-4577-a8fb-ff45d82e2698@pobox.com>
-Date: Mon, 1 Jan 2024 11:36:55 -0500
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1rKOH0-0005eo-Fy
+ for grub-devel@gnu.org; Mon, 01 Jan 2024 14:48:32 -0500
+Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
+ by mailout.nyi.internal (Postfix) with ESMTP id 3A0805C0152;
+ Mon,  1 Jan 2024 14:48:27 -0500 (EST)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute3.internal (MEProxy); Mon, 01 Jan 2024 14:48:27 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=cc:cc
+ :content-type:content-type:date:date:from:from:in-reply-to
+ :in-reply-to:message-id:mime-version:references:reply-to:subject
+ :subject:to:to; s=fm2; t=1704138507; x=1704224907; bh=Ic+AnMtPoe
+ uhB3pNYwF4FDrtmP8WAjirPeuImTNlbgo=; b=F48AoUTFlx50hHx97bcONGUScA
+ jPUi5r1pb7oOb/a+Xm0zJcR0PUzcqXA3XtJonAJIbD8LFXOyWOsBk5gJL4xKM5Lu
+ lXWKmP7wg5qrsYd1TW0xbipJH7+ru2EY3ZrscQIKtSMXPWIcmnY7Gfjsqm0e+cRy
+ JY58Te0f9i9OCe2YRdRbNGHhEjaTiud+hc0fBhkEvLAB3JOh7Ea7bBOFhcrReajh
+ 4XHFCvp9mRn+PKv3K1ov+kwQx0wxBOzL26O5xDEVxDtbPpw9VgoZyIrUY0YFRMwL
+ ajuwVJ+pcFwLPQ8kzM19KubbAN8UuaoK9OucKnLH0PkB/iO6lynxPsQQkxQg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-type:content-type:date:date
+ :feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+ :message-id:mime-version:references:reply-to:subject:subject:to
+ :to:x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm2; t=1704138507; x=1704224907; bh=Ic+AnMtPoeuhB3pNYwF4FDrtmP8W
+ AjirPeuImTNlbgo=; b=cqjEJp6Ow9Vw0Lgdg58XzCOuQJkb7cQxg61/hKHouHd0
+ 1PSxoJgujzy8xQ+tHAJHWXmKp7IPxcRgycsauZz2BWqUFvv6NRlD/uyle7gCQPFx
+ d3JuQy9p0SgK/SnZbqx2785ilG5oxd5nd+95+yTTnDNHZZIlLMidq1ii+bedHeEP
+ 9+nIEB9n5KlhxNx3U2BqewWEOjqVfc70LJDXvbwsCGiV78I14Dhd3UNW6DoLGEDz
+ l2a2yTDGSIRB+9dpGZLMdlEqdf3/oAMvimw3Tje4FD/BrmOGI831wGaZs+BjMEbJ
+ l4XDHrI/dl7zvuVHN9cFGQ5VmE8h+LYVAgaBVE8TcA==
+X-ME-Sender: <xms:CheTZcBxKZEXW04puMKGBa4PXJ56YvPmWTEY8-DrC-oTP6naqBm-9A>
+ <xme:CheTZegKzq_ynDb8u2dPai5V-YK84QUa4nL6yN7k4HbHoLbROw3VOqLLJU0yuC4tQ
+ uZdHhiLY0zCoXMmMg>
+X-ME-Received: <xmr:CheTZflsxy1ga-rEaHCgwkC7o5Jhgc0TIYIqFtQF3RXOc7CQn8rG8yqWfALNykc0i8lsoEt0BZIkvUF3eeIOOwTUpHGRRSk_DW6-GL1agDyBpmIU>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvkedrvdegtddguddvlecutefuodetggdotefrod
+ ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
+ necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
+ enucfjughrpeffhffvvefukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrght
+ rhhitghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtth
+ gvrhhnpeefveefudelffffudffleetffejtddvjeduueeftdegteeukeevffdtffduffff
+ ieenucffohhmrghinhepghhnuhdrohhrghdpphhkshdrihhmnecuvehluhhsthgvrhfuih
+ iivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
+X-ME-Proxy: <xmx:CheTZSyIQFL2YOqq5KiZQOKU3iNpllifM8pcEr3r2XbpjaN6LFN6Dg>
+ <xmx:CheTZRRHpew_j_Vw3c5KfVmem_pHe3smAgz0ljasJf_2KMiX7CHAww>
+ <xmx:CheTZdbXkZ_PDxl0A-fRFYHt1HlP-16C_Uk-bjmt2M1gOtXxC6e-pg>
+ <xmx:CxeTZQLtl8wpHVQoZhL-FBW34aUGi_B3ytPgyAUP0PdDSUepmyGThA>
+Feedback-ID: i197146af:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 1 Jan 2024 14:48:25 -0500 (EST)
+Received: by vm-mail (OpenSMTPD) with ESMTPSA id b6ccb598
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Mon, 1 Jan 2024 19:46:00 +0000 (UTC)
+Date: Mon, 1 Jan 2024 20:48:21 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Nikolaos Chatzikonstantinou <nchatz314@gmail.com>, grub-devel@gnu.org
+Cc: Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: State of Argon2 support
+Message-ID: <ZZMXBae7ZDiHwcN6@framework>
+References: <CAAQmekeorYnAVfNrHrEVmZrmqpGix57=Zk+Vf5Oko5jm_OzuFg@mail.gmail.com>
+ <ZYZXZ5QHcEoEGCKK@dj3ntoo>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Severe bug in grub-2.12-for-windows
-To: development@efficientek.com
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Ard Biesheuvel <ardb+git@google.com>, Daniel Kiper <daniel.kiper@oracle.com>
-References: <92ef2aea-3848-4e64-94dd-a668bd99c2e5@pobox.com>
- <20231231211826.34fc5126@crass-HP-ZBook-15-G2>
-Content-Language: en-US
-From: Dave Pickens <drummer@pobox.com>
-In-Reply-To: <20231231211826.34fc5126@crass-HP-ZBook-15-G2>
-X-Pobox-Relay-ID: FB5A2406-A8C3-11EE-8142-A19503B9AAD1-16937254!pb-smtp21.pobox.com
-Received-SPF: pass client-ip=173.228.157.53; envelope-from=drummer@pobox.com;
- helo=pb-smtp21.pobox.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+In-Reply-To: <ZYZXZ5QHcEoEGCKK@dj3ntoo>
+Received-SPF: pass client-ip=66.111.4.29; envelope-from=ps@pks.im;
+ helo=out5-smtp.messagingengine.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
- MIME_HTML_ONLY=0.1, RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -75,145 +100,101 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============8499639799487522792=="
+Content-Type: multipart/mixed; boundary="===============8049520708598229957=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============8499639799487522792==
-Content-Language: en-US
-Content-Type: text/html; charset=UTF-8
+
+--===============8049520708598229957==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="mUdGEKX/7PUmNWIb"
+Content-Disposition: inline
+
+
+--mUdGEKX/7PUmNWIb
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF=
--8">
-  </head>
-  <body>
-    <font size=3D"4">Hi Glenn,<br>
-      <br>
-      Some additional info that may give a clue about this issue.<br>
-      <br>
-      I have attached two additional files:<br>
-      <br>
-      output.genefi32.txt=C2=A0=C2=A0=C2=A0 output of grub-mkimage for EF=
-I 32 bit
-      i386-efi<br>
-      <br>
-      output.genbios.txt=C2=A0=C2=A0=C2=A0=C2=A0 output of grub-mkimage f=
-or non EFI=C2=A0 i386-pc<br>
-      <br>
-      I noted that the __stack_chk_guard output entries are quite
-      different in the working EFI 32 bit versus the failing EFI 64 bit
-      output.<br>
-      <br>
-      In the non EFI output, the __stack_chk_guard entries do not appear
-      at all. I expect this is normal.<br>
-      <br>
-      Many thanks,<br>
-      <br>
-      Dave<br>
-      <br>
-    </font><br>
-    <div class=3D"moz-cite-prefix">On 12/31/2023 10:18 PM, Glenn Washburn
-      wrote:<br>
-    </div>
-    <blockquote type=3D"cite"
-      cite=3D"mid:20231231211826.34fc5126@crass-HP-ZBook-15-G2">
-      <pre class=3D"moz-quote-pre" wrap=3D"">On Sun, 31 Dec 2023 13:10:47=
- -0500
-Dave Pickens <a class=3D"moz-txt-link-rfc2396E" href=3D"mailto:drummer@po=
-box.com">&lt;drummer@pobox.com&gt;</a> wrote:
+On Fri, Dec 22, 2023 at 09:43:35PM -0600, Oskari Pirhonen wrote:
+> On Fri, Dec 22, 2023 at 12:29:22 -0500, Nikolaos Chatzikonstantinou wrote:
+> > 2. libgcrypt does not have support for Argon2. Possible solution is to
+> > use the reference implementation, licensed under CC0. This is bringing
+> > up issues (that I don't fully understand), would be preferable if the
+> > authors released under GPLv3. Has there been a follow-up on this?
+> > <https://lists.gnu.org/archive/html/grub-devel/2020-03/msg00170.html>
+> >=20
+>=20
+> Libgcrypt supports Argon2 as of 1.10 (March 2022). The version of
+> libgcrypt that is bundled with GRUB is older than that.
+>=20
+> - Oskari
 
-</pre>
-      <blockquote type=3D"cite">
-        <pre class=3D"moz-quote-pre" wrap=3D"">Hi,
+Indeed. There are two different ways to implement Argon2 support in
+GRUB:
 
-I am the author of Grub2Win.
+  - Use the reference implementation of Argon2.
 
-In order to generate kernels from a Windows environment, I rely heavily o=
-n the Windows version (grub-2.12-for-windows)
+  - Update libgcrypt to a newer version.
 
-In testing, I have discovered that the EFI 64 bit kernel generated by the=
- grub-mkimage.exe module will not boot.
-The EFI 32 bit and non EFI i386-pc kernels work well and boot with no pro=
-blem.
+I have sent patches that bundles the reference implementation in [1]
+quite a while ago. Back then there was the problem that we couldn't
+allocate required memory on UEFI-based systems, but we improved the
+memory allocator with GRUB 2.12 to support this usecase now.
 
-I have submitted bug report #65072 with details, a screenshot and the scr=
-ipt used to generate the kernels.
-The text of the bug report is shown below.
+Still, I consider it to be the inferior option. Back when I posted the
+patches (February 2020 originally) there was no Argon2 support in
+libgcrypt yet, so it was the obvious choice. But now that libgcrypt does
+have support it's a no-brainer to use its version of libgcrypt instead.
 
-Any help from you would be greatly appreciated as I would like to include=
- the 2.12 kernels in my software soon.
+Problem is that upgrading the bundled libgcrypt library is not trivial
+at all. I've tried multiple times, and every single time I quickly gave
+up. There's simply too many things that have changed, and GRUB does have
+quite a lot of patches on top of the current bundled version of the
+library. Regardless of that it would be the right thing to do, because
+in the long run we do want an up-to-date version of libgrcypt regardless
+of Argon2 support anyway.
 
-Many thanks,
+That being said, I do not see myself updating it given that it's such a
+huge and frustrating endeavour to update it. If anybody else wants to
+take up this task I'd be more than happy and would definitely want to
+rebase my own patches on top of this work. But until somebody steps up
+to handle this task it's not going to happen.
 
-Dave Pickens
+The alternative would be to just live with the current state of my patch
+series, where we use the reference implementation until libgcrypt gets
+updated. But I'm not sure whether Daniel would consider pulling this
+version (Cc'd him so that he can post his opinion). If he would then I'd
+be happy to re-send a rebased version of my patch series.
 
+Patrick
 
-*************************************************************************=
-*********************
+[1]: <cover.1628430731.git.ps@pks.im>
 
+--mUdGEKX/7PUmNWIb
+Content-Type: application/pgp-signature; name="signature.asc"
 
-I am testing the newly released version 2.12.
+-----BEGIN PGP SIGNATURE-----
 
-Using grub-mkimage.exe to create a bootable 64 bit EFI kernel.
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAmWTFwAACgkQVbJhu7ck
+PpTOTw/+L+xmVPv1elYGB2zN9pC9ZP7nyzIvfaM2D7PutqqnepYH9Y/CTGWJRsDy
+etmi3KrCNiURb8bAX0f0unShpbT9vPvCmsAo2OyD6oITKsjDwl+1FT7ZqAv9HOU8
+K9BIk6fNH4YPgzyZw7xxPrned2UooBo+ttQbGZUP2Ee3iYl6CkVgpEZ4QBwWfEy9
+6q2xuBSJ5i8JCp6XUWBZLIDIAMqb+vRBhxs68WAqh2WFG9aadLcJe+La+TiH3P5q
+aEmfQaQmqvtMeRYuwqT11blkd+jBVESzS1KjTIbZjIZ4wFIdZ6r1NZb9RvBlI47Z
+7yBla0x33dhtkVFNgWvKR7WpLOAxgoBJf5xVeJtcN+QiC8+Q6Ui553kOyRxlWufK
+qH22wX80Qu9A9N3GRFUC03cHAL9g5Dtf/2RduSE6Xl3b9TTy1WHT3WfxzcsiDt/E
+6Hcba56oZvnMudHq4VAWEIjGvEVzzOja3fv23NJOa9Mp3m9FGihJsZ18gqeQgNNc
+IDoSFK+ZglhRudTpLdp1hQhQHA+q50OlDXpUIXLMoXGtBybUsrikNvLm6j1nHhj1
+j0z0vFXxFybfiIaoUh4K/u1ggLWcAt963hSKcvOrQ4QiZwXMEvPDpbLhJaxFtUkh
+HwWS7rUsugu3DNHkRNxEaCGAZRAMiu8vN0FYkYvv9VpsRLjkxAo=
+=wDVc
+-----END PGP SIGNATURE-----
 
-When the kernel is loaded at boot time it gives message
-
-symbol '_stack_chk_guard' not found
-</pre>
-      </blockquote>
-      <pre class=3D"moz-quote-pre" wrap=3D"">
-I see in your output that grub-mkimage.exe is relocating the symbol
-"_stack_chk_guard", but I'm not sure why. GRUB uses a similarly named
-symbol that has two underscores in front, not one. So I'm guessing that
-something is eating the first underscore, probably in some name
-mangling that only happens on Windows. I see that there are other
-double underscore symbols that showup with one underscore. I wonder if
-this has to do with the compiler used to build the kernel.img.
-
-Daniel how is that executable built? Compiling on Windows or cross
-compiling? What compiler is used?
-
-I don't develop on Windows so I don't know how much more help I'll be
-here.
-
-</pre>
-      <blockquote type=3D"cite">
-        <pre class=3D"moz-quote-pre" wrap=3D"">
-See the attached screenshot.
-Then the kernel aborts.
-
-I was extremely careful when generating the kernel to ensure that the mat=
-ching libraries were used by the grub-mkimage command.
-The libraries and command are all in the same directory, so it is very un=
-likely that a mismatch occurred.
-
-This bug renders grub-2.12-for-windows useless.
-The kernel will not boot.
-
-I have also attached the Windows .bat script I used to generate the kerne=
-ls.
-
-Note: The 32 bit i386-efi and non EFI i386-pc kernels work fine.
-The problem is strictly with the 64 bit x86_64-efi kernel.
-</pre>
-      </blockquote>
-      <pre class=3D"moz-quote-pre" wrap=3D"">
-This I find surprising.
-
-Glenn
-
-</pre>
-    </blockquote>
-    <br>
-  </body>
-</html>
+--mUdGEKX/7PUmNWIb--
 
 
---===============8499639799487522792==
+--===============8049520708598229957==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -223,4 +204,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============8499639799487522792==--
+--===============8049520708598229957==--
+
