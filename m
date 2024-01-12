@@ -4,84 +4,70 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id BD260C4706C
-	for <grub-devel@archiver.kernel.org>; Fri, 12 Jan 2024 17:43:27 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 380EFC4707C
+	for <grub-devel@archiver.kernel.org>; Fri, 12 Jan 2024 21:42:15 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1rOLYZ-0005oc-GH; Fri, 12 Jan 2024 12:42:59 -0500
+	id 1rOPHn-00056B-8Z; Fri, 12 Jan 2024 16:41:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <3G3qhZQgKCsgo5rp+uw7u22uzs.q20u58p-rs9szu18.25u@flex--ardb.bounces.google.com>)
- id 1rOLYX-0005nC-Kl
- for grub-devel@gnu.org; Fri, 12 Jan 2024 12:42:57 -0500
-Received: from mail-wm1-x349.google.com ([2a00:1450:4864:20::349])
+ (Exim 4.90_1) (envelope-from <itxakaserrano@gmail.com>)
+ id 1rOKrK-0007DR-7R
+ for grub-devel@gnu.org; Fri, 12 Jan 2024 11:58:18 -0500
+Received: from mail-lj1-x233.google.com ([2a00:1450:4864:20::233])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from
- <3G3qhZQgKCsgo5rp+uw7u22uzs.q20u58p-rs9szu18.25u@flex--ardb.bounces.google.com>)
- id 1rOLYU-0000wT-FR
- for grub-devel@gnu.org; Fri, 12 Jan 2024 12:42:56 -0500
-Received: by mail-wm1-x349.google.com with SMTP id
- 5b1f17b1804b1-40d5ab2fbc9so50906285e9.3
- for <grub-devel@gnu.org>; Fri, 12 Jan 2024 09:42:53 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <itxakaserrano@gmail.com>)
+ id 1rOKrI-00088V-Il
+ for grub-devel@gnu.org; Fri, 12 Jan 2024 11:58:17 -0500
+Received: by mail-lj1-x233.google.com with SMTP id
+ 38308e7fff4ca-2cd1a1c5addso77268891fa.1
+ for <grub-devel@gnu.org>; Fri, 12 Jan 2024 08:58:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20230601; t=1705081372; x=1705686172; darn=gnu.org;
- h=cc:to:from:subject:message-id:mime-version:date:from:to:cc:subject
+ d=gmail.com; s=20230601; t=1705078694; x=1705683494; darn=gnu.org;
+ h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
  :date:message-id:reply-to;
- bh=cjIfzDRSCSVxscW0/pWPNMGTQ8krgdTYCbgiwl+uoNM=;
- b=SBK5X0iHq6Hr+vLPYM1IW528X1puk8B/Oddud9Wml8OlPQrP0batieGakS8okaaUcf
- O2PDyOrgyy8bds35cY5szK2SRLoLIcAayIvPBp8pb6CsG6E9oRjgby4i3hrdX7HMXnZl
- FkY995nmUGbdaqe+od+LYSnd0n11QqilJGUGnewy1WQFnec/nz05lOJiJUXWfJe3josh
- hthJkNDuSP8shNNz3gllL5wmcgEvJrwwaZfjQVSrpe/qG/IcQF4La+hSoHL2djtUtImd
- vM/ddQr3KeQ+B0TG5B5BHtlW63B1Z7p239BK3sIDeW7bJRb2D3IEzcWY+Kuvm9VhyIQo
- LyWw==
+ bh=VgTs+QqBZfG8hpM3JxV2Qo8NA/I8RtcXzTHE37lbiA4=;
+ b=Z0gkw4ZSBGka8GM7Lik9kz8tbwG6qOiHbjuO1bniZRvFvoA/3niz3W3KuLPZLLC6/k
+ OFyrawCg1YtFK+JaF+yCJSQK/UYqwUpW3nszz3DRdm9knlVzIUxfeZIgcTGTeGcdEFQC
+ jNEADdNBqclLFCsxBCiybocceEKEyv2YwLRjZYN44sTtGqMoP0RbG4IcNiwmau9wzuVR
+ 3NIjknTHir6jaVJ3dqhtsiWgB7WauTbwkdVhFa9vsAXWRzXIy6qgvv8AzBbZPOK1EdrA
+ B4yj86j6mlALqTBthF3Fg1+5jgWEgge1y4794nKIzlEQ4MNSRK9VDOl+PA/yd07bJBjk
+ PSoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1705081372; x=1705686172;
- h=cc:to:from:subject:message-id:mime-version:date:x-gm-message-state
+ d=1e100.net; s=20230601; t=1705078694; x=1705683494;
+ h=to:subject:message-id:date:from:mime-version:x-gm-message-state
  :from:to:cc:subject:date:message-id:reply-to;
- bh=cjIfzDRSCSVxscW0/pWPNMGTQ8krgdTYCbgiwl+uoNM=;
- b=a747HGLOb18yEJVQdEk8bv08RXcNGYRbU+uNUH2hQQ0cI7iS61wtYbVrFG5ygJFHtO
- OKYibzl/KlOAOUPUBEFtoq2t3HFvIb8X+4xKXnhaxlQBBxamRMmx99bZuazDRCnhNaKO
- QDRzrBv/JHPgVPqK9UAfCmzMfR57e4Xs2gDOab0LP06+CDZHEfoJi43ym0PIekvP8KcX
- FH3C2gBMO9PQUX9UHz4q87UPomDzR3SoG2PI6UzNKN+ZxsImzWiY8QDjJOeTFQM6Qxvg
- kSXe206yHpALY2ZU4YJLJhUxaPW/tdE5Wh2YAf3glL076n+tIFYty2VPUnMCmSMtWARq
- 0vfQ==
-X-Gm-Message-State: AOJu0YwuQWB8POqRE9yzJk1E6Nom1EOU9WuZeMSD0R2kVbLHgmcC0eyf
- AYPKoB4EGuM9WA7D0pdnfPMLb9bYKYBL5oW+AFwSkmSTBHAKAXzJxaLPUsfdo2ixEdHjl9H4o2i
- ZwHtZxQAHIDP0dTj8Q2iD/WrwiRJ6x/31rRAwPrTOYOMnEy6WUBbigKr/Pw==
-X-Google-Smtp-Source: AGHT+IEwkYa7nuAhl2tvHMhMOmjMNUxmbKpXYVGg18Mxeiow60/PfLTPwloWK1NiXCIRXFrz4hSudVmu
-X-Received: from palermo.c.googlers.com
- ([fda3:e722:ac3:cc00:28:9cb1:c0a8:118a])
- (user=ardb job=sendgmr) by 2002:a05:600c:444e:b0:40e:532c:7caf with SMTP id
- v14-20020a05600c444e00b0040e532c7cafmr34256wmn.6.1705081371893; Fri, 12 Jan
- 2024 09:42:51 -0800 (PST)
-Date: Fri, 12 Jan 2024 18:42:19 +0100
-Mime-Version: 1.0
-X-Developer-Key: i=ardb@kernel.org; a=openpgp;
- fpr=F43D03328115A198C90016883D200E9CA6329909
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4528; i=ardb@kernel.org;
- h=from:subject; bh=yW9i0XxpOeuodR+K1HecC3TbcLL58veZTCpYnzDLw+M=;
- b=owGbwMvMwCFmkMcZplerG8N4Wi2JIXVh5e/Du4ximcM/zLjFHB1VGTXr5YeY1vW7rLm3uaqc+
- MWl6abWUcrCIMbBICumyCIw+++7nacnStU6z5KFmcPKBDKEgYtTACaiac7IcJaHrfLb5uYOhWkT
- Hr+Y9ezi91996sv6v4g9e/z8eObVTysZ/tn1Liqw+T5nVgTnVe6OzvDv5y6v02re47Hztv/jjNv
- X1nACAA==
-X-Mailer: git-send-email 2.43.0.275.g3460e3d667-goog
-Message-ID: <20240112174218.1076052-2-ardb+git@google.com>
-Subject: [PATCH v2] efi: Fix stack protector issues
+ bh=VgTs+QqBZfG8hpM3JxV2Qo8NA/I8RtcXzTHE37lbiA4=;
+ b=mu4wK9ALYVaVgS4u9jAnTpwkt1/tP1bmTSFT7XW/TdFFWYPZ5elixgWd6Ds/ub1Ih1
+ NHU7WTNp3t6jV3/m10I5kg/+MbXUPaNU4u/m5eGwafE2A4Baa7t3inTcDyBDgJZ8NpTe
+ LyoPLh2LtE9laGGd6/Ze+kJUyOmyTn4H9A984HfM9ILGUmcR4/Dx1m6n+v+NmY36GXdk
+ W8bS78YSOxQxziEHy3sPJMPszwJs2teUUChSPCpX8oLh8eDwOWAEjsGUdYWlEaFdf+XA
+ p8/7FkgsijysRygiV+yBvNN29B+dd6XZb3HFc5auMi0GE7X3TKuZghFXEW94IwULTNJN
+ +vPw==
+X-Gm-Message-State: AOJu0YzT3FLdWqs6iY4zvoYEewnJp709i1dY56WwnE+9PYWlVtPHIDSW
+ GPKGHP9i+OcDNrj+opphB+vVkndKPFaIicE//AU4BG4HtSs=
+X-Google-Smtp-Source: AGHT+IFQrcf8WXB5nvcQVhhvs6mD3yuuTvbVezYrVjA1ySUslJ/24gV9SD1jClEDjCVugiuF3Xr5WraervBuGE822ec=
+X-Received: by 2002:a2e:b751:0:b0:2cc:5c93:7f66 with SMTP id
+ k17-20020a2eb751000000b002cc5c937f66mr785061ljo.64.1705078693540; Fri, 12 Jan
+ 2024 08:58:13 -0800 (PST)
+MIME-Version: 1.0
+From: Itxaka serrano <itxakaserrano@gmail.com>
+Date: Fri, 12 Jan 2024 17:58:02 +0100
+Message-ID: <CALzkbDDTz5JayD+OE3gNznQchdckN6QFVrtHWaXaLGanVi4aoA@mail.gmail.com>
+Subject: grub shell: unkown commands alwasy exit with zero code
 To: grub-devel@gnu.org
-Received-SPF: pass client-ip=2a00:1450:4864:20::349;
- envelope-from=3G3qhZQgKCsgo5rp+uw7u22uzs.q20u58p-rs9szu18.25u@flex--ardb.bounces.google.com;
- helo=mail-wm1-x349.google.com
-X-Spam_score_int: -95
-X-Spam_score: -9.6
-X-Spam_bar: ---------
-X-Spam_report: (-9.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01,
- USER_IN_DEF_DKIM_WL=-7.5 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=2a00:1450:4864:20::233;
+ envelope-from=itxakaserrano@gmail.com; helo=mail-lj1-x233.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Fri, 12 Jan 2024 16:41:52 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -93,94 +79,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Ard Biesheuvel via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Ard Biesheuvel <ardb+git@google.com>, Ard Biesheuvel <ardb@kernel.org>,
- Glenn Washburn <development@efficientek.com>,
- Daniel Kiper <dkiper@net-space.pl>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============7814405489985461604=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-RnJvbTogQXJkIEJpZXNoZXV2ZWwgPGFyZGJAa2VybmVsLm9yZz4KClRoZSAnZ3JvdW5kIHRydXRo
-JyBzdGFjayBwcm90ZWN0b3IgY29va2llIHZhbHVlIGlzIGtlcHQgaW4gYSBnbG9iYWwKdmFyaWFi
-bGUsIGFuZCBsb2FkZWQgaW4gZXZlcnkgZnVuY3Rpb24gcHJvbG9ndWUgYW5kIGVwaWxvZ3VlIHRv
-IHN0b3JlCml0IGludG8gcmVzcC4gY29tcGFyZSBpdCB3aXRoIHRoZSBzdGFjayBzbG90IGhvbGRp
-bmcgdGhlIGNvb2tpZS4KCklmIHRoZSBjb21wYXJpc29uIGZhaWxzLCB0aGUgcHJvZ3JhbSBhYm9y
-dHMsIGFuZCB0aGlzIG1pZ2h0IG9jY3VyCnNwdXJpb3VzbHkgd2hlbiB0aGUgZ2xvYmFsIHZhcmlh
-YmxlIGNoYW5nZXMgdmFsdWVzIGJldHdlZW4gdGhlIGVudHJ5IGFuZApleGl0IG9mIGEgZnVuY3Rp
-b24uIFRoaXMgaW1wbGllcyB0aGF0IGFzc2lnbmluZyB0aGUgZ2xvYmFsIHZhcmlhYmxlIGF0CmJv
-b3Qgc2hvdWxkIG5vdCBpbnZvbHZlIGFueSBpbnN0cnVtZW50ZWQgZnVuY3Rpb24gY2FsbHMsIHVu
-bGVzcyBzcGVjaWFsCmNhcmUgaXMgdGFrZW4gdG8gZW5zdXJlIHRoYXQgdGhlIGxpdmUgY2FsbCBz
-dGFjayBpcyBzeW5jaHJvbml6ZWQsIHdoaWNoCmlzIG5vbi10cml2aWFsLgoKU28gYXZvaWQgYW55
-IGZ1bmN0aW9uIGNhbGxzLCBpbmNsdWRpbmcgZ3J1Yl9tZW1jcHkoKSwgd2hpY2ggaXMKdW5uZWNl
-c3NhcnkgZ2l2ZW4gdGhhdCB0aGUgc3RhY2sgY29va2llIGlzIGFsd2F5cyBhIHN1aXRhYmx5IGFs
-aWduZWQKdmFyaWFibGUgb2YgdGhlIG5hdGl2ZSB3b3JkIHNpemUuCgpXaGlsZSBhdCBpdCwgbGVh
-dmUgdGhlIGxhc3QgYnl0ZSAweDAgdG8gYXZvaWQgaW5hZHZlcnRlbnQgdW5ib3VuZGVkCnN0cmlu
-Z3Mgb24gdGhlIHN0YWNrLgoKTm90ZSB0aGF0IHRoZSB1c2Ugb2YgX19hdHRyaWJ1dGVfXygob3B0
-aW1pemUpKSBpcyBkZXNjcmliZWQgYXMKdW5zdWl0YWJsZSBmb3IgcHJvZHVjdGlvbiB1c2UgaW4g
-dGhlIEdDQyBkb2N1bWVudGF0aW9uLCBzbyBsZXQncyBkcm9wCnRoaXMgYXMgd2VsbCBub3cgdGhh
-dCBpdCBpcyBubyBsb25nZXIgbmVlZGVkLgoKQ2M6IEdsZW5uIFdhc2hidXJuIDxkZXZlbG9wbWVu
-dEBlZmZpY2llbnRlay5jb20+CkNjOiBEYW5pZWwgS2lwZXIgPGRraXBlckBuZXQtc3BhY2UucGw+
-ClNpZ25lZC1vZmYtYnk6IEFyZCBCaWVzaGV1dmVsIDxhcmRiQGtlcm5lbC5vcmc+Ci0tLQp2MjoK
-LSBpbml0IHN0YWNrIGd1YXJkIGJlZm9yZSBtYWNoaW5lIGluaXQKLSB1cGRhdGUgY29tbWl0IGxv
-ZyB0byBleHBsYWluIHRoYXQgaXQgaXMgcG9zc2libGUgaW4gdGhlb3J5IHRvIGZpeCB1cCBhCiAg
-bGl2ZSBjYWxsIHN0YWNrCgogZ3J1Yi1jb3JlL2tlcm4vZWZpL2luaXQuYyAgICAgIHwgMjcgKysr
-KysrLS0tLS0tLS0tLS0tLS0KIGdydWItY29yZS9rZXJuL21haW4uYyAgICAgICAgICB8ICA1ICsr
-KysKIGluY2x1ZGUvZ3J1Yi9zdGFja19wcm90ZWN0b3IuaCB8IDEzICsrKysrKysrKysKIDMgZmls
-ZXMgY2hhbmdlZCwgMjYgaW5zZXJ0aW9ucygrKSwgMTkgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0
-IGEvZ3J1Yi1jb3JlL2tlcm4vZWZpL2luaXQuYyBiL2dydWItY29yZS9rZXJuL2VmaS9pbml0LmMK
-aW5kZXggNmM1NGFmNmU3Li4xNjM3MDc3ZTEgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9rZXJuL2Vm
-aS9pbml0LmMKKysrIGIvZ3J1Yi1jb3JlL2tlcm4vZWZpL2luaXQuYwpAQCAtMzksMTIgKzM5LDYg
-QEAgc3RhdGljIGdydWJfZWZpX2NoYXIxNl90IHN0YWNrX2Noa19mYWlsX21zZ1tdID0KIAogc3Rh
-dGljIGdydWJfZ3VpZF90IHJuZ19wcm90b2NvbF9ndWlkID0gR1JVQl9FRklfUk5HX1BST1RPQ09M
-X0dVSUQ7CiAKLS8qCi0gKiBEb24ndCBwdXQgdGhpcyBvbiBncnViX2VmaV9pbml0KCkncyBsb2Nh
-bCBzdGFjayB0byBhdm9pZCBpdAotICogZ2V0dGluZyBhIHN0YWNrIGNoZWNrLgotICovCi1zdGF0
-aWMgZ3J1Yl9lZmlfdWludDhfdCBzdGFja19jaGtfZ3VhcmRfYnVmWzMyXTsKLQogLyogSW5pdGlh
-bGl6ZSBjYW5hcnkgaW4gY2FzZSB0aGVyZSBpcyBubyBSTkcgcHJvdG9jb2wuICovCiBncnViX2Fk
-ZHJfdCBfX3N0YWNrX2Noa19ndWFyZCA9IChncnViX2FkZHJfdCkgR1JVQl9TVEFDS19QUk9URUNU
-T1JfSU5JVDsKIApAQCAtNzcsOCArNzEsOCBAQCBfX3N0YWNrX2Noa19mYWlsICh2b2lkKQogICB3
-aGlsZSAoMSk7CiB9CiAKLXN0YXRpYyB2b2lkCi1zdGFja19wcm90ZWN0b3JfaW5pdCAodm9pZCkK
-K2dydWJfYWRkcl90CitncnViX3N0YWNrX3Byb3RlY3Rvcl9pbml0ICh2b2lkKQogewogICBncnVi
-X2VmaV9ybmdfcHJvdG9jb2xfdCAqcm5nOwogCkBAIC04NywyMyArODEsMjAgQEAgc3RhY2tfcHJv
-dGVjdG9yX2luaXQgKHZvaWQpCiAgIGlmIChybmcgIT0gTlVMTCkKICAgICB7CiAgICAgICBncnVi
-X2VmaV9zdGF0dXNfdCBzdGF0dXM7CisgICAgICBncnViX2FkZHJfdCBndWFyZCA9IDA7CiAKLSAg
-ICAgIHN0YXR1cyA9IHJuZy0+Z2V0X3JuZyAocm5nLCBOVUxMLCBzaXplb2YgKHN0YWNrX2Noa19n
-dWFyZF9idWYpLAotCQkJICAgICBzdGFja19jaGtfZ3VhcmRfYnVmKTsKKyAgICAgIHN0YXR1cyA9
-IHJuZy0+Z2V0X3JuZyAocm5nLCBOVUxMLCBzaXplb2YgKGd1YXJkKSAtIDEsCisJCSAgICAgICAg
-ICAgICAoZ3J1Yl9lZmlfdWludDhfdCAqKSAmZ3VhcmQpOwogICAgICAgaWYgKHN0YXR1cyA9PSBH
-UlVCX0VGSV9TVUNDRVNTKQotCWdydWJfbWVtY3B5ICgmX19zdGFja19jaGtfZ3VhcmQsIHN0YWNr
-X2Noa19ndWFyZF9idWYsIHNpemVvZiAoX19zdGFja19jaGtfZ3VhcmQpKTsKKwlyZXR1cm4gZ3Vh
-cmQ7CiAgICAgfQotfQotI2Vsc2UKLXN0YXRpYyB2b2lkCi1zdGFja19wcm90ZWN0b3JfaW5pdCAo
-dm9pZCkKLXsKKyAgcmV0dXJuIDA7CiB9CiAjZW5kaWYKIAogZ3J1Yl9hZGRyX3QgZ3J1Yl9tb2Ri
-YXNlOwogCi1fX2F0dHJpYnV0ZV9fICgoX19vcHRpbWl6ZV9fICgiLWZuby1zdGFjay1wcm90ZWN0
-b3IiKSkpIHZvaWQKK3ZvaWQKIGdydWJfZWZpX2luaXQgKHZvaWQpCiB7CiAgIGdydWJfbW9kYmFz
-ZSA9IGdydWJfZWZpX3NlY3Rpb25fYWRkciAoIm1vZHMiKTsKQEAgLTExMSw4ICsxMDIsNiBAQCBn
-cnViX2VmaV9pbml0ICh2b2lkKQogICAgICBtZXNzYWdlcy4gICovCiAgIGdydWJfY29uc29sZV9p
-bml0ICgpOwogCi0gIHN0YWNrX3Byb3RlY3Rvcl9pbml0ICgpOwotCiAgIC8qIEluaXRpYWxpemUg
-dGhlIG1lbW9yeSBtYW5hZ2VtZW50IHN5c3RlbS4gICovCiAgIGdydWJfZWZpX21tX2luaXQgKCk7
-CiAKZGlmZiAtLWdpdCBhL2dydWItY29yZS9rZXJuL21haW4uYyBiL2dydWItY29yZS9rZXJuL21h
-aW4uYwppbmRleCA3MzFjMDdjMjkuLjVkYjUwNGU2ZSAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2tl
-cm4vbWFpbi5jCisrKyBiL2dydWItY29yZS9rZXJuL21haW4uYwpAQCAtMjY1LDYgKzI2NSwxMSBA
-QCByZWNsYWltX21vZHVsZV9zcGFjZSAodm9pZCkKIHZvaWQgX19hdHRyaWJ1dGVfXyAoKG5vcmV0
-dXJuKSkKIGdydWJfbWFpbiAodm9pZCkKIHsKKyNpZmRlZiBHUlVCX1NUQUNLX1BST1RFQ1RPUgor
-ICAvKiBUaGlzIGNhbGwgY2FuIG9ubHkgYmUgbWFkZSBmcm9tIGEgZnVuY3Rpb24gdGhhdCBkb2Vz
-IG5vdCByZXR1cm4uICovCisgIGdydWJfdXBkYXRlX3N0YWNrX2d1YXJkICgpOworI2VuZGlmCisK
-ICAgLyogRmlyc3Qgb2YgYWxsLCBpbml0aWFsaXplIHRoZSBtYWNoaW5lLiAgKi8KICAgZ3J1Yl9t
-YWNoaW5lX2luaXQgKCk7CiAKZGlmZiAtLWdpdCBhL2luY2x1ZGUvZ3J1Yi9zdGFja19wcm90ZWN0
-b3IuaCBiL2luY2x1ZGUvZ3J1Yi9zdGFja19wcm90ZWN0b3IuaAppbmRleCBjODhkYzAwYjUuLjky
-MTJiYjRhNiAxMDA2NDQKLS0tIGEvaW5jbHVkZS9ncnViL3N0YWNrX3Byb3RlY3Rvci5oCisrKyBi
-L2luY2x1ZGUvZ3J1Yi9zdGFja19wcm90ZWN0b3IuaApAQCAtMjUsNiArMjUsMTkgQEAKICNpZmRl
-ZiBHUlVCX1NUQUNLX1BST1RFQ1RPUgogZXh0ZXJuIGdydWJfYWRkcl90IEVYUE9SVF9WQVIgKF9f
-c3RhY2tfY2hrX2d1YXJkKTsKIGV4dGVybiB2b2lkIF9fYXR0cmlidXRlX18gKChub3JldHVybikp
-IEVYUE9SVF9GVU5DIChfX3N0YWNrX2Noa19mYWlsKSAodm9pZCk7CisKK2dydWJfYWRkcl90Citn
-cnViX3N0YWNrX3Byb3RlY3Rvcl9pbml0ICh2b2lkKTsKKworc3RhdGljIGlubGluZSBfX2F0dHJp
-YnV0ZV9fKChfX2Fsd2F5c19pbmxpbmVfXykpCit2b2lkIGdydWJfdXBkYXRlX3N0YWNrX2d1YXJk
-ICh2b2lkKQoreworICBncnViX2FkZHJfdCBndWFyZDsKKworICBndWFyZCA9IGdydWJfc3RhY2tf
-cHJvdGVjdG9yX2luaXQgKCk7CisgIGlmIChndWFyZCkKKyAgICAgX19zdGFja19jaGtfZ3VhcmQg
-PSBndWFyZDsKK30KICNlbmRpZgogCiAjZW5kaWYgLyogR1JVQl9TVEFDS19QUk9URUNUT1JfSCAq
-LwotLSAKMi40My4wLjI3NS5nMzQ2MGUzZDY2Ny1nb29nCgoKX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1k
-ZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWIt
-ZGV2ZWwK
+--===============7814405489985461604==
+Content-Type: multipart/alternative; boundary="000000000000d7b870060ec29172"
+
+--000000000000d7b870060ec29172
+Content-Type: text/plain; charset="UTF-8"
+
+Hey all,
+
+I opened a bug because this behaviour doesnt seem correct to me:
+
+https://savannah.gnu.org/bugs/?65154
+
+
+Example:
+
+grub> hello
+error: ../../grub-core/script/function.c:119:can't find command `hello'.
+grub> echo $?
+0
+
+
+Kind of weird because on the code it seems like its returning a
+GRUB_ERR_UNKNOWN_COMMAND which should not be zero. I had a quick look and
+maybe its becuase on line 1018 of grub-core/script/execute.c we print the
+error but always return 0
+https://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/script/execute.c#n1018
+
+Is this expected behaviour or is it a mistake and we should not only print
+the error but return the actual error?
+
+Cheers,
+Itxaka
+
+--000000000000d7b870060ec29172
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Hey all,</div><div><br></div><div>I opened a bug beca=
+use this behaviour doesnt seem correct to me:</div><div><br></div><div><a h=
+ref=3D"https://savannah.gnu.org/bugs/?65154">https://savannah.gnu.org/bugs/=
+?65154</a></div><div><br></div><div><br></div><div>Example:
+<br>
+
+<br>
+grub&gt; hello
+<br>
+error: ../../grub-core/script/function.c:119:can&#39;t find command `hello&=
+#39;.
+<br>
+grub&gt; echo $?
+<br>
+0 <br></div><div><br></div><div><br></div><div>Kind of weird because on the=
+ code it seems like its returning a=20
+GRUB_ERR_UNKNOWN_COMMAND which should not be zero. I had a quick look=20
+and maybe its becuase on line 1018 of grub-core/script/execute.c we=20
+print the error but always return 0 <a href=3D"https://git.savannah.gnu.org=
+/cgit/grub.git/tree/grub-core/script/execute.c#n1018">https://git.savannah.=
+gnu.org/cgit/grub.git/tree/grub-core/script/execute.c#n1018</a></div><div><=
+br></div><div>Is this expected behaviour or is it a mistake and we should n=
+ot only print the error but return the actual error?</div><div><br></div><d=
+iv>Cheers,</div><div>Itxaka<br></div></div>
+
+--000000000000d7b870060ec29172--
+
+
+--===============7814405489985461604==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============7814405489985461604==--
+
