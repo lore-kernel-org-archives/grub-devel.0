@@ -4,50 +4,86 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 0111AC4725D
-	for <grub-devel@archiver.kernel.org>; Fri, 19 Jan 2024 15:27:32 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id D6363C4725D
+	for <grub-devel@archiver.kernel.org>; Sat, 20 Jan 2024 02:53:36 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1rQqlw-0006M7-8T; Fri, 19 Jan 2024 10:27:08 -0500
+	id 1rR1Tl-0004ON-OM; Fri, 19 Jan 2024 21:53:05 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pascal@plouf.fr.eu.org>)
- id 1rQqls-00061I-Mc
- for grub-devel@gnu.org; Fri, 19 Jan 2024 10:27:04 -0500
-Received: from bamako.nerim.net ([178.132.17.28])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <pascal@plouf.fr.eu.org>) id 1rQqlp-0001O6-BR
- for grub-devel@gnu.org; Fri, 19 Jan 2024 10:27:04 -0500
-Received: from localhost (localhost [127.0.0.1])
- by bamako.nerim.net (Postfix) with ESMTP id 88EF139DC17
- for <grub-devel@gnu.org>; Fri, 19 Jan 2024 16:27:18 +0100 (CET)
-X-Virus-Scanned: amavisd-new at nerim.net
-Received: from bamako.nerim.net ([127.0.0.1])
- by localhost (bamako.nerim.net [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id bQGkjCQnr6mE for <grub-devel@gnu.org>;
- Fri, 19 Jan 2024 16:26:02 +0100 (CET)
-Received: from [192.168.0.252] (plouf.fr.eu.org [213.41.155.166])
- by bamako.nerim.net (Postfix) with ESMTPS id 739C839DD93
- for <grub-devel@gnu.org>; Fri, 19 Jan 2024 16:26:02 +0100 (CET)
-Message-ID: <4afbf7da-3c13-4476-8c11-d762b477651c@plouf.fr.eu.org>
-Date: Fri, 19 Jan 2024 16:25:40 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1rR1Tk-0004Nr-2H
+ for grub-devel@gnu.org; Fri, 19 Jan 2024 21:53:04 -0500
+Received: from mx0b-00069f02.pphosted.com ([205.220.177.32])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <alec.r.brown@oracle.com>)
+ id 1rR1Ti-00064n-Hl
+ for grub-devel@gnu.org; Fri, 19 Jan 2024 21:53:03 -0500
+Received: from pps.filterd (m0246630.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
+ 40K1XTYm029214
+ for <grub-devel@gnu.org>; Sat, 20 Jan 2024 02:52:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=from : to : cc :
+ subject : date : message-id : mime-version : content-transfer-encoding;
+ s=corp-2023-11-20; bh=rooLsshNlWNGHey5j0w58QbP0FxW6m/CisKpgPiSqrw=;
+ b=cK8HcFR8a+dIjofYTUSw/k2nEnVU9HyTcPxNZD1VW5+BX8s9ytXlygbXROLJOK38CvYS
+ t/sbMbrhEBVmo3p86dGxoFAcZdjDt0MWcP4bAOSuUtkY7W/ycuqFqa8vYhQRoTqyEUfW
+ cCkM8onl33zxiZv5n0o1PixueW8eSj5yJHO7LXSTrNQ0T/sfRatuW5REavtvKcAKrZEg
+ 2RL8DNFkmgL1cHRAJFmuL1fe1I+EKvVHNy5tLtwAy1KQbCzo+2L3Epx2ht9CdZ5fmBxN
+ AK7w58EYIwdjctZQwSPoq/yi91lyuEbw7P8ITNryRKS+UkXhSulyHg9KHmX+ZUrJh+WE PA== 
+Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
+ (iadpaimrmta02.appoci.oracle.com [147.154.18.20])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 3vr4keg25x-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Sat, 20 Jan 2024 02:52:59 +0000
+Received: from pps.filterd
+ (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+ by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (8.17.1.19/8.17.1.19)
+ with ESMTP id 40K1Xnau001145
+ for <grub-devel@gnu.org>; Sat, 20 Jan 2024 02:52:58 GMT
+Received: from pps.reinject (localhost [127.0.0.1])
+ by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
+ 3vr4m9jr39-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Sat, 20 Jan 2024 02:52:58 +0000
+Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
+ (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 40K2qvMZ013557
+ for <grub-devel@gnu.org>; Sat, 20 Jan 2024 02:52:57 GMT
+Received: from localhost
+ (alecbro-ol8.allregionaliads.osdevelopmeniad.oraclevcn.com [100.100.253.16])
+ by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id
+ 3vr4m9jr2u-1; Sat, 20 Jan 2024 02:52:57 +0000
+From: Alec Brown <alec.r.brown@oracle.com>
 To: grub-devel@gnu.org
-From: Pascal Hambourg <pascal@plouf.fr.eu.org>
-Subject: [PATCH v2] util/grub.d/30_os-prober.in: Conditionally show or hide
- chain and efi menu entries
-Organization: Plouf !
-Received-SPF: pass client-ip=178.132.17.28;
- envelope-from=pascal@plouf.fr.eu.org; helo=bamako.nerim.net
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Cc: daniel.kiper@oracle.com, alec.r.brown@oracle.com
+Subject: [PATCH 0/3] Clean up unused values
+Date: Sat, 20 Jan 2024 02:52:48 +0000
+Message-Id: <20240120025251.967183-1-alec.r.brown@oracle.com>
+X-Mailer: git-send-email 2.27.0
+MIME-Version: 1.0
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.272,Aquarius:18.0.997,Hydra:6.0.619,FMLib:17.11.176.26
+ definitions=2024-01-19_12,2024-01-19_02,2023-05-22_02
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+ phishscore=0 suspectscore=0
+ mlxlogscore=645 adultscore=0 bulkscore=0 malwarescore=0 mlxscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2311290000
+ definitions=main-2401200021
+X-Proofpoint-GUID: F2otJOO2YQNul7mfT-6rYSqTk1uFmdbA
+X-Proofpoint-ORIG-GUID: F2otJOO2YQNul7mfT-6rYSqTk1uFmdbA
+Received-SPF: pass client-ip=205.220.177.32;
+ envelope-from=alec.r.brown@oracle.com; helo=mx0b-00069f02.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -66,43 +102,16 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gc3lzdGVtcyB3aGljaCBzdXBwb3J0IG11bHRpcGxlIGJvb3QgcGxhdGZvcm1zIHN1Y2ggYXMg
-QklPUyBvciBFRkksCml0IG1ha2VzIG5vIHNlbnNlIHRvIHNob3cgbWVudSBlbnRyaWVzIHdoaWNo
-IGFyZSBub3Qgc3VwcG9ydGVkIGJ5CnRoZSBjdXJyZW50IGJvb3QgcGxhdGZvcm0uIE1lbnUgZW50
-cmllcyBnZW5lcmF0ZWQgZnJvbSBvcy1wcm9iZXIKJ2NoYWluJyBib290IHR5cGUgdXNlIGJvb3Qg
-c2VjdG9yIGNoYWlubG9hZGluZyB3aGljaCBpcyBzdXBwb3J0ZWQKYnkgUEMgQklPUyBwbGF0Zm9y
-bSBvbmx5LgoKU2hvdyAnY2hhaW4nIG1lbnUgZW50cmllcyBvbmx5IGlmIGJvb3QgcGxhdGZvcm0g
-aXMgUEMgQklPUy4KU2hvdyAnZWZpJyBtZW51IGVudHJpZXMgb25seSBpZiBib290IHBsYXRmb3Jt
-IGlzIEVGSS4KClRoaXMgaXMgYWltZWQgdG8gYWxsb3cgb3MtcHJvYmVyIHRvIHJlcG9ydCBib3Ro
-IEVGSSBhbmQgUEMgQklPUwpib290IGxvYWRlcnMgcmVnYXJkbGVzcyBvZiB0aGUgY3VycmVudCBi
-b290IG1vZGUgb24geDg2IHN5c3RlbXMKd2hpY2ggc3VwcG9ydCBib3RoIEVGSSBhbmQgbGVnYWN5
-IEJJT1MgYm9vdC4KClNpZ25lZC1vZmYtYnk6IFBhc2NhbCBIYW1ib3VyZyA8cGFzY2FsQHBsb3Vm
-LmZyLmV1Lm9yZz4KLS0tCk5vdGU6IEkgZGlkIG5vdCBjaGFuZ2UgaW5kZW50YXRpb24gdG8ga2Vl
-cCB0aGUgcGF0Y2ggbWluaW1hbC4KCnYyOgotIHNob3cgJ2NoYWluJyBtZW51IGVudHJpZXMgaWYg
-cGxhdGZvcm09cGMgaW5zdGVhZCBvZiBwbGF0Zm9ybSE9ZWZpCi0gYWRkIGV4cGxhbmF0b3J5IGNv
-bW1lbnRzIGluIGdlbmVyYXRlZCBjb25maWcKCiB1dGlsL2dydWIuZC8zMF9vcy1wcm9iZXIuaW4g
-fCA2ICsrKysrKwogMSBmaWxlIGNoYW5nZWQsIDYgaW5zZXJ0aW9ucygrKQoKZGlmZiAtLWdpdCBh
-L3V0aWwvZ3J1Yi5kLzMwX29zLXByb2Jlci5pbiBiL3V0aWwvZ3J1Yi5kLzMwX29zLXByb2Jlci5p
-bgppbmRleCAwNDNlNWRmZWEuLmU5ZTIxNzIwOCAxMDA2NDQKLS0tIGEvdXRpbC9ncnViLmQvMzBf
-b3MtcHJvYmVyLmluCisrKyBiL3V0aWwvZ3J1Yi5kLzMwX29zLXByb2Jlci5pbgpAQCAtMTU1LDYg
-KzE1NSw4IEBAIGZvciBPUyBpbiAke09TUFJPQkVEfSA7IGRvCiAKIAkgIG9uc3RyPSIkKGdldHRl
-eHRfcHJpbnRmICIob24gJXMpIiAiJHtERVZJQ0V9IikiCiAgICAgICBjYXQgPDwgRU9GCisjIHRo
-aXMgbWVudSBlbnRyeSBpcyBzdXBwb3J0ZWQgb25seSBieSBQQyBCSU9TIHBsYXRmb3JtCitpZiBb
-ICJcJGdydWJfcGxhdGZvcm0iID0gInBjIiBdOyB0aGVuCiBtZW51ZW50cnkgJyQoZWNobyAiJHtM
-T05HTkFNRX0gJG9uc3RyIiB8IGdydWJfcXVvdGUpJyAkQ0xBU1MgLS1jbGFzcyBvcyBcJG1lbnVl
-bnRyeV9pZF9vcHRpb24gJ29zcHJvYmVyLWNoYWluLSQoZ3J1Yl9nZXRfZGV2aWNlX2lkICIke0RF
-VklDRX0iKScgewogRU9GCiAgICAgICBzYXZlX2RlZmF1bHRfZW50cnkgfCBncnViX2FkZF90YWIK
-QEAgLTE3OSw2ICsxODEsNyBAQCBFT0YKICAgICAgIGNhdCA8PEVPRgogCWNoYWlubG9hZGVyICsx
-CiB9CitmaQogRU9GCiAgICAgOzsKICAgICBlZmkpCkBAIC0xODcsNiArMTkwLDggQEAgRU9GCiAJ
-REVWSUNFPSR7REVWSUNFJUAqfQogCW9uc3RyPSIkKGdldHRleHRfcHJpbnRmICIob24gJXMpIiAi
-JHtERVZJQ0V9IikiCiAgICAgICBjYXQgPDwgRU9GCisjIHRoaXMgbWVudSBlbnRyeSBpcyBzdXBw
-b3J0ZWQgb25seSBieSBFRkkgcGxhdGZvcm0KK2lmIFsgIlwkZ3J1Yl9wbGF0Zm9ybSIgPSAiZWZp
-IiBdOyB0aGVuCiBtZW51ZW50cnkgJyQoZWNobyAiJHtMT05HTkFNRX0gJG9uc3RyIiB8IGdydWJf
-cXVvdGUpJyAkQ0xBU1MgLS1jbGFzcyBvcyBcJG1lbnVlbnRyeV9pZF9vcHRpb24gJ29zcHJvYmVy
-LWVmaS0kKGdydWJfZ2V0X2RldmljZV9pZCAiJHtERVZJQ0V9IiknIHsKIEVPRgogICAgICAgc2F2
-ZV9kZWZhdWx0X2VudHJ5IHwgc2VkIC1lICJzL14vXHQvIgpAQCAtMTk1LDYgKzIwMCw3IEBAIEVP
-RgogICAgICAgY2F0IDw8RU9GCiAJY2hhaW5sb2FkZXIgJHtFRklQQVRIfQogfQorZmkKIEVPRgog
-ICAgIDs7CiAgICAgbGludXgpCi0tIAoyLjMwLjIKCl9fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxA
-Z251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVs
-Cg==
+Q292ZXJpdHkgbGlzdGVkIHRocmVlIHVudXNlZCB2YWx1ZSBidWdzIGluIHRoZSBHUlVCLiBUaGVz
+ZSBwYXRjaGVzIGhlbHAgY2xlYW4KdXAgYW5kIHJlbW92ZSB0aGVzZSB1bmVjY2Vzc2FyeSBiaXRz
+IG9mIGNvZGUuCgpUaGUgQ292ZXJpdHkgYnVncyBiZWluZyBhZGRyZXNzZWQgYXJlOgpDSUQgNDI4
+ODc1CkNJRCA0Mjg4NzYKQ0lEIDQyODg3NwoKQWxlYyBCcm93biAoMyk6CiAgICAgIGZzL2pmcy5j
+OiBDbGVhbiB1cCByZWR1bmRhbnQgY29kZQogICAgICBvc2RlcC91bml4L2dldHJvb3QuYzogQ2xl
+YW4gdXAgcmVkdW5kYW50IGNvZGUKICAgICAgbG9hZGVyL2kzODYvbXVsdGlib290X21iaS5jOiBD
+bGVhbiB1cCByZWR1bmRhbnQgY29kZQoKIGdydWItY29yZS9mcy9qZnMuYyAgICAgICAgICAgICAg
+ICAgICAgfCAxIC0KIGdydWItY29yZS9sb2FkZXIvaTM4Ni9tdWx0aWJvb3RfbWJpLmMgfCAyICst
+CiBncnViLWNvcmUvb3NkZXAvdW5peC9nZXRyb290LmMgICAgICAgIHwgMSAtCiAzIGZpbGVzIGNo
+YW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAzIGRlbGV0aW9ucygtKQoKCgpfX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApH
+cnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8v
+Z3J1Yi1kZXZlbAo=
