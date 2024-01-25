@@ -4,52 +4,68 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2397AC47258
-	for <grub-devel@archiver.kernel.org>; Thu, 25 Jan 2024 18:15:42 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2B9BEC47DDF
+	for <grub-devel@archiver.kernel.org>; Thu, 25 Jan 2024 22:32:25 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1rT4Fp-0006nL-RQ; Thu, 25 Jan 2024 13:15:09 -0500
+	id 1rT8GK-0001eZ-MT; Thu, 25 Jan 2024 17:31:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1rT4Fo-0006n3-3m
- for grub-devel@gnu.org; Thu, 25 Jan 2024 13:15:08 -0500
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1rT4Fm-0006f7-EN
- for grub-devel@gnu.org; Thu, 25 Jan 2024 13:15:07 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:45074 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2217188AbkAYSPD (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 25 Jan 2024 19:15:03 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 25 Jan 2024 19:15:01 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Nikolaos Chatzikonstantinou <nchatz314@gmail.com>,
-	phcoder@gmail.com
-Cc: Patrick Steinhardt <ps@pks.im>, grub-devel@gnu.org
-Subject: Re: State of Argon2 support
-Message-ID: <20240125181501.ucw4kxn6g4bx7y2l@tomti.i.net-space.pl>
-References: <CAAQmekeorYnAVfNrHrEVmZrmqpGix57=Zk+Vf5Oko5jm_OzuFg@mail.gmail.com>
- <ZYZXZ5QHcEoEGCKK@dj3ntoo> <ZZMXBae7ZDiHwcN6@framework>
- <CAAQmekcvJ-7N2_VNLDsCpydfO0NM=XdbgVk5NmnLka1npZUzxw@mail.gmail.com>
- <20240123165757.nkjtebueyyqks3b5@tomti.i.net-space.pl>
- <CAAQmekfskS-EbfN9oSapk3eqxVC4zn3DNW0bmzd4KSLCnFYOMg@mail.gmail.com>
- <CAAQmekf+BXHXpAgNaGKPNv2e1uyjizts0GzzGq-pxeH6a-hh+w@mail.gmail.com>
- <CAAQmekfLpgjhqphpW6mZ-YrS1qeAMBsz5oGRTHrDVvKPZEP_Qw@mail.gmail.com>
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rT8GE-0001cn-DH
+ for grub-devel@gnu.org; Thu, 25 Jan 2024 17:31:51 -0500
+Received: from mail-lj1-x234.google.com ([2a00:1450:4864:20::234])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rT8GB-0002Yr-Fx
+ for grub-devel@gnu.org; Thu, 25 Jan 2024 17:31:49 -0500
+Received: by mail-lj1-x234.google.com with SMTP id
+ 38308e7fff4ca-2cf1fd1cc5bso31065331fa.3
+ for <grub-devel@gnu.org>; Thu, 25 Jan 2024 14:31:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1706221905; x=1706826705; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=x7Z7aWw1OYKnuXLIs2l4Y4DaPq9Uj6dM72pBj3cvVVo=;
+ b=UP1beZvYJJYbfAKQe4owvN0SL+LuSHPVWhjwVXRa9o8wj4fvtiSJJj3XwiunjtT2Dj
+ rRtKxVTqQpFjxLNTVEpk6TyVv682RkWlBJi0kLqVfQ6lBdVqCON0vVHiHBVWFKQZ/7rc
+ FSHlJXPWzKgXP07D8N6T16Df/d6P4oUuXgIWi8EWc7smLpvE7jml+LVWBF9EU2cYIRlW
+ H0tWFuPWkFsS1R/BJqSNvO2DKsQUXb7PAYS5gq7bwcoEaDQ41EsIyGDVKdv1fvfehGmj
+ JFT+Bp8lr9+Iu6i0sDBWyP/rdZrsEvMxOqFStcTlwlFMn9wQSsQVVd8KPaZk+Yo2ngBk
+ fdAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1706221905; x=1706826705;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=x7Z7aWw1OYKnuXLIs2l4Y4DaPq9Uj6dM72pBj3cvVVo=;
+ b=L5AleoeKNMnBSbeKXox/5zQCzNWaus4bqBACBFeWL2fTP6lsL3TkJXJll3cHHlM2sX
+ aaRXEt0CB5e7N1dyjz/Dz/GSvyK/QYHyjcnzLFoZFizCzhU/yMxrUWPIXBQpHROw5Zrx
+ yVqb72t0JDYGmDUGsvf19WwP4OxOdOxrpYobZpyqHCDePuDUd9netijSDBXlYjGdUQ4f
+ bgzghMfk713pNzbBxG2hQQGv7pQ6uIn1t0w08Pr6wRo2dSL10Q/FPD1h5Wbd49F6mpOq
+ KmaJWUfWcK0ReDwGoeJZogyxGo0rrMIfwymOzZj392auMuRwTxymGs8BeVYAODARtZYd
+ Nk8A==
+X-Gm-Message-State: AOJu0YzvVBrLY76DusGPWT3Q9bpDvRNhzQbKnljpeaRX06qsVHIvHVe4
+ EmJzsnvrl10GFsQxRRW5QPsQOXHUJ9r16kt+Rv8qn7Yk5OVWTtd4jxn17eeQEVqTBfQk5Wld6dz
+ xtxznGkmTch6r8CAYYFpNKI4Zs/7n2Af4fjJDMeKJ
+X-Google-Smtp-Source: AGHT+IFw2/EwrNYTIS55C5hxcQZhd5c/BmOdzrLzjIAteAReteiQp7PShjiNPwDyRWIlFRv/57WYjXqFa4bYu4vEra0=
+X-Received: by 2002:a2e:95c1:0:b0:2cd:b0a2:ba5a with SMTP id
+ y1-20020a2e95c1000000b002cdb0a2ba5amr329245ljh.34.1706221904541; Thu, 25 Jan
+ 2024 14:31:44 -0800 (PST)
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <CAAQmekfLpgjhqphpW6mZ-YrS1qeAMBsz5oGRTHrDVvKPZEP_Qw@mail.gmail.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+References: <20240120025251.967183-1-alec.r.brown@oracle.com>
+In-Reply-To: <20240120025251.967183-1-alec.r.brown@oracle.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Fri, 26 Jan 2024 01:31:35 +0300
+Message-ID: <CAEaD8JOd_SCOi+L_ZOGOw09CmeqRLqMtqfkb5G0qhiRH80Sg8w@mail.gmail.com>
+Subject: Re: [PATCH 0/3] Clean up unused values
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::234;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x234.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -64,23 +80,108 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============8826239606100773286=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-QWRkaW5nIFZsYWRpbWlyIHdobyBrbm93cyBHUlVCIGhpc3RvcnkgYmV0dGVyIHRoYW4gSS4uLgoK
-T24gV2VkLCBKYW4gMjQsIDIwMjQgYXQgMDE6MjM6NTVBTSAtMDUwMCwgTmlrb2xhb3MgQ2hhdHpp
-a29uc3RhbnRpbm91IHdyb3RlOgoKWy4uLl0KCj4gTXkgYXBvbG9naWVzIGZvciB0aGUgcmVwZWF0
-ZWQgbWVzc2FnZXMsIGJ1dCBJIGNhbWUgdXAgd2l0aCBqdXN0IG9uZQo+IG1vcmUgcXVlc3Rpb24g
-dGhhdCBJJ20gY3VyaW91cyBhYm91dC4gVG8gc3VtbWFyaXplIG15IHF1ZXN0aW9uczoKPgo+IDEu
-IFdoZXJlIGlzIHRoZSBsaWJnY3J5cHQgYnVuZGxlIGZyb20gZ3J1YiBmcm9tPyBJIHRoaW5rIG15
-Cj4gaW52ZXN0aWdhdGlvbiBoYXMgbGVkIG1lIGFyb3VuZCB2ZXJzaW9uIDEuNy4wIG9mIGxpYmdj
-cnlwdCwgYnV0IGlmIEkKPiBjYW4gZ2V0IGEgcHJlY2lzZSBjb21taXQgb3IgdmVyc2lvbiwgdGhh
-dCB3b3VsZCBiZSB1c2VmdWwuCj4KPiAuLi4gYW5kIG5vdyB0byBteSBuZXcgcXVlc3Rpb246CgpW
-bGFkaW1pciwgY291bGQgeW91IGhlbHAgd2l0aCB0aGF0PwoKPiAyLiBXaGF0IGlzIHRoZSByZWFz
-b24gbGliZ2NyeXB0IGlzIGJ1bmRsZWQgYXMgb3Bwb3NlZCB0byBhIHJlZ3VsYXIgZGVwZW5kZW5j
-eT8KCkkgYW0gbm90IGVudGlyZWx5IHN1cmUgSSB1bmRlcnN0YW5kIHRoZSBxdWVzdGlvbi4gQ291
-bGQgeW91IGVsYWJvcmF0ZT8KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUu
-b3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+--===============8826239606100773286==
+Content-Type: multipart/alternative; boundary="000000000000873c22060fccbe68"
+
+--000000000000873c22060fccbe68
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+I oppose to all 3 patches. These assignments are not redundant but keep an
+important invariant: the variable in question can be passed to free().
+For this it needs to either be NULL or point to a valid allocated memory.
+In this code this ensures that we never double free even after code changes
+
+Le sam. 20 janv. 2024, 05:53, Alec Brown <alec.r.brown@oracle.com> a =C3=A9=
+crit :
+
+> Coverity listed three unused value bugs in the GRUB. These patches help
+> clean
+> up and remove these uneccessary bits of code.
+>
+> The Coverity bugs being addressed are:
+> CID 428875
+> CID 428876
+> CID 428877
+>
+> Alec Brown (3):
+>       fs/jfs.c: Clean up redundant code
+>       osdep/unix/getroot.c: Clean up redundant code
+>       loader/i386/multiboot_mbi.c: Clean up redundant code
+>
+>  grub-core/fs/jfs.c                    | 1 -
+>  grub-core/loader/i386/multiboot_mbi.c | 2 +-
+>  grub-core/osdep/unix/getroot.c        | 1 -
+>  3 files changed, 1 insertion(+), 3 deletions(-)
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--000000000000873c22060fccbe68
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">I oppose to all 3 patches. These assignments are not redu=
+ndant but keep an important invariant: the variable in question can be pass=
+ed to free().<div dir=3D"auto">For this it needs to either be NULL or point=
+ to a valid allocated memory. In this code this ensures that we never doubl=
+e free even after code changes</div></div><br><div class=3D"gmail_quote"><d=
+iv dir=3D"ltr" class=3D"gmail_attr">Le sam. 20 janv. 2024, 05:53, Alec Brow=
+n &lt;<a href=3D"mailto:alec.r.brown@oracle.com">alec.r.brown@oracle.com</a=
+>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=
+=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Coverity=
+ listed three unused value bugs in the GRUB. These patches help clean<br>
+up and remove these uneccessary bits of code.<br>
+<br>
+The Coverity bugs being addressed are:<br>
+CID 428875<br>
+CID 428876<br>
+CID 428877<br>
+<br>
+Alec Brown (3):<br>
+=C2=A0 =C2=A0 =C2=A0 fs/jfs.c: Clean up redundant code<br>
+=C2=A0 =C2=A0 =C2=A0 osdep/unix/getroot.c: Clean up redundant code<br>
+=C2=A0 =C2=A0 =C2=A0 loader/i386/multiboot_mbi.c: Clean up redundant code<b=
+r>
+<br>
+=C2=A0grub-core/fs/jfs.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 | 1 -<br>
+=C2=A0grub-core/loader/i386/multiboot_mbi.c | 2 +-<br>
+=C2=A0grub-core/osdep/unix/getroot.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 | 1 -<br>
+=C2=A03 files changed, 1 insertion(+), 3 deletions(-)<br>
+<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
+
+--000000000000873c22060fccbe68--
+
+
+--===============8826239606100773286==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============8826239606100773286==--
+
