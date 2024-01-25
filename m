@@ -4,62 +4,65 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2B9BEC47DDF
-	for <grub-devel@archiver.kernel.org>; Thu, 25 Jan 2024 22:32:25 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id ABE60C47DDF
+	for <grub-devel@archiver.kernel.org>; Thu, 25 Jan 2024 22:36:18 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1rT8GK-0001eZ-MT; Thu, 25 Jan 2024 17:31:56 -0500
+	id 1rT8KG-0003Jf-79; Thu, 25 Jan 2024 17:36:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rT8GE-0001cn-DH
- for grub-devel@gnu.org; Thu, 25 Jan 2024 17:31:51 -0500
-Received: from mail-lj1-x234.google.com ([2a00:1450:4864:20::234])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rT8K0-0003Iw-0R
+ for grub-devel@gnu.org; Thu, 25 Jan 2024 17:35:45 -0500
+Received: from mail-lj1-x229.google.com ([2a00:1450:4864:20::229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rT8GB-0002Yr-Fx
- for grub-devel@gnu.org; Thu, 25 Jan 2024 17:31:49 -0500
-Received: by mail-lj1-x234.google.com with SMTP id
- 38308e7fff4ca-2cf1fd1cc5bso31065331fa.3
- for <grub-devel@gnu.org>; Thu, 25 Jan 2024 14:31:46 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rT8Jy-0003aE-Cb
+ for grub-devel@gnu.org; Thu, 25 Jan 2024 17:35:43 -0500
+Received: by mail-lj1-x229.google.com with SMTP id
+ 38308e7fff4ca-2cf33b909e8so11520151fa.0
+ for <grub-devel@gnu.org>; Thu, 25 Jan 2024 14:35:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1706221905; x=1706826705; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1706222140; x=1706826940; darn=gnu.org;
  h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :from:to:cc:subject:date:message-id:reply-to;
- bh=x7Z7aWw1OYKnuXLIs2l4Y4DaPq9Uj6dM72pBj3cvVVo=;
- b=UP1beZvYJJYbfAKQe4owvN0SL+LuSHPVWhjwVXRa9o8wj4fvtiSJJj3XwiunjtT2Dj
- rRtKxVTqQpFjxLNTVEpk6TyVv682RkWlBJi0kLqVfQ6lBdVqCON0vVHiHBVWFKQZ/7rc
- FSHlJXPWzKgXP07D8N6T16Df/d6P4oUuXgIWi8EWc7smLpvE7jml+LVWBF9EU2cYIRlW
- H0tWFuPWkFsS1R/BJqSNvO2DKsQUXb7PAYS5gq7bwcoEaDQ41EsIyGDVKdv1fvfehGmj
- JFT+Bp8lr9+Iu6i0sDBWyP/rdZrsEvMxOqFStcTlwlFMn9wQSsQVVd8KPaZk+Yo2ngBk
- fdAQ==
+ bh=QHRYDkv2tAwE0B/0vH9BVd2FEAyPNOMehUftm7CVnS8=;
+ b=Yw77OD/W8itsR42Dg5NHC5wfzBX0rKRJbLBdDIKvLmhpGp0sn2sdZKDYBOu8Ln4aK/
+ 293ztwnX0SjgVG0hqy7Bgc9IQIYoucnCamKWbR6GL9dcehaeq4kBKg+gAsyhjiUNAin3
+ pdYnLewlOBSsPKfDuG5eLCI2vf0fZi76D/7cQoDykcHp7XbOLC858o3pq5DWCbbh533G
+ bhBhrORT0ZX/6L0E0qnznt6ekd09Y9iwzPp2y24+bq6kHA75QE/aIxI7uaWnTcG8cDoh
+ GxqsVHYCl5Exn+AyAqOAAeMzCK4wgna67nLvBRn4xn77YraZwQVbIzN/bDWS1K4/Anpx
+ tGnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1706221905; x=1706826705;
+ d=1e100.net; s=20230601; t=1706222140; x=1706826940;
  h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=x7Z7aWw1OYKnuXLIs2l4Y4DaPq9Uj6dM72pBj3cvVVo=;
- b=L5AleoeKNMnBSbeKXox/5zQCzNWaus4bqBACBFeWL2fTP6lsL3TkJXJll3cHHlM2sX
- aaRXEt0CB5e7N1dyjz/Dz/GSvyK/QYHyjcnzLFoZFizCzhU/yMxrUWPIXBQpHROw5Zrx
- yVqb72t0JDYGmDUGsvf19WwP4OxOdOxrpYobZpyqHCDePuDUd9netijSDBXlYjGdUQ4f
- bgzghMfk713pNzbBxG2hQQGv7pQ6uIn1t0w08Pr6wRo2dSL10Q/FPD1h5Wbd49F6mpOq
- KmaJWUfWcK0ReDwGoeJZogyxGo0rrMIfwymOzZj392auMuRwTxymGs8BeVYAODARtZYd
- Nk8A==
-X-Gm-Message-State: AOJu0YzvVBrLY76DusGPWT3Q9bpDvRNhzQbKnljpeaRX06qsVHIvHVe4
- EmJzsnvrl10GFsQxRRW5QPsQOXHUJ9r16kt+Rv8qn7Yk5OVWTtd4jxn17eeQEVqTBfQk5Wld6dz
- xtxznGkmTch6r8CAYYFpNKI4Zs/7n2Af4fjJDMeKJ
-X-Google-Smtp-Source: AGHT+IFw2/EwrNYTIS55C5hxcQZhd5c/BmOdzrLzjIAteAReteiQp7PShjiNPwDyRWIlFRv/57WYjXqFa4bYu4vEra0=
-X-Received: by 2002:a2e:95c1:0:b0:2cd:b0a2:ba5a with SMTP id
- y1-20020a2e95c1000000b002cdb0a2ba5amr329245ljh.34.1706221904541; Thu, 25 Jan
- 2024 14:31:44 -0800 (PST)
+ bh=QHRYDkv2tAwE0B/0vH9BVd2FEAyPNOMehUftm7CVnS8=;
+ b=KLCv7uQ9ChDX8NCDIj1n03TfvybmAR62fih7nBUWmjQT1hohoo31NcynRkqDlhIJAu
+ YEbQLTEPSkJwK+vEvxUjU3lCF0ptTdruPo03o/ONPoMEUb7F6fRuT27FueF/0LWjPrz7
+ YbKwves3LXejgxWEovdeS7foo14F9juw4/LXK1mytWqvnQCSL4wQkYM2/XtbkzfxhOni
+ hP7PDNn3FBU00tyi/vdELJijUMf/SMS5q6cDucAYAG5YHMhlYz7ijCEu2onWicn4Vi8Z
+ BEQY5H1rIlE7+Pd+8GGsznnqvQ2z6CXXLAh/2a/woTAH8mkg0TjRZPNHrC7uPO7HMEQj
+ Sxtg==
+X-Gm-Message-State: AOJu0Yz8c7H8TSPqoFE6FhCWCQfdD1qPwpCF+y8eFYNtE8AEQBkeDhlN
+ Iv8apYyWcdwfhwUE8HfC3vPrcnns+erBotH0hBLmFA5xhdGFirifNCs7UbvxaV1D6hPYUgkIbxu
+ VWaM5ThHr0b+lCNsQXZj3jnpD67kVpJV61jC+/4n1
+X-Google-Smtp-Source: AGHT+IFSdyuuRWr7TrlRzjriEQ2c/mpOK0jKSMBt8xNG87nKVe+LxCfcqPXZGrhVC1pZog+N+8LSVgjdH9WE6CzKrsU=
+X-Received: by 2002:a2e:b178:0:b0:2cf:1764:891d with SMTP id
+ a24-20020a2eb178000000b002cf1764891dmr7836ljm.1.1706222140115; Thu, 25 Jan
+ 2024 14:35:40 -0800 (PST)
 MIME-Version: 1.0
 References: <20240120025251.967183-1-alec.r.brown@oracle.com>
-In-Reply-To: <20240120025251.967183-1-alec.r.brown@oracle.com>
+ <20240120025251.967183-3-alec.r.brown@oracle.com>
+ <CAAfJHtr7XAVWkOkYF0DG+EWm1qEHbdhw8UXzjdmA8Z9Dm1REnA@mail.gmail.com>
+ <20240123144245.sagyh5gwtmdy6ct7@tomti.i.net-space.pl>
+In-Reply-To: <20240123144245.sagyh5gwtmdy6ct7@tomti.i.net-space.pl>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 26 Jan 2024 01:31:35 +0300
-Message-ID: <CAEaD8JOd_SCOi+L_ZOGOw09CmeqRLqMtqfkb5G0qhiRH80Sg8w@mail.gmail.com>
-Subject: Re: [PATCH 0/3] Clean up unused values
+Date: Fri, 26 Jan 2024 01:35:30 +0300
+Message-ID: <CAEaD8JMYbNbLKxm0zRz0LwMU27BCjjx_kjfRiS7AfmxXMTmc3w@mail.gmail.com>
+Subject: Re: [PATCH 2/3] osdep/unix/getroot.c: Clean up redundant code
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::234;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x234.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::229;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x229.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -80,100 +83,93 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============8826239606100773286=="
+Content-Type: multipart/mixed; boundary="===============7692853744902304312=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============8826239606100773286==
-Content-Type: multipart/alternative; boundary="000000000000873c22060fccbe68"
+--===============7692853744902304312==
+Content-Type: multipart/alternative; boundary="00000000000091d08f060fccccad"
 
---000000000000873c22060fccbe68
+--00000000000091d08f060fccccad
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-I oppose to all 3 patches. These assignments are not redundant but keep an
-important invariant: the variable in question can be passed to free().
-For this it needs to either be NULL or point to a valid allocated memory.
-In this code this ensures that we never double free even after code changes
+Le mar. 23 janv. 2024, 17:44, Daniel Kiper <dkiper@net-space.pl> a =C3=A9cr=
+it :
 
-Le sam. 20 janv. 2024, 05:53, Alec Brown <alec.r.brown@oracle.com> a =C3=A9=
-crit :
+> Mate,
+>
+> Next time please respond to all people/addresses in the original
+> email...
+>
+> On Mon, Jan 22, 2024 at 02:09:38PM +0000, Mate Kukri wrote:
+> > Dear Alec, and grub-devel,
+> >
+> > I haven't checked the specific code in question, but do we really want
+> > to be removing such null-assignments? (Thinking about multiple patches
+> > exactly like this).
+> >
+> > In correct code, they are of course redundant by definition, however
+> > their intended purpose is that if the code happens to be incorrect,
+> > they turn use-after-free bugs into zero page accesses.
+> >
+> > Since static analysis of a language like C is inherently conservative,
+> > it is entirely possible that it is detecting the redundant assignment,
+> > but not the use after free it would have prevented.
+>
+> We know the Coverity makes mistakes. So, we carefully check its reports.
+> These ones are not exceptions. Here the Coverity is correct and it is
+> safe to remove redundant code. I expect somebody was changing the code
+> at some point and forgot to drop surplus assignments.
+>
+Nope. It was to keep an invariant and ensure we don't double-free
 
-> Coverity listed three unused value bugs in the GRUB. These patches help
-> clean
-> up and remove these uneccessary bits of code.
->
-> The Coverity bugs being addressed are:
-> CID 428875
-> CID 428876
-> CID 428877
->
-> Alec Brown (3):
->       fs/jfs.c: Clean up redundant code
->       osdep/unix/getroot.c: Clean up redundant code
->       loader/i386/multiboot_mbi.c: Clean up redundant code
->
->  grub-core/fs/jfs.c                    | 1 -
->  grub-core/loader/i386/multiboot_mbi.c | 2 +-
->  grub-core/osdep/unix/getroot.c        | 1 -
->  3 files changed, 1 insertion(+), 3 deletions(-)
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---000000000000873c22060fccbe68
+--00000000000091d08f060fccccad
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">I oppose to all 3 patches. These assignments are not redu=
-ndant but keep an important invariant: the variable in question can be pass=
-ed to free().<div dir=3D"auto">For this it needs to either be NULL or point=
- to a valid allocated memory. In this code this ensures that we never doubl=
-e free even after code changes</div></div><br><div class=3D"gmail_quote"><d=
-iv dir=3D"ltr" class=3D"gmail_attr">Le sam. 20 janv. 2024, 05:53, Alec Brow=
-n &lt;<a href=3D"mailto:alec.r.brown@oracle.com">alec.r.brown@oracle.com</a=
->&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=
-=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Coverity=
- listed three unused value bugs in the GRUB. These patches help clean<br>
-up and remove these uneccessary bits of code.<br>
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">Le mar. 23 janv. 2024, 17:44, Daniel Kiper &lt;<a href=
+=3D"mailto:dkiper@net-space.pl">dkiper@net-space.pl</a>&gt; a =C3=A9crit=C2=
+=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;=
+border-left:1px #ccc solid;padding-left:1ex">Mate,<br>
 <br>
-The Coverity bugs being addressed are:<br>
-CID 428875<br>
-CID 428876<br>
-CID 428877<br>
+Next time please respond to all people/addresses in the original<br>
+email...<br>
 <br>
-Alec Brown (3):<br>
-=C2=A0 =C2=A0 =C2=A0 fs/jfs.c: Clean up redundant code<br>
-=C2=A0 =C2=A0 =C2=A0 osdep/unix/getroot.c: Clean up redundant code<br>
-=C2=A0 =C2=A0 =C2=A0 loader/i386/multiboot_mbi.c: Clean up redundant code<b=
+On Mon, Jan 22, 2024 at 02:09:38PM +0000, Mate Kukri wrote:<br>
+&gt; Dear Alec, and grub-devel,<br>
+&gt;<br>
+&gt; I haven&#39;t checked the specific code in question, but do we really =
+want<br>
+&gt; to be removing such null-assignments? (Thinking about multiple patches=
+<br>
+&gt; exactly like this).<br>
+&gt;<br>
+&gt; In correct code, they are of course redundant by definition, however<b=
 r>
+&gt; their intended purpose is that if the code happens to be incorrect,<br=
+>
+&gt; they turn use-after-free bugs into zero page accesses.<br>
+&gt;<br>
+&gt; Since static analysis of a language like C is inherently conservative,=
 <br>
-=C2=A0grub-core/fs/jfs.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 | 1 -<br>
-=C2=A0grub-core/loader/i386/multiboot_mbi.c | 2 +-<br>
-=C2=A0grub-core/osdep/unix/getroot.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 | 1 -<br>
-=C2=A03 files changed, 1 insertion(+), 3 deletions(-)<br>
+&gt; it is entirely possible that it is detecting the redundant assignment,=
 <br>
+&gt; but not the use after free it would have prevented.<br>
 <br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
+We know the Coverity makes mistakes. So, we carefully check its reports.<br=
+>
+These ones are not exceptions. Here the Coverity is correct and it is<br>
+safe to remove redundant code. I expect somebody was changing the code<br>
+at some point and forgot to drop surplus assignments.<br></blockquote></div=
+></div><div dir=3D"auto">Nope. It was to keep an invariant and ensure we do=
+n&#39;t double-free=C2=A0</div></div>
 
---000000000000873c22060fccbe68--
+--00000000000091d08f060fccccad--
 
 
---===============8826239606100773286==
+--===============7692853744902304312==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -183,5 +179,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============8826239606100773286==--
+--===============7692853744902304312==--
 
