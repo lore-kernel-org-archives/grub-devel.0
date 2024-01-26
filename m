@@ -4,65 +4,75 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 42D3FC47422
-	for <grub-devel@archiver.kernel.org>; Fri, 26 Jan 2024 20:26:32 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 20005C47422
+	for <grub-devel@archiver.kernel.org>; Fri, 26 Jan 2024 20:32:24 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1rTSly-0008M0-JG; Fri, 26 Jan 2024 15:25:58 -0500
+	id 1rTSrw-0001xx-96; Fri, 26 Jan 2024 15:32:09 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rTSlv-0008Lk-5S
- for grub-devel@gnu.org; Fri, 26 Jan 2024 15:25:55 -0500
-Received: from mail-lj1-x22b.google.com ([2a00:1450:4864:20::22b])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rTSrq-0001sv-KF
+ for grub-devel@gnu.org; Fri, 26 Jan 2024 15:32:04 -0500
+Received: from mail-lf1-x129.google.com ([2a00:1450:4864:20::129])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rTSlt-0005Iw-EH
- for grub-devel@gnu.org; Fri, 26 Jan 2024 15:25:54 -0500
-Received: by mail-lj1-x22b.google.com with SMTP id
- 38308e7fff4ca-2cf45305403so7322651fa.2
- for <grub-devel@gnu.org>; Fri, 26 Jan 2024 12:25:53 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rTSro-0006cd-OX
+ for grub-devel@gnu.org; Fri, 26 Jan 2024 15:32:02 -0500
+Received: by mail-lf1-x129.google.com with SMTP id
+ 2adb3069b0e04-5100cb238bcso1418228e87.3
+ for <grub-devel@gnu.org>; Fri, 26 Jan 2024 12:32:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1706300751; x=1706905551; darn=gnu.org;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=l5HZSLjWyDrGAe7MnT/w8+nmyqI2AJtlffL+YVFQg6s=;
- b=QqpiuBif20HYuQZLOqxdCD7BTKtwRShbD1YSRiuyaCUq3vXXJbfIDhrGlselod1exC
- fARiQdkOUasGs30UCIihFqfJsFE1WjyKx642RGBHp25PVVj/pL6kS+rssZINvkmCHQgv
- 5q1Ee6TFB+L44E8NmGhwfaRB0V4KgdJucm3VX28ypEz6rx+9n4FCDwrMXeD4uxAmszV7
- 4S0C+ULZM0bx+1YdKn6ZChynju1l+CaOTnxk8SW3he/OShzznsIsWGHKQ42IEChVDb6R
- SwqcA5bkbQaMzIIEql8Jk8p3tdprPW00JH9GfS3Y8Y9MF4YGUzDwX+Y/kNt9r4gg5E8U
- ssEA==
+ d=gmail.com; s=20230601; t=1706301119; x=1706905919; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=hsoMFOwVb8keiHPV2HeGjtG7GnIxMbLsgrsPpRLC0qU=;
+ b=HEuMSw80otkZY6UiOHCXNG7fNmGrSe0QIT9pH7VVv+Nl5weR6YjS3K56TDTNXyrLBg
+ mBISYFsz/s5VzWIncA2S17xhMFyPyh7t65jGyJMb3ZUESFaw0F33CKxCuLLe4OM571OK
+ e7XtsvI8IZBaOKuL93V7EyYWAZ8r4WAuRN3OOXi9uJ6qCbrFVHjj1pTDOfo3BqYkuLDm
+ vGAybZnL1eEipJVTYffn47ujPyS/mllhaZf0KK2telG9CCA7sG5bL7X3HRdNGHY/bQ5F
+ sFfpbtJT4K9vGz9MNJzSANA/6ZkKYPuEtqYNt5uj1O8CLoKjVvOg1QrpMvHoQp1oQ5Hb
+ 3+Eg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1706300751; x=1706905551;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=l5HZSLjWyDrGAe7MnT/w8+nmyqI2AJtlffL+YVFQg6s=;
- b=DhAJF6updqnRPuBDM0IGZdYkpXLhGCGoIhPFAoXf6vCyRWsD/3FxZS5R2WlacDSZSf
- KApF4/b+lYLXhy41OT8xtuUrmBUKt1hMsEVr3D24+lTKoyMZMEM+YOLKtBd0hAqV7T2R
- p2RWBjLrem89wetEco3LBOVTWnWwOb6bR4c2D85gZtRLTvAqDHwY6xJVOd4V7x0xMcnA
- P9nJK3xq9t/vH8BiuJDRRqkDRfmlTQRmvSM8tP7mOMRhtaVmCVEQfwHXDBW3XATyhCE7
- RjwJZdOKms00Px4y4rGahgiimte7BcG3Yrh53rPF5FgbgDcVZt26OcW6bC8s1b9n5mEP
- iA4g==
-X-Gm-Message-State: AOJu0YxRMB9Zlon4ExM2tzi5FwiHBtVfUeeCDUnaW6WXEiVG9rPAMql0
- RgHtc+ooDYGw7r5/3iWpYyDryriuFaR+2YOa91kIbnVz23ZEdD17dRNgWmLDJU8UmGc8bYecuxk
- Q+SEpaVhB5tt5evl1WieKZ88kP8s+No81Ybrnww==
-X-Google-Smtp-Source: AGHT+IHzP5lZJu2RgJlnZwxdkb9ilxur4nUX+cF8NgCS0t7Qy5Btrf1j27ub8ELvmTBGyjdMHjvJATxuZUXNGwXEO9k=
-X-Received: by 2002:a05:651c:2126:b0:2cd:c206:9141 with SMTP id
- a38-20020a05651c212600b002cdc2069141mr209665ljq.14.1706300750683; Fri, 26 Jan
- 2024 12:25:50 -0800 (PST)
+ d=1e100.net; s=20230601; t=1706301119; x=1706905919;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=hsoMFOwVb8keiHPV2HeGjtG7GnIxMbLsgrsPpRLC0qU=;
+ b=PIpxw1Z/jlaPMl6I9pdKW+YYQfAPF8Pw8q5jeVCUfEsqpHLYKgx5pFpU/WEXmF+FHI
+ xkpB6q00LK2Lw/88jl+zUzzb96LpwgM71jLR2fy78bSYV2botC0ftQqVwkTKBkQI/E0M
+ qqy3zTLTYA0Lts33tSe5hLHsdgpqCV/0/N1TP7sa+t6ms3UfMzo+WTghPJ4iD21VNkvu
+ qkfJq/eo/g+6pbdNuLs07x1vnMiaBwxKEHuUE7Pt1y4NwdobdewzvLqjE/6hmCbu2xAI
+ F8hKjKKlIFsu0MdmC9SVdvXNnneqeegccSdLbUSSlyRIdBA9HLoR4N5AnaLU3G9YB2Jw
+ SXNA==
+X-Gm-Message-State: AOJu0Yx/U3dNTD7B7hkt3B8vfTdheJjOd1AwLt4R9UQzzmPQRi82/PSV
+ oDvxSMhGCMxSwn2PQDO/8e3aFEWljQWw1+8S0mV2//+2Nb/Dou8OBucoMNRRhIuNLxtccBEARfM
+ y9xteG7IqeYlmBDF9qIA78aZEphM=
+X-Google-Smtp-Source: AGHT+IGpR7vNwIovOq53XESgRSLhd7mrwJVwBZzYV+jHjG2lIgaGCT+U3Wr1nI3RH3AqGTuD6GaO/rzQzecsVHrnT98=
+X-Received: by 2002:a2e:a693:0:b0:2cf:784:d3c4 with SMTP id
+ q19-20020a2ea693000000b002cf0784d3c4mr195272lje.35.1706301118376; Fri, 26 Jan
+ 2024 12:31:58 -0800 (PST)
 MIME-Version: 1.0
-References: <20240124062637.2271127-1-alec.r.brown@oracle.com>
- <CAEaD8JMeuWMKe4UYtXsoP6sGB7dR5QkUKzGWqtD62jfxY43n1w@mail.gmail.com>
- <20240126201429.7fw7ju65ebm32kjj@tomti.i.net-space.pl>
-In-Reply-To: <20240126201429.7fw7ju65ebm32kjj@tomti.i.net-space.pl>
+References: <CAAQmekeorYnAVfNrHrEVmZrmqpGix57=Zk+Vf5Oko5jm_OzuFg@mail.gmail.com>
+ <ZYZXZ5QHcEoEGCKK@dj3ntoo> <ZZMXBae7ZDiHwcN6@framework>
+ <CAAQmekcvJ-7N2_VNLDsCpydfO0NM=XdbgVk5NmnLka1npZUzxw@mail.gmail.com>
+ <20240123165757.nkjtebueyyqks3b5@tomti.i.net-space.pl>
+ <CAAQmekfskS-EbfN9oSapk3eqxVC4zn3DNW0bmzd4KSLCnFYOMg@mail.gmail.com>
+ <CAAQmekf+BXHXpAgNaGKPNv2e1uyjizts0GzzGq-pxeH6a-hh+w@mail.gmail.com>
+ <CAAQmekfLpgjhqphpW6mZ-YrS1qeAMBsz5oGRTHrDVvKPZEP_Qw@mail.gmail.com>
+ <20240125181501.ucw4kxn6g4bx7y2l@tomti.i.net-space.pl>
+ <CAAQmekcwvndw_4R19kwZ76agQp+48dweuYMSYos9B-rytw4==w@mail.gmail.com>
+ <20240126175008.7nocafpri4ryrcnl@tomti.i.net-space.pl>
+In-Reply-To: <20240126175008.7nocafpri4ryrcnl@tomti.i.net-space.pl>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 26 Jan 2024 23:25:38 +0300
-Message-ID: <CAEaD8JNtNNmoDENPTj=WpTiUxmNVGhvh7BYwxLqNWixc0M6GEw@mail.gmail.com>
-Subject: Re: [PATCH] cli_lock: Added build option to block command line
- interface
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::22b;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x22b.google.com
+Date: Fri, 26 Jan 2024 23:31:46 +0300
+Message-ID: <CAEaD8JMC4fkiN6ep1aoSGC=RfrV6Fg59vKd20B8gwRD=AGvYeQ@mail.gmail.com>
+Subject: Re: State of Argon2 support
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: Nikolaos Chatzikonstantinou <nchatz314@gmail.com>,
+ Patrick Steinhardt <ps@pks.im>, 
+ The development of GRUB 2 <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::129;
+ envelope-from=phcoder@gmail.com; helo=mail-lf1-x129.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -83,102 +93,156 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============8860387119319940070=="
+Content-Type: multipart/mixed; boundary="===============5204816219022237406=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============8860387119319940070==
-Content-Type: multipart/alternative; boundary="0000000000001fe421060fdf1a32"
+--===============5204816219022237406==
+Content-Type: multipart/alternative; boundary="0000000000000a7223060fdf30ea"
 
---0000000000001fe421060fdf1a32
+--0000000000000a7223060fdf30ea
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Le ven. 26 janv. 2024, 23:15, Daniel Kiper <dkiper@net-space.pl> a =C3=A9cr=
+Le ven. 26 janv. 2024, 20:50, Daniel Kiper <dkiper@net-space.pl> a =C3=A9cr=
 it :
 
-> On Fri, Jan 26, 2024 at 02:12:31AM +0300, Vladimir 'phcoder' Serbinenko
+> On Fri, Jan 26, 2024 at 03:18:57AM -0500, Nikolaos Chatzikonstantinou
 > wrote:
-> > Please detail your use case. GRUB already had user framework in the sam=
-e
-> > problem space.
+> > On Thu, Jan 25, 2024 at 1:15=E2=80=AFPM Daniel Kiper <dkiper@net-space.=
+pl>
+> wrote:
+> > >
+> > > Adding Vladimir who knows GRUB history better than I...
+> > >
+> > > On Wed, Jan 24, 2024 at 01:23:55AM -0500, Nikolaos Chatzikonstantinou
+> wrote:
+> > >
+> > > [...]
+> > >
+> > > > My apologies for the repeated messages, but I came up with just one
+> > > > more question that I'm curious about. To summarize my questions:
+> > > >
+> > > > 1. Where is the libgcrypt bundle from grub from? I think my
+> > > > investigation has led me around version 1.7.0 of libgcrypt, but if =
+I
+> > > > can get a precise commit or version, that would be useful.
+> > > >
+> > > > ... and now to my new question:
+> > >
+> > > Vladimir, could you help with that?
+> > >
+> > > > 2. What is the reason libgcrypt is bundled as opposed to a regular
+> dependency?
+> > >
+> > > I am not entirely sure I understand the question. Could you elaborate=
+?
+> >
+> > By bundling, I mean that someone copied libgcrypt files into the GRUB
+> project.
+> >
+> > To elaborate further, regular programs (not like GRUB which is a
+> > bootloader) can link statically or dynamically to libraries; but also,
+> > there's a third option, to dump the source code of a library directly
+> > into the source tree of the project. To my understanding this third
+> > option (which is not really a third linker option as it is not related
+> > to the linker) is chosen when the project needs to include its own
+> > patch set to the library. I am curious if GRUB has patched libgcrypt
+> > for some reason, and is that why libgcrypt is bundled with GRUB?
 >
-> I am not sure what exactly you mean by "user framework". Could you
-> elaborate or point us code examples?
+> I think Vladimir could tell us more here...
 >
-
-https://www.gnu.org/software/grub/manual/grub/grub.html#Authentication-and-=
-authorisation
-
+> Anyway, I think we should avoid patching libgcrypt, or any given library
+> merged with GRUB source, as much as possible.
 >
-> Anyway, we need a mechanism to disallow access to CLI, arguments editing
-> for kernels, etc. I.e. user cannot change widely understood boot config
-> even being at the console.
->
-Yes and it's exactly what happens as soon as superuser is set. Basically
-this patch is equivalent to having a superuser without a valid password.
-AFAIR it's achieved by setting superuser's but not issuing password
-commands. If not we can have password_deny command.
+This was my goal as well. Almost all the changes are difficult to avoid.
+But at least they are automated in most cases. See import_gcry script. I'm
+not on my computer now. I hope to find a time to have a look until the end
+of next week.
 
 >
 > Daniel
 >
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
 
---0000000000001fe421060fdf1a32
+--0000000000000a7223060fdf30ea
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 <div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">Le ven. 26 janv. 2024, 23:15, Daniel Kiper &lt;<a href=
+class=3D"gmail_attr">Le ven. 26 janv. 2024, 20:50, Daniel Kiper &lt;<a href=
 =3D"mailto:dkiper@net-space.pl">dkiper@net-space.pl</a>&gt; a =C3=A9crit=C2=
 =A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;=
-border-left:1px #ccc solid;padding-left:1ex">On Fri, Jan 26, 2024 at 02:12:=
-31AM +0300, Vladimir &#39;phcoder&#39; Serbinenko wrote:<br>
-&gt; Please detail your use case. GRUB already had user framework in the sa=
-me<br>
-&gt; problem space.<br>
+border-left:1px #ccc solid;padding-left:1ex">On Fri, Jan 26, 2024 at 03:18:=
+57AM -0500, Nikolaos Chatzikonstantinou wrote:<br>
+&gt; On Thu, Jan 25, 2024 at 1:15=E2=80=AFPM Daniel Kiper &lt;<a href=3D"ma=
+ilto:dkiper@net-space.pl" target=3D"_blank" rel=3D"noreferrer">dkiper@net-s=
+pace.pl</a>&gt; wrote:<br>
+&gt; &gt;<br>
+&gt; &gt; Adding Vladimir who knows GRUB history better than I...<br>
+&gt; &gt;<br>
+&gt; &gt; On Wed, Jan 24, 2024 at 01:23:55AM -0500, Nikolaos Chatzikonstant=
+inou wrote:<br>
+&gt; &gt;<br>
+&gt; &gt; [...]<br>
+&gt; &gt;<br>
+&gt; &gt; &gt; My apologies for the repeated messages, but I came up with j=
+ust one<br>
+&gt; &gt; &gt; more question that I&#39;m curious about. To summarize my qu=
+estions:<br>
+&gt; &gt; &gt;<br>
+&gt; &gt; &gt; 1. Where is the libgcrypt bundle from grub from? I think my<=
+br>
+&gt; &gt; &gt; investigation has led me around version 1.7.0 of libgcrypt, =
+but if I<br>
+&gt; &gt; &gt; can get a precise commit or version, that would be useful.<b=
+r>
+&gt; &gt; &gt;<br>
+&gt; &gt; &gt; ... and now to my new question:<br>
+&gt; &gt;<br>
+&gt; &gt; Vladimir, could you help with that?<br>
+&gt; &gt;<br>
+&gt; &gt; &gt; 2. What is the reason libgcrypt is bundled as opposed to a r=
+egular dependency?<br>
+&gt; &gt;<br>
+&gt; &gt; I am not entirely sure I understand the question. Could you elabo=
+rate?<br>
+&gt;<br>
+&gt; By bundling, I mean that someone copied libgcrypt files into the GRUB =
+project.<br>
+&gt;<br>
+&gt; To elaborate further, regular programs (not like GRUB which is a<br>
+&gt; bootloader) can link statically or dynamically to libraries; but also,=
 <br>
-I am not sure what exactly you mean by &quot;user framework&quot;. Could yo=
-u<br>
-elaborate or point us code examples?<br></blockquote></div></div><div dir=
-=3D"auto"><br></div><div dir=3D"auto"><a href=3D"https://www.gnu.org/softwa=
-re/grub/manual/grub/grub.html#Authentication-and-authorisation">https://www=
-.gnu.org/software/grub/manual/grub/grub.html#Authentication-and-authorisati=
-on</a><br></div><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote cl=
-ass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;p=
-adding-left:1ex">
-<br>
-Anyway, we need a mechanism to disallow access to CLI, arguments editing<br=
+&gt; there&#39;s a third option, to dump the source code of a library direc=
+tly<br>
+&gt; into the source tree of the project. To my understanding this third<br=
 >
-for kernels, etc. I.e. user cannot change widely understood boot config<br>
-even being at the console.<br></blockquote></div></div><div dir=3D"auto">Ye=
-s and it&#39;s exactly what happens as soon as superuser is set. Basically =
-this patch is equivalent to having a superuser without a valid password. AF=
-AIR it&#39;s achieved by setting superuser&#39;s but not issuing password c=
-ommands. If not we can have password_deny command.</div><div dir=3D"auto"><=
-div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin=
-:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+&gt; option (which is not really a third linker option as it is not related=
+<br>
+&gt; to the linker) is chosen when the project needs to include its own<br>
+&gt; patch set to the library. I am curious if GRUB has patched libgcrypt<b=
+r>
+&gt; for some reason, and is that why libgcrypt is bundled with GRUB?<br>
+<br>
+I think Vladimir could tell us more here...<br>
+<br>
+Anyway, I think we should avoid patching libgcrypt, or any given library<br=
+>
+merged with GRUB source, as much as possible.<br></blockquote></div></div><=
+div dir=3D"auto">This was my goal as well. Almost all the changes are diffi=
+cult to avoid. But at least they are automated in most cases. See import_gc=
+ry script. I&#39;m not on my computer now. I hope to find a time to have a =
+look until the end of next week.</div><div dir=3D"auto"><div class=3D"gmail=
+_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border=
+-left:1px #ccc solid;padding-left:1ex">
 <br>
 Daniel<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
 </blockquote></div></div></div>
 
---0000000000001fe421060fdf1a32--
+--0000000000000a7223060fdf30ea--
 
 
---===============8860387119319940070==
+--===============5204816219022237406==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -188,5 +252,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============8860387119319940070==--
+--===============5204816219022237406==--
 
