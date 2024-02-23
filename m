@@ -4,70 +4,88 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 263D7C5478C
-	for <grub-devel@archiver.kernel.org>; Fri, 23 Feb 2024 17:54:45 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 7B6C6C54798
+	for <grub-devel@archiver.kernel.org>; Fri, 23 Feb 2024 22:31:31 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1rdZkP-0003PN-10; Fri, 23 Feb 2024 12:54:09 -0500
+	id 1rde4H-0007NE-06; Fri, 23 Feb 2024 17:30:57 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rdZLd-0002F7-DR
- for grub-devel@gnu.org; Fri, 23 Feb 2024 12:28:33 -0500
-Received: from mail-lj1-x22e.google.com ([2a00:1450:4864:20::22e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rdZLa-00022q-LC
- for grub-devel@gnu.org; Fri, 23 Feb 2024 12:28:32 -0500
-Received: by mail-lj1-x22e.google.com with SMTP id
- 38308e7fff4ca-2d23114b19dso14549501fa.3
- for <grub-devel@gnu.org>; Fri, 23 Feb 2024 09:28:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1708709308; x=1709314108; darn=gnu.org;
- h=content-transfer-encoding:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:from:to:cc:subject:date
- :message-id:reply-to;
- bh=kKWf/oJSh/rBDrFQgPlVcy/jvgPcw7zDzvNHIV2NLuE=;
- b=KCoqFnVRDI53dskit6fPVOLgqc9Xy94JUn9GnisY/RXmyFyPmLYgid88u1pHBGW+ES
- OnqSjl3kKOT4/xKZdMDG4RJumysurxoHFU4ouKqAGPDWjFHVaT+0Cfiqk7/BvjshNPQ2
- gdKKHAQbPQajUGfpMzXB0O5qywpMmZoi3kIGUV8G8rhvauE1v7HM8F5dT0ZZKAS9XMxB
- 3kzSpkpEHIC477KM4av3HGmse8xjqCGwAKu2C6VFIxMXvwChmn9wF8Ij71FypACWzHE0
- HmUqgW0L6v3rqzai2Hr66+nCFq6Zx9w0CRT2ErxljHgrF2wbGHM8rlXVfFo1vQ+PsWo0
- MYkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1708709308; x=1709314108;
- h=content-transfer-encoding:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=kKWf/oJSh/rBDrFQgPlVcy/jvgPcw7zDzvNHIV2NLuE=;
- b=k3uTh0l+V5uVYSBNXNWkp59UmyFbG29Unq8Oqnrg1FHbBamjQcGdH3dk+J9wRPEjfM
- cYZKylyoh4Bm0Lx6MMsYiBSl2pcOquuBY59CqBrEXvu3XFz2yn4fy8A8AKk+c05ohB4m
- g7bHcV9N7D2IqrS0qL+kcG98+tvVO/5bB9tcZNVVm0N5FdtG4JVsGF/anD1B9HmhBhlI
- XI1FDdpHFoVUEkO8KPyTrRvyLUKuOTpnagZiQvGA9TpdU66UACPM+sUZEsLqlkaaOGyc
- FkFUBYNod7w1AdAd+7EipVFXzyw8DlKmmqABRTL7L2NJJi/Q7rlRpdwpaW/vqBajCGj9
- NMiw==
-X-Gm-Message-State: AOJu0YyFsgij9SHQmawVlMn3Yw5MCmaZMvOXJdAtTHWVMaR0uTbwtf3W
- 1Xd8+FJvw8s0TLvNe5DpqTAnPoh5i0rzF0R9KDCQRGG3p14kL7NNCbyE7Kl/ZCk9z76WHmjhU/y
- ng+YdNfsAuDJ5zhPEHLCk07DBTAnzYzMf4+ZFdg==
-X-Google-Smtp-Source: AGHT+IG8sOO4dj5MzXaCQXMCvRIfZnn2qsKm50o/a7eLWw6IYjgX8ut+pUSpH+Ngb+EwA5O1xn8fvONLDMORMnPfWRg=
-X-Received: by 2002:a2e:2e0f:0:b0:2d2:2c28:f174 with SMTP id
- u15-20020a2e2e0f000000b002d22c28f174mr259850lju.42.1708709307494; Fri, 23 Feb
- 2024 09:28:27 -0800 (PST)
-MIME-Version: 1.0
-References: <20240223165336.252125-1-mate.kukri@canonical.com>
-In-Reply-To: <20240223165336.252125-1-mate.kukri@canonical.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 23 Feb 2024 20:28:15 +0300
-Message-ID: <CAEaD8JNh9K6AEhfRBHf=5G6G2jQhT5Zz0VFxE2d69c9+-fvESg@mail.gmail.com>
+ (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1rdd7E-0006mt-NW
+ for grub-devel@gnu.org; Fri, 23 Feb 2024 16:29:58 -0500
+Received: from mo4-p00-ob.smtp.rzone.de ([85.215.255.21])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <olaf@aepfle.de>) id 1rdd79-0005YB-R0
+ for grub-devel@gnu.org; Fri, 23 Feb 2024 16:29:55 -0500
+ARC-Seal: i=1; a=rsa-sha256; t=1708723775; cv=none;
+ d=strato.com; s=strato-dkim-0002;
+ b=Hh8MdGWuHoBzILPH8eytzW327rVSXeno+HV92KMACxdnj6d2MGdGRH17jxe1aUNRdF
+ vF0F/MEblsKD+46sqQMcMb9mzFdfRObRvCKMsbqKL72I3pKCGhO0Ew1TprkfAaFqI6CO
+ gNPjP8Y4Ocum3bsz8jxWkav5tGMV+63LW8ccoy/nmuHrdGpqDFD4IfS0M8arzuPaRHa5
+ telWH18VE5hZrb2uMRIDBbPzqLqlaQDY/XyxlUi4M6HVKLp8gFIat5Ezd0krnabNWMwz
+ 6/3AE8hiV7kLtyzeI1UccENjXBVsslGiq+z7UBbIwdIS0lLu6TBH5wzDUEx0WqwAtmll
+ B7Hw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1708723775;
+ s=strato-dkim-0002; d=strato.com;
+ h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
+ From:Subject:Sender;
+ bh=7j7k6HObkysB0CvUoV5aAxEI/fbIY7M6NudAnbBXRUY=;
+ b=fTeGB3WGiHuLkjK7kkB4ykCc0116h3XbI9Sn6dzAnYNiZ/qU/L3A8tFhrLt9xD6VF/
+ 44LtcSbV6F6cwwa/f8mM0H4Pc3sRP2QHLpGzASwa6KCNATZg15DaJxSE0Na2HVN5YS1s
+ KkdL7fH4XYmsVTO05+v0SCveW9BKF6kf9NjVgKijvCY51qlwpWD0HnxonbzffPcElKDU
+ Id4tz1EdpBh5y8MwVTa/B3+/wfC4JWaZiK2piVLRGE6MSP/n34UQsI7XUaKKNb13YOaG
+ uWrJUXJU14stdXQqYNCwCAbtA5+hxuD1PT5jKYTemUdAoAl0QcTwDmuRsow2CpNWUWmI
+ cPAg==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo00
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1708723775;
+ s=strato-dkim-0002; d=aepfle.de;
+ h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
+ From:Subject:Sender;
+ bh=7j7k6HObkysB0CvUoV5aAxEI/fbIY7M6NudAnbBXRUY=;
+ b=YXC/MpjcjmGybVqrz9+c+73b+X1KQehd71Nvdcud5bmeoo42ZiveOWqpW3ewbW2EvS
+ 1eptVqhcWzfad/AHBbpsCHtaUjJYpQdj0d9RteWhRE6YaKGC/Hb1tA8OtgwbsMtUdWPT
+ iGSX3XPrkvU9JqqkMm1vGC/mq8hzgz3qhJKuVt3O5591JdA0BHRArM6tbn+rmtGDXxis
+ Xg6UJmWWuuCPdTGJtKCa9inNhJrK6TsMZcLACV1w6wC7Etl/dYmyIrBKJxKWQsntUqYR
+ ywJLBqB8GBBy/9MGrVvUHamcodNnJyFI1aVyX5fANHJJyJJBFwyHTdPg5QIC5yeWQXyi
+ 5NlA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1708723775;
+ s=strato-dkim-0003; d=aepfle.de;
+ h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:Cc:Date:
+ From:Subject:Sender;
+ bh=7j7k6HObkysB0CvUoV5aAxEI/fbIY7M6NudAnbBXRUY=;
+ b=Ds1vQjHPy3oA/0elgPWaoV1V3KTFNt6nxxaSdTOr7CEAphVDH09ch+R3Nw8TB0fQdw
+ DkpeguTNgKLlzU+JDQDw==
+X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QLpd5ylWvMDX3y/OuD5rXVisR5B0GIOR3sVV7O9CNMudHTkv9gywkxX9QhB6i+AQ=="
+Received: from sender by smtp.strato.de (RZmta 50.0.4 AUTH)
+ with ESMTPSA id Q60eb001NLTY0iQ
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+ (Client did not present a certificate);
+ Fri, 23 Feb 2024 22:29:34 +0100 (CET)
+Date: Fri, 23 Feb 2024 22:29:23 +0100
+From: Olaf Hering <olaf@aepfle.de>
+To: Mate Kukri <mate.kukri@canonical.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, David F
+ <davidf@terabyteunlimited.com>
 Subject: Re: [PATCH] efidisk: Breakup large reads into batches
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::22e;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x22e.google.com
+Message-ID: <20240223222923.2142d980.olaf@aepfle.de>
+In-Reply-To: <20240223165336.252125-1-mate.kukri@canonical.com>
+References: <20240223165336.252125-1-mate.kukri@canonical.com>
+X-Mailer: Claws Mail (olh) 20240213T072151.4501d00e hat ein Softwareproblem,
+ kann man nichts machen.
+MIME-Version: 1.0
+Received-SPF: none client-ip=85.215.255.21; envelope-from=olaf@aepfle.de;
+ helo=mo4-p00-ob.smtp.rzone.de
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_NONE=0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -82,68 +100,61 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============5886985418833312071=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-V2h5IGlzIHNldHRpbmcgbWF4X2FnZ2xvbWVyYXRlIG5vdCBlbm91Z2ggdG8gYWNoaWV2ZSB0aGUg
-c2FtZSBlZmZlY3Q/CgpPbiBGcmksIEZlYiAyMywgMjAyNCBhdCA4OjEy4oCvUE0gTWF0ZSBLdWty
-aSA8bWF0ZS5rdWtyaUBjYW5vbmljYWwuY29tPiB3cm90ZToKPgo+IEZyb206IERhdmlkIEYgPGRh
-dmlkZkB0ZXJhYnl0ZXVubGltaXRlZC5jb20+Cj4KPiBXb3JrIGFyb3VuZCBmaXJtd2FyZSBidWdz
-IHRoYXQgY2F1c2UgbGFyZ2UgcmVhZHMgdG8gZmFpbCBmcm9tIGNlcnRhaW4KPiBkZXZpY2VzLgo+
-Cj4gUmVwb3J0LUJ5OiBEYXZpZCBGIDxkYXZpZGZAdGVyYWJ5dGV1bmxpbWl0ZWQuY29tPgo+IFNp
-Z25lZC1vZmYtYnk6IE1hdGUgS3VrcmkgPG1hdGUua3VrcmlAY2Fub25pY2FsLmNvbT4KPiAtLS0K
-PiAgZ3J1Yi1jb3JlL2Rpc2svZWZpL2VmaWRpc2suYyB8IDQzICsrKysrKysrKysrKysrKysrKysr
-KysrKystLS0tLS0tLS0tLQo+ICAxIGZpbGUgY2hhbmdlZCwgMzAgaW5zZXJ0aW9ucygrKSwgMTMg
-ZGVsZXRpb25zKC0pCj4KPiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2Rpc2svZWZpL2VmaWRpc2su
-YyBiL2dydWItY29yZS9kaXNrL2VmaS9lZmlkaXNrLmMKPiBpbmRleCAzYjVlZDU2OTEuLjA3OWI3
-MmFiNyAxMDA2NDQKPiAtLS0gYS9ncnViLWNvcmUvZGlzay9lZmkvZWZpZGlzay5jCj4gKysrIGIv
-Z3J1Yi1jb3JlL2Rpc2svZWZpL2VmaWRpc2suYwo+IEBAIC0yNyw2ICsyNyw5IEBACj4gICNpbmNs
-dWRlIDxncnViL2VmaS9lZmkuaD4KPiAgI2luY2x1ZGUgPGdydWIvZWZpL2Rpc2suaD4KPgo+ICsv
-KiBicmVhayB1cCBpbyB0byBwcmV2ZW50IHByb2JsZW1zIHVuZGVyIHNvbWUgVUVGSSBlbnZyaW9u
-bWVudHMgKi8KPiArI2RlZmluZSBFRklESVNLX0NfTUFYSU9TRUNTIDB4MTAwVQo+ICsKPiAgc3Ry
-dWN0IGdydWJfZWZpZGlza19kYXRhCj4gIHsKPiAgICBncnViX2VmaV9oYW5kbGVfdCBoYW5kbGU7
-Cj4gQEAgLTU5OSwyMCArNjAyLDM0IEBAIGdydWJfZWZpZGlza19yZWFkIChzdHJ1Y3QgZ3J1Yl9k
-aXNrICpkaXNrLCBncnViX2Rpc2tfYWRkcl90IHNlY3RvciwKPiAgICAgICAgICAgICAgICAgICAg
-Z3J1Yl9zaXplX3Qgc2l6ZSwgY2hhciAqYnVmKQo+ICB7Cj4gICAgZ3J1Yl9lZmlfc3RhdHVzX3Qg
-c3RhdHVzOwo+ICsgIGdydWJfc2l6ZV90IHNlY3Rvcl9jb3VudDsKPgo+IC0gIGdydWJfZHByaW50
-ZiAoImVmaWRpc2siLAo+IC0gICAgICAgICAgICAgICAicmVhZGluZyAweCVseCBzZWN0b3JzIGF0
-IHRoZSBzZWN0b3IgMHglbGx4IGZyb20gJXNcbiIsCj4gLSAgICAgICAgICAgICAgICh1bnNpZ25l
-ZCBsb25nKSBzaXplLCAodW5zaWduZWQgbG9uZyBsb25nKSBzZWN0b3IsIGRpc2stPm5hbWUpOwo+
-IC0KPiAtICBzdGF0dXMgPSBncnViX2VmaWRpc2tfcmVhZHdyaXRlIChkaXNrLCBzZWN0b3IsIHNp
-emUsIGJ1ZiwgMCk7Cj4gLQo+IC0gIGlmIChzdGF0dXMgPT0gR1JVQl9FRklfTk9fTUVESUEpCj4g
-LSAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfT1VUX09GX1JBTkdFLCBOXygibm8gbWVk
-aWEgaW4gYCVzJyIpLCBkaXNrLT5uYW1lKTsKPiAtICBlbHNlIGlmIChzdGF0dXMgIT0gR1JVQl9F
-RklfU1VDQ0VTUykKPiAtICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9SRUFEX0VSUk9S
-LAo+IC0gICAgICAgICAgICAgICAgICAgICAgTl8oImZhaWx1cmUgcmVhZGluZyBzZWN0b3IgMHgl
-bGx4IGZyb20gYCVzJyIpLAo+IC0gICAgICAgICAgICAgICAgICAgICAgKHVuc2lnbmVkIGxvbmcg
-bG9uZykgc2VjdG9yLAo+IC0gICAgICAgICAgICAgICAgICAgICAgZGlzay0+bmFtZSk7Cj4gKyAg
-LyogYnJlYWsgdXAgcmVhZHMgdG8gRUZJRElTS19DX01BWElPU0VDUyBzaXplIGNodW5rcyAqLwo+
-ICsgIGRvCj4gKyAgICB7Cj4gKyAgICAgIC8qIGRldGVybWluZSBudW1iZXIgb2Ygc2VjdG9ycyB0
-aGlzIGN5Y2xlICovCj4gKyAgICAgIHNlY3Rvcl9jb3VudCA9IChzaXplID4gRUZJRElTS19DX01B
-WElPU0VDUykgPyBFRklESVNLX0NfTUFYSU9TRUNTIDogc2l6ZTsKPiArCj4gKyAgICAgIC8qIG91
-dHB1dCBkZWJ1ZyBpbmZvcm1hdGlvbiAqLwo+ICsgICAgICBncnViX2RwcmludGYgKCJlZmlkaXNr
-IiwKPiArICAgICAgICAgICAgICAgICAgICJyZWFkaW5nIDB4JWx4IHNlY3RvcnMgYXQgdGhlIHNl
-Y3RvciAweCVsbHggZnJvbSAlc1xuIiwKPiArICAgICAgICAgICAgICAgICAgICh1bnNpZ25lZCBs
-b25nKSBzZWN0b3JfY291bnQsICh1bnNpZ25lZCBsb25nIGxvbmcpIHNlY3RvciwgZGlzay0+bmFt
-ZSk7Cj4gKwo+ICsgICAgICBzdGF0dXMgPSBncnViX2VmaWRpc2tfcmVhZHdyaXRlIChkaXNrLCBz
-ZWN0b3IsIHNlY3Rvcl9jb3VudCwgYnVmLCAwKTsKPiArCj4gKyAgICAgIGlmIChzdGF0dXMgPT0g
-R1JVQl9FRklfTk9fTUVESUEpCj4gKyAgICAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJf
-T1VUX09GX1JBTkdFLCBOXygibm8gbWVkaWEgaW4gYCVzJyIpLCBkaXNrLT5uYW1lKTsKPiArICAg
-ICAgaWYgKHN0YXR1cyAhPSBHUlVCX0VGSV9TVUNDRVNTKQo+ICsgICAgICAgcmV0dXJuIGdydWJf
-ZXJyb3IgKEdSVUJfRVJSX1JFQURfRVJST1IsCj4gKyAgICAgICAgICAgICAgICAgICAgICAgICAg
-Tl8oImZhaWx1cmUgcmVhZGluZyAweCVseCBzZWN0b3IocykgZnJvbSBzZWN0b3IgMHglbGx4IG9u
-IGAlcyciKSwKPiArICAgICAgICAgICAgICAgICAgICAgICAgICAodW5zaWduZWQgbG9uZykgc2Vj
-dG9yX2NvdW50LCAodW5zaWduZWQgbG9uZyBsb25nKSBzZWN0b3IsIGRpc2stPm5hbWUpOwo+ICsK
-PiArICAgICAgLyogbmV4dCBjeWNsZSAqLwo+ICsgICAgICBidWYgKz0gKGdydWJfZWZpX3VpbnRu
-X3QpIHNlY3Rvcl9jb3VudCA8PCBkaXNrLT5sb2dfc2VjdG9yX3NpemU7Owo+ICsgICAgICBzZWN0
-b3IgKz0gc2VjdG9yX2NvdW50Owo+ICsgICAgICBzaXplIC09IHNlY3Rvcl9jb3VudDsKPiArICAg
-IH0KPiArICB3aGlsZSAoc2l6ZSk7Cj4KPiAgICByZXR1cm4gR1JVQl9FUlJfTk9ORTsKPiAgfQo+
-IC0tCj4gMi4zOS4yCj4KPgo+IF9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fCj4gR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKPiBHcnViLWRldmVsQGdudS5vcmcK
-PiBodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCgoKCi0t
-IApSZWdhcmRzClZsYWRpbWlyICdwaGNvZGVyJyBTZXJiaW5lbmtvCgpfX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApH
-cnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8v
-Z3J1Yi1kZXZlbAo=
+--===============5886985418833312071==
+Content-Type: multipart/signed; boundary="Sig_/AfVtukfbu8cyEpub+2uZqiT";
+ protocol="application/pgp-signature"; micalg=pgp-sha256
+Content-Transfer-Encoding: 7bit
+
+--Sig_/AfVtukfbu8cyEpub+2uZqiT
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+
+Fri, 23 Feb 2024 16:53:37 +0000 Mate Kukri <mate.kukri@canonical.com>:
+
+> some UEFI envrionments
+
+Please spell them out explicitly.
+
+
+Olaf
+
+--Sig_/AfVtukfbu8cyEpub+2uZqiT
+Content-Type: application/pgp-signature
+Content-Description: Digitale Signatur von OpenPGP
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAmXZDjMACgkQ86SN7mm1
+DoD+yxAAkjoh1eoKIWzyLu30EiwP9FvMG/8jydVsm8NGKwKSppuWCnWRYPFD1+ds
+pUhi4SE5fewY6wto4QuOkGEOM+f7kMXW8ErhJwifLgsK/tEem37ro04yOu2F7ZK8
+aMI7N51NhC3LW5NEHEx9VaCsgB45Pxvi+S3n3u5b0ujraUzjlj+X+HYiM6/ZWNpa
+ApFf/Ml+zxjnRKFuVzuI7x/tpLsjPYRIEoL24Spl+KjGjK34kT/8FZo/uqmjY18T
+ieV454hgn/RvncUc5e7dT5F2MZDq6N+KuCGyNNcxIwRxtQd0PKN+0qEu972LIJus
+FXSpfK1c9yFFaFaPfhRTwCr9x0Qx6P+wiTN5mRJjLHA/NkLQJ0fk3rN2yNXVhHO5
+eNUpQsZEIdIBqpom1qgD0/uvGEaHffR3mQNQrY+pUooML6SBVKvVenME93qYihwj
+lNiknWsAZo0CXxmDws3AkU6TSeaWHXo9F6o1duRChQET2bmojbzw/npPIYUAg2D6
+VXjDqdubAtHiqDujbQh8qRhFugFDwMwagFdjuDaRF0//lADwDMIvwAwTLCAj/Jl1
+DJr25Y6Is+cC6S7DFymxrS66fQqjiYa00wLTq2xJ9lBTNJNfcZIMazT9jQrcNu5C
+BCVwc7lz5r1CJwgFQ6sAklJ+YGw5lxSh2F0JdTYdPT4m+ltMu0E=
+=KijI
+-----END PGP SIGNATURE-----
+
+--Sig_/AfVtukfbu8cyEpub+2uZqiT--
+
+
+--===============5886985418833312071==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============5886985418833312071==--
+
