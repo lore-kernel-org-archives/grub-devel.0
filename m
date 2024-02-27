@@ -4,80 +4,75 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id C2380C5478C
-	for <grub-devel@archiver.kernel.org>; Tue, 27 Feb 2024 03:43:43 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 4362EC54798
+	for <grub-devel@archiver.kernel.org>; Tue, 27 Feb 2024 03:58:25 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1reoNC-0005Wb-Ni; Mon, 26 Feb 2024 22:43:18 -0500
+	id 1reobY-0002ZK-AI; Mon, 26 Feb 2024 22:58:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1reoNA-0005UX-Gp
- for grub-devel@gnu.org; Mon, 26 Feb 2024 22:43:16 -0500
-Received: from mail-ot1-x32d.google.com ([2607:f8b0:4864:20::32d])
+ (Exim 4.90_1) (envelope-from <kuznetsov.alexey@gmail.com>)
+ id 1reobP-0002YO-6E
+ for grub-devel@gnu.org; Mon, 26 Feb 2024 22:58:00 -0500
+Received: from mail-oo1-xc2e.google.com ([2607:f8b0:4864:20::c2e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1reoN8-0007aF-CF
- for grub-devel@gnu.org; Mon, 26 Feb 2024 22:43:16 -0500
-Received: by mail-ot1-x32d.google.com with SMTP id
- 46e09a7af769-6dc8b280155so2801314a34.0
- for <grub-devel@gnu.org>; Mon, 26 Feb 2024 19:43:13 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <kuznetsov.alexey@gmail.com>)
+ id 1reobM-000241-Tl
+ for grub-devel@gnu.org; Mon, 26 Feb 2024 22:57:58 -0500
+Received: by mail-oo1-xc2e.google.com with SMTP id
+ 006d021491bc7-59fc31c57easo1292566eaf.1
+ for <grub-devel@gnu.org>; Mon, 26 Feb 2024 19:57:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20230601.gappssmtp.com; s=20230601; t=1709005392;
- x=1709610192; darn=gnu.org; 
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=Upd5Vr3ZSOdAiA5WKbBnIosPHrHxYn6Hpsps6n60H2E=;
- b=R12AxHJPi5Yf5cIlD7iw2QZnGfX//fLX2fqslcc3+77wcnedoqBAmCHdMl7ZcMwstS
- pu2qQhGvXPSbfs7FanmwS6bwi8oZ616XGliEKnaPWjSjFyP/VfXU2bXzj8Un7k1899jX
- UEr+Fzh9qO6ewr8buvYP7ZQn1CyEw1z6e1s4JTiimIGThGDatbL8RUESgHLiAM0WcBIW
- NqxwxvOpfOgyThd8IEXtBLmVqhrD8AX4pjNVN97ZfgQlPGE9rOgvoHo4ubkPeT7rjUAM
- la+dLg5FKtwyZ6W7cnsUwARNQ61UbCbGsIB29q2fgj+wxY1so5jSe+2vPZDuk4MAhtYi
- v7FQ==
+ d=gmail.com; s=20230601; t=1709006274; x=1709611074; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=c26Rh4k5PFlaaBR3hSNgVUaLdAFt/61z/avcF83cC3I=;
+ b=mgQ2gyIc/FspZTcDeABiFsTHY4rBRupMClUriFWyjMrVaprVLs3yqYOFPw/pXf/QJh
+ nk4Z/E876bRixXl4W8HL95n36DCYWdvKbOXPtVp/hVHLOuo/dt0Q2Qdv8EqMlVi5bpVt
+ fzr8Uhb0z9BFlhS4F4MsK+5NWTVY/4lhKweOfHtAPtwnOUKIr9CiozeEj1/iaEU/FwWt
+ Y+q1FWZY1/aIt7UDJvLAwi3SaUMGKpCA9KO1lCuNjpIGYB/AF7ji0416Z7mxtgdTvB+7
+ efVwms/8bE3qcD/8a2fcpmBXJWFQhxezXVJuLGl2XPrq90k0S2UwcV0J49Tg2VA0fv6h
+ Ec4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1709005392; x=1709610192;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=Upd5Vr3ZSOdAiA5WKbBnIosPHrHxYn6Hpsps6n60H2E=;
- b=gJgexhcEJ3dv1A62avPan7Fq/fK5qRaSHYrAIDPcN/PFRldzn36Ei6bgjPSS/K/4tB
- b0t24/fjxCtq4H328+Wv7oAd2s+ZElsBzoj9sMI0adB4enrPNMdKHuZG+gpF2ohrjHeM
- 8uy590iKELraDkXo9rElfx393m35pcLlHc9LT+EFwp0F3Pk4KkwdT6cdcUrxvaA0kCq2
- K+1pyL/3U7rEIozCUtyCeKfUV6IMEaCrfR6nw16gVrsPYELGDa+hshAu063pi8SDnht1
- 4oq4KdxJLbkXgfUUizuUApMNtZZog6A0Y4A4wICDoCvkqPBle1IVE4JTG4A9YGGB2NZG
- kgdg==
-X-Gm-Message-State: AOJu0YxhJtDfESW/hgshwefS3gLV72r6EQylcliIstVaJMDNkI5Tg98p
- pUT5en5+jrg2sq9j6xQGsCDIHJIFgrwbgRvxQ/FBcw47Ngttkb9qGZRcVH5f4Q==
-X-Google-Smtp-Source: AGHT+IFZdDgBjvCaoPLwCtd+QkqbdPLDN4+GMaxsay2iOy8oqpQXo8f3XuE8BjvffPFmVZGu290i6w==
-X-Received: by 2002:a05:6830:1646:b0:6e1:13f2:7d7c with SMTP id
- h6-20020a056830164600b006e113f27d7cmr8349720otr.25.1709005391905; 
- Mon, 26 Feb 2024 19:43:11 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([37.218.244.251])
- by smtp.gmail.com with ESMTPSA id
- e26-20020a9d6e1a000000b006e2e1f158fdsm1371310otr.11.2024.02.26.19.43.10
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 26 Feb 2024 19:43:11 -0800 (PST)
-Date: Mon, 26 Feb 2024 21:43:05 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: Alexey Kuznetsov <kuznetsov.alexey@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, John Lane
- <john@lane.uk.net>
-Subject: Re: grub keyfile read errors support
-Message-ID: <20240226214305.11398d0c@crass-HP-ZBook-15-G2>
-In-Reply-To: <8cbd6a207571c32420f654973e58412d7a174dbc.camel@gmail.com>
-References: <8cbd6a207571c32420f654973e58412d7a174dbc.camel@gmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.37; x86_64-pc-linux-gnu)
+ d=1e100.net; s=20230601; t=1709006274; x=1709611074;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=c26Rh4k5PFlaaBR3hSNgVUaLdAFt/61z/avcF83cC3I=;
+ b=HnlPYeAC/L0ne/jHVLKbd7n6/eKdVOzeed0HHdQ9q+5a6h0kCoT0+BOlfkWT7tSzGk
+ IB9RbwpbpJKgc3ltqKW5x4/5+R/jzMNRfC30fYOpOU70wqvyUY0tEqhre5ebQ2Cdmg6l
+ pqVZd3Qsjv9eFDAoR9E0xaOb4scG9l5XLpdU3+e3grloljPN+W/ovYhPGug76Ob3dOt/
+ 22nckFJ4c/3MevmZhkAuuD7WSBtNFu+UtYTI2ddtrRNcKhj0Z4QuZkkTMbfU1ZSzZssN
+ N9zUjtiA+54NhyPCVJogLUPkcMTdMW98+2IHic3sDl50DL+JKFQ5IpEwFqEJ+A16F3Ie
+ hyJg==
+X-Gm-Message-State: AOJu0Yw0/Oc7PgOJCAAiLFLmSBJn5v4KX4LjLeSIiIXTCq9TJ0yxDYNj
+ EOy4GKvFrBK8cKLOh/ilanKZrlXCIPnHUQsecy3YrBVbY8lV6wUFogpn7lpUHlegHCGvD1UXYAz
+ xw8pe/XEZlyJvd07K4tXeN9dJxGHs/IDR
+X-Google-Smtp-Source: AGHT+IFw/yijBwDABYRGUqk6/cPewNmaOylDpmw9vidkJpVh8xJu00yrg1lwk2B0Aqsrum5CNyrzkQzO56aQsM9GM60=
+X-Received: by 2002:a4a:d74a:0:b0:5a0:6ef3:ed8e with SMTP id
+ h10-20020a4ad74a000000b005a06ef3ed8emr6353671oot.1.1709006274586; Mon, 26 Feb
+ 2024 19:57:54 -0800 (PST)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::32d;
- envelope-from=development@efficientek.com; helo=mail-ot1-x32d.google.com
-X-Spam_score_int: 14
-X-Spam_score: 1.4
-X-Spam_bar: +
-X-Spam_report: (1.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1, DKIM_VALID=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_SBL_CSS=3.335, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+References: <8cbd6a207571c32420f654973e58412d7a174dbc.camel@gmail.com>
+ <20240226214305.11398d0c@crass-HP-ZBook-15-G2>
+In-Reply-To: <20240226214305.11398d0c@crass-HP-ZBook-15-G2>
+From: Alexey Kuznetsov <kuznetsov.alexey@gmail.com>
+Date: Tue, 27 Feb 2024 06:57:17 +0300
+Message-ID: <CAO1Zr+rnZdjEsrj7a-016DYSL3dq4gYukw_OhEdVFdN4ixSH4g@mail.gmail.com>
+Subject: Re: grub keyfile read errors support
+To: development@efficientek.com
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ John Lane <john@lane.uk.net>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::c2e;
+ envelope-from=kuznetsov.alexey@gmail.com; helo=mail-oo1-xc2e.google.com
+X-Spam_score_int: -6
+X-Spam_score: -0.7
+X-Spam_bar: /
+X-Spam_report: (-0.7 / 5.0 requ) BAYES_05=-0.5, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -91,40 +86,52 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============8297018523530070766=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCAxMiBGZWIgMjAyNCAxNTozNjo0MCArMDMwMApBbGV4ZXkgS3V6bmV0c292IDxrdXpu
-ZXRzb3YuYWxleGV5QGdtYWlsLmNvbT4gd3JvdGU6Cgo+IEhlbGxvIEpvaG4hCj4gCj4gSSBzZWUg
-eW91ciBjb21taXQgODFiMmY2MjVmNTRjYjY3MGUzNjczOWUzYTU5OWRhYWZkMzRiYzQ0YSwgYWJv
-dXQKPiBhZGRpbmcga2V5LWZpbGUgc3VwcG9ydC4gVGhpcyBpcyBncmVhdCEgSSd2ZSBiZWVuIHdh
-aXRpbmcgZm9yIGdydWIKPiBvZmZpY2lhbCBzdXBwb3J0IGZvciByZW1vdmFibGUga2V5LWZpbGUg
-c3VwcG9ydCBmb3IgYSBsb25nIHRpbWUuCj4gCj4gSSBzdXBwb3NlIGdydWIga2V5LWZpbGUgbWVh
-bnQgdG8ga2VlcCBrZXkgZmlsZXMgb24gYSBzZXBhcmF0ZSBkcml2ZQo+IHdpdGggZmFzdCByZW1v
-dmFsIGZlYXR1cmUgKGFrYSBVU0IpLCBub3Qgb24gdGhlIHNhbWUgZHJpdmU/IEJhc2ljYWxseQo+
-IHVzaW5nIFVTQiBhcyByZW1vdmFibGUsIGNoZWFwLCBUUE0gZGV2aWNlLiBSaWdodD8gR3JlYXQh
-CgpJIGNhbid0IHNwZWFrIGZvciBKb2huLCBidXQgbXkgdXNlIGNhc2Ugd2Fzbid0IHRvIGtlZXAg
-aXQgb24gYSBzZXBhcmF0ZQpkcml2ZSBwZXIgc2UuCgo+IAo+IElmIHNvLiBUaGVuIHdoeSBkb2Vz
-IHlvdXIgYWxsb3cgdXNlcnMgdG8gcmVtb3ZlIGEgcmVtb3ZhYmxlIGtleT8KCkkgZG9uJ3QgdW5k
-ZXJzdGFuZCB0aGlzLCBjYW4geW91IHJlcGhyYXNlIHRoZSBxdWVzdGlvbj8KCj4gQmVjYXVzZSB5
-b3VyIGNvZGUsIHN0cmljdGx5IHJlcXVpcmluZyBmb3Iga2V5IGZpbGUgdG8gZXhpc3QgYW5kIGJl
-Cj4gYXZhaWxhYmxlIHRvIHJlYWQsIGFuZCBpZiBncnViIGZhaWxzIHRvIHJlYWQgdGhlIGtleSB0
-aGVuIGNyeXB0b21vdW50Cj4gZnVuY3Rpb24gd2lsbCBmYWlsLgoKWWVzLCB0aGlzIGlzIGV4cGVj
-dGVkLgoKPiBBcyB3ZSBrbm93IGdydWIgcmVzY3VlIHNoZWxsIGlzIHZlcnkgbGltaXRlZCwgYW5k
-IGRvc24ndCBldmVuIGhhdmUgYQo+ICdpZicgc3RhdGVtZW50LiBJbml0aWFsIHNjcmlwdCBjYW4g
-b25seSBoYXZlIGZldyBjb21tYW5kcyBsaWtlICdzZWFyY2gnCj4gb3IgJ2NyeXB0b21vdW50Jy4g
-SGVyZSBpcyBubyBvcHRpb24gZm9yIHVzZXIgdG8gd3JpdGUgYSBzY3JpcHQgd2hpY2gKPiBjYW4g
-Y2hlY2sgaWYga2V5IGZpbGUgZXhpc3RzIGFuZCByZWFkYWJsZSBiZWZvcmUgY2FsbGluZyAnY3J5
-cHRvbW91bnQnCj4gZnVuYy4gVGhlbiBpZiB3ZSB3YW50IHRvIHN1cHBvcnQgcmVtb3ZhYmxlIGtl
-eXMsIHRoZW4gY29kZSBzaG91bGQgYWxsb3cKPiB0byBmYWlsIHdoZW4gcmVhZGluZyBrZXlzLgoK
-VGhlIHJlc2N1ZSBzaGVsbCBpcyBub3QgbWVhbnQgZm9yIHdoYXQgeW91J3JlIHdhbnRpbmcgdG8g
-ZG8gd2l0aCBpdC4KVXNlIHRoZSBub3JtYWwgc2hlbGwgYW5kIHlvdSdsbCBnZXQgYWxsIHRob3Nl
-IGZlYXR1cmVzLgoKPiAKPiBIZXJlIGlzIG15IHBhdGNoIG9uIHRvcCBvZiB5b3VyIHdvcmssIGF0
-dGFjaGVkLgo+ICAKClRoYW5rcyBmb3IgeW91ciBpbnRlcmVzdCBpbiBpbXByb3ZpbmcgR1JVQi4g
-SG93ZXZlciwgSSBkb24ndCB0aGluayB0aGlzCnNob3VsZCBiZSBpbmNsdWRlZCBhcyB0aGVyZSBh
-cmUgZXhpc3Rpbmcgd2F5cyB0byBhY2NvbXBsaXNoIHdoYXQgeW91CndhbnQgdG8gZG8uCgpHbGVu
-bgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1k
-ZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9y
-Zy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+--===============8297018523530070766==
+Content-Type: multipart/alternative; boundary="000000000000ea6bb30612550765"
+
+--000000000000ea6bb30612550765
+Content-Type: text/plain; charset="UTF-8"
+
+> > If so. Then why does your allow users to remove a removable key?
+>
+> I don't understand this, can you rephrase the question?
+>
+
+I have two separate drives: a boot device and a usb flash drive with a key.
+If I have a usb flash drive attached, grub should automatically unlock the
+main drive using such a key, if usb flash isn't here - grub should ask for
+a password for the main drive, not failing loading the whole system to the
+grub rescue.
+
+--000000000000ea6bb30612550765
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br>&gt; &gt; If so. Then why does your allow users to rem=
+ove a removable key?<br>&gt;<br>&gt; I don&#39;t understand this, can you r=
+ephrase the question?<br>&gt;<br><div><br></div><div>I have two separate dr=
+ives: a boot device and a usb flash drive with a key. If I have a usb flash=
+ drive attached, grub should automatically unlock the main drive using such=
+ a key, if usb flash isn&#39;t here - grub should ask for a password for th=
+e main drive, not failing loading the whole system to the grub rescue.<br><=
+/div></div>
+
+--000000000000ea6bb30612550765--
+
+
+--===============8297018523530070766==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============8297018523530070766==--
+
