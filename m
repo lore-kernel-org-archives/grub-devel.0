@@ -4,75 +4,76 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 34FD8C54E66
-	for <grub-devel@archiver.kernel.org>; Tue, 12 Mar 2024 07:29:04 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id C32A9C54E66
+	for <grub-devel@archiver.kernel.org>; Tue, 12 Mar 2024 08:03:12 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1rjwZ2-0003JP-18; Tue, 12 Mar 2024 03:28:44 -0400
+	id 1rjx64-00081z-1K; Tue, 12 Mar 2024 04:02:52 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1rjwYs-0003H1-1g
- for grub-devel@gnu.org; Tue, 12 Mar 2024 03:28:34 -0400
-Received: from mail-lj1-x22e.google.com ([2a00:1450:4864:20::22e])
+ (Exim 4.90_1) (envelope-from <yong.huang@smartx.com>)
+ id 1rjx5i-0007xQ-II
+ for grub-devel@gnu.org; Tue, 12 Mar 2024 04:02:34 -0400
+Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1rjwYp-0007l7-Ua
- for grub-devel@gnu.org; Tue, 12 Mar 2024 03:28:33 -0400
-Received: by mail-lj1-x22e.google.com with SMTP id
- 38308e7fff4ca-2d094bc2244so79126611fa.1
- for <grub-devel@gnu.org>; Tue, 12 Mar 2024 00:28:30 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <yong.huang@smartx.com>)
+ id 1rjx5e-0004YP-Gw
+ for grub-devel@gnu.org; Tue, 12 Mar 2024 04:02:29 -0400
+Received: by mail-pl1-x62c.google.com with SMTP id
+ d9443c01a7336-1dc3b4b9b62so31375815ad.1
+ for <grub-devel@gnu.org>; Tue, 12 Mar 2024 01:00:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=suse.com; s=google; t=1710228509; x=1710833309; darn=gnu.org;
- h=in-reply-to:content-disposition:mime-version:references:message-id
- :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to;
- bh=dTqbzHmbAuZT02C1laODm8+aY/I1mUNzobikpGkCFB0=;
- b=CrOOoumRQQmaS66GLgcpxmRY0c7SRTzEdlbmrcJ75QF4Xeckx/7ZP/KTYgjDIeYWsI
- U4JwHgEzuG/NXl7MvM1Eiqdk5dFfr/8EWhg3HC+EiPQJIQM+F2efzYGVTnFu2NY9Q3KT
- Mh87fYObAXHrM5ho8VFh1uU0OCKGbFqWTUMg3tDI0jwmxU/qLbEmy23FiOLVD5aF1RQo
- XQ7xfGyfzjKthmhFoYvOnhGKeYxiidOS3XFGIMiSiiKsjy/XAw94ru4JkNcPE4vWzjK9
- XWJwv6RDxWsvkyG0TLGDwufg/c06qPMqE7kuSPTXRICBiRzAmwIE9kq/CwAlr0gC7uCx
- aA2w==
+ d=smartx-com.20230601.gappssmtp.com; s=20230601; t=1710230422; x=1710835222;
+ darn=gnu.org; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=0PpVj42p/iH1HtTudGZd/NWg2g4G3F9FTHZ5hSfQU34=;
+ b=RNIgcGO7aCRXvBwO7fJx35MXACKD1V6aWGMIp4A94qRjsV801P9Ex+A8Z52lNss0ci
+ iAaGZHC0We91j7k//r/assmpMgKRCSFrOqR71bhYsDmOGOo0Cr/QG3e54aaCzmSuok1m
+ gcQG80Qu0vps6BuU6u9E4ZM7IJi4k6DTOvr1ICbIhddg4bjs435Dxrrf2Jw2NmHXgLHx
+ SMT5Ffw3i24gFEPYgZNm2ZhOIaU3vCOLLK1kpbgUVlBaeFotX7mVzz8QvvuC5Y0amhXQ
+ JrtQkmjjL+1Ox3zYkGI94C5/pt2brCepW6DkieXdP5Nhz1MWIuUqkMMxd3IKvXrJSYpi
+ tTkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1710228509; x=1710833309;
- h=in-reply-to:content-disposition:mime-version:references:message-id
- :subject:cc:to:from:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to;
- bh=dTqbzHmbAuZT02C1laODm8+aY/I1mUNzobikpGkCFB0=;
- b=mosirL9R6xtCuN9w0dOeiQv2v+1ZzIBIvlQ260mt7EPWoS5IebSdHg0PzPWy5ZthUY
- Ml9eowFLzrrUAr7FGMviJFVxb7TKELBnVHgRO69ks9Ocl4Zm+cNvWq3BzHO6WTMFWB/6
- p69Vx2P4a+Kd6gmbCKYD5lfbzgKe0hwkkPeBDk81zPLJFFt+QXLKJKFz3FoZIsX3zIhz
- fmaAxBetkzfsDW0TRldNYAjmUYXqYf9zB/hBrVDPfUFiEciXel6DUncoY6JzZjSpuND5
- +YhxaHUkrGdRYv9wcv4TUA3zJU6ctXPoy3GX+5g2qYLzqOgaaaDwL8bps24uFrCRMMPo
- Uskw==
-X-Gm-Message-State: AOJu0Yzj2qNVKeU4Gh0oBJqIZY00GunTB31cePsegnJ29k2YpR9PGisi
- H7d2y95LGtv1RdNyDFS8fhtvujjHJ1jQPiP6BsULEZIA3nxuLxyLSrnS2+3yqHTLqSNhMvIpHBv
- K
-X-Google-Smtp-Source: AGHT+IHU/VCy02fT+rfYZ+koxbbGC8G8HFIDOmwY19vQk8KbQ0kmF091VJ8z6lKfCiqYSYfJmJJ1iQ==
-X-Received: by 2002:a2e:8798:0:b0:2d4:2af0:82da with SMTP id
- n24-20020a2e8798000000b002d42af082damr781596lji.6.1710228509039; 
- Tue, 12 Mar 2024 00:28:29 -0700 (PDT)
-Received: from GaryLaptop (111-240-136-38.dynamic-ip.hinet.net.
- [111.240.136.38]) by smtp.gmail.com with ESMTPSA id
- s12-20020a170902ea0c00b001da34166cd2sm3207636plg.180.2024.03.12.00.28.27
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 12 Mar 2024 00:28:28 -0700 (PDT)
-Date: Tue, 12 Mar 2024 15:28:25 +0800
-To: The development of GNU GRUB <grub-devel@gnu.org>
+ d=1e100.net; s=20230601; t=1710230422; x=1710835222;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=0PpVj42p/iH1HtTudGZd/NWg2g4G3F9FTHZ5hSfQU34=;
+ b=lWRbO4vW7D23YEgtYXre+DW9RPjxXot2aRNQ72FUQwCPdd4LYyLi8SFT8RPkEkqLGS
+ 53+rT17CisISQqV9lGNNdgjPTuc6V/eRv/NqeLpEa9FSuKUUFBQOkcCouu4AX3Ifr8KC
+ i47WT5cabW6VsfXYpebg0400AbqS8iCKvDNa3aq8u+ooaxQcEm4/czm3zZBCTMNu6hfx
+ uWVI4yn/sTFSG/FYuK9WQjW7hwdffBZGH5uylXgwf8dXLlH1Qy2RPmduZTMPKFLTfyHB
+ fsZ6bo9FaQ2nOuR8rxvzk09R/VVKnA99+TMOCCuuQWv4aDk7rkV/xDNhsYQVB2ZNurFW
+ YM4Q==
+X-Gm-Message-State: AOJu0YxaJvZWsEkczZX2jco8HoOmR0uSsu/v6PpJcRMq6Tqk2VIdrGzw
+ sOmaVGW9jLFsvMefHHAtFoTTz5nikfTfzonKoOW0THGylcZChvGPC6/Y61NSl6AttfpK3GKv3kp
+ qeyO5Umkq5WwhVkCy3VbN6zw4US2Sh1vK/UW4lg==
+X-Google-Smtp-Source: AGHT+IHn1+IW+E0IXM3aZgX7fKWXRrEtDw62HTp/grKEyYsaBlaERSDJjuuCZlLuERQyLRnln+LBVsNuB6Ji36oWnfQ=
+X-Received: by 2002:a17:903:11ce:b0:1db:ea2b:d2c4 with SMTP id
+ q14-20020a17090311ce00b001dbea2bd2c4mr12491916plh.15.1710230418418; Tue, 12
+ Mar 2024 01:00:18 -0700 (PDT)
+MIME-Version: 1.0
+References: <cover.1710208174.git.yong.huang@smartx.com>
+ <20240312072825.qpzbxyxxssh4vvxc@GaryLaptop>
+In-Reply-To: <20240312072825.qpzbxyxxssh4vvxc@GaryLaptop>
+From: Yong Huang <yong.huang@smartx.com>
+Date: Tue, 12 Mar 2024 16:00:02 +0800
+Message-ID: <CAK9dgmbbDaFfNBax6+1MOrjD=Fds3S_zG+Z+iOhjokVc_b29RA@mail.gmail.com>
 Subject: Re: [PATCH RFC 0/2] use confidential computing provisioned secrets
  for disk decryption
-Message-ID: <20240312072825.qpzbxyxxssh4vvxc@GaryLaptop>
-References: <cover.1710208174.git.yong.huang@smartx.com>
-MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <cover.1710208174.git.yong.huang@smartx.com>
-Received-SPF: permerror client-ip=2a00:1450:4864:20::22e;
- envelope-from=glin@suse.com; helo=mail-lj1-x22e.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+To: Gary Lin <glin@suse.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ James Bottomley <jejb@linux.ibm.com>
+Received-SPF: none client-ip=2607:f8b0:4864:20::62c;
+ envelope-from=yong.huang@smartx.com; helo=mail-pl1-x62c.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_NONE=0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -86,60 +87,275 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Gary Lin via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Gary Lin <glin@suse.com>, James Bottomley <jejb@linux.ibm.com>,
- yong.huang@smartx.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============5557050055984546426=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVHVlLCBNYXIgMTIsIDIwMjQgYXQgMTE6MDM6MTdBTSArMDgwMCwgSHltYW4gSHVhbmcgd3Jv
-dGU6CkhpIEh5bWFuLAoKPiBUaGlzIHBhdGNoc2V0IGFpbXMgdG8gc3VwcGxlbWVudCBKYW1lcydz
-IHByZXZpb3VzIHdvcmssIHBsZWFzZSByZWZlciB0bwo+IHRoZSBmb2xsb3dpbmcgbGluayBmb3Ig
-ZGV0YWlsczoKPiBodHRwczovL2xpc3RzLmdudS5vcmcvYXJjaGl2ZS9odG1sL2dydWItZGV2ZWwv
-MjAyMC0xMi9tc2cwMDI1Ny5odG1sCj4gCj4gVGhlIGFsdGVyYXRpb25zIGxpc3RlZCBiZWxvdyB3
-ZXJlIG1hZGUgaW4gbGlnaHQgb2YgZWFybGllciByZXNlYXJjaDoKPiAxLiBBcyBHbGVubiBhZHZp
-c2VkLCByZW1vdmUgdGhlIGZpcnN0IGNvbW1pdCAoW1BBVENIIHYzIDEvM10gY3J5cHRvZGlzazoK
-PiAgICBtYWtlIHRoZSBwYXNzd29yZCBnZXR0ZXIgYW5kIGFkZGl0aW9uYWwgYXJndW1lbnQgdG8g
-cmVjb3Zlcl9rZXkpIHdoaWxlCj4gICAgbWFpbnRhaW5pbmcgdGhlIG9yaWdpbmFsIHJlY292ZXIg
-a2V5IGZ1bmN0aW9uIGRlY2xhcmF0aW9uLgo+IAo+IDIuIFRvIGRlY3J5cHQgdGhlIGRpc2ssIHVz
-ZSB0aGUgcGFzc3dvcmQgdGhhdCB3YXMgcmV0cmlldmVkIGZyb20gdGhlIEVGSQo+ICAgIHNlY3Jl
-dCBhcmVhIGFuZCBzdG9yZSBpdCBpbiB0aGUga2V5X2RhdGEgZmllbGQgb2YgdGhlCj4gICAgZ3J1
-Yl9jcnlwdG9tb3VudF9hcmdzX3QuIFRoZW4sIHBhc3MgdGhlIHBhc3N3b3JkIHRvIHRoZQo+ICAg
-IGdydWJfY3J5cHRvZGlza19zY2FuX2RldmljZSBmdW5jdGlvbi4KPiAKPiAzLiBNb2RpZnkgdGhl
-IHB1dCBtZXRob2QncyBmdW5jdGlvbiBkZWZpbml0aW9uIGluIHN0cnVjdAo+ICAgIGdydWJfc2Vj
-cmV0X2VudHJ5LCBhbmQgdXNlIGdydWJfZXJybm8gdG8gbG9nIG1ldGhvZCBlcnJvcnMuCj4gCj4g
-V2UgdXBsb2FkZWQgdGhpcyBzZXJpZXMgd2l0aCB0aGUgaW50ZW50aW9uIG9mIHJlY2VpdmluZyBm
-ZWVkYmFjaywgYXMKPiB0aGUgdGl0bGUgc3VnZ2VzdHMuIEFueSBzdWdnZXN0aW9ucyBhbmQgZmVl
-ZGJhY2sgcmVnYXJkaW5nIHRoaXMgcGF0Y2hzZXQKPiBhcmUgd2VsY29tLiAKPiAKSSdtIHdvcmtp
-bmcgb24gZGlzayB1bmxvY2tpbmcgd2l0aCBUUE0yIGFuZCBpdCdzIGEgYml0IHNpbWlsYXIgdG8g
-eW91cgp3b3JrLiBIZXJlIGlzIG15IHY5IHBhdGNoc2V0OgpodHRwczovL2xpc3RzLmdudS5vcmcv
-YXJjaGl2ZS9odG1sL2dydWItZGV2ZWwvMjAyNC0wMi9tc2cwMDAwNy5odG1sCgpUaGUgb3JpZ2lu
-YWwgcGF0Y2ggYXV0aG9yLCBIZXJtYW4sIGludHJvZHVjZWQgdGhlIGtleSBwcm90ZWN0b3JzCmZy
-YW1ld29yaywgYW5kIGl0IG1heSBiZSB1c2VmdWwgaW4geW91ciBjYXNlOgoKLSBrZXkgcHJvdGVj
-dG9ycyBmcmFtZXdvcmsKICBodHRwczovL2xpc3RzLmdudS5vcmcvYXJjaGl2ZS9odG1sL2dydWIt
-ZGV2ZWwvMjAyNC0wMi9tc2cwMDAxNC5odG1sCi0gY3J5cHRvZGlzayBjaGFuZ2UKICBodHRwczov
-L2xpc3RzLmdudS5vcmcvYXJjaGl2ZS9odG1sL2dydWItZGV2ZWwvMjAyNC0wMi9tc2cwMDAxNi5o
-dG1sCi0gVFBNMiBrZXkgcHJvdGVjdG9yCiAgaHR0cHM6Ly9saXN0cy5nbnUub3JnL2FyY2hpdmUv
-aHRtbC9ncnViLWRldmVsLzIwMjQtMDIvbXNnMDAwMTcuaHRtbAoKSW4gc2hvcnQsIGl0IHVubG9j
-a3MgdGhlIGRpc2sgd2l0aCB0aGUgY29tbWFuZHMgbGlrZSB0aGlzOgoKICB0cG0yX2tleV9wcm90
-ZWN0b3JfaW5pdCAtLXRwbTJrZXk9KGhkMCxncHQxKS9lZmkvZ3J1YjIvc2VhbGVkLTEudHBtCiAg
-Y3J5cHRvbW91bnQgLXUgPFBBUlQxX1VVSUQ+IC1QIHRwbTIKCk1heWJlIHdlIGNhbiB3b3JrIHRv
-Z2V0aGVyIHRvIHN1cHBvcnQgdmFyaW91cyBkaXNrIHVubG9ja2luZyBtZWNoYW5pc21zLgoKQ2hl
-ZXJzLAoKR2FyeSBMaW4KCj4gVGhhbmtzLAo+IAo+IFlvbmcKPiAKPiBIeW1hbiBIdWFuZyAoMik6
-Cj4gICBjcnlwdG9kaXNrOiBhZGQgT1MgcHJvdmlkZWQgc2VjcmV0IHN1cHBvcnQKPiAgIGVmaTog
-QWRkIEFQSSBmb3IgcmV0cmlldmluZyB0aGUgRUZJIHNlY3JldCBmb3IgY3J5cHRvZGlzawo+IAo+
-ICBncnViLWNvcmUvTWFrZWZpbGUuY29yZS5kZWYgICAgfCAgIDggKysrCj4gIGdydWItY29yZS9k
-aXNrL2NyeXB0b2Rpc2suYyAgICB8ICA0OSArKysrKysrKysrKystCj4gIGdydWItY29yZS9kaXNr
-L2VmaS9lZmlzZWNyZXQuYyB8IDEyMyArKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysK
-PiAgaW5jbHVkZS9ncnViL2NyeXB0b2Rpc2suaCAgICAgIHwgIDE0ICsrKysKPiAgaW5jbHVkZS9n
-cnViL2VmaS9hcGkuaCAgICAgICAgIHwgIDE1ICsrKysKPiAgNSBmaWxlcyBjaGFuZ2VkLCAyMDYg
-aW5zZXJ0aW9ucygrKSwgMyBkZWxldGlvbnMoLSkKPiAgY3JlYXRlIG1vZGUgMTAwNjQ0IGdydWIt
-Y29yZS9kaXNrL2VmaS9lZmlzZWNyZXQuYwo+IAo+IC0tIAo+IDIuMzkuMwo+IAo+IAo+IF9fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCj4gR3J1Yi1kZXZlbCBt
-YWlsaW5nIGxpc3QKPiBHcnViLWRldmVsQGdudS5vcmcKPiBodHRwczovL2xpc3RzLmdudS5vcmcv
-bWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdu
-dS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============5557050055984546426==
+Content-Type: multipart/alternative; boundary="000000000000930b570613720c5b"
+
+--000000000000930b570613720c5b
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Tue, Mar 12, 2024 at 3:28=E2=80=AFPM Gary Lin <glin@suse.com> wrote:
+
+> On Tue, Mar 12, 2024 at 11:03:17AM +0800, Hyman Huang wrote:
+> Hi Hyman,
+>
+> > This patchset aims to supplement James's previous work, please refer to
+> > the following link for details:
+> > https://lists.gnu.org/archive/html/grub-devel/2020-12/msg00257.html
+> >
+> > The alterations listed below were made in light of earlier research:
+> > 1. As Glenn advised, remove the first commit ([PATCH v3 1/3] cryptodisk=
+:
+> >    make the password getter and additional argument to recover_key) whi=
+le
+> >    maintaining the original recover key function declaration.
+> >
+> > 2. To decrypt the disk, use the password that was retrieved from the EF=
+I
+> >    secret area and store it in the key_data field of the
+> >    grub_cryptomount_args_t. Then, pass the password to the
+> >    grub_cryptodisk_scan_device function.
+> >
+> > 3. Modify the put method's function definition in struct
+> >    grub_secret_entry, and use grub_errno to log method errors.
+> >
+> > We uploaded this series with the intention of receiving feedback, as
+> > the title suggests. Any suggestions and feedback regarding this patchse=
+t
+> > are welcom.
+> >
+> I'm working on disk unlocking with TPM2 and it's a bit similar to your
+> work. Here is my v9 patchset:
+> https://lists.gnu.org/archive/html/grub-devel/2024-02/msg00007.html
+>
+> The original patch author, Herman, introduced the key protectors
+> framework, and it may be useful in your case:
+>
+I take it that the AMD SEV secret inject can be implemented using
+the key protector framework feature once it's ready?
+
+
+>
+> - key protectors framework
+>   https://lists.gnu.org/archive/html/grub-devel/2024-02/msg00014.html
+> - cryptodisk change
+>   https://lists.gnu.org/archive/html/grub-devel/2024-02/msg00016.html
+
+
+So, Should I post version 2 and rebase on the patchset then?
+
+
+>
+> - TPM2 key protector
+>   https://lists.gnu.org/archive/html/grub-devel/2024-02/msg00017.html
+>
+> In short, it unlocks the disk with the commands like this:
+>
+>   tpm2_key_protector_init --tpm2key=3D(hd0,gpt1)/efi/grub2/sealed-1.tpm
+>   cryptomount -u <PART1_UUID> -P tpm2
+>
+> Maybe we can work together to support various disk unlocking mechanisms.
+>
+
+Sure, of course, yes.
+
+
+> Cheers,
+>
+> Gary Lin
+>
+> > Thanks,
+> >
+> > Yong
+> >
+> > Hyman Huang (2):
+> >   cryptodisk: add OS provided secret support
+> >   efi: Add API for retrieving the EFI secret for cryptodisk
+> >
+> >  grub-core/Makefile.core.def    |   8 +++
+> >  grub-core/disk/cryptodisk.c    |  49 ++++++++++++-
+> >  grub-core/disk/efi/efisecret.c | 123 +++++++++++++++++++++++++++++++++
+> >  include/grub/cryptodisk.h      |  14 ++++
+> >  include/grub/efi/api.h         |  15 ++++
+> >  5 files changed, 206 insertions(+), 3 deletions(-)
+> >  create mode 100644 grub-core/disk/efi/efisecret.c
+> >
+> > --
+> > 2.39.3
+> >
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+Thanks for the comments, :)
+
+Yong
+
+--=20
+Best regards
+
+--000000000000930b570613720c5b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><div class=3D"gmail_default" style=3D"fon=
+t-family:&quot;comic sans ms&quot;,sans-serif"><br></div></div><br><div cla=
+ss=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">On Tue, Mar 12, 20=
+24 at 3:28=E2=80=AFPM Gary Lin &lt;<a href=3D"mailto:glin@suse.com">glin@su=
+se.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"m=
+argin:0px 0px 0px 0.8ex;border-left-width:1px;border-left-style:solid;borde=
+r-left-color:rgb(204,204,204);padding-left:1ex">On Tue, Mar 12, 2024 at 11:=
+03:17AM +0800, Hyman Huang wrote:<br>
+Hi Hyman,<br>
+<br>
+&gt; This patchset aims to supplement James&#39;s previous work, please ref=
+er to<br>
+&gt; the following link for details:<br>
+&gt; <a href=3D"https://lists.gnu.org/archive/html/grub-devel/2020-12/msg00=
+257.html" rel=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/archiv=
+e/html/grub-devel/2020-12/msg00257.html</a><br>
+&gt; <br>
+&gt; The alterations listed below were made in light of earlier research:<b=
+r>
+&gt; 1. As Glenn advised, remove the first commit ([PATCH v3 1/3] cryptodis=
+k:<br>
+&gt;=C2=A0 =C2=A0 make the password getter and additional argument to recov=
+er_key) while<br>
+&gt;=C2=A0 =C2=A0 maintaining the original recover key function declaration=
+.<br>
+&gt; <br>
+&gt; 2. To decrypt the disk, use the password that was retrieved from the E=
+FI<br>
+&gt;=C2=A0 =C2=A0 secret area and store it in the key_data field of the<br>
+&gt;=C2=A0 =C2=A0 grub_cryptomount_args_t. Then, pass the password to the<b=
+r>
+&gt;=C2=A0 =C2=A0 grub_cryptodisk_scan_device function.<br>
+&gt; <br>
+&gt; 3. Modify the put method&#39;s function definition in struct<br>
+&gt;=C2=A0 =C2=A0 grub_secret_entry, and use grub_errno to log method error=
+s.<br>
+&gt; <br>
+&gt; We uploaded this series with the intention of receiving feedback, as<b=
+r>
+&gt; the title suggests. Any suggestions and feedback regarding this patchs=
+et<br>
+&gt; are welcom. <br>
+&gt; <br>
+I&#39;m working on disk unlocking with TPM2 and it&#39;s a bit similar to y=
+our<br>
+work. Here is my v9 patchset:<br>
+<a href=3D"https://lists.gnu.org/archive/html/grub-devel/2024-02/msg00007.h=
+tml" rel=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/archive/htm=
+l/grub-devel/2024-02/msg00007.html</a><br>
+<br>
+The original patch author, Herman, introduced the key protectors<br>
+framework, and it may be useful in your case:<br></blockquote><div><div cla=
+ss=3D"gmail_default" style=3D"font-family:&quot;comic sans ms&quot;,sans-se=
+rif"></div><div class=3D"gmail_default" style=3D"font-family:&quot;comic sa=
+ns ms&quot;,sans-serif">I take it that the AMD SEV secret inject can be imp=
+lemented using</div><div class=3D"gmail_default" style=3D"font-family:&quot=
+;comic sans ms&quot;,sans-serif">the key protector framework feature once i=
+t&#39;s ready?<br></div></div><div>=C2=A0</div><blockquote class=3D"gmail_q=
+uote" style=3D"margin:0px 0px 0px 0.8ex;border-left-width:1px;border-left-s=
+tyle:solid;border-left-color:rgb(204,204,204);padding-left:1ex">
+<br>
+- key protectors framework<br>
+=C2=A0 <a href=3D"https://lists.gnu.org/archive/html/grub-devel/2024-02/msg=
+00014.html" rel=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/arch=
+ive/html/grub-devel/2024-02/msg00014.html</a><br>
+- cryptodisk change<br>
+=C2=A0 <a href=3D"https://lists.gnu.org/archive/html/grub-devel/2024-02/msg=
+00016.html" rel=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/arch=
+ive/html/grub-devel/2024-02/msg00016.html</a></blockquote><div><br></div><d=
+iv><span class=3D"gmail_default"><font face=3D"comic sans ms, sans-serif">S=
+o, Should I post version 2 and rebase on the patchset then?=C2=A0</font></s=
+pan></div><div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margi=
+n:0px 0px 0px 0.8ex;border-left-width:1px;border-left-style:solid;border-le=
+ft-color:rgb(204,204,204);padding-left:1ex"><br>
+- TPM2 key protector<br>
+=C2=A0 <a href=3D"https://lists.gnu.org/archive/html/grub-devel/2024-02/msg=
+00017.html" rel=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/arch=
+ive/html/grub-devel/2024-02/msg00017.html</a><br>
+<br>
+In short, it unlocks the disk with the commands like this:<br>
+<br>
+=C2=A0 tpm2_key_protector_init --tpm2key=3D(hd0,gpt1)/efi/grub2/sealed-1.tp=
+m<br>
+=C2=A0 cryptomount -u &lt;PART1_UUID&gt; -P tpm2<br>
+<br>
+Maybe we can work together to support various disk unlocking mechanisms.<br=
+></blockquote><div><br></div><div><div class=3D"gmail_default" style=3D"fon=
+t-family:&quot;comic sans ms&quot;,sans-serif">Sure, of course, yes.</div><=
+/div><div class=3D"gmail_default" style=3D"font-family:&quot;comic sans ms&=
+quot;,sans-serif"><br></div><blockquote class=3D"gmail_quote" style=3D"marg=
+in:0px 0px 0px 0.8ex;border-left-width:1px;border-left-style:solid;border-l=
+eft-color:rgb(204,204,204);padding-left:1ex">
+<br>
+Cheers,<br>
+<br>
+Gary Lin<br>
+<br>
+&gt; Thanks,<br>
+&gt; <br>
+&gt; Yong<br>
+&gt; <br>
+&gt; Hyman Huang (2):<br>
+&gt;=C2=A0 =C2=A0cryptodisk: add OS provided secret support<br>
+&gt;=C2=A0 =C2=A0efi: Add API for retrieving the EFI secret for cryptodisk<=
+br>
+&gt; <br>
+&gt;=C2=A0 grub-core/Makefile.core.def=C2=A0 =C2=A0 |=C2=A0 =C2=A08 +++<br>
+&gt;=C2=A0 grub-core/disk/cryptodisk.c=C2=A0 =C2=A0 |=C2=A0 49 ++++++++++++=
+-<br>
+&gt;=C2=A0 grub-core/disk/efi/efisecret.c | 123 +++++++++++++++++++++++++++=
+++++++<br>
+&gt;=C2=A0 include/grub/cryptodisk.h=C2=A0 =C2=A0 =C2=A0 |=C2=A0 14 ++++<br=
+>
+&gt;=C2=A0 include/grub/efi/api.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =
+15 ++++<br>
+&gt;=C2=A0 5 files changed, 206 insertions(+), 3 deletions(-)<br>
+&gt;=C2=A0 create mode 100644 grub-core/disk/efi/efisecret.c<br>
+&gt; <br>
+&gt; -- <br>
+&gt; 2.39.3<br>
+&gt; <br>
+&gt; <br>
+&gt; _______________________________________________<br>
+&gt; Grub-devel mailing list<br>
+&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu=
+.org</a><br>
+&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"n=
+oreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-de=
+vel</a><br>
+</blockquote></div><div><br></div><div class=3D"gmail_default" style=3D"fon=
+t-family:&quot;comic sans ms&quot;,sans-serif">Thanks for the comments, :)<=
+/div><div class=3D"gmail_default" style=3D"font-family:&quot;comic sans ms&=
+quot;,sans-serif"><br></div><div class=3D"gmail_default" style=3D"font-fami=
+ly:&quot;comic sans ms&quot;,sans-serif">Yong</div><div><br></div><span cla=
+ss=3D"gmail_signature_prefix">-- </span><br><div dir=3D"ltr" class=3D"gmail=
+_signature"><div dir=3D"ltr"><font face=3D"comic sans ms, sans-serif">Best =
+regards</font></div></div></div>
+
+--000000000000930b570613720c5b--
+
+
+--===============5557050055984546426==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============5557050055984546426==--
+
