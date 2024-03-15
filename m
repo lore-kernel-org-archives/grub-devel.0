@@ -4,75 +4,73 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 7FAC5C54E68
-	for <grub-devel@archiver.kernel.org>; Fri, 15 Mar 2024 07:31:19 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 71FF9C54E69
+	for <grub-devel@archiver.kernel.org>; Fri, 15 Mar 2024 09:01:20 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1rl21y-0005TB-Vv; Fri, 15 Mar 2024 03:31:07 -0400
+	id 1rl3Qi-0007wk-L0; Fri, 15 Mar 2024 05:00:44 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rl21x-0005So-65
- for grub-devel@gnu.org; Fri, 15 Mar 2024 03:31:05 -0400
-Received: from mail-lf1-x12b.google.com ([2a00:1450:4864:20::12b])
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1rl3Qf-0007wM-Fh
+ for grub-devel@gnu.org; Fri, 15 Mar 2024 05:00:41 -0400
+Received: from mail-lj1-x234.google.com ([2a00:1450:4864:20::234])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rl21v-0005zN-M6
- for grub-devel@gnu.org; Fri, 15 Mar 2024 03:31:04 -0400
-Received: by mail-lf1-x12b.google.com with SMTP id
- 2adb3069b0e04-5131316693cso2351113e87.0
- for <grub-devel@gnu.org>; Fri, 15 Mar 2024 00:31:03 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1rl3Qd-0005pV-Eh
+ for grub-devel@gnu.org; Fri, 15 Mar 2024 05:00:41 -0400
+Received: by mail-lj1-x234.google.com with SMTP id
+ 38308e7fff4ca-2d21cdbc85bso23859321fa.2
+ for <grub-devel@gnu.org>; Fri, 15 Mar 2024 02:00:38 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1710487861; x=1711092661; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=wehPS2kEKkREW3AN11EsCYAASYqr8Gk/vdvA5GOTKLk=;
- b=mX8uiW2FgC7iR3j+RiV7ZODsIJjg0nlGULDhVWEmMZNTMBL/6Rw1vTZ1N1EjeI9MlT
- ljJDP75SBfj9H3FaVJTlzYmE4zXwtQMc24PDlwohzs18SvQpMiMFlJ4Tvt950eVbhby/
- 3NSJvfY4XAOnlcBMdIUY0TOgId3AsatKxBWAMcupluYsvTVY92owSiQ12Wo1JYqt8S7Z
- 7aeoZNpsItgRzKBq0fxrEDOgKgpCUk+QwGWq0Gl1yoGQ67SLxIUqBbKMBr0qrIYZVjkI
- /e4dfIB5cr/cXVozwWewnD3AS898d9DNJ0WPY8SmeC07Ts62m7QEqqNp8KvtQmuMhIRP
- ECvA==
+ d=suse.com; s=google; t=1710493236; x=1711098036; darn=gnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:from:to:cc:subject:date:message-id:reply-to;
+ bh=NxcTwaIF75uzezdKDi93JbV6UyHyfOXohxsMiFhpKOI=;
+ b=KYUklgkd+eiHhS/viWjLesgvurLOVbwDT2UMV8Kmt3325Wcmvsm22+mSBAOuclKKR6
+ R5Hn7gulAJLn0lxupF0mxsueWBkYFBf247Hngir19C4QC0P0KnE5LuocoYbzePxGPQ+f
+ LsFmZGXWk3inSMzFMPMjs8mLle7LMAdofBmLLzZaRXTWtL9lJr2oq2vSA+IOy4aNIByS
+ zpScXISjBdtOHnlWmz8hIYcPODBZQJtkcEgL3BvvyHmgReRvIbdk8jPYpXTT7Lnm9Wn/
+ nj0ZBbX3EIJtAgUqaVuQR44iDz5zP005Eauma8pg6q9Or8Oy3c8qOGtTk1mvUn019nM6
+ 6G6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1710487861; x=1711092661;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=wehPS2kEKkREW3AN11EsCYAASYqr8Gk/vdvA5GOTKLk=;
- b=PhkBgEcDVqb0qrSjWeLefwOfjuQZ/UwkJHCHKE9l1y0yBh1pf01nbnYm4/j2QJO9FN
- ZxZIJxovTIM0xDjkj/V8X0+/Q6uD/4FfE27Tq9LDbYG12Q168CU6FIieR3pugeqViRMy
- t5wxNnzhc+LXGUxILwZnePBH+5oBrjIRYE1e/Aszom/ePYbHKSOf0nU/tjyoE8+PDejI
- TxhNfT0RKRZm85duetfHQp7lIKxgmXD5EGi+Xdfw6xIszspAvxeErYKBmAlOdVidNL9X
- V5d0cwL7xckMoV+LhxJZTEjq/tGkvhb0nUHh7Ws01NpCVe7a2pZNuV8VvnAuvDbwamKc
- dmNA==
-X-Gm-Message-State: AOJu0YxSlEiRMWSHmXLD+Dc3e4K9a+pS1/vqArUG6hnzCWF8BZF2smK9
- gAJEb5pGGTM6l7ZGAe+NksDUyS/MZ4tTsMYRIDZW+74Mt3Cdu8bnT9ZqiwYz0ZQVoNTcohIve18
- rPKSawzZK2NU4K5c5AX3yZxRy99eeP/CngjzrLw==
-X-Google-Smtp-Source: AGHT+IFPPGnPPOV1zLV6mH02SJS4GVbYq3kTRHYpWSLkfR1Qw4+lYFWESVLcUr3tiTeZGz1jwfEHjMLVJaNHCk5wTqw=
-X-Received: by 2002:a2e:8949:0:b0:2d4:6765:65ec with SMTP id
- b9-20020a2e8949000000b002d4676565ecmr3009805ljk.42.1710487861328; Fri, 15 Mar
- 2024 00:31:01 -0700 (PDT)
-MIME-Version: 1.0
-References: <20240313150748.791236-1-ross.lagerwall@citrix.com>
- <20240313150748.791236-4-ross.lagerwall@citrix.com>
-In-Reply-To: <20240313150748.791236-4-ross.lagerwall@citrix.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 15 Mar 2024 10:30:50 +0300
-Message-ID: <CAEaD8JPr_Mxi5pKUV+Ybpx+H8c7G=j+D4g3FQcc8n9yiydk19Q@mail.gmail.com>
-Subject: Re: [PATCH 3/7] multiboot2: Add support for the load type header tag
+ d=1e100.net; s=20230601; t=1710493236; x=1711098036;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=NxcTwaIF75uzezdKDi93JbV6UyHyfOXohxsMiFhpKOI=;
+ b=j5xRA7+ZKKvGTzqb9YGdgGtfUHeutK8lhto/Uy1oHCEjlHh8e59Vqt4f3tnz4xnNVs
+ /jCpEb/amSFJSb/cn83TTmb//5nwUho98zdvbcs5KJ9qwGu9m0395zhYpai8LYTUxWHd
+ 71Cj6vC/hxjzc0G5r2SjYjo29oIQXwEu1G9Qc+2NOtLCn/LqXt/I6rSoeW8pROmHZk4k
+ JNeuHaa2aLgg8oRdiDVshTo+mEWQKGanwYPNRyA6pgeXt9BQxkPzZqPp9rwMGe9fbVCL
+ pPghOA6bEAsnnjy2l0xWLYpaOMOqlZ16mrAczwVBD7kUWMThZ+IxPlIfSWm+UvmWg2/M
+ mRig==
+X-Gm-Message-State: AOJu0YyXh1/qiYGZC0ULIQ39lxlraU52jGZKYIfX/OfmWzZyPctMuCe9
+ b/vIPZ7WBEFcLs8EXp4mSPQudcOoiH4UxqgSWYEnDggvpWnk7btTH+LzqdVoAHMiiJEJqgOApy6
+ I
+X-Google-Smtp-Source: AGHT+IHfmsbu8H8jLEQMbjrLJotzwJA7qv+eQ3/YQziDUIGDpvQv3c1JDfYYoBNd9oIw3RK1YjE66Q==
+X-Received: by 2002:a2e:9602:0:b0:2d4:6814:7c98 with SMTP id
+ v2-20020a2e9602000000b002d468147c98mr1422963ljh.43.1710493236357; 
+ Fri, 15 Mar 2024 02:00:36 -0700 (PDT)
+Received: from localhost (118-168-133-24.dynamic-ip.hinet.net.
+ [118.168.133.24]) by smtp.gmail.com with ESMTPSA id
+ q14-20020a17090311ce00b001dc71ead7e5sm3237011plh.165.2024.03.15.02.00.31
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 15 Mar 2024 02:00:35 -0700 (PDT)
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Ross Lagerwall <ross.lagerwall@citrix.com>,
- xen-devel <xen-devel@lists.xenproject.org>, 
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::12b;
- envelope-from=phcoder@gmail.com; helo=mail-lf1-x12b.google.com
+Subject: [PATCH] disk: Prioritize OS disk devices over memdisk and procfs
+Date: Fri, 15 Mar 2024 17:00:28 +0800
+Message-ID: <20240315090028.32516-1-mchang@suse.com>
+X-Mailer: git-send-email 2.44.0
+MIME-Version: 1.0
+Received-SPF: permerror client-ip=2a00:1450:4864:20::234;
+ envelope-from=mchang@suse.com; helo=mail-lj1-x234.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -85,69 +83,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Michael Chang via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============1168994610443007299=="
+Cc: Michael Chang <mchang@suse.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============1168994610443007299==
-Content-Type: multipart/alternative; boundary="0000000000005e05b50613adfde6"
-
---0000000000005e05b50613adfde6
-Content-Type: text/plain; charset="UTF-8"
-
-Not a full review. Just one blocking problem
-
-
->
->      }
-> +  case MULTIBOOT_LOAD_TYPE_PE:
-> +      grub_fatal ("Unsupported load type: %u\n", mld.load_type);
-> +  default:
-> +    /* should be impossible */
-> +    grub_fatal ("Unknown load type: %u\n", mld.load_type);
->
-Don't use grub_fatal for this. grub_fatal is only when continue to execute
-grub is unwise. Here you just have an unsupported file. This is definitely
-a GRUB_ERR_BAD_OS
-
-
->
-
---0000000000005e05b50613adfde6
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">Not a full review. Just one blocking problem<br><br><div =
-class=3D"gmail_quote" dir=3D"auto"><blockquote class=3D"gmail_quote" style=
-=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><br><br>
-=C2=A0 =C2=A0 =C2=A0}<br>
-+=C2=A0 case MULTIBOOT_LOAD_TYPE_PE:<br>
-+=C2=A0 =C2=A0 =C2=A0 grub_fatal (&quot;Unsupported load type: %u\n&quot;, =
-mld.load_type);<br>
-+=C2=A0 default:<br>
-+=C2=A0 =C2=A0 /* should be impossible */<br>
-+=C2=A0 =C2=A0 grub_fatal (&quot;Unknown load type: %u\n&quot;, mld.load_ty=
-pe);<br></blockquote></div><div dir=3D"auto">Don&#39;t use grub_fatal for t=
-his. grub_fatal is only when continue to execute grub is unwise. Here you j=
-ust have an unsupported file. This is definitely a GRUB_ERR_BAD_OS</div><di=
-v dir=3D"auto"><br></div><div class=3D"gmail_quote" dir=3D"auto"><blockquot=
-e class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc sol=
-id;padding-left:1ex"><br>
-</blockquote></div></div>
-
---0000000000005e05b50613adfde6--
-
-
---===============1168994610443007299==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============1168994610443007299==--
-
+UmVmaW5lIGl0ZXJhdGlvbiB0byBwcmlvcml0aXplIHJldHVybmluZyBzeXN0ZW0gZGlzayBkZXZp
+Y2VzIG92ZXIKbWVtZGlzayBhbmQgcHJvY2ZzLiBUaGlzIGFkanVzdG1lbnQgYnJpbmdzIGFib3V0
+IGEgbW9kZXN0IGltcHJvdmVtZW50IGluCnNlYXJjaCBlZmZpY2llbmN5LCBwYXJ0aWN1bGFybHkg
+ZHVyaW5nIGZpbGUgb3IgVVVJRC1iYXNlZApzZWFyY2hlcyBmb3IgYSByb290IGZpbGUgc3lzdGVt
+LiBBZGRpdGlvbmFsbHksIGl0IGhlbHBzIG1pdGlnYXRlCnBvdGVudGlhbCBjb2xsaXNpb25zIGlu
+IGZpbGUtYmFzZWQgc2VhcmNoZXMgd2hlcmUgbWVtZGlzayBtYXkgbWlzdGFrZW5seQp0YWtlIHBy
+ZWNlZGVuY2Ugb3ZlciBzeXN0ZW0gZGlza3MuCgpTaWduZWQtb2ZmLWJ5OiBNaWNoYWVsIENoYW5n
+IDxtY2hhbmdAc3VzZS5jb20+Ci0tLQogaW5jbHVkZS9ncnViL2Rpc2suaCB8IDcgKysrKysrLQog
+MSBmaWxlIGNoYW5nZWQsIDYgaW5zZXJ0aW9ucygrKSwgMSBkZWxldGlvbigtKQoKZGlmZiAtLWdp
+dCBhL2luY2x1ZGUvZ3J1Yi9kaXNrLmggYi9pbmNsdWRlL2dydWIvZGlzay5oCmluZGV4IGZiZjIz
+ZGY3Zi4uYjNlNGYxYzhiIDEwMDY0NAotLS0gYS9pbmNsdWRlL2dydWIvZGlzay5oCisrKyBiL2lu
+Y2x1ZGUvZ3J1Yi9kaXNrLmgKQEAgLTI0Miw3ICsyNDIsMTIgQEAgZ3J1Yl9kaXNrX2Rldl9pdGVy
+YXRlIChncnViX2Rpc2tfZGV2X2l0ZXJhdGVfaG9va190IGhvb2ssIHZvaWQgKmhvb2tfZGF0YSkK
+IAogICBmb3IgKHB1bGwgPSAwOyBwdWxsIDwgR1JVQl9ESVNLX1BVTExfTUFYOyBwdWxsKyspCiAg
+ICAgZm9yIChwID0gZ3J1Yl9kaXNrX2Rldl9saXN0OyBwOyBwID0gcC0+bmV4dCkKLSAgICAgIGlm
+IChwLT5kaXNrX2l0ZXJhdGUgJiYgKHAtPmRpc2tfaXRlcmF0ZSkgKGhvb2ssIGhvb2tfZGF0YSwg
+cHVsbCkpCisgICAgICBpZiAoKHAtPmlkICE9IEdSVUJfRElTS19ERVZJQ0VfTUVNRElTS19JRCAm
+JiBwLT5pZCAhPSBHUlVCX0RJU0tfREVWSUNFX1BST0NGU19JRCkgJiYgcC0+ZGlza19pdGVyYXRl
+ICYmIChwLT5kaXNrX2l0ZXJhdGUpIChob29rLCBob29rX2RhdGEsIHB1bGwpKQorCXJldHVybiAx
+OworCisgIGZvciAocHVsbCA9IDA7IHB1bGwgPCBHUlVCX0RJU0tfUFVMTF9NQVg7IHB1bGwrKykK
+KyAgICBmb3IgKHAgPSBncnViX2Rpc2tfZGV2X2xpc3Q7IHA7IHAgPSBwLT5uZXh0KQorICAgICAg
+aWYgKChwLT5pZCA9PSBHUlVCX0RJU0tfREVWSUNFX01FTURJU0tfSUQgfHwgcC0+aWQgPT0gR1JV
+Ql9ESVNLX0RFVklDRV9QUk9DRlNfSUQpICYmIHAtPmRpc2tfaXRlcmF0ZSAmJiAocC0+ZGlza19p
+dGVyYXRlKSAoaG9vaywgaG9va19kYXRhLCBwdWxsKSkKIAlyZXR1cm4gMTsKIAogICByZXR1cm4g
+MDsKLS0gCjIuNDQuMAoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczov
+L2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
