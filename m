@@ -4,41 +4,41 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 8F8A0CD1296
-	for <grub-devel@archiver.kernel.org>; Thu,  4 Apr 2024 20:50:20 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id C25B1CD1292
+	for <grub-devel@archiver.kernel.org>; Thu,  4 Apr 2024 20:57:00 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1rsU2C-0006oF-Db; Thu, 04 Apr 2024 16:50:08 -0400
+	id 1rsU8i-0007u4-3q; Thu, 04 Apr 2024 16:56:52 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1rsU2A-0006ns-Cs
- for grub-devel@gnu.org; Thu, 04 Apr 2024 16:50:06 -0400
+ id 1rsU8g-0007tg-G6
+ for grub-devel@gnu.org; Thu, 04 Apr 2024 16:56:50 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1rsU28-00013f-U0
- for grub-devel@gnu.org; Thu, 04 Apr 2024 16:50:06 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:40570 "EHLO
+ id 1rsU8e-00034O-Ua
+ for grub-devel@gnu.org; Thu, 04 Apr 2024 16:56:50 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:40680 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2223187AbkDDUuE (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 4 Apr 2024 22:50:04 +0200
+ id S79130AbkDDU4q (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 4 Apr 2024 22:56:46 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 4 Apr 2024 22:50:03 +0200
+Date: Thu, 4 Apr 2024 22:56:45 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, ardb@kernel.org, development@efficientek.com,
- drummer@pobox.com, phcoder@gmail.com
-Subject: Re: [PATCH] STACK_PROTECTOR: Support symbols emitted by windows
- compiler
-Message-ID: <20240404205003.3llzq33ukwi5s3wc@tomti.i.net-space.pl>
-References: <CAEaD8JPpGcAaHa0ZpS_tifNDjbRBO6BOQzu135kh+MYq0eUVAA@mail.gmail.com>
- <20240403162739.0ba5b688@crass-HP-ZBook-15-G2>
+To: development@efficientek.com
+Cc: grub-devel@gnu.org, Yifan Zhao <zhaoyifan@sjtu.edu.cn>,
+ Gao Xiang <hsiangkao@linux.alibaba.com>
+Subject: Re: [PATCH v5 1/2] fs/erofs: Add support for EROFS
+Message-ID: <20240404205645.sc6du5hdzlwep2xq@tomti.i.net-space.pl>
+References: <20240303171558.800691-1-zhaoyifan@sjtu.edu.cn>
+ <20240303171558.800691-2-zhaoyifan@sjtu.edu.cn>
+ <b6203ca9-1aa2-4bb1-8770-c5b2be0d5e76@linux.alibaba.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20240403162739.0ba5b688@crass-HP-ZBook-15-G2>
+In-Reply-To: <b6203ca9-1aa2-4bb1-8770-c5b2be0d5e76@linux.alibaba.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -65,18 +65,24 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gV2VkLCBBcHIgMDMsIDIwMjQgYXQgMDQ6Mjc6MzlQTSAtMDUwMCwgR2xlbm4gV2FzaGJ1cm4g
-d3JvdGU6Cj4gT24gRnJpLCAxNSBNYXIgMjAyNCAyMTo0MzoyMiArMDMwMAo+ICJWbGFkaW1pciAn
-cGhjb2RlcicgU2VyYmluZW5rbyIgPHBoY29kZXJAZ21haWwuY29tPiB3cm90ZToKPgo+ID4gc3Rh
-Y2sgcHJvdGVjdG9yIG5lZWRzIHN5bWJvbHMgd2l0aCBqdXN0IG9uZSB1bmRlcnNjb3JlIGluIEMK
-PiA+IG5hbWUgdW5saWtlIHVuaXggdmFyaWFudCB0aGF0IG5lZWRzIGRvdWJsZSB1bmRlcnNjb3Jl
-Lgo+ID4gU3VwcGx5IGJvdGggc3ltYm9scyBmb3Igc2ltcGxpY2l0eQo+ID4KPiA+IFNpZ25lZC1v
-ZmYtYnk6IFZsYWRpbWlyIFNlcmJpbmVua28gPHBoY29kZXJAZ21haWwuY29tPgo+ID4KPgo+IElu
-c3RlYWQgb2YgZXNzZW50aWFsbHkgZHVwbGljYXRpbmcgc3ltYm9scyBhbmQgY2x1dHRlcmluZyB0
-aGUgY29kZS4gV2h5Cj4gY2FuJ3Qgd2UgdXNlIHRoZSBzYW1lIHRlY2huaXF1ZSBpbiBjb21taXQg
-YjBkYThkM2QzNSB3aGljaCB1c2VzIHRoZQo+IGxpbmtlciB0byBkZWZpbmUgYW4gYWxpYXMgc3lt
-Ym9sPwoKWWVhaCwgd2UgY2FuIHVzZSBhbG1vc3QgdGhlIHNhbWUgdGhpbmcuIFBsZWFzZSB0YWtl
-IGEgbG9vayBhdCBteSBvdGhlciBlbWFpbC4KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1k
-ZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWIt
-ZGV2ZWwK
+T24gV2VkLCBNYXIgMDYsIDIwMjQgYXQgMTA6MTg6MjFBTSArMDgwMCwgR2FvIFhpYW5nIHdyb3Rl
+Ogo+IE9uIDIwMjQvMy80IDAxOjE1LCBZaWZhbiBaaGFvIHdyb3RlOgo+ID4gRVJPRlMgWzFdIGlz
+IGEgbGlnaHR3ZWlnaHQgcmVhZC1vbmx5IGZpbGVzeXN0ZW0gZGVzaWduZWQgZm9yIHBlcmZvcm1h
+bmNlCj4gPiB3aGljaCBoYXMgYWxyZWFkeSBiZWVuIHNoaXBwZWQgaW4gbW9zdCBMaW51eCBkaXN0
+cmlidXRpb25zIGFzIHdlbGwgYXMgd2lkZWx5Cj4gPiB1c2VkIGluIHNldmVyYWwgc2NlbmFyaW9z
+LCBzdWNoIGFzIEFuZHJvaWQgc3lzdGVtIHBhcnRpdGlvbnMsIGNvbnRhaW5lcgo+ID4gaW1hZ2Vz
+LCBhbmQgcm9vdGZzIGZvciBlbWJlZGRlZCBkZXZpY2VzLgo+ID4KPiA+IFRoaXMgcGF0Y2ggYnJp
+bmdzIEVST0ZTIHVuY29tcHJlc3NlZCBzdXBwb3J0LiBOb3csIGl0J3MgcG9zc2libGUgdG8gYm9v
+dAo+ID4gZGlyZWN0bHkgdGhyb3VnaCBHUlVCIHdpdGggYW4gRVJPRlMgcm9vdGZzLgo+ID4KPiA+
+IEVST0ZTIGNvbXByZXNzZWQgZmlsZXMgd2lsbCBiZSBzdXBwb3J0ZWQgbGF0ZXIgc2luY2UgaXQg
+aGFzIG1vcmUgd29yayB0bwo+ID4gcG9saXNoLgo+ID4KPiA+IFsxXSBodHRwczovL2Vyb2ZzLmRv
+Y3Mua2VybmVsLm9yZwo+ID4KPiA+IFNpZ25lZC1vZmYtYnk6IFlpZmFuIFpoYW8gPHpoYW95aWZh
+bkBzanR1LmVkdS5jbj4KPgo+IEFmdGVyIGNoZWNraW5nIHRoZSB2NC0+djUgZGlmZiwgaXQgc3Rp
+bGwgbG9va3MgZ29vZCB0byBtZSwKPiBSZXZpZXdlZC1ieTogR2FvIFhpYW5nIDxoc2lhbmdrYW9A
+bGludXguYWxpYmFiYS5jb20+Cj4KPiBCVFcsIEdsZW5uLCB3b3VsZCB5b3UgbWluZCB0YWtpbmcg
+c29tZSB0aW1lIGNoZWNraW5nIGlmCj4gdGhpcyB2ZXJzaW9uIGxvb2tzIGdvb2QgdG8geW91PyBU
+aGFua3MgYSBsb3QhCgpHbGVubiwgRG8geW91IGhhdmUgYW55IGNvbW1lbnRzIG9uIHRoaXMgdmVy
+c2lvbiBvZiBFUk9GUyBwYXRjaCBzZXQ/CgpEYW5pZWwKCl9fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2
+ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRl
+dmVsCg==
