@@ -4,73 +4,75 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 80834CD128A
-	for <grub-devel@archiver.kernel.org>; Tue,  9 Apr 2024 18:03:32 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id EEE3DCD1296
+	for <grub-devel@archiver.kernel.org>; Wed, 10 Apr 2024 06:45:31 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1ruFoA-0004dc-Si; Tue, 09 Apr 2024 14:02:58 -0400
+	id 1ruRhS-0005L1-GI; Wed, 10 Apr 2024 02:44:50 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1ruFo6-0004Vv-KW
- for grub-devel@gnu.org; Tue, 09 Apr 2024 14:02:56 -0400
-Received: from mail-lf1-x12d.google.com ([2a00:1450:4864:20::12d])
+ (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1ruRhR-0005Kt-1Q
+ for grub-devel@gnu.org; Wed, 10 Apr 2024 02:44:49 -0400
+Received: from mail-lj1-x232.google.com ([2a00:1450:4864:20::232])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1ruFo4-0005fB-Tr
- for grub-devel@gnu.org; Tue, 09 Apr 2024 14:02:54 -0400
-Received: by mail-lf1-x12d.google.com with SMTP id
- 2adb3069b0e04-516ef30b16eso3601532e87.3
- for <grub-devel@gnu.org>; Tue, 09 Apr 2024 11:02:48 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1ruRhO-0005fJ-EM
+ for grub-devel@gnu.org; Wed, 10 Apr 2024 02:44:48 -0400
+Received: by mail-lj1-x232.google.com with SMTP id
+ 38308e7fff4ca-2d6fd3cfaa6so79672301fa.2
+ for <grub-devel@gnu.org>; Tue, 09 Apr 2024 23:44:45 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1712685767; x=1713290567; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=vMrnLT17+KblQO9PfO+74fqjFDU3Nbjo3cGrhdia/JQ=;
- b=Dlt+X7bsCFtB60me5pVswnE3YBnd+MIziLrsaNJNlICSjXflD3qWdN3GO0hyD+brL3
- 9KVu/iSnMnfMzhpz0+/FBkuMUGQgPLJ4pnOd3oCCf/uXRC6ysX3qdGlzEoXKdtIzLVI1
- U87E5TQWVS9IWltzRwfQAyM+NP54rMLSfhqVl+cz1K0I7kdfwGYW/ByS8dx36/3j/D7g
- zbFL6j2wuT8iRhy1+DMJuEHeIwiVz8ypg/QcN4ZGB7gqDwbh6SSQY5CcQem8BLCxn83h
- xeIhfKFsvpiw1qPZOYsDqOvUPO4+eUseHNWqMuOSzDwZCt6gDhS3KMLYwML3awE72LG2
- OwbQ==
+ d=suse.com; s=google; t=1712731484; x=1713336284; darn=gnu.org;
+ h=in-reply-to:content-disposition:mime-version:references:message-id
+ :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to;
+ bh=jq6JVQ7Yyg894BGPL5XJF9DYG5jO6+qH6amARThIxUk=;
+ b=HSb56MX+H6ePwY94J+Ws2ZhOJm+K4c80Gf6tGIpNK7JUtPhVu9LDOhZe2LbpaTcEMj
+ ya8brZfyG4aaorYBm9l7ThDzgQ4I2WBDH8HhoQqf+LOJmZs+TmuxCPed6eMqe51YmGta
+ DAwaA9QdordrCLjaoKx6btOnQjIXztU/1swwGieZP2W/dWprNzkMO5mNhHuAn52mN2B2
+ 4PpePixeuUduVDXDcmr9wiGupg/gMY5IJbIH+rJn31CTKCFhjVEAbJI9zQTgnnXxjFem
+ ma0817leV2dduJClh+rvXFimOSB9RisD3iF2MuwUvia26Ebivn/regMbijax1MvkOurs
+ HYvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1712685767; x=1713290567;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=vMrnLT17+KblQO9PfO+74fqjFDU3Nbjo3cGrhdia/JQ=;
- b=JEP3wIY5QPwl4cr1kt70xMpQVsU+xzElG/5+wr9ngpLviOOCA0R3W2NcHdWc40Z/3V
- LvqbG/nAyNK7J3RZNqyC8OOLCFRb9QR3J7Yox380221pUhojPYyk171iWRILTOVJgu3E
- PHXvnlh8h6NfeyqEYyLyRywKQuKMBrtaPF+WJGJB0u+w8CirTkzfC3+l+ZkWmhus7/pE
- PvMCxbz8nn9AfP/ez+t9vuJ7cvhfkK2gJ7Z2tASBQLxGE9sEHqqYpJ40qrQh60Ov36ph
- LEHx5GQqB4n2A2ibyX3MfKR9H/sRc2eU+x66Cx+ztkVYNH+19RF9o5PUIB2Mzfv+yUHH
- ic8g==
-X-Gm-Message-State: AOJu0YwGVPv+VM22DKYpUrqM7q8KIMQzl0KOcOR5k/7CWNVcYaDXLa/L
- im1K+5VrnXia7m3061+th/uxiPbYREeqYGNVYvLf5wLO31Lvif+HJbAxN9GIh49r6jZVeeNUGzT
- nY1RLaSVLCtiMQPMzD/UJd04pR9s=
-X-Google-Smtp-Source: AGHT+IGj98N+f+C1MT/H34V1zguxPzKophvlHUtz9nXdTThfg8ZkV9YowdXvG7iQTquY69Oi+3uHnJ6PEwa7dxzI9bY=
-X-Received: by 2002:a2e:b054:0:b0:2d8:4158:fa64 with SMTP id
- d20-20020a2eb054000000b002d84158fa64mr366612ljl.35.1712685766345; Tue, 09 Apr
- 2024 11:02:46 -0700 (PDT)
+ d=1e100.net; s=20230601; t=1712731484; x=1713336284;
+ h=in-reply-to:content-disposition:mime-version:references:message-id
+ :subject:cc:to:from:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=jq6JVQ7Yyg894BGPL5XJF9DYG5jO6+qH6amARThIxUk=;
+ b=bjTisfwctsPjBqJX1wzijVN8f1xr1S4XrzAxezo3jTnZJPEzBF7G1QCc7nb5ggk+F2
+ CFLiq0oUAXGxKplzpkd/7xbE0YlGAhtkDRLu85loWvSbrwrGsyfBoGCjQbv1Y1yaz6bV
+ FA8u399rjYkakzKovQCvcPSdI1rvtevJBugkYtqI6GL5DrRLRAXloTho26gslyUiwdMV
+ mD4wSiOyQqolhJZaV78iA/0TuxV1R3+uLkourHqBrATvv609VaZux1MclcLbDWiRKeYy
+ eSbBITsvZiHWh0BSO1xD7Lr7q/u38ypCyKjztjJzU7JTTG2TSmhM7FbCWwjPc3Lldq6g
+ i8qw==
+X-Gm-Message-State: AOJu0Yy/DwTcRznJ/b2mi7MBKjcT8iHS0lpmibRkU/3M6Hl5yAVv22Br
+ +E470yceKBStxTlqGiLQKFyeIGme98k0J7z5Z+7XCFRKdh7qafPqfeVkgkBAY2Q=
+X-Google-Smtp-Source: AGHT+IESfahOpKvX0rFKZ/IhxarDA9SqIAwStTH9flVcVTK8vgFT7uZeoFqnx2pfaOsIW0N9NM4Qog==
+X-Received: by 2002:a2e:7807:0:b0:2d8:3a46:8ab6 with SMTP id
+ t7-20020a2e7807000000b002d83a468ab6mr1017559ljc.17.1712731483985; 
+ Tue, 09 Apr 2024 23:44:43 -0700 (PDT)
+Received: from GaryLaptop (111-240-138-204.dynamic-ip.hinet.net.
+ [111.240.138.204]) by smtp.gmail.com with ESMTPSA id
+ m13-20020a17090aab0d00b002a54632931bsm689671pjq.23.2024.04.09.23.44.30
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 09 Apr 2024 23:44:32 -0700 (PDT)
+Date: Wed, 10 Apr 2024 14:44:27 +0800
+To: Stefan Berger <stefanb@linux.ibm.com>
+Subject: Re: [PATCH v10 10/20] tpm2: Add TPM Software Stack (TSS)
+Message-ID: <20240410064427.4jei6ydso5v5z2u2@GaryLaptop>
+References: <20240409083052.27390-1-glin@suse.com>
+ <20240409083052.27390-11-glin@suse.com>
+ <d424756b-86a1-47d9-8064-dbcf904891ee@linux.ibm.com>
 MIME-Version: 1.0
-References: <20240409175602.25519-1-daniel.kiper@oracle.com>
-In-Reply-To: <20240409175602.25519-1-daniel.kiper@oracle.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 9 Apr 2024 21:02:35 +0300
-Message-ID: <CAEaD8JM1s-3FWm6_+OTnaQfnth7MPN3DXio4tykRgYzP79+3Fg@mail.gmail.com>
-Subject: Re: [PATCH] windows: Add _stack_chk_guard/_stack_chk_fail symbols for
- Windows 64-bit target
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
- Ard Biesheuvel <ardb@kernel.org>, 
- Glenn Washburn <development@efficientek.com>, Dave Pickens <drummer@pobox.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::12d;
- envelope-from=phcoder@gmail.com; helo=mail-lf1-x12d.google.com
+Content-Disposition: inline
+In-Reply-To: <d424756b-86a1-47d9-8064-dbcf904891ee@linux.ibm.com>
+Received-SPF: permerror client-ip=2a00:1450:4864:20::232;
+ envelope-from=glin@suse.com; helo=mail-lj1-x232.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -84,111 +86,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Gary Lin via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============0755499958763376982=="
+Cc: Gary Lin <glin@suse.com>, The development of GNU GRUB <grub-devel@gnu.org>,
+ Hernan Gatta <hegatta@linux.microsoft.com>, Daniel Axtens <dja@axtens.net>,
+ Daniel Kiper <daniel.kiper@oracle.com>, shkhisti@microsoft.com,
+ jaskaran.khurana@microsoft.com, christopher.co@microsoft.com,
+ daniel.mihai@microsoft.com, jaredz@redhat.com, development@efficientek.com,
+ jejb@linux.ibm.com, mchang@suse.com, patrick.colp@oracle.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============0755499958763376982==
-Content-Type: multipart/alternative; boundary="000000000000b70b9f0615adba56"
-
---000000000000b70b9f0615adba56
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-LGTM. Reviewed-by: Vladimir Serbinenko
-
-Le mar. 9 avr. 2024, 20:56, Daniel Kiper <daniel.kiper@oracle.com> a =C3=A9=
-crit :
-
-> Otherwise the GRUB cannot start when stack protector is enabled on EFI
-> platforms.
->
-> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> ---
->  include/grub/stack_protector.h | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/include/grub/stack_protector.h
-> b/include/grub/stack_protector.h
-> index c88dc00b5..13d2657d9 100644
-> --- a/include/grub/stack_protector.h
-> +++ b/include/grub/stack_protector.h
-> @@ -25,6 +25,10 @@
->  #ifdef GRUB_STACK_PROTECTOR
->  extern grub_addr_t EXPORT_VAR (__stack_chk_guard);
->  extern void __attribute__ ((noreturn)) EXPORT_FUNC (__stack_chk_fail)
-> (void);
-> +#if defined(_WIN64) && !defined(__CYGWIN__) /* MinGW, Windows 64-bit
-> target. */
-> +static grub_addr_t __attribute__ ((weakref("__stack_chk_guard")))
-> EXPORT_VAR (_stack_chk_guard);
-> +static void __attribute__ ((noreturn, weakref("__stack_chk_fail")))
-> EXPORT_FUNC (_stack_chk_fail) (void);
-> +#endif
->  #endif
->
->  #endif /* GRUB_STACK_PROTECTOR_H */
-> --
-> 2.11.0
->
->
-
---000000000000b70b9f0615adba56
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">LGTM. Reviewed-by: Vladimir Serbinenko=C2=A0</div><br><di=
-v class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">Le mar. 9 avr=
-. 2024, 20:56, Daniel Kiper &lt;<a href=3D"mailto:daniel.kiper@oracle.com">=
-daniel.kiper@oracle.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote cl=
-ass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;p=
-adding-left:1ex">Otherwise the GRUB cannot start when stack protector is en=
-abled on EFI platforms.<br>
-<br>
-Signed-off-by: Daniel Kiper &lt;<a href=3D"mailto:daniel.kiper@oracle.com" =
-target=3D"_blank" rel=3D"noreferrer">daniel.kiper@oracle.com</a>&gt;<br>
----<br>
-=C2=A0include/grub/stack_protector.h | 4 ++++<br>
-=C2=A01 file changed, 4 insertions(+)<br>
-<br>
-diff --git a/include/grub/stack_protector.h b/include/grub/stack_protector.=
-h<br>
-index c88dc00b5..13d2657d9 100644<br>
---- a/include/grub/stack_protector.h<br>
-+++ b/include/grub/stack_protector.h<br>
-@@ -25,6 +25,10 @@<br>
-=C2=A0#ifdef GRUB_STACK_PROTECTOR<br>
-=C2=A0extern grub_addr_t EXPORT_VAR (__stack_chk_guard);<br>
-=C2=A0extern void __attribute__ ((noreturn)) EXPORT_FUNC (__stack_chk_fail)=
- (void);<br>
-+#if defined(_WIN64) &amp;&amp; !defined(__CYGWIN__) /* MinGW, Windows 64-b=
-it target. */<br>
-+static grub_addr_t __attribute__ ((weakref(&quot;__stack_chk_guard&quot;))=
-) EXPORT_VAR (_stack_chk_guard);<br>
-+static void __attribute__ ((noreturn, weakref(&quot;__stack_chk_fail&quot;=
-))) EXPORT_FUNC (_stack_chk_fail) (void);<br>
-+#endif<br>
-=C2=A0#endif<br>
-<br>
-=C2=A0#endif /* GRUB_STACK_PROTECTOR_H */<br>
--- <br>
-2.11.0<br>
-<br>
-</blockquote></div>
-
---000000000000b70b9f0615adba56--
-
-
---===============0755499958763376982==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============0755499958763376982==--
-
+T24gVHVlLCBBcHIgMDksIDIwMjQgYXQgMTE6MzI6NDRBTSAtMDQwMCwgU3RlZmFuIEJlcmdlciB3
+cm90ZToKPiAKPiAKPiBPbiA0LzkvMjQgMDQ6MzAsIEdhcnkgTGluIHZpYSBHcnViLWRldmVsIHdy
+b3RlOgo+ID4gRnJvbTogSGVybmFuIEdhdHRhIDxoZWdhdHRhQGxpbnV4Lm1pY3Jvc29mdC5jb20+
+Cj4gPiAKPiA+IEEgVHJ1c3RlZCBQbGF0Zm9ybSBNb2R1bGUgKFRQTSkgU29mdHdhcmUgU3RhY2sg
+KFRTUykgcHJvdmlkZXMgbG9naWMgdG8KPiA+IGNvbXBvc2UsIHN1Ym1pdCwgYW5kIHBhcnNlIFRQ
+TSBjb21tYW5kcyBhbmQgcmVzcG9uc2VzLgo+ID4gCj4gPiBBIGxpbWl0ZWQgbnVtYmVyIG9mIFRQ
+TSBjb21tYW5kcyBtYXkgYmUgYWNjZXNzZWQgdmlhIHRoZSBFRkkgVENHMgo+ID4gcHJvdG9jb2wu
+IFRoaXMgcHJvdG9jb2wgZXhwb3NlcyBmdW5jdGlvbmFsaXR5IHRoYXQgaXMgcHJpbWFyaWx5IGdl
+YXJlZAo+ID4gdG93YXJkIFRQTSB1c2FnZSB3aXRoaW4gdGhlIGNvbnRleHQgb2YgU2VjdXJlIEJv
+b3QuIEZvciBhbGwgb3RoZXIgVFBNCj4gPiBjb21tYW5kcywgaG93ZXZlciwgc3VjaCBhcyBzZWFs
+aW5nIGFuZCB1bnNlYWxpbmcsIHRoaXMgcHJvdG9jb2wgZG9lcyBub3QKPiA+IHByb3ZpZGUgYW55
+IGhlbHAsIHdpdGggdGhlIGV4Y2VwdGlvbiBvZiBwYXNzdGhyb3VnaCBjb21tYW5kIHN1Ym1pc3Np
+b24uCj4gPiAKPiA+IFRoZSBTdWJtaXRDb21tYW5kIG1ldGhvZCBhbGxvd3MgYSBjYWxsZXIgdG8g
+c2VuZCByYXcgY29tbWFuZHMgdG8gdGhlCj4gPiBzeXN0ZW0ncyBUUE0gYW5kIHRvIHJlY2VpdmUg
+dGhlIGNvcnJlc3BvbmRpbmcgcmVzcG9uc2UuIFRoZXNlCj4gPiBjb21tYW5kL3Jlc3BvbnNlIHBh
+aXJzIGFyZSBmb3JtYXR0ZWQgdXNpbmcgdGhlIFRQTSB3aXJlIHByb3RvY29sLiBUbwo+ID4gY29u
+c3RydWN0IGNvbW1hbmRzIGluIHRoaXMgd2F5LCBhbmQgdG8gcGFyc2UgdGhlIFRQTSdzIHJlc3Bv
+bnNlLCBpdCBpcwo+ID4gbmVjZXNzYXJ5IHRvLCBmaXJzdCwgcG9zc2VzcyBrbm93bGVkZ2Ugb2Yg
+dGhlIHZhcmlvdXMgVFBNIHN0cnVjdHVyZXMsIGFuZCwKPiA+IHNlY29uZCwgb2YgdGhlIFRQTSB3
+aXJlIHByb3RvY29sIGl0c2VsZi4KPiA+IAo+ID4gQXMgc3VjaCwgdGhpcyBwYXRjaCBpbmNsdWRl
+cyBhIHNldCBvZiBoZWFkZXIgZmlsZXMgdGhhdCBkZWZpbmUgdGhlCj4gPiBuZWNlc3NhcnkgVFBN
+IHN0cnVjdHVyZXMgYW5kIFRTUyBmdW5jdGlvbnMsIGltcGxlbWVudGF0aW9ucyBvZiB2YXJpb3Vz
+Cj4gPiBUUE0yXyogZnVuY3Rpb25zIChpbnZlbnRvcmllZCBiZWxvdyksIGFuZCBsb2dpYyB0byB3
+cml0ZSBhbmQgcmVhZCBjb21tYW5kCj4gPiBhbmQgcmVzcG9uc2UgYnVmZmVycywgcmVzcGVjdGl2
+ZWx5LCB1c2luZyB0aGUgVFBNIHdpcmUgcHJvdG9jb2wuCj4gPiAKPiA+IEZ1bmN0aW9uczogVFBN
+Ml9DcmVhdGUsIFRQTTJfQ3JlYXRlUHJpbWFyeSwgVFBNMl9FdmljdENvbnRyb2wsCj4gPiBUUE0y
+X0ZsdXNoQ29udGV4dCwgVFBNMl9Mb2FkLCBUUE0yX1BDUl9SZWFkLCBUUE0yX1BvbGljeUdldERp
+Z2VzdCwKPiA+IFRQTTJfUG9saWN5UENSLCBUUE0yX1JlYWRQdWJsaWMsIFRQTTJfU3RhcnRBdXRo
+U2Vzc2lvbiwgVFBNMl9VbnNlYWwsCj4gPiBUUE0yX0xvYWRFeHRlcm5hbCwgVFBNMl9IYXNoU2Vx
+dWVuY2VTdGFydCwgVFBNMl9TZXF1ZW5jZVVwZGF0ZSwKPiA+IFRQTTJfU2VxdWVuY2VDb21wbGV0
+ZSwgVFBNMl9IYXNoLCBUUE0yX1ZlcmlmeVNpZ25hdHVyZSwKPiA+IFRQTTJfUG9saWN5QXV0aG9y
+aXplLCBUUE0yX1Rlc3RQYXJtcwo+ID4gCj4gPiBTaWduZWQtb2ZmLWJ5OiBIZXJuYW4gR2F0dGEg
+PGhlZ2F0dGFAbGludXgubWljcm9zb2Z0LmNvbT4KPiA+IFNpZ25lZC1vZmYtYnk6IEdhcnkgTGlu
+IDxnbGluQHN1c2UuY29tPgo+ID4gLS0tCj4gPiAgIGdydWItY29yZS90cG0yL2J1ZmZlci5jICAg
+ICAgICAgICAgICAgIHwgIDE0NSArKysKPiA+ICAgZ3J1Yi1jb3JlL3RwbTIvbXUuYyAgICAgICAg
+ICAgICAgICAgICAgfCAxMTUwICsrKysrKysrKysrKysrKysrKysrKysKPiA+ICAgZ3J1Yi1jb3Jl
+L3RwbTIvdGNnMi5jICAgICAgICAgICAgICAgICAgfCAgMTQzICsrKwo+ID4gICBncnViLWNvcmUv
+dHBtMi90cG0yLmMgICAgICAgICAgICAgICAgICB8IDEyMjEgKysrKysrKysrKysrKysrKysrKysr
+KysrCj4gCj4gQXBhcnQgZnJvbSB0aGF0IHRoaXMgaXMgJ2EgbG90JyAoYW5kIG1heWJlIG1vcmUg
+Y29tcGxldGUgdGhhbiBpdCBuZWVkcyB0bwo+IGJlKQpUaGVyZSBhcmUgc29tZSBjb21tYW5kcyBh
+ZGRlZCBpbiB0aGUgZWFybHkgZGV2ZWxvcG1lbnQgc3RhZ2UgYnV0IGVuZGVkIHVwIG5vdAp1c2Vk
+LiBJIGtlcHQgdGhvc2UgY29tbWFuZHMgc2luY2UgdGhleSBhcmUgYWxyZWFkeSB0aGVyZSBhbmQg
+bWF5IGJlCnVzZWZ1bCBpbiBzb21lIGRheS4KCj4gdGhlIG9ubHkgdGhpbmcgdGhhdCBjb3VnaHQg
+bXkgYXR0ZW50aW9uIHdhcyB0aGF0IG1vc3QgdGltZXMgeW91IGhhdmUgYQo+IGRlZmF1bHQ6IGhh
+bmRsZXIgaW4gYSBjYXNlIHN0YXRlbWVudHMsIG9jY2FzaW9uYWxseSBpdCdzIG1pc3NpbmcuIE1h
+eWJlIHlvdQo+IHNob3VsZCBhZGQgc29tZSBtaXNzaW5nIGRlZmF1bHQ6IGhhbmRsZXJzLgo+IApP
+b3BzLCB0aGFua3MgZm9yIHNwb3R0aW5nIHRoYXQuIEknbGwgYWRkIHRob3NlIG1pc3NpbmcgZGVm
+YXVsdDoKaGFuZGxlcnMuCgo+IEFsc28sIFN5bm9wc2lzIHNob3VsZCBleHRlbmQgQ292ZXJpdHkg
+dG8gcHJvdmlkZSBSZXZpZXdlZC1ieSdzIDotKS4KPiAKVGhhdCBjb3VsZCBiZSBhIG5pY2UgZmVh
+dHVyZSA6KQoKVGhhbmtzLAoKR2FyeSBMaW4KCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251
+Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
