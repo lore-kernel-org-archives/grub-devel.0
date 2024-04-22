@@ -4,95 +4,70 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id A23A5C10F1A
-	for <grub-devel@archiver.kernel.org>; Mon, 22 Apr 2024 12:57:04 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id E7325C4345F
+	for <grub-devel@archiver.kernel.org>; Mon, 22 Apr 2024 13:33:20 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1rytDf-0005c4-Qm; Mon, 22 Apr 2024 08:56:28 -0400
+	id 1rytmy-0002Ra-0t; Mon, 22 Apr 2024 09:32:56 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marmarek@invisiblethingslab.com>)
- id 1rytDb-0005bk-AT
- for grub-devel@gnu.org; Mon, 22 Apr 2024 08:56:23 -0400
-Received: from fout3-smtp.messagingengine.com ([103.168.172.146])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marmarek@invisiblethingslab.com>)
- id 1rytDS-0007A0-ID
- for grub-devel@gnu.org; Mon, 22 Apr 2024 08:56:17 -0400
-Received: from compute5.internal (compute5.nyi.internal [10.202.2.45])
- by mailfout.nyi.internal (Postfix) with ESMTP id 34F2E1380A8D;
- Mon, 22 Apr 2024 08:56:13 -0400 (EDT)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute5.internal (MEProxy); Mon, 22 Apr 2024 08:56:13 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- invisiblethingslab.com; h=cc:cc:content-transfer-encoding
- :content-type:date:date:from:from:in-reply-to:in-reply-to
- :message-id:mime-version:references:reply-to:subject:subject:to
- :to; s=fm2; t=1713790573; x=1713876973; bh=F6gExcALkBGCkfI+ojHlx
- 7QhXSK7c4GPct+vjWF3P3s=; b=PDPo21AVL+aHPLpYJ6StjaO9Wr5A63WHzCPw2
- Zepw6Pt0nS/CUtQWT6NOhlmlgNSsx7BN2PgXrNt8i+1pJV0pVC6NPOUydIxPGHj4
- EXWW27VaOatSHKJAo0XeWZSbxSITN3USYO3QTzcTjR0zrH0dJwViAc5XVVzs0UI8
- VcFNOWq+17YXdBDozw6N3oAifSbKLMnxmtZ39J54Q9vGruvsapuYB598JtWeb4b2
- 5DCR8q1VWkPWAn6JCCPWns9g5J7zaJaHY8W8nRNSH3Ddhc0t//vUuKmx0UMOxz0Z
- pqnxKaA/PJRFdTUfGGSeTjc4Dr/ueL7mJ65EsXKJYaESpC7Pg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-transfer-encoding
- :content-type:date:date:feedback-id:feedback-id:from:from
- :in-reply-to:in-reply-to:message-id:mime-version:references
- :reply-to:subject:subject:to:to:x-me-proxy:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1713790573; x=
- 1713876973; bh=F6gExcALkBGCkfI+ojHlx7QhXSK7c4GPct+vjWF3P3s=; b=c
- g5RkYv/4m+lM9OTmJHJgxOHAgMxl5P4CcYaEdtkzJRnfUZjh+HVUpHyQp8oPC1Tw
- E4B5Ff9cOTn2hGcOjWs7VAMKZaOOiD+q8+Di7QBr10if2yPjsmCqWxHF8VMptoQd
- jH9z7/19t7InbOdRZ5J1mXpECKCXm9Re0LH6HewQiZtuin+FAphyxRlk0VV44gsK
- wVyEg3ffdItNl2qKvJHLtWvrDy7w5CqCJkElsl/gq9vUs3sWW/ta39zk9J8HmtQa
- NB45LulIzmIUuq/jM+/6I85qTjCjVZcJ7GMszkEu/0yncFxaOoLT4OI2GzEAvlmC
- oBOuDgyAyCpB//5FNGAgQ==
-X-ME-Sender: <xms:bF4mZlN-WSgAyuJhAoTf4Fs8MNDr4NXidz3ly1oIJLK4F88P8-uHLw>
- <xme:bF4mZn93E0wk20yP0mUHk5TDmoHcJrPxJkqFHN1dKInSEfCIMBaOhAHXyjovf3Ofc
- vdksn4QtOm8aw>
-X-ME-Received: <xmr:bF4mZkRTGiSda334ql96fQMcKzsRea8k4UKMbEc61nUb-8sR6sfCPTNByNtU4NpXxpPVqk2Y-Y1BAzOmGs4ZL8WQPPkeuJJwY76axB-eTTFiIEspk6E>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedvledrudekledgheelucetufdoteggodetrfdotf
- fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
- uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
- cujfgurhephffvvefufffkofgjfhgggfestdekredtredtjeenucfhrhhomhepofgrrhgv
- khcuofgrrhgtiiihkhhofihskhhiqdfikphrvggtkhhiuceomhgrrhhmrghrvghksehinh
- hvihhsihgslhgvthhhihhnghhslhgrsgdrtghomheqnecuggftrfgrthhtvghrnhepveel
- jeefhedvvddvieevfeejgfethfeutdejteevueffjeegkeevtddthefhgfdtnecuvehluh
- hsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepmhgrrhhmrghrvghk
- sehinhhvihhsihgslhgvthhhihhnghhslhgrsgdrtghomh
-X-ME-Proxy: <xmx:bF4mZhv4lwXmm-6D0ijlw7XKVCAoNUcIH9gGMnC0uDaYXarscXdKjQ>
- <xmx:bV4mZtepxElJ6r71pkooPsEwW9gVu14zYcELvvIWEp3vXppvdVi43g>
- <xmx:bV4mZt0Wbp5f66YdTRvDirzbFtTn-v58bddXfas3bvx_NwVBoAgP2A>
- <xmx:bV4mZp_bw4kuPWFUVia-x2l2yDZCoP_kE84UC0XwYk4Nrb1St7MFQQ>
- <xmx:bV4mZh6b_UKWz4xrOao1SC-9KIWRhMrHO9mbw3kG_bcFlHVx5mCYZkiU>
-Feedback-ID: i1568416f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 22 Apr 2024 08:56:12 -0400 (EDT)
-From: =?UTF-8?q?Marek=20Marczykowski-G=C3=B3recki?=
- <marmarek@invisiblethingslab.com>
-To: grub-devel@gnu.org
-Cc: =?UTF-8?q?Marek=20Marczykowski-G=C3=B3recki?=
- <marmarek@invisiblethingslab.com>, Peter Jones <pjones@redhat.com>,
- Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH 2/2] Fix menu entry selection based on ID and title
-Date: Mon, 22 Apr 2024 14:55:24 +0200
-Message-ID: <605113d4992b44925fd30c165ffe9f12a453f5df.1713790520.git-series.marmarek@invisiblethingslab.com>
-X-Mailer: git-send-email 2.44.0
-In-Reply-To: <cover.323b8dbc65f9338524400bc0645528f116a7b0f7.1713790520.git-series.marmarek@invisiblethingslab.com>
-References: <cover.323b8dbc65f9338524400bc0645528f116a7b0f7.1713790520.git-series.marmarek@invisiblethingslab.com>
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rytmv-0002RP-Pd
+ for grub-devel@gnu.org; Mon, 22 Apr 2024 09:32:53 -0400
+Received: from mail-yb1-xb2a.google.com ([2607:f8b0:4864:20::b2a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1rytmt-0005OA-Ct
+ for grub-devel@gnu.org; Mon, 22 Apr 2024 09:32:53 -0400
+Received: by mail-yb1-xb2a.google.com with SMTP id
+ 3f1490d57ef6-dc25e12cc63so4879740276.0
+ for <grub-devel@gnu.org>; Mon, 22 Apr 2024 06:32:50 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1713792769; x=1714397569; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=nsAYYrppfMP9e2kOiDqVdmTbSqXuF/BL/cq/Nrwboro=;
+ b=WrEvzvRcp2t0Kq72vQdWNCdRLtRykm50+gKV0EsY2xb80TNx70SME1+a7pkAS1ksVB
+ EZQ326uzmMYY9VDtwGaBL/M7PmPPkjSGsyvLV71XRiZuja0r9Q4IPKRfMm3ouajLuuIO
+ FH0MhK7kmHe5PVOphyrRdLL90pyZ35kJ7XGEwdCCp9fckHbQMbUIizfDmcOLzE7nfCu3
+ wyhjREyvWnmeKPAgblM6mYw5sQXo8XZ/KpAiiw9mGig2pDjG4oMbgV9xIaAnI7lhvayr
+ L9xdFsw0300URx41j2Gy65c1rEPFi/RvxJqwyhxuU8M+qN6fm2mZblKcYvBoOONHxvnR
+ UHuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1713792769; x=1714397569;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=nsAYYrppfMP9e2kOiDqVdmTbSqXuF/BL/cq/Nrwboro=;
+ b=q8qr+MIe5i7pv5dap1wN3n2DTtHJbSt7VwEF8M/Oc9dAkY/gX2DATzPlgo66qnwb0c
+ tqyXLfAWe4TUv6zhMNSAS7bRPqPCTwVozFrhnxn56x3uMePwPFYYpjXUOnhN3un3pMPM
+ jY8rCcrmqTDyj++0A/6whH4l53M0eMNdZpRGkZrDRJCzIzvqQjI7DyYcpcGNRQ/KR/UY
+ OQkod9c6d+vXxIfvByQPX608mgcPZZ69Byn8HBCJBIcQRvERKTv9rtJ58bOjN2qUcExv
+ bWnRB477wYL3Mh6om8N/HUhCdW/rLkO34di8zXLO+7pKmGuApVwjyaX55LGO3K8uAS6j
+ BvDw==
+X-Gm-Message-State: AOJu0YxxJcaQVV+l5KKUr++QeVm57fxAMmJxhEDV4vnykovxMdA8SIQ9
+ srqA5vst8kboOyQQ52JprOPU9AxbVU6L/cG1RR07VpnnsW9u05SGhmpm18JI9Niq5nDmiVaoJdx
+ wbfEUvYpd0nMelsX25R7BMNvDVFkFz0Cd+BE=
+X-Google-Smtp-Source: AGHT+IEjnE9K+E/j0fl9rWtcOT72KzLgFPqRn130WdUhRA5i+zXG9FHdagVcIyH9Cif369ZfHGy6fXfglbQMMnX2kec=
+X-Received: by 2002:a25:360b:0:b0:dc7:3362:4b2f with SMTP id
+ d11-20020a25360b000000b00dc733624b2fmr10539111yba.13.1713792768560; Mon, 22
+ Apr 2024 06:32:48 -0700 (PDT)
 MIME-Version: 1.0
-Received-SPF: none client-ip=103.168.172.146;
- envelope-from=marmarek@invisiblethingslab.com;
- helo=fout3-smtp.messagingengine.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+References: <cover.323b8dbc65f9338524400bc0645528f116a7b0f7.1713790520.git-series.marmarek@invisiblethingslab.com>
+ <605113d4992b44925fd30c165ffe9f12a453f5df.1713790520.git-series.marmarek@invisiblethingslab.com>
+In-Reply-To: <605113d4992b44925fd30c165ffe9f12a453f5df.1713790520.git-series.marmarek@invisiblethingslab.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Mon, 22 Apr 2024 18:32:35 +0500
+Message-ID: <CAEaD8JMjko=Oe5KL8JqOcwvMFoZsQ4o7=-nFq-YGLYPmTFgC7g@mail.gmail.com>
+Subject: Re: [PATCH 2/2] Fix menu entry selection based on ID and title
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b2a;
+ envelope-from=phcoder@gmail.com; helo=mail-yb1-xb2a.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_NONE=0.001,
- URIBL_SBL_A=0.1 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -106,109 +81,561 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============5410161191786575427=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-RnJvbTogUGV0ZXIgSm9uZXMgPHBqb25lc0ByZWRoYXQuY29tPgoKQ3VycmVudGx5IGlmIGdydWJf
-c3RydG91bChzYXZlZF9lbnRyeV92YWx1ZSwgTlVMTCwgMCkgZG9lcyBub3QgcmV0dXJuIGFuCmVy
-cm9yLCB3ZSBhc3N1bWUgdGhlIHZhbHVlIGl0IGhhcyBwcm9kdWNlZCBpcyBhIGNvcnJlY3QgaW5k
-ZXggaW50byBvdXIKbWVudSBlbnRyeSBsaXN0LCBhbmQgZG8gbm90IHRyeSB0byBpbnRlcnByZXQg
-dGhlIHZhbHVlIGFzIHRoZSAiaWQiIG9yCiJ0aXRsZSIgLiAgSW4gY2FzZXMgd2hlcmUgImlkIiBv
-ciAidGl0bGUiIHN0YXJ0IHdpdGggYSBudW1lcmFsLCB0aGlzCm1ha2VzIHRoZW0gaW1wb3NzaWJs
-ZSB0byB1c2UgYXMgc2VsZWN0aW9uIGNyaXRlcmlhLgoKVGhpcyBwYXRjaCBzcGxpdHMgdGhlIHNl
-YXJjaCBpbnRvIHRocmVlIHBoYXNlcyAtIG1hdGNoaW5nIGlkLCBtYXRjaGluZwp0aXRsZSwgYW5k
-IG9ubHkgb25jZSB0aG9zZSBoYXZlIGJlZW4gZXhoYXVzdGVkLCB0cnlpbmcgdG8gaW50ZXJwcmV0
-IHRoZQpJRCBhcyBhIG51bWVyYWwuICBJbiB0aGF0IGNhc2UsIHdlIGFsc28gcmVxdWlyZSB0aGF0
-IHRoZSBlbnRpcmUgc3RyaW5nCmlzIG51bWVyaWMsIG5vdCBtZXJlbHkgYSBzdHJpbmcgd2l0aCBs
-ZWFkaW5nIG51bWVyaWMgY2hhcmFjdGVycy4KClJlc29sdmVzOiByaGJ6IzE2NDA5NzkKClNpZ25l
-ZC1vZmYtYnk6IFBldGVyIEpvbmVzIDxwam9uZXNAcmVkaGF0LmNvbT4KW2phdmllcm06IGZpeCBt
-ZW51IGVudHJ5IHNlbGVjdGlvbiBiYXNlZCBvbiB0aXRsZV0KU2lnbmVkLW9mZi1ieTogSmF2aWVy
-IE1hcnRpbmV6IENhbmlsbGFzIDxqYXZpZXJtQHJlZGhhdC5jb20+Ci0tLQogZ3J1Yi1jb3JlL25v
-cm1hbC9tZW51LmMgfCAxNDEgKysrKysrKysrKysrKysrKysrKystLS0tLS0tLS0tLS0tLS0tLS0t
-LS0KIDEgZmlsZSBjaGFuZ2VkLCA3MSBpbnNlcnRpb25zKCspLCA3MCBkZWxldGlvbnMoLSkKCmRp
-ZmYgLS1naXQgYS9ncnViLWNvcmUvbm9ybWFsL21lbnUuYyBiL2dydWItY29yZS9ub3JtYWwvbWVu
-dS5jCmluZGV4IDY0NDRlZTYuLmIwY2ZhMzIgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9ub3JtYWwv
-bWVudS5jCisrKyBiL2dydWItY29yZS9ub3JtYWwvbWVudS5jCkBAIC0xNjQsMTIgKzE2NCwxMiBA
-QCBncnViX21lbnVfc2V0X3RpbWVvdXQgKGludCB0aW1lb3V0KQogfQogCiBzdGF0aWMgaW50Ci1t
-ZW51ZW50cnlfZXEgKGNvbnN0IGNoYXIgKmlkLCBjb25zdCBjaGFyICpzcGVjKQorbWVudWVudHJ5
-X2VxIChjb25zdCBjaGFyICppZCwgY29uc3QgY2hhciAqc3BlYywgaW50IGxpbWl0KQogewogICBj
-b25zdCBjaGFyICpwdHIxLCAqcHRyMjsKICAgcHRyMSA9IGlkOwogICBwdHIyID0gc3BlYzsKLSAg
-d2hpbGUgKDEpCisgIHdoaWxlIChsaW1pdCA9PSAtMSB8fCBwdHIxIC0gaWQgPD0gbGltaXQpCiAg
-ICAgewogICAgICAgaWYgKCpwdHIyID09ICc+JyAmJiBwdHIyWzFdICE9ICc+JyAmJiAqcHRyMSA9
-PSAwKQogCXJldHVybiBwdHIyIC0gc3BlYzsKQEAgLTE3OCw3ICsxNzgsMTEgQEAgbWVudWVudHJ5
-X2VxIChjb25zdCBjaGFyICppZCwgY29uc3QgY2hhciAqc3BlYykKICAgICAgIGlmICgqcHRyMiA9
-PSAnPicpCiAJcHRyMisrOwogICAgICAgaWYgKCpwdHIxICE9ICpwdHIyKQotCXJldHVybiAwOwor
-CXsKKwkgIGlmIChsaW1pdCA+IC0xICYmIHB0cjEgLSBpZCA9PSBsaW1pdCAmJiAhKnB0cjEgJiYg
-Z3J1Yl9pc3NwYWNlKCpwdHIyKSkKKwkgICAgcmV0dXJuIHB0cjEgLWlkIC0xOworCSAgcmV0dXJu
-IDA7CisJfQogICAgICAgaWYgKCpwdHIxID09IDApCiAJcmV0dXJuIHB0cjEgLSBpZDsKICAgICAg
-IHB0cjErKzsKQEAgLTE4Nyw2ICsxOTEsNTggQEAgbWVudWVudHJ5X2VxIChjb25zdCBjaGFyICpp
-ZCwgY29uc3QgY2hhciAqc3BlYykKICAgcmV0dXJuIDA7CiB9CiAKK3N0YXRpYyBpbnQKK2dldF9l
-bnRyeV9udW1iZXJfaGVscGVyKGdydWJfbWVudV90IG1lbnUsCisJCQljb25zdCBjaGFyICogY29u
-c3QgdmFsLCBjb25zdCBjaGFyICoqIGNvbnN0IHRhaWwpCit7CisgIC8qIFNlZSBpZiB0aGUgdmFy
-aWFibGUgbWF0Y2hlcyB0aGUgdGl0bGUgb2YgYSBtZW51IGVudHJ5LiAgKi8KKyAgaW50IGVudHJ5
-ID0gLTE7CisgIGdydWJfbWVudV9lbnRyeV90IGU7CisgIGludCBpOworCisgIGZvciAoaSA9IDAs
-IGUgPSBtZW51LT5lbnRyeV9saXN0OyBlOyBpKyspCisgICAgeworICAgICAgaW50IGwgPSAwOwor
-ICAgICAgd2hpbGUgKHZhbFtsXSAmJiAhZ3J1Yl9pc3NwYWNlKHZhbFtsXSkpCisJbCsrOworCisg
-ICAgICBpZiAobWVudWVudHJ5X2VxIChlLT5pZCwgdmFsLCBsKSkKKwl7CisJICBpZiAodGFpbCkK
-KwkgICAgKnRhaWwgPSB2YWwgKyBsOworCSAgcmV0dXJuIGk7CisJfQorICAgICAgZSA9IGUtPm5l
-eHQ7CisgICAgfQorCisgIGZvciAoaSA9IDAsIGUgPSBtZW51LT5lbnRyeV9saXN0OyBlOyBpKysp
-CisgICAgeworCisgICAgICBpZiAobWVudWVudHJ5X2VxIChlLT50aXRsZSwgdmFsLCAtMSkpCisJ
-eworCSAgaWYgKHRhaWwpCisJICAgICp0YWlsID0gTlVMTDsKKwkgIHJldHVybiBpOworCX0KKyAg
-ICAgIGUgPSBlLT5uZXh0OworICAgIH0KKworICBpZiAodGFpbCkKKyAgICAqdGFpbCA9IE5VTEw7
-CisKKyAgZW50cnkgPSAoaW50KSBncnViX3N0cnRvdWwgKHZhbCwgdGFpbCwgMCk7CisgIGlmIChn
-cnViX2Vycm5vID09IEdSVUJfRVJSX0JBRF9OVU1CRVIgfHwKKyAgICAgICgqdGFpbCAmJiAqKnRh
-aWwgJiYgIWdydWJfaXNzcGFjZSgqKnRhaWwpKSkKKyAgICB7CisgICAgICBlbnRyeSA9IC0xOwor
-ICAgICAgaWYgKHRhaWwpCisJKnRhaWwgPSBOVUxMOworICAgICAgZ3J1Yl9lcnJubyA9IEdSVUJf
-RVJSX05PTkU7CisgICAgfQorCisgIHJldHVybiBlbnRyeTsKK30KKwogLyogR2V0IHRoZSBmaXJz
-dCBlbnRyeSBudW1iZXIgZnJvbSB0aGUgdmFsdWUgb2YgdGhlIGVudmlyb25tZW50IHZhcmlhYmxl
-IE5BTUUsCiAgICB3aGljaCBpcyBhIHNwYWNlLXNlcGFyYXRlZCBsaXN0IG9mIG5vbi1uZWdhdGl2
-ZSBpbnRlZ2Vycy4gIFRoZSBlbnRyeSBudW1iZXIKICAgIHdoaWNoIGlzIHJldHVybmVkIGlzIHN0
-cmlwcGVkIGZyb20gdGhlIHZhbHVlIG9mIE5BTUUuICBJZiBubyBlbnRyeSBudW1iZXIKQEAgLTE5
-Niw3ICsyNTIsNiBAQCBnZXRfYW5kX3JlbW92ZV9maXJzdF9lbnRyeV9udW1iZXIgKGdydWJfbWVu
-dV90IG1lbnUsIGNvbnN0IGNoYXIgKm5hbWUpCiB7CiAgIGNvbnN0IGNoYXIgKnZhbCwgKnRhaWw7
-CiAgIGludCBlbnRyeTsKLSAgaW50IHN6ID0gMDsKIAogICB2YWwgPSBncnViX2Vudl9nZXQgKG5h
-bWUpOwogICBpZiAoISB2YWwpCkBAIC0yMDQsNTAgKzI1OSwyNCBAQCBnZXRfYW5kX3JlbW92ZV9m
-aXJzdF9lbnRyeV9udW1iZXIgKGdydWJfbWVudV90IG1lbnUsIGNvbnN0IGNoYXIgKm5hbWUpCiAK
-ICAgZ3J1Yl9lcnJvcl9wdXNoICgpOwogCi0gIGVudHJ5ID0gKGludCkgZ3J1Yl9zdHJ0b3VsICh2
-YWwsICZ0YWlsLCAwKTsKLQotICBpZiAoZ3J1Yl9lcnJubyA9PSBHUlVCX0VSUl9CQURfTlVNQkVS
-KQotICAgIHsKLSAgICAgIC8qIFNlZSBpZiB0aGUgdmFyaWFibGUgbWF0Y2hlcyB0aGUgdGl0bGUg
-b2YgYSBtZW51IGVudHJ5LiAgKi8KLSAgICAgIGdydWJfbWVudV9lbnRyeV90IGUgPSBtZW51LT5l
-bnRyeV9saXN0OwotICAgICAgaW50IGk7Ci0KLSAgICAgIGZvciAoaSA9IDA7IGU7IGkrKykKLQl7
-Ci0JICBzeiA9IG1lbnVlbnRyeV9lcSAoZS0+dGl0bGUsIHZhbCk7Ci0JICBpZiAoc3ogPCAxKQot
-CSAgICBzeiA9IG1lbnVlbnRyeV9lcSAoZS0+aWQsIHZhbCk7Ci0KLQkgIGlmIChzeiA+PSAxKQot
-CSAgICB7Ci0JICAgICAgZW50cnkgPSBpOwotCSAgICAgIGJyZWFrOwotCSAgICB9Ci0JICBlID0g
-ZS0+bmV4dDsKLQl9CisgIGVudHJ5ID0gZ2V0X2VudHJ5X251bWJlcl9oZWxwZXIobWVudSwgdmFs
-LCAmdGFpbCk7CisgIGlmICghKCp0YWlsID09IDAgfHwgZ3J1Yl9pc3NwYWNlKCp0YWlsKSkpCisg
-ICAgZW50cnkgPSAtMTsKIAotICAgICAgaWYgKHN6ID4gMCkKLQlncnViX2Vycm5vID0gR1JVQl9F
-UlJfTk9ORTsKLQotICAgICAgaWYgKCEgZSkKLQllbnRyeSA9IC0xOwotICAgIH0KLQotICBpZiAo
-Z3J1Yl9lcnJubyA9PSBHUlVCX0VSUl9OT05FKQorICBpZiAoZW50cnkgPj0gMCkKICAgICB7Ci0g
-ICAgICBpZiAoc3ogPiAwKQotCXRhaWwgKz0gc3o7Ci0KICAgICAgIC8qIFNraXAgd2hpdGVzcGFj
-ZSB0byBmaW5kIHRoZSBuZXh0IGVudHJ5LiAgKi8KICAgICAgIHdoaWxlICgqdGFpbCAmJiBncnVi
-X2lzc3BhY2UgKCp0YWlsKSkKIAl0YWlsKys7Ci0gICAgICBncnViX2Vudl9zZXQgKG5hbWUsIHRh
-aWwpOworICAgICAgaWYgKCp0YWlsKQorCWdydWJfZW52X3NldCAobmFtZSwgdGFpbCk7CisgICAg
-ICBlbHNlCisJZ3J1Yl9lbnZfdW5zZXQgKG5hbWUpOwogICAgIH0KICAgZWxzZQogICAgIHsKICAg
-ICAgIGdydWJfZW52X3Vuc2V0IChuYW1lKTsKICAgICAgIGdydWJfZXJybm8gPSBHUlVCX0VSUl9O
-T05FOwotICAgICAgZW50cnkgPSAtMTsKICAgICB9CiAKICAgZ3J1Yl9lcnJvcl9wb3AgKCk7CkBA
-IC01MjQsNiArNTUzLDcgQEAgc3RhdGljIGludAogZ2V0X2VudHJ5X251bWJlciAoZ3J1Yl9tZW51
-X3QgbWVudSwgY29uc3QgY2hhciAqbmFtZSkKIHsKICAgY29uc3QgY2hhciAqdmFsOworICBjb25z
-dCBjaGFyICp0YWlsOwogICBpbnQgZW50cnk7CiAKICAgdmFsID0gZ3J1Yl9lbnZfZ2V0IChuYW1l
-KTsKQEAgLTUzMSwzOCArNTYxLDkgQEAgZ2V0X2VudHJ5X251bWJlciAoZ3J1Yl9tZW51X3QgbWVu
-dSwgY29uc3QgY2hhciAqbmFtZSkKICAgICByZXR1cm4gLTE7CiAKICAgZ3J1Yl9lcnJvcl9wdXNo
-ICgpOwotCi0gIGVudHJ5ID0gKGludCkgZ3J1Yl9zdHJ0b3VsICh2YWwsIDAsIDApOwotCi0gIGlm
-IChncnViX2Vycm5vID09IEdSVUJfRVJSX0JBRF9OVU1CRVIpCi0gICAgewotICAgICAgLyogU2Vl
-IGlmIHRoZSB2YXJpYWJsZSBtYXRjaGVzIHRoZSB0aXRsZSBvZiBhIG1lbnUgZW50cnkuICAqLwot
-ICAgICAgZ3J1Yl9tZW51X2VudHJ5X3QgZSA9IG1lbnUtPmVudHJ5X2xpc3Q7Ci0gICAgICBpbnQg
-aTsKLQotICAgICAgZ3J1Yl9lcnJubyA9IEdSVUJfRVJSX05PTkU7Ci0KLSAgICAgIGZvciAoaSA9
-IDA7IGU7IGkrKykKLQl7Ci0JICBpZiAobWVudWVudHJ5X2VxIChlLT50aXRsZSwgdmFsKQotCSAg
-ICAgIHx8IG1lbnVlbnRyeV9lcSAoZS0+aWQsIHZhbCkpCi0JICAgIHsKLQkgICAgICBlbnRyeSA9
-IGk7Ci0JICAgICAgYnJlYWs7Ci0JICAgIH0KLQkgIGUgPSBlLT5uZXh0OwotCX0KLQotICAgICAg
-aWYgKCEgZSkKLQllbnRyeSA9IC0xOwotICAgIH0KLQotICBpZiAoZ3J1Yl9lcnJubyAhPSBHUlVC
-X0VSUl9OT05FKQotICAgIHsKLSAgICAgIGdydWJfZXJybm8gPSBHUlVCX0VSUl9OT05FOwotICAg
-ICAgZW50cnkgPSAtMTsKLSAgICB9Ci0KKyAgZW50cnkgPSBnZXRfZW50cnlfbnVtYmVyX2hlbHBl
-cihtZW51LCB2YWwsICZ0YWlsKTsKKyAgaWYgKHRhaWwgJiYgKnRhaWwgIT0gJ1wwJykKKyAgICBl
-bnRyeSA9IC0xOwogICBncnViX2Vycm9yX3BvcCAoKTsKIAogICByZXR1cm4gZW50cnk7Ci0tIApn
-aXQtc2VyaWVzIDAuOS4xCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6
-Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============5410161191786575427==
+Content-Type: multipart/alternative; boundary="000000000000311d9b0616af799d"
+
+--000000000000311d9b0616af799d
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+I'm unsure whether an id starting with a numeral should be considered valid
+at all. Variable named 0x would be incorrect
+
+Le lun. 22 avr. 2024, 17:57, Marek Marczykowski-G=C3=B3recki <
+marmarek@invisiblethingslab.com> a =C3=A9crit :
+
+> From: Peter Jones <pjones@redhat.com>
+>
+> Currently if grub_strtoul(saved_entry_value, NULL, 0) does not return an
+> error, we assume the value it has produced is a correct index into our
+> menu entry list, and do not try to interpret the value as the "id" or
+> "title" .  In cases where "id" or "title" start with a numeral, this
+> makes them impossible to use as selection criteria.
+>
+> This patch splits the search into three phases - matching id, matching
+> title, and only once those have been exhausted, trying to interpret the
+> ID as a numeral.  In that case, we also require that the entire string
+> is numeric, not merely a string with leading numeric characters.
+>
+> Resolves: rhbz#1640979
+>
+> Signed-off-by: Peter Jones <pjones@redhat.com>
+> [javierm: fix menu entry selection based on title]
+> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> ---
+>  grub-core/normal/menu.c | 141 ++++++++++++++++++++---------------------
+>  1 file changed, 71 insertions(+), 70 deletions(-)
+>
+> diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c
+> index 6444ee6..b0cfa32 100644
+> --- a/grub-core/normal/menu.c
+> +++ b/grub-core/normal/menu.c
+> @@ -164,12 +164,12 @@ grub_menu_set_timeout (int timeout)
+>  }
+>
+>  static int
+> -menuentry_eq (const char *id, const char *spec)
+> +menuentry_eq (const char *id, const char *spec, int limit)
+>  {
+>    const char *ptr1, *ptr2;
+>    ptr1 =3D id;
+>    ptr2 =3D spec;
+> -  while (1)
+> +  while (limit =3D=3D -1 || ptr1 - id <=3D limit)
+>      {
+>        if (*ptr2 =3D=3D '>' && ptr2[1] !=3D '>' && *ptr1 =3D=3D 0)
+>         return ptr2 - spec;
+> @@ -178,7 +178,11 @@ menuentry_eq (const char *id, const char *spec)
+>        if (*ptr2 =3D=3D '>')
+>         ptr2++;
+>        if (*ptr1 !=3D *ptr2)
+> -       return 0;
+> +       {
+> +         if (limit > -1 && ptr1 - id =3D=3D limit && !*ptr1 &&
+> grub_isspace(*ptr2))
+> +           return ptr1 -id -1;
+> +         return 0;
+> +       }
+>        if (*ptr1 =3D=3D 0)
+>         return ptr1 - id;
+>        ptr1++;
+> @@ -187,6 +191,58 @@ menuentry_eq (const char *id, const char *spec)
+>    return 0;
+>  }
+>
+> +static int
+> +get_entry_number_helper(grub_menu_t menu,
+> +                       const char * const val, const char ** const tail)
+> +{
+> +  /* See if the variable matches the title of a menu entry.  */
+> +  int entry =3D -1;
+> +  grub_menu_entry_t e;
+> +  int i;
+> +
+> +  for (i =3D 0, e =3D menu->entry_list; e; i++)
+> +    {
+> +      int l =3D 0;
+> +      while (val[l] && !grub_isspace(val[l]))
+> +       l++;
+> +
+> +      if (menuentry_eq (e->id, val, l))
+> +       {
+> +         if (tail)
+> +           *tail =3D val + l;
+> +         return i;
+> +       }
+> +      e =3D e->next;
+> +    }
+> +
+> +  for (i =3D 0, e =3D menu->entry_list; e; i++)
+> +    {
+> +
+> +      if (menuentry_eq (e->title, val, -1))
+> +       {
+> +         if (tail)
+> +           *tail =3D NULL;
+> +         return i;
+> +       }
+> +      e =3D e->next;
+> +    }
+> +
+> +  if (tail)
+> +    *tail =3D NULL;
+> +
+> +  entry =3D (int) grub_strtoul (val, tail, 0);
+> +  if (grub_errno =3D=3D GRUB_ERR_BAD_NUMBER ||
+> +      (*tail && **tail && !grub_isspace(**tail)))
+> +    {
+> +      entry =3D -1;
+> +      if (tail)
+> +       *tail =3D NULL;
+> +      grub_errno =3D GRUB_ERR_NONE;
+> +    }
+> +
+> +  return entry;
+> +}
+> +
+>  /* Get the first entry number from the value of the environment variable
+> NAME,
+>     which is a space-separated list of non-negative integers.  The entry
+> number
+>     which is returned is stripped from the value of NAME.  If no entry
+> number
+> @@ -196,7 +252,6 @@ get_and_remove_first_entry_number (grub_menu_t menu,
+> const char *name)
+>  {
+>    const char *val, *tail;
+>    int entry;
+> -  int sz =3D 0;
+>
+>    val =3D grub_env_get (name);
+>    if (! val)
+> @@ -204,50 +259,24 @@ get_and_remove_first_entry_number (grub_menu_t menu=
+,
+> const char *name)
+>
+>    grub_error_push ();
+>
+> -  entry =3D (int) grub_strtoul (val, &tail, 0);
+> -
+> -  if (grub_errno =3D=3D GRUB_ERR_BAD_NUMBER)
+> -    {
+> -      /* See if the variable matches the title of a menu entry.  */
+> -      grub_menu_entry_t e =3D menu->entry_list;
+> -      int i;
+> -
+> -      for (i =3D 0; e; i++)
+> -       {
+> -         sz =3D menuentry_eq (e->title, val);
+> -         if (sz < 1)
+> -           sz =3D menuentry_eq (e->id, val);
+> -
+> -         if (sz >=3D 1)
+> -           {
+> -             entry =3D i;
+> -             break;
+> -           }
+> -         e =3D e->next;
+> -       }
+> +  entry =3D get_entry_number_helper(menu, val, &tail);
+> +  if (!(*tail =3D=3D 0 || grub_isspace(*tail)))
+> +    entry =3D -1;
+>
+> -      if (sz > 0)
+> -       grub_errno =3D GRUB_ERR_NONE;
+> -
+> -      if (! e)
+> -       entry =3D -1;
+> -    }
+> -
+> -  if (grub_errno =3D=3D GRUB_ERR_NONE)
+> +  if (entry >=3D 0)
+>      {
+> -      if (sz > 0)
+> -       tail +=3D sz;
+> -
+>        /* Skip whitespace to find the next entry.  */
+>        while (*tail && grub_isspace (*tail))
+>         tail++;
+> -      grub_env_set (name, tail);
+> +      if (*tail)
+> +       grub_env_set (name, tail);
+> +      else
+> +       grub_env_unset (name);
+>      }
+>    else
+>      {
+>        grub_env_unset (name);
+>        grub_errno =3D GRUB_ERR_NONE;
+> -      entry =3D -1;
+>      }
+>
+>    grub_error_pop ();
+> @@ -524,6 +553,7 @@ static int
+>  get_entry_number (grub_menu_t menu, const char *name)
+>  {
+>    const char *val;
+> +  const char *tail;
+>    int entry;
+>
+>    val =3D grub_env_get (name);
+> @@ -531,38 +561,9 @@ get_entry_number (grub_menu_t menu, const char *name=
+)
+>      return -1;
+>
+>    grub_error_push ();
+> -
+> -  entry =3D (int) grub_strtoul (val, 0, 0);
+> -
+> -  if (grub_errno =3D=3D GRUB_ERR_BAD_NUMBER)
+> -    {
+> -      /* See if the variable matches the title of a menu entry.  */
+> -      grub_menu_entry_t e =3D menu->entry_list;
+> -      int i;
+> -
+> -      grub_errno =3D GRUB_ERR_NONE;
+> -
+> -      for (i =3D 0; e; i++)
+> -       {
+> -         if (menuentry_eq (e->title, val)
+> -             || menuentry_eq (e->id, val))
+> -           {
+> -             entry =3D i;
+> -             break;
+> -           }
+> -         e =3D e->next;
+> -       }
+> -
+> -      if (! e)
+> -       entry =3D -1;
+> -    }
+> -
+> -  if (grub_errno !=3D GRUB_ERR_NONE)
+> -    {
+> -      grub_errno =3D GRUB_ERR_NONE;
+> -      entry =3D -1;
+> -    }
+> -
+> +  entry =3D get_entry_number_helper(menu, val, &tail);
+> +  if (tail && *tail !=3D '\0')
+> +    entry =3D -1;
+>    grub_error_pop ();
+>
+>    return entry;
+> --
+> git-series 0.9.1
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--000000000000311d9b0616af799d
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">I&#39;m unsure whether an id starting with a numeral shou=
+ld be considered valid at all. Variable named 0x would be incorrect</div><b=
+r><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">Le lun. =
+22 avr. 2024, 17:57, Marek Marczykowski-G=C3=B3recki &lt;<a href=3D"mailto:=
+marmarek@invisiblethingslab.com">marmarek@invisiblethingslab.com</a>&gt; a =
+=C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margi=
+n:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">From: Peter Jones=
+ &lt;<a href=3D"mailto:pjones@redhat.com" target=3D"_blank" rel=3D"noreferr=
+er">pjones@redhat.com</a>&gt;<br>
+<br>
+Currently if grub_strtoul(saved_entry_value, NULL, 0) does not return an<br=
+>
+error, we assume the value it has produced is a correct index into our<br>
+menu entry list, and do not try to interpret the value as the &quot;id&quot=
+; or<br>
+&quot;title&quot; .=C2=A0 In cases where &quot;id&quot; or &quot;title&quot=
+; start with a numeral, this<br>
+makes them impossible to use as selection criteria.<br>
+<br>
+This patch splits the search into three phases - matching id, matching<br>
+title, and only once those have been exhausted, trying to interpret the<br>
+ID as a numeral.=C2=A0 In that case, we also require that the entire string=
+<br>
+is numeric, not merely a string with leading numeric characters.<br>
+<br>
+Resolves: rhbz#1640979<br>
+<br>
+Signed-off-by: Peter Jones &lt;<a href=3D"mailto:pjones@redhat.com" target=
+=3D"_blank" rel=3D"noreferrer">pjones@redhat.com</a>&gt;<br>
+[javierm: fix menu entry selection based on title]<br>
+Signed-off-by: Javier Martinez Canillas &lt;<a href=3D"mailto:javierm@redha=
+t.com" target=3D"_blank" rel=3D"noreferrer">javierm@redhat.com</a>&gt;<br>
+---<br>
+=C2=A0grub-core/normal/menu.c | 141 ++++++++++++++++++++-------------------=
+--<br>
+=C2=A01 file changed, 71 insertions(+), 70 deletions(-)<br>
+<br>
+diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c<br>
+index 6444ee6..b0cfa32 100644<br>
+--- a/grub-core/normal/menu.c<br>
++++ b/grub-core/normal/menu.c<br>
+@@ -164,12 +164,12 @@ grub_menu_set_timeout (int timeout)<br>
+=C2=A0}<br>
+<br>
+=C2=A0static int<br>
+-menuentry_eq (const char *id, const char *spec)<br>
++menuentry_eq (const char *id, const char *spec, int limit)<br>
+=C2=A0{<br>
+=C2=A0 =C2=A0const char *ptr1, *ptr2;<br>
+=C2=A0 =C2=A0ptr1 =3D id;<br>
+=C2=A0 =C2=A0ptr2 =3D spec;<br>
+-=C2=A0 while (1)<br>
++=C2=A0 while (limit =3D=3D -1 || ptr1 - id &lt;=3D limit)<br>
+=C2=A0 =C2=A0 =C2=A0{<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (*ptr2 =3D=3D &#39;&gt;&#39; &amp;&amp; ptr2[=
+1] !=3D &#39;&gt;&#39; &amp;&amp; *ptr1 =3D=3D 0)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 return ptr2 - spec;<br>
+@@ -178,7 +178,11 @@ menuentry_eq (const char *id, const char *spec)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (*ptr2 =3D=3D &#39;&gt;&#39;)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 ptr2++;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (*ptr1 !=3D *ptr2)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (limit &gt; -1 &amp;&amp; ptr1 - id =
+=3D=3D limit &amp;&amp; !*ptr1 &amp;&amp; grub_isspace(*ptr2))<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return ptr1 -id -1;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (*ptr1 =3D=3D 0)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 return ptr1 - id;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0ptr1++;<br>
+@@ -187,6 +191,58 @@ menuentry_eq (const char *id, const char *spec)<br>
+=C2=A0 =C2=A0return 0;<br>
+=C2=A0}<br>
+<br>
++static int<br>
++get_entry_number_helper(grub_menu_t menu,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0const char * const val, const char ** const tail)<br>
++{<br>
++=C2=A0 /* See if the variable matches the title of a menu entry.=C2=A0 */<=
+br>
++=C2=A0 int entry =3D -1;<br>
++=C2=A0 grub_menu_entry_t e;<br>
++=C2=A0 int i;<br>
++<br>
++=C2=A0 for (i =3D 0, e =3D menu-&gt;entry_list; e; i++)<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 int l =3D 0;<br>
++=C2=A0 =C2=A0 =C2=A0 while (val[l] &amp;&amp; !grub_isspace(val[l]))<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0l++;<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 if (menuentry_eq (e-&gt;id, val, l))<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (tail)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*tail =3D val + l;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return i;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
++=C2=A0 =C2=A0 =C2=A0 e =3D e-&gt;next;<br>
++=C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 for (i =3D 0, e =3D menu-&gt;entry_list; e; i++)<br>
++=C2=A0 =C2=A0 {<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 if (menuentry_eq (e-&gt;title, val, -1))<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (tail)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*tail =3D NULL;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return i;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
++=C2=A0 =C2=A0 =C2=A0 e =3D e-&gt;next;<br>
++=C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 if (tail)<br>
++=C2=A0 =C2=A0 *tail =3D NULL;<br>
++<br>
++=C2=A0 entry =3D (int) grub_strtoul (val, tail, 0);<br>
++=C2=A0 if (grub_errno =3D=3D GRUB_ERR_BAD_NUMBER ||<br>
++=C2=A0 =C2=A0 =C2=A0 (*tail &amp;&amp; **tail &amp;&amp; !grub_isspace(**t=
+ail)))<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 entry =3D -1;<br>
++=C2=A0 =C2=A0 =C2=A0 if (tail)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0*tail =3D NULL;<br>
++=C2=A0 =C2=A0 =C2=A0 grub_errno =3D GRUB_ERR_NONE;<br>
++=C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 return entry;<br>
++}<br>
++<br>
+=C2=A0/* Get the first entry number from the value of the environment varia=
+ble NAME,<br>
+=C2=A0 =C2=A0 which is a space-separated list of non-negative integers.=C2=
+=A0 The entry number<br>
+=C2=A0 =C2=A0 which is returned is stripped from the value of NAME.=C2=A0 I=
+f no entry number<br>
+@@ -196,7 +252,6 @@ get_and_remove_first_entry_number (grub_menu_t menu, co=
+nst char *name)<br>
+=C2=A0{<br>
+=C2=A0 =C2=A0const char *val, *tail;<br>
+=C2=A0 =C2=A0int entry;<br>
+-=C2=A0 int sz =3D 0;<br>
+<br>
+=C2=A0 =C2=A0val =3D grub_env_get (name);<br>
+=C2=A0 =C2=A0if (! val)<br>
+@@ -204,50 +259,24 @@ get_and_remove_first_entry_number (grub_menu_t menu, =
+const char *name)<br>
+<br>
+=C2=A0 =C2=A0grub_error_push ();<br>
+<br>
+-=C2=A0 entry =3D (int) grub_strtoul (val, &amp;tail, 0);<br>
+-<br>
+-=C2=A0 if (grub_errno =3D=3D GRUB_ERR_BAD_NUMBER)<br>
+-=C2=A0 =C2=A0 {<br>
+-=C2=A0 =C2=A0 =C2=A0 /* See if the variable matches the title of a menu en=
+try.=C2=A0 */<br>
+-=C2=A0 =C2=A0 =C2=A0 grub_menu_entry_t e =3D menu-&gt;entry_list;<br>
+-=C2=A0 =C2=A0 =C2=A0 int i;<br>
+-<br>
+-=C2=A0 =C2=A0 =C2=A0 for (i =3D 0; e; i++)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0sz =3D menuentry_eq (e-&gt;title, val);<=
+br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (sz &lt; 1)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0sz =3D menuentry_eq (e-&gt;id, va=
+l);<br>
+-<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (sz &gt;=3D 1)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0entry =3D i;<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0break;<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0e =3D e-&gt;next;<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
++=C2=A0 entry =3D get_entry_number_helper(menu, val, &amp;tail);<br>
++=C2=A0 if (!(*tail =3D=3D 0 || grub_isspace(*tail)))<br>
++=C2=A0 =C2=A0 entry =3D -1;<br>
+<br>
+-=C2=A0 =C2=A0 =C2=A0 if (sz &gt; 0)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_errno =3D GRUB_ERR_NONE;<br>
+-<br>
+-=C2=A0 =C2=A0 =C2=A0 if (! e)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0entry =3D -1;<br>
+-=C2=A0 =C2=A0 }<br>
+-<br>
+-=C2=A0 if (grub_errno =3D=3D GRUB_ERR_NONE)<br>
++=C2=A0 if (entry &gt;=3D 0)<br>
+=C2=A0 =C2=A0 =C2=A0{<br>
+-=C2=A0 =C2=A0 =C2=A0 if (sz &gt; 0)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0tail +=3D sz;<br>
+-<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Skip whitespace to find the next entry.=C2=A0=
+ */<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0while (*tail &amp;&amp; grub_isspace (*tail))<br=
+>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 tail++;<br>
+-=C2=A0 =C2=A0 =C2=A0 grub_env_set (name, tail);<br>
++=C2=A0 =C2=A0 =C2=A0 if (*tail)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_env_set (name, tail);<br>
++=C2=A0 =C2=A0 =C2=A0 else<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_env_unset (name);<br>
+=C2=A0 =C2=A0 =C2=A0}<br>
+=C2=A0 =C2=A0else<br>
+=C2=A0 =C2=A0 =C2=A0{<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_env_unset (name);<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_errno =3D GRUB_ERR_NONE;<br>
+-=C2=A0 =C2=A0 =C2=A0 entry =3D -1;<br>
+=C2=A0 =C2=A0 =C2=A0}<br>
+<br>
+=C2=A0 =C2=A0grub_error_pop ();<br>
+@@ -524,6 +553,7 @@ static int<br>
+=C2=A0get_entry_number (grub_menu_t menu, const char *name)<br>
+=C2=A0{<br>
+=C2=A0 =C2=A0const char *val;<br>
++=C2=A0 const char *tail;<br>
+=C2=A0 =C2=A0int entry;<br>
+<br>
+=C2=A0 =C2=A0val =3D grub_env_get (name);<br>
+@@ -531,38 +561,9 @@ get_entry_number (grub_menu_t menu, const char *name)<=
+br>
+=C2=A0 =C2=A0 =C2=A0return -1;<br>
+<br>
+=C2=A0 =C2=A0grub_error_push ();<br>
+-<br>
+-=C2=A0 entry =3D (int) grub_strtoul (val, 0, 0);<br>
+-<br>
+-=C2=A0 if (grub_errno =3D=3D GRUB_ERR_BAD_NUMBER)<br>
+-=C2=A0 =C2=A0 {<br>
+-=C2=A0 =C2=A0 =C2=A0 /* See if the variable matches the title of a menu en=
+try.=C2=A0 */<br>
+-=C2=A0 =C2=A0 =C2=A0 grub_menu_entry_t e =3D menu-&gt;entry_list;<br>
+-=C2=A0 =C2=A0 =C2=A0 int i;<br>
+-<br>
+-=C2=A0 =C2=A0 =C2=A0 grub_errno =3D GRUB_ERR_NONE;<br>
+-<br>
+-=C2=A0 =C2=A0 =C2=A0 for (i =3D 0; e; i++)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (menuentry_eq (e-&gt;title, val)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|| menuentry_eq (e-&gt;id,=
+ val))<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0entry =3D i;<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0break;<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0e =3D e-&gt;next;<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+-<br>
+-=C2=A0 =C2=A0 =C2=A0 if (! e)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0entry =3D -1;<br>
+-=C2=A0 =C2=A0 }<br>
+-<br>
+-=C2=A0 if (grub_errno !=3D GRUB_ERR_NONE)<br>
+-=C2=A0 =C2=A0 {<br>
+-=C2=A0 =C2=A0 =C2=A0 grub_errno =3D GRUB_ERR_NONE;<br>
+-=C2=A0 =C2=A0 =C2=A0 entry =3D -1;<br>
+-=C2=A0 =C2=A0 }<br>
+-<br>
++=C2=A0 entry =3D get_entry_number_helper(menu, val, &amp;tail);<br>
++=C2=A0 if (tail &amp;&amp; *tail !=3D &#39;\0&#39;)<br>
++=C2=A0 =C2=A0 entry =3D -1;<br>
+=C2=A0 =C2=A0grub_error_pop ();<br>
+<br>
+=C2=A0 =C2=A0return entry;<br>
+-- <br>
+git-series 0.9.1<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
+
+--000000000000311d9b0616af799d--
+
+
+--===============5410161191786575427==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============5410161191786575427==--
+
