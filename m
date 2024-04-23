@@ -4,73 +4,65 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id E4BBCC4345F
-	for <grub-devel@archiver.kernel.org>; Mon, 22 Apr 2024 18:35:41 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 7B839C4345F
+	for <grub-devel@archiver.kernel.org>; Tue, 23 Apr 2024 01:05:34 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1ryyVY-0001hX-S8; Mon, 22 Apr 2024 14:35:16 -0400
+	id 1rz4ak-0008IG-CP; Mon, 22 Apr 2024 21:05:03 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <simonpatp@gmail.com>)
- id 1ryyVS-0001hL-LD
- for grub-devel@gnu.org; Mon, 22 Apr 2024 14:35:10 -0400
-Received: from mail-lj1-x22d.google.com ([2a00:1450:4864:20::22d])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <simonpatp@gmail.com>)
- id 1ryyVQ-0002zG-W7
- for grub-devel@gnu.org; Mon, 22 Apr 2024 14:35:10 -0400
-Received: by mail-lj1-x22d.google.com with SMTP id
- 38308e7fff4ca-2db7c6b5598so63072691fa.1
- for <grub-devel@gnu.org>; Mon, 22 Apr 2024 11:35:07 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1713810906; x=1714415706; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=yFO0D7Myo9yjpCifc11pAd/RI9HHIj2rCgeO9Y+NrNk=;
- b=lj5EgvztlRGBKjrJRMT1B0IdzizTVjrYQL6bHwiWz9W8xDw0lKefqW1h805JVy0Tkp
- iPod9/60brinClstG22ZIQ/qDHb+L7m2C4BAFCMdY941DCIG4yF2ZbV4x08FmPOszBjW
- GOaE4jbeQlU1apyQQeeqYiypKOyCeT9IbyOzEhqP5CVdbA1qHHWTd+Nl+s1Il8rKk2Mf
- NcpiDpfgFcCUJwH8OOhLcp0lh8sAWUyrF6Cu5KVZbfqDxePrGUTIhIP/XNE0Dqc8Rd8W
- NAuLTSldUvp3FbQpz5hkJ/KU5+sVyl42QmZXgk2HD1AB/yfUQx7SHgNGeUzXgdUFjSvm
- YBpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1713810906; x=1714415706;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=yFO0D7Myo9yjpCifc11pAd/RI9HHIj2rCgeO9Y+NrNk=;
- b=Y2lplskR+PuCGFyjQukGDnGkgYmhXnhr0R88MSSbgcAs0ljW+Q3Vcjs2CXoS2SJQEA
- r6VmrvtFa4VEcyjTSrA52XloQ+CZcVitlaiuQB+58mQe//S9C+Gb5YtRrBvzOm0TVON8
- mhjRc/r4nJw/6Rc2mi12FiKzuWVKWCIDBpscHrdlz4JpCkwen/FMgmLzlhRqkGvPaTHp
- udKcFqMyaTFGbvTr2djTXXvhGF3NAhLa2BnuTkfrXIK08ZiBkweXveTETqPB8z6VsUhI
- THPnOVNZ8EFGesrjq7cn86rSU98qgCkWGkpUmmrMUEJu11wGQljYsrK7MnJy/Rvwa2Dh
- +Kxw==
-X-Gm-Message-State: AOJu0YyQ3BV1fcm0iRy+PedrR6fiWRaN9+cCBGO79WOueCrwh5j0hEEh
- VpNSjw/NaxHlXG/0sAJV5HihoE3O+z1pbBQxsXS6QKDRRV7AHPeNVBKX0CmfQocVzvmYCur6uwn
- fvNoKOcEkv/wLl/jZigNZBs9cNbnnhg==
-X-Google-Smtp-Source: AGHT+IFrwdXeSW9D8J4vNbsEMDHWcGahbfAW7KVFD+BGVKAC1rIHD9hl48Y8A15oyTOfjbUUQWliDyPALDHL6E62SuM=
-X-Received: by 2002:a05:651c:317:b0:2dc:b1c7:514e with SMTP id
- a23-20020a05651c031700b002dcb1c7514emr7290473ljp.8.1713810905796; Mon, 22 Apr
- 2024 11:35:05 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <jianfeng.zhou@intel.com>)
+ id 1rz4ah-0008I1-Pc
+ for grub-devel@gnu.org; Mon, 22 Apr 2024 21:04:59 -0400
+Received: from mgamail.intel.com ([198.175.65.14])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <jianfeng.zhou@intel.com>)
+ id 1rz4ae-0004Gf-Mf
+ for grub-devel@gnu.org; Mon, 22 Apr 2024 21:04:59 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1713834298; x=1745370298;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=W/7lVX12epT9xm3JpDRFn3S3G/TS+I4ImkA9ERR6ZIk=;
+ b=ZwAb4wTEN5pXUC+GSKUVS11QhVAsMMm3uU394PR2seh1dE6LVwz0pwGd
+ 7xsRvcshKbO7NkYtIpqUrvhlB9SvQgxet2QvmMCxbZIn5SWGRvcZ86xUm
+ Rl3edZ3zh5+EMBELwa0LezSTLafOh8qe1Bc0FWqhCKntuBrsuC5jxptmZ
+ kNPtI9QNJ92VEMF+lE2okZkfPu94wfSdGkBX8mNtgx73dzNm0bayO7abh
+ APnZ8QzBrRVbAz90ymVH7dD6wOw5yTQhLfgkt0yTjAI4Wx/uE4SZ0KI1P
+ cTcNRgboD2Twb5OOH3H6LDEPtz5jVKRcaH95Yhet4Iq3i1cTisiG3sEtL A==;
+X-CSE-ConnectionGUID: CQDHNuYsTLSJVGRA/bBAtw==
+X-CSE-MsgGUID: 8umCtYz2TSWAiBGkWDnD9Q==
+X-IronPort-AV: E=McAfee;i="6600,9927,11052"; a="13233258"
+X-IronPort-AV: E=Sophos;i="6.07,222,1708416000"; d="scan'208";a="13233258"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Apr 2024 18:04:53 -0700
+X-CSE-ConnectionGUID: V1X4fyGtTyKQO3jxMZAJCQ==
+X-CSE-MsgGUID: KnFoOINvRBKCrs+hQbQ0qw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.07,222,1708416000"; d="scan'208";a="24644870"
+Received: from zhouji3x-z238.sh.intel.com (HELO
+ zj3-desktop.ccr.corp.intel.com) ([10.239.152.99])
+ by orviesa006.jf.intel.com with ESMTP; 22 Apr 2024 18:04:50 -0700
+From: Zhou Jianfeng <jianfeng.zhou@intel.com>
+To: grub-devel@gnu.org
+Cc: Zhou JianFeng <jianfeng.zhou@intel.com>, daniel.kiper@oracle.com,
+ alexander.burmashev@oracle.com, phcoder@gmail.com
+Subject: [PATCH] efi: mm: Fix incorrect free size
+Date: Tue, 23 Apr 2024 09:04:34 +0800
+Message-Id: <20240423010434.21811-1-jianfeng.zhou@intel.com>
+X-Mailer: git-send-email 2.31.1.windows.1
 MIME-Version: 1.0
-References: <97561jd84or7mmdeugqh05lkdq168be1s5@sonic.net>
- <lu6d2jdffiuksomjl4ki3vohur85d55pfc@sonic.net>
-In-Reply-To: <lu6d2jdffiuksomjl4ki3vohur85d55pfc@sonic.net>
-From: Patrick Plenefisch <simonpatp@gmail.com>
-Date: Mon, 22 Apr 2024 14:34:54 -0400
-Message-ID: <CAOCpoWdHRQ0iYvKati-sP6+HFHgu5qe2bXLjhxMQm2Qc-FdZuA@mail.gmail.com>
-Subject: Re: [PATCH v2] cryptodisk: allow the user to retry failed passphrases
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: development@efficientek.com
-Received-SPF: pass client-ip=2a00:1450:4864:20::22d;
- envelope-from=simonpatp@gmail.com; helo=mail-lj1-x22d.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=198.175.65.14;
+ envelope-from=jianfeng.zhou@intel.com; helo=mgamail.intel.com
+X-Spam_score_int: -50
+X-Spam_score: -5.1
+X-Spam_bar: -----
+X-Spam_report: (-5.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.669,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -85,80 +77,30 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============0039417941754742502=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============0039417941754742502==
-Content-Type: multipart/alternative; boundary="00000000000040988b0616b3b23d"
-
---00000000000040988b0616b3b23d
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Mon, Apr 22, 2024 at 1:48=E2=80=AFPM Forest <forestix@nom.one> wrote:
-
-> On Sun, 07 Apr 2024 14:52:32 -0700, Forest wrote:
->
-> >Changes since last rev:
-> >- replace some spaces with tabs
-> >- better explain the clearing of grub_errno
-> >- let an environment variable override the number of passphrase tries
->
-> As a new contributor, is there something I should do to ensure my patch
-> isn't overlooked?  I'm not sure what the development cadence here is like=
-,
-> and since new patches to the same code have arrived in the weeks since I
-> submitted this one, I'm starting to worry that I might have to start all
-> over again on a new code base.
->
->
-As another new contributor, I'm also curious about this. I've been waiting
-since january & febuary, for any update on my patch, though
-
-Patrick
-
---00000000000040988b0616b3b23d
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
-mail_attr">On Mon, Apr 22, 2024 at 1:48=E2=80=AFPM Forest &lt;forestix@nom.=
-one&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0=
-px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">O=
-n Sun, 07 Apr 2024 14:52:32 -0700, Forest wrote:<br>
-<br>
-&gt;Changes since last rev:<br>
-&gt;- replace some spaces with tabs<br>
-&gt;- better explain the clearing of grub_errno<br>
-&gt;- let an environment variable override the number of passphrase tries<b=
-r>
-<br>
-As a new contributor, is there something I should do to ensure my patch<br>
-isn&#39;t overlooked?=C2=A0 I&#39;m not sure what the development cadence h=
-ere is like,<br>
-and since new patches to the same code have arrived in the weeks since I<br=
->
-submitted this one, I&#39;m starting to worry that I might have to start al=
-l<br>
-over again on a new code base.<br>
-<br></blockquote><div><br></div><div>As another new contributor, I&#39;m al=
-so curious about this. I&#39;ve been waiting since january &amp; febuary, f=
-or any update on my patch, though<br></div><div><br></div><div>Patrick<br><=
-/div></div></div>
-
---00000000000040988b0616b3b23d--
-
-
---===============0039417941754742502==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============0039417941754742502==--
-
+RnJvbTogWmhvdSBKaWFuRmVuZyA8amlhbmZlbmcuemhvdUBpbnRlbC5jb20+CgpNZW1vcnkgZnJl
+ZWQgYnkgZnVuY3Rpb24gZ3J1Yl9lZmlfZnJlZV9wYWdlcygpIHdpdGggd3JvbmcgcGFnZXMgd2ls
+bApub3QgYmUgcmVtb3ZlZCBmcm9tIGxpc3QgZWZpX2FsbG9jYXRlZF9tZW1vcnkgYnkgZnVuY3Rp
+b24KZ3J1Yl9lZmlfZHJvcF9hbGxvYygpLCBpdCB3aWxsIGJlIGZyZWVkIGFnYWluIGJ5IGZ1bmN0
+aW9uCmdydWJfZWZpX21lbW9yeV9maW5pKCkgd2hpY2ggaXMgY2FsbGVkIGJ5IGZ1bmN0aW9uCmdy
+dWJfbWFjaGluZV9maW5pKCkvZ3J1Yl9leGl0KCkgd2hlbiBleGl0IGdydWIuCkZyZWVpbmcgbWVt
+b3J5IHR3aWNlIG1heSBsZWFkIHRvIHVucHJlZGljdGFibGUgcmVzdWx0LgoKQ2M6IGRhbmllbC5r
+aXBlckBvcmFjbGUuY29tCkNjOiBhbGV4YW5kZXIuYnVybWFzaGV2QG9yYWNsZS5jb20KQ2M6IHBo
+Y29kZXJAZ21haWwuY29tClNpZ25lZC1vZmYtYnk6IFpob3UgSmlhbkZlbmcgPGppYW5mZW5nLnpo
+b3VAaW50ZWwuY29tPgotLS0KIGdydWItY29yZS9rZXJuL2VmaS9tbS5jIHwgMiArLQogMSBmaWxl
+IGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCgpkaWZmIC0tZ2l0IGEvZ3J1
+Yi1jb3JlL2tlcm4vZWZpL21tLmMgYi9ncnViLWNvcmUva2Vybi9lZmkvbW0uYwppbmRleCA2YTZm
+YmE4OTEuLjQ5ZGFhOTc2ZiAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2tlcm4vZWZpL21tLmMKKysr
+IGIvZ3J1Yi1jb3JlL2tlcm4vZWZpL21tLmMKQEAgLTY0Myw3ICs2NDMsNyBAQCBncnViX2VmaV9t
+bV9hZGRfcmVnaW9ucyAoZ3J1Yl9zaXplX3QgcmVxdWlyZWRfYnl0ZXMsIHVuc2lnbmVkIGludCBm
+bGFncykKCiAgIC8qIFJlbGVhc2UgdGhlIG1lbW9yeSBtYXBzLiAgKi8KICAgZ3J1Yl9lZmlfZnJl
+ZV9wYWdlcyAoKGdydWJfYWRkcl90KSBtZW1vcnlfbWFwLAotCQkgICAgICAgMiAqIEJZVEVTX1RP
+X1BBR0VTIChNRU1PUllfTUFQX1NJWkUpKTsKKwkJICAgICAgIDIgKiBCWVRFU19UT19QQUdFUyAo
+bWFwX3NpemUpKTsKCiAgIHJldHVybiBHUlVCX0VSUl9OT05FOwogfQotLQoyLjI1LjEKCgpfX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1h
+aWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxt
+YW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
