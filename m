@@ -4,78 +4,47 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 4F699C4345F
-	for <grub-devel@archiver.kernel.org>; Wed,  1 May 2024 13:22:50 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id DA754C4345F
+	for <grub-devel@archiver.kernel.org>; Wed,  1 May 2024 20:57:06 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1s29un-0002Xy-KP; Wed, 01 May 2024 09:22:29 -0400
+	id 1s2H0T-0000sS-5b; Wed, 01 May 2024 16:56:49 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1s29uk-0002XI-Ca
- for grub-devel@gnu.org; Wed, 01 May 2024 09:22:26 -0400
-Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1s29ug-0001oz-8D
- for grub-devel@gnu.org; Wed, 01 May 2024 09:22:24 -0400
-Received: by mail-pl1-x629.google.com with SMTP id
- d9443c01a7336-1e4bf0b3e06so67314095ad.1
- for <grub-devel@gnu.org>; Wed, 01 May 2024 06:22:21 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=axtens.net; s=google; t=1714569740; x=1715174540; darn=gnu.org;
- h=references:to:cc:in-reply-to:date:subject:mime-version:message-id
- :from:from:to:cc:subject:date:message-id:reply-to;
- bh=PfgCLeWc7idG2R/Ck3VZKblbKDeZHn0fVsCbYK25CrA=;
- b=XpNVIxZ5mYPvwQDBAjKNftMZGs6ZX4iUpq0hj/qAY/oGbAE8LCh4PPZiE5FC8lwk7h
- 2M+GEOtuHmMVKEJxNBqwOSDarPUSz2E8mhVmWxZ2AeFY88gehQdo3RTV6dpaqgzcgRuf
- 4vky1QM+Nq0N+n6Ft9LQLdKygYsPVIyO6qL+U=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1714569740; x=1715174540;
- h=references:to:cc:in-reply-to:date:subject:mime-version:message-id
- :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=PfgCLeWc7idG2R/Ck3VZKblbKDeZHn0fVsCbYK25CrA=;
- b=AMIJoa5WYyVLC3nTakHsWyXOctstuZwrOJ+Z42ldcqM5r+JBXVWHdD1Sha0qIHzebj
- MkLwupGsqhdMPHIhmGxZeI5rvJ4uZfhvmO52HepOYwY3Yev/YlAW7rdJv7eVrK3eawz7
- k0ndSkQbfBcsIheJSU/N8dTu+OBm/Lj3XVQF7QcQ3bcVIWKjP+7t+yR+hQNdSAJ5/Gos
- bqNSuHZcU3Dzpvct9nE8CaVw7nLZKnx7JOw6YHWKGRXcwEHPyKxL17pTfU1n0wcigr5V
- A9ShZppun64bf5Eqk60eYzciazuZuARy0CaGHRyX6aS6go02/p+roefts1/N9EaI5ebx
- Z/RQ==
-X-Forwarded-Encrypted: i=1;
- AJvYcCXQpDo4HaiAtblnRnoyOOwPwKcvFeLaOsTwoMMgsrXbnl88/kzhDfGezclHYTFZW7mv61Mi/U5M0FvTkUAWXHzvP3g=
-X-Gm-Message-State: AOJu0Yzr4bQqCCQhnUDWecVrfJBdE1TX3GYm1bcXwARWvazqQYorA7Rc
- 7UqwxifIjSY1QX9DnK/9pllU1HeUH8lLtW2SbtFjhHo9t1bRSBbzZejp2+r9dHI=
-X-Google-Smtp-Source: AGHT+IE2Kakdc7wA8S+XhFB2zxTOYqMlUeXSfGbkxE0JVVzpNsRdRrb6v+oT6WYVyqg/wCgdukwnYg==
-X-Received: by 2002:a17:902:d506:b0:1eb:2fa0:c56f with SMTP id
- b6-20020a170902d50600b001eb2fa0c56fmr2780041plg.35.1714569739838; 
- Wed, 01 May 2024 06:22:19 -0700 (PDT)
-Received: from smtpclient.apple ([2001:4479:e303:6901:3891:8554:30ab:4595])
- by smtp.gmail.com with ESMTPSA id
- w12-20020a170902c78c00b001eb0b5e3bdasm9881092pla.301.2024.05.01.06.22.16
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Wed, 01 May 2024 06:22:19 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-Message-Id: <95E37BF5-643F-40C8-9E21-09C995D3E9B6@axtens.net>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3774.200.91.1.1\))
-Subject: Re: [PATCH v8 0/2] Introduce EROFS support
-Date: Wed, 1 May 2024 23:22:04 +1000
-In-Reply-To: <56689f82-be73-43cb-b1bb-68fea1b54715@linux.alibaba.com>
-Cc: development@efficientek.com, Daniel Kiper <dkiper@net-space.pl>,
- Daniel Kiper <daniel.kiper@oracle.com>,
- The development of GNU GRUB <grub-devel@gnu.org>,
- Yifan Zhao <zhaoyifan@sjtu.edu.cn>
-To: Gao Xiang <hsiangkao@linux.alibaba.com>
-References: <20240424093019.1865982-1-zhaoyifan@sjtu.edu.cn>
- <56689f82-be73-43cb-b1bb-68fea1b54715@linux.alibaba.com>
-X-Mailer: Apple Mail (2.3774.200.91.1.1)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::629;
- envelope-from=dja@axtens.net; helo=mail-pl1-x629.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ (Exim 4.90_1) (envelope-from <pascal@plouf.fr.eu.org>)
+ id 1s2H0P-0000lT-NV
+ for grub-devel@gnu.org; Wed, 01 May 2024 16:56:45 -0400
+Received: from zenith.ipv6.plouf.fr.eu.org ([2001:7a8:6d23:1::1] helo=zenith)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <pascal@plouf.fr.eu.org>)
+ id 1s2H0N-0002qi-Fl
+ for grub-devel@gnu.org; Wed, 01 May 2024 16:56:45 -0400
+Received: from [192.168.0.252] by zenith with esmtp (Exim 4.89)
+ (envelope-from <pascal@plouf.fr.eu.org>)
+ id 1s2H0D-0002st-UI; Wed, 01 May 2024 22:56:33 +0200
+Message-ID: <c31461fb-d6b2-4be0-a8ef-908ed08b2864@plouf.fr.eu.org>
+Date: Wed, 1 May 2024 22:56:27 +0200
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Pascal Hambourg <pascal@plouf.fr.eu.org>
+Subject: Re: [PATCH] util/grub.d/30_os-prober.in: Fix GRUB_OS_PROBER_SKIP_LIST
+ for non-EFI
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Glenn Washburn <development@efficientek.com>
+Cc: Daniel Kiper <dkiper@net-space.pl>
+References: <71538fee-34e5-4d4a-81b5-91bcf5d1b08b@plouf.fr.eu.org>
+ <20240427013235.0e6ab6de@crass-HP-ZBook-15-G2>
+Content-Language: en-US
+Organization: Plouf !
+In-Reply-To: <20240427013235.0e6ab6de@crass-HP-ZBook-15-G2>
+Received-SPF: pass client-ip=2001:7a8:6d23:1::1;
+ envelope-from=pascal@plouf.fr.eu.org; helo=zenith
+X-Spam_score_int: -13
+X-Spam_score: -1.4
+X-Spam_bar: -
+X-Spam_report: (-1.4 / 5.0 requ) BAYES_00=-1.9, FSL_HELO_NON_FQDN_1=0.001,
+ HELO_NO_DOMAIN=0.461, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -89,334 +58,86 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============8669524347792875251=="
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-
---===============8669524347792875251==
-Content-Type: multipart/alternative;
-	boundary="Apple-Mail=_5A518C8B-79EC-4576-947D-5386ECD46277"
-
-
---Apple-Mail=_5A518C8B-79EC-4576-947D-5386ECD46277
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=utf-8
-
-Hi,
-
->=20
-> Could you help have another look at this latest version?
-> Is it ready for merging (Yifan has been working on for almost one year
-> in his leisure time) so that kernel/initrd can be loaded then..
-> Any comment would be much helpful.
->=20
-
-I am doing this in my leisure time too - I appreciate your patience and =
-sorry it=E2=80=99s taking a while!
-
-Thanks for the new version. I can confirm that I no longer see the ASAN =
-issues I identified on v9.
-
-I had one other =E2=80=9Cmaybe=E2=80=9D finding. There=E2=80=99s a =
-potentially very large allocation in the symlink code:
-
-+  if (grub_add (erofs_inode_file_size (node), 1, &sz))
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_ ("overflow is detected"));
-+      return NULL;
-+    }
-+
-+  symlink =3D grub_malloc (sz);
-+  if (!symlink)
-+    return NULL;
-
-I don=E2=80=99t know if this is actually wrong or if the filesystem spec =
-permits the size here to be very large. At any rate if the memory =
-allocation cannot be satisfied the grub allocator will return NULL which =
-you catch correctly. I=E2=80=99m not sure if this needs any change, but =
-I wanted to bring it to your attention anyway just in case.
-
-I found no crash issues in the fuzzers not running ASAN. In total, there =
-were over 14 billion executions of a basic fuzz harness over about 7 =
-days. I=E2=80=99m rerunning the fuzzers with the new build but I don=E2=80=
-=99t expect anything will pop up.
-
-Congratulations, as far as I can tell, your filesystem implementation is =
-one of the most safe against arbitrary input in all of grub.
-
-For this series:
-Tested-by: Daniel Axtens <dja@axtens.net <mailto:dja@axtens.net>> # fuzz =
-testing only
-
-Kind regards,
-Daniel
-
-> Thanks,
-> Gao Xiang
->=20
->> Yifan Zhao (2):
->>   fs/erofs: Add support for EROFS
->>   fs/erofs: Add tests for EROFS in grub-fs-tester
->>  .gitignore                   |   1 +
->>  INSTALL                      |   8 +-
->>  Makefile.util.def            |   7 +
->>  docs/grub.texi               |   3 +-
->>  grub-core/Makefile.core.def  |   5 +
->>  grub-core/fs/erofs.c         | 984 =
-+++++++++++++++++++++++++++++++++++
->>  grub-core/kern/misc.c        |  14 +
->>  include/grub/misc.h          |   1 +
->>  tests/erofs_test.in          |  20 +
->>  tests/util/grub-fs-tester.in |  32 +-
->>  10 files changed, 1063 insertions(+), 12 deletions(-)
->>  create mode 100644 grub-core/fs/erofs.c
->>  create mode 100644 tests/erofs_test.in
->> Interdiff against v7:
->> diff --git a/grub-core/fs/erofs.c b/grub-core/fs/erofs.c
->> index 5b89b7924..13f92e71a 100644
->> --- a/grub-core/fs/erofs.c
->> +++ b/grub-core/fs/erofs.c
->> @@ -101,6 +101,7 @@ struct grub_erofs_inode_chunk_info
->>    #define EROFS_NULL_ADDR			1
->>  #define EROFS_NAME_LEN			255
->> +#define EROFS_MIN_LOG2_BLOCK_SIZE	9
->>  #define EROFS_MAX_LOG2_BLOCK_SIZE	16
->>    struct grub_erofs_inode_chunk_index
->> @@ -558,7 +559,7 @@ erofs_iterate_dir (grub_fshelp_node_t dir, =
-grub_fshelp_iterate_dir_hook_t hook,
->>  	goto not_found;
->>          nameoff =3D grub_le_to_cpu16 (de->nameoff);
->> -      if (nameoff < sizeof (struct grub_erofs_dirent) || nameoff > =
-maxsize)
->> +      if (nameoff < sizeof (struct grub_erofs_dirent) || nameoff >=3D =
-maxsize)
->>  	{
->>  	  grub_error (GRUB_ERR_BAD_FS,
->>  		      "invalid nameoff %u @ inode %" PRIuGRUB_UINT64_T,
->> @@ -587,11 +588,12 @@ erofs_iterate_dir (grub_fshelp_node_t dir, =
-grub_fshelp_iterate_dir_hook_t hook,
->>  	  fdiro->inode_loaded =3D false;
->>    	  nameoff =3D grub_le_to_cpu16 (de->nameoff);
->> -	  if (nameoff < sizeof (struct grub_erofs_dirent) || nameoff > =
-maxsize)
->> +	  if (nameoff < sizeof (struct grub_erofs_dirent) || nameoff >=3D =
-maxsize)
->>  	    {
->>  	      grub_error (GRUB_ERR_BAD_FS,
->>  			  "invalid nameoff %u @ inode %" =
-PRIuGRUB_UINT64_T,
->>  			  nameoff, dir->ino);
->> +	      grub_free (fdiro);
->>  	      goto not_found;
->>  	    }
->>  @@ -607,6 +609,7 @@ erofs_iterate_dir (grub_fshelp_node_t dir, =
-grub_fshelp_iterate_dir_hook_t hook,
->>  			  "invalid de_namelen %" PRIuGRUB_SIZE
->>  			  " @ inode %" PRIuGRUB_UINT64_T,
->>  			  de_namelen, dir->ino);
->> +	      grub_free (fdiro);
->>  	      goto not_found;
->>  	    }
->>  @@ -700,6 +703,7 @@ erofs_mount (grub_disk_t disk, bool read_root)
->>    if (err !=3D GRUB_ERR_NONE)
->>      return NULL;
->>    if (sb.magic !=3D grub_cpu_to_le32_compile_time (EROFS_MAGIC) ||
->> +      grub_le_to_cpu32 (sb.log2_blksz) < EROFS_MIN_LOG2_BLOCK_SIZE =
-||
->>        grub_le_to_cpu32 (sb.log2_blksz) > EROFS_MAX_LOG2_BLOCK_SIZE)
->>      {
->>        grub_error (GRUB_ERR_BAD_FS, "not a valid erofs filesystem");
->> diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
->> index ecb27fa5a..67240d64d 100644
->> --- a/grub-core/kern/misc.c
->> +++ b/grub-core/kern/misc.c
->> @@ -602,7 +602,7 @@ grub_strnlen (const char *s, grub_size_t n)
->>    if (n =3D=3D 0)
->>      return 0;
->>  -  while (*p && n--)
->> +  while (n-- && *p)
->>      p++;
->>      return p - s;
-
-
---Apple-Mail=_5A518C8B-79EC-4576-947D-5386ECD46277
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/html;
-	charset=utf-8
-
-<html><head><meta http-equiv=3D"content-type" content=3D"text/html; =
-charset=3Dutf-8"></head><body style=3D"overflow-wrap: break-word; =
--webkit-nbsp-mode: space; line-break: =
-after-white-space;">Hi,<div><br></div><div><div><blockquote =
-type=3D"cite"><div><div><br>Could you help have another look at this =
-latest version?<br>Is it ready for merging (Yifan has been working on =
-for almost one year<br>in his leisure time) so that kernel/initrd can be =
-loaded then..<br>Any comment would be much =
-helpful.<br><br></div></div></blockquote><div><br></div><div>I am doing =
-this in my leisure time too - I appreciate your patience and sorry =
-it=E2=80=99s taking a while!</div><div><br></div><div>Thanks for the new =
-version. I can confirm that I no longer see the ASAN issues I identified =
-on v9.</div><div><br></div><div>I had one other =E2=80=9Cmaybe=E2=80=9D =
-finding. There=E2=80=99s a potentially very large allocation in the =
-symlink code:</div><div><br></div><div><div>+ &nbsp;if (grub_add =
-(erofs_inode_file_size (node), 1, &amp;sz))</div><div>+ &nbsp; =
-&nbsp;{</div><div>+ &nbsp; &nbsp; &nbsp;grub_error =
-(GRUB_ERR_OUT_OF_RANGE, N_ ("overflow is detected"));</div><div>+ &nbsp; =
-&nbsp; &nbsp;return NULL;</div><div>+ &nbsp; =
-&nbsp;}</div><div>+</div><div>+ &nbsp;symlink =3D grub_malloc =
-(sz);</div><div>+ &nbsp;if (!symlink)</div><div>+ &nbsp; &nbsp;return =
-NULL;</div></div><div><br></div><div>I don=E2=80=99t know if this is =
-actually wrong or if the filesystem spec permits the size here to be =
-very large. At any rate if the memory allocation cannot be satisfied the =
-grub allocator will return NULL which you catch correctly. I=E2=80=99m =
-not sure if this needs any change, but I wanted to bring it to your =
-attention anyway just in case.</div><div><br></div><div>I found no crash =
-issues in the fuzzers not running ASAN. In total, there were over 14 =
-billion executions of a basic fuzz harness over about 7 days. I=E2=80=99m =
-rerunning the fuzzers with the new build but I don=E2=80=99t expect =
-anything will pop up.</div><div><br></div><div>Congratulations, as far =
-as I can tell, your filesystem implementation is one of the most safe =
-against arbitrary input in all of grub.</div><div><br></div><div>For =
-this series:</div><div>Tested-by: Daniel Axtens &lt;<a =
-href=3D"mailto:dja@axtens.net">dja@axtens.net</a>&gt; # fuzz testing =
-only</div><div><br></div><div>Kind =
-regards,</div><div>Daniel</div><br><blockquote =
-type=3D"cite"><div><div>Thanks,<br>Gao Xiang<br><br><blockquote =
-type=3D"cite">Yifan Zhao (2):<br> &nbsp;&nbsp;fs/erofs: Add support for =
-EROFS<br> &nbsp;&nbsp;fs/erofs: Add tests for EROFS in =
-grub-fs-tester<br> &nbsp;.gitignore =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| &nbsp;&nbsp;1 +<br> &nbsp;INSTALL =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| &nbsp;&nbsp;8 =
-+-<br> &nbsp;Makefile.util.def =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| =
-&nbsp;&nbsp;7 +<br> &nbsp;docs/grub.texi =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;| &nbsp;&nbsp;3 +-<br> &nbsp;grub-core/Makefile.core.def =
-&nbsp;| &nbsp;&nbsp;5 +<br> &nbsp;grub-core/fs/erofs.c =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| 984 =
-+++++++++++++++++++++++++++++++++++<br> &nbsp;grub-core/kern/misc.c =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| &nbsp;14 +<br> =
-&nbsp;include/grub/misc.h =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| &nbsp;&nbsp;1 =
-+<br> &nbsp;tests/erofs_test.in =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| &nbsp;20 +<br> =
-&nbsp;tests/util/grub-fs-tester.in | &nbsp;32 +-<br> &nbsp;10 files =
-changed, 1063 insertions(+), 12 deletions(-)<br> &nbsp;create mode =
-100644 grub-core/fs/erofs.c<br> &nbsp;create mode 100644 =
-tests/erofs_test.in<br>Interdiff against v7:<br>diff --git =
-a/grub-core/fs/erofs.c b/grub-core/fs/erofs.c<br>index =
-5b89b7924..13f92e71a 100644<br>--- a/grub-core/fs/erofs.c<br>+++ =
-b/grub-core/fs/erofs.c<br>@@ -101,6 +101,7 @@ struct =
-grub_erofs_inode_chunk_info<br> &nbsp;&nbsp;&nbsp;#define =
-EROFS_NULL_ADDR<span class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span><span class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span><span class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span>1<br> &nbsp;#define EROFS_NAME_LEN<span class=3D"Apple-tab-span" =
-style=3D"white-space:pre">	</span><span class=3D"Apple-tab-span" =
-style=3D"white-space:pre">	</span><span class=3D"Apple-tab-span" =
-style=3D"white-space:pre">	</span>255<br>+#define =
-EROFS_MIN_LOG2_BLOCK_SIZE<span class=3D"Apple-tab-span" =
-style=3D"white-space:pre">	</span>9<br> &nbsp;#define =
-EROFS_MAX_LOG2_BLOCK_SIZE<span class=3D"Apple-tab-span" =
-style=3D"white-space:pre">	</span>16<br> &nbsp;&nbsp;&nbsp;struct =
-grub_erofs_inode_chunk_index<br>@@ -558,7 +559,7 @@ erofs_iterate_dir =
-(grub_fshelp_node_t dir, grub_fshelp_iterate_dir_hook_t hook,<br> =
-&nbsp;<span class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span>goto not_found;<br> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nameoff =3D =
-grub_le_to_cpu16 (de-&gt;nameoff);<br>- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if =
-(nameoff &lt; sizeof (struct grub_erofs_dirent) || nameoff &gt; =
-maxsize)<br>+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (nameoff &lt; sizeof =
-(struct grub_erofs_dirent) || nameoff &gt;=3D maxsize)<br> &nbsp;<span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span>{<br> =
-&nbsp;<span class=3D"Apple-tab-span" style=3D"white-space:pre">	</span> =
-&nbsp;grub_error (GRUB_ERR_BAD_FS,<br> &nbsp;<span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span><span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"invalid nameoff %u @ inode %" =
-PRIuGRUB_UINT64_T,<br>@@ -587,11 +588,12 @@ erofs_iterate_dir =
-(grub_fshelp_node_t dir, grub_fshelp_iterate_dir_hook_t hook,<br> =
-&nbsp;<span class=3D"Apple-tab-span" style=3D"white-space:pre">	</span> =
-&nbsp;fdiro-&gt;inode_loaded =3D false;<br> &nbsp;&nbsp;&nbsp;<span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span> =
-&nbsp;nameoff =3D grub_le_to_cpu16 (de-&gt;nameoff);<br>-<span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span> &nbsp;if =
-(nameoff &lt; sizeof (struct grub_erofs_dirent) || nameoff &gt; =
-maxsize)<br>+<span class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span> &nbsp;if (nameoff &lt; sizeof (struct grub_erofs_dirent) || =
-nameoff &gt;=3D maxsize)<br> &nbsp;<span class=3D"Apple-tab-span" =
-style=3D"white-space:pre">	</span> &nbsp;&nbsp;&nbsp;{<br> =
-&nbsp;<span class=3D"Apple-tab-span" style=3D"white-space:pre">	</span> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;grub_error (GRUB_ERR_BAD_FS,<br> =
-&nbsp;<span class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span><span class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span><span class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span> &nbsp;"invalid nameoff %u @ inode %" PRIuGRUB_UINT64_T,<br> =
-&nbsp;<span class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span><span class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span><span class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span> &nbsp;nameoff, dir-&gt;ino);<br>+<span class=3D"Apple-tab-span" =
-style=3D"white-space:pre">	</span> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;grub_free (fdiro);<br> &nbsp;<span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;goto not_found;<br> &nbsp;<span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span> =
-&nbsp;&nbsp;&nbsp;}<br> &nbsp;@@ -607,6 +609,7 @@ erofs_iterate_dir =
-(grub_fshelp_node_t dir, grub_fshelp_iterate_dir_hook_t hook,<br> =
-&nbsp;<span class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span><span class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span><span class=3D"Apple-tab-span" style=3D"white-space:pre">	=
-</span> &nbsp;"invalid de_namelen %" PRIuGRUB_SIZE<br> &nbsp;<span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span><span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span><span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span> &nbsp;" =
-@ inode %" PRIuGRUB_UINT64_T,<br> &nbsp;<span class=3D"Apple-tab-span" =
-style=3D"white-space:pre">	</span><span class=3D"Apple-tab-span" =
-style=3D"white-space:pre">	</span><span class=3D"Apple-tab-span" =
-style=3D"white-space:pre">	</span> &nbsp;de_namelen, =
-dir-&gt;ino);<br>+<span class=3D"Apple-tab-span" =
-style=3D"white-space:pre">	</span> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;grub_free (fdiro);<br> &nbsp;<span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;goto not_found;<br> &nbsp;<span =
-class=3D"Apple-tab-span" style=3D"white-space:pre">	</span> =
-&nbsp;&nbsp;&nbsp;}<br> &nbsp;@@ -700,6 +703,7 @@ erofs_mount =
-(grub_disk_t disk, bool read_root)<br> &nbsp;&nbsp;&nbsp;if (err !=3D =
-GRUB_ERR_NONE)<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return NULL;<br> =
-&nbsp;&nbsp;&nbsp;if (sb.magic !=3D grub_cpu_to_le32_compile_time =
-(EROFS_MAGIC) ||<br>+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;grub_le_to_cpu32 =
-(sb.log2_blksz) &lt; EROFS_MIN_LOG2_BLOCK_SIZE ||<br> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;grub_le_to_cpu32 =
-(sb.log2_blksz) &gt; EROFS_MAX_LOG2_BLOCK_SIZE)<br> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;grub_error (GRUB_ERR_BAD_FS, =
-"not a valid erofs filesystem");<br>diff --git a/grub-core/kern/misc.c =
-b/grub-core/kern/misc.c<br>index ecb27fa5a..67240d64d 100644<br>--- =
-a/grub-core/kern/misc.c<br>+++ b/grub-core/kern/misc.c<br>@@ -602,7 =
-+602,7 @@ grub_strnlen (const char *s, grub_size_t n)<br> =
-&nbsp;&nbsp;&nbsp;if (n =3D=3D 0)<br> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 0;<br> &nbsp;- &nbsp;while (*p =
-&amp;&amp; n--)<br>+ &nbsp;while (n-- &amp;&amp; *p)<br> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;p++;<br> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return p - =
-s;<br></blockquote></div></div></blockquote></div><br></div></body></html>=
-
---Apple-Mail=_5A518C8B-79EC-4576-947D-5386ECD46277--
-
-
---===============8669524347792875251==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============8669524347792875251==--
-
+T24gMjcvMDQvMjAyNCBhdCAwODozMiwgR2xlbm4gV2FzaGJ1cm4gd3JvdGU6Cj4gT24gRnJpLCAx
+OSBKYW4gMjAyNCAxMToyODo1NSArMDEwMAo+IFBhc2NhbCBIYW1ib3VyZyA8cGFzY2FsQHBsb3Vm
+LmZyLmV1Lm9yZz4gd3JvdGU6Cj4gCj4+IEdSVUIgZG9jdW1lbnRhdGlvbiBzdGF0ZXM6Cj4+Cj4+
+ICdHUlVCX09TX1BST0JFUl9TS0lQX0xJU1QnCj4+ICAgIExpc3Qgb2Ygc3BhY2Utc2VwYXJhdGVk
+IEZTIFVVSURzIG9mIGZpbGVzeXN0ZW1zIHRvIGJlIGlnbm9yZWQgZnJvbQo+PiAgICBvcy1wcm9i
+ZXIgb3V0cHV0LiBGb3IgZWZpIGNoYWlubG9hZGVycyBpdCdzIDxVVUlEPkA8RUZJIEZJTEU+Cj4+
+Cj4+IEJ1dCB0aGUgYWN0dWFsIGJlaGF2aW91ciBkb2VzIG5vdCBtYXRjaCB0aGlzIGRlc2NyaXB0
+aW9uLiBTZXR0aW5nCj4+Cj4+ICAgIEdSVUJfT1NfUFJPQkVSX1NLSVBfTElTVD0iPFVVSUQ+Igo+
+Pgo+PiBkb2VzIG5vdCBpZ25vcmUgbm9uLUVGSSBib290IGxvYWRlcnMgZGV0ZWN0ZWQgb24gZmls
+ZXN5c3RlbSA8VVVJRD4uCj4+IEluIG9yZGVyIHRvIHNraXAgbm9uLUVGSSBib290IGxvYWRlcnMs
+IHlvdSBtdXN0IHNldAo+Pgo+PiAgICBHUlVCX09TX1BST0JFUl9TS0lQX0xJU1Q9IjxVVUlEPkA8
+REVWSUNFPiIKPj4KPj4gd2hpY2ggaXMgYm90aCBhYnN1cmQgKFVVSUQgYW5kIGRldmljZSBhcmUg
+cmVkdW5kYW50KSBhbmQgd3JvbmcKPj4gKGRldmljZSBuYW1lcyBzdWNoIGFzIC9kZXYvc2QqIG1h
+eSBub3QgYmUgcGVyc2lzdGVudCBhY3Jvc3MgYm9vdHMpLgo+Pgo+PiBUaGlzIHBhdGNoIGZpeGVz
+IHRoZSBkZXRlY3Rpb24gb2YgIkA8RUZJIEZJTEU+IiBpbiB0aGUgZGV2aWNlIHN0cmluZwo+PiBy
+ZXBvcnRlZCBieSBvcy1wcm9iZXIuCj4+Cj4+IEZpeGVzOiA1NWU3MDZjOSAoQWRkIEdSVUJfT1Nf
+UFJPQkVSX1NLSVBfTElTVCB0byBzZWxlY3RpdmVseSBza2lwcGluZyBzeXN0ZW1zKQo+Pgo+PiBO
+b3RlOiB0aGUgVVVJRCBtYXRjaGluZyByZWdleCB1c2VzIHdvcmQgYm91bmRhcmllcyAnXGInIGJ1
+dCAnQCcgaXMKPj4gbm90IGEgd29yZCBjaGFyYWN0ZXIuIEFzIGEgY29uc2VxdWVuY2UsIHNldHRp
+bmcKPj4KPj4gICAgR1JVQl9PU19QUk9CRVJfU0tJUF9MSVNUPSI8VVVJRD5APEFOWVRISU5HPiIK
+Pj4KPj4gd2lsbCBpZ25vcmUgbm9uLUVGSSBib290IGxvYWRlcnMgZGV0ZWN0ZWQgb24gZmlsZXN5
+c3RlbSA8VVVJRD4gZXZlbgo+PiB0aG91Z2ggdGhlIGdvYWwgaXMgdG8gaWdub3JlIGEgZ2l2ZW4g
+RUZJIGJvb3QgbG9hZGVyIG9ubHkuCj4+IEhvd2V2ZXIgSSB0aGluayB0aGlzIGlzIGRlc2lyYWJs
+ZSB0byBwcmVzZXJ2ZSB0aGUgYmVoYXZpb3VyIG9mCj4+IGV4aXN0aW5nIHNldHVwcyB3aGljaCB1
+c2UgR1JVQl9PU19QUk9CRVJfU0tJUF9MSVNUPSI8VVVJRD5APERFVklDRT4iLgoKQWRkaXRpb25h
+bGx5LCAnLScgbWF5IGJlIHByZXNlbnQgaW4gVVVJRHMgYW5kIGlzIG5vdCBhIHdvcmQgY2hhcmFj
+dGVyIAplaXRoZXIsIHNvIHRoZSByZWdleCBtYXkgYWxzbyBtYXRjaCBVVUlEIHN1YnN0cmluZ3Mg
+aW5zdGVhZCBvZiB3aG9sZSAKVVVJRHMgb25seS4gRm9yIGV4YW1wbGUgYSBGQVQgVVVJRCBtYXkg
+bWF0Y2ggYW4gZXh0NCBVVUlEIHN1YnN0cmluZy4KCj4gSXQgd291bGQgYmUgZ29vZCB0byBoYXZl
+IHRoaXMgaW4gYSBjb21tZW50IGluIGFuIGFwcHJvcHJpYXRlIHBsYWNlIGluCj4gdGhlIGNvZGUu
+IEkga25vdyBvZiBubyBjb21wbGFpbnRzIGFib3V0IHRoaXMsCgpJIGZvdW5kIHRoZXNlIGluIGdy
+dWIgbGlzdHM6CjxodHRwczovL2xpc3RzLmdudS5vcmcvYXJjaGl2ZS9odG1sL2hlbHAtZ3J1Yi8y
+MDE4LTExL21zZzAwMDA1Lmh0bWw+CjxodHRwczovL2xpc3RzLmdudS5vcmcvYXJjaGl2ZS9odG1s
+L2J1Zy1ncnViLzIwMjItMTIvbXNnMDAwMDIuaHRtbD4KCkFuZCBpbiBhIGZldyBmb3J1bSB0aHJl
+YWRzOgo8aHR0cHM6Ly93d3cubGludXhxdWVzdGlvbnMub3JnL3F1ZXN0aW9ucy9saW51eC1kZXNr
+dG9wLTc0L3NvbHZlZC1ncnViLWRldGVjdGluZy0yLXdpbmRvd3MxMC1vbmx5LW9uZS1yZWFsbHkt
+d29ya3MtNDE3NTY3ODk5OC8+CjxodHRwczovL2ZvcnVtLm1hbmphcm8ub3JnL3QvYWZ0ZXItaW5z
+dGFsbGluZy1tYW5qYXJvLXhmY2UtdGhlcmUtYXJlLXR3by1vcHRpb25zLWZvci1ib290LWluLW15
+LXVlZmktb25lLWlzLXVlZmktb3MtYW5kLWFub3RoZXItb25lLWlzLW15LXNzZC13aGljaC1vbmUt
+c2hvdWxkLWktY2hvb3NlLzEyNTkyLzE1Pgo8aHR0cHM6Ly9iYnMuYXJjaGxpbnV4Lm9yZy92aWV3
+dG9waWMucGhwP3BpZD0yMDc1NjkxI3AyMDc1NjkxPgo8aHR0cHM6Ly9zdXBlcnVzZXIuY29tL3F1
+ZXN0aW9ucy8yMzc1NjUvaG93LXRvLWhpZGUtcmVjb3ZlcnktcGFydGl0aW9uLWZyb20tZ3J1YjI+
+CjxodHRwczovL2Fza3VidW50dS5jb20vcXVlc3Rpb25zLzQ1MzAzOC91cGRhdGUtZ3J1Yi1pZ25v
+cmluZy1zb21lLW9wdGlvbnMtaW4tZXRjLWRlZmF1bHQtZ3J1Yj4KCkkgZ3Vlc3Mgc29tZSBwZW9w
+bGUgaGF2ZSBjb21lIHRvIGJlbGlldmUgdGhlIGN1cnJlbnQgYmVoYXZpb3VyIGlzIApub3JtYWws
+IGZvciBleGFtcGxlIAo8aHR0cHM6Ly93aWtpLnBob2Jvcy1uZXQuZnIvZG9rdS5waHAvc3lzYWRt
+aW4vZ3J1YjIvc3VwcHJpbWVyX29wdGlvbnNfZGVtYXJyYWdlPgoKPiBidXQgSSB0aGluayBpdCB3
+b3VsZCBiZQo+IGdvb2QgdG8gd29yayBvbiB0cmFuc2l0aW9uaW5nIHRvIHdoYXQgc2hvdWxkIGJl
+IGRvbmUuCgpXaGF0IGlzIHRoZSAiY29ycmVjdCBiZWhhdmlvciIgcmVnYXJkaW5nIGl0ZW1zIGNv
+bnRhaW5pbmcgJ0AnID8KSXMgaXQgYWNjZXB0YWJsZSB0aGF0ICI8VVVJRD5APEVGSVBBVEg+IiBz
+a2lwcyBub24tRUZJIGJvb3QgbG9hZGVycywgYXMgCmltcGxlbWVudGVkIGJ5IHRoaXMgcGF0Y2gg
+PwpPciBzaG91bGQgb25seSAiPFVVSUQ+IiBhbmQgIjxVVUlEPkAvZGV2LyoiIHNraXAgbm9uLUVG
+SSBib290IGxvYWRlcnMgPwoKSXMgaXMgYWNjZXB0YWJsZSB0byBza2lwIGEgYm9vdCBsb2FkZXIg
+aWYgaXRzIFVVSUQgaXMgb25seSBhIHN1YnN0cmluZyAKb2YgYSBVVUlEIGluIEdSVUJfT1NfUFJP
+QkVSX1NLSVBfTElTVCAod2hpY2ggaXMgaGlnaGx5IHVubGlrZWx5KSA/Cgo+IFBlcmhhcHMgdGhl
+Cj4gY29ycmVjdCBiZWhhdmlvciBzaG91bGQgYmUgYXZhaWxhYmxlIHdpdGggYSBlbnZ2YXIgYW5k
+IHdhaXQgYSBmdWxsCj4gcmVsZWFzZSB0byB0byBlbmFibGUgYnkgZGVmYXVsdCBnaXZpbmcgcGVv
+cGxlIHRpbWUgdG8gdHJhbnNpdGlvbi4KCldoYXQgZG8geW91IG1lYW4gYnkgImF2YWlsYWJsZSB3
+aXRoIGEgZW52dmFyIiA/Ci0gRGVmaW5lIGEgbmV3IHZhcmlhYmxlIHN1Y2ggYXMgR1JVQl9PU19Q
+Uk9CRVJfVVVJRF9TS0lQX0xJU1Qgd2hvc2UgCnByb2Nlc3NpbmcgaW1wbGVtZW50cyB0aGUgY29y
+cmVjdCBiZWhhdmlvdXIgYW5kIHByZXNlcnZlIApHUlVCX09TX1BST0JFUl9TS0lQX0xJU1QgY3Vy
+cmVudCBwcm9jZXNzaW5nID8KLSBEZWZpbmUgYSBuZXcgdmFyaWFibGUgc3VjaCBhcyBHUlVCX09T
+X1BST0JFUl9TS0lQX0xJU1RfRklYIHdob3NlIHZhbHVlIAphZmZlY3RzIHRoZSBwcm9jZXNzaW5n
+IG9mIEdSVUJfT1NfUFJPQkVSX1NLSVBfTElTVCA/Ci0gU29tZXRoaW5nIGVsc2UgPwoKPj4gU2ln
+bmVkLW9mZi1ieTogUGFzY2FsIEhhbWJvdXJnIDxwYXNjYWxAcGxvdWYuZnIuZXUub3JnPgo+PiAt
+LS0KPj4gICB1dGlsL2dydWIuZC8zMF9vcy1wcm9iZXIuaW4gfCAyICstCj4+ICAgMSBmaWxlIGNo
+YW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCj4+Cj4+IGRpZmYgLS1naXQgYS91
+dGlsL2dydWIuZC8zMF9vcy1wcm9iZXIuaW4gYi91dGlsL2dydWIuZC8zMF9vcy1wcm9iZXIuaW4K
+Pj4gaW5kZXggZTllMjE3MjA4Li5hMjRjMDEzMzQgMTAwNjQ0Cj4+IC0tLSBhL3V0aWwvZ3J1Yi5k
+LzMwX29zLXByb2Jlci5pbgo+PiArKysgYi91dGlsL2dydWIuZC8zMF9vcy1wcm9iZXIuaW4KPj4g
+QEAgLTEyNSw3ICsxMjUsNyBAQCBmb3IgT1MgaW4gJHtPU1BST0JFRH0gOyBkbwo+PiAgICAgaWYg
+VVVJRD0iYCR7Z3J1Yl9wcm9iZX0gLS10YXJnZXQ9ZnNfdXVpZCAtLWRldmljZSAke0RFVklDRSVA
+Kn1gIjsgdGhlbgo+PiAgICAgICBFWFBVVUlEPSIkVVVJRCIKPj4gICAKPj4gLSAgICBpZiBbIHgi
+JHtERVZJQ0UjKkB9IiAhPSB4IF0gOyB0aGVuCj4+ICsgICAgaWYgWyB4IiR7REVWSUNFJUAqfSIg
+IT0geCIke0RFVklDRX0iIF0gOyB0aGVuCj4+ICAgICAgICAgRVhQVVVJRD0iJHtFWFBVVUlEfUAk
+e0RFVklDRSMqQH0iCj4+ICAgICAgIGZpCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5v
+cmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
