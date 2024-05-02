@@ -4,50 +4,46 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id A72E0C4345F
-	for <grub-devel@archiver.kernel.org>; Thu,  2 May 2024 06:50:18 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id E5EEBC4345F
+	for <grub-devel@archiver.kernel.org>; Thu,  2 May 2024 07:02:39 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1s2QGX-0006ii-US; Thu, 02 May 2024 02:50:02 -0400
+	id 1s2QSS-0002P4-0v; Thu, 02 May 2024 03:02:22 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhaoyifan@sjtu.edu.cn>)
- id 1s2QGV-0006i3-9n
- for grub-devel@gnu.org; Thu, 02 May 2024 02:49:59 -0400
-Received: from [202.120.2.232] (helo=smtp232.sjtu.edu.cn)
+ id 1s2QSK-0002Nb-Bc
+ for grub-devel@gnu.org; Thu, 02 May 2024 03:02:13 -0400
+Received: from smtp232.sjtu.edu.cn ([202.120.2.232])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhaoyifan@sjtu.edu.cn>)
- id 1s2QGR-0006zT-3t
- for grub-devel@gnu.org; Thu, 02 May 2024 02:49:59 -0400
+ id 1s2QSG-0000xq-NV
+ for grub-devel@gnu.org; Thu, 02 May 2024 03:02:12 -0400
 Received: from proxy188.sjtu.edu.cn (smtp188.sjtu.edu.cn [202.120.2.188])
- by smtp232.sjtu.edu.cn (Postfix) with ESMTPS id 26A621009C322;
- Thu,  2 May 2024 14:49:36 +0800 (CST)
-Received: from [192.168.25.134] (unknown [202.120.40.82])
- by proxy188.sjtu.edu.cn (Postfix) with ESMTPSA id A955E37C987;
- Thu,  2 May 2024 14:49:32 +0800 (CST)
-Message-ID: <64d5a5e9-7423-43ab-850e-86167d93b33f@sjtu.edu.cn>
-Date: Thu, 2 May 2024 14:49:32 +0800
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 0/2] Introduce EROFS support
-To: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org
-References: <20240424093019.1865982-1-zhaoyifan@sjtu.edu.cn>
- <56689f82-be73-43cb-b1bb-68fea1b54715@linux.alibaba.com>
- <95E37BF5-643F-40C8-9E21-09C995D3E9B6@axtens.net>
-Content-Language: en-US
-Cc: zhaoyifan@sjtu.edu.cn, Gao Xiang <hsiangkao@linux.alibaba.com>
+ by smtp232.sjtu.edu.cn (Postfix) with ESMTPS id DBE6810080660;
+ Thu,  2 May 2024 15:01:51 +0800 (CST)
+Received: from zhaoyf.ipads-lab.se.sjtu.edu.cn (unknown [202.120.40.82])
+ by proxy188.sjtu.edu.cn (Postfix) with ESMTPSA id C786837C987;
+ Thu,  2 May 2024 15:01:44 +0800 (CST)
 From: Yifan Zhao <zhaoyifan@sjtu.edu.cn>
-In-Reply-To: <95E37BF5-643F-40C8-9E21-09C995D3E9B6@axtens.net>
-X-Host-Lookup-Failed: Reverse DNS lookup failed for 202.120.2.232 (deferred)
+To: phcoder@gmail.com, dja@axtens.net, development@efficientek.com,
+ dkiper@net-space.pl
+Cc: grub-devel@gnu.org,
+	hsiangkao@linux.alibaba.com,
+	zhaoyifan@sjtu.edu.cn
+Subject: [PATCH v10 0/2] Introduce EROFS support
+Date: Thu,  2 May 2024 15:01:37 +0800
+Message-ID: <20240502070142.1189226-1-zhaoyifan@sjtu.edu.cn>
+X-Mailer: git-send-email 2.45.0
+MIME-Version: 1.0
 Received-SPF: pass client-ip=202.120.2.232; envelope-from=zhaoyifan@sjtu.edu.cn;
  helo=smtp232.sjtu.edu.cn
-X-Spam_score_int: 4
-X-Spam_score: 0.4
+X-Spam_score_int: -3
+X-Spam_score: -0.4
 X-Spam_bar: /
-X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, HTML_MESSAGE=0.001,
- RCVD_IN_SORBS_WEB=1.5, RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_SORBS_WEB=1.5,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -61,460 +57,253 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============2407274937218868281=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-This is a multi-part message in MIME format.
---===============2407274937218868281==
-Content-Type: multipart/alternative;
- boundary="------------qm05pERapkhuARXdyBepsNK4"
-Content-Language: en-US
-
-This is a multi-part message in MIME format.
---------------qm05pERapkhuARXdyBepsNK4
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-
-
-On 5/1/24 9:22 PM, Daniel Axtens wrote:
-> Hi,
->
->>
->> Could you help have another look at this latest version?
->> Is it ready for merging (Yifan has been working on for almost one year
->> in his leisure time) so that kernel/initrd can be loaded then..
->> Any comment would be much helpful.
->>
->
-> I am doing this in my leisure time too - I appreciate your patience 
-> and sorry it’s taking a while!
->
-> Thanks for the new version. I can confirm that I no longer see the 
-> ASAN issues I identified on v9.
-Your testing effort is very important for this patchset. Thank you for 
-your contribution!
->
-> I had one other “maybe” finding. There’s a potentially very large 
-> allocation in the symlink code:
->
-> +  if (grub_add (erofs_inode_file_size (node), 1, &sz))
-> +    {
-> +      grub_error (GRUB_ERR_OUT_OF_RANGE, N_ ("overflow is detected"));
-> +      return NULL;
-> +    }
-> +
-> +  symlink = grub_malloc (sz);
-> +  if (!symlink)
-> +    return NULL;
->
-> I don’t know if this is actually wrong or if the filesystem spec 
-> permits the size here to be very large. At any rate if the memory 
-> allocation cannot be satisfied the grub allocator will return NULL 
-> which you catch correctly. I’m not sure if this needs any change, but 
-> I wanted to bring it to your attention anyway just in case.
-
-I believe your suggestion is reasonable. Currently, we are relying on 
-the failure of malloc to catch overly large (potentially malicious) 
-symlink sizes, which is not an elegant solution.
-
-In the next version, we will introduce a maximum PATH_LEN (such as 
-4096), and will produce an error when the symlink is too long.
-
->
-> I found no crash issues in the fuzzers not running ASAN. In total, 
-> there were over 14 billion executions of a basic fuzz harness over 
-> about 7 days. I’m rerunning the fuzzers with the new build but I don’t 
-> expect anything will pop up.
->
-> Congratulations, as far as I can tell, your filesystem implementation 
-> is one of the most safe against arbitrary input in all of grub.
-
-Thank you once again for your time and contribution!
-
-
-Kind regards,
-
-Yifan Zhao
-
->
-> For this series:
-> Tested-by: Daniel Axtens <dja@axtens.net> # fuzz testing only
->
-> Kind regards,
-> Daniel
->
->> Thanks,
->> Gao Xiang
->>
->>> Yifan Zhao (2):
->>>   fs/erofs: Add support for EROFS
->>>   fs/erofs: Add tests for EROFS in grub-fs-tester
->>>  .gitignore                   |   1 +
->>>  INSTALL                      |   8 +-
->>>  Makefile.util.def            |   7 +
->>>  docs/grub.texi               |   3 +-
->>>  grub-core/Makefile.core.def  |   5 +
->>>  grub-core/fs/erofs.c         | 984 +++++++++++++++++++++++++++++++++++
->>>  grub-core/kern/misc.c        |  14 +
->>>  include/grub/misc.h          |   1 +
->>>  tests/erofs_test.in          |  20 +
->>>  tests/util/grub-fs-tester.in |  32 +-
->>>  10 files changed, 1063 insertions(+), 12 deletions(-)
->>>  create mode 100644 grub-core/fs/erofs.c
->>>  create mode 100644 tests/erofs_test.in
->>> Interdiff against v7:
->>> diff --git a/grub-core/fs/erofs.c b/grub-core/fs/erofs.c
->>> index 5b89b7924..13f92e71a 100644
->>> --- a/grub-core/fs/erofs.c
->>> +++ b/grub-core/fs/erofs.c
->>> @@ -101,6 +101,7 @@ struct grub_erofs_inode_chunk_info
->>>    #define EROFS_NULL_ADDR1
->>>  #define EROFS_NAME_LEN255
->>> +#define EROFS_MIN_LOG2_BLOCK_SIZE9
->>>  #define EROFS_MAX_LOG2_BLOCK_SIZE16
->>>    struct grub_erofs_inode_chunk_index
->>> @@ -558,7 +559,7 @@ erofs_iterate_dir (grub_fshelp_node_t dir, 
->>> grub_fshelp_iterate_dir_hook_t hook,
->>> goto not_found;
->>>          nameoff = grub_le_to_cpu16 (de->nameoff);
->>> -      if (nameoff < sizeof (struct grub_erofs_dirent) || nameoff > 
->>> maxsize)
->>> +      if (nameoff < sizeof (struct grub_erofs_dirent) || nameoff >= 
->>> maxsize)
->>> {
->>>  grub_error (GRUB_ERR_BAD_FS,
->>>      "invalid nameoff %u @ inode %" PRIuGRUB_UINT64_T,
->>> @@ -587,11 +588,12 @@ erofs_iterate_dir (grub_fshelp_node_t dir, 
->>> grub_fshelp_iterate_dir_hook_t hook,
->>>  fdiro->inode_loaded = false;
->>>  nameoff = grub_le_to_cpu16 (de->nameoff);
->>> - if (nameoff < sizeof (struct grub_erofs_dirent) || nameoff > maxsize)
->>> + if (nameoff < sizeof (struct grub_erofs_dirent) || nameoff >= maxsize)
->>>    {
->>>      grub_error (GRUB_ERR_BAD_FS,
->>>  "invalid nameoff %u @ inode %" PRIuGRUB_UINT64_T,
->>>  nameoff, dir->ino);
->>> +     grub_free (fdiro);
->>>      goto not_found;
->>>    }
->>>  @@ -607,6 +609,7 @@ erofs_iterate_dir (grub_fshelp_node_t dir, 
->>> grub_fshelp_iterate_dir_hook_t hook,
->>>  "invalid de_namelen %" PRIuGRUB_SIZE
->>>  " @ inode %" PRIuGRUB_UINT64_T,
->>>  de_namelen, dir->ino);
->>> +     grub_free (fdiro);
->>>      goto not_found;
->>>    }
->>>  @@ -700,6 +703,7 @@ erofs_mount (grub_disk_t disk, bool read_root)
->>>    if (err != GRUB_ERR_NONE)
->>>      return NULL;
->>>    if (sb.magic != grub_cpu_to_le32_compile_time (EROFS_MAGIC) ||
->>> +      grub_le_to_cpu32 (sb.log2_blksz) < EROFS_MIN_LOG2_BLOCK_SIZE ||
->>>        grub_le_to_cpu32 (sb.log2_blksz) > EROFS_MAX_LOG2_BLOCK_SIZE)
->>>      {
->>>        grub_error (GRUB_ERR_BAD_FS, "not a valid erofs filesystem");
->>> diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
->>> index ecb27fa5a..67240d64d 100644
->>> --- a/grub-core/kern/misc.c
->>> +++ b/grub-core/kern/misc.c
->>> @@ -602,7 +602,7 @@ grub_strnlen (const char *s, grub_size_t n)
->>>    if (n == 0)
->>>      return 0;
->>>  -  while (*p && n--)
->>> +  while (n-- && *p)
->>>      p++;
->>>      return p - s;
->
---------------qm05pERapkhuARXdyBepsNK4
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  </head>
-  <body>
-    <p><br>
-    </p>
-    <div class="moz-cite-prefix">On 5/1/24 9:22 PM, Daniel Axtens wrote:<br>
-    </div>
-    <blockquote type="cite"
-      cite="mid:95E37BF5-643F-40C8-9E21-09C995D3E9B6@axtens.net">
-      <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-      Hi,
-      <div><br>
-      </div>
-      <div>
-        <div>
-          <blockquote type="cite">
-            <div>
-              <div><br>
-                Could you help have another look at this latest version?<br>
-                Is it ready for merging (Yifan has been working on for
-                almost one year<br>
-                in his leisure time) so that kernel/initrd can be loaded
-                then..<br>
-                Any comment would be much helpful.<br>
-                <br>
-              </div>
-            </div>
-          </blockquote>
-          <div><br>
-          </div>
-          <div>I am doing this in my leisure time too - I appreciate
-            your patience and sorry it’s taking a while!</div>
-          <div><br>
-          </div>
-          <div>Thanks for the new version. I can confirm that I no
-            longer see the ASAN issues I identified on v9.</div>
-        </div>
-      </div>
-    </blockquote>
-    Your testing effort is very important for this patchset. Thank you
-    for your contribution!<br>
-    <blockquote type="cite"
-      cite="mid:95E37BF5-643F-40C8-9E21-09C995D3E9B6@axtens.net">
-      <div>
-        <div>
-          <div><br>
-          </div>
-          <div>I had one other “maybe” finding. There’s a potentially
-            very large allocation in the symlink code:</div>
-          <div><br>
-          </div>
-          <div>
-            <div>+  if (grub_add (erofs_inode_file_size (node), 1,
-              &amp;sz))</div>
-            <div>+    {</div>
-            <div>+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_ ("overflow
-              is detected"));</div>
-            <div>+      return NULL;</div>
-            <div>+    }</div>
-            <div>+</div>
-            <div>+  symlink = grub_malloc (sz);</div>
-            <div>+  if (!symlink)</div>
-            <div>+    return NULL;</div>
-          </div>
-          <div><br>
-          </div>
-          <div>I don’t know if this is actually wrong or if the
-            filesystem spec permits the size here to be very large. At
-            any rate if the memory allocation cannot be satisfied the
-            grub allocator will return NULL which you catch correctly.
-            I’m not sure if this needs any change, but I wanted to bring
-            it to your attention anyway just in case.</div>
-        </div>
-      </div>
-    </blockquote>
-    <p>I believe your suggestion is reasonable. Currently, we are
-      relying on the failure of malloc to catch overly large
-      (potentially malicious) symlink sizes, which is not an elegant
-      solution.</p>
-    <p>In the next version, we will introduce a maximum PATH_LEN (such
-      as 4096), and will produce an error when the symlink is too long.<br>
-    </p>
-    <blockquote type="cite"
-      cite="mid:95E37BF5-643F-40C8-9E21-09C995D3E9B6@axtens.net">
-      <div>
-        <div>
-          <div><br>
-          </div>
-          <div>I found no crash issues in the fuzzers not running ASAN.
-            In total, there were over 14 billion executions of a basic
-            fuzz harness over about 7 days. I’m rerunning the fuzzers
-            with the new build but I don’t expect anything will pop up.</div>
-          <div><br>
-          </div>
-          <div>Congratulations, as far as I can tell, your filesystem
-            implementation is one of the most safe against arbitrary
-            input in all of grub.</div>
-        </div>
-      </div>
-    </blockquote>
-    <p>Thank you once again for your time and contribution!</p>
-    <p><br>
-    </p>
-    <p>Kind regards,<br>
-    </p>
-    <p>Yifan Zhao</p>
-    <blockquote type="cite"
-      cite="mid:95E37BF5-643F-40C8-9E21-09C995D3E9B6@axtens.net">
-      <div>
-        <div>
-          <div><br>
-          </div>
-          <div>For this series:</div>
-          <div>Tested-by: Daniel Axtens &lt;<a
-              href="mailto:dja@axtens.net" moz-do-not-send="true"
-              class="moz-txt-link-freetext">dja@axtens.net</a>&gt; #
-            fuzz testing only</div>
-          <div><br>
-          </div>
-          <div>Kind regards,</div>
-          <div>Daniel</div>
-          <br>
-          <blockquote type="cite">
-            <div>
-              <div>Thanks,<br>
-                Gao Xiang<br>
-                <br>
-                <blockquote type="cite">Yifan Zhao (2):<br>
-                    fs/erofs: Add support for EROFS<br>
-                    fs/erofs: Add tests for EROFS in grub-fs-tester<br>
-                   .gitignore                   |   1 +<br>
-                   INSTALL                      |   8 +-<br>
-                   Makefile.util.def            |   7 +<br>
-                   docs/grub.texi               |   3 +-<br>
-                   grub-core/Makefile.core.def  |   5 +<br>
-                   grub-core/fs/erofs.c         | 984
-                  +++++++++++++++++++++++++++++++++++<br>
-                   grub-core/kern/misc.c        |  14 +<br>
-                   include/grub/misc.h          |   1 +<br>
-                   tests/erofs_test.in          |  20 +<br>
-                   tests/util/grub-fs-tester.in |  32 +-<br>
-                   10 files changed, 1063 insertions(+), 12 deletions(-)<br>
-                   create mode 100644 grub-core/fs/erofs.c<br>
-                   create mode 100644 tests/erofs_test.in<br>
-                  Interdiff against v7:<br>
-                  diff --git a/grub-core/fs/erofs.c
-                  b/grub-core/fs/erofs.c<br>
-                  index 5b89b7924..13f92e71a 100644<br>
-                  --- a/grub-core/fs/erofs.c<br>
-                  +++ b/grub-core/fs/erofs.c<br>
-                  @@ -101,6 +101,7 @@ struct grub_erofs_inode_chunk_info<br>
-                     #define EROFS_NULL_ADDR<span class="Apple-tab-span"
-                  style="white-space:pre">	</span><span
-                  class="Apple-tab-span" style="white-space:pre">	</span><span
-                  class="Apple-tab-span" style="white-space:pre">	</span>1<br>
-                   #define EROFS_NAME_LEN<span class="Apple-tab-span"
-                  style="white-space:pre">	</span><span
-                  class="Apple-tab-span" style="white-space:pre">	</span><span
-                  class="Apple-tab-span" style="white-space:pre">	</span>255<br>
-                  +#define EROFS_MIN_LOG2_BLOCK_SIZE<span
-                  class="Apple-tab-span" style="white-space:pre">	</span>9<br>
-                   #define EROFS_MAX_LOG2_BLOCK_SIZE<span
-                  class="Apple-tab-span" style="white-space:pre">	</span>16<br>
-                     struct grub_erofs_inode_chunk_index<br>
-                  @@ -558,7 +559,7 @@ erofs_iterate_dir
-                  (grub_fshelp_node_t dir,
-                  grub_fshelp_iterate_dir_hook_t hook,<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span>goto
-                  not_found;<br>
-                           nameoff = grub_le_to_cpu16 (de-&gt;nameoff);<br>
-                  -      if (nameoff &lt; sizeof (struct
-                  grub_erofs_dirent) || nameoff &gt; maxsize)<br>
-                  +      if (nameoff &lt; sizeof (struct
-                  grub_erofs_dirent) || nameoff &gt;= maxsize)<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span>{<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span>
-                   grub_error (GRUB_ERR_BAD_FS,<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span><span
-                  class="Apple-tab-span" style="white-space:pre">	</span>
-                       "invalid nameoff %u @ inode %" PRIuGRUB_UINT64_T,<br>
-                  @@ -587,11 +588,12 @@ erofs_iterate_dir
-                  (grub_fshelp_node_t dir,
-                  grub_fshelp_iterate_dir_hook_t hook,<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span>
-                   fdiro-&gt;inode_loaded = false;<br>
-                     <span class="Apple-tab-span"
-                  style="white-space:pre">	</span>  nameoff =
-                  grub_le_to_cpu16 (de-&gt;nameoff);<br>
-                  -<span class="Apple-tab-span" style="white-space:pre">	</span>
-                   if (nameoff &lt; sizeof (struct grub_erofs_dirent) ||
-                  nameoff &gt; maxsize)<br>
-                  +<span class="Apple-tab-span" style="white-space:pre">	</span>
-                   if (nameoff &lt; sizeof (struct grub_erofs_dirent) ||
-                  nameoff &gt;= maxsize)<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span>
-                     {<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span>
-                       grub_error (GRUB_ERR_BAD_FS,<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span><span
-                  class="Apple-tab-span" style="white-space:pre">	</span><span
-                  class="Apple-tab-span" style="white-space:pre">	</span>
-                   "invalid nameoff %u @ inode %" PRIuGRUB_UINT64_T,<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span><span
-                  class="Apple-tab-span" style="white-space:pre">	</span><span
-                  class="Apple-tab-span" style="white-space:pre">	</span>
-                   nameoff, dir-&gt;ino);<br>
-                  +<span class="Apple-tab-span" style="white-space:pre">	</span>
-                       grub_free (fdiro);<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span>
-                       goto not_found;<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span>
-                     }<br>
-                   @@ -607,6 +609,7 @@ erofs_iterate_dir
-                  (grub_fshelp_node_t dir,
-                  grub_fshelp_iterate_dir_hook_t hook,<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span><span
-                  class="Apple-tab-span" style="white-space:pre">	</span><span
-                  class="Apple-tab-span" style="white-space:pre">	</span>
-                   "invalid de_namelen %" PRIuGRUB_SIZE<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span><span
-                  class="Apple-tab-span" style="white-space:pre">	</span><span
-                  class="Apple-tab-span" style="white-space:pre">	</span>
-                   " @ inode %" PRIuGRUB_UINT64_T,<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span><span
-                  class="Apple-tab-span" style="white-space:pre">	</span><span
-                  class="Apple-tab-span" style="white-space:pre">	</span>
-                   de_namelen, dir-&gt;ino);<br>
-                  +<span class="Apple-tab-span" style="white-space:pre">	</span>
-                       grub_free (fdiro);<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span>
-                       goto not_found;<br>
-                   <span class="Apple-tab-span" style="white-space:pre">	</span>
-                     }<br>
-                   @@ -700,6 +703,7 @@ erofs_mount (grub_disk_t disk,
-                  bool read_root)<br>
-                     if (err != GRUB_ERR_NONE)<br>
-                       return NULL;<br>
-                     if (sb.magic != grub_cpu_to_le32_compile_time
-                  (EROFS_MAGIC) ||<br>
-                  +      grub_le_to_cpu32 (sb.log2_blksz) &lt;
-                  EROFS_MIN_LOG2_BLOCK_SIZE ||<br>
-                         grub_le_to_cpu32 (sb.log2_blksz) &gt;
-                  EROFS_MAX_LOG2_BLOCK_SIZE)<br>
-                       {<br>
-                         grub_error (GRUB_ERR_BAD_FS, "not a valid erofs
-                  filesystem");<br>
-                  diff --git a/grub-core/kern/misc.c
-                  b/grub-core/kern/misc.c<br>
-                  index ecb27fa5a..67240d64d 100644<br>
-                  --- a/grub-core/kern/misc.c<br>
-                  +++ b/grub-core/kern/misc.c<br>
-                  @@ -602,7 +602,7 @@ grub_strnlen (const char *s,
-                  grub_size_t n)<br>
-                     if (n == 0)<br>
-                       return 0;<br>
-                   -  while (*p &amp;&amp; n--)<br>
-                  +  while (n-- &amp;&amp; *p)<br>
-                       p++;<br>
-                       return p - s;<br>
-                </blockquote>
-              </div>
-            </div>
-          </blockquote>
-        </div>
-        <br>
-      </div>
-    </blockquote>
-  </body>
-</html>
-
---------------qm05pERapkhuARXdyBepsNK4--
-
-
---===============2407274937218868281==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============2407274937218868281==--
-
+RVJPRlMgWzFdIGlzIGEgbGlnaHR3ZWlnaHQgcmVhZC1vbmx5IGZpbGVzeXN0ZW0gZGVzaWduZWQg
+Zm9yIHBlcmZvcm1hbmNlCndoaWNoIGhhcyBhbHJlYWR5IGJlZW4gc2hpcHBlZCBpbiBtb3N0IExp
+bnV4IGRpc3RyaWJ1dGlvbnMgYXMgd2VsbCBhcyB3aWRlbHkKdXNlZCBpbiBzZXZlcmFsIHNjZW5h
+cmlvcywgc3VjaCBhcyBBbmRyb2lkIHN5c3RlbSBwYXJ0aXRpb25zLCBjb250YWluZXIKaW1hZ2Vz
+LCBhbmQgcm9vdGZzIGZvciBlbWJlZGRlZCBkZXZpY2VzLgoKVGhpcyBwYXRjaCBicmluZ3MgRVJP
+RlMgdW5jb21wcmVzc2VkIHN1cHBvcnQgdG9nZXRoZXIgd2l0aCByZWxhdGVkIHRlc3RzLgpOb3cs
+IGl0J3MgcG9zc2libGUgdG8gYm9vdCBkaXJlY3RseSB0aHJvdWdoIEdSVUIgd2l0aCBhbiBFUk9G
+UyByb290ZnMuCgpFUk9GUyBjb21wcmVzc2VkIGZpbGVzIHdpbGwgYmUgc3VwcG9ydGVkIGxhdGVy
+IHNpbmNlIGl0IGhhcyBtb3JlIHdvcmsgdG8KcG9saXNoLgoKWzFdIGh0dHBzOi8vZXJvZnMuZG9j
+cy5rZXJuZWwub3JnCgpjaGFuZ2Vsb2cgc2luY2Ugdjk6Ci0gZml4IG92ZXJmbG93IGFuZCBzdHls
+ZSBpc3N1ZXMgYWNjb3JkaW5nIHRvIFNlcmJpbmVua28ncyByZXZpZXcgY29tbWVudHMKLSBhZGQg
+YSB1cHBlciBib3VuZCBmb3Igc3ltbGluayBsZW5ndGggYWNjb3JkaW5nIHRvIERhbmllbCdzIGFk
+dmljZQoKVGVzdGVkLWJ5IExpbmsgKENvbW1pdCAxKTogaHR0cHM6Ly9saXN0cy5nbnUub3JnL2Fy
+Y2hpdmUvaHRtbC9ncnViLWRldmVsLzIwMjQtMDUvbXNnMDAwMDEuaHRtbApSZXZpZXdlZC1ieSBM
+aW5rIChDb21taXQgMik6IGh0dHBzOi8vbGlzdHMuZ251Lm9yZy9hcmNoaXZlL2h0bWwvZ3J1Yi1k
+ZXZlbC8yMDI0LTA0L21zZzAwMTAxLmh0bWwKCllpZmFuIFpoYW8gKDIpOgogIGZzL2Vyb2ZzOiBB
+ZGQgc3VwcG9ydCBmb3IgRVJPRlMKICBmcy9lcm9mczogQWRkIHRlc3RzIGZvciBFUk9GUyBpbiBn
+cnViLWZzLXRlc3RlcgoKIC5naXRpZ25vcmUgICAgICAgICAgICAgICAgICAgfCAgICAxICsKIElO
+U1RBTEwgICAgICAgICAgICAgICAgICAgICAgfCAgICA4ICstCiBNYWtlZmlsZS51dGlsLmRlZiAg
+ICAgICAgICAgIHwgICAgNyArCiBkb2NzL2dydWIudGV4aSAgICAgICAgICAgICAgIHwgICAgMyAr
+LQogZ3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVmICB8ICAgIDUgKwogZ3J1Yi1jb3JlL2ZzL2Vy
+b2ZzLmMgICAgICAgICB8IDEwMDcgKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKwog
+dGVzdHMvZXJvZnNfdGVzdC5pbiAgICAgICAgICB8ICAgMjAgKwogdGVzdHMvdXRpbC9ncnViLWZz
+LXRlc3Rlci5pbiB8ICAgMzIgKy0KIDggZmlsZXMgY2hhbmdlZCwgMTA3MSBpbnNlcnRpb25zKCsp
+LCAxMiBkZWxldGlvbnMoLSkKIGNyZWF0ZSBtb2RlIDEwMDY0NCBncnViLWNvcmUvZnMvZXJvZnMu
+YwogY3JlYXRlIG1vZGUgMTAwNjQ0IHRlc3RzL2Vyb2ZzX3Rlc3QuaW4KCkludGVyZGlmZiBhZ2Fp
+bnN0IHY5OgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2ZzL2Vyb2ZzLmMgYi9ncnViLWNvcmUvZnMv
+ZXJvZnMuYwppbmRleCA5YzI2Nzg3OTYuLmI4MjIxMmIxNiAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3Jl
+L2ZzL2Vyb2ZzLmMKKysrIGIvZ3J1Yi1jb3JlL2ZzL2Vyb2ZzLmMKQEAgLTEwMSw2ICsxMDEsNyBA
+QCBzdHJ1Y3QgZ3J1Yl9lcm9mc19pbm9kZV9jaHVua19pbmZvCiAKICNkZWZpbmUgRVJPRlNfTlVM
+TF9BRERSCQkJMQogI2RlZmluZSBFUk9GU19OQU1FX0xFTgkJCTI1NQorI2RlZmluZSBFUk9GU19Q
+QVRIX0xFTgkJCTQwOTYKICNkZWZpbmUgRVJPRlNfTUlOX0xPRzJfQkxPQ0tfU0laRQk5CiAjZGVm
+aW5lIEVST0ZTX01BWF9MT0cyX0JMT0NLX1NJWkUJMTYKIApAQCAtMTYwLDYgKzE2MSwxMiBAQCBz
+dHJ1Y3QgZ3J1Yl9lcm9mc19pbm9kZV9leHRlbmRlZAogICBncnViX3VpbnQ4X3QgaV9yZXNlcnZl
+ZDJbMTZdOwogfSBHUlVCX1BBQ0tFRDsKIAordW5pb24gZ3J1Yl9lcm9mc19pbm9kZQoreworICBz
+dHJ1Y3QgZ3J1Yl9lcm9mc19pbm9kZV9jb21wYWN0IGM7CisgIHN0cnVjdCBncnViX2Vyb2ZzX2lu
+b2RlX2V4dGVuZGVkIGU7Cit9IEdSVUJfUEFDS0VEOworCiAjZGVmaW5lIEVST0ZTX0ZUX1VOS05P
+V04JMAogI2RlZmluZSBFUk9GU19GVF9SRUdfRklMRQkxCiAjZGVmaW5lIEVST0ZTX0ZUX0RJUgkJ
+MgpAQCAtMTk3LDcgKzIwNCw3IEBAIHN0cnVjdCBncnViX2Vyb2ZzX3hhdHRyX2lib2R5X2hlYWRl
+cgogc3RydWN0IGdydWJfZnNoZWxwX25vZGUKIHsKICAgc3RydWN0IGdydWJfZXJvZnNfZGF0YSAq
+ZGF0YTsKLSAgc3RydWN0IGdydWJfZXJvZnNfaW5vZGVfZXh0ZW5kZWQgaW5vZGU7CisgIHVuaW9u
+IGdydWJfZXJvZnNfaW5vZGUgaW5vZGU7CiAKICAgZ3J1Yl91aW50NjRfdCBpbm87CiAgIGdydWJf
+dWludDhfdCBpbm9kZV90eXBlOwpAQCAtMjM2LDI2ICsyNDMsMjcgQEAgZXJvZnNfaWxvYyAoZ3J1
+Yl9mc2hlbHBfbm9kZV90IG5vZGUpCiB7CiAgIHN0cnVjdCBncnViX2Vyb2ZzX3N1cGVyICpzYiA9
+ICZub2RlLT5kYXRhLT5zYjsKIAotICByZXR1cm4gKGdydWJfbGVfdG9fY3B1MzIgKHNiLT5tZXRh
+X2Jsa2FkZHIpIDw8IHNiLT5sb2cyX2Jsa3N6KSArIChub2RlLT5pbm8gPDwgRVJPRlNfSVNMT1RC
+SVRTKTsKKyAgcmV0dXJuICgoZ3J1Yl91aW50NjRfdCkgZ3J1Yl9sZV90b19jcHUzMiAoc2ItPm1l
+dGFfYmxrYWRkcikgPDwgc2ItPmxvZzJfYmxrc3opICsKKwkgKG5vZGUtPmlubyA8PCBFUk9GU19J
+U0xPVEJJVFMpOwogfQogCiBzdGF0aWMgZ3J1Yl9lcnJfdAogZXJvZnNfcmVhZF9pbm9kZSAoc3Ry
+dWN0IGdydWJfZXJvZnNfZGF0YSAqZGF0YSwgZ3J1Yl9mc2hlbHBfbm9kZV90IG5vZGUpCiB7Ci0g
+IHN0cnVjdCBncnViX2Vyb2ZzX2lub2RlX2NvbXBhY3QgKmRpYzsKKyAgdW5pb24gZ3J1Yl9lcm9m
+c19pbm9kZSAqZGk7CiAgIGdydWJfZXJyX3QgZXJyOwogICBncnViX3VpbnQxNl90IGlfZm9ybWF0
+OwogICBncnViX3VpbnQ2NF90IGFkZHIgPSBlcm9mc19pbG9jIChub2RlKTsKIAotICBkaWMgPSAo
+c3RydWN0IGdydWJfZXJvZnNfaW5vZGVfY29tcGFjdCAqKSAmbm9kZS0+aW5vZGU7CisgIGRpID0g
+KHVuaW9uIGdydWJfZXJvZnNfaW5vZGUgKikgJm5vZGUtPmlub2RlOwogCiAgIGVyciA9IGdydWJf
+ZGlza19yZWFkIChkYXRhLT5kaXNrLCBhZGRyID4+IEdSVUJfRElTS19TRUNUT1JfQklUUywKIAkJ
+CWFkZHIgJiAoR1JVQl9ESVNLX1NFQ1RPUl9TSVpFIC0gMSksCi0JCQlzaXplb2YgKHN0cnVjdCBn
+cnViX2Vyb2ZzX2lub2RlX2NvbXBhY3QpLCBkaWMpOworCQkJc2l6ZW9mIChzdHJ1Y3QgZ3J1Yl9l
+cm9mc19pbm9kZV9jb21wYWN0KSwgJmRpLT5jKTsKICAgaWYgKGVyciAhPSBHUlVCX0VSUl9OT05F
+KQogICAgIHJldHVybiBlcnI7CiAKLSAgaV9mb3JtYXQgPSBncnViX2xlX3RvX2NwdTE2IChkaWMt
+PmlfZm9ybWF0KTsKKyAgaV9mb3JtYXQgPSBncnViX2xlX3RvX2NwdTE2IChkaS0+Yy5pX2Zvcm1h
+dCk7CiAgIG5vZGUtPmlub2RlX3R5cGUgPSAoaV9mb3JtYXQgPj4gRVJPRlNfSV9WRVJTSU9OX0JJ
+VCkgJiBFUk9GU19JX1ZFUlNJT05fTUFTS1M7CiAgIG5vZGUtPmlub2RlX2RhdGFsYXlvdXQgPSAo
+aV9mb3JtYXQgPj4gRVJPRlNfSV9EQVRBTEFZT1VUX0JJVCkgJiBFUk9GU19JX0RBVEFMQVlPVVRf
+TUFTS1M7CiAKQEAgLTI2Nyw3ICsyNzUsNyBAQCBlcm9mc19yZWFkX2lub2RlIChzdHJ1Y3QgZ3J1
+Yl9lcm9mc19kYXRhICpkYXRhLCBncnViX2ZzaGVscF9ub2RlX3Qgbm9kZSkKIAkgIGRhdGEtPmRp
+c2ssIGFkZHIgPj4gR1JVQl9ESVNLX1NFQ1RPUl9CSVRTLAogCSAgYWRkciAmIChHUlVCX0RJU0tf
+U0VDVE9SX1NJWkUgLSAxKSwKIAkgIHNpemVvZiAoc3RydWN0IGdydWJfZXJvZnNfaW5vZGVfZXh0
+ZW5kZWQpIC0gc2l6ZW9mIChzdHJ1Y3QgZ3J1Yl9lcm9mc19pbm9kZV9jb21wYWN0KSwKLQkgIChn
+cnViX3VpbnQ4X3QgKikgZGljICsgc2l6ZW9mIChzdHJ1Y3QgZ3J1Yl9lcm9mc19pbm9kZV9jb21w
+YWN0KSk7CisJICAoZ3J1Yl91aW50OF90ICopIGRpICsgc2l6ZW9mIChzdHJ1Y3QgZ3J1Yl9lcm9m
+c19pbm9kZV9jb21wYWN0KSk7CiAgICAgICBpZiAoZXJyICE9IEdSVUJfRVJSX05PTkUpCiAJcmV0
+dXJuIGVycjsKICAgICAgIGJyZWFrOwpAQCAtMjk0LDE3ICszMDIsMTcgQEAgZXJvZnNfaW5vZGVf
+c2l6ZSAoZ3J1Yl9mc2hlbHBfbm9kZV90IG5vZGUpCiBzdGF0aWMgZ3J1Yl91aW50NjRfdAogZXJv
+ZnNfaW5vZGVfZmlsZV9zaXplIChncnViX2ZzaGVscF9ub2RlX3Qgbm9kZSkKIHsKLSAgc3RydWN0
+IGdydWJfZXJvZnNfaW5vZGVfY29tcGFjdCAqZGljID0gKHN0cnVjdCBncnViX2Vyb2ZzX2lub2Rl
+X2NvbXBhY3QgKikgJm5vZGUtPmlub2RlOworICB1bmlvbiBncnViX2Vyb2ZzX2lub2RlICpkaSA9
+ICh1bmlvbiBncnViX2Vyb2ZzX2lub2RlICopICZub2RlLT5pbm9kZTsKIAogICByZXR1cm4gbm9k
+ZS0+aW5vZGVfdHlwZSA9PSBFUk9GU19JTk9ERV9MQVlPVVRfQ09NUEFDVAotCSAgICAgPyBncnVi
+X2xlX3RvX2NwdTMyIChkaWMtPmlfc2l6ZSkKLQkgICAgIDogZ3J1Yl9sZV90b19jcHU2NCAobm9k
+ZS0+aW5vZGUuaV9zaXplKTsKKwkgICAgID8gZ3J1Yl9sZV90b19jcHUzMiAoZGktPmMuaV9zaXpl
+KQorCSAgICAgOiBncnViX2xlX3RvX2NwdTY0IChkaS0+ZS5pX3NpemUpOwogfQogCiBzdGF0aWMg
+Z3J1Yl91aW50MzJfdAogZXJvZnNfaW5vZGVfeGF0dHJfaWJvZHlfc2l6ZSAoZ3J1Yl9mc2hlbHBf
+bm9kZV90IG5vZGUpCiB7Ci0gIGdydWJfdWludDE2X3QgY250ID0gZ3J1Yl9sZV90b19jcHUxNiAo
+bm9kZS0+aW5vZGUuaV94YXR0cl9pY291bnQpOworICBncnViX3VpbnQxNl90IGNudCA9IGdydWJf
+bGVfdG9fY3B1MTYgKG5vZGUtPmlub2RlLmUuaV94YXR0cl9pY291bnQpOwogCiAgIGlmIChjbnQg
+PT0gMCkKICAgICByZXR1cm4gMDsKQEAgLTMxNyw3ICszMjUsNyBAQCBlcm9mc19pbm9kZV9tdGlt
+ZSAoZ3J1Yl9mc2hlbHBfbm9kZV90IG5vZGUpCiB7CiAgIHJldHVybiBub2RlLT5pbm9kZV90eXBl
+ID09IEVST0ZTX0lOT0RFX0xBWU9VVF9DT01QQUNUCiAJICAgICA/IGdydWJfbGVfdG9fY3B1NjQg
+KG5vZGUtPmRhdGEtPnNiLmJ1aWxkX3RpbWUpCi0JICAgICA6IGdydWJfbGVfdG9fY3B1NjQgKG5v
+ZGUtPmlub2RlLmlfbXRpbWUpOworCSAgICAgOiBncnViX2xlX3RvX2NwdTY0IChub2RlLT5pbm9k
+ZS5lLmlfbXRpbWUpOwogfQogCiBzdGF0aWMgZ3J1Yl9lcnJfdApAQCAtMzI2LDMxICszMzQsMzcg
+QEAgZXJvZnNfbWFwX2Jsb2Nrc19mbGF0bW9kZSAoZ3J1Yl9mc2hlbHBfbm9kZV90IG5vZGUsCiB7
+CiAgIGdydWJfdWludDY0X3QgbmJsb2NrcywgbGFzdGJsaywgZmlsZV9zaXplOwogICBib29sIHRh
+aWxlbmRwYWNraW5nID0gKG5vZGUtPmlub2RlX2RhdGFsYXlvdXQgPT0gRVJPRlNfSU5PREVfRkxB
+VF9JTkxJTkUpOwotICBncnViX3VpbnQzMl90IGJsb2Nrc3ogPSBlcm9mc19ibG9ja3N6IChub2Rl
+LT5kYXRhKTsKKyAgZ3J1Yl91aW50NjRfdCBibG9ja3N6ID0gZXJvZnNfYmxvY2tzeiAobm9kZS0+
+ZGF0YSk7CiAKKyAgLyogZmlsZV9zaXplIGlzIGNoZWNrZWQgYnkgY2FsbGVyIGFuZCBjYW5ub3Qg
+YmUgemVybywgaGVuY2UgbmJsb2NrcyA+IDAgKi8KICAgZmlsZV9zaXplID0gZXJvZnNfaW5vZGVf
+ZmlsZV9zaXplIChub2RlKTsKLSAgbmJsb2NrcyA9IChmaWxlX3NpemUgKyBibG9ja3N6IC0gMSkg
+Pj4gbm9kZS0+ZGF0YS0+c2IubG9nMl9ibGtzejsKKyAgaWYgKGdydWJfYWRkIChmaWxlX3NpemUs
+IGJsb2Nrc3ogLSAxLCAmbmJsb2NrcykpCisgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJS
+X09VVF9PRl9SQU5HRSwgIm92ZXJmbG93IGlzIGRldGVjdGVkIik7CisgIG5ibG9ja3MgPj49IG5v
+ZGUtPmRhdGEtPnNiLmxvZzJfYmxrc3o7CiAgIGxhc3RibGsgPSBuYmxvY2tzIC0gdGFpbGVuZHBh
+Y2tpbmc7CiAKICAgbWFwLT5tX2ZsYWdzID0gRVJPRlNfTUFQX01BUFBFRDsKIAorICAvKiBubyBv
+dmVyZmxvdyBhcyAobGFzdGJsayA8PSBuYmxvY2tzKSAmJiAobmJsb2NrcyAqIGJsb2Nrc3ogPD0g
+VUlOVDY0X01BWCAtIGJsb2Nrc3ogKyAxKSAqLwogICBpZiAobWFwLT5tX2xhIDwgKGxhc3RibGsg
+KiBibG9ja3N6KSkKICAgICB7Ci0gICAgICBpZiAoZ3J1Yl9tdWwgKGdydWJfbGVfdG9fY3B1MzIg
+KG5vZGUtPmlub2RlLmlfdS5yYXdfYmxrYWRkciksIGJsb2Nrc3osICZtYXAtPm1fcGEpIHx8Cisg
+ICAgICBpZiAoZ3J1Yl9tdWwgKChncnViX3VpbnQ2NF90KSBncnViX2xlX3RvX2NwdTMyIChub2Rl
+LT5pbm9kZS5lLmlfdS5yYXdfYmxrYWRkciksIGJsb2Nrc3osCisJCSAgICAmbWFwLT5tX3BhKSB8
+fAogCSAgZ3J1Yl9hZGQgKG1hcC0+bV9wYSwgbWFwLT5tX2xhLCAmbWFwLT5tX3BhKSkKLQlyZXR1
+cm4gR1JVQl9FUlJfT1VUX09GX1JBTkdFOworCXJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9P
+VVRfT0ZfUkFOR0UsICJvdmVyZmxvdyBpcyBkZXRlY3RlZCIpOwogICAgICAgaWYgKGdydWJfc3Vi
+IChsYXN0YmxrICogYmxvY2tzeiwgbWFwLT5tX2xhLCAmbWFwLT5tX3BsZW4pKQotCXJldHVybiBH
+UlVCX0VSUl9PVVRfT0ZfUkFOR0U7CisJcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX09VVF9P
+Rl9SQU5HRSwgIm92ZXJmbG93IGlzIGRldGVjdGVkIik7CiAgICAgfQogICBlbHNlIGlmICh0YWls
+ZW5kcGFja2luZykKICAgICB7CiAgICAgICBpZiAoZ3J1Yl9hZGQgKGVyb2ZzX2lsb2MgKG5vZGUp
+LCBlcm9mc19pbm9kZV9zaXplIChub2RlKSwgJm1hcC0+bV9wYSkgfHwKIAkgIGdydWJfYWRkICht
+YXAtPm1fcGEsIGVyb2ZzX2lub2RlX3hhdHRyX2lib2R5X3NpemUgKG5vZGUpLCAmbWFwLT5tX3Bh
+KSB8fAogCSAgZ3J1Yl9hZGQgKG1hcC0+bV9wYSwgbWFwLT5tX2xhICUgYmxvY2tzeiwgJm1hcC0+
+bV9wYSkpCi0JcmV0dXJuIEdSVUJfRVJSX09VVF9PRl9SQU5HRTsKKwlyZXR1cm4gZ3J1Yl9lcnJv
+ciAoR1JVQl9FUlJfT1VUX09GX1JBTkdFLCAib3ZlcmZsb3cgaXMgZGV0ZWN0ZWQiKTsKICAgICAg
+IGlmIChncnViX3N1YiAoZmlsZV9zaXplLCBtYXAtPm1fbGEsICZtYXAtPm1fcGxlbikpCi0JcmV0
+dXJuIEdSVUJfRVJSX09VVF9PRl9SQU5HRTsKKwlyZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJf
+T1VUX09GX1JBTkdFLCAib3ZlcmZsb3cgaXMgZGV0ZWN0ZWQiKTsKIAorICAgICAgLyogbm8gb3Zl
+cmZsb3cgYXMgbWFwLT5tX3BsZW4gPD0gVUlOVDY0X01BWCAtIGJsb2Nrc3ogKyAxICovCiAgICAg
+ICBpZiAoKChtYXAtPm1fcGEgJSBibG9ja3N6KSArIG1hcC0+bV9wbGVuKSA+IGJsb2Nrc3opCiAJ
+cmV0dXJuIGdydWJfZXJyb3IgKAogCSAgICBHUlVCX0VSUl9CQURfRlMsCkBAIC0zNzEsOCArMzg1
+LDggQEAgc3RhdGljIGdydWJfZXJyX3QKIGVyb2ZzX21hcF9ibG9ja3NfY2h1bmttb2RlIChncnVi
+X2ZzaGVscF9ub2RlX3Qgbm9kZSwKIAkJCSAgICBzdHJ1Y3QgZ3J1Yl9lcm9mc19tYXBfYmxvY2tz
+ICptYXApCiB7Ci0gIGdydWJfdWludDE2X3QgY2h1bmtfZm9ybWF0ID0gZ3J1Yl9sZV90b19jcHUx
+NiAobm9kZS0+aW5vZGUuaV91LmMuZm9ybWF0KTsKLSAgZ3J1Yl91aW50NjRfdCB1bml0LCBwb3Ms
+IGNodW5rbnI7CisgIGdydWJfdWludDE2X3QgY2h1bmtfZm9ybWF0ID0gZ3J1Yl9sZV90b19jcHUx
+NiAobm9kZS0+aW5vZGUuZS5pX3UuYy5mb3JtYXQpOworICBncnViX3VpbnQ2NF90IHVuaXQsIHBv
+cywgY2h1bmtuciwgYmxrYWRkcjsKICAgZ3J1Yl91aW50OF90IGNodW5rYml0czsKICAgZ3J1Yl9l
+cnJfdCBlcnI7CiAKQEAgLTM5MCwyMiArNDA0LDI3IEBAIGVyb2ZzX21hcF9ibG9ja3NfY2h1bmtt
+b2RlIChncnViX2ZzaGVscF9ub2RlX3Qgbm9kZSwKIAogICBpZiAoZ3J1Yl9hZGQgKGVyb2ZzX2ls
+b2MgKG5vZGUpLCBlcm9mc19pbm9kZV9zaXplIChub2RlKSwgJnBvcykgfHwKICAgICAgIGdydWJf
+YWRkIChwb3MsIGVyb2ZzX2lub2RlX3hhdHRyX2lib2R5X3NpemUgKG5vZGUpLCAmcG9zKSkKLSAg
+ICByZXR1cm4gR1JVQl9FUlJfT1VUX09GX1JBTkdFOwotICBwb3MgPSBBTElHTl9VUCAocG9zLCB1
+bml0KTsKKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfT1VUX09GX1JBTkdFLCAib3Zl
+cmZsb3cgaXMgZGV0ZWN0ZWQiKTsKKworICAvKiBwb3MgPSBBTElHTl9VUChwb3MsIHVuaXQpICov
+CisgIGlmIChncnViX2FkZCAocG9zLCB1bml0IC0gMSwgJnBvcykpCisgICAgcmV0dXJuIGdydWJf
+ZXJyb3IgKEdSVUJfRVJSX09VVF9PRl9SQU5HRSwgIm92ZXJmbG93IGlzIGRldGVjdGVkIik7Cisg
+IHBvcyAmPSB+KHVuaXQgLSAxKTsKKworICAvKiBubyBvdmVyZmxvdyBmb3IgbXVsdGlwbGljYXRp
+b24gYXMgY2h1bmtiaXRzID49IDkgYW5kIHNpemVvZih1bml0KSA8PSA4ICovCiAgIGlmIChncnVi
+X2FkZCAocG9zLCBjaHVua25yICogdW5pdCwgJnBvcykpCi0gICAgcmV0dXJuIEdSVUJfRVJSX09V
+VF9PRl9SQU5HRTsKKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfT1VUX09GX1JBTkdF
+LCAib3ZlcmZsb3cgaXMgZGV0ZWN0ZWQiKTsKIAogICBtYXAtPm1fbGEgPSBjaHVua25yIDw8IGNo
+dW5rYml0czsKIAogICBpZiAoZ3J1Yl9zdWIgKGVyb2ZzX2lub2RlX2ZpbGVfc2l6ZSAobm9kZSks
+IG1hcC0+bV9sYSwgJm1hcC0+bV9wbGVuKSkKLSAgICByZXR1cm4gR1JVQl9FUlJfT1VUX09GX1JB
+TkdFOworICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9PVVRfT0ZfUkFOR0UsICJvdmVy
+ZmxvdyBpcyBkZXRlY3RlZCIpOwogICBtYXAtPm1fcGxlbiA9IGdydWJfbWluICgoKGdydWJfdWlu
+dDY0X3QpIDEpIDw8IGNodW5rYml0cywKIAkJCSAgQUxJR05fVVAgKG1hcC0+bV9wbGVuLCBlcm9m
+c19ibG9ja3N6IChub2RlLT5kYXRhKSkpOwogCiAgIGlmIChjaHVua19mb3JtYXQgJiBFUk9GU19D
+SFVOS19GT1JNQVRfSU5ERVhFUykKICAgICB7CiAgICAgICBzdHJ1Y3QgZ3J1Yl9lcm9mc19pbm9k
+ZV9jaHVua19pbmRleCBpZHg7Ci0gICAgICBncnViX3VpbnQzMl90IGJsa2FkZHI7CiAKICAgICAg
+IGVyciA9IGdydWJfZGlza19yZWFkIChub2RlLT5kYXRhLT5kaXNrLCBwb3MgPj4gR1JVQl9ESVNL
+X1NFQ1RPUl9CSVRTLAogCQkJICAgIHBvcyAmIChHUlVCX0RJU0tfU0VDVE9SX1NJWkUgLSAxKSwg
+dW5pdCwgJmlkeCk7CkBAIC00MTMsMjEgKzQzMiwxMCBAQCBlcm9mc19tYXBfYmxvY2tzX2NodW5r
+bW9kZSAoZ3J1Yl9mc2hlbHBfbm9kZV90IG5vZGUsCiAJcmV0dXJuIGVycjsKIAogICAgICAgYmxr
+YWRkciA9IGdydWJfbGVfdG9fY3B1MzIgKGlkeC5ibGthZGRyKTsKLQotICAgICAgaWYgKGJsa2Fk
+ZHIgPT0gKGdydWJfdWludDMyX3QpIEVST0ZTX05VTExfQUREUikKLQl7Ci0JICBtYXAtPm1fcGEg
+PSAwOwotCSAgbWFwLT5tX2ZsYWdzID0gMDsKLQl9Ci0gICAgICBlbHNlCi0JewotCSAgbWFwLT5t
+X3BhID0gYmxrYWRkciA8PCBub2RlLT5kYXRhLT5zYi5sb2cyX2Jsa3N6OwotCSAgbWFwLT5tX2Zs
+YWdzID0gRVJPRlNfTUFQX01BUFBFRDsKLQl9CiAgICAgfQogICBlbHNlCiAgICAgewotICAgICAg
+Z3J1Yl91aW50MzJfdCBibGthZGRyX2xlLCBibGthZGRyOworICAgICAgZ3J1Yl91aW50MzJfdCBi
+bGthZGRyX2xlOwogCiAgICAgICBlcnIgPSBncnViX2Rpc2tfcmVhZCAobm9kZS0+ZGF0YS0+ZGlz
+aywgcG9zID4+IEdSVUJfRElTS19TRUNUT1JfQklUUywKIAkJCSAgICBwb3MgJiAoR1JVQl9ESVNL
+X1NFQ1RPUl9TSVpFIC0gMSksIHVuaXQsICZibGthZGRyX2xlKTsKQEAgLTQzNSwxNiArNDQzLDE3
+IEBAIGVyb2ZzX21hcF9ibG9ja3NfY2h1bmttb2RlIChncnViX2ZzaGVscF9ub2RlX3Qgbm9kZSwK
+IAlyZXR1cm4gZXJyOwogCiAgICAgICBibGthZGRyID0gZ3J1Yl9sZV90b19jcHUzMiAoYmxrYWRk
+cl9sZSk7Ci0gICAgICBpZiAoYmxrYWRkciA9PSAoZ3J1Yl91aW50MzJfdCkgRVJPRlNfTlVMTF9B
+RERSKQotCXsKLQkgIG1hcC0+bV9wYSA9IDA7Ci0JICBtYXAtPm1fZmxhZ3MgPSAwOwotCX0KLSAg
+ICAgIGVsc2UKLQl7Ci0JICBtYXAtPm1fcGEgPSBibGthZGRyIDw8IG5vZGUtPmRhdGEtPnNiLmxv
+ZzJfYmxrc3o7Ci0JICBtYXAtPm1fZmxhZ3MgPSBFUk9GU19NQVBfTUFQUEVEOwotCX0KKyAgICB9
+CisKKyAgaWYgKGJsa2FkZHIgPT0gRVJPRlNfTlVMTF9BRERSKQorICAgIHsKKyAgICAgIG1hcC0+
+bV9wYSA9IDA7CisgICAgICBtYXAtPm1fZmxhZ3MgPSAwOworICAgIH0KKyAgZWxzZQorICAgIHsK
+KyAgICAgIG1hcC0+bV9wYSA9IGJsa2FkZHIgPDwgbm9kZS0+ZGF0YS0+c2IubG9nMl9ibGtzejsK
+KyAgICAgIG1hcC0+bV9mbGFncyA9IEVST0ZTX01BUF9NQVBQRUQ7CiAgICAgfQogCiAgIG1hcC0+
+bV9sbGVuID0gbWFwLT5tX3BsZW47CkBAIC00OTcsNyArNTA2LDEwIEBAIGVyb2ZzX3JlYWRfcmF3
+X2RhdGEgKGdydWJfZnNoZWxwX25vZGVfdCBub2RlLCBncnViX3VpbnQ4X3QgKmJ1ZiwgZ3J1Yl91
+aW50NjRfdCBzCiAgICAgICBpZiAoZXJyICE9IEdSVUJfRVJSX05PTkUpCiAJcmV0dXJuIGVycjsK
+IAotICAgICAgZWVuZCA9IGdydWJfbWluIChvZmZzZXQgKyBzaXplLCBtYXAubV9sYSArIG1hcC5t
+X2xsZW4pOworICAgICAgaWYgKGdydWJfYWRkKG1hcC5tX2xhLCBtYXAubV9sbGVuLCAmZWVuZCkp
+CisJcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX09VVF9PRl9SQU5HRSwgIm92ZXJmbG93IGlz
+IGRldGVjdGVkIik7CisKKyAgICAgIGVlbmQgPSBncnViX21pbiAoZWVuZCwgb2Zmc2V0ICsgc2l6
+ZSk7CiAgICAgICBpZiAoIShtYXAubV9mbGFncyAmIEVST0ZTX01BUF9NQVBQRUQpKQogCXsKIAkg
+IGlmICghbWFwLm1fbGxlbikKQEAgLTU1NywxMCArNTY5LDcgQEAgZXJvZnNfaXRlcmF0ZV9kaXIg
+KGdydWJfZnNoZWxwX25vZGVfdCBkaXIsIGdydWJfZnNoZWxwX2l0ZXJhdGVfZGlyX2hvb2tfdCBo
+b29rLAogICBmaWxlX3NpemUgPSBlcm9mc19pbm9kZV9maWxlX3NpemUgKGRpcik7CiAgIGJ1ZiA9
+IGdydWJfbWFsbG9jIChibG9ja3N6KTsKICAgaWYgKCFidWYpCi0gICAgewotICAgICAgZ3J1Yl9l
+cnJvciAoR1JVQl9FUlJfT1VUX09GX01FTU9SWSwgIm91dCBvZiBtZW1vcnkiKTsKLSAgICAgIHJl
+dHVybiAwOwotICAgIH0KKyAgICByZXR1cm4gMDsKIAogICB3aGlsZSAob2Zmc2V0IDwgZmlsZV9z
+aXplKQogICAgIHsKQEAgLTU5MiwxMCArNjAxLDcgQEAgZXJvZnNfaXRlcmF0ZV9kaXIgKGdydWJf
+ZnNoZWxwX25vZGVfdCBkaXIsIGdydWJfZnNoZWxwX2l0ZXJhdGVfZGlyX2hvb2tfdCBob29rLAog
+CiAJICBmZGlybyA9IGdydWJfbWFsbG9jIChzaXplb2YgKHN0cnVjdCBncnViX2ZzaGVscF9ub2Rl
+KSk7CiAJICBpZiAoIWZkaXJvKQotCSAgICB7Ci0JICAgICAgZ3J1Yl9lcnJvciAoR1JVQl9FUlJf
+T1VUX09GX01FTU9SWSwgIm91dCBvZiBtZW1vcnkiKTsKLQkgICAgICBnb3RvIG5vdF9mb3VuZDsK
+LQkgICAgfQorCSAgICBnb3RvIG5vdF9mb3VuZDsKIAogCSAgZmRpcm8tPmRhdGEgPSBkaXItPmRh
+dGE7CiAJICBmZGlyby0+aW5vID0gZ3J1Yl9sZV90b19jcHU2NCAoZGUtPm5pZCk7CkBAIC02MTUs
+NyArNjIxLDE0IEBAIGVyb2ZzX2l0ZXJhdGVfZGlyIChncnViX2ZzaGVscF9ub2RlX3QgZGlyLCBn
+cnViX2ZzaGVscF9pdGVyYXRlX2Rpcl9ob29rX3QgaG9vaywKIAkgIGlmIChkZSArIDEgPj0gZW5k
+KQogCSAgICBkZV9uYW1lbGVuID0gZ3J1Yl9lcm9mc19zdHJubGVuIChkZV9uYW1lLCBtYXhzaXpl
+IC0gbmFtZW9mZik7CiAJICBlbHNlCi0JICAgIGRlX25hbWVsZW4gPSBncnViX2xlX3RvX2NwdTE2
+IChkZVsxXS5uYW1lb2ZmKSAtIG5hbWVvZmY7CisJICAgIHsKKwkgICAgICBpZiAoZ3J1Yl9zdWIg
+KGdydWJfbGVfdG9fY3B1MTYgKGRlWzFdLm5hbWVvZmYpLCBuYW1lb2ZmLCAmZGVfbmFtZWxlbikp
+CisJCXsKKwkJICBncnViX2Vycm9yIChHUlVCX0VSUl9PVVRfT0ZfUkFOR0UsICJvdmVyZmxvdyBp
+cyBkZXRlY3RlZCIpOworCQkgIGdydWJfZnJlZSAoZmRpcm8pOworCQkgIGdvdG8gbm90X2ZvdW5k
+OworCQl9CisJICAgIH0KIAogCSAgaWYgKG5hbWVvZmYgKyBkZV9uYW1lbGVuID4gbWF4c2l6ZSB8
+fCBkZV9uYW1lbGVuID4gRVJPRlNfTkFNRV9MRU4pCiAJICAgIHsKQEAgLTY4Nyw2ICs3MDAsMTMg
+QEAgZXJvZnNfcmVhZF9zeW1saW5rIChncnViX2ZzaGVscF9ub2RlX3Qgbm9kZSkKICAgICAgIHJl
+dHVybiBOVUxMOwogICAgIH0KIAorICBpZiAoc3ogPiBFUk9GU19QQVRIX0xFTikKKyAgICB7Cisg
+ICAgICBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfRlMsCisJCSAgInN5bWxpbmsgdG9vIGxvbmcg
+QCBpbm9kZSAlIiBQUkl1R1JVQl9VSU5UNjRfVCwgbm9kZS0+aW5vKTsKKyAgICAgIHJldHVybiBO
+VUxMOworICAgIH0KKwogICBzeW1saW5rID0gZ3J1Yl9tYWxsb2MgKHN6KTsKICAgaWYgKCFzeW1s
+aW5rKQogICAgIHJldHVybiBOVUxMOwpAQCAtNzEyLDggKzczMiw2IEBAIGVyb2ZzX21vdW50IChn
+cnViX2Rpc2tfdCBkaXNrLCBib29sIHJlYWRfcm9vdCkKIAogICBlcnIgPSBncnViX2Rpc2tfcmVh
+ZCAoZGlzaywgRVJPRlNfU1VQRVJfT0ZGU0VUID4+IEdSVUJfRElTS19TRUNUT1JfQklUUywgMCwK
+IAkJCXNpemVvZiAoc2IpLCAmc2IpOwotICBpZiAoZ3J1Yl9lcnJubyA9PSBHUlVCX0VSUl9PVVRf
+T0ZfUkFOR0UpCi0gICAgZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX0ZTLCAibm90IGEgdmFsaWQg
+ZXJvZnMgZmlsZXN5c3RlbSIpOwogICBpZiAoZXJyICE9IEdSVUJfRVJSX05PTkUpCiAgICAgcmV0
+dXJuIE5VTEw7CiAgIGlmIChzYi5tYWdpYyAhPSBncnViX2NwdV90b19sZTMyX2NvbXBpbGVfdGlt
+ZSAoRVJPRlNfTUFHSUMpIHx8CkBAIC03MzQsMTAgKzc1Miw3IEBAIGVyb2ZzX21vdW50IChncnVi
+X2Rpc2tfdCBkaXNrLCBib29sIHJlYWRfcm9vdCkKIAogICBkYXRhID0gZ3J1Yl9tYWxsb2MgKHNp
+emVvZiAoKmRhdGEpKTsKICAgaWYgKCFkYXRhKQotICAgIHsKLSAgICAgIGdydWJfZXJyb3IgKEdS
+VUJfRVJSX09VVF9PRl9NRU1PUlksICJvdXQgb2YgbWVtb3J5Iik7Ci0gICAgICByZXR1cm4gTlVM
+TDsKLSAgICB9CisgICAgcmV0dXJuIE5VTEw7CiAKICAgZGF0YS0+ZGlzayA9IGRpc2s7CiAgIGRh
+dGEtPnNiID0gc2I7CkBAIC04NzUsMTAgKzg5MCw3IEBAIGdydWJfZXJvZnNfcmVhZCAoZ3J1Yl9m
+aWxlX3QgZmlsZSwgY2hhciAqYnVmLCBncnViX3NpemVfdCBsZW4pCiAgICAgewogICAgICAgZXJy
+ID0gZXJvZnNfcmVhZF9pbm9kZSAoZGF0YSwgaW5vZGUpOwogICAgICAgaWYgKGVyciAhPSBHUlVC
+X0VSUl9OT05FKQotCXsKLQkgIGdydWJfZXJyb3IgKEdSVUJfRVJSX0lPLCAiY2Fubm90IHJlYWQg
+QCBpbm9kZSAlIiBQUkl1R1JVQl9VSU5UNjRfVCwgaW5vZGUtPmlubyk7Ci0JICByZXR1cm4gLTE7
+Ci0JfQorCXJldHVybiAtMTsKICAgICB9CiAKICAgZmlsZV9zaXplID0gZXJvZnNfaW5vZGVfZmls
+ZV9zaXplIChpbm9kZSk7CkBAIC04OTYsMTAgKzkwOCw3IEBAIGdydWJfZXJvZnNfcmVhZCAoZ3J1
+Yl9maWxlX3QgZmlsZSwgY2hhciAqYnVmLCBncnViX3NpemVfdCBsZW4pCiAKICAgZXJyID0gZXJv
+ZnNfcmVhZF9yYXdfZGF0YSAoaW5vZGUsIChncnViX3VpbnQ4X3QgKikgYnVmLCBsZW4sIG9mZiwg
+JnJldCk7CiAgIGlmIChlcnIgIT0gR1JVQl9FUlJfTk9ORSkKLSAgICB7Ci0gICAgICBncnViX2Vy
+cm9yIChHUlVCX0VSUl9JTywgImNhbm5vdCByZWFkIGZpbGUgQCBpbm9kZSAlIiBQUkl1R1JVQl9V
+SU5UNjRfVCwgaW5vZGUtPmlubyk7Ci0gICAgICByZXR1cm4gLTE7Ci0gICAgfQorICAgIHJldHVy
+biAtMTsKIAogICByZXR1cm4gcmV0OwogfQotLSAKMi40NS4wCgoKX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1
+Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dy
+dWItZGV2ZWwK
