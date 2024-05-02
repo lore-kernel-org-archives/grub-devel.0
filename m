@@ -4,49 +4,49 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 21746C4345F
-	for <grub-devel@archiver.kernel.org>; Thu,  2 May 2024 06:42:31 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id A72E0C4345F
+	for <grub-devel@archiver.kernel.org>; Thu,  2 May 2024 06:50:18 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1s2Q8h-0003w6-TS; Thu, 02 May 2024 02:41:56 -0400
+	id 1s2QGX-0006ii-US; Thu, 02 May 2024 02:50:02 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhaoyifan@sjtu.edu.cn>)
- id 1s2Q8e-0003vG-2N
- for grub-devel@gnu.org; Thu, 02 May 2024 02:41:52 -0400
-Received: from smtp232.sjtu.edu.cn ([202.120.2.232])
+ id 1s2QGV-0006i3-9n
+ for grub-devel@gnu.org; Thu, 02 May 2024 02:49:59 -0400
+Received: from [202.120.2.232] (helo=smtp232.sjtu.edu.cn)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <zhaoyifan@sjtu.edu.cn>)
- id 1s2Q8a-000577-BO
- for grub-devel@gnu.org; Thu, 02 May 2024 02:41:51 -0400
+ id 1s2QGR-0006zT-3t
+ for grub-devel@gnu.org; Thu, 02 May 2024 02:49:59 -0400
 Received: from proxy188.sjtu.edu.cn (smtp188.sjtu.edu.cn [202.120.2.188])
- by smtp232.sjtu.edu.cn (Postfix) with ESMTPS id DF8A710063D7D;
- Thu,  2 May 2024 14:41:25 +0800 (CST)
+ by smtp232.sjtu.edu.cn (Postfix) with ESMTPS id 26A621009C322;
+ Thu,  2 May 2024 14:49:36 +0800 (CST)
 Received: from [192.168.25.134] (unknown [202.120.40.82])
- by proxy188.sjtu.edu.cn (Postfix) with ESMTPSA id B7C8F37C98F;
- Thu,  2 May 2024 14:41:21 +0800 (CST)
-Message-ID: <2c8a11c7-a9f9-4d4b-9e41-cfd7288841d8@sjtu.edu.cn>
-Date: Thu, 2 May 2024 14:41:21 +0800
+ by proxy188.sjtu.edu.cn (Postfix) with ESMTPSA id A955E37C987;
+ Thu,  2 May 2024 14:49:32 +0800 (CST)
+Message-ID: <64d5a5e9-7423-43ab-850e-86167d93b33f@sjtu.edu.cn>
+Date: Thu, 2 May 2024 14:49:32 +0800
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 1/2] fs/erofs: Add support for EROFS
-To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>, grub-devel@gnu.org
+Subject: Re: [PATCH v8 0/2] Introduce EROFS support
+To: Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org
 References: <20240424093019.1865982-1-zhaoyifan@sjtu.edu.cn>
- <20240424093019.1865982-2-zhaoyifan@sjtu.edu.cn>
- <e2155e0d-74a0-409b-93bb-1773995fa89e@sjtu.edu.cn>
- <CAEaD8JPCvOgcp_4eJd8ET4vV-mNW1MkAsXdi2dNXo=7X1c2+9g@mail.gmail.com>
+ <56689f82-be73-43cb-b1bb-68fea1b54715@linux.alibaba.com>
+ <95E37BF5-643F-40C8-9E21-09C995D3E9B6@axtens.net>
 Content-Language: en-US
+Cc: zhaoyifan@sjtu.edu.cn, Gao Xiang <hsiangkao@linux.alibaba.com>
 From: Yifan Zhao <zhaoyifan@sjtu.edu.cn>
-Cc: Gao Xiang <hsiangkao@linux.alibaba.com>, zhaoyifan@sjtu.edu.cn
-In-Reply-To: <CAEaD8JPCvOgcp_4eJd8ET4vV-mNW1MkAsXdi2dNXo=7X1c2+9g@mail.gmail.com>
+In-Reply-To: <95E37BF5-643F-40C8-9E21-09C995D3E9B6@axtens.net>
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 202.120.2.232 (deferred)
 Received-SPF: pass client-ip=202.120.2.232; envelope-from=zhaoyifan@sjtu.edu.cn;
  helo=smtp232.sjtu.edu.cn
-X-Spam_score_int: -3
-X-Spam_score: -0.4
+X-Spam_score_int: 4
+X-Spam_score: 0.4
 X-Spam_bar: /
-X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, HTML_MESSAGE=0.001,
- RCVD_IN_SORBS_WEB=1.5, SPF_HELO_NONE=0.001,
+X-Spam_report: (0.4 / 5.0 requ) BAYES_00=-1.9, HTML_MESSAGE=0.001,
+ RCVD_IN_SORBS_WEB=1.5, RDNS_NONE=0.793, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -61,241 +61,172 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============7353739599620388192=="
+Content-Type: multipart/mixed; boundary="===============2407274937218868281=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
 This is a multi-part message in MIME format.
---===============7353739599620388192==
+--===============2407274937218868281==
 Content-Type: multipart/alternative;
- boundary="------------LFDJhKEnMDtOgPW034zWvy4T"
+ boundary="------------qm05pERapkhuARXdyBepsNK4"
 Content-Language: en-US
 
 This is a multi-part message in MIME format.
---------------LFDJhKEnMDtOgPW034zWvy4T
+--------------qm05pERapkhuARXdyBepsNK4
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 4/29/24 10:15 PM, Vladimir 'phcoder' Serbinenko wrote:
-> Generally looks good. Few comments. I have missed part of discussion, 
-> so point me to relevant parts of it if I miss something that's already 
-> been discussed
->
-> Le mer. 24 avr. 2024, 14:31, Yifan Zhao <zhaoyifan@sjtu.edu.cn> a 
-> écrit : De qq,
->
->     + struct grub_erofs_super *sb = &node->data->sb;
->     +
->     +  return (grub_le_to_cpu32 (sb->meta_blkaddr) << sb->log2_blksz)
->     + (node->ino << EROFS_ISLOTBITS);
->
-> Here you have an overflow. You shift 32-bit value and so it's shifted 
-> as 32-bit and only then it's implicitly cast to 64-bit. You need an 
-> explicit cast before shift but after bytesesp for meta_blkaddr.
-Fixed. Thanks for caching it.
->
->     +}
->     +
->     +static grub_err_t
->     +erofs_read_inode (struct grub_erofs_data *data,
->     grub_fshelp_node_t node)
->     +{
->     +  struct grub_erofs_inode_compact *dic;
->     +  grub_err_t err;
->     +  grub_uint16_t i_format;
->     +  grub_uint64_t addr = erofs_iloc (node);
->     +
->     +  dic = (struct grub_erofs_inode_compact *) &node->inode;
->
-> Why not use union member here?
-Will introduce a union struct holding 
-grub_erofs_inode_{compact,extended}. The same below.
->
->
->     +static grub_uint64_t
->     +erofs_inode_file_size (grub_fshelp_node_t node)
->     +{
->     +  struct grub_erofs_inode_compact *dic = (struct
->     grub_erofs_inode_compact *) &node->inode;
->
-> Ditto
->
->
->
->     + grub_uint32_t blocksz = erofs_blocksz (node->data);
->     +
->     +  file_size = erofs_inode_file_size (node);
->     +  nblocks = (file_size + blocksz - 1) >> node->data->sb.log2_blksz;
->     +  lastblk = nblocks - tailendpacking;
->     +
->     +  map->m_flags = EROFS_MAP_MAPPED;
->     +
->     +  if (map->m_la < (lastblk * blocksz))
->
-> Is this multiplication checked somewhere?
-Introduce safe arithmetic for `nblocks` and explain why checking is 
-unnecessary here in the comment.
->
->     +   {
->     +      if (grub_mul (grub_le_to_cpu32
->     (node->inode.i_u.raw_blkaddr), blocksz, &map->m_pa) ||
->
-> Missing cast to 64-bit.
-Fixed by making `blocksz` 64-bit.
->
->     +        grub_add (map->m_pa, map->m_la, &map->m_pa))
->     +       return GRUB_ERR_OUT_OF_RANGE;
->
-> It looks like you miss a grub_error
-Fixed. The same below.
->
->     +     if (grub_sub (lastblk * blocksz, map->m_la, &map->m_plen))
->
-> Ditto
->
->     +      return GRUB_ERR_OUT_OF_RANGE;
->
-> Ditto. I stop reviewing this particular construct
->
->     +   }
->     +  else if (tailendpacking)
->     +    {
->     +      if (grub_add (erofs_iloc (node), erofs_inode_size (node),
->     &map->m_pa) ||
->     +         grub_add (map->m_pa, erofs_inode_xattr_ibody_size
->     (node), &map->m_pa) ||
->     +         grub_add (map->m_pa, map->m_la % blocksz, &map->m_pa))
->     +       return GRUB_ERR_OUT_OF_RANGE;
->     +      if (grub_sub (file_size, map->m_la, &map->m_plen))
->     +       return GRUB_ERR_OUT_OF_RANGE;
->     +
->     +      if (((map->m_pa % blocksz) + map->m_plen) > blocksz)
->
-> Addition not checked. If there is a reason it can't overflow even if 
-> FS is maliciously corrupted, please add it in the comment
-Add comment explaining it cannot overflow.
->
->
->
->     +  pos = ALIGN_UP (pos, unit);
->
-> Potential overflow if pos is only slightly under it's limit.
-Fixed by using safe arithmetic.
->
->     + if (grub_add (pos, chunknr * unit, &pos))
->
-> Does this multiplication need verification?
-Here it cannot overflow. Add comment explaining it.
->
->     +
->     +  if (chunk_format & EROFS_CHUNK_FORMAT_INDEXES)
->     +    {
->     +      struct grub_erofs_inode_chunk_index idx;
->     +      grub_uint32_t blkaddr;
->
-> I recommend making it 64-bit to avoid casts
-Fixed. The overflow below cannot happen now.
->
->     +      {
->     +         map->m_pa = blkaddr << node->data->sb.log2_blksz;
->
-> Overflow again.
->
->     +      {
->     +         map->m_pa = blkaddr << node->data->sb.log2_blksz;
->
-> Overflow
->
->     +
->     +      eend = grub_min (offset + size, map.m_la + map.m_llen);
->
-> Where is it checked that m_la+m_llen don't overflow? It can be checked 
-> when you read in the  map it should be trimmed or error-out
-Fixed with safe arithmetic. It will now error-out if overflow happens.
->
->     + file_size = erofs_inode_file_size (dir);
->     +  buf = grub_malloc (blocksz);
->     +  if (!buf)
->     +    {
->     +      grub_error (GRUB_ERR_OUT_OF_MEMORY, "out of memory");
->
->
-> No need for grub_error: malloc already does it.
-Fix it. The same below.
->
->     +        else
->     +           de_namelen = grub_le_to_cpu16 (de[1].nameoff) - nameoff;
->
->
->  This needs a check that it's not negative
-Fixed.
->
->     +
->
->     + err = grub_disk_read (disk, EROFS_SUPER_OFFSET >>
->     GRUB_DISK_SECTOR_BITS, 0,
->     +                       sizeof (sb), &sb);
->     +  if (grub_errno == GRUB_ERR_OUT_OF_RANGE)
->     +    grub_error (GRUB_ERR_BAD_FS, "not a valid erofs filesystem");
->
-> OUT_OF_RANGE is already treated the same asBAD_FS in context of 
-> opening a file
-Fixed by removing this error code conversion.
->
->
->     +  if (!data)
->     +    {
->     +      grub_error (GRUB_ERR_OUT_OF_MEMORY, "out of memory");
->
-> Ditto
->
->     +static grub_ssize_t
->     +grub_erofs_read (grub_file_t file, char *buf, grub_size_t len)
->     +{
->     +  struct grub_erofs_data *data = ""> +  struct grub_fshelp_node
->     *inode = &data->inode;
->     +  grub_off_t off = file->offset;
->     +  grub_uint64_t ret = 0, file_size;
->     +  grub_err_t err;
->     +
->     +  if (!inode->inode_loaded)
->     +    {
->     +      err = erofs_read_inode (data, inode);
->     +      if (err != GRUB_ERR_NONE)
->     +       {
->     +         grub_error (GRUB_ERR_IO, "cannot read @ inode %"
->     PRIuGRUB_UINT64_T, inode->ino);
->
-> Any reason to transform error? This could be something else than I/O 
-> error. Why not just propagate it?
-Fixed by propagate underlying error.
->
->     +
->     +  err = erofs_read_raw_data (inode, (grub_uint8_t *) buf, len,
->     off, &ret);
->     +  if (err != GRUB_ERR_NONE)
->     +    {
->     +      grub_error (GRUB_ERR_IO, "cannot read file @ inode %"
->     PRIuGRUB_UINT64_T, inode->ino);
->
-> Again, I propose to just propagate underlying error.
-Ditto.
->
->
->     +grub_size_t
->     +grub_strnlen (const char *s, grub_size_t n)
->
-> Already said in a different email
 
-Handled in patch v9 already.
+On 5/1/24 9:22 PM, Daniel Axtens wrote:
+> Hi,
+>
+>>
+>> Could you help have another look at this latest version?
+>> Is it ready for merging (Yifan has been working on for almost one year
+>> in his leisure time) so that kernel/initrd can be loaded then..
+>> Any comment would be much helpful.
+>>
+>
+> I am doing this in my leisure time too - I appreciate your patience 
+> and sorry it’s taking a while!
+>
+> Thanks for the new version. I can confirm that I no longer see the 
+> ASAN issues I identified on v9.
+Your testing effort is very important for this patchset. Thank you for 
+your contribution!
+>
+> I had one other “maybe” finding. There’s a potentially very large 
+> allocation in the symlink code:
+>
+> +  if (grub_add (erofs_inode_file_size (node), 1, &sz))
+> +    {
+> +      grub_error (GRUB_ERR_OUT_OF_RANGE, N_ ("overflow is detected"));
+> +      return NULL;
+> +    }
+> +
+> +  symlink = grub_malloc (sz);
+> +  if (!symlink)
+> +    return NULL;
+>
+> I don’t know if this is actually wrong or if the filesystem spec 
+> permits the size here to be very large. At any rate if the memory 
+> allocation cannot be satisfied the grub allocator will return NULL 
+> which you catch correctly. I’m not sure if this needs any change, but 
+> I wanted to bring it to your attention anyway just in case.
+
+I believe your suggestion is reasonable. Currently, we are relying on 
+the failure of malloc to catch overly large (potentially malicious) 
+symlink sizes, which is not an elegant solution.
+
+In the next version, we will introduce a maximum PATH_LEN (such as 
+4096), and will produce an error when the symlink is too long.
+
+>
+> I found no crash issues in the fuzzers not running ASAN. In total, 
+> there were over 14 billion executions of a basic fuzz harness over 
+> about 7 days. I’m rerunning the fuzzers with the new build but I don’t 
+> expect anything will pop up.
+>
+> Congratulations, as far as I can tell, your filesystem implementation 
+> is one of the most safe against arbitrary input in all of grub.
+
+Thank you once again for your time and contribution!
 
 
-Thanks,
+Kind regards,
 
 Yifan Zhao
 
-
---------------LFDJhKEnMDtOgPW034zWvy4T
+>
+> For this series:
+> Tested-by: Daniel Axtens <dja@axtens.net> # fuzz testing only
+>
+> Kind regards,
+> Daniel
+>
+>> Thanks,
+>> Gao Xiang
+>>
+>>> Yifan Zhao (2):
+>>>   fs/erofs: Add support for EROFS
+>>>   fs/erofs: Add tests for EROFS in grub-fs-tester
+>>>  .gitignore                   |   1 +
+>>>  INSTALL                      |   8 +-
+>>>  Makefile.util.def            |   7 +
+>>>  docs/grub.texi               |   3 +-
+>>>  grub-core/Makefile.core.def  |   5 +
+>>>  grub-core/fs/erofs.c         | 984 +++++++++++++++++++++++++++++++++++
+>>>  grub-core/kern/misc.c        |  14 +
+>>>  include/grub/misc.h          |   1 +
+>>>  tests/erofs_test.in          |  20 +
+>>>  tests/util/grub-fs-tester.in |  32 +-
+>>>  10 files changed, 1063 insertions(+), 12 deletions(-)
+>>>  create mode 100644 grub-core/fs/erofs.c
+>>>  create mode 100644 tests/erofs_test.in
+>>> Interdiff against v7:
+>>> diff --git a/grub-core/fs/erofs.c b/grub-core/fs/erofs.c
+>>> index 5b89b7924..13f92e71a 100644
+>>> --- a/grub-core/fs/erofs.c
+>>> +++ b/grub-core/fs/erofs.c
+>>> @@ -101,6 +101,7 @@ struct grub_erofs_inode_chunk_info
+>>>    #define EROFS_NULL_ADDR1
+>>>  #define EROFS_NAME_LEN255
+>>> +#define EROFS_MIN_LOG2_BLOCK_SIZE9
+>>>  #define EROFS_MAX_LOG2_BLOCK_SIZE16
+>>>    struct grub_erofs_inode_chunk_index
+>>> @@ -558,7 +559,7 @@ erofs_iterate_dir (grub_fshelp_node_t dir, 
+>>> grub_fshelp_iterate_dir_hook_t hook,
+>>> goto not_found;
+>>>          nameoff = grub_le_to_cpu16 (de->nameoff);
+>>> -      if (nameoff < sizeof (struct grub_erofs_dirent) || nameoff > 
+>>> maxsize)
+>>> +      if (nameoff < sizeof (struct grub_erofs_dirent) || nameoff >= 
+>>> maxsize)
+>>> {
+>>>  grub_error (GRUB_ERR_BAD_FS,
+>>>      "invalid nameoff %u @ inode %" PRIuGRUB_UINT64_T,
+>>> @@ -587,11 +588,12 @@ erofs_iterate_dir (grub_fshelp_node_t dir, 
+>>> grub_fshelp_iterate_dir_hook_t hook,
+>>>  fdiro->inode_loaded = false;
+>>>  nameoff = grub_le_to_cpu16 (de->nameoff);
+>>> - if (nameoff < sizeof (struct grub_erofs_dirent) || nameoff > maxsize)
+>>> + if (nameoff < sizeof (struct grub_erofs_dirent) || nameoff >= maxsize)
+>>>    {
+>>>      grub_error (GRUB_ERR_BAD_FS,
+>>>  "invalid nameoff %u @ inode %" PRIuGRUB_UINT64_T,
+>>>  nameoff, dir->ino);
+>>> +     grub_free (fdiro);
+>>>      goto not_found;
+>>>    }
+>>>  @@ -607,6 +609,7 @@ erofs_iterate_dir (grub_fshelp_node_t dir, 
+>>> grub_fshelp_iterate_dir_hook_t hook,
+>>>  "invalid de_namelen %" PRIuGRUB_SIZE
+>>>  " @ inode %" PRIuGRUB_UINT64_T,
+>>>  de_namelen, dir->ino);
+>>> +     grub_free (fdiro);
+>>>      goto not_found;
+>>>    }
+>>>  @@ -700,6 +703,7 @@ erofs_mount (grub_disk_t disk, bool read_root)
+>>>    if (err != GRUB_ERR_NONE)
+>>>      return NULL;
+>>>    if (sb.magic != grub_cpu_to_le32_compile_time (EROFS_MAGIC) ||
+>>> +      grub_le_to_cpu32 (sb.log2_blksz) < EROFS_MIN_LOG2_BLOCK_SIZE ||
+>>>        grub_le_to_cpu32 (sb.log2_blksz) > EROFS_MAX_LOG2_BLOCK_SIZE)
+>>>      {
+>>>        grub_error (GRUB_ERR_BAD_FS, "not a valid erofs filesystem");
+>>> diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
+>>> index ecb27fa5a..67240d64d 100644
+>>> --- a/grub-core/kern/misc.c
+>>> +++ b/grub-core/kern/misc.c
+>>> @@ -602,7 +602,7 @@ grub_strnlen (const char *s, grub_size_t n)
+>>>    if (n == 0)
+>>>      return 0;
+>>>  -  while (*p && n--)
+>>> +  while (n-- && *p)
+>>>      p++;
+>>>      return p - s;
+>
+--------------qm05pERapkhuARXdyBepsNK4
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
@@ -305,461 +236,277 @@ Content-Transfer-Encoding: 8bit
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   </head>
   <body>
-    <div class="moz-cite-prefix">On 4/29/24 10:15 PM, Vladimir 'phcoder'
-      Serbinenko wrote:<br>
-    </div>
-    <blockquote type="cite">
-      <div
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Generally
-        looks good. Few comments. I have missed part of discussion, so
-        point me to relevant parts of it if I miss something that's
-        already been discussed<br>
-        <br>
-        <div class="gmail_quote">
-          <div dir="ltr" class="gmail_attr">Le mer. 24 avr. 2024, 14:31,
-            Yifan Zhao &lt;<a rel="nofollow"
-              href="mailto:zhaoyifan@sjtu.edu.cn" target="_blank"
-              class="moz-txt-link-freetext">zhaoyifan@sjtu.edu.cn</a>&gt;
-            a écrit : De qq,</div>
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+ 
-            struct grub_erofs_super *sb = &amp;node-&gt;data-&gt;sb;<br>
-            +<br>
-            +  return (grub_le_to_cpu32 (sb-&gt;meta_blkaddr) &lt;&lt;
-            sb-&gt;log2_blksz) + (node-&gt;ino &lt;&lt;
-            EROFS_ISLOTBITS);<br>
-          </blockquote>
-        </div>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Here
-        you have an overflow. You shift 32-bit value and so it's shifted
-        as 32-bit and only then it's implicitly cast to 64-bit. You need
-        an explicit cast before shift but after bytesesp for
-        meta_blkaddr.</div>
-    </blockquote>
-    Fixed. Thanks for caching it.<br>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><br>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+}<br>
-            +<br>
-            +static grub_err_t<br>
-            +erofs_read_inode (struct grub_erofs_data *data,
-            grub_fshelp_node_t node)<br>
-            +{<br>
-            +  struct grub_erofs_inode_compact *dic;<br>
-            +  grub_err_t err;<br>
-            +  grub_uint16_t i_format;<br>
-            +  grub_uint64_t addr = erofs_iloc (node);<br>
-            +<br>
-            +  dic = (struct grub_erofs_inode_compact *)
-            &amp;node-&gt;inode;<br>
-          </blockquote>
-        </div>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Why
-        not use union member here? <br>
-      </div>
-    </blockquote>
-    Will introduce a union struct holding
-    grub_erofs_inode_{compact,extended}. The same below.<br>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><br>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;"><br>
-            +static grub_uint64_t<br>
-            +erofs_inode_file_size (grub_fshelp_node_t node)<br>
-            +{<br>
-            +  struct grub_erofs_inode_compact *dic = (struct
-            grub_erofs_inode_compact *) &amp;node-&gt;inode;<br>
-          </blockquote>
-        </div>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Ditto</div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;"><br>
-          </blockquote>
-        </div>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><br>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+ 
-            grub_uint32_t blocksz = erofs_blocksz (node-&gt;data);<br>
-            +<br>
-            +  file_size = erofs_inode_file_size (node);<br>
-            +  nblocks = (file_size + blocksz - 1) &gt;&gt;
-            node-&gt;data-&gt;sb.log2_blksz;<br>
-            +  lastblk = nblocks - tailendpacking;<br>
-            +<br>
-            +  map-&gt;m_flags = EROFS_MAP_MAPPED;<br>
-            +<br>
-            +  if (map-&gt;m_la &lt; (lastblk * blocksz))<br>
-          </blockquote>
-        </div>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Is
-        this multiplication checked somewhere? <br>
-      </div>
-    </blockquote>
-    Introduce safe arithmetic for `nblocks` and explain why checking is
-    unnecessary here in the comment.<br>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><br>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+ 
-              {<br>
-            +      if (grub_mul (grub_le_to_cpu32
-            (node-&gt;inode.i_u.raw_blkaddr), blocksz,
-            &amp;map-&gt;m_pa) ||<br>
-          </blockquote>
-        </div>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Missing
-        cast to 64-bit.</div>
-    </blockquote>
-    Fixed by making `blocksz` 64-bit.<br>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><br>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+ 
-                   grub_add (map-&gt;m_pa, map-&gt;m_la,
-            &amp;map-&gt;m_pa))<br>
-            +       return GRUB_ERR_OUT_OF_RANGE;<br>
-          </blockquote>
-        </div>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">It
-        looks like you miss a grub_error</div>
-    </blockquote>
-    Fixed. The same below.<br>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><br>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+ 
-                if (grub_sub (lastblk * blocksz, map-&gt;m_la,
-            &amp;map-&gt;m_plen))<br>
-          </blockquote>
-        </div>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Ditto</div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+ 
-                 return GRUB_ERR_OUT_OF_RANGE;<br>
-          </blockquote>
-        </div>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Ditto.
-        I stop reviewing this particular construct</div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><br>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+ 
-              }<br>
-            +  else if (tailendpacking)<br>
-            +    {<br>
-            +      if (grub_add (erofs_iloc (node), erofs_inode_size
-            (node), &amp;map-&gt;m_pa) ||<br>
-            +         grub_add (map-&gt;m_pa,
-            erofs_inode_xattr_ibody_size (node), &amp;map-&gt;m_pa) ||<br>
-            +         grub_add (map-&gt;m_pa, map-&gt;m_la % blocksz,
-            &amp;map-&gt;m_pa))<br>
-            +       return GRUB_ERR_OUT_OF_RANGE;<br>
-            +      if (grub_sub (file_size, map-&gt;m_la,
-            &amp;map-&gt;m_plen))<br>
-            +       return GRUB_ERR_OUT_OF_RANGE;<br>
-            +<br>
-            +      if (((map-&gt;m_pa % blocksz) + map-&gt;m_plen) &gt;
-            blocksz)<br>
-          </blockquote>
-        </div>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Addition
-        not checked. If there is a reason it can't overflow even if FS
-        is maliciously corrupted, please add it in the comment</div>
-    </blockquote>
-    Add comment explaining it cannot overflow.<br>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;"><br>
-            <br>
-            +  pos = ALIGN_UP (pos, unit);<br>
-          </blockquote>
-        </div>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Potential
-        overflow if pos is only slightly under it's limit.</div>
-    </blockquote>
-    Fixed by using safe arithmetic.<br>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><br>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+ 
-            if (grub_add (pos, chunknr * unit, &amp;pos))<br>
-          </blockquote>
-        </div>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Does
-        this multiplication need verification?</div>
-    </blockquote>
-    Here it cannot overflow. Add comment explaining it.<br>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+<br>
-            +  if (chunk_format &amp; EROFS_CHUNK_FORMAT_INDEXES)<br>
-            +    {<br>
-            +      struct grub_erofs_inode_chunk_index idx;<br>
-            +      grub_uint32_t blkaddr;<br>
-          </blockquote>
-        </div>
-      </div>
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">I
-        recommend making it 64-bit to avoid casts</div>
-    </blockquote>
-    Fixed. The overflow below cannot happen now.<br>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+ 
-                 {<br>
-            +         map-&gt;m_pa = blkaddr &lt;&lt;
-            node-&gt;data-&gt;sb.log2_blksz;<br>
-          </blockquote>
-          <div>Overflow again. <br>
-          </div>
-        </div>
-      </div>
-    </blockquote>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+ 
-                 {<br>
-            +         map-&gt;m_pa = blkaddr &lt;&lt;
-            node-&gt;data-&gt;sb.log2_blksz;<br>
-          </blockquote>
-          <div>Overflow </div>
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+<br>
-            +      eend = grub_min (offset + size, map.m_la +
-            map.m_llen);<br>
-          </blockquote>
-          <div>Where is it checked that m_la+m_llen don't overflow? It
-            can be checked when you read in the  map it should be
-            trimmed or error-out</div>
-        </div>
-      </div>
-    </blockquote>
-    Fixed with safe arithmetic. It will now error-out if overflow
-    happens.<br>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+ 
-            file_size = erofs_inode_file_size (dir);<br>
-            +  buf = grub_malloc (blocksz);<br>
-            +  if (!buf)<br>
-            +    {<br>
-            +      grub_error (GRUB_ERR_OUT_OF_MEMORY, "out of memory");<br>
-          </blockquote>
-          <div><br>
-          </div>
-          <div>No need for grub_error: malloc already does it.</div>
-        </div>
-      </div>
-    </blockquote>
-    Fix it. The same below.<br>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+ 
-                   else<br>
-            +           de_namelen = grub_le_to_cpu16 (de[1].nameoff) -
-            nameoff;<br>
-          </blockquote>
-          <div><br>
-          </div>
-          <div> This needs a check that it's not negative</div>
-        </div>
-      </div>
-    </blockquote>
-    Fixed.<br>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+<br>
-          </blockquote>
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+ 
-            err = grub_disk_read (disk, EROFS_SUPER_OFFSET &gt;&gt;
-            GRUB_DISK_SECTOR_BITS, 0,<br>
-            +                       sizeof (sb), &amp;sb);<br>
-            +  if (grub_errno == GRUB_ERR_OUT_OF_RANGE)<br>
-            +    grub_error (GRUB_ERR_BAD_FS, "not a valid erofs
-            filesystem");<br>
-          </blockquote>
-          <div>OUT_OF_RANGE is already treated the same asBAD_FS in
-            context of opening a file</div>
-        </div>
-      </div>
-    </blockquote>
-    Fixed by removing this error code conversion.<br>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;"><br>
-            +  if (!data)<br>
-            +    {<br>
-            +      grub_error (GRUB_ERR_OUT_OF_MEMORY, "out of memory");<br>
-          </blockquote>
-          <div>Ditto</div>
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+static
-            grub_ssize_t<br>
-            +grub_erofs_read (grub_file_t file, char *buf, grub_size_t
-            len)<br>
-            +{<br>
-            +  struct grub_erofs_data *data = ""&gt; +  struct
-            grub_fshelp_node *inode = &amp;data-&gt;inode;<br>
-            +  grub_off_t off = file-&gt;offset;<br>
-            +  grub_uint64_t ret = 0, file_size;<br>
-            +  grub_err_t err;<br>
-            +<br>
-            +  if (!inode-&gt;inode_loaded)<br>
-            +    {<br>
-            +      err = erofs_read_inode (data, inode);<br>
-            +      if (err != GRUB_ERR_NONE)<br>
-            +       {<br>
-            +         grub_error (GRUB_ERR_IO, "cannot read @ inode %"
-            PRIuGRUB_UINT64_T, inode-&gt;ino);<br>
-          </blockquote>
-          <div>Any reason to transform error? This could be something
-            else than I/O error. Why not just propagate it?</div>
-        </div>
-      </div>
-    </blockquote>
-    Fixed by propagate underlying error.<br>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <div> </div>
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;">+<br>
-            +  err = erofs_read_raw_data (inode, (grub_uint8_t *) buf,
-            len, off, &amp;ret);<br>
-            +  if (err != GRUB_ERR_NONE)<br>
-            +    {<br>
-            +      grub_error (GRUB_ERR_IO, "cannot read file @ inode %"
-            PRIuGRUB_UINT64_T, inode-&gt;ino);<br>
-          </blockquote>
-          <div>Again, I propose to just propagate underlying error.</div>
-        </div>
-      </div>
-    </blockquote>
-    Ditto.<br>
-    <blockquote type="cite">
-      <div dir="auto"
-style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
-        <div class="gmail_quote">
-          <div> </div>
-          <blockquote class="gmail_quote"
-style="margin: 0px 0px 0px 0.8ex; border-left: 1px solid rgb(204, 204, 204); padding-left: 1ex;"><br>
-            +grub_size_t<br>
-            +grub_strnlen (const char *s, grub_size_t n)<br>
-          </blockquote>
-          <div>Already said in a different email</div>
-        </div>
-      </div>
-    </blockquote>
-    <p>Handled in patch v9 already.</p>
     <p><br>
     </p>
-    <p>Thanks,</p>
-    <p>Yifan Zhao<br>
+    <div class="moz-cite-prefix">On 5/1/24 9:22 PM, Daniel Axtens wrote:<br>
+    </div>
+    <blockquote type="cite"
+      cite="mid:95E37BF5-643F-40C8-9E21-09C995D3E9B6@axtens.net">
+      <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+      Hi,
+      <div><br>
+      </div>
+      <div>
+        <div>
+          <blockquote type="cite">
+            <div>
+              <div><br>
+                Could you help have another look at this latest version?<br>
+                Is it ready for merging (Yifan has been working on for
+                almost one year<br>
+                in his leisure time) so that kernel/initrd can be loaded
+                then..<br>
+                Any comment would be much helpful.<br>
+                <br>
+              </div>
+            </div>
+          </blockquote>
+          <div><br>
+          </div>
+          <div>I am doing this in my leisure time too - I appreciate
+            your patience and sorry it’s taking a while!</div>
+          <div><br>
+          </div>
+          <div>Thanks for the new version. I can confirm that I no
+            longer see the ASAN issues I identified on v9.</div>
+        </div>
+      </div>
+    </blockquote>
+    Your testing effort is very important for this patchset. Thank you
+    for your contribution!<br>
+    <blockquote type="cite"
+      cite="mid:95E37BF5-643F-40C8-9E21-09C995D3E9B6@axtens.net">
+      <div>
+        <div>
+          <div><br>
+          </div>
+          <div>I had one other “maybe” finding. There’s a potentially
+            very large allocation in the symlink code:</div>
+          <div><br>
+          </div>
+          <div>
+            <div>+  if (grub_add (erofs_inode_file_size (node), 1,
+              &amp;sz))</div>
+            <div>+    {</div>
+            <div>+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_ ("overflow
+              is detected"));</div>
+            <div>+      return NULL;</div>
+            <div>+    }</div>
+            <div>+</div>
+            <div>+  symlink = grub_malloc (sz);</div>
+            <div>+  if (!symlink)</div>
+            <div>+    return NULL;</div>
+          </div>
+          <div><br>
+          </div>
+          <div>I don’t know if this is actually wrong or if the
+            filesystem spec permits the size here to be very large. At
+            any rate if the memory allocation cannot be satisfied the
+            grub allocator will return NULL which you catch correctly.
+            I’m not sure if this needs any change, but I wanted to bring
+            it to your attention anyway just in case.</div>
+        </div>
+      </div>
+    </blockquote>
+    <p>I believe your suggestion is reasonable. Currently, we are
+      relying on the failure of malloc to catch overly large
+      (potentially malicious) symlink sizes, which is not an elegant
+      solution.</p>
+    <p>In the next version, we will introduce a maximum PATH_LEN (such
+      as 4096), and will produce an error when the symlink is too long.<br>
     </p>
-    <br>
+    <blockquote type="cite"
+      cite="mid:95E37BF5-643F-40C8-9E21-09C995D3E9B6@axtens.net">
+      <div>
+        <div>
+          <div><br>
+          </div>
+          <div>I found no crash issues in the fuzzers not running ASAN.
+            In total, there were over 14 billion executions of a basic
+            fuzz harness over about 7 days. I’m rerunning the fuzzers
+            with the new build but I don’t expect anything will pop up.</div>
+          <div><br>
+          </div>
+          <div>Congratulations, as far as I can tell, your filesystem
+            implementation is one of the most safe against arbitrary
+            input in all of grub.</div>
+        </div>
+      </div>
+    </blockquote>
+    <p>Thank you once again for your time and contribution!</p>
+    <p><br>
+    </p>
+    <p>Kind regards,<br>
+    </p>
+    <p>Yifan Zhao</p>
+    <blockquote type="cite"
+      cite="mid:95E37BF5-643F-40C8-9E21-09C995D3E9B6@axtens.net">
+      <div>
+        <div>
+          <div><br>
+          </div>
+          <div>For this series:</div>
+          <div>Tested-by: Daniel Axtens &lt;<a
+              href="mailto:dja@axtens.net" moz-do-not-send="true"
+              class="moz-txt-link-freetext">dja@axtens.net</a>&gt; #
+            fuzz testing only</div>
+          <div><br>
+          </div>
+          <div>Kind regards,</div>
+          <div>Daniel</div>
+          <br>
+          <blockquote type="cite">
+            <div>
+              <div>Thanks,<br>
+                Gao Xiang<br>
+                <br>
+                <blockquote type="cite">Yifan Zhao (2):<br>
+                    fs/erofs: Add support for EROFS<br>
+                    fs/erofs: Add tests for EROFS in grub-fs-tester<br>
+                   .gitignore                   |   1 +<br>
+                   INSTALL                      |   8 +-<br>
+                   Makefile.util.def            |   7 +<br>
+                   docs/grub.texi               |   3 +-<br>
+                   grub-core/Makefile.core.def  |   5 +<br>
+                   grub-core/fs/erofs.c         | 984
+                  +++++++++++++++++++++++++++++++++++<br>
+                   grub-core/kern/misc.c        |  14 +<br>
+                   include/grub/misc.h          |   1 +<br>
+                   tests/erofs_test.in          |  20 +<br>
+                   tests/util/grub-fs-tester.in |  32 +-<br>
+                   10 files changed, 1063 insertions(+), 12 deletions(-)<br>
+                   create mode 100644 grub-core/fs/erofs.c<br>
+                   create mode 100644 tests/erofs_test.in<br>
+                  Interdiff against v7:<br>
+                  diff --git a/grub-core/fs/erofs.c
+                  b/grub-core/fs/erofs.c<br>
+                  index 5b89b7924..13f92e71a 100644<br>
+                  --- a/grub-core/fs/erofs.c<br>
+                  +++ b/grub-core/fs/erofs.c<br>
+                  @@ -101,6 +101,7 @@ struct grub_erofs_inode_chunk_info<br>
+                     #define EROFS_NULL_ADDR<span class="Apple-tab-span"
+                  style="white-space:pre">	</span><span
+                  class="Apple-tab-span" style="white-space:pre">	</span><span
+                  class="Apple-tab-span" style="white-space:pre">	</span>1<br>
+                   #define EROFS_NAME_LEN<span class="Apple-tab-span"
+                  style="white-space:pre">	</span><span
+                  class="Apple-tab-span" style="white-space:pre">	</span><span
+                  class="Apple-tab-span" style="white-space:pre">	</span>255<br>
+                  +#define EROFS_MIN_LOG2_BLOCK_SIZE<span
+                  class="Apple-tab-span" style="white-space:pre">	</span>9<br>
+                   #define EROFS_MAX_LOG2_BLOCK_SIZE<span
+                  class="Apple-tab-span" style="white-space:pre">	</span>16<br>
+                     struct grub_erofs_inode_chunk_index<br>
+                  @@ -558,7 +559,7 @@ erofs_iterate_dir
+                  (grub_fshelp_node_t dir,
+                  grub_fshelp_iterate_dir_hook_t hook,<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span>goto
+                  not_found;<br>
+                           nameoff = grub_le_to_cpu16 (de-&gt;nameoff);<br>
+                  -      if (nameoff &lt; sizeof (struct
+                  grub_erofs_dirent) || nameoff &gt; maxsize)<br>
+                  +      if (nameoff &lt; sizeof (struct
+                  grub_erofs_dirent) || nameoff &gt;= maxsize)<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span>{<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span>
+                   grub_error (GRUB_ERR_BAD_FS,<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span><span
+                  class="Apple-tab-span" style="white-space:pre">	</span>
+                       "invalid nameoff %u @ inode %" PRIuGRUB_UINT64_T,<br>
+                  @@ -587,11 +588,12 @@ erofs_iterate_dir
+                  (grub_fshelp_node_t dir,
+                  grub_fshelp_iterate_dir_hook_t hook,<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span>
+                   fdiro-&gt;inode_loaded = false;<br>
+                     <span class="Apple-tab-span"
+                  style="white-space:pre">	</span>  nameoff =
+                  grub_le_to_cpu16 (de-&gt;nameoff);<br>
+                  -<span class="Apple-tab-span" style="white-space:pre">	</span>
+                   if (nameoff &lt; sizeof (struct grub_erofs_dirent) ||
+                  nameoff &gt; maxsize)<br>
+                  +<span class="Apple-tab-span" style="white-space:pre">	</span>
+                   if (nameoff &lt; sizeof (struct grub_erofs_dirent) ||
+                  nameoff &gt;= maxsize)<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span>
+                     {<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span>
+                       grub_error (GRUB_ERR_BAD_FS,<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span><span
+                  class="Apple-tab-span" style="white-space:pre">	</span><span
+                  class="Apple-tab-span" style="white-space:pre">	</span>
+                   "invalid nameoff %u @ inode %" PRIuGRUB_UINT64_T,<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span><span
+                  class="Apple-tab-span" style="white-space:pre">	</span><span
+                  class="Apple-tab-span" style="white-space:pre">	</span>
+                   nameoff, dir-&gt;ino);<br>
+                  +<span class="Apple-tab-span" style="white-space:pre">	</span>
+                       grub_free (fdiro);<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span>
+                       goto not_found;<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span>
+                     }<br>
+                   @@ -607,6 +609,7 @@ erofs_iterate_dir
+                  (grub_fshelp_node_t dir,
+                  grub_fshelp_iterate_dir_hook_t hook,<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span><span
+                  class="Apple-tab-span" style="white-space:pre">	</span><span
+                  class="Apple-tab-span" style="white-space:pre">	</span>
+                   "invalid de_namelen %" PRIuGRUB_SIZE<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span><span
+                  class="Apple-tab-span" style="white-space:pre">	</span><span
+                  class="Apple-tab-span" style="white-space:pre">	</span>
+                   " @ inode %" PRIuGRUB_UINT64_T,<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span><span
+                  class="Apple-tab-span" style="white-space:pre">	</span><span
+                  class="Apple-tab-span" style="white-space:pre">	</span>
+                   de_namelen, dir-&gt;ino);<br>
+                  +<span class="Apple-tab-span" style="white-space:pre">	</span>
+                       grub_free (fdiro);<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span>
+                       goto not_found;<br>
+                   <span class="Apple-tab-span" style="white-space:pre">	</span>
+                     }<br>
+                   @@ -700,6 +703,7 @@ erofs_mount (grub_disk_t disk,
+                  bool read_root)<br>
+                     if (err != GRUB_ERR_NONE)<br>
+                       return NULL;<br>
+                     if (sb.magic != grub_cpu_to_le32_compile_time
+                  (EROFS_MAGIC) ||<br>
+                  +      grub_le_to_cpu32 (sb.log2_blksz) &lt;
+                  EROFS_MIN_LOG2_BLOCK_SIZE ||<br>
+                         grub_le_to_cpu32 (sb.log2_blksz) &gt;
+                  EROFS_MAX_LOG2_BLOCK_SIZE)<br>
+                       {<br>
+                         grub_error (GRUB_ERR_BAD_FS, "not a valid erofs
+                  filesystem");<br>
+                  diff --git a/grub-core/kern/misc.c
+                  b/grub-core/kern/misc.c<br>
+                  index ecb27fa5a..67240d64d 100644<br>
+                  --- a/grub-core/kern/misc.c<br>
+                  +++ b/grub-core/kern/misc.c<br>
+                  @@ -602,7 +602,7 @@ grub_strnlen (const char *s,
+                  grub_size_t n)<br>
+                     if (n == 0)<br>
+                       return 0;<br>
+                   -  while (*p &amp;&amp; n--)<br>
+                  +  while (n-- &amp;&amp; *p)<br>
+                       p++;<br>
+                       return p - s;<br>
+                </blockquote>
+              </div>
+            </div>
+          </blockquote>
+        </div>
+        <br>
+      </div>
+    </blockquote>
   </body>
 </html>
 
---------------LFDJhKEnMDtOgPW034zWvy4T--
+--------------qm05pERapkhuARXdyBepsNK4--
 
 
---===============7353739599620388192==
+--===============2407274937218868281==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -769,5 +516,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============7353739599620388192==--
+--===============2407274937218868281==--
 
