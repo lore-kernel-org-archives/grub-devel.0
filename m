@@ -4,71 +4,71 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 90F30C25B74
-	for <grub-devel@archiver.kernel.org>; Thu, 16 May 2024 04:05:02 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 79329C25B74
+	for <grub-devel@archiver.kernel.org>; Thu, 16 May 2024 04:22:10 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1s7SM8-0000UE-Bm; Thu, 16 May 2024 00:04:36 -0400
+	id 1s7Sct-0000Aq-2U; Thu, 16 May 2024 00:21:55 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1s7SM7-0000U6-OO
- for grub-devel@gnu.org; Thu, 16 May 2024 00:04:35 -0400
-Received: from mail-lj1-x235.google.com ([2a00:1450:4864:20::235])
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1s7Scr-0000AX-KH
+ for grub-devel@gnu.org; Thu, 16 May 2024 00:21:53 -0400
+Received: from mail-lj1-x232.google.com ([2a00:1450:4864:20::232])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1s7SM4-0007La-Qk
- for grub-devel@gnu.org; Thu, 16 May 2024 00:04:35 -0400
-Received: by mail-lj1-x235.google.com with SMTP id
- 38308e7fff4ca-2e428242a38so3011681fa.2
- for <grub-devel@gnu.org>; Wed, 15 May 2024 21:04:30 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1s7Scp-0006Ew-Ko
+ for grub-devel@gnu.org; Thu, 16 May 2024 00:21:53 -0400
+Received: by mail-lj1-x232.google.com with SMTP id
+ 38308e7fff4ca-2e43c481b53so3281171fa.2
+ for <grub-devel@gnu.org>; Wed, 15 May 2024 21:21:50 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=suse.com; s=google; t=1715832268; x=1716437068; darn=gnu.org;
+ d=suse.com; s=google; t=1715833308; x=1716438108; darn=gnu.org;
  h=in-reply-to:content-disposition:mime-version:references:message-id
  :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to;
- bh=7scNi9WhhQfjmnjhM/nDY2e7V/SbuDqZ4KdmADerNNM=;
- b=XY+CpcmiT+rzsK/duXS6ptPi+euFVCKmpI2GsTcliU5cw1fgWs0R7PK601b2tqSDor
- W9noiPYdkX++mhH2Eh1a21a51vVR3okBXMkK/PJB7RkpCdoaBQFrjfF5lLcAgaBPG04A
- +HdhlwpTmYmf6ODj2kcvXB58CNtIXovrGgOf1mxWXc2q574LWQMbnlb6KqybJ083YYgk
- eMEBWMeMYLGXukY01KtZg/IawYA2kem5Dk96XchB72rd3CbX10e4YJn2M/9tS/oB307X
- iI/yyuHR104DI7ac2+ki7wH8MCNiQNZKRZslxSY8aGt/U4R9HomirvNocEQMWFjCBpzn
- e1rA==
+ bh=QSog3aq+vGQTMY61ADUSbv28Ki1nFDd7hUxLxeSdLMs=;
+ b=B72ALbSviaNBYC6cv+1oPoFzx0lQRdBNKRyAOJu98X5NTSOkJ4laf3SEpuHxOgziKv
+ 7ZwfgLWyCoUCQLzXpxyE5tzQ5rqzM0eKiMpPFA2QbZqjiiTXU1cFiT6gd2pFvTKnCGev
+ PwILao+nc9++mpCFqXEadZzhKyg3FbK9+cXzz3H8N/wJBo5iTvgzd90n5bj7qblssVdr
+ /vBbNtGXaLDMho9SJ2dUOQymiBx+912oOIPPv9U6SXC4X2QprjzZuDVn6FPxaeBFnzVs
+ zjPnaVHbh3xKqNKh/Mir0dTLkzcH+d7XOIjqgKNl2cDYAZ8G6fgtO03e7gNktHuRoU2l
+ gsHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1715832268; x=1716437068;
+ d=1e100.net; s=20230601; t=1715833308; x=1716438108;
  h=in-reply-to:content-disposition:mime-version:references:message-id
  :subject:cc:to:from:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to;
- bh=7scNi9WhhQfjmnjhM/nDY2e7V/SbuDqZ4KdmADerNNM=;
- b=j4QFsv7VdAXzxc6oZrShk5T1/9yg2shpKeM0m+eJ6KTC792azTBQ+BveNGe0y5y3iu
- 8w+OwVPcCzyUNdAO+zWle+/NeKTUXqaDnwhzbBqO7zuNY8KOQAWbAPWxWPVXmMn8a7Si
- UhWTCqFbAp6z/XH9nBU9PyVbBIoKY1Z06cgWKpOKLTq+z6kGWNyBP+3lvx1ZyTZoq5Cb
- ssPTMOcw/5LYJyP2dOi7gIV1FFvtuAvdsy3U45YTuR8Te1FnB2JgeONpoImZaaxPC9FU
- y/LBoL2gElZ9uBHrwoAFze5TSP+bDMBqJJwJPh5x//BzD8OYWwpWqqZWM2dEEhSM3y9W
- Cvvw==
-X-Gm-Message-State: AOJu0Yx0jjam5p8hpkoTWcuxf5j9JJ3VvsQcFHRgslkimgPi0QNK9CWQ
- 0sxcT27NVLKCIPucMM0To4gMAZCVACKhdNBzyxGmeGrQ61hGUf+u4QkEh3YgnW9PIY4MQ576O7L
- X
-X-Google-Smtp-Source: AGHT+IGnbXi+r+2H99iYnQnIvQyT7YMFYmsf2mWcT7V2SHYwUMyeUYiAs4O1VEPgsfD+oNq8VV83iw==
-X-Received: by 2002:a2e:9695:0:b0:2e0:5d7:a3a6 with SMTP id
- 38308e7fff4ca-2e51fc3442emr142990361fa.9.1715832266285; 
- Wed, 15 May 2024 21:04:26 -0700 (PDT)
+ bh=QSog3aq+vGQTMY61ADUSbv28Ki1nFDd7hUxLxeSdLMs=;
+ b=TzWS647YBLNlZ+2YfcH3SyoYKgdQXKhzT1b1gvLZZeAnKMY4NTHI5TIWbRN2ykdjZ/
+ UUl2I6kAK1fsntQko4VGqUND1GSNI6n3uVJf6jRnwxubn2ga73O7ysnF4+sZkmG/sMY5
+ wqdDNBHICaTYrMIkYCrnuWHDCwI9NCvEzAAGrB9PmjAx89Uq3ZP656EjkvI8uEA60waU
+ 6IjrVo4wXFtwG1yHmrh642rkmMcpJF0RnlcW4MmscVeuS4WfgmyVnv5Te+PDPJuMZZcm
+ prLDXvJzG8Bm+W/f/qt+cM2iJk7ODrCFno5q4mwclzgZet9o+xz6eYa0TEYmj6W1vb6H
+ C38w==
+X-Gm-Message-State: AOJu0Yw6ShzAwT828b+7o2g/pDAP9TEwO27Ugdc5ddWqU44mwrhdYb9+
+ P+WKhhp33o6+jwfZaB3u4rKoJ2wlssvNVqj4PSWzlT1/7gZnoYHuZDTMdziGdeDmX/aJXtbMHme
+ V
+X-Google-Smtp-Source: AGHT+IGznp7kELebInCAP1LUlUAKp25zRK+W7WghRVKLMNqaIO7CB/LPuKPbeCQ5LzXLOX2TKacFzA==
+X-Received: by 2002:a05:6512:3e10:b0:51a:f16d:52a8 with SMTP id
+ 2adb3069b0e04-52210070178mr15576429e87.50.1715833308365; 
+ Wed, 15 May 2024 21:21:48 -0700 (PDT)
 Received: from localhost (118-168-152-56.dynamic-ip.hinet.net.
  [118.168.152.56]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-6f4d2b304e3sm11975919b3a.218.2024.05.15.21.04.24
+ d2e1a72fcca58-6f4d2af2b72sm12006440b3a.159.2024.05.15.21.21.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 15 May 2024 21:04:25 -0700 (PDT)
-Date: Thu, 16 May 2024 12:04:21 +0800
+ Wed, 15 May 2024 21:21:47 -0700 (PDT)
+Date: Thu, 16 May 2024 12:21:45 +0800
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: [PATCH] lvm: Grub2 fails to detect LVM volumes due to an
  incorrect computation of mda_end
-Message-ID: <mpzqt6kvvrdulqaboc544eewmsyo5pnbde5h2ynf5ik5uzjivp@5b6yiuyg7vyg>
+Message-ID: <couq2abm66wuyghala5tbppesillfgawpuooemuts2ayydqysk@utrsf6xb2cny>
 References: <20240506201845.669759-1-development@efficientek.com>
  <Zjuev+Uwen4x1FAw@tomti.i.net-space.pl>
+ <mpzqt6kvvrdulqaboc544eewmsyo5pnbde5h2ynf5ik5uzjivp@5b6yiuyg7vyg>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="qtf7czvi6ufuc37r"
 Content-Disposition: inline
-In-Reply-To: <Zjuev+Uwen4x1FAw@tomti.i.net-space.pl>
-Received-SPF: permerror client-ip=2a00:1450:4864:20::235;
- envelope-from=mchang@suse.com; helo=mail-lj1-x235.google.com
+In-Reply-To: <mpzqt6kvvrdulqaboc544eewmsyo5pnbde5h2ynf5ik5uzjivp@5b6yiuyg7vyg>
+Received-SPF: permerror client-ip=2a00:1450:4864:20::232;
+ envelope-from=mchang@suse.com; helo=mail-lj1-x232.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -96,129 +96,69 @@ Cc: Michael Chang <mchang@suse.com>,
  Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
  Rogier <rogier777@gmail.com>, Horst Prote <prote@fmi.uni-stuttgart.de>,
  mlewando@redhat.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-
---qtf7czvi6ufuc37r
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-
-On Wed, May 08, 2024 at 05:48:15PM GMT, Daniel Kiper via Grub-devel wrote:
-> Adding Marta...
-> 
-> On Mon, May 06, 2024 at 03:18:45PM -0500, Glenn Washburn wrote:
-> > From: Rogier <rogier777@gmail.com>
-> >
-> > When handling a regular LVM volume, Grub can fail with the message:
-> > error: disk `lvmid/******-****-****-****-****-****-
-> > ****/******-****-****-****-****-****-******' not found.
-> >
-> > If the condition which triggers this exists, grub-probe will report the
-> > error mentioned above. Similarly, the grub boot code will fail to detect
-> > LVM volumes, resulting in a failure to boot off of LVM disks/partitions.
-> > The condition can be created on any LVM VG by an LVM configuration change,
-> > so any system with /boot on LVM can become unbootable at 'any' time (after
-> > any LVM configuration change).
-> >
-> > The problem is caused by an incorrect computation of mda_end in lvm.c, when
-> > the metadata area wraps around. Apparently, this can start happening at
-> > around 220 metadata changes to the VG.
-
-The number of times to commit a wrap actually depends on the size of the
-metadata area, how many LVs and VGs are connected to the PV and
-whichever would take part in the size of active raw metadata block
-within the area.
-
-I managed to use the attached shell script to prepare a LVM disk where
-the metadata area is in wrapped state. It took about 100 cycles for me.
-With that, I could see the error occurred, and with the patch, the
-problem is gone.
-
-So, Feel free to add my: 
-
-Tested-By: Michael Chang <mchang@suse.com>
-
-Thanks,
-Michael
-
-> >
-> > Fixes: 879c4a834 (lvm: Fix two more potential data-dependent alloc overflows)
-> > Fixes: https://savannah.gnu.org/bugs/?61620
-> >
-> > Signed-off-by: Rogier <rogier777@gmail.com>
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> 
-> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-> 
-> Marta, may I ask you to test this patch?
-> 
-> > ---
-> > I have done no testing of this patch. I've only created a suitable patch
-> > for review. This seems like a fairly serious issue that might one day bite
-> > me, so I think it deserves a review.
-> >
-> > Glenn
-> > ---
-> >  grub-core/disk/lvm.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/grub-core/disk/lvm.c b/grub-core/disk/lvm.c
-> > index 794248540cd3..8535d5a5863a 100644
-> > --- a/grub-core/disk/lvm.c
-> > +++ b/grub-core/disk/lvm.c
-> > @@ -290,7 +290,7 @@ grub_lvm_detect (grub_disk_t disk,
-> >
-> >    p = q = (char *)ptr;
-> >
-> > -  if (grub_add ((grub_size_t)metadatabuf, (grub_size_t)mda_size, &ptr))
-> > +  if (grub_add (ptr, (grub_size_t)grub_le_to_cpu64 (rlocn->size), &ptr))
-> >      goto error_parsing_metadata;
-> >
-> >    mda_end = (char *)ptr;
-> 
-> Daniel
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
---qtf7czvi6ufuc37r
-Content-Type: application/x-sh
-Content-Disposition: attachment; filename="lvm-mda-wrap.sh"
-Content-Transfer-Encoding: quoted-printable
-
-#!/bin/bash=0A=0A# sudo ./lvm-mda-wrap.sh=0A=0Aset -e=0A=0APV=3D"/dev/loop0=
-"=0AVG=3D"test_vg"=0A# Try with the smallest possible metadata area to ensu=
-re quick wrapping=0AMETADATASIZE=3D"1K"=0ALOOP_COUNT=3D200=0ADISK=3D"testdi=
-sk.img"=0AUSER=3D"mchang"=0A=0Arunuser -u $USER -- dd if=3D/dev/zero of=3D$=
-DISK bs=3D1M count=3D500=0Alosetup $PV $DISK=0Apvcreate --metadatasize $MET=
-ADATASIZE $PV=0Avgcreate $VG $PV=0A=0A# Create 30 logical volumes to enlarg=
-e the raw metadata block, making it easier=0A# to cross over the wrap aroun=
-d point in the circular buffer=0Afor i in $(seq 1 30)=0Ado=0A    lvcreate -=
-L 10M -n test_lvXX$i $VG=0Adone=0A=0A# Run the create/remove loop to cycle =
-through the metadata area until it wraps=0Afor i in $(seq 1 $LOOP_COUNT)=0A=
-do=0A    lvcreate -L 10M -n test_lv$i $VG=0A    lvremove -f $VG/test_lv$i=
-=0A    eval "$(pvck --dump headers $PV | awk '=0A    /mda_header_1\.size/ {=
-size=3D$2}=0A    /mda_header_1\.raw_locn\[0\]\.offset/ {offset=3D$2}=0A    =
-/mda_header_1\.raw_locn\[0\]\.size/ {raw_size=3D$2}=0A    END {=0A        p=
-rint "SIZE=3D"size=0A        print "RAW_OFFSET=3D"offset=0A        print "R=
-AW_SIZE=3D"raw_size=0A    }')"=0A=0A    echo "$i: $SIZE $RAW_OFFSET $RAW_SI=
-ZE"=0A    if (( RAW_OFFSET + RAW_SIZE > SIZE )); then=0A      echo "The MDA=
- buffer has wrapped, $DISK can now be used for testing."=0A      vgchange -=
-an $VG=0A      losetup -d $PV=0A      exit 0=0A    fi=0A=0Adone=0A=0Aecho "=
-No buffer wrapping after $i cycles."=0Avgchange -an $VG=0Alosetup -d $PV=0A=
-rm -f $DISK=0A=0A
---qtf7czvi6ufuc37r
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---qtf7czvi6ufuc37r--
-
+T24gVGh1LCBNYXkgMTYsIDIwMjQgYXQgMTI6MDQ6MjFQTSBHTVQsIE1pY2hhZWwgQ2hhbmcgd3Jv
+dGU6Cj4gT24gV2VkLCBNYXkgMDgsIDIwMjQgYXQgMDU6NDg6MTVQTSBHTVQsIERhbmllbCBLaXBl
+ciB2aWEgR3J1Yi1kZXZlbCB3cm90ZToKPiA+IEFkZGluZyBNYXJ0YS4uLgo+ID4gCj4gPiBPbiBN
+b24sIE1heSAwNiwgMjAyNCBhdCAwMzoxODo0NVBNIC0wNTAwLCBHbGVubiBXYXNoYnVybiB3cm90
+ZToKPiA+ID4gRnJvbTogUm9naWVyIDxyb2dpZXI3NzdAZ21haWwuY29tPgo+ID4gPgo+ID4gPiBX
+aGVuIGhhbmRsaW5nIGEgcmVndWxhciBMVk0gdm9sdW1lLCBHcnViIGNhbiBmYWlsIHdpdGggdGhl
+IG1lc3NhZ2U6Cj4gPiA+IGVycm9yOiBkaXNrIGBsdm1pZC8qKioqKiotKioqKi0qKioqLSoqKiot
+KioqKi0qKioqLQo+ID4gPiAqKioqLyoqKioqKi0qKioqLSoqKiotKioqKi0qKioqLSoqKiotKioq
+KioqJyBub3QgZm91bmQuCj4gPiA+Cj4gPiA+IElmIHRoZSBjb25kaXRpb24gd2hpY2ggdHJpZ2dl
+cnMgdGhpcyBleGlzdHMsIGdydWItcHJvYmUgd2lsbCByZXBvcnQgdGhlCj4gPiA+IGVycm9yIG1l
+bnRpb25lZCBhYm92ZS4gU2ltaWxhcmx5LCB0aGUgZ3J1YiBib290IGNvZGUgd2lsbCBmYWlsIHRv
+IGRldGVjdAo+ID4gPiBMVk0gdm9sdW1lcywgcmVzdWx0aW5nIGluIGEgZmFpbHVyZSB0byBib290
+IG9mZiBvZiBMVk0gZGlza3MvcGFydGl0aW9ucy4KPiA+ID4gVGhlIGNvbmRpdGlvbiBjYW4gYmUg
+Y3JlYXRlZCBvbiBhbnkgTFZNIFZHIGJ5IGFuIExWTSBjb25maWd1cmF0aW9uIGNoYW5nZSwKPiA+
+ID4gc28gYW55IHN5c3RlbSB3aXRoIC9ib290IG9uIExWTSBjYW4gYmVjb21lIHVuYm9vdGFibGUg
+YXQgJ2FueScgdGltZSAoYWZ0ZXIKPiA+ID4gYW55IExWTSBjb25maWd1cmF0aW9uIGNoYW5nZSku
+Cj4gPiA+Cj4gPiA+IFRoZSBwcm9ibGVtIGlzIGNhdXNlZCBieSBhbiBpbmNvcnJlY3QgY29tcHV0
+YXRpb24gb2YgbWRhX2VuZCBpbiBsdm0uYywgd2hlbgo+ID4gPiB0aGUgbWV0YWRhdGEgYXJlYSB3
+cmFwcyBhcm91bmQuIEFwcGFyZW50bHksIHRoaXMgY2FuIHN0YXJ0IGhhcHBlbmluZyBhdAo+ID4g
+PiBhcm91bmQgMjIwIG1ldGFkYXRhIGNoYW5nZXMgdG8gdGhlIFZHLgo+IAo+IFRoZSBudW1iZXIg
+b2YgdGltZXMgdG8gY29tbWl0IGEgd3JhcCBhY3R1YWxseSBkZXBlbmRzIG9uIHRoZSBzaXplIG9m
+IHRoZQo+IG1ldGFkYXRhIGFyZWEsIGhvdyBtYW55IExWcyBhbmQgVkdzIGFyZSBjb25uZWN0ZWQg
+dG8gdGhlIFBWIGFuZAo+IHdoaWNoZXZlciB3b3VsZCB0YWtlIHBhcnQgaW4gdGhlIHNpemUgb2Yg
+YWN0aXZlIHJhdyBtZXRhZGF0YSBibG9jawo+IHdpdGhpbiB0aGUgYXJlYS4KPiAKPiBJIG1hbmFn
+ZWQgdG8gdXNlIHRoZSBhdHRhY2hlZCBzaGVsbCBzY3JpcHQgdG8gcHJlcGFyZSBhIExWTSBkaXNr
+IHdoZXJlCj4gdGhlIG1ldGFkYXRhIGFyZWEgaXMgaW4gd3JhcHBlZCBzdGF0ZS4gSXQgdG9vayBh
+Ym91dCAxMDAgY3ljbGVzIGZvciBtZS4KCkhtLiBJbiBlYWNoIGN5Y2xlLCB0d28gY2hhbmdlcyAo
+bHZjcmVhdGUvbHZyZW1vdmUpIGFyZSBjb21taXR0ZWQuIENvbWJpbmVkCndpdGggdGhlIGluaXRp
+YWwgMzAgTFZzIGNvbW1pdCwgdGhlIHRvdGFsIGlzIHZlcnkgY2xvc2UgdG8geW91ciAyMjAKbWV0
+YWRhdGEgY2hhbmdlcy4KClRoYW5rcywKTWljaGFlbAoKCj4gV2l0aCB0aGF0LCBJIGNvdWxkIHNl
+ZSB0aGUgZXJyb3Igb2NjdXJyZWQsIGFuZCB3aXRoIHRoZSBwYXRjaCwgdGhlCj4gcHJvYmxlbSBp
+cyBnb25lLgo+IAo+IFNvLCBGZWVsIGZyZWUgdG8gYWRkIG15OiAKPiAKPiBUZXN0ZWQtQnk6IE1p
+Y2hhZWwgQ2hhbmcgPG1jaGFuZ0BzdXNlLmNvbT4KPiAKPiBUaGFua3MsCj4gTWljaGFlbAo+IAo+
+ID4gPgo+ID4gPiBGaXhlczogODc5YzRhODM0IChsdm06IEZpeCB0d28gbW9yZSBwb3RlbnRpYWwg
+ZGF0YS1kZXBlbmRlbnQgYWxsb2Mgb3ZlcmZsb3dzKQo+ID4gPiBGaXhlczogaHR0cHM6Ly9zYXZh
+bm5haC5nbnUub3JnL2J1Z3MvPzYxNjIwCj4gPiA+Cj4gPiA+IFNpZ25lZC1vZmYtYnk6IFJvZ2ll
+ciA8cm9naWVyNzc3QGdtYWlsLmNvbT4KPiA+ID4gU2lnbmVkLW9mZi1ieTogR2xlbm4gV2FzaGJ1
+cm4gPGRldmVsb3BtZW50QGVmZmljaWVudGVrLmNvbT4KPiA+IAo+ID4gUmV2aWV3ZWQtYnk6IERh
+bmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+Cj4gPiAKPiA+IE1hcnRhLCBtYXkg
+SSBhc2sgeW91IHRvIHRlc3QgdGhpcyBwYXRjaD8KPiA+IAo+ID4gPiAtLS0KPiA+ID4gSSBoYXZl
+IGRvbmUgbm8gdGVzdGluZyBvZiB0aGlzIHBhdGNoLiBJJ3ZlIG9ubHkgY3JlYXRlZCBhIHN1aXRh
+YmxlIHBhdGNoCj4gPiA+IGZvciByZXZpZXcuIFRoaXMgc2VlbXMgbGlrZSBhIGZhaXJseSBzZXJp
+b3VzIGlzc3VlIHRoYXQgbWlnaHQgb25lIGRheSBiaXRlCj4gPiA+IG1lLCBzbyBJIHRoaW5rIGl0
+IGRlc2VydmVzIGEgcmV2aWV3Lgo+ID4gPgo+ID4gPiBHbGVubgo+ID4gPiAtLS0KPiA+ID4gIGdy
+dWItY29yZS9kaXNrL2x2bS5jIHwgMiArLQo+ID4gPiAgMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0
+aW9uKCspLCAxIGRlbGV0aW9uKC0pCj4gPiA+Cj4gPiA+IGRpZmYgLS1naXQgYS9ncnViLWNvcmUv
+ZGlzay9sdm0uYyBiL2dydWItY29yZS9kaXNrL2x2bS5jCj4gPiA+IGluZGV4IDc5NDI0ODU0MGNk
+My4uODUzNWQ1YTU4NjNhIDEwMDY0NAo+ID4gPiAtLS0gYS9ncnViLWNvcmUvZGlzay9sdm0uYwo+
+ID4gPiArKysgYi9ncnViLWNvcmUvZGlzay9sdm0uYwo+ID4gPiBAQCAtMjkwLDcgKzI5MCw3IEBA
+IGdydWJfbHZtX2RldGVjdCAoZ3J1Yl9kaXNrX3QgZGlzaywKPiA+ID4KPiA+ID4gICAgcCA9IHEg
+PSAoY2hhciAqKXB0cjsKPiA+ID4KPiA+ID4gLSAgaWYgKGdydWJfYWRkICgoZ3J1Yl9zaXplX3Qp
+bWV0YWRhdGFidWYsIChncnViX3NpemVfdCltZGFfc2l6ZSwgJnB0cikpCj4gPiA+ICsgIGlmIChn
+cnViX2FkZCAocHRyLCAoZ3J1Yl9zaXplX3QpZ3J1Yl9sZV90b19jcHU2NCAocmxvY24tPnNpemUp
+LCAmcHRyKSkKPiA+ID4gICAgICBnb3RvIGVycm9yX3BhcnNpbmdfbWV0YWRhdGE7Cj4gPiA+Cj4g
+PiA+ICAgIG1kYV9lbmQgPSAoY2hhciAqKXB0cjsKPiA+IAo+ID4gRGFuaWVsCj4gPiAKPiA+IF9f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCj4gPiBHcnViLWRl
+dmVsIG1haWxpbmcgbGlzdAo+ID4gR3J1Yi1kZXZlbEBnbnUub3JnCj4gPiBodHRwczovL2xpc3Rz
+LmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCgoKCl9fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0Ckdy
+dWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9n
+cnViLWRldmVsCg==
