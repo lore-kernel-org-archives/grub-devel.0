@@ -4,76 +4,60 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id B6CB7C04FFE
-	for <grub-devel@archiver.kernel.org>; Fri, 17 May 2024 11:25:46 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 21759C04FFE
+	for <grub-devel@archiver.kernel.org>; Fri, 17 May 2024 12:03:52 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1s7vi2-0007kY-20; Fri, 17 May 2024 07:25:11 -0400
+	id 1s7wJ1-00056v-6f; Fri, 17 May 2024 08:03:23 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1s7vhz-0007kK-KT
- for grub-devel@gnu.org; Fri, 17 May 2024 07:25:07 -0400
-Received: from mail-lj1-x22d.google.com ([2a00:1450:4864:20::22d])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1s7vhx-0001lA-RH
- for grub-devel@gnu.org; Fri, 17 May 2024 07:25:07 -0400
-Received: by mail-lj1-x22d.google.com with SMTP id
- 38308e7fff4ca-2e6f51f9de4so7489051fa.3
- for <grub-devel@gnu.org>; Fri, 17 May 2024 04:25:05 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <hsiangkao@linux.alibaba.com>)
+ id 1s7wJ0-00056a-1R
+ for grub-devel@gnu.org; Fri, 17 May 2024 08:03:22 -0400
+Received: from out30-98.freemail.mail.aliyun.com ([115.124.30.98])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <hsiangkao@linux.alibaba.com>)
+ id 1s7wIw-0001y0-6V
+ for grub-devel@gnu.org; Fri, 17 May 2024 08:03:21 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1715945102; x=1716549902; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=qPYiJd6gFIppd/8yLUfGKqi6KnWoIsuCZoQJiU97JvY=;
- b=J4Iiz/d4CUU+F5lTnrQWx3W2wJX8gmtpGl62MDClOykYx78J4YKukGvOZwk7SCYl5I
- xIAqTlKW/RGVXP8OqTDLO6wsu1nJXue1nDHaF9Div/VtPZuxfu/9hV3HjP71kBd6RKE5
- y5ImpZknfIuUPS6lG5DQd0WC1OK5knWBtYdSK+5gbjn11JpVaNezfcJJP87S8O0cgJLx
- PadYIYhhDnb9thY+M5t3vMpKpaW2Uk7STvWytjKalX521vL6F4CnAiFm2dSnytouTQ+A
- oEQd9Bvt5swCOpQRBnJ0aoAcChwo1+KN6MRNmUJo+2ZQ6b7/R0tuL0F+7b9rfMw9Tpnc
- Ja8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1715945102; x=1716549902;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=qPYiJd6gFIppd/8yLUfGKqi6KnWoIsuCZoQJiU97JvY=;
- b=krIs7W3s9ejepXZOJx3o92qZS6k3rLCozhbWxEt5t6CDmLfhV835oLkZv5w++W0WUO
- OmL/4CKblfvFDDsxTXjcE1fAFAwEkUnWt/fVF1usKewfL2RFmjbmYvGCOI+XWzdX8GyC
- 5SQl7Q0XoNKw5IyqMiRuuCwVDD9nqggTJC+aaPLBrBS/JW0d7RQGGUAhjTb+fWAKBqzG
- lDTRBhw1keYIDEd1Oz51Y37tvhHJnn+Ktip31w7c2VK5W0G9qD6Q5ppbA3LDVwxSmayI
- zAcvgK7cPxkjawfuhO6a80htbJimYJoDD+eEBZSXQezMGGVtH7zkzUqVXneh5knSbH5H
- wnTg==
-X-Gm-Message-State: AOJu0Yz6dcfe5s3GGHPYRy2IJAqPPKJpFrI+BfXwTJEsWDGImHcp6mIp
- mBOKFKG/jMB7UENUE2xMMwCxjCign18fV17eM1VPcGaeTQ3C9Qr/uVoijz1KDMdhYwqUQ2nB5bQ
- dO4aLFgjc6K4OHXKa11mbMhL9+5d8+prIHila+Q==
-X-Google-Smtp-Source: AGHT+IFqBVSSZMfz+/KYkT5cqK4ezzdVUon3yP8wqtZP2UcP+MDdgvs8L58CVDn8ZpqLRIzn3JN0viILC/nQ7mtZMPU=
-X-Received: by 2002:a05:651c:1a21:b0:2e2:64d:6849 with SMTP id
- 38308e7fff4ca-2e52039dc74mr210722511fa.50.1715945101720; Fri, 17 May 2024
- 04:25:01 -0700 (PDT)
+ d=linux.alibaba.com; s=default;
+ t=1715947388; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+ bh=90su65KNK6F9Q8r8U5o14zkHC19BjvkO/DxK1KU0Y+w=;
+ b=PYWiiZCTy1x5yaJyqVHtXENThWMUXb0uOjaLhO7318Ok29nWF9Bfr3ykkK95IddctM4dqomjzA5MtpLP/jkGK/ZGlqz7gswMymeoLv2E9PEDUBASCRIbiiW2RsRXZvZKJAPxz7GRMRqbZdvh7+uZnI+hh+23/DqPIIMyWSlQY9o=
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R901e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=maildocker-contentspam033037067113;
+ MF=hsiangkao@linux.alibaba.com; NM=1; PH=DS; RN=6; SR=0;
+ TI=SMTPD_---0W6eZQri_1715947385; 
+Received: from 30.27.72.245(mailfrom:hsiangkao@linux.alibaba.com
+ fp:SMTPD_---0W6eZQri_1715947385) by smtp.aliyun-inc.com;
+ Fri, 17 May 2024 20:03:07 +0800
+Message-ID: <9b1e10e1-049f-4979-9c90-4143c18894d9@linux.alibaba.com>
+Date: Fri, 17 May 2024 20:03:04 +0800
 MIME-Version: 1.0
-References: <20240516182743.2350-1-phcoder@gmail.com>
- <20240516182743.2350-3-phcoder@gmail.com>
- <20240517111546.zpssh6ghqa3j5tbh@tomti.i.net-space.pl>
-In-Reply-To: <20240517111546.zpssh6ghqa3j5tbh@tomti.i.net-space.pl>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 17 May 2024 14:24:50 +0300
-Message-ID: <CAEaD8JOm1mY97LfAWSQEVkohYk6Qtu0f3ZkYMwCu6GOvNrd0Nw@mail.gmail.com>
-Subject: Re: [PATCH 3/3] keccak: Disable acceleration with SSE asm
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
- Glenn Washburn <development@efficientek.com>, 
- Nikolaos Chatzikonstantinou <nchatz314@gmail.com>,
- Oskari Pirhonen <xxc3ncoredxx@gmail.com>, Patrick Steinhardt <ps@pks.im>
-Received-SPF: pass client-ip=2a00:1450:4864:20::22d;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x22d.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 1/2] fs/erofs: Add support for EROFS
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: Glenn Washburn <development@efficientek.com>,
+ Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
+ Daniel Axtens <dja@axtens.net>, grub-devel@gnu.org,
+ Yifan Zhao <zhaoyifan@sjtu.edu.cn>
+References: <20240517044054.2752375-1-hsiangkao@linux.alibaba.com>
+ <20240517044054.2752375-2-hsiangkao@linux.alibaba.com>
+ <Zkcv7G7MJBg8sKiE@tomti.i.net-space.pl>
+From: Gao Xiang <hsiangkao@linux.alibaba.com>
+In-Reply-To: <Zkcv7G7MJBg8sKiE@tomti.i.net-space.pl>
+Received-SPF: pass client-ip=115.124.30.98;
+ envelope-from=hsiangkao@linux.alibaba.com;
+ helo=out30-98.freemail.mail.aliyun.com
+X-Spam_score_int: -174
+X-Spam_score: -17.5
+X-Spam_bar: -----------------
+X-Spam_report: (-17.5 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, ENV_AND_HDR_SPF_MATCH=-0.5,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ UNPARSEABLE_RELAY=0.001, USER_IN_DEF_DKIM_WL=-7.5,
+ USER_IN_DEF_SPF_WL=-7.5 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -87,106 +71,62 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============8604980289495803636=="
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============8604980289495803636==
-Content-Type: multipart/alternative; boundary="0000000000003e049a0618a49a93"
-
---0000000000003e049a0618a49a93
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Le ven. 17 mai 2024, 14:15, Daniel Kiper <dkiper@net-space.pl> a =C3=A9crit=
- :
-
-> Why is this patch needed? Should not we disable SSE using compiler flags?
->
-We do but the code in question uses SSE on every x64 platform. So we need
-to disable this acceleration. At least for now. If we want to enable SSE
-(maybe we should) we can revisit this but this is a separate discussion and
-separate patchset
-
->
-> Daniel
->
-> On Thu, May 16, 2024 at 09:27:43PM +0300, Vladimir Serbinenko wrote:
-> > ---
-> >  grub-core/lib/libgcrypt/cipher/keccak.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/grub-core/lib/libgcrypt/cipher/keccak.c
-> b/grub-core/lib/libgcrypt/cipher/keccak.c
-> > index 11e64b3e7..8b570263b 100644
-> > --- a/grub-core/lib/libgcrypt/cipher/keccak.c
-> > +++ b/grub-core/lib/libgcrypt/cipher/keccak.c
-> > @@ -251,7 +251,7 @@ keccak_absorb_lane32bi(u32 *lane, u32 x0, u32 x1)
-> >  /* Construct generic 64-bit implementation. */
-> >  #ifdef USE_64BIT
-> >
-> > -#if __GNUC__ >=3D 4 && defined(__x86_64__)
-> > +#if __GNUC__ >=3D 4 && defined(__x86_64__) && 0
-> >
-> >  static inline void absorb_lanes64_8(u64 *dst, const byte *in)
-> >  {
->
-
---0000000000003e049a0618a49a93
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">Le ven. 17 mai 2024, 14:15, Daniel Kiper &lt;<a href=
-=3D"mailto:dkiper@net-space.pl">dkiper@net-space.pl</a>&gt; a =C3=A9crit=C2=
-=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;=
-border-left:1px #ccc solid;padding-left:1ex">Why is this patch needed? Shou=
-ld not we disable SSE using compiler flags?<br></blockquote></div></div><di=
-v dir=3D"auto">We do but the code in question uses SSE on every x64 platfor=
-m. So we need to disable this acceleration. At least for now. If we want to=
- enable SSE (maybe we should) we can revisit this but this is a separate di=
-scussion and separate patchset</div><div dir=3D"auto"><div class=3D"gmail_q=
-uote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-l=
-eft:1px #ccc solid;padding-left:1ex">
-<br>
-Daniel<br>
-<br>
-On Thu, May 16, 2024 at 09:27:43PM +0300, Vladimir Serbinenko wrote:<br>
-&gt; ---<br>
-&gt;=C2=A0 grub-core/lib/libgcrypt/cipher/keccak.c | 2 +-<br>
-&gt;=C2=A0 1 file changed, 1 insertion(+), 1 deletion(-)<br>
-&gt;<br>
-&gt; diff --git a/grub-core/lib/libgcrypt/cipher/keccak.c b/grub-core/lib/l=
-ibgcrypt/cipher/keccak.c<br>
-&gt; index 11e64b3e7..8b570263b 100644<br>
-&gt; --- a/grub-core/lib/libgcrypt/cipher/keccak.c<br>
-&gt; +++ b/grub-core/lib/libgcrypt/cipher/keccak.c<br>
-&gt; @@ -251,7 +251,7 @@ keccak_absorb_lane32bi(u32 *lane, u32 x0, u32 x1)<=
-br>
-&gt;=C2=A0 /* Construct generic 64-bit implementation. */<br>
-&gt;=C2=A0 #ifdef USE_64BIT<br>
-&gt;<br>
-&gt; -#if __GNUC__ &gt;=3D 4 &amp;&amp; defined(__x86_64__)<br>
-&gt; +#if __GNUC__ &gt;=3D 4 &amp;&amp; defined(__x86_64__) &amp;&amp; 0<br=
->
-&gt;<br>
-&gt;=C2=A0 static inline void absorb_lanes64_8(u64 *dst, const byte *in)<br=
->
-&gt;=C2=A0 {<br>
-</blockquote></div></div></div>
-
---0000000000003e049a0618a49a93--
-
-
---===============8604980289495803636==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============8604980289495803636==--
-
+SGkgRGFuaWVsLAoKT24gMjAyNC81LzE3IDE4OjIyLCBEYW5pZWwgS2lwZXIgd3JvdGU6Cj4gT24g
+RnJpLCBNYXkgMTcsIDIwMjQgYXQgMTI6NDA6NTNQTSArMDgwMCwgR2FvIFhpYW5nIHdyb3RlOgo+
+PiBGcm9tOiBZaWZhbiBaaGFvIDx6aGFveWlmYW5Ac2p0dS5lZHUuY24+Cj4+Cj4+IEVST0ZTIFsx
+XSBpcyBhIGxpZ2h0d2VpZ2h0IHJlYWQtb25seSBmaWxlc3lzdGVtIGRlc2lnbmVkIGZvciBwZXJm
+b3JtYW5jZQo+PiB3aGljaCBoYXMgYWxyZWFkeSBiZWVuIHNoaXBwZWQgaW4gbW9zdCBMaW51eCBk
+aXN0cmlidXRpb25zIGFzIHdlbGwgYXMgd2lkZWx5Cj4+IHVzZWQgaW4gc2V2ZXJhbCBzY2VuYXJp
+b3MsIHN1Y2ggYXMgQW5kcm9pZCBzeXN0ZW0gcGFydGl0aW9ucywgY29udGFpbmVyCj4+IGltYWdl
+cywgYW5kIHJvb3RmcyBmb3IgZW1iZWRkZWQgZGV2aWNlcy4KPj4KPj4gVGhpcyBwYXRjaCBicmlu
+Z3MgRVJPRlMgdW5jb21wcmVzc2VkIHN1cHBvcnQuIE5vdywgaXQncyBwb3NzaWJsZSB0byBib290
+Cj4+IGRpcmVjdGx5IHRocm91Z2ggR1JVQiB3aXRoIGFuIEVST0ZTIHJvb3Rmcy4KPj4KPj4gRVJP
+RlMgY29tcHJlc3NlZCBmaWxlcyB3aWxsIGJlIHN1cHBvcnRlZCBsYXRlciBzaW5jZSBpdCBoYXMg
+bW9yZSB3b3JrIHRvCj4+IHBvbGlzaC4KPj4KPj4gWzFdIGh0dHBzOi8vZXJvZnMuZG9jcy5rZXJu
+ZWwub3JnCj4+Cj4+IFNpZ25lZC1vZmYtYnk6IFlpZmFuIFpoYW8gPHpoYW95aWZhbkBzanR1LmVk
+dS5jbj4KPj4gVGVzdGVkLWJ5OiBEYW5pZWwgQXh0ZW5zIDxkamFAYXh0ZW5zLm5ldD4gIyBmdXp6
+IHRlc3Rpbmcgb25seQo+PiBTaWduZWQtb2ZmLWJ5OiBHYW8gWGlhbmcgPGhzaWFuZ2thb0BsaW51
+eC5hbGliYWJhLmNvbT4KPj4gLS0tCj4gCj4gWy4uLl0KPiAKPj4gK3N0YXRpYyBncnViX2Vycl90
+Cj4+ICtlcm9mc19tYXBfYmxvY2tzX2NodW5rbW9kZSAoZ3J1Yl9mc2hlbHBfbm9kZV90IG5vZGUs
+Cj4+ICsJCQkgICAgc3RydWN0IGdydWJfZXJvZnNfbWFwX2Jsb2NrcyAqbWFwKQo+PiArewo+PiAr
+ICBncnViX3VpbnQxNl90IGNodW5rX2Zvcm1hdCA9IGdydWJfbGVfdG9fY3B1MTYgKG5vZGUtPmlu
+b2RlLmUuaV91LmMuZm9ybWF0KTsKPj4gKyAgZ3J1Yl91aW50NjRfdCB1bml0LCBwb3MsIGNodW5r
+bnIsIGJsa2FkZHI7Cj4+ICsgIGdydWJfdWludDhfdCBjaHVua2JpdHM7Cj4+ICsgIGdydWJfZXJy
+X3QgZXJyOwo+PiArCj4+ICsgIGlmIChjaHVua19mb3JtYXQgJiBFUk9GU19DSFVOS19GT1JNQVRf
+SU5ERVhFUykKPj4gKyAgICB1bml0ID0gc2l6ZW9mIChzdHJ1Y3QgZ3J1Yl9lcm9mc19pbm9kZV9j
+aHVua19pbmRleCk7Cj4+ICsgIGVsc2UKPj4gKyAgICB1bml0ID0gRVJPRlNfQkxPQ0tfTUFQX0VO
+VFJZX1NJWkU7Cj4+ICsKPj4gKyAgY2h1bmtiaXRzID0gbm9kZS0+ZGF0YS0+c2IubG9nMl9ibGtz
+eiArIChjaHVua19mb3JtYXQgJiBFUk9GU19DSFVOS19GT1JNQVRfQkxLQklUU19NQVNLKTsKPj4g
+KyAgaWYgKGNodW5rYml0cyA+IDYzKQo+PiArICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VS
+Ul9CQURfRlMsICJpbnZhbGlkIGNodW5rYml0cyAldSBAIGlub2RlICUiIFBSSXVHUlVCX1VJTlQ2
+NF9ULAo+PiArCQkgICAgICAgY2h1bmtiaXRzLCBub2RlLT5pbm8pOwo+PiArCj4+ICsgIGNodW5r
+bnIgPSBtYXAtPm1fbGEgPj4gY2h1bmtiaXRzOwo+PiArCj4+ICsgIGlmIChncnViX2FkZCAoZXJv
+ZnNfaWxvYyAobm9kZSksIGVyb2ZzX2lub2RlX3NpemUgKG5vZGUpLCAmcG9zKSkKPj4gKyAgICBy
+ZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfT1VUX09GX1JBTkdFLCAiY2h1bmttYXAgcG9zaXRp
+b24gb3ZlcmZsb3cgd2hlbiBhZGRpbmcgaW5vZGUgc2l6ZSIpOwo+PiArCj4+ICsgIGlmIChncnVi
+X2FkZCAocG9zLCBlcm9mc19pbm9kZV94YXR0cl9pYm9keV9zaXplIChub2RlKSwgJnBvcykpCj4+
+ICsgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX09VVF9PRl9SQU5HRSwgImNodW5rbWFw
+IHBvc2l0aW9uIG92ZXJmbG93IHdoZW4gYWRkaW5nIHhhdHRyIHNpemUiKTsKPj4gKwo+PiArICAv
+KiBwb3MgPSBBTElHTl9VUChwb3MsIHVuaXQpICovCj4+ICsgIGlmIChncnViX2FkZCAocG9zLCB1
+bml0IC0gMSwgJnBvcykpCj4+ICsgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX09VVF9P
+Rl9SQU5HRSwgInBvc2l0aW9uIG92ZXJmbG93IHdoZW4gc2Vla2luZyBhdCB0aGUgc3RhcnQgb2Yg
+Y2h1bmttYXAiKTsKPj4gKyAgcG9zICY9IH4odW5pdCAtIDEpOwo+IAo+IFBsZWFzZSBjcmVhdGUg
+YSBtYWNybyBhcyBJIGFza2VkIHlvdSBlYXJsaWVyLiBCZSBjYXJlZnVsIHdpdGggdW5kZXJmbG93
+cyB0b28uCgpTaW5jZSBJJ20gbm90IHN1cmUgaG93IGRvZXMgaXQgbG9va3MgbGlrZSwgSSB3cm90
+ZSB0aGUKZm9sbG93aW5nIGhlbHBlciwgaG9wZWZ1bGx5IGl0IGxvb2tzIGdvb2QgdG8geW91OgoK
+I2RlZmluZSBBTElHTl9VUF9PVkYodiwgYWxpZ24sIHJlcykJXAooewkJCQkJXAogICBib29sIF9f
+ZmFpbGVkOwkJCVwKICAgdHlwZW9mKHYpIGE7CQkJCVwKCQkJCQlcCiAgIF9fZmFpbGVkID0gZ3J1
+Yl9zdWIgKGFsaWduLCAxLCAmYSk7CVwKICAgaWYgKF9fZmFpbGVkID09IGZhbHNlKQkJXAogICAg
+IHsJCQkJCVwKICAgICBfX2ZhaWxlZCA9IGdydWJfYWRkICh2LCBhLCByZXMpOwlcCiAgICAgaWYg
+KF9fZmFpbGVkID09IGZhbHNlKQkJXAogICAgICAgewkJCQkJXAogICAgICAgICAqKHJlcykgJj0g
+fihhKTsJCQlcCiAgICAgICB9CQkJCQlcCiAgICAgfQkJCQkJXApfX2ZhaWxlZDt9KQoKPiAKPiBP
+dGhlcndpc2UgcGF0Y2ggc2V0IExHVE0uLi4KClRoYW5rcyEgTGV0IG1lIHNlbmQgdGhlIG5leHQg
+dmVyc2lvbiBzb29uLgoKVGhhbmtzLApHYW8gWGlhbmcKCj4gCj4gRGFuaWVsCgpfX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcg
+bGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlz
+dGluZm8vZ3J1Yi1kZXZlbAo=
