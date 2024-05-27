@@ -4,69 +4,90 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id D2D74C25B79
-	for <grub-devel@archiver.kernel.org>; Mon, 27 May 2024 13:54:31 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 133DCC25B79
+	for <grub-devel@archiver.kernel.org>; Mon, 27 May 2024 14:15:46 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sBanY-0006pA-53; Mon, 27 May 2024 09:54:00 -0400
+	id 1sBb7x-0004KG-Gk; Mon, 27 May 2024 10:15:05 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1sBanR-0006mf-Tl
- for grub-devel@gnu.org; Mon, 27 May 2024 09:53:53 -0400
-Received: from mail-lj1-x22b.google.com ([2a00:1450:4864:20::22b])
+ (Exim 4.90_1) (envelope-from <msuchanek@suse.de>) id 1sBb7v-0004Ju-C7
+ for grub-devel@gnu.org; Mon, 27 May 2024 10:15:03 -0400
+Received: from smtp-out2.suse.de ([195.135.223.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1sBanO-0002rE-CA
- for grub-devel@gnu.org; Mon, 27 May 2024 09:53:53 -0400
-Received: by mail-lj1-x22b.google.com with SMTP id
- 38308e7fff4ca-2e95afec7e6so25798971fa.0
- for <grub-devel@gnu.org>; Mon, 27 May 2024 06:53:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1716818026; x=1717422826; darn=gnu.org;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=ykYQ++5jU3VobogF1hgEecx6FJ/9JEkiEgsqi/hNq28=;
- b=OdePzLy8shNzYwecoS0ekFPGNtSdd8koNtQu9Z8/uQwgLj2CsmA0hWHVI2rxc1Q4Sv
- bLwJeLjoImc41r4EFdcvTIvmfGieBpPDqRLcqfWSCosR9/XSJ3KaQSWOQJ8dJjGFbYk+
- wzGRhioTHofPNVN5jvj51+qXIqeyUUVtZShNDjxolNEb+wyNbEO0oW2d9AGD2S++jbsT
- qQA47txvWc3tpsty+pUB/9D49We/7STp2o8Vqz4DC+DnVUDlGqK0uLI8RL7UEcEkSn/L
- QVWt8d2GClLVcSQTbZzQ8kQTDBvlmbc9se9sHQ1Ps59SZrYikHXfMi5p2EO29BA14jPH
- GyMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1716818026; x=1717422826;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=ykYQ++5jU3VobogF1hgEecx6FJ/9JEkiEgsqi/hNq28=;
- b=aDCLLnTwZESSwImGzf2+bjD6AsdjggEiPrECPdFWXY2WaXItLGrVnuGwUGtf8k0Hdf
- VQTkJWS6IGdTZSFiEANhPBmVuoE63KpyarrxfPgmiPO9suGNzRY/v7w1EophXYBn7v2l
- ayrn1PCjfh9wmKEgbWeygkWEtL569CQybMnQB+taBw/YUhSszXpENI5mbnj57w6y7N2m
- QctExlOvimuXspx50ojlScN4TZA8ZI95Or9Ws/VCx3u6Fqd3OfJ/ASWLAC/YNZlCh/Bn
- O1a3/AT+3Skwg8xvvKFNv9CR0uHb4lIs6HdP/tJKVirMx9VZ2QqcvTUwOpDpuHZtDie7
- nwNg==
-X-Gm-Message-State: AOJu0YxH5ZpewtJoWym2ZFMVsXY/lIi2LumrVGt1o6t3M574dL8ijUDq
- sD54c0mESe3n78hOm1uiRirBpEY4ZD32j0XHdKR78pxkbosghKl8Iz8zgGZJoISrR7/9hcx96Ir
- HQTmPtQGTSc3qQuSZUtJihxu2bcWYp4V+6pauyQ==
-X-Google-Smtp-Source: AGHT+IEo+dhz5Vxt8ks9R/Tp6KfVuPub+Wvy2lSfa0Q7x7j2or5mYSjQqLVKfOq7yVknNND7yaxVviunaU/xaPfq5q4=
-X-Received: by 2002:a2e:3c09:0:b0:2de:6f52:5c8d with SMTP id
- 38308e7fff4ca-2e95a102eabmr25341631fa.21.1716818025975; Mon, 27 May 2024
- 06:53:45 -0700 (PDT)
-MIME-Version: 1.0
-References: <20240527133719.39240-1-avnish@linux.ibm.com>
-In-Reply-To: <20240527133719.39240-1-avnish@linux.ibm.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 27 May 2024 16:53:33 +0300
-Message-ID: <CAEaD8JN74uaymhBauo3jKDwEO0xSCBXKM=S6VAkuB-ucupiLRQ@mail.gmail.com>
+ (Exim 4.90_1) (envelope-from <msuchanek@suse.de>) id 1sBb7r-0006FB-Or
+ for grub-devel@gnu.org; Mon, 27 May 2024 10:15:01 -0400
+Received: from kitsune.suse.cz (unknown [10.100.12.127])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange ECDHE (P-256) server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by smtp-out2.suse.de (Postfix) with ESMTPS id F064A1FDC2;
+ Mon, 27 May 2024 14:14:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+ t=1716819297; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=L67DUKdil439p9MfCSt1HOeeLDKhHZAW2Igb/Ia03c4=;
+ b=kimf3VDw7Hoh4mlpkq4ojy3wLMj5YypAMJux5qtXoS8NQeQsQAhhxNdC+kh5s408tS3Xm1
+ TILvvyZ2n6okxss2FqA5m/T1fP6Txp8NF2PFQTsZJ9j/cuKhXXzonUj8eZBtGFOmAJohTU
+ QtVkfXqPLs7UV1g7XHDi6WbpLe/rB9Q=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+ s=susede2_ed25519; t=1716819297;
+ h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=L67DUKdil439p9MfCSt1HOeeLDKhHZAW2Igb/Ia03c4=;
+ b=4jxCIZwK/sIB3YaKLegY0F1cifrkYsfGFimHhTrt5BTfvGCE0iFDVjYPIfqZYz5FtDDHGK
+ 9y/yvW4cUDDQqICg==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+ t=1716819297; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=L67DUKdil439p9MfCSt1HOeeLDKhHZAW2Igb/Ia03c4=;
+ b=kimf3VDw7Hoh4mlpkq4ojy3wLMj5YypAMJux5qtXoS8NQeQsQAhhxNdC+kh5s408tS3Xm1
+ TILvvyZ2n6okxss2FqA5m/T1fP6Txp8NF2PFQTsZJ9j/cuKhXXzonUj8eZBtGFOmAJohTU
+ QtVkfXqPLs7UV1g7XHDi6WbpLe/rB9Q=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+ s=susede2_ed25519; t=1716819297;
+ h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=L67DUKdil439p9MfCSt1HOeeLDKhHZAW2Igb/Ia03c4=;
+ b=4jxCIZwK/sIB3YaKLegY0F1cifrkYsfGFimHhTrt5BTfvGCE0iFDVjYPIfqZYz5FtDDHGK
+ 9y/yvW4cUDDQqICg==
+Date: Mon, 27 May 2024 16:14:55 +0200
+From: Michal =?iso-8859-1?Q?Such=E1nek?= <msuchanek@suse.de>
+To: Avnish Chouhan <avnish@linux.ibm.com>
+Cc: grub-devel@gnu.org, brking@linux.ibm.com, meghanaprakash@in.ibm.com,
+ mchang@suse.com
 Subject: Re: [PATCH] Mandatory install device check for PowerPC
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::22b;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x22b.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+Message-ID: <20240527141455.GA3727@kitsune.suse.cz>
+References: <20240527133719.39240-1-avnish@linux.ibm.com>
+MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <20240527133719.39240-1-avnish@linux.ibm.com>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-Spamd-Result: default: False [-4.30 / 50.00]; BAYES_HAM(-3.00)[100.00%];
+ NEURAL_HAM_LONG(-1.00)[-1.000];
+ NEURAL_HAM_SHORT(-0.20)[-0.996]; MIME_GOOD(-0.10)[text/plain];
+ MIME_TRACE(0.00)[0:+]; RCVD_COUNT_ZERO(0.00)[0];
+ ARC_NA(0.00)[]; FROM_HAS_DN(0.00)[];
+ DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+ FUZZY_BLOCKED(0.00)[rspamd.com]; TO_DN_SOME(0.00)[];
+ FROM_EQ_ENVFROM(0.00)[]; TO_MATCH_ENVRCPT_ALL(0.00)[];
+ RCPT_COUNT_FIVE(0.00)[5]
+Received-SPF: pass client-ip=195.135.223.131; envelope-from=msuchanek@suse.de;
+ helo=smtp-out2.suse.de
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -80,121 +101,43 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============7278654802476058328=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============7278654802476058328==
-Content-Type: multipart/alternative; boundary="00000000000095189806196fd804"
-
---00000000000095189806196fd804
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Le lun. 27 mai 2024, 16:38, Avnish Chouhan <avnish@linux.ibm.com> a =C3=A9c=
-rit :
-
-> This patch adds a check on install_device while installing grub for
-> PowerPC.
-> If install_device is not mentioned in grub2-install, the error will be
-> thrown.
-> Running grub2-install on PowerPC without the install_device may
-> result in boot corruption.
->
-This breaks PowerMac booting which doesn't have install device.
-
->
-> Signed-off-by: Avnish Chouhan <avnish@linux.ibm.com>
-> ---
->  util/grub-install.c | 2 ++
->  1 file changed, 2 insertions(+)
->
-> diff --git a/util/grub-install.c b/util/grub-install.c
-> index 5babc7a..192d2a8 100644
-> --- a/util/grub-install.c
-> +++ b/util/grub-install.c
-> @@ -970,6 +970,8 @@ main (int argc, char *argv[])
->      case GRUB_INSTALL_PLATFORM_POWERPC_IEEE1275:
->        if (install_device)
->         is_prep =3D 1;
-> +      else
-> +        grub_util_error ("%s", _("install device isn't specified"));
->        break;
->      case GRUB_INSTALL_PLATFORM_MIPS_ARC:
->      case GRUB_INSTALL_PLATFORM_MIPSEL_ARC:
-> --
-> 2.39.3
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---00000000000095189806196fd804
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">Le lun. 27 mai 2024, 16:38, Avnish Chouhan &lt;<a href=
-=3D"mailto:avnish@linux.ibm.com">avnish@linux.ibm.com</a>&gt; a =C3=A9crit=
-=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8=
-ex;border-left:1px #ccc solid;padding-left:1ex">This patch adds a check on =
-install_device while installing grub for PowerPC.<br>
-If install_device is not mentioned in grub2-install, the error will be thro=
-wn.<br>
-Running grub2-install on PowerPC without the install_device may <br>
-result in boot corruption.<br></blockquote></div></div><div dir=3D"auto">Th=
-is breaks PowerMac booting which doesn&#39;t have install device.</div><div=
- dir=3D"auto"><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" =
-style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-<br>
-Signed-off-by: Avnish Chouhan &lt;<a href=3D"mailto:avnish@linux.ibm.com" t=
-arget=3D"_blank" rel=3D"noreferrer">avnish@linux.ibm.com</a>&gt;<br>
----<br>
-=C2=A0util/grub-install.c | 2 ++<br>
-=C2=A01 file changed, 2 insertions(+)<br>
-<br>
-diff --git a/util/grub-install.c b/util/grub-install.c<br>
-index 5babc7a..192d2a8 100644<br>
---- a/util/grub-install.c<br>
-+++ b/util/grub-install.c<br>
-@@ -970,6 +970,8 @@ main (int argc, char *argv[])<br>
-=C2=A0 =C2=A0 =C2=A0case GRUB_INSTALL_PLATFORM_POWERPC_IEEE1275:<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0if (install_device)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 is_prep =3D 1;<br>
-+=C2=A0 =C2=A0 =C2=A0 else<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_util_error (&quot;%s&quot;, _(&quot;insta=
-ll device isn&#39;t specified&quot;));<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0break;<br>
-=C2=A0 =C2=A0 =C2=A0case GRUB_INSTALL_PLATFORM_MIPS_ARC:<br>
-=C2=A0 =C2=A0 =C2=A0case GRUB_INSTALL_PLATFORM_MIPSEL_ARC:<br>
--- <br>
-2.39.3<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div></div></div>
-
---00000000000095189806196fd804--
-
-
---===============7278654802476058328==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============7278654802476058328==--
-
+SGVsbG8sCgpPbiBNb24sIE1heSAyNywgMjAyNCBhdCAwNzowNzoxOVBNICswNTMwLCBBdm5pc2gg
+Q2hvdWhhbiB3cm90ZToKPiBUaGlzIHBhdGNoIGFkZHMgYSBjaGVjayBvbiBpbnN0YWxsX2Rldmlj
+ZSB3aGlsZSBpbnN0YWxsaW5nIGdydWIgZm9yIFBvd2VyUEMuCj4gSWYgaW5zdGFsbF9kZXZpY2Ug
+aXMgbm90IG1lbnRpb25lZCBpbiBncnViMi1pbnN0YWxsLCB0aGUgZXJyb3Igd2lsbCBiZSB0aHJv
+d24uCj4gUnVubmluZyBncnViMi1pbnN0YWxsIG9uIFBvd2VyUEMgd2l0aG91dCB0aGUgaW5zdGFs
+bF9kZXZpY2UgbWF5IAo+IHJlc3VsdCBpbiBib290IGNvcnJ1cHRpb24uCj4gCj4gU2lnbmVkLW9m
+Zi1ieTogQXZuaXNoIENob3VoYW4gPGF2bmlzaEBsaW51eC5pYm0uY29tPgo+IC0tLQo+ICB1dGls
+L2dydWItaW5zdGFsbC5jIHwgMiArKwo+ICAxIGZpbGUgY2hhbmdlZCwgMiBpbnNlcnRpb25zKCsp
+Cj4gCj4gZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi1pbnN0YWxsLmMgYi91dGlsL2dydWItaW5zdGFs
+bC5jCj4gaW5kZXggNWJhYmM3YS4uMTkyZDJhOCAxMDA2NDQKPiAtLS0gYS91dGlsL2dydWItaW5z
+dGFsbC5jCj4gKysrIGIvdXRpbC9ncnViLWluc3RhbGwuYwo+IEBAIC05NzAsNiArOTcwLDggQEAg
+bWFpbiAoaW50IGFyZ2MsIGNoYXIgKmFyZ3ZbXSkKPiAgICAgIGNhc2UgR1JVQl9JTlNUQUxMX1BM
+QVRGT1JNX1BPV0VSUENfSUVFRTEyNzU6Cj4gICAgICAgIGlmIChpbnN0YWxsX2RldmljZSkKPiAg
+CWlzX3ByZXAgPSAxOwo+ICsgICAgICBlbHNlCj4gKyAgICAgICAgZ3J1Yl91dGlsX2Vycm9yICgi
+JXMiLCBfKCJpbnN0YWxsIGRldmljZSBpc24ndCBzcGVjaWZpZWQiKSk7Cj4gICAgICAgIGJyZWFr
+OwoKQXMgZmFyIGFzIEkgdW5kZXJzdGFuZCB0aGlzIGlzIGZpbmUgZm9yIHVzIChzdXBwb3J0IGZv
+ciBwU2VyaWVzIGFuZApwb3dlcm52IHBsYXRmb3JtKS4KCkhvd2V2ZXIsIHRoaXMgaXMgbm90IGFj
+Y2VwdGFibGUgZm9yIHVwc3RyZWFtLiBVcHN0cmVhbSBhbHNvIHN1cHBvcnRzCkFwcGxlIGhhcmRh
+d3JlLCBhbmQgdGhlcmUgdGhlIGdydWIgYmluYXJ5IGlzIGluc3RhbGxlZCBhcyBhIGZpbGUgb24g
+dGhlCmZpbGVzeXN0ZW0gcmF0aGVyIHRoYW4gY29waWVkIHRvIGEgZGV2aWNlLgoKT3IgdG8gcHV0
+IGl0IGRpZmZlcmVudGx5LCB0aGVyZSBpcyB0aGUgUFJlUCBzdWItcGxhdGZvcm0gb2YKR1JVQl9J
+TlNUQUxMX1BMQVRGT1JNX1BPV0VSUENfSUVFRTEyNzUgYW5kIGN1cnJlbnRseSB0aGUgY29kZSBk
+b2VzIG5vdApkZXRlY3QgdGhhdCBpcyBydW5uaW5nIG9uIHN1Y2ggcGxhdGZvcm0gKGVnLiBieSBl
+eGFtaW5pbmcgdGhlIGRldmljZQp0cmVlKSBidXQgcmF0aGVyIGl0IGluZmVycyBpc19wcmVwIHNv
+bGVseSBiYXNlZCBvbiB1c2VyIGlucHV0ICh0aGUKZGV2aWNlIHRvIGluc3RhbGwgdG8pIGFuZCBp
+biBhYnNlbmNlIG9mIHRoZSB1c2VyIGlucHV0IG5vbi1QUmVQIHBsYXRmb3JtCmlzIGFzc3VtZWQs
+IGxlYWRpbmcgdG8gYm9vdGxpc3QgY29ycnVwdGlvbiB3aGVuIG5vIGJvb3QgZGV2aWNlIGlzIGdp
+dmVuCm9uIGEgUFJlUCBwbGF0Zm9ybS4KClRvIGZpeCB0aGlzIHRoZSBsb2dpYyBzaG91bGQgYmUg
+aW52ZXJ0ZWQ6IFNldCBpc19wcmVwIHNob3VsZCBiZSBzZXQKYmFzZWQgb24gd2hhdCBzeXN0ZW0g
+aXMgZGV0ZWN0ZWQsIGFuZCByZXF1aXJlIGFuIGluc3RhbGwgZGV2aWNlIGZvcgpQUmVQIHBsYXRm
+b3JtLgoKVGhhbmtzCgpNaWNoYWwKCj4gICAgICBjYXNlIEdSVUJfSU5TVEFMTF9QTEFURk9STV9N
+SVBTX0FSQzoKPiAgICAgIGNhc2UgR1JVQl9JTlNUQUxMX1BMQVRGT1JNX01JUFNFTF9BUkM6Cj4g
+LS0gCj4gMi4zOS4zCj4gCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6
+Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
