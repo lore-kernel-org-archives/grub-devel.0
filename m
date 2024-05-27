@@ -4,31 +4,31 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 0CFB6C41513
-	for <grub-devel@archiver.kernel.org>; Mon, 27 May 2024 12:58:34 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 5C48EC25B7D
+	for <grub-devel@archiver.kernel.org>; Mon, 27 May 2024 12:58:35 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sBZvY-0000ia-8v; Mon, 27 May 2024 08:58:12 -0400
+	id 1sBZvY-0000iU-Jd; Mon, 27 May 2024 08:58:12 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tianjia@MacBookProM3.local>)
- id 1sBZgA-0000RW-EH
+ id 1sBZgA-0000Rb-KX
  for grub-devel@gnu.org; Mon, 27 May 2024 08:42:19 -0400
 Received: from [59.82.59.56] (helo=MacBookProM3.local)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <tianjia@MacBookProM3.local>) id 1sBZg8-0006P6-8s
+ (envelope-from <tianjia@MacBookProM3.local>) id 1sBZg8-0006P9-8t
  for grub-devel@gnu.org; Mon, 27 May 2024 08:42:18 -0400
 Received: by MacBookProM3.local (Postfix, from userid 502)
- id 205264D1DCB; Mon, 27 May 2024 20:29:47 +0800 (CST)
+ id 112AD4D2345; Mon, 27 May 2024 20:42:12 +0800 (CST)
 From: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
 To: Daniel Kiper <daniel.kiper@oracle.com>,
 	grub-devel@gnu.org
 Cc: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
 Subject: [PATCH] grub-mkpasswd-pbkdf2: Simplify the main function
  implementation
-Date: Mon, 27 May 2024 20:29:39 +0800
-Message-Id: <20240527122939.93806-1-tianjia.zhang@linux.alibaba.com>
+Date: Mon, 27 May 2024 20:42:04 +0800
+Message-Id: <20240527124204.94197-1-tianjia.zhang@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 MIME-Version: 1.0
 X-Host-Lookup-Failed: Reverse DNS lookup failed for 59.82.59.56 (failed)
