@@ -4,47 +4,47 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 6E6C0C27C43
-	for <grub-devel@archiver.kernel.org>; Wed, 29 May 2024 14:36:01 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 7448BC27C43
+	for <grub-devel@archiver.kernel.org>; Wed, 29 May 2024 14:39:02 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sCKP4-0002jk-Iz; Wed, 29 May 2024 10:35:46 -0400
+	id 1sCKS3-0004Jd-UG; Wed, 29 May 2024 10:38:51 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sCKP2-0002gy-9U
- for grub-devel@gnu.org; Wed, 29 May 2024 10:35:44 -0400
+ id 1sCKS1-0004J5-Ed
+ for grub-devel@gnu.org; Wed, 29 May 2024 10:38:50 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sCKOx-00027w-4L
- for grub-devel@gnu.org; Wed, 29 May 2024 10:35:44 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:46762 "EHLO
+ id 1sCKRz-00027w-Ms
+ for grub-devel@gnu.org; Wed, 29 May 2024 10:38:48 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:46770 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S79165AbkE2Ofb (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 29 May 2024 16:35:31 +0200
+ id S79165AbkE2Oir (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 29 May 2024 16:38:47 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 29 May 2024 16:35:30 +0200
+Date: Wed, 29 May 2024 16:38:46 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Vladimir Serbinenko <phcoder@gmail.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v3 1/5] Import libgcrypt 1.10.3
-Message-ID: <20240529143530.li6c6n5vcsoumtqv@tomti.i.net-space.pl>
+Subject: Re: [PATCH v3 2/5] Import b64dec from gpg-error
+Message-ID: <20240529143846.oibxyh4lhvs7ocra@tomti.i.net-space.pl>
 References: <20240524173007.988-1-phcoder@gmail.com>
+ <20240524173007.988-2-phcoder@gmail.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20240524173007.988-1-phcoder@gmail.com>
+In-Reply-To: <20240524173007.988-2-phcoder@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01,
- T_SPF_HELO_TEMPERROR=0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -63,24 +63,12 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-Q291bGQgeW91IGFkZCB5b3VyIFNPQiBhbmQgYSBmZXcgd29yZHMgdG8gdGhlIGNvbW1pdCBtZXNz
-YWdlIGV4cGxhaW5pbmcKd2h5IHRoaXMgcGF0Y2ggaXMgbmVlZGVkLgoKSXQgd291bGQgYmUgbmlj
-ZSBpZiB5b3UgYWRkIGEgY292ZXIgbGV0dGVyIHRvIHRoaXMgcGF0Y2ggc2V0IHRvby4KCkRhbmll
-bAoKT24gRnJpLCBNYXkgMjQsIDIwMjQgYXQgMDg6MzA6MDJQTSArMDMwMCwgVmxhZGltaXIgU2Vy
-YmluZW5rbyB3cm90ZToKPiAtLS0KPiAgZ3J1Yi1jb3JlL2xpYi9saWJnY3J5cHQvQVVUSE9SUyAg
-ICAgICAgICAgICAgIHwgICAyNjQgKwo+ICBncnViLWNvcmUvbGliL2xpYmdjcnlwdC9DT1BZSU5H
-ICAgICAgICAgICAgICAgfCAgIDM0MCArCj4gIGdydWItY29yZS9saWIvbGliZ2NyeXB0L0NPUFlJ
-TkcuTElCICAgICAgICAgICB8ICAgNTEwICsKPiAgZ3J1Yi1jb3JlL2xpYi9saWJnY3J5cHQvTElD
-RU5TRVMgICAgICAgICAgICAgIHwgICAyODcgKwo+ICBncnViLWNvcmUvbGliL2xpYmdjcnlwdC9S
-RUFETUUgICAgICAgICAgICAgICAgfCAgIDI4MCArCj4gIGdydWItY29yZS9saWIvbGliZ2NyeXB0
-L1JFQURNRS5HSVQgICAgICAgICAgICB8ICAgIDQ5ICsKPiAgZ3J1Yi1jb3JlL2xpYi9saWJnY3J5
-cHQvVEhBTktTICAgICAgICAgICAgICAgIHwgICAxNjggKwo+ICBncnViLWNvcmUvbGliL2xpYmdj
-cnlwdC9WRVJTSU9OICAgICAgICAgICAgICAgfCAgICAgMSArCj4gIGdydWItY29yZS9saWIvbGli
-Z2NyeXB0L2NpcGhlci9DaGFuZ2VMb2cgICAgICB8ICAzOTkwIC0tLQo+ICBncnViLWNvcmUvbGli
-L2xpYmdjcnlwdC9jaXBoZXIvQ2hhbmdlTG9nLTIwMTEgfCAgICA0MCArLQo+ICBncnViLWNvcmUv
-bGliL2xpYmdjcnlwdC9jaXBoZXIvTWFrZWZpbGUuYW0gICAgfCAgIDI3MSArLQo+ICBncnViLWNv
-cmUvbGliL2xpYmdjcnlwdC9jaXBoZXIvTWFuaWZlc3QgICAgICAgfCAgICA3MyAtCj4gIGdydWIt
-Y29yZS9saWIvbGliZ2NyeXB0L2NpcGhlci9hYy5jICAgICAgICAgICB8ICAzMzAxIC0tCgpfX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1h
-aWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxt
-YW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+V2h5IHRoaXMgZmlsZSBpcyBuZWVkZWQ/IEZyb20gd2hpY2ggR1BHIHZlcnNpb24gdGhpcyBmaWxl
+IGNvbWUgZnJvbT8KQW5kIG1pc3NpbmcgU09CLi4uCgpPbiBGcmksIE1heSAyNCwgMjAyNCBhdCAw
+ODozMDowM1BNICswMzAwLCBWbGFkaW1pciBTZXJiaW5lbmtvIHdyb3RlOgo+IC0tLQo+ICBncnVi
+LWNvcmUvbGliL2I2NGRlYy5jIHwgMjkzICsrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysr
+KysrKysrKysrCj4gIDEgZmlsZSBjaGFuZ2VkLCAyOTMgaW5zZXJ0aW9ucygrKQo+ICBjcmVhdGUg
+bW9kZSAxMDA2NDQgZ3J1Yi1jb3JlL2xpYi9iNjRkZWMuYwoKX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1k
+ZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWIt
+ZGV2ZWwK
