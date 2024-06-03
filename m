@@ -4,38 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 24437C25B75
-	for <grub-devel@archiver.kernel.org>; Mon,  3 Jun 2024 16:25:40 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1E32BC25B75
+	for <grub-devel@archiver.kernel.org>; Mon,  3 Jun 2024 16:27:48 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sEAUi-0003YL-J4; Mon, 03 Jun 2024 12:25:12 -0400
+	id 1sEAWt-0005F6-Hm; Mon, 03 Jun 2024 12:27:27 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sEAUh-0003Xm-6X
- for grub-devel@gnu.org; Mon, 03 Jun 2024 12:25:11 -0400
+ id 1sEAWo-0005Dy-IA
+ for grub-devel@gnu.org; Mon, 03 Jun 2024 12:27:22 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sEAUf-0004qi-MA
- for grub-devel@gnu.org; Mon, 03 Jun 2024 12:25:10 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:46922 "EHLO
+ id 1sEAWn-0004qi-9H
+ for grub-devel@gnu.org; Mon, 03 Jun 2024 12:27:22 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:46940 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2188810AbkFCQZF (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 3 Jun 2024 18:25:05 +0200
+ id S2230338AbkFCQ1U (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 3 Jun 2024 18:27:20 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 3 Jun 2024 18:25:04 +0200
+Date: Mon, 3 Jun 2024 18:27:19 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Vladimir Serbinenko <phcoder@gmail.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] bfs: Fix improper free() on non-existing files
-Message-ID: <20240603162504.azwelfea6u4dxg7j@tomti.i.net-space.pl>
-References: <20240516183749.2474-1-phcoder@gmail.com>
+Subject: Re: [PATCH] Add Fedora-specific font paths
+Message-ID: <20240603162719.schdafvps7hoqnm3@tomti.i.net-space.pl>
+References: <20240516190329.3479-1-phcoder@gmail.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20240516183749.2474-1-phcoder@gmail.com>
+In-Reply-To: <20240516190329.3479-1-phcoder@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -62,7 +62,7 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVGh1LCBNYXkgMTYsIDIwMjQgYXQgMDk6Mzc6NDlQTSArMDMwMCwgVmxhZGltaXIgU2VyYmlu
+T24gVGh1LCBNYXkgMTYsIDIwMjQgYXQgMTA6MDM6MjlQTSArMDMwMCwgVmxhZGltaXIgU2VyYmlu
 ZW5rbyB3cm90ZToKPiBTaWduZWQtb2ZmLWJ5OiBWbGFkaW1pciBTZXJiaW5lbmtvIDxwaGNvZGVy
 QGdtYWlsLmNvbT4KClJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFj
 bGUuY29tPgoKRGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
