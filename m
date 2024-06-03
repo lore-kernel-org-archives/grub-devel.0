@@ -4,39 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id A173CC25B76
-	for <grub-devel@archiver.kernel.org>; Mon,  3 Jun 2024 16:16:58 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 24437C25B75
+	for <grub-devel@archiver.kernel.org>; Mon,  3 Jun 2024 16:25:40 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sEAMT-0000me-Nx; Mon, 03 Jun 2024 12:16:41 -0400
+	id 1sEAUi-0003YL-J4; Mon, 03 Jun 2024 12:25:12 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sEAMR-0000hI-4J
- for grub-devel@gnu.org; Mon, 03 Jun 2024 12:16:40 -0400
+ id 1sEAUh-0003Xm-6X
+ for grub-devel@gnu.org; Mon, 03 Jun 2024 12:25:11 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sEAMP-0001Vj-BW
- for grub-devel@gnu.org; Mon, 03 Jun 2024 12:16:38 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:46896 "EHLO
+ id 1sEAUf-0004qi-MA
+ for grub-devel@gnu.org; Mon, 03 Jun 2024 12:25:10 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:46922 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2226937AbkFCQQf (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 3 Jun 2024 18:16:35 +0200
+ id S2188810AbkFCQZF (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 3 Jun 2024 18:25:05 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 3 Jun 2024 18:16:34 +0200
+Date: Mon, 3 Jun 2024 18:25:04 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org
-Subject: Re: [PATCH] grub-mkpasswd-pbkdf2: Simplify the main function
- implementation
-Message-ID: <20240603161634.jvhvfpponzpixzy5@tomti.i.net-space.pl>
-References: <20240527124204.94197-1-tianjia.zhang@linux.alibaba.com>
+To: Vladimir Serbinenko <phcoder@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] bfs: Fix improper free() on non-existing files
+Message-ID: <20240603162504.azwelfea6u4dxg7j@tomti.i.net-space.pl>
+References: <20240516183749.2474-1-phcoder@gmail.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20240527124204.94197-1-tianjia.zhang@linux.alibaba.com>
+In-Reply-To: <20240516183749.2474-1-phcoder@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -63,12 +62,9 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBNYXkgMjcsIDIwMjQgYXQgMDg6NDI6MDRQTSArMDgwMCwgVGlhbmppYSBaaGFuZyB3
-cm90ZToKPiBBbGxvY2F0ZSBtZW1vcnkgaWYgbmVlZGVkLCB3aGlsZSBzYXZpbmcgdGhlIGNvcnJl
-c3BvbmRpbmcgcmVsZWFzZQo+IG9wZXJhdGlvbiwgcmVkdWNpbmcgdGhlIGFtb3VudCBvZiBjb2Rl
-IGFuZCBjb2RlIGNvbXBsZXhpdHkuCj4KPiBTaWduZWQtb2ZmLWJ5OiBUaWFuamlhIFpoYW5nIDx0
-aWFuamlhLnpoYW5nQGxpbnV4LmFsaWJhYmEuY29tPgoKUmV2aWV3ZWQtYnk6IERhbmllbCBLaXBl
-ciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWIt
-ZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnVi
-LWRldmVsCg==
+T24gVGh1LCBNYXkgMTYsIDIwMjQgYXQgMDk6Mzc6NDlQTSArMDMwMCwgVmxhZGltaXIgU2VyYmlu
+ZW5rbyB3cm90ZToKPiBTaWduZWQtb2ZmLWJ5OiBWbGFkaW1pciBTZXJiaW5lbmtvIDxwaGNvZGVy
+QGdtYWlsLmNvbT4KClJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFj
+bGUuY29tPgoKRGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6
+Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
