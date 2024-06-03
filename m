@@ -4,54 +4,91 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 01406C25B7E
-	for <grub-devel@archiver.kernel.org>; Fri, 31 May 2024 12:43:24 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 7DA97C25B76
+	for <grub-devel@archiver.kernel.org>; Mon,  3 Jun 2024 09:02:42 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sD1at-0007LP-41; Fri, 31 May 2024 08:42:51 -0400
+	id 1sE3aE-0001Ie-QW; Mon, 03 Jun 2024 05:02:26 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <hector.cao@canonical.com>)
- id 1sD1aq-0007L2-Q7
- for grub-devel@gnu.org; Fri, 31 May 2024 08:42:49 -0400
-Received: from smtp-relay-canonical-1.canonical.com ([185.125.188.121])
+ (Exim 4.90_1) (envelope-from <mate.kukri@canonical.com>)
+ id 1sE3a9-0001Dg-CU
+ for grub-devel@gnu.org; Mon, 03 Jun 2024 05:02:21 -0400
+Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <hector.cao@canonical.com>)
- id 1sD1ao-00029n-8N
- for grub-devel@gnu.org; Fri, 31 May 2024 08:42:48 -0400
-Received: from localhost.localdomain (1.general.hector.uk.vpn [10.172.192.134])
+ (Exim 4.90_1) (envelope-from <mate.kukri@canonical.com>)
+ id 1sE3a6-0005PZ-G3
+ for grub-devel@gnu.org; Mon, 03 Jun 2024 05:02:21 -0400
+Received: from mail-lf1-f70.google.com (mail-lf1-f70.google.com
+ [209.85.167.70])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by smtp-relay-canonical-1.canonical.com (Postfix) with ESMTPSA id 57B573F121; 
- Fri, 31 May 2024 12:42:43 +0000 (UTC)
+ by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 79940412C1
+ for <grub-devel@gnu.org>; Mon,  3 Jun 2024 09:02:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1717159363;
- bh=0ZVDNzD1IGi12dDA49tzy3xTpWj5tv0USFdRq1cy2sQ=;
- h=From:To:Cc:Subject:Date:Message-Id:MIME-Version;
- b=vvXft0EDGL2Jln0cimTZ6cj4Ij/v0PJbUJlxpVO+YhNBVgbaZvoqEeCOqAIwGwVvl
- FYI62wJns5+RI2Rm6AiIDB0shaSG6d7zN0iVmwN/9jGjarmOddzv0b6LRP13lhh1gh
- PModGzqZuzpp26CHENQkyxbawd+/S9gdGSXYdh83ti+/KKh56ivbNXw7c9E9MJIfPP
- zdXkFj6XVIA8JXw6pkyWbjASCBBgQ3o3M2sjl/A3MwC3PjEAiRdvPODQZc9Kocbv34
- 4z9QdpRKqnY5DD2ka3K7gS5KT+b5667NYPl4N8Ay7385aKG9wonWLOlJBN14EzUr2p
- VJA44d1S8arXw==
-From: Hector Cao <hector.cao@canonical.com>
+ s=20210705; t=1717405336;
+ bh=OKP20/NbEvDKvi2amIXdXxzT/b4W1klAc3G39SPLQMA=;
+ h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
+ MIME-Version;
+ b=M/s5dGXdYobP6rMvVa0g24nxpvGL43I3oHGYTfE/Q4SpuSahEH2fdiVz3be8LJ6Ko
+ QrqWJxO4OqKhhF6okLhnH8k3/vPusHk3G1Y0/cHW7anxOY6mQMFBH3wEGG8T3v6T9O
+ nyHgY+9gqUDKUJm8ROBI014k/g4EqmAlDIA1U/Nf58j9heq0iwcyvuj7JxD1CuK8oa
+ EasX/jEg0tb33r8IABNSpyO10xTt3HsQU8WqrXOz5jiCMlE/mnVDCl6cbtFZ8pcqTZ
+ V3apB5QX/Do/fGD9cfMF8phwlc8E37e0tK1vx4HNT1gsbYVfyW+uQY8z3IyhkIgK61
+ CKOZPHNstv1CA==
+Received: by mail-lf1-f70.google.com with SMTP id
+ 2adb3069b0e04-52b90dc90easo1354170e87.3
+ for <grub-devel@gnu.org>; Mon, 03 Jun 2024 02:02:16 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1717405335; x=1718010135;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=OKP20/NbEvDKvi2amIXdXxzT/b4W1klAc3G39SPLQMA=;
+ b=fRNQPDrW8PGk03C2R9xj4kJ0HmM54tmVI/Zkn20VbC3Z7o787BQNVZlyrK7zGYC3vL
+ CZV9Y/sCh6LoF8YPkFQIwrK4peH9vq7zi9yuBahD8DEc7NGuxyvnXqtdNXHxlHsGDQaa
+ PtoygfqZ0JXC3IFJ+M94GVGG8N7IuyjCFWayBJQ1o23tpikDhtfEbkb7fsMDiC2JJ9HQ
+ dEjDBq5PNSNSIPOE1PyIfLM8FJk2b9N3SV8whPQaMXptS43rZ+ckSnWRBkJ+sm+a9kdq
+ AoI5RTpBR8ZiIPvfQQ9O9ObeH4aUgV0G/1aCoo/152btbkHPOStQKFvYolgUINX4s9fK
+ h6mw==
+X-Gm-Message-State: AOJu0Yx+GDkW/HjZv7Gnn+TDfA1Yj8NhMo/9yEr8nbAoS9ZM5wJpJRC4
+ aqP1Kx157/Y6UHb1dnrJ18Q9uYwq98Bt9marwtIGqxvqme3wlMcPfPiYCRJsZYTKys5BqpZVb3X
+ pYME9l90wH+imQACKX0f4tS4LBv4Kd3vAklkmbKG70gY1yT8ci9AVP1zUaWN85oH+uOMKN2Lzw8
+ s=
+X-Received: by 2002:ac2:518e:0:b0:51d:1d42:3eef with SMTP id
+ 2adb3069b0e04-52b89585dfdmr6338740e87.29.1717405335224; 
+ Mon, 03 Jun 2024 02:02:15 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFpdYONflbLGVbrvnodQ5C1AgocFFBtAUYJeNCarjCrmmBPxl2EsOEtwZEKzkB8ACSSC98Thg==
+X-Received: by 2002:ac2:518e:0:b0:51d:1d42:3eef with SMTP id
+ 2adb3069b0e04-52b89585dfdmr6338716e87.29.1717405334924; 
+ Mon, 03 Jun 2024 02:02:14 -0700 (PDT)
+Received: from lungo.lan.mkukri.xyz ([2a01:4b00:d111:4800::4668])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-35dd062eda6sm8200933f8f.86.2024.06.03.02.02.14
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 03 Jun 2024 02:02:14 -0700 (PDT)
+From: Mate Kukri <mate.kukri@canonical.com>
 To: grub-devel@gnu.org
-Cc: Hector Cao <hector.cao@canonical.com>
-Subject: [PATCH] Fix missing measurements on confidential computing enabled
- platform
-Date: Fri, 31 May 2024 14:42:38 +0200
-Message-Id: <20240531124238.2509512-1-hector.cao@canonical.com>
+Cc: Peter Jones <pjones@redhat.com>,
+ Jan Setje-Eilers <jan.setjeeilers@oracle.com>,
+ Mate Kukri <mate.kukri@canonical.com>
+Subject: [PATCH v3 03/10] modules: Don't allocate space for non-allocable
+ sections.
+Date: Mon,  3 Jun 2024 10:02:01 +0100
+Message-Id: <20240603090208.337999-4-mate.kukri@canonical.com>
 X-Mailer: git-send-email 2.39.2
+In-Reply-To: <20240603090208.337999-1-mate.kukri@canonical.com>
+References: <20240603090208.337999-1-mate.kukri@canonical.com>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=185.125.188.121;
- envelope-from=hector.cao@canonical.com;
- helo=smtp-relay-canonical-1.canonical.com
-X-Spam_score_int: -44
-X-Spam_score: -4.5
+Received-SPF: pass client-ip=185.125.188.122;
+ envelope-from=mate.kukri@canonical.com;
+ helo=smtp-relay-internal-0.canonical.com
+X-Spam_score_int: -45
+X-Spam_score: -4.6
 X-Spam_bar: ----
-X-Spam_report: (-4.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.085,
+X-Spam_report: (-4.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.142,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
@@ -73,32 +110,30 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-VGhlIG1lYXN1cmVtZW50cyBmb3IgY29uZmlkZW50aWFsIGNvbXB1dGluZyBoYXMgYmVlbiBpbnRy
-b2R1Y2VkIGluIHRoZSBjb21taXQKNGM3NjU2NWI2IChlZmkvdHBtOiBBZGQgRUZJX0NDX01FQVNV
-UkVNRU5UX1BST1RPQ09MIHN1cHBvcnQpLiBSZWNlbnRseQp0aGlzIHBhdGNoIDMwNzA4ZGZlMyAo
-dHBtOiBEaXNhYmxlIHRoZSB0cG0gdmVyaWZpZXIgaWYgdGhlIFRQTSBkZXZpY2UKaXMgbm90IHBy
-ZXNlbnQpIGhhcyBiZWVuIGludHJvZHVjZWQgdG8gb3B0aW1pemUgdGhlIG1lbW9yeSB1c2FnZSB3
-aGVuClRQTSBkZXZpY2UgaXMgbm90IGF2YWlsYWJsZSBvbiB0aGUgcGxhdGZvcm0uIFRoaXMgcGF0
-Y2ggd2lsbCBwcmV2ZW50IHRoZQp0cG0gbW9kdWxlIHRvIGJlIGxvYWRlZCBvbiBjb25maWRlbnRp
-YWwgY29tcHV0aW5nIHBsYXRmb3JtIChmb3IgZXhhbXBsZQpJbnRlbCBURFgpIHdoZXJlIG5vIFRQ
-TSBkZXZpY2UgaXMgYXZhaWxhYmxlLgoKSW4gdGhpcyBwYXRjaCwgd2UgcHJvcG9zZSB0byBsb2Fk
-IHRoZSB0cG0gbW9kdWxlIGZvciB0aGlzIHVzZSBjYXNlCmJ5IGdlbmVyYWxpemluZyB0aGUgdHBt
-IGZlYXR1cmUgZGV0ZWN0aW9uIGluIG9yZGVyIHRvIGNvdmVyIENDIHBsYXRmb3Jtcy4KQmFzaWNh
-bGx5LCBkbyB3ZSBpdCBieSBkZXRlY3RpbmcgdGhlIGF2YWlsYWJpbGl0eSBvZiB0aGUgRUZJIHBy
-b3RvY29sCkVGSV9DQ19NRUFTVVJFTUVOVF9QUk9UT0NPTC4KCkZpeGVzIGJ1ZyA6IGh0dHBzOi8v
-c2F2YW5uYWguZ251Lm9yZy9idWdzLz82NTgyMQotLS0KIGdydWItY29yZS9jb21tYW5kcy9lZmkv
-dHBtLmMgfCA3ICsrKysrKysKIDEgZmlsZSBjaGFuZ2VkLCA3IGluc2VydGlvbnMoKykKCmRpZmYg
-LS1naXQgYS9ncnViLWNvcmUvY29tbWFuZHMvZWZpL3RwbS5jIGIvZ3J1Yi1jb3JlL2NvbW1hbmRz
-L2VmaS90cG0uYwppbmRleCBmMjUwYzMwZGIuLjM4NmVhM2Q2NiAxMDA2NDQKLS0tIGEvZ3J1Yi1j
-b3JlL2NvbW1hbmRzL2VmaS90cG0uYworKysgYi9ncnViLWNvcmUvY29tbWFuZHMvZWZpL3RwbS5j
-CkBAIC0yOTIsNiArMjkyLDEzIEBAIGdydWJfdHBtX3ByZXNlbnQgKHZvaWQpCiB7CiAgIGdydWJf
-ZWZpX2hhbmRsZV90IHRwbV9oYW5kbGU7CiAgIGdydWJfZWZpX3VpbnQ4X3QgcHJvdG9jb2xfdmVy
-c2lvbjsKKyAgZ3J1Yl9lZmlfY2NfcHJvdG9jb2xfdCAqY2M7CisKKyAgLy8gaWYgY29uZmlkZW50
-aWFsIGNvbXB1dGluZyBtZWFzdXJlbWVudCBwcm90b2NvbCBpcyBlbmFibGVkCisgIC8vIHdlIGNv
-bnNpZGVyIFRQTSBpcyBwcmVzZW50CisgIGNjID0gZ3J1Yl9lZmlfbG9jYXRlX3Byb3RvY29sICgm
-Y2NfbWVhc3VyZW1lbnRfZ3VpZCwgTlVMTCk7CisgIGlmIChjYyAhPSBOVUxMKQorICAgIHJldHVy
-biAxOwogCiAgIGlmICghZ3J1Yl90cG1faGFuZGxlX2ZpbmQgKCZ0cG1faGFuZGxlLCAmcHJvdG9j
-b2xfdmVyc2lvbikpCiAgICAgcmV0dXJuIDA7Ci0tIAoyLjM5LjIKCgpfX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApH
-cnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8v
-Z3J1Yi1kZXZlbAo=
+RnJvbTogUGV0ZXIgSm9uZXMgPHBqb25lc0ByZWRoYXQuY29tPgoKQ3VycmVudGx5IHdoZW4gbG9h
+ZGluZyBncnViIG1vZHVsZXMsIHdlIGFsbG9jYXRlIHNwYWNlIGZvciBhbGwgc2VjdGlvbnMsCmlu
+Y2x1ZGluZyB0aG9zZSB3aXRob3V0IFNIRl9BTExPQyBzZXQuICBXZSB0aGVuIGNvcHkgdGhlIHNl
+Y3Rpb25zIHRoYXQKL2RvLyBoYXZlIFNIRl9BTExPQyBzZXQgaW50byB0aGUgYWxsb2NhdGVkIG1l
+bW9yeSwgbGVhdmluZyBzb21lIG9mIG91cgphbGxvY2F0aW9uIHVudG91Y2hlZCBmb3JldmVyLiAg
+QWRkaXRpb25hbGx5LCBvbiBwbGF0Zm9ybXMgd2l0aCBHT1QKZml4dXBzIGFuZCB0cmFtcG9saW5l
+cywgd2UgY3VycmVudGx5IGNvbXB1dGUgYWxpZ25tZW50IHJvdW5kLXVwcyBmb3IgdGhlCnNlY3Rp
+b25zIGFuZCBzZWN0aW9ucyB3aXRoIHNoX3NpemUgPSAwLgoKVGhpcyBwYXRjaCByZW1vdmVzIHRo
+ZSBleHRyYSBzcGFjZSBmcm9tIHRoZSBhbGxvY2F0aW9uIGNvbXB1dGF0aW9uLCBhbmQKbWFrZXMg
+dGhlIGFsbG9jYXRpb24gY29tcHV0YXRpb24gbG9vcCBza2lwIGVtcHR5IHNlY3Rpb25zIGFzIHRo
+ZSBsb2FkaW5nCmxvb3AgZG9lcy4KClNpZ25lZC1vZmYtYnk6IFBldGVyIEpvbmVzIDxwam9uZXNA
+cmVkaGF0LmNvbT4KU2lnbmVkLW9mZi1ieTogSmFuIFNldGplLUVpbGVycyA8amFuLnNldGplZWls
+ZXJzQG9yYWNsZS5jb20+ClNpZ25lZC1vZmYtYnk6IE1hdGUgS3VrcmkgPG1hdGUua3VrcmlAY2Fu
+b25pY2FsLmNvbT4KUmV2aWV3ZWQtQnk6IFZsYWRpbWlyIFNlcmJpbmVua28KLS0tCiBncnViLWNv
+cmUva2Vybi9kbC5jIHwgMyArKysKIDEgZmlsZSBjaGFuZ2VkLCAzIGluc2VydGlvbnMoKykKCmRp
+ZmYgLS1naXQgYS9ncnViLWNvcmUva2Vybi9kbC5jIGIvZ3J1Yi1jb3JlL2tlcm4vZGwuYwppbmRl
+eCAwYmY0MGNhYTYuLjM3ZGI5ZmFiMCAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2tlcm4vZGwuYwor
+KysgYi9ncnViLWNvcmUva2Vybi9kbC5jCkBAIC0yMzcsNiArMjM3LDkgQEAgZ3J1Yl9kbF9sb2Fk
+X3NlZ21lbnRzIChncnViX2RsX3QgbW9kLCBjb25zdCBFbGZfRWhkciAqZSkKICAgICAgICBpIDwg
+ZS0+ZV9zaG51bTsKICAgICAgICBpKyssIHMgPSAoY29uc3QgRWxmX1NoZHIgKikoKGNvbnN0IGNo
+YXIgKikgcyArIGUtPmVfc2hlbnRzaXplKSkKICAgICB7CisgICAgICBpZiAocy0+c2hfc2l6ZSA9
+PSAwIHx8ICEocy0+c2hfZmxhZ3MgJiBTSEZfQUxMT0MpKQorCWNvbnRpbnVlOworCiAgICAgICB0
+c2l6ZSA9IEFMSUdOX1VQICh0c2l6ZSwgcy0+c2hfYWRkcmFsaWduKSArIHMtPnNoX3NpemU7CiAg
+ICAgICBpZiAodGFsaWduIDwgcy0+c2hfYWRkcmFsaWduKQogCXRhbGlnbiA9IHMtPnNoX2FkZHJh
+bGlnbjsKLS0gCjIuMzkuMgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRw
+czovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
