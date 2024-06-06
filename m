@@ -4,74 +4,101 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id E2EC7C27C54
-	for <grub-devel@archiver.kernel.org>; Thu,  6 Jun 2024 15:34:48 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2FE66C27C55
+	for <grub-devel@archiver.kernel.org>; Thu,  6 Jun 2024 16:15:04 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sFF85-0002Bn-33; Thu, 06 Jun 2024 11:34:17 -0400
+	id 1sFFlH-0003Ml-3H; Thu, 06 Jun 2024 12:14:47 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1sFF83-0002BY-UJ
- for grub-devel@gnu.org; Thu, 06 Jun 2024 11:34:15 -0400
-Received: from mail-lj1-x22b.google.com ([2a00:1450:4864:20::22b])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1sFF81-0004wl-Py
- for grub-devel@gnu.org; Thu, 06 Jun 2024 11:34:15 -0400
-Received: by mail-lj1-x22b.google.com with SMTP id
- 38308e7fff4ca-2eaafda3b5cso13910221fa.3
- for <grub-devel@gnu.org>; Thu, 06 Jun 2024 08:34:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1717688051; x=1718292851; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=6/0XiII9Z//iIgmbIrX+B96mOBcrtHALsZ9jgzzqtNE=;
- b=dpjwrXhkB6UYZ6ha7y2qtqPYOX3ztwyLwD9RNWWDzvKH/tTDSF0NgPnvTuBgdonL2j
- Gy6B1PKSeEvv0x6m5SEx3pQnqkYn7ZuJmjk4kBzJFwEzN0LMlmcmhkZGSOOrNi2LUhXh
- l/dJADSbMhQ2WNvItjlU1hoViE5bOUs0uMVzvmM+9TZIuyBlMHyiYOrImkdB4U2eMED+
- o7bt+nxQ9VjyrUGennGhruWrWD8BlKrPWm86txINyOV+pf5hv641sbBVTpuSlotqAW2z
- Epp/wXbxnRZgGbqV8M7YlkSu7hY1z74vZH9t/xUpiviwh3o2cqrlJSzqiPNdJ5/G0ck0
- O+Dw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1717688051; x=1718292851;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=6/0XiII9Z//iIgmbIrX+B96mOBcrtHALsZ9jgzzqtNE=;
- b=E3h0dYuZAWrdJBycVZZdG/0/KdLcO9jjen8QDiIRijZqn7hrY39TPPVU6XIdls8TPU
- 3MHn23ecpR2kgWpSIBH9fcRok/BkJlb99FShKfWCuk4x/zkyt4q8hFuDdkEUvuP/1cUA
- xEWX99Gmu2Jscq50/BOZi/Fsg1UXBDVGF8xz+afiqQKIXisec1tmO9l43surtp8AfN2c
- W9RMFzYyYJzL/jbpZvjnVZW+oOYBk9azD6oLRUTQmhxqZNEiAgYwappQEwyriPZMel4a
- ZkMYqrWgON9hZP7tD6tzpuQ0DIOh/ZaaKXixMQ05CjaD4WPRGoHv9VxRN+VfysYjasIr
- Eabg==
-X-Gm-Message-State: AOJu0YweWdMBvEAb/v2570dQ6V2O6hiKlE1E4Ia5EoHeYoDxKsb4jMT2
- 5LG7MjV2E9WLVs7y37bNrFwCiHvZAAsSru8tvJ5df1oKk79OixP+I3jus1uzHNrqnr2iJPbMLO2
- 6ym0sCOW6py0gqWcPemL4xdDlfJDO2VXpvOg=
-X-Google-Smtp-Source: AGHT+IHeQk10NmIQEQgsrKKcVoRqIZPhGQ2B7oOPZBt6Sci7hfqYJ+0Zv36hinMvav/pYh2aQNolb3my70jPycDgAhM=
-X-Received: by 2002:a2e:a547:0:b0:2e0:37be:b70f with SMTP id
- 38308e7fff4ca-2eadce3ffbbmr437291fa.26.1717688050936; Thu, 06 Jun 2024
- 08:34:10 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
+ id 1sFFlF-0003M7-Fe
+ for grub-devel@gnu.org; Thu, 06 Jun 2024 12:14:45 -0400
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
+ id 1sFFlD-00052u-Hr
+ for grub-devel@gnu.org; Thu, 06 Jun 2024 12:14:45 -0400
+Received: from pps.filterd (m0353727.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
+ 456G7Ldo030542; Thu, 6 Jun 2024 16:14:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc :
+ content-transfer-encoding : date : from : in-reply-to : message-id :
+ mime-version : references : subject : to; s=pp1;
+ bh=GLvHXRgk6HAaVuEwaJZvrdCq+/LcxcbEvns+a4CNwcs=;
+ b=f214xInMP+SO31dR9m/+7RJ2mP8Wj2RJ5zUEpbdBj6+f7mJjCOUG+gIp/2fh9XBXhV7+
+ kEA6yEyoYOl51SqsXUAy7YpzvspSdcnwfAPoYZ6s0V0LvrTahR0aCMmwmjkSKEDc6H1G
+ avLcU/+aclDYQuzfX/qvWjemCT8NsgwkwuKwTuE1xW4SS0J4eBS1pSPtZCFPlJbc9P6N
+ upDt07+UCy/p9x3XjNzrit9LhKIeWRLUemhHyK3iwFUIOpz7pfOmPS6y624wCh54SYgt
+ OBy1clcpd80GfYxo9l4M72GYBGvacPd5YMUg+apHAwrloCWA2gtygMGSMEAv8CwCwd8t AQ== 
+Received: from pps.reinject (localhost [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3ykgbq80hw-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Thu, 06 Jun 2024 16:14:38 +0000
+Received: from m0353727.ppops.net (m0353727.ppops.net [127.0.0.1])
+ by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 456GEcSX007397;
+ Thu, 6 Jun 2024 16:14:38 GMT
+Received: from ppma22.wdc07v.mail.ibm.com
+ (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3ykgbq80hk-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Thu, 06 Jun 2024 16:14:38 +0000
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+ by ppma22.wdc07v.mail.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id
+ 456F48HH008479; Thu, 6 Jun 2024 16:14:37 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+ by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 3ygec13phm-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Thu, 06 Jun 2024 16:14:37 +0000
+Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com
+ [10.20.54.102])
+ by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 456GEXLg30147276
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Thu, 6 Jun 2024 16:14:35 GMT
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 03E502004F;
+ Thu,  6 Jun 2024 16:14:33 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id D1F7F2004B;
+ Thu,  6 Jun 2024 16:14:30 +0000 (GMT)
+Received: from sudhakarkuppusamy-laptop.ibmuc.com (unknown [9.43.17.221])
+ by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
+ Thu,  6 Jun 2024 16:14:30 +0000 (GMT)
+From: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+To: grub-devel@gnu.org
+Cc: dja@axtens.net, jan.setjeeilers@oracle.com, julian.klode@canonical.com,
+ mate.kukri@canonical.com, pjones@redhat.com,
+ Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+Subject: [PATCH v1 1/2] mkimage: create new ELF Note for SBAT
+Date: Thu,  6 Jun 2024 21:44:09 +0530
+Message-Id: <20240606161410.2396187-2-sudhakar@linux.ibm.com>
+X-Mailer: git-send-email 2.39.3
+In-Reply-To: <20240606161410.2396187-1-sudhakar@linux.ibm.com>
+References: <20240606161410.2396187-1-sudhakar@linux.ibm.com>
 MIME-Version: 1.0
-References: <20240606123727.38614-1-avnish@linux.ibm.com>
- <20240606123727.38614-3-avnish@linux.ibm.com>
-In-Reply-To: <20240606123727.38614-3-avnish@linux.ibm.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Thu, 6 Jun 2024 17:34:00 +0200
-Message-ID: <CAEaD8JMaD7D-3mmMEqXLoZuat7mKd_nb3eakJeOcRdsV1RLY0w@mail.gmail.com>
-Subject: Re: [PATCH v3 2/6] ieee1275/powerpc: enables device mapper discovery
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, brking@linux.ibm.com, 
- meghanaprakash@in.ibm.com, Avnish Chouhan <avnish@linux.ibm.com>, 
- Diego Domingos <diegodo@br.ibm.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::22b;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x22b.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: pQNpMIFuZ3gfZTUUd6E68hVp0M_E1Nd5
+X-Proofpoint-ORIG-GUID: GfZSNyJY6_KgXX6YjtpAMLCFv6ixIO-3
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1039,Hydra:6.0.680,FMLib:17.12.28.16
+ definitions=2024-06-06_01,2024-06-06_02,2024-05-17_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0
+ suspectscore=0 clxscore=1015 mlxlogscore=999 lowpriorityscore=0
+ phishscore=0 mlxscore=0 bulkscore=0 spamscore=0 adultscore=0
+ priorityscore=1501 malwarescore=0 classifier=spam adjust=0 reason=mlx
+ scancount=1 engine=8.12.0-2405010000 definitions=main-2406060117
+Received-SPF: pass client-ip=148.163.156.1;
+ envelope-from=sudhakar@linux.ibm.com; helo=mx0a-001b2d01.pphosted.com
+X-Spam_score_int: -19
+X-Spam_score: -2.0
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_MSPIKE_H3=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -85,291 +112,133 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============0477787004596633856=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============0477787004596633856==
-Content-Type: multipart/alternative; boundary="0000000000001c7135061a3a6a49"
-
---0000000000001c7135061a3a6a49
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-2 problems:
-* How does dm device ends up on ofpathname? It should be handled by grub
-internal logic in most cases and not end up in of-specific paths
-* Why not use existing devmapper functions already present in codebase?
-
-Le jeu. 6 juin 2024, 14:40, Avnish Chouhan <avnish@linux.ibm.com> a =C3=A9c=
-rit :
-
-> This patch enables the device mapper discovery on ofpath.c. Currently,
-> when we are dealing with a device like /dev/dm-* the ofpath returns null
-> since there is no function implemented to handle this case.
->
-> This patch implements a function that will look into /sys/block/dm-*
-> devices and search recursively inside slaves directory to find the root
-> disk.
->
-> Signed-off-by: Diego Domingos <diegodo@br.ibm.com>
-> Signed-off-by: Avnish Chouhan <avnish@linux.ibm.com>
-> ---
->  grub-core/osdep/linux/ofpath.c | 64
-> +++++++++++++++++++++++++++++++++++++++++-
->  1 file changed, 63 insertions(+), 1 deletion(-)
->
-> diff --git a/grub-core/osdep/linux/ofpath.c
-> b/grub-core/osdep/linux/ofpath.c
-> index 0f5d54e9f2d..cc849d9c94c 100644
-> --- a/grub-core/osdep/linux/ofpath.c
-> +++ b/grub-core/osdep/linux/ofpath.c
-> @@ -37,6 +37,7 @@
->  #include <fcntl.h>
->  #include <errno.h>
->  #include <ctype.h>
-> +#include <dirent.h>
->
->  #ifdef __sparc__
->  typedef enum
-> @@ -755,13 +756,74 @@ strip_trailing_digits (const char *p)
->    return new;
->  }
->
-> +static char *
-> +get_slave_from_dm (const char * device)
-> +{
-> +  char *curr_device, *tmp;
-> +  char *directory;
-> +  char *ret =3D NULL;
-> +  directory =3D grub_strdup (device);
-> +  tmp =3D get_basename (directory);
-> +  curr_device =3D grub_strdup (tmp);
-> +  *tmp =3D '\0';
-> +
-> +  /* Recursively check for slaves devices so we can find the root device
-> */
-> +  while ((curr_device[0] =3D=3D 'd') && (curr_device[1] =3D=3D 'm') &&
-> (curr_device[2] =3D=3D '-'))
-> +    {
-> +      DIR *dp;
-> +      struct dirent *ep;
-> +      char* device_path;
-> +      device_path =3D grub_xasprintf ("/sys/block/%s/slaves", curr_devic=
-e);
-> +      dp =3D opendir (device_path);
-> +
-> +      if (dp !=3D NULL)
-> +        {
-> +          ep =3D readdir (dp);
-> +
-> +          while (ep !=3D NULL)
-> +            {
-> +              /* avoid some system directories */
-> +              if (!strcmp(ep->d_name,"."))
-> +                goto next_dir;
-> +              if (!strcmp(ep->d_name,".."))
-> +                goto next_dir;
-> +
-> +              free (curr_device);
-> +              free (ret);
-> +              curr_device =3D grub_strdup (ep->d_name);
-> +              ret =3D grub_xasprintf ("%s%s", directory, curr_device);
-> +              break;
-> +
-> +              next_dir:
-> +              ep =3D readdir (dp);
-> +              continue;
-> +            }
-> +          closedir (dp);
-> +        }
-> +      else
-> +        grub_util_warn (_("cannot open directory `%s'"), device_path);
-> +      free (device_path);
-> +    }
-> +  free (directory);
-> +  free (curr_device);
-> +
-> +  return ret;
-> +}
-> +
->  char *
->  grub_util_devname_to_ofpath (const char *sys_devname)
->  {
-> -  char *name_buf, *device, *devnode, *devicenode, *ofpath;
-> +  char *name_buf, *device, *devnode, *devicenode, *ofpath, *realname;
->
->    name_buf =3D xrealpath (sys_devname);
->
-> +  realname =3D get_slave_from_dm (name_buf);
-> +  if (realname)
-> +    {
-> +      free (name_buf);
-> +      name_buf =3D realname;
-> +    }
-> +
->    device =3D get_basename (name_buf);
->    devnode =3D strip_trailing_digits (name_buf);
->    devicenode =3D strip_trailing_digits (device);
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---0000000000001c7135061a3a6a49
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">2 problems:<div dir=3D"auto">* How does dm device ends up=
- on ofpathname? It should be handled by grub internal logic in most cases a=
-nd not end up in of-specific paths</div><div dir=3D"auto">* Why not use exi=
-sting devmapper functions already present in codebase?</div></div><br><div =
-class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">Le jeu. 6 juin =
-2024, 14:40, Avnish Chouhan &lt;<a href=3D"mailto:avnish@linux.ibm.com">avn=
-ish@linux.ibm.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D=
-"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding=
--left:1ex">This patch enables the device mapper discovery on ofpath.c. Curr=
-ently,<br>
-when we are dealing with a device like /dev/dm-* the ofpath returns null<br=
->
-since there is no function implemented to handle this case.<br>
-<br>
-This patch implements a function that will look into /sys/block/dm-*<br>
-devices and search recursively inside slaves directory to find the root<br>
-disk.<br>
-<br>
-Signed-off-by: Diego Domingos &lt;<a href=3D"mailto:diegodo@br.ibm.com" tar=
-get=3D"_blank" rel=3D"noreferrer">diegodo@br.ibm.com</a>&gt;<br>
-Signed-off-by: Avnish Chouhan &lt;<a href=3D"mailto:avnish@linux.ibm.com" t=
-arget=3D"_blank" rel=3D"noreferrer">avnish@linux.ibm.com</a>&gt;<br>
----<br>
-=C2=A0grub-core/osdep/linux/ofpath.c | 64 +++++++++++++++++++++++++++++++++=
-++++++++-<br>
-=C2=A01 file changed, 63 insertions(+), 1 deletion(-)<br>
-<br>
-diff --git a/grub-core/osdep/linux/ofpath.c b/grub-core/osdep/linux/ofpath.=
-c<br>
-index 0f5d54e9f2d..cc849d9c94c 100644<br>
---- a/grub-core/osdep/linux/ofpath.c<br>
-+++ b/grub-core/osdep/linux/ofpath.c<br>
-@@ -37,6 +37,7 @@<br>
-=C2=A0#include &lt;fcntl.h&gt;<br>
-=C2=A0#include &lt;errno.h&gt;<br>
-=C2=A0#include &lt;ctype.h&gt;<br>
-+#include &lt;dirent.h&gt;<br>
-<br>
-=C2=A0#ifdef __sparc__<br>
-=C2=A0typedef enum<br>
-@@ -755,13 +756,74 @@ strip_trailing_digits (const char *p)<br>
-=C2=A0 =C2=A0return new;<br>
-=C2=A0}<br>
-<br>
-+static char *<br>
-+get_slave_from_dm (const char * device)<br>
-+{<br>
-+=C2=A0 char *curr_device, *tmp;<br>
-+=C2=A0 char *directory;<br>
-+=C2=A0 char *ret =3D NULL;<br>
-+=C2=A0 directory =3D grub_strdup (device);<br>
-+=C2=A0 tmp =3D get_basename (directory);<br>
-+=C2=A0 curr_device =3D grub_strdup (tmp);<br>
-+=C2=A0 *tmp =3D &#39;\0&#39;;<br>
-+<br>
-+=C2=A0 /* Recursively check for slaves devices so we can find the root dev=
-ice */<br>
-+=C2=A0 while ((curr_device[0] =3D=3D &#39;d&#39;) &amp;&amp; (curr_device[=
-1] =3D=3D &#39;m&#39;) &amp;&amp; (curr_device[2] =3D=3D &#39;-&#39;))<br>
-+=C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 DIR *dp;<br>
-+=C2=A0 =C2=A0 =C2=A0 struct dirent *ep;<br>
-+=C2=A0 =C2=A0 =C2=A0 char* device_path;<br>
-+=C2=A0 =C2=A0 =C2=A0 device_path =3D grub_xasprintf (&quot;/sys/block/%s/s=
-laves&quot;, curr_device);<br>
-+=C2=A0 =C2=A0 =C2=A0 dp =3D opendir (device_path);<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 if (dp !=3D NULL)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep =3D readdir (dp);<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 while (ep !=3D NULL)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* avoid some system dire=
-ctories */<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!strcmp(ep-&gt;d_name=
-,&quot;.&quot;))<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 goto next_dir;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!strcmp(ep-&gt;d_name=
-,&quot;..&quot;))<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 goto next_dir;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 free (curr_device);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 free (ret);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 curr_device =3D grub_strd=
-up (ep-&gt;d_name);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ret =3D grub_xasprintf (&=
-quot;%s%s&quot;, directory, curr_device);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 break;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 next_dir:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep =3D readdir (dp);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 continue;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 closedir (dp);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-+=C2=A0 =C2=A0 =C2=A0 else<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_util_warn (_(&quot;cannot open directory =
-`%s&#39;&quot;), device_path);<br>
-+=C2=A0 =C2=A0 =C2=A0 free (device_path);<br>
-+=C2=A0 =C2=A0 }<br>
-+=C2=A0 free (directory);<br>
-+=C2=A0 free (curr_device);<br>
-+<br>
-+=C2=A0 return ret;<br>
-+}<br>
-+<br>
-=C2=A0char *<br>
-=C2=A0grub_util_devname_to_ofpath (const char *sys_devname)<br>
-=C2=A0{<br>
--=C2=A0 char *name_buf, *device, *devnode, *devicenode, *ofpath;<br>
-+=C2=A0 char *name_buf, *device, *devnode, *devicenode, *ofpath, *realname;=
-<br>
-<br>
-=C2=A0 =C2=A0name_buf =3D xrealpath (sys_devname);<br>
-<br>
-+=C2=A0 realname =3D get_slave_from_dm (name_buf);<br>
-+=C2=A0 if (realname)<br>
-+=C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 free (name_buf);<br>
-+=C2=A0 =C2=A0 =C2=A0 name_buf =3D realname;<br>
-+=C2=A0 =C2=A0 }<br>
-+<br>
-=C2=A0 =C2=A0device =3D get_basename (name_buf);<br>
-=C2=A0 =C2=A0devnode =3D strip_trailing_digits (name_buf);<br>
-=C2=A0 =C2=A0devicenode =3D strip_trailing_digits (device);<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
-
---0000000000001c7135061a3a6a49--
-
-
---===============0477787004596633856==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============0477787004596633856==--
-
+d2UgYWRkIGEgbmV3IEVMRiBub3RlIGZvciBTQkFUIHdoaWNoIHN0b3JlIHRoZSBTQkFUIGRhdGEu
+ClRoZSBuYW1lIGZpZWxkIG9mIHNoYWxsIGJlIHRoZSBzdHJpbmcgIlNlY3VyZS1Cb290LUFkdmFu
+Y2VkLVRhcmdldGluZyIsIHplcm8tcGFkZGVkCnRvIDQgYnl0ZSBhbGlnbm1lbnQuIFRoZSB0eXBl
+IGZpZWxkIHNoYWxsIGJlIDB4NDE1MzY5NjcgKHRoZSBBU0NJSSB2YWx1ZXMKZm9yIHRoZSBzdHJp
+bmcgInNiYXQiKS4KClNpZ25lZC1vZmYtYnk6IFN1ZGhha2FyIEt1cHB1c2FteSA8c3VkaGFrYXJA
+bGludXguaWJtLmNvbT4KQ28tYXV0aG9yZWQtYnk6IERhbmllbCBBeHRlbnMgPGRqYUBheHRlbnMu
+bmV0PgotLS0KIGluY2x1ZGUvZ3J1Yi91dGlsL21raW1hZ2UuaCB8ICA0ICstLQogdXRpbC9ncnVi
+LW1raW1hZ2V4eC5jICAgICAgIHwgNTkgKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKyst
+LS0tLQogMiBmaWxlcyBjaGFuZ2VkLCA1MyBpbnNlcnRpb25zKCspLCAxMCBkZWxldGlvbnMoLSkK
+CmRpZmYgLS1naXQgYS9pbmNsdWRlL2dydWIvdXRpbC9ta2ltYWdlLmggYi9pbmNsdWRlL2dydWIv
+dXRpbC9ta2ltYWdlLmgKaW5kZXggNmYxZGE4OWI5Li44ODFlMzAzMWYgMTAwNjQ0Ci0tLSBhL2lu
+Y2x1ZGUvZ3J1Yi91dGlsL21raW1hZ2UuaAorKysgYi9pbmNsdWRlL2dydWIvdXRpbC9ta2ltYWdl
+LmgKQEAgLTUxLDEyICs1MSwxMiBAQCBncnViX21raW1hZ2VfbG9hZF9pbWFnZTY0IChjb25zdCBj
+aGFyICprZXJuZWxfcGF0aCwKIAkJCSAgIGNvbnN0IHN0cnVjdCBncnViX2luc3RhbGxfaW1hZ2Vf
+dGFyZ2V0X2Rlc2MgKmltYWdlX3RhcmdldCk7CiB2b2lkCiBncnViX21raW1hZ2VfZ2VuZXJhdGVf
+ZWxmMzIgKGNvbnN0IHN0cnVjdCBncnViX2luc3RhbGxfaW1hZ2VfdGFyZ2V0X2Rlc2MgKmltYWdl
+X3RhcmdldCwKLQkJCSAgICAgaW50IG5vdGUsIHNpemVfdCBhcHBzaWdfc2l6ZSwgY2hhciAqKmNv
+cmVfaW1nLCBzaXplX3QgKmNvcmVfc2l6ZSwKKwkJCSAgICAgaW50IG5vdGUsIHNpemVfdCBhcHBz
+aWdfc2l6ZSwgY2hhciAqc2JhdCwgY2hhciAqKmNvcmVfaW1nLCBzaXplX3QgKmNvcmVfc2l6ZSwK
+IAkJCSAgICAgRWxmMzJfQWRkciB0YXJnZXRfYWRkciwKIAkJCSAgICAgc3RydWN0IGdydWJfbWtp
+bWFnZV9sYXlvdXQgKmxheW91dCk7CiB2b2lkCiBncnViX21raW1hZ2VfZ2VuZXJhdGVfZWxmNjQg
+KGNvbnN0IHN0cnVjdCBncnViX2luc3RhbGxfaW1hZ2VfdGFyZ2V0X2Rlc2MgKmltYWdlX3Rhcmdl
+dCwKLQkJCSAgICAgaW50IG5vdGUsIHNpemVfdCBhcHBzaWdfc2l6ZSwgY2hhciAqKmNvcmVfaW1n
+LCBzaXplX3QgKmNvcmVfc2l6ZSwKKwkJCSAgICAgaW50IG5vdGUsIHNpemVfdCBhcHBzaWdfc2l6
+ZSwgY2hhciAqc2JhdCwgY2hhciAqKmNvcmVfaW1nLCBzaXplX3QgKmNvcmVfc2l6ZSwKIAkJCSAg
+ICAgRWxmNjRfQWRkciB0YXJnZXRfYWRkciwKIAkJCSAgICAgc3RydWN0IGdydWJfbWtpbWFnZV9s
+YXlvdXQgKmxheW91dCk7CiAKZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi1ta2ltYWdleHguYyBiL3V0
+aWwvZ3J1Yi1ta2ltYWdleHguYwppbmRleCA3YjZmNDNmNzcuLjM0ZjVmZGZiNiAxMDA2NDQKLS0t
+IGEvdXRpbC9ncnViLW1raW1hZ2V4eC5jCisrKyBiL3V0aWwvZ3J1Yi1ta2ltYWdleHguYwpAQCAt
+ODUsNiArODUsMTQgQEAgc3RydWN0IGdydWJfaWVlZTEyNzVfbm90ZQogICBzdHJ1Y3QgZ3J1Yl9p
+ZWVlMTI3NV9ub3RlX2Rlc2MgZGVzY3JpcHRvcjsKIH07CiAKKyNkZWZpbmUgR1JVQl9TQkFUX05P
+VEVfTkFNRSAiU2VjdXJlLUJvb3QtQWR2YW5jZWQtVGFyZ2V0aW5nIgorI2RlZmluZSBHUlVCX1NC
+QVRfTk9URV9UWVBFIDB4NzM2MjYxNzQgLyogInNiYXQiICovCisKK3N0cnVjdCBncnViX3NiYXRf
+bm90ZSB7CisgIEVsZjMyX05oZHIgaGVhZGVyOworICBjaGFyIG5hbWVbQUxJR05fVVAoc2l6ZW9m
+KEdSVUJfU0JBVF9OT1RFX05BTUUpLCA0KV07Cit9OworCiAjZGVmaW5lIEdSVUJfQVBQRU5ERURf
+U0lHTkFUVVJFX05PVEVfTkFNRSAiQXBwZW5kZWQtU2lnbmF0dXJlIgogI2RlZmluZSBHUlVCX0FQ
+UEVOREVEX1NJR05BVFVSRV9OT1RFX1RZUEUgMHg0MTUzNjk2NyAvKiAiQVNpZyIgKi8KIApAQCAt
+MjE3LDcgKzIyNSw3IEBAIGdydWJfYXJtX3JlbG9jX2p1bXAyNCAoZ3J1Yl91aW50MzJfdCAqdGFy
+Z2V0LCBFbGYzMl9BZGRyIHN5bV9hZGRyKQogCiB2b2lkCiBTVUZGSVggKGdydWJfbWtpbWFnZV9n
+ZW5lcmF0ZV9lbGYpIChjb25zdCBzdHJ1Y3QgZ3J1Yl9pbnN0YWxsX2ltYWdlX3RhcmdldF9kZXNj
+ICppbWFnZV90YXJnZXQsCi0JCQkJICAgIGludCBub3RlLCBzaXplX3QgYXBwc2lnX3NpemUsIGNo
+YXIgKipjb3JlX2ltZywgc2l6ZV90ICpjb3JlX3NpemUsCisJCQkJICAgIGludCBub3RlLCBzaXpl
+X3QgYXBwc2lnX3NpemUsIGNoYXIgKnNiYXQsIGNoYXIgKipjb3JlX2ltZywgc2l6ZV90ICpjb3Jl
+X3NpemUsCiAJCQkJICAgIEVsZl9BZGRyIHRhcmdldF9hZGRyLAogCQkJCSAgICBzdHJ1Y3QgZ3J1
+Yl9ta2ltYWdlX2xheW91dCAqbGF5b3V0KQogewpAQCAtMjI2LDEwICsyMzQsMTcgQEAgU1VGRklY
+IChncnViX21raW1hZ2VfZ2VuZXJhdGVfZWxmKSAoY29uc3Qgc3RydWN0IGdydWJfaW5zdGFsbF9p
+bWFnZV90YXJnZXRfZGVzYwogICBFbGZfRWhkciAqZWhkcjsKICAgRWxmX1BoZHIgKnBoZHI7CiAg
+IEVsZl9TaGRyICpzaGRyOwotICBpbnQgaGVhZGVyX3NpemUsIGZvb3Rlcl9zaXplID0gMDsKKyAg
+aW50IGhlYWRlcl9zaXplLCBmb290ZXJfc2l6ZSA9IDAsIGZvb3Rlcl9vZmZzZXQgPSAwOwogICBp
+bnQgcGhudW0gPSAxOwogICBpbnQgc2hudW0gPSA0OwogICBpbnQgc3RyaW5nX3NpemUgPSBzaXpl
+b2YgKCIudGV4dCIpICsgc2l6ZW9mICgibW9kcyIpICsgMTsKKyAgY2hhciAqZm9vdGVyOworCisg
+IGlmIChzYmF0KQorICAgIHsKKyAgICAgIHBobnVtKys7CisgICAgICBmb290ZXJfc2l6ZSArPSBB
+TElHTl9VUCAoc2l6ZW9mIChzdHJ1Y3QgZ3J1Yl9zYmF0X25vdGUpICsgbGF5b3V0LT5zYmF0X3Np
+emUsIDQpOworICAgIH0KIAogICBpZiAoYXBwc2lnX3NpemUpCiAgICAgewpAQCAtMjYzLDYgKzI3
+OCw3IEBAIFNVRkZJWCAoZ3J1Yl9ta2ltYWdlX2dlbmVyYXRlX2VsZikgKGNvbnN0IHN0cnVjdCBn
+cnViX2luc3RhbGxfaW1hZ2VfdGFyZ2V0X2Rlc2MKICAgZWhkciA9ICh2b2lkICopIGVsZl9pbWc7
+CiAgIHBoZHIgPSAodm9pZCAqKSAoZWxmX2ltZyArIHNpemVvZiAoKmVoZHIpKTsKICAgc2hkciA9
+ICh2b2lkICopIChlbGZfaW1nICsgc2l6ZW9mICgqZWhkcikgKyBwaG51bSAqIHNpemVvZiAoKnBo
+ZHIpKTsKKyAgZm9vdGVyID0gZWxmX2ltZyArIHByb2dyYW1fc2l6ZSArIGhlYWRlcl9zaXplOwog
+ICBtZW1jcHkgKGVoZHItPmVfaWRlbnQsIEVMRk1BRywgU0VMRk1BRyk7CiAgIGVoZHItPmVfaWRl
+bnRbRUlfQ0xBU1NdID0gRUxGQ0xBU1NYWDsKICAgaWYgKCFpbWFnZV90YXJnZXQtPmJpZ2VuZGlh
+bikKQEAgLTQzNSw2ICs0NTEsOCBAQCBTVUZGSVggKGdydWJfbWtpbWFnZV9nZW5lcmF0ZV9lbGYp
+IChjb25zdCBzdHJ1Y3QgZ3J1Yl9pbnN0YWxsX2ltYWdlX3RhcmdldF9kZXNjCiAgICAgICBwaGRy
+LT5wX2ZpbGVzeiA9IGdydWJfaG9zdF90b190YXJnZXQzMiAoWEVOX05PVEVfU0laRSk7CiAgICAg
+ICBwaGRyLT5wX21lbXN6ID0gMDsKICAgICAgIHBoZHItPnBfb2Zmc2V0ID0gZ3J1Yl9ob3N0X3Rv
+X3RhcmdldDMyIChoZWFkZXJfc2l6ZSArIHByb2dyYW1fc2l6ZSk7CisgICAgICBmb290ZXIgPSBw
+dHI7CisgICAgICBmb290ZXJfb2Zmc2V0ID0gWEVOX05PVEVfU0laRTsKICAgICB9CiAKICAgaWYg
+KGltYWdlX3RhcmdldC0+aWQgPT0gSU1BR0VfWEVOX1BWSCkKQEAgLTQ2OCw2ICs0ODYsOCBAQCBT
+VUZGSVggKGdydWJfbWtpbWFnZV9nZW5lcmF0ZV9lbGYpIChjb25zdCBzdHJ1Y3QgZ3J1Yl9pbnN0
+YWxsX2ltYWdlX3RhcmdldF9kZXNjCiAgICAgICBwaGRyLT5wX2ZpbGVzeiA9IGdydWJfaG9zdF90
+b190YXJnZXQzMiAoWEVOX1BWSF9OT1RFX1NJWkUpOwogICAgICAgcGhkci0+cF9tZW1zeiA9IDA7
+CiAgICAgICBwaGRyLT5wX29mZnNldCA9IGdydWJfaG9zdF90b190YXJnZXQzMiAoaGVhZGVyX3Np
+emUgKyBwcm9ncmFtX3NpemUpOworICAgICAgZm9vdGVyID0gcHRyOworICAgICAgZm9vdGVyX29m
+ZnNldCA9IFhFTl9QVkhfTk9URV9TSVpFOwogICAgIH0KIAogICBpZiAobm90ZSkKQEAgLTQ5OCwx
+NSArNTE4LDM5IEBAIFNVRkZJWCAoZ3J1Yl9ta2ltYWdlX2dlbmVyYXRlX2VsZikgKGNvbnN0IHN0
+cnVjdCBncnViX2luc3RhbGxfaW1hZ2VfdGFyZ2V0X2Rlc2MKICAgICAgIHBoZHItPnBfZmlsZXN6
+ID0gZ3J1Yl9ob3N0X3RvX3RhcmdldDMyIChub3RlX3NpemUpOwogICAgICAgcGhkci0+cF9tZW1z
+eiA9IDA7CiAgICAgICBwaGRyLT5wX29mZnNldCA9IGdydWJfaG9zdF90b190YXJnZXQzMiAoaGVh
+ZGVyX3NpemUgKyBwcm9ncmFtX3NpemUpOworICAgICAgZm9vdGVyID0gKGVsZl9pbWcgKyBwcm9n
+cmFtX3NpemUgKyBoZWFkZXJfc2l6ZSArIG5vdGVfc2l6ZSk7CisgICAgICBmb290ZXJfb2Zmc2V0
+ICs9IG5vdGVfc2l6ZTsKKyAgICB9CisKKyAgaWYgKHNiYXQpCisgICAgeworICAgICAgaW50IG5v
+dGVfc2l6ZSA9IEFMSUdOX1VQKHNpemVvZiAoc3RydWN0IGdydWJfc2JhdF9ub3RlKSArIGxheW91
+dC0+c2JhdF9zaXplLCA0KTsKKyAgICAgIHN0cnVjdCBncnViX3NiYXRfbm90ZSAqbm90ZV9wdHIg
+PSAoc3RydWN0IGdydWJfc2JhdF9ub3RlICopZm9vdGVyOworCisgICAgICBub3RlX3B0ci0+aGVh
+ZGVyLm5fbmFtZXN6ID0gZ3J1Yl9ob3N0X3RvX3RhcmdldDMyIChzaXplb2YgKEdSVUJfU0JBVF9O
+T1RFX05BTUUpKTsKKyAgICAgIG5vdGVfcHRyLT5oZWFkZXIubl9kZXNjc3ogPSBncnViX2hvc3Rf
+dG9fdGFyZ2V0MzIgKEFMSUdOX1VQKGxheW91dC0+c2JhdF9zaXplLCA0KSk7CisgICAgICBub3Rl
+X3B0ci0+aGVhZGVyLm5fdHlwZSA9IGdydWJfaG9zdF90b190YXJnZXQzMiAoR1JVQl9TQkFUX05P
+VEVfVFlQRSk7CisgICAgICBtZW1jcHkgKG5vdGVfcHRyLT5uYW1lLCBHUlVCX1NCQVRfTk9URV9O
+QU1FLCBzaXplb2YgKEdSVUJfU0JBVF9OT1RFX05BTUUpKTsKKyAgICAgIG1lbWNweSAoKGNoYXIg
+Kikobm90ZV9wdHIgKyAxKSwgc2JhdCwgbGF5b3V0LT5zYmF0X3NpemUpOworCisgICAgICBwaGRy
+Kys7CisgICAgICBwaGRyLT5wX3R5cGUgPSBncnViX2hvc3RfdG9fdGFyZ2V0MzIgKFBUX05PVEUp
+OworICAgICAgcGhkci0+cF9mbGFncyA9IGdydWJfaG9zdF90b190YXJnZXQzMiAoUEZfUik7Cisg
+ICAgICBwaGRyLT5wX2FsaWduID0gZ3J1Yl9ob3N0X3RvX3RhcmdldDMyIChpbWFnZV90YXJnZXQt
+PnZvaWRwX3NpemVvZik7CisgICAgICBwaGRyLT5wX3ZhZGRyID0gMDsKKyAgICAgIHBoZHItPnBf
+cGFkZHIgPSAwOworICAgICAgcGhkci0+cF9maWxlc3ogPSBncnViX2hvc3RfdG9fdGFyZ2V0MzIg
+KG5vdGVfc2l6ZSk7CisgICAgICBwaGRyLT5wX21lbXN6ID0gMDsKKyAgICAgIHBoZHItPnBfb2Zm
+c2V0ID0gZ3J1Yl9ob3N0X3RvX3RhcmdldDMyIChoZWFkZXJfc2l6ZSArIHByb2dyYW1fc2l6ZSAr
+IGZvb3Rlcl9vZmZzZXQpOworCisgICAgICBmb290ZXIgKz0gbm90ZV9zaXplOworICAgICAgZm9v
+dGVyX29mZnNldCArPSBub3RlX3NpemU7CiAgICAgfQogCiAgIGlmIChhcHBzaWdfc2l6ZSkKICAg
+ICB7CiAgICAgICBpbnQgbm90ZV9zaXplID0gQUxJR05fVVAgKHNpemVvZiAoc3RydWN0IGdydWJf
+YXBwZW5kZWRfc2lnbmF0dXJlX25vdGUpICsgYXBwc2lnX3NpemUsIDQpOwotICAgICAgc3RydWN0
+IGdydWJfYXBwZW5kZWRfc2lnbmF0dXJlX25vdGUgKm5vdGVfcHRyID0gKHN0cnVjdCBncnViX2Fw
+cGVuZGVkX3NpZ25hdHVyZV9ub3RlICopCi0gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAoZWxmX2ltZyArIHByb2dyYW1fc2l6ZSArIGhlYWRlcl9z
+aXplICsKLSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgIChub3RlID8gc2l6ZW9mIChzdHJ1Y3QgZ3J1Yl9pZWVlMTI3NV9ub3RlKSA6IDApKTsKLQor
+ICAgICAgc3RydWN0IGdydWJfYXBwZW5kZWRfc2lnbmF0dXJlX25vdGUgKm5vdGVfcHRyID0gKHN0
+cnVjdCBncnViX2FwcGVuZGVkX3NpZ25hdHVyZV9ub3RlICopZm9vdGVyOwogICAgICAgbm90ZV9w
+dHItPmhlYWRlci5uX25hbWVzeiA9IGdydWJfaG9zdF90b190YXJnZXQzMiAoc2l6ZW9mIChHUlVC
+X0FQUEVOREVEX1NJR05BVFVSRV9OT1RFX05BTUUpKTsKICAgICAgIC8qIG5lZWRzIHRvIHNpdCBh
+dCB0aGUgZW5kLCBzbyB3ZSByb3VuZCB0aGlzIHVwIGFuZCBzaWduIHNvbWUgemVybyBwYWRkaW5n
+ICovCiAgICAgICBub3RlX3B0ci0+aGVhZGVyLm5fZGVzY3N6ID0gZ3J1Yl9ob3N0X3RvX3Rhcmdl
+dDMyIChBTElHTl9VUCAoYXBwc2lnX3NpemUsIDQpKTsKQEAgLTUyMSw4ICs1NjUsNyBAQCBTVUZG
+SVggKGdydWJfbWtpbWFnZV9nZW5lcmF0ZV9lbGYpIChjb25zdCBzdHJ1Y3QgZ3J1Yl9pbnN0YWxs
+X2ltYWdlX3RhcmdldF9kZXNjCiAgICAgICBwaGRyLT5wX3BhZGRyID0gMDsKICAgICAgIHBoZHIt
+PnBfZmlsZXN6ID0gZ3J1Yl9ob3N0X3RvX3RhcmdldDMyIChub3RlX3NpemUpOwogICAgICAgcGhk
+ci0+cF9tZW1zeiA9IDA7Ci0gICAgICBwaGRyLT5wX29mZnNldCA9IGdydWJfaG9zdF90b190YXJn
+ZXQzMiAoaGVhZGVyX3NpemUgKyBwcm9ncmFtX3NpemUgKwotICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgIChub3RlID8gc2l6ZW9mIChzdHJ1Y3QgZ3J1Yl9pZWVl
+MTI3NV9ub3RlKSA6IDApKTsKKyAgICAgIHBoZHItPnBfb2Zmc2V0ID0gZ3J1Yl9ob3N0X3RvX3Rh
+cmdldDMyIChoZWFkZXJfc2l6ZSArIHByb2dyYW1fc2l6ZSArIGZvb3Rlcl9vZmZzZXQpOwogICAg
+IH0KIAogICB7Ci0tIAoyLjM5LjMKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcK
+aHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
