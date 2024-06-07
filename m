@@ -4,104 +4,76 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id BE3EDC27C53
-	for <grub-devel@archiver.kernel.org>; Fri,  7 Jun 2024 08:35:10 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 7EDD2C27C53
+	for <grub-devel@archiver.kernel.org>; Fri,  7 Jun 2024 09:35:33 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sFV3a-0005PC-Ex; Fri, 07 Jun 2024 04:34:42 -0400
+	id 1sFVzy-00050r-Ig; Fri, 07 Jun 2024 05:35:02 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <avnish@imap.linux.ibm.com>)
- id 1sFV3X-0005O7-BZ
- for grub-devel@gnu.org; Fri, 07 Jun 2024 04:34:39 -0400
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <avnish@imap.linux.ibm.com>)
- id 1sFV3U-000649-Eh
- for grub-devel@gnu.org; Fri, 07 Jun 2024 04:34:38 -0400
-Received: from pps.filterd (m0353728.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.17.1.19/8.17.1.19) with ESMTP id
- 4578KxLg012376; Fri, 7 Jun 2024 08:34:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc :
- content-transfer-encoding : content-type : date : from : in-reply-to :
- message-id : mime-version : references : subject : to; s=pp1;
- bh=yE6Xvgo273sIxQ6C7m/rCoR2fVRuPOPxRHbX8PtgSOY=;
- b=jDN4yjYLiiGto8/4dlPyWCuru5uNoDEJ25BheIle7fvU717QeyMH74enZLpMMv67t/os
- NmOMctSUGoMGvRSbHzxuVQEYsw5RUp95w097OkN50h157m6Y1bNUIkQ31iPrgd4g76IP
- 96u9ncnNgNXrtBuUZ9sCNboB5Ih8o9FQ2l08ouD8dm5YM5FGanllTOmbZI/cZ9gw5iwn
- g0rk7djZ286EXp0SxfiKcTlTUVxl7j+4Be66jg3Y0h3en3HdX+4NxkD8mzL5gA40Cpv5
- 2MPmzrzhHKjCY8V5BhMQqzOE949uJDwt0f04G+klpIoUJc+MJLnxBQI/8vk2ztYG0Ho9 Cg== 
-Received: from pps.reinject (localhost [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3ykx6rg3y9-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 07 Jun 2024 08:34:33 +0000
-Received: from m0353728.ppops.net (m0353728.ppops.net [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 4578YX3x004837;
- Fri, 7 Jun 2024 08:34:33 GMT
-Received: from ppma21.wdc07v.mail.ibm.com
- (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 3ykx6rg3y8-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 07 Jun 2024 08:34:33 +0000
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma21.wdc07v.mail.ibm.com (8.17.1.19/8.17.1.19) with ESMTP id
- 4575XYG7031194; Fri, 7 Jun 2024 08:34:32 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
- by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 3ygeypymwv-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 07 Jun 2024 08:34:32 +0000
-Received: from smtpav05.wdc07v.mail.ibm.com (smtpav05.wdc07v.mail.ibm.com
- [10.39.53.232])
- by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 4578YQPl43123040
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 7 Jun 2024 08:34:29 GMT
-Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id D062F58059;
- Fri,  7 Jun 2024 08:34:26 +0000 (GMT)
-Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 4D1D45805F;
- Fri,  7 Jun 2024 08:34:26 +0000 (GMT)
-Received: from ltc.linux.ibm.com (unknown [9.5.196.140])
- by smtpav05.wdc07v.mail.ibm.com (Postfix) with ESMTP;
- Fri,  7 Jun 2024 08:34:26 +0000 (GMT)
-Date: Fri, 07 Jun 2024 14:04:25 +0530
-From: avnish <avnish@imap.linux.ibm.com>
-To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
- <daniel.kiper@oracle.com>, brking@linux.ibm.com,
- meghanaprakash@in.ibm.com, Diego Domingos <diegodo@br.ibm.com>
-Subject: Re: [PATCH v3 2/6] ieee1275/powerpc: enables device mapper discovery
-In-Reply-To: <CAEaD8JMaD7D-3mmMEqXLoZuat7mKd_nb3eakJeOcRdsV1RLY0w@mail.gmail.com>
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1sFVzv-0004yZ-KU
+ for grub-devel@gnu.org; Fri, 07 Jun 2024 05:35:00 -0400
+Received: from mail-lf1-x132.google.com ([2a00:1450:4864:20::132])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1sFVzt-0008Gb-7K
+ for grub-devel@gnu.org; Fri, 07 Jun 2024 05:34:59 -0400
+Received: by mail-lf1-x132.google.com with SMTP id
+ 2adb3069b0e04-52b9dda4906so2720434e87.2
+ for <grub-devel@gnu.org>; Fri, 07 Jun 2024 02:34:56 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1717752895; x=1718357695; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=g7Bu6NzSPNvJ9QqmLpOHDXaj/gkRvH1La/KkX2hU70Y=;
+ b=hyaxIfk+Dg5TLmCtCjCO7HQv7CxoMPiGiwjCxk97yOoxNQAde63fQZqL64GF8GEUVt
+ 09bLgQlqrx4XoztB04YeOGVWWYtu3LZLJOHUKrHf6DuILftsadm8leY/wq+Lq2LVoWeD
+ QOFoP/cXiBlVsb4/R4FEseri/xN7lfQs1tuiazMh0b64H6OUT3J/9npKq+TQ3bm5ojM6
+ 4pfYPPzU/hZICGxGFNzpQUfFD2JTjy/xkTJI+4fEjxtYL06YDUgN1lZSl6cQjOgTZUnd
+ zhYmaB6X82hp51G5Dr/LpA6X79ivydVaz1Y2ao12GWCjxG7N0TMb5BFPvVWfwzRbm91E
+ ChLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1717752895; x=1718357695;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=g7Bu6NzSPNvJ9QqmLpOHDXaj/gkRvH1La/KkX2hU70Y=;
+ b=HjsJQnRlXjdXygVBaTUOSCShkkSYg7c6do7b/F/wpH8q7gbUemuOiUi7WV6+vJLSBn
+ osqMlYDtdSSaJWVgGyEUrlKMCfHVFC7Ro6bpX6f3GVO3sSH12qLDvkFCoshkoDZdA0dU
+ H5Sg77C2IRKJca0GH9Bi5bdLLmrefzTu3WEo0UJu9dEUjgmVKpjZJETgjlZJAEOKQ8zq
+ u/GfY68IdK04aLpfUU/dcBAgzYS0tqhk6Qw2cb0WQLwJ24q+fTNyQYHo3ENRgLqfzHo6
+ y4w8954Phdz4ocCd/F225jtKaP5z9alvLgfif1AGGW4Vb9OZYIYBrESuMFOj4x4jBJt5
+ fs/g==
+X-Gm-Message-State: AOJu0Yz+arzYf1sm5QcQtFvCbdV6U3d6HlqfeAADAVzLWdVynUYYIEm6
+ SRJN+9v8hOd5CrDEBGeEuq4NnQQ8Yr6937fCKB0kgcGF5lmXEs1XaPxaiVVmHgb4KPTF5FHWAUZ
+ 0IQn1s3TVNdICMtrjs2KSYW8t3Hk=
+X-Google-Smtp-Source: AGHT+IEZcL6omkZMkCCmgucl0lIqlY8c0zQvPU75aP/K2zF926iunkab1+uW4UvXmH3CCOWX6Czx6LQNHXy7q7p+YWY=
+X-Received: by 2002:a2e:9613:0:b0:2ea:7603:af63 with SMTP id
+ 38308e7fff4ca-2eadce4c158mr16840941fa.26.1717752894907; Fri, 07 Jun 2024
+ 02:34:54 -0700 (PDT)
+MIME-Version: 1.0
 References: <20240606123727.38614-1-avnish@linux.ibm.com>
  <20240606123727.38614-3-avnish@linux.ibm.com>
  <CAEaD8JMaD7D-3mmMEqXLoZuat7mKd_nb3eakJeOcRdsV1RLY0w@mail.gmail.com>
-Message-ID: <4f339b9b38fed7ccfddfda6ec04e7bb2@imap.linux.ibm.com>
-X-Sender: avnish@imap.linux.ibm.com
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: -iKPiFd4rN2S1ed2u6UKZfgyWg0mEeIe
-X-Proofpoint-ORIG-GUID: R3YvjbUwjXWlgr_1lS-cm7q0W_Nq4D2R
-X-Proofpoint-UnRewURL: 0 URL was un-rewritten
-MIME-Version: 1.0
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1039,Hydra:6.0.680,FMLib:17.12.28.16
- definitions=2024-06-07_02,2024-06-06_02,2024-05-17_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501
- spamscore=0 impostorscore=0 malwarescore=0 bulkscore=0 adultscore=0
- lowpriorityscore=0 clxscore=1034 mlxlogscore=999 phishscore=0 mlxscore=0
- suspectscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2405010000 definitions=main-2406070060
-Received-SPF: none client-ip=148.163.156.1;
- envelope-from=avnish@imap.linux.ibm.com; helo=mx0a-001b2d01.pphosted.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
-X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_ADSP_NXDOMAIN=0.9,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, NO_DNS_FOR_FROM=0.001,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_NONE=0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+ <4f339b9b38fed7ccfddfda6ec04e7bb2@imap.linux.ibm.com>
+In-Reply-To: <4f339b9b38fed7ccfddfda6ec04e7bb2@imap.linux.ibm.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Fri, 7 Jun 2024 11:34:45 +0200
+Message-ID: <CAEaD8JN1BuOYCxSEP0dQTv7VML6vyCNFg3tSUrLigbrN9uY7AQ@mail.gmail.com>
+Subject: Re: [PATCH v3 2/6] ieee1275/powerpc: enables device mapper discovery
+To: avnish <avnish@imap.linux.ibm.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <daniel.kiper@oracle.com>, brking@linux.ibm.com, 
+ meghanaprakash@in.ibm.com, Diego Domingos <diegodo@br.ibm.com>
+Received-SPF: pass client-ip=2a00:1450:4864:20::132;
+ envelope-from=phcoder@gmail.com; helo=mail-lf1-x132.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -115,97 +87,426 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: multipart/mixed; boundary="===============5203534093360677498=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gMjAyNC0wNi0wNiAyMTowNCwgVmxhZGltaXIgJ3BoY29kZXInIFNlcmJpbmVua28gd3JvdGU6
-Cj4gMiBwcm9ibGVtczogKiBIb3cgZG9lcyBkbSBkZXZpY2UgZW5kcyB1cCBvbiBvZnBhdGhuYW1l
-PyBJdCBzaG91bGQgYmUKPiBoYW5kbGVkIGJ5IGdydWIgaW50ZXJuYWwgbG9naWMgaW4gbW9zdCBj
-YXNlcyBhbmQgbm90IGVuZCB1cCBpbgo+IG9mLXNwZWNpZmljIHBhdGhzICogV2h5IG5vdCB1c2Ug
-ZXhpc3RpbmcgZGV2bWFwcGVyIGZ1bmN0aW9ucyBhbHJlYWR5Cj4gcHJlc2VudCBpbiBjb2RlYmFz
-ZT8gTGUgamV1LiA2IGp1aW4gMjAyNCwKPiBaalFjbVFSWUZwZnB0QmFubmVyU3RhcnQKPiAKPiAg
-VGhpcyBNZXNzYWdlIElzIEZyb20gYW4gRXh0ZXJuYWwgU2VuZGVyCj4gIFRoaXMgbWVzc2FnZSBj
-YW1lIGZyb20gb3V0c2lkZSB5b3VyIG9yZ2FuaXphdGlvbi4KPiAKPiAgUmVwb3J0IFN1c3BpY2lv
-dXMKPiAKPiBaalFjbVFSWUZwZnB0QmFubmVyRW5kCj4gMiBwcm9ibGVtczoKPiAqIEhvdyBkb2Vz
-IGRtIGRldmljZSBlbmRzIHVwIG9uIG9mcGF0aG5hbWU/IEl0IHNob3VsZCBiZSBoYW5kbGVkIGJ5
-Cj4gZ3J1YiBpbnRlcm5hbCBsb2dpYyBpbiBtb3N0IGNhc2VzIGFuZCBub3QgZW5kIHVwIGluIG9m
-LXNwZWNpZmljIHBhdGhzCj4gKiBXaHkgbm90IHVzZSBleGlzdGluZyBkZXZtYXBwZXIgZnVuY3Rp
-b25zIGFscmVhZHkgcHJlc2VudCBpbgo+IGNvZGViYXNlPwo+IAoKSGkgVmxhZGltaXIsClRoYW5r
-IHlvdSBzbyBtdWNoIGZvciB5b3VyIHJlc3BvbnNlIQoKV2UgaGF2ZSBvYnNlcnZlZCB0aGF0IHdo
-ZW5ldmVyIHdlIGFyZSBkZWFsaW5nIHdpdGggdGhlIGRldmljZXMgbGlrZSAKIi9kZXYvZG0tKiIs
-IHRoZSBvZnBhdGggcmV0dXJucyBudWxsLgpUbyByZXNvbHZlIHRoaXMsIGFzIG5vIHN1Y2ggcmVx
-dWlyZWQgZnVuY3Rpb25zIGhhcyBiZWVuIGltcGxlbWVudGVkIHRvIApoYW5kbGUgdGhpcyBraW5k
-IG9mIGNhc2UuIFdlIGhhdmUgZG9uZSBjaGFuZ2VzIGJhc2VkIG9uIHRoZSByZXF1aXJlbWVudAp0
-aGF0IHdpbGwgbG9vayBpbnRvIC9zeXMvYmxvY2svZG0tKiBkZXZpY2VzIGFuZCBzZWFyY2ggc2xh
-dmUKZGV2aWNlcyByZWN1cnNpdmVseSBpbnNpZGUgc2xhdmVzIGRpcmVjdG9yeSB0byBmaW5kIHRo
-ZSByb290IGRpc2suCgpSZWdhcmRzLApBdm5pc2ggQ2hvdWhhbgoKPiBMZSBqZXUuIDYganVpbiAy
-MDI0LCAxNDo0MCwgQXZuaXNoIENob3VoYW4gPGF2bmlzaEBsaW51eC5pYm0uY29tPiBhCj4gw6lj
-cml0IDoKPiAKPj4gVGhpcyBwYXRjaCBlbmFibGVzIHRoZSBkZXZpY2UgbWFwcGVyIGRpc2NvdmVy
-eSBvbiBvZnBhdGguYy4KPj4gQ3VycmVudGx5LAo+PiB3aGVuIHdlIGFyZSBkZWFsaW5nIHdpdGgg
-YSBkZXZpY2UgbGlrZSAvZGV2L2RtLSogdGhlIG9mcGF0aCByZXR1cm5zCj4+IG51bGwKPj4gc2lu
-Y2UgdGhlcmUgaXMgbm8gZnVuY3Rpb24gaW1wbGVtZW50ZWQgdG8gaGFuZGxlIHRoaXMgY2FzZS4K
-Pj4gCj4+IFRoaXMgcGF0Y2ggaW1wbGVtZW50cyBhIGZ1bmN0aW9uIHRoYXQgd2lsbCBsb29rIGlu
-dG8gL3N5cy9ibG9jay9kbS0qCj4+IGRldmljZXMgYW5kIHNlYXJjaCByZWN1cnNpdmVseSBpbnNp
-ZGUgc2xhdmVzIGRpcmVjdG9yeSB0byBmaW5kIHRoZQo+PiByb290Cj4+IGRpc2suCj4+IAo+PiBT
-aWduZWQtb2ZmLWJ5OiBEaWVnbyBEb21pbmdvcyA8ZGllZ29kb0Bici5pYm0uY29tPgo+PiBTaWdu
-ZWQtb2ZmLWJ5OiBBdm5pc2ggQ2hvdWhhbiA8YXZuaXNoQGxpbnV4LmlibS5jb20+Cj4+IC0tLQo+
-PiBncnViLWNvcmUvb3NkZXAvbGludXgvb2ZwYXRoLmMgfCA2NAo+PiArKysrKysrKysrKysrKysr
-KysrKysrKysrKysrKysrKysrKysrKysrKy0KPj4gMSBmaWxlIGNoYW5nZWQsIDYzIGluc2VydGlv
-bnMoKyksIDEgZGVsZXRpb24oLSkKPj4gCj4+IGRpZmYgLS1naXQgYS9ncnViLWNvcmUvb3NkZXAv
-bGludXgvb2ZwYXRoLmMKPj4gYi9ncnViLWNvcmUvb3NkZXAvbGludXgvb2ZwYXRoLmMKPj4gaW5k
-ZXggMGY1ZDU0ZTlmMmQuLmNjODQ5ZDljOTRjIDEwMDY0NAo+PiAtLS0gYS9ncnViLWNvcmUvb3Nk
-ZXAvbGludXgvb2ZwYXRoLmMKPj4gKysrIGIvZ3J1Yi1jb3JlL29zZGVwL2xpbnV4L29mcGF0aC5j
-Cj4+IEBAIC0zNyw2ICszNyw3IEBACj4+ICNpbmNsdWRlIDxmY250bC5oPgo+PiAjaW5jbHVkZSA8
-ZXJybm8uaD4KPj4gI2luY2x1ZGUgPGN0eXBlLmg+Cj4+ICsjaW5jbHVkZSA8ZGlyZW50Lmg+Cj4+
-IAo+PiAjaWZkZWYgX19zcGFyY19fCj4+IHR5cGVkZWYgZW51bQo+PiBAQCAtNzU1LDEzICs3NTYs
-NzQgQEAgc3RyaXBfdHJhaWxpbmdfZGlnaXRzIChjb25zdCBjaGFyICpwKQo+PiByZXR1cm4gbmV3
-Owo+PiB9Cj4+IAo+PiArc3RhdGljIGNoYXIgKgo+PiArZ2V0X3NsYXZlX2Zyb21fZG0gKGNvbnN0
-IGNoYXIgKiBkZXZpY2UpCj4+ICt7Cj4+ICsgIGNoYXIgKmN1cnJfZGV2aWNlLCAqdG1wOwo+PiAr
-ICBjaGFyICpkaXJlY3Rvcnk7Cj4+ICsgIGNoYXIgKnJldCA9IE5VTEw7Cj4+ICsgIGRpcmVjdG9y
-eSA9IGdydWJfc3RyZHVwIChkZXZpY2UpOwo+PiArICB0bXAgPSBnZXRfYmFzZW5hbWUgKGRpcmVj
-dG9yeSk7Cj4+ICsgIGN1cnJfZGV2aWNlID0gZ3J1Yl9zdHJkdXAgKHRtcCk7Cj4+ICsgICp0bXAg
-PSAnXDAnOwo+PiArCj4+ICsgIC8qIFJlY3Vyc2l2ZWx5IGNoZWNrIGZvciBzbGF2ZXMgZGV2aWNl
-cyBzbyB3ZSBjYW4gZmluZCB0aGUgcm9vdAo+PiBkZXZpY2UgKi8KPj4gKyAgd2hpbGUgKChjdXJy
-X2RldmljZVswXSA9PSAnZCcpICYmIChjdXJyX2RldmljZVsxXSA9PSAnbScpICYmCj4+IChjdXJy
-X2RldmljZVsyXSA9PSAnLScpKQo+PiArICAgIHsKPj4gKyAgICAgIERJUiAqZHA7Cj4+ICsgICAg
-ICBzdHJ1Y3QgZGlyZW50ICplcDsKPj4gKyAgICAgIGNoYXIqIGRldmljZV9wYXRoOwo+PiArICAg
-ICAgZGV2aWNlX3BhdGggPSBncnViX3hhc3ByaW50ZiAoIi9zeXMvYmxvY2svJXMvc2xhdmVzIiwK
-Pj4gY3Vycl9kZXZpY2UpOwo+PiArICAgICAgZHAgPSBvcGVuZGlyIChkZXZpY2VfcGF0aCk7Cj4+
-ICsKPj4gKyAgICAgIGlmIChkcCAhPSBOVUxMKQo+PiArICAgICAgICB7Cj4+ICsgICAgICAgICAg
-ZXAgPSByZWFkZGlyIChkcCk7Cj4+ICsKPj4gKyAgICAgICAgICB3aGlsZSAoZXAgIT0gTlVMTCkK
-Pj4gKyAgICAgICAgICAgIHsKPj4gKyAgICAgICAgICAgICAgLyogYXZvaWQgc29tZSBzeXN0ZW0g
-ZGlyZWN0b3JpZXMgKi8KPj4gKyAgICAgICAgICAgICAgaWYgKCFzdHJjbXAoZXAtPmRfbmFtZSwi
-LiIpKQo+PiArICAgICAgICAgICAgICAgIGdvdG8gbmV4dF9kaXI7Cj4+ICsgICAgICAgICAgICAg
-IGlmICghc3RyY21wKGVwLT5kX25hbWUsIi4uIikpCj4+ICsgICAgICAgICAgICAgICAgZ290byBu
-ZXh0X2RpcjsKPj4gKwo+PiArICAgICAgICAgICAgICBmcmVlIChjdXJyX2RldmljZSk7Cj4+ICsg
-ICAgICAgICAgICAgIGZyZWUgKHJldCk7Cj4+ICsgICAgICAgICAgICAgIGN1cnJfZGV2aWNlID0g
-Z3J1Yl9zdHJkdXAgKGVwLT5kX25hbWUpOwo+PiArICAgICAgICAgICAgICByZXQgPSBncnViX3hh
-c3ByaW50ZiAoIiVzJXMiLCBkaXJlY3RvcnksCj4+IGN1cnJfZGV2aWNlKTsKPj4gKyAgICAgICAg
-ICAgICAgYnJlYWs7Cj4+ICsKPj4gKyAgICAgICAgICAgICAgbmV4dF9kaXI6Cj4+ICsgICAgICAg
-ICAgICAgIGVwID0gcmVhZGRpciAoZHApOwo+PiArICAgICAgICAgICAgICBjb250aW51ZTsKPj4g
-KyAgICAgICAgICAgIH0KPj4gKyAgICAgICAgICBjbG9zZWRpciAoZHApOwo+PiArICAgICAgICB9
-Cj4+ICsgICAgICBlbHNlCj4+ICsgICAgICAgIGdydWJfdXRpbF93YXJuIChfKCJjYW5ub3Qgb3Bl
-biBkaXJlY3RvcnkgYCVzJyIpLAo+PiBkZXZpY2VfcGF0aCk7Cj4+ICsgICAgICBmcmVlIChkZXZp
-Y2VfcGF0aCk7Cj4+ICsgICAgfQo+PiArICBmcmVlIChkaXJlY3RvcnkpOwo+PiArICBmcmVlIChj
-dXJyX2RldmljZSk7Cj4+ICsKPj4gKyAgcmV0dXJuIHJldDsKPj4gK30KPj4gKwo+PiBjaGFyICoK
-Pj4gZ3J1Yl91dGlsX2Rldm5hbWVfdG9fb2ZwYXRoIChjb25zdCBjaGFyICpzeXNfZGV2bmFtZSkK
-Pj4gewo+PiAtICBjaGFyICpuYW1lX2J1ZiwgKmRldmljZSwgKmRldm5vZGUsICpkZXZpY2Vub2Rl
-LCAqb2ZwYXRoOwo+PiArICBjaGFyICpuYW1lX2J1ZiwgKmRldmljZSwgKmRldm5vZGUsICpkZXZp
-Y2Vub2RlLCAqb2ZwYXRoLAo+PiAqcmVhbG5hbWU7Cj4+IAo+PiBuYW1lX2J1ZiA9IHhyZWFscGF0
-aCAoc3lzX2Rldm5hbWUpOwo+PiAKPj4gKyAgcmVhbG5hbWUgPSBnZXRfc2xhdmVfZnJvbV9kbSAo
-bmFtZV9idWYpOwo+PiArICBpZiAocmVhbG5hbWUpCj4+ICsgICAgewo+PiArICAgICAgZnJlZSAo
-bmFtZV9idWYpOwo+PiArICAgICAgbmFtZV9idWYgPSByZWFsbmFtZTsKPj4gKyAgICB9Cj4+ICsK
-Pj4gZGV2aWNlID0gZ2V0X2Jhc2VuYW1lIChuYW1lX2J1Zik7Cj4+IGRldm5vZGUgPSBzdHJpcF90
-cmFpbGluZ19kaWdpdHMgKG5hbWVfYnVmKTsKPj4gZGV2aWNlbm9kZSA9IHN0cmlwX3RyYWlsaW5n
-X2RpZ2l0cyAoZGV2aWNlKTsKPj4gCj4+IF9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fCj4+IEdydWItZGV2ZWwgbWFpbGluZyBsaXN0Cj4+IEdydWItZGV2ZWxA
-Z251Lm9yZwo+PiBodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRl
-dmVsCj4gCj4gCj4gTGlua3M6Cj4gLS0tLS0tCj4gWzFdIAo+IGh0dHBzOi8vdXMtcGhpc2hhbGFy
-bS1ld3QucHJvb2Zwb2ludC5jb20vRVdUL3YxL0FkaFMxUmQtIS1YRlZISGlZZkk1MHVsOVhEZ29E
-TWY1SFRHbjgzeHNQUFI0WFQ5d1B6bXU4ZWFybk4wR2dMbUdqZ0oxd3JZME9FZVZDRHRZUXZadXk1
-MUJFdXdiSjJRMzZyamdxaGdFVE5YUUwxOEhuMlFPZnBFNmYySDlYT244TWljaTUkCgpfX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxp
-bmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4v
-bGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============5203534093360677498==
+Content-Type: multipart/alternative; boundary="0000000000001ce994061a49838e"
+
+--0000000000001ce994061a49838e
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Le ven. 7 juin 2024, 10:34, avnish <avnish@imap.linux.ibm.com> a =C3=A9crit=
+ :
+
+> On 2024-06-06 21:04, Vladimir 'phcoder' Serbinenko wrote:
+> > 2 problems: * How does dm device ends up on ofpathname? It should be
+> > handled by grub internal logic in most cases and not end up in
+> > of-specific paths * Why not use existing devmapper functions already
+> > present in codebase? Le jeu. 6 juin 2024,
+> > ZjQcmQRYFpfptBannerStart
+> >
+> >  This Message Is From an External Sender
+> >  This message came from outside your organization.
+> >
+> >  Report Suspicious
+> >
+> > ZjQcmQRYFpfptBannerEnd
+> > 2 problems:
+> > * How does dm device ends up on ofpathname? It should be handled by
+> > grub internal logic in most cases and not end up in of-specific paths
+> > * Why not use existing devmapper functions already present in
+> > codebase?
+> >
+>
+> Hi Vladimir,
+> Thank you so much for your response!
+>
+> We have observed that whenever we are dealing with the devices like
+> "/dev/dm-*", the ofpath returns null.
+>
+It's expected behavior
+
+> To resolve this, as no such required functions has been implemented to
+> handle this kind of case. We have done changes based on the requirement
+> that will look into /sys/block/dm-* devices and search slave
+> devices recursively inside slaves directory to find the root disk.
+
+Installing on e.g. LVM is invalid. Only 3 cases can your approach work:
+1) multipath
+2) maybe RAID1 as well in some cases
+3) if ofw assembles raid somehow
+Which one do you have? We need more details.
+This patch enables invalid configs like installing on LVM
+
+>
+> Regards,
+> Avnish Chouhan
+>
+> > Le jeu. 6 juin 2024, 14:40, Avnish Chouhan <avnish@linux.ibm.com> a
+> > =C3=A9crit :
+> >
+> >> This patch enables the device mapper discovery on ofpath.c.
+> >> Currently,
+> >> when we are dealing with a device like /dev/dm-* the ofpath returns
+> >> null
+> >> since there is no function implemented to handle this case.
+> >>
+> >> This patch implements a function that will look into /sys/block/dm-*
+> >> devices and search recursively inside slaves directory to find the
+> >> root
+> >> disk.
+> >>
+> >> Signed-off-by: Diego Domingos <diegodo@br.ibm.com>
+> >> Signed-off-by: Avnish Chouhan <avnish@linux.ibm.com>
+> >> ---
+> >> grub-core/osdep/linux/ofpath.c | 64
+> >> +++++++++++++++++++++++++++++++++++++++++-
+> >> 1 file changed, 63 insertions(+), 1 deletion(-)
+> >>
+> >> diff --git a/grub-core/osdep/linux/ofpath.c
+> >> b/grub-core/osdep/linux/ofpath.c
+> >> index 0f5d54e9f2d..cc849d9c94c 100644
+> >> --- a/grub-core/osdep/linux/ofpath.c
+> >> +++ b/grub-core/osdep/linux/ofpath.c
+> >> @@ -37,6 +37,7 @@
+> >> #include <fcntl.h>
+> >> #include <errno.h>
+> >> #include <ctype.h>
+> >> +#include <dirent.h>
+> >>
+> >> #ifdef __sparc__
+> >> typedef enum
+> >> @@ -755,13 +756,74 @@ strip_trailing_digits (const char *p)
+> >> return new;
+> >> }
+> >>
+> >> +static char *
+> >> +get_slave_from_dm (const char * device)
+> >> +{
+> >> +  char *curr_device, *tmp;
+> >> +  char *directory;
+> >> +  char *ret =3D NULL;
+> >> +  directory =3D grub_strdup (device);
+> >> +  tmp =3D get_basename (directory);
+> >> +  curr_device =3D grub_strdup (tmp);
+> >> +  *tmp =3D '\0';
+> >> +
+> >> +  /* Recursively check for slaves devices so we can find the root
+> >> device */
+> >> +  while ((curr_device[0] =3D=3D 'd') && (curr_device[1] =3D=3D 'm') &=
+&
+> >> (curr_device[2] =3D=3D '-'))
+> >> +    {
+> >> +      DIR *dp;
+> >> +      struct dirent *ep;
+> >> +      char* device_path;
+> >> +      device_path =3D grub_xasprintf ("/sys/block/%s/slaves",
+> >> curr_device);
+> >> +      dp =3D opendir (device_path);
+> >> +
+> >> +      if (dp !=3D NULL)
+> >> +        {
+> >> +          ep =3D readdir (dp);
+> >> +
+> >> +          while (ep !=3D NULL)
+> >> +            {
+> >> +              /* avoid some system directories */
+> >> +              if (!strcmp(ep->d_name,"."))
+> >> +                goto next_dir;
+> >> +              if (!strcmp(ep->d_name,".."))
+> >> +                goto next_dir;
+> >> +
+> >> +              free (curr_device);
+> >> +              free (ret);
+> >> +              curr_device =3D grub_strdup (ep->d_name);
+> >> +              ret =3D grub_xasprintf ("%s%s", directory,
+> >> curr_device);
+> >> +              break;
+> >> +
+> >> +              next_dir:
+> >> +              ep =3D readdir (dp);
+> >> +              continue;
+> >> +            }
+> >> +          closedir (dp);
+> >> +        }
+> >> +      else
+> >> +        grub_util_warn (_("cannot open directory `%s'"),
+> >> device_path);
+> >> +      free (device_path);
+> >> +    }
+> >> +  free (directory);
+> >> +  free (curr_device);
+> >> +
+> >> +  return ret;
+> >> +}
+> >> +
+> >> char *
+> >> grub_util_devname_to_ofpath (const char *sys_devname)
+> >> {
+> >> -  char *name_buf, *device, *devnode, *devicenode, *ofpath;
+> >> +  char *name_buf, *device, *devnode, *devicenode, *ofpath,
+> >> *realname;
+> >>
+> >> name_buf =3D xrealpath (sys_devname);
+> >>
+> >> +  realname =3D get_slave_from_dm (name_buf);
+> >> +  if (realname)
+> >> +    {
+> >> +      free (name_buf);
+> >> +      name_buf =3D realname;
+> >> +    }
+> >> +
+> >> device =3D get_basename (name_buf);
+> >> devnode =3D strip_trailing_digits (name_buf);
+> >> devicenode =3D strip_trailing_digits (device);
+> >>
+> >> _______________________________________________
+> >> Grub-devel mailing list
+> >> Grub-devel@gnu.org
+> >> https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
+> >
+> > Links:
+> > ------
+> > [1]
+> >
+> https://us-phishalarm-ewt.proofpoint.com/EWT/v1/AdhS1Rd-!-XFVHHiYfI50ul9X=
+DgoDMf5HTGn83xsPPR4XT9wPzmu8earnN0GgLmGjgJ1wrY0OEeVCDtYQvZuy51BEuwbJ2Q36rjg=
+qhgETNXQL18Hn2QOfpE6f2H9XOn8Mici5$
+>
+
+--0000000000001ce994061a49838e
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">Le ven. 7 juin 2024, 10:34, avnish &lt;<a href=3D"mail=
+to:avnish@imap.linux.ibm.com">avnish@imap.linux.ibm.com</a>&gt; a =C3=A9cri=
+t=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .=
+8ex;border-left:1px #ccc solid;padding-left:1ex">On 2024-06-06 21:04, Vladi=
+mir &#39;phcoder&#39; Serbinenko wrote:<br>
+&gt; 2 problems: * How does dm device ends up on ofpathname? It should be<b=
+r>
+&gt; handled by grub internal logic in most cases and not end up in<br>
+&gt; of-specific paths * Why not use existing devmapper functions already<b=
+r>
+&gt; present in codebase? Le jeu. 6 juin 2024,<br>
+&gt; ZjQcmQRYFpfptBannerStart<br>
+&gt; <br>
+&gt;=C2=A0 This Message Is From an External Sender<br>
+&gt;=C2=A0 This message came from outside your organization.<br>
+&gt; <br>
+&gt;=C2=A0 Report Suspicious<br>
+&gt; <br>
+&gt; ZjQcmQRYFpfptBannerEnd<br>
+&gt; 2 problems:<br>
+&gt; * How does dm device ends up on ofpathname? It should be handled by<br=
+>
+&gt; grub internal logic in most cases and not end up in of-specific paths<=
+br>
+&gt; * Why not use existing devmapper functions already present in<br>
+&gt; codebase?<br>
+&gt; <br>
+<br>
+Hi Vladimir,<br>
+Thank you so much for your response!<br>
+<br>
+We have observed that whenever we are dealing with the devices like <br>
+&quot;/dev/dm-*&quot;, the ofpath returns null.<br></blockquote></div></div=
+><div dir=3D"auto">It&#39;s expected behavior</div><div dir=3D"auto"><div c=
+lass=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 =
+0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+To resolve this, as no such required functions has been implemented to <br>
+handle this kind of case. We have done changes based on the requirement<br>
+that will look into /sys/block/dm-* devices and search slave<br>
+devices recursively inside slaves directory to find the root disk.</blockqu=
+ote></div></div><div dir=3D"auto">Installing on e.g. LVM is invalid. Only 3=
+ cases can your approach work:</div><div dir=3D"auto">1) multipath</div><di=
+v dir=3D"auto">2) maybe RAID1 as well in some cases</div><div dir=3D"auto">=
+3) if ofw assembles raid somehow</div><div dir=3D"auto">Which one do you ha=
+ve? We need more details.=C2=A0</div><div dir=3D"auto">This patch enables i=
+nvalid configs like installing on LVM</div><div dir=3D"auto"></div><div dir=
+=3D"auto"><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" styl=
+e=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+<br>
+Regards,<br>
+Avnish Chouhan<br>
+<br>
+&gt; Le jeu. 6 juin 2024, 14:40, Avnish Chouhan &lt;<a href=3D"mailto:avnis=
+h@linux.ibm.com" target=3D"_blank" rel=3D"noreferrer">avnish@linux.ibm.com<=
+/a>&gt; a<br>
+&gt; =C3=A9crit :<br>
+&gt; <br>
+&gt;&gt; This patch enables the device mapper discovery on ofpath.c.<br>
+&gt;&gt; Currently,<br>
+&gt;&gt; when we are dealing with a device like /dev/dm-* the ofpath return=
+s<br>
+&gt;&gt; null<br>
+&gt;&gt; since there is no function implemented to handle this case.<br>
+&gt;&gt; <br>
+&gt;&gt; This patch implements a function that will look into /sys/block/dm=
+-*<br>
+&gt;&gt; devices and search recursively inside slaves directory to find the=
+<br>
+&gt;&gt; root<br>
+&gt;&gt; disk.<br>
+&gt;&gt; <br>
+&gt;&gt; Signed-off-by: Diego Domingos &lt;<a href=3D"mailto:diegodo@br.ibm=
+.com" target=3D"_blank" rel=3D"noreferrer">diegodo@br.ibm.com</a>&gt;<br>
+&gt;&gt; Signed-off-by: Avnish Chouhan &lt;<a href=3D"mailto:avnish@linux.i=
+bm.com" target=3D"_blank" rel=3D"noreferrer">avnish@linux.ibm.com</a>&gt;<b=
+r>
+&gt;&gt; ---<br>
+&gt;&gt; grub-core/osdep/linux/ofpath.c | 64<br>
+&gt;&gt; +++++++++++++++++++++++++++++++++++++++++-<br>
+&gt;&gt; 1 file changed, 63 insertions(+), 1 deletion(-)<br>
+&gt;&gt; <br>
+&gt;&gt; diff --git a/grub-core/osdep/linux/ofpath.c<br>
+&gt;&gt; b/grub-core/osdep/linux/ofpath.c<br>
+&gt;&gt; index 0f5d54e9f2d..cc849d9c94c 100644<br>
+&gt;&gt; --- a/grub-core/osdep/linux/ofpath.c<br>
+&gt;&gt; +++ b/grub-core/osdep/linux/ofpath.c<br>
+&gt;&gt; @@ -37,6 +37,7 @@<br>
+&gt;&gt; #include &lt;fcntl.h&gt;<br>
+&gt;&gt; #include &lt;errno.h&gt;<br>
+&gt;&gt; #include &lt;ctype.h&gt;<br>
+&gt;&gt; +#include &lt;dirent.h&gt;<br>
+&gt;&gt; <br>
+&gt;&gt; #ifdef __sparc__<br>
+&gt;&gt; typedef enum<br>
+&gt;&gt; @@ -755,13 +756,74 @@ strip_trailing_digits (const char *p)<br>
+&gt;&gt; return new;<br>
+&gt;&gt; }<br>
+&gt;&gt; <br>
+&gt;&gt; +static char *<br>
+&gt;&gt; +get_slave_from_dm (const char * device)<br>
+&gt;&gt; +{<br>
+&gt;&gt; +=C2=A0 char *curr_device, *tmp;<br>
+&gt;&gt; +=C2=A0 char *directory;<br>
+&gt;&gt; +=C2=A0 char *ret =3D NULL;<br>
+&gt;&gt; +=C2=A0 directory =3D grub_strdup (device);<br>
+&gt;&gt; +=C2=A0 tmp =3D get_basename (directory);<br>
+&gt;&gt; +=C2=A0 curr_device =3D grub_strdup (tmp);<br>
+&gt;&gt; +=C2=A0 *tmp =3D &#39;\0&#39;;<br>
+&gt;&gt; +<br>
+&gt;&gt; +=C2=A0 /* Recursively check for slaves devices so we can find the=
+ root<br>
+&gt;&gt; device */<br>
+&gt;&gt; +=C2=A0 while ((curr_device[0] =3D=3D &#39;d&#39;) &amp;&amp; (cur=
+r_device[1] =3D=3D &#39;m&#39;) &amp;&amp;<br>
+&gt;&gt; (curr_device[2] =3D=3D &#39;-&#39;))<br>
+&gt;&gt; +=C2=A0 =C2=A0 {<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 DIR *dp;<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 struct dirent *ep;<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 char* device_path;<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 device_path =3D grub_xasprintf (&quot;/sys/b=
+lock/%s/slaves&quot;,<br>
+&gt;&gt; curr_device);<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 dp =3D opendir (device_path);<br>
+&gt;&gt; +<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 if (dp !=3D NULL)<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep =3D readdir (dp);<br>
+&gt;&gt; +<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 while (ep !=3D NULL)<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* avoid some sy=
+stem directories */<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!strcmp(ep-&=
+gt;d_name,&quot;.&quot;))<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 goto next=
+_dir;<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!strcmp(ep-&=
+gt;d_name,&quot;..&quot;))<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 goto next=
+_dir;<br>
+&gt;&gt; +<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 free (curr_devic=
+e);<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 free (ret);<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 curr_device =3D =
+grub_strdup (ep-&gt;d_name);<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ret =3D grub_xas=
+printf (&quot;%s%s&quot;, directory,<br>
+&gt;&gt; curr_device);<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 break;<br>
+&gt;&gt; +<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 next_dir:<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep =3D readdir (=
+dp);<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 continue;<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 closedir (dp);<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 else<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_util_warn (_(&quot;cannot open d=
+irectory `%s&#39;&quot;),<br>
+&gt;&gt; device_path);<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 free (device_path);<br>
+&gt;&gt; +=C2=A0 =C2=A0 }<br>
+&gt;&gt; +=C2=A0 free (directory);<br>
+&gt;&gt; +=C2=A0 free (curr_device);<br>
+&gt;&gt; +<br>
+&gt;&gt; +=C2=A0 return ret;<br>
+&gt;&gt; +}<br>
+&gt;&gt; +<br>
+&gt;&gt; char *<br>
+&gt;&gt; grub_util_devname_to_ofpath (const char *sys_devname)<br>
+&gt;&gt; {<br>
+&gt;&gt; -=C2=A0 char *name_buf, *device, *devnode, *devicenode, *ofpath;<b=
+r>
+&gt;&gt; +=C2=A0 char *name_buf, *device, *devnode, *devicenode, *ofpath,<b=
+r>
+&gt;&gt; *realname;<br>
+&gt;&gt; <br>
+&gt;&gt; name_buf =3D xrealpath (sys_devname);<br>
+&gt;&gt; <br>
+&gt;&gt; +=C2=A0 realname =3D get_slave_from_dm (name_buf);<br>
+&gt;&gt; +=C2=A0 if (realname)<br>
+&gt;&gt; +=C2=A0 =C2=A0 {<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 free (name_buf);<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 name_buf =3D realname;<br>
+&gt;&gt; +=C2=A0 =C2=A0 }<br>
+&gt;&gt; +<br>
+&gt;&gt; device =3D get_basename (name_buf);<br>
+&gt;&gt; devnode =3D strip_trailing_digits (name_buf);<br>
+&gt;&gt; devicenode =3D strip_trailing_digits (device);<br>
+&gt;&gt; <br>
+&gt;&gt; _______________________________________________<br>
+&gt;&gt; Grub-devel mailing list<br>
+&gt;&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"nor=
+eferrer">Grub-devel@gnu.org</a><br>
+&gt;&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=
+=3D"noreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/=
+listinfo/grub-devel</a><br>
+&gt; <br>
+&gt; <br>
+&gt; Links:<br>
+&gt; ------<br>
+&gt; [1] <br>
+&gt; <a href=3D"https://us-phishalarm-ewt.proofpoint.com/EWT/v1/AdhS1Rd-!-X=
+FVHHiYfI50ul9XDgoDMf5HTGn83xsPPR4XT9wPzmu8earnN0GgLmGjgJ1wrY0OEeVCDtYQvZuy5=
+1BEuwbJ2Q36rjgqhgETNXQL18Hn2QOfpE6f2H9XOn8Mici5$" rel=3D"noreferrer norefer=
+rer" target=3D"_blank">https://us-phishalarm-ewt.proofpoint.com/EWT/v1/AdhS=
+1Rd-!-XFVHHiYfI50ul9XDgoDMf5HTGn83xsPPR4XT9wPzmu8earnN0GgLmGjgJ1wrY0OEeVCDt=
+YQvZuy51BEuwbJ2Q36rjgqhgETNXQL18Hn2QOfpE6f2H9XOn8Mici5$</a><br>
+</blockquote></div></div></div>
+
+--0000000000001ce994061a49838e--
+
+
+--===============5203534093360677498==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============5203534093360677498==--
+
