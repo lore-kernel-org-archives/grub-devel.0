@@ -4,63 +4,63 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 3C4E7C27C53
-	for <grub-devel@archiver.kernel.org>; Sun,  9 Jun 2024 19:35:25 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 68908C27C53
+	for <grub-devel@archiver.kernel.org>; Sun,  9 Jun 2024 19:35:31 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sGOJw-0008BM-Hc; Sun, 09 Jun 2024 15:35:16 -0400
+	id 1sGOJy-0008D8-TS; Sun, 09 Jun 2024 15:35:18 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <simonpatp@gmail.com>)
- id 1sGOJv-0008AS-0G
- for grub-devel@gnu.org; Sun, 09 Jun 2024 15:35:15 -0400
-Received: from mail-lj1-x22f.google.com ([2a00:1450:4864:20::22f])
+ id 1sGOJy-0008Cl-09
+ for grub-devel@gnu.org; Sun, 09 Jun 2024 15:35:18 -0400
+Received: from mail-lj1-x229.google.com ([2a00:1450:4864:20::229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <simonpatp@gmail.com>)
- id 1sGOJs-0003Ig-9T
- for grub-devel@gnu.org; Sun, 09 Jun 2024 15:35:14 -0400
-Received: by mail-lj1-x22f.google.com with SMTP id
- 38308e7fff4ca-2ebe0a81dc8so6681221fa.2
- for <grub-devel@gnu.org>; Sun, 09 Jun 2024 12:35:11 -0700 (PDT)
+ id 1sGOJv-0003J3-80
+ for grub-devel@gnu.org; Sun, 09 Jun 2024 15:35:17 -0400
+Received: by mail-lj1-x229.google.com with SMTP id
+ 38308e7fff4ca-2ebdfe261f9so9829731fa.1
+ for <grub-devel@gnu.org>; Sun, 09 Jun 2024 12:35:14 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1717961710; x=1718566510; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1717961713; x=1718566513; darn=gnu.org;
  h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
  :date:message-id:reply-to;
- bh=zIcThF2SlakHnogY+EMILG7fN6y3lAaLItx70nHkqFU=;
- b=NwoSNnS6mrTi2Rw5Tqx9OP6My3DNtzuZNgdwcUvvodvPYePhMBiARtusbkaB7yE/ui
- pi3/assdRxxaYmZ2J45wny2+WTa2zjxXDaLZr4db7nykEaN2mfHGfd9xtu0agkOuwBRM
- 6okPZyDzq4bb9OFD4yXqTWpvYeqzTJDJ5c0SL1m1Eymv81Y660usk38L8lXLWYmGhYmc
- V0FlcxzMR4aNSUeUWE8rkh088abE8ss7fTH9+IWu50TXh50JHLUDeHYeNeccXhoPxNrC
- OY4yWz4moSKauEnCJDSI0hXk/zvdqP4g1wMJdCZp6NiPgtHFErTBm4YfNgl9qg0XEcVS
- tkMg==
+ bh=Z1xJMbfzuZs723FVYMrtbg78CIvBu4lnuQJ80Q4BZ/A=;
+ b=ck41r/Z+TA7J8YWiQhCZlCGSDqPC7kJQVEGuzMCyjLcgu3/vzaqlN5XstqhbNXc2Ew
+ J/OHvCdF1F6vnMICkeFKJKv99Zxjb4IlRYuOiUL3RVGLmxUej3NnGrKYV8fHdHwP2bzU
+ jKmsJKBwGD+tsAu6eLLSuuy1vUzfCG3qmC9qh5ux9nK7nTjRCAMmz5jbRVymJkMBZKR5
+ JEI9ylMnIRQUw3nPP+x2S1ZT5AfWBteuPTS+66Kiyk3xGW3d2bKk/2jkeBFrQC+m2aqi
+ C9NLQitmgPVDVgtX/quIxQQYzXnoH8ES60bNHH89RDOaolafrKx3drFXRgrQ6ePscxjg
+ WfEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1717961710; x=1718566510;
+ d=1e100.net; s=20230601; t=1717961713; x=1718566513;
  h=to:subject:message-id:date:from:mime-version:x-gm-message-state
  :from:to:cc:subject:date:message-id:reply-to;
- bh=zIcThF2SlakHnogY+EMILG7fN6y3lAaLItx70nHkqFU=;
- b=Z6kEUcxhueIIeRCs/E5eu8Jd1FmUnCf4rUiDLnSAaCLF1Woe64N5OXtF1DmwsTdHGY
- ZeQHqCpi4Zcm7GaE6KfA8xF7gFc0ShLo+8PJ3DfBMDvg6iZPvd7eqfbl380QrGMb/ySj
- pWw6W3dMc7o4vwpxyvgHlbCPwktpXJcoGWfOqlpCKgmFjGAU9o4GRGfAdtmf0JCFifk0
- rsYN2WCf8Lg+nJWGU4dVOFxxZ9VOwIthfBNhhioGX06p89PDAuTLhQnoixTXHvtiCVmd
- /Kaci2bSydQJSxEDuHbAX3wPz7vxFnzUwkU4M+hpEHjjnRuReENv1yeLvx4eb5oK8l0p
- EtQw==
-X-Gm-Message-State: AOJu0YzaN82/laRUjA8ZHrLE5TZh7kwCuBAxP0/xBVsBnzbDJ4Q2TZKE
- qBiEKHhhvoRJbYsi1QU/5E/93z+MH7ulWawMjPcgQ7VgvlJ0ohABiWmWvPwBBToUsgZL8+6Gx+2
- e1xDPkf8lTY8xslJrdsCqLDTAuG67QhSx
-X-Google-Smtp-Source: AGHT+IFl44QVHfFunytYepu6Z+g711VZwbOLS+bT3l1hq3CioDfJxQ5iStAy74zJ2J5fwRg0I7LEqyZ/v2tmKhK3X5k=
-X-Received: by 2002:a2e:2202:0:b0:2eb:17fe:a14b with SMTP id
- 38308e7fff4ca-2eb17fea1b8mr40712451fa.3.1717961709263; Sun, 09 Jun 2024
- 12:35:09 -0700 (PDT)
+ bh=Z1xJMbfzuZs723FVYMrtbg78CIvBu4lnuQJ80Q4BZ/A=;
+ b=GUJxE2dZlY/d7aAcKFzcqwiiKinskxgHINCaFKAl2vk8DDzWX6RuA/zYB+H2mHpWXy
+ G+7Cr14rBz7DeXn1WPeLRoQPHdzO2U0eIzSnkjjVuwNPF08A8m5MDk23WkXwJzeSjaQP
+ Mc6WF0WcaE2txyLuPZ7567zwxjHFDuePQ6freH3IIeqpr5f2HQxVU02Z1go+Zxb7Lk45
+ SG0W3SbNGtYbHKjBLDlXbfIRn9CdWvXtx0nv/HqNHf/56DE6WPYBxmGjAi86Q01IDJae
+ 6ZxW2zvQGcaNO0Kibo477q3/ekRVYicUOgLyPq/0v2LPfaUpfvW4Z7MtC3V4J3gezzSI
+ xXzw==
+X-Gm-Message-State: AOJu0YzG4F6q/a7XO/+vsp4lrNR8wgJpoZY38ouzJGYJEF6RnCUpQnFW
+ va2gK0UFiV1nRru2qz4yFcUXtZM9z6vQCWXw/Lt40liZer42Lzo2XvWa2HxdAA9EQLS7S+VFllD
+ /yyiWhUnLyRNPKsOqzKxvoPHFZhqar1HR
+X-Google-Smtp-Source: AGHT+IFTuj2DlH7SMu7cNhutvljJWM9TpghBibNxerZ9tW4qOJsK4gDfqPAJ1xCThTs1f6aBBzw/JOthW4sRGp1HOQQ=
+X-Received: by 2002:a2e:a362:0:b0:2eb:2507:3d40 with SMTP id
+ 38308e7fff4ca-2eb25073fb5mr35458431fa.52.1717961712600; Sun, 09 Jun 2024
+ 12:35:12 -0700 (PDT)
 MIME-Version: 1.0
 From: Patrick Plenefisch <simonpatp@gmail.com>
-Date: Sun, 9 Jun 2024 15:34:58 -0400
-Message-ID: <CAOCpoWcMf9xeg8x1gB=56ZK4L-WRKcNq-WfnqUa7WKm0jiJULQ@mail.gmail.com>
-Subject: [PATCH 1/2] disk/lvm: Make cache_lv more generic as ignored_feature_lv
+Date: Sun, 9 Jun 2024 15:35:01 -0400
+Message-ID: <CAOCpoWfu8hBbv6u6Q8txWBix19r5kzgZA9WD3V0OUPX2+nV8bQ@mail.gmail.com>
+Subject: [PATCH 0/2] LVM Cachevol and Integrity volumes break entire LVM VG
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="0000000000006b3a66061a7a212f"
-Received-SPF: pass client-ip=2a00:1450:4864:20::22f;
- envelope-from=simonpatp@gmail.com; helo=mail-lj1-x22f.google.com
+Content-Type: multipart/mixed; boundary="0000000000009e22aa061a7a216e"
+Received-SPF: pass client-ip=2a00:1450:4864:20::229;
+ envelope-from=simonpatp@gmail.com; helo=mail-lj1-x229.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -84,338 +84,44 @@ Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---0000000000006b3a66061a7a212f
+--0000000000009e22aa061a7a216e
 Content-Type: text/plain; charset="UTF-8"
 
-This patch isn't necessary by itself, but when combined with the next
-patch it enhances readability as ignored_features_lv is then used for
-multiple types of extra LV's, not just cache LV's
+In an effort to solve
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061168 for myself,
+I implemented basic support for cachevol and integrity volumes in LVM.
 
-Signed-off-by: Patrick Plenefisch <simonpatp@gmail.com>
----
- grub-core/disk/lvm.c | 179 +++++++++++++++++++------------------------
- 1 file changed, 77 insertions(+), 102 deletions(-)
+This is just an extension of the cachepool support that already
+existed, and just like that support, I ignore all of the metadata and
+just go for the data. This obviously means that writing to "writeback"
+cachepools, and any raidintegrity volumes will cause corruption as
+before, but as grub only reads files, I think that should be fine.
 
-diff --git a/grub-core/disk/lvm.c b/grub-core/disk/lvm.c
-index 794248540..10bc965a4 100644
---- a/grub-core/disk/lvm.c
-+++ b/grub-core/disk/lvm.c
-@@ -34,12 +34,11 @@
+Without these patches, a system with /boot on a LV with cachevol or
+integrity volumes will fail to boot
 
- GRUB_MOD_LICENSE ("GPLv3+");
+These patches are also available attached and at
+https://github.com/byteit101/grub2/commits/grub-lvmintegrity/
 
--struct cache_lv
-+struct ignored_feature_lv
- {
-   struct grub_diskfilter_lv *lv;
--  char *cache_pool;
-   char *origin;
--  struct cache_lv *next;
-+  struct ignored_feature_lv *next;
- };
+Patrick Plenefisch (2):
+  disk/lvm: Make cache_lv more generic as ignored_feature_lv
+  lvm: Add support for cachevol and integrity lv
 
+ grub-core/disk/diskfilter.c |   6 +-
+ grub-core/disk/lvm.c        | 264 ++++++++++++++++++------------------
+ 2 files changed, 134 insertions(+), 136 deletions(-)
 
-@@ -105,30 +104,29 @@ grub_lvm_check_flag (const char *p, const char
-*str, const char *flag)
- }
-
- static void
--grub_lvm_free_cache_lvs (struct cache_lv *cache_lvs)
-+grub_lvm_free_ignored_feature_lvs (struct ignored_feature_lv
-*ignored_feature_lvs)
- {
--  struct cache_lv *cache;
-+  struct ignored_feature_lv *ignored_feature;
-
--  while ((cache = cache_lvs))
-+  while ((ignored_feature = ignored_feature_lvs))
-     {
--      cache_lvs = cache_lvs->next;
-+      ignored_feature_lvs = ignored_feature_lvs->next;
-
--      if (cache->lv)
-+      if (ignored_feature->lv)
-     {
-       unsigned int i;
-
--      for (i = 0; i < cache->lv->segment_count; ++i)
--        if (cache->lv->segments)
--          grub_free (cache->lv->segments[i].nodes);
--      grub_free (cache->lv->segments);
--      grub_free (cache->lv->fullname);
--      grub_free (cache->lv->idname);
--      grub_free (cache->lv->name);
-+      for (i = 0; i < ignored_feature->lv->segment_count; ++i)
-+        if (ignored_feature->lv->segments)
-+          grub_free (ignored_feature->lv->segments[i].nodes);
-+      grub_free (ignored_feature->lv->segments);
-+      grub_free (ignored_feature->lv->fullname);
-+      grub_free (ignored_feature->lv->idname);
-+      grub_free (ignored_feature->lv->name);
-     }
--      grub_free (cache->lv);
--      grub_free (cache->origin);
--      grub_free (cache->cache_pool);
--      grub_free (cache);
-+      grub_free (ignored_feature->lv);
-+      grub_free (ignored_feature->origin);
-+      grub_free (ignored_feature);
-     }
- }
-
-@@ -325,7 +323,7 @@ grub_lvm_detect (grub_disk_t disk,
-
-   if (! vg)
-     {
--      struct cache_lv *cache_lvs = NULL;
-+      struct ignored_feature_lv *ignored_feature_lvs = NULL;
-
-       /* First time we see this volume group. We've to create the
-      whole volume group structure. */
-@@ -810,105 +808,82 @@ grub_lvm_detect (grub_disk_t disk,
-           else if (grub_memcmp (p, "cache\"",
-                    sizeof ("cache\"") - 1) == 0)
-             {
--              struct cache_lv *cache = NULL;
-+              struct ignored_feature_lv *ignored_feature = NULL;
-
-               char *p2, *p3;
-               grub_size_t sz;
-
--              cache = grub_zalloc (sizeof (*cache));
--              if (!cache)
--            goto cache_lv_fail;
--              cache->lv = grub_zalloc (sizeof (*cache->lv));
--              if (!cache->lv)
--            goto cache_lv_fail;
--              grub_memcpy (cache->lv, lv, sizeof (*cache->lv));
-+              ignored_feature = grub_zalloc (sizeof (*ignored_feature));
-+              if (!ignored_feature)
-+            goto ignored_feature_lv_fail;
-+              ignored_feature->lv = grub_zalloc (sizeof
-(*ignored_feature->lv));
-+              if (!ignored_feature->lv)
-+            goto ignored_feature_lv_fail;
-+              grub_memcpy (ignored_feature->lv, lv, sizeof
-(*ignored_feature->lv));
-
-               if (lv->fullname)
-             {
--              cache->lv->fullname = grub_strdup (lv->fullname);
--              if (!cache->lv->fullname)
--                goto cache_lv_fail;
-+              ignored_feature->lv->fullname = grub_strdup (lv->fullname);
-+              if (!ignored_feature->lv->fullname)
-+                goto ignored_feature_lv_fail;
-             }
-               if (lv->idname)
-             {
--              cache->lv->idname = grub_strdup (lv->idname);
--              if (!cache->lv->idname)
--                goto cache_lv_fail;
-+              ignored_feature->lv->idname = grub_strdup (lv->idname);
-+              if (!ignored_feature->lv->idname)
-+                goto ignored_feature_lv_fail;
-             }
-               if (lv->name)
-             {
--              cache->lv->name = grub_strdup (lv->name);
--              if (!cache->lv->name)
--                goto cache_lv_fail;
-+              ignored_feature->lv->name = grub_strdup (lv->name);
-+              if (!ignored_feature->lv->name)
-+                goto ignored_feature_lv_fail;
-             }
-
-               skip_lv = 1;
-
--              p2 = grub_strstr (p, "cache_pool = \"");
--              if (!p2)
--            goto cache_lv_fail;
--
--              p2 = grub_strchr (p2, '"');
--              if (!p2)
--            goto cache_lv_fail;
--
--              p3 = ++p2;
--              if (p3 == mda_end)
--            goto cache_lv_fail;
--              p3 = grub_strchr (p3, '"');
--              if (!p3)
--            goto cache_lv_fail;
--
--              sz = p3 - p2;
--
--              cache->cache_pool = grub_malloc (sz + 1);
--              if (!cache->cache_pool)
--            goto cache_lv_fail;
--              grub_memcpy (cache->cache_pool, p2, sz);
--              cache->cache_pool[sz] = '\0';
-
-               p2 = grub_strstr (p, "origin = \"");
-               if (!p2)
--            goto cache_lv_fail;
-+            goto ignored_feature_lv_fail;
-
-               p2 = grub_strchr (p2, '"');
-               if (!p2)
--            goto cache_lv_fail;
-+            goto ignored_feature_lv_fail;
-
-               p3 = ++p2;
-               if (p3 == mda_end)
--            goto cache_lv_fail;
-+            goto ignored_feature_lv_fail;
-               p3 = grub_strchr (p3, '"');
-               if (!p3)
--            goto cache_lv_fail;
-+            goto ignored_feature_lv_fail;
-
-               sz = p3 - p2;
-
--              cache->origin = grub_malloc (sz + 1);
--              if (!cache->origin)
--            goto cache_lv_fail;
--              grub_memcpy (cache->origin, p2, sz);
--              cache->origin[sz] = '\0';
-+              ignored_feature->origin = grub_malloc (sz + 1);
-+              if (!ignored_feature->origin)
-+            goto ignored_feature_lv_fail;
-+              grub_memcpy (ignored_feature->origin, p2, sz);
-+              ignored_feature->origin[sz] = '\0';
-
--              cache->next = cache_lvs;
--              cache_lvs = cache;
-+              ignored_feature->next = ignored_feature_lvs;
-+              ignored_feature_lvs = ignored_feature;
-               break;
-
--            cache_lv_fail:
--              if (cache)
-+            ignored_feature_lv_fail:
-+              if (ignored_feature)
-             {
--              grub_free (cache->origin);
--              grub_free (cache->cache_pool);
--              if (cache->lv)
-+              grub_free (ignored_feature->origin);
-+              if (ignored_feature->lv)
-                 {
--                  grub_free (cache->lv->fullname);
--                  grub_free (cache->lv->idname);
--                  grub_free (cache->lv->name);
-+                  grub_free (ignored_feature->lv->fullname);
-+                  grub_free (ignored_feature->lv->idname);
-+                  grub_free (ignored_feature->lv->name);
-                 }
--              grub_free (cache->lv);
--              grub_free (cache);
-+              grub_free (ignored_feature->lv);
-+              grub_free (ignored_feature);
-             }
--              grub_lvm_free_cache_lvs (cache_lvs);
-+              grub_lvm_free_ignored_feature_lvs (ignored_feature_lvs);
-               goto fail4;
-             }
-           else
-@@ -993,56 +968,56 @@ grub_lvm_detect (grub_disk_t disk,
-       }
-
-       {
--    struct cache_lv *cache;
-+    struct ignored_feature_lv *ignored_feature;
-
--    for (cache = cache_lvs; cache; cache = cache->next)
-+    for (ignored_feature = ignored_feature_lvs; ignored_feature;
-ignored_feature = ignored_feature->next)
-       {
-         struct grub_diskfilter_lv *lv;
-
-         for (lv = vg->lvs; lv; lv = lv->next)
--          if (grub_strcmp (lv->name, cache->origin) == 0)
-+          if (grub_strcmp (lv->name, ignored_feature->origin) == 0)
-         break;
-         if (lv)
-           {
--        cache->lv->segments = grub_calloc (lv->segment_count, sizeof
-(*lv->segments));
--        if (!cache->lv->segments)
-+        ignored_feature->lv->segments = grub_calloc
-(lv->segment_count, sizeof (*lv->segments));
-+        if (!ignored_feature->lv->segments)
-           {
--            grub_lvm_free_cache_lvs (cache_lvs);
-+            grub_lvm_free_ignored_feature_lvs (ignored_feature_lvs);
-             goto fail4;
-           }
--        grub_memcpy (cache->lv->segments, lv->segments,
-lv->segment_count * sizeof (*lv->segments));
-+        grub_memcpy (ignored_feature->lv->segments, lv->segments,
-lv->segment_count * sizeof (*lv->segments));
-
-         for (i = 0; i < lv->segment_count; ++i)
-           {
-             struct grub_diskfilter_node *nodes = lv->segments[i].nodes;
-             grub_size_t node_count = lv->segments[i].node_count;
-
--            cache->lv->segments[i].nodes = grub_calloc (node_count,
-sizeof (*nodes));
--            if (!cache->lv->segments[i].nodes)
-+            ignored_feature->lv->segments[i].nodes = grub_calloc
-(node_count, sizeof (*nodes));
-+            if (!ignored_feature->lv->segments[i].nodes)
-               {
-             for (j = 0; j < i; ++j)
--              grub_free (cache->lv->segments[j].nodes);
--            grub_free (cache->lv->segments);
--            cache->lv->segments = NULL;
--            grub_lvm_free_cache_lvs (cache_lvs);
-+              grub_free (ignored_feature->lv->segments[j].nodes);
-+            grub_free (ignored_feature->lv->segments);
-+            ignored_feature->lv->segments = NULL;
-+            grub_lvm_free_ignored_feature_lvs (ignored_feature_lvs);
-             goto fail4;
-               }
--            grub_memcpy (cache->lv->segments[i].nodes, nodes,
-node_count * sizeof (*nodes));
-+            grub_memcpy (ignored_feature->lv->segments[i].nodes,
-nodes, node_count * sizeof (*nodes));
-           }
-
--        if (cache->lv->segments)
-+        if (ignored_feature->lv->segments)
-           {
--            cache->lv->segment_count = lv->segment_count;
--            cache->lv->vg = vg;
--            cache->lv->next = vg->lvs;
--            vg->lvs = cache->lv;
--            cache->lv = NULL;
-+            ignored_feature->lv->segment_count = lv->segment_count;
-+            ignored_feature->lv->vg = vg;
-+            ignored_feature->lv->next = vg->lvs;
-+            vg->lvs = ignored_feature->lv;
-+            ignored_feature->lv = NULL;
-           }
-           }
-       }
-       }
-
--      grub_lvm_free_cache_lvs (cache_lvs);
-+      grub_lvm_free_ignored_feature_lvs (ignored_feature_lvs);
-       if (grub_diskfilter_vg_register (vg))
-     goto fail4;
-     }
 -- 
 2.39.2
 
---0000000000006b3a66061a7a212f
+--0000000000009e22aa061a7a216e
 Content-Type: text/x-patch; charset="US-ASCII"; 
 	name="0001-disk-lvm-Make-cache_lv-more-generic-as-ignored_featu.patch"
 Content-Disposition: attachment; 
 	filename="0001-disk-lvm-Make-cache_lv-more-generic-as-ignored_featu.patch"
 Content-Transfer-Encoding: base64
-Content-ID: <f_lx7xzv540>
-X-Attachment-Id: f_lx7xzv540
+Content-ID: <f_lx7xzoli1>
+X-Attachment-Id: f_lx7xzoli1
 
 RnJvbSA5MDMzZjMxYTQyOTU4ZDA2NjY2ZGQ5NWU3MGFjNWNiNWI2NmNhYTVkIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBQYXRyaWNrIFBsZW5lZmlzY2ggPHNpbW9ucGF0cEBnbWFpbC5j
@@ -592,7 +298,105 @@ ICAgICAgIH0KIAotICAgICAgZ3J1Yl9sdm1fZnJlZV9jYWNoZV9sdnMgKGNhY2hlX2x2cyk7CisJ
 ICBncnViX2x2bV9mcmVlX2lnbm9yZWRfZmVhdHVyZV9sdnMgKGlnbm9yZWRfZmVhdHVyZV9sdnMp
 OwogICAgICAgaWYgKGdydWJfZGlza2ZpbHRlcl92Z19yZWdpc3RlciAodmcpKQogCWdvdG8gZmFp
 bDQ7CiAgICAgfQotLSAKMi4zOS4yCgo=
---0000000000006b3a66061a7a212f
+--0000000000009e22aa061a7a216e
+Content-Type: text/x-patch; charset="US-ASCII"; 
+	name="0002-lvm-Add-support-for-cachevol-and-integrity-lv.patch"
+Content-Disposition: attachment; 
+	filename="0002-lvm-Add-support-for-cachevol-and-integrity-lv.patch"
+Content-Transfer-Encoding: base64
+Content-ID: <f_lx7xzol50>
+X-Attachment-Id: f_lx7xzol50
+
+RnJvbSBjZWY4ZTA3MWQzZGRiOGE0MDllNTMwMjNiOWZjOTg2NWFhNzdlN2NlIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBQYXRyaWNrIFBsZW5lZmlzY2ggPHNpbW9ucGF0cEBnbWFpbC5j
+b20+CkRhdGU6IFN1biwgMTggRmViIDIwMjQgMTg6MzY6MDUgLTA1MDAKU3ViamVjdDogW1BBVENI
+IDIvMl0gbHZtOiBBZGQgc3VwcG9ydCBmb3IgY2FjaGV2b2wgYW5kIGludGVncml0eSBsdgoKbHYg
+bWF0Y2hpbmcgbXVzdCBiZSBkb25lIGFmdGVyIHByb2Nlc3NpbmcgdGhlIGlnbm9yZWQgZmVhdHVy
+ZQppbmRpcmVjdGlvbnMsIGFzIGludGVncml0eSB2b2x1bWVzICYgY2FjaGVzIG1heSBoYXZlIHNl
+dmVyYWwgbGV2ZWxzCm9mIGluZGlyZWN0aW9uIHRoYXQgdGhlIHNlZ21lbnRzIG11c3QgYmUgc2hp
+ZnRlZCB0aHJvdWdoLgoKcHYgbWF0Y2hpbmcgbXVzdCBiZSBjb21wbGV0ZWx5IGZpbmlzaGVkIGJl
+Zm9yZSB2YWxpZGF0aW5nIGEKdm9sdW1lLCBvdGhlcndpc2UgcmVmZXJlbmNlZCByYWlkIHN0cmlw
+ZXMgbWF5IG5vdCBoYXZlIHB2CmRhdGEgYXBwbGllZCB5ZXQKClNpZ25lZC1vZmYtYnk6IFBhdHJp
+Y2sgUGxlbmVmaXNjaCA8c2ltb25wYXRwQGdtYWlsLmNvbT4KLS0tCiBncnViLWNvcmUvZGlzay9k
+aXNrZmlsdGVyLmMgfCAgNiArKy0KIGdydWItY29yZS9kaXNrL2x2bS5jICAgICAgICB8IDg1ICsr
+KysrKysrKysrKysrKysrKysrKysrLS0tLS0tLS0tLS0tLS0KIDIgZmlsZXMgY2hhbmdlZCwgNTcg
+aW5zZXJ0aW9ucygrKSwgMzQgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2Rp
+c2svZGlza2ZpbHRlci5jIGIvZ3J1Yi1jb3JlL2Rpc2svZGlza2ZpbHRlci5jCmluZGV4IDIxZTIz
+OTUxMS4uZGMzYmQ5NDNiIDEwMDY0NAotLS0gYS9ncnViLWNvcmUvZGlzay9kaXNrZmlsdGVyLmMK
+KysrIGIvZ3J1Yi1jb3JlL2Rpc2svZGlza2ZpbHRlci5jCkBAIC05NjYsOCArOTY2LDYgQEAgZ3J1
+Yl9kaXNrZmlsdGVyX3ZnX3JlZ2lzdGVyIChzdHJ1Y3QgZ3J1Yl9kaXNrZmlsdGVyX3ZnICp2ZykK
+IAogICBmb3IgKGx2ID0gdmctPmx2czsgbHY7IGx2ID0gbHYtPm5leHQpCiAgICAgewotICAgICAg
+Z3J1Yl9lcnJfdCBlcnI7Ci0KICAgICAgIC8qIFJBSUQgMSBhbmQgc2luZ2xlLWRpc2sgUkFJRCAw
+IGRvbid0IHVzZSBhIGNodW5rc2l6ZSBidXQgY29kZQogICAgICAgICAgYXNzdW1lcyBvbmUgc28g
+c2V0IG9uZS4gKi8KICAgICAgIGZvciAoaSA9IDA7IGkgPCBsdi0+c2VnbWVudF9jb3VudDsgaSsr
+KQpAQCAtOTc5LDYgKzk3NywxMCBAQCBncnViX2Rpc2tmaWx0ZXJfdmdfcmVnaXN0ZXIgKHN0cnVj
+dCBncnViX2Rpc2tmaWx0ZXJfdmcgKnZnKQogCSAgICAgICYmIGx2LT5zZWdtZW50c1tpXS5zdHJp
+cGVfc2l6ZSA9PSAwKQogCSAgICBsdi0+c2VnbWVudHNbaV0uc3RyaXBlX3NpemUgPSA2NDsKIAl9
+CisgICAgfQorICBmb3IgKGx2ID0gdmctPmx2czsgbHY7IGx2ID0gbHYtPm5leHQpCisgICAgewor
+ICAgICAgZ3J1Yl9lcnJfdCBlcnI7CiAKICAgICAgIGVyciA9IHZhbGlkYXRlX2x2KGx2KTsKICAg
+ICAgIGlmIChlcnIpCmRpZmYgLS1naXQgYS9ncnViLWNvcmUvZGlzay9sdm0uYyBiL2dydWItY29y
+ZS9kaXNrL2x2bS5jCmluZGV4IDEwYmM5NjVhNC4uMTdlMjI1NTk2IDEwMDY0NAotLS0gYS9ncnVi
+LWNvcmUvZGlzay9sdm0uYworKysgYi9ncnViLWNvcmUvZGlzay9sdm0uYwpAQCAtODA1LDEzICs4
+MDUsMjcgQEAgZ3J1Yl9sdm1fZGV0ZWN0IChncnViX2Rpc2tfdCBkaXNrLAogCQkJICBzZWctPm5v
+ZGVzW3NlZy0+bm9kZV9jb3VudCAtIDFdLm5hbWUgPSB0bXA7CiAJCQl9CiAJCSAgICB9CisJCSAg
+LyogQ2FjaGUgYW5kIGludGVncml0eSBMVnMgaGF2ZSBleHRyYSBwYXJ0cyB0aGF0CisJCSAgICog
+d2UgY2FuIGlnbm9yZSBmb3Igb3VyIHJlYWQtb25seSBhY2Nlc3MgKi8KIAkJICBlbHNlIGlmIChn
+cnViX21lbWNtcCAocCwgImNhY2hlXCIiLAotCQkJCSAgIHNpemVvZiAoImNhY2hlXCIiKSAtIDEp
+ID09IDApCisJCQkJICAgc2l6ZW9mICgiY2FjaGVcIiIpIC0gMSkgPT0gMAorCQkJCSAgIHx8IGdy
+dWJfbWVtY21wIChwLCAiY2FjaGUrQ0FDSEVfVVNFU19DQUNIRVZPTFwiIiwKKwkJCQkgICBzaXpl
+b2YgKCJjYWNoZStDQUNIRV9VU0VTX0NBQ0hFVk9MXCIiKSAtIDEpID09IDAKKwkJCQkgICB8fCBn
+cnViX21lbWNtcCAocCwgImludGVncml0eVwiIiwKKwkJCQkgICBzaXplb2YgKCJpbnRlZ3JpdHlc
+IiIpIC0gMSkgPT0gMCkKIAkJICAgIHsKIAkJICAgICAgc3RydWN0IGlnbm9yZWRfZmVhdHVyZV9s
+diAqaWdub3JlZF9mZWF0dXJlID0gTlVMTDsKIAogCQkgICAgICBjaGFyICpwMiwgKnAzOwogCQkg
+ICAgICBncnViX3NpemVfdCBzejsKKyNpZmRlZiBHUlVCX1VUSUwKKwkJICAgICAgcDIgPSBncnVi
+X3N0cmNociAocCwgJyInKTsKKwkJICAgICAgaWYgKHAyKQorCQkJKnAyID0gJ1wwJzsKKwkJICAg
+ICAgZ3J1Yl91dGlsX2luZm8gKCJJZ25vcmluZyBleHRyYSBtZXRhZGF0YSB0eXBlICclcycgZm9y
+ICVzIiwgcCwgbHYtPm5hbWUpOworCQkgICAgICBpZiAocDIpCisJCQkqcDIgPSciJzsKKyNlbmRp
+ZgogCiAJCSAgICAgIGlnbm9yZWRfZmVhdHVyZSA9IGdydWJfemFsbG9jIChzaXplb2YgKCppZ25v
+cmVkX2ZlYXR1cmUpKTsKIAkJICAgICAgaWYgKCFpZ25vcmVkX2ZlYXR1cmUpCkBAIC04OTIsNyAr
+OTA2LDcgQEAgZ3J1Yl9sdm1fZGV0ZWN0IChncnViX2Rpc2tfdCBkaXNrLAogCQkgICAgICBjaGFy
+ICpwMjsKIAkJICAgICAgcDIgPSBncnViX3N0cmNociAocCwgJyInKTsKIAkJICAgICAgaWYgKHAy
+KQotCQkJKnAyID0gMDsKKwkJCSpwMiA9ICdcMCc7CiAJCSAgICAgIGdydWJfdXRpbF9pbmZvICgi
+dW5rbm93biBMVk0gdHlwZSAlcyIsIHApOwogCQkgICAgICBpZiAocDIpCiAJCQkqcDIgPSciJzsK
+QEAgLTkzNiwzNiArOTUwLDYgQEAgZ3J1Yl9sdm1fZGV0ZWN0IChncnViX2Rpc2tfdCBkaXNrLAog
+CSAgICB9CiAJfQogCi0gICAgICAvKiBNYXRjaCBsdnMuICAqLwotICAgICAgewotCXN0cnVjdCBn
+cnViX2Rpc2tmaWx0ZXJfbHYgKmx2MTsKLQlzdHJ1Y3QgZ3J1Yl9kaXNrZmlsdGVyX2x2ICpsdjI7
+Ci0JZm9yIChsdjEgPSB2Zy0+bHZzOyBsdjE7IGx2MSA9IGx2MS0+bmV4dCkKLQkgIGZvciAoaSA9
+IDA7IGkgPCBsdjEtPnNlZ21lbnRfY291bnQ7IGkrKykKLQkgICAgZm9yIChqID0gMDsgaiA8IGx2
+MS0+c2VnbWVudHNbaV0ubm9kZV9jb3VudDsgaisrKQotCSAgICAgIHsKLQkJaWYgKHZnLT5wdnMp
+Ci0JCSAgZm9yIChwdiA9IHZnLT5wdnM7IHB2OyBwdiA9IHB2LT5uZXh0KQotCQkgICAgewotCQkg
+ICAgICBpZiAoISBncnViX3N0cmNtcCAocHYtPm5hbWUsCi0JCQkJCSBsdjEtPnNlZ21lbnRzW2ld
+Lm5vZGVzW2pdLm5hbWUpKQotCQkJewotCQkJICBsdjEtPnNlZ21lbnRzW2ldLm5vZGVzW2pdLnB2
+ID0gcHY7Ci0JCQkgIGJyZWFrOwotCQkJfQotCQkgICAgfQotCQlpZiAobHYxLT5zZWdtZW50c1tp
+XS5ub2Rlc1tqXS5wdiA9PSBOVUxMKQotCQkgIGZvciAobHYyID0gdmctPmx2czsgbHYyOyBsdjIg
+PSBsdjItPm5leHQpCi0JCSAgICB7Ci0JCSAgICAgIGlmIChsdjEgPT0gbHYyKQotCQkgICAgICAg
+IGNvbnRpbnVlOwotCQkgICAgICBpZiAoZ3J1Yl9zdHJjbXAgKGx2Mi0+bmFtZSwKLQkJCQkgICAg
+ICAgbHYxLT5zZWdtZW50c1tpXS5ub2Rlc1tqXS5uYW1lKSA9PSAwKQotCQkJbHYxLT5zZWdtZW50
+c1tpXS5ub2Rlc1tqXS5sdiA9IGx2MjsKLQkJICAgIH0KLQkgICAgICB9Ci0KLSAgICAgIH0KIAog
+ICAgICAgewogCXN0cnVjdCBpZ25vcmVkX2ZlYXR1cmVfbHYgKmlnbm9yZWRfZmVhdHVyZTsKQEAg
+LTEwMTQsOSArOTk4LDQ2IEBAIGdydWJfbHZtX2RldGVjdCAoZ3J1Yl9kaXNrX3QgZGlzaywKIAkJ
+ICAgIGlnbm9yZWRfZmVhdHVyZS0+bHYgPSBOVUxMOwogCQkgIH0KIAkgICAgICB9CisJCSAgZWxz
+ZQorCQkgIHsKKworI2lmZGVmIEdSVUJfVVRJTAorCQkgICAgICBncnViX3V0aWxfaW5mbyAoIkNv
+dWxkbid0IGZpbmQgTFZNIHBhcnQgb2YgaWdub3JlZCBmZWF0dXJlIG9uICVzIiwgaWdub3JlZF9m
+ZWF0dXJlLT5vcmlnaW4pOworI2VuZGlmCisJCSAgfQogCSAgfQogICAgICAgfQogCisgICAgICAv
+KiBNYXRjaCBsdnMuIE11c3QgYmUgZG9uZSBhZnRlciBjYWNoZSBhbmQgaW50ZWdyaXR5IGFyZSBm
+b3VuZCAgKi8KKyAgICAgIHsKKwlzdHJ1Y3QgZ3J1Yl9kaXNrZmlsdGVyX2x2ICpsdjE7CisJc3Ry
+dWN0IGdydWJfZGlza2ZpbHRlcl9sdiAqbHYyOworCWZvciAobHYxID0gdmctPmx2czsgbHYxOyBs
+djEgPSBsdjEtPm5leHQpCisJICBmb3IgKGkgPSAwOyBpIDwgbHYxLT5zZWdtZW50X2NvdW50OyBp
+KyspCisJICAgIGZvciAoaiA9IDA7IGogPCBsdjEtPnNlZ21lbnRzW2ldLm5vZGVfY291bnQ7IGor
+KykKKwkgICAgICB7CisJCWlmICh2Zy0+cHZzKQorCQkgIGZvciAocHYgPSB2Zy0+cHZzOyBwdjsg
+cHYgPSBwdi0+bmV4dCkKKwkJICAgIHsKKwkJICAgICAgaWYgKCEgZ3J1Yl9zdHJjbXAgKHB2LT5u
+YW1lLAorCQkJCQkgbHYxLT5zZWdtZW50c1tpXS5ub2Rlc1tqXS5uYW1lKSkKKwkJCXsKKwkJCSAg
+bHYxLT5zZWdtZW50c1tpXS5ub2Rlc1tqXS5wdiA9IHB2OworCQkJICBicmVhazsKKwkJCX0KKwkJ
+ICAgIH0KKwkJaWYgKGx2MS0+c2VnbWVudHNbaV0ubm9kZXNbal0ucHYgPT0gTlVMTCkKKwkJICBm
+b3IgKGx2MiA9IHZnLT5sdnM7IGx2MjsgbHYyID0gbHYyLT5uZXh0KQorCQkgICAgeworCQkgICAg
+ICBpZiAobHYxID09IGx2MikKKwkJICAgICAgICBjb250aW51ZTsKKwkJICAgICAgaWYgKGdydWJf
+c3RyY21wIChsdjItPm5hbWUsCisJCQkJICAgICAgIGx2MS0+c2VnbWVudHNbaV0ubm9kZXNbal0u
+bmFtZSkgPT0gMCkKKwkJCWx2MS0+c2VnbWVudHNbaV0ubm9kZXNbal0ubHYgPSBsdjI7CisJCSAg
+ICB9CisJICAgICAgfQorICAgICAgfQorCiAJICBncnViX2x2bV9mcmVlX2lnbm9yZWRfZmVhdHVy
+ZV9sdnMgKGlnbm9yZWRfZmVhdHVyZV9sdnMpOwogICAgICAgaWYgKGdydWJfZGlza2ZpbHRlcl92
+Z19yZWdpc3RlciAodmcpKQogCWdvdG8gZmFpbDQ7Ci0tIAoyLjM5LjIKCg==
+--0000000000009e22aa061a7a216e
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -602,5 +406,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---0000000000006b3a66061a7a212f--
+--0000000000009e22aa061a7a216e--
 
