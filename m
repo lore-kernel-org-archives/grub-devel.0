@@ -4,38 +4,39 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1A034C27C53
-	for <grub-devel@archiver.kernel.org>; Wed, 12 Jun 2024 16:28:04 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id C2DF1C27C77
+	for <grub-devel@archiver.kernel.org>; Wed, 12 Jun 2024 16:35:13 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sHQpB-0001d6-9J; Wed, 12 Jun 2024 12:27:49 -0400
+	id 1sHQvw-0004CP-K0; Wed, 12 Jun 2024 12:34:48 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sHQpA-0001cl-95
- for grub-devel@gnu.org; Wed, 12 Jun 2024 12:27:48 -0400
+ id 1sHQvv-0004CH-8c
+ for grub-devel@gnu.org; Wed, 12 Jun 2024 12:34:47 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sHQp8-0006tX-Rn
- for grub-devel@gnu.org; Wed, 12 Jun 2024 12:27:48 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:48658 "EHLO
+ id 1sHQvt-0007z6-TD
+ for grub-devel@gnu.org; Wed, 12 Jun 2024 12:34:47 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:48716 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2227548AbkFLQ1o (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 12 Jun 2024 18:27:44 +0200
+ id S2231672AbkFLQen (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 12 Jun 2024 18:34:43 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 12 Jun 2024 18:27:43 +0200
+Date: Wed, 12 Jun 2024 18:34:41 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 0/2] Better UEFI firmware handling in tests
-Message-ID: <20240612162743.ubgu5puvp2yycbqk@tomti.i.net-space.pl>
-References: <cover.1717900563.git.development@efficientek.com>
+Subject: Re: [PATCH] tests/util/grub-shell-luks-tester: Fix detached header
+ test getting wrong header path
+Message-ID: <20240612163441.czvmh52mrrccrudg@tomti.i.net-space.pl>
+References: <20240609042205.176188-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <cover.1717900563.git.development@efficientek.com>
+In-Reply-To: <20240609042205.176188-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -62,17 +63,18 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gU2F0LCBKdW4gMDgsIDIwMjQgYXQgMDk6NDI6MzNQTSAtMDUwMCwgR2xlbm4gV2FzaGJ1cm4g
-d3JvdGU6Cj4gVGhlIGZpcnN0IHBhdGNoIG1vdmVzIGF3YXkgZnJvbSB1c2luZyAtYmlvcyB3aGlj
-aCBhcHBlYXJzIHRvIGJlIGEgYmVzdAo+IHByYWN0aWNlLiBBbmQgdGhlIHNlY29uZCBwYXRjaCBh
-bGxvd3MgdGhlIGZpcm13YXJlIHRvIGJlIGZvdW5kIGluIHRoZQo+IHNvdXJjZSBkaXJlY3Rvcnkg
-b3Igc3lzdGVtIGRpcmVjdG9yeSwgaW4gY2FzZSB0aGUgdGVzdGVyIGRvZXMgbm90IHdhbnQKPiB0
-byB1c2Ugc3lzdGVtIGZpcm13YXJlcyBvciBpcyBub3Qgb24gYSBEZWJpYW4gc3lzdGVtLgo+Cj4g
-R2xlbm4KPgo+IEdsZW5uIFdhc2hidXJuICgyKToKPiAgIHRlc3RzL3V0aWwvZ3J1Yi1zaGVsbDog
-VXNlIHBmbGFzaCBpbnN0ZWFkIG9mIC1iaW9zIHRvIGxvYWQgVUVGSQo+ICAgICBmaXJtd2FyZQo+
-ICAgdGVzdHMvdXRpbC9ncnViLXNoZWxsOiBBZGQgZmxleGliaWxpdHkgaW4gUUVNVSBmaXJtd2Fy
-ZSBoYW5kbGluZwoKRm9yIGJvdGggcGF0Y2hlcyBSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxk
-YW5pZWwua2lwZXJAb3JhY2xlLmNvbT4uLi4KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1k
-ZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWIt
-ZGV2ZWwK
+T24gU2F0LCBKdW4gMDgsIDIwMjQgYXQgMTE6MjI6MDVQTSAtMDUwMCwgR2xlbm4gV2FzaGJ1cm4g
+d3JvdGU6Cj4gV2hlbiAkZGV0YWNoZWRfaGVhZGVyIHdhcyBzZXQgMSwgJGx1a3NkaXNrZmlsZSB3
+YXMgc2V0IHRvIHRoZSBsdWtzIGhlYWRlcgo+IGZpbGUgcGF0aCB3aXRoICIke2RldGFjaGVkX2hl
+YWRlcjotJGx1a3NmaWxlfSIgYXBwZW5kZWQsIHdoaWNoIGV2YWx1YXRlcwo+IHRvICIxIi4gRml4
+IHRoaXMgYnkgdXNpbmcgdHdvIHN0YXRlbWVudHMgdG8gc2V0ICRsdWtzZGlza2ZpbGUuIFRoZSBm
+aXJzdAo+IHNldHMgaXQgdG8gdGhlIGhlYWRlciBmaWxlIGlmICRkZXRhY2hlZF9oZWFkZXIgaXMg
+c2V0LCBvdGhlcndpc2UgbGVhdmUgaXQKPiB1bnNldC4gVGhlIHNlY29uZCBzdGF0ZW1lbnQgc2V0
+cyBpdCB0byBpdHNlbGYgaWYgaXQgaXMgYWxyZWFkeSBzZXQsCj4gb3RoZXJ3aXNlIGl0IGlzIHNl
+dCB0byAkbHVrc2ZpbGUuCj4KPiBGaXhlczogYTdiNTQwZTZlICh0ZXN0czogQWRkIGNyeXB0b21v
+dW50IGZ1bmN0aW9uYWwgdGVzdCkKPiBTaWduZWQtb2ZmLWJ5OiBHbGVubiBXYXNoYnVybiA8ZGV2
+ZWxvcG1lbnRAZWZmaWNpZW50ZWsuY29tPgoKUmV2aWV3ZWQtYnk6IERhbmllbCBLaXBlciA8ZGFu
+aWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxA
+Z251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVs
+Cg==
