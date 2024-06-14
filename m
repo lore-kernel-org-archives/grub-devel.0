@@ -4,67 +4,69 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id F0077C27C77
-	for <grub-devel@archiver.kernel.org>; Fri, 14 Jun 2024 15:18:11 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 68D80C27C6E
+	for <grub-devel@archiver.kernel.org>; Fri, 14 Jun 2024 15:22:55 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sI8gU-0002xN-Nn; Fri, 14 Jun 2024 11:17:46 -0400
+	id 1sI8lA-000472-Ir; Fri, 14 Jun 2024 11:22:36 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stendlershk@zedat.fu-berlin.de>)
- id 1sI8gL-0002wd-Qx
- for grub-devel@gnu.org; Fri, 14 Jun 2024 11:17:41 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <stendlershk@zedat.fu-berlin.de>)
- id 1sI8gJ-0006e3-3a
- for grub-devel@gnu.org; Fri, 14 Jun 2024 11:17:37 -0400
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=fu-berlin.de; s=fub01; h=Content-Transfer-Encoding:Content-Type:In-Reply-To
- :From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
- Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
- Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
- List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=V6lLFgBDQjv0xI3CpaaR6JCDF4lh3NXftPck/3tb3j8=; t=1718378255; x=1718983055; 
- b=CuuBR3ANXIyg4HgoYbfYRDBo2AxlS4dUXRBHqsJ9fJIdvxiuckIVpqXo0ayLhjswNqP5zJ0zRm+
- /E/REATD2paC+quwU28ZoYlzbggref4rimnsF14EvxgIciPImXZaaa8H2SAnV771W5YDk4aGIhBWg
- JcnqxyMeo9TZfuqnp15WzDXmdiGLNVwGMGk0HAYxHfblapnBelGSYzukS6lh3gwFUtRDIJITWt3ZB
- rsuKg4tgP4WLEl/UL5MNiF9Db6kg46uJdLzvzUzT7fgoVseQhtom9M8SvkQANSDp9Np9ZqlO/PsPQ
- vF1CC2Z2dM+xaVOAQHj06W64oQ5RdUwnGXaw==;
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.97) with esmtps (TLS1.3)
- tls TLS_AES_256_GCM_SHA384
- (envelope-from <stendlershk@zedat.fu-berlin.de>)
- id 1sI8fw-00000001Wrd-1iRs; Fri, 14 Jun 2024 17:17:12 +0200
-Received: from i59f7a52e.versanet.de ([89.247.165.46] helo=[192.168.178.199])
- by inpost2.zedat.fu-berlin.de (Exim 4.97) with esmtpsa (TLS1.3)
- tls TLS_AES_128_GCM_SHA256 (envelope-from <m.stendler@fu-berlin.de>)
- id 1sI8fw-00000003kdF-2XTJ; Fri, 14 Jun 2024 17:17:12 +0200
-Message-ID: <ddd5fe31-2007-4c48-985c-07185dc43c21@fu-berlin.de>
-Date: Fri, 14 Jun 2024 17:17:12 +0200
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1sI8l8-00046a-Mp
+ for grub-devel@gnu.org; Fri, 14 Jun 2024 11:22:34 -0400
+Received: from mail-lj1-x22a.google.com ([2a00:1450:4864:20::22a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1sI8l6-0007OG-Pc
+ for grub-devel@gnu.org; Fri, 14 Jun 2024 11:22:34 -0400
+Received: by mail-lj1-x22a.google.com with SMTP id
+ 38308e7fff4ca-2ebe0a81dc8so24369061fa.2
+ for <grub-devel@gnu.org>; Fri, 14 Jun 2024 08:22:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1718378550; x=1718983350; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=Tuzz74o9wmcz43JEQisXXyCVLMNXf8BRq4Inj/1ur8U=;
+ b=HR3SOp8Mjj5goyrxMVdHeyEILPl3U2jYIiYpxzXPON9+F0KsmfOR6iFIugBwe3OtLk
+ Ix/NsnzvBC3o55fqMAk4xdj3FG0myicIqXH4OdMRBiJXpBOQg5wG6XRvrd2tjUs3GV05
+ rexpbCPugJqoQamJ2c6duuzI2Z4cS1wsvvOv5tPIuh3pXvVg8mbuZBpOcaqugP7BXxMd
+ KrBKtsKmqjR00hjJV4ifZgRwyMouOAC3Q55fPgiQ9ABMROim/mixaKM597gQesHnO8aC
+ VrB3W8jqoxofL20bjPMhGVRm0gJeVOaHBveHvnyFXhKJVNe8RwRwcCcoJAQ48umLOYc6
+ FUgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1718378550; x=1718983350;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=Tuzz74o9wmcz43JEQisXXyCVLMNXf8BRq4Inj/1ur8U=;
+ b=B0PZU/5diVVe1tTKJ/FPr0IUHQIAo13tmms7JF7PoUp4mcOetiXw2J3pDUwZP3O/pc
+ z5UCRcSBIVAsJZBVe6zq18WlmuWQZ+Ar4oZik2UjPZGjN+1l3lutrDseDRYzH+YGIxzY
+ 7juCMJCLJb6SZKbDng7UcAg2mnZEjv6pKuv/Fhqkv3BOl7oYA94P/UwWNgtcs6ntdIi9
+ 0o/3sOdXb7H2gi0HjwwNxig2s0yzzEu2eYKmMFNVrDVNZAz5a2ShXm2d7UIAq+1r1NIc
+ +zz5E7S6rJbkBGw8EdFu/rid+a7CfkNLKVuMO0Ib9QWp3pEP8PXTrKMV14S2bMzrivlg
+ fdEA==
+X-Gm-Message-State: AOJu0YxCC7OpCSmxHkvGI+UqqwyjRvCxcwzT8cXr20421n21n1DX6xGI
+ 9CULJMnw3itPKoXgtUQjVw23dgoaz7nmh6e+jNP6guIB0l7yRcok29KX9j8rirXhNaO+u1jHF87
+ hjdU2pBFnXjiTmimKqWqc+0e0cwiIG62nSSw=
+X-Google-Smtp-Source: AGHT+IEPknDhyRmE0uQxR+wyegIGfQFK1LwelqkNBciuDIeKeohbfVSuOKWlOJ8PCxQrBTvfx/fI2diOu3ukYujFCwQ=
+X-Received: by 2002:a05:651c:1425:b0:2ec:17e6:f9e0 with SMTP id
+ 38308e7fff4ca-2ec17e6fa7dmr17056391fa.8.1718378550063; Fri, 14 Jun 2024
+ 08:22:30 -0700 (PDT)
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: How to test the git clone without "make install" ?
-Content-Language: en-GB
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Thomas Schmitt <scdbackup@gmx.net>
 References: <14273315194362440938@scdbackup.webframe.org>
-From: Maximilian Stendler <m.stendler@fu-berlin.de>
 In-Reply-To: <14273315194362440938@scdbackup.webframe.org>
-X-Original-Sender: m.stendler@fu-berlin.de
-X-Originating-IP: 89.247.165.46
-X-ZEDAT-Hint: PO
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=stendlershk@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -10
-X-Spam_score: -1.1
-X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_SBL_CSS=3.335, SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
- T_SCC_BODY_TEXT_LINE=-0.01 autolearn=no autolearn_force=no
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Fri, 14 Jun 2024 18:22:18 +0300
+Message-ID: <CAEaD8JNdTJsB_VQQDKueZ8JC9xpp5JVSG0KEsw-pr0v8dakUFg@mail.gmail.com>
+Subject: Re: How to test the git clone without "make install" ?
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::22a;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x22a.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -78,46 +80,144 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============6345247532734035144=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-SGkgVGhvbWFzLAoKdG8ga2VlcCB0aGUgaG9zdCBpbnN0YWxsYXRpb24gY2xlYW4sIEkgd291bGQg
-cHJvYmFibHkgdXNlIGEgY29udGFpbmVyLgpTbyBpZiB5b3UgYXJlIGZhbWlsaWFyIHdpdGggUG9k
-bWFuIG9yIERvY2tlciwgdGFrZSBhIGxvb2sgYXQgdGhpczoKaHR0cHM6Ly9naXRodWIuY29tL3N0
-ZW5kbGVyL2dydWItZmRlL2Jsb2IvbWFpbi9Db250YWluZXJmaWxlCgpZb3UgY291bGQgdGhlbiB1
-c2UgYSB2b2x1bWUgbW91bnQgZm9yIGFueSBpbnB1dCBmaWxlcyBmcm9tIHlvdXIgaG9zdCBhbmQK
-dG8gcmV0cmlldmUgdGhlIG91dHB1dCBmaWxlcy4KCkhvcGUgdGhpcyBoZWxwcyBpbiB5b3VyIGNh
-c2UsIG90aGVyd2lzZSBzb21lb25lIG1vcmUga25vd2xlZGdlYWJsZSB0aGFuCm1lIGNvdWxkIGNo
-aW1lIGluLiA6KQoKQ2hlZXJzCk1heAoKCk9uIDIwMjQtMDYtMTQgMTY6MTYsIFRob21hcyBTY2ht
-aXR0IHZpYSBHcnViLWRldmVsIHdyb3RlOgo+IEhpLAo+IAo+IG9uIG9jY2FzaW9uIG9mCj4gICBo
-dHRwczovL3NhdmFubmFoLmdudS5vcmcvYnVncy9pbmRleC5waHA/NjU4ODAKPiAgICJoZWFwLWJ1
-ZmZlci1vdmVyZmxvdyBpbiBncnViLW1rcmVzY3VlLmMiCj4gaSB0cnkgdG8gZ2V0IGdydWItbWty
-ZXNjdWUgcnVubmluZyBmcm9tIGdpdC4KPiAKPiBNeSBwcm9ibGVtIGlzIHRoYXQgZ3J1Yl91dGls
-X2dldF9wa2dsaWJkaXIoKSByZXR1cm5zCj4gICAvdXNyL2xvY2FsL2xpYi9ncnViCj4gYW5kIGdy
-dWJfdXRpbF9nZXRfcGtnZGF0YWRpcigpIHJldHVybnMKPiAgIC91c3IvbG9jYWwvc2hhcmUvZ3J1
-Ygo+IHdoaWNoIG9mIGNvdXJzZSBkbyBub3QgY29tZSB3aXRoIGEgRGViaWFuIGluc3RhbGxhdGlv
-bi4KPiBTbyBncnViLW1rcmVzY3VlIHByb2R1Y2VzIG9ubHkgYSB2ZXJ5IHNtYWxsIElTTyB3aXRo
-IG5vIGJvb3QgbHVyZXMgb3IKPiBib290IHByb2dyYW1zLiBRdWl0ZSB1bnJlYWxpc3RpYyBmb3Ig
-dGVzdGluZy4KPiAKPiBJIHdhcyBhYmxlIHRvIG92ZXJjb21lIHRoaXMgb2JzdGFjbGUgYnkKPiAg
-IGxuIC1zIC91c3IvbGliL2dydWIgL3Vzci9sb2NhbC9saWIvZ3J1Ygo+ICAgbG4gLXMgL3Vzci9z
-aGFyZS9ncnViIC91c3IvbG9jYWwvc2hhcmUvZ3J1Ygo+IGJ1dCBpIHVuZGVyc3RhbmQgdGhhdCBu
-b3cgbXkgZ3J1Yi1ta3Jlc2N1ZSBhY3R1YWxseSBjb3BpZXMgdGhlIElTTyBjb250ZW50Cj4gZnJv
-bSB0aGUgRGViaWFuIGluc3RhbGxhdGlvbiBhbmQgbm90IGZyb20gdGhlIGdpdCBjbG9uZS4KPiAK
-PiBUaGUgbWFudWFsCj4gICBodHRwczovL3d3dy5nbnUub3JnL3NvZnR3YXJlL2dydWIvbWFudWFs
-L2dydWItZGV2L2dydWItZGV2Lmh0bWwKPiBkb2VzIG5vdCBnaXZlIG1lIGEgY2x1ZSBob3cgaSB3
-b3VsZCBnZXQgdGhlIC91c3IvbG9jYWwvKi9ncnViCj4gZGlyZWN0b3JpZXMgcG9wdWxhdGVkIHdp
-dGggdGhlIGZpbGVzIG1hZGUgZnJvbSB0aGUgZ2l0IGNsb25lLgo+IEkgZ3Vlc3MgIm1ha2UgaW5z
-dGFsbCIgd291bGQgZG8gaXQgZm9yIG1lLCBidXQgaSBmZWFyIHRoYXQgdGhpcyBkb2VzCj4gdG9v
-IG1hbnkgb3RoZXIgdGhpbmdzIHRvIHRoZSBHUlVCIGluc3RhbGxhdGlvbiBvZiBteSB2YW5pbGxh
-IERlYmlhbi4KPiBJbiBnZW5lcmFsIGkgd291bGQgcHJlZmVyIHRvIGtlZXAgdGhlIGdpdCBmaWxl
-cyBhd2F5IGZyb20gYW55IHN5c3RlbQo+IGRpcmVjdG9yeS4KPiAKPiBTbyB3aGF0IGNhbiBpIGRv
-IHRvIG1ha2UgdGhlIGZpbGVzIGJ1aWx0IGZyb20gZ2l0IGF2YWlsYWJsZSB0bwo+IC4vZ3J1Yi1t
-a3Jlc2N1ZSBidWlsdCBmcm9tIGdpdCwgd2l0aG91dCBmcmFua2Vuc3RlaW5pbmcgbXkgRGViaWFu
-IDEyID8KPiAKPiAKPiBIYXZlIGEgbmljZSBkYXkgOikKPiAKPiBUaG9tYXMKPiAKPiAKPiBfX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwo+IEdydWItZGV2ZWwg
-bWFpbGluZyBsaXN0Cj4gR3J1Yi1kZXZlbEBnbnUub3JnCj4gaHR0cHM6Ly9saXN0cy5nbnUub3Jn
-L21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBn
-bnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+--===============6345247532734035144==
+Content-Type: multipart/alternative; boundary="00000000000010fa6c061adb2f7d"
+
+--00000000000010fa6c061adb2f7d
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Set pkgdatadir environment variable
+
+Le ven. 14 juin 2024, 16:17, Thomas Schmitt via Grub-devel <
+grub-devel@gnu.org> a =C3=A9crit :
+
+> Hi,
+>
+> on occasion of
+>   https://savannah.gnu.org/bugs/index.php?65880
+>   "heap-buffer-overflow in grub-mkrescue.c"
+> i try to get grub-mkrescue running from git.
+>
+> My problem is that grub_util_get_pkglibdir() returns
+>   /usr/local/lib/grub
+> and grub_util_get_pkgdatadir() returns
+>   /usr/local/share/grub
+> which of course do not come with a Debian installation.
+> So grub-mkrescue produces only a very small ISO with no boot lures or
+> boot programs. Quite unrealistic for testing.
+>
+> I was able to overcome this obstacle by
+>   ln -s /usr/lib/grub /usr/local/lib/grub
+>   ln -s /usr/share/grub /usr/local/share/grub
+> but i understand that now my grub-mkrescue actually copies the ISO conten=
+t
+> from the Debian installation and not from the git clone.
+>
+> The manual
+>   https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html
+> does not give me a clue how i would get the /usr/local/*/grub
+> directories populated with the files made from the git clone.
+> I guess "make install" would do it for me, but i fear that this does
+> too many other things to the GRUB installation of my vanilla Debian.
+> In general i would prefer to keep the git files away from any system
+> directory.
+>
+> So what can i do to make the files built from git available to
+> ./grub-mkrescue built from git, without frankensteining my Debian 12 ?
+>
+>
+> Have a nice day :)
+>
+> Thomas
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--00000000000010fa6c061adb2f7d
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Set pkgdatadir environment=C2=A0variable</div><div dir=3D"=
+auto"></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_=
+attr">Le ven. 14 juin 2024, 16:17, Thomas Schmitt via Grub-devel &lt;<a hre=
+f=3D"mailto:grub-devel@gnu.org" target=3D"_blank">grub-devel@gnu.org</a>&gt=
+; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"m=
+argin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left=
+:1ex">Hi,<br>
+<br>
+on occasion of<br>
+=C2=A0 <a href=3D"https://savannah.gnu.org/bugs/index.php?65880" rel=3D"nor=
+eferrer noreferrer" target=3D"_blank">https://savannah.gnu.org/bugs/index.p=
+hp?65880</a><br>
+=C2=A0 &quot;heap-buffer-overflow in grub-mkrescue.c&quot;<br>
+i try to get grub-mkrescue running from git.<br>
+<br>
+My problem is that grub_util_get_pkglibdir() returns<br>
+=C2=A0 /usr/local/lib/grub<br>
+and grub_util_get_pkgdatadir() returns<br>
+=C2=A0 /usr/local/share/grub<br>
+which of course do not come with a Debian installation.<br>
+So grub-mkrescue produces only a very small ISO with no boot lures or<br>
+boot programs. Quite unrealistic for testing.<br>
+<br>
+I was able to overcome this obstacle by<br>
+=C2=A0 ln -s /usr/lib/grub /usr/local/lib/grub<br>
+=C2=A0 ln -s /usr/share/grub /usr/local/share/grub<br>
+but i understand that now my grub-mkrescue actually copies the ISO content<=
+br>
+from the Debian installation and not from the git clone.<br>
+<br>
+The manual<br>
+=C2=A0 <a href=3D"https://www.gnu.org/software/grub/manual/grub-dev/grub-de=
+v.html" rel=3D"noreferrer noreferrer" target=3D"_blank">https://www.gnu.org=
+/software/grub/manual/grub-dev/grub-dev.html</a><br>
+does not give me a clue how i would get the /usr/local/*/grub<br>
+directories populated with the files made from the git clone.<br>
+I guess &quot;make install&quot; would do it for me, but i fear that this d=
+oes<br>
+too many other things to the GRUB installation of my vanilla Debian.<br>
+In general i would prefer to keep the git files away from any system<br>
+directory.<br>
+<br>
+So what can i do to make the files built from git available to<br>
+./grub-mkrescue built from git, without frankensteining my Debian 12 ?<br>
+<br>
+<br>
+Have a nice day :)<br>
+<br>
+Thomas<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer" target=3D"_blank">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
+
+--00000000000010fa6c061adb2f7d--
+
+
+--===============6345247532734035144==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============6345247532734035144==--
+
