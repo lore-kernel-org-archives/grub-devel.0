@@ -4,39 +4,40 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 4A2D7C2BA18
-	for <grub-devel@archiver.kernel.org>; Thu, 20 Jun 2024 11:48:15 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 8CCDAC27C79
+	for <grub-devel@archiver.kernel.org>; Thu, 20 Jun 2024 12:22:33 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sKGGw-0007cv-EQ; Thu, 20 Jun 2024 07:48:10 -0400
+	id 1sKGni-0003OP-Ol; Thu, 20 Jun 2024 08:22:05 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sKGGr-0007aU-D1
- for grub-devel@gnu.org; Thu, 20 Jun 2024 07:48:06 -0400
+ id 1sKGnV-0003NS-Ou
+ for grub-devel@gnu.org; Thu, 20 Jun 2024 08:21:49 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sKGGp-0000YZ-T8
- for grub-devel@gnu.org; Thu, 20 Jun 2024 07:48:05 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:35458 "EHLO
+ id 1sKGnU-0007tC-B8
+ for grub-devel@gnu.org; Thu, 20 Jun 2024 08:21:49 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:35506 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S78674AbkFTLsD (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 20 Jun 2024 13:48:03 +0200
+ id S2228201AbkFTMVo (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 20 Jun 2024 14:21:44 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 20 Jun 2024 13:48:01 +0200
+Date: Thu, 20 Jun 2024 14:21:43 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Vladimir Serbinenko <phcoder@gmail.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 2/2] zfs: Add test for zfs zstd
-Message-ID: <20240620114801.v3vjb6vu4ldz24rc@tomti.i.net-space.pl>
-References: <20240617114409.1686-1-phcoder@gmail.com>
- <20240617114409.1686-2-phcoder@gmail.com>
+To: Yifan Zhao <zhaoyifan@sjtu.edu.cn>
+Cc: development@efficientek.com, hsiangkao@linux.alibaba.com,
+ phcoder@gmail.com, dja@axtens.net, zhangboyang.id@gmail.com,
+ daniel.kiper@oracle.com, grub-devel@gnu.org
+Subject: Re: [PATCH] fs/erofs: Fix EROFS label tests in grub-fs-tester
+Message-ID: <20240620122143.gvgu3t7admtsx2r3@tomti.i.net-space.pl>
+References: <20240612072841.2815411-1-zhaoyifan@sjtu.edu.cn>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20240617114409.1686-2-phcoder@gmail.com>
+In-Reply-To: <20240612072841.2815411-1-zhaoyifan@sjtu.edu.cn>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -63,9 +64,12 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBKdW4gMTcsIDIwMjQgYXQgMDI6NDQ6MDlQTSArMDMwMCwgVmxhZGltaXIgU2VyYmlu
-ZW5rbyB3cm90ZToKPiBTaWduZWQtb2ZmLWJ5OiBWbGFkaW1pciBTZXJiaW5lbmtvIDxwaGNvZGVy
-QGdtYWlsLmNvbT4KClJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFj
-bGUuY29tPgoKRGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6
-Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+T24gV2VkLCBKdW4gMTIsIDIwMjQgYXQgMDM6Mjg6NDFQTSArMDgwMCwgWWlmYW4gWmhhbyB3cm90
+ZToKPiBta2ZzLmVyb2ZzIHdpdGggdmVyc2lvbiA8IDEuNiBkb2VzIG5vdCBzdXBwb3J0IHRoZSAt
+TCBvcHRpb24uCj4gTGV0J3MgZGV0ZWN0IHRoZSB2ZXJzaW9uIG9mIG1rZnMuZXJvZnMgYW5kIHNr
+aXAgdGhlIGxhYmVsIHRlc3RzCj4gaWYgaXQgaXMgbm90IHN1cHBvcnRlZC4KPgo+IFNpZ25lZC1v
+ZmYtYnk6IFlpZmFuIFpoYW8gPHpoYW95aWZhbkBzanR1LmVkdS5jbj4KClJldmlld2VkLWJ5OiBE
+YW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFjbGUuY29tPgoKRGFuaWVsCgpfX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcg
+bGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlz
+dGluZm8vZ3J1Yi1kZXZlbAo=
