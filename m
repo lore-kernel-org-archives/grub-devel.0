@@ -4,38 +4,39 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id E600EC27C79
-	for <grub-devel@archiver.kernel.org>; Thu, 20 Jun 2024 11:48:00 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 4A2D7C2BA18
+	for <grub-devel@archiver.kernel.org>; Thu, 20 Jun 2024 11:48:15 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sKGGT-0007TE-G7; Thu, 20 Jun 2024 07:47:41 -0400
+	id 1sKGGw-0007cv-EQ; Thu, 20 Jun 2024 07:48:10 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sKGGQ-0007Ss-Cq
- for grub-devel@gnu.org; Thu, 20 Jun 2024 07:47:39 -0400
+ id 1sKGGr-0007aU-D1
+ for grub-devel@gnu.org; Thu, 20 Jun 2024 07:48:06 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sKGGP-0000YZ-27
- for grub-devel@gnu.org; Thu, 20 Jun 2024 07:47:38 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:35456 "EHLO
+ id 1sKGGp-0000YZ-T8
+ for grub-devel@gnu.org; Thu, 20 Jun 2024 07:48:05 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:35458 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S78674AbkFTLrg (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 20 Jun 2024 13:47:36 +0200
+ id S78674AbkFTLsD (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 20 Jun 2024 13:48:03 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 20 Jun 2024 13:47:35 +0200
+Date: Thu, 20 Jun 2024 13:48:01 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Vladimir Serbinenko <phcoder@gmail.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 1/2] zfs: Support zstd compression
-Message-ID: <20240620114735.lerr4a2nn2ncrrpj@tomti.i.net-space.pl>
+Subject: Re: [PATCH 2/2] zfs: Add test for zfs zstd
+Message-ID: <20240620114801.v3vjb6vu4ldz24rc@tomti.i.net-space.pl>
 References: <20240617114409.1686-1-phcoder@gmail.com>
+ <20240617114409.1686-2-phcoder@gmail.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20240617114409.1686-1-phcoder@gmail.com>
+In-Reply-To: <20240617114409.1686-2-phcoder@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -62,7 +63,7 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBKdW4gMTcsIDIwMjQgYXQgMDI6NDQ6MDhQTSArMDMwMCwgVmxhZGltaXIgU2VyYmlu
+T24gTW9uLCBKdW4gMTcsIDIwMjQgYXQgMDI6NDQ6MDlQTSArMDMwMCwgVmxhZGltaXIgU2VyYmlu
 ZW5rbyB3cm90ZToKPiBTaWduZWQtb2ZmLWJ5OiBWbGFkaW1pciBTZXJiaW5lbmtvIDxwaGNvZGVy
 QGdtYWlsLmNvbT4KClJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFj
 bGUuY29tPgoKRGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
