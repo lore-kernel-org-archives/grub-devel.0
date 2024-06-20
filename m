@@ -4,38 +4,39 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id B1AE4C27C79
-	for <grub-devel@archiver.kernel.org>; Thu, 20 Jun 2024 11:44:05 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 06516C27C79
+	for <grub-devel@archiver.kernel.org>; Thu, 20 Jun 2024 11:44:30 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sKGCh-0006Rb-Sn; Thu, 20 Jun 2024 07:43:47 -0400
+	id 1sKGDM-0006jG-8S; Thu, 20 Jun 2024 07:44:28 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sKGCg-0006R8-5I
- for grub-devel@gnu.org; Thu, 20 Jun 2024 07:43:46 -0400
+ id 1sKGDK-0006eN-NM
+ for grub-devel@gnu.org; Thu, 20 Jun 2024 07:44:26 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sKGCe-0000YZ-QF
- for grub-devel@gnu.org; Thu, 20 Jun 2024 07:43:45 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:35448 "EHLO
+ id 1sKGDJ-0000YZ-2f
+ for grub-devel@gnu.org; Thu, 20 Jun 2024 07:44:26 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:35450 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S78673AbkFTLnm (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 20 Jun 2024 13:43:42 +0200
+ id S1112830AbkFTLoY (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 20 Jun 2024 13:44:24 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 20 Jun 2024 13:43:41 +0200
+Date: Thu, 20 Jun 2024 13:44:23 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Vladimir Serbinenko <phcoder@gmail.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 1/2] cryptodisk: Fix translatable message
-Message-ID: <20240620114341.zaguwzb6auf3hzsg@tomti.i.net-space.pl>
+Subject: Re: [PATCH 2/2] emu/linux: Fix determination of program name
+Message-ID: <20240620114423.7ngyqhmyfhsibbwg@tomti.i.net-space.pl>
 References: <20240617125631.10861-1-phcoder@gmail.com>
+ <20240617125631.10861-2-phcoder@gmail.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20240617125631.10861-1-phcoder@gmail.com>
+In-Reply-To: <20240617125631.10861-2-phcoder@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -62,10 +63,12 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBKdW4gMTcsIDIwMjQgYXQgMDM6NTY6MzBQTSArMDMwMCwgVmxhZGltaXIgU2VyYmlu
-ZW5rbyB3cm90ZToKPiBGaXhlcyBidWcgIzY0NDA4Lgo+IFNpZ25lZC1vZmYtYnk6IFZsYWRpbWly
-IFNlcmJpbmVua28gPHBoY29kZXJAZ21haWwuY29tPgoKUmV2aWV3ZWQtYnk6IERhbmllbCBLaXBl
-ciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWIt
-ZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnVi
-LWRldmVsCg==
+T24gTW9uLCBKdW4gMTcsIDIwMjQgYXQgMDM6NTY6MzFQTSArMDMwMCwgVmxhZGltaXIgU2VyYmlu
+ZW5rbyB3cm90ZToKPiBDdXJyZW50IGNvZGUgd29ya3Mgb25seSBpZiBwYWNrYWdlIG1hdGNoZXMg
+YmluYXJ5IG5hbWUgdHJhbnNmb3JtYXRpb24gcnVsZXMuCj4gSXQncyBvZnRlbiB0cnVlIGJ1dCBp
+cyBubyB3YXogZ3VhcmFudGVlZAo+Cj4gRml4ZXMgYnVnICM2NDQxMAo+Cj4gU2lnbmVkLW9mZi1i
+eTogVmxhZGltaXIgU2VyYmluZW5rbyA8cGhjb2RlckBnbWFpbC5jb20+CgpSZXZpZXdlZC1ieTog
+RGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3JhY2xlLmNvbT4KCkRhbmllbAoKX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5n
+IGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xp
+c3RpbmZvL2dydWItZGV2ZWwK
