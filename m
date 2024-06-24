@@ -4,41 +4,41 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 476EEC2BD09
-	for <grub-devel@archiver.kernel.org>; Mon, 24 Jun 2024 15:56:35 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 13E6CC2BD09
+	for <grub-devel@archiver.kernel.org>; Mon, 24 Jun 2024 15:58:18 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sLm3R-0005AF-DM; Mon, 24 Jun 2024 11:56:29 -0400
+	id 1sLm4t-0005nF-9Y; Mon, 24 Jun 2024 11:57:59 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sLm3O-00059P-Vs
- for grub-devel@gnu.org; Mon, 24 Jun 2024 11:56:27 -0400
+ id 1sLm4r-0005mn-Ly
+ for grub-devel@gnu.org; Mon, 24 Jun 2024 11:57:57 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sLm3N-0005HC-G1
- for grub-devel@gnu.org; Mon, 24 Jun 2024 11:56:26 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:42494 "EHLO
+ id 1sLm4q-0005HC-92
+ for grub-devel@gnu.org; Mon, 24 Jun 2024 11:57:57 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:42496 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2232962AbkFXP4Y (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 24 Jun 2024 17:56:24 +0200
+ id S2232981AbkFXP5z (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 24 Jun 2024 17:57:55 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 24 Jun 2024 17:56:23 +0200
+Date: Mon, 24 Jun 2024 17:57:54 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Mate Kukri <mate.kukri@canonical.com>
 Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
  Jan Setje-Eilers <jan.setjeeilers@oracle.com>
-Subject: Re: [PATCH v4 02/10] modules: strip .llvm_addrsig sections and
- similar.
-Message-ID: <20240624155623.gjcpwnirns4ashyw@tomti.i.net-space.pl>
+Subject: Re: [PATCH v4 03/10] modules: Don't allocate space for non-allocable
+ sections.
+Message-ID: <20240624155754.yhju532m6tdumv7s@tomti.i.net-space.pl>
 References: <20240612155713.2195958-1-mate.kukri@canonical.com>
- <20240612155713.2195958-3-mate.kukri@canonical.com>
+ <20240612155713.2195958-4-mate.kukri@canonical.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20240612155713.2195958-3-mate.kukri@canonical.com>
+In-Reply-To: <20240612155713.2195958-4-mate.kukri@canonical.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -65,20 +65,22 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gV2VkLCBKdW4gMTIsIDIwMjQgYXQgMDQ6NTc6MDVQTSArMDEwMCwgTWF0ZSBLdWtyaSB3cm90
+T24gV2VkLCBKdW4gMTIsIDIwMjQgYXQgMDQ6NTc6MDZQTSArMDEwMCwgTWF0ZSBLdWtyaSB3cm90
 ZToKPiBGcm9tOiBQZXRlciBKb25lcyA8cGpvbmVzQHJlZGhhdC5jb20+Cj4KPiBDdXJyZW50bHkg
-Z3J1YiBtb2R1bGVzIGJ1aWx0IHdpdGggY2xhbmcgb3IgZ2NjIGhhdmUgc2V2ZXJhbCBzZWN0aW9u
-cwo+IHdoaWNoIHdlIGRvbid0IGFjdHVhbGx5IG5lZWQgb3Igc3VwcG9ydC4KPgo+IFdlIGFscmVh
-ZHkgaGF2ZSBhIGxpc3Qgb2Ygc2VjdGlvbiB0byBza2lwIGluIGdlbm1vZC5zaCwgYW5kIHRoaXMg
-cGF0Y2gKPiBhZGRzIHRoZSBmb2xsb3dpbmcgc2VjdGlvbnMgdG8gdGhhdCBsaXN0IChhcyB3ZWxs
-IGFzIGEgZmV3IG5ld2xpbmVzKToKPgo+IC5ub3RlLmdudS5wcm9wZXJ0eQo+IC5sbHZtKgo+Cj4g
-Tm90ZSB0aGF0IHRoZSBnbG9iIHRoZXJlIHdvbid0IHdvcmsgd2l0aG91dCBhIG5ldyBlbm91Z2gg
-bGlua2VyLCBidXQgdGhlCj4gZmFpbHVyZSBpcyBqdXN0IHJldmVyc2lvbiB0byB0aGUgc3RhdHVz
-IHF1bywgc28gdGhhdCdzIG5vdCBhIGJpZyBwcm9ibGVtLgo+Cj4gU2lnbmVkLW9mZi1ieTogUGV0
-ZXIgSm9uZXMgPHBqb25lc0ByZWRoYXQuY29tPgo+IFNpZ25lZC1vZmYtYnk6IEphbiBTZXRqZS1F
-aWxlcnMgPGphbi5zZXRqZWVpbGVyc0BvcmFjbGUuY29tPgo+IFNpZ25lZC1vZmYtYnk6IE1hdGUg
-S3VrcmkgPG1hdGUua3VrcmlAY2Fub25pY2FsLmNvbT4KPiBSZXZpZXdlZC1CeTogVmxhZGltaXIg
-U2VyYmluZW5rbwoKUmV2aWV3ZWQtYnk6IERhbmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNs
-ZS5jb20+CgpEYW5pZWwKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczov
-L2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+d2hlbiBsb2FkaW5nIGdydWIgbW9kdWxlcywgd2UgYWxsb2NhdGUgc3BhY2UgZm9yIGFsbCBzZWN0
+aW9ucywKPiBpbmNsdWRpbmcgdGhvc2Ugd2l0aG91dCBTSEZfQUxMT0Mgc2V0LiAgV2UgdGhlbiBj
+b3B5IHRoZSBzZWN0aW9ucyB0aGF0Cj4gL2RvLyBoYXZlIFNIRl9BTExPQyBzZXQgaW50byB0aGUg
+YWxsb2NhdGVkIG1lbW9yeSwgbGVhdmluZyBzb21lIG9mIG91cgo+IGFsbG9jYXRpb24gdW50b3Vj
+aGVkIGZvcmV2ZXIuICBBZGRpdGlvbmFsbHksIG9uIHBsYXRmb3JtcyB3aXRoIEdPVAo+IGZpeHVw
+cyBhbmQgdHJhbXBvbGluZXMsIHdlIGN1cnJlbnRseSBjb21wdXRlIGFsaWdubWVudCByb3VuZC11
+cHMgZm9yIHRoZQo+IHNlY3Rpb25zIGFuZCBzZWN0aW9ucyB3aXRoIHNoX3NpemUgPSAwLgo+Cj4g
+VGhpcyBwYXRjaCByZW1vdmVzIHRoZSBleHRyYSBzcGFjZSBmcm9tIHRoZSBhbGxvY2F0aW9uIGNv
+bXB1dGF0aW9uLCBhbmQKPiBtYWtlcyB0aGUgYWxsb2NhdGlvbiBjb21wdXRhdGlvbiBsb29wIHNr
+aXAgZW1wdHkgc2VjdGlvbnMgYXMgdGhlIGxvYWRpbmcKPiBsb29wIGRvZXMuCj4KPiBTaWduZWQt
+b2ZmLWJ5OiBQZXRlciBKb25lcyA8cGpvbmVzQHJlZGhhdC5jb20+Cj4gU2lnbmVkLW9mZi1ieTog
+SmFuIFNldGplLUVpbGVycyA8amFuLnNldGplZWlsZXJzQG9yYWNsZS5jb20+Cj4gU2lnbmVkLW9m
+Zi1ieTogTWF0ZSBLdWtyaSA8bWF0ZS5rdWtyaUBjYW5vbmljYWwuY29tPgo+IFJldmlld2VkLUJ5
+OiBWbGFkaW1pciBTZXJiaW5lbmtvCgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwu
+a2lwZXJAb3JhY2xlLmNvbT4KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUu
+b3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
