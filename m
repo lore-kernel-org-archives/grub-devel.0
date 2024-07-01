@@ -4,63 +4,61 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 740EEC2BD09
-	for <grub-devel@archiver.kernel.org>; Mon,  1 Jul 2024 15:38:34 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 3AA09C2BD09
+	for <grub-devel@archiver.kernel.org>; Mon,  1 Jul 2024 18:21:09 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sOJ6P-0001Wj-03; Mon, 01 Jul 2024 11:38:01 -0400
+	id 1sOLdq-0004e8-1k; Mon, 01 Jul 2024 14:20:42 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1sOJ6L-0001WK-RI
- for grub-devel@gnu.org; Mon, 01 Jul 2024 11:37:57 -0400
-Received: from mout.gmx.net ([212.227.17.22])
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1sOLdm-0004dZ-D0
+ for grub-devel@gnu.org; Mon, 01 Jul 2024 14:20:38 -0400
+Received: from mout.gmx.net ([212.227.15.18])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1sOJ6J-0003KG-Qe
- for grub-devel@gnu.org; Mon, 01 Jul 2024 11:37:57 -0400
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1sOLdk-0000WA-BR
+ for grub-devel@gnu.org; Mon, 01 Jul 2024 14:20:38 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
- s=s31663417; t=1719848273; x=1720453073; i=scdbackup@gmx.net;
- bh=WkyFiprneQgxFOlRKFFTxaO9hHk0MZDdVaNbg8JzPO4=;
- h=X-UI-Sender-Class:Date:From:To:Subject:Content-Type:
- Content-Transfer-Encoding:References:In-Reply-To:Message-Id:cc:
+ s=s31663417; t=1719858032; x=1720462832; i=scdbackup@gmx.net;
+ bh=LDmdsHm+XkkEddW9oAS9jgD6lPViaJ3h3bJvzsUP2fA=;
+ h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-Id:
+ MIME-Version:Content-Transfer-Encoding:cc:
  content-transfer-encoding:content-type:date:from:message-id:
  mime-version:reply-to:subject:to;
- b=FwbvSj0pI4PohPTmYkTDbrdxIjmSGfGdcs9DslQX3MeUMoyTCxjw0rgpzakoR+X/
- nfia9T/xlT5eMRBRJZXRwuMw+cONJf2jxLqrleBS+s91QNTmG5txQl9FfsRRrWR+T
- JO1wYiKUnTyyG4TrWNWwFlxDoiN9tm6t7MLOqNiHOaQMuCB5chDVmmwLopMaTxLa/
- 7ZYjOFjSzHDxVSiFpqVLQlEfY3N1RaJuMXfEpuK4sJFsx1iElx57WDyWHCcguIVPX
- FlE0uEGNbwBduVyHL6w8Yd11kDuVyJt3SYJfva1PesFax3OAZ6nGNa7d08WKQL6EO
- G/0Fnit41ovxa+RsKg==
+ b=Z5u3asce5OZHeTxl5fGzczWweMSzmVYI+6CGbQNGktaUEUcL50GZCSlX/XCCRlaa
+ eIHSGtdxtXb8UXuI3OXp1vkYYDMs6EkaxD+1TJkApV7EIAEVU+EG0XLBbV+VLcwnw
+ Q3fkEynpq3+y7vd/51Z5BIP03DZDucjIywGQHZBNBSbbANttKuuoq0kGChji8byfb
+ hazzSSzRJM2Rb6mNmLSqDvlkxlCY7rKUFapHl0ouoyMk2jSZwQUw6mFhVgolYeNbQ
+ g9xKe6zcsw6OGVSFYSnZam6M6CJ/i2aS5zb8rDnMnktHrUtP23YvGHpzHgB+/ElGe
+ Bf6sO3k8NRvcfnmujA==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from scdbackup.webframe.org ([91.8.161.246]) by mail.gmx.net
- (mrgmx104 [212.227.17.168]) with ESMTPSA (Nemesis) id
- 1MirjY-1ruU7h136S-00hoGc for <grub-devel@gnu.org>; Mon, 01 Jul 2024 17:37:53
- +0200
-Date: Mon, 01 Jul 2024 17:39:11 +0200
+Received: from ts7.local ([91.8.161.246]) by mail.gmx.net (mrgmx004
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MHG8g-1sbUmG3R3Y-00F6YZ; Mon, 01
+ Jul 2024 20:20:32 +0200
 To: grub-devel@gnu.org
-Subject: Re: How to test grub_iso9660_uuid from userland ?
-References: <CAEaD8JOfVEtXB4nzp9yC7e=wqqFgYjY9kDjGCieXy2vvjAUmUg@mail.gmail.com>
-In-Reply-To: <CAEaD8JOfVEtXB4nzp9yC7e=wqqFgYjY9kDjGCieXy2vvjAUmUg@mail.gmail.com>
-Message-Id: <334304604835303244@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:pW5dQFLrLD1Vb7Nb9+oLp9+kv3GBHSxM1ukGecQZdPyivWUIhYV
- BWUPkZf04cqwNG7ossgBhIeMVmyYGJIN8xr5Sjp21tRjHoyNAuvTZpZF77A1Qa+sg8Z1LIY
- sdbUT1eUhlQMqKQQVUMbiq2U0HQcl4ImDcA2AjCa7hk6zvb4oKdX99yaKW93bwiuwrypcZY
- IlHdNyfuyYk4S7CNJ5tVg==
-UI-OutboundReport: notjunk:1;M01:P0:+CORcp1bhPw=;EDT+cEsfri/3PFpzErZ030aqs1c
- N3oFpzJ/y1uc14m/3A7XvD6faCo3/C5w511CGvj7TjDy+sNfOcC5FwsBWea3qI3WLwLobcPGg
- XiWLX0/zuSfpHMvCjNLDUEC/rjk5ybDHrYo8+cucSQXi4uPCNhC08yynIiSJUKCFpDXiH/d2v
- ZeoAcGhPZqEdGjTiq7lq+ChWfETbqN0O46nRe9/4qdAGg190WOihSOmIWYIqNEk4jGkRi20Oo
- CnBbe6YPa7pDLicB9vxewQK58uMRho6HeiMRx1FcuqPDLpillM7WN7ch20hs4ukq3CyGBj+lp
- 3Pk8aYHGPvatne5VKfQwqnC3HEF4lZjGxxCG4IsNdhAWFzevsaG0K/LXspsTPm0b8S636Ocwh
- EON81MnTq8h1+YD3SJB0jmb+v/Sj8aBcJf9F2Th4tD+5+dllZ1sDkfvRGqeE5raVld7LRH72D
- s3ve1jt6em1c9af9j80TE4+lsV/uBnIe1eiZ1gvG2NCORq8GOtGnYyGXp4I4piFBnFOMhmh0R
- OT0SAKRk4u7ma3Sseb8BGDbEC3gkYJV6J5dU25/MB+32czNmuiB0LFvWbzevyDXMOXfyGG5HE
- LzhZxDKGzcMb+JmdReA11aSXwl3cHe5ieT2ioWACMduzmAdwJYZUTBX82ZS6G+6XhkDjrcfwr
- I9M6vK6QIBH+n0SzyJK2QTeIV5R0vGDQQ51MVlV3/+FzIoEtg2ktVpQAbfon+g6jpAXB77UmQ
- tvh8a/iZoJZRTz3lIIJbVP5mBmx7u1uJYU3vYiRXcCHq07XuzhyGVWvHAevr7Gn2UIiwVPF8M
- C0Rh8bcKvMZFNlWt0vgJIpKPxtKnG3/9OojJiFdLJy0Rx1k2G57IyyMLBTxTBjs/fv2/zSdrV
- Y2CW2s7gp8/ttSWxZB6vACIexvG93Qk9+Y+s=
-Received-SPF: pass client-ip=212.227.17.22; envelope-from=scdbackup@gmx.net;
+Subject: [PATCH] fs/iso9660.c: Correct error message for missing UUID
+Date: Mon,  1 Jul 2024 20:20:13 +0200
+Message-Id: <20240701182014.183541-1-scdbackup@gmx.net>
+X-Mailer: git-send-email 2.39.2
+MIME-Version: 1.0
+X-Provags-ID: V03:K1:DfFIOih51HuNXi+ihHCkd1t5EUHO93PFvYQXm+0XoFZ57ZpZWTV
+ pZV0dR2Jdxf4Yg+708pzbHfxME4930O57fEutrOq9++H196UeumqIejbx+U6htmygroPiLX
+ yk0np9NdG2g2MpO4kbAiBpJ2JGao3w29u8Ok0nsxASCFySfN9NMmao6Ti1ZVSqzW9iW4GeO
+ Bpm5beEZkpxjzmkGTtjrA==
+UI-OutboundReport: notjunk:1;M01:P0:/kgzrWYc828=;8AYyuObLlgKkJIF05xwFZquMhd9
+ nIts16y6IIi7mw4kuaQoUi6mm5v8mQs0nlxhHMyHjKBolvC2XPDXb7Nds9AQG8x2yul6jTegw
+ b+EMLGL0pi/Nz9tEaFf/rD9CT090j2MjpetU2Xdu1Mj4qpj1lf9EMwebrUyUog22LANS+hSVv
+ iTxrbFYCS4zHea8m5aKOnLbH7NH87ITln9ymx6/DwfSy5Bj4zcrRqjHpSGOK2hRMWSWYdZyZ+
+ n0lSB9+VIwbzpZO7BEP9Hn4+PedhEWy4P/ZGCwUz5pnRiq/mzVwlW2AlPnQIi8wILT+OX6CJV
+ UdNpw5MKtZipbe4Ikku0mEJSfRYmXZ1UL+g6TbDhLEQFvnKMYdtqsWZhP0tUbusgYmEl3ik9h
+ k6IbVfpq6XjbanoAkzhAtVI8Jp+Xt20fPKeZFUdSN9eEnY60wAXcTFhQMQhc1YtSHWaTgNipJ
+ GnxfY1H8PUV2aLEzuzDGLPB3YqgrUAHjq0qtnUY0adglP7x8yflAhzlBU1CLUO67zWFQtla2l
+ w5ZOuY9bP1rI8FlkubBaNhXBasg//VRfNIXs3zfd36n80PVHimQZhpdW/OzcxBCVLWuOzA2Yk
+ NfDYDXdJRu5l+zqn/9qYCdHCWueYCJZ2JxMgKxLje8jDVILd/SBiGeYt49NLXquGnGTbbvT/4
+ WNqb3mjFULa72pLX3mtCrfJlxJQgl8+leUW40adqgfKpRuovVahH2X3SnlW+Xf+1ghtHGpPm9
+ PlEq82YNnKyDkZp/qHhTMdAZYTrdCr9MwiysAzyjYGTC60oDt+5WkGwhxNB+YFVK5Ja5qXFWK
+ 9H+3molL47BmmTZAVZ9OURqg9Qnq4IJD7qurYyAVZZRiw=
+Received-SPF: pass client-ip=212.227.15.18; envelope-from=scdbackup@gmx.net;
  helo=mout.gmx.net
 X-Spam_score_int: -27
 X-Spam_score: -2.8
@@ -84,45 +82,29 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 From: Thomas Schmitt via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Thomas Schmitt <scdbackup@gmx.net>
-MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-SGksCgp0aGUgcXVlc3Rpb24gaXMgbm93OgoKSXMgaXQgd29ydGggdG8gY29ycmVjdCBhbiBlcnJv
-ciB0ZXh0IHdoaWNoIGkgY2Fubm90IGdldCB0byBzaG93IHVwID8KCgpWbGFkaW1pciAncGhjb2Rl
-cicgU2VyYmluZW5rbyB3cm90ZToKPiBncnViLWZzdGVzdCBJTUFHRSBscyAtLSAtbAoKICAkIGd1
-bnppcCA8dGVzdHMvaXNvOTY2MF9lYXJseV9jZS5pc28uZ3ogPi90bXAvaXNvOTY2MF9lYXJseV9j
-ZS5pc28KICAkIC4vZ3J1Yi1mc3Rlc3QgL3RtcC9pc285NjYwX2Vhcmx5X2NlLmlzbyBscyAtLSAt
-bAogIC4uLgogIERldmljZSBsb29wMDogRmlsZXN5c3RlbSB0eXBlIGlzbzk2NjAgLSBMYWJlbCBg
-SVNPSU1BR0UnIC0KICBMYXN0IG1vZGlmaWNhdGlvbiB0aW1lIDIwMjMtMDMtMDQgMTY6Mjg6MzUg
-U2F0dXJkYXksCiAgVVVJRCAyMDIzLTAzLTA0LTE2LTI4LTM1LTAwIC0gU2VjdG9yIHNpemUgNTEy
-QiAtIFRvdGFsIHNpemUgNjhLaUIKICAuLi4KCk5vdyB6ZXJvaXppbmcgdGhlIG1vZGlmaWNhdGlv
-biBkYXRlIChvZmZzZXQgODMwIGluIFBWRCBhdCBvZmZzZXQgMzI3NjgpOgoKICAkIGRkIGlmPS9k
-ZXYvemVybyBvZj0vdG1wL2lzbzk2NjBfZWFybHlfY2UuaXNvIGNvbnY9bm90cnVuYyBicz0xIGNv
-dW50PTE3IHNlZWs9MzM1OTgKCiAgJCAuL2dydWItZnN0ZXN0IC90bXAvaXNvOTY2MF9lYXJseV9j
-ZS5pc28gbHMgLS0gLWwKICAuLi4KICBEZXZpY2UgbG9vcDA6IEZpbGVzeXN0ZW0gdHlwZSBpc285
-NjYwIC0gTGFiZWwgYElTT0lNQUdFJyAtCiAgU2VjdG9yIHNpemUgNTEyQiAtIFRvdGFsIHNpemUg
-NjhLaUIKICAuLi4KICAkCgpXZWxsLCBpdCBkaWQgbm90IGNyYXNoIGFuZCB0aGVyZSBpcyBubyBV
-VUlELiBCdXQgaSBkb24ndCBzZWUgdGhlIGVycm9yCm1lc3NhZ2UgZWl0aGVyLgoKU3dpdGNoaW5n
-IHRvIHRoZSBicmFuY2ggd2l0aCBteSBwcm9wb3NlZCBlcnJvciB0ZXh0IGltcHJvdmVtZW50cyBv
-ZgpncnViLWZzdGVzdCAuLi4KU3RpbGwgbm90aGluZyB0byBzZWUuIE9idmlvdXNseSBncnViX2Vy
-cm5vIGlzIG5vdCBzZXQgYWZ0ZXIgZnVuY3Rpb24KZXhlY3V0ZV9jb21tYW5kIG9mIGdydWItZnN0
-ZXN0LmMuCgpJIGNoZWNrZWQgdGhhdCBhIGJhZCBJU08gc3RpbGwgY2F1c2VzIGEgdmlzaWJsZSBl
-cnJvciBtZXNzYWdlCgogICQgL2dydWItZnN0ZXN0IC90bXAvaXNvOTY2MF9jZV9sb29wMi5pc28g
-bHMgLyAtLSAtbAogIGxzIDogR1JVQiBlcnJvciA5IHdpdGggbWVzc2FnZSAnc3VzcGVjdGluZyBl
-bmRsZXNzIENFIGxvb3AnCiAgLi9ncnViLWZzdGVzdDogZXJyb3I6IGVuY291bnRlcmVkIDEgZXJy
-b3IgZHVyaW5nIGNvbW1hbmQgZXhlY3V0aW9uLgogICQKCkkgYWxzbyB6ZXJvaXplZCBjcmVhdGlv
-biBkYXRlIGF0IG9mZnNldCAzMjc2OCs4MTMgb2YgdGhlIG9yaWdpbmFsIElTTyBhbmQKdmVyaWZp
-ZWQgdGhhdCBncnViLWZzdGVzdCBzdGlsbCBzaG93cyBhbiBVVUlELgpTbyB0aGUgb25seSB0aGlu
-ZyBpIGNvdWxkIHByb3ZlIGJ5IG15IHRlc3QgcnVuIGlzIHRoYXQgaW5kZWVkIEdSVUIgZGVwZW5k
-cwpvbiBJU08gOTY2MCBtb2RpZmljYXRpb24gdGltZSBmb3IgaXRzIFVVSUQgcHJvZHVjdGlvbi4K
-CkkgZmFpbGVkIHRvIGhhY2sgdGhlIGZ1bmN0aW9uIGdydWJfZXJyb3IgaW4gZ3J1Yi1jb3JlL2tl
-cm4vZXJyLmMgc28gdGhhdAppdCBzaG93cyBncnViX2Vycm1zZyB0byBtZS4gTmVpdGhlciBmcHJp
-bnRmKDMpIG5vciB3cml0ZSgyKSBzZWVtIGluIHJlYWNoLgpUaGUgYXR0ZW1wdCB0byAjaW5jbHVk
-ZSAvdXNyL2luY2x1ZGUvc3RkaW8uaCBvciAvdXNyL2luY2x1ZGUvdW5pc3RkLmgKZmFpbHMgd2l0
-aCBub3QgZm91bmQgc3ViLWhlYWRlciBmaWxlcy4KCgpIYXZlIGEgbmljZSBkYXkgOikKClRob21h
-cwoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWIt
-ZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5v
-cmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+VGhlIFVVSUQgZW1pdHRlZCBieSBmdW5jdGlvbiBncnViX2lzbzk2NjBfdXVpZCBpcyBkZXJpdmVk
+IGZyb20gdGhlCklTTyA5NjYwIFByaW1hcnkgVm9sdW1lIERlc2NyaXB0b3IgZmllbGQgIlZvbHVt
+ZSBNb2RpZmljYXRpb24gRGF0ZSBhbmQKVGltZSIuIEJ1dCB0aGUgZXJyb3IgbWVzc2FnZSBhYm91
+dCBwb3NzaWJsZSBpbnZhbGlkIGNvbnRlbnQgb2YgdGhpcwpmaWVsZCB0YWxrcyBvZiAiY3JlYXRp
+b24gZGF0ZSIgcmF0aGVyIHRoYW4gb2YgIm1vZGlmaWNhdGlvbiBkYXRlIi4KClNpZ25lZC1vZmYt
+Ynk6IFRob21hcyBTY2htaXR0IDxzY2RiYWNrdXBAZ214Lm5ldD4KLS0tCiBncnViLWNvcmUvZnMv
+aXNvOTY2MC5jIHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0
+aW9uKC0pCgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2ZzL2lzbzk2NjAuYyBiL2dydWItY29yZS9m
+cy9pc285NjYwLmMKaW5kZXggOGMzNDhiNTlhLi5hNDBjMGZjMGUgMTAwNjQ0Ci0tLSBhL2dydWIt
+Y29yZS9mcy9pc285NjYwLmMKKysrIGIvZ3J1Yi1jb3JlL2ZzL2lzbzk2NjAuYwpAQCAtMTE2Niw3
+ICsxMTY2LDcgQEAgZ3J1Yl9pc285NjYwX3V1aWQgKGdydWJfZGV2aWNlX3QgZGV2aWNlLCBjaGFy
+ICoqdXVpZCkKIAkgICYmICEgZGF0YS0+dm9sZGVzYy5tb2RpZmllZC5zZWNvbmRbMF0gJiYgISBk
+YXRhLT52b2xkZXNjLm1vZGlmaWVkLnNlY29uZFsxXQogCSAgJiYgISBkYXRhLT52b2xkZXNjLm1v
+ZGlmaWVkLmh1bmRyZWR0aFswXSAmJiAhIGRhdGEtPnZvbGRlc2MubW9kaWZpZWQuaHVuZHJlZHRo
+WzFdKQogCXsKLQkgIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9OVU1CRVIsICJubyBjcmVhdGlv
+biBkYXRlIGluIGZpbGVzeXN0ZW0gdG8gZ2VuZXJhdGUgVVVJRCIpOworCSAgZ3J1Yl9lcnJvciAo
+R1JVQl9FUlJfQkFEX05VTUJFUiwgIm5vIG1vZGlmaWNhdGlvbiBkYXRlIGluIGZpbGVzeXN0ZW0g
+dG8gZ2VuZXJhdGUgVVVJRCIpOwogCSAgKnV1aWQgPSBOVUxMOwogCX0KICAgICAgIGVsc2UKLS0K
+Mi4zOS4yCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18K
+R3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMu
+Z251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
