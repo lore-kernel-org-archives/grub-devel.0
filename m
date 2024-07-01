@@ -4,61 +4,63 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 3AA09C2BD09
-	for <grub-devel@archiver.kernel.org>; Mon,  1 Jul 2024 18:21:09 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id BBDEEC3065A
+	for <grub-devel@archiver.kernel.org>; Mon,  1 Jul 2024 18:21:10 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sOLdq-0004e8-1k; Mon, 01 Jul 2024 14:20:42 -0400
+	id 1sOLdy-0004fJ-9A; Mon, 01 Jul 2024 14:20:50 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1sOLdm-0004dZ-D0
- for grub-devel@gnu.org; Mon, 01 Jul 2024 14:20:38 -0400
-Received: from mout.gmx.net ([212.227.15.18])
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1sOLdw-0004f6-UJ
+ for grub-devel@gnu.org; Mon, 01 Jul 2024 14:20:48 -0400
+Received: from mout.gmx.net ([212.227.15.19])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1sOLdk-0000WA-BR
- for grub-devel@gnu.org; Mon, 01 Jul 2024 14:20:38 -0400
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1sOLdv-0000X9-Cq
+ for grub-devel@gnu.org; Mon, 01 Jul 2024 14:20:48 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
- s=s31663417; t=1719858032; x=1720462832; i=scdbackup@gmx.net;
+ s=s31663417; t=1719858045; x=1720462845; i=scdbackup@gmx.net;
  bh=LDmdsHm+XkkEddW9oAS9jgD6lPViaJ3h3bJvzsUP2fA=;
- h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-Id:
- MIME-Version:Content-Transfer-Encoding:cc:
+ h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-Id:In-Reply-To:
+ References:MIME-Version:Content-Transfer-Encoding:cc:
  content-transfer-encoding:content-type:date:from:message-id:
  mime-version:reply-to:subject:to;
- b=Z5u3asce5OZHeTxl5fGzczWweMSzmVYI+6CGbQNGktaUEUcL50GZCSlX/XCCRlaa
- eIHSGtdxtXb8UXuI3OXp1vkYYDMs6EkaxD+1TJkApV7EIAEVU+EG0XLBbV+VLcwnw
- Q3fkEynpq3+y7vd/51Z5BIP03DZDucjIywGQHZBNBSbbANttKuuoq0kGChji8byfb
- hazzSSzRJM2Rb6mNmLSqDvlkxlCY7rKUFapHl0ouoyMk2jSZwQUw6mFhVgolYeNbQ
- g9xKe6zcsw6OGVSFYSnZam6M6CJ/i2aS5zb8rDnMnktHrUtP23YvGHpzHgB+/ElGe
- Bf6sO3k8NRvcfnmujA==
+ b=RFwydqf3Kzi0yABwD+EjwklmSxtIZR+qTKAdL/mZ+kPX2sTKcalX4B2MychhBWhw
+ dH+B/bTEVMK+NEjNjw8V4sRBm1joSv90qhsDweASx/YiUYfjrwhEh3acd15ONwW6o
+ T9nMfGFbUgHDYFObFvcBTp/58uzBJ1D0N7NnX+WfOl2LucQvZumBzlgEMb0EWuTz2
+ zx5uKBI5JSXmU2H1waHfT1FnONb7pFMO/yQTv2j1dgeu0C4kgkn9EzslaVq8t6w2F
+ nVkyhSuOiPZRGMt0EZnr7XLxs6ZApYL549A4efY3dS1wB568Gwlvzkfs0bcpZ+0Hr
+ gh81UZAn91zQwHLmzQ==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
 Received: from ts7.local ([91.8.161.246]) by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MHG8g-1sbUmG3R3Y-00F6YZ; Mon, 01
- Jul 2024 20:20:32 +0200
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MacOW-1rqfaB396A-00caST; Mon, 01
+ Jul 2024 20:20:45 +0200
 To: grub-devel@gnu.org
 Subject: [PATCH] fs/iso9660.c: Correct error message for missing UUID
-Date: Mon,  1 Jul 2024 20:20:13 +0200
-Message-Id: <20240701182014.183541-1-scdbackup@gmx.net>
+Date: Mon,  1 Jul 2024 20:20:14 +0200
+Message-Id: <20240701182014.183541-2-scdbackup@gmx.net>
 X-Mailer: git-send-email 2.39.2
+In-Reply-To: <20240701182014.183541-1-scdbackup@gmx.net>
+References: <20240701182014.183541-1-scdbackup@gmx.net>
 MIME-Version: 1.0
-X-Provags-ID: V03:K1:DfFIOih51HuNXi+ihHCkd1t5EUHO93PFvYQXm+0XoFZ57ZpZWTV
- pZV0dR2Jdxf4Yg+708pzbHfxME4930O57fEutrOq9++H196UeumqIejbx+U6htmygroPiLX
- yk0np9NdG2g2MpO4kbAiBpJ2JGao3w29u8Ok0nsxASCFySfN9NMmao6Ti1ZVSqzW9iW4GeO
- Bpm5beEZkpxjzmkGTtjrA==
-UI-OutboundReport: notjunk:1;M01:P0:/kgzrWYc828=;8AYyuObLlgKkJIF05xwFZquMhd9
- nIts16y6IIi7mw4kuaQoUi6mm5v8mQs0nlxhHMyHjKBolvC2XPDXb7Nds9AQG8x2yul6jTegw
- b+EMLGL0pi/Nz9tEaFf/rD9CT090j2MjpetU2Xdu1Mj4qpj1lf9EMwebrUyUog22LANS+hSVv
- iTxrbFYCS4zHea8m5aKOnLbH7NH87ITln9ymx6/DwfSy5Bj4zcrRqjHpSGOK2hRMWSWYdZyZ+
- n0lSB9+VIwbzpZO7BEP9Hn4+PedhEWy4P/ZGCwUz5pnRiq/mzVwlW2AlPnQIi8wILT+OX6CJV
- UdNpw5MKtZipbe4Ikku0mEJSfRYmXZ1UL+g6TbDhLEQFvnKMYdtqsWZhP0tUbusgYmEl3ik9h
- k6IbVfpq6XjbanoAkzhAtVI8Jp+Xt20fPKeZFUdSN9eEnY60wAXcTFhQMQhc1YtSHWaTgNipJ
- GnxfY1H8PUV2aLEzuzDGLPB3YqgrUAHjq0qtnUY0adglP7x8yflAhzlBU1CLUO67zWFQtla2l
- w5ZOuY9bP1rI8FlkubBaNhXBasg//VRfNIXs3zfd36n80PVHimQZhpdW/OzcxBCVLWuOzA2Yk
- NfDYDXdJRu5l+zqn/9qYCdHCWueYCJZ2JxMgKxLje8jDVILd/SBiGeYt49NLXquGnGTbbvT/4
- WNqb3mjFULa72pLX3mtCrfJlxJQgl8+leUW40adqgfKpRuovVahH2X3SnlW+Xf+1ghtHGpPm9
- PlEq82YNnKyDkZp/qHhTMdAZYTrdCr9MwiysAzyjYGTC60oDt+5WkGwhxNB+YFVK5Ja5qXFWK
- 9H+3molL47BmmTZAVZ9OURqg9Qnq4IJD7qurYyAVZZRiw=
-Received-SPF: pass client-ip=212.227.15.18; envelope-from=scdbackup@gmx.net;
+X-Provags-ID: V03:K1:5KQKOtz6Ks7iw6efU/li2/aZGE5iJGFnENyx1goXZzgeTBLbtb6
+ r3GFEe/+po7xxfmNUsMDeyljmcqashugz7SZVRZXVO6Rr41SImrLU1RoUfMfWCArnHSRt1L
+ 71pSJAnUOryPL2nhy1al6HzLizmmRHF4a6zpb78Suzpz0MiG/PlROrFXMMOEvvGiIqWjSkP
+ 1QGaVjLt1kpoIDPCo9nqg==
+UI-OutboundReport: notjunk:1;M01:P0:zTej4PdQQKc=;4IqsiPuizO3i7MwT8sMNfZeo2c+
+ oeMv904d3oRmvf6cV3jT9JtTzdl9BIqDUY1fpfFbg79p6h5jIdNH9H/L8OtNkOem5k4lU/2Az
+ iSgER2EJk+BtPWzRRj7hklRCcDDyOAM+bDf71rp1Ne8/pTNypislV1BKHpZNs70FWJDql1V5S
+ xEBDIcGxO70fUQK4F8zpMi0KyTimcsPaGzaFNUzU4zrcfmInHLNcTkePLfvzLoU/r0+d04+Mz
+ KxYOH+dPmQND0w6vtUWsHFBCqX6R+Xl/Tip6vrCgZDU+c8SOxC0zUZPBNhKaFsEfGrZev0avN
+ +W5xPdneeVuMr2FBbRbXzlnkz8HfK6/O66U4QSuSuN3Pwr9TgnSNbMH9/bKODjUeeJKgT3kyL
+ xSwySJ7x1XmE7OK6PnNkwj7kXsMEg6UbE2973dj/gNaVDtva4o68BFNpLcB7iv87fmhAbBwkL
+ 4zPRRB9EZcSngYP+aZ4lVTLc5Doy8iLh/6qxVa6ssWZ8ChhgXzGp/hSDM74EpNrTHQLDDc5oT
+ 2y4xT6Dxe0hmE3lwx8BNnBFk/n11EmZUuyFKdqx0C1cq1dCQZpYc0kmNgBKkdoTQHrX/v4BcP
+ 3AkwVMBTz/VkO+lUhbai3CRFrhOAQOmQ0zTJ2WVVkrmeEUjwj8cskwTQz4f36JzijBQ0DMbk5
+ wjHuQDdYSvTVT44AV0bab8wE4sT2UUom7hLdMxOghw5QbK1uvUU8U3GjyWb1j2uUHnLL2O8O1
+ LMpll+onjsiFkE6V8QEVwpjTJO4Rq24rbBua5OrsHIC9OT5ibjuLZKVcN/BRiVBy7IAr72Jzx
+ 49ptwWB/Ma9GdWED6beOjPf6gb6qQIkwtjkDYkT7EEzZ0=
+Received-SPF: pass client-ip=212.227.15.19; envelope-from=scdbackup@gmx.net;
  helo=mout.gmx.net
 X-Spam_score_int: -27
 X-Spam_score: -2.8
