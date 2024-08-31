@@ -4,54 +4,76 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 22D0ACA0EFD
-	for <grub-devel@archiver.kernel.org>; Fri, 30 Aug 2024 17:06:44 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 11399CD1293
+	for <grub-devel@archiver.kernel.org>; Sat, 31 Aug 2024 02:46:41 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sk54s-00018L-Jf; Fri, 30 Aug 2024 13:06:26 -0400
+	id 1skE7h-0004CL-A7; Fri, 30 Aug 2024 22:45:57 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sk54q-00010O-Br
- for grub-devel@gnu.org; Fri, 30 Aug 2024 13:06:24 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1sk54o-0000Vq-KU
- for grub-devel@gnu.org; Fri, 30 Aug 2024 13:06:24 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:42158 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2241424AbkH3RGT (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 30 Aug 2024 19:06:19 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Fri, 30 Aug 2024 19:06:17 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Gary Lin <glin@suse.com>
-Cc: grub-devel@gnu.org, Hernan Gatta <hegatta@linux.microsoft.com>,
- Daniel Axtens <dja@axtens.net>, shkhisti@microsoft.com,
- jaskaran.khurana@microsoft.com, christopher.co@microsoft.com,
- daniel.mihai@microsoft.com, jaredz@redhat.com,
- development@efficientek.com, jejb@linux.ibm.com, mchang@suse.com,
- patrick.colp@oracle.com, Stefan Berger <stefanb@linux.ibm.com>,
- Vladimir Serbinenko <phcoder@gmail.com>
-Subject: Re: [PATCH v18 25/25] tests: Add tpm2_key_protector_test
-Message-ID: <20240830170617.34fxjjwdq422jj43@tomti.i.net-space.pl>
-References: <20240628081908.32502-1-glin@suse.com>
- <20240628081908.32502-26-glin@suse.com>
+ (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
+ id 1skE7f-0004Bq-Dh
+ for grub-devel@gnu.org; Fri, 30 Aug 2024 22:45:55 -0400
+Received: from mail-oi1-x229.google.com ([2607:f8b0:4864:20::229])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
+ id 1skE7b-0003uB-Kr
+ for grub-devel@gnu.org; Fri, 30 Aug 2024 22:45:52 -0400
+Received: by mail-oi1-x229.google.com with SMTP id
+ 5614622812f47-3df0c4a65baso1388995b6e.2
+ for <grub-devel@gnu.org>; Fri, 30 Aug 2024 19:45:50 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1725072349; x=1725677149; darn=gnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=gOOEroTfaN9cC/g6/0w8v41t2oa2OUTVxwJM5lCBEjo=;
+ b=QBQWpvevBdjwQylRyv2IxAp3R8bqwOGhfl4D1kU5xIjpzP6uJyiCmjRl6z9xvZt2jL
+ aiF+9bixN8F7qLT9lDTo3GfpC24heFbRPv8Pp1nqqRQx0khdrOFZP0ko5ltA1hNLf+N3
+ H4EqV8UDIjmBHYJVYPvn6xlJyPbZWUn53dw/9iTmV4DbZOfRggR7+euNh6IvkpvywpiY
+ jigHRaexSBWgLnqFa5cRATjXWNhTLUG8qxC1HTTX77S3UrjG+HoxGZ63qsEMBqeq9fKR
+ n2S4My2g3cZYmTyfviwJL+lBMUqDH4wLsZqfO1ee+M9LMjDMvABf2vR6e0T4appVRNyi
+ Y5eA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1725072349; x=1725677149;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=gOOEroTfaN9cC/g6/0w8v41t2oa2OUTVxwJM5lCBEjo=;
+ b=bCIiXtUgnGCsv3PHr+aQ8zHXaD3q/uy5qfN3us/ST5PRHlKhEzaRwtcdmFsku156gn
+ OPHmcmJkV5jKcCc2aOhBzLkpTkldffT1BJCMHp/s/O2rM73diUsCb1xUl+QUMMXjMFCn
+ +sqEup4+g7nH1Azsjv3zNQxwRNqJ0JWwFNv1TDGkLa7sCsDl0GyYJ3tXittzD0nY3h0Z
+ SNuX/pUvAWlaZDJ5X+gU+pf/W9qN9XJJFjwBerLFq4iY82bhIw2tQcekGeYw0umbhTW9
+ 7f6ezsNrmC5T46VUNjTbqRXhIf0yMfFLm03R596cIoOfGHRqoC3kXhSMQVNzRJFWYuk3
+ InBg==
+X-Gm-Message-State: AOJu0YwlLpVcYxTUx9qQdxpHOARmQMt/YB/7le8C8Zg5GNZDqoktbaze
+ EoVD08GlCsV0KG/dkYHRHuLMEFDtHDg1l27Iu+nB9cIK0IqGhiX5mmbX7Q==
+X-Google-Smtp-Source: AGHT+IFgMgAI3uqaVPL6Tk4jr7E2t9GJUqDLZ2CnH60xPT9X6skkucgh843uvQLUOEYLbBKjmP63rA==
+X-Received: by 2002:a05:6808:f04:b0:3d9:23ad:1ff9 with SMTP id
+ 5614622812f47-3df05e5ef4emr7529020b6e.34.1725072349246; 
+ Fri, 30 Aug 2024 19:45:49 -0700 (PDT)
+Received: from localhost.localdomain
+ (204-144-197-214.cgn.imoncommunications.net. [204.144.197.214])
+ by smtp.gmail.com with ESMTPSA id
+ d75a77b69052e-45682ceed35sm19961701cf.55.2024.08.30.19.45.48
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 30 Aug 2024 19:45:48 -0700 (PDT)
+From: Andrew Hamilton <adhamilt@gmail.com>
+To: grub-devel@gnu.org
+Cc: Andrew Hamilton <adhamilt@gmail.com>
+Subject: [PATCH] net/net: Delete Routes for Deleted Interfaces
+Date: Fri, 30 Aug 2024 21:45:00 -0500
+Message-Id: <20240831024500.155395-1-adhamilt@gmail.com>
+X-Mailer: git-send-email 2.39.2
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20240628081908.32502-26-glin@suse.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
- RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::229;
+ envelope-from=adhamilt@gmail.com; helo=mail-oi1-x229.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -71,30 +93,26 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gRnJpLCBKdW4gMjgsIDIwMjQgYXQgMDQ6MTk6MDhQTSArMDgwMCwgR2FyeSBMaW4gdmlhIEdy
-dWItZGV2ZWwgd3JvdGU6Cj4gRm9yIHRoZSB0cG0yX2tleV9wcm90ZWN0b3IgbW9kdWxlLCB0aGUg
-VENHMiBjb21tYW5kIHN1Ym1pc3Npb24gZnVuY3Rpb24KPiBpcyB0aGUgb25seSBkaWZmZXJlbmNl
-IGJldHdlZW4gYSBRRU1VIGluc3RhbmNlIGFuZCBncnViLWVtdS4gVG8gdGVzdAo+IFRQTTIga2V5
-IHVuc2VhbGluZyB3aXRoIGEgUUVNVSBpbnN0YW5jZSwgaXQgcmVxdWlyZXMgYW4gZXh0cmEgT1Mg
-aW1hZ2UKPiB0byBpbnZva2UgZ3J1Yi1wcm90ZWN0IHRvIHNlYWwgdGhlIExVS1Mga2V5LCByYXRo
-ZXIgdGhhbiBhIHNpbXBsZQo+IGdydWItc2hlbGwgcmVzY3VlIENEIGltYWdlLiBPbiB0aGUgb3Ro
-ZXIgaGFuZCwgZ3J1Yi1lbXUgY2FuIHNoYXJlIHRoZQo+IGVtdWxhdGVkIFRQTTIgZGV2aWNlIHdp
-dGggdGhlIGhvc3QsIHNvIHRoYXQgd2UgY2FuIHNlYWwgdGhlIExVS1Mga2V5IG9uCj4gaG9zdCBh
-bmQgdGVzdCBrZXkgdW5zZWFsaW5nIHdpdGggZ3J1Yi1lbXUuCj4KPiBUaGlzIHRlc3Qgc2NyaXB0
-IGZpcnN0bHkgY3JlYXRlcyBhIHNpbXBsZSBMVUtTIGltYWdlIHRvIGJlIGxvYWRlZCBhcyBhCj4g
-bG9vcGJhY2sgZGV2aWNlIGluIGdydWItZW11LiBUaGVuIGFuIGVtdWxhdGVkIFRQTTIgZGV2aWNl
-IGlzIGNyZWF0ZWQgYnkKPiAic3d0cG0gY2hhcmRldiIgYW5kIFBDUiAwIGFuZCAxIGFyZSBleHRl
-bmRlZC4KPgo+IFRoZXJlIGFyZSBzZXZlcmFsIHRlc3QgY2FzZXMgaW4gdGhlIHNjcmlwdCB0byB0
-ZXN0IHZhcmlvdXMgc2V0dGluZ3MuIEVhY2gKPiB0ZXN0IGNhc2UgdXNlcyBncnViLXByb3RlY3Qg
-b3IgdHBtMi10b29scyB0byBzZWFsIHRoZSBMVUtTIHBhc3N3b3JkCj4gd2l0aCBQQ1IgMCBhbmQg
-UENSIDEuIFRoZW4gZ3J1Yi1lbXUgaXMgbGF1bmNoZWQgdG8gbG9hZCB0aGUgTFVLUyBpbWFnZSwK
-PiB0cnkgdG8gbW91bnQgdGhlIGltYWdlIHdpdGggdHBtMl9rZXlfcHJvdGVjdG9yX2luaXQgYW5k
-IGNyeXB0b21vdW50LCBhbmQKPiB2ZXJpZnkgdGhlIHJlc3VsdC4KPgo+IEJhc2VkIG9uIHRoZSBp
-ZGVhIGZyb20gTWljaGFlbCBDaGFuZy4KPgo+IENjOiBNaWNoYWVsIENoYW5nIDxtY2hhbmdAc3Vz
-ZS5jb20+Cj4gQ2M6IFN0ZWZhbiBCZXJnZXIgPHN0ZWZhbmJAbGludXguaWJtLmNvbT4KPiBDYzog
-R2xlbm4gV2FzaGJ1cm4gPGRldmVsb3BtZW50QGVmZmljaWVudGVrLmNvbT4KPiBTaWduZWQtb2Zm
-LWJ5OiBHYXJ5IExpbiA8Z2xpbkBzdXNlLmNvbT4KClJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIg
-PGRhbmllbC5raXBlckBvcmFjbGUuY29tPgoKRGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRl
-dmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1k
-ZXZlbAo=
+V2l0aCB0aGlzIHVwZGF0ZSwgcm91dGVzIG1hcHBlZCB0byBhIGRlbGV0ZWQgaW50ZXJmYWNlIHdp
+bGwgYmUgZGVsZXRlZC4KClNpZ25lZC1vZmYtYnk6IEFuZHJldyBIYW1pbHRvbiA8YWRoYW1pbHRA
+Z21haWwuY29tPgotLS0KIGdydWItY29yZS9uZXQvbmV0LmMgfCAxNyArKysrKysrKysrKysrKysr
+KwogMSBmaWxlIGNoYW5nZWQsIDE3IGluc2VydGlvbnMoKykKCmRpZmYgLS1naXQgYS9ncnViLWNv
+cmUvbmV0L25ldC5jIGIvZ3J1Yi1jb3JlL25ldC9uZXQuYwppbmRleCA4Y2FkNGZiNmQuLjUxZTBk
+ZDMxMiAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL25ldC9uZXQuYworKysgYi9ncnViLWNvcmUvbmV0
+L25ldC5jCkBAIC03MTgsNiArNzE4LDIzIEBAIGdydWJfY21kX2RlbGFkZHIgKHN0cnVjdCBncnVi
+X2NvbW1hbmQgKmNtZCBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSksCiAgICAgcmV0dXJuIGdydWJf
+ZXJyb3IgKEdSVUJfRVJSX0lPLAogCQkgICAgICAgTl8oInlvdSBjYW4ndCBkZWxldGUgdGhpcyBh
+ZGRyZXNzIikpOwogCisgIHN0cnVjdCBncnViX25ldF9yb3V0ZSAqcm91dGU7CisgIHN0cnVjdCBn
+cnViX25ldF9yb3V0ZSAqKnByZXY7CisKKyAgLyogUmVtb3ZlIGFueSBleGlzdGluZyByb3V0ZXMg
+dXNpbmcgdGhpcyBpbnRlcmZhY2UuICovCisgIGZvciAocHJldiA9ICZncnViX25ldF9yb3V0ZXMs
+IHJvdXRlID0gKnByZXY7IHJvdXRlOworICAgICAgIHByZXYgPSAmKCgqcHJldiktPm5leHQpLCBy
+b3V0ZSA9ICpwcmV2KQorICAgIHsKKyAgICAgIGlmIChncnViX3N0cmNtcCAocm91dGUtPmludGVy
+ZmFjZS0+bmFtZSwgaW50ZXItPm5hbWUpID09IDApCisgICAgICAgIHsKKyAgICAgICAgICAqcHJl
+diA9IHJvdXRlLT5uZXh0OworICAgICAgICAgIGdydWJfZnJlZSAocm91dGUtPm5hbWUpOworICAg
+ICAgICAgIGdydWJfZnJlZSAocm91dGUpOworICAgICAgICAgIGlmICgqcHJldiA9PSBOVUxMKQor
+ICAgICAgICAgICAgYnJlYWs7CisgICAgICAgIH0KKyAgICB9CisKICAgZ3J1Yl9uZXRfbmV0d29y
+a19sZXZlbF9pbnRlcmZhY2VfdW5yZWdpc3RlciAoaW50ZXIpOwogICBncnViX2ZyZWUgKGludGVy
+LT5uYW1lKTsKICAgZ3J1Yl9mcmVlIChpbnRlcik7Ci0tIAoyLjM5LjIKCgpfX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlz
+dApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGlu
+Zm8vZ3J1Yi1kZXZlbAo=
