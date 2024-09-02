@@ -4,39 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id C88EFCA0ED3
-	for <grub-devel@archiver.kernel.org>; Mon,  2 Sep 2024 16:45:05 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 528E8CA0ED3
+	for <grub-devel@archiver.kernel.org>; Mon,  2 Sep 2024 16:56:55 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1slAAJ-0005ok-J1; Mon, 02 Sep 2024 12:44:31 -0400
+	id 1slALg-0007aQ-8s; Mon, 02 Sep 2024 12:56:16 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1slAAF-0005oN-UY
- for grub-devel@gnu.org; Mon, 02 Sep 2024 12:44:27 -0400
+ id 1slALe-0007ZL-J1
+ for grub-devel@gnu.org; Mon, 02 Sep 2024 12:56:14 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1slAAE-0002p2-H1
- for grub-devel@gnu.org; Mon, 02 Sep 2024 12:44:27 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:52352 "EHLO
+ id 1slALd-000487-2z
+ for grub-devel@gnu.org; Mon, 02 Sep 2024 12:56:14 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:52396 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2100124AbkIBQoX (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 2 Sep 2024 18:44:23 +0200
+ id S2241673AbkIBQ4K (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 2 Sep 2024 18:56:10 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 2 Sep 2024 18:44:22 +0200
+Date: Mon, 2 Sep 2024 18:56:09 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Valentin Gehrke <valentin.gehrke@kernkonzept.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] loader/multiboot: do not add modules before successful
- download
-Message-ID: <20240902164422.u2ynwdweg6ymn7bl@tomti.i.net-space.pl>
-References: <20240823202024.6be556fb@Devinator>
+To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: [PATCH 0/6] Fix Yeeloong 2F support
+Message-ID: <20240902165609.vofogzrjwmlwggm6@tomti.i.net-space.pl>
+References: <CAEaD8JNYc4BrfB_7sNUpDJkdRV01TK29H3QtLRBDjZyXuH_nFw@mail.gmail.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20240823202024.6be556fb@Devinator>
+In-Reply-To: <CAEaD8JNYc4BrfB_7sNUpDJkdRV01TK29H3QtLRBDjZyXuH_nFw@mail.gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -65,17 +64,12 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gRnJpLCBBdWcgMjMsIDIwMjQgYXQgMDg6MjA6NTNQTSArMDIwMCwgVmFsZW50aW4gR2Vocmtl
-IHdyb3RlOgo+IE11bHRpYm9vdCBtb2R1bGVzIHRoYXQgY291bGQgbm90IGJlIHJlYWQgc3VjY2Vz
-c2Z1bGx5IChlLmcuIHZpYSBuZXR3b3JrKQo+IHNob3VsZCBub3QgYmUgYWRkZWQgdG8gdGhlIGxp
-c3Qgb2YgbW9kdWxlcyB0byBmb3J3YXJkIHRvIHRoZSBvcGVyYXRpbmcKPiBzeXN0ZW0gdGhhdCBp
-cyB0byBiZSBib290ZWQgc3Vic2VxdWVudGx5Lgo+Cj4gVGhpcyBwYXRjaCBpcyBuZWNlc3Nhcnkg
-YmVjYXVzZSBldmVuIGlmIGEgZ3J1Yi5jZmcgY2hlY2tzIHdoZXRoZXIgb3Igbm90Cj4gYSBtb2R1
-bGUgd2FzIHN1Y2Nlc3NmdWxseSBkb3dubG9hZGVkLCBhbiBhdHRlbXB0IHRvIHJldHJ5IGEgZmFp
-bGVkCj4gZG93bmxvYWQgaXMgZnV0aWxlIGJlY2F1c2UgdGhlIGNvcnJ1cHRlZCBtb2R1bGUgd2ls
-bCBiZSBmb3J3YXJkZWQgZWl0aGVyCj4gd2F5Lgo+Cj4gU2lnbmVkLW9mZi1ieTogVmFsZW50aW4g
-R2VocmtlIDx2YWxlbnRpbi5nZWhya2VAa2VybmtvbnplcHQuY29tPgoKUmV2aWV3ZWQtYnk6IERh
-bmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBs
-aXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0
-aW5mby9ncnViLWRldmVsCg==
+T24gTW9uLCBTZXAgMDIsIDIwMjQgYXQgMDM6MjY6MzVBTSArMDMwMCwgVmxhZGltaXIgJ3BoY29k
+ZXInIFNlcmJpbmVua28gd3JvdGU6Cj4gVGhpcyBzZXJpZXMgb2YgcGF0Y2hlcyBmaXhlcyBjb21w
+aWxhdGlvbiBhbmQgcnVubmluZyBvbiBZZWVsb29uZyAyRgo+IHdpdGggbmV3IEdDQy4KPiBDbGFu
+ZyBpcyBub3Qgc3VwcG9ydGVkIGFzIGl0IGZhaWxzIHRvIGNvbXBpbGUgZm9yIG1pcHMzIGFyY2hp
+dGVjdHVyZQoKRm9yIGFsbCBwYXRjaGVzIFJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRhbmll
+bC5raXBlckBvcmFjbGUuY29tPi4uLgoKRGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVs
+QGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZl
+bAo=
