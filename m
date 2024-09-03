@@ -4,69 +4,69 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 26CF5CD37AD
-	for <grub-devel@archiver.kernel.org>; Tue,  3 Sep 2024 18:00:04 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 98D4BCD37AA
+	for <grub-devel@archiver.kernel.org>; Tue,  3 Sep 2024 18:00:46 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1slXoI-0007fU-Pr; Tue, 03 Sep 2024 13:59:22 -0400
+	id 1slXoL-0007gs-Uj; Tue, 03 Sep 2024 13:59:25 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1slXo8-0007dj-Tu
- for grub-devel@gnu.org; Tue, 03 Sep 2024 13:59:13 -0400
-Received: from mail-lf1-x130.google.com ([2a00:1450:4864:20::130])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1slXoA-0007du-3N
+ for grub-devel@gnu.org; Tue, 03 Sep 2024 13:59:14 -0400
+Received: from mail-lf1-x12f.google.com ([2a00:1450:4864:20::12f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1slXo7-00085m-Bp
- for grub-devel@gnu.org; Tue, 03 Sep 2024 13:59:12 -0400
-Received: by mail-lf1-x130.google.com with SMTP id
- 2adb3069b0e04-5353cd18c20so6790841e87.0
- for <grub-devel@gnu.org>; Tue, 03 Sep 2024 10:59:09 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1slXo7-00085r-C3
+ for grub-devel@gnu.org; Tue, 03 Sep 2024 13:59:13 -0400
+Received: by mail-lf1-x12f.google.com with SMTP id
+ 2adb3069b0e04-53349d3071eso7407553e87.2
+ for <grub-devel@gnu.org>; Tue, 03 Sep 2024 10:59:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1725386347; x=1725991147; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1725386348; x=1725991148; darn=gnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=bWgHVAAZhbvDAI7wqe29QYLfSpZQ00T16OwfPrrgiaA=;
- b=BI1Z4YM0muhaRycP7nB6SevK4irI608C0nUNImsA9tNzbiyvRbzM4vy1YncjqNcj9I
- n3NLagW0F5zhUSudbsosHuAO/xG0mEV79wYjjsnjaZtanoMEQymp4N1iTi7+v8srkfwH
- iZWYajh+Z+0q1P5O3CdXpXN3GhFtM60HRWkDS1H9z7rwhi7ZmregGXenzQ+Cz/P6/qap
- 1qsS1MIDy9eA8NHsaO9XCsg+l52AnE1RNoC5S8niI7D6vnzHtXhszY0lZGP5swkud6dZ
- g+p3kjuawPC8CuDZlKURY/TTg676b22pbQ0DZ5i3Ygd7PoKgBHXQ5cpEuJNI7TBbRHLP
- gPcg==
+ bh=mWL1r03pqqKgb/Qi8DxP8bu4kzDwlj0IBsHmH0BqmOk=;
+ b=fLXUoFWhFuj7gqs7doJnK9LcFu6qZAj2W2BAt0E5lJDzr5/EigOLVBMweVRc6NEvvu
+ AB74WMCToneYuH2YtGk6elbBKYYrgjgfAlP4X9NdSeViwdzg23PbI6vTlEowdPwY1Pm/
+ Z8FbFEXQydn8JfVfNFqsLiUAZjwG6dev9Iko7VZ11Q7frqyM4Ahm+N1gyGJVMWCarb1X
+ Jl/RHu9JYEWmqCXJswBPBPedqcojiIT+6rbSG//DjdXMbFDVSkOX1RHOVMWn8mc7/ZaO
+ SQ8X+wG1oLM/1A3HGbZOK7gkZtkosHtgTaivdwkD+WiFTJ+wHdJGyr2t4xhGVdID/5Gd
+ Rgog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1725386347; x=1725991147;
+ d=1e100.net; s=20230601; t=1725386348; x=1725991148;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=bWgHVAAZhbvDAI7wqe29QYLfSpZQ00T16OwfPrrgiaA=;
- b=plmBqc3jtcxIKsSasxSrPNHXCZ+wmuY43qwz4Sg5kQLwOexRQYAR6AVuCwCqY9yVx3
- adbA0lR1ocujO5VDFz+qrpCSJ+6ufVhSecumUIKVxvHSd/ebve2+LGg9179OMhlOYhzk
- z6um0UamObrtJmiKYhrHPYXvNlhqRxBfS5yo7nP5Jwsn/aki3kRAmYi1YRHtqeRzw3Jq
- 2sR0Fy+eaVQRu3vic0NxFK0Mw3j5ZKLb6Tp25SKR4hR4uQCDKI5yKOdQqA/YmVG9K6rO
- YR+BcpWsLPs3TgnO66a8zloaMlE1YrBC9QiSU1Mxskd0aMxHpy2WpFem4TJQH32xhhMX
- bTZg==
-X-Gm-Message-State: AOJu0YyztM2Dn99wfG/HUjBI/cjQF9xEEAPSjJu0RC0fRrhDqTyfEjZ+
- g9wHB1TJp06dqB4WzngKKUw7Lq+i41X6bt3kxKA2cHJtdRdAQ5CvBif8twaeyBs=
-X-Google-Smtp-Source: AGHT+IHh0lSGuEE0Il5s5GJju+3TbzQ2v/22Yy1xloEi05MZfQVjgZ5mv/wkmFDpU7XOIZQIpmi5Yw==
-X-Received: by 2002:a05:6512:3e19:b0:52f:eb:aaca with SMTP id
- 2adb3069b0e04-53546b3f7e4mr11099047e87.32.1725386347129; 
- Tue, 03 Sep 2024 10:59:07 -0700 (PDT)
+ bh=mWL1r03pqqKgb/Qi8DxP8bu4kzDwlj0IBsHmH0BqmOk=;
+ b=RjZiDE/bni9OIIX+R5XPpG2pd+Cn4YSmQLnhEmWzNUgaa7qIcUIzkZ03JrsezfqXdc
+ XkDCn2QQzSMxJhuDwZlKo/hqVqdUarUPDg4HGtSrLuHKLG62/A084ZY5k6a3HPFBZ/eg
+ 5UA3FutHQ8dtjRNYShvp0EKUlwBwGTnZFNxB61eshyjdRe0rVa1kXGLZfxTau5SEtrnp
+ Q8P5nazyj4qcYFbxx3fFEnUO/uCglSyo0cXhvlJAS42tN2IdqxFGnL0svnJPqBPxwj/C
+ 6FKXTqKQnF1GU0qCSbDQct0qxtuwWpB8mv3d3/1roi0Qn5FoIiW+p5DJAwWFrqmuazYx
+ hHbA==
+X-Gm-Message-State: AOJu0YyDk5rah3r52qghgWGFvZXqpzkus81w27IFU0XjmI1tA2qsUpS4
+ 0LfSO9CWxFTmA4MUQqxo5AsWn7YboCfmnzGKPdQqo/0bssG3TI6wIjG0Qb5m6A4=
+X-Google-Smtp-Source: AGHT+IHXPLDytwP1hYkXVD8G0gbSIzfloay82PQ7bqXHewCtfgf6jge/0iecgDBHAT6iDKbFE2vU3g==
+X-Received: by 2002:a05:6512:1196:b0:52e:9b68:d2da with SMTP id
+ 2adb3069b0e04-53546af9ed1mr8769806e87.9.1725386348001; 
+ Tue, 03 Sep 2024 10:59:08 -0700 (PDT)
 Received: from localhost ([5.166.20.5]) by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5354079b79csm2079825e87.6.2024.09.03.10.59.06
+ 2adb3069b0e04-53540827af9sm2112664e87.170.2024.09.03.10.59.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 03 Sep 2024 10:59:06 -0700 (PDT)
+ Tue, 03 Sep 2024 10:59:07 -0700 (PDT)
 From: Vladimir Serbinenko <phcoder@gmail.com>
 To: grub-devel@gnu.org
 Cc: Vladimir Serbinenko <phcoder@gmail.com>
-Subject: [PATCH v2 3/7] xzembed: Silence warning when no BCJ is available
-Date: Tue,  3 Sep 2024 20:58:48 +0300
-Message-Id: <20240903175852.27019-3-phcoder@gmail.com>
+Subject: [PATCH v2 4/7] configure: Add -mno-gpopt option
+Date: Tue,  3 Sep 2024 20:58:49 +0300
+Message-Id: <20240903175852.27019-4-phcoder@gmail.com>
 X-Mailer: git-send-email 2.39.2
 In-Reply-To: <20240903175852.27019-1-phcoder@gmail.com>
 References: <20240903175852.27019-1-phcoder@gmail.com>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::130;
- envelope-from=phcoder@gmail.com; helo=mail-lf1-x130.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::12f;
+ envelope-from=phcoder@gmail.com; helo=mail-lf1-x12f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -92,19 +92,25 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-QkNKIGlzIG5vdCBhdmFpbGFibGUgZm9yIGFsbCBwbGF0Zm9ybXMgaGVuY2UgYXJndW1lbnRzIG1h
-eSBlbmQgdXAgdW51c2VkCgpTaWduZWQtb2ZmLWJ5OiBWbGFkaW1pciBTZXJiaW5lbmtvIDxwaGNv
-ZGVyQGdtYWlsLmNvbT4KLS0tCiBncnViLWNvcmUvbGliL3h6ZW1iZWQveHpfZGVjX2Jjai5jIHwg
-MiArLQogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCgpkaWZm
-IC0tZ2l0IGEvZ3J1Yi1jb3JlL2xpYi94emVtYmVkL3h6X2RlY19iY2ouYyBiL2dydWItY29yZS9s
-aWIveHplbWJlZC94el9kZWNfYmNqLmMKaW5kZXggYmY2YjU4NjJlLi5hZWY0NjM4ZDQgMTAwNjQ0
-Ci0tLSBhL2dydWItY29yZS9saWIveHplbWJlZC94el9kZWNfYmNqLmMKKysrIGIvZ3J1Yi1jb3Jl
-L2xpYi94emVtYmVkL3h6X2RlY19iY2ouYwpAQCAtMzUzLDcgKzM1Myw3IEBAIHN0YXRpYyBub2lu
-bGluZV9mb3Jfc3RhY2sgc2l6ZV90IGJjal9zcGFyYygKICAqIGF2b2lkIHBvaW50ZXJzIHRvIHN0
-YXRpYyBkYXRhIChhdCBsZWFzdCBvbiB4ODYpLgogICovCiBzdGF0aWMgdm9pZCBiY2pfYXBwbHko
-c3RydWN0IHh6X2RlY19iY2ogKnMsCi0JCXVpbnQ4X3QgKmJ1Ziwgc2l6ZV90ICpwb3MsIHNpemVf
-dCBzaXplKQorCQkgICAgICB1aW50OF90ICpidWYgX19hdHRyaWJ1dGVfXygodW51c2VkKSksIHNp
-emVfdCAqcG9zLCBzaXplX3Qgc2l6ZSBfX2F0dHJpYnV0ZV9fKCh1bnVzZWQpKSkKIHsKIAlzaXpl
-X3QgZmlsdGVyZWQ7CiAKLS0gCjIuMzkuMgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251
-Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+V2l0aG91dCBpdCBjb21waWxlciBnZW5lcmF0ZXMgR1BSRUwxNiByZWZlcmVuY2VzIHdoaWNoIGRv
+IG5vdCB3b3JrCndpdGggb3VyIG1lbW9yeSBsYXlvdXQKClNpZ25lZC1vZmYtYnk6IFZsYWRpbWly
+IFNlcmJpbmVua28gPHBoY29kZXJAZ21haWwuY29tPgotLS0KIGNvbmZpZ3VyZS5hYyB8IDEyICsr
+KysrKysrKysrKwogMSBmaWxlIGNoYW5nZWQsIDEyIGluc2VydGlvbnMoKykKCmRpZmYgLS1naXQg
+YS9jb25maWd1cmUuYWMgYi9jb25maWd1cmUuYWMKaW5kZXggZmU1NDkzMjQ2Li5jM2Q5Mzk4YWIg
+MTAwNjQ0Ci0tLSBhL2NvbmZpZ3VyZS5hYworKysgYi9jb25maWd1cmUuYWMKQEAgLTgwMiw5ICs4
+MDIsMjEgQEAgaWYgdGVzdCAieCR0YXJnZXRfY3B1IiA9IHhtaXBzIHx8IHRlc3QgIngkdGFyZ2V0
+X2NwdSIgPSB4bWlwc2VsIDsgdGhlbgogICBpZiB0ZXN0ICJ4JGdydWJfY3ZfY2NfbWZsdXNoX2Z1
+bmMiID0geHllczsgdGhlbgogICAgIFRBUkdFVF9DRkxBR1M9IiRUQVJHRVRfQ0ZMQUdTIC1tZmx1
+c2gtZnVuYz1ncnViX3JlZF9oZXJyaW5nIgogICBmaQorCisgIEFDX0NBQ0hFX0NIRUNLKFt3aGV0
+aGVyIC1tbm8tZ3BvcHQgd29ya3NdLCBbZ3J1Yl9jdl9jY19tbm9fZ3BvcHRdLCBbCisgICAgQ0ZM
+QUdTPSIkVEFSR0VUX0NGTEFHUyAtbW5vLWdwb3B0IC1XZXJyb3IiCisgICAgQUNfQ09NUElMRV9J
+RkVMU0UoW0FDX0xBTkdfUFJPR1JBTShbW11dLCBbW11dKV0sCisgICAgICAgIFtncnViX2N2X2Nj
+X21ub19ncG9wdD15ZXNdLAorCVtncnViX2N2X2NjX21ub19ncG9wdD1ub10pCisgIF0pCisKKyAg
+aWYgdGVzdCAieCRncnViX2N2X2NjX21ub19ncG9wdCIgPSB4eWVzOyB0aGVuCisgICAgVEFSR0VU
+X0NGTEFHUz0iJFRBUkdFVF9DRkxBR1MgLW1uby1ncG9wdCIKKyAgZmkKIGZpCiAKIAorCiAjIEZv
+cmNlIG5vIGFsaWdubWVudCB0byBzYXZlIHNwYWNlIG9uIGkzODYuCiBpZiB0ZXN0ICJ4JHRhcmdl
+dF9jcHUiID0geGkzODY7IHRoZW4KICAgVEFSR0VUX0NGTEFHUz0iJFRBUkdFVF9DRkxBR1MgLWZh
+bGlnbi1mdW5jdGlvbnM9MSIKLS0gCjIuMzkuMgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxA
+Z251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVs
+Cg==
