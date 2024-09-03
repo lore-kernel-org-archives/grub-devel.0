@@ -4,72 +4,71 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 97AB9CD343A
-	for <grub-devel@archiver.kernel.org>; Tue,  3 Sep 2024 14:39:45 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id DE659CD343E
+	for <grub-devel@archiver.kernel.org>; Tue,  3 Sep 2024 15:16:47 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1slUFb-00011o-Ei; Tue, 03 Sep 2024 10:11:19 -0400
+	id 1slVGV-0008EV-Fv; Tue, 03 Sep 2024 11:16:19 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1slUFa-00011f-Nf
- for grub-devel@gnu.org; Tue, 03 Sep 2024 10:11:18 -0400
-Received: from mail-ej1-x62a.google.com ([2a00:1450:4864:20::62a])
+ (Exim 4.90_1) (envelope-from <frediano.ziglio@cloud.com>)
+ id 1slVGJ-000809-Hx
+ for grub-devel@gnu.org; Tue, 03 Sep 2024 11:16:08 -0400
+Received: from mail-ed1-x531.google.com ([2a00:1450:4864:20::531])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1slUFY-0000M4-C8
- for grub-devel@gnu.org; Tue, 03 Sep 2024 10:11:18 -0400
-Received: by mail-ej1-x62a.google.com with SMTP id
- a640c23a62f3a-a86859e2fc0so602465766b.3
- for <grub-devel@gnu.org>; Tue, 03 Sep 2024 07:11:15 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <frediano.ziglio@cloud.com>)
+ id 1slVGD-0002F1-My
+ for grub-devel@gnu.org; Tue, 03 Sep 2024 11:16:06 -0400
+Received: by mail-ed1-x531.google.com with SMTP id
+ 4fb4d7f45d1cf-5c2561e8041so2736568a12.2
+ for <grub-devel@gnu.org>; Tue, 03 Sep 2024 08:16:01 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1725372673; x=1725977473; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=I0KzwjAl3+3IHgwZGgI2uWixxe+OQrrLMY3EUNf27F8=;
- b=kidA6iJbt7DPSdHWD1H1mO22qVC8KluNfhkyr/M/KePGMPYegCV4m9b7MoGmRGeWXt
- 1alYQW8zGx23g6xd6v4iN5HQJDfyqNDWIRNKKDeq7NY2Tf0oDLeVJfdmtSL7KoZ6Qw/Q
- 3BZ69QU27hK6e6ZDkQPyyaLS2jzvQqyI3qvMEm0YHkz0M7mu2gEUHiezmJ+Lr8wXN7zw
- 0BLYHf0itrqRONBaozyDj4EU0wz6QDjYVqc4RShn+6oevyEo8xkxPWHBkdl0niTdKYd8
- CqIdB6dciYLhkAj8AkkW7PctyqusqBpqm0SNn8QBTMKZlEBM+Gf2gL3gxRl0nUiaHHUy
- Jnfw==
+ d=cloud.com; s=cloud; t=1725376560; x=1725981360; darn=gnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=EIXvhQiOV+mdxcTgvfgqQVUlgM+lMeu3OiddmEnrhDY=;
+ b=Apkado1QF+SQ8Dz5zTuMuFS2y/FFDVyu1c0N8LSRWmv3IVHZRmuNLgNzVXXQe+AGd+
+ hAaFSk9WMHmSF3aDqpGpj4CQaS1V9/mIP6k7U7AHxMW17diPVjxWHU4nswbwQfLrFjg2
+ lxjl7ZJHT/Hpph/3SqXkAlV9ZpMkIdhihG4ek=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1725372673; x=1725977473;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ d=1e100.net; s=20230601; t=1725376560; x=1725981360;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=I0KzwjAl3+3IHgwZGgI2uWixxe+OQrrLMY3EUNf27F8=;
- b=UBpdmE/sJvHIdX3SjfZk4MfditDonfdRO01mHMvjVtegPOkPAo2mGpuAK9YFeNHBqk
- FUIGRja6+Ydbxi7FdQiivwNHaaHoLUKKBQaUzQvAnESF3caJ/tUqlUpdjbgZ0dGKNvjU
- p8Ej0tk/EZJvYfCl51gFGUGZ+HV2MnJMo+h6F89DrcqtGdjamGkRUTahDzfWevCDCk6D
- aZxffKEsR2+uJ8ftkSVMiQ61RVk1xLJBw3BcR0cagSjJyO6zcInaHZVC4fPM6H7cthtZ
- I/O0iaZg3VfSX9++yOlGcYHQZqZI/sHWfhC6TXtaoPlJEHrommt22BT1T5XApBPmPke2
- tHYg==
-X-Gm-Message-State: AOJu0YwvhRUlR53tMY9MAVEq9b9+6MmL343uOlO8T1l185kVoaRL2FbA
- 0MEF4GGLJct8Nk1Gcj6tfDoAXpCcDKAcb3Nr20nst+2FZgg/iBiF1WgsBUDyaVy0ZOqFb3x2L3F
- kpdRA0jHNAH72JGYuIMGvoUWkuAg+Y9ED
-X-Google-Smtp-Source: AGHT+IGB74qJyHxWb5GL0tktNynt0NwnedU+DRPB+VCg2RIPphrrzpGK1ocTjGgxCMjov2sWz7xxfTDpwlbHWoLOYBg=
-X-Received: by 2002:a2e:a551:0:b0:2f3:ef3f:2289 with SMTP id
- 38308e7fff4ca-2f64d53e841mr8261921fa.35.1725371077183; Tue, 03 Sep 2024
- 06:44:37 -0700 (PDT)
+ bh=EIXvhQiOV+mdxcTgvfgqQVUlgM+lMeu3OiddmEnrhDY=;
+ b=djNLuvNj5e9543T+fqxzqBDg1kZfMFPsuitnD4RAQ4Z+/79zn9nWWKkzKfG4HkIdkz
+ Sca4sQMx+UUyIP6hUKDoJAMALzqpvQ32/NVKGHQJVVoPulBHSid91F8C2zR/dR4yGi0q
+ /O7oSjbKkmqGz909Schox5tGs3mbqaYC/K2wcjvZuGSFJnBmalhA7uoHMvnXmLdklcLs
+ SUcy6hE45un2hOqMK1XSgajgdE3CaBYGScR0Sj//C/2u9Po17WVjbXV1JDNroZ0AOPWW
+ /mdf0CEuyEZWG40mGHmK8HVH5Xvyq/WI3NJDc1PVw94o666QA+oBP5uhu+dhYxYX2xDX
+ hxOg==
+X-Gm-Message-State: AOJu0Yy6nMtdG+WzK/Aotw/iInwKiOiOY1AfefRVBc/gsm0XPId4wuZp
+ XoziL2Xecsgop/Jnh0nWNT6SpDWsSuHkSfKy+Bvho9RSIMv9b71Gwfl/3fZ63+Wjf14egHnlHtb
+ F4e0=
+X-Google-Smtp-Source: AGHT+IG31hqYJK6mTfqRbos924SsanuoXvIPTJ31QDGGF8JUJuuHsN0GfmCBo3g1caKTvZu9oCm+4A==
+X-Received: by 2002:a05:6402:210e:b0:5c2:7002:7d00 with SMTP id
+ 4fb4d7f45d1cf-5c270027dd7mr1462028a12.5.1725376559523; 
+ Tue, 03 Sep 2024 08:15:59 -0700 (PDT)
+Received: from fziglio-xenia-fedora.eng.citrite.net ([185.25.67.249])
+ by smtp.gmail.com with ESMTPSA id
+ 4fb4d7f45d1cf-5c226c7c076sm6620065a12.46.2024.09.03.08.15.58
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 03 Sep 2024 08:15:59 -0700 (PDT)
+To: grub-devel@gnu.org
+Subject: [PATCH v2 1/2] loader/efi: Reuse len variable
+Date: Tue,  3 Sep 2024 16:15:46 +0100
+Message-ID: <20240903151548.2142257-1-frediano.ziglio@cloud.com>
+X-Mailer: git-send-email 2.46.0
 MIME-Version: 1.0
-References: <20240903080033.2047077-1-frediano.ziglio@cloud.com>
- <20240903080033.2047077-4-frediano.ziglio@cloud.com>
-In-Reply-To: <20240903080033.2047077-4-frediano.ziglio@cloud.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 3 Sep 2024 16:44:26 +0300
-Message-ID: <CAEaD8JM9LG5FfqniHg2LL2JC87-MCYQpX96NsNbkCbe7xWchWg@mail.gmail.com>
-Subject: Re: [PATCH] relocator: Use .quad instead of .long
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Frediano Ziglio <frediano.ziglio@cloud.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::62a;
- envelope-from=phcoder@gmail.com; helo=mail-ej1-x62a.google.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+Received-SPF: pass client-ip=2a00:1450:4864:20::531;
+ envelope-from=frediano.ziglio@cloud.com; helo=mail-ed1-x531.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, MIME_BOUND_DIGITS_15=0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
  T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -83,196 +82,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Frediano Ziglio via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============9130625189694007430=="
+Cc: Frediano Ziglio <frediano.ziglio@cloud.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============9130625189694007430==
-Content-Type: multipart/alternative; boundary="0000000000002951960621374209"
-
---0000000000002951960621374209
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Reviewed-by: phcoder@gmail.com
-
-Le mar. 3 sept. 2024, 11:02, Frediano Ziglio via Grub-devel <
-grub-devel@gnu.org> a =C3=A9crit :
-
-> Used also in other assembly files.
-> They are single 64-bit values.
->
-> Signed-off-by: Frediano Ziglio <frediano.ziglio@cloud.com>
-> ---
->  grub-core/lib/x86_64/relocator_asm.S | 12 ++++++------
->  1 file changed, 6 insertions(+), 6 deletions(-)
->
-> diff --git a/grub-core/lib/x86_64/relocator_asm.S
-> b/grub-core/lib/x86_64/relocator_asm.S
-> index fd9b2b44e..12728d8e1 100644
-> --- a/grub-core/lib/x86_64/relocator_asm.S
-> +++ b/grub-core/lib/x86_64/relocator_asm.S
-> @@ -26,21 +26,21 @@ VARIABLE(grub_relocator_backward_start)
->         .byte   0x48
->         .byte   0xb8
->  VARIABLE(grub_relocator_backward_dest)
-> -       .long   0, 0
-> +       .quad   0
->         movq    %rax, %rdi
->
->         /* mov imm64, %rax */
->         .byte   0x48
->         .byte   0xb8
->  VARIABLE(grub_relocator_backward_src)
-> -       .long   0, 0
-> +       .quad   0
->         movq    %rax, %rsi
->
->         /* mov imm64, %rcx */
->         .byte   0x48
->         .byte   0xb9
->  VARIABLE(grub_relocator_backward_chunk_size)
-> -       .long   0, 0
-> +       .quad   0
->
->         add     %rcx, %rsi
->         add     %rcx, %rdi
-> @@ -62,21 +62,21 @@ VARIABLE(grub_relocator_forward_start)
->         .byte   0x48
->         .byte   0xb8
->  VARIABLE(grub_relocator_forward_dest)
-> -       .long   0, 0
-> +       .quad   0
->         movq    %rax, %rdi
->
->         /* mov imm64, %rax */
->         .byte   0x48
->         .byte   0xb8
->  VARIABLE(grub_relocator_forward_src)
-> -       .long   0, 0
-> +       .quad   0
->         movq    %rax, %rsi
->
->         /* mov imm64, %rcx */
->         .byte   0x48
->         .byte   0xb9
->  VARIABLE(grub_relocator_forward_chunk_size)
-> -       .long   0, 0
-> +       .quad   0
->
->         /* Forward copy.  */
->         cld
-> --
-> 2.46.0
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---0000000000002951960621374209
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">Reviewed-by: <a href=3D"mailto:phcoder@gmail.com">phcoder=
-@gmail.com</a></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=
-=3D"gmail_attr">Le mar. 3 sept. 2024, 11:02, Frediano Ziglio via Grub-devel=
- &lt;<a href=3D"mailto:grub-devel@gnu.org">grub-devel@gnu.org</a>&gt; a =C3=
-=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0=
- 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Used also in other a=
-ssembly files.<br>
-They are single 64-bit values.<br>
-<br>
-Signed-off-by: Frediano Ziglio &lt;<a href=3D"mailto:frediano.ziglio@cloud.=
-com" target=3D"_blank" rel=3D"noreferrer">frediano.ziglio@cloud.com</a>&gt;=
-<br>
----<br>
-=C2=A0grub-core/lib/x86_64/relocator_asm.S | 12 ++++++------<br>
-=C2=A01 file changed, 6 insertions(+), 6 deletions(-)<br>
-<br>
-diff --git a/grub-core/lib/x86_64/relocator_asm.S b/grub-core/lib/x86_64/re=
-locator_asm.S<br>
-index fd9b2b44e..12728d8e1 100644<br>
---- a/grub-core/lib/x86_64/relocator_asm.S<br>
-+++ b/grub-core/lib/x86_64/relocator_asm.S<br>
-@@ -26,21 +26,21 @@ VARIABLE(grub_relocator_backward_start)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 .byte=C2=A0 =C2=A00x48<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 .byte=C2=A0 =C2=A00xb8<br>
-=C2=A0VARIABLE(grub_relocator_backward_dest)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0.long=C2=A0 =C2=A00, 0<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0.quad=C2=A0 =C2=A00<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 movq=C2=A0 =C2=A0 %rax, %rdi<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* mov imm64, %rax */<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 .byte=C2=A0 =C2=A00x48<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 .byte=C2=A0 =C2=A00xb8<br>
-=C2=A0VARIABLE(grub_relocator_backward_src)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0.long=C2=A0 =C2=A00, 0<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0.quad=C2=A0 =C2=A00<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 movq=C2=A0 =C2=A0 %rax, %rsi<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* mov imm64, %rcx */<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 .byte=C2=A0 =C2=A00x48<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 .byte=C2=A0 =C2=A00xb9<br>
-=C2=A0VARIABLE(grub_relocator_backward_chunk_size)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0.long=C2=A0 =C2=A00, 0<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0.quad=C2=A0 =C2=A00<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 add=C2=A0 =C2=A0 =C2=A0%rcx, %rsi<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 add=C2=A0 =C2=A0 =C2=A0%rcx, %rdi<br>
-@@ -62,21 +62,21 @@ VARIABLE(grub_relocator_forward_start)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 .byte=C2=A0 =C2=A00x48<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 .byte=C2=A0 =C2=A00xb8<br>
-=C2=A0VARIABLE(grub_relocator_forward_dest)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0.long=C2=A0 =C2=A00, 0<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0.quad=C2=A0 =C2=A00<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 movq=C2=A0 =C2=A0 %rax, %rdi<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* mov imm64, %rax */<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 .byte=C2=A0 =C2=A00x48<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 .byte=C2=A0 =C2=A00xb8<br>
-=C2=A0VARIABLE(grub_relocator_forward_src)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0.long=C2=A0 =C2=A00, 0<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0.quad=C2=A0 =C2=A00<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 movq=C2=A0 =C2=A0 %rax, %rsi<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* mov imm64, %rcx */<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 .byte=C2=A0 =C2=A00x48<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 .byte=C2=A0 =C2=A00xb9<br>
-=C2=A0VARIABLE(grub_relocator_forward_chunk_size)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0.long=C2=A0 =C2=A00, 0<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0.quad=C2=A0 =C2=A00<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* Forward copy.=C2=A0 */<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 cld<br>
--- <br>
-2.46.0<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
-
---0000000000002951960621374209--
-
-
---===============9130625189694007430==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============9130625189694007430==--
-
+U2lnbmVkLW9mZi1ieTogRnJlZGlhbm8gWmlnbGlvIDxmcmVkaWFuby56aWdsaW9AY2xvdWQuY29t
+PgotLS0KIGdydWItY29yZS9sb2FkZXIvZWZpL2xpbnV4LmMgfCA0ICsrLS0KIDEgZmlsZSBjaGFu
+Z2VkLCAyIGluc2VydGlvbnMoKyksIDIgZGVsZXRpb25zKC0pCi0tLQpDaGFuZ2VzIHNpbmNlIHYx
+OgotIHNwbGl0IHBvaW50ZXIgcmVzZXQuCgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2xvYWRlci9l
+ZmkvbGludXguYyBiL2dydWItY29yZS9sb2FkZXIvZWZpL2xpbnV4LmMKaW5kZXggODAzZDI1NDFk
+Li5jYmI0ODBiMzQgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9sb2FkZXIvZWZpL2xpbnV4LmMKKysr
+IGIvZ3J1Yi1jb3JlL2xvYWRlci9lZmkvbGludXguYwpAQCAtMjI2LDcgKzIyNiw3IEBAIGdydWJf
+YXJjaF9lZmlfbGludXhfYm9vdF9pbWFnZSAoZ3J1Yl9hZGRyX3QgYWRkciwgZ3J1Yl9zaXplX3Qg
+c2l6ZSwgY2hhciAqYXJncykKICAgbG9hZGVkX2ltYWdlLT5sb2FkX29wdGlvbnNfc2l6ZSA9IGxl
+biA9CiAgICAgKGdydWJfc3RybGVuIChhcmdzKSArIDEpICogc2l6ZW9mIChncnViX2VmaV9jaGFy
+MTZfdCk7CiAgIGxvYWRlZF9pbWFnZS0+bG9hZF9vcHRpb25zID0KLSAgICBncnViX2VmaV9hbGxv
+Y2F0ZV9hbnlfcGFnZXMgKEdSVUJfRUZJX0JZVEVTX1RPX1BBR0VTIChsb2FkZWRfaW1hZ2UtPmxv
+YWRfb3B0aW9uc19zaXplKSk7CisgICAgZ3J1Yl9lZmlfYWxsb2NhdGVfYW55X3BhZ2VzIChHUlVC
+X0VGSV9CWVRFU19UT19QQUdFUyAobGVuKSk7CiAgIGlmICghbG9hZGVkX2ltYWdlLT5sb2FkX29w
+dGlvbnMpCiAgICAgcmV0dXJuIGdydWJfZXJybm87CiAKQEAgLTI0MCw3ICsyNDAsNyBAQCBncnVi
+X2FyY2hfZWZpX2xpbnV4X2Jvb3RfaW1hZ2UgKGdydWJfYWRkcl90IGFkZHIsIGdydWJfc2l6ZV90
+IHNpemUsIGNoYXIgKmFyZ3MpCiAgIC8qIFdoZW4gc3VjY2Vzc2Z1bCwgbm90IHJlYWNoZWQgKi8K
+ICAgZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX09TLCAic3RhcnRfaW1hZ2UoKSByZXR1cm5lZCAw
+eCUiIFBSSXhHUlVCX0VGSV9VSU5UTl9ULCBzdGF0dXMpOwogICBncnViX2VmaV9mcmVlX3BhZ2Vz
+ICgoZ3J1Yl9hZGRyX3QpIGxvYWRlZF9pbWFnZS0+bG9hZF9vcHRpb25zLAotCQkgICAgICAgR1JV
+Ql9FRklfQllURVNfVE9fUEFHRVMgKGxvYWRlZF9pbWFnZS0+bG9hZF9vcHRpb25zX3NpemUpKTsK
+KwkJICAgICAgIEdSVUJfRUZJX0JZVEVTX1RPX1BBR0VTIChsZW4pKTsKIHVubG9hZDoKICAgYi0+
+dW5sb2FkX2ltYWdlIChpbWFnZV9oYW5kbGUpOwogCi0tIAoyLjQ2LjAKCgpfX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlz
+dApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGlu
+Zm8vZ3J1Yi1kZXZlbAo=
