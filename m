@@ -2,66 +2,66 @@ Return-Path: <grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org>
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 68A2BCD13CF
-	for <grub-devel@archiver.kernel.org>; Mon,  2 Sep 2024 15:30:19 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id A8F18CD37A9
+	for <grub-devel@archiver.kernel.org>; Tue,  3 Sep 2024 17:30:42 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sl8zY-0008PG-JM; Mon, 02 Sep 2024 11:29:21 -0400
+	id 1slXLw-0007Cd-CZ; Tue, 03 Sep 2024 13:30:05 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1sl8zM-0008Lt-Tp
- for grub-devel@gnu.org; Mon, 02 Sep 2024 11:29:10 -0400
-Received: from mail-lf1-x12c.google.com ([2a00:1450:4864:20::12c])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1slXLp-0006o5-8Z
+ for grub-devel@gnu.org; Tue, 03 Sep 2024 13:29:57 -0400
+Received: from mail-lj1-x22d.google.com ([2a00:1450:4864:20::22d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1sl8zH-00038N-Rr
- for grub-devel@gnu.org; Mon, 02 Sep 2024 11:29:08 -0400
-Received: by mail-lf1-x12c.google.com with SMTP id
- 2adb3069b0e04-53343bf5eddso5762746e87.1
- for <grub-devel@gnu.org>; Mon, 02 Sep 2024 08:29:02 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1slXLk-0004bj-AI
+ for grub-devel@gnu.org; Tue, 03 Sep 2024 13:29:56 -0400
+Received: by mail-lj1-x22d.google.com with SMTP id
+ 38308e7fff4ca-2f4f8742138so63827491fa.0
+ for <grub-devel@gnu.org>; Tue, 03 Sep 2024 10:29:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1725290940; x=1725895740; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1725384589; x=1725989389; darn=gnu.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to;
  bh=aD2we/Uc53LvhSIjn7HD7HgHjntR/3uw8BsnPcuNQqI=;
- b=HbGh8t5LvGdWf2P0cVsPeLUaRou/+nIL0b2XAXn7U+bJFObtxUXrWpbxyn2gI+JpxY
- Ldft3YYP+DfBlL/WfgYp6bVmgGgeieh4WHk0M9siljdafvEkx1KtPiVe+ysJRoqpSLfT
- PsSXkm+I03eF7eTA0h9qN2/GTOZIpDdOv7FREOaZGbcjkjKtVvJLjuOIu6JZDP5Weyj1
- ZZ5P75Kz3078qh86OCUDzA7afBejzSHInmlw1j+L0YnaQRg5I7/Fcjq73zV7okkNDlq6
- P2QcKO81i90YlyU6GdvqyT7kZd9QPD6VS4EZ0hPYaGqRFJWfV/vyI1FH1BwEvwmbiRgA
- 3XPQ==
+ b=FLJdkexl3AOT4L9I4YCIxTx/L1i0iNBxjlrudLUlVrwEz0JC9/lFyBqBI35hXyemqK
+ um401jY02AB09KIcBJ37GZyW55y2XxVWjm1yKTrq9zrukTgiLKT7OKO4HbF2AePWoxtC
+ c/CJmA88xvhiluyscFBYaFH19DZKCEevdipp61Nqqa23BwfaxU3+Hh2Hc/dTvWnbNVXU
+ Z0GZoV/9q1ZgaKxSmoCP45aNuyiabeRx5py6PnsfEMmiDYz7qX3RtK1UySHeTSVk//5K
+ KZJjWVwfs5TqIdXj3VW7gTL2/zkkslEeNPyM6TlwXo7emvUqRpBGxn3FHVX6/r+istgf
+ 6G+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1725290940; x=1725895740;
+ d=1e100.net; s=20230601; t=1725384589; x=1725989389;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
  bh=aD2we/Uc53LvhSIjn7HD7HgHjntR/3uw8BsnPcuNQqI=;
- b=GE5Wd9LOoSPl3/SkdCq//n1JnGUP6ThSPR9J9tsppxoSKCNmFW+SDsYkIxaMNfm+dS
- HE4ivgx2z5ZzCOZjoP2CixpYoKfxXYrGxn5AOsIoe3L4V/6RBd1GGtwXqJuB0bI8LuQu
- i7oneeh8bYiq3ioY4m35JIVj8pHXelFppy0eAkHTvjkClN1Pnq9kz98+oU4XvDTu55zo
- LhvBLP1Oi7h6E6jRyam30BW7PUwN+hiaRgBzuH8vmRQ/bb7Mg4+0i1TPYXRMejMm/vOO
- 4IdZuq/e4EP1NETzKLHnBu8RZDoPfzYXE/DmonQQ+hl3DCf9AvwK9rwyqgJOXcI7da2N
- 9smw==
-X-Gm-Message-State: AOJu0YwFACCk72fQX6GmWwbvJjsrjwGl9Hoqned3OwyKmmcRFozTe5df
- Seqg11pPeOm3OZnUj2a3N2LsZn3aI4TGrKEtYnGfW+uLhrOUYH3g5ipMuL08
-X-Google-Smtp-Source: AGHT+IGo0iet9nliOY5G6bq1Ko/z38imFyRFngdsyrBAYaSG4mpSqFmpjcVTkh5IdNZ7CqHLROoTFg==
-X-Received: by 2002:a05:6512:3a8a:b0:530:c1fb:5192 with SMTP id
- 2adb3069b0e04-53546b335b3mr7649337e87.16.1725290935229; 
- Mon, 02 Sep 2024 08:28:55 -0700 (PDT)
+ b=lczox+gzgRWrPBwquA5E9gqV6eIsgjoBzVVQsiruuv3K2+P/Wp+N/2OXDimTYpOip3
+ 5Auvg1FpagEQLTHaXLgebUYkJXw1ULjvxvq5mKRttXmOVK2gbTZi45J0/OjuQRwisbrc
+ BWd9ztvFbZJ+djniMyVnqJUQ5WFl0NnbM6giwelQbxPCLZ4r0JB6LxagI3q057ZBaTli
+ FGP/J4wuWX6BpGvzCdmNM3PitVgI74Pnb/xxBDTWsqesqhzv/zP43JfU22PsMlHpAkLd
+ hCaP55j96N3T5Hy9DrS1Lvz3tbOLD/Clse9MvLIFd7TClckMO//iBPpkPn2jwayFpixV
+ DyLg==
+X-Gm-Message-State: AOJu0YzPBkEn4JKacf4eF/UPaZR2yyRP3n8HD0wgFGTJ3dCz3DlJbW21
+ GxvUgyL7nDQRXUvrkjB1aWH0SE40HnfoLfVPEsyj6SlZ3HzgM16D8rTMwAml
+X-Google-Smtp-Source: AGHT+IF5FWcyvMh3o3AHQ+v8bfQwgR9oSZ+8JhuujLrLwP8bvPxysFK5C+oJRUy7nWayOP1yKwk9NQ==
+X-Received: by 2002:a2e:9048:0:b0:2f5:ce9:14df with SMTP id
+ 38308e7fff4ca-2f64d5707b3mr10551481fa.40.1725384583740; 
+ Tue, 03 Sep 2024 10:29:43 -0700 (PDT)
 Received: from localhost ([5.166.20.5]) by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5354079b6absm1660540e87.52.2024.09.02.08.28.51
+ 38308e7fff4ca-2f614f38a0dsm22784141fa.70.2024.09.03.10.29.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 02 Sep 2024 08:28:52 -0700 (PDT)
+ Tue, 03 Sep 2024 10:29:41 -0700 (PDT)
 From: Vladimir Serbinenko <phcoder@gmail.com>
 To: grub-devel@gnu.org
 Cc: Vladimir Serbinenko <phcoder@gmail.com>
-Subject: [PATCH v4 1/5] Import libgcrypt 1.10.3
-Date: Mon,  2 Sep 2024 18:28:35 +0300
-Message-Id: <20240902152840.5984-1-phcoder@gmail.com>
+Subject: [PATCH v5 1/5] Import libgcrypt 1.10.3
+Date: Tue,  3 Sep 2024 20:29:30 +0300
+Message-Id: <20240903172934.26772-1-phcoder@gmail.com>
 X-Mailer: git-send-email 2.39.2
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::12c;
- envelope-from=phcoder@gmail.com; helo=mail-lf1-x12c.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::22d;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x22d.google.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -74,11 +74,11 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============1576404489567638437=="
+Content-Type: multipart/mixed; boundary="===============5701370572641955189=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============1576404489567638437==
+--===============5701370572641955189==
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
@@ -212775,7 +212775,7 @@ index 3c1e8aa89..14bf62487 100644
 
 
 
---===============1576404489567638437==
+--===============5701370572641955189==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -212785,4 +212785,4 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============1576404489567638437==--
+--===============5701370572641955189==--
