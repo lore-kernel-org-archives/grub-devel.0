@@ -4,70 +4,76 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 3E7DDCE7AA5
-	for <grub-devel@archiver.kernel.org>; Fri,  6 Sep 2024 02:57:13 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1202FCE7AF1
+	for <grub-devel@archiver.kernel.org>; Fri,  6 Sep 2024 09:12:24 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1smP9V-000228-Je; Thu, 05 Sep 2024 22:56:49 -0400
+	id 1smV0F-0004YB-Ac; Fri, 06 Sep 2024 05:11:39 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1smP9T-00021c-J6
- for grub-devel@gnu.org; Thu, 05 Sep 2024 22:56:47 -0400
-Received: from mail-lj1-x235.google.com ([2a00:1450:4864:20::235])
+ (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1smV0D-0004Xa-SD
+ for grub-devel@gnu.org; Fri, 06 Sep 2024 05:11:37 -0400
+Received: from mail-wr1-x444.google.com ([2a00:1450:4864:20::444])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1smP9R-0002yb-MP
- for grub-devel@gnu.org; Thu, 05 Sep 2024 22:56:47 -0400
-Received: by mail-lj1-x235.google.com with SMTP id
- 38308e7fff4ca-2f64cc05564so16722401fa.2
- for <grub-devel@gnu.org>; Thu, 05 Sep 2024 19:56:44 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1smV0B-0002bZ-PS
+ for grub-devel@gnu.org; Fri, 06 Sep 2024 05:11:37 -0400
+Received: by mail-wr1-x444.google.com with SMTP id
+ ffacd0b85a97d-374bd0da617so986680f8f.3
+ for <grub-devel@gnu.org>; Fri, 06 Sep 2024 02:11:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1725591403; x=1726196203; darn=gnu.org;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=UdHNXYHmJbYWVnOR4jLG8UVChtn6kn8Z9heiqglKmuY=;
- b=RYRCpjEdcH6VcayKgX4au2Qhbc3xI1n44MP2yw+HkRVwFWEJlYPEGpJeAb2OnhJOAN
- dNI8u9z+SiZ9qLZRWI4U3ZedpOW/cdKaBwYVM87WYdiD4ZbrwYCJr5uF2qdKCrX/MS4X
- N0lw7AOrC1ShYpIq9lRGAhyibsEnlVTi+moArRaqV0Hw+ILWebPeR8W4GKv9HvLuZ6+Q
- 1Lk/cMejoA7+7BucnD8/OD7ZFaNSNlnE3BJ7jmJlm2+ehXxNJpeeuGA7W979KO/DX1RT
- l47diyIiNybR5M/7CSDQ4OUg3rkXFfQtFJEzn+75+An35Ku+5evuxv6ljfreNpoXDssq
- mOiw==
+ d=suse.com; s=google; t=1725613894; x=1726218694; darn=gnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=30sliG9Y+kNm5a8tWfl/6VhX09gUKvcDNdTDBmgR3Ho=;
+ b=SmahgyTidNh52ADSP1Ogh4mipREIZ2xHQQqNMPSA3tBJn0qdu6E/nSSKwgji6qzwxJ
+ DPYTF4V5eDQUJsH+3v4C0IzxfyeHGgfrCw9eDTHL2FHMKANbwn8dFiLMPoPWYI8X72eP
+ 8QriJ/z5FbntkieEH/bYLE1oJCnc+Z9oXNFH9u73BpIvq/9R8c7V3vl9CemBq26lyBrA
+ 6s11vqVtjYrbnEmZ9QidDOQZNw4Np/kGSeVPkAU7pumpE8pvkt4QiYaEeLNRQfejP7jB
+ sczu1UpLef52Vrcqyah+RmoT+3Ambu7OLf16DS9dVwZWhbNn4wrUqHo4rbumz9ALIHRM
+ xZ5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1725591403; x=1726196203;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=UdHNXYHmJbYWVnOR4jLG8UVChtn6kn8Z9heiqglKmuY=;
- b=UgCWb4G+xWbT8UvrxiIW0kwDQjfUMuueTg/x3XafX2K2O8FC/qYU11QrxCuP3wFon5
- 79YdqpnqHHyNWFpg+EzA86qOtdA9kiyJmHZeEO3lS8WPya54nMsje0k4vWf6md7U/Gz3
- +5pzb7MruUG6orWgdT8LKONwFqadqlqsNS7mnH+33x57XjwPKdcG3M2weFYP2Md+QyuS
- q0Xar5CLvlW1EE31U+HJppeSdxNISiDC8LbDI2APZzGTqzul9Oki5KLgY3rWz8OYAo9u
- hQt8TaUNB5num8Vfx8HW9Wc1bZcCl0byK4twO2Qe5kjRZwaNdCm2U4SKstb//siTbD5d
- AQQw==
-X-Gm-Message-State: AOJu0Yxm16OWIWuYEerNy0rvuredTBIHAz8NN2js8kb2Wimr1ACMmsNO
- zwmobj2z11i8BX3MuHQq6tdEhX8gwUvQVWKgrEM7PbSRvjAIA1vjEiGuA55YsfzjJERrR+KbkKp
- vs4eZbRmMTYQsPsHeKkzKL+ZydDb/7ENP
-X-Google-Smtp-Source: AGHT+IEBNW6zOR8J4mQpmmub1ECi3NrpZYnYOctqAd6TLhBC17JGliBBYGwR/LcI3wrMKgLmXF3jknkuRTXKwzwmnCY=
-X-Received: by 2002:a2e:5109:0:b0:2f5:806:5cee with SMTP id
- 38308e7fff4ca-2f751ec7daamr4965501fa.11.1725591402224; Thu, 05 Sep 2024
- 19:56:42 -0700 (PDT)
-MIME-Version: 1.0
-References: <20240906013711.375113-1-development@efficientek.com>
-In-Reply-To: <20240906013711.375113-1-development@efficientek.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 6 Sep 2024 05:56:31 +0300
-Message-ID: <CAEaD8JOMWT=Wro3LZWBHVnsY=ORzzVP9UGZ8iOWm-C5fTWWgHw@mail.gmail.com>
-Subject: Re: [PATCH] docs: Fix incorrect and potentially confusing language
- and minor formatting
+ d=1e100.net; s=20230601; t=1725613894; x=1726218694;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=30sliG9Y+kNm5a8tWfl/6VhX09gUKvcDNdTDBmgR3Ho=;
+ b=KVlRQy1eKLFHVTKptfOu8UNGVwYp/ZT4FRn3EBJQ/uKf1VjoBVJZoavZ1eYd4u/Sy9
+ 4EG8LCekrKNwP1+TY8RYoZWJw9IB/zI6EgYKinXDgmPopZigCzFf8nY678vSrzospm5g
+ k805QR9IobxX7gedPUz4WuU0HL1Gyx8e2RCB7B3xW1cL/Ye++IlyBQTuFjXY4qhRIOou
+ T9VxS0X2LFvpqPFv30ejbfAM//y6Ew3F1UQwiFfd1dvSx6A294HTeqk5cKq4OiFDJkUW
+ 6dlemWl4W5epSVnNvos5lYKKLCkyRy2cg7w+T64BoMAHvhyPt+rh9kpVi1BbaqPEgNYU
+ 0EaQ==
+X-Gm-Message-State: AOJu0Ywcl7sCKft31uxE4qb3eR3QnmMRRjG/3b2Hru0/5k/kcXpTx1rX
+ R/Zpn7G7McliGyNDXvRLJdGuBz06bhgkYmUDh4p9xqj5nDHgU9sPmNzftSGBi6F7QP5VYqyodc1
+ oQtDOuA==
+X-Google-Smtp-Source: AGHT+IHGqiSpCfulXqu+oQqJQqlFpRxoJypomeER2CbDqXN9mbDCnWeOE/TrXI8Pv7AFI9a0y6UFJA==
+X-Received: by 2002:adf:fcd2:0:b0:371:a844:d326 with SMTP id
+ ffacd0b85a97d-37889682c44mr990122f8f.43.1725613893018; 
+ Fri, 06 Sep 2024 02:11:33 -0700 (PDT)
+Received: from localhost (111-240-140-134.dynamic-ip.hinet.net.
+ [111.240.140.134]) by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-206ae9514dbsm39285675ad.76.2024.09.06.02.11.31
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 06 Sep 2024 02:11:32 -0700 (PDT)
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::235;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x235.google.com
+Subject: [PATCH v19 01/33] posix_wrap: tweaks in preparation for libtasn1
+Date: Fri,  6 Sep 2024 17:10:53 +0800
+Message-Id: <20240906091125.11570-2-glin@suse.com>
+X-Mailer: git-send-email 2.35.3
+In-Reply-To: <20240906091125.11570-1-glin@suse.com>
+References: <20240906091125.11570-1-glin@suse.com>
+MIME-Version: 1.0
+Received-SPF: pass client-ip=2a00:1450:4864:20::444;
+ envelope-from=glin@suse.com; helo=mail-wr1-x444.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -80,193 +86,115 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Gary Lin via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============3757941522068619624=="
+Cc: Gary Lin <glin@suse.com>, Daniel Kiper <daniel.kiper@oracle.com>,
+ Hernan Gatta <hegatta@linux.microsoft.com>, Daniel Axtens <dja@axtens.net>,
+ shkhisti@microsoft.com, jaskaran.khurana@microsoft.com,
+ christopher.co@microsoft.com, daniel.mihai@microsoft.com, jaredz@redhat.com,
+ development@efficientek.com, jejb@linux.ibm.com, mchang@suse.com,
+ patrick.colp@oracle.com, Stefan Berger <stefanb@linux.ibm.com>,
+ Vladimir Serbinenko <phcoder@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============3757941522068619624==
-Content-Type: multipart/alternative; boundary="0000000000008ea53906216a8eed"
-
---0000000000008ea53906216a8eed
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Reviewed-by: phcoder@gmail.com
-
-Le ven. 6 sept. 2024, 04:38, Glenn Washburn <development@efficientek.com> a
-=C3=A9crit :
-
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->  docs/grub.texi | 15 +++++++--------
->  1 file changed, 7 insertions(+), 8 deletions(-)
->
-> diff --git a/docs/grub.texi b/docs/grub.texi
-> index 63e796a3a738..e6e5efa05e6c 100644
-> --- a/docs/grub.texi
-> +++ b/docs/grub.texi
-> @@ -4538,11 +4538,12 @@ files.
->
->  @node emunet_module
->  @section emunet
-> -This module provides support for an emulated network card in GRUB.
-> +This module provides support for networking in GRUB on the emu platform.
->
->  @node emupci_module
->  @section emupci
-> -This module provides support for an emulated PCI bus in GRUB.
-> +This module provides support for accessing the PCI bus in GRUB on the em=
-u
-> +platform.
->
->  @node erofs_module
->  @section erofs
-> @@ -4784,8 +4785,8 @@ image support, and icon support.
->
->  @node gfxterm_module
->  @section gfxterm
-> -This module provides support for displaying a graphical terminal
-> interface from
-> -GRUB.
-> +This module provides support for displaying a terminal and menu interfac=
-e
-> from
-> +GRUB using graphics mode.
->
->  @node gfxterm_background_module
->  @section gfxterm_background
-> @@ -5105,8 +5106,7 @@ at the time of writing.
->  @node memdisk_module
->  @section memdisk
->  This module provides support for a memdisk device. A memdisk is a memory
-> mapped
-> -emulated disk likely only possible in legacy environment such as with a
-> legacy
-> -BIOS operating in 16-bit mode.
-> +emulated disk.
->
->  @node memrw_module
->  @section memrw
-> @@ -5475,8 +5475,7 @@ like interface to some GRUB internal data.
->
->  @node progress_module
->  @section progress
-> -This module provides support for showing file loading progress to the
-> -terminal.
-> +This module provides support for showing file loading progress to the
-> terminal.
->
->  @node pxe_module
->  @section pxe
-> --
-> 2.34.1
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---0000000000008ea53906216a8eed
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">Reviewed-by: <a href=3D"mailto:phcoder@gmail.com">phcoder=
-@gmail.com</a></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=
-=3D"gmail_attr">Le ven. 6 sept. 2024, 04:38, Glenn Washburn &lt;<a href=3D"=
-mailto:development@efficientek.com">development@efficientek.com</a>&gt; a =
-=C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margi=
-n:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Signed-off-by: Gl=
-enn Washburn &lt;<a href=3D"mailto:development@efficientek.com" target=3D"_=
-blank" rel=3D"noreferrer">development@efficientek.com</a>&gt;<br>
----<br>
-=C2=A0docs/grub.texi | 15 +++++++--------<br>
-=C2=A01 file changed, 7 insertions(+), 8 deletions(-)<br>
-<br>
-diff --git a/docs/grub.texi b/docs/grub.texi<br>
-index 63e796a3a738..e6e5efa05e6c 100644<br>
---- a/docs/grub.texi<br>
-+++ b/docs/grub.texi<br>
-@@ -4538,11 +4538,12 @@ files.<br>
-<br>
-=C2=A0@node emunet_module<br>
-=C2=A0@section emunet<br>
--This module provides support for an emulated network card in GRUB.<br>
-+This module provides support for networking in GRUB on the emu platform.<b=
-r>
-<br>
-=C2=A0@node emupci_module<br>
-=C2=A0@section emupci<br>
--This module provides support for an emulated PCI bus in GRUB.<br>
-+This module provides support for accessing the PCI bus in GRUB on the emu<=
-br>
-+platform.<br>
-<br>
-=C2=A0@node erofs_module<br>
-=C2=A0@section erofs<br>
-@@ -4784,8 +4785,8 @@ image support, and icon support.<br>
-<br>
-=C2=A0@node gfxterm_module<br>
-=C2=A0@section gfxterm<br>
--This module provides support for displaying a graphical terminal interface=
- from<br>
--GRUB.<br>
-+This module provides support for displaying a terminal and menu interface =
-from<br>
-+GRUB using graphics mode.<br>
-<br>
-=C2=A0@node gfxterm_background_module<br>
-=C2=A0@section gfxterm_background<br>
-@@ -5105,8 +5106,7 @@ at the time of writing.<br>
-=C2=A0@node memdisk_module<br>
-=C2=A0@section memdisk<br>
-=C2=A0This module provides support for a memdisk device. A memdisk is a mem=
-ory mapped<br>
--emulated disk likely only possible in legacy environment such as with a le=
-gacy<br>
--BIOS operating in 16-bit mode.<br>
-+emulated disk.<br>
-<br>
-=C2=A0@node memrw_module<br>
-=C2=A0@section memrw<br>
-@@ -5475,8 +5475,7 @@ like interface to some GRUB internal data.<br>
-<br>
-=C2=A0@node progress_module<br>
-=C2=A0@section progress<br>
--This module provides support for showing file loading progress to the<br>
--terminal.<br>
-+This module provides support for showing file loading progress to the term=
-inal.<br>
-<br>
-=C2=A0@node pxe_module<br>
-=C2=A0@section pxe<br>
--- <br>
-2.34.1<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
-
---0000000000008ea53906216a8eed--
-
-
---===============3757941522068619624==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============3757941522068619624==--
-
+RnJvbTogRGFuaWVsIEF4dGVucyA8ZGphQGF4dGVucy5uZXQ+CgogLSBEZWZpbmUgU0laRU9GX1VO
+U0lHTkVEX0xPTkdfSU5ULCBpdCdzIHRoZSBzYW1lIGFzCiAgIFNJWkVPRl9VTlNJR05FRF9MT05H
+LgoKIC0gRGVmaW5lIFdPUkRfQklULCB0aGUgc2l6ZSBpbiBiaXRzIG9mIGFuIGludC4gVGhpcyBp
+cyBhIGRlZmluZWQKICAgaW4gdGhlIFNpbmdsZSBVbml4IFNwZWNpZmljYXRpb24gYW5kIGluIGdu
+dWxpYidzIGxpbWl0cy5oLiBnbnVsaWIKICAgYXNzdW1lcyBpdCdzIDMyIGJpdHMgb24gYWxsIG91
+ciBwbGF0Zm9ybXMsIGluY2x1ZGluZyA2NCBiaXQKICAgcGxhdGZvcm1zLCBzbyB3ZSBhbHNvIHVz
+ZSB0aGF0IHZhbHVlLgoKIC0gUHJvdmlkZSBzdHJ0b1t1XWxbbF0gcHJlcHJvY2Vzc29yIG1hY3Jv
+cyB0aGF0IHJlc29sdmUgdG8KICAgZ3J1Yl9zdHJ0b1t1XWxbbF0uIFRvIGF2b2lkIGdjcnlwdCBy
+ZWRlZmluaW5nIHN0cnRvdWwsIHdlCiAgIGFsc28gZGVmaW5lIEhBVkVfU1RSVE9VTCBoZXJlLgoK
+IC0gSW1wbGVtZW50IGMtY3R5cGUuaCBhbmQgdGhlIGZ1bmN0aW9ucyBkZWZpbmVkIGluIHRoZSBo
+ZWFkZXIuCgogLSBJbXBsZW1lbnQgc3RybmNhdCBpbiBzdHJpbmcuaC4KCkNjOiBWbGFkaW1pciBT
+ZXJiaW5lbmtvIDxwaGNvZGVyQGdtYWlsLmNvbT4KU2lnbmVkLW9mZi1ieTogRGFuaWVsIEF4dGVu
+cyA8ZGphQGF4dGVucy5uZXQ+ClNpZ25lZC1vZmYtYnk6IEdhcnkgTGluIDxnbGluQHN1c2UuY29t
+PgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3JhY2xlLmNvbT4KLS0t
+CiBncnViLWNvcmUvbGliL3Bvc2l4X3dyYXAvYy1jdHlwZS5oICAgfCAxMTQgKysrKysrKysrKysr
+KysrKysrKysrKysrKysrCiBncnViLWNvcmUvbGliL3Bvc2l4X3dyYXAvbGltaXRzLmggICAgfCAg
+IDEgKwogZ3J1Yi1jb3JlL2xpYi9wb3NpeF93cmFwL3N0ZGxpYi5oICAgIHwgICA4ICsrCiBncnVi
+LWNvcmUvbGliL3Bvc2l4X3dyYXAvc3RyaW5nLmggICAgfCAgMjEgKysrKysKIGdydWItY29yZS9s
+aWIvcG9zaXhfd3JhcC9zeXMvdHlwZXMuaCB8ICAgMSArCiA1IGZpbGVzIGNoYW5nZWQsIDE0NSBp
+bnNlcnRpb25zKCspCiBjcmVhdGUgbW9kZSAxMDA2NDQgZ3J1Yi1jb3JlL2xpYi9wb3NpeF93cmFw
+L2MtY3R5cGUuaAoKZGlmZiAtLWdpdCBhL2dydWItY29yZS9saWIvcG9zaXhfd3JhcC9jLWN0eXBl
+LmggYi9ncnViLWNvcmUvbGliL3Bvc2l4X3dyYXAvYy1jdHlwZS5oCm5ldyBmaWxlIG1vZGUgMTAw
+NjQ0CmluZGV4IDAwMDAwMDAwMC4uNWY4ZmM4Y2UzCi0tLSAvZGV2L251bGwKKysrIGIvZ3J1Yi1j
+b3JlL2xpYi9wb3NpeF93cmFwL2MtY3R5cGUuaApAQCAtMCwwICsxLDExNCBAQAorLyoKKyAqICBH
+UlVCICAtLSAgR1JhbmQgVW5pZmllZCBCb290bG9hZGVyCisgKiAgQ29weXJpZ2h0IChDKSAyMDI0
+ICBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIEluYy4KKyAqCisgKiAgR1JVQiBpcyBmcmVlIHNv
+ZnR3YXJlOiB5b3UgY2FuIHJlZGlzdHJpYnV0ZSBpdCBhbmQvb3IgbW9kaWZ5CisgKiAgaXQgdW5k
+ZXIgdGhlIHRlcm1zIG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBhcyBwdWJsaXNo
+ZWQgYnkKKyAqICB0aGUgRnJlZSBTb2Z0d2FyZSBGb3VuZGF0aW9uLCBlaXRoZXIgdmVyc2lvbiAz
+IG9mIHRoZSBMaWNlbnNlLCBvcgorICogIChhdCB5b3VyIG9wdGlvbikgYW55IGxhdGVyIHZlcnNp
+b24uCisgKgorICogIEdSVUIgaXMgZGlzdHJpYnV0ZWQgaW4gdGhlIGhvcGUgdGhhdCBpdCB3aWxs
+IGJlIHVzZWZ1bCwKKyAqICBidXQgV0lUSE9VVCBBTlkgV0FSUkFOVFk7IHdpdGhvdXQgZXZlbiB0
+aGUgaW1wbGllZCB3YXJyYW50eSBvZgorICogIE1FUkNIQU5UQUJJTElUWSBvciBGSVRORVNTIEZP
+UiBBIFBBUlRJQ1VMQVIgUFVSUE9TRS4gIFNlZSB0aGUKKyAqICBHTlUgR2VuZXJhbCBQdWJsaWMg
+TGljZW5zZSBmb3IgbW9yZSBkZXRhaWxzLgorICoKKyAqICBZb3Ugc2hvdWxkIGhhdmUgcmVjZWl2
+ZWQgYSBjb3B5IG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZQorICogIGFsb25nIHdp
+dGggR1JVQi4gIElmIG5vdCwgc2VlIDxodHRwOi8vd3d3LmdudS5vcmcvbGljZW5zZXMvPi4KKyAq
+LworCisjaWZuZGVmIEdSVUJfUE9TSVhfQ19DVFlQRV9ICisjZGVmaW5lIEdSVUJfUE9TSVhfQ19D
+VFlQRV9ICTEKKworI2luY2x1ZGUgPGdydWIvbWlzYy5oPgorCitzdGF0aWMgaW5saW5lIGJvb2wK
+K2NfaXNzcGFjZSAoaW50IGMpCit7CisgIHJldHVybiAhIWdydWJfaXNzcGFjZSAoYyk7Cit9CisK
+K3N0YXRpYyBpbmxpbmUgYm9vbAorY19pc2RpZ2l0IChpbnQgYykKK3sKKyAgcmV0dXJuICEhZ3J1
+Yl9pc2RpZ2l0IChjKTsKK30KKworc3RhdGljIGlubGluZSBib29sCitjX2lzbG93ZXIgKGludCBj
+KQoreworICByZXR1cm4gISFncnViX2lzbG93ZXIgKGMpOworfQorCitzdGF0aWMgaW5saW5lIGJv
+b2wKK2NfaXNhc2NpaSAoaW50IGMpCit7CisgIHJldHVybiAhKGMgJiB+MHg3Zik7Cit9CisKK3N0
+YXRpYyBpbmxpbmUgYm9vbAorY19pc3VwcGVyIChpbnQgYykKK3sKKyAgcmV0dXJuICEhZ3J1Yl9p
+c3VwcGVyIChjKTsKK30KKworc3RhdGljIGlubGluZSBib29sCitjX2lzeGRpZ2l0IChpbnQgYykK
+K3sKKyAgcmV0dXJuICEhZ3J1Yl9pc3hkaWdpdCAoYyk7Cit9CisKK3N0YXRpYyBpbmxpbmUgYm9v
+bAorY19pc3ByaW50IChpbnQgYykKK3sKKyAgcmV0dXJuICEhZ3J1Yl9pc3ByaW50IChjKTsKK30K
+Kworc3RhdGljIGlubGluZSBib29sCitjX2lzY250cmwgKGludCBjKQoreworICByZXR1cm4gIWdy
+dWJfaXNwcmludCAoYyk7Cit9CisKK3N0YXRpYyBpbmxpbmUgYm9vbAorY19pc2dyYXBoIChpbnQg
+YykKK3sKKyAgcmV0dXJuIGdydWJfaXNwcmludCAoYykgJiYgIWdydWJfaXNzcGFjZSAoYyk7Cit9
+CisKK3N0YXRpYyBpbmxpbmUgYm9vbAorY19pc2FsbnVtIChpbnQgYykKK3sKKyAgcmV0dXJuIGdy
+dWJfaXNhbHBoYSAoYykgfHwgZ3J1Yl9pc2RpZ2l0IChjKTsKK30KKworc3RhdGljIGlubGluZSBi
+b29sCitjX2lzcHVuY3QgKGludCBjKQoreworICByZXR1cm4gZ3J1Yl9pc3ByaW50IChjKSAmJiAh
+Z3J1Yl9pc3NwYWNlIChjKSAmJiAhY19pc2FsbnVtIChjKTsKK30KKworc3RhdGljIGlubGluZSBi
+b29sCitjX2lzYWxwaGEgKGludCBjKQoreworICByZXR1cm4gISFncnViX2lzYWxwaGEgKGMpOwor
+fQorCitzdGF0aWMgaW5saW5lIGJvb2wKK2NfaXNibGFuayAoaW50IGMpCit7CisgIHJldHVybiBj
+ID09ICcgJyB8fCBjID09ICdcdCc7Cit9CisKK3N0YXRpYyBpbmxpbmUgaW50CitjX3RvbG93ZXIg
+KGludCBjKQoreworICByZXR1cm4gZ3J1Yl90b2xvd2VyIChjKTsKK30KKworc3RhdGljIGlubGlu
+ZSBpbnQKK2NfdG91cHBlciAoaW50IGMpCit7CisgIHJldHVybiBncnViX3RvdXBwZXIgKGMpOwor
+fQorCisjZW5kaWYKZGlmZiAtLWdpdCBhL2dydWItY29yZS9saWIvcG9zaXhfd3JhcC9saW1pdHMu
+aCBiL2dydWItY29yZS9saWIvcG9zaXhfd3JhcC9saW1pdHMuaAppbmRleCAyNjkxOGM4YTAuLjRi
+ZTdiNDA4MCAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2xpYi9wb3NpeF93cmFwL2xpbWl0cy5oCisr
+KyBiL2dydWItY29yZS9saWIvcG9zaXhfd3JhcC9saW1pdHMuaApAQCAtNDEsNSArNDEsNiBAQAog
+I2RlZmluZSBMT05HX01BWCBHUlVCX0xPTkdfTUFYCiAKICNkZWZpbmUgQ0hBUl9CSVQgOAorI2Rl
+ZmluZSBXT1JEX0JJVCAzMgogCiAjZW5kaWYKZGlmZiAtLWdpdCBhL2dydWItY29yZS9saWIvcG9z
+aXhfd3JhcC9zdGRsaWIuaCBiL2dydWItY29yZS9saWIvcG9zaXhfd3JhcC9zdGRsaWIuaAppbmRl
+eCBmNTI3OTc1NmEuLjE0ZTRlZmRkMCAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2xpYi9wb3NpeF93
+cmFwL3N0ZGxpYi5oCisrKyBiL2dydWItY29yZS9saWIvcG9zaXhfd3JhcC9zdGRsaWIuaApAQCAt
+NjQsNCArNjQsMTIgQEAgYWJvcnQgKHZvaWQpCiAgIGdydWJfYWJvcnQgKCk7CiB9CiAKKyNkZWZp
+bmUgc3RydG9sIGdydWJfc3RydG9sCisKKy8qIGZvciBsaWJnY3J5cHQgKi8KKyNkZWZpbmUgSEFW
+RV9TVFJUT1VMCisjZGVmaW5lIHN0cnRvdWwgZ3J1Yl9zdHJ0b3VsCisKKyNkZWZpbmUgc3RydG91
+bGwgZ3J1Yl9zdHJ0b3VsbAorCiAjZW5kaWYKZGlmZiAtLWdpdCBhL2dydWItY29yZS9saWIvcG9z
+aXhfd3JhcC9zdHJpbmcuaCBiL2dydWItY29yZS9saWIvcG9zaXhfd3JhcC9zdHJpbmcuaAppbmRl
+eCAxYWRiNDUwYjUuLmQzZTQwMGQ1MCAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2xpYi9wb3NpeF93
+cmFwL3N0cmluZy5oCisrKyBiL2dydWItY29yZS9saWIvcG9zaXhfd3JhcC9zdHJpbmcuaApAQCAt
+ODQsNiArODQsMjcgQEAgbWVtY2hyIChjb25zdCB2b2lkICpzLCBpbnQgYywgZ3J1Yl9zaXplX3Qg
+bikKICAgcmV0dXJuIGdydWJfbWVtY2hyIChzLCBjLCBuKTsKIH0KIAorc3RhdGljIGlubGluZSBj
+aGFyICoKK3N0cm5jYXQgKGNoYXIgKmRlc3QsIGNvbnN0IGNoYXIgKnNyYywgZ3J1Yl9zaXplX3Qg
+bikKK3sKKyAgY29uc3QgY2hhciAqZW5kOworICBjaGFyICpzdHIgPSBkZXN0OworICBncnViX3Np
+emVfdCBzcmNfbGVuOworCisgIGRlc3QgKz0gZ3J1Yl9zdHJsZW4gKGRlc3QpOworCisgIGVuZCA9
+IGdydWJfbWVtY2hyIChzcmMsICdcMCcsIG4pOworICBpZiAoZW5kICE9IE5VTEwpCisgICAgc3Jj
+X2xlbiA9IChncnViX3NpemVfdCkgKGVuZCAtIHNyYyk7CisgIGVsc2UKKyAgICBzcmNfbGVuID0g
+bjsKKworICBkZXN0W3NyY19sZW5dID0gJ1wwJzsKKyAgZ3J1Yl9tZW1jcHkgKGRlc3QsIHNyYywg
+c3JjX2xlbik7CisKKyAgcmV0dXJuIHN0cjsKK30KKwogI2RlZmluZSBtZW1jbXAgZ3J1Yl9tZW1j
+bXAKICNkZWZpbmUgbWVtY3B5IGdydWJfbWVtY3B5CiAjZGVmaW5lIG1lbW1vdmUgZ3J1Yl9tZW1t
+b3ZlCmRpZmYgLS1naXQgYS9ncnViLWNvcmUvbGliL3Bvc2l4X3dyYXAvc3lzL3R5cGVzLmggYi9n
+cnViLWNvcmUvbGliL3Bvc2l4X3dyYXAvc3lzL3R5cGVzLmgKaW5kZXggZWVkYTU0M2M0Li4yZjNl
+ODY1NDkgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9saWIvcG9zaXhfd3JhcC9zeXMvdHlwZXMuaAor
+KysgYi9ncnViLWNvcmUvbGliL3Bvc2l4X3dyYXAvc3lzL3R5cGVzLmgKQEAgLTUwLDYgKzUwLDcg
+QEAgdHlwZWRlZiBncnViX3VpbnQ4X3QgYnl0ZTsKIHR5cGVkZWYgZ3J1Yl9hZGRyX3QgdWludHB0
+cl90OwogCiAjZGVmaW5lIFNJWkVPRl9VTlNJR05FRF9MT05HIEdSVUJfQ1BVX1NJWkVPRl9MT05H
+CisjZGVmaW5lIFNJWkVPRl9VTlNJR05FRF9MT05HX0lOVCBHUlVCX0NQVV9TSVpFT0ZfTE9ORwog
+I2RlZmluZSBTSVpFT0ZfVU5TSUdORURfSU5UIDQKICNkZWZpbmUgU0laRU9GX1VOU0lHTkVEX0xP
+TkdfTE9ORyA4CiAjZGVmaW5lIFNJWkVPRl9VTlNJR05FRF9TSE9SVCAyCi0tIAoyLjM1LjMKCgpf
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVs
+IG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21h
+aWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
