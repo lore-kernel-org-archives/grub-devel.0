@@ -4,45 +4,69 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 6780BE6FE49
-	for <grub-devel@archiver.kernel.org>; Fri,  6 Sep 2024 21:51:15 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 16367E6FE53
+	for <grub-devel@archiver.kernel.org>; Sat,  7 Sep 2024 07:52:04 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1smgqz-0007Ek-Gs; Fri, 06 Sep 2024 17:50:53 -0400
+	id 1smqED-0000cu-EX; Sat, 07 Sep 2024 03:51:29 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pascal@plouf.fr.eu.org>)
- id 1smgqw-0007EW-FK
- for grub-devel@gnu.org; Fri, 06 Sep 2024 17:50:50 -0400
-Received: from zenith.ipv6.plouf.fr.eu.org ([2001:7a8:6d23:1::1]
- helo=zenith.plouf.fr.eu.org)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pascal@plouf.fr.eu.org>)
- id 1smgqu-0008FK-KT
- for grub-devel@gnu.org; Fri, 06 Sep 2024 17:50:50 -0400
-Received: from [192.168.0.252] by zenith.plouf.fr.eu.org with esmtp (Exim 4.89)
- (envelope-from <pascal@plouf.fr.eu.org>)
- id 1smgqp-0005IP-0k; Fri, 06 Sep 2024 23:50:43 +0200
-Message-ID: <85fba0d5-de51-4736-9252-13576664cbc2@plouf.fr.eu.org>
-Date: Fri, 6 Sep 2024 23:50:36 +0200
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1smqEB-0000cZ-NE
+ for grub-devel@gnu.org; Sat, 07 Sep 2024 03:51:27 -0400
+Received: from mail-lj1-x235.google.com ([2a00:1450:4864:20::235])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1smqE9-00010G-R3
+ for grub-devel@gnu.org; Sat, 07 Sep 2024 03:51:27 -0400
+Received: by mail-lj1-x235.google.com with SMTP id
+ 38308e7fff4ca-2f75aaaade6so4206341fa.1
+ for <grub-devel@gnu.org>; Sat, 07 Sep 2024 00:51:25 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1725695483; x=1726300283; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=CyQ3WRqbB8nkvh+tgQfz7paktX2qZ1Qq0HU2SX6TnL0=;
+ b=JBg76UvAuCOq/tksIP5jOmaSRwMixSfFCMXrZZviGtFFz85Qz6C49Ihe6OQgkuqcFr
+ dxR9qE3m+utkVdkNI0Y/BYwiuM4KKdOMTOiKBugJpB0yZ5BxBliNfpxasGuDweihUhJC
+ F4NNroVU9lTSJdShO9k6gCsjRCcZlCJTv5ofN/bLXUXniwUv2MBhsHfRjfhGvRqgu6uo
+ 6HF8/nL0vi0NA/cQ27EZElzFU94kXg50zN+wsooMbdaMnpy78Lgs+546AsrV03DvmQ/j
+ IqPeaGJtajNzfHR+kQWNOHNwW2wtF+h42ec1E2ZoBcKp72CD1KVInnLHwNAiZw7lQOB2
+ hRQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1725695483; x=1726300283;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=CyQ3WRqbB8nkvh+tgQfz7paktX2qZ1Qq0HU2SX6TnL0=;
+ b=XLOeA3rq+6np+5t4gHR3rcMwKkDGM/lLp+Hmc7uZsg1rv3KQ//Ws4jHbYdgjgz15NX
+ U8by+4QD2nwxasfigSyHfwLPLpmfkzQKWYy36gZkwWY4jIBhCpKUN1x4fxyGv/Sskcfz
+ bY+GYBBtUSdkHxEpqj/LA3yfrRHKR8FDsmFGFVrUvRt/45CRypTvQedwFUjySvaaHP1T
+ RHT4Pqpx/I3BlJ+q4r/5DFxSqzqCKN0e/8BpDTszcHV21/h0A9yOgbF/QHqsy45tIEC+
+ FpXP/EOcWYIGEhbNkMtx0KQRNA5sQRg+lves9shxfQP8VCyLIa/Uu3PMQKVLzUNZzR3J
+ 0UfA==
+X-Gm-Message-State: AOJu0Yy7Sc+7t+1ithE44keuF98WfY83icyHN58/fmHptLZEqlh7oDML
+ t6jjQoOg8ba9BQxW+6VVoO0Jc0vpLJGmhFkmgb5ee6j9uizAVF/Lo6zK0VrxPoVA4ZCalqDZQuS
+ UH3gh1F6+fMwVjK+2fL9JfhaRj9VimE+urWo=
+X-Google-Smtp-Source: AGHT+IGvfujR2JF9Js/WKd1gjX2i7h0Alftqp/q6UCaZL9WsEXm+dnDED91XVxPmRLegYkpoXlN/9wwTHvKHYoXyJZI=
+X-Received: by 2002:a05:6512:4028:b0:52c:d905:9645 with SMTP id
+ 2adb3069b0e04-536587aaf0cmr3201128e87.13.1725695482587; Sat, 07 Sep 2024
+ 00:51:22 -0700 (PDT)
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
+References: <20240906132914.27842-1-safinaskar@zohomail.com>
+ <85fba0d5-de51-4736-9252-13576664cbc2@plouf.fr.eu.org>
+In-Reply-To: <85fba0d5-de51-4736-9252-13576664cbc2@plouf.fr.eu.org>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Sat, 7 Sep 2024 10:51:13 +0300
+Message-ID: <CAEaD8JMRaTUKxZjNrABQz-DtOxHPpA+5hAco-N0UC12itXe5MQ@mail.gmail.com>
 Subject: Re: [PATCH] Change "efi" to "EFI" in grub-mkrescue for secure boot
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Askar Safin <safinaskar@zohomail.com>, pete@akeo.ie, scdbackup@gmx.net,
- adrian15sgd@gmail.com, adrian.gibanel@btactic.com
-References: <20240906132914.27842-1-safinaskar@zohomail.com>
-Content-Language: en-US
-From: Pascal Hambourg <pascal@plouf.fr.eu.org>
-Organization: Plouf !
-In-Reply-To: <20240906132914.27842-1-safinaskar@zohomail.com>
-Received-SPF: pass client-ip=2001:7a8:6d23:1::1;
- envelope-from=pascal@plouf.fr.eu.org; helo=zenith.plouf.fr.eu.org
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=2a00:1450:4864:20::235;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x235.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, T_SCC_BODY_TEXT_LINE=-0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -57,42 +81,150 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: multipart/mixed; boundary="===============1632351910907055394=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gMDYvMDkvMjAyNCBhdCAxNToxNSwgQXNrYXIgU2FmaW4gd3JvdGU6Cj4gCj4gV2hpbGUgdGVz
-dGluZyB0aGlzIHNjcmlwdCBJIG5vdGljZWQgdGhpczogaWYgSSBib290IGZyb20gZGlzayAoaS4g
-ZS4KPiB1c2luZyAiLWRyaXZlIiBRZW11IG9wdGlvbiksIHRoZW4gImdydWIuY2ZnIiBpcyByZWFk
-IGZyb20gRVNQLCBpLiBlLgo+IEZBVC4gQnV0IGlmIEkgYm9vdCBmcm9tIENEIChpLiBlLiB1c2lu
-ZyAiLWNkcm9tIiBRZW11IG9wdGlvbiksIHRoZW4KPiAiZ3J1Yi5jZmciIGlzIHJlYWQgZnJvbSBt
-YWluIC5pc28gcGFydGl0aW9uLCBpLiBlLiBpc285NjYwLiBJIGRvbid0IGtub3cKPiB3aGV0aGVy
-IHRoaXMgaXMgZXhwZWN0ZWQgYmVoYXZpb3Igb3IganVzdCBhIGJ1Zy4KCkkgZG8gbm90IGtub3cg
-ZWl0aGVyLCBidXQgaXQgbWF0Y2hlcyBteSBwcmV2aW91cyBvYnNlcnZhdGlvbi4gV2hlbiAKYm9v
-dGluZyBmcm9tIGEgRUZJIHBhcnRpdGlvbiBvbiBhIHJlZ3VsYXIgZGlzaywgdGhlbiAkcm9vdCBp
-cyBzZXQgdG8gdGhlIApFRkkgcGFydGl0aW9uIChoZFgsWSkuIFdoZW4gYm9vdGluZyBmcm9tIGEg
-RUZJIEVsIFRvcml0byBpbWFnZSBvbiBhIENELCAKdGhlbiAkcm9vdCBpcyBzZXQgdG8gdGhlIHdo
-b2xlIENEIChjZFgpLCBhbmQgdGhlIEVsIFRvcml0byBpbWFnZSBpcyBub3QgCnZpc2libGUuCgo+
-IEZBVCBpcyBjYXNlIGluc2Vuc2l0aXZlIGZyb20gR1JVQiBwb2ludCBvZiB2aWV3LiBCdXQgaXNv
-OTY2MCBpcyBjYXNlCj4gc2Vuc2l0aXZlLiBTbywgdGhlIGZpbGUgKGluIGNhc2Ugb2YgQ0QgYm9v
-dCkgbXVzdCBiZSBuYW1lZCBleGFjdGx5Cj4gL0VGSS9kZWJpYW4vZ3J1Yi5jZmcuIE5hbWUgL2Vm
-aS9kZWJpYW4vZ3J1Yi5jZmcgd2lsbCBub3Qgd29yaywKSSBmYWNlZCBhIHNpbWlsYXIgaXNzdWUg
-d2hlbiB0cnlpbmcgdG8gdXNlICRjbWRwYXRoIGluc3RlYWQgb2YgdGhlIApoYXJkY29kZWQgcHJl
-Zml4IC9FRkkvZGViaWFuOyB0aGUgY2FzZSBpbiAkY21kcGF0aCBpcyB2YXJpYWJsZSBhbmQgCmRl
-cGVuZHMgb24gdGhlIFVFRkkgZmlybXdhcmUgYW5kIGJvb3QgbWV0aG9kIChmcm9tIEVGSSBib290
-IGVudHJ5LCAKc2VsZWN0IGJvb3QgZGV2aWNlLCBzZWxlY3QgRUZJIGZpbGUpLiBJIGhhdmUgc2Vl
-biAiL0VGSS9CT09UIiBtb3N0IG9mdGVuIApidXQgYWxzbyAiL0VGSS9Cb290IiBhbmQgIi9lZmkv
-Ym9vdCIuCgpPbiAwNi8wOS8yMDI0IGF0IDIwOjA5LCBUaG9tYXMgU2NobWl0dCB3cm90ZToKPgo+
-IEkgY2FuIGNvbmZpcm0gdGhhdCBtYW55IGRpc3RybyBJU09zIGhhdmUgYSBjb3B5IG9mIHRoZSBm
-aWxlIHRyZWUgb2YgdGhlaXIKPiBFRkkgc3lzdGVtIHBhcnRpdGlvbiBhcyBmaWxlIHRyZWUgIi9F
-RkkvYm9vdCIgaW4gdGhlIElTTyA5NjYwIGZpbGVzeXN0ZW0uCj4gTm9ib2R5IHNlZW1zIHRvIGNv
-bXBsYWluIGFib3V0IHRoZSBtaXhlZCBjYXNlLgo+IFRoaXMgY29weSBub3JtYWxseSBwbGF5cyBu
-byByb2xlIGluIGJvb3RpbmcKCkl0IHBsYXlzIGEgcm9sZSBpbiBEZWJpYW4gSVNPaHlicmlkIGlt
-YWdlcyB3aGVuIGJvb3RpbmcgZnJvbSBDRCB3aXRoIGEgCm1vbm9saXRoaWMgc2lnbmVkIEdSVUIg
-aW1hZ2Ugd2hpY2ggZmV0Y2hlcyBhbiBlYXJseSBncnViLmNmZyBpbiB0aGUgRUZJIApwYXJ0aXRp
-b24sIGJlY2F1c2UgR1JVQiBkb2VzIG5vdCBzZWUgdGhlIEVsIFRvcml0byBpbWFnZSBhbmQgY2Fu
-IHJlYWQgCnRoZSBlYXJseSBncnViLmNmZyBvbmx5IGZyb20gdGhlIElTTyA5NjYwIGZpbGVzeXN0
-ZW0uCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnVi
-LWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUu
-b3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============1632351910907055394==
+Content-Type: multipart/alternative; boundary="0000000000003af131062182cae5"
+
+--0000000000003af131062182cae5
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Le sam. 7 sept. 2024, 00:51, Pascal Hambourg <pascal@plouf.fr.eu.org> a
+=C3=A9crit :
+
+> On 06/09/2024 at 15:15, Askar Safin wrote:
+> >
+> > While testing this script I noticed this: if I boot from disk (i. e.
+> > using "-drive" Qemu option), then "grub.cfg" is read from ESP, i. e.
+> > FAT. But if I boot from CD (i. e. using "-cdrom" Qemu option), then
+> > "grub.cfg" is read from main .iso partition, i. e. iso9660. I don't kno=
+w
+> > whether this is expected behavior or just a bug.
+>
+It's intended. ESP in El Torito is just an artifact of the spec. We always
+use entire iso9660 to store our files on all the platforms
+
+>
+> I do not know either, but it matches my previous observation. When
+> booting from a EFI partition on a regular disk, then $root is set to the
+> EFI partition (hdX,Y). When booting from a EFI El Torito image on a CD,
+> then $root is set to the whole CD (cdX), and the El Torito image is not
+> visible.
+>
+> > FAT is case insensitive from GRUB point of view. But iso9660 is case
+> > sensitive. So, the file (in case of CD boot) must be named exactly
+> > /EFI/debian/grub.cfg. Name /efi/debian/grub.cfg will not work,
+> I faced a similar issue when trying to use $cmdpath instead of the
+> hardcoded prefix /EFI/debian; the case in $cmdpath is variable and
+> depends on the UEFI firmware and boot method (from EFI boot entry,
+> select boot device, select EFI file). I have seen "/EFI/BOOT" most often
+> but also "/EFI/Boot" and "/efi/boot".
+>
+> On 06/09/2024 at 20:09, Thomas Schmitt wrote:
+> >
+> > I can confirm that many distro ISOs have a copy of the file tree of the=
+ir
+> > EFI system partition as file tree "/EFI/boot" in the ISO 9660 filesyste=
+m.
+> > Nobody seems to complain about the mixed case.
+> > This copy normally plays no role in booting
+>
+> It plays a role in Debian ISOhybrid images when booting from CD with a
+> monolithic signed GRUB image which fetches an early grub.cfg in the EFI
+> partition, because GRUB does not see the El Torito image and can read
+> the early grub.cfg only from the ISO 9660 filesystem.
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--0000000000003af131062182cae5
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">Le sam. 7 sept. 2024, 00:51, Pascal Hambourg &lt;<a hr=
+ef=3D"mailto:pascal@plouf.fr.eu.org">pascal@plouf.fr.eu.org</a>&gt; a =C3=
+=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0=
+ 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">On 06/09/2024 at 15:=
+15, Askar Safin wrote:<br>
+&gt; <br>
+&gt; While testing this script I noticed this: if I boot from disk (i. e.<b=
+r>
+&gt; using &quot;-drive&quot; Qemu option), then &quot;grub.cfg&quot; is re=
+ad from ESP, i. e.<br>
+&gt; FAT. But if I boot from CD (i. e. using &quot;-cdrom&quot; Qemu option=
+), then<br>
+&gt; &quot;grub.cfg&quot; is read from main .iso partition, i. e. iso9660. =
+I don&#39;t know<br>
+&gt; whether this is expected behavior or just a bug.<br></blockquote></div=
+></div><div dir=3D"auto">It&#39;s intended. ESP in El Torito is just an art=
+ifact of the spec. We always use entire iso9660 to store our files on all t=
+he platforms=C2=A0</div><div dir=3D"auto"><div class=3D"gmail_quote"><block=
+quote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc=
+ solid;padding-left:1ex">
+<br>
+I do not know either, but it matches my previous observation. When <br>
+booting from a EFI partition on a regular disk, then $root is set to the <b=
+r>
+EFI partition (hdX,Y). When booting from a EFI El Torito image on a CD, <br=
+>
+then $root is set to the whole CD (cdX), and the El Torito image is not <br=
+>
+visible.<br>
+<br>
+&gt; FAT is case insensitive from GRUB point of view. But iso9660 is case<b=
+r>
+&gt; sensitive. So, the file (in case of CD boot) must be named exactly<br>
+&gt; /EFI/debian/grub.cfg. Name /efi/debian/grub.cfg will not work,<br>
+I faced a similar issue when trying to use $cmdpath instead of the <br>
+hardcoded prefix /EFI/debian; the case in $cmdpath is variable and <br>
+depends on the UEFI firmware and boot method (from EFI boot entry, <br>
+select boot device, select EFI file). I have seen &quot;/EFI/BOOT&quot; mos=
+t often <br>
+but also &quot;/EFI/Boot&quot; and &quot;/efi/boot&quot;.<br>
+<br>
+On 06/09/2024 at 20:09, Thomas Schmitt wrote:<br>
+&gt;<br>
+&gt; I can confirm that many distro ISOs have a copy of the file tree of th=
+eir<br>
+&gt; EFI system partition as file tree &quot;/EFI/boot&quot; in the ISO 966=
+0 filesystem.<br>
+&gt; Nobody seems to complain about the mixed case.<br>
+&gt; This copy normally plays no role in booting<br>
+<br>
+It plays a role in Debian ISOhybrid images when booting from CD with a <br>
+monolithic signed GRUB image which fetches an early grub.cfg in the EFI <br=
+>
+partition, because GRUB does not see the El Torito image and can read <br>
+the early grub.cfg only from the ISO 9660 filesystem.<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div></div></div>
+
+--0000000000003af131062182cae5--
+
+
+--===============1632351910907055394==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============1632351910907055394==--
+
