@@ -4,78 +4,69 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 07C34C35FE4
-	for <grub-devel@archiver.kernel.org>; Sun, 15 Sep 2024 11:07:04 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 98254C35FE7
+	for <grub-devel@archiver.kernel.org>; Sun, 15 Sep 2024 12:12:10 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1spn5T-0006El-3Z; Sun, 15 Sep 2024 07:06:39 -0400
+	id 1spo6A-0006g7-Rp; Sun, 15 Sep 2024 08:11:26 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <adrian15sgd@gmail.com>)
- id 1spn5P-0006E8-10
- for grub-devel@gnu.org; Sun, 15 Sep 2024 07:06:36 -0400
-Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1spo69-0006fw-9D
+ for grub-devel@gnu.org; Sun, 15 Sep 2024 08:11:25 -0400
+Received: from mail-lj1-x236.google.com ([2a00:1450:4864:20::236])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <adrian15sgd@gmail.com>)
- id 1spn5N-0001Mo-4E
- for grub-devel@gnu.org; Sun, 15 Sep 2024 07:06:34 -0400
-Received: by mail-wr1-x42e.google.com with SMTP id
- ffacd0b85a97d-374bfc395a5so2207786f8f.0
- for <grub-devel@gnu.org>; Sun, 15 Sep 2024 04:06:32 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1spo66-0007dN-5E
+ for grub-devel@gnu.org; Sun, 15 Sep 2024 08:11:25 -0400
+Received: by mail-lj1-x236.google.com with SMTP id
+ 38308e7fff4ca-2f759688444so30568401fa.1
+ for <grub-devel@gnu.org>; Sun, 15 Sep 2024 05:11:20 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1726398391; x=1727003191; darn=gnu.org;
- h=content-transfer-encoding:subject:from:to:content-language
- :user-agent:mime-version:date:message-id:from:to:cc:subject:date
- :message-id:reply-to;
- bh=l1XhkNBWrEO3ZPM8eXt99Jy2J9rBoAq/Dzf8BPraWF8=;
- b=QRLtR/mvy6WL3bx40N1hn+w7rgv0ofTJnZ+UBmFPVeg2ouYAzMSpUKxjvpNomtm/Bh
- qyfq+jj0fRfgrQp3dtO3tf52t0iVG4Mnb2GtBaoGDwKtGAVvwvdnj0nK1NroDXxhkyRg
- KhtW1pTNJsdkYoBMZE92wUCsqKW6ezLDI6LzCl0HD7OXSOsqDR692jYj5sMuHeNVPZVg
- JeOLC1ktfAxOi3blBznI25Q9T17v+Z+F4408ujZSKoNRM7NvtWCdH1X4vdNEfZHMWE4p
- WReo6lMw56HftTZ/9Cj0x/W7IgLVvOmyE0wJNfH36VUdG54yRto7kn8+P82QiQYjfmek
- qZ5Q==
+ d=gmail.com; s=20230601; t=1726402279; x=1727007079; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=bYNp/PpSTcEcVj1wvWvveXg8oR/zgM66Tplkk7s9mx8=;
+ b=idY0+P3Uf9NrAEaXKyWJDHwWAV5bZ2DGjEtIpLMxJ0EuZ13M++LRBhybM3noAkFIKg
+ LrrYtC6pFUxidYFoS/H0nSrhXcho9SQkFENBg7+tQZvM9aTIq3EtMkjtyZFqJvw9RNG/
+ Fn8JVETxb966yiWUjBRle/AyhrvmSKOiKwmcSZr3N6DVcA3hr7z0YH9wnyHaOKfWn52/
+ 9K3lAiZbhM48Q8SbFnO66q4KESzw+3+L6Cj1Hv59enD4W0CPzME0qO/imnVNANsNITi5
+ B18/UW1vndbL/aKwMh4JXPjBB1nCLDSZUC44VvwDVLjlxNvXy+crdGJAOqNnbV6AT0b+
+ SDrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1726398391; x=1727003191;
- h=content-transfer-encoding:subject:from:to:content-language
- :user-agent:mime-version:date:message-id:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to;
- bh=l1XhkNBWrEO3ZPM8eXt99Jy2J9rBoAq/Dzf8BPraWF8=;
- b=vVoWyaQcd839xn/rx4c0gFdjYR1Q5TG3jeY0oE3ANQyL5/aFOkJRXtKIsnxH9V9Y0Q
- 2DCfZeb+I2aPidYItJgsoYFsCKbN3IIA8tkyr4Up4oih7t5zX1LLjgXjbGc8WeDl0Akr
- o2XQWQgHL4F3w55EMs0K2xBETHrOc4j66Jbz3j9qeTnkBCNXMlWfVq9OOu/h58Xag08K
- Cjnokf8RmHZpml40sa9mV0+lcvs7cM3PqEKCWqYPfXhSL7rkxDlQx/iMKlkcXjZw6YND
- +ME4XxGygZv2xrZ4AAhZT+KACLP9ZDJxP/GULE9FixZCeLWEbjKy/8V9YlnXN4oto05P
- 8RUQ==
-X-Gm-Message-State: AOJu0Yz4ms8nxanzbYvOVqdtKVxZLi3gIwKed4ee3jiZtZVG+qfYKaGT
- F+fuVhdFIgg8UlFPdtv2z2YBI8ahKeHn+UJUGuIFD71F6ocJb9rHPWAG0Q==
-X-Google-Smtp-Source: AGHT+IHQx/B/za6YCsmgmQJ1Ji72fTKljDX6VyIK21KE8R7VeRToBFxUTUfq5C/CEyM4qPzqqnigBw==
-X-Received: by 2002:adf:e78e:0:b0:374:d006:ffae with SMTP id
- ffacd0b85a97d-378c27a2556mr7591801f8f.6.1726398390348; 
- Sun, 15 Sep 2024 04:06:30 -0700 (PDT)
-Received: from [192.168.1.100] ([109.227.156.30])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-378e780578csm4446289f8f.109.2024.09.15.04.06.29
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 15 Sep 2024 04:06:29 -0700 (PDT)
-Message-ID: <cedbd281-16f5-433d-d80d-c98e5895f781@gmail.com>
-Date: Sun, 15 Sep 2024 13:06:28 +0200
+ d=1e100.net; s=20230601; t=1726402279; x=1727007079;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=bYNp/PpSTcEcVj1wvWvveXg8oR/zgM66Tplkk7s9mx8=;
+ b=ot9Ej5gQf2f4UUkhoC4ChNu7FAGS5OtfR/I6BUZ5qskveOcto4lKNZGB5t6FY0oVwm
+ Mjy8EkFdB+KQ1w9f0ilrV9uTzlAFuLI6w2NxLfdvnlg32uqnnLQQOKkKVOdBLigBZF2+
+ jROXnoiZXvcicjHJ29CKHP/5a8wxwxME7qE6jZ98mk5KxYUC3B/1ChYlkbjf/f7ixSPi
+ SstUQ3LpvfHf6qoS9K8hIzB801CjbSXrUC8wfhTVfCwktumq3gDkMwhDCgyvrM6U9Klv
+ hFnckaGtUJYxuaObVzQdmyIAL7SVUbc2I4WjVuL5C/BYVxNHudQb6+mKqB7GgbNbx+Lb
+ HW1Q==
+X-Gm-Message-State: AOJu0Yw5uab2uw2edJtSVmhuLVBKAhflf1ELCB9Z2MV0iFCM0KSwIR2s
+ FPLQC5ST5qnZZ2+GGsCvi608YIfAd9qcpkTAO213gF7YiFbgEycr7s+BIk68Vqxj5QdufUcikUY
+ 3aXSTlWKwH9j8b/ENSCeNBYn2uEY3qQLW
+X-Google-Smtp-Source: AGHT+IEGiWc5vOgNU0wCblEdd6i2zxq7UGpuxWZomASHfkiYUpaBWzKK0d3FLkh/WVzUK5aUVGCNbAGTe+L0UcT4Jl4=
+X-Received: by 2002:a2e:4e11:0:b0:2f4:f255:4fc1 with SMTP id
+ 38308e7fff4ca-2f787dc059fmr48324071fa.11.1726402278444; Sun, 15 Sep 2024
+ 05:11:18 -0700 (PDT)
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.8.0
-Content-Language: en-US
-To: The development of GRUB 2 <grub-devel@gnu.org>
-From: adrian15sgd <adrian15sgd@gmail.com>
-Subject: How does Grub find itself being booted from UEFI CD ElTorito image ?
-Received-SPF: pass client-ip=2a00:1450:4864:20::42e;
- envelope-from=adrian15sgd@gmail.com; helo=mail-wr1-x42e.google.com
+References: <cedbd281-16f5-433d-d80d-c98e5895f781@gmail.com>
+In-Reply-To: <cedbd281-16f5-433d-d80d-c98e5895f781@gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Sun, 15 Sep 2024 15:11:08 +0300
+Message-ID: <CAEaD8JPQwq_aNHrKkzvyU6C2qjC5dQwOg+5ch48mWyvypb4Mew@mail.gmail.com>
+Subject: Re: How does Grub find itself being booted from UEFI CD ElTorito
+ image ?
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::236;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x236.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -90,123 +81,479 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: multipart/mixed; boundary="===============1001288117557248368=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-SSBhY3R1YWxseSBoYXZlIGFuIHNwZWNpZmljIHF1ZXN0aW9uIGZvciBHcnViIGRldmVsb3BlcnMg
-LyBtYWludGFpbmVycyAvIApjb250cmlidXRvcnMgc28gaWYgeW91IGFyZSBvbmUgb2YgdGhlbSB5
-b3UgY2FuIHNraXAgdG86ICgyKSAuCgoxKSBJTlRST0RVQ1RJT04KCjEuMSkgSSBhbSB3b3JraW5n
-IG9uIGxpdmVpZCAoIGh0dHBzOi8vZ2l0aHViLmNvbS9yZXNjYXR1eC9saXZlaWQgKSwgdGhpcyAK
-aXMgc29ydCBvZiBhbiBlYXJtYXJrIGZvciBsaXZlIGNkcy4KSSBhbSBjdXJyZW50bHkgdHJ5aW5n
-IHRvIHB1c2ggc29tZSBjaGFuZ2VzIG9udG8gdGhlIGxpdmUtYnVpbGQgYW5kIApsaXZlLWJvb3Qg
-cGFja2FnZXMgZnJvbSBEZWJpYW4gR05VL0xpbnV4IGRpc3RyaWJ1dGlvbi4KCkkgd2FzIHF1aXRl
-IGNvbnZpbmNlZCBJIGtuZXcgaG93IEdydWIgYm9vdGVkIGZyb20gYSBEZWJpYW4ncyBFbFRvcml0
-byAKaW1hZ2UgYnVuZGxlZCBpbnRvIGEgRGViaWFuIExpdmUgQ0QgYnV0IGFzIGl0IHR1cm5zIG91
-dCBJIHdhcyB3cm9uZy4KCgoxLjIpIFRoZSBjdXJyZW50IHdheSB0aGlzIGlzIGltcGxlbWVudGVk
-IGZyb20gYSBEZWJpYW4gcG9pbnQgb2YgdmlldyAKKGJhc2VkIG9uIEdSVUIgMi4wNikgY2FuIGJl
-IGRlc2NyaWJlZCBpbiB0d28gc3RlcHMuCjEuMi4xKSBUaGUgZmlyc3Qgc3RlcCBpcyBjcmVhdGlu
-ZyBhIGdjZHg2NC5lZmkgZmlsZSB0aGF0IGhhcyBhbiBlbWJlZGRlZCAKbWVtZGlzayB3aXRoIGEg
-Y3VzdG9tIGdydWIuY2ZnLgoKU28uLi4gdGhlIGdjZHg2NC5lZmkgaW1hZ2UgaXMgY3JlYXRlZCB0
-aGFua3MgdG8gYSBjdXN0b20gRGViaWFuIHNjcmlwdCAKbmFtZWQgYGJ1aWxkLWVmaS1pbWFnZXNg
-IC4KCkEgbWVtZGlzayBpbWFnZSBpcyBiZWluZyBjcmVhdGVkIGZpcnN0OgooIApodHRwczovL3Nh
-bHNhLmRlYmlhbi5vcmcvZ3J1Yi10ZWFtL2dydWIvLS9ibG9iL2M1ZmM2OTkyN2FlZmVmYjcxM2Q0
-M2EzNzUzYTdlNzA2MmMyMGZmYTkvZGViaWFuL2J1aWxkLWVmaS1pbWFnZXMjTDU3LTc2IAopCmFu
-ZCB0aGVuIGl0J3MgYmVpbmcgdXNlZCBvbiB0aGUgZmluYWwgZ2NkeDY0LmVmaSBmaWxlOgooIApo
-dHRwczovL3NhbHNhLmRlYmlhbi5vcmcvZ3J1Yi10ZWFtL2dydWIvLS9ibG9iL2M1ZmM2OTkyN2Fl
-ZmVmYjcxM2Q0M2EzNzUzYTdlNzA2MmMyMGZmYTkvZGViaWFuL2J1aWxkLWVmaS1pbWFnZXMjTDIx
-Ny0yMjcgCikKLgoKUGxlYXNlIG5vdGUgdGhhdCB0aGUgZW1iZWRkZWQgZ3J1Yi5jZmcgY29udGVu
-dHMgYXJlOgpgYGAKaWYgWyAteiAiXCRwcmVmaXgiIC1vICEgLWUgIlwkcHJlZml4IiBdOyB0aGVu
-CiDCoMKgwqAgaWYgISBzZWFyY2ggLS1maWxlIC0tc2V0PXJvb3QgLy5kaXNrL2luZm87IHRoZW4K
-IMKgwqDCoMKgwqDCoMKgIHNlYXJjaCAtLWZpbGUgLS1zZXQ9cm9vdCAvLmRpc2svbWluaS1pbmZv
-CiDCoMKgwqAgZmkKIMKgwqDCoCBzZXQgcHJlZml4PShcJHJvb3QpL2Jvb3QvZ3J1YgpmaQppZiBb
-IC1lIFwkcHJlZml4LyRwbGF0Zm9ybS9ncnViLmNmZyBdOyB0aGVuCiDCoMKgwqAgc291cmNlIFwk
-cHJlZml4LyRwbGF0Zm9ybS9ncnViLmNmZwplbGlmIFsgLWUgXCRwcmVmaXgvZ3J1Yi5jZmcgXTsg
-dGhlbgogwqDCoMKgIHNvdXJjZSBcJHByZWZpeC9ncnViLmNmZwplbHNlCiDCoMKgwqAgc291cmNl
-IFwkY21kcGF0aC9ncnViLmNmZwpmaQpgYGAKLgoKU28sIGFzIHlvdSBjYW4gc2VlIGl0IHRyaWVz
-IHRvIGZpbmQgdGhlIGtlcm5lbCBhbmQgaW5pdHJkIHRoYW5rcyB0byBpbmZvIAphbmQgbWluaS1p
-bmZvIGZpbGVzLgoKMS4yLjIpIFRoZSBzZWNvbmQgc3RlcCBpcyB0aGF0IHRoZSBEZWJpYW4gbGl2
-ZSBjZCBpcyBnb2luZyB0byBoYXZlIGFuIApFbFRvcml0byBpbWFnZSBpbnNpZGUgb2YgaXQgKCBi
-b290L2dydWIvZWZpLmltZyApIHdoaWNoIGl0J3MgZXNzZW50aWFsbHkgCmEgRkFUIHBhcnRpdGlv
-bi4KWW91IGNhbiBmaW5kIHRoZSBzcGVjaWZpYyBjb2RlIGZvciB0aGF0IGNyZWF0aW9uIG9uOiAK
-aHR0cHM6Ly9zYWxzYS5kZWJpYW4ub3JnL2xpdmUtdGVhbS9saXZlLWJ1aWxkLy0vYmxvYi9jY2Yx
-ZjQ5YmI5ZDE4NWIyYmI0MjZhZTFkNGU4NGY0YzRlNDU0N2ZmL3NjcmlwdHMvYnVpbGQvYmluYXJ5
-X2dydWItZWZpI0wyODctMjk2CgpCYXNpY2FsbHkgYSBGQVQgcGFydGl0aW9uIGltYWdlIGlzIGNy
-ZWF0ZWQgcmV1c2luZyBzb21lIFNlY3VyZUJvb3QgCnNpZ25lZCBFRkkgaW1hZ2VzIChpZiBhdmFp
-bGFibGUsIG90aGVyd2lzZSB5b3Ugd291bGQgYmUgdXNpbmcgbm9uLXNpZ25lZCAKRUZJIGltYWdl
-cykuCkluIHRoZSBlbmQgd2hhdCB0aGUgRkFUIHBhcnRpdGlvbiBpbWFnZSBjb250ZW50cyBhcmUg
-aXMgc29tZXdoYXQgc2ltaWxhciB0bzoKCmBgYApFRkkKRUZJL2Jvb3QKRUZJL2Jvb3QvYm9vdHg2
-NC5lZmkKRUZJL2Jvb3QvZ3J1Yng2NC5lZmkKYm9vdApib290L2dydWIKYm9vdC9ncnViL2dydWIu
-Y2ZnCmBgYAoKVGhlIGdydWJ4NjQuZWZpIGZpbGUgdGhhdCB5b3Ugc2VlIGFib3ZlIGlzIGFjdHVh
-bGx5IGEgY29weSBvZiB0aGUgCmdjZHg2NC5lZmkgZmlsZSBjcmVhdGVkIGFib3ZlIGluICgxLjIu
-MSkuCgoxLjMpIEhvdyBkb2VzIERlYmlhbiBpbWFnZSBib290IHRoYW5rcyB0byB0aGlzIEVsVG9y
-aXRvIGltYWdlIGZyb20gYW4gClVFRkkgQ0QgYm9vdD8KClVFRkkgZmlybXdhcmUgcmVhZHMgd2hh
-dGV2ZXIgZGVmaW5lcyBFbFRvcml0byBpbWFnZSBhbmQgZmluZHMgdGhlIApjb250ZW50cyBvZiBi
-b290L2dydWIvZWZpLmltZyAuClVFRkkgZmlybXdhcmUgb25seSBsb2FkcyBpbnRvIG1lbW9yeSBF
-RkkvYm9vdC9ib290eDY0LmVmaSBvbiB0aGUgCkVsVG9yaXRvIGltYWdlLgpUaGlzIGlzIHVzdWFs
-bHkgc2hpbSB3aGljaCB3aWxsIGJvb3Qgb250byBncnViLgpCdXQgbGV0J3Mgc3VwcG9zZSB0aGF0
-IHRoaXMgaXMgZ3J1YiBpdHNlbGYgZm9yIHRoZSBzYWtlIG9mIHNpbXBsaWNpdHkuCgpXaGVuIEVG
-SS9ib290L2dydWJ4NjQuZWZpICggd2hpY2ggaXQncyBhY3R1YWxseSBhIGNvcHkgb2YgZ2NkeDY0
-LmVmaSApIAppcyBsb2FkZWQgaW50byBSQU0gYXMgaXQgaGFzIGFuIGVtYmVkZGVkIG1lbWRpc2ss
-IGl0cyBwcmVmaXggZ2V0cyBzZXQgdG8gCnRoZSBtZW1kaXNrIGltYWdlIGFuZCB0aGVuIHRoZSBz
-bmlwcGV0IG1lbnRpb25lZCBhYm92ZSB0aGF0IHNlYXJjaGVzIGZvciAKYC8uZGlzay9pbmZvYCBh
-bmQgYC8uZGlzay9taW5pLWluZm9gIGZpbGVzIGlzIHJ1bi4KClBsZWFzZSBub3RlIHRoYXQgd2hh
-dGV2ZXIgYGJvb3QvZ3J1Yi9ncnViLmNmZ2AgZmlsZSB3YXMgaW5zaWRlIG9mIHRoZSAKRWxUb3Jp
-dG8gaW1hZ2UgZ2V0cyAqKmlnbm9yZWQqKi4KQWxzbyBwbGVhc2Ugbm90ZSB0aGF0IHdlIGFyZSBu
-b3QgcmVhZGluZyBpbmZvcm1hdGlvbiBhYm91dCB0aGUgQ0QgdW5sZXNzIAp0aGUgQ0QgaGFzIHN1
-Y2ggZmlsZXMgYW5kIGl0IGlzIGZvdW5kIGZpcnN0IGluIHRoZSBHcnViIGRldmljZXMgc2VhcmNo
-LgpJbiBvdGhlciB3b3JkcyBpZiB5b3UgaGF2ZSBhIGAvLmRpc2svaW5mb2AgZmlsZSBpbiB5b3Vy
-IGludGVybmFsIGhhcmQgCmRpc2sgb3IgYW5vdGhlciBkZXZpY2UgdGhpcyBtaWdodCBnZXQgbWVz
-c2VkIHVwLgoKU28sIHVzdWFsbHkgd2hhdCBoYXBwZW5zIGlzIHRoYXQgdGhlIGAvLmRpc2svaW5m
-b2AgaXMgZm91bmQgb24gdGhlIChjZDApIApkZXZpY2UgYW5kIHRoZW4gZXZlcnl0aGluZyBib290
-cyBjb3JyZWN0bHkuCgoxLjQpIEJ1aWxkaW5nIGEgYmFyZWJvbmVzIEVsVG9yaXRvIGltYWdlLgoK
-U28gSSBoYXZlIG1vZGlmaWVkIGJvdGggRGViaWFuIGxpdmUtYnVpbGQncyBwYWNrYWdlIGFuZCBE
-ZWJpYW4gZ3J1YiAKYGJ1aWxkLWVmaS1pbWFnZXNgIHNjcmlwdC4KCjEuNC4xKSBGcm9tIHRoZSBw
-b2ludCBvZiB2aWV3IG9mIEVsVG9yaXRvIGltYWdlIHlvdSBvbmx5IGdldDoKCmBgYApFRkkKRUZJ
-L2Jvb3QKRUZJL2Jvb3QvYm9vdHg2NC5lZmkKYGBgCgp3aXRoIHRoZSBtb2RpZmllZCBgZ2NkeDY0
-LmVmaWAgY29udGVudHMuCgoxLjQuMikgQW5kIHdoYXQgYWJvdXQgYGdjZHg2NC5lZmlgLCB3ZWxs
-LCBpdCdzIG5vIGxvbmdlciBjcmVhdGVkIHdpdGggYSAKZW1iZWRkZWQgbWVtZGlzayBzbyBpdCBq
-dXN0IGJvb3RzIGFuZCB0aGF0J3MgaXQuCgoxLjQuMykgTXkgb25seSB0ZXN0IHN1Z2dlc3RzIHRo
-YXQgc29tZWhvdyBHcnViIGtub3dzIHRoYXQgaXRzIHJvb3QgaXMgCmAoY2QwKWAgYW5kIHByZWZp
-eCBpcyBjaGFuZ2VkIG9udG8gdGhlIHVzdWFsIGAoY2QwKS9ib290L2dydWJgIC4KClNvIHRoYXQn
-cyB2ZXJ5IGdyZWF0IGJlY2F1c2UgeW91IGNhbiBydW4gdGhlIGAvYm9vdC9ncnViL2dydWIuY2Zn
-YCBmaWxlIAppbiB0aGUgY2Ryb20uIFRoYXQncyB3aGF0IHdlIGFsbCB3YW50ZWQgYWxsIG9mIHRo
-ZSB3YXkgZG93bi4KCjIpIElmIEkgYnVpbGQgYSBncnViIGltYWdlIHdpdGggY2Ryb20gbW9kdWxl
-cyB3aXRob3V0IGFueSBlbWJlZGRlZCAKbWVtZGlzayBhbmQgSSB1c2UgaXQgaW5zaWRlIG9mIGFu
-IEVsVG9yaXRvIGltYWdlIGFuZCBJIGJvb3QgZnJvbSBhbiBVRUZJIApmaXJtd2FyZSBDRC4uLiBH
-cnViIGtub3dzIGhvdyB0byBhdXRvZGV0ZWN0IGl0c2VsZiBmcm9tIFJBTSBhbmQgZmluZHMgKGNk
-MCkuCgpRVUVTVElPTjogQ2FuIHlvdSBwbGVhc2UgcG9pbnQgbWUgdG8gdGhlIEdydWIgc291cmNl
-IGNvZGUgd2hlcmUgdGhhdCAKYXV0b2RldGVjdGlvbiBpcyBjb2RlZD8KCkkgd2FudCB0byBtYWtl
-IHN1cmUgdGhpcyBhdXRvZGV0ZWN0aW9uIHdvbid0IGZhaWwgZGV0ZWN0aW5nIGFub3RoZXIgCnF1
-aXRlIHNpbWlsYXIgY2QgKGNkMCkgaW5zdGVhZCBvZiAoY2QxKSBpZiBib290ZWQgZnJvbSAoY2Qx
-KS4KCkVsVG9yaXRvIGltYWdlIHdoaWNoIGl0J3MgdXN1YWxseSBmb3VuZCBpbiBgYm9vdC9ncnVi
-L2VmaS5pbWdgIHdvdWxkIApoYXZlIGhhZDoKCmBgYApFRkkKRUZJL2Jvb3QKRUZJL2Jvb3QvYm9v
-dHg2NC5lZmkKYGBgCmNvbnRlbnRzLgoKVGhhdCBib290eDY0LmVmaSBpcyBhIGdydWIgaW1hZ2Ug
-Y3JlYXRlZCB0aGFua3MgdG8gdGhpcyBjb21tYW5kICggWWVzLCAKaXQncyBhY3R1YWxseSBhIGNv
-cHkgb2YgZ2NkeDY0LmVmaSApOgpgYGAKIm9iai9ncnViLXBjL2dydWItbWtpbWFnZSLCoMKgwqDC
-oCAtTyAieDg2XzY0LWVmaSLCoMKgwqDCoCAtbyAKIm9iai9tb25vbGl0aGljL2dydWItZWZpLWFt
-ZDY0L2djZHg2NC5lZmkiwqDCoMKgwqAgLWQgCiJvYmovZ3J1Yi1lZmktYW1kNjQvZ3J1Yi1jb3Jl
-IsKgwqDCoMKgIC1wIC9ib290L2dydWLCoMKgwqDCoCAtLXNiYXQgCiIvdG1wL3RtcC5PR2h2MjhO
-VVpxL3NiYXQuZGViaWFuLmNzdiIgYWxsX3ZpZGVvIGJvb3QgYnRyZnMgY2F0IGNoYWluIApjb25m
-aWdmaWxlIGVjaG8gZWZpZndzZXR1cCBlZmluZXQgZXh0MiBmYXQgZm9udCBmMmZzIGdldHRleHQg
-Z2Z4bWVudSAKZ2Z4dGVybSBnZnh0ZXJtX2JhY2tncm91bmQgZ3ppbyBoYWx0IGhlbHAgaGZzcGx1
-cyBpc285NjYwIGpmcyBqcGVnIAprZXlzdGF0dXMgbG9hZGVudiBsb29wYmFjayBsaW51eCBscyBs
-c2VmaSBsc2VmaW1tYXAgbHNlZmlzeXN0YWIgbHNzYWwgCm1lbWRpc2sgbWluaWNtZCBub3JtYWwg
-bnRmcyBwYXJ0X2FwcGxlIHBhcnRfbXNkb3MgcGFydF9ncHQgCnBhc3N3b3JkX3Bia2RmMiBwbmcg
-cHJvYmUgcmVib290IHJlZ2V4cCBzZWFyY2ggc2VhcmNoX2ZzX3V1aWQgCnNlYXJjaF9mc19maWxl
-IHNlYXJjaF9sYWJlbCBzZXJpYWwgc2xlZXAgc21iaW9zIHNxdWFzaDQgdGVzdCB0cnVlIHZpZGVv
-IAp4ZnMgemZzIHpmc2NyeXB0IHpmc2luZm8gY3B1aWQgbGludXhlZmkgcGxheSB0cG0KYGBgCi4K
-CjMpIFFVRVNUSU9OOiBEbyB5b3Uga25vdyBpZiBHcnViIGNvdWxkIGF1dG9kZXRlY3QgaXRzIGRl
-dmljZSBpZiBhIApyZWd1bGFyIGdydWJ4NjQuZWZpIGltYWdlIGlzIGJlaW5nIGxvYWRlZCBmcm9t
-ICdCb290IGZyb20gZmlsZScgVUVGSSBvcHRpb24/Ck9yIGFyZSB3ZSBzdXBwb3NlZCB0byBhZGQg
-YW4gZW1iZWRkZWQgbWVtZGlzayB3aXRoIGFuIGVtYmVkZGVkIGdydWIuY2ZnIAp0aGF0IGhlbHBz
-IHRoZSBpbWFnZSBmaW5kIHRoZSByZXN0IG9mIGl0PyAoVGhpcyBpcyBmb3IgYSBsaXZlIGNkIGZp
-bmRpbmcgCml0c2VsZikuCgpBY3R1YWxseSBJIHRoaW5rIHRoaXMgaXMgdGhlIHJlYXNvbiB3aHkg
-dGhlIGN1cnJlbnQgRGViaWFuIAppbXBsZW1lbnRhdGlvbiBpcyBkb25lIGluIHRoYXQgZW1iZWRk
-ZWQgd2F5LgpJZiBHcnViIG1hbmFnZXMgdG8gZmluZCBpdHNlbGYgY29uc2lzdGVudGx5IGluIGEg
-Y2QgSSdsbCBzZW5kIGEgcHVsbCAKcmVxdWVzdCB0byBEZWJpYW4gcHJvamVjdCBhYm91dCB1c2lu
-ZyB0aGlzIHJlZGlzY292ZXJlZCBtZXRob2Qgb2YgdXNpbmcgCkdydWIgZm9yIGNkcy4KCmFkcmlh
-bjE1CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnVi
-LWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUu
-b3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============1001288117557248368==
+Content-Type: multipart/alternative; boundary="0000000000008bd6d40622275ace"
+
+--0000000000008bd6d40622275ace
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+The code for auto detect of root device on EFI is
+https://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/kern/efi/init.c#n=
+130
+. It will have no problem detecting right device even if there are similar
+devices. The only case I know of, where it's unreliable is if partition
+module for partition in question is missing but the disk is always detected
+correctly unless firmware lies or we have a crazy bug.
+
+Le dim. 15 sept. 2024, 14:07, adrian15sgd <adrian15sgd@gmail.com> a =C3=A9c=
+rit :
+
+> I actually have an specific question for Grub developers / maintainers /
+> contributors so if you are one of them you can skip to: (2) .
+>
+> 1) INTRODUCTION
+>
+> 1.1) I am working on liveid ( https://github.com/rescatux/liveid ), this
+> is sort of an earmark for live cds.
+> I am currently trying to push some changes onto the live-build and
+> live-boot packages from Debian GNU/Linux distribution.
+>
+> I was quite convinced I knew how Grub booted from a Debian's ElTorito
+> image bundled into a Debian Live CD but as it turns out I was wrong.
+>
+>
+> 1.2) The current way this is implemented from a Debian point of view
+> (based on GRUB 2.06) can be described in two steps.
+> 1.2.1) The first step is creating a gcdx64.efi file that has an embedded
+> memdisk with a custom grub.cfg.
+>
+> So... the gcdx64.efi image is created thanks to a custom Debian script
+> named `build-efi-images` .
+>
+> A memdisk image is being created first:
+> (
+>
+> https://salsa.debian.org/grub-team/grub/-/blob/c5fc69927aefefb713d43a3753=
+a7e7062c20ffa9/debian/build-efi-images#L57-76
+> )
+> and then it's being used on the final gcdx64.efi file:
+> (
+>
+> https://salsa.debian.org/grub-team/grub/-/blob/c5fc69927aefefb713d43a3753=
+a7e7062c20ffa9/debian/build-efi-images#L217-227
+> )
+> .
+>
+> Please note that the embedded grub.cfg contents are:
+> ```
+> if [ -z "\$prefix" -o ! -e "\$prefix" ]; then
+>      if ! search --file --set=3Droot /.disk/info; then
+>          search --file --set=3Droot /.disk/mini-info
+>      fi
+>      set prefix=3D(\$root)/boot/grub
+> fi
+> if [ -e \$prefix/$platform/grub.cfg ]; then
+>      source \$prefix/$platform/grub.cfg
+> elif [ -e \$prefix/grub.cfg ]; then
+>      source \$prefix/grub.cfg
+> else
+>      source \$cmdpath/grub.cfg
+> fi
+> ```
+> .
+>
+> So, as you can see it tries to find the kernel and initrd thanks to info
+> and mini-info files.
+>
+> 1.2.2) The second step is that the Debian live cd is going to have an
+> ElTorito image inside of it ( boot/grub/efi.img ) which it's essentially
+> a FAT partition.
+> You can find the specific code for that creation on:
+>
+> https://salsa.debian.org/live-team/live-build/-/blob/ccf1f49bb9d185b2bb42=
+6ae1d4e84f4c4e4547ff/scripts/build/binary_grub-efi#L287-296
+>
+> Basically a FAT partition image is created reusing some SecureBoot
+> signed EFI images (if available, otherwise you would be using non-signed
+> EFI images).
+> In the end what the FAT partition image contents are is somewhat similar
+> to:
+>
+> ```
+> EFI
+> EFI/boot
+> EFI/boot/bootx64.efi
+> EFI/boot/grubx64.efi
+> boot
+> boot/grub
+> boot/grub/grub.cfg
+> ```
+>
+> The grubx64.efi file that you see above is actually a copy of the
+> gcdx64.efi file created above in (1.2.1).
+>
+> 1.3) How does Debian image boot thanks to this ElTorito image from an
+> UEFI CD boot?
+>
+> UEFI firmware reads whatever defines ElTorito image and finds the
+> contents of boot/grub/efi.img .
+> UEFI firmware only loads into memory EFI/boot/bootx64.efi on the
+> ElTorito image.
+> This is usually shim which will boot onto grub.
+> But let's suppose that this is grub itself for the sake of simplicity.
+>
+> When EFI/boot/grubx64.efi ( which it's actually a copy of gcdx64.efi )
+> is loaded into RAM as it has an embedded memdisk, its prefix gets set to
+> the memdisk image and then the snippet mentioned above that searches for
+> `/.disk/info` and `/.disk/mini-info` files is run.
+>
+> Please note that whatever `boot/grub/grub.cfg` file was inside of the
+> ElTorito image gets **ignored**.
+> Also please note that we are not reading information about the CD unless
+> the CD has such files and it is found first in the Grub devices search.
+> In other words if you have a `/.disk/info` file in your internal hard
+> disk or another device this might get messed up.
+>
+> So, usually what happens is that the `/.disk/info` is found on the (cd0)
+> device and then everything boots correctly.
+>
+> 1.4) Building a barebones ElTorito image.
+>
+> So I have modified both Debian live-build's package and Debian grub
+> `build-efi-images` script.
+>
+> 1.4.1) From the point of view of ElTorito image you only get:
+>
+> ```
+> EFI
+> EFI/boot
+> EFI/boot/bootx64.efi
+> ```
+>
+> with the modified `gcdx64.efi` contents.
+>
+> 1.4.2) And what about `gcdx64.efi`, well, it's no longer created with a
+> embedded memdisk so it just boots and that's it.
+>
+> 1.4.3) My only test suggests that somehow Grub knows that its root is
+> `(cd0)` and prefix is changed onto the usual `(cd0)/boot/grub` .
+>
+> So that's very great because you can run the `/boot/grub/grub.cfg` file
+> in the cdrom. That's what we all wanted all of the way down.
+>
+> 2) If I build a grub image with cdrom modules without any embedded
+> memdisk and I use it inside of an ElTorito image and I boot from an UEFI
+> firmware CD... Grub knows how to autodetect itself from RAM and finds
+> (cd0).
+>
+> QUESTION: Can you please point me to the Grub source code where that
+> autodetection is coded?
+>
+> I want to make sure this autodetection won't fail detecting another
+> quite similar cd (cd0) instead of (cd1) if booted from (cd1).
+>
+> ElTorito image which it's usually found in `boot/grub/efi.img` would
+> have had:
+>
+> ```
+> EFI
+> EFI/boot
+> EFI/boot/bootx64.efi
+> ```
+> contents.
+>
+> That bootx64.efi is a grub image created thanks to this command ( Yes,
+> it's actually a copy of gcdx64.efi ):
+> ```
+> "obj/grub-pc/grub-mkimage"     -O "x86_64-efi"     -o
+> "obj/monolithic/grub-efi-amd64/gcdx64.efi"     -d
+> "obj/grub-efi-amd64/grub-core"     -p /boot/grub     --sbat
+> "/tmp/tmp.OGhv28NUZq/sbat.debian.csv" all_video boot btrfs cat chain
+> configfile echo efifwsetup efinet ext2 fat font f2fs gettext gfxmenu
+> gfxterm gfxterm_background gzio halt help hfsplus iso9660 jfs jpeg
+> keystatus loadenv loopback linux ls lsefi lsefimmap lsefisystab lssal
+> memdisk minicmd normal ntfs part_apple part_msdos part_gpt
+> password_pbkdf2 png probe reboot regexp search search_fs_uuid
+> search_fs_file search_label serial sleep smbios squash4 test true video
+> xfs zfs zfscrypt zfsinfo cpuid linuxefi play tpm
+> ```
+> .
+>
+> 3) QUESTION: Do you know if Grub could autodetect its device if a
+> regular grubx64.efi image is being loaded from 'Boot from file' UEFI
+> option?
+> Or are we supposed to add an embedded memdisk with an embedded grub.cfg
+> that helps the image find the rest of it? (This is for a live cd finding
+> itself).
+>
+> Actually I think this is the reason why the current Debian
+> implementation is done in that embedded way.
+> If Grub manages to find itself consistently in a cd I'll send a pull
+> request to Debian project about using this rediscovered method of using
+> Grub for cds.
+>
+> adrian15
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--0000000000008bd6d40622275ace
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">The code for auto detect of root device on EFI is=C2=A0<a=
+ href=3D"https://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/kern/efi=
+/init.c#n130">https://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/ker=
+n/efi/init.c#n130</a> . It will have no problem detecting right device even=
+ if there are similar devices. The only case I know of, where it&#39;s unre=
+liable is if partition module for partition in question is missing but the =
+disk is always detected correctly unless firmware lies or we have a crazy b=
+ug.=C2=A0</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gma=
+il_attr">Le dim. 15 sept. 2024, 14:07, adrian15sgd &lt;<a href=3D"mailto:ad=
+rian15sgd@gmail.com">adrian15sgd@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<br><=
+/div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-le=
+ft:1px #ccc solid;padding-left:1ex">I actually have an specific question fo=
+r Grub developers / maintainers / <br>
+contributors so if you are one of them you can skip to: (2) .<br>
+<br>
+1) INTRODUCTION<br>
+<br>
+1.1) I am working on liveid ( <a href=3D"https://github.com/rescatux/liveid=
+" rel=3D"noreferrer noreferrer" target=3D"_blank">https://github.com/rescat=
+ux/liveid</a> ), this <br>
+is sort of an earmark for live cds.<br>
+I am currently trying to push some changes onto the live-build and <br>
+live-boot packages from Debian GNU/Linux distribution.<br>
+<br>
+I was quite convinced I knew how Grub booted from a Debian&#39;s ElTorito <=
+br>
+image bundled into a Debian Live CD but as it turns out I was wrong.<br>
+<br>
+<br>
+1.2) The current way this is implemented from a Debian point of view <br>
+(based on GRUB 2.06) can be described in two steps.<br>
+1.2.1) The first step is creating a gcdx64.efi file that has an embedded <b=
+r>
+memdisk with a custom grub.cfg.<br>
+<br>
+So... the gcdx64.efi image is created thanks to a custom Debian script <br>
+named `build-efi-images` .<br>
+<br>
+A memdisk image is being created first:<br>
+( <br>
+<a href=3D"https://salsa.debian.org/grub-team/grub/-/blob/c5fc69927aefefb71=
+3d43a3753a7e7062c20ffa9/debian/build-efi-images#L57-76" rel=3D"noreferrer n=
+oreferrer" target=3D"_blank">https://salsa.debian.org/grub-team/grub/-/blob=
+/c5fc69927aefefb713d43a3753a7e7062c20ffa9/debian/build-efi-images#L57-76</a=
+> <br>
+)<br>
+and then it&#39;s being used on the final gcdx64.efi file:<br>
+( <br>
+<a href=3D"https://salsa.debian.org/grub-team/grub/-/blob/c5fc69927aefefb71=
+3d43a3753a7e7062c20ffa9/debian/build-efi-images#L217-227" rel=3D"noreferrer=
+ noreferrer" target=3D"_blank">https://salsa.debian.org/grub-team/grub/-/bl=
+ob/c5fc69927aefefb713d43a3753a7e7062c20ffa9/debian/build-efi-images#L217-22=
+7</a> <br>
+)<br>
+.<br>
+<br>
+Please note that the embedded grub.cfg contents are:<br>
+```<br>
+if [ -z &quot;\$prefix&quot; -o ! -e &quot;\$prefix&quot; ]; then<br>
+=C2=A0=C2=A0=C2=A0=C2=A0 if ! search --file --set=3Droot /.disk/info; then<=
+br>
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 search --file --set=3Droot=
+ /.disk/mini-info<br>
+=C2=A0=C2=A0=C2=A0=C2=A0 fi<br>
+=C2=A0=C2=A0=C2=A0=C2=A0 set prefix=3D(\$root)/boot/grub<br>
+fi<br>
+if [ -e \$prefix/$platform/grub.cfg ]; then<br>
+=C2=A0=C2=A0=C2=A0=C2=A0 source \$prefix/$platform/grub.cfg<br>
+elif [ -e \$prefix/grub.cfg ]; then<br>
+=C2=A0=C2=A0=C2=A0=C2=A0 source \$prefix/grub.cfg<br>
+else<br>
+=C2=A0=C2=A0=C2=A0=C2=A0 source \$cmdpath/grub.cfg<br>
+fi<br>
+```<br>
+.<br>
+<br>
+So, as you can see it tries to find the kernel and initrd thanks to info <b=
+r>
+and mini-info files.<br>
+<br>
+1.2.2) The second step is that the Debian live cd is going to have an <br>
+ElTorito image inside of it ( boot/grub/efi.img ) which it&#39;s essentiall=
+y <br>
+a FAT partition.<br>
+You can find the specific code for that creation on: <br>
+<a href=3D"https://salsa.debian.org/live-team/live-build/-/blob/ccf1f49bb9d=
+185b2bb426ae1d4e84f4c4e4547ff/scripts/build/binary_grub-efi#L287-296" rel=
+=3D"noreferrer noreferrer" target=3D"_blank">https://salsa.debian.org/live-=
+team/live-build/-/blob/ccf1f49bb9d185b2bb426ae1d4e84f4c4e4547ff/scripts/bui=
+ld/binary_grub-efi#L287-296</a><br>
+<br>
+Basically a FAT partition image is created reusing some SecureBoot <br>
+signed EFI images (if available, otherwise you would be using non-signed <b=
+r>
+EFI images).<br>
+In the end what the FAT partition image contents are is somewhat similar to=
+:<br>
+<br>
+```<br>
+EFI<br>
+EFI/boot<br>
+EFI/boot/bootx64.efi<br>
+EFI/boot/grubx64.efi<br>
+boot<br>
+boot/grub<br>
+boot/grub/grub.cfg<br>
+```<br>
+<br>
+The grubx64.efi file that you see above is actually a copy of the <br>
+gcdx64.efi file created above in (1.2.1).<br>
+<br>
+1.3) How does Debian image boot thanks to this ElTorito image from an <br>
+UEFI CD boot?<br>
+<br>
+UEFI firmware reads whatever defines ElTorito image and finds the <br>
+contents of boot/grub/efi.img .<br>
+UEFI firmware only loads into memory EFI/boot/bootx64.efi on the <br>
+ElTorito image.<br>
+This is usually shim which will boot onto grub.<br>
+But let&#39;s suppose that this is grub itself for the sake of simplicity.<=
+br>
+<br>
+When EFI/boot/grubx64.efi ( which it&#39;s actually a copy of gcdx64.efi ) =
+<br>
+is loaded into RAM as it has an embedded memdisk, its prefix gets set to <b=
+r>
+the memdisk image and then the snippet mentioned above that searches for <b=
+r>
+`/.disk/info` and `/.disk/mini-info` files is run.<br>
+<br>
+Please note that whatever `boot/grub/grub.cfg` file was inside of the <br>
+ElTorito image gets **ignored**.<br>
+Also please note that we are not reading information about the CD unless <b=
+r>
+the CD has such files and it is found first in the Grub devices search.<br>
+In other words if you have a `/.disk/info` file in your internal hard <br>
+disk or another device this might get messed up.<br>
+<br>
+So, usually what happens is that the `/.disk/info` is found on the (cd0) <b=
+r>
+device and then everything boots correctly.<br>
+<br>
+1.4) Building a barebones ElTorito image.<br>
+<br>
+So I have modified both Debian live-build&#39;s package and Debian grub <br=
+>
+`build-efi-images` script.<br>
+<br>
+1.4.1) From the point of view of ElTorito image you only get:<br>
+<br>
+```<br>
+EFI<br>
+EFI/boot<br>
+EFI/boot/bootx64.efi<br>
+```<br>
+<br>
+with the modified `gcdx64.efi` contents.<br>
+<br>
+1.4.2) And what about `gcdx64.efi`, well, it&#39;s no longer created with a=
+ <br>
+embedded memdisk so it just boots and that&#39;s it.<br>
+<br>
+1.4.3) My only test suggests that somehow Grub knows that its root is <br>
+`(cd0)` and prefix is changed onto the usual `(cd0)/boot/grub` .<br>
+<br>
+So that&#39;s very great because you can run the `/boot/grub/grub.cfg` file=
+ <br>
+in the cdrom. That&#39;s what we all wanted all of the way down.<br>
+<br>
+2) If I build a grub image with cdrom modules without any embedded <br>
+memdisk and I use it inside of an ElTorito image and I boot from an UEFI <b=
+r>
+firmware CD... Grub knows how to autodetect itself from RAM and finds (cd0)=
+.<br>
+<br>
+QUESTION: Can you please point me to the Grub source code where that <br>
+autodetection is coded?<br>
+<br>
+I want to make sure this autodetection won&#39;t fail detecting another <br=
+>
+quite similar cd (cd0) instead of (cd1) if booted from (cd1).<br>
+<br>
+ElTorito image which it&#39;s usually found in `boot/grub/efi.img` would <b=
+r>
+have had:<br>
+<br>
+```<br>
+EFI<br>
+EFI/boot<br>
+EFI/boot/bootx64.efi<br>
+```<br>
+contents.<br>
+<br>
+That bootx64.efi is a grub image created thanks to this command ( Yes, <br>
+it&#39;s actually a copy of gcdx64.efi ):<br>
+```<br>
+&quot;obj/grub-pc/grub-mkimage&quot;=C2=A0=C2=A0=C2=A0=C2=A0 -O &quot;x86_6=
+4-efi&quot;=C2=A0=C2=A0=C2=A0=C2=A0 -o <br>
+&quot;obj/monolithic/grub-efi-amd64/gcdx64.efi&quot;=C2=A0=C2=A0=C2=A0=C2=
+=A0 -d <br>
+&quot;obj/grub-efi-amd64/grub-core&quot;=C2=A0=C2=A0=C2=A0=C2=A0 -p /boot/g=
+rub=C2=A0=C2=A0=C2=A0=C2=A0 --sbat <br>
+&quot;/tmp/tmp.OGhv28NUZq/sbat.debian.csv&quot; all_video boot btrfs cat ch=
+ain <br>
+configfile echo efifwsetup efinet ext2 fat font f2fs gettext gfxmenu <br>
+gfxterm gfxterm_background gzio halt help hfsplus iso9660 jfs jpeg <br>
+keystatus loadenv loopback linux ls lsefi lsefimmap lsefisystab lssal <br>
+memdisk minicmd normal ntfs part_apple part_msdos part_gpt <br>
+password_pbkdf2 png probe reboot regexp search search_fs_uuid <br>
+search_fs_file search_label serial sleep smbios squash4 test true video <br=
+>
+xfs zfs zfscrypt zfsinfo cpuid linuxefi play tpm<br>
+```<br>
+.<br>
+<br>
+3) QUESTION: Do you know if Grub could autodetect its device if a <br>
+regular grubx64.efi image is being loaded from &#39;Boot from file&#39; UEF=
+I option?<br>
+Or are we supposed to add an embedded memdisk with an embedded grub.cfg <br=
+>
+that helps the image find the rest of it? (This is for a live cd finding <b=
+r>
+itself).<br>
+<br>
+Actually I think this is the reason why the current Debian <br>
+implementation is done in that embedded way.<br>
+If Grub manages to find itself consistently in a cd I&#39;ll send a pull <b=
+r>
+request to Debian project about using this rediscovered method of using <br=
+>
+Grub for cds.<br>
+<br>
+adrian15<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
+
+--0000000000008bd6d40622275ace--
+
+
+--===============1001288117557248368==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============1001288117557248368==--
+
