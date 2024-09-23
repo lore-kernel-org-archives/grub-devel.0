@@ -4,77 +4,77 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id BDA1ECF9C5B
-	for <grub-devel@archiver.kernel.org>; Mon, 23 Sep 2024 05:54:27 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 07A0DCF9C6F
+	for <grub-devel@archiver.kernel.org>; Mon, 23 Sep 2024 05:54:47 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1ssc1N-0000m1-En; Mon, 23 Sep 2024 01:54:05 -0400
+	id 1ssc1Y-0000nm-W0; Mon, 23 Sep 2024 01:54:17 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1ssc1M-0000ls-9O
- for grub-devel@gnu.org; Mon, 23 Sep 2024 01:54:04 -0400
-Received: from mail-qv1-xf29.google.com ([2607:f8b0:4864:20::f29])
+ id 1ssc1X-0000nV-Af
+ for grub-devel@gnu.org; Mon, 23 Sep 2024 01:54:15 -0400
+Received: from mail-qv1-xf2a.google.com ([2607:f8b0:4864:20::f2a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1ssc1K-0002zs-Nx
- for grub-devel@gnu.org; Mon, 23 Sep 2024 01:54:04 -0400
-Received: by mail-qv1-xf29.google.com with SMTP id
- 6a1803df08f44-6c3f12d3930so32382246d6.3
- for <grub-devel@gnu.org>; Sun, 22 Sep 2024 22:54:02 -0700 (PDT)
+ id 1ssc1V-000318-VY
+ for grub-devel@gnu.org; Mon, 23 Sep 2024 01:54:15 -0400
+Received: by mail-qv1-xf2a.google.com with SMTP id
+ 6a1803df08f44-6c354415c19so30283636d6.2
+ for <grub-devel@gnu.org>; Sun, 22 Sep 2024 22:54:13 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20230601.gappssmtp.com; s=20230601; t=1727070841;
- x=1727675641; darn=gnu.org; 
+ d=efficientek-com.20230601.gappssmtp.com; s=20230601; t=1727070852;
+ x=1727675652; darn=gnu.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=tRAIj4Q23UWEk3LtT5vjr0jUqh0v/xvvcl6hrQFaQfs=;
- b=sTi3lDOeDirvLdqEWDdRGBqaxiUORCW/3h8HXgyffxOPX0if8Tx/IlDyfN6DDkSNYf
- ET0/PkIHkFgTR1bIutC8DDtQiyszHuUemr4LBGpzLw9rJsNVajkNIFrpqvoCnU/XU+Op
- W+mk6aeq3NK3CZOU1sJXvZ5hOTh8o1SvXUdb6o45LohIDLecrvmXI0ayGe1Yq4pnPZTW
- pLODTDAHcEOEblvROOr9UTLTiCdZ/u71E8YSeHE937I1rGcwZWRRQc3PRzGY/ercvHMi
- ipEnY57bCz9ESNUt8hMxQzsabsu/u6kPs96GVrk1khPFMT2dDmeN/DDmXb8nqXf2LwaA
- QxfA==
+ bh=Q/Wqp2bAD38PsDEXfD7axDlIJX7MPP7B+2vPxb7reY4=;
+ b=ohWOp8TITTTewnpo6l88JsCJ1ufCFWTbMl9T9W6/Xs5DtexVxh8gkjMP6thiXnygrX
+ p12QUX+JrdA9rohO1et0SfkecmBFXkl2IdLZHhU6V4dsuzrhah2CI8OAK2gRyDcxkUFu
+ V98P0IEa3WBcAp7QhRMLUze1Xj7TnvOOXLYvIq1bnWkrnEyXunImqFDAYkK1lPkNO37J
+ I+z8Us1fWveoYcp9M/VV5le5IYIJAJSBfNLTrKZXBk+Pd+J2QAitvanNczEXxBuVAHjW
+ TVduMwOWrgAdKFYzrDvHqwPCgrh5xbwIO/34G3UT4KYMEBM2w1Iw2EA3OyBkqdm5ub9l
+ nwBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1727070841; x=1727675641;
+ d=1e100.net; s=20230601; t=1727070852; x=1727675652;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=tRAIj4Q23UWEk3LtT5vjr0jUqh0v/xvvcl6hrQFaQfs=;
- b=owWLVvVCXbzjqyCPXNjv13vYgLStfc/i4k4ab2jpRaubAsEGJzMwhUl/YXQFY6Fl0A
- 1f8z+xTRM/MO+zbKL3YSz5piaZpYq2Aat1i3T3U/bywDG0o4gqlIY6mAwkZ9LOEXMLWC
- OrnRcmRLM8S3zfAXcP1yBkNU+R+U0WY/ZawLpnR1NU/Lqwoh6m6+z/RNIya+++XMiy0A
- G5k8AIbH2yK0Yx9gKZqN7A3Ak1u6q5bdtre+Amdt5b+Orgc0d+amOsIjMtZ5lSEvkhNI
- SV6Nw4fIUCKoVtYgZdh2NH/YCQPqWN/dwhAlF2gIctAnv/GGhm922c4mBk7PqTjRP+ht
- HEjg==
-X-Gm-Message-State: AOJu0YyKmpukbNeulfg3gVK39LrnB3YIg97KoBdmD2D2Ooq2TBXmz3i7
- 6nkFCZ9hTe6n8wqbCg9Ao43hg62Uy6I0LNWNugKE/GUHc8xX8qUkb3cCKhGPufcTAupBOEs1OsU
+ bh=Q/Wqp2bAD38PsDEXfD7axDlIJX7MPP7B+2vPxb7reY4=;
+ b=FSzNe2dC6yr71D3L26lUcHGzJ8bQzpzwTDSx2uZe6lgEi9O2bxya/7e3+A6tXtzFq3
+ ZAocXo7RV8fYFfoyS7pBHy0c7QafhqC9n3iocqCe/DAQU5ng95sLxYEFoBlpyRrWla+k
+ UW5xDpEYRad/mqgBxwCiUUwb8af1ZL1X4P5jgQftuG/yvdBcl5567xCv267QZTFRW+yW
+ CaO/cJcTFqSCOk0orRuW+XyCBAKz/CAM9+q826bnG7gHjy5R7g+kF0ReI7+ZSOQJGxGj
+ eqRl/Ynq2ikUR7IjnnkuhYY/uIam5A9ENKTeYfGiT4CSxHdyzLYDDw4KxNCPVEGXSJ77
+ wIlg==
+X-Gm-Message-State: AOJu0YzigOUBV8CDNij54ZxEqAUkXEiFVLsnFvpGmKqTmjgZIvnU3Saz
+ Hd1qYmRgiHkuDStaKrekYTA00lrpdjMyL++AfuMX6Gx4doQgRaMPcmeiCBgWKLMzwTiOAN/tdVQ
  =
-X-Google-Smtp-Source: AGHT+IEGxsTHb6kzHR0WNH+Ag1l6kOei8B0fTKR+0opOX1WtwLwjjzw/UdIjzw1KReGLkg2mP0w1XA==
-X-Received: by 2002:a05:6214:3111:b0:6c1:6eca:4eea with SMTP id
- 6a1803df08f44-6c7bc72feeamr92909246d6.15.1727070840907; 
- Sun, 22 Sep 2024 22:54:00 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGy3UlkMR2FktDBhjzB+Mv7LY62jIFRRxjqeVarM8SYfRekbW0fM3pvC4r1+1oeaykpTH8PXQ==
+X-Received: by 2002:a05:6214:4b13:b0:6c5:bea9:800b with SMTP id
+ 6a1803df08f44-6c7bc65b4f8mr157494006d6.10.1727070852163; 
+ Sun, 22 Sep 2024 22:54:12 -0700 (PDT)
 Received: from localhost.localdomain ([199.58.83.12])
  by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-6c75e586c58sm43725906d6.140.2024.09.22.22.53.57
+ 6a1803df08f44-6c75e586c58sm43725906d6.140.2024.09.22.22.54.09
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 22 Sep 2024 22:53:59 -0700 (PDT)
+ Sun, 22 Sep 2024 22:54:11 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>,
  Daniel Kiper <daniel.kiper@oracle.com>
 Cc: "Thomas Schmitt" <scdbackup@gmx.net>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 1/4] tests/util/grub-shell-luks-tester: Add missing line to
- create RET variable in cleanup
-Date: Mon, 23 Sep 2024 00:53:19 -0500
-Message-Id: <0bb35ed0f4793759cffe903955cb59381358ee42.1727070469.git.development@efficientek.com>
+Subject: [PATCH 4/4] tests/util/grub-shell: Remove the work directory on
+ successful run and debug is not on
+Date: Mon, 23 Sep 2024 00:53:22 -0500
+Message-Id: <1b182a17f8de6e95b24120551f0600681c8dbfb6.1727070469.git.development@efficientek.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1727070469.git.development@efficientek.com>
 References: <cover.1727070469.git.development@efficientek.com>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f29;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf29.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f2a;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf2a.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -99,18 +99,19 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-U2V0IHRoZSBSRVQgdmFyaWFibGUgdG8gdGhlIGV4aXQgc3RhdHVzIG9mIHRoZSBzY3JpcHQsIGFz
-IHdhcyBhc3N1bWVkIGluIHRoZQpjbGVhbnVwKCkgZnVuY3Rpb24uCgpSZXBvcnRlZC1ieTogVGhv
-bWFzIFNjaG1pdHQgPHNjZGJhY2t1cEBnbXgubmV0PgpTaWduZWQtb2ZmLWJ5OiBHbGVubiBXYXNo
-YnVybiA8ZGV2ZWxvcG1lbnRAZWZmaWNpZW50ZWsuY29tPgotLS0KIHRlc3RzL3V0aWwvZ3J1Yi1z
-aGVsbC1sdWtzLXRlc3Rlci5pbiB8IDEgKwogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCsp
-CgpkaWZmIC0tZ2l0IGEvdGVzdHMvdXRpbC9ncnViLXNoZWxsLWx1a3MtdGVzdGVyLmluIGIvdGVz
-dHMvdXRpbC9ncnViLXNoZWxsLWx1a3MtdGVzdGVyLmluCmluZGV4IGIyYThhOTFiNDFmMi4uODU1
-YWQzOWMxOWMzIDEwMDY0NAotLS0gYS90ZXN0cy91dGlsL2dydWItc2hlbGwtbHVrcy10ZXN0ZXIu
-aW4KKysrIGIvdGVzdHMvdXRpbC9ncnViLXNoZWxsLWx1a3MtdGVzdGVyLmluCkBAIC0xNDMsNiAr
-MTQzLDcgQEAgZmkKIAogIyBNYWtlIHN1cmUgdGhhdCB0aGUgZG0tY3J5cHRvIGRldmljZSBpcyBz
-aHV0ZG93bgogY2xlYW51cCgpIHsKKyAgICBSRVQ9JD8KICAgICBpZiBbIC1lICIkbHVrc2RldiIg
-XTsgdGhlbgogICAgICAgICBjcnlwdHNldHVwIGNsb3NlICIkbHVrc2RldiIKICAgICBmaQotLSAK
-Mi4zNC4xCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18K
-R3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMu
-Z251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+VGhpcyByZW1vdmVzIGFsb3Qgb2YgZW1wdHkgZ3J1Yi1zaGVsbCB3b3JraW5nIGRpcmVjdG9yaWVz
+IGluIHRoZSBUTVBESVIKZGlyZWN0b3J5LgoKU2lnbmVkLW9mZi1ieTogVGhvbWFzIFNjaG1pdHQg
+PHNjZGJhY2t1cEBnbXgubmV0PgpTaWduZWQtb2ZmLWJ5OiBHbGVubiBXYXNoYnVybiA8ZGV2ZWxv
+cG1lbnRAZWZmaWNpZW50ZWsuY29tPgotLS0KIHRlc3RzL3V0aWwvZ3J1Yi1zaGVsbC5pbiB8IDEg
+KwogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspCgpkaWZmIC0tZ2l0IGEvdGVzdHMvdXRp
+bC9ncnViLXNoZWxsLmluIGIvdGVzdHMvdXRpbC9ncnViLXNoZWxsLmluCmluZGV4IGFlNWY3MTFm
+ZTI2Yy4uOThmN2U3Mzk0Nzc4IDEwMDY0NAotLS0gYS90ZXN0cy91dGlsL2dydWItc2hlbGwuaW4K
+KysrIGIvdGVzdHMvdXRpbC9ncnViLXNoZWxsLmluCkBAIC03MTEsNiArNzExLDcgQEAgdGVzdCAt
+biAiJGRlYnVnIiB8fCBybSAtZiAiJHtpc29maWxlfSIKIHRlc3QgLW4gIiRkZWJ1ZyIgfHwgcm0g
+LXJmICIke3JvbV9kaXJlY3Rvcnl9IgogdGVzdCAtbiAiJGRlYnVnIiB8fCBybSAtZiAiJHt0bXBm
+aWxlfSIgIiR7Y2ZnZmlsZX0iICIke2dvdXRmaWxlfSIKIHRlc3QgLW4gIiRkZWJ1ZyIgfHwgcm0g
+LWYgIiR3b3JrX2RpcmVjdG9yeS9ydW4uc2giCit0ZXN0IC1uICIkZGVidWciIHx8IHJtZGlyICIk
+d29ya19kaXJlY3RvcnkiCiAKIGV4aXQgJHJldAogCi0tIAoyLjM0LjEKCgpfX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlz
+dApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGlu
+Zm8vZ3J1Yi1kZXZlbAo=
