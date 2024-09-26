@@ -4,85 +4,72 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 60877CCF9E9
-	for <grub-devel@archiver.kernel.org>; Thu, 26 Sep 2024 08:54:35 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 95DFBCDE009
+	for <grub-devel@archiver.kernel.org>; Thu, 26 Sep 2024 13:54:25 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1stkGF-0004w3-6X; Thu, 26 Sep 2024 04:54:07 -0400
+	id 1stowa-0003Tt-Vf; Thu, 26 Sep 2024 09:54:09 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mlewando@redhat.com>)
- id 1stkGC-0004vX-UR
- for grub-devel@gnu.org; Thu, 26 Sep 2024 04:54:05 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mlewando@redhat.com>)
- id 1stkGA-0006Dz-OS
- for grub-devel@gnu.org; Thu, 26 Sep 2024 04:54:04 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1727340841;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=8m723KsuxphphZH6fe1CpDQj0OITNLc2IS3hyWTrUlw=;
- b=jAJwu1GkDsuJHQngH5GjCxFvDpa9wvCVxbRFOcWGkGeleTUL7cW5c93kXDRNRPEc9DUtP2
- +VoANxBel50IKewHBrIEicKDbgXimzE+Gh/hcPKGmzDYQFBJ2zbdBBAf4r2mnoW/IpF9JF
- Y/RK4qkCBxUBllW2aZK8aikeOLRl1Ic=
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com
- [209.85.216.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-296-1MKknQnjOImK7XvnT94V2w-1; Thu, 26 Sep 2024 04:52:42 -0400
-X-MC-Unique: 1MKknQnjOImK7XvnT94V2w-1
-Received: by mail-pj1-f69.google.com with SMTP id
- 98e67ed59e1d1-2e08fca19b9so782853a91.2
- for <grub-devel@gnu.org>; Thu, 26 Sep 2024 01:52:42 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <duanyayong@bytedance.com>)
+ id 1stjaj-00025u-QQ
+ for grub-devel@gnu.org; Thu, 26 Sep 2024 04:11:14 -0400
+Received: from mail-qv1-xf35.google.com ([2607:f8b0:4864:20::f35])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <duanyayong@bytedance.com>)
+ id 1stjah-0000jK-I5
+ for grub-devel@gnu.org; Thu, 26 Sep 2024 04:11:13 -0400
+Received: by mail-qv1-xf35.google.com with SMTP id
+ 6a1803df08f44-6cb25aad5dfso6091996d6.3
+ for <grub-devel@gnu.org>; Thu, 26 Sep 2024 01:11:06 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=bytedance.com; s=google; t=1727338265; x=1727943065; darn=gnu.org;
+ h=cc:to:subject:message-id:date:mime-version:from:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=DVkB36UJrwCO/zJVhqwNVp5k0eWwFnINWoIHeIXNk7k=;
+ b=A76C24qsNnM54szhFn+Sr9cuhRJFBQ1au3sWDpdeUPcIHwSXjFSAEcoVa7hGfPebEc
+ ByHuj3Yn5mxeB24nMi1Fk4ADaCr1DXdoawofhAuJyD4giOIUrIMAZdTiZMbiy55tXKg2
+ aWOk9t5eFB2VqsLm970N1NTdW9Me2d9us73ZBeRzXZL2XUOImYhrD0AOdKm/ypc583HP
+ qBhq4jOGvDjfz3E8Ao304q8UBJ+SLdUZWMp4qKsh8MQLQk9Fn9BvO94PZ4f9XbN+FLl5
+ GAsk8DjFia8jJFuJomGzyySUSFrchZ6ZW+pjUE5SP2P5GazOm+07yUnQLW5OeuaGSOIH
+ 9ZOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1727340761; x=1727945561;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=8m723KsuxphphZH6fe1CpDQj0OITNLc2IS3hyWTrUlw=;
- b=HXUy3hkyelYb+t+I9UK/dMPR7o+vHXRJmx1xv3pqsely2cm+OioC5FcTIFRbt0GXro
- a4couVnOP5XxIk7ZWibHc7e0BJV733zDasZcP8oXBUfEjKmIpom5JNGnOXg1yQJa1ckg
- J4hcxvJ7/lCKKUq940/KIySt9OoIeCRz2Bs4g0/Eu6kyCtnwal7mhdTzQmpxDavdx9nS
- +YWNOuvuMwk8G3qjPYG65HruKDwZCJlvQOY0ypMD1aHOmeVd1lR12mp9UIlB3r2MeMAD
- zFmlrqEMvcFH1ric0NW1dhcgYWYCc7vchBs98N23M5QSU+4gAlN3PS2EwH4yfTnHRKJ1
- WEHg==
-X-Gm-Message-State: AOJu0YwbfWDXPIDdKKV35ONA5jcbWQGnabTxjB3NYKhG6lKR9hyds/mV
- 4qvwh7dt41oFTw/qaVjBiGf1yRoXVh7fsE7/+rI3Z2Wd5AXTKf7OC4cW3RND3p46P3TtefDFbae
- R/DQMSLcRr0qxrS9XTXNWc05Iu/e1VlZR1sMYG5RyMnbUs9ki/P5iIvhs23MVWl1nWkc5NKtlar
- huuMPYWqwk78HaCb4LEIWM4e+FwnAHNqg=
-X-Received: by 2002:a17:90a:c68b:b0:2e0:a926:19b1 with SMTP id
- 98e67ed59e1d1-2e0a9261da8mr316924a91.38.1727340761328; 
- Thu, 26 Sep 2024 01:52:41 -0700 (PDT)
-X-Google-Smtp-Source: AGHT+IFx2G9PcrFwwlquXqcICELl4mJnhdPy8gXgUzXLApv7sbbf8sETRPmnwuWy7jhkZcdxDmxWy6wrUAV3pHf5OJI=
-X-Received: by 2002:a17:90a:c68b:b0:2e0:a926:19b1 with SMTP id
- 98e67ed59e1d1-2e0a9261da8mr316912a91.38.1727340760807; Thu, 26 Sep 2024
- 01:52:40 -0700 (PDT)
-MIME-Version: 1.0
-References: <CAPUGrJHniaiw3WH9v1q9ets375R_3gqUTd8=eA+NXgkAazOkag@mail.gmail.com>
- <39399c3a-fac8-4fe5-9742-234a13692f03@oracle.com>
- <CAAfJHtovDt+q2BA0D57aMWc-p4Kh0B4c2q8ksH7g4R2qaOjzAA@mail.gmail.com>
-In-Reply-To: <CAAfJHtovDt+q2BA0D57aMWc-p4Kh0B4c2q8ksH7g4R2qaOjzAA@mail.gmail.com>
-From: Marta Lewandowska <mlewando@redhat.com>
-Date: Thu, 26 Sep 2024 10:52:29 +0200
-Message-ID: <CA+tGYp60TceWaQubLLoco9nN5B=mh5d3V+DTnk9Z9a3vSuDECQ@mail.gmail.com>
-Subject: Re: small mkconfig patch
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=mlewando@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -16
-X-Spam_score: -1.7
-X-Spam_bar: -
-X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.108,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- HTML_MESSAGE=0.001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- URI_NOVOWEL=0.5 autolearn=ham autolearn_force=no
+ d=1e100.net; s=20230601; t=1727338265; x=1727943065;
+ h=cc:to:subject:message-id:date:mime-version:from:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=DVkB36UJrwCO/zJVhqwNVp5k0eWwFnINWoIHeIXNk7k=;
+ b=pgtbyn6RIR+ZEqgB5Arikk/+ZMYaiYx+aKOltb1Hpd6zBFgA1OCXEC4a7i1agtsKH9
+ WPqSeEa/a4xOPZcxLoHqh66ZOeAVG9t0W/aWrexVgXewezFKdpw5HkSMwwEMxbBvpR6L
+ 3Feo6VsB+Y6DaHjgGkZVc0G6mNGw9nL8D7AgiLbBlUq3A5+5VRtJ3Oquo/dMWAGwI2ah
+ wBbcB2lzXe8kN3PK8hV8iWD+M3h/tVz66AtD5MPPME7HSXpNeThUkcNjx3IStwQC/7hP
+ gYiJyvXOFokRmb0ZMIBnskBObHu9JgSxRw4LL2KonK/pjtsQXnx+D+NEqQrajBs5it3r
+ K5fw==
+X-Gm-Message-State: AOJu0YxGVEirtmQ+aMG+Pnm13LEM+7j9Dp2gT3WEKcI1GT/5phOvkLtM
+ cCBhnQbqYiIhSGsVEfUY0OuK7rC99ALQ3olg0n0fK8ExwZWFMr3TfQACENCtZisa7dzPf/hddzJ
+ jb3/rwNCxSmqxm/Hqi4EVzDjP/5OjfI/bpqtoVRQUgcBll2B9
+X-Google-Smtp-Source: AGHT+IHdMBILQgf+c1gTF+jGu9L70OMbADV/hzgH8Ny5azst5Yk0IcdKx83QiEqNKZ8WBC1P7lDynCDNc/NPavQFHuI=
+X-Received: by 2002:a05:6214:5b8a:b0:6c3:54a4:eea1 with SMTP id
+ 6a1803df08f44-6cb1dd0a42emr80693366d6.9.1727338265222; Thu, 26 Sep 2024
+ 01:11:05 -0700 (PDT)
+Received: from 44278815321 named unknown by gmailapi.google.com with HTTPREST; 
+ Thu, 26 Sep 2024 03:11:04 -0500
+Mime-Version: 1.0
+Date: Thu, 26 Sep 2024 03:11:04 -0500
+Message-ID: <CAOfAXCH8uK0m_4dDnbhrWGkG6RmtmTaLkCq4W0ZWpurcKk+3zA@mail.gmail.com>
+Subject: grub menu gets stuck issue report and fix patch merge request
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary="000000000000b4ef380623014740"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f35;
+ envelope-from=duanyayong@bytedance.com; helo=mail-qv1-xf35.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Thu, 26 Sep 2024 09:54:05 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,208 +81,220 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: =?utf-8?b?5q615Lqa5YuHIHZpYSBHcnViLWRldmVs?= <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============8248201127237243204=="
+Cc: =?UTF-8?B?5q615Lqa5YuH?= <duanyayong@bytedance.com>,
+ =?UTF-8?B?5L2Y5byA6ZSQ?= <shekairui@bytedance.com>,
+ =?UTF-8?B?6IOh5pil5Y2O?= <huchunhua.435@bytedance.com>,
+ =?UTF-8?B?546L5by6?= <wangqiang.wq.frank@bytedance.com>,
+ "liyongqiang@huaqin.com" <liyongqiang@huaqin.com>,
+ "sunming@huaqin.com" <sunming@huaqin.com>
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============8248201127237243204==
-Content-Type: multipart/alternative; boundary="00000000000074537a062301dcbd"
+--000000000000b4ef380623014740
+Content-Type: multipart/alternative; boundary="000000000000b4ef37062301473e"
 
---00000000000074537a062301dcbd
+--000000000000b4ef37062301473e
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On fedora. centos, rhel-9 (and rhel-10 once released) etc, the main config
-file is at /boot/grub2/grub.cfg
+Hi All,
 
--marta
+*We are working on Debian 10 OS version and Intel Xeon-2775TE HW model
+platform. We found a grub issue that grub menu will be stuck with a 1/200
+ratio in AC power on/off stress test. After multiple validation and we
+co-worked with Intel, we found the root cause is unreliable "rdtsc"
+instruction usage. *
 
-On Thu, Sep 26, 2024 at 10:00=E2=80=AFAM Mate Kukri <mate.kukri@canonical.c=
-om>
-wrote:
+*And I already raised a bug with url:
+**https://savannah.gnu.org/bugs/index.php?66257
+<https://savannah.gnu.org/bugs/index.php?66257>** and attached related fix
+patch both to bug ticket and this mail's attachment. In patch, I did a
+detailed explanation and some information from Intel's expert. We are eager
+to merge this fix with grub so that all GNU grub users will meet this issue
+any more.*
+*If there is any problem, please let us know by mail or bug ticket.*
+*We are all looking forward to your feedback!*
 
-> The main GRUB2 config is still at /boot/grub/grub.cfg on Debian and
-> its derivatives today.
->
-> Mate
->
-> On Wed, Sep 25, 2024 at 10:54=E2=80=AFPM Ross Philipson via Grub-devel
-> <grub-devel@gnu.org> wrote:
-> >
-> > On 9/25/24 11:45 AM, gabriel.barros wrote:
-> > > Hi. With most every project using .conf nowadays, i happened to waste
-> > > some time when I had to install grub without my automation scripts
-> > > yesterday. I think this would help new users coming from the new-conf
-> world.
-> > >
-> > > --- util/grub-mkconfig.in
-> > > <
-> https://urldefense.com/v3/__http://grub-mkconfig.in__;!!ACWV5N9M2RV99hQ!J=
-5IO70BVZHaSHbC8ko2SWiEss51L7BKf5jPYxwwBcVT1o4zS5kzFI9Hzl9OKUQzl7xlSSvx5NQ1t=
-QG54m7Pa0t3-eOJV$
-> >
-> > > +++ util/grub-mkconfig.in
-> > > <
-> https://urldefense.com/v3/__http://grub-mkconfig.in__;!!ACWV5N9M2RV99hQ!J=
-5IO70BVZHaSHbC8ko2SWiEss51L7BKf5jPYxwwBcVT1o4zS5kzFI9Hzl9OKUQzl7xlSSvx5NQ1t=
-QG54m7Pa0t3-eOJV$
-> >
-> > > @@ -56,6 +56,7 @@ export TEXTDOMAINDIR=3D"@localedir@"
-> > >   usage () {
-> > >       gettext_printf "Usage: %s [OPTION]\n" "$self"
-> > >       gettext "Generate a grub config file"; echo
-> > > +    gettext "Usually expected as /boot/grub/grub.cfg"; echo
-> >
-> > On recent installations of GRUB2 the config file is usually found in
-> > /boot/grub2 or /boot/efi/EFI/<vendor>/
-> >
-> > Does this tool usually generate it in /boot/grub when run?
-> >
-> > Thanks
-> > Ross
-> >
-> > >       echo
-> > >       print_option_help "-o, --output=3D$(gettext FILE)" "$(gettext
-> > > "output generated config to FILE [default=3Dstdout]")"
-> > >       print_option_help "-h, --help" "$(gettext "print this message a=
-nd
-> > > exit")"
-> > >
-> > >
-> > > cheers,
-> > > -- gabriel
-> > >
-> > > _______________________________________________
-> > > Grub-devel mailing list
-> > > Grub-devel@gnu.org
-> > >
-> https://urldefense.com/v3/__https://lists.gnu.org/mailman/listinfo/grub-d=
-evel__;!!ACWV5N9M2RV99hQ!J5IO70BVZHaSHbC8ko2SWiEss51L7BKf5jPYxwwBcVT1o4zS5k=
-zFI9Hzl9OKUQzl7xlSSvx5NQ1tQG54m7Pa0iX676Qg$
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+-------------------------------------------------------------------
+Best Regards,
+Will Duan
+Shanghai Yangpu District DouYin New Jiangwan Square T2B 3F
+-------------------------------------------------------------------
 
---00000000000074537a062301dcbd
+--000000000000b4ef37062301473e
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div>On fedora. centos, rhel-9 (and rhel-10 once released)=
- etc, the main config</div><div>file is at /boot/grub2/grub.cfg</div><div><=
-br></div><div>-marta<br></div></div><br><div class=3D"gmail_quote"><div dir=
-=3D"ltr" class=3D"gmail_attr">On Thu, Sep 26, 2024 at 10:00=E2=80=AFAM Mate=
- Kukri &lt;<a href=3D"mailto:mate.kukri@canonical.com">mate.kukri@canonical=
-.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"mar=
-gin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1=
-ex">The main GRUB2 config is still at /boot/grub/grub.cfg on Debian and<br>
-its derivatives today.<br>
-<br>
-Mate<br>
-<br>
-On Wed, Sep 25, 2024 at 10:54=E2=80=AFPM Ross Philipson via Grub-devel<br>
-&lt;<a href=3D"mailto:grub-devel@gnu.org" target=3D"_blank">grub-devel@gnu.=
-org</a>&gt; wrote:<br>
-&gt;<br>
-&gt; On 9/25/24 11:45 AM, gabriel.barros wrote:<br>
-&gt; &gt; Hi. With most every project using .conf nowadays, i happened to w=
-aste<br>
-&gt; &gt; some time when I had to install grub without my automation script=
-s<br>
-&gt; &gt; yesterday. I think this would help new users coming from the new-=
-conf world.<br>
-&gt; &gt;<br>
-&gt; &gt; --- util/<a href=3D"http://grub-mkconfig.in" rel=3D"noreferrer" t=
-arget=3D"_blank">grub-mkconfig.in</a><br>
-&gt; &gt; &lt;<a href=3D"https://urldefense.com/v3/__http://grub-mkconfig.i=
-n__;!!ACWV5N9M2RV99hQ!J5IO70BVZHaSHbC8ko2SWiEss51L7BKf5jPYxwwBcVT1o4zS5kzFI=
-9Hzl9OKUQzl7xlSSvx5NQ1tQG54m7Pa0t3-eOJV$" rel=3D"noreferrer" target=3D"_bla=
-nk">https://urldefense.com/v3/__http://grub-mkconfig.in__;!!ACWV5N9M2RV99hQ=
-!J5IO70BVZHaSHbC8ko2SWiEss51L7BKf5jPYxwwBcVT1o4zS5kzFI9Hzl9OKUQzl7xlSSvx5NQ=
-1tQG54m7Pa0t3-eOJV$</a>&gt;<br>
-&gt; &gt; +++ util/<a href=3D"http://grub-mkconfig.in" rel=3D"noreferrer" t=
-arget=3D"_blank">grub-mkconfig.in</a><br>
-&gt; &gt; &lt;<a href=3D"https://urldefense.com/v3/__http://grub-mkconfig.i=
-n__;!!ACWV5N9M2RV99hQ!J5IO70BVZHaSHbC8ko2SWiEss51L7BKf5jPYxwwBcVT1o4zS5kzFI=
-9Hzl9OKUQzl7xlSSvx5NQ1tQG54m7Pa0t3-eOJV$" rel=3D"noreferrer" target=3D"_bla=
-nk">https://urldefense.com/v3/__http://grub-mkconfig.in__;!!ACWV5N9M2RV99hQ=
-!J5IO70BVZHaSHbC8ko2SWiEss51L7BKf5jPYxwwBcVT1o4zS5kzFI9Hzl9OKUQzl7xlSSvx5NQ=
-1tQG54m7Pa0t3-eOJV$</a>&gt;<br>
-&gt; &gt; @@ -56,6 +56,7 @@ export TEXTDOMAINDIR=3D&quot;@localedir@&quot;<=
-br>
-&gt; &gt;=C2=A0 =C2=A0usage () {<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0gettext_printf &quot;Usage: %s [OPTION]=
-\n&quot; &quot;$self&quot;<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0gettext &quot;Generate a grub config fi=
-le&quot;; echo<br>
-&gt; &gt; +=C2=A0 =C2=A0 gettext &quot;Usually expected as /boot/grub/grub.=
-cfg&quot;; echo<br>
-&gt;<br>
-&gt; On recent installations of GRUB2 the config file is usually found in<b=
-r>
-&gt; /boot/grub2 or /boot/efi/EFI/&lt;vendor&gt;/<br>
-&gt;<br>
-&gt; Does this tool usually generate it in /boot/grub when run?<br>
-&gt;<br>
-&gt; Thanks<br>
-&gt; Ross<br>
-&gt;<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0echo<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0print_option_help &quot;-o, --output=3D=
-$(gettext FILE)&quot; &quot;$(gettext<br>
-&gt; &gt; &quot;output generated config to FILE [default=3Dstdout]&quot;)&q=
-uot;<br>
-&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0print_option_help &quot;-h, --help&quot=
-; &quot;$(gettext &quot;print this message and<br>
-&gt; &gt; exit&quot;)&quot;<br>
-&gt; &gt;<br>
-&gt; &gt;<br>
-&gt; &gt; cheers,<br>
-&gt; &gt; -- gabriel<br>
-&gt; &gt;<br>
-&gt; &gt; _______________________________________________<br>
-&gt; &gt; Grub-devel mailing list<br>
-&gt; &gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-deve=
-l@gnu.org</a><br>
-&gt; &gt; <a href=3D"https://urldefense.com/v3/__https://lists.gnu.org/mail=
-man/listinfo/grub-devel__;!!ACWV5N9M2RV99hQ!J5IO70BVZHaSHbC8ko2SWiEss51L7BK=
-f5jPYxwwBcVT1o4zS5kzFI9Hzl9OKUQzl7xlSSvx5NQ1tQG54m7Pa0iX676Qg$" rel=3D"nore=
-ferrer" target=3D"_blank">https://urldefense.com/v3/__https://lists.gnu.org=
-/mailman/listinfo/grub-devel__;!!ACWV5N9M2RV99hQ!J5IO70BVZHaSHbC8ko2SWiEss5=
-1L7BKf5jPYxwwBcVT1o4zS5kzFI9Hzl9OKUQzl7xlSSvx5NQ1tQG54m7Pa0iX676Qg$</a><br>
-&gt;<br>
-&gt;<br>
-&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu=
-.org</a><br>
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"n=
-oreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-de=
-vel</a><br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div>
+<div id=3D"editor_version_7.26.0_jr9Xkhro" style=3D"word-break:break-word">=
+<div style=3D"margin-top:4px;margin-bottom:4px;line-height:1.6"><div dir=3D=
+"auto" style=3D"font-size:14px">Hi All,</div></div><div style=3D"margin-top=
+:4px;margin-bottom:4px;line-height:1.6"><div dir=3D"auto" style=3D"font-siz=
+e:14px"><br></div></div><div style=3D"margin-top:4px;margin-bottom:4px;line=
+-height:1.6"><div dir=3D"auto" style=3D"font-size:14px"><b>We are working o=
+n Debian 10 OS version and Intel Xeon-2775TE HW model platform. We found a =
+grub issue that grub menu will be stuck with a 1/200 ratio in AC power on/o=
+ff stress test. After multiple validation and we co-worked with Intel, we f=
+ound the root cause is unreliable &quot;rdtsc&quot; instruction usage.=C2=
+=A0</b></div></div><div style=3D"margin-top:4px;margin-bottom:4px;line-heig=
+ht:1.6"><div dir=3D"auto" style=3D"font-size:14px"><br></div></div><div sty=
+le=3D"margin-top:4px;margin-bottom:4px;line-height:1.6"><div dir=3D"auto" s=
+tyle=3D"font-size:14px"><b>And I already raised a bug with url: </b><b><a c=
+lass=3D"not-doclink" href=3D"https://savannah.gnu.org/bugs/index.php?66257"=
+ target=3D"_blank" rel=3D"noopener noreferrer" style=3D"text-decoration:non=
+e;color:rgb(20,86,240)">https://savannah.gnu.org/bugs/index.php?66257</a></=
+b><b>=C2=A0and attached related fix patch both to bug ticket and this mail&=
+#39;s attachment. In patch, I did a detailed explanation and some informati=
+on from Intel&#39;s expert. We are eager to merge this fix with grub so tha=
+t all GNU grub users will meet this issue any more.</b></div></div><div sty=
+le=3D"margin-top:4px;margin-bottom:4px;line-height:1.6"><div dir=3D"auto" s=
+tyle=3D"font-size:14px"><b>If there is any problem, please let us know by m=
+ail or bug ticket.</b></div></div><div style=3D"margin-top:4px;margin-botto=
+m:4px;line-height:1.6"><div dir=3D"auto" style=3D"font-size:14px"><b>We are=
+ all looking forward to your feedback!</b></div></div><div style=3D"margin-=
+top:4px;margin-bottom:4px;line-height:1.6"><div dir=3D"auto" style=3D"font-=
+size:14px"><br></div></div><div style=3D"margin-top:4px;margin-bottom:4px;l=
+ine-height:1.6"><div dir=3D"auto" style=3D"font-size:14px"><span style=3D"f=
+ont-size:14px"><span style=3D"font-family:arial,helvetica,sans-serif"><span=
+ style=3D"color:rgb(31,35,41)">--------------------------------------------=
+-----------------------</span></span></span><span style=3D"font-size:14px">=
+<span>=C2=A0<wbr></span></span></div></div><div style=3D"margin-top:4px;mar=
+gin-bottom:4px;line-height:1.6"><div dir=3D"auto" style=3D"font-size:14px">=
+<span style=3D"font-size:14px"><span style=3D"font-family:arial,helvetica,s=
+ans-serif"><span style=3D"color:rgb(31,35,41)">Best Regards,</span></span><=
+/span><span style=3D"font-size:14px"><span>=C2=A0<wbr></span></span></div><=
+/div><div style=3D"margin-top:4px;margin-bottom:4px;line-height:1.6"><div d=
+ir=3D"auto" style=3D"font-size:14px"><span style=3D"font-size:14px"><span s=
+tyle=3D"font-family:arial,helvetica,sans-serif"><span style=3D"color:rgb(31=
+,35,41)">Will Duan</span></span></span></div></div><div style=3D"margin-top=
+:4px;margin-bottom:4px;line-height:1.6"><div dir=3D"auto" style=3D"font-siz=
+e:14px"><span style=3D"font-size:14px"><span style=3D"font-family:arial,hel=
+vetica,sans-serif"><span style=3D"color:rgb(31,35,41)">Shanghai Yangpu Dist=
+rict DouYin New Jiangwan Square T2B 3F</span></span></span></div></div><div=
+ style=3D"margin-top:4px;margin-bottom:4px;line-height:1.6"><div dir=3D"aut=
+o" style=3D"font-size:14px"><span style=3D"font-size:14px"><span style=3D"f=
+ont-family:arial,helvetica,sans-serif"><span style=3D"color:rgb(31,35,41)">=
+-------------------------------------------------------------------</span><=
+/span></span><span style=3D"font-size:14px"><span>=C2=A0<wbr></span></span>=
+</div></div></div>
 
---00000000000074537a062301dcbd--
+--000000000000b4ef37062301473e--
 
+--000000000000b4ef380623014740
+Content-Type: application/octet-stream; 
+	name="0001-BugFix-grub-menu-gets-stuck-due-to-unreliable-rdtsc-.patch"
+Content-Disposition: attachment; 
+	filename="0001-BugFix-grub-menu-gets-stuck-due-to-unreliable-rdtsc-.patch"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: 6a56eb69837c07cf_0.1
 
-
---===============8248201127237243204==
+RnJvbSA2NGMwYTA2NWZmZGU3MWQ4OGE1MzUwZTA3Y2Y5NThjNjVhODBmYWYyIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBEdWFuIFlheW9uZyA8ZHVhbnlheW9uZ0BieXRlZGFuY2UuY29t
+PgpEYXRlOiBUaHUsIDI2IFNlcCAyMDI0IDEzOjQ3OjA5ICswODAwClN1YmplY3Q6IFtQQVRDSF0g
+QnVnRml4OiBncnViIG1lbnUgZ2V0cyBzdHVjayBkdWUgdG8gdW5yZWxpYWJsZSByZHRzYwogaW5z
+dHJ1Y3Rpb24uCgpUaGlzIHBhdGNoIGlzIHVzZWQgdG8gZml4IGdydWIgbWVudSBnZXRzIHN0dWNr
+IGluIHNlcnZlcgpBQyBwb3dlcm9uL3Bvd2Vyb2ZmIHN0cmVzcyB0ZXN0IG9mIHg4Nl82NCwgd2hp
+Y2ggaXMgcmVwcm9kdWNlZCB3aXRoIDEvMjAwCnJhdGlvLiBUaGUgcm9vdCBjYXVzZSBhbmFseXNp
+cyBhcyBiZWxvdzoKClEuIFdoYXQncyB0aGUgY29kZSBsb2dpYz8KQS4gImdydWJfdHNjX2luaXQi
+IGZ1bmN0aW9uIHdpbGwgaW5pdCB0c2MgYnkgc2V0dGluZyBncnViX3RzY19yYXRlLCB3aGljaCBj
+YWxsIHN0YWNrIGlzOgogICBncnViX3RzY19pbml0IC0+IGdydWJfdHNjX2NhbGlicmF0ZV9mcm9t
+X3BtdGltZXIgLT4gZ3J1Yl9kaXZtb2Q2NAogICBBbW9uZywgImdydWJfZGl2bW9kNjQiIGZ1bmN0
+aW9uIG5lZWRzICJ0c2NfZGlmZiIgYXMgdGhlIHNlY29uZCBwYXJhbWV0ZXIuIEluICJncnViX3Bt
+dGltZXJfd2FpdF9jb3VudF90c2MiLCB3ZSB3aWxsIGNhbGwgImdydWJfZ2V0X3RzYyIgZnVuY3Rp
+b24gdG8gZ2V0IHRpbWUgc3RhbXAgY291bnRlciB2YWx1ZSB0byBhc3NpZ24gdG8gInN0YXJ0X3Rz
+YyIgdmFyaWFibGUsIGFuZCBnZXQgaW50byAid2hpbGUoMSkiIGxvb3Agc3BhY2UgdG8gZ2V0ICJl
+bmRfdHNjIiB2YXJpYWJsZSB2YWx1ZSB3aXRoIHNhbWUgZnVuY3Rpb24sIGFmdGVyIDM1ODAgdGlj
+a3MsIHJldHVybiAiZW5kX3RzYyAtIHN0YXJ0X3RzYyIuIEFjdHVhbGx5LCAicmR0c2MiIGluc3Ry
+dWN0aW9uIHdpbGwgYmUgY2FsbGVkIGluICJncnViX2dldF90c2MiLCBidXQgInJkdHNjIiBpbnN0
+cnVjdGlvbiBpcyBub3QgcmVsaWFibGUoZm9yIHRoZSByZWFzb24gc2VlIHRoZSBuZXh0IHF1ZXN0
+aW9uKSwgd2hpY2ggd2lsbCBjYXVzZSAidHNjX2RpZmYiIHRvIGJlIGEgdmVyeSBiaWcgbnVtYmVy
+IGxhcmdlciB0aGFuICgxVUwgPDwgMzIpIG9yIGEgbmVnYXRpdmUgbnVtYmVyLCBzbyB0aGF0IGdy
+dWJfdHNjX3JhdGUgd2lsbCBiZSB6ZXJvLiBXaGVuICJydW5fbWVudSIgZnVuY3Rpb24gaXMgc3Rh
+cnR1cCwgYW5kIGNhbGxzICJncnViX3RzY19nZXRfdGltZV9tcyIgZnVuY3Rpb24gdG8gZ2V0IGN1
+cnJlbnQgdGltZSB0byBjaGVjayBpZiB0aW1lb3V0IHRpbWUgcmVhY2gsIGF0IHRoaXMgdGltZSwg
+ImdydWJfdHNjX2dldF90aW1lX21zIiBmdW5jdGlvbiB3aWxsIHJldHVybiB6ZXJvIGR1ZSB0byB6
+ZXJvICJncnViX3RzY19yYXRlIiB2YXJpYWJsZSwgdGhlbiBncnViIG1lbnUgZ2V0cyBzdHVjay4u
+LgoKUS4gV2hhdCdzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gcmR0c2MgYW5kIHJkdHNjcCBpbnN0
+cnVjdGlvbnMKaW4geDg2XzY0IGFyY2hpdGVjdHVyZT8gSGVyZSBpcyBtb3JlIGV4cGxhbmF0aW9u
+cyBmcm9tIEludGVsCk1hbnVhbCBwZXIgY2hlY2sgd2l0aCBJbnRlbCBPUyBleHBlcnQgYXMgYmVs
+b3c6CgpBLiBUaGUgUkRUU0MgaW5zdHJ1Y3Rpb24gaXMgbm90IGEgc2VyaWFsaXppbmcgaW5zdHJ1
+Y3Rpb24uIEl0IGRvZXMgbm90IG5lY2Vzc2FyaWx5IHdhaXQgdW50aWwgYWxsIHByZXZpb3VzIGlu
+c3RydWN0aW9ucyBoYXZlIGJlZW4gZXhlY3V0ZWRiZWZvcmUgcmVhZGluZyB0aGUgY291bnRlci4g
+U2ltaWxhcmx5LCBzdWJzZXF1ZW50IGluc3RydWN0aW9ucyBtYXkgYmVnaW4gZXhlY3V0aW9uIGJl
+Zm9yZSB0aGUgcmVhZCBvcGVyYXRpb24gaXMgcGVyZm9ybWVkLiBUaGUgZm9sbG93aW5nIGl0ZW1z
+IG1heSBndWlkZSBzb2Z0d2FyZSBzZWVraW5nIHRvIG9yZGVyIGV4ZWN1dGlvbnMgb2YgUkRUU0M6
+CiAgLSBJZiBzb2Z0d2FyZSByZXF1aXJlcyBSRFRTQyB0byBiZSBleGVjdXRlZCBvbmx5IGFmdGVy
+IGFsbCBwcmV2aW91c3MgaW5zdHJ1Y3Rpb25zIGhhdmUgZXhlY3V0ZWQgYW5kIGFsbCBwcmV2aW91
+cyBsb2FkcyBhcmUgZ2xvYmFsbHkgdmlzaWJsZSwgMSBpdCBjYW4gZXhlY3V0ZSBMRkVOQ0UgaW1t
+ZWRpYXRlbHkgYmVmb3JlIFJEVFNDLgogIC0gSWYgc29mdHdhcmUgcmVxdWlyZXMgUkRUU0MgdG8g
+YmUgZXhlY3V0ZWQgb25seSBhZnRlciBhbGwgcHJldmlvdXNzIGluc3RydWN0aW9ucyBoYXZlIGV4
+ZWN1dGVkIGFuZCBhbGwgcHJldmlvdXMgbG9hZHMgYW5kIHN0b3JlcyBhcmVnbG9iYWxseSB2aXNp
+YmxlLCBpdCBjYW4gZXhlY3V0ZSB0aGUgc2VxdWVuY2UgTUZFTkNFO0xGRU5DRSBpbW1lZGlhdGVs
+eSBiZWZvcmUgUkRUU0MuCiAgLSBJZiBzb2Z0d2FyZSByZXF1aXJlcyBSRFRTQyB0byBiZSBleGVj
+dXRlZCBwcmlvciB0byBleGVjdXRpb24gb2YgYW55IHN1bGJzZXF1ZW50IGluc3RydWN0aW9uIChp
+bmNsdWRpbmcgYW55IG1lbW9yeSBhY2Nlc3NlcyksIGl0IGNhbiBleGVjdXRlIHRoZSBzZXF1ZW5j
+ZSBMRkVOQ0UgaW1tZWRpYXRlbHkgYWZ0ZXIgUkRUU0MuCgpBLiBUaGUgUkRUU0NQIGluc3RydWN0
+aW9uIGlzIG5vdCBhIHNlcmlhbGl6aW5nIGluc3RydWN0aW9uLCBidXQgaXQgZG9lcyB3YWl0IHVu
+dGlsIGFsbCBwcmV2aW91cyBpbnN0cnVjdGlvbnMgaGF2ZSBleGVjdXRlZCBhbmQgYWxsIHByZXZp
+b3VzIGxvYWRzIGFyZSBnbG9iYWxseSB2aXNpYmxlLiAxIEJ1dCBpdCBkb2VzIG5vdCB3YWl0IGZv
+ciBwcmV2aW91cyBzdG9yZXMgdG8gYmUgZ2xvYmFsbHkgdmlzaWJsZSwgYW5kIHN1YnNlcXVlbnQg
+aW5zdHJ1Y3Rpb25zIG1heSBiZWdpbiBleGVjdXRpb24gYmVmb3JlIHRoZSByZWFkIG9wZXJhdGlv
+biBpcyBwZXJmb3JtZWQuIFRoZSBmb2xsb3dpbmcgaXRlbXMgbWF5IGd1aWRlIHNvZnR3YXJlc2Vl
+a2luZyB0byBvcmRlciBleGVjdXRpb25zIG9mIFJEVFNDUDoKICAtIElmIHNvZnR3YXJlIHJlcXVp
+cmVzIFJEVFNDUCB0byBiZSBleGVjdXRlZCBvbmx5IGFmdGVyIGFsbCBwcmV2aW91cyBzdG9yZXMg
+YXJlIGdsb2JhbGx5IHZpc2libGUsIGl0IGNhbiBleGVjdXRlIE1GRU5DRSBpbW1lZGlhdGVseWJl
+Zm9yZSBSRFRTQ1AuCiAgLSBJZiBzb2Z0d2FyZSByZXF1aXJlcyBSRFRTQ1AgdG8gYmUgZXhlY3V0
+ZWQgcHJpb3IgdG8gZXhlY3V0aW9uIG9mIGFueSBzdWJzZXF1ZW50IGluc3RydWN0aW9uIChpbmNs
+dWRpbmcgYW55IG1lbW9yeSBhY2Nlc3NlcyksIGl0Y2FuIGV4ZWN1dGUgTEZFTkNFIGltbWVkaWF0
+ZWx5IGFmdGVyIFJEVFNDUC4KClEuIFdoeSBkbyB3ZSBkbyB0aGlzIGZpeD8KCkEuIENoYW5naW5n
+ICJyZHRzYyIgaW5zdHJ1Y3Rpb24gdG8gInJkdHNjcCIgdG8gbWFrZSBzdXJlIGRvIHJlYWQgY291
+bnRlciBvcGVyYXRpb24gYWZ0ZXIgcHJldmlvdXMgaW5zdHJ1Y3Rpb24gaGF2ZSBleGVjdXRlZCBh
+bmQgYWxsIHByZXZpb3VzIGxvYWRzIGFyZSBnbG9iYWxseSB2aXNpYWJsZSwgdGhhdCBtZWFucyB3
+ZSBrZWVwIGN1cnJlbnQgYW5kIHByZXZpb3VzIGluc3RydWN0aW9uIHNlcmlhbGl6aW5nOyBhZGQg
+ImxmZW5jZSIgbG9hZCBiYXJyaWVyIGluc3RydWN0aW9uIGFmdGVyICJyZHJzY3AiIGluc3RydWN0
+aW9uLCB0aGF0IG1lYW5zIHdlIGtlZXAgY3VycmVudCBhbmQgc3Vic2VxdWVudCBpbnN0cnV0aW9u
+IHNlcmlhbGl6aW5nLiBTbyB3ZSBtdXN0IGdldCBjb3JyZWN0IHRzYyB2YWx1ZSBpbiB0aGlzIHRp
+bWVvdXQgY2hlY2sgc2NlbmFyaW8uCgpBLiBBZGRpbmcgImlmIChncnViX3RzY19yYXRlID09IDAp
+IiBqdWRnZW1lbnQganVzdCBpbiBjYXNlIG90aGVyIHVua25vd24gaW5zdHJ1Y3Rpb24gZXhjZXB0
+aW9uLCBzbyB0aGF0ICJncnViX3RzY19jYWxpYnJhdGVfZnJvbV9waXR8fGdydWJfdHNjX2NhbGli
+cmF0ZV9mcm9tX2VmaSIgZ2V0dGluZyAiZ3J1Yl90c2NfcmF0ZSIgbWV0aG9kcyBoYXZlIGEgb3Bw
+b3J0dW5pdHkgdG8gYmUgcGVyZm9ybWVkIGJ1dCBjYXVzaW5nIGdydWIgbWVudSBzdHVja2luZy4K
+CkEuIEFmdGVyIHRoaXMgY2hhbmdlLCB3ZSBjYW5ub3QgcmVwcm9kdWNlIHRoaXMgaXNzdWUgdmlh
+IDEwNjAgQUMgcG93ZXJvbi9wb3dlcm9mZiBzdHJlc3MgdGVzdCBjeWNsZXMuCgpTaWduZWQtb2Zm
+LWJ5OiBEdWFuIFlheW9uZyA8ZHVhbnlheW9uZ0BieXRlZGFuY2UuY29tPgpTaWduZWQtb2ZmLWJ5
+OiBMaSBZb25ncWlhbmcgPGxpeW9uZ3FpYW5nQGh1YXFpbi5jb20+ClNpZ25lZC1vZmYtYnk6IFN1
+biBNaW5nIDxzaW1vbi5zdW5AaHVhcWluLmNvbT4KLS0tCiBncnViLWNvcmUva2Vybi9pMzg2L3Rz
+Y19wbXRpbWVyLmMgfCAxMSArKysrKysrKysrKwogaW5jbHVkZS9ncnViL2kzODYvdHNjLmggICAg
+ICAgICAgIHwgIDggKysrKy0tLS0KIDIgZmlsZXMgY2hhbmdlZCwgMTUgaW5zZXJ0aW9ucygrKSwg
+NCBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9ncnViLWNvcmUva2Vybi9pMzg2L3RzY19wbXRp
+bWVyLmMgYi9ncnViLWNvcmUva2Vybi9pMzg2L3RzY19wbXRpbWVyLmMKaW5kZXggNWMwM2M1MTBh
+Li4wNGY3YzIwMDYgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9rZXJuL2kzODYvdHNjX3BtdGltZXIu
+YworKysgYi9ncnViLWNvcmUva2Vybi9pMzg2L3RzY19wbXRpbWVyLmMKQEAgLTE0Myw1ICsxNDMs
+MTYgQEAgZ3J1Yl90c2NfY2FsaWJyYXRlX2Zyb21fcG10aW1lciAodm9pZCkKICAgaWYgKHRzY19k
+aWZmID09IDApCiAgICAgcmV0dXJuIDA7CiAgIGdydWJfdHNjX3JhdGUgPSBncnViX2Rpdm1vZDY0
+ICgoMVVMTCA8PCAzMiksIHRzY19kaWZmLCAwKTsKKyAgLyoKKyAgICBTcGVjaWZpY2FsbHksIHdo
+ZW4gdGhlIHRzY19kaWZmIChlbmRfdHNjIC0gc3RhcnRfdHNjKSBpcyBncmVhdGVyIHRoYW4gKDFV
+TEwgPDwgMzIpLAorICAgIHRoZSByZXN1bHQgb2YgZ3J1Yl9kaXZtb2Q2NCgpIGJlY29tZXMgemVy
+bywgY2F1c2luZyBncnViX3RzY19yYXRlIHRvIGFsd2F5cyBiZSB6ZXJvLgorICAgIEFzIGEgcmVz
+dWx0LCBncnViX3RzY19nZXRfdGltZV9tcygpIGNvbnNpc3RlbnRseSByZXR1cm5zIHplcm8sIGFu
+ZCB0aGUgZ3J1YiBtZW51CisgICAgY291bnRkb3duIGdldHMgc3R1Y2suIFRvIHJlc29sdmUgdGhp
+cywgd2UgcmV0dXJuIDAgdG8gcHJvY2VlZCB0byB0aGUgbmV4dCBjYWxpYnJhdGlvbgorICAgIGZ1
+bmN0aW9uIHdoZW4gZ3J1Yl90c2NfcmF0ZSBpcyB6ZXJvLgorICAqLworICBpZiAoZ3J1Yl90c2Nf
+cmF0ZSA9PSAwKSB7CisgICAgcmV0dXJuIDA7CisgIH0KKwogICByZXR1cm4gMTsKIH0KZGlmZiAt
+LWdpdCBhL2luY2x1ZGUvZ3J1Yi9pMzg2L3RzYy5oIGIvaW5jbHVkZS9ncnViL2kzODYvdHNjLmgK
+aW5kZXggOTQ3ZTYyZmExLi41NDNkZTkzZTAgMTAwNjQ0Ci0tLSBhL2luY2x1ZGUvZ3J1Yi9pMzg2
+L3RzYy5oCisrKyBiL2luY2x1ZGUvZ3J1Yi9pMzg2L3RzYy5oCkBAIC00NCwxMCArNDQsMTAgQEAg
+Z3J1Yl9nZXRfdHNjICh2b2lkKQogICAvKiBUaGUgQ1BVSUQgaW5zdHJ1Y3Rpb24gaXMgYSAnc2Vy
+aWFsaXppbmcnIGluc3RydWN0aW9uLCBhbmQKICAgICAgYXZvaWRzIG91dC1vZi1vcmRlciBleGVj
+dXRpb24gb2YgdGhlIFJEVFNDIGluc3RydWN0aW9uLiAqLwogICBncnViX2NwdWlkICgwLGEsYixj
+LGQpOwotICAvKiBSZWFkIFRTQyB2YWx1ZS4gIFdlIGNhbm5vdCB1c2UgIj1BIiwgc2luY2UgdGhp
+cyB3b3VsZCB1c2UKLSAgICAgJXJheCBvbiB4ODZfNjQuICovCi0gIGFzbSB2b2xhdGlsZSAoInJk
+dHNjIjoiPWEiIChsbyksICI9ZCIgKGhpKSk7Ci0KKyAgLyoKKyAgICBVc2UgdGhlIHJkdHNjcCBj
+b21tYW5kIGluc3RlYWQgb2YgUkRUU0MgdG8gcHJvdmlkZSBiZXR0ZXIgb3JkZXJpbmcgZ3VhcmFu
+dGVlcy4KKyAgKi8KKyAgYXNtIHZvbGF0aWxlICgicmR0c2NwXG5cdCIibGZlbmNlXG5cdCI6Ij1h
+IihsbyksICI9ZCIoaGkpKTsKICAgcmV0dXJuICgoKGdydWJfdWludDY0X3QpIGhpKSA8PCAzMikg
+fCBsbzsKIH0KIAotLSAKMi4zOS41IChBcHBsZSBHaXQtMTU0KQoK
+--000000000000b4ef380623014740
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -305,6 +304,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============8248201127237243204==--
-
+--000000000000b4ef380623014740--
 
