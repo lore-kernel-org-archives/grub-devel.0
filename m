@@ -4,78 +4,56 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 124B8CDD1A9
-	for <grub-devel@archiver.kernel.org>; Mon, 30 Sep 2024 19:20:16 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id A9DE0CEB2C2
+	for <grub-devel@archiver.kernel.org>; Mon, 30 Sep 2024 22:08:07 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1svLvk-0003nu-Nx; Mon, 30 Sep 2024 15:19:36 -0400
+	id 1svOYC-0006Pk-DL; Mon, 30 Sep 2024 18:07:28 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scottie.shore@gmail.com>)
- id 1svLvi-0003nX-R3
- for grub-devel@gnu.org; Mon, 30 Sep 2024 15:19:34 -0400
-Received: from mail-il1-x133.google.com ([2607:f8b0:4864:20::133])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <scottie.shore@gmail.com>)
- id 1svLvh-0007rJ-9c
- for grub-devel@gnu.org; Mon, 30 Sep 2024 15:19:34 -0400
-Received: by mail-il1-x133.google.com with SMTP id
- e9e14a558f8ab-3a34460a45eso23741885ab.3
- for <grub-devel@gnu.org>; Mon, 30 Sep 2024 12:19:32 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1727723972; x=1728328772; darn=gnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=lTpXjde2i0U1ZjrfQ6Wgpvu3/3/9XLiuFt/o/OpJDew=;
- b=bKLGE4UwigmoKxYnNyWFRFhIEkqQrepndEu1IoD9RlsuukYqzSVSRlSZ7jrLKGlRgU
- 57NRhYmnF3JtJ0hdPGdIDmcb3DdMPVXNYGA4CH5JpMV6Up31shgPt6zr8E3HuRnGCPry
- lMTjJQ6TW3QekHreEqo9aAV6/cblZnYpExiOjNfshgbtbZUffRXV8TfCvmhE0cj+GioM
- fC0N0lLjDtJyeGxz/PVWIZSXpDbge2daVyUUiH9Au4vCiPfIbLOGvzWzm4POk15AHHli
- kOKKrt5QCQuPPygimAk+TUJVwB/8bz6lWaLn+akopeXSGZZAVn0zcrkJua2bQwkmIY2A
- rUBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1727723972; x=1728328772;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=lTpXjde2i0U1ZjrfQ6Wgpvu3/3/9XLiuFt/o/OpJDew=;
- b=FWx5xKpSwYX9QHKtcb/OFBZrkEWLfByAy2lDTa2djI0/b8cCLI7r/2I6G5qImfoI5x
- 9nOQKdrhNwufyVLx231wOjzoiqYMbyBi2KQ4nwJdP1T8vRUGPczR+GrbPFv+U1ed3NlU
- m5POYAZDbiTX1IiZOIlJxrgB1THnBbHod2PE2rsPp3qage1wE5icMaodzysBYqAM4omr
- 0Msy+LgyQfFD1DIDfdoEiYHuLvOG1jEQrjNqZOcXZ8GtGXMIC9IVN2S5hEU6bpSAFZzM
- C5NWdYSJ0fGeLcVNiT4TSM9cOde7nWNhBdzy1BJqgkU6DQr9fXZvCf0HBMOKpEc1X+lq
- 0+AQ==
-X-Gm-Message-State: AOJu0YwU4TyfZJQEiSbwout1IjCYpH4wF6U9kSCa/wGn9aKLdjZHYGY0
- SFWPNby+qtgFimveKYmkg0vA+HYc05IJpHroIzlhvJ8F33sjeU6shnAQuw==
-X-Google-Smtp-Source: AGHT+IEsgCX4xZv1JOJG6TJ7ZYHxaF1RAwEZuDYgKvt1H5r1pkX9IeCnOeal/Se9ZKun1cWuDNQ/kg==
-X-Received: by 2002:a05:6e02:214e:b0:39f:5e12:1dde with SMTP id
- e9e14a558f8ab-3a3451c201emr112462225ab.21.1727723971558; 
- Mon, 30 Sep 2024 12:19:31 -0700 (PDT)
-Received: from XPS-8700.home ([131.226.61.180])
- by smtp.googlemail.com with ESMTPSA id
- 8926c6da1cb9f-4d8888f97a7sm2269716173.169.2024.09.30.12.19.30
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Sep 2024 12:19:31 -0700 (PDT)
-From: Scottie Shore <scottie.shore@gmail.com>
-To: grub-devel@gnu.org
-Cc: Scottie Shore <scottie.shore@gmail.com>
-Subject: [PATCH 1/1] Detect cachevol LVs
-Date: Mon, 30 Sep 2024 14:18:58 -0500
-Message-ID: <20240930191920.1070540-2-scottie.shore@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20240930191920.1070540-1-scottie.shore@gmail.com>
-References: <20240930191920.1070540-1-scottie.shore@gmail.com>
+ (Exim 4.90_1) (envelope-from <arsen@aarsen.me>) id 1svOYB-0006PY-8r
+ for grub-devel@gnu.org; Mon, 30 Sep 2024 18:07:27 -0400
+Received: from mout-p-101.mailbox.org ([80.241.56.151])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_CHACHA20_POLY1305:256)
+ (Exim 4.90_1) (envelope-from <arsen@aarsen.me>) id 1svOY9-00022B-HG
+ for grub-devel@gnu.org; Mon, 30 Sep 2024 18:07:27 -0400
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [10.196.197.102])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4XHZtX2JpJz9sTx;
+ Tue,  1 Oct 2024 00:07:16 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aarsen.me; s=MBO0001; 
+ t=1727734036;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=FRjIsZid8YDB79ZXM/nrBsiqql99Cle9DDfd0ahpq8o=;
+ b=A0+UQTKOtSJyXbmKxu3CLsPubYRsmMx0wmIIaPhBplI8VH3VcDpkBGyApk2w9Oq7V74Daj
+ uqu2cWrH5W7nCcYLIJ7ZVAWq3U9jjRum80BTSjICE1CUu0RupPQtcc1nMdUbzoKZYM7XmJ
+ xGBBtmWFvg2WYNVeCszjstXegBfOykxJjGDzgH3iTV9HBZiAmBVV1hZgS9OGoOUIVOcx3T
+ OE1mB576QgSCS3tcPcQeuENwjaiAo+xUWG14hIZnOoQdzHBKQnz3A+ck/0RQ6kvr5vN7aU
+ WA8H4A5cIAIwXKajkAoqgVRoNjF0qdzZBhekIfYrQ/hpHKcTmlO7g9Gzab/aEw==
+To: Leo Sandoval <lsandova@redhat.com>
+Subject: Re: [PATCH 14/20] 10_linux.in 20_linux_xen.in: Don't say
+ "GNU/Linux" in generated menus.
+In-Reply-To: <20240930174349.1295414-15-lsandova@redhat.com> (Leo Sandoval's
+ message of "Mon, 30 Sep 2024 11:43:43 -0600")
+References: <20240930174349.1295414-1-lsandova@redhat.com>
+ <20240930174349.1295414-15-lsandova@redhat.com>
+Date: Tue, 01 Oct 2024 00:07:12 +0200
+Message-ID: <864j5wyewf.fsf@aarsen.me>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::133;
- envelope-from=scottie.shore@gmail.com; helo=mail-il1-x133.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Received-SPF: pass client-ip=80.241.56.151; envelope-from=arsen@aarsen.me;
+ helo=mout-p-101.mailbox.org
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
+ RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -89,22 +67,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: =?utf-8?q?Arsen_Arsenovi=C4=87_via_Grub-devel?= <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Cc: =?utf-8?Q?Arsen_Arsenovi=C4=87?= <arsen@aarsen.me>, grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="===============6451274275594167972=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-LS0tCiBncnViLWNvcmUvZGlzay9sdm0uYyB8IDUgKysrKy0KIDEgZmlsZSBjaGFuZ2VkLCA0IGlu
-c2VydGlvbnMoKyksIDEgZGVsZXRpb24oLSkKCmRpZmYgLS1naXQgYS9ncnViLWNvcmUvZGlzay9s
-dm0uYyBiL2dydWItY29yZS9kaXNrL2x2bS5jCmluZGV4IDBjMzJjOTVmOS4uNjYxMjgwZDNkIDEw
-MDY0NAotLS0gYS9ncnViLWNvcmUvZGlzay9sdm0uYworKysgYi9ncnViLWNvcmUvZGlzay9sdm0u
-YwpAQCAtODA4LDcgKzgwOCwxMCBAQCBncnViX2x2bV9kZXRlY3QgKGdydWJfZGlza190IGRpc2ss
-CiAJCQl9CiAJCSAgICB9CiAJCSAgZWxzZSBpZiAoZ3J1Yl9tZW1jbXAgKHAsICJjYWNoZVwiIiwK
-LQkJCQkgICBzaXplb2YgKCJjYWNoZVwiIikgLSAxKSA9PSAwKQorCQkJCQlzaXplb2YgKCJjYWNo
-ZVwiIikgLSAxKSA9PSAwIHx8CisJCQkgICBncnViX21lbWNtcCAocCwgImNhY2hlK0NBQ0hFX1VT
-RVNfQ0FDSEVWT0xcIiIsCisJCQkJCXNpemVvZiAoImNhY2hlK0NBQ0hFX1VTRVNfQ0FDSEVWT0xc
-IiIpCisJCQkJCS0gMSkgPT0gMCkKIAkJICAgIHsKIAkJICAgICAgc3RydWN0IGNhY2hlX2x2ICpj
-YWNoZSA9IE5VTEw7CiAKLS0gCjIuNDMuMAoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251
-Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+--===============6451274275594167972==
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha512; protocol="application/pgp-signature"
+
+--=-=-=
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Leo Sandoval <lsandova@redhat.com> writes:
+
+> From: Peter Jones <pjones@redhat.com>
+>
+> [rharwood: say it even less]
+> ---
+>  grub-core/normal/main.c         | 2 +-
+>  tests/util/grub-shell-tester.in | 2 +-
+>  tests/util/grub-shell.in        | 2 +-
+>  util/grub.d/10_linux.in         | 4 ++--
+>  util/grub.d/20_linux_xen.in     | 4 ++--
+>  5 files changed, 7 insertions(+), 7 deletions(-)
+>
+> diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
+> index 1317279c0..568c2adfa 100644
+> --- a/grub-core/normal/main.c
+> +++ b/grub-core/normal/main.c
+> @@ -218,7 +218,7 @@ grub_normal_init_page (struct grub_term_output *term,
+>=20=20
+>    grub_term_cls (term);
+>=20=20
+> -  msg_formatted =3D grub_xasprintf (_("GNU GRUB  version %s"), PACKAGE_V=
+ERSION);
+> +  msg_formatted =3D grub_xasprintf (_("GRUB version %s"), PACKAGE_VERSIO=
+N);
+>    if (!msg_formatted)
+>      return;
+>=20=20
+> diff --git a/tests/util/grub-shell-tester.in b/tests/util/grub-shell-test=
+er.in
+> index 8a87109b1..9a4319d4f 100644
+> --- a/tests/util/grub-shell-tester.in
+> +++ b/tests/util/grub-shell-tester.in
+> @@ -56,7 +56,7 @@ for option in "$@"; do
+>  	usage
+>  	exit 0 ;;
+>      -v | --version)
+> -	echo "$0 (GNU GRUB ${PACKAGE_VERSION})"
+> +	echo "$0 (GRUB ${PACKAGE_VERSION})"
+
+This and related changes seem bizarre?  I can understand changing
+GNU/Linux -> Linux on some systems (based on uname -o for instance, or
+just by using PRETTY_NAME from /etc/os-release or ...), but not
+blanket-removing 'GNU' from the sources, even when it pertains to GRUB
+rather than whatever distribution.
+=2D-=20
+Arsen Arsenovi=C4=87
+
+--=-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iOYEARYKAI4WIQT+4rPRE/wAoxYtYGFSwpQwHqLEkwUCZvshEF8UgAAAAAAuAChp
+c3N1ZXItZnByQG5vdGF0aW9ucy5vcGVucGdwLmZpZnRoaG9yc2VtYW4ubmV0RkVF
+MkIzRDExM0ZDMDBBMzE2MkQ2MDYxNTJDMjk0MzAxRUEyQzQ5MxAcYXJzZW5AYWFy
+c2VuLm1lAAoJEFLClDAeosSTAEkBALqyzG/NQfGboBzQsTWQ64axMOMhON0CHjMK
+L5giHE0aAP9RJC0oQbhQj3AswvPvDOasQM/earc4SgDdNMJ/qsfQDw==
+=VIGf
+-----END PGP SIGNATURE-----
+--=-=-=--
+
+
+--===============6451274275594167972==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============6451274275594167972==--
+
