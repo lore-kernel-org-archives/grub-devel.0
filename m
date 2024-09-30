@@ -4,68 +4,72 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 70089CCFA16
-	for <grub-devel@archiver.kernel.org>; Mon, 30 Sep 2024 19:12:44 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id C7456CDD1A9
+	for <grub-devel@archiver.kernel.org>; Mon, 30 Sep 2024 19:14:08 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1svLoy-0002HZ-9p; Mon, 30 Sep 2024 15:12:36 -0400
+	id 1svLqG-0002ap-Aw; Mon, 30 Sep 2024 15:13:56 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1svLok-0002GY-Nr
- for grub-devel@gnu.org; Mon, 30 Sep 2024 15:12:23 -0400
-Received: from mail-lj1-x22f.google.com ([2a00:1450:4864:20::22f])
+ (Exim 4.90_1) (envelope-from <simonpatp@gmail.com>)
+ id 1svLqE-0002ac-Rv
+ for grub-devel@gnu.org; Mon, 30 Sep 2024 15:13:54 -0400
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1svLoi-0007Aa-RV
- for grub-devel@gnu.org; Mon, 30 Sep 2024 15:12:22 -0400
-Received: by mail-lj1-x22f.google.com with SMTP id
- 38308e7fff4ca-2fabfc06de3so24639671fa.1
- for <grub-devel@gnu.org>; Mon, 30 Sep 2024 12:12:19 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <simonpatp@gmail.com>)
+ id 1svLqD-0007Fo-9A
+ for grub-devel@gnu.org; Mon, 30 Sep 2024 15:13:54 -0400
+Received: by mail-wm1-x330.google.com with SMTP id
+ 5b1f17b1804b1-42cbface8d6so58353825e9.3
+ for <grub-devel@gnu.org>; Mon, 30 Sep 2024 12:13:52 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1727723538; x=1728328338; darn=gnu.org;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=tJ+6ffBPskF+VuePgJgUXLqR1QU2oHmiaGlVgB1A7eI=;
- b=YeLFUOsaYPkHjcjPZIxbA6tSYUH0T7jchtqb43wJUlc6ed62syIXcSumC/KTympsRP
- VPa/QwJfOOSsqqui6o1InbeRenpvmt5u1aHOpn4pTHN5939tgvOS2308UJeRIMtaxso8
- Y6ft+IRCkRvsZQ37irfGH7RioeiK32TJJf4Pt04X61rKW7BwSIMTUWmHLDHxqKg7YLMy
- tUKqMzwWDb3TXvHZPHfCcaBFr9sYoaCsAjnunLf5ZgtEwkZ7GWzbbzN1ui11s6h6CkLQ
- twn3Ud5Sr14MmnwpAbi4puv32RnNCAiYeicehPlV9rRItI1YaYbz0YP952kBAw3Kh0wl
- AyFQ==
+ d=gmail.com; s=20230601; t=1727723631; x=1728328431; darn=gnu.org;
+ h=content-transfer-encoding:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=+pjbId8RK1yFhJcGTNQZsjFNtAxmtpM2CaMQP1gFG+U=;
+ b=nnW0QaLAMHXEgtF8osWdZUhoGlThGjvy01YUDiCGC1BB59l6AOv7y7hmBIJ4PSwzrL
+ +Xj5H5nW+t3yxslLy0eztNzngFVyX5u40NHahCTy0Dx+oy8gFYxwFAtblGFxiNbUtQzw
+ MjGDvstN1D0LICPUem0ZFtwOoZkoyPiFL/qZ1Nn/YpA6l53t9PBwx5tzpow/P2F1Snts
+ w0p9IFG7U6YPOAWR+1DHlpaG5+UvE0ndZIBWa9bl62ijlluUbIy3wHQyxoHso/GyrdJA
+ ZntJEkdR2447PDOG6dcwaLsIji9RZvKKyl5orFwVntM6FkML/b7QV13ZKpOeIsrD0N70
+ w9BA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1727723538; x=1728328338;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=tJ+6ffBPskF+VuePgJgUXLqR1QU2oHmiaGlVgB1A7eI=;
- b=diwoUKBAXcuCGHthW/qY/b0BhKfRXWiNjE+gGnwrVtfVwRaVkwFzz2DKhKjjGEx1DB
- hkbv/HisQD9WtSNWO7iTVJ3uHvgLfM81hvuUoANRDeTbCu6VgEiE/IMPpwQfutvT7q2c
- VJGLK6Rk0VoU34hJzgSUyFaxzaeczjXg/qM16pELeRQZTqrPCR7eaGlAlyYcW9IQ68bx
- xe8JV9SLHAB7FOnHVbZxjaMDvOIQRwcZlGCOWFFY++4eKGHWgGxaPB7hLx7cebb+Qrid
- 3t45em8GIyZZZcT7Z0HRFS8X3JOOV2gbRhwrRTkwRwzDxL6WmRojRzFrfv5pSWzCxRUb
- yiJQ==
-X-Gm-Message-State: AOJu0YwLgkPa2XeRvlzFaPn28KeqAn0JH/FIp4pfF6imM41k8AdN1G2W
- EW01eGGeZcA0JwYU5gDvs1jD6H50ibL3mUCgUdilIEt+l//L3N/A47LcA0RdeXyJLq7Zo0eoQeN
- dBKiWTkwnj30u4zoe7knj4sCPSNeHjA==
-X-Google-Smtp-Source: AGHT+IEH1T3BYH2hcbjxmUzbftaF5gEdD4Czc/xz1A4ctBYAPZPXVV9FO/6gLWZzkS7VxRd/MUqXrQpRF0VczGfpyY0=
-X-Received: by 2002:a05:651c:1543:b0:2fa:d114:916e with SMTP id
- 38308e7fff4ca-2fad11497e3mr24183821fa.37.1727723537528; Mon, 30 Sep 2024
- 12:12:17 -0700 (PDT)
+ d=1e100.net; s=20230601; t=1727723631; x=1728328431;
+ h=content-transfer-encoding:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=+pjbId8RK1yFhJcGTNQZsjFNtAxmtpM2CaMQP1gFG+U=;
+ b=NzMAvaxUZLgq4k2ASaBbhYSe0AAqX04NFn34aQzdCbIfsGkoeK3AJ6JVwzUtsCf2vp
+ SzBnHarL7K3K4BAH//gvdPMP0WY2XZaxmTA6lATYtDyBZqK+u2/CNDdk1epwrevH2z32
+ DHGlP5aocoCqlPE/bt/EWW6j7CYx4FNFB0zFNmrq8MDpajwhJVwSi5FTvEIzWHImX8yI
+ wEyXiBx5smjfy5kkOQL20jXlO8bdxxXSlB5SVaTwb4ajPo9mS6qHyqZQFmkHSQClvF+t
+ eI/4wF5q+Krla0sgIS+IAvX+AwrveOs0Y+ji/CifY+EBi+R6Nsi6USF6jjNWPEyI+wgE
+ K71g==
+X-Gm-Message-State: AOJu0Yzj20Z+2trJXzyaAevhgS+fmEdVFbuPJ+yM01tKljcwEFIA6QSZ
+ MZf66qwZYrD32v7WsAlXMlQrsVmzD5Y5UmT5+NRxJtWbsh7Pj5Zr4NWKmByya395ez1atYGOf0x
+ xU9+M+Y5s5FfMHjuOT2RnxwYLThNPag==
+X-Google-Smtp-Source: AGHT+IHG+2k9jmiolVX+zI51/GTfifczvvXDeC7XRvpdrATFGfGkW9bjjUR/TjjZFbGigwukeXws5vUcLOOpevkjwgc=
+X-Received: by 2002:a05:600c:1547:b0:42c:b950:6821 with SMTP id
+ 5b1f17b1804b1-42f5844c0b7mr121484625e9.19.1727723630342; Mon, 30 Sep 2024
+ 12:13:50 -0700 (PDT)
 MIME-Version: 1.0
 References: <20240930190539.1070243-2-scottie.shore@gmail.com>
 In-Reply-To: <20240930190539.1070243-2-scottie.shore@gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 30 Sep 2024 22:12:07 +0300
-Message-ID: <CAEaD8JO_azdy4-x4wTM5ZrhG8yYdKw8yocnbEoDJHgphZDn0-Q@mail.gmail.com>
+From: Patrick Plenefisch <simonpatp@gmail.com>
+Date: Mon, 30 Sep 2024 15:13:38 -0400
+Message-ID: <CAOCpoWdU3veHUOeaJcB2OL-L-O157Y3EDwtmFgSoswjy_f0ybQ@mail.gmail.com>
 Subject: Re: [PATCH] LVM cachevol support
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::22f;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x22f.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::330;
+ envelope-from=simonpatp@gmail.com; helo=mail-wm1-x330.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -80,94 +84,34 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============0144569589973183522=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============0144569589973183522==
-Content-Type: multipart/alternative; boundary="000000000000b980ed06235afbf4"
-
---000000000000b980ed06235afbf4
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-You seem to have forgotten the patch
-
-Le lun. 30 sept. 2024, 22:07, Scottie Shore <scottie.shore@gmail.com> a
-=C3=A9crit :
-
-> The +suffix format is described as a status flag here:
-> https://gitlab.com/lvmteam/lvm2/-/blob/main/lib/format_text/flags.c#L238
->
-> I've kept the match simple and in the style of the code around it. There'=
-s
-> a need for dedicated functions to iterate through the LVM MDA, but that's=
- a
-> much larger scope.
->
-> I've compiled and tested this change. Before, grub's "ls" does not show m=
-y
-> LV with cachevol, and grub-probe detects it as an "unknown LVM type".
-> After, I'm able to boot with grub's root on an LV with cachevol.
->
-> I'd like to acknowledge Patrick Plenefisch, who submitted a similar patch
-> with a broader scope, and issues with formatting and unrelated edits.
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---000000000000b980ed06235afbf4
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">You seem to have forgotten the patch=C2=A0</div><br><div =
-class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">Le lun. 30 sept=
-. 2024, 22:07, Scottie Shore &lt;<a href=3D"mailto:scottie.shore@gmail.com"=
->scottie.shore@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote c=
-lass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;=
-padding-left:1ex">The +suffix format is described as a status flag here:<br=
->
-<a href=3D"https://gitlab.com/lvmteam/lvm2/-/blob/main/lib/format_text/flag=
-s.c#L238" rel=3D"noreferrer noreferrer" target=3D"_blank">https://gitlab.co=
-m/lvmteam/lvm2/-/blob/main/lib/format_text/flags.c#L238</a><br>
-<br>
-I&#39;ve kept the match simple and in the style of the code around it. Ther=
-e&#39;s a need for dedicated functions to iterate through the LVM MDA, but =
-that&#39;s a much larger scope.<br>
-<br>
-I&#39;ve compiled and tested this change. Before, grub&#39;s &quot;ls&quot;=
- does not show my LV with cachevol, and grub-probe detects it as an &quot;u=
-nknown LVM type&quot;. After, I&#39;m able to boot with grub&#39;s root on =
-an LV with cachevol.<br>
-<br>
-I&#39;d like to acknowledge Patrick Plenefisch, who submitted a similar pat=
-ch with a broader scope, and issues with formatting and unrelated edits.<br=
->
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
-
---000000000000b980ed06235afbf4--
-
-
---===============0144569589973183522==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============0144569589973183522==--
-
+T24gTW9uLCBTZXAgMzAsIDIwMjQgYXQgMzowN+KAr1BNIFNjb3R0aWUgU2hvcmUgPHNjb3R0aWUu
+c2hvcmVAZ21haWwuY29tPiB3cm90ZToKPgo+IFRoZSArc3VmZml4IGZvcm1hdCBpcyBkZXNjcmli
+ZWQgYXMgYSBzdGF0dXMgZmxhZyBoZXJlOgo+IGh0dHBzOi8vZ2l0bGFiLmNvbS9sdm10ZWFtL2x2
+bTIvLS9ibG9iL21haW4vbGliL2Zvcm1hdF90ZXh0L2ZsYWdzLmMjTDIzOAo+Cj4gSSd2ZSBrZXB0
+IHRoZSBtYXRjaCBzaW1wbGUgYW5kIGluIHRoZSBzdHlsZSBvZiB0aGUgY29kZSBhcm91bmQgaXQu
+IFRoZXJlJ3MgYSBuZWVkIGZvciBkZWRpY2F0ZWQgZnVuY3Rpb25zIHRvIGl0ZXJhdGUgdGhyb3Vn
+aCB0aGUgTFZNIE1EQSwgYnV0IHRoYXQncyBhIG11Y2ggbGFyZ2VyIHNjb3BlLgo+Cj4gSSd2ZSBj
+b21waWxlZCBhbmQgdGVzdGVkIHRoaXMgY2hhbmdlLiBCZWZvcmUsIGdydWIncyAibHMiIGRvZXMg
+bm90IHNob3cgbXkgTFYgd2l0aCBjYWNoZXZvbCwgYW5kIGdydWItcHJvYmUgZGV0ZWN0cyBpdCBh
+cyBhbiAidW5rbm93biBMVk0gdHlwZSIuIEFmdGVyLCBJJ20gYWJsZSB0byBib290IHdpdGggZ3J1
+YidzIHJvb3Qgb24gYW4gTFYgd2l0aCBjYWNoZXZvbC4KPgo+IEknZCBsaWtlIHRvIGFja25vd2xl
+ZGdlIFBhdHJpY2sgUGxlbmVmaXNjaCwgd2hvIHN1Ym1pdHRlZCBhIHNpbWlsYXIgcGF0Y2ggd2l0
+aCBhIGJyb2FkZXIgc2NvcGUsIGFuZAoKWWF5ISBJIGhvcGUgdGhhdCBvbmUgb2Ygb3VyIHBhdGNo
+ZXMgbWFrZXMgaXQgaW4gc29vbmVyIHJhdGhlciB0aGFuCmxhdGVyLCBzbyB0aGF0IHRoZSBuZXh0
+IHZlcnNpb24gb2YgRGViaWFuIEkgd29uJ3QgaGF2ZSB0byBwYXRjaC4gSWYKeW91IHdhbnQgdG8g
+am9pbiBmb3JjZXMgdG8gcHVzaCB0aGlzIHRocm91Z2gsIEknbSBvcGVuIHRvIHRoYXQsIGJ1dApn
+aXZlbiBpdCdzIHRha2VuIDggbW9udGhzIHNpbmNlIEkgZmlyc3Qgc3VibWl0dGVkIG15IHBhdGNo
+LCBJIGhvcGUKdGhhdCBpdCBkb2Vzbid0IHRha2UgdGhhdCBsb25nIHRvIGdldCBhIG5ldyBtZXJn
+ZWQgc2VyaWVzIGluCgo+Cj4gaXNzdWVzIHdpdGggZm9ybWF0dGluZyBhbmQgdW5yZWxhdGVkIGVk
+aXRzLgoKSSBob25lc3RseSBkb24ndCB1bmRlcnN0YW5kIHdoeSBJIHdhcyByZXF1ZXN0ZWQgdG8g
+ZG8gdGhvc2UKCj4KPiBfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fXwo+IEdydWItZGV2ZWwgbWFpbGluZyBsaXN0Cj4gR3J1Yi1kZXZlbEBnbnUub3JnCj4gaHR0
+cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAoKX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5n
+IGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xp
+c3RpbmZvL2dydWItZGV2ZWwK
