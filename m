@@ -4,63 +4,64 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id A6B4ECE8379
-	for <grub-devel@archiver.kernel.org>; Mon, 30 Sep 2024 18:57:31 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id C9162CCFA16
+	for <grub-devel@archiver.kernel.org>; Mon, 30 Sep 2024 19:03:01 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1svLZv-0007V9-KO; Mon, 30 Sep 2024 14:57:03 -0400
+	id 1svLfV-0008Ut-3e; Mon, 30 Sep 2024 15:02:49 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1svLZt-0007Uk-7h
- for grub-devel@gnu.org; Mon, 30 Sep 2024 14:57:01 -0400
-Received: from mail-lj1-x234.google.com ([2a00:1450:4864:20::234])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1svLfS-0008Ui-Bz
+ for grub-devel@gnu.org; Mon, 30 Sep 2024 15:02:46 -0400
+Received: from mail-lj1-x22d.google.com ([2a00:1450:4864:20::22d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1svLZq-0005N4-Mk
- for grub-devel@gnu.org; Mon, 30 Sep 2024 14:57:00 -0400
-Received: by mail-lj1-x234.google.com with SMTP id
- 38308e7fff4ca-2fad784e304so5106201fa.2
- for <grub-devel@gnu.org>; Mon, 30 Sep 2024 11:56:56 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1svLfQ-0005xL-0w
+ for grub-devel@gnu.org; Mon, 30 Sep 2024 15:02:45 -0400
+Received: by mail-lj1-x22d.google.com with SMTP id
+ 38308e7fff4ca-2f75aaaade6so47372401fa.1
+ for <grub-devel@gnu.org>; Mon, 30 Sep 2024 12:02:43 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1727722615; x=1728327415; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1727722962; x=1728327762; darn=gnu.org;
  h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :from:to:cc:subject:date:message-id:reply-to;
- bh=582ooriPdwMt7TWsmDMQGLJR1qd0bcfpKo8fBkiBkTM=;
- b=VDdIftvky3k63vbHU1gN+iPpd+tcDqTR6ioXSeimztAbEBr6Vg3C7poSi/SWh2dO+p
- wIp/Waz5KN6f4FsazhrYuJMaRvUnFzQsh5KJdBBV7fqg4xk6SHu5diBooMdsMMcZa7Rk
- m4horgaaZMiDCzD+rmQ8YOwFHRNjX6A1+wSXkqE9MG1Zf+J4IW7YAmuaf/Gd/0cNszuq
- kmLfQmEE+E/piDz7GLlBoGlLRt7qSebYJI7Ljp3SX1/yaZDp8FzqgaXTrJ1y558lD6DT
- Z0mqtGJ285BNzgP3PN00lhzOfuyOgQRQ5T54SddjESmHXaddG8lgAIzQOGtLGIGS40PR
- LOig==
+ bh=CQMWFdbXwOVLT4h+JMowMSqRk1KeNxfaQ0sLQ+NqZx0=;
+ b=PYGPNI966ZHWAZ5ImagQLk+lzOwnAN+ggz6yxcdko3pqubfBD2cAdpMJGsLHH3/dE2
+ Og8LVRyOcqfZxqKNQvzcfXPqDn3Gkg3D+F/coCOdK5crzb3UD5SBFzG2yHOvO78giPgV
+ 2EyS0XWZqZylUk07a+zNV+mdrGVUQI2kFowZOOZcXm/dxM/3Irudy2si/kF1fhPO0sfr
+ a12Sk1dXixPGIrtF0Z/BrNe2nzJoZh7N5qoryxZ50+V/uCmcACDn16/pudRAa3ObCtAc
+ +qG2rxfY5PRPyqYrX36e9h5fHRZYM6UyU8k7ZCb1pW9dkcIa25Sm8GCXAoY1Y/gk7Qnw
+ 7Isw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1727722615; x=1728327415;
+ d=1e100.net; s=20230601; t=1727722962; x=1728327762;
  h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=582ooriPdwMt7TWsmDMQGLJR1qd0bcfpKo8fBkiBkTM=;
- b=m8tHJgGXQI5hiE9VXB+YNJTbiC/P6BDQSEFmrwxunoUK/+KbXfqymr9iTW/ircjXkn
- UjXyG2QWrHt+XLn3IQgixp1C3Og3EX5B0gLeDQpihgMUL2p2VKS82mihzNDP/4ODWY4z
- EkoSvfw0F5H2vIpJ0SXfl9jv8eyhNFwecjFBgO1+Es3gc7ZVs2NdrQ5/DChkuNvT9KAx
- uy4vYku1afmeSjpnAfAJu1cDfuI7Ff9P5k+WebJPGRg6+dWB/rXlTTHV1rtBPYIELVM2
- yvQlck/cxJtongigFl9eEv3lRrt8KYQyP1lgxRwkZuJVCYb2wGLrlFTZLf2oSTqsjVMa
- O43w==
-X-Gm-Message-State: AOJu0YyTfqZLVmSBs9A3sT2QUyB3+yPGJK02BPb+9t+/ot7UQiS3J8s6
- Uv5AqnHk/mxgDa5/tna8/URzW10aa8tToUDa6kpWOKSq4QXDCHk3hks4gdObd6T21QZ9yh0v5Sf
- PKnRKbS2roZdgdeIxG6m15n9PMOwNkA==
-X-Google-Smtp-Source: AGHT+IG6kboCM7dpBXh+Fxft01oIgZZc11fXJdpcxD2Oj+Mn3PfT6Ea3+m1qFEp1lRwfAMa/jvBu6jFKikw+zE7/Wyk=
-X-Received: by 2002:a2e:a592:0:b0:2ef:2b38:879c with SMTP id
- 38308e7fff4ca-2f9d3e380c3mr68102121fa.3.1727722614475; Mon, 30 Sep 2024
- 11:56:54 -0700 (PDT)
+ bh=CQMWFdbXwOVLT4h+JMowMSqRk1KeNxfaQ0sLQ+NqZx0=;
+ b=Dnm4j6I6sA/DZjsV2/5Nk+Fh5rMf4/A1cyZHAnEKa5LDibtmYIY1brmtcv7p2J0ZS4
+ ZJ1hXvSlSigxIwonYGJKK1bUnPSUrgdAPEgwCO1XVsFj8wPmFbYw1K0fRk9j/ZhXov6C
+ JmSVohOdkPSTOl4AvzaNHnGZapVSUHzZzHeDw3BtcgWee8OZ8Dvoj/YcmBsPjJ2LX+5a
+ 1VAqS/okQD5hhrA/37ynyMPHvqMCYmMqRfFEkTDOOLNFsNJM/1aRcEZw0TacDErgQkQS
+ o8sDsgjQNGeOd/t4zJEJJiyU6DOL58jVazlSHnBD8nFneuCft+soctbEtlTz6WhOwWfp
+ cW1A==
+X-Gm-Message-State: AOJu0YxAHxRVqtzpAan+1rPlEIJ79O21TuH4bgETlbHb7FBVWt+qxtuV
+ dnZzpdyTh/iXxVY1IjQXJ7veRMWvxjeTkhU9X4IG593mmEmzgIm1fnHAB5qOED2ebuJ5zDvF05b
+ uqEMpuZGuP50srrjzSv85i7+ndzHmTQ==
+X-Google-Smtp-Source: AGHT+IEix2++WgtnjBniblWVxcJjzJW3PXKODc3aV9NAvuyOUe8lnOIw+pr03HFwIZeq1j9ZxiYtNXWE3Uk7s1Ru/Gs=
+X-Received: by 2002:a2e:bea9:0:b0:2f5:806:5cee with SMTP id
+ 38308e7fff4ca-2f9d3e47c72mr71986121fa.11.1727722961042; Mon, 30 Sep 2024
+ 12:02:41 -0700 (PDT)
 MIME-Version: 1.0
 References: <20240930174349.1295414-1-lsandova@redhat.com>
- <20240930174349.1295414-9-lsandova@redhat.com>
-In-Reply-To: <20240930174349.1295414-9-lsandova@redhat.com>
+ <20240930174349.1295414-6-lsandova@redhat.com>
+In-Reply-To: <20240930174349.1295414-6-lsandova@redhat.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 30 Sep 2024 21:56:44 +0300
-Message-ID: <CAEaD8JPmaw-+6A8srm2FLZTYbqge4DTxKZ3R7-VtPCjfeUN-NA@mail.gmail.com>
-Subject: Re: [PATCH 08/20] 20_ppc_terminfo.in: Migrate PPC from Yaboot to Grub2
+Date: Mon, 30 Sep 2024 22:02:31 +0300
+Message-ID: <CAEaD8JOOFN7Zb21x-iA68nfJ5tN=+85rh1uzW0TKYDzU9_+McA@mail.gmail.com>
+Subject: Re: [PATCH 05/20] normal/menu: Allow "fallback" to include entries by
+ title, not just number.
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::234;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x234.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::22d;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x22d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -81,176 +82,165 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============1012630465955524138=="
+Content-Type: multipart/mixed; boundary="===============2406501185092625953=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============1012630465955524138==
-Content-Type: multipart/alternative; boundary="000000000000b4d37906235ac47a"
+--===============2406501185092625953==
+Content-Type: multipart/alternative; boundary="0000000000005d04fb06235ad9c6"
 
---000000000000b4d37906235ac47a
+--0000000000005d04fb06235ad9c6
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Why is it ppc-specific?
+Using titles is broken concept and the only reason we support it in default
+is backwards compatibility. Maybe it's better to restrict it to just IDs
 
-Le lun. 30 sept. 2024, 20:49, Leo Sandoval <lsandova@redhat.com> a =C3=A9cr=
+Le lun. 30 sept. 2024, 20:48, Leo Sandoval <lsandova@redhat.com> a =C3=A9cr=
 it :
 
-> From: Mark Hamzy <hamzy@us.ibm.com>
+> From: Peter Jones <pjones@redhat.com>
 >
-> Add configuration support for serial terminal consoles.  This will set
-> the maximum screen size so that text is not overwritten.
+> Resolves: https://bugzilla.redhat.com/show_bug.cgi?id=3D1026084
 >
-> Signed-off-by: Mark Hamzy <hamzy@us.ibm.com>
-> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+> Signed-off-by: Peter Jones <pjones@redhat.com>
 > ---
->  Makefile.util.def              |   7 ++
->  util/grub.d/20_ppc_terminfo.in | 114 +++++++++++++++++++++++++++++++++
->  2 files changed, 121 insertions(+)
->  create mode 100644 util/grub.d/20_ppc_terminfo.in
+>  grub-core/normal/menu.c | 85 ++++++++++++++++++++++++++++-------------
+>  1 file changed, 58 insertions(+), 27 deletions(-)
 >
-> diff --git a/Makefile.util.def b/Makefile.util.def
-> index 9432365a9..09bfcadd9 100644
-> --- a/Makefile.util.def
-> +++ b/Makefile.util.def
-> @@ -517,6 +517,13 @@ script =3D {
->    installdir =3D grubconf;
->  };
+> diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c
+> index 6a90e091f..6444ee6f9 100644
+> --- a/grub-core/normal/menu.c
+> +++ b/grub-core/normal/menu.c
+> @@ -163,15 +163,40 @@ grub_menu_set_timeout (int timeout)
+>      }
+>  }
 >
-> +script =3D {
-> +  name =3D '20_ppc_terminfo';
-> +  common =3D util/grub.d/20_ppc_terminfo.in;
-> +  installdir =3D grubconf;
-> +  condition =3D COND_HOST_LINUX;
-> +};
-> +
->  script =3D {
->    name =3D '30_os-prober';
->    common =3D util/grub.d/30_os-prober.in;
-> diff --git a/util/grub.d/20_ppc_terminfo.in b/util/grub.d/
-> 20_ppc_terminfo.in
-> new file mode 100644
-> index 000000000..10d665868
-> --- /dev/null
-> +++ b/util/grub.d/20_ppc_terminfo.in
-> @@ -0,0 +1,114 @@
-> +#! /bin/sh
-> +set -e
-> +
-> +# grub-mkconfig helper script.
-> +# Copyright (C) 2006,2007,2008,2009,2010  Free Software Foundation, Inc.
-> +#
-> +# GRUB is free software: you can redistribute it and/or modify
-> +# it under the terms of the GNU General Public License as published by
-> +# the Free Software Foundation, either version 3 of the License, or
-> +# (at your option) any later version.
-> +#
-> +# GRUB is distributed in the hope that it will be useful,
-> +# but WITHOUT ANY WARRANTY; without even the implied warranty of
-> +# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> +# GNU General Public License for more details.
-> +#
-> +# You should have received a copy of the GNU General Public License
-> +# along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> +
-> +prefix=3D@prefix@
-> +exec_prefix=3D@exec_prefix@
-> +bindir=3D@bindir@
-> +libdir=3D@libdir@
-> +. "@datadir@/@PACKAGE@/grub-mkconfig_lib"
-> +
-> +export TEXTDOMAIN=3D@PACKAGE@
-> +export TEXTDOMAINDIR=3D@localedir@
-> +
-> +X=3D80
-> +Y=3D24
-> +TERMINAL=3Dofconsole
-> +
-> +argument () {
-> +  opt=3D$1
-> +  shift
-> +
-> +  if test $# -eq 0; then
-> +      echo "$0: option requires an argument -- '$opt'" 1>&2
-> +      exit 1
-> +  fi
-> +  echo $1
+> +static int
+> +menuentry_eq (const char *id, const char *spec)
+> +{
+> +  const char *ptr1, *ptr2;
+> +  ptr1 =3D id;
+> +  ptr2 =3D spec;
+> +  while (1)
+> +    {
+> +      if (*ptr2 =3D=3D '>' && ptr2[1] !=3D '>' && *ptr1 =3D=3D 0)
+> +       return ptr2 - spec;
+> +      if (*ptr2 =3D=3D '>' && ptr2[1] !=3D '>')
+> +       return 0;
+> +      if (*ptr2 =3D=3D '>')
+> +       ptr2++;
+> +      if (*ptr1 !=3D *ptr2)
+> +       return 0;
+> +      if (*ptr1 =3D=3D 0)
+> +       return ptr1 - id;
+> +      ptr1++;
+> +      ptr2++;
+> +    }
+> +  return 0;
 > +}
 > +
-> +check_terminfo () {
+>  /* Get the first entry number from the value of the environment variable
+> NAME,
+>     which is a space-separated list of non-negative integers.  The entry
+> number
+>     which is returned is stripped from the value of NAME.  If no entry
+> number
+>     can be found, -1 is returned.  */
+>  static int
+> -get_and_remove_first_entry_number (const char *name)
+> +get_and_remove_first_entry_number (grub_menu_t menu, const char *name)
+>  {
+>    const char *val, *tail;
+>    int entry;
+> +  int sz =3D 0;
+>
+>    val =3D grub_env_get (name);
+>    if (! val)
+> @@ -181,9 +206,39 @@ get_and_remove_first_entry_number (const char *name)
+>
+>    entry =3D (int) grub_strtoul (val, &tail, 0);
+>
+> +  if (grub_errno =3D=3D GRUB_ERR_BAD_NUMBER)
+> +    {
+> +      /* See if the variable matches the title of a menu entry.  */
+> +      grub_menu_entry_t e =3D menu->entry_list;
+> +      int i;
 > +
-> +  while test $# -gt 0
-> +  do
-> +    option=3D$1
-> +    shift
+> +      for (i =3D 0; e; i++)
+> +       {
+> +         sz =3D menuentry_eq (e->title, val);
+> +         if (sz < 1)
+> +           sz =3D menuentry_eq (e->id, val);
 > +
-> +    case "$option" in
-> +    terminfo | TERMINFO)
-> +        ;;
+> +         if (sz >=3D 1)
+> +           {
+> +             entry =3D i;
+> +             break;
+> +           }
+> +         e =3D e->next;
+> +       }
 > +
-> +    -g)
-> +        NEWXY=3D`argument $option "$@"`
-> +        NEWX=3D`echo $NEWXY | cut -d x -f 1`
-> +        NEWY=3D`echo $NEWXY | cut -d x -f 2`
+> +      if (sz > 0)
+> +       grub_errno =3D GRUB_ERR_NONE;
 > +
-> +        if [ ${NEWX} -ge 80 ] ; then
-> +          X=3D${NEWX}
-> +        else
-> +          echo "Warning: ${NEWX} is less than the minimum size of 80"
-> +        fi
+> +      if (! e)
+> +       entry =3D -1;
+> +    }
 > +
-> +        if [ ${NEWY} -ge 24 ] ; then
-> +          Y=3D${NEWY}
-> +        else
-> +          echo "Warning: ${NEWY} is less than the minimum size of 24"
-> +        fi
+>    if (grub_errno =3D=3D GRUB_ERR_NONE)
+>      {
+> -      /* Skip whitespace to find the next digit.  */
+> +      if (sz > 0)
+> +       tail +=3D sz;
 > +
-> +        shift
-> +        ;;
-> +
-> +    *)
-> +#       # accept console or ofconsole
-> +#       if [ "$option" !=3D "console" -a "$option" !=3D "ofconsole" ] ; =
-then
-> +#         echo "Error: GRUB_TERMINFO unknown console: $option"
-> +#         exit 1
-> +#       fi
-> +#       # perfer console
-> +#       TERMINAL=3Dconsole
-> +        # accept ofconsole
-> +        if [ "$option" !=3D "ofconsole" ] ; then
-> +          echo "Error: GRUB_TERMINFO unknown console: $option"
-> +          exit 1
-> +        fi
-> +        # perfer console
-> +        TERMINAL=3Dofconsole
-> +        ;;
-> +    esac
-> +
-> +  done
-> +
-> +}
-> +
-> +if ! uname -m | grep -q ppc ; then
-> +  exit 0
-> +fi
-> +
-> +if [ "x${GRUB_TERMINFO}" !=3D "x" ] ; then
-> +  F1=3D`echo ${GRUB_TERMINFO} | cut -d " " -f 1`
-> +
-> +  if [ "${F1}" !=3D "terminfo" ] ; then
-> +    echo "Error: GRUB_TERMINFO is set to \"${GRUB_TERMINFO}\" The first
-> word should be terminfo."
-> +    exit 1
-> +  fi
-> +
-> +  check_terminfo ${GRUB_TERMINFO}
-> +fi
-> +
-> +cat << EOF
-> +  terminfo -g ${X}x${Y} ${TERMINAL}
-> +EOF
+> +      /* Skip whitespace to find the next entry.  */
+>        while (*tail && grub_isspace (*tail))
+>         tail++;
+>        grub_env_set (name, tail);
+> @@ -346,7 +401,7 @@ grub_menu_execute_with_fallback (grub_menu_t menu,
+>    grub_menu_execute_entry (entry, 1);
+>
+>    /* Deal with fallback entries.  */
+> -  while ((fallback_entry =3D get_and_remove_first_entry_number ("fallbac=
+k"))
+> +  while ((fallback_entry =3D get_and_remove_first_entry_number (menu,
+> "fallback"))
+>          >=3D 0)
+>      {
+>        grub_print_error ();
+> @@ -464,30 +519,6 @@ grub_menu_register_viewer (struct grub_menu_viewer
+> *viewer)
+>    viewers =3D viewer;
+>  }
+>
+> -static int
+> -menuentry_eq (const char *id, const char *spec)
+> -{
+> -  const char *ptr1, *ptr2;
+> -  ptr1 =3D id;
+> -  ptr2 =3D spec;
+> -  while (1)
+> -    {
+> -      if (*ptr2 =3D=3D '>' && ptr2[1] !=3D '>' && *ptr1 =3D=3D 0)
+> -       return 1;
+> -      if (*ptr2 =3D=3D '>' && ptr2[1] !=3D '>')
+> -       return 0;
+> -      if (*ptr2 =3D=3D '>')
+> -       ptr2++;
+> -      if (*ptr1 !=3D *ptr2)
+> -       return 0;
+> -      if (*ptr1 =3D=3D 0)
+> -       return 1;
+> -      ptr1++;
+> -      ptr2++;
+> -    }
+> -}
+> -
+> -
+>  /* Get the entry number from the variable NAME.  */
+>  static int
+>  get_entry_number (grub_menu_t menu, const char *name)
 > --
 > 2.46.1
 >
@@ -261,191 +251,175 @@ then
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---000000000000b4d37906235ac47a
+--0000000000005d04fb06235ad9c6
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">Why is it ppc-specific?</div><br><div class=3D"gmail_quot=
-e"><div dir=3D"ltr" class=3D"gmail_attr">Le lun. 30 sept. 2024, 20:49, Leo =
-Sandoval &lt;<a href=3D"mailto:lsandova@redhat.com">lsandova@redhat.com</a>=
-&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=
-=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">From: Ma=
-rk Hamzy &lt;<a href=3D"mailto:hamzy@us.ibm.com" target=3D"_blank" rel=3D"n=
-oreferrer">hamzy@us.ibm.com</a>&gt;<br>
+<div dir=3D"auto">Using titles is broken concept and the only reason we sup=
+port it in default is backwards compatibility. Maybe it&#39;s better to res=
+trict it to just IDs</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" c=
+lass=3D"gmail_attr">Le lun. 30 sept. 2024, 20:48, Leo Sandoval &lt;<a href=
+=3D"mailto:lsandova@redhat.com">lsandova@redhat.com</a>&gt; a =C3=A9crit=C2=
+=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;=
+border-left:1px #ccc solid;padding-left:1ex">From: Peter Jones &lt;<a href=
+=3D"mailto:pjones@redhat.com" target=3D"_blank" rel=3D"noreferrer">pjones@r=
+edhat.com</a>&gt;<br>
 <br>
-Add configuration support for serial terminal consoles.=C2=A0 This will set=
+Resolves: <a href=3D"https://bugzilla.redhat.com/show_bug.cgi?id=3D1026084"=
+ rel=3D"noreferrer noreferrer" target=3D"_blank">https://bugzilla.redhat.co=
+m/show_bug.cgi?id=3D1026084</a><br>
 <br>
-the maximum screen size so that text is not overwritten.<br>
-<br>
-Signed-off-by: Mark Hamzy &lt;<a href=3D"mailto:hamzy@us.ibm.com" target=3D=
-"_blank" rel=3D"noreferrer">hamzy@us.ibm.com</a>&gt;<br>
-Signed-off-by: Robbie Harwood &lt;<a href=3D"mailto:rharwood@redhat.com" ta=
-rget=3D"_blank" rel=3D"noreferrer">rharwood@redhat.com</a>&gt;<br>
+Signed-off-by: Peter Jones &lt;<a href=3D"mailto:pjones@redhat.com" target=
+=3D"_blank" rel=3D"noreferrer">pjones@redhat.com</a>&gt;<br>
 ---<br>
-=C2=A0Makefile.util.def=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=
-=C2=A0 =C2=A07 ++<br>
-=C2=A0util/grub.d/<a href=3D"http://20_ppc_terminfo.in" rel=3D"noreferrer n=
-oreferrer" target=3D"_blank">20_ppc_terminfo.in</a> | 114 +++++++++++++++++=
-++++++++++++++++<br>
-=C2=A02 files changed, 121 insertions(+)<br>
-=C2=A0create mode 100644 util/grub.d/<a href=3D"http://20_ppc_terminfo.in" =
-rel=3D"noreferrer noreferrer" target=3D"_blank">20_ppc_terminfo.in</a><br>
+=C2=A0grub-core/normal/menu.c | 85 ++++++++++++++++++++++++++++------------=
+-<br>
+=C2=A01 file changed, 58 insertions(+), 27 deletions(-)<br>
 <br>
-diff --git a/Makefile.util.def b/Makefile.util.def<br>
-index 9432365a9..09bfcadd9 100644<br>
---- a/Makefile.util.def<br>
-+++ b/Makefile.util.def<br>
-@@ -517,6 +517,13 @@ script =3D {<br>
-=C2=A0 =C2=A0installdir =3D grubconf;<br>
-=C2=A0};<br>
+diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c<br>
+index 6a90e091f..6444ee6f9 100644<br>
+--- a/grub-core/normal/menu.c<br>
++++ b/grub-core/normal/menu.c<br>
+@@ -163,15 +163,40 @@ grub_menu_set_timeout (int timeout)<br>
+=C2=A0 =C2=A0 =C2=A0}<br>
+=C2=A0}<br>
 <br>
-+script =3D {<br>
-+=C2=A0 name =3D &#39;20_ppc_terminfo&#39;;<br>
-+=C2=A0 common =3D util/grub.d/<a href=3D"http://20_ppc_terminfo.in" rel=3D=
-"noreferrer noreferrer" target=3D"_blank">20_ppc_terminfo.in</a>;<br>
-+=C2=A0 installdir =3D grubconf;<br>
-+=C2=A0 condition =3D COND_HOST_LINUX;<br>
-+};<br>
-+<br>
-=C2=A0script =3D {<br>
-=C2=A0 =C2=A0name =3D &#39;30_os-prober&#39;;<br>
-=C2=A0 =C2=A0common =3D util/grub.d/<a href=3D"http://30_os-prober.in" rel=
-=3D"noreferrer noreferrer" target=3D"_blank">30_os-prober.in</a>;<br>
-diff --git a/util/grub.d/<a href=3D"http://20_ppc_terminfo.in" rel=3D"noref=
-errer noreferrer" target=3D"_blank">20_ppc_terminfo.in</a> b/util/grub.d/<a=
- href=3D"http://20_ppc_terminfo.in" rel=3D"noreferrer noreferrer" target=3D=
-"_blank">20_ppc_terminfo.in</a><br>
-new file mode 100644<br>
-index 000000000..10d665868<br>
---- /dev/null<br>
-+++ b/util/grub.d/<a href=3D"http://20_ppc_terminfo.in" rel=3D"noreferrer n=
-oreferrer" target=3D"_blank">20_ppc_terminfo.in</a><br>
-@@ -0,0 +1,114 @@<br>
-+#! /bin/sh<br>
-+set -e<br>
-+<br>
-+# grub-mkconfig helper script.<br>
-+# Copyright (C) 2006,2007,2008,2009,2010=C2=A0 Free Software Foundation, I=
-nc.<br>
-+#<br>
-+# GRUB is free software: you can redistribute it and/or modify<br>
-+# it under the terms of the GNU General Public License as published by<br>
-+# the Free Software Foundation, either version 3 of the License, or<br>
-+# (at your option) any later version.<br>
-+#<br>
-+# GRUB is distributed in the hope that it will be useful,<br>
-+# but WITHOUT ANY WARRANTY; without even the implied warranty of<br>
-+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.=C2=A0 See the<br>
-+# GNU General Public License for more details.<br>
-+#<br>
-+# You should have received a copy of the GNU General Public License<br>
-+# along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www.gnu.org/lic=
-enses/" rel=3D"noreferrer noreferrer" target=3D"_blank">http://www.gnu.org/=
-licenses/</a>&gt;.<br>
-+<br>
-+prefix=3D@prefix@<br>
-+exec_prefix=3D@exec_prefix@<br>
-+bindir=3D@bindir@<br>
-+libdir=3D@libdir@<br>
-+. &quot;@datadir@/@PACKAGE@/grub-mkconfig_lib&quot;<br>
-+<br>
-+export TEXTDOMAIN=3D@PACKAGE@<br>
-+export TEXTDOMAINDIR=3D@localedir@<br>
-+<br>
-+X=3D80<br>
-+Y=3D24<br>
-+TERMINAL=3Dofconsole<br>
-+<br>
-+argument () {<br>
-+=C2=A0 opt=3D$1<br>
-+=C2=A0 shift<br>
-+<br>
-+=C2=A0 if test $# -eq 0; then<br>
-+=C2=A0 =C2=A0 =C2=A0 echo &quot;$0: option requires an argument -- &#39;$o=
-pt&#39;&quot; 1&gt;&amp;2<br>
-+=C2=A0 =C2=A0 =C2=A0 exit 1<br>
-+=C2=A0 fi<br>
-+=C2=A0 echo $1<br>
++static int<br>
++menuentry_eq (const char *id, const char *spec)<br>
++{<br>
++=C2=A0 const char *ptr1, *ptr2;<br>
++=C2=A0 ptr1 =3D id;<br>
++=C2=A0 ptr2 =3D spec;<br>
++=C2=A0 while (1)<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 if (*ptr2 =3D=3D &#39;&gt;&#39; &amp;&amp; ptr2[1] !=
+=3D &#39;&gt;&#39; &amp;&amp; *ptr1 =3D=3D 0)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0return ptr2 - spec;<br>
++=C2=A0 =C2=A0 =C2=A0 if (*ptr2 =3D=3D &#39;&gt;&#39; &amp;&amp; ptr2[1] !=
+=3D &#39;&gt;&#39;)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;<br>
++=C2=A0 =C2=A0 =C2=A0 if (*ptr2 =3D=3D &#39;&gt;&#39;)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0ptr2++;<br>
++=C2=A0 =C2=A0 =C2=A0 if (*ptr1 !=3D *ptr2)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;<br>
++=C2=A0 =C2=A0 =C2=A0 if (*ptr1 =3D=3D 0)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0return ptr1 - id;<br>
++=C2=A0 =C2=A0 =C2=A0 ptr1++;<br>
++=C2=A0 =C2=A0 =C2=A0 ptr2++;<br>
++=C2=A0 =C2=A0 }<br>
++=C2=A0 return 0;<br>
 +}<br>
 +<br>
-+check_terminfo () {<br>
+=C2=A0/* Get the first entry number from the value of the environment varia=
+ble NAME,<br>
+=C2=A0 =C2=A0 which is a space-separated list of non-negative integers.=C2=
+=A0 The entry number<br>
+=C2=A0 =C2=A0 which is returned is stripped from the value of NAME.=C2=A0 I=
+f no entry number<br>
+=C2=A0 =C2=A0 can be found, -1 is returned.=C2=A0 */<br>
+=C2=A0static int<br>
+-get_and_remove_first_entry_number (const char *name)<br>
++get_and_remove_first_entry_number (grub_menu_t menu, const char *name)<br>
+=C2=A0{<br>
+=C2=A0 =C2=A0const char *val, *tail;<br>
+=C2=A0 =C2=A0int entry;<br>
++=C2=A0 int sz =3D 0;<br>
+<br>
+=C2=A0 =C2=A0val =3D grub_env_get (name);<br>
+=C2=A0 =C2=A0if (! val)<br>
+@@ -181,9 +206,39 @@ get_and_remove_first_entry_number (const char *name)<b=
+r>
+<br>
+=C2=A0 =C2=A0entry =3D (int) grub_strtoul (val, &amp;tail, 0);<br>
+<br>
++=C2=A0 if (grub_errno =3D=3D GRUB_ERR_BAD_NUMBER)<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 /* See if the variable matches the title of a menu en=
+try.=C2=A0 */<br>
++=C2=A0 =C2=A0 =C2=A0 grub_menu_entry_t e =3D menu-&gt;entry_list;<br>
++=C2=A0 =C2=A0 =C2=A0 int i;<br>
 +<br>
-+=C2=A0 while test $# -gt 0<br>
-+=C2=A0 do<br>
-+=C2=A0 =C2=A0 option=3D$1<br>
-+=C2=A0 =C2=A0 shift<br>
++=C2=A0 =C2=A0 =C2=A0 for (i =3D 0; e; i++)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0sz =3D menuentry_eq (e-&gt;title, val);<=
+br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (sz &lt; 1)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0sz =3D menuentry_eq (e-&gt;id, va=
+l);<br>
 +<br>
-+=C2=A0 =C2=A0 case &quot;$option&quot; in<br>
-+=C2=A0 =C2=A0 terminfo | TERMINFO)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 ;;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (sz &gt;=3D 1)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0entry =3D i;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0break;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0e =3D e-&gt;next;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
 +<br>
-+=C2=A0 =C2=A0 -g)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 NEWXY=3D`argument $option &quot;$@&quot;`<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 NEWX=3D`echo $NEWXY | cut -d x -f 1`<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 NEWY=3D`echo $NEWXY | cut -d x -f 2`<br>
++=C2=A0 =C2=A0 =C2=A0 if (sz &gt; 0)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_errno =3D GRUB_ERR_NONE;<br>
 +<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if [ ${NEWX} -ge 80 ] ; then<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 X=3D${NEWX}<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 echo &quot;Warning: ${NEWX} is less tha=
-n the minimum size of 80&quot;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 fi<br>
++=C2=A0 =C2=A0 =C2=A0 if (! e)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0entry =3D -1;<br>
++=C2=A0 =C2=A0 }<br>
 +<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if [ ${NEWY} -ge 24 ] ; then<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 Y=3D${NEWY}<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 echo &quot;Warning: ${NEWY} is less tha=
-n the minimum size of 24&quot;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 fi<br>
+=C2=A0 =C2=A0if (grub_errno =3D=3D GRUB_ERR_NONE)<br>
+=C2=A0 =C2=A0 =C2=A0{<br>
+-=C2=A0 =C2=A0 =C2=A0 /* Skip whitespace to find the next digit.=C2=A0 */<b=
+r>
++=C2=A0 =C2=A0 =C2=A0 if (sz &gt; 0)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0tail +=3D sz;<br>
 +<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 shift<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 ;;<br>
-+<br>
-+=C2=A0 =C2=A0 *)<br>
-+#=C2=A0 =C2=A0 =C2=A0 =C2=A0# accept console or ofconsole<br>
-+#=C2=A0 =C2=A0 =C2=A0 =C2=A0if [ &quot;$option&quot; !=3D &quot;console&qu=
-ot; -a &quot;$option&quot; !=3D &quot;ofconsole&quot; ] ; then<br>
-+#=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0echo &quot;Error: GRUB_TERMINFO unknown=
- console: $option&quot;<br>
-+#=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0exit 1<br>
-+#=C2=A0 =C2=A0 =C2=A0 =C2=A0fi<br>
-+#=C2=A0 =C2=A0 =C2=A0 =C2=A0# perfer console<br>
-+#=C2=A0 =C2=A0 =C2=A0 =C2=A0TERMINAL=3Dconsole<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 # accept ofconsole<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if [ &quot;$option&quot; !=3D &quot;ofconsole&=
-quot; ] ; then<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 echo &quot;Error: GRUB_TERMINFO unknown=
- console: $option&quot;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 exit 1<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 fi<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 # perfer console<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 TERMINAL=3Dofconsole<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 ;;<br>
-+=C2=A0 =C2=A0 esac<br>
-+<br>
-+=C2=A0 done<br>
-+<br>
-+}<br>
-+<br>
-+if ! uname -m | grep -q ppc ; then<br>
-+=C2=A0 exit 0<br>
-+fi<br>
-+<br>
-+if [ &quot;x${GRUB_TERMINFO}&quot; !=3D &quot;x&quot; ] ; then<br>
-+=C2=A0 F1=3D`echo ${GRUB_TERMINFO} | cut -d &quot; &quot; -f 1`<br>
-+<br>
-+=C2=A0 if [ &quot;${F1}&quot; !=3D &quot;terminfo&quot; ] ; then<br>
-+=C2=A0 =C2=A0 echo &quot;Error: GRUB_TERMINFO is set to \&quot;${GRUB_TERM=
-INFO}\&quot; The first word should be terminfo.&quot;<br>
-+=C2=A0 =C2=A0 exit 1<br>
-+=C2=A0 fi<br>
-+<br>
-+=C2=A0 check_terminfo ${GRUB_TERMINFO}<br>
-+fi<br>
-+<br>
-+cat &lt;&lt; EOF<br>
-+=C2=A0 terminfo -g ${X}x${Y} ${TERMINAL}<br>
-+EOF<br>
++=C2=A0 =C2=A0 =C2=A0 /* Skip whitespace to find the next entry.=C2=A0 */<b=
+r>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0while (*tail &amp;&amp; grub_isspace (*tail))<br=
+>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 tail++;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_env_set (name, tail);<br>
+@@ -346,7 +401,7 @@ grub_menu_execute_with_fallback (grub_menu_t menu,<br>
+=C2=A0 =C2=A0grub_menu_execute_entry (entry, 1);<br>
+<br>
+=C2=A0 =C2=A0/* Deal with fallback entries.=C2=A0 */<br>
+-=C2=A0 while ((fallback_entry =3D get_and_remove_first_entry_number (&quot=
+;fallback&quot;))<br>
++=C2=A0 while ((fallback_entry =3D get_and_remove_first_entry_number (menu,=
+ &quot;fallback&quot;))<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&gt;=3D 0)<br>
+=C2=A0 =C2=A0 =C2=A0{<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_print_error ();<br>
+@@ -464,30 +519,6 @@ grub_menu_register_viewer (struct grub_menu_viewer *vi=
+ewer)<br>
+=C2=A0 =C2=A0viewers =3D viewer;<br>
+=C2=A0}<br>
+<br>
+-static int<br>
+-menuentry_eq (const char *id, const char *spec)<br>
+-{<br>
+-=C2=A0 const char *ptr1, *ptr2;<br>
+-=C2=A0 ptr1 =3D id;<br>
+-=C2=A0 ptr2 =3D spec;<br>
+-=C2=A0 while (1)<br>
+-=C2=A0 =C2=A0 {<br>
+-=C2=A0 =C2=A0 =C2=A0 if (*ptr2 =3D=3D &#39;&gt;&#39; &amp;&amp; ptr2[1] !=
+=3D &#39;&gt;&#39; &amp;&amp; *ptr1 =3D=3D 0)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0return 1;<br>
+-=C2=A0 =C2=A0 =C2=A0 if (*ptr2 =3D=3D &#39;&gt;&#39; &amp;&amp; ptr2[1] !=
+=3D &#39;&gt;&#39;)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;<br>
+-=C2=A0 =C2=A0 =C2=A0 if (*ptr2 =3D=3D &#39;&gt;&#39;)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0ptr2++;<br>
+-=C2=A0 =C2=A0 =C2=A0 if (*ptr1 !=3D *ptr2)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;<br>
+-=C2=A0 =C2=A0 =C2=A0 if (*ptr1 =3D=3D 0)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0return 1;<br>
+-=C2=A0 =C2=A0 =C2=A0 ptr1++;<br>
+-=C2=A0 =C2=A0 =C2=A0 ptr2++;<br>
+-=C2=A0 =C2=A0 }<br>
+-}<br>
+-<br>
+-<br>
+=C2=A0/* Get the entry number from the variable NAME.=C2=A0 */<br>
+=C2=A0static int<br>
+=C2=A0get_entry_number (grub_menu_t menu, const char *name)<br>
 -- <br>
 2.46.1<br>
 <br>
@@ -459,10 +433,10 @@ rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
 rub-devel</a><br>
 </blockquote></div>
 
---000000000000b4d37906235ac47a--
+--0000000000005d04fb06235ad9c6--
 
 
---===============1012630465955524138==
+--===============2406501185092625953==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -472,5 +446,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============1012630465955524138==--
+--===============2406501185092625953==--
 
