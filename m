@@ -4,71 +4,70 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1CD65CE835D
-	for <grub-devel@archiver.kernel.org>; Mon, 30 Sep 2024 17:49:07 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id A6B4ECE8379
+	for <grub-devel@archiver.kernel.org>; Mon, 30 Sep 2024 18:57:31 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1svKSo-0000lI-5t; Mon, 30 Sep 2024 13:45:38 -0400
+	id 1svLZv-0007V9-KO; Mon, 30 Sep 2024 14:57:03 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1svKSU-0000gm-1I
- for grub-devel@gnu.org; Mon, 30 Sep 2024 13:45:19 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1svKSS-0005kp-26
- for grub-devel@gnu.org; Mon, 30 Sep 2024 13:45:17 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1727718315;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=EqCDuVnqLT96rqimQBgLnRQLffXsvoW0HFo00rrC/fo=;
- b=J1EF8HCGYDEeiTHx979QlJvgF61rZErZPx183fDkJX8gy4lHXqM3rSxGMf7SCpV5rRYGpS
- vuIqX/6AzCN4J0zVhAloy1SdYXpqTewFZHX4iU/8mIsx3RoF4lrR3KdwUCfglKpIL+cIiG
- 5wNd8r3Z4/z8jLr8em5isbkqznrGOCc=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-6-NtCSHeIbMqSkznODupy6Jg-1; Mon,
- 30 Sep 2024 13:44:07 -0400
-X-MC-Unique: NtCSHeIbMqSkznODupy6Jg-1
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (unknown
- [10.30.177.4])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 0B5481954B07
- for <grub-devel@gnu.org>; Mon, 30 Sep 2024 17:44:07 +0000 (UTC)
-Received: from localhost.localdomain (unknown [10.2.16.204])
- by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 6DF673003E5F
- for <grub-devel@gnu.org>; Mon, 30 Sep 2024 17:44:06 +0000 (UTC)
-From: Leo Sandoval <lsandova@redhat.com>
-To: grub-devel@gnu.org
-Subject: [PATCH 08/20] 20_ppc_terminfo.in: Migrate PPC from Yaboot to Grub2
-Date: Mon, 30 Sep 2024 11:43:37 -0600
-Message-ID: <20240930174349.1295414-9-lsandova@redhat.com>
-In-Reply-To: <20240930174349.1295414-1-lsandova@redhat.com>
-References: <20240930174349.1295414-1-lsandova@redhat.com>
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1svLZt-0007Uk-7h
+ for grub-devel@gnu.org; Mon, 30 Sep 2024 14:57:01 -0400
+Received: from mail-lj1-x234.google.com ([2a00:1450:4864:20::234])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1svLZq-0005N4-Mk
+ for grub-devel@gnu.org; Mon, 30 Sep 2024 14:57:00 -0400
+Received: by mail-lj1-x234.google.com with SMTP id
+ 38308e7fff4ca-2fad784e304so5106201fa.2
+ for <grub-devel@gnu.org>; Mon, 30 Sep 2024 11:56:56 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1727722615; x=1728327415; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=582ooriPdwMt7TWsmDMQGLJR1qd0bcfpKo8fBkiBkTM=;
+ b=VDdIftvky3k63vbHU1gN+iPpd+tcDqTR6ioXSeimztAbEBr6Vg3C7poSi/SWh2dO+p
+ wIp/Waz5KN6f4FsazhrYuJMaRvUnFzQsh5KJdBBV7fqg4xk6SHu5diBooMdsMMcZa7Rk
+ m4horgaaZMiDCzD+rmQ8YOwFHRNjX6A1+wSXkqE9MG1Zf+J4IW7YAmuaf/Gd/0cNszuq
+ kmLfQmEE+E/piDz7GLlBoGlLRt7qSebYJI7Ljp3SX1/yaZDp8FzqgaXTrJ1y558lD6DT
+ Z0mqtGJ285BNzgP3PN00lhzOfuyOgQRQ5T54SddjESmHXaddG8lgAIzQOGtLGIGS40PR
+ LOig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1727722615; x=1728327415;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=582ooriPdwMt7TWsmDMQGLJR1qd0bcfpKo8fBkiBkTM=;
+ b=m8tHJgGXQI5hiE9VXB+YNJTbiC/P6BDQSEFmrwxunoUK/+KbXfqymr9iTW/ircjXkn
+ UjXyG2QWrHt+XLn3IQgixp1C3Og3EX5B0gLeDQpihgMUL2p2VKS82mihzNDP/4ODWY4z
+ EkoSvfw0F5H2vIpJ0SXfl9jv8eyhNFwecjFBgO1+Es3gc7ZVs2NdrQ5/DChkuNvT9KAx
+ uy4vYku1afmeSjpnAfAJu1cDfuI7Ff9P5k+WebJPGRg6+dWB/rXlTTHV1rtBPYIELVM2
+ yvQlck/cxJtongigFl9eEv3lRrt8KYQyP1lgxRwkZuJVCYb2wGLrlFTZLf2oSTqsjVMa
+ O43w==
+X-Gm-Message-State: AOJu0YyTfqZLVmSBs9A3sT2QUyB3+yPGJK02BPb+9t+/ot7UQiS3J8s6
+ Uv5AqnHk/mxgDa5/tna8/URzW10aa8tToUDa6kpWOKSq4QXDCHk3hks4gdObd6T21QZ9yh0v5Sf
+ PKnRKbS2roZdgdeIxG6m15n9PMOwNkA==
+X-Google-Smtp-Source: AGHT+IG6kboCM7dpBXh+Fxft01oIgZZc11fXJdpcxD2Oj+Mn3PfT6Ea3+m1qFEp1lRwfAMa/jvBu6jFKikw+zE7/Wyk=
+X-Received: by 2002:a2e:a592:0:b0:2ef:2b38:879c with SMTP id
+ 38308e7fff4ca-2f9d3e380c3mr68102121fa.3.1727722614475; Mon, 30 Sep 2024
+ 11:56:54 -0700 (PDT)
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=lsandova@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -21
-X-Spam_score: -2.2
+References: <20240930174349.1295414-1-lsandova@redhat.com>
+ <20240930174349.1295414-9-lsandova@redhat.com>
+In-Reply-To: <20240930174349.1295414-9-lsandova@redhat.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Mon, 30 Sep 2024 21:56:44 +0300
+Message-ID: <CAEaD8JPmaw-+6A8srm2FLZTYbqge4DTxKZ3R7-VtPCjfeUN-NA@mail.gmail.com>
+Subject: Re: [PATCH 08/20] 20_ppc_terminfo.in: Migrate PPC from Yaboot to Grub2
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::234;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x234.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.144,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -82,77 +81,396 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============1012630465955524138=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-RnJvbTogTWFyayBIYW16eSA8aGFtenlAdXMuaWJtLmNvbT4KCkFkZCBjb25maWd1cmF0aW9uIHN1
-cHBvcnQgZm9yIHNlcmlhbCB0ZXJtaW5hbCBjb25zb2xlcy4gIFRoaXMgd2lsbCBzZXQKdGhlIG1h
-eGltdW0gc2NyZWVuIHNpemUgc28gdGhhdCB0ZXh0IGlzIG5vdCBvdmVyd3JpdHRlbi4KClNpZ25l
-ZC1vZmYtYnk6IE1hcmsgSGFtenkgPGhhbXp5QHVzLmlibS5jb20+ClNpZ25lZC1vZmYtYnk6IFJv
-YmJpZSBIYXJ3b29kIDxyaGFyd29vZEByZWRoYXQuY29tPgotLS0KIE1ha2VmaWxlLnV0aWwuZGVm
-ICAgICAgICAgICAgICB8ICAgNyArKwogdXRpbC9ncnViLmQvMjBfcHBjX3Rlcm1pbmZvLmluIHwg
-MTE0ICsrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKwogMiBmaWxlcyBjaGFuZ2VkLCAx
-MjEgaW5zZXJ0aW9ucygrKQogY3JlYXRlIG1vZGUgMTAwNjQ0IHV0aWwvZ3J1Yi5kLzIwX3BwY190
-ZXJtaW5mby5pbgoKZGlmZiAtLWdpdCBhL01ha2VmaWxlLnV0aWwuZGVmIGIvTWFrZWZpbGUudXRp
-bC5kZWYKaW5kZXggOTQzMjM2NWE5Li4wOWJmY2FkZDkgMTAwNjQ0Ci0tLSBhL01ha2VmaWxlLnV0
-aWwuZGVmCisrKyBiL01ha2VmaWxlLnV0aWwuZGVmCkBAIC01MTcsNiArNTE3LDEzIEBAIHNjcmlw
-dCA9IHsKICAgaW5zdGFsbGRpciA9IGdydWJjb25mOwogfTsKIAorc2NyaXB0ID0geworICBuYW1l
-ID0gJzIwX3BwY190ZXJtaW5mbyc7CisgIGNvbW1vbiA9IHV0aWwvZ3J1Yi5kLzIwX3BwY190ZXJt
-aW5mby5pbjsKKyAgaW5zdGFsbGRpciA9IGdydWJjb25mOworICBjb25kaXRpb24gPSBDT05EX0hP
-U1RfTElOVVg7Cit9OworCiBzY3JpcHQgPSB7CiAgIG5hbWUgPSAnMzBfb3MtcHJvYmVyJzsKICAg
-Y29tbW9uID0gdXRpbC9ncnViLmQvMzBfb3MtcHJvYmVyLmluOwpkaWZmIC0tZ2l0IGEvdXRpbC9n
-cnViLmQvMjBfcHBjX3Rlcm1pbmZvLmluIGIvdXRpbC9ncnViLmQvMjBfcHBjX3Rlcm1pbmZvLmlu
-Cm5ldyBmaWxlIG1vZGUgMTAwNjQ0CmluZGV4IDAwMDAwMDAwMC4uMTBkNjY1ODY4Ci0tLSAvZGV2
-L251bGwKKysrIGIvdXRpbC9ncnViLmQvMjBfcHBjX3Rlcm1pbmZvLmluCkBAIC0wLDAgKzEsMTE0
-IEBACisjISAvYmluL3NoCitzZXQgLWUKKworIyBncnViLW1rY29uZmlnIGhlbHBlciBzY3JpcHQu
-CisjIENvcHlyaWdodCAoQykgMjAwNiwyMDA3LDIwMDgsMjAwOSwyMDEwICBGcmVlIFNvZnR3YXJl
-IEZvdW5kYXRpb24sIEluYy4KKyMKKyMgR1JVQiBpcyBmcmVlIHNvZnR3YXJlOiB5b3UgY2FuIHJl
-ZGlzdHJpYnV0ZSBpdCBhbmQvb3IgbW9kaWZ5CisjIGl0IHVuZGVyIHRoZSB0ZXJtcyBvZiB0aGUg
-R05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgYXMgcHVibGlzaGVkIGJ5CisjIHRoZSBGcmVlIFNv
-ZnR3YXJlIEZvdW5kYXRpb24sIGVpdGhlciB2ZXJzaW9uIDMgb2YgdGhlIExpY2Vuc2UsIG9yCisj
-IChhdCB5b3VyIG9wdGlvbikgYW55IGxhdGVyIHZlcnNpb24uCisjCisjIEdSVUIgaXMgZGlzdHJp
-YnV0ZWQgaW4gdGhlIGhvcGUgdGhhdCBpdCB3aWxsIGJlIHVzZWZ1bCwKKyMgYnV0IFdJVEhPVVQg
-QU5ZIFdBUlJBTlRZOyB3aXRob3V0IGV2ZW4gdGhlIGltcGxpZWQgd2FycmFudHkgb2YKKyMgTUVS
-Q0hBTlRBQklMSVRZIG9yIEZJVE5FU1MgRk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFLiAgU2VlIHRo
-ZQorIyBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBmb3IgbW9yZSBkZXRhaWxzLgorIworIyBZ
-b3Ugc2hvdWxkIGhhdmUgcmVjZWl2ZWQgYSBjb3B5IG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMg
-TGljZW5zZQorIyBhbG9uZyB3aXRoIEdSVUIuICBJZiBub3QsIHNlZSA8aHR0cDovL3d3dy5nbnUu
-b3JnL2xpY2Vuc2VzLz4uCisKK3ByZWZpeD1AcHJlZml4QAorZXhlY19wcmVmaXg9QGV4ZWNfcHJl
-Zml4QAorYmluZGlyPUBiaW5kaXJACitsaWJkaXI9QGxpYmRpckAKKy4gIkBkYXRhZGlyQC9AUEFD
-S0FHRUAvZ3J1Yi1ta2NvbmZpZ19saWIiCisKK2V4cG9ydCBURVhURE9NQUlOPUBQQUNLQUdFQAor
-ZXhwb3J0IFRFWFRET01BSU5ESVI9QGxvY2FsZWRpckAKKworWD04MAorWT0yNAorVEVSTUlOQUw9
-b2Zjb25zb2xlCisKK2FyZ3VtZW50ICgpIHsKKyAgb3B0PSQxCisgIHNoaWZ0CisKKyAgaWYgdGVz
-dCAkIyAtZXEgMDsgdGhlbgorICAgICAgZWNobyAiJDA6IG9wdGlvbiByZXF1aXJlcyBhbiBhcmd1
-bWVudCAtLSAnJG9wdCciIDE+JjIKKyAgICAgIGV4aXQgMQorICBmaQorICBlY2hvICQxCit9CisK
-K2NoZWNrX3Rlcm1pbmZvICgpIHsKKworICB3aGlsZSB0ZXN0ICQjIC1ndCAwCisgIGRvCisgICAg
-b3B0aW9uPSQxCisgICAgc2hpZnQKKworICAgIGNhc2UgIiRvcHRpb24iIGluCisgICAgdGVybWlu
-Zm8gfCBURVJNSU5GTykKKyAgICAgICAgOzsKKworICAgIC1nKQorICAgICAgICBORVdYWT1gYXJn
-dW1lbnQgJG9wdGlvbiAiJEAiYAorICAgICAgICBORVdYPWBlY2hvICRORVdYWSB8IGN1dCAtZCB4
-IC1mIDFgCisgICAgICAgIE5FV1k9YGVjaG8gJE5FV1hZIHwgY3V0IC1kIHggLWYgMmAKKworICAg
-ICAgICBpZiBbICR7TkVXWH0gLWdlIDgwIF0gOyB0aGVuCisgICAgICAgICAgWD0ke05FV1h9Cisg
-ICAgICAgIGVsc2UKKyAgICAgICAgICBlY2hvICJXYXJuaW5nOiAke05FV1h9IGlzIGxlc3MgdGhh
-biB0aGUgbWluaW11bSBzaXplIG9mIDgwIgorICAgICAgICBmaQorCisgICAgICAgIGlmIFsgJHtO
-RVdZfSAtZ2UgMjQgXSA7IHRoZW4KKyAgICAgICAgICBZPSR7TkVXWX0KKyAgICAgICAgZWxzZQor
-ICAgICAgICAgIGVjaG8gIldhcm5pbmc6ICR7TkVXWX0gaXMgbGVzcyB0aGFuIHRoZSBtaW5pbXVt
-IHNpemUgb2YgMjQiCisgICAgICAgIGZpCisKKyAgICAgICAgc2hpZnQKKyAgICAgICAgOzsKKwor
-ICAgICopCisjICAgICAgICMgYWNjZXB0IGNvbnNvbGUgb3Igb2Zjb25zb2xlCisjICAgICAgIGlm
-IFsgIiRvcHRpb24iICE9ICJjb25zb2xlIiAtYSAiJG9wdGlvbiIgIT0gIm9mY29uc29sZSIgXSA7
-IHRoZW4KKyMgICAgICAgICBlY2hvICJFcnJvcjogR1JVQl9URVJNSU5GTyB1bmtub3duIGNvbnNv
-bGU6ICRvcHRpb24iCisjICAgICAgICAgZXhpdCAxCisjICAgICAgIGZpCisjICAgICAgICMgcGVy
-ZmVyIGNvbnNvbGUKKyMgICAgICAgVEVSTUlOQUw9Y29uc29sZQorICAgICAgICAjIGFjY2VwdCBv
-ZmNvbnNvbGUKKyAgICAgICAgaWYgWyAiJG9wdGlvbiIgIT0gIm9mY29uc29sZSIgXSA7IHRoZW4K
-KyAgICAgICAgICBlY2hvICJFcnJvcjogR1JVQl9URVJNSU5GTyB1bmtub3duIGNvbnNvbGU6ICRv
-cHRpb24iCisgICAgICAgICAgZXhpdCAxCisgICAgICAgIGZpCisgICAgICAgICMgcGVyZmVyIGNv
-bnNvbGUKKyAgICAgICAgVEVSTUlOQUw9b2Zjb25zb2xlCisgICAgICAgIDs7CisgICAgZXNhYwor
-CisgIGRvbmUKKworfQorCitpZiAhIHVuYW1lIC1tIHwgZ3JlcCAtcSBwcGMgOyB0aGVuCisgIGV4
-aXQgMAorZmkKKworaWYgWyAieCR7R1JVQl9URVJNSU5GT30iICE9ICJ4IiBdIDsgdGhlbgorICBG
-MT1gZWNobyAke0dSVUJfVEVSTUlORk99IHwgY3V0IC1kICIgIiAtZiAxYAorCisgIGlmIFsgIiR7
-RjF9IiAhPSAidGVybWluZm8iIF0gOyB0aGVuCisgICAgZWNobyAiRXJyb3I6IEdSVUJfVEVSTUlO
-Rk8gaXMgc2V0IHRvIFwiJHtHUlVCX1RFUk1JTkZPfVwiIFRoZSBmaXJzdCB3b3JkIHNob3VsZCBi
-ZSB0ZXJtaW5mby4iCisgICAgZXhpdCAxCisgIGZpCisKKyAgY2hlY2tfdGVybWluZm8gJHtHUlVC
-X1RFUk1JTkZPfQorZmkKKworY2F0IDw8IEVPRgorICB0ZXJtaW5mbyAtZyAke1h9eCR7WX0gJHtU
-RVJNSU5BTH0KK0VPRgotLSAKMi40Ni4xCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUu
-b3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+--===============1012630465955524138==
+Content-Type: multipart/alternative; boundary="000000000000b4d37906235ac47a"
+
+--000000000000b4d37906235ac47a
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Why is it ppc-specific?
+
+Le lun. 30 sept. 2024, 20:49, Leo Sandoval <lsandova@redhat.com> a =C3=A9cr=
+it :
+
+> From: Mark Hamzy <hamzy@us.ibm.com>
+>
+> Add configuration support for serial terminal consoles.  This will set
+> the maximum screen size so that text is not overwritten.
+>
+> Signed-off-by: Mark Hamzy <hamzy@us.ibm.com>
+> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+> ---
+>  Makefile.util.def              |   7 ++
+>  util/grub.d/20_ppc_terminfo.in | 114 +++++++++++++++++++++++++++++++++
+>  2 files changed, 121 insertions(+)
+>  create mode 100644 util/grub.d/20_ppc_terminfo.in
+>
+> diff --git a/Makefile.util.def b/Makefile.util.def
+> index 9432365a9..09bfcadd9 100644
+> --- a/Makefile.util.def
+> +++ b/Makefile.util.def
+> @@ -517,6 +517,13 @@ script =3D {
+>    installdir =3D grubconf;
+>  };
+>
+> +script =3D {
+> +  name =3D '20_ppc_terminfo';
+> +  common =3D util/grub.d/20_ppc_terminfo.in;
+> +  installdir =3D grubconf;
+> +  condition =3D COND_HOST_LINUX;
+> +};
+> +
+>  script =3D {
+>    name =3D '30_os-prober';
+>    common =3D util/grub.d/30_os-prober.in;
+> diff --git a/util/grub.d/20_ppc_terminfo.in b/util/grub.d/
+> 20_ppc_terminfo.in
+> new file mode 100644
+> index 000000000..10d665868
+> --- /dev/null
+> +++ b/util/grub.d/20_ppc_terminfo.in
+> @@ -0,0 +1,114 @@
+> +#! /bin/sh
+> +set -e
+> +
+> +# grub-mkconfig helper script.
+> +# Copyright (C) 2006,2007,2008,2009,2010  Free Software Foundation, Inc.
+> +#
+> +# GRUB is free software: you can redistribute it and/or modify
+> +# it under the terms of the GNU General Public License as published by
+> +# the Free Software Foundation, either version 3 of the License, or
+> +# (at your option) any later version.
+> +#
+> +# GRUB is distributed in the hope that it will be useful,
+> +# but WITHOUT ANY WARRANTY; without even the implied warranty of
+> +# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> +# GNU General Public License for more details.
+> +#
+> +# You should have received a copy of the GNU General Public License
+> +# along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> +
+> +prefix=3D@prefix@
+> +exec_prefix=3D@exec_prefix@
+> +bindir=3D@bindir@
+> +libdir=3D@libdir@
+> +. "@datadir@/@PACKAGE@/grub-mkconfig_lib"
+> +
+> +export TEXTDOMAIN=3D@PACKAGE@
+> +export TEXTDOMAINDIR=3D@localedir@
+> +
+> +X=3D80
+> +Y=3D24
+> +TERMINAL=3Dofconsole
+> +
+> +argument () {
+> +  opt=3D$1
+> +  shift
+> +
+> +  if test $# -eq 0; then
+> +      echo "$0: option requires an argument -- '$opt'" 1>&2
+> +      exit 1
+> +  fi
+> +  echo $1
+> +}
+> +
+> +check_terminfo () {
+> +
+> +  while test $# -gt 0
+> +  do
+> +    option=3D$1
+> +    shift
+> +
+> +    case "$option" in
+> +    terminfo | TERMINFO)
+> +        ;;
+> +
+> +    -g)
+> +        NEWXY=3D`argument $option "$@"`
+> +        NEWX=3D`echo $NEWXY | cut -d x -f 1`
+> +        NEWY=3D`echo $NEWXY | cut -d x -f 2`
+> +
+> +        if [ ${NEWX} -ge 80 ] ; then
+> +          X=3D${NEWX}
+> +        else
+> +          echo "Warning: ${NEWX} is less than the minimum size of 80"
+> +        fi
+> +
+> +        if [ ${NEWY} -ge 24 ] ; then
+> +          Y=3D${NEWY}
+> +        else
+> +          echo "Warning: ${NEWY} is less than the minimum size of 24"
+> +        fi
+> +
+> +        shift
+> +        ;;
+> +
+> +    *)
+> +#       # accept console or ofconsole
+> +#       if [ "$option" !=3D "console" -a "$option" !=3D "ofconsole" ] ; =
+then
+> +#         echo "Error: GRUB_TERMINFO unknown console: $option"
+> +#         exit 1
+> +#       fi
+> +#       # perfer console
+> +#       TERMINAL=3Dconsole
+> +        # accept ofconsole
+> +        if [ "$option" !=3D "ofconsole" ] ; then
+> +          echo "Error: GRUB_TERMINFO unknown console: $option"
+> +          exit 1
+> +        fi
+> +        # perfer console
+> +        TERMINAL=3Dofconsole
+> +        ;;
+> +    esac
+> +
+> +  done
+> +
+> +}
+> +
+> +if ! uname -m | grep -q ppc ; then
+> +  exit 0
+> +fi
+> +
+> +if [ "x${GRUB_TERMINFO}" !=3D "x" ] ; then
+> +  F1=3D`echo ${GRUB_TERMINFO} | cut -d " " -f 1`
+> +
+> +  if [ "${F1}" !=3D "terminfo" ] ; then
+> +    echo "Error: GRUB_TERMINFO is set to \"${GRUB_TERMINFO}\" The first
+> word should be terminfo."
+> +    exit 1
+> +  fi
+> +
+> +  check_terminfo ${GRUB_TERMINFO}
+> +fi
+> +
+> +cat << EOF
+> +  terminfo -g ${X}x${Y} ${TERMINAL}
+> +EOF
+> --
+> 2.46.1
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--000000000000b4d37906235ac47a
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">Why is it ppc-specific?</div><br><div class=3D"gmail_quot=
+e"><div dir=3D"ltr" class=3D"gmail_attr">Le lun. 30 sept. 2024, 20:49, Leo =
+Sandoval &lt;<a href=3D"mailto:lsandova@redhat.com">lsandova@redhat.com</a>=
+&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=
+=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">From: Ma=
+rk Hamzy &lt;<a href=3D"mailto:hamzy@us.ibm.com" target=3D"_blank" rel=3D"n=
+oreferrer">hamzy@us.ibm.com</a>&gt;<br>
+<br>
+Add configuration support for serial terminal consoles.=C2=A0 This will set=
+<br>
+the maximum screen size so that text is not overwritten.<br>
+<br>
+Signed-off-by: Mark Hamzy &lt;<a href=3D"mailto:hamzy@us.ibm.com" target=3D=
+"_blank" rel=3D"noreferrer">hamzy@us.ibm.com</a>&gt;<br>
+Signed-off-by: Robbie Harwood &lt;<a href=3D"mailto:rharwood@redhat.com" ta=
+rget=3D"_blank" rel=3D"noreferrer">rharwood@redhat.com</a>&gt;<br>
+---<br>
+=C2=A0Makefile.util.def=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=
+=C2=A0 =C2=A07 ++<br>
+=C2=A0util/grub.d/<a href=3D"http://20_ppc_terminfo.in" rel=3D"noreferrer n=
+oreferrer" target=3D"_blank">20_ppc_terminfo.in</a> | 114 +++++++++++++++++=
+++++++++++++++++<br>
+=C2=A02 files changed, 121 insertions(+)<br>
+=C2=A0create mode 100644 util/grub.d/<a href=3D"http://20_ppc_terminfo.in" =
+rel=3D"noreferrer noreferrer" target=3D"_blank">20_ppc_terminfo.in</a><br>
+<br>
+diff --git a/Makefile.util.def b/Makefile.util.def<br>
+index 9432365a9..09bfcadd9 100644<br>
+--- a/Makefile.util.def<br>
++++ b/Makefile.util.def<br>
+@@ -517,6 +517,13 @@ script =3D {<br>
+=C2=A0 =C2=A0installdir =3D grubconf;<br>
+=C2=A0};<br>
+<br>
++script =3D {<br>
++=C2=A0 name =3D &#39;20_ppc_terminfo&#39;;<br>
++=C2=A0 common =3D util/grub.d/<a href=3D"http://20_ppc_terminfo.in" rel=3D=
+"noreferrer noreferrer" target=3D"_blank">20_ppc_terminfo.in</a>;<br>
++=C2=A0 installdir =3D grubconf;<br>
++=C2=A0 condition =3D COND_HOST_LINUX;<br>
++};<br>
++<br>
+=C2=A0script =3D {<br>
+=C2=A0 =C2=A0name =3D &#39;30_os-prober&#39;;<br>
+=C2=A0 =C2=A0common =3D util/grub.d/<a href=3D"http://30_os-prober.in" rel=
+=3D"noreferrer noreferrer" target=3D"_blank">30_os-prober.in</a>;<br>
+diff --git a/util/grub.d/<a href=3D"http://20_ppc_terminfo.in" rel=3D"noref=
+errer noreferrer" target=3D"_blank">20_ppc_terminfo.in</a> b/util/grub.d/<a=
+ href=3D"http://20_ppc_terminfo.in" rel=3D"noreferrer noreferrer" target=3D=
+"_blank">20_ppc_terminfo.in</a><br>
+new file mode 100644<br>
+index 000000000..10d665868<br>
+--- /dev/null<br>
++++ b/util/grub.d/<a href=3D"http://20_ppc_terminfo.in" rel=3D"noreferrer n=
+oreferrer" target=3D"_blank">20_ppc_terminfo.in</a><br>
+@@ -0,0 +1,114 @@<br>
++#! /bin/sh<br>
++set -e<br>
++<br>
++# grub-mkconfig helper script.<br>
++# Copyright (C) 2006,2007,2008,2009,2010=C2=A0 Free Software Foundation, I=
+nc.<br>
++#<br>
++# GRUB is free software: you can redistribute it and/or modify<br>
++# it under the terms of the GNU General Public License as published by<br>
++# the Free Software Foundation, either version 3 of the License, or<br>
++# (at your option) any later version.<br>
++#<br>
++# GRUB is distributed in the hope that it will be useful,<br>
++# but WITHOUT ANY WARRANTY; without even the implied warranty of<br>
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.=C2=A0 See the<br>
++# GNU General Public License for more details.<br>
++#<br>
++# You should have received a copy of the GNU General Public License<br>
++# along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www.gnu.org/lic=
+enses/" rel=3D"noreferrer noreferrer" target=3D"_blank">http://www.gnu.org/=
+licenses/</a>&gt;.<br>
++<br>
++prefix=3D@prefix@<br>
++exec_prefix=3D@exec_prefix@<br>
++bindir=3D@bindir@<br>
++libdir=3D@libdir@<br>
++. &quot;@datadir@/@PACKAGE@/grub-mkconfig_lib&quot;<br>
++<br>
++export TEXTDOMAIN=3D@PACKAGE@<br>
++export TEXTDOMAINDIR=3D@localedir@<br>
++<br>
++X=3D80<br>
++Y=3D24<br>
++TERMINAL=3Dofconsole<br>
++<br>
++argument () {<br>
++=C2=A0 opt=3D$1<br>
++=C2=A0 shift<br>
++<br>
++=C2=A0 if test $# -eq 0; then<br>
++=C2=A0 =C2=A0 =C2=A0 echo &quot;$0: option requires an argument -- &#39;$o=
+pt&#39;&quot; 1&gt;&amp;2<br>
++=C2=A0 =C2=A0 =C2=A0 exit 1<br>
++=C2=A0 fi<br>
++=C2=A0 echo $1<br>
++}<br>
++<br>
++check_terminfo () {<br>
++<br>
++=C2=A0 while test $# -gt 0<br>
++=C2=A0 do<br>
++=C2=A0 =C2=A0 option=3D$1<br>
++=C2=A0 =C2=A0 shift<br>
++<br>
++=C2=A0 =C2=A0 case &quot;$option&quot; in<br>
++=C2=A0 =C2=A0 terminfo | TERMINFO)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 ;;<br>
++<br>
++=C2=A0 =C2=A0 -g)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 NEWXY=3D`argument $option &quot;$@&quot;`<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 NEWX=3D`echo $NEWXY | cut -d x -f 1`<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 NEWY=3D`echo $NEWXY | cut -d x -f 2`<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 if [ ${NEWX} -ge 80 ] ; then<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 X=3D${NEWX}<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 echo &quot;Warning: ${NEWX} is less tha=
+n the minimum size of 80&quot;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 fi<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 if [ ${NEWY} -ge 24 ] ; then<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 Y=3D${NEWY}<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 echo &quot;Warning: ${NEWY} is less tha=
+n the minimum size of 24&quot;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 fi<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 shift<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 ;;<br>
++<br>
++=C2=A0 =C2=A0 *)<br>
++#=C2=A0 =C2=A0 =C2=A0 =C2=A0# accept console or ofconsole<br>
++#=C2=A0 =C2=A0 =C2=A0 =C2=A0if [ &quot;$option&quot; !=3D &quot;console&qu=
+ot; -a &quot;$option&quot; !=3D &quot;ofconsole&quot; ] ; then<br>
++#=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0echo &quot;Error: GRUB_TERMINFO unknown=
+ console: $option&quot;<br>
++#=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0exit 1<br>
++#=C2=A0 =C2=A0 =C2=A0 =C2=A0fi<br>
++#=C2=A0 =C2=A0 =C2=A0 =C2=A0# perfer console<br>
++#=C2=A0 =C2=A0 =C2=A0 =C2=A0TERMINAL=3Dconsole<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 # accept ofconsole<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 if [ &quot;$option&quot; !=3D &quot;ofconsole&=
+quot; ] ; then<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 echo &quot;Error: GRUB_TERMINFO unknown=
+ console: $option&quot;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 exit 1<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 fi<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 # perfer console<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 TERMINAL=3Dofconsole<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 ;;<br>
++=C2=A0 =C2=A0 esac<br>
++<br>
++=C2=A0 done<br>
++<br>
++}<br>
++<br>
++if ! uname -m | grep -q ppc ; then<br>
++=C2=A0 exit 0<br>
++fi<br>
++<br>
++if [ &quot;x${GRUB_TERMINFO}&quot; !=3D &quot;x&quot; ] ; then<br>
++=C2=A0 F1=3D`echo ${GRUB_TERMINFO} | cut -d &quot; &quot; -f 1`<br>
++<br>
++=C2=A0 if [ &quot;${F1}&quot; !=3D &quot;terminfo&quot; ] ; then<br>
++=C2=A0 =C2=A0 echo &quot;Error: GRUB_TERMINFO is set to \&quot;${GRUB_TERM=
+INFO}\&quot; The first word should be terminfo.&quot;<br>
++=C2=A0 =C2=A0 exit 1<br>
++=C2=A0 fi<br>
++<br>
++=C2=A0 check_terminfo ${GRUB_TERMINFO}<br>
++fi<br>
++<br>
++cat &lt;&lt; EOF<br>
++=C2=A0 terminfo -g ${X}x${Y} ${TERMINAL}<br>
++EOF<br>
+-- <br>
+2.46.1<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
+
+--000000000000b4d37906235ac47a--
+
+
+--===============1012630465955524138==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============1012630465955524138==--
+
