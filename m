@@ -4,66 +4,69 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id C7456CDD1A9
-	for <grub-devel@archiver.kernel.org>; Mon, 30 Sep 2024 19:14:08 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id C78A6CDD1A9
+	for <grub-devel@archiver.kernel.org>; Mon, 30 Sep 2024 19:19:54 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1svLqG-0002ap-Aw; Mon, 30 Sep 2024 15:13:56 -0400
+	id 1svLvh-0003nE-7Z; Mon, 30 Sep 2024 15:19:33 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <simonpatp@gmail.com>)
- id 1svLqE-0002ac-Rv
- for grub-devel@gnu.org; Mon, 30 Sep 2024 15:13:54 -0400
-Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
+ (Exim 4.90_1) (envelope-from <scottie.shore@gmail.com>)
+ id 1svLvg-0003mu-7L
+ for grub-devel@gnu.org; Mon, 30 Sep 2024 15:19:32 -0400
+Received: from mail-io1-xd32.google.com ([2607:f8b0:4864:20::d32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <simonpatp@gmail.com>)
- id 1svLqD-0007Fo-9A
- for grub-devel@gnu.org; Mon, 30 Sep 2024 15:13:54 -0400
-Received: by mail-wm1-x330.google.com with SMTP id
- 5b1f17b1804b1-42cbface8d6so58353825e9.3
- for <grub-devel@gnu.org>; Mon, 30 Sep 2024 12:13:52 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <scottie.shore@gmail.com>)
+ id 1svLve-0007r4-Jm
+ for grub-devel@gnu.org; Mon, 30 Sep 2024 15:19:31 -0400
+Received: by mail-io1-xd32.google.com with SMTP id
+ ca18e2360f4ac-832525e7449so295329639f.2
+ for <grub-devel@gnu.org>; Mon, 30 Sep 2024 12:19:30 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1727723631; x=1728328431; darn=gnu.org;
- h=content-transfer-encoding:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:from:to:cc:subject:date
- :message-id:reply-to;
- bh=+pjbId8RK1yFhJcGTNQZsjFNtAxmtpM2CaMQP1gFG+U=;
- b=nnW0QaLAMHXEgtF8osWdZUhoGlThGjvy01YUDiCGC1BB59l6AOv7y7hmBIJ4PSwzrL
- +Xj5H5nW+t3yxslLy0eztNzngFVyX5u40NHahCTy0Dx+oy8gFYxwFAtblGFxiNbUtQzw
- MjGDvstN1D0LICPUem0ZFtwOoZkoyPiFL/qZ1Nn/YpA6l53t9PBwx5tzpow/P2F1Snts
- w0p9IFG7U6YPOAWR+1DHlpaG5+UvE0ndZIBWa9bl62ijlluUbIy3wHQyxoHso/GyrdJA
- ZntJEkdR2447PDOG6dcwaLsIji9RZvKKyl5orFwVntM6FkML/b7QV13ZKpOeIsrD0N70
- w9BA==
+ d=gmail.com; s=20230601; t=1727723969; x=1728328769; darn=gnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=RP3itjX/XFlI/sJPmZ1aYaR/MjY+TGoms2SgF/d6+iQ=;
+ b=IMxyxHsUHhEYR747dVeZ+Be5ebafj4v5u0QVgEIdDuchJEyjqykK5fVEgykAwgvKwE
+ 7bSp5lNnDxbL1vG/OHntHmEhvYHU/AmpjDT+n7o0Q9mEhfC5XK5ag1ME+rhrp4XGk0wd
+ z0KW7bGfwet+y8gmfo0NWbQpAfhxFHy0QrsMkU6BwulxkTvIu/BQ1SkZb0FYLeVccgu3
+ eo1aExvVI7tv0k8fqQ5n2qSC/DdlNuYsjK0WiXEmdvdSWy8woxKmW0XUiylAN6+9E2mG
+ /d8+mryz8Qydmpd814sfTk+XW1SZREvgvySirTLqSlVT7NfSMW4ht4R1/LoIM33YGeiH
+ t1hQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1727723631; x=1728328431;
- h=content-transfer-encoding:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=+pjbId8RK1yFhJcGTNQZsjFNtAxmtpM2CaMQP1gFG+U=;
- b=NzMAvaxUZLgq4k2ASaBbhYSe0AAqX04NFn34aQzdCbIfsGkoeK3AJ6JVwzUtsCf2vp
- SzBnHarL7K3K4BAH//gvdPMP0WY2XZaxmTA6lATYtDyBZqK+u2/CNDdk1epwrevH2z32
- DHGlP5aocoCqlPE/bt/EWW6j7CYx4FNFB0zFNmrq8MDpajwhJVwSi5FTvEIzWHImX8yI
- wEyXiBx5smjfy5kkOQL20jXlO8bdxxXSlB5SVaTwb4ajPo9mS6qHyqZQFmkHSQClvF+t
- eI/4wF5q+Krla0sgIS+IAvX+AwrveOs0Y+ji/CifY+EBi+R6Nsi6USF6jjNWPEyI+wgE
- K71g==
-X-Gm-Message-State: AOJu0Yzj20Z+2trJXzyaAevhgS+fmEdVFbuPJ+yM01tKljcwEFIA6QSZ
- MZf66qwZYrD32v7WsAlXMlQrsVmzD5Y5UmT5+NRxJtWbsh7Pj5Zr4NWKmByya395ez1atYGOf0x
- xU9+M+Y5s5FfMHjuOT2RnxwYLThNPag==
-X-Google-Smtp-Source: AGHT+IHG+2k9jmiolVX+zI51/GTfifczvvXDeC7XRvpdrATFGfGkW9bjjUR/TjjZFbGigwukeXws5vUcLOOpevkjwgc=
-X-Received: by 2002:a05:600c:1547:b0:42c:b950:6821 with SMTP id
- 5b1f17b1804b1-42f5844c0b7mr121484625e9.19.1727723630342; Mon, 30 Sep 2024
- 12:13:50 -0700 (PDT)
+ d=1e100.net; s=20230601; t=1727723969; x=1728328769;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=RP3itjX/XFlI/sJPmZ1aYaR/MjY+TGoms2SgF/d6+iQ=;
+ b=OzxJ6znL2T6ZCjPBJAWbJXkvs7uYqQH7WNuW+LF0eKsn5Ixy32gsx7qBZvLDwILB9/
+ pqClVPBbZDErh7mpm9cd6QH7YnuK1w1ozvExn250hDL3Rx1Yjr2aNYBt/Qix1ESTchFk
+ MHM57+CyqmOWxoinvfytx9re28+l2Y2YcLfhyKU52RsXqvyq66ufDbF8CmC2+TqRtg4J
+ 3qDdK0spJ0ILr9c/eZ9Fd7pu1OFPCwbvoCk+WuWcDW89V0jrkZjUWQY6GjglzB8pin1u
+ 4eiRMuv1WXTTsGmHKAGy3WtE9fZG7jvnAdwcWZcDSVHcLLnGmSAqi5Vt5oEC+v8ONXKz
+ /FsQ==
+X-Gm-Message-State: AOJu0YzTnWwDw9I0BI76jDQ7gcM9jfgN1uYzKjYxDFokLiC0RveyuaeS
+ +d9dS9QSb8Y4GErRvHTZq9ltfn8G4mRmndPBxwqwyU/6wUFI9ynYpAppYw==
+X-Google-Smtp-Source: AGHT+IGok9cQY3cfQInI9kGM3/n6vp4K8vKwHGLOHT4nXsD1w9o+p/IWYdB6uG5R77LhLGCvDJPN/g==
+X-Received: by 2002:a05:6602:13d2:b0:82d:9b0:ecbe with SMTP id
+ ca18e2360f4ac-834931b09f5mr1115406639f.3.1727723968918; 
+ Mon, 30 Sep 2024 12:19:28 -0700 (PDT)
+Received: from XPS-8700.home ([131.226.61.180])
+ by smtp.googlemail.com with ESMTPSA id
+ 8926c6da1cb9f-4d8888f97a7sm2269716173.169.2024.09.30.12.19.28
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Sep 2024 12:19:28 -0700 (PDT)
+From: Scottie Shore <scottie.shore@gmail.com>
+To: grub-devel@gnu.org
+Cc: Scottie Shore <scottie.shore@gmail.com>
+Subject: [PATCH 0/1] LVM cachevol support
+Date: Mon, 30 Sep 2024 14:18:57 -0500
+Message-ID: <20240930191920.1070540-1-scottie.shore@gmail.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
-References: <20240930190539.1070243-2-scottie.shore@gmail.com>
-In-Reply-To: <20240930190539.1070243-2-scottie.shore@gmail.com>
-From: Patrick Plenefisch <simonpatp@gmail.com>
-Date: Mon, 30 Sep 2024 15:13:38 -0400
-Message-ID: <CAOCpoWdU3veHUOeaJcB2OL-L-O157Y3EDwtmFgSoswjy_f0ybQ@mail.gmail.com>
-Subject: Re: [PATCH] LVM cachevol support
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::330;
- envelope-from=simonpatp@gmail.com; helo=mail-wm1-x330.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::d32;
+ envelope-from=scottie.shore@gmail.com; helo=mail-io1-xd32.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -89,29 +92,21 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBTZXAgMzAsIDIwMjQgYXQgMzowN+KAr1BNIFNjb3R0aWUgU2hvcmUgPHNjb3R0aWUu
-c2hvcmVAZ21haWwuY29tPiB3cm90ZToKPgo+IFRoZSArc3VmZml4IGZvcm1hdCBpcyBkZXNjcmli
-ZWQgYXMgYSBzdGF0dXMgZmxhZyBoZXJlOgo+IGh0dHBzOi8vZ2l0bGFiLmNvbS9sdm10ZWFtL2x2
-bTIvLS9ibG9iL21haW4vbGliL2Zvcm1hdF90ZXh0L2ZsYWdzLmMjTDIzOAo+Cj4gSSd2ZSBrZXB0
-IHRoZSBtYXRjaCBzaW1wbGUgYW5kIGluIHRoZSBzdHlsZSBvZiB0aGUgY29kZSBhcm91bmQgaXQu
-IFRoZXJlJ3MgYSBuZWVkIGZvciBkZWRpY2F0ZWQgZnVuY3Rpb25zIHRvIGl0ZXJhdGUgdGhyb3Vn
-aCB0aGUgTFZNIE1EQSwgYnV0IHRoYXQncyBhIG11Y2ggbGFyZ2VyIHNjb3BlLgo+Cj4gSSd2ZSBj
-b21waWxlZCBhbmQgdGVzdGVkIHRoaXMgY2hhbmdlLiBCZWZvcmUsIGdydWIncyAibHMiIGRvZXMg
-bm90IHNob3cgbXkgTFYgd2l0aCBjYWNoZXZvbCwgYW5kIGdydWItcHJvYmUgZGV0ZWN0cyBpdCBh
-cyBhbiAidW5rbm93biBMVk0gdHlwZSIuIEFmdGVyLCBJJ20gYWJsZSB0byBib290IHdpdGggZ3J1
-YidzIHJvb3Qgb24gYW4gTFYgd2l0aCBjYWNoZXZvbC4KPgo+IEknZCBsaWtlIHRvIGFja25vd2xl
-ZGdlIFBhdHJpY2sgUGxlbmVmaXNjaCwgd2hvIHN1Ym1pdHRlZCBhIHNpbWlsYXIgcGF0Y2ggd2l0
-aCBhIGJyb2FkZXIgc2NvcGUsIGFuZAoKWWF5ISBJIGhvcGUgdGhhdCBvbmUgb2Ygb3VyIHBhdGNo
-ZXMgbWFrZXMgaXQgaW4gc29vbmVyIHJhdGhlciB0aGFuCmxhdGVyLCBzbyB0aGF0IHRoZSBuZXh0
-IHZlcnNpb24gb2YgRGViaWFuIEkgd29uJ3QgaGF2ZSB0byBwYXRjaC4gSWYKeW91IHdhbnQgdG8g
-am9pbiBmb3JjZXMgdG8gcHVzaCB0aGlzIHRocm91Z2gsIEknbSBvcGVuIHRvIHRoYXQsIGJ1dApn
-aXZlbiBpdCdzIHRha2VuIDggbW9udGhzIHNpbmNlIEkgZmlyc3Qgc3VibWl0dGVkIG15IHBhdGNo
-LCBJIGhvcGUKdGhhdCBpdCBkb2Vzbid0IHRha2UgdGhhdCBsb25nIHRvIGdldCBhIG5ldyBtZXJn
-ZWQgc2VyaWVzIGluCgo+Cj4gaXNzdWVzIHdpdGggZm9ybWF0dGluZyBhbmQgdW5yZWxhdGVkIGVk
-aXRzLgoKSSBob25lc3RseSBkb24ndCB1bmRlcnN0YW5kIHdoeSBJIHdhcyByZXF1ZXN0ZWQgdG8g
-ZG8gdGhvc2UKCj4KPiBfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fXwo+IEdydWItZGV2ZWwgbWFpbGluZyBsaXN0Cj4gR3J1Yi1kZXZlbEBnbnUub3JnCj4gaHR0
-cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAoKX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5n
-IGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xp
-c3RpbmZvL2dydWItZGV2ZWwK
+U29ycnkgZm9yIG1pc3NpbmcgcGF0Y2guIFN0aWxsIGdldHRpbmcgdGhlIGhhbmcgb2YgZ2l0IHNl
+bmQtZW1haWwuCgpTaG9ydCBwYXRjaCB0byBzdXBwb3J0IExWTSBjYWNoZXZvbCwgTFZzIHdpdGgg
+c2VnbWVudCB0eXBlICJjYWNoZStDQUNIRV9VU0VTX0NBQ0hFVk9MIi4gVGhpcyBleHRlbmRzIGV4
+aXN0aW5nIGNhY2hlcG9vbCBzdXBwb3J0LgoKVGhlICtzdWZmaXggZm9ybWF0IGlzIGRlc2NyaWJl
+ZCBhcyBhIHN0YXR1cyBmbGFnIGhlcmU6Cmh0dHBzOi8vZ2l0bGFiLmNvbS9sdm10ZWFtL2x2bTIv
+LS9ibG9iL21haW4vbGliL2Zvcm1hdF90ZXh0L2ZsYWdzLmMjTDIzOAoKSSd2ZSBrZXB0IHRoZSBt
+YXRjaCBzaW1wbGUgYW5kIGluIHRoZSBzdHlsZSBvZiB0aGUgY29kZSBhcm91bmQgaXQuIFRoZXJl
+J3MgYSBuZWVkIGZvciBkZWRpY2F0ZWQgZnVuY3Rpb25zIHRvIGl0ZXJhdGUgdGhyb3VnaCB0aGUg
+TFZNIE1EQSwgYnV0IHRoYXQncyBhIG11Y2ggbGFyZ2VyIHNjb3BlLgoKSSd2ZSBjb21waWxlZCBh
+bmQgdGVzdGVkIHRoaXMgY2hhbmdlLiBCZWZvcmUsIGdydWIncyAibHMiIGRvZXMgbm90IHNob3cg
+bXkgTFYgd2l0aCBjYWNoZXZvbCwgYW5kIGdydWItcHJvYmUgZGV0ZWN0cyBpdCBhcyBhbiAidW5r
+bm93biBMVk0gdHlwZSIuIEFmdGVyLCBJJ20gYWJsZSB0byBib290IHdpdGggZ3J1YidzIHJvb3Qg
+b24gYW4gTFYgd2l0aCBjYWNoZXZvbC4KClNjb3R0aWUgU2hvcmUgKDEpOgogIERldGVjdCBjYWNo
+ZXZvbCBMVnMKCiBncnViLWNvcmUvZGlzay9sdm0uYyB8IDUgKysrKy0KIDEgZmlsZSBjaGFuZ2Vk
+LCA0IGluc2VydGlvbnMoKyksIDEgZGVsZXRpb24oLSkKCi0tIAoyLjQzLjAKCgpfX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcg
+bGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlz
+dGluZm8vZ3J1Yi1kZXZlbAo=
