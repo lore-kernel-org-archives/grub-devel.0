@@ -4,71 +4,84 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id B8364CF3199
-	for <grub-devel@archiver.kernel.org>; Wed,  2 Oct 2024 07:08:42 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 4B8DDCEACF3
+	for <grub-devel@archiver.kernel.org>; Wed,  2 Oct 2024 17:12:03 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1svtT6-0006hc-Fc; Wed, 02 Oct 2024 03:08:16 -0400
+	id 1sw2t5-0000Ux-JP; Wed, 02 Oct 2024 13:11:44 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1svtT4-0006ga-VI
- for grub-devel@gnu.org; Wed, 02 Oct 2024 03:08:15 -0400
-Received: from mout.gmx.net ([212.227.17.22])
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1sw2su-0000UX-1x
+ for grub-devel@gnu.org; Wed, 02 Oct 2024 13:11:33 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1svtSz-0004ow-Ee
- for grub-devel@gnu.org; Wed, 02 Oct 2024 03:08:11 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
- s=s31663417; t=1727852885; x=1728457685; i=scdbackup@gmx.net;
- bh=215FjWlCbwHHjHvAAbhGHBPgaoyMmByA9QJcWj8Hjn4=;
- h=X-UI-Sender-Class:Date:From:To:Subject:Content-Type:
- Content-Transfer-Encoding:Cc:References:In-Reply-To:Message-Id:cc:
- content-transfer-encoding:content-type:date:from:message-id:
- mime-version:reply-to:subject:to;
- b=MUqryVPRYqqsBWy6sfC7yrlmJQH9I4CpL5/SdXGOTyXn99PItUO4e7sHVsMFsi8O
- 9m9ijZNtGg3iSr3n9AHqS7xc50MzV4rT1O16pRJFZYaVVrRwo0HRDW7hw//+HOJ8Z
- WjDlkg6UezJjLtk1d91KljEf/X15pPcu44RgmQozl16SjK+8lexlGaZD1oE/wuTm0
- xuNR44hBBbx2jUsfM1tNOTddYUOWa33xjeEDO5lZUGEVs8MDWxoPs5+wqb9jcz4Js
- KA9WeC9cltWOV2E3YmBIoQOCcr8mmq1NFBh6r782YKbLHfDG1KwvnYOt/aPHOFfRi
- FWU1zzmEYbEfLgkS6w==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from scdbackup.webframe.org ([84.179.239.3]) by mail.gmx.net
- (mrgmx104 [212.227.17.168]) with ESMTPSA (Nemesis) id
- 1N2mBQ-1rslpZ0pwK-018Bko; Wed, 02 Oct 2024 09:08:05 +0200
-Date: Wed, 02 Oct 2024 09:08:23 +0200
-To: grub-devel@gnu.org
-Subject: Re: [PATCH 0/4] Various test fixes proposed by Thomas Schmitt
-References: <20240930224943.77cad5a9@crass-HP-ZBook-15-G2>
-In-Reply-To: <20240930224943.77cad5a9@crass-HP-ZBook-15-G2>
-Message-Id: <9642307878491492323@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:udfz49mklkYn8A0JXQXXRz+7i1+TYSlvyHhDfse5gAcnDD6kDfc
- R5l7e6FMRsFa4sF3nFiXUxnkh2L0X3YR4yDtNalZ+CsTgQCkeinj5mazJ3qHq1qpoFx9oro
- 6VV/5qqAmERHYeBRJrVPp4VGZeKC08K62KkiDhYjdcTd8gCqYRcYTOrB+2qzzf3yzXBbYcU
- FqG4egO/1/H6No/0HHPxQ==
-UI-OutboundReport: notjunk:1;M01:P0:zX/WUUSC5VU=;2DlpWo9vAxKw7lhY5GeDzp3Ah5Q
- e40jncLbNVisKFr9PhfT34orZ1z961mNFTISJydPw8V5cKAl+yUGD9N6VXeTYWCtpwXjMtdjw
- 86g4uenthgk0tBF3XQJutA84VEHiAX6l2YeTpiTyUoEWvKwHYFEpYht1SIyiboyTTiR4ay2ib
- GVLaQViYNOQQZ0yQQM/Fwc8/G4TXIynIizYwOiGaAK+QMHCBbpll/M48A1Hhbza5SnvsnmgNj
- GmASsJnY/QxzP2EHMrA2oqqeVCLGfgTkIj+/N2MXX6I+y+pzwDT+PCf/FdmJgsAdKvYQl9fW6
- fmCNPAC+/UnnnNb235u16MhF1Q2lIRLsCQsMKCl33216pG1pza/rQEO+PFhhAkVfBdwAl+RNV
- N9KFahM8qBKrM73eAZ9EOl1QlbHJSEpF5oJOKKm4C+crQhseWTM0PDfeqB/qu2JH6YSfgKvHz
- eNK4mMpjUiBEdioMTl31BFnV9UUDHos20QzQpgSBevsOK4rbys/KD6vtnJCFc7zAQm4JTILVD
- 4J0183+k3NKql1V8Z8Tdc6lsrPK5p71xt+6SohNCMYYf9PwVRWkRN6b8bQvdVcZvnNEWvdWel
- IqTSIOg0FCfL9MnSJCr+YN3gJjY/+z/kC1msolZsTGYtQwseXbLmORsv7m1el3//j5rvF1O/I
- 4TOHKlm94hnjxfV06ggMucNMgpyP+cH32fDi3KNBS/bAQ6TSFbYYfCzMHbwBtApNgRKhVtpb3
- JNZVCfN3gSPAs6KsegR4hlBJAfNKJdUnr22RMUkZU44x1SDfO0ond6Uc7KJufNHwXrQ+WPvvU
- Dp2MjymU3MEaDVeJ07UJIqjMOh73LkDPe2afEgoMwSH2vsnuq0iAyXNd60uK9ekBqRPuOGEl9
- lnfrDRHckXIOKug==
-Received-SPF: pass client-ip=212.227.17.22; envelope-from=scdbackup@gmx.net;
- helo=mout.gmx.net
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1sw2sr-0003lG-4v
+ for grub-devel@gnu.org; Wed, 02 Oct 2024 13:11:31 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1727889086;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=X4dAz6/1A5jpIT/REjxUd4bIU3Pgz2jHC2aDeiLWpY8=;
+ b=VycmsghQNH7f54i3YN/482Co6decIzz/4xiGn78UODko5kCMreJyqhjg9uazeU1L6mFtdo
+ kZyGewUifibO1QuCrU0+Q+Ny4RT5ROxHsyZu/r7RyBNi1+vVnuUcWd5VtV2jLEYlUYQ2JT
+ mgBcwu9oSciujG+gHCwyqAO/jkKYyFM=
+Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com
+ [209.85.221.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-61-MlqDtR4_Px2Lp4ItA8dhTg-1; Wed, 02 Oct 2024 13:11:24 -0400
+X-MC-Unique: MlqDtR4_Px2Lp4ItA8dhTg-1
+Received: by mail-vk1-f199.google.com with SMTP id
+ 71dfb90a1353d-50a8eeaa02eso3900e0c.3
+ for <grub-devel@gnu.org>; Wed, 02 Oct 2024 10:11:24 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1727889084; x=1728493884;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=X4dAz6/1A5jpIT/REjxUd4bIU3Pgz2jHC2aDeiLWpY8=;
+ b=WzjPU8cOo+OLX1flFGUZVPXt8gc8Sw/l2GxR0XxZ7NNQwTCWhbmS2iEXhMgsY8pUZk
+ vyH0zBbUgueMH5v2tz0a1LxSIWz9zz+X25wOwXfgE0LsXiYVcZ6dWTtW38RNpxyikJzN
+ gY4obBwm8QDGd5TuGk7sGBz2DEk7+zdytkWLzMgp3MiVYgsefNpP9fQYK/HkRZq64miF
+ 7mLlTCbl0JhETIPCsPDQa+Vp2VW+NnY4FqhLfVtFFRe2txZEDOPK4yF2Fxk0uouAJJ1e
+ ylInuU3VRJ8GD+H9zYxo5BPTfhH4xUNun5JKudS7LVCLevlg75mG90vKkm/7X+dCzLnO
+ tKwA==
+X-Gm-Message-State: AOJu0YxFkwEO9hSjZzgH9ewWOodVMqwSLb9T5Sfmf2FS2UDu/vF5JH8g
+ PKaFarxk39knP7qeuy+bKY/wE8uhcQLy9daXkaTE9fn5e2ePa57S5ZB4J5A+KSiMT4nm3ZVBQ52
+ VEGJjbl5FgKaEyx/B4AuREX9SG8cTplrfR+j3NQo7J2YmlHi3XHEnPSXl0lJFxTfRZK5IF1oGV1
+ jl20V6Rvdz6LWyqzajxw8JatQBr8agaYU=
+X-Received: by 2002:a05:6122:1825:b0:502:b056:f4a with SMTP id
+ 71dfb90a1353d-50c581ec7damr2891492e0c.8.1727889083660; 
+ Wed, 02 Oct 2024 10:11:23 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHWQt25UL26Ss1xsmPVbZ1WV0YuNnUH115IPDLY4NtAmxzB+1/+Ytu3QCgn8sNPfPJXQvF2LPiOhafO9/GhN2c=
+X-Received: by 2002:a05:6122:1825:b0:502:b056:f4a with SMTP id
+ 71dfb90a1353d-50c581ec7damr2891464e0c.8.1727889083051; Wed, 02 Oct 2024
+ 10:11:23 -0700 (PDT)
+MIME-Version: 1.0
+References: <20240930174349.1295414-1-lsandova@redhat.com>
+ <20240930174349.1295414-9-lsandova@redhat.com>
+ <CAEaD8JPmaw-+6A8srm2FLZTYbqge4DTxKZ3R7-VtPCjfeUN-NA@mail.gmail.com>
+In-Reply-To: <CAEaD8JPmaw-+6A8srm2FLZTYbqge4DTxKZ3R7-VtPCjfeUN-NA@mail.gmail.com>
+From: Leo Sandoval <lsandova@redhat.com>
+Date: Wed, 2 Oct 2024 11:11:12 -0600
+Message-ID: <CACF7NTgFMB7F1BygXNOd3dX=dZ1SadhWSo+d9g74OB26QFywQQ@mail.gmail.com>
+Subject: Re: [PATCH 08/20] 20_ppc_terminfo.in: Migrate PPC from Yaboot to Grub2
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=lsandova@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -21
+X-Spam_score: -2.2
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001,
- RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.144,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001,
+ RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -81,36 +94,433 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Thomas Schmitt via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Thomas Schmitt <scdbackup@gmx.net>, development@efficientek.com
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============0603128290661933414=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-SGksCgppIHdyb3RlOgo+ID4gQXNzdW1pbmcgdmFyaWFibGUgInhmYWlsIiBpcyBiZSBzZXQgdG8g
-YSBub24tZW1wdHkgc3RyaW5nIGV4YWN0bHkgaWYKPiA+IGFyZ3VtZW50ICItLXhmYWlsIiBpcyBn
-aXZlbiwgaSdkIHJlcGxhY2U6Cj4gPgo+ID4gICAgIGlmIFsgLXogIiRkZWJ1ZyIgXSAmJiBbICIk
-e1JFVDotMX0iIC1lcSAwIF07IHRoZW4KPiA+ICAgICAgICAgcm0gLXJmICIkbHVrc3Rlc3RkaXIi
-IHx8IDoKPiA+ICAgICBmaQoKR2xlbm4gV2FzaGJ1cm4gd3JvdGU6Cj4gUkVUIHNob3VsZCBuZXZl
-ciBiZSB1bmRlZmluZWQgYmVjYXVzZSAkPyBhbHdheXMgaGFzIGEgbnVtZXJpY2FsIHZhbHVlLgo+
-IEFuZCBpbiBteSBjaGFuZ2UgSSBkZWZhdWx0IHhmYWlsIHRvIDAuIFNvIEkgY2hhbmdlIHRoZSBp
-ZiBzdGF0ZW1lbnQgdG86Cj4KPiAgaWYgWyAteiAiJGRlYnVnIiBdICYmIFsgIiRSRVQiIC1lcSAi
-JHhmYWlsIiBdOyB0aGVuCj4KPiBUaGlzIGlzIGEgbG90IHNpbXBsZXIsIHRob3VnaCBwZXJoYXBz
-IGEgdGFkIGxlc3MgY2xlYXIuIERvIHlvdSBzZWUgYQo+IHJlYXNvbiB3aHkgdGhpcyBpcyBsZXNz
-IGRlc2lyYWJsZT8KCklmIGluZGVlZCBpbiBhIHN1Y2Nlc3NmdWwgLS14ZmFpbCB0ZXN0IFJFVCBt
-dXN0IGhhdmUgdGhlIHZhbHVlIG9mICIkeGZhaWwiCihpIGd1ZXNzIDEpLCB0aGVuIGl0IGlzIGNv
-bmNpc2UgYW5kIHN1ZmZpY2llbnQuCgpJZiBvdGhlciBub24temVybyB2YWx1ZXMgb2YgUkVUIGFy
-ZSBhY2NlcHRhYmxlIGFzIGluZGljYXRpb24gb2YgYW4KaW50ZW5kZWQgZmFpbHVyZSB0aGVuIHlv
-dXIgcHJvcG9zYWwgaXMgdG9vIHNwYXJzZS4KSW4gdGhpcyBjYXNlIGkgd291bGQgcHJvcG9zZSB0
-byBmbGF0bHkgZW51bWVyYXRlIHRoZSB0d28gY2FzZXMgd2hpY2ggc2hhbGwKbGVhZCB0byByZW1v
-dmFsIG9mIHRoZSB0ZXN0IGRhdGE6CgogICAgaWYgWyAteiAiJGRlYnVnIiBdICYmIFsgIiR4ZmFp
-bCIgLWVxIDEgXSAmJiBbICIkUkVUIiAtbmUgMCBdOyB0aGVuCiAgICAgICAgcm0gLXJmICIkbHVr
-c3Rlc3RkaXIiIHx8IDoKICAgIGVsaWYgWyAteiAiJGRlYnVnIiBdICYmIFsgIiR4ZmFpbCIgLWVx
-IDAgXSAmJiBbICIkUkVUIiAtZXEgMCBdOyB0aGVuCiAgICAgICAgcm0gLXJmICIkbHVrc3Rlc3Rk
-aXIiIHx8IDoKICAgIGZpCgoKSGF2ZSBhIG5pY2UgZGF5IDopCgpUaG9tYXMKCgpfX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcg
-bGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlz
-dGluZm8vZ3J1Yi1kZXZlbAo=
+--===============0603128290661933414==
+Content-Type: multipart/alternative; boundary="00000000000001d1f606238187ec"
+
+--00000000000001d1f606238187ec
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Mon, Sep 30, 2024 at 12:57=E2=80=AFPM Vladimir 'phcoder' Serbinenko <
+phcoder@gmail.com> wrote:
+
+> Why is it ppc-specific?
+>
+
+IBM wrote this patch so this is why this is ppc specific, but you are
+right, it can apply to all archs. I will send a v2.
+
+
+
+>
+> Le lun. 30 sept. 2024, 20:49, Leo Sandoval <lsandova@redhat.com> a =C3=A9=
+crit :
+>
+>> From: Mark Hamzy <hamzy@us.ibm.com>
+>>
+>> Add configuration support for serial terminal consoles.  This will set
+>> the maximum screen size so that text is not overwritten.
+>>
+>> Signed-off-by: Mark Hamzy <hamzy@us.ibm.com>
+>> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+>> ---
+>>  Makefile.util.def              |   7 ++
+>>  util/grub.d/20_ppc_terminfo.in | 114 +++++++++++++++++++++++++++++++++
+>>  2 files changed, 121 insertions(+)
+>>  create mode 100644 util/grub.d/20_ppc_terminfo.in
+>>
+>> diff --git a/Makefile.util.def b/Makefile.util.def
+>> index 9432365a9..09bfcadd9 100644
+>> --- a/Makefile.util.def
+>> +++ b/Makefile.util.def
+>> @@ -517,6 +517,13 @@ script =3D {
+>>    installdir =3D grubconf;
+>>  };
+>>
+>> +script =3D {
+>> +  name =3D '20_ppc_terminfo';
+>> +  common =3D util/grub.d/20_ppc_terminfo.in;
+>> +  installdir =3D grubconf;
+>> +  condition =3D COND_HOST_LINUX;
+>> +};
+>> +
+>>  script =3D {
+>>    name =3D '30_os-prober';
+>>    common =3D util/grub.d/30_os-prober.in;
+>> diff --git a/util/grub.d/20_ppc_terminfo.in b/util/grub.d/
+>> 20_ppc_terminfo.in
+>> new file mode 100644
+>> index 000000000..10d665868
+>> --- /dev/null
+>> +++ b/util/grub.d/20_ppc_terminfo.in
+>> @@ -0,0 +1,114 @@
+>> +#! /bin/sh
+>> +set -e
+>> +
+>> +# grub-mkconfig helper script.
+>> +# Copyright (C) 2006,2007,2008,2009,2010  Free Software Foundation, Inc=
+.
+>> +#
+>> +# GRUB is free software: you can redistribute it and/or modify
+>> +# it under the terms of the GNU General Public License as published by
+>> +# the Free Software Foundation, either version 3 of the License, or
+>> +# (at your option) any later version.
+>> +#
+>> +# GRUB is distributed in the hope that it will be useful,
+>> +# but WITHOUT ANY WARRANTY; without even the implied warranty of
+>> +# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+>> +# GNU General Public License for more details.
+>> +#
+>> +# You should have received a copy of the GNU General Public License
+>> +# along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+>> +
+>> +prefix=3D@prefix@
+>> +exec_prefix=3D@exec_prefix@
+>> +bindir=3D@bindir@
+>> +libdir=3D@libdir@
+>> +. "@datadir@/@PACKAGE@/grub-mkconfig_lib"
+>> +
+>> +export TEXTDOMAIN=3D@PACKAGE@
+>> +export TEXTDOMAINDIR=3D@localedir@
+>> +
+>> +X=3D80
+>> +Y=3D24
+>> +TERMINAL=3Dofconsole
+>> +
+>> +argument () {
+>> +  opt=3D$1
+>> +  shift
+>> +
+>> +  if test $# -eq 0; then
+>> +      echo "$0: option requires an argument -- '$opt'" 1>&2
+>> +      exit 1
+>> +  fi
+>> +  echo $1
+>> +}
+>> +
+>> +check_terminfo () {
+>> +
+>> +  while test $# -gt 0
+>> +  do
+>> +    option=3D$1
+>> +    shift
+>> +
+>> +    case "$option" in
+>> +    terminfo | TERMINFO)
+>> +        ;;
+>> +
+>> +    -g)
+>> +        NEWXY=3D`argument $option "$@"`
+>> +        NEWX=3D`echo $NEWXY | cut -d x -f 1`
+>> +        NEWY=3D`echo $NEWXY | cut -d x -f 2`
+>> +
+>> +        if [ ${NEWX} -ge 80 ] ; then
+>> +          X=3D${NEWX}
+>> +        else
+>> +          echo "Warning: ${NEWX} is less than the minimum size of 80"
+>> +        fi
+>> +
+>> +        if [ ${NEWY} -ge 24 ] ; then
+>> +          Y=3D${NEWY}
+>> +        else
+>> +          echo "Warning: ${NEWY} is less than the minimum size of 24"
+>> +        fi
+>> +
+>> +        shift
+>> +        ;;
+>> +
+>> +    *)
+>> +#       # accept console or ofconsole
+>> +#       if [ "$option" !=3D "console" -a "$option" !=3D "ofconsole" ] ;=
+ then
+>> +#         echo "Error: GRUB_TERMINFO unknown console: $option"
+>> +#         exit 1
+>> +#       fi
+>> +#       # perfer console
+>> +#       TERMINAL=3Dconsole
+>> +        # accept ofconsole
+>> +        if [ "$option" !=3D "ofconsole" ] ; then
+>> +          echo "Error: GRUB_TERMINFO unknown console: $option"
+>> +          exit 1
+>> +        fi
+>> +        # perfer console
+>> +        TERMINAL=3Dofconsole
+>> +        ;;
+>> +    esac
+>> +
+>> +  done
+>> +
+>> +}
+>> +
+>> +if ! uname -m | grep -q ppc ; then
+>> +  exit 0
+>> +fi
+>> +
+>> +if [ "x${GRUB_TERMINFO}" !=3D "x" ] ; then
+>> +  F1=3D`echo ${GRUB_TERMINFO} | cut -d " " -f 1`
+>> +
+>> +  if [ "${F1}" !=3D "terminfo" ] ; then
+>> +    echo "Error: GRUB_TERMINFO is set to \"${GRUB_TERMINFO}\" The first
+>> word should be terminfo."
+>> +    exit 1
+>> +  fi
+>> +
+>> +  check_terminfo ${GRUB_TERMINFO}
+>> +fi
+>> +
+>> +cat << EOF
+>> +  terminfo -g ${X}x${Y} ${TERMINAL}
+>> +EOF
+>> --
+>> 2.46.1
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--00000000000001d1f606238187ec
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote">=
+<div dir=3D"ltr" class=3D"gmail_attr">On Mon, Sep 30, 2024 at 12:57=E2=80=
+=AFPM Vladimir &#39;phcoder&#39; Serbinenko &lt;<a href=3D"mailto:phcoder@g=
+mail.com">phcoder@gmail.com</a>&gt; wrote:<br></div><blockquote class=3D"gm=
+ail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,=
+204,204);padding-left:1ex"><div dir=3D"auto">Why is it ppc-specific?</div><=
+/blockquote><div><br></div><div>IBM wrote this patch so this is why this is=
+ ppc specific, but you are right, it can apply to all archs. I will send a =
+v2.</div><div><br></div><div>=C2=A0</div><blockquote class=3D"gmail_quote" =
+style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);pa=
+dding-left:1ex"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gm=
+ail_attr">Le lun. 30 sept. 2024, 20:49, Leo Sandoval &lt;<a href=3D"mailto:=
+lsandova@redhat.com" target=3D"_blank">lsandova@redhat.com</a>&gt; a =C3=A9=
+crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px =
+0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">From=
+: Mark Hamzy &lt;<a href=3D"mailto:hamzy@us.ibm.com" rel=3D"noreferrer" tar=
+get=3D"_blank">hamzy@us.ibm.com</a>&gt;<br>
+<br>
+Add configuration support for serial terminal consoles.=C2=A0 This will set=
+<br>
+the maximum screen size so that text is not overwritten.<br>
+<br>
+Signed-off-by: Mark Hamzy &lt;<a href=3D"mailto:hamzy@us.ibm.com" rel=3D"no=
+referrer" target=3D"_blank">hamzy@us.ibm.com</a>&gt;<br>
+Signed-off-by: Robbie Harwood &lt;<a href=3D"mailto:rharwood@redhat.com" re=
+l=3D"noreferrer" target=3D"_blank">rharwood@redhat.com</a>&gt;<br>
+---<br>
+=C2=A0Makefile.util.def=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=
+=C2=A0 =C2=A07 ++<br>
+=C2=A0util/grub.d/<a href=3D"http://20_ppc_terminfo.in" rel=3D"noreferrer n=
+oreferrer" target=3D"_blank">20_ppc_terminfo.in</a> | 114 +++++++++++++++++=
+++++++++++++++++<br>
+=C2=A02 files changed, 121 insertions(+)<br>
+=C2=A0create mode 100644 util/grub.d/<a href=3D"http://20_ppc_terminfo.in" =
+rel=3D"noreferrer noreferrer" target=3D"_blank">20_ppc_terminfo.in</a><br>
+<br>
+diff --git a/Makefile.util.def b/Makefile.util.def<br>
+index 9432365a9..09bfcadd9 100644<br>
+--- a/Makefile.util.def<br>
++++ b/Makefile.util.def<br>
+@@ -517,6 +517,13 @@ script =3D {<br>
+=C2=A0 =C2=A0installdir =3D grubconf;<br>
+=C2=A0};<br>
+<br>
++script =3D {<br>
++=C2=A0 name =3D &#39;20_ppc_terminfo&#39;;<br>
++=C2=A0 common =3D util/grub.d/<a href=3D"http://20_ppc_terminfo.in" rel=3D=
+"noreferrer noreferrer" target=3D"_blank">20_ppc_terminfo.in</a>;<br>
++=C2=A0 installdir =3D grubconf;<br>
++=C2=A0 condition =3D COND_HOST_LINUX;<br>
++};<br>
++<br>
+=C2=A0script =3D {<br>
+=C2=A0 =C2=A0name =3D &#39;30_os-prober&#39;;<br>
+=C2=A0 =C2=A0common =3D util/grub.d/<a href=3D"http://30_os-prober.in" rel=
+=3D"noreferrer noreferrer" target=3D"_blank">30_os-prober.in</a>;<br>
+diff --git a/util/grub.d/<a href=3D"http://20_ppc_terminfo.in" rel=3D"noref=
+errer noreferrer" target=3D"_blank">20_ppc_terminfo.in</a> b/util/grub.d/<a=
+ href=3D"http://20_ppc_terminfo.in" rel=3D"noreferrer noreferrer" target=3D=
+"_blank">20_ppc_terminfo.in</a><br>
+new file mode 100644<br>
+index 000000000..10d665868<br>
+--- /dev/null<br>
++++ b/util/grub.d/<a href=3D"http://20_ppc_terminfo.in" rel=3D"noreferrer n=
+oreferrer" target=3D"_blank">20_ppc_terminfo.in</a><br>
+@@ -0,0 +1,114 @@<br>
++#! /bin/sh<br>
++set -e<br>
++<br>
++# grub-mkconfig helper script.<br>
++# Copyright (C) 2006,2007,2008,2009,2010=C2=A0 Free Software Foundation, I=
+nc.<br>
++#<br>
++# GRUB is free software: you can redistribute it and/or modify<br>
++# it under the terms of the GNU General Public License as published by<br>
++# the Free Software Foundation, either version 3 of the License, or<br>
++# (at your option) any later version.<br>
++#<br>
++# GRUB is distributed in the hope that it will be useful,<br>
++# but WITHOUT ANY WARRANTY; without even the implied warranty of<br>
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.=C2=A0 See the<br>
++# GNU General Public License for more details.<br>
++#<br>
++# You should have received a copy of the GNU General Public License<br>
++# along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www.gnu.org/lic=
+enses/" rel=3D"noreferrer noreferrer" target=3D"_blank">http://www.gnu.org/=
+licenses/</a>&gt;.<br>
++<br>
++prefix=3D@prefix@<br>
++exec_prefix=3D@exec_prefix@<br>
++bindir=3D@bindir@<br>
++libdir=3D@libdir@<br>
++. &quot;@datadir@/@PACKAGE@/grub-mkconfig_lib&quot;<br>
++<br>
++export TEXTDOMAIN=3D@PACKAGE@<br>
++export TEXTDOMAINDIR=3D@localedir@<br>
++<br>
++X=3D80<br>
++Y=3D24<br>
++TERMINAL=3Dofconsole<br>
++<br>
++argument () {<br>
++=C2=A0 opt=3D$1<br>
++=C2=A0 shift<br>
++<br>
++=C2=A0 if test $# -eq 0; then<br>
++=C2=A0 =C2=A0 =C2=A0 echo &quot;$0: option requires an argument -- &#39;$o=
+pt&#39;&quot; 1&gt;&amp;2<br>
++=C2=A0 =C2=A0 =C2=A0 exit 1<br>
++=C2=A0 fi<br>
++=C2=A0 echo $1<br>
++}<br>
++<br>
++check_terminfo () {<br>
++<br>
++=C2=A0 while test $# -gt 0<br>
++=C2=A0 do<br>
++=C2=A0 =C2=A0 option=3D$1<br>
++=C2=A0 =C2=A0 shift<br>
++<br>
++=C2=A0 =C2=A0 case &quot;$option&quot; in<br>
++=C2=A0 =C2=A0 terminfo | TERMINFO)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 ;;<br>
++<br>
++=C2=A0 =C2=A0 -g)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 NEWXY=3D`argument $option &quot;$@&quot;`<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 NEWX=3D`echo $NEWXY | cut -d x -f 1`<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 NEWY=3D`echo $NEWXY | cut -d x -f 2`<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 if [ ${NEWX} -ge 80 ] ; then<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 X=3D${NEWX}<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 echo &quot;Warning: ${NEWX} is less tha=
+n the minimum size of 80&quot;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 fi<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 if [ ${NEWY} -ge 24 ] ; then<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 Y=3D${NEWY}<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 echo &quot;Warning: ${NEWY} is less tha=
+n the minimum size of 24&quot;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 fi<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 shift<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 ;;<br>
++<br>
++=C2=A0 =C2=A0 *)<br>
++#=C2=A0 =C2=A0 =C2=A0 =C2=A0# accept console or ofconsole<br>
++#=C2=A0 =C2=A0 =C2=A0 =C2=A0if [ &quot;$option&quot; !=3D &quot;console&qu=
+ot; -a &quot;$option&quot; !=3D &quot;ofconsole&quot; ] ; then<br>
++#=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0echo &quot;Error: GRUB_TERMINFO unknown=
+ console: $option&quot;<br>
++#=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0exit 1<br>
++#=C2=A0 =C2=A0 =C2=A0 =C2=A0fi<br>
++#=C2=A0 =C2=A0 =C2=A0 =C2=A0# perfer console<br>
++#=C2=A0 =C2=A0 =C2=A0 =C2=A0TERMINAL=3Dconsole<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 # accept ofconsole<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 if [ &quot;$option&quot; !=3D &quot;ofconsole&=
+quot; ] ; then<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 echo &quot;Error: GRUB_TERMINFO unknown=
+ console: $option&quot;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 exit 1<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 fi<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 # perfer console<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 TERMINAL=3Dofconsole<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 ;;<br>
++=C2=A0 =C2=A0 esac<br>
++<br>
++=C2=A0 done<br>
++<br>
++}<br>
++<br>
++if ! uname -m | grep -q ppc ; then<br>
++=C2=A0 exit 0<br>
++fi<br>
++<br>
++if [ &quot;x${GRUB_TERMINFO}&quot; !=3D &quot;x&quot; ] ; then<br>
++=C2=A0 F1=3D`echo ${GRUB_TERMINFO} | cut -d &quot; &quot; -f 1`<br>
++<br>
++=C2=A0 if [ &quot;${F1}&quot; !=3D &quot;terminfo&quot; ] ; then<br>
++=C2=A0 =C2=A0 echo &quot;Error: GRUB_TERMINFO is set to \&quot;${GRUB_TERM=
+INFO}\&quot; The first word should be terminfo.&quot;<br>
++=C2=A0 =C2=A0 exit 1<br>
++=C2=A0 fi<br>
++<br>
++=C2=A0 check_terminfo ${GRUB_TERMINFO}<br>
++fi<br>
++<br>
++cat &lt;&lt; EOF<br>
++=C2=A0 terminfo -g ${X}x${Y} ${TERMINAL}<br>
++EOF<br>
+-- <br>
+2.46.1<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer" target=3D"_blank">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div></div>
+
+--00000000000001d1f606238187ec--
+
+
+
+--===============0603128290661933414==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============0603128290661933414==--
+
+
