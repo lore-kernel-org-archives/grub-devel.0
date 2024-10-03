@@ -4,176 +4,70 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 149FFCF34AD
-	for <grub-devel@archiver.kernel.org>; Thu,  3 Oct 2024 13:58:57 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 8F753CF34AE
+	for <grub-devel@archiver.kernel.org>; Thu,  3 Oct 2024 14:05:16 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1swMLq-0003dB-N1; Thu, 03 Oct 2024 09:58:42 -0400
+	id 1swMRv-0001Q6-Lf; Thu, 03 Oct 2024 10:04:59 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1swMLp-0003c8-79
- for grub-devel@gnu.org; Thu, 03 Oct 2024 09:58:41 -0400
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1swMLn-0002Ys-G4
- for grub-devel@gnu.org; Thu, 03 Oct 2024 09:58:40 -0400
-Received: from pps.filterd (m0246629.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 493DfbDE022497;
- Thu, 3 Oct 2024 13:58:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=
- date:from:to:cc:subject:message-id:references:content-type
- :in-reply-to:mime-version; s=corp-2023-11-20; bh=sG10tBS1dLUKmBC
- s71ob5qoJ9KA11Pr1HzoZuCHcb8M=; b=E78lVUidEdeYM/FyRlaHSJPGV6wifhQ
- I631RO/4yI89SlH2Ov01WD01fcRxZHyCD5JPaW2niwUFTwLD4XszdT0hZGR0EKV1
- dfKZylnVCg7XK3egcI5FGyCQ+0WhUxDhfgqiol4b433NO55ByX+u87wcugOqyrxP
- 9IwNHH0N6ZC5CkK9cGxRTd4s09keQk/MVYaC2vKtFK/zYtdI+uHksQ2XCpr9ROFu
- ci4TeW4l5uM8Ad42x9JlSbQka+HFXFIQH2aAMPev9l/clDq5fO4qm8cyYUmmPu/q
- K6qj63mzOzrYBvWqx+VNC3Tc7SPMMLNNSWdAZTkQk87EyrHQNUt2vKw==
-Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 41x9p9v1c4-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 03 Oct 2024 13:58:30 +0000 (GMT)
-Received: from pps.filterd
- (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.2/8.18.1.2)
- with ESMTP id 493DQImB040759; Thu, 3 Oct 2024 13:58:29 GMT
-Received: from nam10-mw2-obe.outbound.protection.outlook.com
- (mail-mw2nam10lp2048.outbound.protection.outlook.com [104.47.55.48])
- by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
- 41x88a7gnj-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 03 Oct 2024 13:58:29 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UD3exu8hfNl4sX9a/Ndoyc4XuLED2PFGen32WakVvU4zbJesvFcJJLQnUHMp9D+HHmmkgHS99d6Ld3DiDfhtA2SkLAaakS+159WSyBsmiIKk8XgiYNOgA3dhHy43NNRIgEnevLWKo+84c4F8dg2iGfEvzs/eKdLt61HwrU0MI9oEhMeMUVWK/rKPbvwsdTQ1pBHYPihkJAfGPBcwuH2w8TIuExMaDGE579RiFUN26jMDLk4bbbBG3CZ39FNmABs1rE3uQwrWN5+LYCr1R4Ua4NMb6ZxQZJDymKfI3vwVeTZ4VPiaajyzMwGMOAs6L/JD0QJ12uTzTAyHNxxfzY15dw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sG10tBS1dLUKmBCs71ob5qoJ9KA11Pr1HzoZuCHcb8M=;
- b=BiXX9TaSeXa4aJBN//loaQO+38GE3Ek4K6b7FVJljzuSSKiwcamIerg9TUUmHwHZhH/GuBFtbyhL3EDJLm9mUjFDNnYNP8LBKvnz1fbGm/EYDpPbUC0MzeJGv3kDQxncIo5/lTnpVW/k48XzcMrjBtcdoTU8U0Ymep36VNcfMx0+/96IObDBrZTc5LVr2yGJXwrHrJzaKttGuz0QAw9OQ9B1CFzQkU9L95bVdHDQofjPE6kMHCFSWItBr8qGs8/WK5M7cEXbuNqJm5Vy6xOTSj+aOBuNTP8zmlHBg3XkQME5nhDH+/homQ1Pfd2l7s48kIUK13ieXp4r6Ctpl7ubJQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
+ (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
+ id 1swMRu-0001Pm-7b
+ for grub-devel@gnu.org; Thu, 03 Oct 2024 10:04:58 -0400
+Received: from mail-oi1-x22b.google.com ([2607:f8b0:4864:20::22b])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
+ id 1swMRs-0003Ut-5i
+ for grub-devel@gnu.org; Thu, 03 Oct 2024 10:04:57 -0400
+Received: by mail-oi1-x22b.google.com with SMTP id
+ 5614622812f47-3e3bda8b6fbso233386b6e.0
+ for <grub-devel@gnu.org>; Thu, 03 Oct 2024 07:04:55 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sG10tBS1dLUKmBCs71ob5qoJ9KA11Pr1HzoZuCHcb8M=;
- b=cdXGX1nCJBfjIphuDPX5yiCtDpsX2RT7lH0hODObv6zVT5y6ULhBCzXK+krxzFIkoX+jB4dM82L4lYKLFw7GnJdpDCLarJ1a/5KauPl47Lx8voAJML/ZobtZ4GDGoOeC8Hc8WXJ0PUiAd+PHeULF7K5W91Aje7N2By/WIyuoNIs=
-Received: from LV8PR10MB7920.namprd10.prod.outlook.com (2603:10b6:408:1fd::10)
- by DS0PR10MB7977.namprd10.prod.outlook.com (2603:10b6:8:1a8::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8026.18; Thu, 3 Oct
- 2024 13:58:26 +0000
-Received: from LV8PR10MB7920.namprd10.prod.outlook.com
- ([fe80::c7d2:7ee3:c9c8:296e]) by LV8PR10MB7920.namprd10.prod.outlook.com
- ([fe80::c7d2:7ee3:c9c8:296e%4]) with mapi id 15.20.8026.016; Thu, 3 Oct 2024
- 13:58:26 +0000
-Date: Thu, 3 Oct 2024 15:58:22 +0200
-To: Sergii Dmytruk <sergii.dmytruk@3mdeb.com>
-Subject: Re: [PATCH v3 2/8] i386/msr: Rename grub_msr_read() and
- grub_msr_write()
-Message-ID: <Zv6i/iW3ro8SZJMU@tomti.i.net-space.pl>
-References: <cover.1727025231.git.sergii.dmytruk@3mdeb.com>
- <6fea6d1858df60172ac8f14fe7a0423c4fc259fc.1727025231.git.sergii.dmytruk@3mdeb.com>
-Content-Disposition: inline
-In-Reply-To: <6fea6d1858df60172ac8f14fe7a0423c4fc259fc.1727025231.git.sergii.dmytruk@3mdeb.com>
-X-ClientProxiedBy: WA1P291CA0007.POLP291.PROD.OUTLOOK.COM
- (2603:10a6:1d0:19::11) To LV8PR10MB7920.namprd10.prod.outlook.com
- (2603:10b6:408:1fd::10)
+ d=gmail.com; s=20230601; t=1727964294; x=1728569094; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=njRQrYCWlqO9rqUZsZiZE7jmQRtp9M4VvuNicu/bL4s=;
+ b=Pp/qDfNZQLiPsPCqkC+Y9Lb4QnRyjq5tySZrsW96jDNx5ZBkIBsqEAJkXYfB1/5C5R
+ tUAUNIdsQGwinx2M8hXyMPcKZ6VU2N8+zdFjf7SGYCIdYnQSIShK3OXUv9qO0GiTR5UF
+ PGhixq5QUXO+EeGXL73zM5rPGo0Dam8HMY710lo7Ik1rcxzpzKmjbNi9CITZ59VGs9Gp
+ 6nj5fEv7KjSASw/lf2p3gi7XT5WmFlUI0C7IxQkoHEYyhFmIAVUWLmLuH30+EVCGTyIg
+ 61+4ePiMlRQ+n9H0R6ZAZqi+MKTVok2u6ZC6sRPnumDCVTyEp56Cx8qNBxDWHo9l9ExY
+ AH+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1727964294; x=1728569094;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=njRQrYCWlqO9rqUZsZiZE7jmQRtp9M4VvuNicu/bL4s=;
+ b=Win20fxGj/ICdBqt/8EZpJzLtqhuoUyNgemI616YqyYPOqTTf7gKVYgoJEwF9dCpGu
+ Q/p/XGuAL5ljjWtVk8gIaK9WduVaXChe+1X5rBGa6JHsIyl18f6Qwxx86PYHrRI/rE17
+ 3K9JPFuLx308iMdc/lGGJhtk8NmZAgUlH+qez2mW+4dun1+2dFK3YZG6PXp8cBV2sLTs
+ IpE2TX5naW3WyfOMe7c7rTogIG1ZJ5NtUH+bwL5Qi/GWZF55FQOoP0WPfdwpbKiPgRBb
+ fszVUGIrhQhnE3xVmk29TPBP2xn7eiqMzeyGbI/t4qFmm0fqLFTfyM9q/MmBwkjh/lqV
+ goRw==
+X-Gm-Message-State: AOJu0YyTH3aGNv1R2r8UjJuAhodKEoDrLeFvncYUjx9U8+Qq150UMPPh
+ VHKGM9CzaOvT86wX0eGdOdz40J3tTAeplxzSdJzoMRAM9cQMISzg8ahzCPgFrqfQeZfG9r/IkT5
+ wFG1Kf124soZfnZmoprrvt+79UjeQ6g==
+X-Google-Smtp-Source: AGHT+IH9LxXVQTByF+pffawwBWSH+MhzwE2BSOEGs4CUPEFFit3R1DjMASmilI6H3ZjlRv5VrLV3nLdvnFUhZUvoZrQ=
+X-Received: by 2002:a05:6870:65a1:b0:277:a36f:fb4 with SMTP id
+ 586e51a60fabf-287889b20d0mr4753743fac.10.1727964294260; Thu, 03 Oct 2024
+ 07:04:54 -0700 (PDT)
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR10MB7920:EE_|DS0PR10MB7977:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5aa12c2a-3305-431c-dc55-08dce3b37406
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|1800799024;
-X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?3ooMys6ZGeizBOhTC7IzbKrrBYmsI/8cfWYt1lToeCOseQvHRxRrcaM5z4+H?=
- =?us-ascii?Q?Qbw85Mst0sMqAzE727xElICfvGR4ESu4/Re8p90wHtC9uml0U1TayEs2+yhi?=
- =?us-ascii?Q?6zQ9LzPWJbCsMNMLggXwM2nTkHoAiIelgQWUm3aR1T3byXpdxRpwbA+wmIQD?=
- =?us-ascii?Q?fG6Ga3H5JlFc+gomuKawmFx30vO1H1b2lPJd2rlygLl8+YRY2m+xIGH2Nd1R?=
- =?us-ascii?Q?cmF/vyxTugRRwV+POVTP/toOFXtGiDxustn1q1DKBo6Dc0cbYdV+gQ3/Cr4F?=
- =?us-ascii?Q?4Ye+Jx/gt4b/7vfTjLPwLiirRNoUGUGY0GWIjm1nC26Olx/yVDqhzyQl6Wjt?=
- =?us-ascii?Q?GeB6uz5BkHiswl9g0zPVu310KhGoQl0gk+3eHjrweEWfZqqmFAjOd5QBq9zY?=
- =?us-ascii?Q?YMYuI9/lZDvMXCLEstwHbWj770qxuh2iQLELZVBYgwsNuy+lqGwM8azZKJF/?=
- =?us-ascii?Q?9LCUr1kBumBXvePVOJzcAle3W98zWKw/J2g6HsDgGS6+9RA/MLnpJTf1U1E4?=
- =?us-ascii?Q?HLJA4hr3aZTcwP5GymQlXGZRDvzpo4M7qL7Esdtc5ouiXB6iilfFbyg/aJTR?=
- =?us-ascii?Q?7hxedPT/haQwTfhnQIJrNLxys156YRa4tT/nMr00wqw0C+mWBnlRnRjGw7Zw?=
- =?us-ascii?Q?z2v/15hcX+nSXq5t7vRmCXrF61Qd+oYa7dUBDXFV2TMuwcLCZmwpydeKuSep?=
- =?us-ascii?Q?lzBk1Zv7cJjE8fymwJZZvyGqtYCQilVD9d1nyxImIovc7SLKBv9NsiVqZ3LB?=
- =?us-ascii?Q?qdpSd213n4ZiQh1IWDnopSN2gNIEr3OavjPazGLpl0i3lFjRGeIfdNyYkBVb?=
- =?us-ascii?Q?fQfK0sRfl+3jhz93J4ekp2rqhWs8SSN0ey5+Gknn2nU9hXnlxNUzLDWB/MJ6?=
- =?us-ascii?Q?keW0FtsRBZmw8lpvxuG1Mi46BdJ2Nbur9MvGuFEhcdnTdqQO9skk4uzM9B9a?=
- =?us-ascii?Q?yM8IgQjxY8wECCAIKEcR6AjxamAOckqHqDK0RquW8/49cgNohKcAS64hmBnk?=
- =?us-ascii?Q?4A4tEAGH4vrbpH6yomjs5VcnoamaaGzURcrG++fc92EyCtfN73zIC6kmf4Od?=
- =?us-ascii?Q?QMjIB81oNpTjFzu3M0NBQxCJuFtQO4TwU18EAYLjNImfuDQvdDuZc4ffzWes?=
- =?us-ascii?Q?dTgwXorrZD1fLNSXEnSocX0ocDofa6Gzc6OutVb7JSaP6ZficY0acQU8GVkJ?=
- =?us-ascii?Q?sKxRQZsq0EaqPzhePTNtiIi3ubxkbddFtky5RrRm3OjPTW9vZZWfWRxyBAoj?=
- =?us-ascii?Q?bmaiS0xM6NJKr8hhpNIgQr9VzP6RaUNR48f2AiYaZQ=3D=3D?=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV8PR10MB7920.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(366016)(1800799024); DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Kla7XsSs33Zzo/3ezrgVMAJb07DIl2K5bpVnMbIazYxiKmqbqYwdU0dAgTlO?=
- =?us-ascii?Q?V+fWNQuIMM9dh1Uh2hBb7O6KExyJHvtuhJokft5EnW28w6Mr+MKcNA0vVDDu?=
- =?us-ascii?Q?Fw+dpCz2v1GbeQtoO4q4+KgztWMXAHf1qzbo4D3ImXlApe4L/BillcZ0u++Y?=
- =?us-ascii?Q?Ct4SvsfWQu4BV13EcukPEsa3lwXCwk4MP8XklviIIlTWl8dsadyEVj0tin9g?=
- =?us-ascii?Q?nlbH48JeEOQQdJs1+5ZZiuEDVw+JfJZn7MCYbE4bR/lMVzb6oDCynRVdZBFo?=
- =?us-ascii?Q?F9nbEX7a0dfci/+U29GfiYtnbs5PFwXoD9cF4Xdhoyb4T0ZKeWAmhZ0yMvj9?=
- =?us-ascii?Q?+2gYbP51DGNHMoqkOsJ4By14I/BwN4ydD1f18/h6idkWc1yA/a/q9ohkSWmJ?=
- =?us-ascii?Q?OP8xNLL6UfyBeWLczq0qGupMoQ9msY26+rl5RpexTMU+hrgPRmzKXfvaC8lL?=
- =?us-ascii?Q?NF564kKL5KdomAnrD+Uu85XIvwX4jMiSjqGF5SwC9hhENsueebmmLKZl8J7J?=
- =?us-ascii?Q?YnJ6+pWCQNTR10oYdGE+DvOxAsuP10gXT7p3gU3S6nrRm9uep3fSV5K8kT0p?=
- =?us-ascii?Q?DMUU8ZWKB3pe0285K40dwiqhhdq/K/rVBXg5N2K31f4IfDtsRhrsSCp6xCsW?=
- =?us-ascii?Q?Jurq1p8z3TO9+xYEmVk1wAh6gySk3ITPnYrcLQ9Mp2aE9oDK9ArpD1w3MUPF?=
- =?us-ascii?Q?i/Ftk80nFsjPWIwXHYx+2qtUQTgpabpNDmo1dOwOA133dEW+o/k+zdPP7zdC?=
- =?us-ascii?Q?/w9MNnvFgKrHxL5O4k9RUzvMC8SmcnN9toKO/HsDM3XILSBi6CqA3piWQD7J?=
- =?us-ascii?Q?pgzaEwbmxcIwmjYHXeDGpY1+bFC30GhSqvMTFuVOGhPOT2TGjvi/jefNVXGc?=
- =?us-ascii?Q?mYjq2zavX2kap8yGdiuTwcamdC7XRpmuj2kwTMA1EsmKdjx9cJm5AKPXy54P?=
- =?us-ascii?Q?SiEeId++0ZiRQti+c5/JvDdFfJiW07o0scVkBmbS5d6xPcaE506m1im7+TUI?=
- =?us-ascii?Q?GpF+g6SJMRUi7FC3Ak8oek6OK46A+NcHmbY+iCnPAZZlUJT9ipBsxyPUg6qP?=
- =?us-ascii?Q?ayQo6Uy16fR0QUIpPfyCaQwRlIymbMFI8KJOFrYqhDfnOIaCHH7BlVN5j70c?=
- =?us-ascii?Q?UjutSPL5igetEu25p7mHTnpz3T4UVFHZ5fb9k/8dRgSz6guU3OfhB0IXrwVT?=
- =?us-ascii?Q?ZoFdF+axWiZFNnosTsIhbIChoQ0M/ZbAoTV6CBl7JWjcjl2km7OdQvGwDB36?=
- =?us-ascii?Q?0M8qX56KwB4DFDJA+wu/OIgltggvlwfuvUzIod1typgMxwp0Qtvb09JY1BtD?=
- =?us-ascii?Q?6erKoFgrNiTcd17dKEJFOtIeGcXW2fBjxS4vv6lr+1LqkOneW5HlzPYgDVuT?=
- =?us-ascii?Q?Yg/RI90/ZwPg8K/wz2/Jno4xaNP4zcKs+Ga1IZwL4J6v5vXFf2opg8UtQw5o?=
- =?us-ascii?Q?DNX/UYGEjjZQ2TkUsJqzEpbPk2SMMRgcTAmWxg+SlVqCbfMuEe6EYgzBqucE?=
- =?us-ascii?Q?tC4/o4FeRWlT6gg8oJZbcYIZVMQvXHa5xpa9Q4463e+xPk+6ywUCiTsTbWMS?=
- =?us-ascii?Q?X3zIhkVPbEK9iC9mmVPuneSXVjmwnytokri6VOdz?=
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: BIQ6FUpE+G4l73EvdCDXERTn5MNZ55CaC5e1wGU+6B/y4C+uzcbcC1bpv6crRWR373BBPWQslfsLI1Qpm3nKDju4m5Sac3LL/zRxhSXuqXcBw+YPHQfU6BBlaEtuUantSVgCFbk3PumAePseSvFT0Ojr1fzMB/y7feNqzNGmVQ0DOBPz82+SYN5JUERvylWCS2PYpFs4Mmd6ieY8MOaVTBY6GgLyyOLrm7A+hLZhAhOt5E0gkAb6ZQBox+r8kLOVfAna5DixkXLjlnsE+ocSaLYoRnnHjrpImrIqUa5A177eUKVOmCKT0JGLwZF57xQvMZz+k+jNbxFfzQAgQX6R9dzG+VkFM8HMgU9Mte0AXicrDu07DJcTD9hd1LAf5BB4H0oMVkgQheU2arc+K7T/PU3usDTJkVLeCeQOasNZkqUMEPW9VKG+BQJRHuXw/FB8gvXp6hs9N0sNIP/79TWgnvwrPlg2erZPVM51QvEsD6+2GJeMCfBFpESENcrerNNRlOpt5Z2A+c6D8oxMIvTfQxzNSdA3Txx7EGG9UZB3MKRrFmesYkdUBlnOdkPpRXPaPbajfEjuYTg2p8BLNbGaVVl5UGeRImeEuMYeVgKOKTg=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5aa12c2a-3305-431c-dc55-08dce3b37406
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR10MB7920.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Oct 2024 13:58:26.6644 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: zZKZbr8dRhxsRNNys4q0WHmKrm6GA8PcNUCvhqawT8XBwRWVQAGA3d+YEiqf8JO/wc610ZYj9t5nf//wgmzIqQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR10MB7977
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1051,Hydra:6.0.680,FMLib:17.12.62.30
- definitions=2024-10-03_06,2024-10-03_01,2024-09-30_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
- suspectscore=0
- malwarescore=0 adultscore=0 phishscore=0 bulkscore=0 mlxlogscore=999
- mlxscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2408220000 definitions=main-2410030101
-X-Proofpoint-ORIG-GUID: FMmccZxP9zk-TzxTT3Y1AQCco4yCWvk1
-X-Proofpoint-GUID: FMmccZxP9zk-TzxTT3Y1AQCco4yCWvk1
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=daniel.kiper@oracle.com; helo=mx0a-00069f02.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
+References: <20240901033108.144171-1-adhamilt@gmail.com>
+In-Reply-To: <20240901033108.144171-1-adhamilt@gmail.com>
+From: Andrew Hamilton <adhamilt@gmail.com>
+Date: Thu, 3 Oct 2024 09:04:42 -0500
+Message-ID: <CA+04=DbUmKGMgWk+9Xp0S93dwRoA7+mBNjQi3H7iBD-w4NRo+w@mail.gmail.com>
+Subject: Re: [PATCH v2 0/2] Delete Net Routes for Deleted Interfaces
+To: grub-devel@gnu.org
+Received-SPF: pass client-ip=2607:f8b0:4864:20::22b;
+ envelope-from=adhamilt@gmail.com; helo=mail-oi1-x22b.google.com
+X-Spam_score_int: -8
+X-Spam_score: -0.9
+X-Spam_bar: /
+X-Spam_report: (-0.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, NUMERIC_HTTP_ADDR=1.242, RCVD_IN_DNSWL_NONE=-0.0001,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -187,24 +81,190 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Daniel Kiper via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org,
- trenchboot-devel@googlegroups.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============2758078588051129283=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gU3VuLCBTZXAgMjIsIDIwMjQgYXQgMDg6MTc6NDhQTSArMDMwMCwgU2VyZ2lpIERteXRydWsg
-d3JvdGU6Cj4gRnJvbTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3JhY2xlLmNvbT4KPgo+
-IFVzZSBtb3JlIG9idmlvdXMgbmFtZXMgd2hpY2ggbWF0Y2ggY29ycmVzcG9uZGluZyBpbnN0cnVj
-dGlvbnM6Cj4gICogZ3J1Yl9tc3JfcmVhZCgpICA9PiBncnViX3JkbXNyKCkKPiAgKiBncnViX21z
-cl93cml0ZSgpID0+IGdydWJfd3Jtc3IoKQo+Cj4gU2lnbmVkLW9mZi1ieTogRGFuaWVsIEtpcGVy
-IDxkYW5pZWwua2lwZXJAb3JhY2xlLmNvbT4KPiBTaWduZWQtb2ZmLWJ5OiBTZXJnaWkgRG15dHJ1
-ayA8c2VyZ2lpLmRteXRydWtAM21kZWIuY29tPgo+IFJldmlld2VkLWJ5OiBSb3NzIFBoaWxpcHNv
-biA8cm9zcy5waGlsaXBzb25Ab3JhY2xlLmNvbT4KClJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIg
-PGRhbmllbC5raXBlckBvcmFjbGUuY29tPgoKRGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRl
-dmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1k
-ZXZlbAo=
+--===============2758078588051129283==
+Content-Type: multipart/alternative; boundary="000000000000f1b6140623930984"
+
+--000000000000f1b6140623930984
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Any feedback on this? I can regenerate and resend the patch if there are
+any conflicts with other updates.
+
+Thanks,
+Andrew
+
+On Sat, Aug 31, 2024 at 10:31=E2=80=AFPM Andrew Hamilton <adhamilt@gmail.co=
+m> wrote:
+
+> Correct incorrect handling of routes being maintained when an
+> associated interface is deleted. Previously the route(s) for an interface
+> being removed were not deleted. This resulted in displaying corrupted
+> output to the console in the following sequence:
+> net_add_addr
+> if0 emu0 192.168.100.2
+> net_ls_routes if0:local 192.168.100.0/24 if0
+> net_del_addr if0
+> net_ls_routes if0:local 192.168.100.0/24 ???
+> ...
+> net_ls_routes
+> if0:local 192.168.100.0/24 ?7?
+> The fields including the question marks above will contain pseudo-random
+> data from the heap which may change over time. In some cases this may
+> have resulted in crashes as well after a route was deleted and attempted
+> to be used in actual network routing operations.
+> With this update, routes mapped to a deleted interface will be deleted.
+>
+> In addition, a test was added for testing the network commands. This
+> test will still run without the net.c change but it will fail.
+> With the net.c change, this test will pass on grub-emu and be
+> skipped for other platforms.
+>
+> Changes since v1:
+>  (Ref:
+> https://lists.gnu.org/archive/html/grub-devel/2024-08/msg00138.html)
+> - Add net_test
+> - Resubmit net.c change due to incorrect patch submission before.
+>
+> Andrew Hamilton (2):
+>   Add a test for the grub-emu environment to test various network
+>     commands such as adding addresses, updating routes, etc.
+>   Correct incorrect handling of routes being maintained when an
+>     associated interface is deleted. Previously the route(s) for an
+>     interface being removed were not deleted. This resulted in
+>     displaying corrupted output to the console in the following
+>     sequence: net_add_addr if0 emu0 192.168.100.2 net_ls_routes
+>     if0:local 192.168.100.0/24 if0 net_del_addr if0 net_ls_routes
+>     if0:local 192.168.100.0/24 ??? ... net_ls_routes if0:local
+>     192.168.100.0/24 ?7? The fields including the question marks above
+>     will contain pseudo-random data from the heap which may change over
+>     time. In some cases this may have resulted in crashes as well after
+>     a route was deleted and attempted to be used in actual network
+>     routing operations. With this update, routes mapped to a deleted
+>     interface will be deleted.
+>
+>  Makefile.util.def   |   6 ++
+>  grub-core/net/net.c |  17 ++++
+>  tests/net_test.in   | 187 ++++++++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 210 insertions(+)
+>  create mode 100644 tests/net_test.in
+>
+> --
+> 2.39.2
+>
+>
+
+--000000000000f1b6140623930984
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">Any feedback on this? I can regenerate and resend the pat=
+ch if there are any conflicts with other updates.</div><div dir=3D"auto"><b=
+r></div><div dir=3D"auto">Thanks,</div><div dir=3D"auto">Andrew</div><div><=
+br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">On Sat,=
+ Aug 31, 2024 at 10:31=E2=80=AFPM Andrew Hamilton &lt;<a href=3D"mailto:adh=
+amilt@gmail.com">adhamilt@gmail.com</a>&gt; wrote:<br></div><blockquote cla=
+ss=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pa=
+dding-left:1ex">Correct incorrect handling of routes being maintained when =
+an<br>
+associated interface is deleted. Previously the route(s) for an interface<b=
+r>
+being removed were not deleted. This resulted in displaying corrupted<br>
+output to the console in the following sequence:<br>
+net_add_addr<br>
+if0 emu0 192.168.100.2<br>
+net_ls_routes if0:local <a href=3D"http://192.168.100.0/24" rel=3D"noreferr=
+er" target=3D"_blank">192.168.100.0/24</a> if0<br>
+net_del_addr if0<br>
+net_ls_routes if0:local <a href=3D"http://192.168.100.0/24" rel=3D"noreferr=
+er" target=3D"_blank">192.168.100.0/24</a> ???<br>
+...<br>
+net_ls_routes<br>
+if0:local <a href=3D"http://192.168.100.0/24" rel=3D"noreferrer" target=3D"=
+_blank">192.168.100.0/24</a> ?7?<br>
+The fields including the question marks above will contain pseudo-random<br=
+>
+data from the heap which may change over time. In some cases this may<br>
+have resulted in crashes as well after a route was deleted and attempted<br=
+>
+to be used in actual network routing operations.<br>
+With this update, routes mapped to a deleted interface will be deleted.<br>
+<br>
+In addition, a test was added for testing the network commands. This<br>
+test will still run without the net.c change but it will fail.<br>
+With the net.c change, this test will pass on grub-emu and be<br>
+skipped for other platforms.<br>
+<br>
+Changes since v1:<br>
+=C2=A0(Ref:<br>
+<a href=3D"https://lists.gnu.org/archive/html/grub-devel/2024-08/msg00138.h=
+tml" rel=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/archive/htm=
+l/grub-devel/2024-08/msg00138.html</a>)<br>
+- Add net_test<br>
+- Resubmit net.c change due to incorrect patch submission before.<br>
+<br>
+Andrew Hamilton (2):<br>
+=C2=A0 Add a test for the grub-emu environment to test various network<br>
+=C2=A0 =C2=A0 commands such as adding addresses, updating routes, etc.<br>
+=C2=A0 Correct incorrect handling of routes being maintained when an<br>
+=C2=A0 =C2=A0 associated interface is deleted. Previously the route(s) for =
+an<br>
+=C2=A0 =C2=A0 interface being removed were not deleted. This resulted in<br=
+>
+=C2=A0 =C2=A0 displaying corrupted output to the console in the following<b=
+r>
+=C2=A0 =C2=A0 sequence: net_add_addr if0 emu0 192.168.100.2 net_ls_routes<b=
+r>
+=C2=A0 =C2=A0 if0:local <a href=3D"http://192.168.100.0/24" rel=3D"noreferr=
+er" target=3D"_blank">192.168.100.0/24</a> if0 net_del_addr if0 net_ls_rout=
+es<br>
+=C2=A0 =C2=A0 if0:local <a href=3D"http://192.168.100.0/24" rel=3D"noreferr=
+er" target=3D"_blank">192.168.100.0/24</a> ??? ... net_ls_routes if0:local<=
+br>
+=C2=A0 =C2=A0 <a href=3D"http://192.168.100.0/24" rel=3D"noreferrer" target=
+=3D"_blank">192.168.100.0/24</a> ?7? The fields including the question mark=
+s above<br>
+=C2=A0 =C2=A0 will contain pseudo-random data from the heap which may chang=
+e over<br>
+=C2=A0 =C2=A0 time. In some cases this may have resulted in crashes as well=
+ after<br>
+=C2=A0 =C2=A0 a route was deleted and attempted to be used in actual networ=
+k<br>
+=C2=A0 =C2=A0 routing operations. With this update, routes mapped to a dele=
+ted<br>
+=C2=A0 =C2=A0 interface will be deleted.<br>
+<br>
+=C2=A0Makefile.util.def=C2=A0 =C2=A0|=C2=A0 =C2=A06 ++<br>
+=C2=A0grub-core/net/net.c |=C2=A0 17 ++++<br>
+=C2=A0tests/<a href=3D"http://net_test.in" rel=3D"noreferrer" target=3D"_bl=
+ank">net_test.in</a>=C2=A0 =C2=A0| 187 ++++++++++++++++++++++++++++++++++++=
+++++++++<br>
+=C2=A03 files changed, 210 insertions(+)<br>
+=C2=A0create mode 100644 tests/<a href=3D"http://net_test.in" rel=3D"norefe=
+rrer" target=3D"_blank">net_test.in</a><br>
+<br>
+-- <br>
+2.39.2<br>
+<br>
+</blockquote></div></div>
+
+--000000000000f1b6140623930984--
+
+
+--===============2758078588051129283==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============2758078588051129283==--
+
