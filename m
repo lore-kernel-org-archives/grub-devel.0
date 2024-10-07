@@ -4,55 +4,56 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2F9B1CFB450
-	for <grub-devel@archiver.kernel.org>; Mon,  7 Oct 2024 18:20:28 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 3A35FCFB453
+	for <grub-devel@archiver.kernel.org>; Mon,  7 Oct 2024 18:20:29 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sxsKd-0006XH-VV; Mon, 07 Oct 2024 14:19:44 -0400
+	id 1sxsKd-0006Pb-7q; Mon, 07 Oct 2024 14:19:43 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1sxsJU-0005VY-Og
- for grub-devel@gnu.org; Mon, 07 Oct 2024 14:18:33 -0400
+ id 1sxsJZ-0005WS-1Q
+ for grub-devel@gnu.org; Mon, 07 Oct 2024 14:18:41 -0400
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1sxsJR-0003cC-Si
- for grub-devel@gnu.org; Mon, 07 Oct 2024 14:18:31 -0400
+ id 1sxsJV-0003cP-I1
+ for grub-devel@gnu.org; Mon, 07 Oct 2024 14:18:36 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1728325109;
+ s=mimecast20190719; t=1728325110;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=BsNfOnKzCGtOrGZl8SHmXokCFIQdhXOh5sxGUINrvAo=;
- b=G5kzhf9uMNwbBcGgYqbMbst73WO9p71+XV2QoFtrUHyikhYFAzzc81oymjOMRC4NP+avfv
- pLshHAZEcPt4qRKk2jz1nEFqg2EZGIudZxFQ8i5tN4tOw/LxXsL+thmvzXjSb6bh/zc5DE
- sUhRP0Z5NzR+t5yLyOmsZhHYVoBRL3U=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ bh=4OqzsAlRwxzpeA77Lgf2u/mh5pSJf2bxcg26VcPhCgw=;
+ b=LToNMMgRcfENanxgr68nb3aBfyzbDchDdvbjB+cqhpxjlIG4LUxU4HUJVQrixItajIDWCa
+ HWihabJ9c5iIF0leNVTdUEnUQ4mpIXFuiRPTZ+OGlyMLqtPPxh6Sd72uC7TNjPoxpnxtwd
+ 7+9IUllQzJnBDNVTupQOZtEU2kEfarg=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-358-TeHcjAOvOIWNMUOwzJGriA-1; Mon,
- 07 Oct 2024 14:18:27 -0400
-X-MC-Unique: TeHcjAOvOIWNMUOwzJGriA-1
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-214-eeY1g_HVOFO9m0I07PfGxw-1; Mon,
+ 07 Oct 2024 14:18:23 -0400
+X-MC-Unique: eeY1g_HVOFO9m0I07PfGxw-1
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com
  (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 19C5A1933172
- for <grub-devel@gnu.org>; Mon,  7 Oct 2024 18:18:27 +0000 (UTC)
+ by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 1D2601944D33
+ for <grub-devel@gnu.org>; Mon,  7 Oct 2024 18:18:22 +0000 (UTC)
 Received: from localhost.localdomain (unknown [10.2.16.252])
  by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
- id 727A4300018D
- for <grub-devel@gnu.org>; Mon,  7 Oct 2024 18:18:26 +0000 (UTC)
+ id 7F2AD300018D
+ for <grub-devel@gnu.org>; Mon,  7 Oct 2024 18:18:21 +0000 (UTC)
 From: Leo Sandoval <lsandova@redhat.com>
 To: grub-devel@gnu.org
-Subject: [PATCH v2 11/17] 00_header.in: Enable pager by default. (#985860)
-Date: Mon,  7 Oct 2024 12:18:02 -0600
-Message-ID: <20241007181808.1407978-12-lsandova@redhat.com>
+Subject: [PATCH v2 06/17] efi/init: Make efi machines load an env block from a
+ variable
+Date: Mon,  7 Oct 2024 12:17:57 -0600
+Message-ID: <20241007181808.1407978-7-lsandova@redhat.com>
 In-Reply-To: <20241007181808.1407978-1-lsandova@redhat.com>
 References: <20241007181808.1407978-1-lsandova@redhat.com>
 MIME-Version: 1.0
@@ -88,15 +89,44 @@ Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
 RnJvbTogUGV0ZXIgSm9uZXMgPHBqb25lc0ByZWRoYXQuY29tPgoKU2lnbmVkLW9mZi1ieTogUGV0
-ZXIgSm9uZXMgPHBqb25lc0ByZWRoYXQuY29tPgotLS0KIHV0aWwvZ3J1Yi5kLzAwX2hlYWRlci5p
-biB8IDIgKysKIDEgZmlsZSBjaGFuZ2VkLCAyIGluc2VydGlvbnMoKykKCmRpZmYgLS1naXQgYS91
-dGlsL2dydWIuZC8wMF9oZWFkZXIuaW4gYi91dGlsL2dydWIuZC8wMF9oZWFkZXIuaW4KaW5kZXgg
-NmEzMTZhNWJhLi5jMmQ4YjA5MzcgMTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi5kLzAwX2hlYWRlci5p
-bgorKysgYi91dGlsL2dydWIuZC8wMF9oZWFkZXIuaW4KQEAgLTQzLDYgKzQzLDggQEAgaWYgWyAi
-eCR7R1JVQl9ERUZBVUxUX0JVVFRPTn0iID0gInhzYXZlZCIgXSA7IHRoZW4gR1JVQl9ERUZBVUxU
-X0JVVFRPTj0nJHtzYXZlZF8KIGlmIFsgIngke0dSVUJfVElNRU9VVF9CVVRUT059IiA9ICJ4IiBd
-IDsgdGhlbiBHUlVCX1RJTUVPVVRfQlVUVE9OPSIkR1JVQl9USU1FT1VUIiA7IGZpCiAKIGNhdCA8
-PCBFT0YKK3NldCBwYWdlcj0xCisKIGlmIFsgLXMgXCRwcmVmaXgvZ3J1YmVudiBdOyB0aGVuCiAg
-IGxvYWRfZW52CiBmaQotLSAKMi40Ni4yCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUu
-b3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+ZXIgSm9uZXMgPHBqb25lc0ByZWRoYXQuY29tPgotLS0KIGdydWItY29yZS9NYWtlZmlsZS5jb3Jl
+LmRlZiB8ICAxICsKIGdydWItY29yZS9rZXJuL2VmaS9pbml0LmMgICB8IDM0ICsrKysrKysrKysr
+KysrKysrKysrKysrKysrKysrKysrKysKIDIgZmlsZXMgY2hhbmdlZCwgMzUgaW5zZXJ0aW9ucygr
+KQoKZGlmZiAtLWdpdCBhL2dydWItY29yZS9NYWtlZmlsZS5jb3JlLmRlZiBiL2dydWItY29yZS9N
+YWtlZmlsZS5jb3JlLmRlZgppbmRleCAxNTcxNDIxZDcuLjBiZmZiZmVhOSAxMDA2NDQKLS0tIGEv
+Z3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVmCisrKyBiL2dydWItY29yZS9NYWtlZmlsZS5jb3Jl
+LmRlZgpAQCAtMjE5LDYgKzIxOSw3IEBAIGtlcm5lbCA9IHsKICAgZWZpID0ga2Vybi9lZmkvYWNw
+aS5jOwogICBlZmkgPSBrZXJuL2VmaS9zYi5jOwogICBlZmkgPSBrZXJuL2xvY2tkb3duLmM7Cisg
+IGVmaSA9IGxpYi9lbnZibGsuYzsKICAgaTM4Nl9jb3JlYm9vdCA9IGtlcm4vaTM4Ni9wYy9hY3Bp
+LmM7CiAgIGkzODZfbXVsdGlib290ID0ga2Vybi9pMzg2L3BjL2FjcGkuYzsKICAgaTM4Nl9jb3Jl
+Ym9vdCA9IGtlcm4vYWNwaS5jOwpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2tlcm4vZWZpL2luaXQu
+YyBiL2dydWItY29yZS9rZXJuL2VmaS9pbml0LmMKaW5kZXggNmM1NGFmNmU3Li5iNTIwMTk3NGEg
+MTAwNjQ0Ci0tLSBhL2dydWItY29yZS9rZXJuL2VmaS9pbml0LmMKKysrIGIvZ3J1Yi1jb3JlL2tl
+cm4vZWZpL2luaXQuYwpAQCAtMjgsOCArMjgsMTEgQEAKICNpbmNsdWRlIDxncnViL2Vudi5oPgog
+I2luY2x1ZGUgPGdydWIvbW0uaD4KICNpbmNsdWRlIDxncnViL2tlcm5lbC5oPgorCiAjaW5jbHVk
+ZSA8Z3J1Yi9zdGFja19wcm90ZWN0b3IuaD4KIAorI2luY2x1ZGUgPGdydWIvbGliL2VudmJsay5o
+PgorCiAjaWZkZWYgR1JVQl9TVEFDS19QUk9URUNUT1IKIAogc3RhdGljIGdydWJfZWZpX2NoYXIx
+Nl90IHN0YWNrX2Noa19mYWlsX21zZ1tdID0KQEAgLTEwMyw2ICsxMDYsMzYgQEAgc3RhY2tfcHJv
+dGVjdG9yX2luaXQgKHZvaWQpCiAKIGdydWJfYWRkcl90IGdydWJfbW9kYmFzZTsKIAorI2RlZmlu
+ZSBHUlVCX0VGSV9HUlVCX1ZBUklBQkxFX0dVSUQgXAorICB7IDB4OTEzNzZhZmYsIDB4Y2JhNiwg
+MHg0MmJlLCBcCisgICAgeyAweDk0LCAweDlkLCAweDA2LCAweGZkLCAweGU4LCAweDExLCAweDI4
+LCAweGU4IH0gXAorICB9CisKKy8qIEhlbHBlciBmb3IgZ3J1Yl9lZmlfZW52X2luaXQgKi8KK3N0
+YXRpYyBpbnQKK3NldF92YXIgKGNvbnN0IGNoYXIgKm5hbWUsIGNvbnN0IGNoYXIgKnZhbHVlLAor
+CSB2b2lkICp3aGl0ZWxpc3QgX19hdHRyaWJ1dGVfXygoX191bnVzZWRfXykpKQoreworICBncnVi
+X2Vudl9zZXQgKG5hbWUsIHZhbHVlKTsKKyAgcmV0dXJuIDA7Cit9CisKK3N0YXRpYyB2b2lkCitn
+cnViX2VmaV9lbnZfaW5pdCAodm9pZCkKK3sKKyAgZ3J1Yl9ndWlkX3QgZWZpX2dydWJfZ3VpZCA9
+IEdSVUJfRUZJX0dSVUJfVkFSSUFCTEVfR1VJRDsKKyAgc3RydWN0IGdydWJfZW52YmxrIGVudmJs
+a19zID0geyBOVUxMLCAwIH07CisgIGdydWJfZW52YmxrX3QgZW52YmxrID0gJmVudmJsa19zOwor
+CisgIGdydWJfZWZpX2dldF92YXJpYWJsZSAoIkdSVUJfRU5WIiwgJmVmaV9ncnViX2d1aWQsICZl
+bnZibGtfcy5zaXplLAorICAgICAgICAgICAgICAgICAgICAgICAgICh2b2lkICoqKSAmZW52Ymxr
+X3MuYnVmKTsKKyAgaWYgKCFlbnZibGtfcy5idWYgfHwgZW52YmxrX3Muc2l6ZSA8IDEpCisgICAg
+cmV0dXJuOworCisgIGdydWJfZW52YmxrX2l0ZXJhdGUgKGVudmJsaywgTlVMTCwgc2V0X3Zhcik7
+CisgIGdydWJfZnJlZSAoZW52YmxrX3MuYnVmKTsKK30KKwogX19hdHRyaWJ1dGVfXyAoKF9fb3B0
+aW1pemVfXyAoIi1mbm8tc3RhY2stcHJvdGVjdG9yIikpKSB2b2lkCiBncnViX2VmaV9pbml0ICh2
+b2lkKQogewpAQCAtMTI4LDYgKzE2MSw3IEBAIGdydWJfZWZpX2luaXQgKHZvaWQpCiAKICAgZ3J1
+Yl9lZmlfc3lzdGVtX3RhYmxlLT5ib290X3NlcnZpY2VzLT5zZXRfd2F0Y2hkb2dfdGltZXIgKDAs
+IDAsIDAsIE5VTEwpOwogCisgIGdydWJfZWZpX2Vudl9pbml0ICgpOwogICBncnViX2VmaWRpc2tf
+aW5pdCAoKTsKIAogICBncnViX2VmaV9yZWdpc3Rlcl9kZWJ1Z19jb21tYW5kcyAoKTsKLS0gCjIu
+NDYuMgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdy
+dWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdu
+dS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
