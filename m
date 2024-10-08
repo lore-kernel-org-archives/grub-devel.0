@@ -4,80 +4,71 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1DE5FCED273
-	for <grub-devel@archiver.kernel.org>; Tue,  8 Oct 2024 06:58:54 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 43B42CED270
+	for <grub-devel@archiver.kernel.org>; Tue,  8 Oct 2024 07:15:47 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1sy4Aw-0006p1-V7; Tue, 08 Oct 2024 02:58:30 -0400
+	id 1sy4RF-0000yd-9I; Tue, 08 Oct 2024 03:15:21 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1sy4Au-0006oe-Tn
- for grub-devel@gnu.org; Tue, 08 Oct 2024 02:58:28 -0400
-Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1sy4RD-0000xc-Kt
+ for grub-devel@gnu.org; Tue, 08 Oct 2024 03:15:19 -0400
+Received: from mail-lj1-x233.google.com ([2a00:1450:4864:20::233])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1sy4As-00075v-BD
- for grub-devel@gnu.org; Tue, 08 Oct 2024 02:58:28 -0400
-Received: by mail-wr1-x432.google.com with SMTP id
- ffacd0b85a97d-37d2d320711so180809f8f.1
- for <grub-devel@gnu.org>; Mon, 07 Oct 2024 23:58:25 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1sy4R9-0000Ut-Uv
+ for grub-devel@gnu.org; Tue, 08 Oct 2024 03:15:18 -0400
+Received: by mail-lj1-x233.google.com with SMTP id
+ 38308e7fff4ca-2fac187eef2so62210781fa.3
+ for <grub-devel@gnu.org>; Tue, 08 Oct 2024 00:15:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=suse.com; s=google; t=1728370704; x=1728975504; darn=gnu.org;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :mime-version:references:message-id:subject:to:from:date:from:to:cc
- :subject:date:message-id:reply-to;
- bh=+UW8+un51BVfnd3v5IEmbloejKgD2M60YKSDNs0z+78=;
- b=VQUi1sJmISACT3UtS4AxMPz462EFSjOlHTx+elvmtEDM66fpCaVaLBag+cZPehkN1F
- elC0l8rRt0ToZiaidKnCkIzwehbf1XQDheMl+oF3vCWSMCh4GjfS12lX7RV8tV2Ttzd0
- 8k0okPqOf4ASZ2QmI+BJTqtP26JhFK8HvblWeQ/ijDPH9Lu6VGsRHRACd2t8VphYb/pq
- xWgje1EzBGz9cT7NlGC8XqJ0VaRtXVHJS+Q1Efl4qrpRoqDeLkSk8J09v/OPhON+H+zX
- wTZN2RklMgMSC5bVpjO8jyDG1YFsRA1YLOCITbSncsQayxhMm58Z4jMzleI1vx1rO8Hs
- gsFQ==
+ d=gmail.com; s=20230601; t=1728371709; x=1728976509; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=SacAR3sBiGy2CyHtcjn3/ULjwn0LOgvFJ5NAEEEAgE8=;
+ b=mTnrEeHRVMsJMOGwQZGTvvgVbgQbIuMxsjsHsGNQa3kdg7jp3qJzKnGRJMqSnFURnl
+ Sdga9JEeun5jNcl9nXFy377e8ztyiEXiLoNB4BMXQc18Rwef6WFvLoyNshIeAAcu54WF
+ s5JwPaeL7Oa+WQvyTz/PxGW8SsoVGhKN0lRAmuj3Zg32Qq15jViUCehyT+L7g0Fq7/g5
+ 5+JPBlUzwuIn4S87mn4vAy/Menw29eMoBh9sy4KHrNA108Z/07LvO/k34LJWwJs2gISK
+ CIy+3U0npKF7s7p/1rImI4rK/TIvHQvsKlLW6Z5T+Gz/m+VfAYdY1E3Raf5UduFsJYs2
+ w4jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1728370704; x=1728975504;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :mime-version:references:message-id:subject:to:from:date
+ d=1e100.net; s=20230601; t=1728371709; x=1728976509;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=+UW8+un51BVfnd3v5IEmbloejKgD2M60YKSDNs0z+78=;
- b=DQew1UF1mQfhfakLyHT+7RlWA/fuaFh0Sf+6TBaC6caS3xetZYMyH1XvEfkmFbGx5O
- C3FmKiMAm6UPVtEMaJzSg13NCJ7GADrfmHFJOOr3ekWlxcZnkhDEVpGwizSmHgUW00BQ
- fmWQJooFjW7vtBVJg6NUCmetBjN5ejsZJHr1Ar7qWI8b2+EDpCcoOr8S/KAK3fdq6f3W
- ny6FApMu8ou3rgLRUzJiY4RaKTVkFKYnNuWua9s26R9g/Nr2WM1gKZPEsPyour6H92XX
- x9icUbBbyKl4+cBlpjjAsA3SflWf0JfQTALimAD+epuP3+3Mep6mPEEN9vxzp0oU3tcP
- Cuvg==
-X-Gm-Message-State: AOJu0Yz92GghnmBqrKOZs1oWTpnNr4fi1K0cVDVbYsXnVxbjk9MNos3z
- Sc4i7/CIfx30BiYRa0okOu7y0UwhbkedA8Uj/z2+eIoT8Vh9R75Yl1vgCy8ypIV5lDssGs2H++e
- J
-X-Google-Smtp-Source: AGHT+IH1cYJ5aQ8tSjaPHhwL4Skl44KDh3SG2/GKdmXI61M0muff/W5uk5rBiei9iaPKZIa2wXQpjA==
-X-Received: by 2002:adf:9c0a:0:b0:374:cee6:c298 with SMTP id
- ffacd0b85a97d-37d293405c3mr1095067f8f.21.1728370703582; 
- Mon, 07 Oct 2024 23:58:23 -0700 (PDT)
-Received: from localhost
- (2001-b011-300c-962a-7e57-58ff-fec7-948b.dynamic-ip6.hinet.net.
- [2001:b011:300c:962a:7e57:58ff:fec7:948b])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-71df0cbd78fsm5480526b3a.4.2024.10.07.23.58.22
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Oct 2024 23:58:22 -0700 (PDT)
-Date: Tue, 8 Oct 2024 14:58:20 +0800
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH v1 33/37] btrfs: grub2-btrfs-06-subvol-mount
-Message-ID: <cn7a4eor2vlzfdiczuuvnpf2hrtjfrjkdhd73aymjudzuoc2qb@re3ks7zlf5bx>
-References: <20241007182110.1408064-1-lsandova@redhat.com>
- <20241007182110.1408064-17-lsandova@redhat.com>
- <CAEaD8JNku64P3enovSC8+MMtzyH93K992kv5vgBB5=wHLUiO_A@mail.gmail.com>
+ bh=SacAR3sBiGy2CyHtcjn3/ULjwn0LOgvFJ5NAEEEAgE8=;
+ b=cU1gA7kU/6nETlIa2eTVQWI5kOyhh7HTgTfqbhLZzSS4Fst9PupYufcL2XGxaNxQjA
+ SfZJu2aBXm6Sungu0EcMfybfDW+RNyNyQwqwHED20w3Ne1cptxYIeXBO5UTVSgzD3Aip
+ sEqBkz5eDR7bV8jpQ054hPvcxgPRGp78+L2TP2FQcl+c6vh/mm+2EF2J7ooYBreqOs9C
+ c42uw0V50zhg5euosukGMkH0cLWRZEKmWvGBp2rwkTxyHtY0j20USFsi4WHtS2t0QlhB
+ ML5/2/nXcrbfpuBoutRCsjL1QUnblH/VTL1FhYc5FhNlTgwv3blLWvhfAepidO4WUISV
+ xnsA==
+X-Gm-Message-State: AOJu0YwET42CmSnQ1BIet1v2Y88jsKpwiaOEGi27lUqBBbCszsHq8Xyn
+ VJS3ajFfI/aNt9aHd8wWPNg9zxIdbL6VHiQ/mStWjSTMiBMsIadbAFjFz9txKCqcdh7b9DSeL42
+ McO+njZQKOQlgSmB5weygnhCfB+1/ZYkH
+X-Google-Smtp-Source: AGHT+IFShJwSWf1e0Y7ZgF0NpY33RZ50ljxzosrZdTwIy1UXZZIiG4iwYrSV39JarH8Fy+CRbdHd5fIR3maPWuxVwQA=
+X-Received: by 2002:a2e:be9e:0:b0:2f9:cf71:363a with SMTP id
+ 38308e7fff4ca-2faf3c721a8mr72279791fa.23.1728371708823; Tue, 08 Oct 2024
+ 00:15:08 -0700 (PDT)
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <CAEaD8JNku64P3enovSC8+MMtzyH93K992kv5vgBB5=wHLUiO_A@mail.gmail.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::432;
- envelope-from=mchang@suse.com; helo=mail-wr1-x432.google.com
+References: <20241007182110.1408064-1-lsandova@redhat.com>
+ <20241007182110.1408064-15-lsandova@redhat.com>
+ <CAEaD8JNG=VJo8wshx_CGz+LCuLadQ2aVVvy2XcqBEQLZr5pwfQ@mail.gmail.com>
+ <kewuiqbt26g6xfv6fe3wtfflpqy7ltwf6akyfj3gwuzykp5b34@25xmdjdxoihf>
+In-Reply-To: <kewuiqbt26g6xfv6fe3wtfflpqy7ltwf6akyfj3gwuzykp5b34@25xmdjdxoihf>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Tue, 8 Oct 2024 10:14:59 +0300
+Message-ID: <CAEaD8JNU7Nzya9b5JN8NTGxRWyV8ZYsv-p9zBX9DaxvacxrVFQ@mail.gmail.com>
+Subject: Re: [PATCH v1 31/37] btrfs: grub2-btrfs-04-grub2-install
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::233;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x233.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -91,320 +82,570 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Michael Chang via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Michael Chang <mchang@suse.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============3704372988518318131=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBPY3QgMDcsIDIwMjQgYXQgMDk6NDA6NDBQTSBHTVQsIFZsYWRpbWlyICdwaGNvZGVy
-JyBTZXJiaW5lbmtvIHdyb3RlOgo+IFdoYXQgZG8geW91IHRyeSB0byBhY2hpZXZlIHdpdGggdGhp
-cyB0aGF0IGNhbid0IGJlIGFjaGlldmVkIHdpdGggdXNpbmcgZnVsbAo+IHBhdGg/IFdlIHNob3Vs
-ZCBhdm9pZCB1c2luZyBoaWRkZW4gc3RhdGUgZm9yIGRpcmVjdG9yeSBwYXJzaW5nLiBTb2xhcmlz
-Cj4gR1JVQiBsZWdhY3kgdXNlZCBpdCBmb3IgWkZTIGFuZCBpdCB3YXMgYSBtZXNzLgoKSWYgYSBw
-YXRoIGlzIHJlbGF0aXZlIHRvIHRoZSBkZWZhdWx0IHN1YnZvbHVtZSwgaXQgY2Fubm90IGFjY2Vz
-cyBmaWxlcwpvdXRzaWRlIG9mIHRoZSBkZWZhdWx0IHN1YnZvbHVtZSB0cmVlLiBUaGlzIHBhdGNo
-IGVuYWJsZXMgYWNjZXNzIHRvCmZpbGVzIGluIG90aGVyIHN1YnZvbHVtZXMgYnkgbW91bnRpbmcg
-dGhlbSB0byBhIHNwZWNpZmljIGRpcmVjdG9yeQoKVGhhbmtzLApNaWNoYWVsCgo+IAo+IExlIGx1
-bi4gNyBvY3QuIDIwMjQsIDIxOjIyLCBMZW8gU2FuZG92YWwgPGxzYW5kb3ZhQHJlZGhhdC5jb20+
-IGEgw6ljcml0IDoKPiAKPiA+IEZyb206IE1pY2hhZWwgQ2hhbmcgPG1jaGFuZ0BzdXNlLmNvbT4K
-PiA+Cj4gPiBTaWduZWQtb2ZmLWJ5OiBNaWNoYWVsIENoYW5nIDxtY2hhbmdAc3VzZS5jb20+Cj4g
-PiBTaWduZWQtb2ZmLWJ5OiBSb2JiaWUgSGFyd29vZCA8cmhhcndvb2RAcmVkaGF0LmNvbT4KPiA+
-IC0tLQo+ID4gIGdydWItY29yZS9mcy9idHJmcy5jICAgICAgICAgICAgfCAxOTUgKysrKysrKysr
-KysrKysrKysrKysrKysrKysrKysrKy0KPiA+ICBncnViLWNvcmUvb3NkZXAvbGludXgvZ2V0cm9v
-dC5jIHwgMTQ4ICsrKysrKysrKysrKysrKysrKysrKysrLQo+ID4gIGluY2x1ZGUvZ3J1Yi9lbXUv
-Z2V0cm9vdC5oICAgICAgfCAgIDUgKwo+ID4gIHV0aWwvZ3J1Yi1pbnN0YWxsLmMgICAgICAgICAg
-ICAgfCAgNDkgKysrKysrKysKPiA+ICA0IGZpbGVzIGNoYW5nZWQsIDM5MiBpbnNlcnRpb25zKCsp
-LCA1IGRlbGV0aW9ucygtKQo+ID4KPiA+IGRpZmYgLS1naXQgYS9ncnViLWNvcmUvZnMvYnRyZnMu
-YyBiL2dydWItY29yZS9mcy9idHJmcy5jCj4gPiBpbmRleCBkNDdmOWFiMDMuLmQ0NGExYzczYiAx
-MDA2NDQKPiA+IC0tLSBhL2dydWItY29yZS9mcy9idHJmcy5jCj4gPiArKysgYi9ncnViLWNvcmUv
-ZnMvYnRyZnMuYwo+ID4gQEAgLTQxLDYgKzQxLDcgQEAKPiA+ICAjaW5jbHVkZSA8Z3J1Yi9jb21t
-YW5kLmg+Cj4gPiAgI2luY2x1ZGUgPGdydWIvZW52Lmg+Cj4gPiAgI2luY2x1ZGUgPGdydWIvZXh0
-Y21kLmg+Cj4gPiArI2luY2x1ZGUgPGdydWIvbGlzdC5oPgo+ID4gICNpbmNsdWRlIDxncnViL2Ny
-eXB0by5oPgo+ID4gICNpbmNsdWRlIDxncnViL2Rpc2tmaWx0ZXIuaD4KPiA+ICAjaW5jbHVkZSA8
-Z3J1Yi9zYWZlbWF0aC5oPgo+ID4gQEAgLTI2Niw2ICsyNjcsMTIgQEAgc3RhdGljIGdydWJfZXJy
-X3QKPiA+ICBncnViX2J0cmZzX3JlYWRfbG9naWNhbCAoc3RydWN0IGdydWJfYnRyZnNfZGF0YSAq
-ZGF0YSwKPiA+ICAgICAgICAgICAgICAgICAgICAgICAgICBncnViX2Rpc2tfYWRkcl90IGFkZHIs
-IHZvaWQgKmJ1ZiwgZ3J1Yl9zaXplX3QKPiA+IHNpemUsCj4gPiAgICAgICAgICAgICAgICAgICAg
-ICAgICAgaW50IHJlY3Vyc2lvbl9kZXB0aCk7Cj4gPiArc3RhdGljIGdydWJfZXJyX3QKPiA+ICtn
-ZXRfcm9vdCAoc3RydWN0IGdydWJfYnRyZnNfZGF0YSAqZGF0YSwgc3RydWN0IGdydWJfYnRyZnNf
-a2V5ICprZXksCj4gPiArICAgICAgICAgZ3J1Yl91aW50NjRfdCAqdHJlZSwgZ3J1Yl91aW50OF90
-ICp0eXBlKTsKPiA+ICsKPiA+ICtncnViX3VpbnQ2NF90Cj4gPiArZmluZF9tdGFiX3N1YnZvbF90
-cmVlIChjb25zdCBjaGFyICpwYXRoLCBjaGFyICoqcGF0aF9pbl9zdWJ2b2wpOwo+ID4KPiA+ICBz
-dGF0aWMgZ3J1Yl9lcnJfdAo+ID4gIHJlYWRfc2Jsb2NrIChncnViX2Rpc2tfdCBkaXNrLCBzdHJ1
-Y3QgZ3J1Yl9idHJmc19zdXBlcmJsb2NrICpzYikKPiA+IEBAIC0xMzAyLDkgKzEzMDksMjYgQEAg
-bG9va3VwX3Jvb3RfYnlfbmFtZShzdHJ1Y3QgZ3J1Yl9idHJmc19kYXRhICpkYXRhLAo+ID4gY29u
-c3QgY2hhciAqcGF0aCkKPiA+ICAgIGdydWJfZXJyX3QgZXJyOwo+ID4gICAgZ3J1Yl91aW50NjRf
-dCB0cmVlID0gMDsKPiA+ICAgIGdydWJfdWludDhfdCB0eXBlOwo+ID4gKyAgZ3J1Yl91aW50NjRf
-dCBzYXZlZF90cmVlOwo+ID4gICAgc3RydWN0IGdydWJfYnRyZnNfa2V5IGtleTsKPiA+Cj4gPiAr
-ICBpZiAocGF0aFswXSA9PSAnXDAnKQo+ID4gKyAgICB7Cj4gPiArICAgICAgZGF0YS0+ZnNfdHJl
-ZSA9IDA7Cj4gPiArICAgICAgcmV0dXJuIEdSVUJfRVJSX05PTkU7Cj4gPiArICAgIH0KPiA+ICsK
-PiA+ICsgIGVyciA9IGdldF9yb290IChkYXRhLCAma2V5LCAmdHJlZSwgJnR5cGUpOwo+ID4gKyAg
-aWYgKGVycikKPiA+ICsgICAgcmV0dXJuIGVycjsKPiA+ICsKPiA+ICsgIHNhdmVkX3RyZWUgPSBk
-YXRhLT5mc190cmVlOwo+ID4gKyAgZGF0YS0+ZnNfdHJlZSA9IHRyZWU7Cj4gPiArCj4gPiAgICBl
-cnIgPSBmaW5kX3BhdGggKGRhdGEsIHBhdGgsICZrZXksICZ0cmVlLCAmdHlwZSk7Cj4gPiArCj4g
-PiArICBkYXRhLT5mc190cmVlID0gc2F2ZWRfdHJlZTsKPiA+ICsKPiA+ICAgIGlmIChlcnIpCj4g
-PiAgICAgICAgcmV0dXJuIGdydWJfZXJyb3IoR1JVQl9FUlJfRklMRV9OT1RfRk9VTkQsICJjb3Vs
-ZG4ndCBsb2NhdGUgJXNcbiIsCj4gPiBwYXRoKTsKPiA+Cj4gPiBAQCAtMjMxNiwxMSArMjM0MCwy
-MCBAQCBncnViX2J0cmZzX2RpciAoZ3J1Yl9kZXZpY2VfdCBkZXZpY2UsIGNvbnN0IGNoYXIKPiA+
-ICpwYXRoLAo+ID4gICAgZ3J1Yl91aW50NjRfdCB0cmVlOwo+ID4gICAgZ3J1Yl91aW50OF90IHR5
-cGU7Cj4gPiAgICBncnViX3NpemVfdCBlc3Rfc2l6ZSA9IDA7Cj4gPiArICBjaGFyICpuZXdfcGF0
-aCA9IE5VTEw7Cj4gPgo+ID4gICAgaWYgKCFkYXRhKQo+ID4gICAgICByZXR1cm4gZ3J1Yl9lcnJu
-bzsKPiA+Cj4gPiAtICBlcnIgPSBmaW5kX3BhdGggKGRhdGEsIHBhdGgsICZrZXlfaW4sICZ0cmVl
-LCAmdHlwZSk7Cj4gPiArICB0cmVlID0gZmluZF9tdGFiX3N1YnZvbF90cmVlIChwYXRoLCAmbmV3
-X3BhdGgpOwo+ID4gKwo+ID4gKyAgaWYgKHRyZWUpCj4gPiArICAgIGRhdGEtPmZzX3RyZWUgPSB0
-cmVlOwo+ID4gKwo+ID4gKyAgZXJyID0gZmluZF9wYXRoIChkYXRhLCBuZXdfcGF0aCA/IG5ld19w
-YXRoIDogcGF0aCwgJmtleV9pbiwgJnRyZWUsCj4gPiAmdHlwZSk7Cj4gPiArICBpZiAobmV3X3Bh
-dGgpCj4gPiArICAgIGdydWJfZnJlZSAobmV3X3BhdGgpOwo+ID4gKwo+ID4gICAgaWYgKGVycikK
-PiA+ICAgICAgewo+ID4gICAgICAgIGdydWJfYnRyZnNfdW5tb3VudCAoZGF0YSk7Cj4gPiBAQCAt
-MjQ0NywxMSArMjQ4MCwyMSBAQCBncnViX2J0cmZzX29wZW4gKHN0cnVjdCBncnViX2ZpbGUgKmZp
-bGUsIGNvbnN0Cj4gPiBjaGFyICpuYW1lKQo+ID4gICAgc3RydWN0IGdydWJfYnRyZnNfaW5vZGUg
-aW5vZGU7Cj4gPiAgICBncnViX3VpbnQ4X3QgdHlwZTsKPiA+ICAgIHN0cnVjdCBncnViX2J0cmZz
-X2tleSBrZXlfaW47Cj4gPiArICBncnViX3VpbnQ2NF90IHRyZWU7Cj4gPiArICBjaGFyICpuZXdf
-cGF0aCA9IE5VTEw7Cj4gPgo+ID4gICAgaWYgKCFkYXRhKQo+ID4gICAgICByZXR1cm4gZ3J1Yl9l
-cnJubzsKPiA+Cj4gPiAtICBlcnIgPSBmaW5kX3BhdGggKGRhdGEsIG5hbWUsICZrZXlfaW4sICZk
-YXRhLT50cmVlLCAmdHlwZSk7Cj4gPiArICB0cmVlID0gZmluZF9tdGFiX3N1YnZvbF90cmVlIChu
-YW1lLCAmbmV3X3BhdGgpOwo+ID4gKwo+ID4gKyAgaWYgKHRyZWUpCj4gPiArICAgIGRhdGEtPmZz
-X3RyZWUgPSB0cmVlOwo+ID4gKwo+ID4gKyAgZXJyID0gZmluZF9wYXRoIChkYXRhLCBuZXdfcGF0
-aCA/IG5ld19wYXRoIDogbmFtZSwgJmtleV9pbiwKPiA+ICZkYXRhLT50cmVlLCAmdHlwZSk7Cj4g
-PiArICBpZiAobmV3X3BhdGgpCj4gPiArICAgIGdydWJfZnJlZSAobmV3X3BhdGgpOwo+ID4gKwo+
-ID4gICAgaWYgKGVycikKPiA+ICAgICAgewo+ID4gICAgICAgIGdydWJfYnRyZnNfdW5tb3VudCAo
-ZGF0YSk7Cj4gPiBAQCAtMjY4Niw2ICsyNzI5LDE1MCBAQCBncnViX2NtZF9idHJmc19pbmZvIChn
-cnViX2NvbW1hbmRfdCBjbWQKPiA+IF9fYXR0cmlidXRlX18gKCh1bnVzZWQpKSwgaW50IGFyZ2Ms
-Cj4gPiAgICByZXR1cm4gMDsKPiA+ICB9Cj4gPgo+ID4gK3N0cnVjdCBncnViX2J0cmZzX210YWIK
-PiA+ICt7Cj4gPiArICBzdHJ1Y3QgZ3J1Yl9idHJmc19tdGFiICpuZXh0Owo+ID4gKyAgc3RydWN0
-IGdydWJfYnRyZnNfbXRhYiAqKnByZXY7Cj4gPiArICBjaGFyICpwYXRoOwo+ID4gKyAgY2hhciAq
-c3Vidm9sOwo+ID4gKyAgZ3J1Yl91aW50NjRfdCB0cmVlOwo+ID4gK307Cj4gPiArCj4gPiArdHlw
-ZWRlZiBzdHJ1Y3QgZ3J1Yl9idHJmc19tdGFiKiBncnViX2J0cmZzX210YWJfdDsKPiA+ICsKPiA+
-ICtzdGF0aWMgc3RydWN0IGdydWJfYnRyZnNfbXRhYiAqYnRyZnNfbXRhYjsKPiA+ICsKPiA+ICsj
-ZGVmaW5lIEZPUl9HUlVCX01UQUIodmFyKSBGT1JfTElTVF9FTEVNRU5UUyAodmFyLCBidHJmc19t
-dGFiKQo+ID4gKyNkZWZpbmUgRk9SX0dSVUJfTVRBQl9TQUZFKHZhciwgbmV4dCkgRk9SX0xJU1Rf
-RUxFTUVOVFNfU0FGRSgodmFyKSwKPiA+IChuZXh0KSwgYnRyZnNfbXRhYikKPiA+ICsKPiA+ICtz
-dGF0aWMgdm9pZAo+ID4gK2FkZF9tb3VudHBvaW50IChjb25zdCBjaGFyICpwYXRoLCBjb25zdCBj
-aGFyICpzdWJ2b2wsIGdydWJfdWludDY0X3QgdHJlZSkKPiA+ICt7Cj4gPiArICBncnViX2J0cmZz
-X210YWJfdCBtID0gZ3J1Yl9tYWxsb2MgKHNpemVvZiAoKm0pKTsKPiA+ICsKPiA+ICsgIG0tPnBh
-dGggPSBncnViX3N0cmR1cCAocGF0aCk7Cj4gPiArICBtLT5zdWJ2b2wgPSBncnViX3N0cmR1cCAo
-c3Vidm9sKTsKPiA+ICsgIG0tPnRyZWUgPSB0cmVlOwo+ID4gKyAgZ3J1Yl9saXN0X3B1c2ggKEdS
-VUJfQVNfTElTVF9QICgmYnRyZnNfbXRhYiksIEdSVUJfQVNfTElTVCAobSkpOwo+ID4gK30KPiA+
-ICsKPiA+ICtzdGF0aWMgZ3J1Yl9lcnJfdAo+ID4gK2dydWJfY21kX2J0cmZzX21vdW50X3N1YnZv
-bCAoZ3J1Yl9jb21tYW5kX3QgY21kIF9fYXR0cmlidXRlX18gKCh1bnVzZWQpKSwKPiA+IGludCBh
-cmdjLAo+ID4gKyAgICAgICAgICAgICAgICAgICAgY2hhciAqKmFyZ3YpCj4gPiArewo+ID4gKyAg
-Y2hhciAqZGV2bmFtZSwgKmRpcm5hbWUsICpzdWJ2b2w7Cj4gPiArICBzdHJ1Y3QgZ3J1Yl9idHJm
-c19rZXkga2V5X2luOwo+ID4gKyAgZ3J1Yl91aW50OF90IHR5cGU7Cj4gPiArICBncnViX3VpbnQ2
-NF90IHRyZWU7Cj4gPiArICBncnViX3VpbnQ2NF90IHNhdmVkX3RyZWU7Cj4gPiArICBncnViX2Vy
-cl90IGVycjsKPiA+ICsgIHN0cnVjdCBncnViX2J0cmZzX2RhdGEgKmRhdGEgPSBOVUxMOwo+ID4g
-KyAgZ3J1Yl9kZXZpY2VfdCBkZXYgPSBOVUxMOwo+ID4gKwo+ID4gKyAgaWYgKGFyZ2MgPCAzKQo+
-ID4gKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX0FSR1VNRU5ULCAicmVxdWly
-ZWQgPGRldj4gPGRpcj4gYW5kCj4gPiA8c3Vidm9sPiIpOwo+ID4gKwo+ID4gKyAgZGV2bmFtZSA9
-IGdydWJfZmlsZV9nZXRfZGV2aWNlX25hbWUoYXJndlswXSk7Cj4gPiArICBkZXYgPSBncnViX2Rl
-dmljZV9vcGVuIChkZXZuYW1lKTsKPiA+ICsgIGdydWJfZnJlZSAoZGV2bmFtZSk7Cj4gPiArCj4g
-PiArICBpZiAoIWRldikKPiA+ICsgICAgewo+ID4gKyAgICAgIGVyciA9IGdydWJfZXJybm87Cj4g
-PiArICAgICAgZ290byBlcnJfb3V0Owo+ID4gKyAgICB9Cj4gPiArCj4gPiArICBkaXJuYW1lID0g
-YXJndlsxXTsKPiA+ICsgIHN1YnZvbCA9IGFyZ3ZbMl07Cj4gPiArCj4gPiArICBkYXRhID0gZ3J1
-Yl9idHJmc19tb3VudCAoZGV2KTsKPiA+ICsgIGlmICghZGF0YSkKPiA+ICsgICAgewo+ID4gKyAg
-ICAgIGVyciA9IGdydWJfZXJybm87Cj4gPiArICAgICAgZ290byBlcnJfb3V0Owo+ID4gKyAgICB9
-Cj4gPiArCj4gPiArICBlcnIgPSBmaW5kX3BhdGggKGRhdGEsIGRpcm5hbWUsICZrZXlfaW4sICZ0
-cmVlLCAmdHlwZSk7Cj4gPiArICBpZiAoZXJyKQo+ID4gKyAgICBnb3RvIGVycl9vdXQ7Cj4gPiAr
-Cj4gPiArICBpZiAodHlwZSAhPSAgR1JVQl9CVFJGU19ESVJfSVRFTV9UWVBFX0RJUkVDVE9SWSkK
-PiA+ICsgICAgewo+ID4gKyAgICAgIGVyciA9IGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9GSUxF
-X1RZUEUsIE5fKCJub3QgYSBkaXJlY3RvcnkiKSk7Cj4gPiArICAgICAgZ290byBlcnJfb3V0Owo+
-ID4gKyAgICB9Cj4gPiArCj4gPiArICBlcnIgPSBnZXRfcm9vdCAoZGF0YSwgJmtleV9pbiwgJnRy
-ZWUsICZ0eXBlKTsKPiA+ICsKPiA+ICsgIGlmIChlcnIpCj4gPiArICAgIGdvdG8gZXJyX291dDsK
-PiA+ICsKPiA+ICsgIHNhdmVkX3RyZWUgPSBkYXRhLT5mc190cmVlOwo+ID4gKyAgZGF0YS0+ZnNf
-dHJlZSA9IHRyZWU7Cj4gPiArICBlcnIgPSBmaW5kX3BhdGggKGRhdGEsIHN1YnZvbCwgJmtleV9p
-biwgJnRyZWUsICZ0eXBlKTsKPiA+ICsgIGRhdGEtPmZzX3RyZWUgPSBzYXZlZF90cmVlOwo+ID4g
-Kwo+ID4gKyAgaWYgKGVycikKPiA+ICsgICAgZ290byBlcnJfb3V0Owo+ID4gKwo+ID4gKyAgaWYg
-KGtleV9pbi5vYmplY3RfaWQgIT0gZ3J1Yl9jcHVfdG9fbGU2NF9jb21waWxlX3RpbWUKPiA+IChH
-UlVCX0JUUkZTX09CSkVDVF9JRF9DSFVOSykgfHwgdHJlZSA9PSAwKQo+ID4gKyAgICB7Cj4gPiAr
-ICAgICAgZXJyID0gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX0ZJTEVfVFlQRSwgIiVzOiBub3Qg
-YSBzdWJ2b2x1bWVcbiIsCj4gPiBzdWJ2b2wpOwo+ID4gKyAgICAgIGdvdG8gZXJyX291dDsKPiA+
-ICsgICAgfQo+ID4gKwo+ID4gKyAgZ3J1Yl9idHJmc191bm1vdW50IChkYXRhKTsKPiA+ICsgIGdy
-dWJfZGV2aWNlX2Nsb3NlIChkZXYpOwo+ID4gKyAgYWRkX21vdW50cG9pbnQgKGRpcm5hbWUsIHN1
-YnZvbCwgdHJlZSk7Cj4gPiArCj4gPiArICByZXR1cm4gR1JVQl9FUlJfTk9ORTsKPiA+ICsKPiA+
-ICtlcnJfb3V0Ogo+ID4gKwo+ID4gKyAgaWYgKGRhdGEpCj4gPiArICAgIGdydWJfYnRyZnNfdW5t
-b3VudCAoZGF0YSk7Cj4gPiArCj4gPiArICBpZiAoZGV2KQo+ID4gKyAgICBncnViX2RldmljZV9j
-bG9zZSAoZGV2KTsKPiA+ICsKPiA+ICsgIHJldHVybiBlcnI7Cj4gPiArfQo+ID4gKwo+ID4gK2dy
-dWJfdWludDY0X3QKPiA+ICtmaW5kX210YWJfc3Vidm9sX3RyZWUgKGNvbnN0IGNoYXIgKnBhdGgs
-IGNoYXIgKipwYXRoX2luX3N1YnZvbCkKPiA+ICt7Cj4gPiArICBncnViX2J0cmZzX210YWJfdCBt
-LCBjbTsKPiA+ICsgIGdydWJfdWludDY0X3QgdHJlZTsKPiA+ICsKPiA+ICsgIGlmICghcGF0aCB8
-fCAhcGF0aF9pbl9zdWJ2b2wpCj4gPiArICAgIHJldHVybiAwOwo+ID4gKwo+ID4gKyAgKnBhdGhf
-aW5fc3Vidm9sID0gTlVMTDsKPiA+ICsgIHRyZWUgPSAwOwo+ID4gKyAgY20gPSBOVUxMOwo+ID4g
-Kwo+ID4gKyAgRk9SX0dSVUJfTVRBQiAobSkKPiA+ICsgICAgewo+ID4gKyAgICAgIGlmIChncnVi
-X3N0cm5jbXAgKHBhdGgsIG0tPnBhdGgsIGdydWJfc3RybGVuIChtLT5wYXRoKSkgPT0gMCkKPiA+
-ICsgICAgICAgewo+ID4gKyAgICAgICAgIGlmICghY20pCj4gPiArICAgICAgICAgICBjbSA9IG07
-Cj4gPiArICAgICAgICAgZWxzZQo+ID4gKyAgICAgICAgICAgaWYgKGdydWJfc3RyY21wIChtLT5w
-YXRoLCBjbS0+cGF0aCkgPiAwKQo+ID4gKyAgICAgICAgICAgICBjbSA9IG07Cj4gPiArICAgICAg
-IH0KPiA+ICsgICAgfQo+ID4gKwo+ID4gKyAgaWYgKGNtKQo+ID4gKyAgICB7Cj4gPiArICAgICAg
-Y29uc3QgY2hhciAqcyA9IHBhdGggKyBncnViX3N0cmxlbiAoY20tPnBhdGgpOwo+ID4gKyAgICAg
-ICpwYXRoX2luX3N1YnZvbCA9IChzWzBdID09ICdcMCcpID8gZ3J1Yl9zdHJkdXAgKCIvIikgOiBn
-cnViX3N0cmR1cAo+ID4gKHMpOwo+ID4gKyAgICAgIHRyZWUgPSBjbS0+dHJlZTsKPiA+ICsgICAg
-fQo+ID4gKwo+ID4gKyAgcmV0dXJuIHRyZWU7Cj4gPiArfQo+ID4gKwo+ID4gIHN0YXRpYyBncnVi
-X2Vycl90Cj4gPiAgZ2V0X2ZzX3Jvb3Qoc3RydWN0IGdydWJfYnRyZnNfZGF0YSAqZGF0YSwgZ3J1
-Yl91aW50NjRfdCB0cmVlLAo+ID4gICAgICAgICAgICAgIGdydWJfdWludDY0X3Qgb2JqZWN0aWQs
-IGdydWJfdWludDY0X3Qgb2Zmc2V0LAo+ID4gQEAgLTI4OTIsNiArMzA3OSw3IEBAIHN0YXRpYyBz
-dHJ1Y3QgZ3J1Yl9mcyBncnViX2J0cmZzX2ZzID0gewo+ID4gIH07Cj4gPgo+ID4gIHN0YXRpYyBn
-cnViX2NvbW1hbmRfdCBjbWRfaW5mbzsKPiA+ICtzdGF0aWMgZ3J1Yl9jb21tYW5kX3QgY21kX21v
-dW50X3N1YnZvbDsKPiA+ICBzdGF0aWMgZ3J1Yl9leHRjbWRfdCBjbWRfbGlzdF9zdWJ2b2xzOwo+
-ID4KPiA+ICBzdGF0aWMgY2hhciAqCj4gPiBAQCAtMjk1NSw2ICszMTQzLDkgQEAgR1JVQl9NT0Rf
-SU5JVCAoYnRyZnMpCj4gPiAgICBjbWRfaW5mbyA9IGdydWJfcmVnaXN0ZXJfY29tbWFuZCgiYnRy
-ZnMtaW5mbyIsIGdydWJfY21kX2J0cmZzX2luZm8sCj4gPiAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICJERVZJQ0UiLAo+ID4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAiUHJpbnQgQnRyRlMgaW5mbyBhYm91dCBERVZJQ0UuIik7Cj4gPiArICBjbWRfbW91bnRf
-c3Vidm9sID0gZ3J1Yl9yZWdpc3Rlcl9jb21tYW5kKCJidHJmcy1tb3VudC1zdWJ2b2wiLAo+ID4g
-Z3J1Yl9jbWRfYnRyZnNfbW91bnRfc3Vidm9sLAo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAiREVWSUNFIERJUkVDVE9SWSBTVUJWT0wiLAo+ID4gKyAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAiU2V0IGJ0cmZzIERFVklDRSB0aGUgRElSRUNUT1JZIGEKPiA+
-IG1vdW50cG9pbnQgb2YgU1VCVk9MLiIpOwo+ID4gICAgY21kX2xpc3Rfc3Vidm9scyA9IGdydWJf
-cmVnaXN0ZXJfZXh0Y21kKCJidHJmcy1saXN0LXN1YnZvbHMiLAo+ID4gICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICBncnViX2NtZF9idHJmc19saXN0X3N1YnZvbHMsIDAs
-Cj4gPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJbLXB8LW5dIFst
-byB2YXJdIERFVklDRSIsCj4gPiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL29zZGVwL2xpbnV4L2dl
-dHJvb3QuYwo+ID4gYi9ncnViLWNvcmUvb3NkZXAvbGludXgvZ2V0cm9vdC5jCj4gPiBpbmRleCA3
-YzI5YjM1MjMuLjc0YTQ4YzAzMCAxMDA2NDQKPiA+IC0tLSBhL2dydWItY29yZS9vc2RlcC9saW51
-eC9nZXRyb290LmMKPiA+ICsrKyBiL2dydWItY29yZS9vc2RlcC9saW51eC9nZXRyb290LmMKPiA+
-IEBAIC0xMDMsNiArMTAzLDE0IEBAIHN0cnVjdCBidHJmc19pb2N0bF9zZWFyY2hfa2V5Cj4gPiAg
-ICBncnViX3VpbnQzMl90IHVudXNlZFs5XTsKPiA+ICB9Owo+ID4KPiA+ICtzdHJ1Y3QgYnRyZnNf
-aW9jdGxfc2VhcmNoX2hlYWRlciB7Cj4gPiArICBncnViX3VpbnQ2NF90IHRyYW5zaWQ7Cj4gPiAr
-ICBncnViX3VpbnQ2NF90IG9iamVjdGlkOwo+ID4gKyAgZ3J1Yl91aW50NjRfdCBvZmZzZXQ7Cj4g
-PiArICBncnViX3VpbnQzMl90IHR5cGU7Cj4gPiArICBncnViX3VpbnQzMl90IGxlbjsKPiA+ICt9
-Owo+ID4gKwo+ID4gIHN0cnVjdCBidHJmc19pb2N0bF9zZWFyY2hfYXJncyB7Cj4gPiAgICBzdHJ1
-Y3QgYnRyZnNfaW9jdGxfc2VhcmNoX2tleSBrZXk7Cj4gPiAgICBncnViX3VpbnQ2NF90IGJ1Zlso
-NDA5NiAtIHNpemVvZihzdHJ1Y3QgYnRyZnNfaW9jdGxfc2VhcmNoX2tleSkpCj4gPiBAQCAtMzc1
-LDYgKzM4MywxMDkgQEAgZ2V0X2J0cmZzX2ZzX3ByZWZpeCAoY29uc3QgY2hhciAqbW91bnRfcGF0
-aCkKPiA+Cj4gPiAgaW50IHVzZV9yZWxhdGl2ZV9wYXRoX29uX2J0cmZzID0gMDsKPiA+Cj4gPiAr
-c3RhdGljIGNoYXIgKgo+ID4gK2dldF9idHJmc19zdWJ2b2wgKGNvbnN0IGNoYXIgKnBhdGgpCj4g
-PiArewo+ID4gKyAgc3RydWN0IGJ0cmZzX2lvY3RsX2lub19sb29rdXBfYXJncyBhcmdzOwo+ID4g
-KyAgZ3J1Yl91aW50NjRfdCB0cmVlX2lkOwo+ID4gKyAgaW50IGZkID0gLTE7Cj4gPiArICBjaGFy
-ICpyZXQgPSBOVUxMOwo+ID4gKwo+ID4gKyAgZmQgPSBvcGVuIChwYXRoLCBPX1JET05MWSk7Cj4g
-PiArCj4gPiArICBpZiAoZmQgPCAwKQo+ID4gKyAgICByZXR1cm4gTlVMTDsKPiA+ICsKPiA+ICsg
-IG1lbXNldCAoJmFyZ3MsIDAsIHNpemVvZihhcmdzKSk7Cj4gPiArICBhcmdzLm9iamVjdGlkID0g
-R1JVQl9CVFJGU19UUkVFX1JPT1RfT0JKRUNUSUQ7Cj4gPiArCj4gPiArICBpZiAoaW9jdGwgKGZk
-LCBCVFJGU19JT0NfSU5PX0xPT0tVUCwgJmFyZ3MpIDwgMCkKPiA+ICsgICAgZ290byBlcnJvcjsK
-PiA+ICsKPiA+ICsgIHRyZWVfaWQgPSBhcmdzLnRyZWVpZDsKPiA+ICsKPiA+ICsgIHdoaWxlICh0
-cmVlX2lkICE9IEdSVUJfQlRSRlNfUk9PVF9WT0xfT0JKRUNUSUQpCj4gPiArICAgIHsKPiA+ICsg
-ICAgICBzdHJ1Y3QgYnRyZnNfaW9jdGxfc2VhcmNoX2FyZ3Mgc2FyZ3M7Cj4gPiArICAgICAgc3Ry
-dWN0IGdydWJfYnRyZnNfcm9vdF9iYWNrcmVmICpicjsKPiA+ICsgICAgICBzdHJ1Y3QgYnRyZnNf
-aW9jdGxfc2VhcmNoX2hlYWRlciAqc2VhcmNoX2hlYWRlcjsKPiA+ICsgICAgICBjaGFyICpvbGQ7
-Cj4gPiArICAgICAgZ3J1Yl91aW50MTZfdCBsZW47Cj4gPiArICAgICAgZ3J1Yl91aW50NjRfdCBp
-bm9kZV9pZDsKPiA+ICsKPiA+ICsgICAgICBtZW1zZXQgKCZzYXJncywgMCwgc2l6ZW9mKHNhcmdz
-KSk7Cj4gPiArCj4gPiArICAgICAgc2FyZ3Mua2V5LnRyZWVfaWQgPSAxOwo+ID4gKyAgICAgIHNh
-cmdzLmtleS5taW5fb2JqZWN0aWQgPSB0cmVlX2lkOwo+ID4gKyAgICAgIHNhcmdzLmtleS5tYXhf
-b2JqZWN0aWQgPSB0cmVlX2lkOwo+ID4gKwo+ID4gKyAgICAgIHNhcmdzLmtleS5taW5fb2Zmc2V0
-ID0gMDsKPiA+ICsgICAgICBzYXJncy5rZXkubWF4X29mZnNldCA9IH4wVUxMOwo+ID4gKyAgICAg
-IHNhcmdzLmtleS5taW5fdHJhbnNpZCA9IDA7Cj4gPiArICAgICAgc2FyZ3Mua2V5Lm1heF90cmFu
-c2lkID0gfjBVTEw7Cj4gPiArICAgICAgc2FyZ3Mua2V5Lm1pbl90eXBlID0gR1JVQl9CVFJGU19J
-VEVNX1RZUEVfUk9PVF9CQUNLUkVGOwo+ID4gKyAgICAgIHNhcmdzLmtleS5tYXhfdHlwZSA9IEdS
-VUJfQlRSRlNfSVRFTV9UWVBFX1JPT1RfQkFDS1JFRjsKPiA+ICsKPiA+ICsgICAgICBzYXJncy5r
-ZXkubnJfaXRlbXMgPSAxOwo+ID4gKwo+ID4gKyAgICAgIGlmIChpb2N0bCAoZmQsIEJUUkZTX0lP
-Q19UUkVFX1NFQVJDSCwgJnNhcmdzKSA8IDApCj4gPiArICAgICAgIGdvdG8gZXJyb3I7Cj4gPiAr
-Cj4gPiArICAgICAgaWYgKHNhcmdzLmtleS5ucl9pdGVtcyA9PSAwKQo+ID4gKyAgICAgICBnb3Rv
-IGVycm9yOwo+ID4gKwo+ID4gKyAgICAgIHNlYXJjaF9oZWFkZXIgPSAoc3RydWN0IGJ0cmZzX2lv
-Y3RsX3NlYXJjaF9oZWFkZXIgKilzYXJncy5idWY7Cj4gPiArICAgICAgYnIgPSAoc3RydWN0IGdy
-dWJfYnRyZnNfcm9vdF9iYWNrcmVmICopIChzZWFyY2hfaGVhZGVyICsgMSk7Cj4gPiArCj4gPiAr
-ICAgICAgbGVuID0gZ3J1Yl9sZV90b19jcHUxNiAoYnItPm4pOwo+ID4gKyAgICAgIGlub2RlX2lk
-ID0gZ3J1Yl9sZV90b19jcHU2NCAoYnItPmlub2RlX2lkKTsKPiA+ICsgICAgICB0cmVlX2lkID0g
-c2VhcmNoX2hlYWRlci0+b2Zmc2V0Owo+ID4gKwo+ID4gKyAgICAgIG9sZCA9IHJldDsKPiA+ICsg
-ICAgICByZXQgPSBtYWxsb2MgKGxlbiArIDEpOwo+ID4gKyAgICAgIG1lbWNweSAocmV0LCBici0+
-bmFtZSwgbGVuKTsKPiA+ICsgICAgICByZXRbbGVuXSA9ICdcMCc7Cj4gPiArCj4gPiArICAgICAg
-aWYgKGlub2RlX2lkICE9IEdSVUJfQlRSRlNfVFJFRV9ST09UX09CSkVDVElEKQo+ID4gKyAgICAg
-ICB7Cj4gPiArICAgICAgICAgY2hhciAqczsKPiA+ICsKPiA+ICsgICAgICAgICBtZW1zZXQoJmFy
-Z3MsIDAsIHNpemVvZihhcmdzKSk7Cj4gPiArICAgICAgICAgYXJncy50cmVlaWQgPSBzZWFyY2hf
-aGVhZGVyLT5vZmZzZXQ7Cj4gPiArICAgICAgICAgYXJncy5vYmplY3RpZCA9IGlub2RlX2lkOwo+
-ID4gKwo+ID4gKyAgICAgICAgIGlmIChpb2N0bCAoZmQsIEJUUkZTX0lPQ19JTk9fTE9PS1VQLCAm
-YXJncykgPCAwKQo+ID4gKyAgICAgICAgICAgZ290byBlcnJvcjsKPiA+ICsKPiA+ICsgICAgICAg
-ICBzID0geGFzcHJpbnRmICgiJXMlcyIsIGFyZ3MubmFtZSwgcmV0KTsKPiA+ICsgICAgICAgICBm
-cmVlIChyZXQpOwo+ID4gKyAgICAgICAgIHJldCA9IHM7Cj4gPiArICAgICAgIH0KPiA+ICsKPiA+
-ICsgICAgICBpZiAob2xkKQo+ID4gKyAgICAgICB7Cj4gPiArICAgICAgICAgY2hhciAqcyA9IHhh
-c3ByaW50ZiAoIiVzLyVzIiwgcmV0LCBvbGQpOwo+ID4gKyAgICAgICAgIGZyZWUgKHJldCk7Cj4g
-PiArICAgICAgICAgZnJlZSAob2xkKTsKPiA+ICsgICAgICAgICByZXQgPSBzOwo+ID4gKyAgICAg
-ICB9Cj4gPiArICAgIH0KPiA+ICsKPiA+ICsgIGNsb3NlIChmZCk7Cj4gPiArICByZXR1cm4gcmV0
-Owo+ID4gKwo+ID4gK2Vycm9yOgo+ID4gKwo+ID4gKyAgaWYgKGZkID49IDApCj4gPiArICAgIGNs
-b3NlIChmZCk7Cj4gPiArICBpZiAocmV0KQo+ID4gKyAgICBmcmVlIChyZXQpOwo+ID4gKwo+ID4g
-KyAgcmV0dXJuIE5VTEw7Cj4gPiArfQo+ID4gKwo+ID4gK3ZvaWQgKCpncnViX2ZpbmRfcm9vdF9i
-dHJmc19tb3VudF9wYXRoX2hvb2spKGNvbnN0IGNoYXIgKm1vdW50X3BhdGgpOwo+ID4gKwo+ID4g
-IGNoYXIgKioKPiA+ICBncnViX2ZpbmRfcm9vdF9kZXZpY2VzX2Zyb21fbW91bnRpbmZvIChjb25z
-dCBjaGFyICpkaXIsIGNoYXIgKipyZWxyb290KQo+ID4gIHsKPiA+IEBAIC01MTYsMTIgKzYyNywx
-NSBAQCBhZ2FpbjoKPiA+ICAgICAgICBlbHNlIGlmIChncnViX3N0cmNtcCAoZW50cmllc1tpXS5m
-c3R5cGUsICJidHJmcyIpID09IDApCj4gPiAgICAgICAgIHsKPiA+ICAgICAgICAgICByZXQgPSBn
-cnViX2ZpbmRfcm9vdF9kZXZpY2VzX2Zyb21fYnRyZnMgKGRpcik7Cj4gPiAtICAgICAgICAgZnNf
-cHJlZml4ID0gZ2V0X2J0cmZzX2ZzX3ByZWZpeCAoZW50cmllc1tpXS5lbmNfcGF0aCk7Cj4gPiAg
-ICAgICAgICAgaWYgKHVzZV9yZWxhdGl2ZV9wYXRoX29uX2J0cmZzKQo+ID4gICAgICAgICAgICAg
-ewo+ID4gLSAgICAgICAgICAgICBpZiAoZnNfcHJlZml4KQo+ID4gLSAgICAgICAgICAgICAgIGZy
-ZWUgKGZzX3ByZWZpeCk7Cj4gPiAgICAgICAgICAgICAgIGZzX3ByZWZpeCA9IHhzdHJkdXAgKCIv
-Iik7Cj4gPiArICAgICAgICAgICAgIGlmIChncnViX2ZpbmRfcm9vdF9idHJmc19tb3VudF9wYXRo
-X2hvb2spCj4gPiArICAgICAgICAgICAgICAgZ3J1Yl9maW5kX3Jvb3RfYnRyZnNfbW91bnRfcGF0
-aF9ob29rIChlbnRyaWVzW2ldLmVuY19wYXRoKTsKPiA+ICsgICAgICAgICAgIH0KPiA+ICsgICAg
-ICAgICBlbHNlCj4gPiArICAgICAgICAgICB7Cj4gPiArICAgICAgICAgICAgIGZzX3ByZWZpeCA9
-IGdldF9idHJmc19mc19wcmVmaXggKGVudHJpZXNbaV0uZW5jX3BhdGgpOwo+ID4gICAgICAgICAg
-ICAgfQo+ID4gICAgICAgICB9Cj4gPiAgICAgICAgZWxzZSBpZiAoIXJldHJ5ICYmIGdydWJfc3Ry
-Y21wIChlbnRyaWVzW2ldLmZzdHlwZSwgImF1dG9mcyIpID09IDApCj4gPiBAQCAtMTE0Nyw2ICsx
-MjYxLDM0IEBAIGdydWJfdXRpbF9nZXRfZ3J1Yl9kZXZfb3MgKGNvbnN0IGNoYXIgKm9zX2RldikK
-PiA+ICAgIHJldHVybiBncnViX2RldjsKPiA+ICB9Cj4gPgo+ID4gKwo+ID4gK2NoYXIgKgo+ID4g
-K2dydWJfdXRpbF9nZXRfYnRyZnNfc3Vidm9sIChjb25zdCBjaGFyICpwYXRoLCBjaGFyICoqbW91
-bnRfcGF0aCkKPiA+ICt7Cj4gPiArICBjaGFyICptcCA9IE5VTEw7Cj4gPiArCj4gPiArICBpZiAo
-bW91bnRfcGF0aCkKPiA+ICsgICAgKm1vdW50X3BhdGggPSBOVUxMOwo+ID4gKwo+ID4gKyAgYXV0
-byB2b2lkCj4gPiArICBtb3VudF9wYXRoX2hvb2sgKGNvbnN0IGNoYXIgKm0pCj4gPiArICB7Cj4g
-PiArICAgIG1wID0gc3RyZHVwIChtKTsKPiA+ICsgIH0KPiA+ICsKPiA+ICsgIGdydWJfZmluZF9y
-b290X2J0cmZzX21vdW50X3BhdGhfaG9vayA9IG1vdW50X3BhdGhfaG9vazsKPiA+ICsgIGdydWJf
-ZnJlZSAoZ3J1Yl9maW5kX3Jvb3RfZGV2aWNlc19mcm9tX21vdW50aW5mbyAocGF0aCwgTlVMTCkp
-Owo+ID4gKyAgZ3J1Yl9maW5kX3Jvb3RfYnRyZnNfbW91bnRfcGF0aF9ob29rID0gTlVMTDsKPiA+
-ICsKPiA+ICsgIGlmICghbXApCj4gPiArICAgIHJldHVybiBOVUxMOwo+ID4gKwo+ID4gKyAgaWYg
-KG1vdW50X3BhdGgpCj4gPiArICAgICptb3VudF9wYXRoID0gbXA7Cj4gPiArCj4gPiArICByZXR1
-cm4gZ2V0X2J0cmZzX3N1YnZvbCAobXApOwo+ID4gK30KPiA+ICsKPiA+ICBjaGFyICoKPiA+ICBn
-cnViX21ha2Vfc3lzdGVtX3BhdGhfcmVsYXRpdmVfdG9faXRzX3Jvb3Rfb3MgKGNvbnN0IGNoYXIg
-KnBhdGgpCj4gPiAgewo+ID4gZGlmZiAtLWdpdCBhL2luY2x1ZGUvZ3J1Yi9lbXUvZ2V0cm9vdC5o
-IGIvaW5jbHVkZS9ncnViL2VtdS9nZXRyb290LmgKPiA+IGluZGV4IDczZmEyZDM0YS4uOWM2NDJh
-ZTNmIDEwMDY0NAo+ID4gLS0tIGEvaW5jbHVkZS9ncnViL2VtdS9nZXRyb290LmgKPiA+ICsrKyBi
-L2luY2x1ZGUvZ3J1Yi9lbXUvZ2V0cm9vdC5oCj4gPiBAQCAtNTMsNiArNTMsMTEgQEAgY2hhciAq
-Kgo+ID4gIGdydWJfZmluZF9yb290X2RldmljZXNfZnJvbV9tb3VudGluZm8gKGNvbnN0IGNoYXIg
-KmRpciwgY2hhciAqKnJlbHJvb3QpOwo+ID4gICNlbmRpZgo+ID4KPiA+ICsjaWZkZWYgX19saW51
-eF9fCj4gPiArY2hhciAqCj4gPiArZ3J1Yl91dGlsX2dldF9idHJmc19zdWJ2b2wgKGNvbnN0IGNo
-YXIgKnBhdGgsIGNoYXIgKiptb3VudF9wYXRoKTsKPiA+ICsjZW5kaWYKPiA+ICsKPiA+ICAvKiBE
-ZXZtYXBwZXIgZnVuY3Rpb25zIHByb3ZpZGVkIGJ5IGdldHJvb3RfZGV2bWFwcGVyLmMuICAqLwo+
-ID4gIHZvaWQKPiA+ICBncnViX3V0aWxfcHVsbF9kZXZtYXBwZXIgKGNvbnN0IGNoYXIgKm9zX2Rl
-dik7Cj4gPiBkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLWluc3RhbGwuYyBiL3V0aWwvZ3J1Yi1pbnN0
-YWxsLmMKPiA+IGluZGV4IGVjM2VkNDk2Ny4uZDNlYzI1NzBkIDEwMDY0NAo+ID4gLS0tIGEvdXRp
-bC9ncnViLWluc3RhbGwuYwo+ID4gKysrIGIvdXRpbC9ncnViLWluc3RhbGwuYwo+ID4gQEAgLTE2
-MTUsNiArMTYxNSw1NSBAQCBtYWluIChpbnQgYXJnYywgY2hhciAqYXJndltdKQo+ID4gICAgICAg
-IHByZWZpeF9kcml2ZSA9IHhhc3ByaW50ZiAoIiglcykiLCBncnViX2RyaXZlc1swXSk7Cj4gPiAg
-ICAgIH0KPiA+Cj4gPiArI2lmZGVmIF9fbGludXhfXwo+ID4gKwo+ID4gKyAgaWYgKGNvbmZpZy5p
-c19zdXNlX2J0cmZzX3NuYXBzaG90X2VuYWJsZWQKPiA+ICsgICAgICAmJiBncnViX3N0cm5jbXAo
-Z3J1Yl9mcy0+bmFtZSwgImJ0cmZzIiwgc2l6ZW9mICgiYnRyZnMiKSAtIDEpID09IDApCj4gPiAr
-ICAgIHsKPiA+ICsgICAgICBjaGFyICpzdWJ2b2wgPSBOVUxMOwo+ID4gKyAgICAgIGNoYXIgKm1v
-dW50X3BhdGggPSBOVUxMOwo+ID4gKyAgICAgIGNoYXIgKipyb290ZGlyX2RldmljZXMgPSBOVUxM
-Owo+ID4gKyAgICAgIGNoYXIgKnJvb3RkaXJfcGF0aCA9IGdydWJfdXRpbF9wYXRoX2NvbmNhdCAo
-MiwgIi8iLCByb290ZGlyKTsKPiA+ICsKPiA+ICsgICAgICBpZiAoZ3J1Yl91dGlsX2lzX2RpcmVj
-dG9yeSAocm9vdGRpcl9wYXRoKSkKPiA+ICsgICAgICAgcm9vdGRpcl9kZXZpY2VzID0gZ3J1Yl9n
-dWVzc19yb290X2RldmljZXMgKHJvb3RkaXJfcGF0aCk7Cj4gPiArCj4gPiArICAgICAgZnJlZSAo
-cm9vdGRpcl9wYXRoKTsKPiA+ICsKPiA+ICsgICAgICBpZiAocm9vdGRpcl9kZXZpY2VzICYmIHJv
-b3RkaXJfZGV2aWNlc1swXSkKPiA+ICsgICAgICAgaWYgKGdydWJfc3RyY21wIChyb290ZGlyX2Rl
-dmljZXNbMF0sIGdydWJfZGV2aWNlc1swXSkgPT0gMCkKPiA+ICsgICAgICAgICBzdWJ2b2wgPSBn
-cnViX3V0aWxfZ2V0X2J0cmZzX3N1YnZvbCAocGxhdGRpciwgJm1vdW50X3BhdGgpOwo+ID4gKwo+
-ID4gKyAgICAgIGlmIChzdWJ2b2wgJiYgbW91bnRfcGF0aCkKPiA+ICsgICAgICAgewo+ID4gKyAg
-ICAgICAgIGNoYXIgKmRlZl9zdWJ2b2w7Cj4gPiArCj4gPiArICAgICAgICAgZGVmX3N1YnZvbCA9
-IGdydWJfdXRpbF9nZXRfYnRyZnNfc3Vidm9sICgiLyIsIE5VTEwpOwo+ID4gKwo+ID4gKyAgICAg
-ICAgIGlmIChkZWZfc3Vidm9sKQo+ID4gKyAgICAgICAgICAgewo+ID4gKyAgICAgICAgICAgICBp
-ZiAoIWxvYWRfY2ZnX2YpCj4gPiArICAgICAgICAgICAgICAgbG9hZF9jZmdfZiA9IGdydWJfdXRp
-bF9mb3BlbiAobG9hZF9jZmcsICJ3YiIpOwo+ID4gKyAgICAgICAgICAgICBoYXZlX2xvYWRfY2Zn
-ID0gMTsKPiA+ICsKPiA+ICsgICAgICAgICAgICAgaWYgKGdydWJfc3RyY21wIChzdWJ2b2wsIGRl
-Zl9zdWJ2b2wpICE9IDApCj4gPiArICAgICAgICAgICAgICAgZnByaW50ZiAobG9hZF9jZmdfZiwg
-ImJ0cmZzLW1vdW50LXN1YnZvbCAoJHJvb3QpICVzICVzXG4iLAo+ID4gbW91bnRfcGF0aCwgc3Vi
-dm9sKTsKPiA+ICsgICAgICAgICAgICAgZnJlZSAoZGVmX3N1YnZvbCk7Cj4gPiArICAgICAgICAg
-ICB9Cj4gPiArICAgICAgIH0KPiA+ICsKPiA+ICsgICAgICBmb3IgKGN1cmRldiA9IHJvb3RkaXJf
-ZGV2aWNlczsgKmN1cmRldjsgY3VyZGV2KyspCj4gPiArICAgICAgIGZyZWUgKCpjdXJkZXYpOwo+
-ID4gKyAgICAgIGlmIChyb290ZGlyX2RldmljZXMpCj4gPiArICAgICAgIGZyZWUgKHJvb3RkaXJf
-ZGV2aWNlcyk7Cj4gPiArICAgICAgaWYgKHN1YnZvbCkKPiA+ICsgICAgICAgZnJlZSAoc3Vidm9s
-KTsKPiA+ICsgICAgICBpZiAobW91bnRfcGF0aCkKPiA+ICsgICAgICAgZnJlZSAobW91bnRfcGF0
-aCk7Cj4gPiArICAgIH0KPiA+ICsKPiA+ICsjZW5kaWYKPiA+ICsKPiA+ICAgIGNoYXIgbWtpbWFn
-ZV90YXJnZXRbMjAwXTsKPiA+ICAgIGNvbnN0IGNoYXIgKmNvcmVfbmFtZSA9IE5VTEw7Cj4gPgo+
-ID4gLS0KPiA+IDIuNDYuMgo+ID4KPiA+Cj4gPiBfX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fXwo+ID4gR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKPiA+IEdydWIt
-ZGV2ZWxAZ251Lm9yZwo+ID4gaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8v
-Z3J1Yi1kZXZlbAo+ID4KCj4gX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX18KPiBHcnViLWRldmVsIG1haWxpbmcgbGlzdAo+IEdydWItZGV2ZWxAZ251Lm9yZwo+
-IGh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwKCgpfX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1h
-aWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxt
-YW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============3704372988518318131==
+Content-Type: multipart/alternative; boundary="000000000000be8edd0623f1e5f9"
+
+--000000000000be8edd0623f1e5f9
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Le mar. 8 oct. 2024, 09:53, Michael Chang via Grub-devel <grub-devel@gnu.or=
+g>
+a =C3=A9crit :
+
+> On Tue, Oct 08, 2024 at 08:07:17AM GMT, Vladimir 'phcoder' Serbinenko
+> wrote:
+> > Again, what do you try to achieve? Why aren't absolute paths enough?
+>
+> The absolute path does not align with the default subvolume. As a
+> result, after running btrfs set-default <SUBVOLID>, the system does not
+> boot the new default subvolume as expected. Instead, it continues to
+> boot from a fixed subvolume.
+>
+Yes, this is the intended behavior. When you change mount points or mount
+options they are not propagated either. We can have a command to retrieve
+default subvolume:
+btrfs_default_subvolume --set=3Dsubvol /
+linux /$subvol/boot/vmlinuz
+This way you can still e.g. do operations with different subvols like:
+if cmp /$subvol/grub.cfg /vol2/grub.cfg; then
+...
+fi
+
+>
+> Thanks,
+> Michael
+>
+> >
+> > Le lun. 7 oct. 2024, 21:23, Leo Sandoval <lsandova@redhat.com> a =C3=A9=
+crit :
+> >
+> > > From: Michael Chang <mchang@suse.com>
+> > >
+> > > Signed-off-by: Michael Chang <mchang@suse.com>
+> > > Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+> > > ---
+> > >  grub-core/osdep/linux/getroot.c |  7 +++++++
+> > >  grub-core/osdep/unix/config.c   | 17 +++++++++++++++--
+> > >  include/grub/emu/config.h       |  1 +
+> > >  util/config.c                   | 10 ++++++++++
+> > >  util/grub-install.c             | 14 ++++++++++++++
+> > >  util/grub-mkrelpath.c           |  6 ++++++
+> > >  6 files changed, 53 insertions(+), 2 deletions(-)
+> > >
+> > > diff --git a/grub-core/osdep/linux/getroot.c
+> > > b/grub-core/osdep/linux/getroot.c
+> > > index 7dd775d2a..7c29b3523 100644
+> > > --- a/grub-core/osdep/linux/getroot.c
+> > > +++ b/grub-core/osdep/linux/getroot.c
+> > > @@ -373,6 +373,7 @@ get_btrfs_fs_prefix (const char *mount_path)
+> > >    return NULL;
+> > >  }
+> > >
+> > > +int use_relative_path_on_btrfs =3D 0;
+> > >
+> > >  char **
+> > >  grub_find_root_devices_from_mountinfo (const char *dir, char
+> **relroot)
+> > > @@ -516,6 +517,12 @@ again:
+> > >         {
+> > >           ret =3D grub_find_root_devices_from_btrfs (dir);
+> > >           fs_prefix =3D get_btrfs_fs_prefix (entries[i].enc_path);
+> > > +         if (use_relative_path_on_btrfs)
+> > > +           {
+> > > +             if (fs_prefix)
+> > > +               free (fs_prefix);
+> > > +             fs_prefix =3D xstrdup ("/");
+> > > +           }
+> > >         }
+> > >        else if (!retry && grub_strcmp (entries[i].fstype, "autofs") =
+=3D=3D
+> 0)
+> > >         {
+> > > diff --git a/grub-core/osdep/unix/config.c
+> b/grub-core/osdep/unix/config.c
+> > > index 0b1f7618d..0ce0e309a 100644
+> > > --- a/grub-core/osdep/unix/config.c
+> > > +++ b/grub-core/osdep/unix/config.c
+> > > @@ -82,6 +82,19 @@ grub_util_load_config (struct grub_util_config *cf=
+g)
+> > >    if (v)
+> > >      cfg->grub_distributor =3D xstrdup (v);
+> > >
+> > > +  v =3D getenv ("SUSE_BTRFS_SNAPSHOT_BOOTING");
+> > > +  if (v)
+> > > +    {
+> > > +      if (grub_strncmp(v, "true", sizeof ("true") - 1) =3D=3D 0)
+> > > +        {
+> > > +          cfg->is_suse_btrfs_snapshot_enabled =3D 1;
+> > > +        }
+> > > +      else
+> > > +        {
+> > > +          cfg->is_suse_btrfs_snapshot_enabled =3D 0;
+> > > +        }
+> > > +    }
+> > > +
+> > >    cfgfile =3D grub_util_get_config_filename ();
+> > >    if (!grub_util_is_regular (cfgfile))
+> > >      return;
+> > > @@ -105,8 +118,8 @@ grub_util_load_config (struct grub_util_config
+> *cfg)
+> > >        *ptr++ =3D *iptr;
+> > >      }
+> > >
+> > > -  strcpy (ptr, "'; printf
+> > > \"GRUB_ENABLE_CRYPTODISK=3D%s\\nGRUB_DISTRIBUTOR=3D%s\\n\" "
+> > > -         "\"$GRUB_ENABLE_CRYPTODISK\" \"$GRUB_DISTRIBUTOR\"");
+> > > +  strcpy (ptr, "'; printf
+> > >
+> \"GRUB_ENABLE_CRYPTODISK=3D%s\\nGRUB_DISTRIBUTOR=3D%s\\nSUSE_BTRFS_SNAPSH=
+OT_BOOTING=3D%s\\n\"
+> > > "
+> > > +         "\"$GRUB_ENABLE_CRYPTODISK\" \"$GRUB_DISTRIBUTOR\"
+> > > \"$SUSE_BTRFS_SNAPSHOT_BOOTING\"");
+> > >
+> > >    argv[2] =3D script;
+> > >    argv[3] =3D '\0';
+> > > diff --git a/include/grub/emu/config.h b/include/grub/emu/config.h
+> > > index 875d5896c..c9a7e5f4a 100644
+> > > --- a/include/grub/emu/config.h
+> > > +++ b/include/grub/emu/config.h
+> > > @@ -37,6 +37,7 @@ struct grub_util_config
+> > >  {
+> > >    int is_cryptodisk_enabled;
+> > >    char *grub_distributor;
+> > > +  int is_suse_btrfs_snapshot_enabled;
+> > >  };
+> > >
+> > >  void
+> > > diff --git a/util/config.c b/util/config.c
+> > > index ebcdd8f5e..f044a880a 100644
+> > > --- a/util/config.c
+> > > +++ b/util/config.c
+> > > @@ -42,6 +42,16 @@ grub_util_parse_config (FILE *f, struct
+> > > grub_util_config *cfg, int simple)
+> > >             cfg->is_cryptodisk_enabled =3D 1;
+> > >           continue;
+> > >         }
+> > > +      if (grub_strncmp (ptr, "SUSE_BTRFS_SNAPSHOT_BOOTING=3D",
+> > > +                       sizeof ("SUSE_BTRFS_SNAPSHOT_BOOTING=3D") - 1=
+)
+> =3D=3D 0)
+> > > +       {
+> > > +         ptr +=3D sizeof ("SUSE_BTRFS_SNAPSHOT_BOOTING=3D") - 1;
+> > > +         if (*ptr =3D=3D '"' || *ptr =3D=3D '\'')
+> > > +           ptr++;
+> > > +         if (grub_strncmp(ptr, "true", sizeof ("true") - 1) =3D=3D 0=
+)
+> > > +           cfg->is_suse_btrfs_snapshot_enabled =3D 1;
+> > > +         continue;
+> > > +       }
+> > >        if (grub_strncmp (ptr, "GRUB_DISTRIBUTOR=3D",
+> > >                         sizeof ("GRUB_DISTRIBUTOR=3D") - 1) =3D=3D 0)
+> > >         {
+> > > diff --git a/util/grub-install.c b/util/grub-install.c
+> > > index 7dc5657bb..ec3ed4967 100644
+> > > --- a/util/grub-install.c
+> > > +++ b/util/grub-install.c
+> > > @@ -843,6 +843,8 @@ try_open (const char *path)
+> > >  }
+> > >  #endif
+> > >
+> > > +extern int use_relative_path_on_btrfs;
+> > > +
+> > >  int
+> > >  main (int argc, char *argv[])
+> > >  {
+> > > @@ -876,6 +878,9 @@ main (int argc, char *argv[])
+> > >
+> > >    grub_util_load_config (&config);
+> > >
+> > > +  if (config.is_suse_btrfs_snapshot_enabled)
+> > > +    use_relative_path_on_btrfs =3D 1;
+> > > +
+> > >    if (!bootloader_id && config.grub_distributor)
+> > >      {
+> > >        char *ptr;
+> > > @@ -1366,6 +1371,15 @@ main (int argc, char *argv[])
+> > >        relative_grubdir =3D xstrdup ("/");
+> > >      }
+> > >
+> > > +  if (config.is_suse_btrfs_snapshot_enabled
+> > > +      && grub_strncmp(grub_fs->name, "btrfs", sizeof ("btrfs") - 1)
+> =3D=3D 0)
+> > > +    {
+> > > +      if (!load_cfg_f)
+> > > +        load_cfg_f =3D grub_util_fopen (load_cfg, "wb");
+> > > +      have_load_cfg =3D 1;
+> > > +      fprintf (load_cfg_f, "set btrfs_relative_path=3D'y'\n");
+> > > +    }
+> > > +
+> > >    char *prefix_drive =3D NULL;
+> > >    char *install_drive =3D NULL;
+> > >
+> > > diff --git a/util/grub-mkrelpath.c b/util/grub-mkrelpath.c
+> > > index 47a241a39..5db7a9a7d 100644
+> > > --- a/util/grub-mkrelpath.c
+> > > +++ b/util/grub-mkrelpath.c
+> > > @@ -40,9 +40,12 @@ struct arguments
+> > >  };
+> > >
+> > >  static struct argp_option options[] =3D {
+> > > +  {"relative",  'r', 0, 0, "use relative path on btrfs", 0},
+> > >    { 0, 0, 0, 0, 0, 0 }
+> > >  };
+> > >
+> > > +extern int use_relative_path_on_btrfs;
+> > > +
+> > >  static error_t
+> > >  argp_parser (int key, char *arg, struct argp_state *state)
+> > >  {
+> > > @@ -52,6 +55,9 @@ argp_parser (int key, char *arg, struct argp_state
+> > > *state)
+> > >
+> > >    switch (key)
+> > >      {
+> > > +    case 'r':
+> > > +      use_relative_path_on_btrfs =3D 1;
+> > > +      break;
+> > >      case ARGP_KEY_ARG:
+> > >        if (state->arg_num =3D=3D 0)
+> > >         arguments->pathname =3D xstrdup (arg);
+> > > --
+> > > 2.46.2
+> > >
+> > >
+> > > _______________________________________________
+> > > Grub-devel mailing list
+> > > Grub-devel@gnu.org
+> > > https://lists.gnu.org/mailman/listinfo/grub-devel
+> > >
+>
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--000000000000be8edd0623f1e5f9
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">Le mar. 8 oct. 2024, 09:53, Michael Chang via Grub-dev=
+el &lt;<a href=3D"mailto:grub-devel@gnu.org">grub-devel@gnu.org</a>&gt; a =
+=C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margi=
+n:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">On Tue, Oct 08, 2=
+024 at 08:07:17AM GMT, Vladimir &#39;phcoder&#39; Serbinenko wrote:<br>
+&gt; Again, what do you try to achieve? Why aren&#39;t absolute paths enoug=
+h?<br>
+<br>
+The absolute path does not align with the default subvolume. As a<br>
+result, after running btrfs set-default &lt;SUBVOLID&gt;, the system does n=
+ot<br>
+boot the new default subvolume as expected. Instead, it continues to<br>
+boot from a fixed subvolume.<br></blockquote></div></div><div dir=3D"auto">=
+Yes, this is the intended behavior. When you change mount points or mount o=
+ptions they are not propagated either. We can have a command to retrieve de=
+fault subvolume:</div><div dir=3D"auto">btrfs_default_subvolume --set=3Dsub=
+vol /</div><div dir=3D"auto">linux /$subvol/boot/vmlinuz=C2=A0</div><div di=
+r=3D"auto">This way you can still e.g. do operations with different subvols=
+ like:</div><div dir=3D"auto">if cmp /$subvol/grub.cfg /vol2/grub.cfg; then=
+</div><div dir=3D"auto">...</div><div dir=3D"auto">fi</div><div dir=3D"auto=
+"><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"mar=
+gin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+<br>
+Thanks,<br>
+Michael<br>
+<br>
+&gt; <br>
+&gt; Le lun. 7 oct. 2024, 21:23, Leo Sandoval &lt;<a href=3D"mailto:lsandov=
+a@redhat.com" target=3D"_blank" rel=3D"noreferrer">lsandova@redhat.com</a>&=
+gt; a =C3=A9crit :<br>
+&gt; <br>
+&gt; &gt; From: Michael Chang &lt;<a href=3D"mailto:mchang@suse.com" target=
+=3D"_blank" rel=3D"noreferrer">mchang@suse.com</a>&gt;<br>
+&gt; &gt;<br>
+&gt; &gt; Signed-off-by: Michael Chang &lt;<a href=3D"mailto:mchang@suse.co=
+m" target=3D"_blank" rel=3D"noreferrer">mchang@suse.com</a>&gt;<br>
+&gt; &gt; Signed-off-by: Robbie Harwood &lt;<a href=3D"mailto:rharwood@redh=
+at.com" target=3D"_blank" rel=3D"noreferrer">rharwood@redhat.com</a>&gt;<br=
+>
+&gt; &gt; ---<br>
+&gt; &gt;=C2=A0 grub-core/osdep/linux/getroot.c |=C2=A0 7 +++++++<br>
+&gt; &gt;=C2=A0 grub-core/osdep/unix/config.c=C2=A0 =C2=A0| 17 ++++++++++++=
++++--<br>
+&gt; &gt;=C2=A0 include/grub/emu/config.h=C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0=
+ 1 +<br>
+&gt; &gt;=C2=A0 util/config.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0| 10 ++++++++++<br>
+&gt; &gt;=C2=A0 util/grub-install.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0| 14 ++++++++++++++<br>
+&gt; &gt;=C2=A0 util/grub-mkrelpath.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0|=C2=A0 6 ++++++<br>
+&gt; &gt;=C2=A0 6 files changed, 53 insertions(+), 2 deletions(-)<br>
+&gt; &gt;<br>
+&gt; &gt; diff --git a/grub-core/osdep/linux/getroot.c<br>
+&gt; &gt; b/grub-core/osdep/linux/getroot.c<br>
+&gt; &gt; index 7dd775d2a..7c29b3523 100644<br>
+&gt; &gt; --- a/grub-core/osdep/linux/getroot.c<br>
+&gt; &gt; +++ b/grub-core/osdep/linux/getroot.c<br>
+&gt; &gt; @@ -373,6 +373,7 @@ get_btrfs_fs_prefix (const char *mount_path)<=
+br>
+&gt; &gt;=C2=A0 =C2=A0 return NULL;<br>
+&gt; &gt;=C2=A0 }<br>
+&gt; &gt;<br>
+&gt; &gt; +int use_relative_path_on_btrfs =3D 0;<br>
+&gt; &gt;<br>
+&gt; &gt;=C2=A0 char **<br>
+&gt; &gt;=C2=A0 grub_find_root_devices_from_mountinfo (const char *dir, cha=
+r **relroot)<br>
+&gt; &gt; @@ -516,6 +517,12 @@ again:<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ret =3D grub_find_root_de=
+vices_from_btrfs (dir);<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0fs_prefix =3D get_btrfs_f=
+s_prefix (entries[i].enc_path);<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (use_relative_path_on_btrfs=
+)<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (fs_prefix)<b=
+r>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0free (fs_=
+prefix);<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0fs_prefix =3D xs=
+trdup (&quot;/&quot;);<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 else if (!retry &amp;&amp; grub_strcmp=
+ (entries[i].fstype, &quot;autofs&quot;) =3D=3D 0)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
+&gt; &gt; diff --git a/grub-core/osdep/unix/config.c b/grub-core/osdep/unix=
+/config.c<br>
+&gt; &gt; index 0b1f7618d..0ce0e309a 100644<br>
+&gt; &gt; --- a/grub-core/osdep/unix/config.c<br>
+&gt; &gt; +++ b/grub-core/osdep/unix/config.c<br>
+&gt; &gt; @@ -82,6 +82,19 @@ grub_util_load_config (struct grub_util_config=
+ *cfg)<br>
+&gt; &gt;=C2=A0 =C2=A0 if (v)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 cfg-&gt;grub_distributor =3D xstrdup (v);<br>
+&gt; &gt;<br>
+&gt; &gt; +=C2=A0 v =3D getenv (&quot;SUSE_BTRFS_SNAPSHOT_BOOTING&quot;);<b=
+r>
+&gt; &gt; +=C2=A0 if (v)<br>
+&gt; &gt; +=C2=A0 =C2=A0 {<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 if (grub_strncmp(v, &quot;true&quot;, sizeo=
+f (&quot;true&quot;) - 1) =3D=3D 0)<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 cfg-&gt;is_suse_btrfs_snapsho=
+t_enabled =3D 1;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 else<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 cfg-&gt;is_suse_btrfs_snapsho=
+t_enabled =3D 0;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
+&gt; &gt; +=C2=A0 =C2=A0 }<br>
+&gt; &gt; +<br>
+&gt; &gt;=C2=A0 =C2=A0 cfgfile =3D grub_util_get_config_filename ();<br>
+&gt; &gt;=C2=A0 =C2=A0 if (!grub_util_is_regular (cfgfile))<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 return;<br>
+&gt; &gt; @@ -105,8 +118,8 @@ grub_util_load_config (struct grub_util_confi=
+g *cfg)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 *ptr++ =3D *iptr;<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 }<br>
+&gt; &gt;<br>
+&gt; &gt; -=C2=A0 strcpy (ptr, &quot;&#39;; printf<br>
+&gt; &gt; \&quot;GRUB_ENABLE_CRYPTODISK=3D%s\\nGRUB_DISTRIBUTOR=3D%s\\n\&qu=
+ot; &quot;<br>
+&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;\&quot;$GRUB_ENABLE_CRYP=
+TODISK\&quot; \&quot;$GRUB_DISTRIBUTOR\&quot;&quot;);<br>
+&gt; &gt; +=C2=A0 strcpy (ptr, &quot;&#39;; printf<br>
+&gt; &gt; \&quot;GRUB_ENABLE_CRYPTODISK=3D%s\\nGRUB_DISTRIBUTOR=3D%s\\nSUSE=
+_BTRFS_SNAPSHOT_BOOTING=3D%s\\n\&quot;<br>
+&gt; &gt; &quot;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;\&quot;$GRUB_ENABLE_CRYP=
+TODISK\&quot; \&quot;$GRUB_DISTRIBUTOR\&quot;<br>
+&gt; &gt; \&quot;$SUSE_BTRFS_SNAPSHOT_BOOTING\&quot;&quot;);<br>
+&gt; &gt;<br>
+&gt; &gt;=C2=A0 =C2=A0 argv[2] =3D script;<br>
+&gt; &gt;=C2=A0 =C2=A0 argv[3] =3D &#39;\0&#39;;<br>
+&gt; &gt; diff --git a/include/grub/emu/config.h b/include/grub/emu/config.=
+h<br>
+&gt; &gt; index 875d5896c..c9a7e5f4a 100644<br>
+&gt; &gt; --- a/include/grub/emu/config.h<br>
+&gt; &gt; +++ b/include/grub/emu/config.h<br>
+&gt; &gt; @@ -37,6 +37,7 @@ struct grub_util_config<br>
+&gt; &gt;=C2=A0 {<br>
+&gt; &gt;=C2=A0 =C2=A0 int is_cryptodisk_enabled;<br>
+&gt; &gt;=C2=A0 =C2=A0 char *grub_distributor;<br>
+&gt; &gt; +=C2=A0 int is_suse_btrfs_snapshot_enabled;<br>
+&gt; &gt;=C2=A0 };<br>
+&gt; &gt;<br>
+&gt; &gt;=C2=A0 void<br>
+&gt; &gt; diff --git a/util/config.c b/util/config.c<br>
+&gt; &gt; index ebcdd8f5e..f044a880a 100644<br>
+&gt; &gt; --- a/util/config.c<br>
+&gt; &gt; +++ b/util/config.c<br>
+&gt; &gt; @@ -42,6 +42,16 @@ grub_util_parse_config (FILE *f, struct<br>
+&gt; &gt; grub_util_config *cfg, int simple)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0cfg-&gt;is_cryptod=
+isk_enabled =3D 1;<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0continue;<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 if (grub_strncmp (ptr, &quot;SUSE_BTRFS_SNA=
+PSHOT_BOOTING=3D&quot;,<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0sizeof (&quot;SUSE_BTRFS_SNAPSHOT_BOOTING=3D&quot;) - 1=
+) =3D=3D 0)<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ptr +=3D sizeof (&quot;SUSE_BT=
+RFS_SNAPSHOT_BOOTING=3D&quot;) - 1;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (*ptr =3D=3D &#39;&quot;&#3=
+9; || *ptr =3D=3D &#39;\&#39;&#39;)<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ptr++;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (grub_strncmp(ptr, &quot;tr=
+ue&quot;, sizeof (&quot;true&quot;) - 1) =3D=3D 0)<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0cfg-&gt;is_suse_btrfs_s=
+napshot_enabled =3D 1;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0continue;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (grub_strncmp (ptr, &quot;GRUB_DIST=
+RIBUTOR=3D&quot;,<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0sizeof (&quot;GRUB_DISTRIBUTOR=3D&quot;) - 1) =3D=
+=3D 0)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
+&gt; &gt; diff --git a/util/grub-install.c b/util/grub-install.c<br>
+&gt; &gt; index 7dc5657bb..ec3ed4967 100644<br>
+&gt; &gt; --- a/util/grub-install.c<br>
+&gt; &gt; +++ b/util/grub-install.c<br>
+&gt; &gt; @@ -843,6 +843,8 @@ try_open (const char *path)<br>
+&gt; &gt;=C2=A0 }<br>
+&gt; &gt;=C2=A0 #endif<br>
+&gt; &gt;<br>
+&gt; &gt; +extern int use_relative_path_on_btrfs;<br>
+&gt; &gt; +<br>
+&gt; &gt;=C2=A0 int<br>
+&gt; &gt;=C2=A0 main (int argc, char *argv[])<br>
+&gt; &gt;=C2=A0 {<br>
+&gt; &gt; @@ -876,6 +878,9 @@ main (int argc, char *argv[])<br>
+&gt; &gt;<br>
+&gt; &gt;=C2=A0 =C2=A0 grub_util_load_config (&amp;config);<br>
+&gt; &gt;<br>
+&gt; &gt; +=C2=A0 if (config.is_suse_btrfs_snapshot_enabled)<br>
+&gt; &gt; +=C2=A0 =C2=A0 use_relative_path_on_btrfs =3D 1;<br>
+&gt; &gt; +<br>
+&gt; &gt;=C2=A0 =C2=A0 if (!bootloader_id &amp;&amp; config.grub_distributo=
+r)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 {<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 char *ptr;<br>
+&gt; &gt; @@ -1366,6 +1371,15 @@ main (int argc, char *argv[])<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 relative_grubdir =3D xstrdup (&quot;/&=
+quot;);<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 }<br>
+&gt; &gt;<br>
+&gt; &gt; +=C2=A0 if (config.is_suse_btrfs_snapshot_enabled<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 &amp;&amp; grub_strncmp(grub_fs-&gt;name, &=
+quot;btrfs&quot;, sizeof (&quot;btrfs&quot;) - 1) =3D=3D 0)<br>
+&gt; &gt; +=C2=A0 =C2=A0 {<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 if (!load_cfg_f)<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 load_cfg_f =3D grub_util_fopen (load=
+_cfg, &quot;wb&quot;);<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 have_load_cfg =3D 1;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 fprintf (load_cfg_f, &quot;set btrfs_relati=
+ve_path=3D&#39;y&#39;\n&quot;);<br>
+&gt; &gt; +=C2=A0 =C2=A0 }<br>
+&gt; &gt; +<br>
+&gt; &gt;=C2=A0 =C2=A0 char *prefix_drive =3D NULL;<br>
+&gt; &gt;=C2=A0 =C2=A0 char *install_drive =3D NULL;<br>
+&gt; &gt;<br>
+&gt; &gt; diff --git a/util/grub-mkrelpath.c b/util/grub-mkrelpath.c<br>
+&gt; &gt; index 47a241a39..5db7a9a7d 100644<br>
+&gt; &gt; --- a/util/grub-mkrelpath.c<br>
+&gt; &gt; +++ b/util/grub-mkrelpath.c<br>
+&gt; &gt; @@ -40,9 +40,12 @@ struct arguments<br>
+&gt; &gt;=C2=A0 };<br>
+&gt; &gt;<br>
+&gt; &gt;=C2=A0 static struct argp_option options[] =3D {<br>
+&gt; &gt; +=C2=A0 {&quot;relative&quot;,=C2=A0 &#39;r&#39;, 0, 0, &quot;use=
+ relative path on btrfs&quot;, 0},<br>
+&gt; &gt;=C2=A0 =C2=A0 { 0, 0, 0, 0, 0, 0 }<br>
+&gt; &gt;=C2=A0 };<br>
+&gt; &gt;<br>
+&gt; &gt; +extern int use_relative_path_on_btrfs;<br>
+&gt; &gt; +<br>
+&gt; &gt;=C2=A0 static error_t<br>
+&gt; &gt;=C2=A0 argp_parser (int key, char *arg, struct argp_state *state)<=
+br>
+&gt; &gt;=C2=A0 {<br>
+&gt; &gt; @@ -52,6 +55,9 @@ argp_parser (int key, char *arg, struct argp_st=
+ate<br>
+&gt; &gt; *state)<br>
+&gt; &gt;<br>
+&gt; &gt;=C2=A0 =C2=A0 switch (key)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 {<br>
+&gt; &gt; +=C2=A0 =C2=A0 case &#39;r&#39;:<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 use_relative_path_on_btrfs =3D 1;<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 break;<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 case ARGP_KEY_ARG:<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (state-&gt;arg_num =3D=3D 0)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0arguments-&gt;pathname =3D xstrd=
+up (arg);<br>
+&gt; &gt; --<br>
+&gt; &gt; 2.46.2<br>
+&gt; &gt;<br>
+&gt; &gt;<br>
+&gt; &gt; _______________________________________________<br>
+&gt; &gt; Grub-devel mailing list<br>
+&gt; &gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"no=
+referrer">Grub-devel@gnu.org</a><br>
+&gt; &gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=
+=3D"noreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/=
+listinfo/grub-devel</a><br>
+&gt; &gt;<br>
+<br>
+&gt; _______________________________________________<br>
+&gt; Grub-devel mailing list<br>
+&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"norefer=
+rer">Grub-devel@gnu.org</a><br>
+&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"n=
+oreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listi=
+nfo/grub-devel</a><br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div></div></div>
+
+--000000000000be8edd0623f1e5f9--
+
+
+--===============3704372988518318131==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============3704372988518318131==--
+
