@@ -4,79 +4,85 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id CE7A4CFC52F
-	for <grub-devel@archiver.kernel.org>; Mon, 14 Oct 2024 09:34:48 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id AA949D1812A
+	for <grub-devel@archiver.kernel.org>; Mon, 14 Oct 2024 16:04:45 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1t0HT3-0004co-Uo; Mon, 14 Oct 2024 05:34:21 -0400
+	id 1t0NYX-0002AZ-Dj; Mon, 14 Oct 2024 12:04:25 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1t0HT2-0004cO-S4
- for grub-devel@gnu.org; Mon, 14 Oct 2024 05:34:20 -0400
-Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1t0HSy-00061h-Fs
- for grub-devel@gnu.org; Mon, 14 Oct 2024 05:34:20 -0400
-Received: by mail-wm1-x32f.google.com with SMTP id
- 5b1f17b1804b1-43056d99a5aso32447705e9.0
- for <grub-devel@gnu.org>; Mon, 14 Oct 2024 02:34:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=suse.com; s=google; t=1728898449; x=1729503249; darn=gnu.org;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :mime-version:references:message-id:subject:cc:to:from:date:from:to
- :cc:subject:date:message-id:reply-to;
- bh=YfK+jnw4nHwJV6uD/+JHrCUzXHmsRVCtnCxjexZwwRQ=;
- b=GcmZ0ixBxhY5WV7iGzFg7yonhu7rWpHUFVnclXqzYyBa3KSrS+vsCQVIwG011RjT14
- 3OCiVErhueAxMsIfr64SrXG5vK+heEEcNJQlP5lo5jlWzhsQCqZdF664E3c9ZaW87mHY
- kqdDt53nx8cOtFfkHumFTm27vIgHDCsFBE+9qprevLhh9vLeqKGeHvoNJiMM4rXaNz2x
- vBzD4T+/eDqJch92jXt9Cegyp6s3mHaE5uAkkYHSTsaSGe1jxljRGO+QGyF7CjfqAkAn
- R1v35unVVof6hDYLxQpJgwjSLZYnaLAhasov8TVLShJmAN+YmQhMREehUBhTy/O1iO+u
- U1Ag==
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1t0NYR-0002AG-Nl
+ for grub-devel@gnu.org; Mon, 14 Oct 2024 12:04:21 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1t0NYQ-0005e8-07
+ for grub-devel@gnu.org; Mon, 14 Oct 2024 12:04:19 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1728921853;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=3fAJ1U5P1/oInVqaR2+71k4cb4JJYm/CZN9UuQ6cJMA=;
+ b=RxT6juNuM9Ekr01yOC1sfQjeHsnR4NQ6aEoaFfaeKRq9IQcQ2YTrrmDSdDXTDDaB0GWw+K
+ f5fw1m1Rq27GvDlXQuJ7ZUjZ7K/LLwMsGd5A+MJPPxwTeijC59EVlK8yV+bllII8B9dmxu
+ a/pFBdC6KgrkSp3XGmrPb03yTfikxZ4=
+Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com
+ [209.85.221.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-290-dHcwsCZ3MrGXrvTKt6pg-w-1; Mon, 14 Oct 2024 12:04:11 -0400
+X-MC-Unique: dHcwsCZ3MrGXrvTKt6pg-w-1
+Received: by mail-vk1-f197.google.com with SMTP id
+ 71dfb90a1353d-50d30cc6cc4so576196e0c.3
+ for <grub-devel@gnu.org>; Mon, 14 Oct 2024 09:04:11 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1728898449; x=1729503249;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :mime-version:references:message-id:subject:cc:to:from:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=YfK+jnw4nHwJV6uD/+JHrCUzXHmsRVCtnCxjexZwwRQ=;
- b=U8587TnjtPeBXgfd1cgkej8eyyg5MlkpqpM9quLQ/jbQdIHYBoGS9/fRib8q43AnJC
- 7U4im4cfWW+6MQlO/7tbHxriCV9BjMc5sM34TMtRPc7EHaU3raaF50Q1rB6aXCW0nfaL
- AmLwqtNhrVk0FM2Ole/yEWsx56u9FxzY3zTI656ldFRgP8hLYwrK1SqQ0pXUaf4fUGQ9
- oD0Bl9fSQTlYV4xuQJY0H9zgokjPKsb1+NN5q8Dpx5D1USYZQu5oHuu4n9yA+sbtq5F+
- mrq/MRN6kXSQ900l38JMFcne+mflxjeksskUxkzzcWgWAEBAepaSue4KIt7RZq6JNQMU
- zmUw==
-X-Gm-Message-State: AOJu0YzjawZIo8pNmXq/+i/4a4tlYSikJyPvTKtiT6nz1Rn3yfPPFec3
- WVF1shcNCENd7mG0UFpTIjwNquspsYrwIHNz8tLYQUhfHo8JobIkNac24+LGUgJcb60TzD0pHb8
- C
-X-Google-Smtp-Source: AGHT+IHqiCz+Swzy3H6t0j2xeF6y4IpgRRQw5VV0cKKFykVKjf1wxY7myR6Nxqwa7pWV5cxHgQYntw==
-X-Received: by 2002:adf:ffcd:0:b0:37d:34e7:6d22 with SMTP id
- ffacd0b85a97d-37d5529cb4cmr8741348f8f.23.1728898448700; 
- Mon, 14 Oct 2024 02:34:08 -0700 (PDT)
-Received: from localhost
- (2001-b011-300c-1762-7e57-58ff-fec7-948b.dynamic-ip6.hinet.net.
- [2001:b011:300c:1762:7e57:58ff:fec7:948b])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-37d4b6bd04asm10875364f8f.27.2024.10.14.02.34.07
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Oct 2024 02:34:08 -0700 (PDT)
-Date: Mon, 14 Oct 2024 17:34:02 +0800
-To: Neal Gompa <ngompa13@gmail.com>
-Subject: Re: [PATCH v2 25/30] btrfs: grub2-btrfs-03-follow_default
-Message-ID: <gt5npvydxiwalriqdmygwpx2lgwtktontzeci5odbk6u2hae6j@twb37dwgluyl>
-References: <20241011223836.368273-1-lsandova@redhat.com>
- <20241011223836.368273-10-lsandova@redhat.com>
- <CAEg-Je8m9ajPUjfr2OMvV=kqYrP4gyY6bppgDcgqc5Tnd8Qx4Q@mail.gmail.com>
+ d=1e100.net; s=20230601; t=1728921848; x=1729526648;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=3fAJ1U5P1/oInVqaR2+71k4cb4JJYm/CZN9UuQ6cJMA=;
+ b=hqOPLDmUhMJHdzrvcZaUED/408A3qZiQh9j+Wic+lxay2Cn8RnZLOKGmX2B+p4qDYa
+ fTQZrl7ZFVZmP3yncHdbIa6eylECMUytfMHA5zf7RVzc73oaiO5mYAHS9LVWBu6ao/Md
+ 19Qdy3/ko48nwqVKYInBhJoc8kgT0Xq1hDHIVNL6lkC4kSzROkHpur68yfntAX8LQAjz
+ jPHL+4fOUIXF1c8y8BheWjaj+6oPVB6Dm99M6AzXcuckLZYIURves4xjA9YlE1hotKDj
+ UhADLWjtihQuFugHe0URAq+sdQ1TbPUQmwT4lh4lonkzzBxbZ3/s7E/wrKCwrHuaixzk
+ JBzw==
+X-Gm-Message-State: AOJu0Yy9JjJ7TPRR4JMrjhCAHZUgFCVf1O6l8t0xPgnSJkxOwJjJKf5/
+ PN4GU8Ytg4/TlJiaPIl84ZAvcFABDePdTYs+BHdE/mOPrUILlr2gCJBjzC1Xb7LEZ7uViTxp6OP
+ GP/lLD1Vwjfu/p98sUiomCHSuy8L2LHMN1f29lSTb0VYDDEeL8TA7Tf0cpJMS+TiSrVBbnhjeeN
+ Dr8Z61zyYoJ5uteOf+XfsbM7S3CABDlb4=
+X-Received: by 2002:a05:6122:209f:b0:50d:35d9:ad5a with SMTP id
+ 71dfb90a1353d-50d35d9b726mr5047837e0c.5.1728921847517; 
+ Mon, 14 Oct 2024 09:04:07 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGxcYJljqpf2t4Bw3vJ21eHVo3JgxNfeErlJYhdEvEpsRB6WP9Jla8JgkDaJC4lqnvML3D0k3LgGhISXPnenO0=
+X-Received: by 2002:a05:6122:209f:b0:50d:35d9:ad5a with SMTP id
+ 71dfb90a1353d-50d35d9b726mr5047766e0c.5.1728921846876; Mon, 14 Oct 2024
+ 09:04:06 -0700 (PDT)
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <CAEg-Je8m9ajPUjfr2OMvV=kqYrP4gyY6bppgDcgqc5Tnd8Qx4Q@mail.gmail.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::32f;
- envelope-from=mchang@suse.com; helo=mail-wm1-x32f.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+References: <20241011223836.368273-1-lsandova@redhat.com>
+ <CAEg-Je8-v300_FX2=7t9FwbEPLt3=GRJwAaWzeAe7=3UvPnL5w@mail.gmail.com>
+In-Reply-To: <CAEg-Je8-v300_FX2=7t9FwbEPLt3=GRJwAaWzeAe7=3UvPnL5w@mail.gmail.com>
+From: Leo Sandoval <lsandova@redhat.com>
+Date: Mon, 14 Oct 2024 10:03:55 -0600
+Message-ID: <CACF7NTjmzFaWnMCFnG9Y9DWNUEtOD9SOCBEFEc_tvuJRc-+jAQ@mail.gmail.com>
+Subject: Re: [PATCH v2 00/30] Second Distro-agnostic series taken from Fedora
+ Rawhide
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Neal Gompa <ngompa@fedoraproject.org>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=lsandova@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -21
+X-Spam_score: -2.2
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.076,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001,
+ RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -90,150 +96,229 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Michael Chang via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Michael Chang <mchang@suse.com>,
- The development of GNU GRUB <grub-devel@gnu.org>,
- Leo Sandoval <lsandova@redhat.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============1959851480851262383=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gU2F0LCBPY3QgMTIsIDIwMjQgYXQgMTA6NTE6MDlBTSBHTVQsIE5lYWwgR29tcGEgd3JvdGU6
-Cj4gT24gRnJpLCBPY3QgMTEsIDIwMjQgYXQgNjo0MOKAr1BNIExlbyBTYW5kb3ZhbCA8bHNhbmRv
-dmFAcmVkaGF0LmNvbT4gd3JvdGU6Cj4gPgo+ID4gRnJvbTogTWljaGFlbCBDaGFuZyA8bWNoYW5n
-QHN1c2UuY29tPgo+ID4KPiA+IFNpZ25lZC1vZmYtYnk6IE1pY2hhZWwgQ2hhbmcgPG1jaGFuZ0Bz
-dXNlLmNvbT4KPiA+IFNpZ25lZC1vZmYtYnk6IFJvYmJpZSBIYXJ3b29kIDxyaGFyd29vZEByZWRo
-YXQuY29tPgo+IAo+IFRoaXMgbmVlZHMgYSByZWFsIGNvbW1pdCBtZXNzYWdlIGRlc2NyaWJpbmcg
-d2hhdCB0aGlzIGRvZXMuIFBsZWFzZQo+IHdvcmsgd2l0aCBNaWNoYWVsIHRvIGNvbWUgdXAgd2l0
-aCBvbmUuIDopCgpJIHdpbGwgcHJvdmlkZSB0aGUgZGVzY3JpcHRpb24gdG8gTGVvLiBTYW1lIGZv
-ciBvdGhlciByZWxhdGVkCnBhdGNoZXMuCgpUaGFua3MsCk1pY2hhZWwKCj4gCj4gPiAtLS0KPiA+
-ICBncnViLWNvcmUvZnMvYnRyZnMuYyB8IDEwNyArKysrKysrKysrKysrKysrKysrKysrKysrKysr
-KystLS0tLS0tLS0tLS0tCj4gPiAgMSBmaWxlIGNoYW5nZWQsIDc2IGluc2VydGlvbnMoKyksIDMx
-IGRlbGV0aW9ucygtKQo+ID4KPiA+IGRpZmYgLS1naXQgYS9ncnViLWNvcmUvZnMvYnRyZnMuYyBi
-L2dydWItY29yZS9mcy9idHJmcy5jCj4gPiBpbmRleCAxNGUzOGE0ZGYuLmQ0N2Y5YWIwMyAxMDA2
-NDQKPiA+IC0tLSBhL2dydWItY29yZS9mcy9idHJmcy5jCj4gPiArKysgYi9ncnViLWNvcmUvZnMv
-YnRyZnMuYwo+ID4gQEAgLTEzMzUsNiArMTMzNSw3IEBAIGdydWJfYnRyZnNfbW91bnQgKGdydWJf
-ZGV2aWNlX3QgZGV2KQo+ID4gIHsKPiA+ICAgIHN0cnVjdCBncnViX2J0cmZzX2RhdGEgKmRhdGE7
-Cj4gPiAgICBncnViX2Vycl90IGVycjsKPiA+ICsgIGNvbnN0IGNoYXIgKnJlbHBhdGggPSBncnVi
-X2Vudl9nZXQgKCJidHJmc19yZWxhdGl2ZV9wYXRoIik7Cj4gPgo+ID4gICAgaWYgKCFkZXYtPmRp
-c2spCj4gPiAgICAgIHsKPiA+IEBAIC0xMzY1LDExICsxMzY2LDE0IEBAIGdydWJfYnRyZnNfbW91
-bnQgKGdydWJfZGV2aWNlX3QgZGV2KQo+ID4gICAgZGF0YS0+ZGV2aWNlc19hdHRhY2hlZFswXS5k
-ZXYgPSBkZXY7Cj4gPiAgICBkYXRhLT5kZXZpY2VzX2F0dGFjaGVkWzBdLmlkID0gZGF0YS0+c2Js
-b2NrLnRoaXNfZGV2aWNlLmRldmljZV9pZDsKPiA+Cj4gPiAtICBlcnIgPSBidHJmc19oYW5kbGVf
-c3Vidm9sIChkYXRhKTsKPiA+IC0gIGlmIChlcnIpCj4gPiArICBpZiAocmVscGF0aCAmJiAocmVs
-cGF0aFswXSA9PSAnMScgfHwgcmVscGF0aFswXSA9PSAneScpKQo+ID4gICAgICB7Cj4gPiAtICAg
-ICAgZ3J1Yl9mcmVlIChkYXRhKTsKPiA+IC0gICAgICByZXR1cm4gTlVMTDsKPiA+ICsgICAgICBl
-cnIgPSBidHJmc19oYW5kbGVfc3Vidm9sIChkYXRhKTsKPiA+ICsgICAgICBpZiAoZXJyKQo+ID4g
-KyAgICAgIHsKPiA+ICsgICAgICAgIGdydWJfZnJlZSAoZGF0YSk7Cj4gPiArICAgICAgICByZXR1
-cm4gTlVMTDsKPiA+ICsgICAgICB9Cj4gPiAgICAgIH0KPiA+Cj4gPiAgICByZXR1cm4gZGF0YTsK
-PiA+IEBAIC0xOTY2LDI0ICsxOTcwLDM5IEBAIGZpbmRfcGF0aCAoc3RydWN0IGdydWJfYnRyZnNf
-ZGF0YSAqZGF0YSwKPiA+ICAgIGdydWJfc2l6ZV90IGFsbG9jYXRlZCA9IDA7Cj4gPiAgICBzdHJ1
-Y3QgZ3J1Yl9idHJmc19kaXJfaXRlbSAqZGlyZWwgPSBOVUxMOwo+ID4gICAgc3RydWN0IGdydWJf
-YnRyZnNfa2V5IGtleV9vdXQ7Cj4gPiArICBpbnQgZm9sbG93X2RlZmF1bHQ7Cj4gPiAgICBjb25z
-dCBjaGFyICpjdG9rZW47Cj4gPiAgICBncnViX3NpemVfdCBjdG9rZW5sZW47Cj4gPiAgICBjaGFy
-ICpwYXRoX2FsbG9jID0gTlVMTDsKPiA+ICAgIGNoYXIgKm9yaWdwYXRoID0gTlVMTDsKPiA+ICAg
-IHVuc2lnbmVkIHN5bWxpbmtzX21heCA9IDMyOwo+ID4gKyAgY29uc3QgY2hhciAqcmVscGF0aCA9
-IGdydWJfZW52X2dldCAoImJ0cmZzX3JlbGF0aXZlX3BhdGgiKTsKPiA+Cj4gPiArICBmb2xsb3df
-ZGVmYXVsdCA9IDA7Cj4gPiAgICBvcmlncGF0aCA9IGdydWJfc3RyZHVwIChwYXRoKTsKPiA+ICAg
-IGlmICghb3JpZ3BhdGgpCj4gPiAgICAgIHJldHVybiBncnViX2Vycm5vOwo+ID4KPiA+IC0gIGlm
-IChkYXRhLT5mc190cmVlKQo+ID4gKyAgaWYgKHJlbHBhdGggJiYgKHJlbHBhdGhbMF0gPT0gJzEn
-IHx8IHJlbHBhdGhbMF0gPT0gJ3knKSkKPiA+ICAgICAgewo+ID4gLSAgICAgICp0eXBlID0gR1JV
-Ql9CVFJGU19ESVJfSVRFTV9UWVBFX0RJUkVDVE9SWTsKPiA+IC0gICAgICAqdHJlZSA9IGRhdGEt
-PmZzX3RyZWU7Cj4gPiAtICAgICAgLyogVGhpcyBpcyBhIHRyZWUgcm9vdCwgc28gZXZlcnl0aGlu
-ZyBzdGFydHMgYXQgb2JqZWN0aWQgMjU2ICovCj4gPiAtICAgICAga2V5LT5vYmplY3RfaWQgPSBn
-cnViX2NwdV90b19sZTY0X2NvbXBpbGVfdGltZSAoR1JVQl9CVFJGU19PQkpFQ1RfSURfQ0hVTksp
-Owo+ID4gLSAgICAgIGtleS0+dHlwZSA9IEdSVUJfQlRSRlNfSVRFTV9UWVBFX0RJUl9JVEVNOwo+
-ID4gLSAgICAgIGtleS0+b2Zmc2V0ID0gMDsKPiA+ICsgICAgICBpZiAoZGF0YS0+ZnNfdHJlZSkK
-PiA+ICsgICAgICAgIHsKPiA+ICsgICAgICAgICAgKnR5cGUgPSBHUlVCX0JUUkZTX0RJUl9JVEVN
-X1RZUEVfRElSRUNUT1JZOwo+ID4gKyAgICAgICAgICAqdHJlZSA9IGRhdGEtPmZzX3RyZWU7Cj4g
-PiArICAgICAgICAgIC8qIFRoaXMgaXMgYSB0cmVlIHJvb3QsIHNvIGV2ZXJ5dGhpbmcgc3RhcnRz
-IGF0IG9iamVjdGlkIDI1NiAqLwo+ID4gKyAgICAgICAgICBrZXktPm9iamVjdF9pZCA9IGdydWJf
-Y3B1X3RvX2xlNjRfY29tcGlsZV90aW1lIChHUlVCX0JUUkZTX09CSkVDVF9JRF9DSFVOSyk7Cj4g
-PiArICAgICAgICAgIGtleS0+dHlwZSA9IEdSVUJfQlRSRlNfSVRFTV9UWVBFX0RJUl9JVEVNOwo+
-ID4gKyAgICAgICAgICBrZXktPm9mZnNldCA9IDA7Cj4gPiArICAgICAgICB9Cj4gPiArICAgICAg
-ZWxzZQo+ID4gKyAgICAgICAgewo+ID4gKyAgICAgICAgICAqdHlwZSA9IEdSVUJfQlRSRlNfRElS
-X0lURU1fVFlQRV9ESVJFQ1RPUlk7Cj4gPiArICAgICAgICAgICp0cmVlID0gZGF0YS0+c2Jsb2Nr
-LnJvb3RfdHJlZTsKPiA+ICsgICAgICAgICAga2V5LT5vYmplY3RfaWQgPSBkYXRhLT5zYmxvY2su
-cm9vdF9kaXJfb2JqZWN0aWQ7Cj4gPiArICAgICAgICAgIGtleS0+dHlwZSA9IEdSVUJfQlRSRlNf
-SVRFTV9UWVBFX0RJUl9JVEVNOwo+ID4gKyAgICAgICAgICBrZXktPm9mZnNldCA9IDA7Cj4gPiAr
-ICAgICAgICAgIGZvbGxvd19kZWZhdWx0ID0gMTsKPiA+ICsgICAgICAgIH0KPiA+ICAgICAgfQo+
-ID4gICAgZWxzZQo+ID4gICAgICB7Cj4gPiBAQCAtMTk5NCwxNSArMjAxMywyMyBAQCBmaW5kX3Bh
-dGggKHN0cnVjdCBncnViX2J0cmZzX2RhdGEgKmRhdGEsCj4gPgo+ID4gICAgd2hpbGUgKDEpCj4g
-PiAgICAgIHsKPiA+IC0gICAgICB3aGlsZSAocGF0aFswXSA9PSAnLycpCj4gPiAtICAgICAgIHBh
-dGgrKzsKPiA+IC0gICAgICBpZiAoIXBhdGhbMF0pCj4gPiAtICAgICAgIGJyZWFrOwo+ID4gLSAg
-ICAgIHNsYXNoID0gZ3J1Yl9zdHJjaHIgKHBhdGgsICcvJyk7Cj4gPiAtICAgICAgaWYgKCFzbGFz
-aCkKPiA+IC0gICAgICAgc2xhc2ggPSBwYXRoICsgZ3J1Yl9zdHJsZW4gKHBhdGgpOwo+ID4gLSAg
-ICAgIGN0b2tlbiA9IHBhdGg7Cj4gPiAtICAgICAgY3Rva2VubGVuID0gc2xhc2ggLSBwYXRoOwo+
-ID4gKyAgICAgIGlmICghZm9sbG93X2RlZmF1bHQpCj4gPiArICAgICAgIHsKPiA+ICsgICAgICAg
-ICB3aGlsZSAocGF0aFswXSA9PSAnLycpCj4gPiArICAgICAgICAgICBwYXRoKys7Cj4gPiArICAg
-ICAgICAgaWYgKCFwYXRoWzBdKQo+ID4gKyAgICAgICAgICAgYnJlYWs7Cj4gPiArICAgICAgICAg
-c2xhc2ggPSBncnViX3N0cmNociAocGF0aCwgJy8nKTsKPiA+ICsgICAgICAgICBpZiAoIXNsYXNo
-KQo+ID4gKyAgICAgICAgICAgc2xhc2ggPSBwYXRoICsgZ3J1Yl9zdHJsZW4gKHBhdGgpOwo+ID4g
-KyAgICAgICAgIGN0b2tlbiA9IHBhdGg7Cj4gPiArICAgICAgICAgY3Rva2VubGVuID0gc2xhc2gg
-LSBwYXRoOwo+ID4gKyAgICAgICB9Cj4gPiArICAgICAgZWxzZQo+ID4gKyAgICAgICB7Cj4gPiAr
-ICAgICAgICAgY3Rva2VuID0gImRlZmF1bHQiOwo+ID4gKyAgICAgICAgIGN0b2tlbmxlbiA9IHNp
-emVvZiAoImRlZmF1bHQiKSAtIDE7Cj4gPiArICAgICAgIH0KPiA+Cj4gPiAgICAgICAgaWYgKCp0
-eXBlICE9IEdSVUJfQlRSRlNfRElSX0lURU1fVFlQRV9ESVJFQ1RPUlkpCj4gPiAgICAgICAgIHsK
-PiA+IEBAIC0yMDEzLDcgKzIwNDAsOSBAQCBmaW5kX3BhdGggKHN0cnVjdCBncnViX2J0cmZzX2Rh
-dGEgKmRhdGEsCj4gPgo+ID4gICAgICAgIGlmIChjdG9rZW5sZW4gPT0gMSAmJiBjdG9rZW5bMF0g
-PT0gJy4nKQo+ID4gICAgICAgICB7Cj4gPiAtICAgICAgICAgcGF0aCA9IHNsYXNoOwo+ID4gKyAg
-ICAgICAgIGlmICghZm9sbG93X2RlZmF1bHQpCj4gPiArICAgICAgICAgICBwYXRoID0gc2xhc2g7
-Cj4gPiArICAgICAgICAgZm9sbG93X2RlZmF1bHQgPSAwOwo+ID4gICAgICAgICAgIGNvbnRpbnVl
-Owo+ID4gICAgICAgICB9Cj4gPiAgICAgICAgaWYgKGN0b2tlbmxlbiA9PSAyICYmIGN0b2tlblsw
-XSA9PSAnLicgJiYgY3Rva2VuWzFdID09ICcuJykKPiA+IEBAIC0yMDQ0LDggKzIwNzMsOSBAQCBm
-aW5kX3BhdGggKHN0cnVjdCBncnViX2J0cmZzX2RhdGEgKmRhdGEsCj4gPiAgICAgICAgICAgKnR5
-cGUgPSBHUlVCX0JUUkZTX0RJUl9JVEVNX1RZUEVfRElSRUNUT1JZOwo+ID4gICAgICAgICAgIGtl
-eS0+b2JqZWN0X2lkID0ga2V5X291dC5vZmZzZXQ7Cj4gPgo+ID4gLSAgICAgICAgIHBhdGggPSBz
-bGFzaDsKPiA+IC0KPiA+ICsgICAgICAgICBpZiAoIWZvbGxvd19kZWZhdWx0KQo+ID4gKyAgICAg
-ICAgICAgcGF0aCA9IHNsYXNoOwo+ID4gKyAgICAgICAgIGZvbGxvd19kZWZhdWx0ID0gMDsKPiA+
-ICAgICAgICAgICBjb250aW51ZTsKPiA+ICAgICAgICAgfQo+ID4KPiA+IEBAIC0yMTE0LDcgKzIx
-NDQsOSBAQCBmaW5kX3BhdGggKHN0cnVjdCBncnViX2J0cmZzX2RhdGEgKmRhdGEsCj4gPiAgICAg
-ICAgICAgcmV0dXJuIGVycjsKPiA+ICAgICAgICAgfQo+ID4KPiA+IC0gICAgICBwYXRoID0gc2xh
-c2g7Cj4gPiArICAgICAgaWYgKCFmb2xsb3dfZGVmYXVsdCkKPiA+ICsgICAgICAgcGF0aCA9IHNs
-YXNoOwo+ID4gKyAgICAgIGZvbGxvd19kZWZhdWx0ID0gMDsKPiA+ICAgICAgICBpZiAoY2RpcmVs
-LT50eXBlID09IEdSVUJfQlRSRlNfRElSX0lURU1fVFlQRV9TWU1MSU5LKQo+ID4gICAgICAgICB7
-Cj4gPiAgICAgICAgICAgc3RydWN0IGdydWJfYnRyZnNfaW5vZGUgaW5vZGU7Cj4gPiBAQCAtMjE2
-NCwxNCArMjE5NiwyNiBAQCBmaW5kX3BhdGggKHN0cnVjdCBncnViX2J0cmZzX2RhdGEgKmRhdGEs
-Cj4gPiAgICAgICAgICAgcGF0aCA9IHBhdGhfYWxsb2MgPSB0bXA7Cj4gPiAgICAgICAgICAgaWYg
-KHBhdGhbMF0gPT0gJy8nKQo+ID4gICAgICAgICAgICAgewo+ID4gLSAgICAgICAgICAgICBpZiAo
-ZGF0YS0+ZnNfdHJlZSkKPiA+ICsgICAgICAgICAgICAgIGlmIChyZWxwYXRoICYmIChyZWxwYXRo
-WzBdID09ICcxJyB8fCByZWxwYXRoWzBdID09ICd5JykpCj4gPiAgICAgICAgICAgICAgICAgewo+
-ID4gLSAgICAgICAgICAgICAgICAgKnR5cGUgPSBHUlVCX0JUUkZTX0RJUl9JVEVNX1RZUEVfRElS
-RUNUT1JZOwo+ID4gLSAgICAgICAgICAgICAgICAgKnRyZWUgPSBkYXRhLT5mc190cmVlOwo+ID4g
-LSAgICAgICAgICAgICAgICAgLyogVGhpcyBpcyBhIHRyZWUgcm9vdCwgc28gZXZlcnl0aGluZyBz
-dGFydHMgYXQgb2JqZWN0aWQgMjU2ICovCj4gPiAtICAgICAgICAgICAgICAgICBrZXktPm9iamVj
-dF9pZCA9IGdydWJfY3B1X3RvX2xlNjRfY29tcGlsZV90aW1lIChHUlVCX0JUUkZTX09CSkVDVF9J
-RF9DSFVOSyk7Cj4gPiAtICAgICAgICAgICAgICAgICBrZXktPnR5cGUgPSBHUlVCX0JUUkZTX0lU
-RU1fVFlQRV9ESVJfSVRFTTsKPiA+IC0gICAgICAgICAgICAgICAgIGtleS0+b2Zmc2V0ID0gMDsK
-PiA+ICsgICAgICAgICAgICAgICAgIGlmIChkYXRhLT5mc190cmVlKQo+ID4gKyAgICAgICAgICAg
-ICAgICAgICB7Cj4gPiArICAgICAgICAgICAgICAgICAgICAgKnR5cGUgPSBHUlVCX0JUUkZTX0RJ
-Ul9JVEVNX1RZUEVfRElSRUNUT1JZOwo+ID4gKyAgICAgICAgICAgICAgICAgICAgICp0cmVlID0g
-ZGF0YS0+ZnNfdHJlZTsKPiA+ICsgICAgICAgICAgICAgICAgICAgICAvKiBUaGlzIGlzIGEgdHJl
-ZSByb290LCBzbyBldmVyeXRoaW5nIHN0YXJ0cyBhdCBvYmplY3RpZCAyNTYgKi8KPiA+ICsgICAg
-ICAgICAgICAgICAgICAgICBrZXktPm9iamVjdF9pZCA9IGdydWJfY3B1X3RvX2xlNjRfY29tcGls
-ZV90aW1lIChHUlVCX0JUUkZTX09CSkVDVF9JRF9DSFVOSyk7Cj4gPiArICAgICAgICAgICAgICAg
-ICAgICAga2V5LT50eXBlID0gR1JVQl9CVFJGU19JVEVNX1RZUEVfRElSX0lURU07Cj4gPiArICAg
-ICAgICAgICAgICAgICAgICAga2V5LT5vZmZzZXQgPSAwOwo+ID4gKyAgICAgICAgICAgICAgICAg
-ICB9Cj4gPiArICAgICAgICAgICAgICAgICBlbHNlCj4gPiArICAgICAgICAgICAgICAgICAgIHsK
-PiA+ICsgICAgICAgICAgICAgICAgICAgICAqdHlwZSA9IEdSVUJfQlRSRlNfRElSX0lURU1fVFlQ
-RV9ESVJFQ1RPUlk7Cj4gPiArICAgICAgICAgICAgICAgICAgICAgKnRyZWUgPSBkYXRhLT5zYmxv
-Y2sucm9vdF90cmVlOwo+ID4gKyAgICAgICAgICAgICAgICAgICAgIGtleS0+b2JqZWN0X2lkID0g
-ZGF0YS0+c2Jsb2NrLnJvb3RfZGlyX29iamVjdGlkOwo+ID4gKyAgICAgICAgICAgICAgICAgICAg
-IGtleS0+dHlwZSA9IEdSVUJfQlRSRlNfSVRFTV9UWVBFX0RJUl9JVEVNOwo+ID4gKyAgICAgICAg
-ICAgICAgICAgICAgIGtleS0+b2Zmc2V0ID0gMDsKPiA+ICsgICAgICAgICAgICAgICAgICAgICBm
-b2xsb3dfZGVmYXVsdCA9IDE7Cj4gPiArICAgICAgICAgICAgICAgICAgIH0KPiA+ICAgICAgICAg
-ICAgICAgICB9Cj4gPiAgICAgICAgICAgICAgIGVsc2UKPiA+ICAgICAgICAgICAgICAgICB7Cj4g
-PiBAQCAtMjkyMiw2ICsyOTY2LDcgQEAgR1JVQl9NT0RfSU5JVCAoYnRyZnMpCj4gPiAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgIHN1YnZvbGlkX3NldF9lbnYpOwo+ID4gICAgZ3J1Yl9l
-bnZfZXhwb3J0ICgiYnRyZnNfc3Vidm9sIik7Cj4gPiAgICBncnViX2Vudl9leHBvcnQgKCJidHJm
-c19zdWJ2b2xpZCIpOwo+ID4gKyAgZ3J1Yl9lbnZfZXhwb3J0ICgiYnRyZnNfcmVsYXRpdmVfcGF0
-aCIpOwo+ID4gIH0KPiA+Cj4gPiAgR1JVQl9NT0RfRklOSSAoYnRyZnMpCj4gPiAtLQo+ID4gMi40
-Ni4yCj4gPgo+ID4KPiA+IF9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fCj4gPiBHcnViLWRldmVsIG1haWxpbmcgbGlzdAo+ID4gR3J1Yi1kZXZlbEBnbnUub3Jn
-Cj4gPiBodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCj4g
-Cj4gCj4gCj4gLS0gCj4g55yf5a6f44Gv44GE44Gk44KC5LiA44Gk77yBLyBBbHdheXMsIHRoZXJl
-J3Mgb25seSBvbmUgdHJ1dGghCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0
-cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============1959851480851262383==
+Content-Type: multipart/alternative; boundary="0000000000008720ca062471fcb5"
+
+--0000000000008720ca062471fcb5
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Sat, Oct 12, 2024 at 8:55=E2=80=AFAM Neal Gompa <ngompa13@gmail.com> wro=
+te:
+
+> On Fri, Oct 11, 2024 at 6:39=E2=80=AFPM Leo Sandoval <lsandova@redhat.com=
+> wrote:
+> >
+> > This is the second patch series, taken from Fedora Rawhide spec [1] tha=
+t
+> > is distro-agnostic. The goal is to merge most of them so all the
+> community/distros
+> > would benefit.
+> >
+> > Changes since v1:
+> >     - delete 0024-efinet-and-bootp-add-support-for-dhcpv6.patch
+> >       build issue, so for the moment discarting it
+> >
+> >     - delete 0025-bootp-New-net_bootp6-command.patch
+> >       patch will be sent separately by mchang
+> >
+> >     - delete 0027-Make-grub_fatal-also-backtrace.patch
+> >       not accepted
+> >
+> >     - delete 0028-Make-our-info-pages-say-grub2-where-appropriate.patch
+> >       non-distro agnostic
+> >
+> >     - delete 0034-grub2-btrfs-04-grub2-install.patch
+> >       patch will be revisited by author (mchang)
+> >
+> >     - delete 0036-grub2-btrfs-06-subvol-mount.patch
+> >       not accepted
+> >
+> > Andrei Borzenkov (1):
+> >   btrfs: Fallback to old subvol name scheme to support old snapshot
+> >     config
+> >
+> > Jeff Mahoney (1):
+> >   btrfs: Add ability to boot from subvolumes
+> >
+> > Josef Bacik (1):
+> >   net/tcp: add window scaling support
+> >
+> > Michael Chang (4):
+> >   btrfs: export btrfs_subvol and btrfs_subvolid
+> >   btrfs: grub2-btrfs-03-follow_default
+> >   btdfs: grub2-btrfs-05-grub2-mkconfig
+> >   btrfs: Grub not working correctly with btrfs snapshots (bsc#1026511)
+> >
+> > Peter Jones (6):
+> >   10_linux.in: Make grub2-mkconfig construct titles that look like the
+> >     ones we want elsewhere.
+> >   grub-get-kernel-settings.in: Add grub-get-kernel-settings and use it
+> >     in 10_linux
+> >   30_os-prober.in: just build chainloader entries, don't try any xnu
+> >     xnu.
+> >   btrfs: fix a bad null check
+> >   efi: Add grub_efi_allocate_pool() and grub_efi_free_pool() wrappers.
+> >   chainloader: Use grub_efi_...() memory helpers where reasonable.
+> >
+> > Robert Marshall (1):
+> >   grub-set-password.in: Add friendly grub2 password config tool
+> >     (#985962)
+> >
+>
+> I appreciate that you're doing this, thank you! I've given some
+> feedback on the btrfs patches, though alas I missed the v1 round where
+> some of the patches were debated.
+>
+
+Thanks for the feedback Neal. I am about to bump the series version with
+your comments and some descriptions provided by mchang.
+
+
+>
+>
+>
+> --
+> =E7=9C=9F=E5=AE=9F=E3=81=AF=E3=81=84=E3=81=A4=E3=82=82=E4=B8=80=E3=81=A4=
+=EF=BC=81/ Always, there's only one truth!
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--0000000000008720ca062471fcb5
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote">=
+<div dir=3D"ltr" class=3D"gmail_attr">On Sat, Oct 12, 2024 at 8:55=E2=80=AF=
+AM Neal Gompa &lt;<a href=3D"mailto:ngompa13@gmail.com">ngompa13@gmail.com<=
+/a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0=
+px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">O=
+n Fri, Oct 11, 2024 at 6:39=E2=80=AFPM Leo Sandoval &lt;<a href=3D"mailto:l=
+sandova@redhat.com" target=3D"_blank">lsandova@redhat.com</a>&gt; wrote:<br=
+>
+&gt;<br>
+&gt; This is the second patch series, taken from Fedora Rawhide spec [1] th=
+at<br>
+&gt; is distro-agnostic. The goal is to merge most of them so all the commu=
+nity/distros<br>
+&gt; would benefit.<br>
+&gt;<br>
+&gt; Changes since v1:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0- delete 0024-efinet-and-bootp-add-support-for-dhcp=
+v6.patch<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0build issue, so for the moment discarting it=
+<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0- delete 0025-bootp-New-net_bootp6-command.patch<br=
+>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0patch will be sent separately by mchang<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0- delete 0027-Make-grub_fatal-also-backtrace.patch<=
+br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0not accepted<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0- delete 0028-Make-our-info-pages-say-grub2-where-a=
+ppropriate.patch<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0non-distro agnostic<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0- delete 0034-grub2-btrfs-04-grub2-install.patch<br=
+>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0patch will be revisited by author (mchang)<b=
+r>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0- delete 0036-grub2-btrfs-06-subvol-mount.patch<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0not accepted<br>
+&gt;<br>
+&gt; Andrei Borzenkov (1):<br>
+&gt;=C2=A0 =C2=A0btrfs: Fallback to old subvol name scheme to support old s=
+napshot<br>
+&gt;=C2=A0 =C2=A0 =C2=A0config<br>
+&gt;<br>
+&gt; Jeff Mahoney (1):<br>
+&gt;=C2=A0 =C2=A0btrfs: Add ability to boot from subvolumes<br>
+&gt;<br>
+&gt; Josef Bacik (1):<br>
+&gt;=C2=A0 =C2=A0net/tcp: add window scaling support<br>
+&gt;<br>
+&gt; Michael Chang (4):<br>
+&gt;=C2=A0 =C2=A0btrfs: export btrfs_subvol and btrfs_subvolid<br>
+&gt;=C2=A0 =C2=A0btrfs: grub2-btrfs-03-follow_default<br>
+&gt;=C2=A0 =C2=A0btdfs: grub2-btrfs-05-grub2-mkconfig<br>
+&gt;=C2=A0 =C2=A0btrfs: Grub not working correctly with btrfs snapshots (bs=
+c#1026511)<br>
+&gt;<br>
+&gt; Peter Jones (6):<br>
+&gt;=C2=A0 =C2=A0<a href=3D"http://10_linux.in" rel=3D"noreferrer" target=
+=3D"_blank">10_linux.in</a>: Make grub2-mkconfig construct titles that look=
+ like the<br>
+&gt;=C2=A0 =C2=A0 =C2=A0ones we want elsewhere.<br>
+&gt;=C2=A0 =C2=A0<a href=3D"http://grub-get-kernel-settings.in" rel=3D"nore=
+ferrer" target=3D"_blank">grub-get-kernel-settings.in</a>: Add grub-get-ker=
+nel-settings and use it<br>
+&gt;=C2=A0 =C2=A0 =C2=A0in 10_linux<br>
+&gt;=C2=A0 =C2=A0<a href=3D"http://30_os-prober.in" rel=3D"noreferrer" targ=
+et=3D"_blank">30_os-prober.in</a>: just build chainloader entries, don&#39;=
+t try any xnu<br>
+&gt;=C2=A0 =C2=A0 =C2=A0xnu.<br>
+&gt;=C2=A0 =C2=A0btrfs: fix a bad null check<br>
+&gt;=C2=A0 =C2=A0efi: Add grub_efi_allocate_pool() and grub_efi_free_pool()=
+ wrappers.<br>
+&gt;=C2=A0 =C2=A0chainloader: Use grub_efi_...() memory helpers where reaso=
+nable.<br>
+&gt;<br>
+&gt; Robert Marshall (1):<br>
+&gt;=C2=A0 =C2=A0<a href=3D"http://grub-set-password.in" rel=3D"noreferrer"=
+ target=3D"_blank">grub-set-password.in</a>: Add friendly grub2 password co=
+nfig tool<br>
+&gt;=C2=A0 =C2=A0 =C2=A0(#985962)<br>
+&gt;<br>
+<br>
+I appreciate that you&#39;re doing this, thank you! I&#39;ve given some<br>
+feedback on the btrfs patches, though alas I missed the v1 round where<br>
+some of the patches were debated.<br></blockquote><div><br></div><div>Thank=
+s for the feedback Neal. I am about to bump the series version with your co=
+mments and some descriptions provided by mchang.</div><div>=C2=A0<br></div>=
+<blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-=
+left:1px solid rgb(204,204,204);padding-left:1ex">
+<br>
+<br>
+<br>
+-- <br>
+=E7=9C=9F=E5=AE=9F=E3=81=AF=E3=81=84=E3=81=A4=E3=82=82=E4=B8=80=E3=81=A4=EF=
+=BC=81/ Always, there&#39;s only one truth!<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div></div>
+
+--0000000000008720ca062471fcb5--
+
+
+
+--===============1959851480851262383==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============1959851480851262383==--
+
+
