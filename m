@@ -4,42 +4,39 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id D188ED216A9
-	for <grub-devel@archiver.kernel.org>; Tue, 15 Oct 2024 14:11:29 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 708ABD216AC
+	for <grub-devel@archiver.kernel.org>; Tue, 15 Oct 2024 14:21:02 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1t0iGS-0002w0-MS; Tue, 15 Oct 2024 10:11:08 -0400
+	id 1t0iPG-0005Xh-1B; Tue, 15 Oct 2024 10:20:14 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1t0iGQ-0002qi-Rf
- for grub-devel@gnu.org; Tue, 15 Oct 2024 10:11:06 -0400
+ id 1t0iPD-0005EJ-2B
+ for grub-devel@gnu.org; Tue, 15 Oct 2024 10:20:11 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1t0iGO-0002XK-EU
- for grub-devel@gnu.org; Tue, 15 Oct 2024 10:11:06 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:46772 "EHLO
+ id 1t0iPB-0003gB-Bn
+ for grub-devel@gnu.org; Tue, 15 Oct 2024 10:20:10 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:46786 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2232644AbkJOOK6 (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 15 Oct 2024 16:10:58 +0200
+ id S2228241AbkJOOUG (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 15 Oct 2024 16:20:06 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 15 Oct 2024 16:10:57 +0200
+Date: Tue, 15 Oct 2024 16:20:05 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Rasmus Villemoes <rasmus.villemoes@prevas.dk>
-Cc: grub-devel@gnu.org,
-	Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Subject: Re: [PATCH] kern/fs: honour file->read_hook in
- grub_fs_blocklist_read()
-Message-ID: <20241015141057.uapfr4qrtsx5gfmw@tomti.i.net-space.pl>
-References: <20240829110102.4062070-1-rasmus.villemoes@prevas.dk>
- <CAEaD8JPg4DK9h=s6O6NTMLQB-zG3Ahu-LMXt340V+n58t84nrA@mail.gmail.com>
- <87r08m4ifo.fsf@prevas.dk>
+To: km@mkukri.xyz
+Cc: grub-devel@gnu.org, phcoder@gmail.com
+Subject: Re: [PATCH] Add NVMe driver for native targets
+Message-ID: <20241015142005.bjpjy4d36zjeclvd@tomti.i.net-space.pl>
+References: <20241013193652.682979-1-km@mkukri.xyz>
+ <CAEaD8JN31KP-ZnACOqiy3N78RhR=hAmVP1rGPRrqVOQPLhM_Xw@mail.gmail.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <87r08m4ifo.fsf@prevas.dk>
+In-Reply-To: <CAEaD8JN31KP-ZnACOqiy3N78RhR=hAmVP1rGPRrqVOQPLhM_Xw@mail.gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -67,12 +64,11 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gRnJpLCBPY3QgMTEsIDIwMjQgYXQgMDg6MTI6NTlQTSArMDIwMCwgUmFzbXVzIFZpbGxlbW9l
-cyB2aWEgR3J1Yi1kZXZlbCB3cm90ZToKPiAiVmxhZGltaXIgJ3BoY29kZXInIFNlcmJpbmVua28i
-IDxwaGNvZGVyQGdtYWlsLmNvbT4gd3JpdGVzOgo+Cj4gPiBSZXZpZXdlZC1ieTogcGhjb2RlckBn
-bWFpbC5jb20KClJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFjbGUu
-Y29tPgoKPiBUaGFua3MuIENhbiB0aGlzIGJlIHBpY2tlZCB1cCwgcGxlYXNlPwoKSSB3aWxsIHRh
-a2UgaXQgdG9nZXRoZXIgd2l0aCBvdGhlciBwYXRjaGVzIGluIG5leHQgcm91bmQuLi4KCkRhbmll
-bAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1k
-ZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9y
-Zy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+T24gU3VuLCBPY3QgMTMsIDIwMjQgYXQgMTA6NDA6NDFQTSArMDMwMCwgVmxhZGltaXIgJ3BoY29k
+ZXInIFNlcmJpbmVua28gd3JvdGU6Cj4gVGhhbmsgeW91IGZvciB5b3VyIGVmZm9ydCBidXQgd2Ug
+YWxyZWFkeSBoYXZlIG52bWUgZHJpdmVyIGluIHRoZSByZXZpZXcgcXVldWUuCj4gU2VlIG15IGVt
+YWlsIGZyb20gMTZ0aCBvZiBNYXkKCkkgY29uY3VyLiBJdCBsb29rcyBpdCBpcyBldmVuIHNtYWxs
+ZXIuIE1hdGUsIGNvdWxkIHlvdSB0YWtlIGEgbG9vayBhdApWbGFkaW1pcidzIHBhdGNoPwoKRGFu
+aWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnVi
+LWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUu
+b3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
