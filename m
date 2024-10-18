@@ -4,53 +4,57 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id BD7E5D3C526
-	for <grub-devel@archiver.kernel.org>; Thu, 17 Oct 2024 18:05:56 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id E508FD2A53A
+	for <grub-devel@archiver.kernel.org>; Fri, 18 Oct 2024 08:09:26 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1t1UsN-0005S6-4A; Thu, 17 Oct 2024 14:05:31 -0400
+	id 1t1i2R-0001ys-Gv; Fri, 18 Oct 2024 04:08:47 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1t1UsL-0005Ri-MB
- for grub-devel@gnu.org; Thu, 17 Oct 2024 14:05:29 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1t1UsK-0005Ia-3M
- for grub-devel@gnu.org; Thu, 17 Oct 2024 14:05:29 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:51456 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2173048AbkJQSFY (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 17 Oct 2024 20:05:24 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 17 Oct 2024 20:05:23 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Gary Lin <glin@suse.com>
-Cc: grub-devel@gnu.org, Hernan Gatta <hegatta@linux.microsoft.com>,
- Daniel Axtens <dja@axtens.net>, shkhisti@microsoft.com,
- jaskaran.khurana@microsoft.com, christopher.co@microsoft.com,
- daniel.mihai@microsoft.com, jaredz@redhat.com,
- development@efficientek.com, jejb@linux.ibm.com, mchang@suse.com,
- patrick.colp@oracle.com, Stefan Berger <stefanb@linux.ibm.com>,
- Vladimir Serbinenko <phcoder@gmail.com>
-Subject: Re: [PATCH v19 00/33] Automatic Disk Unlock with TPM2
-Message-ID: <20241017180523.wba3e2s62ebcggvk@tomti.i.net-space.pl>
-References: <20240906091125.11570-1-glin@suse.com>
- <20241003155841.yrduydixi3j7gfpf@tomti.i.net-space.pl>
- <afwzooqkai2dhfnrg2bongx45az5lulxedkbnfixz4h47am267@i4b7gg5qav32>
+ (Exim 4.90_1) (envelope-from <zhangqiumiao1@huawei.com>)
+ id 1t1i2Q-0001yV-3p
+ for grub-devel@gnu.org; Fri, 18 Oct 2024 04:08:46 -0400
+Received: from szxga03-in.huawei.com ([45.249.212.189])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <zhangqiumiao1@huawei.com>)
+ id 1t1i2M-0007tN-R5
+ for grub-devel@gnu.org; Fri, 18 Oct 2024 04:08:45 -0400
+Received: from mail.maildlp.com (unknown [172.19.163.174])
+ by szxga03-in.huawei.com (SkyGuard) with ESMTP id 4XVHPV2X0RzQrqK;
+ Fri, 18 Oct 2024 16:07:42 +0800 (CST)
+Received: from kwepemj100008.china.huawei.com (unknown [7.202.194.2])
+ by mail.maildlp.com (Postfix) with ESMTPS id C022A14011A;
+ Fri, 18 Oct 2024 16:08:28 +0800 (CST)
+Received: from dggpeml500002.china.huawei.com (7.185.36.158) by
+ kwepemj100008.china.huawei.com (7.202.194.2) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.1544.11; Fri, 18 Oct 2024 16:08:28 +0800
+Received: from dggpeml500002.china.huawei.com ([7.185.36.158]) by
+ dggpeml500002.china.huawei.com ([7.185.36.158]) with mapi id 15.01.2507.039;
+ Fri, 18 Oct 2024 16:08:28 +0800
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ "daniel.kiper@oracle.com" <daniel.kiper@oracle.com>
+Subject: Re: Re: [PATCH] efinet: Skip virtual VLAN devices during card
+ enumeration
+Thread-Topic: Re: [PATCH] efinet: Skip virtual VLAN devices during card
+ enumeration
+Thread-Index: AdshM40MO73KdSUTQtGti8SrGGBFPw==
+Date: Fri, 18 Oct 2024 08:08:28 +0000
+Message-ID: <233d567325794050a83aa7143c6ef221@huawei.com>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [10.136.117.208]
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <afwzooqkai2dhfnrg2bongx45az5lulxedkbnfixz4h47am267@i4b7gg5qav32>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
+Received-SPF: pass client-ip=45.249.212.189;
+ envelope-from=zhangqiumiao1@huawei.com; helo=szxga03-in.huawei.com
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
  RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -65,42 +69,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: zhangqiumiao via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: zhangqiumiao <zhangqiumiao1@huawei.com>, Michael Chang <mchang@suse.com>,
+ "Fengtao \(fengtao, Euler\)" <fengtao40@huawei.com>,
+ "Yanan \(Euler\)" <yanan@huawei.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gRnJpLCBPY3QgMDQsIDIwMjQgYXQgMDI6MjE6MzVQTSArMDgwMCwgR2FyeSBMaW4gdmlhIEdy
-dWItZGV2ZWwgd3JvdGU6Cj4gT24gVGh1LCBPY3QgMDMsIDIwMjQgYXQgMDU6NTg6NDFQTSArMDIw
-MCwgRGFuaWVsIEtpcGVyIHdyb3RlOgo+ID4gT24gRnJpLCBTZXAgMDYsIDIwMjQgYXQgMDU6MTA6
-NTJQTSArMDgwMCwgR2FyeSBMaW4gdmlhIEdydWItZGV2ZWwgd3JvdGU6Cj4gPiA+IEdJVCByZXBv
-IGZvciB2MTk6IGh0dHBzOi8vZ2l0aHViLmNvbS9sY3AvZ3J1YjIvdHJlZS90cG0yLXVubG9jay12
-MTkKPiA+ID4KPiA+ID4gVGhpcyBwYXRjaCBzZXJpZXMgaXMgYmFzZWQgb24gIkF1dG9tYXRpYyBU
-UE0gRGlzayBVbmxvY2siKCoxKSBwb3N0ZWQgYnkKPiA+ID4gSGVybmFuIEdhdHRhIHRvIGludHJv
-ZHVjZSB0aGUga2V5IHByb3RlY3RvciBmcmFtZXdvcmsgYW5kIFRQTTIgc3RhY2sKPiA+ID4gdG8g
-R1JVQjIsIGFuZCB0aGlzIGNvdWxkIGJlIGEgdXNlZnVsIGZlYXR1cmUgZm9yIHRoZSBzeXN0ZW1z
-IHRvCj4gPiA+IGltcGxlbWVudCBmdWxsIGRpc2sgZW5jcnlwdGlvbi4KPiA+ID4KPiA+ID4gVG8g
-c3VwcG9ydCBUUE0gMi4wIEtleSBGaWxlIGZvcm1hdCgqMiksIHBhdGNoIDF+Nyw5LTE2IGFyZSBn
-cmFiYmVkIGZyb20KPiA+ID4gRGFuaWVsIEF4dGVucydzICJhcHBlbmRlZCBzaWduYXR1cmUgc2Vj
-dXJlIGJvb3Qgc3VwcG9ydCIgKCozKSB0byBpbXBvcnQKPiA+ID4gbGlidGFzbjEgaW50byBncnVi
-Mi4gQmVzaWRlcywgdGhlIGxpYnRhc24xIHZlcnNpb24gaXMgdXBncmFkZWQgdG8KPiA+ID4gNC4x
-OS4wIGluc3RlYWQgb2YgNC4xNi4wIGluIHRoZSBvcmlnaW5hbCBwYXRjaC4KPiA+Cj4gPiBJIHRy
-aWVkIHRvIGJ1aWxkIHRoaXMgcGF0Y2ggc2V0IGFuZCBnb3QgdGhpcyBlcnJvcnM6Cj4gPgo+ID4g
-ICAuL2NvbmZpZ3VyZSAtLXRhcmdldD1pMzg2IC0td2l0aC1wbGF0Zm9ybT1wYyAuLi4KPiA+ICAg
-bWFrZQo+ID4gICAuLi4KPiA+ICAgdGVzdHMvYXNuMS90ZXN0cy9UZXN0X292ZXJmbG93LmM6IElu
-IGZ1bmN0aW9uIOKAmHRlc3Rfb3ZlcmZsb3figJk6Cj4gPiAgIHRlc3RzL2FzbjEvdGVzdHMvVGVz
-dF9vdmVyZmxvdy5jOjQ4OjUwOiBlcnJvcjogbGVmdCBzaGlmdCBvZiBuZWdhdGl2ZSB2YWx1ZSBb
-LVdlcnJvcj1zaGlmdC1uZWdhdGl2ZS12YWx1ZV0KPiA+ICAgICAgICAgIHVuc2lnbmVkIGxvbmcg
-bnVtID0gKChsb25nKSBHUlVCX1VJTlRfTUFYKSA8PCAyOwo+ID4gICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+Cj4gPiAgIGNjMTogYWxsIHdhcm5p
-bmdzIGJlaW5nIHRyZWF0ZWQgYXMgZXJyb3JzCj4gPgo+ID4gTWF5IEkgYXNrIHlvdSB0byB0ZXN0
-IDMyLWJpdCBidWlsZHMsIGUuZy4gYXMgYWJvdmUsIGJlZm9yZSBwb3N0aW5nIG5leHQKPiA+IHZl
-cnNpb25zIG9mIHBhdGNoZXM/Cj4gPgo+IFNvcnJ5IGZvciB0aGF0LiBXaWxsIGRvIHRoZSAzMi1i
-aXQgdGVzdCBidWlsZCBmb3IgdGhlIG5leHQgdmVyc2lvbi4KPgo+ID4gSSB3aWxsIHNlbmQgbW9y
-ZSBjb21tZW50cyBpbiB0aGUgZm9sbG93aW5nIGRheXMuIEkgd2lsbCBkcm9wIHlvdSBhIGxpbmUK
-PiA+IHdoZW4geW91IGNhbiByZXBvc3QgdGhlIHBhdGNoIHNldC4KPiA+Cj4gT2theS4KCkdvIGFo
-ZWFkLi4uIEkgd2lsbCByZXZpZXcgdXBkYXRlZCBkb2N1bWVudGF0aW9uIGluIHYyMC4KCkRhbmll
-bAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1k
-ZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9y
-Zy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+PiBPbiBUaHUsIE9jdCAwMywgMjAyNCBhdCAwMzoyMzoxNVBNICswODAwLCBNaWNoYWVsIENoYW5n
+IHZpYSBHcnViLWRldmVsIHdyb3RlOg0KPj4gU2ltaWxhciB0byB0aGUgZml4IGluIGNvbW1pdCAi
+YzUyYWU0MDU3IGVmaW5ldDogc2tpcCB2aXJ0dWFsIElQdjQgYW5kDQo+PiBJUHY2IGRldmljZXMg
+ZHVyaW5nIGNhcmQgZW51bWVyYXRpb24iLCB0aGUgVUVGSSBQWEUgZHJpdmVyIGNyZWF0ZXMNCj4+
+IGFkZGl0aW9uYWwgVkxBTiBjaGlsZCBkZXZpY2VzIHdoZW4gYSBWTEFOIElEIGlzIGNvbmZpZ3Vy
+ZWQgb24gYSBuZXR3b3JrDQo+PiBpbnRlcmZhY2UgYXNzb2NpYXRlZCB3aXRoIGEgcGh5c2ljYWwg
+TklDLiBUaGVzZSB2aXJ0dWFsIFZMQU4gZGV2aWNlcw0KPj4gbXVzdCBiZSBza2lwcGVkIGR1cmlu
+ZyBjYXJkIGVudW1lcmF0aW9uIHRvIGVuc3VyZSB0aGF0IHRoZSBzdWJzZXF1ZW50DQo+PiBTTlAg
+ZXhjbHVzaXZlIG9wZW4gb3BlcmF0aW9uIHRhcmdldHMgdGhlIGNvcnJlY3QgcGh5c2ljYWwgY2Fy
+ZA0KPj4gaW5zdGFuY2VzLCBvdGhlcndpc2UgcGFja2V0IHRyYW5zZmVyIHdvdWxkIGZhaWwuDQo+
+Pg0KPj4gRXhhbXBsZSBkZXZpY2UgcGF0aCB3aXRoIFZMQU4gbm9kZXM6DQo+Pg0KPj4gL01BQygx
+MjM0NTY3ODlBQkMsMHgxKS9WbGFuKDIwKS9JUHY0KDAuMC4wLjAsMHgwLERIQ1AsMC4wLjAuMCww
+LjAuMC4wLDAuMC4wLjApDQo+Pg0KPj4gU2lnbmVkLU9mZi1ieTogTWljaGFlbCBDaGFuZyA8bWNo
+Li4uQHN1c2UuY29tPg0KPg0KPiBSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2ku
+Li5Ab3JhY2xlLmNvbT4NCj4NCj4gRGFuaWVsDQoNCkkgc3VibWl0dGVkIGFsbW9zdCB0aGUgc2Ft
+ZSBwYXRjaCBpbiBBdWd1c3QgdGhpcyB5ZWFyLCBtb3JlIHRoYW4gYSBtb250aCBlYXJsaWVyIHRo
+YW4gTWljaGFlbCBDaGFuZydzIHBhdGNoLiBXaHkgZGlkIHRoZSBjb21tdW5pdHkgaWdub3JlIG15
+IHBhdGNoIGFuZCBhY2NlcHQgaGlzIHBhdGNoIGluc3RlYWQ/DQoNClRoZSBwYXRjaCBJIHN1Ym1p
+dHRlZCBpbiBBdWd1c3Q6DQpodHRwczovL3d3dy5tYWlsLWFyY2hpdmUuY29tL2dydWItZGV2ZWxA
+Z251Lm9yZy9tc2czODg2MC5odG1sDQpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcK
+aHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
