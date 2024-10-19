@@ -4,63 +4,65 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 07CFED3C906
-	for <grub-devel@archiver.kernel.org>; Sat, 19 Oct 2024 10:32:51 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id EA1A6D3C902
+	for <grub-devel@archiver.kernel.org>; Sat, 19 Oct 2024 10:36:37 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1t26l5-0006qh-AG; Sat, 19 Oct 2024 06:32:31 -0400
+	id 1t26ox-0007P2-Ly; Sat, 19 Oct 2024 06:36:31 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1t26l3-0006qX-SV
- for grub-devel@gnu.org; Sat, 19 Oct 2024 06:32:29 -0400
-Received: from mail-lj1-x22e.google.com ([2a00:1450:4864:20::22e])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1t26ow-0007Oh-7J
+ for grub-devel@gnu.org; Sat, 19 Oct 2024 06:36:30 -0400
+Received: from mail-lj1-x230.google.com ([2a00:1450:4864:20::230])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1t26l1-00035m-Us
- for grub-devel@gnu.org; Sat, 19 Oct 2024 06:32:29 -0400
-Received: by mail-lj1-x22e.google.com with SMTP id
- 38308e7fff4ca-2fabb837ddbso42162691fa.1
- for <grub-devel@gnu.org>; Sat, 19 Oct 2024 03:32:27 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1t26ou-0003W5-Hs
+ for grub-devel@gnu.org; Sat, 19 Oct 2024 06:36:29 -0400
+Received: by mail-lj1-x230.google.com with SMTP id
+ 38308e7fff4ca-2fb3ce15172so36765861fa.0
+ for <grub-devel@gnu.org>; Sat, 19 Oct 2024 03:36:28 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1729333945; x=1729938745; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1729334186; x=1729938986; darn=gnu.org;
  h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :from:to:cc:subject:date:message-id:reply-to;
- bh=g5pWXr/6WxapVpS4nsatFfvjvrz5zRoO0zLZcFxL+bw=;
- b=cGZ8qACjKjjLcXddSWocP96teXAlPtEGG6jfcdEakSMRP0/k7YgdAHY9/2dsKpG9C8
- r4l8ANke1MCgZXpM1c2v4cPFtttYSWaAaBIbRTwP96dwcIQwvRuMMqHClwnEIvat1YzI
- /BGNGVab1g1diDM5xO7iZjjVqoAAI2jQb/irAhXBvc6KYoOcFKDMdY88xN/f7XFPLMLn
- ayBoPm/p968LqhquCp/28sq3WleTP3RzJLZV1GKWAW36/ZViRGevIEGoagoAQk28E/Kv
- O81m7lsrH1Sco2d6wG4FOefI2nU+wZG7wwiZu4JxlOBTaRB7sG7WA4ea6X8qSz1RiJYV
- 3ypg==
+ bh=lIqq/jFAVoswrObBnduAKvD4EoBJzKuoK/6zhbxXRVs=;
+ b=nH4rb4WjGfZl6oaCzAUgs2rxTvMIQlYo2O1Y55V8TLC817w1wrSzSwEWF7vE/WWRAq
+ oKrnP9hW/VNpGTxxnfdLZroeeRpZF+UVUeO3MSUihrOBzZ0CBBSmDrf0A40Kbwft7fxI
+ GBCXqfMLcGHeUXubQKteuHgGH+mwtQ6/ZigGuYtQ9MDun7MwCB+gABB5Bb4qItq/D0ir
+ ivfJmXJr7C2Glw2hLhBU+2HiDgHdeOnMaX32Sv6Evsk1s46jzw7inu/zUVQnj22cIFsw
+ 7X8kYs0sQYdipOrtLB4iOZI1uZgt0JHdrq4MpNSIiuGvWa2dHGuhYxx+EsDYYTZwIjmf
+ PI5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1729333945; x=1729938745;
+ d=1e100.net; s=20230601; t=1729334186; x=1729938986;
  h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=g5pWXr/6WxapVpS4nsatFfvjvrz5zRoO0zLZcFxL+bw=;
- b=K98AnN8FPuN5M4XwxeEYH3o5fF4cE6PEkXOO80DPXrMPQmhXTjZ5VKluLWWMiSY14g
- 1IFuJPHgMMk+8t17i07/EXUdtvqmQfN3WHEucxbwgvzYnLaeQoDXZMhFPDMsmm+0NG9Y
- 4xnvwU2OHnjXQ4+grhTjIkaEUmo2+7oSYlLeEBEiSp1nZckw90ls5rc36BQipqP3jdvT
- kvE7E/xDzrZqK0fbASIdbssqV3neVZu/1g6X3aMqJ95oIsDrtmBTtYDpZDvXEAGRGYW+
- QIolAQkwUhKqSu4Iu8ZXAIpfza7p2Bw7wfOVQNWQxYbJZePKQ+dKdW1mpAKyeE6xk2GC
- yyXw==
-X-Gm-Message-State: AOJu0YzZKxxaxxW0hRdJPz1vkWSND3BpFS1WivSBGak8Ef8N1A1iu6dq
- 6l2MiAb6JIz84PcEDGuQEQ4RcLkU5MsodJwgRDp18vF0qOgIqObgxwp5Z5CuoMXHflq0V2ta919
- MVJcOaAP5QM6jlPfW4BF/ryQnRtLqzP/L
-X-Google-Smtp-Source: AGHT+IEL/RzgV/PswPtbmCDe3uZhwaIhlRwtbOrAf2Slv0/ISrpo8NXn0vgO5rLF4uXTL1Jl4nP1NUgbZvvsxrpK53I=
-X-Received: by 2002:a2e:809:0:b0:2f7:5a41:b0b with SMTP id
- 38308e7fff4ca-2fb82ebb672mr30790451fa.26.1729333944989; 
- Sat, 19 Oct 2024 03:32:24 -0700 (PDT)
+ bh=lIqq/jFAVoswrObBnduAKvD4EoBJzKuoK/6zhbxXRVs=;
+ b=FS1K62pvdkIiBLORP99oBG2Y6QvlEk2KfgtFFk3QWI1YRI59nEfy6LLzsyXsDaWZ7O
+ TmnwuUTCg9H2S77JfPKRzJngFydKH+ZT8dTjYtrcCkJIpTKEZPzgHO2uOecirAC2neGj
+ ix8CAOo8Sum+y7MSG4vMQdzWm8Y0zwvwpvsU4EjunjvPtL42+7xjXhOf7pgha2FbOYoL
+ c3ac5KnXkYUXoE0OytVupQarqhrn+hy6vw3bplXZmyAk0aL8XXPxzcS5czG9jKcT2fko
+ xP+2Wt5ml474I3lAt+k/BN+zfS9i9xsdy7iyebDX1qoKeFOhJPkSGlHNSy/RiKKsW8Az
+ R29w==
+X-Gm-Message-State: AOJu0YxYo5mH2cyScEQe1oQbjIp1poDMdy7UvySNrSlCk/QgDRZYC1qh
+ antI7Rn4rHI5+w4HZx3swq8T62ewwGQCAlbVcn9q/r5zU5LkGOb/F3qjDikT+uAbpSMHNQq0N4j
+ XiQdANbjUIFKqOq02RcY/viNxNn8Temwn
+X-Google-Smtp-Source: AGHT+IG0dq+mSESwLa3EqF2RMO0ErkZ1q3cbrMVXGWPMvGBqbA4h4B+pSbFHzQHG9DLOdOUCi/GKojmu5n/HwqZQvjo=
+X-Received: by 2002:a2e:bea5:0:b0:2f3:f287:17df with SMTP id
+ 38308e7fff4ca-2fb82c025c6mr15266481fa.20.1729334186067; Sat, 19 Oct 2024
+ 03:36:26 -0700 (PDT)
 MIME-Version: 1.0
 References: <20241014170815.419662-1-lsandova@redhat.com>
- <20241014170815.419662-9-lsandova@redhat.com>
-In-Reply-To: <20241014170815.419662-9-lsandova@redhat.com>
+ <20241014170815.419662-7-lsandova@redhat.com>
+ <CAEaD8JP3qateZVK-gnRGGnfBd0vgoXmE7deo_dsro_58oofnNw@mail.gmail.com>
+ <CAEg-Je9_pWwFjAk+b0NxhnmgBxJDzy35P1N-uwZ8=b0ezPJCmg@mail.gmail.com>
+In-Reply-To: <CAEg-Je9_pWwFjAk+b0NxhnmgBxJDzy35P1N-uwZ8=b0ezPJCmg@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Sat, 19 Oct 2024 13:32:12 +0300
-Message-ID: <CAEaD8JM4-YTDW3rc-Sy6Y2wOzxFHKqbFLzRbpkn4t33s9qR1sQ@mail.gmail.com>
-Subject: Re: [PATCH v3 24/29] btrfs: export btrfs_subvol and btrfs_subvolid
+Date: Sat, 19 Oct 2024 13:36:13 +0300
+Message-ID: <CAEaD8JNhxJZS8cdha--gbyb50+rEU1t_UsM1SSagjNJK0dVLKg@mail.gmail.com>
+Subject: Re: [PATCH v3 22/29] btrfs: Add ability to boot from subvolumes
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::22e;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x22e.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::230;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x230.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -81,52 +83,47 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============0608002237768287515=="
+Content-Type: multipart/mixed; boundary="===============3301423444133637489=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============0608002237768287515==
-Content-Type: multipart/alternative; boundary="0000000000007d45490624d1ef98"
+--===============3301423444133637489==
+Content-Type: multipart/alternative; boundary="000000000000dbd14d0624d1fdf7"
 
---0000000000007d45490624d1ef98
+--000000000000dbd14d0624d1fdf7
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-What if I put /boot and /boot/grub in different sub volumes? How do I set
-variables then in order to correctly load additional modules from $prefix
-and yet load correct kernels? This convoy is needed in order to load
-several linuxes from the same btrfs (think installing v1 then making a
-clone and upgrading one of them to v2).
+Le ven. 18 oct. 2024, 20:42, Neal Gompa <ngompa13@gmail.com> a =C3=A9crit :
 
-Le lun. 14 oct. 2024, 20:09, Leo Sandoval <lsandova@redhat.com> a =C3=A9cri=
-t :
+> On Fri, Oct 18, 2024 at 1:39=E2=80=AFPM Vladimir 'phcoder' Serbinenko
+> <phcoder@gmail.com> wrote:
+> >
+> >
+> >
+> > Le lun. 14 oct. 2024, 20:10, Leo Sandoval <lsandova@redhat.com> a =C3=
+=A9crit
+> :
+> >>
+> >> From: Jeff Mahoney <jeffm@suse.com>
+> >>
+> >> This patch adds the ability to specify a different root on a btrfs
+> >> filesystem too boot from other than the default one.
+> >
+> > Does it make available some files that are currentl y unavailable? Do
+> you have an example?
+>
+> This is currently in use by openSUSE's boot to snapshot method, and
+> people also do this on Fedora manually as we provide all the tools to
+> do it.
+>
+Sorry but this doesn't answer my question.
 
-> From: Michael Chang <mchang@suse.com>
 >
-> We should export btrfs_subvol and btrfs_subvolid to have both visible
-> to subsidiary configuration files loaded using configfile.
 >
-> Signed-off-by: Michael Chang <mchang@suse.com>
-> ---
->  grub-core/fs/btrfs.c | 2 ++
->  1 file changed, 2 insertions(+)
->
-> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-> index 8e2b1e9f7..14e38a4df 100644
-> --- a/grub-core/fs/btrfs.c
-> +++ b/grub-core/fs/btrfs.c
-> @@ -2920,6 +2920,8 @@ GRUB_MOD_INIT (btrfs)
->                                 subvol_set_env);
->    grub_register_variable_hook ("btrfs_subvolid", subvolid_get_env,
->                                 subvolid_set_env);
-> +  grub_env_export ("btrfs_subvol");
-> +  grub_env_export ("btrfs_subvolid");
->  }
->
->  GRUB_MOD_FINI (btrfs)
 > --
-> 2.46.2
->
+> =E7=9C=9F=E5=AE=9F=E3=81=AF=E3=81=84=E3=81=A4=E3=82=82=E4=B8=80=E3=81=A4=
+=EF=BC=81/ Always, there's only one truth!
 >
 > _______________________________________________
 > Grub-devel mailing list
@@ -134,50 +131,46 @@ t :
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---0000000000007d45490624d1ef98
+--000000000000dbd14d0624d1fdf7
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">What if I put /boot and /boot/grub in different sub volum=
-es? How do I set variables then in order to correctly load additional modul=
-es from $prefix and yet load correct kernels? This convoy is needed in orde=
-r to load several linuxes from the same btrfs (think installing v1 then mak=
-ing a clone and upgrading one of them to v2).</div><br><div class=3D"gmail_=
-quote"><div dir=3D"ltr" class=3D"gmail_attr">Le lun. 14 oct. 2024, 20:09, L=
-eo Sandoval &lt;<a href=3D"mailto:lsandova@redhat.com">lsandova@redhat.com<=
-/a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" styl=
-e=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">From: M=
-ichael Chang &lt;<a href=3D"mailto:mchang@suse.com" target=3D"_blank" rel=
-=3D"noreferrer">mchang@suse.com</a>&gt;<br>
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">Le ven. 18 oct. 2024, 20:42, Neal Gompa &lt;<a href=3D=
+"mailto:ngompa13@gmail.com">ngompa13@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<=
+br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;borde=
+r-left:1px #ccc solid;padding-left:1ex">On Fri, Oct 18, 2024 at 1:39=E2=80=
+=AFPM Vladimir &#39;phcoder&#39; Serbinenko<br>
+&lt;<a href=3D"mailto:phcoder@gmail.com" target=3D"_blank" rel=3D"noreferre=
+r">phcoder@gmail.com</a>&gt; wrote:<br>
+&gt;<br>
+&gt;<br>
+&gt;<br>
+&gt; Le lun. 14 oct. 2024, 20:10, Leo Sandoval &lt;<a href=3D"mailto:lsando=
+va@redhat.com" target=3D"_blank" rel=3D"noreferrer">lsandova@redhat.com</a>=
+&gt; a =C3=A9crit :<br>
+&gt;&gt;<br>
+&gt;&gt; From: Jeff Mahoney &lt;<a href=3D"mailto:jeffm@suse.com" target=3D=
+"_blank" rel=3D"noreferrer">jeffm@suse.com</a>&gt;<br>
+&gt;&gt;<br>
+&gt;&gt; This patch adds the ability to specify a different root on a btrfs=
 <br>
-We should export btrfs_subvol and btrfs_subvolid to have both visible<br>
-to subsidiary configuration files loaded using configfile.<br>
+&gt;&gt; filesystem too boot from other than the default one.<br>
+&gt;<br>
+&gt; Does it make available some files that are currentl y unavailable? Do =
+you have an example?<br>
 <br>
-Signed-off-by: Michael Chang &lt;<a href=3D"mailto:mchang@suse.com" target=
-=3D"_blank" rel=3D"noreferrer">mchang@suse.com</a>&gt;<br>
----<br>
-=C2=A0grub-core/fs/btrfs.c | 2 ++<br>
-=C2=A01 file changed, 2 insertions(+)<br>
+This is currently in use by openSUSE&#39;s boot to snapshot method, and<br>
+people also do this on Fedora manually as we provide all the tools to<br>
+do it.<br></blockquote></div></div><div dir=3D"auto">Sorry but this doesn&#=
+39;t answer my question.</div><div dir=3D"auto"><div class=3D"gmail_quote">=
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">
 <br>
-diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c<br>
-index 8e2b1e9f7..14e38a4df 100644<br>
---- a/grub-core/fs/btrfs.c<br>
-+++ b/grub-core/fs/btrfs.c<br>
-@@ -2920,6 +2920,8 @@ GRUB_MOD_INIT (btrfs)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 subvol_set_env);<br>
-=C2=A0 =C2=A0grub_register_variable_hook (&quot;btrfs_subvolid&quot;, subvo=
-lid_get_env,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 subvolid_set_env);<br>
-+=C2=A0 grub_env_export (&quot;btrfs_subvol&quot;);<br>
-+=C2=A0 grub_env_export (&quot;btrfs_subvolid&quot;);<br>
-=C2=A0}<br>
 <br>
-=C2=A0GRUB_MOD_FINI (btrfs)<br>
 -- <br>
-2.46.2<br>
-<br>
+=E7=9C=9F=E5=AE=9F=E3=81=AF=E3=81=84=E3=81=A4=E3=82=82=E4=B8=80=E3=81=A4=EF=
+=BC=81/ Always, there&#39;s only one truth!<br>
 <br>
 _______________________________________________<br>
 Grub-devel mailing list<br>
@@ -186,12 +179,12 @@ Grub-devel@gnu.org</a><br>
 <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
 rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
 rub-devel</a><br>
-</blockquote></div>
+</blockquote></div></div></div>
 
---0000000000007d45490624d1ef98--
+--000000000000dbd14d0624d1fdf7--
 
 
---===============0608002237768287515==
+--===============3301423444133637489==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -201,5 +194,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============0608002237768287515==--
+--===============3301423444133637489==--
 
