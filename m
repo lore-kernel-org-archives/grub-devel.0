@@ -4,79 +4,68 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 4CD6BD3C911
-	for <grub-devel@archiver.kernel.org>; Sat, 19 Oct 2024 13:30:21 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 03495D3C919
+	for <grub-devel@archiver.kernel.org>; Sat, 19 Oct 2024 15:51:41 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1t29Wd-0004fm-Mh; Sat, 19 Oct 2024 09:29:47 -0400
+	id 1t2BjP-00011g-MV; Sat, 19 Oct 2024 11:51:07 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1t29Wd-0004fe-3J
- for grub-devel@gnu.org; Sat, 19 Oct 2024 09:29:47 -0400
-Received: from mail-io1-xd2b.google.com ([2607:f8b0:4864:20::d2b])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1t2BjN-00011I-St
+ for grub-devel@gnu.org; Sat, 19 Oct 2024 11:51:05 -0400
+Received: from mail-lj1-x232.google.com ([2a00:1450:4864:20::232])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1t29Wb-0006Xy-DM
- for grub-devel@gnu.org; Sat, 19 Oct 2024 09:29:46 -0400
-Received: by mail-io1-xd2b.google.com with SMTP id
- ca18e2360f4ac-83abc039b25so54001739f.0
- for <grub-devel@gnu.org>; Sat, 19 Oct 2024 06:29:45 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1t2BjK-0006bd-Ap
+ for grub-devel@gnu.org; Sat, 19 Oct 2024 11:51:05 -0400
+Received: by mail-lj1-x232.google.com with SMTP id
+ 38308e7fff4ca-2fb49510250so30106551fa.0
+ for <grub-devel@gnu.org>; Sat, 19 Oct 2024 08:51:01 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1729344584; x=1729949384; darn=gnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=Ll/XXLrCQxPBZusRjsN8kF1yC3Edemvz229vS7cvSVw=;
- b=HORYuHzjo1Rw/NLLrwJiKL1TIlvhpDyNAoZY5wLbBpsdz5QH4eKcphgF1FXxgByVRw
- 0G57JpAjrrWbOzaBPjZJWAI29brAJp5J0L/BlWiUnSjt5touk7vIxd2paKxa4HeVvUyj
- Acgi9W/Orm5GcHFbDvjDY4nxdTBDLbu/BQqoPvqm4Fkv6FaeuRQKSE/wfxMAQazi7BMn
- lmp2jHrH9OdSvM2PZqJY1YtPVmpaZ/kUiTKkSXH4GbGTtTLvpIymVd3tHMej49TD2tU3
- G4dFfNcRv+xeENsA+3UNlgCvtrCgwctLeO3jmNpLJrc3Art4HPkzdKjmpoVMi06jF1aC
- KAMw==
+ d=gmail.com; s=20230601; t=1729353060; x=1729957860; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=+jOhilPHEo7VKYoDkRDuTljHI86NQKKXYdli4V2/0+E=;
+ b=Ta0nuaYeVmg5to34H/rLMWU+gnn45zGeiKH3s7C2+D/hYKFATopE+shSx4fQHf1KUu
+ 6zxdmLxYVh3GxTz8HHAec8D4qV5/cwMnZ4PzCfmOXLl+Rg4uZ1kL/DcNiozBOD+WTlw2
+ RybNaySt+kSyC5eJ90RzsGN3g9zZr0yMmrf+BKjk9VjyGYgfNZbkiGFWIjMLOC7cy+dj
+ rA+PsnNs9aK08aB3WBX2X8epJ1DQqso2HcbvRp/JYQU8ZTNAuPOqxIgHQiHEjVbrym4t
+ VixUu4RxHzY+NGyGA/hJn22YBdN9smkSiUz8ynuGC+whlrL28QEU33da6vKxqiqxpDaQ
+ mjDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1729344584; x=1729949384;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=Ll/XXLrCQxPBZusRjsN8kF1yC3Edemvz229vS7cvSVw=;
- b=UkTMimzMLysAyCaUXpqSS81IuRsTXPT03KC9mznul+o72e9VEeCW5W3/dHyw3ytcfI
- GFBWGLIH7MKv4X6fTgwY7Kt4gVWxFCioouchi85Lo+FkUXvp4J5wCNixLrILXeWGrQjZ
- 9QqAblBVq4VbejpcQKrPv28bi2RWxcG3tYsdyj+lF+U1a0LVsJ35VrKKK/9VVv6PG3Lc
- F6kylfSGLM0vSjT2or6TNvbDEvSZcpIHSXBSVGjS+APwgFLcaXjawxb9GJQXSZ8ALToS
- 0QlsiwW+vW7/aWLaIZEA9U6CZ2iMmNVUdiaYaAzH7iTfNbklhotlpmn9atI7Nk5lPHLR
- LShA==
-X-Gm-Message-State: AOJu0YwbzQEluI2joDtCdOiq0D8CLLYvToiOe1Pv8JTqdjT6SX6S955b
- O4CSRd5IhPVz2Bjw5ofXh2HpbEeVon0hmX/4OX2tHMm0y8j/Yyv4r5Wo4s+R
-X-Google-Smtp-Source: AGHT+IFv1k3wmbJw13C7sZPcLFcMW/8mG38CyXq/eZ/9rqF4YDwR3lH44CvJhjB4Rz3D9S8nkZjEAA==
-X-Received: by 2002:a05:6602:3fc4:b0:82d:13ce:2956 with SMTP id
- ca18e2360f4ac-83aba64624dmr518504239f.10.1729344583894; 
- Sat, 19 Oct 2024 06:29:43 -0700 (PDT)
-Received: from localhost.localdomain
- (204-144-197-247.cgn.imoncommunications.net. [204.144.197.247])
- by smtp.gmail.com with ESMTPSA id
- ca18e2360f4ac-83ab9d80d74sm97505039f.7.2024.10.19.06.29.43
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Oct 2024 06:29:43 -0700 (PDT)
-From: Andrew Hamilton <adhamilt@gmail.com>
-To: grub-devel@gnu.org
-Cc: Andrew Hamilton <adhamilt@gmail.com>
-Subject: [PATCH v2 1/1] docs: Small Fixes for Network, Secure Boot, PXE
-Date: Sat, 19 Oct 2024 08:28:57 -0500
-Message-Id: <20241019132857.10004-2-adhamilt@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20241019132857.10004-1-adhamilt@gmail.com>
-References: <20241019132857.10004-1-adhamilt@gmail.com>
+ d=1e100.net; s=20230601; t=1729353060; x=1729957860;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=+jOhilPHEo7VKYoDkRDuTljHI86NQKKXYdli4V2/0+E=;
+ b=Jgp0GNy3/d657/XhYHpA+a9Xi4S7kLGvemypB9MeePQyZyQEqjC6r0X/9XT54by0db
+ omrqRV3gKs7lf6AHuNA7q5k5MpIUBPH2Nvx8Y/2VwxFKTmUcbnWHEQwFZao4HiSUQYiH
+ VFe2fMX0eZmdD3HDwJNsXhgWirk+X5gFM0EcA3TYdJnZdt3Imeq05730gjkL9FNi3KaH
+ /S556cIHOkzHqPFdreU+bgam3R8tlo5EEEsI2R2evnDKoX3seIgeRpS+1UL0UaSMX4j/
+ j2qcDfoL9p2x7A0TOH5D/W5HzjpsxSFqr4zeK55JIM4arhKHEQRTzlzAOl4PKAAJ1o4R
+ +SWA==
+X-Gm-Message-State: AOJu0YxH/UyKIgnjGVkMGmxAwq2uiI6th2SgLy2WvZTy90nP9xgm9Pas
+ rJap0slMmRDDkJx2WdlKNnKTQ1BS3yLh2MMncF1cxoROYXGFc1d9WOE1GWQscn5SZX8SqAVhKpd
+ hElpBXgGnSQWrNc05SZ+leXTr7LPy4hrl
+X-Google-Smtp-Source: AGHT+IFNBY3BYlItNFXu63KLo3y85LEoUuYhJq2S+vbwUznVqjMuBg61MpcRL41fHXkdReXXFSir91LOHIku4McVrkQ=
+X-Received: by 2002:a2e:be27:0:b0:2fb:4b0d:909b with SMTP id
+ 38308e7fff4ca-2fb82eb6fe4mr26813381fa.26.1729353059377; Sat, 19 Oct 2024
+ 08:50:59 -0700 (PDT)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::d2b;
- envelope-from=adhamilt@gmail.com; helo=mail-io1-xd2b.google.com
+References: <20241019032701.16794-1-chench246@gmail.com>
+In-Reply-To: <20241019032701.16794-1-chench246@gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Sat, 19 Oct 2024 18:50:07 +0300
+Message-ID: <CAEaD8JMVA4E0YQQZz9a1w-kDvRwaf5EsG5D-CR3a7d_1pX=J0Q@mail.gmail.com>
+Subject: Re: [PATCH] add tpcm mod in grub
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::232;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x232.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -91,70 +80,978 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============4199761374684948715=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-Q2xvc2VzOiBodHRwczovL3NhdmFubmFoLmdudS5vcmcvYnVncy8/NTQ0ODAKQ2xvc2VzOiBodHRw
-czovL3NhdmFubmFoLmdudS5vcmcvYnVncy8/NjIwMDQKQ2xvc2VzOiBodHRwczovL3NhdmFubmFo
-LmdudS5vcmcvYnVncy8/NjUxNTIKClNpZ25lZC1vZmYtYnk6IEFuZHJldyBIYW1pbHRvbiA8YWRo
-YW1pbHRAZ21haWwuY29tPgotLS0KIGRvY3MvZ3J1Yi50ZXhpIHwgMzUgKysrKysrKysrKysrLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0KIDEgZmlsZSBjaGFuZ2VkLCAxMiBpbnNlcnRpb25zKCspLCAy
-MyBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9kb2NzL2dydWIudGV4aSBiL2RvY3MvZ3J1Yi50
-ZXhpCmluZGV4IDJlYTZjNTZkMS4uNzhkNDdmNDY3IDEwMDY0NAotLS0gYS9kb2NzL2dydWIudGV4
-aQorKysgYi9kb2NzL2dydWIudGV4aQpAQCAtMjU3MSw3ICsyNTcxLDcgQEAgdmFsdWUgY29ycmVz
-cG9uZHMgdG8gYSB2YWx1ZSBvbiB0aGUgY2xpZW50IG1hY2hpbmUuCiBAZXhhbXBsZQogQGdyb3Vw
-CiBAc2FtcHsoRldQQVRIKX0vZ3J1Yi5jZmctQHNhbXB7KFVVSUQgT0YgTUFDSElORSl9Ci1Ac2Ft
-cHsoRldQQVRIKX0vZ3J1Yi5jZmctQHNhbXB7KE1BQyBBRERSRVNTIE9GIE5JQyl9CitAc2FtcHso
-RldQQVRIKX0vZ3J1Yi5jZmctMDEtQHNhbXB7KE1BQyBBRERSRVNTIE9GIE5JQyl9CiBAc2FtcHso
-RldQQVRIKX0vZ3J1Yi5jZmctQHNhbXB7KElQdjQgT1IgSVB2NiBBRERSRVNTKX0KIEBzYW1weyhG
-V1BBVEgpfS9ncnViLmNmZwogQGVuZCBncm91cApAQCAtMjU5Niw3ICsyNTk2LDcgQEAgSVBWNDog
-MTAuMC4wLjEzMCAoMEEwMDAwODIpCiBAZXhhbXBsZQogQGdyb3VwCiBAc2FtcHsoRldQQVRIKX0v
-Z3J1Yi5jZmctNzcyNmE2NzgtN2ZjMC00ODUzLWE0ZjYtYzg1YWMzNmExMjBhCi1Ac2FtcHsoRldQ
-QVRIKX0vZ3J1Yi5jZmctNTItNTQtMDAtZWMtMzMtODEKK0BzYW1weyhGV1BBVEgpfS9ncnViLmNm
-Zy0wMS01Mi01NC0wMC1lYy0zMy04MQogQHNhbXB7KEZXUEFUSCl9L2dydWIuY2ZnLTBBMDAwMDgy
-CiBAc2FtcHsoRldQQVRIKX0vZ3J1Yi5jZmctMEEwMDAwOAogQHNhbXB7KEZXUEFUSCl9L2dydWIu
-Y2ZnLTBBMDAwMApAQCAtMjY4MCw2ICsyNjgwLDkgQEAgVGhlIGRlZmF1bHQgaW50ZXJmYWNlJ3Mg
-TUFDIGFkZHJlc3MuICBSZWFkLW9ubHkuICBUaGlzIGlzIGFsaWFzIGZvciB0aGUKIFRoZSBkZWZh
-dWx0IHNlcnZlciB1c2VkIGJ5IG5ldHdvcmsgZHJpdmVzIChAcHhyZWZ7RGV2aWNlIHN5bnRheH0p
-LiAgUmVhZC13cml0ZSwKIGFsdGhvdWdoIHNldHRpbmcgdGhpcyBpcyBvbmx5IHVzZWZ1bCBiZWZv
-cmUgb3BlbmluZyBhIG5ldHdvcmsgZGV2aWNlLgogCitAaXRlbSBweGVfZGVmYXVsdF9zZXJ2ZXIK
-K1RoaXMgcGVyZm9ybXMgdGhlIHNhbWUgZnVuY3Rpb24gYXMgQHNhbXB7bmV0X2RlZmF1bHRfc2Vy
-dmVyfS4KKwogQGVuZCB0YWJsZQogCiAKQEAgLTMzMTAsOCArMzMxMyw2IEBAIFRoZXNlIHZhcmlh
-YmxlcyBoYXZlIHNwZWNpYWwgbWVhbmluZyB0byBHUlVCLgogKiBuZXRfZGVmYXVsdF9zZXJ2ZXI6
-OgogKiBwYWdlcjo6CiAqIHByZWZpeDo6Ci0qIHB4ZV9ibGtzaXplOjoKLSogcHhlX2RlZmF1bHRf
-Z2F0ZXdheTo6CiAqIHB4ZV9kZWZhdWx0X3NlcnZlcjo6CiAqIHJvb3Q6OgogKiBzaGltX2xvY2s6
-OgpAQCAtMzc1NSwxOCArMzc1Niw2IEBAIGR5bmFtaWNhbGx5IGxvYWRlZCBmcm9tIHRoaXMgZGly
-ZWN0b3J5LCBzbyBpdCBtdXN0IGJlIHNldCBjb3JyZWN0bHkgaW4gb3JkZXIKIGZvciBtYW55IHBh
-cnRzIG9mIEdSVUIgdG8gd29yay4KIAogCi1Abm9kZSBweGVfYmxrc2l6ZQotQHN1YnNlY3Rpb24g
-cHhlX2Jsa3NpemUKLQotQHhyZWZ7TmV0d29ya30uCi0KLQotQG5vZGUgcHhlX2RlZmF1bHRfZ2F0
-ZXdheQotQHN1YnNlY3Rpb24gcHhlX2RlZmF1bHRfZ2F0ZXdheQotCi1AeHJlZntOZXR3b3JrfS4K
-LQotCiBAbm9kZSBweGVfZGVmYXVsdF9zZXJ2ZXIKIEBzdWJzZWN0aW9uIHB4ZV9kZWZhdWx0X3Nl
-cnZlcgogCkBAIC04Njg5LDEzICs4Njc4LDEzIEBAIHNlY3VyZSBib290IGNoYWluLgogQG5vZGUg
-VUVGSSBzZWN1cmUgYm9vdCBhbmQgc2hpbQogQHNlY3Rpb24gVUVGSSBzZWN1cmUgYm9vdCBhbmQg
-c2hpbSBzdXBwb3J0CiAKLVRoZSBHUlVCLCBleGNlcHQgdGhlIEBjb21tYW5ke2NoYWlubG9hZGVy
-fSBjb21tYW5kLCB3b3JrcyB3aXRoIHRoZSBVRUZJIHNlY3VyZQotYm9vdCBhbmQgdGhlIHNoaW0u
-IFRoaXMgZnVuY3Rpb25hbGl0eSBpcyBwcm92aWRlZCBieSB0aGUgc2hpbV9sb2NrIHZlcmlmaWVy
-LiBJdAotaXMgYnVpbHQgaW50byB0aGUgQGZpbGV7Y29yZS5pbWd9IGFuZCBpcyByZWdpc3RlcmVk
-IGlmIHRoZSBVRUZJIHNlY3VyZSBib290IGlzCi1lbmFibGVkLiBUaGUgQHNhbXB7c2hpbV9sb2Nr
-fSB2YXJpYWJsZSBpcyBzZXQgdG8gQHNhbXB7eX0gd2hlbiBzaGltX2xvY2sgdmVyaWZpZXIKLWlz
-IHJlZ2lzdGVyZWQuIElmIGl0IGlzIGRlc2lyZWQgdG8gdXNlIFVFRkkgc2VjdXJlIGJvb3Qgd2l0
-aG91dCBzaGltLCBvbmUgY2FuCi1kaXNhYmxlIHNoaW1fbG9jayBieSBkaXNhYmxpbmcgc2hpbSB2
-ZXJpZmljYXRpb24gd2l0aCBNb2tTYlN0YXRlIFVFRkkgdmFyaWFibGUKLW9yIGJ5IGJ1aWxkaW5n
-IGdydWIgaW1hZ2Ugd2l0aCBAc2FtcHstLWRpc2FibGUtc2hpbS1sb2NrfSBvcHRpb24uCitUaGUg
-R1JVQiB3b3JrcyB3aXRoIFVFRkkgc2VjdXJlIGJvb3QgYW5kIHRoZSBzaGltLiBUaGlzIGZ1bmN0
-aW9uYWxpdHkgaXMKK3Byb3ZpZGVkIGJ5IHRoZSBzaGltX2xvY2sgdmVyaWZpZXIuIEl0IGlzIGJ1
-aWx0IGludG8gdGhlIEBmaWxle2NvcmUuaW1nfSBhbmQgaXMKK3JlZ2lzdGVyZWQgaWYgdGhlIFVF
-Rkkgc2VjdXJlIGJvb3QgaXMgZW5hYmxlZC4gVGhlIEBzYW1we3NoaW1fbG9ja30gdmFyaWFibGUg
-aXMKK3NldCB0byBAc2FtcHt5fSB3aGVuIHNoaW1fbG9jayB2ZXJpZmllciBpcyByZWdpc3RlcmVk
-LiBJZiBpdCBpcyBkZXNpcmVkIHRvIHVzZQorVUVGSSBzZWN1cmUgYm9vdCB3aXRob3V0IHNoaW0s
-IG9uZSBjYW4gZGlzYWJsZSBzaGltX2xvY2sgYnkgZGlzYWJsaW5nIHNoaW0KK3ZlcmlmaWNhdGlv
-biB3aXRoIE1va1NiU3RhdGUgVUVGSSB2YXJpYWJsZSBvciBieSBidWlsZGluZyBncnViIGltYWdl
-IHdpdGgKK0BzYW1wey0tZGlzYWJsZS1zaGltLWxvY2t9IG9wdGlvbi4KIAogQWxsIEdSVUIgbW9k
-dWxlcyBub3Qgc3RvcmVkIGluIHRoZSBAZmlsZXtjb3JlLmltZ30sIE9TIGtlcm5lbHMsIEFDUEkg
-dGFibGVzLAogRGV2aWNlIFRyZWVzLCBldGMuIGhhdmUgdG8gYmUgc2lnbmVkLCBlLmcsIHVzaW5n
-IFBHUC4gQWRkaXRpb25hbGx5LCB0aGUgY29tbWFuZHMKLS0gCjIuMzkuNQoKCl9fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBs
-aXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0
-aW5mby9ncnViLWRldmVsCg==
+--===============4199761374684948715==
+Content-Type: multipart/alternative; boundary="000000000000cbaebf0624d6627e"
+
+--000000000000cbaebf0624d6627e
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Le sam. 19 oct. 2024, 15:51, chench246 <chench246@gmail.com> a =C3=A9crit :
+
+> From: chench246 <chench246@hotmail.com>
+>
+> TPCM(Trusted Platform Control Module) is a Chinese standard and is
+> compatible with TPM.
+>
+Before I review the patch: can you explain about compatibility. Of you day
+that it's compatible with TPM, why doesn't normal TPM code work?
+
+---
+>  grub-core/Makefile.core.def   |   7 ++
+>  grub-core/commands/efi/tpcm.c | 163 ++++++++++++++++++++++++++++++++++
+>  grub-core/commands/tpcm.c     |  99 +++++++++++++++++++++
+>  include/grub/efi/tpcm.h       |  60 +++++++++++++
+>  include/grub/err.h            |   3 +-
+>  5 files changed, 331 insertions(+), 1 deletion(-)
+>  create mode 100755 grub-core/commands/efi/tpcm.c
+>  create mode 100755 grub-core/commands/tpcm.c
+>  create mode 100644 include/grub/efi/tpcm.h
+>
+> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> index 063ef5dd7..f1250601b 100644
+> --- a/grub-core/Makefile.core.def
+> +++ b/grub-core/Makefile.core.def
+> @@ -2562,6 +2562,13 @@ module =3D {
+>    enable =3D efi;
+>  };
+>
+> +module =3D {
+> +  name =3D tpcm;
+> +  common =3D commands/tpcm.c;
+> +  efi =3D commands/efi/tpcm.c;
+> +  enable =3D x86_64_efi;
+> +};
+> +
+>  module =3D {
+>    name =3D tr;
+>    common =3D commands/tr.c;
+> diff --git a/grub-core/commands/efi/tpcm.c b/grub-core/commands/efi/tpcm.=
+c
+> new file mode 100755
+> index 000000000..bc97e800c
+> --- /dev/null
+> +++ b/grub-core/commands/efi/tpcm.c
+> @@ -0,0 +1,163 @@
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2018  Free Software Foundation, Inc.
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + *
+> + *  EFI TPCM support code.
+> + */
+> +
+> +#include <grub/err.h>
+> +#include <grub/efi/tpcm.h>
+> +
+> +
+> +static grub_uint32_t g_measured_id =3D STAGE_START;
+> +
+> +/*
+> +    get_tpcm_stage:
+> +      TPCM does not make a distinction with the type of
+> +    measured target, so we use g_measured_id directly
+> +    for the stage.
+> + */
+> +static grub_uint32_t get_tpcm_stage(void)
+> +{
+> +    grub_uint32_t stage =3D STAGE_INVALID;
+> +
+> +    stage =3D g_measured_id;
+> +
+> +    if (stage < STAGE_START || stage > STAGE_END)
+> +        stage =3D STAGE_INVALID;
+> +
+> +    return stage;
+> +}
+> +
+> +/*
+> +    update_measured_id:
+> +      update g_measured_id +1 every time measured, and g_measured_id
+> +    will never be decreased.
+> + */
+> +static void update_measured_id(void)
+> +{
+> +    g_measured_id++;
+> +}
+> +
+> +/*
+> +    measure_memory:
+> +      measure the memery region--(addr, size) through the TPCM protocol.
+> +    if TPCM protocol is not exist in BIOS, it will return SUCC to keep
+> +    compatible with non-measurement-support bios; if TPCM protocol is
+> +    exist but not enabled, it will also return SUCC.
+> + */
+> +static grub_err_t measure_memory(enum grub_file_type type
+> __attribute__((unused)),
+> +                                 char *desc,
+> +                                 grub_addr_t addr,
+> +                                 grub_size_t size)
+> +{
+> +    grub_efi_handle_t   *handles =3D 0;
+> +    grub_efi_uintn_t    num_handles;
+> +    grub_efi_handle_t   grub_c2p_handle =3D 0;
+> +    grub_err_t  test_c2p_err =3D GRUB_ERR_BAD_OS;
+> +    grub_guid_t         c2p_guid =3D C2PGUID;
+> +    grub_uint32_t       measure_result =3D 0;
+> +    grub_uint32_t       control_result =3D 0;
+> +    grub_efi_boolean_t    verify_enable =3D 0;
+> +    grub_size_t         desc_len =3D 0;
+> +
+> +    handles =3D grub_efi_locate_handle(GRUB_EFI_BY_PROTOCOL, &c2p_guid,
+> NULL, &num_handles);
+> +    if (handles && (num_handles > 0))
+> +    {
+> +        struct c2p_protocol *c2p;
+> +
+> +        grub_c2p_handle =3D handles[0];
+> +        grub_dprintf ("tpcm", "measue memory addr 0x%lx size 0x%lx  \n",
+> addr, size);
+> +        c2p =3D grub_efi_open_protocol(grub_c2p_handle, &c2p_guid,
+> +
+> GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
+> +        if (c2p)
+> +        {
+> +            verify_enable =3D c2p->verify_is_enabled (c2p);
+> +            if (verify_enable)
+> +            {
+> +                struct addr_range range;
+> +                grub_efi_status_t status =3D 0;
+> +                grub_uint32_t stage =3D STAGE_INVALID;
+> +
+> +                range.start  =3D addr;
+> +                range.length =3D size;
+> +
+> +                stage =3D get_tpcm_stage();
+> +                if (stage !=3D STAGE_INVALID)
+> +                {
+> +                    desc_len =3D grub_strlen(desc) + 1;
+> +                    status =3D c2p->verify_raw (c2p, stage,
+> (grub_uint64_t)desc, desc_len, 1, &range, &measure_result, &control_resul=
+t);
+> +                    if ((!status) && ((control_result &
+> MEASURE_ACTION_MASK) =3D=3D 0) )
+> +                    {
+> +                        grub_dprintf ("tpcm", "verify_raw success.
+> stage[%d]desc:[%s]\n", stage, desc);
+> +                        test_c2p_err =3D GRUB_ERR_NONE;
+> +                    }
+> +                    else
+> +                    {
+> +                        grub_dprintf ("tpcm", "verify_raw error\n");
+> +                        while(1)
+> +                        {
+> +                            grub_error (GRUB_ERR_TPCM_VERIFY, "tpcm
+> verify error. stage[%d]desc[%s]\n", stage, desc);
+> +                            asm volatile ("hlt");
+> +                        }
+> +                    }
+> +                }
+> +                else {
+> +                    grub_dprintf ("tpcm", "invalid stage\n");
+> +                }
+> +
+> +                update_measured_id();
+> +
+> +            }
+> +            else {
+> +                grub_dprintf ("tpcm", "image verify not enabled\n");
+> +                test_c2p_err =3D GRUB_ERR_NONE;
+> +            }
+> +        }
+> +        else
+> +            grub_dprintf ("tpcm", "open c2p protocol failed\n");
+> +    }
+> +    else
+> +    {
+> +        /* keep compatible with non-measurement-support bios. */
+> +        grub_dprintf ("tpcm", "not found C2P protocol\n");
+> +        test_c2p_err =3D GRUB_ERR_NONE;
+> +    }
+> +
+> +    return test_c2p_err;
+> +}
+> +
+> +/*
+> +    grub_tpcm_measure_memory:
+> + */
+> +grub_err_t grub_tpcm_measure_memory(void *context, grub_addr_t buf,
+> grub_size_t size)
+> +{
+> +    char *p_context =3D (char *)context;
+> +    char *p, *p_desc;
+> +    char tmp[TPCM_MAX_BUF_SIZE] =3D {'0'};
+> +    enum grub_file_type type;
+> +
+> +    if (!p_context)
+> +        return GRUB_ERR_BUG;
+> +
+> +    p =3D grub_strchr(p_context, '|');
+> +    p_desc =3D p + 1;
+> +    grub_memcpy(tmp, p_context, (p-p_context));
+> +    type =3D grub_strtoul(tmp, 0, 10);
+> +
+> +    return measure_memory(type, p_desc, buf, size);
+> +}
+> +
+> diff --git a/grub-core/commands/tpcm.c b/grub-core/commands/tpcm.c
+> new file mode 100755
+> index 000000000..1c8bd77ce
+> --- /dev/null
+> +++ b/grub-core/commands/tpcm.c
+> @@ -0,0 +1,99 @@
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2018  Free Software Foundation, Inc.
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + *
+> + *  Core TPCM support code.
+> + */
+> +
+> +#include <grub/err.h>
+> +#include <grub/verify.h>
+> +#include <grub/dl.h>
+> +#include <grub/efi/tpcm.h>
+> +
+> +GRUB_MOD_LICENSE ("GPLv3+");
+> +
+> +static char context_buf[TPCM_MAX_BUF_SIZE];
+> +
+> +static grub_err_t grub_tpcm_verify_init(grub_file_t io,
+> +                      enum grub_file_type type,
+> +                      void **context,
+> +                      enum grub_verify_flags *flags)
+> +{
+> +    grub_memset(context_buf, 0, TPCM_MAX_BUF_SIZE);
+> +    grub_snprintf(context_buf, TPCM_MAX_BUF_SIZE, "%d|%s", (type &
+> GRUB_FILE_TYPE_MASK), io->name);
+> +    *context =3D context_buf;
+> +    *flags |=3D GRUB_VERIFY_FLAGS_SINGLE_CHUNK;
+> +
+> +    return GRUB_ERR_NONE;
+> +}
+> +
+> +static grub_err_t grub_tpcm_verify_write(void *context, void *buf ,
+> grub_size_t size )
+> +{
+> +    return grub_tpcm_measure_memory(context, (grub_addr_t)buf, size);
+> +}
+> +
+> +static grub_err_t grub_tpcm_verify_string (char *str, enum
+> grub_verify_string_type type)
+> +{
+> +    const char *prefix =3D NULL;
+> +    char *description, *context;
+> +    grub_err_t status;
+> +
+> +    switch (type)
+> +    {
+> +    case GRUB_VERIFY_KERNEL_CMDLINE:
+> +      prefix =3D "kernel_cmdline: ";
+> +      break;
+> +    case GRUB_VERIFY_MODULE_CMDLINE:
+> +      prefix =3D "module_cmdline: ";
+> +      break;
+> +    case GRUB_VERIFY_COMMAND:
+> +      prefix =3D "grub_cmd: ";
+> +      break;
+> +    }
+> +
+> +    context =3D grub_zalloc(grub_strlen (str) + grub_strlen (prefix) + 1=
+ +
+> 4);  /* 4 for type */
+> +    if (!context)
+> +        return grub_errno;
+> +
+> +    grub_snprintf(context, 4, "%d|", (type & GRUB_FILE_TYPE_MASK));
+> +    description =3D context + grub_strlen(context);
+> +    grub_memcpy(description, prefix, grub_strlen (prefix));
+> +    grub_memcpy(description + grub_strlen (prefix), str, grub_strlen
+> (str) + 1);
+> +
+> +    status =3D grub_tpcm_measure_memory(context, (grub_addr_t)str,
+> grub_strlen(str));
+> +
+> +    grub_free(context);
+> +
+> +    return status;
+> +}
+> +
+> +struct grub_file_verifier grub_tpcm_verifier =3D {
+> +    .name =3D "tpcm",
+> +    .init  =3D grub_tpcm_verify_init,
+> +    .write =3D grub_tpcm_verify_write,
+> +    .verify_string =3D grub_tpcm_verify_string,
+> +};
+> +
+> +GRUB_MOD_INIT (tpcm)
+> +{
+> +    grub_verifier_register(&grub_tpcm_verifier);
+> +}
+> +
+> +GRUB_MOD_FINI (tpcm)
+> +{
+> +    grub_verifier_unregister(&grub_tpcm_verifier);
+> +}
+> +
+> diff --git a/include/grub/efi/tpcm.h b/include/grub/efi/tpcm.h
+> new file mode 100644
+> index 000000000..a4e0c765a
+> --- /dev/null
+> +++ b/include/grub/efi/tpcm.h
+> @@ -0,0 +1,60 @@
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2018  Free Software Foundation, Inc.
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + */
+> +
+> +#ifndef GRUB_EFI_TPCM_HEADER
+> +#define GRUB_EFI_TPCM_HEADER 1
+> +
+> +#include <grub/file.h>
+> +#include <grub/efi/api.h>
+> +#include <grub/efi/efi.h>
+> +
+> +#define C2PGUID         {0xf89ab5cd, 0x2829, 0x422f, {0xa5, 0xf3, 0x03,
+> 0x28, 0xe0, 0x6c, 0xfc, 0xbb}}
+> +#define MEASURE_RESULT_MASK          (0xff00)
+> +#define MEASURE_RESULT_SHIFT         (16)
+> +#define MEASURE_ACTION_MASK          (0x1)
+> +#define TPCM_MAX_BUF_SIZE            128
+> +
+> +/*
+> +   stage layout:
+> +     2000~2999: +1 every time
+> +*/
+> +
+> +#define STAGE_START      2000
+> +#define STAGE_END        2999
+> +#define STAGE_INVALID    3000
+> +
+> +struct addr_range {
+> +    grub_uint64_t start;
+> +    grub_uint64_t length;
+> +};
+> +struct c2p_protocol {
+> +    grub_efi_status_t (__grub_efi_api *verify_raw) (struct c2p_protocol
+> *this,
+> +                                    grub_uint32_t measure_stage,
+> +                                    grub_uint64_t image_info,
+> +                                    grub_uint32_t image_info_size,
+> +                                    grub_uint32_t num_addr_range,
+> +                                    struct addr_range ranges[],
+> +                                    grub_uint32_t *measure_result,
+> +                                    grub_uint32_t *control_result);
+> +    grub_efi_boolean_t (__grub_efi_api *verify_is_enabled)(struct
+> c2p_protocol *this);
+> +};
+> +typedef struct c2p_protocol c2p_protocol_t;
+> +
+> +grub_err_t grub_tpcm_measure_memory(void *context, grub_addr_t buf,
+> grub_size_t size);
+> +
+> +#endif
+> diff --git a/include/grub/err.h b/include/grub/err.h
+> index 1c07034cd..f5268dd47 100644
+> --- a/include/grub/err.h
+> +++ b/include/grub/err.h
+> @@ -73,7 +73,8 @@ typedef enum
+>      GRUB_ERR_NET_NO_DOMAIN,
+>      GRUB_ERR_EOF,
+>      GRUB_ERR_BAD_SIGNATURE,
+> -    GRUB_ERR_BAD_FIRMWARE
+> +    GRUB_ERR_BAD_FIRMWARE,
+> +    GRUB_ERR_TPCM_VERIFY
+>    }
+>  grub_err_t;
+>
+> --
+> 2.17.1
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--000000000000cbaebf0624d6627e
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">Le sam. 19 oct. 2024, 15:51, chench246 &lt;<a href=3D"=
+mailto:chench246@gmail.com">chench246@gmail.com</a>&gt; a =C3=A9crit=C2=A0:=
+<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;bord=
+er-left:1px #ccc solid;padding-left:1ex">From: chench246 &lt;<a href=3D"mai=
+lto:chench246@hotmail.com" target=3D"_blank" rel=3D"noreferrer">chench246@h=
+otmail.com</a>&gt;<br>
+<br>
+TPCM(Trusted Platform Control Module) is a Chinese standard and is compatib=
+le with TPM.<br></blockquote></div></div><div dir=3D"auto">Before I review =
+the patch: can you explain about compatibility. Of you day that it&#39;s co=
+mpatible with TPM, why doesn&#39;t normal TPM code work?</div><div dir=3D"a=
+uto"><br></div><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote cla=
+ss=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pa=
+dding-left:1ex">
+---<br>
+=C2=A0grub-core/Makefile.core.def=C2=A0 =C2=A0|=C2=A0 =C2=A07 ++<br>
+=C2=A0grub-core/commands/efi/tpcm.c | 163 +++++++++++++++++++++++++++++++++=
++<br>
+=C2=A0grub-core/commands/tpcm.c=C2=A0 =C2=A0 =C2=A0|=C2=A0 99 +++++++++++++=
+++++++++<br>
+=C2=A0include/grub/efi/tpcm.h=C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 60 ++++++++=
++++++<br>
+=C2=A0include/grub/err.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 =
+=C2=A03 +-<br>
+=C2=A05 files changed, 331 insertions(+), 1 deletion(-)<br>
+=C2=A0create mode 100755 grub-core/commands/efi/tpcm.c<br>
+=C2=A0create mode 100755 grub-core/commands/tpcm.c<br>
+=C2=A0create mode 100644 include/grub/efi/tpcm.h<br>
+<br>
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def<br>
+index 063ef5dd7..f1250601b 100644<br>
+--- a/grub-core/Makefile.core.def<br>
++++ b/grub-core/Makefile.core.def<br>
+@@ -2562,6 +2562,13 @@ module =3D {<br>
+=C2=A0 =C2=A0enable =3D efi;<br>
+=C2=A0};<br>
+<br>
++module =3D {<br>
++=C2=A0 name =3D tpcm;<br>
++=C2=A0 common =3D commands/tpcm.c;<br>
++=C2=A0 efi =3D commands/efi/tpcm.c;<br>
++=C2=A0 enable =3D x86_64_efi;<br>
++};<br>
++<br>
+=C2=A0module =3D {<br>
+=C2=A0 =C2=A0name =3D tr;<br>
+=C2=A0 =C2=A0common =3D commands/tr.c;<br>
+diff --git a/grub-core/commands/efi/tpcm.c b/grub-core/commands/efi/tpcm.c<=
+br>
+new file mode 100755<br>
+index 000000000..bc97e800c<br>
+--- /dev/null<br>
++++ b/grub-core/commands/efi/tpcm.c<br>
+@@ -0,0 +1,163 @@<br>
++/*<br>
++ *=C2=A0 GRUB=C2=A0 --=C2=A0 GRand Unified Bootloader<br>
++ *=C2=A0 Copyright (C) 2018=C2=A0 Free Software Foundation, Inc.<br>
++ *<br>
++ *=C2=A0 GRUB is free software: you can redistribute it and/or modify<br>
++ *=C2=A0 it under the terms of the GNU General Public License as published=
+ by<br>
++ *=C2=A0 the Free Software Foundation, either version 3 of the License, or=
+<br>
++ *=C2=A0 (at your option) any later version.<br>
++ *<br>
++ *=C2=A0 GRUB is distributed in the hope that it will be useful,<br>
++ *=C2=A0 but WITHOUT ANY WARRANTY; without even the implied warranty of<br=
+>
++ *=C2=A0 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.=C2=A0 See th=
+e<br>
++ *=C2=A0 GNU General Public License for more details.<br>
++ *<br>
++ *=C2=A0 You should have received a copy of the GNU General Public License=
+<br>
++ *=C2=A0 along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www.gnu.=
+org/licenses/" rel=3D"noreferrer noreferrer" target=3D"_blank">http://www.g=
+nu.org/licenses/</a>&gt;.<br>
++ *<br>
++ *=C2=A0 EFI TPCM support code.<br>
++ */<br>
++<br>
++#include &lt;grub/err.h&gt;<br>
++#include &lt;grub/efi/tpcm.h&gt;<br>
++<br>
++<br>
++static grub_uint32_t g_measured_id =3D STAGE_START;<br>
++<br>
++/*<br>
++=C2=A0 =C2=A0 get_tpcm_stage:<br>
++=C2=A0 =C2=A0 =C2=A0 TPCM does not make a distinction with the type of<br>
++=C2=A0 =C2=A0 measured target, so we use g_measured_id directly<br>
++=C2=A0 =C2=A0 for the stage.<br>
++ */<br>
++static grub_uint32_t get_tpcm_stage(void)<br>
++{<br>
++=C2=A0 =C2=A0 grub_uint32_t stage =3D STAGE_INVALID;<br>
++<br>
++=C2=A0 =C2=A0 stage =3D g_measured_id;<br>
++<br>
++=C2=A0 =C2=A0 if (stage &lt; STAGE_START || stage &gt; STAGE_END)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 stage =3D STAGE_INVALID;<br>
++<br>
++=C2=A0 =C2=A0 return stage;<br>
++}<br>
++<br>
++/*<br>
++=C2=A0 =C2=A0 update_measured_id:<br>
++=C2=A0 =C2=A0 =C2=A0 update g_measured_id +1 every time measured, and g_me=
+asured_id<br>
++=C2=A0 =C2=A0 will never be decreased.<br>
++ */<br>
++static void update_measured_id(void)<br>
++{<br>
++=C2=A0 =C2=A0 g_measured_id++;<br>
++}<br>
++<br>
++/*<br>
++=C2=A0 =C2=A0 measure_memory:<br>
++=C2=A0 =C2=A0 =C2=A0 measure the memery region--(addr, size) through the T=
+PCM protocol.<br>
++=C2=A0 =C2=A0 if TPCM protocol is not exist in BIOS, it will return SUCC t=
+o keep<br>
++=C2=A0 =C2=A0 compatible with non-measurement-support bios; if TPCM protoc=
+ol is<br>
++=C2=A0 =C2=A0 exist but not enabled, it will also return SUCC.<br>
++ */<br>
++static grub_err_t measure_memory(enum grub_file_type type __attribute__((u=
+nused)),<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0char *desc,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_addr_t addr,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_size_t size)<br>
++{<br>
++=C2=A0 =C2=A0 grub_efi_handle_t=C2=A0 =C2=A0*handles =3D 0;<br>
++=C2=A0 =C2=A0 grub_efi_uintn_t=C2=A0 =C2=A0 num_handles;<br>
++=C2=A0 =C2=A0 grub_efi_handle_t=C2=A0 =C2=A0grub_c2p_handle =3D 0;<br>
++=C2=A0 =C2=A0 grub_err_t=C2=A0 test_c2p_err =3D GRUB_ERR_BAD_OS;<br>
++=C2=A0 =C2=A0 grub_guid_t=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0c2p_guid =3D C2=
+PGUID;<br>
++=C2=A0 =C2=A0 grub_uint32_t=C2=A0 =C2=A0 =C2=A0 =C2=A0measure_result =3D 0=
+;<br>
++=C2=A0 =C2=A0 grub_uint32_t=C2=A0 =C2=A0 =C2=A0 =C2=A0control_result =3D 0=
+;<br>
++=C2=A0 =C2=A0 grub_efi_boolean_t=C2=A0 =C2=A0 verify_enable =3D 0;<br>
++=C2=A0 =C2=A0 grub_size_t=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0desc_len =3D 0;=
+<br>
++<br>
++=C2=A0 =C2=A0 handles =3D grub_efi_locate_handle(GRUB_EFI_BY_PROTOCOL, &am=
+p;c2p_guid, NULL, &amp;num_handles);<br>
++=C2=A0 =C2=A0 if (handles &amp;&amp; (num_handles &gt; 0))<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct c2p_protocol *c2p;<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_c2p_handle =3D handles[0];<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_dprintf (&quot;tpcm&quot;, &quot;measue m=
+emory addr 0x%lx size 0x%lx=C2=A0 \n&quot;, addr, size);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 c2p =3D grub_efi_open_protocol(grub_c2p_handle=
+, &amp;c2p_guid,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 GRUB_EFI_OPEN_P=
+ROTOCOL_GET_PROTOCOL);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (c2p)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 verify_enable =3D c2p-&gt;verify=
+_is_enabled (c2p);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (verify_enable)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct addr_range =
+range;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_efi_status_t =
+status =3D 0;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t stag=
+e =3D STAGE_INVALID;<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 range.start=C2=A0 =
+=3D addr;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 range.length =3D s=
+ize;<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 stage =3D get_tpcm=
+_stage();<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (stage !=3D STA=
+GE_INVALID)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 desc=
+_len =3D grub_strlen(desc) + 1;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 stat=
+us =3D c2p-&gt;verify_raw (c2p, stage, (grub_uint64_t)desc, desc_len, 1, &a=
+mp;range, &amp;measure_result, &amp;control_result);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (=
+(!status) &amp;&amp; ((control_result &amp; MEASURE_ACTION_MASK) =3D=3D 0) =
+)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br=
+>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 grub_dprintf (&quot;tpcm&quot;, &quot;verify_raw success. stage[=
+%d]desc:[%s]\n&quot;, stage, desc);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 test_c2p_err =3D GRUB_ERR_NONE;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br=
+>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else=
+<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br=
+>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 grub_dprintf (&quot;tpcm&quot;, &quot;verify_raw error\n&quot;);=
+<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 while(1) <br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 grub_error (GRUB_ERR_TPCM_VERIFY, &quot;tpcm verif=
+y error. stage[%d]desc[%s]\n&quot;, stage, desc);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 asm volatile (&quot;hlt&quot;);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 }<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br=
+>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub=
+_dprintf (&quot;tpcm&quot;, &quot;invalid stage\n&quot;);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 update_measured_id=
+();<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_dprintf (&quo=
+t;tpcm&quot;, &quot;image verify not enabled\n&quot;);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 test_c2p_err =3D G=
+RUB_ERR_NONE;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_dprintf (&quot;tpcm&quot;, =
+&quot;open c2p protocol failed\n&quot;);<br>
++=C2=A0 =C2=A0 }<br>
++=C2=A0 =C2=A0 else<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* keep compatible with non-measurement-suppor=
+t bios. */<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_dprintf (&quot;tpcm&quot;, &quot;not foun=
+d C2P protocol\n&quot;);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 test_c2p_err =3D GRUB_ERR_NONE;<br>
++=C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 =C2=A0 return test_c2p_err;<br>
++}<br>
++<br>
++/*<br>
++=C2=A0 =C2=A0 grub_tpcm_measure_memory:<br>
++ */<br>
++grub_err_t grub_tpcm_measure_memory(void *context, grub_addr_t buf, grub_s=
+ize_t size)<br>
++{<br>
++=C2=A0 =C2=A0 char *p_context =3D (char *)context;<br>
++=C2=A0 =C2=A0 char *p, *p_desc;<br>
++=C2=A0 =C2=A0 char tmp[TPCM_MAX_BUF_SIZE] =3D {&#39;0&#39;};<br>
++=C2=A0 =C2=A0 enum grub_file_type type;<br>
++<br>
++=C2=A0 =C2=A0 if (!p_context)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 return GRUB_ERR_BUG;<br>
++<br>
++=C2=A0 =C2=A0 p =3D grub_strchr(p_context, &#39;|&#39;);<br>
++=C2=A0 =C2=A0 p_desc =3D p + 1;<br>
++=C2=A0 =C2=A0 grub_memcpy(tmp, p_context, (p-p_context));<br>
++=C2=A0 =C2=A0 type =3D grub_strtoul(tmp, 0, 10);<br>
++<br>
++=C2=A0 =C2=A0 return measure_memory(type, p_desc, buf, size);<br>
++}<br>
++<br>
+diff --git a/grub-core/commands/tpcm.c b/grub-core/commands/tpcm.c<br>
+new file mode 100755<br>
+index 000000000..1c8bd77ce<br>
+--- /dev/null<br>
++++ b/grub-core/commands/tpcm.c<br>
+@@ -0,0 +1,99 @@<br>
++/*<br>
++ *=C2=A0 GRUB=C2=A0 --=C2=A0 GRand Unified Bootloader<br>
++ *=C2=A0 Copyright (C) 2018=C2=A0 Free Software Foundation, Inc.<br>
++ *<br>
++ *=C2=A0 GRUB is free software: you can redistribute it and/or modify<br>
++ *=C2=A0 it under the terms of the GNU General Public License as published=
+ by<br>
++ *=C2=A0 the Free Software Foundation, either version 3 of the License, or=
+<br>
++ *=C2=A0 (at your option) any later version.<br>
++ *<br>
++ *=C2=A0 GRUB is distributed in the hope that it will be useful,<br>
++ *=C2=A0 but WITHOUT ANY WARRANTY; without even the implied warranty of<br=
+>
++ *=C2=A0 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.=C2=A0 See th=
+e<br>
++ *=C2=A0 GNU General Public License for more details.<br>
++ *<br>
++ *=C2=A0 You should have received a copy of the GNU General Public License=
+<br>
++ *=C2=A0 along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www.gnu.=
+org/licenses/" rel=3D"noreferrer noreferrer" target=3D"_blank">http://www.g=
+nu.org/licenses/</a>&gt;.<br>
++ *<br>
++ *=C2=A0 Core TPCM support code.<br>
++ */<br>
++<br>
++#include &lt;grub/err.h&gt;<br>
++#include &lt;grub/verify.h&gt;<br>
++#include &lt;grub/dl.h&gt;<br>
++#include &lt;grub/efi/tpcm.h&gt;<br>
++<br>
++GRUB_MOD_LICENSE (&quot;GPLv3+&quot;);<br>
++<br>
++static char context_buf[TPCM_MAX_BUF_SIZE];<br>
++<br>
++static grub_err_t grub_tpcm_verify_init(grub_file_t io,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 enum grub_file_type type,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 void **context, <br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 enum grub_verify_flags *flags)<br>
++{<br>
++=C2=A0 =C2=A0 grub_memset(context_buf, 0, TPCM_MAX_BUF_SIZE);<br>
++=C2=A0 =C2=A0 grub_snprintf(context_buf, TPCM_MAX_BUF_SIZE, &quot;%d|%s&qu=
+ot;, (type &amp; GRUB_FILE_TYPE_MASK), io-&gt;name);<br>
++=C2=A0 =C2=A0 *context =3D context_buf;<br>
++=C2=A0 =C2=A0 *flags |=3D GRUB_VERIFY_FLAGS_SINGLE_CHUNK;<br>
++<br>
++=C2=A0 =C2=A0 return GRUB_ERR_NONE;<br>
++}<br>
++<br>
++static grub_err_t grub_tpcm_verify_write(void *context, void *buf , grub_s=
+ize_t size )<br>
++{<br>
++=C2=A0 =C2=A0 return grub_tpcm_measure_memory(context, (grub_addr_t)buf, s=
+ize);<br>
++}<br>
++<br>
++static grub_err_t grub_tpcm_verify_string (char *str, enum grub_verify_str=
+ing_type type)<br>
++{<br>
++=C2=A0 =C2=A0 const char *prefix =3D NULL;<br>
++=C2=A0 =C2=A0 char *description, *context;<br>
++=C2=A0 =C2=A0 grub_err_t status;<br>
++<br>
++=C2=A0 =C2=A0 switch (type)<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 case GRUB_VERIFY_KERNEL_CMDLINE:<br>
++=C2=A0 =C2=A0 =C2=A0 prefix =3D &quot;kernel_cmdline: &quot;;<br>
++=C2=A0 =C2=A0 =C2=A0 break;<br>
++=C2=A0 =C2=A0 case GRUB_VERIFY_MODULE_CMDLINE:<br>
++=C2=A0 =C2=A0 =C2=A0 prefix =3D &quot;module_cmdline: &quot;;<br>
++=C2=A0 =C2=A0 =C2=A0 break;<br>
++=C2=A0 =C2=A0 case GRUB_VERIFY_COMMAND:<br>
++=C2=A0 =C2=A0 =C2=A0 prefix =3D &quot;grub_cmd: &quot;;<br>
++=C2=A0 =C2=A0 =C2=A0 break;<br>
++=C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 =C2=A0 context =3D grub_zalloc(grub_strlen (str) + grub_strlen (pre=
+fix) + 1 + 4);=C2=A0 /* 4 for type */<br>
++=C2=A0 =C2=A0 if (!context)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 return grub_errno;<br>
++<br>
++=C2=A0 =C2=A0 grub_snprintf(context, 4, &quot;%d|&quot;, (type &amp; GRUB_=
+FILE_TYPE_MASK));<br>
++=C2=A0 =C2=A0 description =3D context + grub_strlen(context);<br>
++=C2=A0 =C2=A0 grub_memcpy(description, prefix, grub_strlen (prefix));<br>
++=C2=A0 =C2=A0 grub_memcpy(description + grub_strlen (prefix), str, grub_st=
+rlen (str) + 1);<br>
++<br>
++=C2=A0 =C2=A0 status =3D grub_tpcm_measure_memory(context, (grub_addr_t)st=
+r, grub_strlen(str));<br>
++<br>
++=C2=A0 =C2=A0 grub_free(context);<br>
++<br>
++=C2=A0 =C2=A0 return status;<br>
++}<br>
++<br>
++struct grub_file_verifier grub_tpcm_verifier =3D {<br>
++=C2=A0 =C2=A0 .name =3D &quot;tpcm&quot;,<br>
++=C2=A0 =C2=A0 .init=C2=A0 =3D grub_tpcm_verify_init,<br>
++=C2=A0 =C2=A0 .write =3D grub_tpcm_verify_write,<br>
++=C2=A0 =C2=A0 .verify_string =3D grub_tpcm_verify_string,<br>
++};<br>
++<br>
++GRUB_MOD_INIT (tpcm)<br>
++{<br>
++=C2=A0 =C2=A0 grub_verifier_register(&amp;grub_tpcm_verifier);<br>
++}<br>
++<br>
++GRUB_MOD_FINI (tpcm)<br>
++{<br>
++=C2=A0 =C2=A0 grub_verifier_unregister(&amp;grub_tpcm_verifier);<br>
++}<br>
++<br>
+diff --git a/include/grub/efi/tpcm.h b/include/grub/efi/tpcm.h<br>
+new file mode 100644<br>
+index 000000000..a4e0c765a<br>
+--- /dev/null<br>
++++ b/include/grub/efi/tpcm.h<br>
+@@ -0,0 +1,60 @@<br>
++/*<br>
++ *=C2=A0 GRUB=C2=A0 --=C2=A0 GRand Unified Bootloader<br>
++ *=C2=A0 Copyright (C) 2018=C2=A0 Free Software Foundation, Inc.<br>
++ *<br>
++ *=C2=A0 GRUB is free software: you can redistribute it and/or modify<br>
++ *=C2=A0 it under the terms of the GNU General Public License as published=
+ by<br>
++ *=C2=A0 the Free Software Foundation, either version 3 of the License, or=
+<br>
++ *=C2=A0 (at your option) any later version.<br>
++ *<br>
++ *=C2=A0 GRUB is distributed in the hope that it will be useful,<br>
++ *=C2=A0 but WITHOUT ANY WARRANTY; without even the implied warranty of<br=
+>
++ *=C2=A0 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.=C2=A0 See th=
+e<br>
++ *=C2=A0 GNU General Public License for more details.<br>
++ *<br>
++ *=C2=A0 You should have received a copy of the GNU General Public License=
+<br>
++ *=C2=A0 along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www.gnu.=
+org/licenses/" rel=3D"noreferrer noreferrer" target=3D"_blank">http://www.g=
+nu.org/licenses/</a>&gt;.<br>
++ */<br>
++<br>
++#ifndef GRUB_EFI_TPCM_HEADER<br>
++#define GRUB_EFI_TPCM_HEADER 1<br>
++<br>
++#include &lt;grub/file.h&gt;<br>
++#include &lt;grub/efi/api.h&gt;<br>
++#include &lt;grub/efi/efi.h&gt;<br>
++<br>
++#define C2PGUID=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{0xf89ab5cd, 0x2829, 0x42=
+2f, {0xa5, 0xf3, 0x03, 0x28, 0xe0, 0x6c, 0xfc, 0xbb}}<br>
++#define MEASURE_RESULT_MASK=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (0xff00)<br>
++#define MEASURE_RESULT_SHIFT=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(16)<br>
++#define MEASURE_ACTION_MASK=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (0x1)<br>
++#define TPCM_MAX_BUF_SIZE=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 128<br>
++<br>
++/*<br>
++=C2=A0 =C2=A0stage layout:<br>
++=C2=A0 =C2=A0 =C2=A02000~2999: +1 every time<br>
++*/<br>
++<br>
++#define STAGE_START=C2=A0 =C2=A0 =C2=A0 2000<br>
++#define STAGE_END=C2=A0 =C2=A0 =C2=A0 =C2=A0 2999<br>
++#define STAGE_INVALID=C2=A0 =C2=A0 3000<br>
++<br>
++struct addr_range {<br>
++=C2=A0 =C2=A0 grub_uint64_t start;<br>
++=C2=A0 =C2=A0 grub_uint64_t length;<br>
++};<br>
++struct c2p_protocol {<br>
++=C2=A0 =C2=A0 grub_efi_status_t (__grub_efi_api *verify_raw) (struct c2p_p=
+rotocol *this,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t measure_=
+stage,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint64_t image_in=
+fo,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t image_in=
+fo_size,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t num_addr=
+_range,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct addr_range rang=
+es[],<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t *measure=
+_result,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t *control=
+_result);<br>
++=C2=A0 =C2=A0 grub_efi_boolean_t (__grub_efi_api *verify_is_enabled)(struc=
+t c2p_protocol *this);<br>
++};<br>
++typedef struct c2p_protocol c2p_protocol_t;<br>
++<br>
++grub_err_t grub_tpcm_measure_memory(void *context, grub_addr_t buf, grub_s=
+ize_t size);<br>
++<br>
++#endif<br>
+diff --git a/include/grub/err.h b/include/grub/err.h<br>
+index 1c07034cd..f5268dd47 100644<br>
+--- a/include/grub/err.h<br>
++++ b/include/grub/err.h<br>
+@@ -73,7 +73,8 @@ typedef enum<br>
+=C2=A0 =C2=A0 =C2=A0GRUB_ERR_NET_NO_DOMAIN,<br>
+=C2=A0 =C2=A0 =C2=A0GRUB_ERR_EOF,<br>
+=C2=A0 =C2=A0 =C2=A0GRUB_ERR_BAD_SIGNATURE,<br>
+-=C2=A0 =C2=A0 GRUB_ERR_BAD_FIRMWARE<br>
++=C2=A0 =C2=A0 GRUB_ERR_BAD_FIRMWARE,<br>
++=C2=A0 =C2=A0 GRUB_ERR_TPCM_VERIFY<br>
+=C2=A0 =C2=A0}<br>
+=C2=A0grub_err_t;<br>
+<br>
+-- <br>
+2.17.1<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div></div></div>
+
+--000000000000cbaebf0624d6627e--
+
+
+--===============4199761374684948715==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============4199761374684948715==--
+
