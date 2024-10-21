@@ -4,68 +4,80 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 03495D3C919
-	for <grub-devel@archiver.kernel.org>; Sat, 19 Oct 2024 15:51:41 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 5AC91D3C93C
+	for <grub-devel@archiver.kernel.org>; Mon, 21 Oct 2024 03:49:11 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1t2BjP-00011g-MV; Sat, 19 Oct 2024 11:51:07 -0400
+	id 1t2jPO-0005wy-1K; Sun, 20 Oct 2024 23:48:42 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1t2BjN-00011I-St
- for grub-devel@gnu.org; Sat, 19 Oct 2024 11:51:05 -0400
-Received: from mail-lj1-x232.google.com ([2a00:1450:4864:20::232])
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1t2jPM-0005wi-An
+ for grub-devel@gnu.org; Sun, 20 Oct 2024 23:48:40 -0400
+Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1t2BjK-0006bd-Ap
- for grub-devel@gnu.org; Sat, 19 Oct 2024 11:51:05 -0400
-Received: by mail-lj1-x232.google.com with SMTP id
- 38308e7fff4ca-2fb49510250so30106551fa.0
- for <grub-devel@gnu.org>; Sat, 19 Oct 2024 08:51:01 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1t2jPJ-0002O1-F8
+ for grub-devel@gnu.org; Sun, 20 Oct 2024 23:48:40 -0400
+Received: by mail-wr1-x430.google.com with SMTP id
+ ffacd0b85a97d-37ed7eb07a4so1173688f8f.2
+ for <grub-devel@gnu.org>; Sun, 20 Oct 2024 20:48:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1729353060; x=1729957860; darn=gnu.org;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=+jOhilPHEo7VKYoDkRDuTljHI86NQKKXYdli4V2/0+E=;
- b=Ta0nuaYeVmg5to34H/rLMWU+gnn45zGeiKH3s7C2+D/hYKFATopE+shSx4fQHf1KUu
- 6zxdmLxYVh3GxTz8HHAec8D4qV5/cwMnZ4PzCfmOXLl+Rg4uZ1kL/DcNiozBOD+WTlw2
- RybNaySt+kSyC5eJ90RzsGN3g9zZr0yMmrf+BKjk9VjyGYgfNZbkiGFWIjMLOC7cy+dj
- rA+PsnNs9aK08aB3WBX2X8epJ1DQqso2HcbvRp/JYQU8ZTNAuPOqxIgHQiHEjVbrym4t
- VixUu4RxHzY+NGyGA/hJn22YBdN9smkSiUz8ynuGC+whlrL28QEU33da6vKxqiqxpDaQ
- mjDA==
+ d=suse.com; s=google; t=1729482513; x=1730087313; darn=gnu.org;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :mime-version:references:message-id:subject:to:from:date:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=L1hA3Zn47Ufbe/J8cKk1GVFzgHA/aF9szefXcoiAdZA=;
+ b=M4A53bPr8pqG9OP/TKEYIFGZSmlfo6qdu4M/hrKNmwqTm3RPcWYbxgL5GiHtTCbcuN
+ Vkd1V6mO8ogvPqH9yqz3BK2k3RbY7L/cVovU3FoOy2vcAoi4vNqRtzicb3/AOjVPxe1a
+ xtNmdCilRJ0+Lw4QiJgkW98NR8XFSN1siIQ4PBfc4qbfIidTOc/N0YZ7v/3pq1f8f6G8
+ 57vlEKYk3LizV2cGydbjDZv3FCHaXD3oqUOpsEWhoCLC6qC7/rgxwRm6nLml9RQUAlgc
+ UdIRFerS7laHTDNkHaYvoQe1sshkNPJjEWThKDSVX74hnuiVs9cLLNgK812BNaEokFD4
+ BnDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1729353060; x=1729957860;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ d=1e100.net; s=20230601; t=1729482513; x=1730087313;
+ h=in-reply-to:content-transfer-encoding:content-disposition
+ :mime-version:references:message-id:subject:to:from:date
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=+jOhilPHEo7VKYoDkRDuTljHI86NQKKXYdli4V2/0+E=;
- b=Jgp0GNy3/d657/XhYHpA+a9Xi4S7kLGvemypB9MeePQyZyQEqjC6r0X/9XT54by0db
- omrqRV3gKs7lf6AHuNA7q5k5MpIUBPH2Nvx8Y/2VwxFKTmUcbnWHEQwFZao4HiSUQYiH
- VFe2fMX0eZmdD3HDwJNsXhgWirk+X5gFM0EcA3TYdJnZdt3Imeq05730gjkL9FNi3KaH
- /S556cIHOkzHqPFdreU+bgam3R8tlo5EEEsI2R2evnDKoX3seIgeRpS+1UL0UaSMX4j/
- j2qcDfoL9p2x7A0TOH5D/W5HzjpsxSFqr4zeK55JIM4arhKHEQRTzlzAOl4PKAAJ1o4R
- +SWA==
-X-Gm-Message-State: AOJu0YxH/UyKIgnjGVkMGmxAwq2uiI6th2SgLy2WvZTy90nP9xgm9Pas
- rJap0slMmRDDkJx2WdlKNnKTQ1BS3yLh2MMncF1cxoROYXGFc1d9WOE1GWQscn5SZX8SqAVhKpd
- hElpBXgGnSQWrNc05SZ+leXTr7LPy4hrl
-X-Google-Smtp-Source: AGHT+IFNBY3BYlItNFXu63KLo3y85LEoUuYhJq2S+vbwUznVqjMuBg61MpcRL41fHXkdReXXFSir91LOHIku4McVrkQ=
-X-Received: by 2002:a2e:be27:0:b0:2fb:4b0d:909b with SMTP id
- 38308e7fff4ca-2fb82eb6fe4mr26813381fa.26.1729353059377; Sat, 19 Oct 2024
- 08:50:59 -0700 (PDT)
-MIME-Version: 1.0
-References: <20241019032701.16794-1-chench246@gmail.com>
-In-Reply-To: <20241019032701.16794-1-chench246@gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Sat, 19 Oct 2024 18:50:07 +0300
-Message-ID: <CAEaD8JMVA4E0YQQZz9a1w-kDvRwaf5EsG5D-CR3a7d_1pX=J0Q@mail.gmail.com>
-Subject: Re: [PATCH] add tpcm mod in grub
+ bh=L1hA3Zn47Ufbe/J8cKk1GVFzgHA/aF9szefXcoiAdZA=;
+ b=Kyqu8BEYYWj+gylzx4TQPu3PpdbZfh7lpMxjesU6YbvSVFeGSrDXkIhhtdQFJpY/+a
+ gIMpcyesF33tKlS4tgb+JBwIIC1nsq2VBfs/jsJ7lGiU1Vok2jVYQxt2isW2gZDFyFJv
+ IqNAaLx8IlDdM2Y206HqLebHrcVovvGEQ4d0/8o6YK3pCQO7Kr3Fe3vD4ZXzU/tXCE4k
+ K12X3QOUOJ5xrQ1dNOYqyjWv5RpAmeshCYYkRjHhUSDXftBersRtx4TFsKET/S0I9KDo
+ AO+Zl2dCDxZAnlrbMWfq+PcBuOcItjfB3WHjGpC7iDH6R1jUVjujzvQh6jXFtoSOnvyb
+ lR5g==
+X-Gm-Message-State: AOJu0YxxMmtBLwccstGLJZi20KbUrDcgI42Vre63rRjxSoQqP9ycibbb
+ +POncSskpmOez0VGoHnOu2IZlas296adh6HzidgtaFzcmq5zeXhAvkskps6X3OsiF50epEbdSXw
+ h
+X-Google-Smtp-Source: AGHT+IE9l4e4supq5I2W/KI8oTAhkc2plf7U8C9DAlM44WOVwy7OngJ7ebxgWiLFxE7LDtCH2NYuUA==
+X-Received: by 2002:a05:6000:b45:b0:37d:47b3:7b86 with SMTP id
+ ffacd0b85a97d-37eab6e4b77mr6134708f8f.44.1729482512379; 
+ Sun, 20 Oct 2024 20:48:32 -0700 (PDT)
+Received: from localhost
+ (2001-b011-300c-7f39-7e57-58ff-fec7-948b.dynamic-ip6.hinet.net.
+ [2001:b011:300c:7f39:7e57:58ff:fec7:948b])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-20e7ef181e2sm16610685ad.114.2024.10.20.20.48.31
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 20 Oct 2024 20:48:31 -0700 (PDT)
+Date: Mon, 21 Oct 2024 11:48:28 +0800
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::232;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x232.google.com
+Subject: Re: [PATCH v3 22/29] btrfs: Add ability to boot from subvolumes
+Message-ID: <mynl6fpwmuynnpedvux3leh4n6kbfloh2xgqzfu4qlztsqepyf@i7kecgocma4r>
+References: <20241014170815.419662-1-lsandova@redhat.com>
+ <20241014170815.419662-7-lsandova@redhat.com>
+ <CAEaD8JP3qateZVK-gnRGGnfBd0vgoXmE7deo_dsro_58oofnNw@mail.gmail.com>
+MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <CAEaD8JP3qateZVK-gnRGGnfBd0vgoXmE7deo_dsro_58oofnNw@mail.gmail.com>
+Received-SPF: pass client-ip=2a00:1450:4864:20::430;
+ envelope-from=mchang@suse.com; helo=mail-wr1-x430.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -79,979 +91,451 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Michael Chang via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============4199761374684948715=="
+Cc: Michael Chang <mchang@suse.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============4199761374684948715==
-Content-Type: multipart/alternative; boundary="000000000000cbaebf0624d6627e"
-
---000000000000cbaebf0624d6627e
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Le sam. 19 oct. 2024, 15:51, chench246 <chench246@gmail.com> a =C3=A9crit :
-
-> From: chench246 <chench246@hotmail.com>
->
-> TPCM(Trusted Platform Control Module) is a Chinese standard and is
-> compatible with TPM.
->
-Before I review the patch: can you explain about compatibility. Of you day
-that it's compatible with TPM, why doesn't normal TPM code work?
-
----
->  grub-core/Makefile.core.def   |   7 ++
->  grub-core/commands/efi/tpcm.c | 163 ++++++++++++++++++++++++++++++++++
->  grub-core/commands/tpcm.c     |  99 +++++++++++++++++++++
->  include/grub/efi/tpcm.h       |  60 +++++++++++++
->  include/grub/err.h            |   3 +-
->  5 files changed, 331 insertions(+), 1 deletion(-)
->  create mode 100755 grub-core/commands/efi/tpcm.c
->  create mode 100755 grub-core/commands/tpcm.c
->  create mode 100644 include/grub/efi/tpcm.h
->
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index 063ef5dd7..f1250601b 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -2562,6 +2562,13 @@ module =3D {
->    enable =3D efi;
->  };
->
-> +module =3D {
-> +  name =3D tpcm;
-> +  common =3D commands/tpcm.c;
-> +  efi =3D commands/efi/tpcm.c;
-> +  enable =3D x86_64_efi;
-> +};
-> +
->  module =3D {
->    name =3D tr;
->    common =3D commands/tr.c;
-> diff --git a/grub-core/commands/efi/tpcm.c b/grub-core/commands/efi/tpcm.=
-c
-> new file mode 100755
-> index 000000000..bc97e800c
-> --- /dev/null
-> +++ b/grub-core/commands/efi/tpcm.c
-> @@ -0,0 +1,163 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2018  Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + *
-> + *  EFI TPCM support code.
-> + */
-> +
-> +#include <grub/err.h>
-> +#include <grub/efi/tpcm.h>
-> +
-> +
-> +static grub_uint32_t g_measured_id =3D STAGE_START;
-> +
-> +/*
-> +    get_tpcm_stage:
-> +      TPCM does not make a distinction with the type of
-> +    measured target, so we use g_measured_id directly
-> +    for the stage.
-> + */
-> +static grub_uint32_t get_tpcm_stage(void)
-> +{
-> +    grub_uint32_t stage =3D STAGE_INVALID;
-> +
-> +    stage =3D g_measured_id;
-> +
-> +    if (stage < STAGE_START || stage > STAGE_END)
-> +        stage =3D STAGE_INVALID;
-> +
-> +    return stage;
-> +}
-> +
-> +/*
-> +    update_measured_id:
-> +      update g_measured_id +1 every time measured, and g_measured_id
-> +    will never be decreased.
-> + */
-> +static void update_measured_id(void)
-> +{
-> +    g_measured_id++;
-> +}
-> +
-> +/*
-> +    measure_memory:
-> +      measure the memery region--(addr, size) through the TPCM protocol.
-> +    if TPCM protocol is not exist in BIOS, it will return SUCC to keep
-> +    compatible with non-measurement-support bios; if TPCM protocol is
-> +    exist but not enabled, it will also return SUCC.
-> + */
-> +static grub_err_t measure_memory(enum grub_file_type type
-> __attribute__((unused)),
-> +                                 char *desc,
-> +                                 grub_addr_t addr,
-> +                                 grub_size_t size)
-> +{
-> +    grub_efi_handle_t   *handles =3D 0;
-> +    grub_efi_uintn_t    num_handles;
-> +    grub_efi_handle_t   grub_c2p_handle =3D 0;
-> +    grub_err_t  test_c2p_err =3D GRUB_ERR_BAD_OS;
-> +    grub_guid_t         c2p_guid =3D C2PGUID;
-> +    grub_uint32_t       measure_result =3D 0;
-> +    grub_uint32_t       control_result =3D 0;
-> +    grub_efi_boolean_t    verify_enable =3D 0;
-> +    grub_size_t         desc_len =3D 0;
-> +
-> +    handles =3D grub_efi_locate_handle(GRUB_EFI_BY_PROTOCOL, &c2p_guid,
-> NULL, &num_handles);
-> +    if (handles && (num_handles > 0))
-> +    {
-> +        struct c2p_protocol *c2p;
-> +
-> +        grub_c2p_handle =3D handles[0];
-> +        grub_dprintf ("tpcm", "measue memory addr 0x%lx size 0x%lx  \n",
-> addr, size);
-> +        c2p =3D grub_efi_open_protocol(grub_c2p_handle, &c2p_guid,
-> +
-> GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
-> +        if (c2p)
-> +        {
-> +            verify_enable =3D c2p->verify_is_enabled (c2p);
-> +            if (verify_enable)
-> +            {
-> +                struct addr_range range;
-> +                grub_efi_status_t status =3D 0;
-> +                grub_uint32_t stage =3D STAGE_INVALID;
-> +
-> +                range.start  =3D addr;
-> +                range.length =3D size;
-> +
-> +                stage =3D get_tpcm_stage();
-> +                if (stage !=3D STAGE_INVALID)
-> +                {
-> +                    desc_len =3D grub_strlen(desc) + 1;
-> +                    status =3D c2p->verify_raw (c2p, stage,
-> (grub_uint64_t)desc, desc_len, 1, &range, &measure_result, &control_resul=
-t);
-> +                    if ((!status) && ((control_result &
-> MEASURE_ACTION_MASK) =3D=3D 0) )
-> +                    {
-> +                        grub_dprintf ("tpcm", "verify_raw success.
-> stage[%d]desc:[%s]\n", stage, desc);
-> +                        test_c2p_err =3D GRUB_ERR_NONE;
-> +                    }
-> +                    else
-> +                    {
-> +                        grub_dprintf ("tpcm", "verify_raw error\n");
-> +                        while(1)
-> +                        {
-> +                            grub_error (GRUB_ERR_TPCM_VERIFY, "tpcm
-> verify error. stage[%d]desc[%s]\n", stage, desc);
-> +                            asm volatile ("hlt");
-> +                        }
-> +                    }
-> +                }
-> +                else {
-> +                    grub_dprintf ("tpcm", "invalid stage\n");
-> +                }
-> +
-> +                update_measured_id();
-> +
-> +            }
-> +            else {
-> +                grub_dprintf ("tpcm", "image verify not enabled\n");
-> +                test_c2p_err =3D GRUB_ERR_NONE;
-> +            }
-> +        }
-> +        else
-> +            grub_dprintf ("tpcm", "open c2p protocol failed\n");
-> +    }
-> +    else
-> +    {
-> +        /* keep compatible with non-measurement-support bios. */
-> +        grub_dprintf ("tpcm", "not found C2P protocol\n");
-> +        test_c2p_err =3D GRUB_ERR_NONE;
-> +    }
-> +
-> +    return test_c2p_err;
-> +}
-> +
-> +/*
-> +    grub_tpcm_measure_memory:
-> + */
-> +grub_err_t grub_tpcm_measure_memory(void *context, grub_addr_t buf,
-> grub_size_t size)
-> +{
-> +    char *p_context =3D (char *)context;
-> +    char *p, *p_desc;
-> +    char tmp[TPCM_MAX_BUF_SIZE] =3D {'0'};
-> +    enum grub_file_type type;
-> +
-> +    if (!p_context)
-> +        return GRUB_ERR_BUG;
-> +
-> +    p =3D grub_strchr(p_context, '|');
-> +    p_desc =3D p + 1;
-> +    grub_memcpy(tmp, p_context, (p-p_context));
-> +    type =3D grub_strtoul(tmp, 0, 10);
-> +
-> +    return measure_memory(type, p_desc, buf, size);
-> +}
-> +
-> diff --git a/grub-core/commands/tpcm.c b/grub-core/commands/tpcm.c
-> new file mode 100755
-> index 000000000..1c8bd77ce
-> --- /dev/null
-> +++ b/grub-core/commands/tpcm.c
-> @@ -0,0 +1,99 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2018  Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + *
-> + *  Core TPCM support code.
-> + */
-> +
-> +#include <grub/err.h>
-> +#include <grub/verify.h>
-> +#include <grub/dl.h>
-> +#include <grub/efi/tpcm.h>
-> +
-> +GRUB_MOD_LICENSE ("GPLv3+");
-> +
-> +static char context_buf[TPCM_MAX_BUF_SIZE];
-> +
-> +static grub_err_t grub_tpcm_verify_init(grub_file_t io,
-> +                      enum grub_file_type type,
-> +                      void **context,
-> +                      enum grub_verify_flags *flags)
-> +{
-> +    grub_memset(context_buf, 0, TPCM_MAX_BUF_SIZE);
-> +    grub_snprintf(context_buf, TPCM_MAX_BUF_SIZE, "%d|%s", (type &
-> GRUB_FILE_TYPE_MASK), io->name);
-> +    *context =3D context_buf;
-> +    *flags |=3D GRUB_VERIFY_FLAGS_SINGLE_CHUNK;
-> +
-> +    return GRUB_ERR_NONE;
-> +}
-> +
-> +static grub_err_t grub_tpcm_verify_write(void *context, void *buf ,
-> grub_size_t size )
-> +{
-> +    return grub_tpcm_measure_memory(context, (grub_addr_t)buf, size);
-> +}
-> +
-> +static grub_err_t grub_tpcm_verify_string (char *str, enum
-> grub_verify_string_type type)
-> +{
-> +    const char *prefix =3D NULL;
-> +    char *description, *context;
-> +    grub_err_t status;
-> +
-> +    switch (type)
-> +    {
-> +    case GRUB_VERIFY_KERNEL_CMDLINE:
-> +      prefix =3D "kernel_cmdline: ";
-> +      break;
-> +    case GRUB_VERIFY_MODULE_CMDLINE:
-> +      prefix =3D "module_cmdline: ";
-> +      break;
-> +    case GRUB_VERIFY_COMMAND:
-> +      prefix =3D "grub_cmd: ";
-> +      break;
-> +    }
-> +
-> +    context =3D grub_zalloc(grub_strlen (str) + grub_strlen (prefix) + 1=
- +
-> 4);  /* 4 for type */
-> +    if (!context)
-> +        return grub_errno;
-> +
-> +    grub_snprintf(context, 4, "%d|", (type & GRUB_FILE_TYPE_MASK));
-> +    description =3D context + grub_strlen(context);
-> +    grub_memcpy(description, prefix, grub_strlen (prefix));
-> +    grub_memcpy(description + grub_strlen (prefix), str, grub_strlen
-> (str) + 1);
-> +
-> +    status =3D grub_tpcm_measure_memory(context, (grub_addr_t)str,
-> grub_strlen(str));
-> +
-> +    grub_free(context);
-> +
-> +    return status;
-> +}
-> +
-> +struct grub_file_verifier grub_tpcm_verifier =3D {
-> +    .name =3D "tpcm",
-> +    .init  =3D grub_tpcm_verify_init,
-> +    .write =3D grub_tpcm_verify_write,
-> +    .verify_string =3D grub_tpcm_verify_string,
-> +};
-> +
-> +GRUB_MOD_INIT (tpcm)
-> +{
-> +    grub_verifier_register(&grub_tpcm_verifier);
-> +}
-> +
-> +GRUB_MOD_FINI (tpcm)
-> +{
-> +    grub_verifier_unregister(&grub_tpcm_verifier);
-> +}
-> +
-> diff --git a/include/grub/efi/tpcm.h b/include/grub/efi/tpcm.h
-> new file mode 100644
-> index 000000000..a4e0c765a
-> --- /dev/null
-> +++ b/include/grub/efi/tpcm.h
-> @@ -0,0 +1,60 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2018  Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#ifndef GRUB_EFI_TPCM_HEADER
-> +#define GRUB_EFI_TPCM_HEADER 1
-> +
-> +#include <grub/file.h>
-> +#include <grub/efi/api.h>
-> +#include <grub/efi/efi.h>
-> +
-> +#define C2PGUID         {0xf89ab5cd, 0x2829, 0x422f, {0xa5, 0xf3, 0x03,
-> 0x28, 0xe0, 0x6c, 0xfc, 0xbb}}
-> +#define MEASURE_RESULT_MASK          (0xff00)
-> +#define MEASURE_RESULT_SHIFT         (16)
-> +#define MEASURE_ACTION_MASK          (0x1)
-> +#define TPCM_MAX_BUF_SIZE            128
-> +
-> +/*
-> +   stage layout:
-> +     2000~2999: +1 every time
-> +*/
-> +
-> +#define STAGE_START      2000
-> +#define STAGE_END        2999
-> +#define STAGE_INVALID    3000
-> +
-> +struct addr_range {
-> +    grub_uint64_t start;
-> +    grub_uint64_t length;
-> +};
-> +struct c2p_protocol {
-> +    grub_efi_status_t (__grub_efi_api *verify_raw) (struct c2p_protocol
-> *this,
-> +                                    grub_uint32_t measure_stage,
-> +                                    grub_uint64_t image_info,
-> +                                    grub_uint32_t image_info_size,
-> +                                    grub_uint32_t num_addr_range,
-> +                                    struct addr_range ranges[],
-> +                                    grub_uint32_t *measure_result,
-> +                                    grub_uint32_t *control_result);
-> +    grub_efi_boolean_t (__grub_efi_api *verify_is_enabled)(struct
-> c2p_protocol *this);
-> +};
-> +typedef struct c2p_protocol c2p_protocol_t;
-> +
-> +grub_err_t grub_tpcm_measure_memory(void *context, grub_addr_t buf,
-> grub_size_t size);
-> +
-> +#endif
-> diff --git a/include/grub/err.h b/include/grub/err.h
-> index 1c07034cd..f5268dd47 100644
-> --- a/include/grub/err.h
-> +++ b/include/grub/err.h
-> @@ -73,7 +73,8 @@ typedef enum
->      GRUB_ERR_NET_NO_DOMAIN,
->      GRUB_ERR_EOF,
->      GRUB_ERR_BAD_SIGNATURE,
-> -    GRUB_ERR_BAD_FIRMWARE
-> +    GRUB_ERR_BAD_FIRMWARE,
-> +    GRUB_ERR_TPCM_VERIFY
->    }
->  grub_err_t;
->
-> --
-> 2.17.1
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---000000000000cbaebf0624d6627e
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">Le sam. 19 oct. 2024, 15:51, chench246 &lt;<a href=3D"=
-mailto:chench246@gmail.com">chench246@gmail.com</a>&gt; a =C3=A9crit=C2=A0:=
-<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;bord=
-er-left:1px #ccc solid;padding-left:1ex">From: chench246 &lt;<a href=3D"mai=
-lto:chench246@hotmail.com" target=3D"_blank" rel=3D"noreferrer">chench246@h=
-otmail.com</a>&gt;<br>
-<br>
-TPCM(Trusted Platform Control Module) is a Chinese standard and is compatib=
-le with TPM.<br></blockquote></div></div><div dir=3D"auto">Before I review =
-the patch: can you explain about compatibility. Of you day that it&#39;s co=
-mpatible with TPM, why doesn&#39;t normal TPM code work?</div><div dir=3D"a=
-uto"><br></div><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote cla=
-ss=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pa=
-dding-left:1ex">
----<br>
-=C2=A0grub-core/Makefile.core.def=C2=A0 =C2=A0|=C2=A0 =C2=A07 ++<br>
-=C2=A0grub-core/commands/efi/tpcm.c | 163 +++++++++++++++++++++++++++++++++=
-+<br>
-=C2=A0grub-core/commands/tpcm.c=C2=A0 =C2=A0 =C2=A0|=C2=A0 99 +++++++++++++=
-++++++++<br>
-=C2=A0include/grub/efi/tpcm.h=C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 60 ++++++++=
-+++++<br>
-=C2=A0include/grub/err.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 =
-=C2=A03 +-<br>
-=C2=A05 files changed, 331 insertions(+), 1 deletion(-)<br>
-=C2=A0create mode 100755 grub-core/commands/efi/tpcm.c<br>
-=C2=A0create mode 100755 grub-core/commands/tpcm.c<br>
-=C2=A0create mode 100644 include/grub/efi/tpcm.h<br>
-<br>
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def<br>
-index 063ef5dd7..f1250601b 100644<br>
---- a/grub-core/Makefile.core.def<br>
-+++ b/grub-core/Makefile.core.def<br>
-@@ -2562,6 +2562,13 @@ module =3D {<br>
-=C2=A0 =C2=A0enable =3D efi;<br>
-=C2=A0};<br>
-<br>
-+module =3D {<br>
-+=C2=A0 name =3D tpcm;<br>
-+=C2=A0 common =3D commands/tpcm.c;<br>
-+=C2=A0 efi =3D commands/efi/tpcm.c;<br>
-+=C2=A0 enable =3D x86_64_efi;<br>
-+};<br>
-+<br>
-=C2=A0module =3D {<br>
-=C2=A0 =C2=A0name =3D tr;<br>
-=C2=A0 =C2=A0common =3D commands/tr.c;<br>
-diff --git a/grub-core/commands/efi/tpcm.c b/grub-core/commands/efi/tpcm.c<=
-br>
-new file mode 100755<br>
-index 000000000..bc97e800c<br>
---- /dev/null<br>
-+++ b/grub-core/commands/efi/tpcm.c<br>
-@@ -0,0 +1,163 @@<br>
-+/*<br>
-+ *=C2=A0 GRUB=C2=A0 --=C2=A0 GRand Unified Bootloader<br>
-+ *=C2=A0 Copyright (C) 2018=C2=A0 Free Software Foundation, Inc.<br>
-+ *<br>
-+ *=C2=A0 GRUB is free software: you can redistribute it and/or modify<br>
-+ *=C2=A0 it under the terms of the GNU General Public License as published=
- by<br>
-+ *=C2=A0 the Free Software Foundation, either version 3 of the License, or=
-<br>
-+ *=C2=A0 (at your option) any later version.<br>
-+ *<br>
-+ *=C2=A0 GRUB is distributed in the hope that it will be useful,<br>
-+ *=C2=A0 but WITHOUT ANY WARRANTY; without even the implied warranty of<br=
->
-+ *=C2=A0 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.=C2=A0 See th=
-e<br>
-+ *=C2=A0 GNU General Public License for more details.<br>
-+ *<br>
-+ *=C2=A0 You should have received a copy of the GNU General Public License=
-<br>
-+ *=C2=A0 along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www.gnu.=
-org/licenses/" rel=3D"noreferrer noreferrer" target=3D"_blank">http://www.g=
-nu.org/licenses/</a>&gt;.<br>
-+ *<br>
-+ *=C2=A0 EFI TPCM support code.<br>
-+ */<br>
-+<br>
-+#include &lt;grub/err.h&gt;<br>
-+#include &lt;grub/efi/tpcm.h&gt;<br>
-+<br>
-+<br>
-+static grub_uint32_t g_measured_id =3D STAGE_START;<br>
-+<br>
-+/*<br>
-+=C2=A0 =C2=A0 get_tpcm_stage:<br>
-+=C2=A0 =C2=A0 =C2=A0 TPCM does not make a distinction with the type of<br>
-+=C2=A0 =C2=A0 measured target, so we use g_measured_id directly<br>
-+=C2=A0 =C2=A0 for the stage.<br>
-+ */<br>
-+static grub_uint32_t get_tpcm_stage(void)<br>
-+{<br>
-+=C2=A0 =C2=A0 grub_uint32_t stage =3D STAGE_INVALID;<br>
-+<br>
-+=C2=A0 =C2=A0 stage =3D g_measured_id;<br>
-+<br>
-+=C2=A0 =C2=A0 if (stage &lt; STAGE_START || stage &gt; STAGE_END)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 stage =3D STAGE_INVALID;<br>
-+<br>
-+=C2=A0 =C2=A0 return stage;<br>
-+}<br>
-+<br>
-+/*<br>
-+=C2=A0 =C2=A0 update_measured_id:<br>
-+=C2=A0 =C2=A0 =C2=A0 update g_measured_id +1 every time measured, and g_me=
-asured_id<br>
-+=C2=A0 =C2=A0 will never be decreased.<br>
-+ */<br>
-+static void update_measured_id(void)<br>
-+{<br>
-+=C2=A0 =C2=A0 g_measured_id++;<br>
-+}<br>
-+<br>
-+/*<br>
-+=C2=A0 =C2=A0 measure_memory:<br>
-+=C2=A0 =C2=A0 =C2=A0 measure the memery region--(addr, size) through the T=
-PCM protocol.<br>
-+=C2=A0 =C2=A0 if TPCM protocol is not exist in BIOS, it will return SUCC t=
-o keep<br>
-+=C2=A0 =C2=A0 compatible with non-measurement-support bios; if TPCM protoc=
-ol is<br>
-+=C2=A0 =C2=A0 exist but not enabled, it will also return SUCC.<br>
-+ */<br>
-+static grub_err_t measure_memory(enum grub_file_type type __attribute__((u=
-nused)),<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0char *desc,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_addr_t addr,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_size_t size)<br>
-+{<br>
-+=C2=A0 =C2=A0 grub_efi_handle_t=C2=A0 =C2=A0*handles =3D 0;<br>
-+=C2=A0 =C2=A0 grub_efi_uintn_t=C2=A0 =C2=A0 num_handles;<br>
-+=C2=A0 =C2=A0 grub_efi_handle_t=C2=A0 =C2=A0grub_c2p_handle =3D 0;<br>
-+=C2=A0 =C2=A0 grub_err_t=C2=A0 test_c2p_err =3D GRUB_ERR_BAD_OS;<br>
-+=C2=A0 =C2=A0 grub_guid_t=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0c2p_guid =3D C2=
-PGUID;<br>
-+=C2=A0 =C2=A0 grub_uint32_t=C2=A0 =C2=A0 =C2=A0 =C2=A0measure_result =3D 0=
-;<br>
-+=C2=A0 =C2=A0 grub_uint32_t=C2=A0 =C2=A0 =C2=A0 =C2=A0control_result =3D 0=
-;<br>
-+=C2=A0 =C2=A0 grub_efi_boolean_t=C2=A0 =C2=A0 verify_enable =3D 0;<br>
-+=C2=A0 =C2=A0 grub_size_t=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0desc_len =3D 0;=
-<br>
-+<br>
-+=C2=A0 =C2=A0 handles =3D grub_efi_locate_handle(GRUB_EFI_BY_PROTOCOL, &am=
-p;c2p_guid, NULL, &amp;num_handles);<br>
-+=C2=A0 =C2=A0 if (handles &amp;&amp; (num_handles &gt; 0))<br>
-+=C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct c2p_protocol *c2p;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_c2p_handle =3D handles[0];<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_dprintf (&quot;tpcm&quot;, &quot;measue m=
-emory addr 0x%lx size 0x%lx=C2=A0 \n&quot;, addr, size);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 c2p =3D grub_efi_open_protocol(grub_c2p_handle=
-, &amp;c2p_guid,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 GRUB_EFI_OPEN_P=
-ROTOCOL_GET_PROTOCOL);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (c2p)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 verify_enable =3D c2p-&gt;verify=
-_is_enabled (c2p);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (verify_enable)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct addr_range =
-range;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_efi_status_t =
-status =3D 0;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t stag=
-e =3D STAGE_INVALID;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 range.start=C2=A0 =
-=3D addr;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 range.length =3D s=
-ize;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 stage =3D get_tpcm=
-_stage();<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (stage !=3D STA=
-GE_INVALID)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 desc=
-_len =3D grub_strlen(desc) + 1;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 stat=
-us =3D c2p-&gt;verify_raw (c2p, stage, (grub_uint64_t)desc, desc_len, 1, &a=
-mp;range, &amp;measure_result, &amp;control_result);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (=
-(!status) &amp;&amp; ((control_result &amp; MEASURE_ACTION_MASK) =3D=3D 0) =
-)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br=
->
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 grub_dprintf (&quot;tpcm&quot;, &quot;verify_raw success. stage[=
-%d]desc:[%s]\n&quot;, stage, desc);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 test_c2p_err =3D GRUB_ERR_NONE;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br=
->
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else=
-<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br=
->
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 grub_dprintf (&quot;tpcm&quot;, &quot;verify_raw error\n&quot;);=
-<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 while(1) <br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 grub_error (GRUB_ERR_TPCM_VERIFY, &quot;tpcm verif=
-y error. stage[%d]desc[%s]\n&quot;, stage, desc);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 asm volatile (&quot;hlt&quot;);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 }<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br=
->
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub=
-_dprintf (&quot;tpcm&quot;, &quot;invalid stage\n&quot;);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 update_measured_id=
-();<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_dprintf (&quo=
-t;tpcm&quot;, &quot;image verify not enabled\n&quot;);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 test_c2p_err =3D G=
-RUB_ERR_NONE;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_dprintf (&quot;tpcm&quot;, =
-&quot;open c2p protocol failed\n&quot;);<br>
-+=C2=A0 =C2=A0 }<br>
-+=C2=A0 =C2=A0 else<br>
-+=C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* keep compatible with non-measurement-suppor=
-t bios. */<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_dprintf (&quot;tpcm&quot;, &quot;not foun=
-d C2P protocol\n&quot;);<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 test_c2p_err =3D GRUB_ERR_NONE;<br>
-+=C2=A0 =C2=A0 }<br>
-+<br>
-+=C2=A0 =C2=A0 return test_c2p_err;<br>
-+}<br>
-+<br>
-+/*<br>
-+=C2=A0 =C2=A0 grub_tpcm_measure_memory:<br>
-+ */<br>
-+grub_err_t grub_tpcm_measure_memory(void *context, grub_addr_t buf, grub_s=
-ize_t size)<br>
-+{<br>
-+=C2=A0 =C2=A0 char *p_context =3D (char *)context;<br>
-+=C2=A0 =C2=A0 char *p, *p_desc;<br>
-+=C2=A0 =C2=A0 char tmp[TPCM_MAX_BUF_SIZE] =3D {&#39;0&#39;};<br>
-+=C2=A0 =C2=A0 enum grub_file_type type;<br>
-+<br>
-+=C2=A0 =C2=A0 if (!p_context)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 return GRUB_ERR_BUG;<br>
-+<br>
-+=C2=A0 =C2=A0 p =3D grub_strchr(p_context, &#39;|&#39;);<br>
-+=C2=A0 =C2=A0 p_desc =3D p + 1;<br>
-+=C2=A0 =C2=A0 grub_memcpy(tmp, p_context, (p-p_context));<br>
-+=C2=A0 =C2=A0 type =3D grub_strtoul(tmp, 0, 10);<br>
-+<br>
-+=C2=A0 =C2=A0 return measure_memory(type, p_desc, buf, size);<br>
-+}<br>
-+<br>
-diff --git a/grub-core/commands/tpcm.c b/grub-core/commands/tpcm.c<br>
-new file mode 100755<br>
-index 000000000..1c8bd77ce<br>
---- /dev/null<br>
-+++ b/grub-core/commands/tpcm.c<br>
-@@ -0,0 +1,99 @@<br>
-+/*<br>
-+ *=C2=A0 GRUB=C2=A0 --=C2=A0 GRand Unified Bootloader<br>
-+ *=C2=A0 Copyright (C) 2018=C2=A0 Free Software Foundation, Inc.<br>
-+ *<br>
-+ *=C2=A0 GRUB is free software: you can redistribute it and/or modify<br>
-+ *=C2=A0 it under the terms of the GNU General Public License as published=
- by<br>
-+ *=C2=A0 the Free Software Foundation, either version 3 of the License, or=
-<br>
-+ *=C2=A0 (at your option) any later version.<br>
-+ *<br>
-+ *=C2=A0 GRUB is distributed in the hope that it will be useful,<br>
-+ *=C2=A0 but WITHOUT ANY WARRANTY; without even the implied warranty of<br=
->
-+ *=C2=A0 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.=C2=A0 See th=
-e<br>
-+ *=C2=A0 GNU General Public License for more details.<br>
-+ *<br>
-+ *=C2=A0 You should have received a copy of the GNU General Public License=
-<br>
-+ *=C2=A0 along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www.gnu.=
-org/licenses/" rel=3D"noreferrer noreferrer" target=3D"_blank">http://www.g=
-nu.org/licenses/</a>&gt;.<br>
-+ *<br>
-+ *=C2=A0 Core TPCM support code.<br>
-+ */<br>
-+<br>
-+#include &lt;grub/err.h&gt;<br>
-+#include &lt;grub/verify.h&gt;<br>
-+#include &lt;grub/dl.h&gt;<br>
-+#include &lt;grub/efi/tpcm.h&gt;<br>
-+<br>
-+GRUB_MOD_LICENSE (&quot;GPLv3+&quot;);<br>
-+<br>
-+static char context_buf[TPCM_MAX_BUF_SIZE];<br>
-+<br>
-+static grub_err_t grub_tpcm_verify_init(grub_file_t io,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 enum grub_file_type type,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 void **context, <br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 enum grub_verify_flags *flags)<br>
-+{<br>
-+=C2=A0 =C2=A0 grub_memset(context_buf, 0, TPCM_MAX_BUF_SIZE);<br>
-+=C2=A0 =C2=A0 grub_snprintf(context_buf, TPCM_MAX_BUF_SIZE, &quot;%d|%s&qu=
-ot;, (type &amp; GRUB_FILE_TYPE_MASK), io-&gt;name);<br>
-+=C2=A0 =C2=A0 *context =3D context_buf;<br>
-+=C2=A0 =C2=A0 *flags |=3D GRUB_VERIFY_FLAGS_SINGLE_CHUNK;<br>
-+<br>
-+=C2=A0 =C2=A0 return GRUB_ERR_NONE;<br>
-+}<br>
-+<br>
-+static grub_err_t grub_tpcm_verify_write(void *context, void *buf , grub_s=
-ize_t size )<br>
-+{<br>
-+=C2=A0 =C2=A0 return grub_tpcm_measure_memory(context, (grub_addr_t)buf, s=
-ize);<br>
-+}<br>
-+<br>
-+static grub_err_t grub_tpcm_verify_string (char *str, enum grub_verify_str=
-ing_type type)<br>
-+{<br>
-+=C2=A0 =C2=A0 const char *prefix =3D NULL;<br>
-+=C2=A0 =C2=A0 char *description, *context;<br>
-+=C2=A0 =C2=A0 grub_err_t status;<br>
-+<br>
-+=C2=A0 =C2=A0 switch (type)<br>
-+=C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 case GRUB_VERIFY_KERNEL_CMDLINE:<br>
-+=C2=A0 =C2=A0 =C2=A0 prefix =3D &quot;kernel_cmdline: &quot;;<br>
-+=C2=A0 =C2=A0 =C2=A0 break;<br>
-+=C2=A0 =C2=A0 case GRUB_VERIFY_MODULE_CMDLINE:<br>
-+=C2=A0 =C2=A0 =C2=A0 prefix =3D &quot;module_cmdline: &quot;;<br>
-+=C2=A0 =C2=A0 =C2=A0 break;<br>
-+=C2=A0 =C2=A0 case GRUB_VERIFY_COMMAND:<br>
-+=C2=A0 =C2=A0 =C2=A0 prefix =3D &quot;grub_cmd: &quot;;<br>
-+=C2=A0 =C2=A0 =C2=A0 break;<br>
-+=C2=A0 =C2=A0 }<br>
-+<br>
-+=C2=A0 =C2=A0 context =3D grub_zalloc(grub_strlen (str) + grub_strlen (pre=
-fix) + 1 + 4);=C2=A0 /* 4 for type */<br>
-+=C2=A0 =C2=A0 if (!context)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 return grub_errno;<br>
-+<br>
-+=C2=A0 =C2=A0 grub_snprintf(context, 4, &quot;%d|&quot;, (type &amp; GRUB_=
-FILE_TYPE_MASK));<br>
-+=C2=A0 =C2=A0 description =3D context + grub_strlen(context);<br>
-+=C2=A0 =C2=A0 grub_memcpy(description, prefix, grub_strlen (prefix));<br>
-+=C2=A0 =C2=A0 grub_memcpy(description + grub_strlen (prefix), str, grub_st=
-rlen (str) + 1);<br>
-+<br>
-+=C2=A0 =C2=A0 status =3D grub_tpcm_measure_memory(context, (grub_addr_t)st=
-r, grub_strlen(str));<br>
-+<br>
-+=C2=A0 =C2=A0 grub_free(context);<br>
-+<br>
-+=C2=A0 =C2=A0 return status;<br>
-+}<br>
-+<br>
-+struct grub_file_verifier grub_tpcm_verifier =3D {<br>
-+=C2=A0 =C2=A0 .name =3D &quot;tpcm&quot;,<br>
-+=C2=A0 =C2=A0 .init=C2=A0 =3D grub_tpcm_verify_init,<br>
-+=C2=A0 =C2=A0 .write =3D grub_tpcm_verify_write,<br>
-+=C2=A0 =C2=A0 .verify_string =3D grub_tpcm_verify_string,<br>
-+};<br>
-+<br>
-+GRUB_MOD_INIT (tpcm)<br>
-+{<br>
-+=C2=A0 =C2=A0 grub_verifier_register(&amp;grub_tpcm_verifier);<br>
-+}<br>
-+<br>
-+GRUB_MOD_FINI (tpcm)<br>
-+{<br>
-+=C2=A0 =C2=A0 grub_verifier_unregister(&amp;grub_tpcm_verifier);<br>
-+}<br>
-+<br>
-diff --git a/include/grub/efi/tpcm.h b/include/grub/efi/tpcm.h<br>
-new file mode 100644<br>
-index 000000000..a4e0c765a<br>
---- /dev/null<br>
-+++ b/include/grub/efi/tpcm.h<br>
-@@ -0,0 +1,60 @@<br>
-+/*<br>
-+ *=C2=A0 GRUB=C2=A0 --=C2=A0 GRand Unified Bootloader<br>
-+ *=C2=A0 Copyright (C) 2018=C2=A0 Free Software Foundation, Inc.<br>
-+ *<br>
-+ *=C2=A0 GRUB is free software: you can redistribute it and/or modify<br>
-+ *=C2=A0 it under the terms of the GNU General Public License as published=
- by<br>
-+ *=C2=A0 the Free Software Foundation, either version 3 of the License, or=
-<br>
-+ *=C2=A0 (at your option) any later version.<br>
-+ *<br>
-+ *=C2=A0 GRUB is distributed in the hope that it will be useful,<br>
-+ *=C2=A0 but WITHOUT ANY WARRANTY; without even the implied warranty of<br=
->
-+ *=C2=A0 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.=C2=A0 See th=
-e<br>
-+ *=C2=A0 GNU General Public License for more details.<br>
-+ *<br>
-+ *=C2=A0 You should have received a copy of the GNU General Public License=
-<br>
-+ *=C2=A0 along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www.gnu.=
-org/licenses/" rel=3D"noreferrer noreferrer" target=3D"_blank">http://www.g=
-nu.org/licenses/</a>&gt;.<br>
-+ */<br>
-+<br>
-+#ifndef GRUB_EFI_TPCM_HEADER<br>
-+#define GRUB_EFI_TPCM_HEADER 1<br>
-+<br>
-+#include &lt;grub/file.h&gt;<br>
-+#include &lt;grub/efi/api.h&gt;<br>
-+#include &lt;grub/efi/efi.h&gt;<br>
-+<br>
-+#define C2PGUID=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{0xf89ab5cd, 0x2829, 0x42=
-2f, {0xa5, 0xf3, 0x03, 0x28, 0xe0, 0x6c, 0xfc, 0xbb}}<br>
-+#define MEASURE_RESULT_MASK=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (0xff00)<br>
-+#define MEASURE_RESULT_SHIFT=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(16)<br>
-+#define MEASURE_ACTION_MASK=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (0x1)<br>
-+#define TPCM_MAX_BUF_SIZE=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 128<br>
-+<br>
-+/*<br>
-+=C2=A0 =C2=A0stage layout:<br>
-+=C2=A0 =C2=A0 =C2=A02000~2999: +1 every time<br>
-+*/<br>
-+<br>
-+#define STAGE_START=C2=A0 =C2=A0 =C2=A0 2000<br>
-+#define STAGE_END=C2=A0 =C2=A0 =C2=A0 =C2=A0 2999<br>
-+#define STAGE_INVALID=C2=A0 =C2=A0 3000<br>
-+<br>
-+struct addr_range {<br>
-+=C2=A0 =C2=A0 grub_uint64_t start;<br>
-+=C2=A0 =C2=A0 grub_uint64_t length;<br>
-+};<br>
-+struct c2p_protocol {<br>
-+=C2=A0 =C2=A0 grub_efi_status_t (__grub_efi_api *verify_raw) (struct c2p_p=
-rotocol *this,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t measure_=
-stage,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint64_t image_in=
-fo,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t image_in=
-fo_size,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t num_addr=
-_range,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct addr_range rang=
-es[],<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t *measure=
-_result,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t *control=
-_result);<br>
-+=C2=A0 =C2=A0 grub_efi_boolean_t (__grub_efi_api *verify_is_enabled)(struc=
-t c2p_protocol *this);<br>
-+};<br>
-+typedef struct c2p_protocol c2p_protocol_t;<br>
-+<br>
-+grub_err_t grub_tpcm_measure_memory(void *context, grub_addr_t buf, grub_s=
-ize_t size);<br>
-+<br>
-+#endif<br>
-diff --git a/include/grub/err.h b/include/grub/err.h<br>
-index 1c07034cd..f5268dd47 100644<br>
---- a/include/grub/err.h<br>
-+++ b/include/grub/err.h<br>
-@@ -73,7 +73,8 @@ typedef enum<br>
-=C2=A0 =C2=A0 =C2=A0GRUB_ERR_NET_NO_DOMAIN,<br>
-=C2=A0 =C2=A0 =C2=A0GRUB_ERR_EOF,<br>
-=C2=A0 =C2=A0 =C2=A0GRUB_ERR_BAD_SIGNATURE,<br>
--=C2=A0 =C2=A0 GRUB_ERR_BAD_FIRMWARE<br>
-+=C2=A0 =C2=A0 GRUB_ERR_BAD_FIRMWARE,<br>
-+=C2=A0 =C2=A0 GRUB_ERR_TPCM_VERIFY<br>
-=C2=A0 =C2=A0}<br>
-=C2=A0grub_err_t;<br>
-<br>
--- <br>
-2.17.1<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div></div></div>
-
---000000000000cbaebf0624d6627e--
-
-
---===============4199761374684948715==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============4199761374684948715==--
-
+T24gRnJpLCBPY3QgMTgsIDIwMjQgYXQgMDg6Mzk6MDFQTSBHTVQsIFZsYWRpbWlyICdwaGNvZGVy
+JyBTZXJiaW5lbmtvIHdyb3RlOgo+IExlIGx1bi4gMTQgb2N0LiAyMDI0LCAyMDoxMCwgTGVvIFNh
+bmRvdmFsIDxsc2FuZG92YUByZWRoYXQuY29tPiBhIMOpY3JpdCA6Cj4gCj4gPiBGcm9tOiBKZWZm
+IE1haG9uZXkgPGplZmZtQHN1c2UuY29tPgo+ID4KPiA+IFRoaXMgcGF0Y2ggYWRkcyB0aGUgYWJp
+bGl0eSB0byBzcGVjaWZ5IGEgZGlmZmVyZW50IHJvb3Qgb24gYSBidHJmcwo+ID4gZmlsZXN5c3Rl
+bSB0b28gYm9vdCBmcm9tIG90aGVyIHRoYW4gdGhlIGRlZmF1bHQgb25lLgo+ID4KPiBEb2VzIGl0
+IG1ha2UgYXZhaWxhYmxlIHNvbWUgZmlsZXMgdGhhdCBhcmUgY3VycmVudGwgeSB1bmF2YWlsYWJs
+ZT8gRG8geW91Cj4gaGF2ZSBhbiBleGFtcGxlPwoKU2F5LCBpZiB3ZSB3YW50IHRvIGJvb3Qgc25h
+cHNob3QgImZvbyIgdmlhIGl0J3MgZ3J1Yi5jZmcsIHRoZSBjb25maWcgY2FuCmJlIHdyaXR0ZW4g
+YXM6CgogIG1lbnVlbnRyeSAiYm9vdCBzbmFwc2hvdCBmb28iIHsKICAgIHNhdmVkX3N1YnZvbD0k
+YnRyZnNfc3Vidm9sCiAgICBidHJmc19zdWJ2b2w9Zm9vCiAgICBjb25maWdmaWxlIC9ib290L2dy
+dWIvZ3J1Yi5jZmcKICAgIGJ0cmZzX3N1YnZvbD0kc2F2ZWRfc3Vidm9sCiAgfQoKSW4gY29tYmlu
+YXRpb24gd2l0aCByZWxhdGl2ZSBwYXRoLCB0aGUgZ3J1Yi5jZmcgZXhlY3V0ZWQgZnJvbSBmb28K
+c25hcHNob3QgaXMgYWxzbyBzZXQgdG8gdXNlIGZpbGVzIGZyb20gZm9vIHNuYXBzaG90cyBleHBs
+aWNpdGx5LiByYXRoZXIKdGhhbiBkZWZhdWx0IG9yIG90aGVyIHNvdXJjZXMuCgpUaGFua3MsCk1p
+Y2hhZWwKCj4gCj4gPgo+ID4gYnRyZnMtbGlzdC1zbmFwc2hvdHMgPGRldj4gd2lsbCBsaXN0IHRo
+ZSBzdWJ2b2x1bWVzIGF2YWlsYWJsZSBvbiB0aGUKPiA+IGZpbGVzeXN0ZW0uCj4gPgo+ID4gc2V0
+IGJ0cmZzX3N1YnZvbD08cGF0aD4gYW5kIHNldCBidHJmc19zdWJ2b2xpZD08c3Vidm9saWQ+IHdp
+bGwgc3BlY2lmeQo+ID4gd2hpY2ggc3Vidm9sdW1lIHRvIHVzZSBhbmQgYW55IHBhdGhuYW1lcyBw
+cm92aWRlZCB3aXRoIGVpdGhlciBvZiB0aG9zZQo+ID4gdmFyaWFibGVzIHNldCB3aWxsIHN0YXJ0
+IHVzaW5nIHRoYXQgcm9vdC4gSWYgdGhlIHN1YnZvbHVtZSBvciBzdWJ2b2x1bWUgaWQKPiA+IGRv
+ZXNuJ3QgZXhpc3QsIHRoZW4gYW4gZXJyb3IgY2FzZSB3aWxsIHJlc3VsdC4KPiA+Cj4gPiBJdCBp
+cyBwb3NzaWJsZSB0byBib290IGludG8gYSBzZXBhcmF0ZSBHUlVCIGluc3RhbmNlIGJ5IGV4cG9y
+dGluZyB0aGUKPiA+IHZhcmlhYmxlIGFuZCBsb2FkaW5nIHRoZSBjb25maWcgZmlsZSBmcm9tIHRo
+ZSBzdWJ2b2x1bWUuCj4gPgo+ID4gU2lnbmVkLW9mZi1ieTogSmVmZiBNYWhvbmV5IDxqZWZmbUBz
+dXNlLmNvbT4KPiA+IC0tLQo+ID4gIGdydWItY29yZS9mcy9idHJmcy5jIHwgNTU0ICsrKysrKysr
+KysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrLS0KPiA+ICBpbmNsdWRlL2dydWIvYnRy
+ZnMuaCB8ICAgMSArCj4gPiAgMiBmaWxlcyBjaGFuZ2VkLCA1MzQgaW5zZXJ0aW9ucygrKSwgMjEg
+ZGVsZXRpb25zKC0pCj4gPgo+ID4gZGlmZiAtLWdpdCBhL2dydWItY29yZS9mcy9idHJmcy5jIGIv
+Z3J1Yi1jb3JlL2ZzL2J0cmZzLmMKPiA+IGluZGV4IGJhMGM1ODM1Mi4uZjE0ZmU5YzFiIDEwMDY0
+NAo+ID4gLS0tIGEvZ3J1Yi1jb3JlL2ZzL2J0cmZzLmMKPiA+ICsrKyBiL2dydWItY29yZS9mcy9i
+dHJmcy5jCj4gPiBAQCAtMzgsNiArMzgsOSBAQAo+ID4gICNpbmNsdWRlIDx6c3RkLmg+Cj4gPiAg
+I2luY2x1ZGUgPGdydWIvaTE4bi5oPgo+ID4gICNpbmNsdWRlIDxncnViL2J0cmZzLmg+Cj4gPiAr
+I2luY2x1ZGUgPGdydWIvY29tbWFuZC5oPgo+ID4gKyNpbmNsdWRlIDxncnViL2Vudi5oPgo+ID4g
+KyNpbmNsdWRlIDxncnViL2V4dGNtZC5oPgo+ID4gICNpbmNsdWRlIDxncnViL2NyeXB0by5oPgo+
+ID4gICNpbmNsdWRlIDxncnViL2Rpc2tmaWx0ZXIuaD4KPiA+ICAjaW5jbHVkZSA8Z3J1Yi9zYWZl
+bWF0aC5oPgo+ID4gQEAgLTc5LDkgKzgyLDExIEBAIHN0cnVjdCBncnViX2J0cmZzX3N1cGVyYmxv
+Y2sKPiA+ICAgIGdydWJfdWludDY0X3QgZ2VuZXJhdGlvbjsKPiA+ICAgIGdydWJfdWludDY0X3Qg
+cm9vdF90cmVlOwo+ID4gICAgZ3J1Yl91aW50NjRfdCBjaHVua190cmVlOwo+ID4gLSAgZ3J1Yl91
+aW50OF90IGR1bW15MlsweDIwXTsKPiA+ICsgIGdydWJfdWludDhfdCBkdW1teTJbMHgxOF07Cj4g
+PiArICBncnViX3VpbnQ2NF90IGJ5dGVzX3VzZWQ7Cj4gPiAgICBncnViX3VpbnQ2NF90IHJvb3Rf
+ZGlyX29iamVjdGlkOwo+ID4gLSAgZ3J1Yl91aW50OF90IGR1bW15M1sweDQxXTsKPiA+ICsgIGdy
+dWJfdWludDY0X3QgbnVtX2RldmljZXM7Cj4gPiArICBncnViX3VpbnQ4X3QgZHVtbXkzWzB4Mzld
+Owo+ID4gICAgc3RydWN0IGdydWJfYnRyZnNfZGV2aWNlIHRoaXNfZGV2aWNlOwo+ID4gICAgY2hh
+ciBsYWJlbFsweDEwMF07Cj4gPiAgICBncnViX3VpbnQ4X3QgZHVtbXk0WzB4MTAwXTsKPiA+IEBA
+IC0xMjEsNiArMTI2LDcgQEAgc3RydWN0IGdydWJfYnRyZnNfZGF0YQo+ID4gICAgZ3J1Yl91aW50
+NjRfdCBleHR0cmVlOwo+ID4gICAgZ3J1Yl9zaXplX3QgZXh0c2l6ZTsKPiA+ICAgIHN0cnVjdCBn
+cnViX2J0cmZzX2V4dGVudF9kYXRhICpleHRlbnQ7Cj4gPiArICBncnViX3VpbnQ2NF90IGZzX3Ry
+ZWU7Cj4gPiAgfTsKPiA+Cj4gPiAgc3RydWN0IGdydWJfYnRyZnNfY2h1bmtfaXRlbQo+ID4gQEAg
+LTE5MSw2ICsxOTcsMTQgQEAgc3RydWN0IGdydWJfYnRyZnNfbGVhZl9kZXNjcmlwdG9yCj4gPiAg
+ICB9ICpkYXRhOwo+ID4gIH07Cj4gPgo+ID4gK3N0cnVjdCBncnViX2J0cmZzX3Jvb3RfcmVmCj4g
+PiArewo+ID4gKyAgZ3J1Yl91aW50NjRfdCBkaXJpZDsKPiA+ICsgIGdydWJfdWludDY0X3Qgc2Vx
+dWVuY2U7Cj4gPiArICBncnViX3VpbnQxNl90IG5hbWVfbGVuOwo+ID4gKyAgY29uc3QgY2hhciBu
+YW1lWzBdOwo+ID4gK30gX19hdHRyaWJ1dGVfXyAoKHBhY2tlZCkpOwo+ID4gKwo+ID4gIHN0cnVj
+dCBncnViX2J0cmZzX3RpbWUKPiA+ICB7Cj4gPiAgICBncnViX2ludDY0X3Qgc2VjOwo+ID4gQEAg
+LTIzNiw2ICsyNTAsMTQgQEAgc3RydWN0IGdydWJfYnRyZnNfZXh0ZW50X2RhdGEKPiA+Cj4gPiAg
+I2RlZmluZSBHUlVCX0JUUkZTX09CSkVDVF9JRF9DSFVOSyAweDEwMAo+ID4KPiA+ICsjZGVmaW5l
+IEdSVUJfQlRSRlNfUk9PVF9UUkVFX09CSkVDVElEIDFVTEwKPiA+ICsjZGVmaW5lIEdSVUJfQlRS
+RlNfRlNfVFJFRV9PQkpFQ1RJRCA1VUxMCj4gPiArI2RlZmluZSBHUlVCX0JUUkZTX1JPT1RfUkVG
+X0tFWSAgICAgMTU2Cj4gPiArI2RlZmluZSBHUlVCX0JUUkZTX1JPT1RfSVRFTV9LRVkgICAgIDEz
+Mgo+ID4gKwo+ID4gK3N0YXRpYyBncnViX3VpbnQ2NF90IGJ0cmZzX2RlZmF1bHRfc3Vidm9saWQg
+PSAwOwo+ID4gK3N0YXRpYyBjaGFyICpidHJmc19kZWZhdWx0X3N1YnZvbCA9IE5VTEw7Cj4gPiAr
+Cj4gPiAgc3RhdGljIGdydWJfZGlza19hZGRyX3Qgc3VwZXJibG9ja19zZWN0b3JzW10gPSB7IDY0
+ICogMiwgNjQgKiAxMDI0ICogMiwKPiA+ICAgIDI1NiAqIDEwNDg1NzYgKiAyLCAxMDQ4NTc2VUxM
+ICogMTA0ODU3NlVMTCAqIDIKPiA+ICB9Owo+ID4gQEAgLTEyNTIsNiArMTI3NCw2MiBAQCBncnVi
+X2J0cmZzX3JlYWRfbG9naWNhbCAoc3RydWN0IGdydWJfYnRyZnNfZGF0YQo+ID4gKmRhdGEsIGdy
+dWJfZGlza19hZGRyX3QgYWRkciwKPiA+ICAgIHJldHVybiBHUlVCX0VSUl9OT05FOwo+ID4gIH0K
+PiA+Cj4gPiArc3RhdGljIGdydWJfZXJyX3QKPiA+ICtnZXRfZnNfcm9vdChzdHJ1Y3QgZ3J1Yl9i
+dHJmc19kYXRhICpkYXRhLCBncnViX3VpbnQ2NF90IHRyZWUsCj4gPiArICAgICAgICAgICAgZ3J1
+Yl91aW50NjRfdCBvYmplY3RpZCwgZ3J1Yl91aW50NjRfdCBvZmZzZXQsCj4gPiArICAgICAgICAg
+ICAgZ3J1Yl91aW50NjRfdCAqZnNfcm9vdCk7Cj4gPiArCj4gPiArc3RhdGljIGdydWJfZXJyX3QK
+PiA+ICtsb29rdXBfcm9vdF9ieV9pZChzdHJ1Y3QgZ3J1Yl9idHJmc19kYXRhICpkYXRhLCBncnVi
+X3VpbnQ2NF90IGlkKQo+ID4gK3sKPiA+ICsgIGdydWJfZXJyX3QgZXJyOwo+ID4gKyAgZ3J1Yl91
+aW50NjRfdCB0cmVlOwo+ID4gKwo+ID4gKyAgZXJyID0gZ2V0X2ZzX3Jvb3QoZGF0YSwgZGF0YS0+
+c2Jsb2NrLnJvb3RfdHJlZSwgaWQsIC0xLCAmdHJlZSk7Cj4gPiArICBpZiAoIWVycikKPiA+ICsg
+ICAgZGF0YS0+ZnNfdHJlZSA9IHRyZWU7Cj4gPiArICByZXR1cm4gZXJyOwo+ID4gK30KPiA+ICsK
+PiA+ICtzdGF0aWMgZ3J1Yl9lcnJfdAo+ID4gK2ZpbmRfcGF0aCAoc3RydWN0IGdydWJfYnRyZnNf
+ZGF0YSAqZGF0YSwKPiA+ICsgICAgICAgICAgY29uc3QgY2hhciAqcGF0aCwgc3RydWN0IGdydWJf
+YnRyZnNfa2V5ICprZXksCj4gPiArICAgICAgICAgIGdydWJfdWludDY0X3QgKnRyZWUsIGdydWJf
+dWludDhfdCAqdHlwZSk7Cj4gPiArCj4gPiArc3RhdGljIGdydWJfZXJyX3QKPiA+ICtsb29rdXBf
+cm9vdF9ieV9uYW1lKHN0cnVjdCBncnViX2J0cmZzX2RhdGEgKmRhdGEsIGNvbnN0IGNoYXIgKnBh
+dGgpCj4gPiArewo+ID4gKyAgZ3J1Yl9lcnJfdCBlcnI7Cj4gPiArICBncnViX3VpbnQ2NF90IHRy
+ZWUgPSAwOwo+ID4gKyAgZ3J1Yl91aW50OF90IHR5cGU7Cj4gPiArICBzdHJ1Y3QgZ3J1Yl9idHJm
+c19rZXkga2V5Owo+ID4gKwo+ID4gKyAgZXJyID0gZmluZF9wYXRoIChkYXRhLCBwYXRoLCAma2V5
+LCAmdHJlZSwgJnR5cGUpOwo+ID4gKyAgaWYgKGVycikKPiA+ICsgICAgICByZXR1cm4gZ3J1Yl9l
+cnJvcihHUlVCX0VSUl9GSUxFX05PVF9GT1VORCwgImNvdWxkbid0IGxvY2F0ZSAlc1xuIiwKPiA+
+IHBhdGgpOwo+ID4gKwo+ID4gKyAgaWYgKGtleS5vYmplY3RfaWQgIT0gZ3J1Yl9jcHVfdG9fbGU2
+NF9jb21waWxlX3RpbWUKPiA+IChHUlVCX0JUUkZTX09CSkVDVF9JRF9DSFVOSykgfHwgdHJlZSA9
+PSAwKQo+ID4gKyAgICByZXR1cm4gZ3J1Yl9lcnJvcihHUlVCX0VSUl9CQURfRklMRV9UWVBFLCAi
+JXM6IG5vdCBhIHN1YnZvbHVtZVxuIiwKPiA+IHBhdGgpOwo+ID4gKwo+ID4gKyAgZGF0YS0+ZnNf
+dHJlZSA9IHRyZWU7Cj4gPiArICByZXR1cm4gR1JVQl9FUlJfTk9ORTsKPiA+ICt9Cj4gPiArCj4g
+PiArc3RhdGljIGdydWJfZXJyX3QKPiA+ICtidHJmc19oYW5kbGVfc3Vidm9sKHN0cnVjdCBncnVi
+X2J0cmZzX2RhdGEgKmRhdGEgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpKQo+ID4gK3sKPiA+ICsg
+IGlmIChidHJmc19kZWZhdWx0X3N1YnZvbCkKPiA+ICsgICAgcmV0dXJuIGxvb2t1cF9yb290X2J5
+X25hbWUoZGF0YSwgYnRyZnNfZGVmYXVsdF9zdWJ2b2wpOwo+ID4gKwo+ID4gKyAgaWYgKGJ0cmZz
+X2RlZmF1bHRfc3Vidm9saWQpCj4gPiArICAgIHJldHVybiBsb29rdXBfcm9vdF9ieV9pZChkYXRh
+LCBidHJmc19kZWZhdWx0X3N1YnZvbGlkKTsKPiA+ICsKPiA+ICsgIGRhdGEtPmZzX3RyZWUgPSAw
+Owo+ID4gKwo+ID4gKyAgcmV0dXJuIEdSVUJfRVJSX05PTkU7Cj4gPiArfQo+ID4gKwo+ID4gKwo+
+ID4gIHN0YXRpYyBzdHJ1Y3QgZ3J1Yl9idHJmc19kYXRhICoKPiA+ICBncnViX2J0cmZzX21vdW50
+IChncnViX2RldmljZV90IGRldikKPiA+ICB7Cj4gPiBAQCAtMTI4Nyw2ICsxMzY1LDEzIEBAIGdy
+dWJfYnRyZnNfbW91bnQgKGdydWJfZGV2aWNlX3QgZGV2KQo+ID4gICAgZGF0YS0+ZGV2aWNlc19h
+dHRhY2hlZFswXS5kZXYgPSBkZXY7Cj4gPiAgICBkYXRhLT5kZXZpY2VzX2F0dGFjaGVkWzBdLmlk
+ID0gZGF0YS0+c2Jsb2NrLnRoaXNfZGV2aWNlLmRldmljZV9pZDsKPiA+Cj4gPiArICBlcnIgPSBi
+dHJmc19oYW5kbGVfc3Vidm9sIChkYXRhKTsKPiA+ICsgIGlmIChlcnIpCj4gPiArICAgIHsKPiA+
+ICsgICAgICBncnViX2ZyZWUgKGRhdGEpOwo+ID4gKyAgICAgIHJldHVybiBOVUxMOwo+ID4gKyAg
+ICB9Cj4gPiArCj4gPiAgICByZXR1cm4gZGF0YTsKPiA+ICB9Cj4gPgo+ID4gQEAgLTE3ODQsNiAr
+MTg2OSw5MSBAQCBnZXRfcm9vdCAoc3RydWN0IGdydWJfYnRyZnNfZGF0YSAqZGF0YSwgc3RydWN0
+Cj4gPiBncnViX2J0cmZzX2tleSAqa2V5LAo+ID4gICAgcmV0dXJuIEdSVUJfRVJSX05PTkU7Cj4g
+PiAgfQo+ID4KPiA+ICtzdGF0aWMgZ3J1Yl9lcnJfdAo+ID4gK2ZpbmRfcGF0aG5hbWUoc3RydWN0
+IGdydWJfYnRyZnNfZGF0YSAqZGF0YSwgZ3J1Yl91aW50NjRfdCBvYmplY3RpZCwKPiA+ICsgICAg
+ICAgICAgICAgIGdydWJfdWludDY0X3QgZnNfcm9vdCwgY29uc3QgY2hhciAqbmFtZSwgY2hhciAq
+KnBhdGhuYW1lKQo+ID4gK3sKPiA+ICsgIGdydWJfZXJyX3QgZXJyOwo+ID4gKyAgc3RydWN0IGdy
+dWJfYnRyZnNfa2V5IGtleSA9IHsKPiA+ICsgICAgLm9iamVjdF9pZCA9IG9iamVjdGlkLAo+ID4g
+KyAgICAudHlwZSA9IEdSVUJfQlRSRlNfSVRFTV9UWVBFX0lOT0RFX1JFRiwKPiA+ICsgICAgLm9m
+ZnNldCA9IDAsCj4gPiArICB9Owo+ID4gKyAgc3RydWN0IGdydWJfYnRyZnNfa2V5IGtleV9vdXQ7
+Cj4gPiArICBzdHJ1Y3QgZ3J1Yl9idHJmc19sZWFmX2Rlc2NyaXB0b3IgZGVzYzsKPiA+ICsgIGNo
+YXIgKnAgPSBncnViX3N0cmR1cCAobmFtZSk7Cj4gPiArICBncnViX2Rpc2tfYWRkcl90IGVsZW1h
+ZGRyOwo+ID4gKyAgZ3J1Yl9zaXplX3QgZWxlbXNpemU7Cj4gPiArICBncnViX3NpemVfdCBhbGxv
+YyA9IGdydWJfc3RybGVuKG5hbWUpICsgMTsKPiA+ICsKPiA+ICsgIGVyciA9IGxvd2VyX2JvdW5k
+KGRhdGEsICZrZXksICZrZXlfb3V0LCBmc19yb290LAo+ID4gKyAgICAgICAgICAgICAgICAgICAg
+JmVsZW1hZGRyLCAmZWxlbXNpemUsICZkZXNjLCAwKTsKPiA+ICsgIGlmIChlcnIpCj4gPiArICAg
+IHJldHVybiBncnViX2Vycm9yKGVyciwgImxvd2VyX2JvdW5kIGNhdWdodCAlZFxuIiwgZXJyKTsK
+PiA+ICsKPiA+ICsgIGlmIChrZXlfb3V0LnR5cGUgIT0gR1JVQl9CVFJGU19JVEVNX1RZUEVfSU5P
+REVfUkVGKQo+ID4gKyAgICBuZXh0KGRhdGEsICZkZXNjLCAmZWxlbWFkZHIsICZlbGVtc2l6ZSwg
+JmtleV9vdXQpOwo+ID4gKwo+ID4gKyAgaWYgKGtleV9vdXQudHlwZSAhPSBHUlVCX0JUUkZTX0lU
+RU1fVFlQRV9JTk9ERV9SRUYpCj4gPiArICAgIHsKPiA+ICsgICAgICByZXR1cm4gZ3J1Yl9lcnJv
+cihHUlVCX0VSUl9GSUxFX05PVF9GT1VORCwKPiA+ICsgICAgICAgICAgICAgICAgICAgICAgICAi
+Q2FuJ3QgZmluZCBpbm9kZSByZWYgZm9yIHslIlBSSXVHUlVCX1VJTlQ2NF9UCj4gPiArICAgICAg
+ICAgICAgICAgICAgICAgICAgIiwgJXUsICUiUFJJdUdSVUJfVUlOVDY0X1QifSAlIlBSSXVHUlVC
+X1VJTlQ2NF9UCj4gPiArICAgICAgICAgICAgICAgICAgICAgICAgIi8lIlBSSXVHUlVCX1NJWkUi
+XG4iLAo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAgIGtleV9vdXQub2JqZWN0X2lkLCBrZXlf
+b3V0LnR5cGUsCj4gPiArICAgICAgICAgICAgICAgICAgICAgICAga2V5X291dC5vZmZzZXQsIGVs
+ZW1hZGRyLCBlbGVtc2l6ZSk7Cj4gPiArICAgIH0KPiA+ICsKPiA+ICsKPiA+ICsgIHdoaWxlIChr
+ZXlfb3V0LnR5cGUgPT0gR1JVQl9CVFJGU19JVEVNX1RZUEVfSU5PREVfUkVGICYmCj4gPiArICAg
+ICAgICAga2V5X291dC5vYmplY3RfaWQgIT0ga2V5X291dC5vZmZzZXQpIHsKPiA+ICsgICAgc3Ry
+dWN0IGdydWJfYnRyZnNfaW5vZGVfcmVmICppbm9kZV9yZWY7Cj4gPiArICAgIGNoYXIgKm5ldzsK
+PiA+ICsKPiA+ICsgICAgaW5vZGVfcmVmID0gZ3J1Yl9tYWxsb2MoZWxlbXNpemUgKyAxKTsKPiA+
+ICsgICAgaWYgKCFpbm9kZV9yZWYpCj4gPiArICAgICAgcmV0dXJuIGdydWJfZXJyb3IoR1JVQl9F
+UlJfT1VUX09GX01FTU9SWSwKPiA+ICsgICAgICAgICAgICAgICAgICAgICAgICAiY291bGRuJ3Qg
+YWxsb2NhdGUgbWVtb3J5IGZvciBpbm9kZV9yZWYKPiA+ICglIlBSSXVHUlVCX1NJWkUiKVxuIiwg
+ZWxlbXNpemUpOwo+ID4gKwo+ID4gKyAgICBlcnIgPSBncnViX2J0cmZzX3JlYWRfbG9naWNhbChk
+YXRhLCBlbGVtYWRkciwgaW5vZGVfcmVmLCBlbGVtc2l6ZSwgMCk7Cj4gPiArICAgIGlmIChlcnIp
+Cj4gPiArICAgICAgcmV0dXJuIGdydWJfZXJyb3IoZXJyLCAicmVhZF9sb2dpY2FsIGNhdWdodCAl
+ZFxuIiwgZXJyKTsKPiA+ICsKPiA+ICsgICAgYWxsb2MgKz0gZ3J1Yl9sZV90b19jcHUxNiAoaW5v
+ZGVfcmVmLT5uKSArIDI7Cj4gPiArICAgIG5ldyA9IGdydWJfbWFsbG9jKGFsbG9jKTsKPiA+ICsg
+ICAgaWYgKCFuZXcpCj4gPiArICAgICAgcmV0dXJuIGdydWJfZXJyb3IoR1JVQl9FUlJfT1VUX09G
+X01FTU9SWSwKPiA+ICsgICAgICAgICAgICAgICAgICAgICAgICAiY291bGRuJ3QgYWxsb2NhdGUg
+bWVtb3J5IGZvciBuYW1lCj4gPiAoJSJQUkl1R1JVQl9TSVpFIilcbiIsIGFsbG9jKTsKPiA+ICsK
+PiA+ICsgICAgZ3J1Yl9tZW1jcHkobmV3LCBpbm9kZV9yZWYtPm5hbWUsIGdydWJfbGVfdG9fY3B1
+MTYgKGlub2RlX3JlZi0+bikpOwo+ID4gKyAgICBpZiAocCkKPiA+ICsgICAgICB7Cj4gPiArICAg
+ICAgICBuZXdbZ3J1Yl9sZV90b19jcHUxNiAoaW5vZGVfcmVmLT5uKV0gPSAnLyc7Cj4gPiArICAg
+ICAgICBncnViX3N0cmNweSAobmV3ICsgZ3J1Yl9sZV90b19jcHUxNiAoaW5vZGVfcmVmLT5uKSAr
+IDEsIHApOwo+ID4gKyAgICAgICAgZ3J1Yl9mcmVlKHApOwo+ID4gKyAgICAgIH0KPiA+ICsgICAg
+ZWxzZQo+ID4gKyAgICAgIG5ld1tncnViX2xlX3RvX2NwdTE2IChpbm9kZV9yZWYtPm4pXSA9IDA7
+Cj4gPiArICAgIGdydWJfZnJlZShpbm9kZV9yZWYpOwo+ID4gKwo+ID4gKyAgICBwID0gbmV3Owo+
+ID4gKwo+ID4gKyAgICBrZXkub2JqZWN0X2lkID0ga2V5X291dC5vZmZzZXQ7Cj4gPiArCj4gPiAr
+ICAgIGVyciA9IGxvd2VyX2JvdW5kKGRhdGEsICZrZXksICZrZXlfb3V0LCBmc19yb290LCAmZWxl
+bWFkZHIsCj4gPiArICAgICAgICAgICAgICAgICAgICAgICZlbGVtc2l6ZSwgJmRlc2MsIDApOwo+
+ID4gKyAgICBpZiAoZXJyKQo+ID4gKyAgICAgIHJldHVybiBncnViX2Vycm9yKGVyciwgImxvd2Vy
+X2JvdW5kIGNhdWdodCAlZFxuIiwgZXJyKTsKPiA+ICsKPiA+ICsgICAgaWYgKGtleV9vdXQudHlw
+ZSAhPSBHUlVCX0JUUkZTX0lURU1fVFlQRV9JTk9ERV9SRUYpCj4gPiArICAgICAgbmV4dChkYXRh
+LCAmZGVzYywgJmVsZW1hZGRyLCAmZWxlbXNpemUsICZrZXlfb3V0KTsKPiA+ICsKPiA+ICsgIH0K
+PiA+ICsKPiA+ICsgICpwYXRobmFtZSA9IHA7Cj4gPiArICByZXR1cm4gMDsKPiA+ICt9Cj4gPiAr
+Cj4gPiAgc3RhdGljIGdydWJfZXJyX3QKPiA+ICBmaW5kX3BhdGggKHN0cnVjdCBncnViX2J0cmZz
+X2RhdGEgKmRhdGEsCj4gPiAgICAgICAgICAgIGNvbnN0IGNoYXIgKnBhdGgsIHN0cnVjdCBncnVi
+X2J0cmZzX2tleSAqa2V5LAo+ID4gQEAgLTE4MDIsMTQgKzE5NzIsMjYgQEAgZmluZF9wYXRoIChz
+dHJ1Y3QgZ3J1Yl9idHJmc19kYXRhICpkYXRhLAo+ID4gICAgY2hhciAqb3JpZ3BhdGggPSBOVUxM
+Owo+ID4gICAgdW5zaWduZWQgc3ltbGlua3NfbWF4ID0gMzI7Cj4gPgo+ID4gLSAgZXJyID0gZ2V0
+X3Jvb3QgKGRhdGEsIGtleSwgdHJlZSwgdHlwZSk7Cj4gPiAtICBpZiAoZXJyKQo+ID4gLSAgICBy
+ZXR1cm4gZXJyOwo+ID4gLQo+ID4gICAgb3JpZ3BhdGggPSBncnViX3N0cmR1cCAocGF0aCk7Cj4g
+PiAgICBpZiAoIW9yaWdwYXRoKQo+ID4gICAgICByZXR1cm4gZ3J1Yl9lcnJubzsKPiA+Cj4gPiAr
+ICBpZiAoZGF0YS0+ZnNfdHJlZSkKPiA+ICsgICAgewo+ID4gKyAgICAgICp0eXBlID0gR1JVQl9C
+VFJGU19ESVJfSVRFTV9UWVBFX0RJUkVDVE9SWTsKPiA+ICsgICAgICAqdHJlZSA9IGRhdGEtPmZz
+X3RyZWU7Cj4gPiArICAgICAgLyogVGhpcyBpcyBhIHRyZWUgcm9vdCwgc28gZXZlcnl0aGluZyBz
+dGFydHMgYXQgb2JqZWN0aWQgMjU2ICovCj4gPiArICAgICAga2V5LT5vYmplY3RfaWQgPSBncnVi
+X2NwdV90b19sZTY0X2NvbXBpbGVfdGltZQo+ID4gKEdSVUJfQlRSRlNfT0JKRUNUX0lEX0NIVU5L
+KTsKPiA+ICsgICAgICBrZXktPnR5cGUgPSBHUlVCX0JUUkZTX0lURU1fVFlQRV9ESVJfSVRFTTsK
+PiA+ICsgICAgICBrZXktPm9mZnNldCA9IDA7Cj4gPiArICAgIH0KPiA+ICsgIGVsc2UKPiA+ICsg
+ICAgewo+ID4gKyAgICAgIGVyciA9IGdldF9yb290IChkYXRhLCBrZXksIHRyZWUsIHR5cGUpOwo+
+ID4gKyAgICAgIGlmIChlcnIpCj4gPiArICAgICAgIHJldHVybiBlcnI7Cj4gPiArICAgIH0KPiA+
+ICsKPiA+ICAgIHdoaWxlICgxKQo+ID4gICAgICB7Cj4gPiAgICAgICAgd2hpbGUgKHBhdGhbMF0g
+PT0gJy8nKQo+ID4gQEAgLTE5ODIsMTMgKzIxNjQsMjUgQEAgZmluZF9wYXRoIChzdHJ1Y3QgZ3J1
+Yl9idHJmc19kYXRhICpkYXRhLAo+ID4gICAgICAgICAgIHBhdGggPSBwYXRoX2FsbG9jID0gdG1w
+Owo+ID4gICAgICAgICAgIGlmIChwYXRoWzBdID09ICcvJykKPiA+ICAgICAgICAgICAgIHsKPiA+
+IC0gICAgICAgICAgICAgZXJyID0gZ2V0X3Jvb3QgKGRhdGEsIGtleSwgdHJlZSwgdHlwZSk7Cj4g
+PiAtICAgICAgICAgICAgIGlmIChlcnIpCj4gPiArICAgICAgICAgICAgIGlmIChkYXRhLT5mc190
+cmVlKQo+ID4gKyAgICAgICAgICAgICAgIHsKPiA+ICsgICAgICAgICAgICAgICAgICp0eXBlID0g
+R1JVQl9CVFJGU19ESVJfSVRFTV9UWVBFX0RJUkVDVE9SWTsKPiA+ICsgICAgICAgICAgICAgICAg
+ICp0cmVlID0gZGF0YS0+ZnNfdHJlZTsKPiA+ICsgICAgICAgICAgICAgICAgIC8qIFRoaXMgaXMg
+YSB0cmVlIHJvb3QsIHNvIGV2ZXJ5dGhpbmcgc3RhcnRzIGF0IG9iamVjdGlkCj4gPiAyNTYgKi8K
+PiA+ICsgICAgICAgICAgICAgICAgIGtleS0+b2JqZWN0X2lkID0gZ3J1Yl9jcHVfdG9fbGU2NF9j
+b21waWxlX3RpbWUKPiA+IChHUlVCX0JUUkZTX09CSkVDVF9JRF9DSFVOSyk7Cj4gPiArICAgICAg
+ICAgICAgICAgICBrZXktPnR5cGUgPSBHUlVCX0JUUkZTX0lURU1fVFlQRV9ESVJfSVRFTTsKPiA+
+ICsgICAgICAgICAgICAgICAgIGtleS0+b2Zmc2V0ID0gMDsKPiA+ICsgICAgICAgICAgICAgICB9
+Cj4gPiArICAgICAgICAgICAgIGVsc2UKPiA+ICAgICAgICAgICAgICAgICB7Cj4gPiAtICAgICAg
+ICAgICAgICAgICBncnViX2ZyZWUgKGRpcmVsKTsKPiA+IC0gICAgICAgICAgICAgICAgIGdydWJf
+ZnJlZSAocGF0aF9hbGxvYyk7Cj4gPiAtICAgICAgICAgICAgICAgICBncnViX2ZyZWUgKG9yaWdw
+YXRoKTsKPiA+IC0gICAgICAgICAgICAgICAgIHJldHVybiBlcnI7Cj4gPiArICAgICAgICAgICAg
+ICAgICBlcnIgPSBnZXRfcm9vdCAoZGF0YSwga2V5LCB0cmVlLCB0eXBlKTsKPiA+ICsgICAgICAg
+ICAgICAgICAgIGlmIChlcnIpCj4gPiArICAgICAgICAgICAgICAgICAgICB7Cj4gPiArICAgICAg
+ICAgICAgICAgICAgICAgIGdydWJfZnJlZSAoZGlyZWwpOwo+ID4gKyAgICAgICAgICAgICAgICAg
+ICAgICBncnViX2ZyZWUgKHBhdGhfYWxsb2MpOwo+ID4gKyAgICAgICAgICAgICAgICAgICAgICBn
+cnViX2ZyZWUgKG9yaWdwYXRoKTsKPiA+ICsgICAgICAgICAgICAgICAgICAgICAgcmV0dXJuIGVy
+cjsKPiA+ICsgICAgICAgICAgICAgICAgICAgIH0KPiA+ICAgICAgICAgICAgICAgICB9Cj4gPiAg
+ICAgICAgICAgICB9Cj4gPiAgICAgICAgICAgY29udGludWU7Cj4gPiBAQCAtMjI1Niw2ICsyNDUw
+LDIwIEBAIGdydWJfYnRyZnNfcmVhZCAoZ3J1Yl9maWxlX3QgZmlsZSwgY2hhciAqYnVmLAo+ID4g
+Z3J1Yl9zaXplX3QgbGVuKQo+ID4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZGF0
+YS0+dHJlZSwgZmlsZS0+b2Zmc2V0LCBidWYsIGxlbik7Cj4gPiAgfQo+ID4KPiA+ICtzdGF0aWMg
+Y2hhciAqCj4gPiArYnRyZnNfdW5wYXJzZV91dWlkKHN0cnVjdCBncnViX2J0cmZzX2RhdGEgKmRh
+dGEpCj4gPiArewo+ID4gKyAgcmV0dXJuICBncnViX3hhc3ByaW50ZiAoIiUwNHglMDR4LSUwNHgt
+JTA0eC0lMDR4LSUwNHglMDR4JTA0eCIsCj4gPiArICAgICAgICAgICAgICAgICAgICAgICAgIGdy
+dWJfYmVfdG9fY3B1MTYgKGRhdGEtPnNibG9jay51dWlkWzBdKSwKPiA+ICsgICAgICAgICAgICAg
+ICAgICAgICAgICAgZ3J1Yl9iZV90b19jcHUxNiAoZGF0YS0+c2Jsb2NrLnV1aWRbMV0pLAo+ID4g
+KyAgICAgICAgICAgICAgICAgICAgICAgICBncnViX2JlX3RvX2NwdTE2IChkYXRhLT5zYmxvY2su
+dXVpZFsyXSksCj4gPiArICAgICAgICAgICAgICAgICAgICAgICAgIGdydWJfYmVfdG9fY3B1MTYg
+KGRhdGEtPnNibG9jay51dWlkWzNdKSwKPiA+ICsgICAgICAgICAgICAgICAgICAgICAgICAgZ3J1
+Yl9iZV90b19jcHUxNiAoZGF0YS0+c2Jsb2NrLnV1aWRbNF0pLAo+ID4gKyAgICAgICAgICAgICAg
+ICAgICAgICAgICBncnViX2JlX3RvX2NwdTE2IChkYXRhLT5zYmxvY2sudXVpZFs1XSksCj4gPiAr
+ICAgICAgICAgICAgICAgICAgICAgICAgIGdydWJfYmVfdG9fY3B1MTYgKGRhdGEtPnNibG9jay51
+dWlkWzZdKSwKPiA+ICsgICAgICAgICAgICAgICAgICAgICAgICAgZ3J1Yl9iZV90b19jcHUxNiAo
+ZGF0YS0+c2Jsb2NrLnV1aWRbN10pKTsKPiA+ICt9Cj4gPiArCj4gPiAgc3RhdGljIGdydWJfZXJy
+X3QKPiA+ICBncnViX2J0cmZzX3V1aWQgKGdydWJfZGV2aWNlX3QgZGV2aWNlLCBjaGFyICoqdXVp
+ZCkKPiA+ICB7Cj4gPiBAQCAtMjI2NywxNSArMjQ3NSw3IEBAIGdydWJfYnRyZnNfdXVpZCAoZ3J1
+Yl9kZXZpY2VfdCBkZXZpY2UsIGNoYXIgKip1dWlkKQo+ID4gICAgaWYgKCFkYXRhKQo+ID4gICAg
+ICByZXR1cm4gZ3J1Yl9lcnJubzsKPiA+Cj4gPiAtICAqdXVpZCA9IGdydWJfeGFzcHJpbnRmICgi
+JTA0eCUwNHgtJTA0eC0lMDR4LSUwNHgtJTA0eCUwNHglMDR4IiwKPiA+IC0gICAgICAgICAgICAg
+ICAgICAgICAgICAgZ3J1Yl9iZV90b19jcHUxNiAoZGF0YS0+c2Jsb2NrLnV1aWRbMF0pLAo+ID4g
+LSAgICAgICAgICAgICAgICAgICAgICAgICBncnViX2JlX3RvX2NwdTE2IChkYXRhLT5zYmxvY2su
+dXVpZFsxXSksCj4gPiAtICAgICAgICAgICAgICAgICAgICAgICAgIGdydWJfYmVfdG9fY3B1MTYg
+KGRhdGEtPnNibG9jay51dWlkWzJdKSwKPiA+IC0gICAgICAgICAgICAgICAgICAgICAgICAgZ3J1
+Yl9iZV90b19jcHUxNiAoZGF0YS0+c2Jsb2NrLnV1aWRbM10pLAo+ID4gLSAgICAgICAgICAgICAg
+ICAgICAgICAgICBncnViX2JlX3RvX2NwdTE2IChkYXRhLT5zYmxvY2sudXVpZFs0XSksCj4gPiAt
+ICAgICAgICAgICAgICAgICAgICAgICAgIGdydWJfYmVfdG9fY3B1MTYgKGRhdGEtPnNibG9jay51
+dWlkWzVdKSwKPiA+IC0gICAgICAgICAgICAgICAgICAgICAgICAgZ3J1Yl9iZV90b19jcHUxNiAo
+ZGF0YS0+c2Jsb2NrLnV1aWRbNl0pLAo+ID4gLSAgICAgICAgICAgICAgICAgICAgICAgICBncnVi
+X2JlX3RvX2NwdTE2IChkYXRhLT5zYmxvY2sudXVpZFs3XSkpOwo+ID4gKyAgKnV1aWQgPSBidHJm
+c191bnBhcnNlX3V1aWQoZGF0YSk7Cj4gPgo+ID4gICAgZ3J1Yl9idHJmc191bm1vdW50IChkYXRh
+KTsKPiA+Cj4gPiBAQCAtMjM5Niw2ICsyNTk2LDI0MiBAQCBncnViX2J0cmZzX2VtYmVkIChncnVi
+X2RldmljZV90IGRldmljZQo+ID4gX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLAo+ID4gIH0KPiA+
+ICAjZW5kaWYKPiA+Cj4gPiArc3RhdGljIGdydWJfZXJyX3QKPiA+ICtncnViX2NtZF9idHJmc19p
+bmZvIChncnViX2NvbW1hbmRfdCBjbWQgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLCBpbnQKPiA+
+IGFyZ2MsCj4gPiArICAgICAgICAgICAgICAgICAgICBjaGFyICoqYXJndikKPiA+ICt7Cj4gPiAr
+ICBncnViX2RldmljZV90IGRldjsKPiA+ICsgIGNoYXIgKmRldm5hbWU7Cj4gPiArICBzdHJ1Y3Qg
+Z3J1Yl9idHJmc19kYXRhICpkYXRhOwo+ID4gKyAgY2hhciAqdXVpZDsKPiA+ICsKPiA+ICsgIGlm
+IChhcmdjIDwgMSkKPiA+ICsgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9BUkdV
+TUVOVCwgImRldmljZSBuYW1lIHJlcXVpcmVkIik7Cj4gPiArCj4gPiArICBkZXZuYW1lID0gZ3J1
+Yl9maWxlX2dldF9kZXZpY2VfbmFtZShhcmd2WzBdKTsKPiA+ICsKPiA+ICsgIGlmICghZGV2bmFt
+ZSkKPiA+ICsgICAgcmV0dXJuIGdydWJfZXJybm87Cj4gPiArCj4gPiArICBkZXYgPSBncnViX2Rl
+dmljZV9vcGVuIChkZXZuYW1lKTsKPiA+ICsgIGdydWJfZnJlZSAoZGV2bmFtZSk7Cj4gPiArICBp
+ZiAoIWRldikKPiA+ICsgICAgcmV0dXJuIGdydWJfZXJybm87Cj4gPiArCj4gPiArICBkYXRhID0g
+Z3J1Yl9idHJmc19tb3VudCAoZGV2KTsKPiA+ICsgIGlmICghZGF0YSkKPiA+ICsgICAgewo+ID4g
+KyAgICAgIGdydWJfZGV2aWNlX2Nsb3NlKGRldik7Cj4gPiArICAgICAgcmV0dXJuIGdydWJfZXJy
+b3IgKEdSVUJfRVJSX0JBRF9BUkdVTUVOVCwgImZhaWxlZCB0byBvcGVuIGZzIik7Cj4gPiArICAg
+IH0KPiA+ICsKPiA+ICsgIGlmIChkYXRhLT5zYmxvY2subGFiZWwpCj4gPiArICAgIGdydWJfcHJp
+bnRmKCJMYWJlbDogJyVzJyAiLCBkYXRhLT5zYmxvY2subGFiZWwpOwo+ID4gKyAgZWxzZQo+ID4g
+KyAgICBncnViX3ByaW50ZigiTGFiZWw6IG5vbmUgIik7Cj4gPiArCj4gPiArICB1dWlkID0gYnRy
+ZnNfdW5wYXJzZV91dWlkKGRhdGEpOwo+ID4gKwo+ID4gKyAgZ3J1Yl9wcmludGYoIiB1dWlkOiAl
+c1xuXHRUb3RhbCBkZXZpY2VzICUiIFBSSXVHUlVCX1VJTlQ2NF9UCj4gPiArICAgICAgICAgICAg
+ICAiIEZTIGJ5dGVzIHVzZWQgJSIgUFJJdUdSVUJfVUlOVDY0X1QgIlxuIiwKPiA+ICsgICAgICAg
+ICAgICAgdXVpZCwgZ3J1Yl9jcHVfdG9fbGU2NChkYXRhLT5zYmxvY2subnVtX2RldmljZXMpLAo+
+ID4gKyAgICAgICAgICAgICBncnViX2NwdV90b19sZTY0KGRhdGEtPnNibG9jay5ieXRlc191c2Vk
+KSk7Cj4gPiArCj4gPiArICBncnViX2J0cmZzX3VubW91bnQgKGRhdGEpOwo+ID4gKwo+ID4gKyAg
+cmV0dXJuIDA7Cj4gPiArfQo+ID4gKwo+ID4gK3N0YXRpYyBncnViX2Vycl90Cj4gPiArZ2V0X2Zz
+X3Jvb3Qoc3RydWN0IGdydWJfYnRyZnNfZGF0YSAqZGF0YSwgZ3J1Yl91aW50NjRfdCB0cmVlLAo+
+ID4gKyAgICAgICAgICAgIGdydWJfdWludDY0X3Qgb2JqZWN0aWQsIGdydWJfdWludDY0X3Qgb2Zm
+c2V0LAo+ID4gKyAgICAgICAgICAgIGdydWJfdWludDY0X3QgKmZzX3Jvb3QpCj4gPiArewo+ID4g
+KyAgZ3J1Yl9lcnJfdCBlcnI7Cj4gPiArICBzdHJ1Y3QgZ3J1Yl9idHJmc19rZXkga2V5X2luID0g
+ewo+ID4gKyAgICAub2JqZWN0X2lkID0gb2JqZWN0aWQsCj4gPiArICAgIC50eXBlID0gR1JVQl9C
+VFJGU19ST09UX0lURU1fS0VZLAo+ID4gKyAgICAub2Zmc2V0ID0gb2Zmc2V0LAo+ID4gKyAgfSwg
+a2V5X291dDsKPiA+ICsgIHN0cnVjdCBncnViX2J0cmZzX2xlYWZfZGVzY3JpcHRvciBkZXNjOwo+
+ID4gKyAgZ3J1Yl9kaXNrX2FkZHJfdCBlbGVtYWRkcjsKPiA+ICsgIGdydWJfc2l6ZV90IGVsZW1z
+aXplOwo+ID4gKyAgc3RydWN0IGdydWJfYnRyZnNfcm9vdF9pdGVtIHJpOwo+ID4gKwo+ID4gKyAg
+ZXJyID0gbG93ZXJfYm91bmQoZGF0YSwgJmtleV9pbiwgJmtleV9vdXQsIHRyZWUsCj4gPiArICAg
+ICAgICAgICAgICAgICAgICAmZWxlbWFkZHIsICZlbGVtc2l6ZSwgJmRlc2MsIDApOwo+ID4gKwo+
+ID4gKyAgaWYgKGVycikKPiA+ICsgICAgcmV0dXJuIGVycjsKPiA+ICsKPiA+ICsgIGlmIChrZXlf
+b3V0LnR5cGUgIT0gR1JVQl9CVFJGU19JVEVNX1RZUEVfUk9PVF9JVEVNIHx8IGVsZW1hZGRyID09
+IDApCj4gPiArICAgIHJldHVybiBncnViX2Vycm9yKEdSVUJfRVJSX0ZJTEVfTk9UX0ZPVU5ELAo+
+ID4gKyAgICAgICAgICAgICAgICAgICAgTl8oImNhbid0IGZpbmQgZnMgcm9vdCBmb3Igc3Vidm9s
+Cj4gPiAlIlBSSXVHUlVCX1VJTlQ2NF9UIlxuIiksCj4gPiArICAgICAgICAgICAgICAgICAgICBr
+ZXlfaW4ub2JqZWN0X2lkKTsKPiA+ICsKPiA+ICsgIGVyciA9IGdydWJfYnRyZnNfcmVhZF9sb2dp
+Y2FsIChkYXRhLCBlbGVtYWRkciwgJnJpLCBzaXplb2YgKHJpKSwgMCk7Cj4gPiArICBpZiAoZXJy
+KQo+ID4gKyAgICByZXR1cm4gZXJyOwo+ID4gKwo+ID4gKyAgKmZzX3Jvb3QgPSByaS50cmVlOwo+
+ID4gKwo+ID4gKyAgcmV0dXJuIEdSVUJfRVJSX05PTkU7Cj4gPiArfQo+ID4gKwo+ID4gK3N0YXRp
+YyBjb25zdCBzdHJ1Y3QgZ3J1Yl9hcmdfb3B0aW9uIG9wdGlvbnNbXSA9IHsKPiA+ICsgIHsib3V0
+cHV0IiwgJ28nLCAwLCBOXygiT3V0cHV0IHRvIGEgdmFyaWFibGUgaW5zdGVhZCBvZiB0aGUgY29u
+c29sZS4iKSwKPiA+ICsgICBOXygiVkFSTkFNRSIpLCBBUkdfVFlQRV9TVFJJTkd9LAo+ID4gKyAg
+eyJwYXRoLW9ubHkiLCAncCcsIDAsIE5fKCJTaG93IG9ubHkgdGhlIHBhdGggb2YgdGhlIHN1YnZv
+bHVtZS4iKSwgMCwgMH0sCj4gPiArICB7ImlkLW9ubHkiLCAnaScsIDAsIE5fKCJTaG93IG9ubHkg
+dGhlIGlkIG9mIHRoZSBzdWJ2b2x1bWUuIiksIDAsIDB9LAo+ID4gKyAgezAsIDAsIDAsIDAsIDAs
+IDB9Cj4gPiArfTsKPiA+ICsKPiA+ICtzdGF0aWMgZ3J1Yl9lcnJfdAo+ID4gK2dydWJfY21kX2J0
+cmZzX2xpc3Rfc3Vidm9scyAoc3RydWN0IGdydWJfZXh0Y21kX2NvbnRleHQgKmN0eHQsCj4gPiAr
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgIGludCBhcmdjLCBjaGFyICoqYXJndikKPiA+ICt7
+Cj4gPiArICBzdHJ1Y3QgZ3J1Yl9idHJmc19kYXRhICpkYXRhOwo+ID4gKyAgZ3J1Yl9kZXZpY2Vf
+dCBkZXY7Cj4gPiArICBjaGFyICpkZXZuYW1lOwo+ID4gKyAgZ3J1Yl91aW50NjRfdCB0cmVlOwo+
+ID4gKyAgc3RydWN0IGdydWJfYnRyZnNfa2V5IGtleV9pbiA9IHsKPiA+ICsgICAgLm9iamVjdF9p
+ZCA9IGdydWJfY3B1X3RvX2xlNjRfY29tcGlsZV90aW1lCj4gPiAoR1JVQl9CVFJGU19GU19UUkVF
+X09CSkVDVElEKSwKPiA+ICsgICAgLnR5cGUgPSBHUlVCX0JUUkZTX1JPT1RfUkVGX0tFWSwKPiA+
+ICsgICAgLm9mZnNldCA9IDAsCj4gPiArICB9LCBrZXlfb3V0Owo+ID4gKyAgc3RydWN0IGdydWJf
+YnRyZnNfbGVhZl9kZXNjcmlwdG9yIGRlc2M7Cj4gPiArICBncnViX2Rpc2tfYWRkcl90IGVsZW1h
+ZGRyOwo+ID4gKyAgZ3J1Yl91aW50NjRfdCBmc19yb290ID0gMDsKPiA+ICsgIGdydWJfc2l6ZV90
+IGVsZW1zaXplOwo+ID4gKyAgZ3J1Yl9zaXplX3QgYWxsb2NhdGVkID0gMDsKPiA+ICsgIGludCBy
+ID0gMDsKPiA+ICsgIGdydWJfZXJyX3QgZXJyOwo+ID4gKyAgY2hhciAqYnVmID0gTlVMTDsKPiA+
+ICsgIGludCBwcmludCA9IDE7Cj4gPiArICBpbnQgcGF0aF9vbmx5ID0gY3R4dC0+c3RhdGVbMV0u
+c2V0Owo+ID4gKyAgaW50IG51bV9vbmx5ID0gY3R4dC0+c3RhdGVbMl0uc2V0Owo+ID4gKyAgY2hh
+ciAqdmFybmFtZSA9IE5VTEw7Cj4gPiArICBjaGFyICpvdXRwdXQgPSBOVUxMOwo+ID4gKwo+ID4g
+KyAgaWYgKGN0eHQtPnN0YXRlWzBdLnNldCkgewo+ID4gKyAgICB2YXJuYW1lID0gY3R4dC0+c3Rh
+dGVbMF0uYXJnOwo+ID4gKyAgICBwcmludCA9IDA7Cj4gPiArICB9Cj4gPiArCj4gPiArICBpZiAo
+YXJnYyA8IDEpCj4gPiArICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfQVJHVU1F
+TlQsICJkZXZpY2UgbmFtZSByZXF1aXJlZCIpOwo+ID4gKwo+ID4gKyAgZGV2bmFtZSA9IGdydWJf
+ZmlsZV9nZXRfZGV2aWNlX25hbWUoYXJndlswXSk7Cj4gPiArICBpZiAoIWRldm5hbWUpCj4gPiAr
+ICAgIHJldHVybiBncnViX2Vycm5vOwo+ID4gKwo+ID4gKyAgZGV2ID0gZ3J1Yl9kZXZpY2Vfb3Bl
+biAoZGV2bmFtZSk7Cj4gPiArICBncnViX2ZyZWUgKGRldm5hbWUpOwo+ID4gKyAgaWYgKCFkZXYp
+Cj4gPiArICAgIHJldHVybiBncnViX2Vycm5vOwo+ID4gKwo+ID4gKyAgZGF0YSA9IGdydWJfYnRy
+ZnNfbW91bnQoZGV2KTsKPiA+ICsgIGlmICghZGF0YSkKPiA+ICsgICAgcmV0dXJuIGdydWJfZXJy
+b3IgKEdSVUJfRVJSX0JBRF9BUkdVTUVOVCwgImNvdWxkIG5vdCBvcGVuIGRldmljZSIpOwo+ID4g
+Kwo+ID4gKyAgdHJlZSA9IGRhdGEtPnNibG9jay5yb290X3RyZWU7Cj4gPiArICBlcnIgPSBnZXRf
+ZnNfcm9vdChkYXRhLCB0cmVlLCBncnViX2NwdV90b19sZTY0X2NvbXBpbGVfdGltZQo+ID4gKEdS
+VUJfQlRSRlNfRlNfVFJFRV9PQkpFQ1RJRCksCj4gPiArICAgICAgICAgICAgICAgICAgICAwLCAm
+ZnNfcm9vdCk7Cj4gPiArICBpZiAoZXJyKQo+ID4gKyAgICBnb3RvIG91dDsKPiA+ICsKPiA+ICsg
+IGVyciA9IGxvd2VyX2JvdW5kKGRhdGEsICZrZXlfaW4sICZrZXlfb3V0LCB0cmVlLAo+ID4gKyAg
+ICAgICAgICAgICAgICAgICAgJmVsZW1hZGRyLCAmZWxlbXNpemUsICZkZXNjLCAwKTsKPiA+ICsK
+PiA+ICsgIGlmIChlcnIpCj4gPiArICAgIHsKPiA+ICsgICAgICBncnViX2J0cmZzX3VubW91bnQo
+ZGF0YSk7Cj4gPiArICAgICAgcmV0dXJuIGVycjsKPiA+ICsgICAgfQo+ID4gKwo+ID4gKyAgaWYg
+KGtleV9vdXQudHlwZSAhPSBHUlVCX0JUUkZTX0lURU1fVFlQRV9ST09UX1JFRiB8fCBlbGVtYWRk
+ciA9PSAwKQo+ID4gKyAgICB7Cj4gPiArICAgICAgciA9IG5leHQoZGF0YSwgJmRlc2MsICZlbGVt
+YWRkciwgJmVsZW1zaXplLCAma2V5X291dCk7Cj4gPiArICAgIH0KPiA+ICsKPiA+ICsgIGlmIChr
+ZXlfb3V0LnR5cGUgIT0gR1JVQl9CVFJGU19JVEVNX1RZUEVfUk9PVF9SRUYpIHsKPiA+ICsgICAg
+ZXJyID0gR1JVQl9FUlJfRklMRV9OT1RfRk9VTkQ7Cj4gPiArICAgIGdydWJfZXJyb3IoR1JVQl9F
+UlJfRklMRV9OT1RfRk9VTkQsIE5fKCJjYW4ndCBmaW5kIHJvb3QgcmVmcyIpKTsKPiA+ICsgICAg
+Z290byBvdXQ7Cj4gPiArICB9Cj4gPiArCj4gPiArICBkbwo+ID4gKyAgICB7Cj4gPiArICAgICAg
+c3RydWN0IGdydWJfYnRyZnNfcm9vdF9yZWYgKnJlZjsKPiA+ICsgICAgICBjaGFyICpwID0gTlVM
+TDsKPiA+ICsKPiA+ICsgICAgICBpZiAoa2V5X291dC50eXBlICE9IEdSVUJfQlRSRlNfSVRFTV9U
+WVBFX1JPT1RfUkVGKQo+ID4gKyAgICAgICAgewo+ID4gKyAgICAgICAgICByID0gMDsKPiA+ICsg
+ICAgICAgICAgYnJlYWs7Cj4gPiArICAgICAgICB9Cj4gPiArCj4gPiArICAgICAgaWYgKGVsZW1z
+aXplID4gYWxsb2NhdGVkKQo+ID4gKyAgICAgICAgewo+ID4gKyAgICAgICAgICBncnViX2ZyZWUo
+YnVmKTsKPiA+ICsgICAgICAgICAgYWxsb2NhdGVkID0gMiAqIGVsZW1zaXplOwo+ID4gKyAgICAg
+ICAgICBidWYgPSBncnViX21hbGxvYyhhbGxvY2F0ZWQgKyAxKTsKPiA+ICsgICAgICAgICAgaWYg
+KCFidWYpCj4gPiArICAgICAgICAgICAgewo+ID4gKyAgICAgICAgICAgICAgciA9IC1ncnViX2Vy
+cm5vOwo+ID4gKyAgICAgICAgICAgICAgYnJlYWs7Cj4gPiArICAgICAgICAgICAgfQo+ID4gKyAg
+ICAgICAgfQo+ID4gKyAgICAgIHJlZiA9IChzdHJ1Y3QgZ3J1Yl9idHJmc19yb290X3JlZiAqKWJ1
+ZjsKPiA+ICsKPiA+ICsgICAgICBlcnIgPSBncnViX2J0cmZzX3JlYWRfbG9naWNhbChkYXRhLCBl
+bGVtYWRkciwgYnVmLCBlbGVtc2l6ZSwgMCk7Cj4gPiArICAgICAgaWYgKGVycikKPiA+ICsgICAg
+ICAgIHsKPiA+ICsgICAgICAgICAgciA9IC1lcnI7Cj4gPiArICAgICAgICAgIGJyZWFrOwo+ID4g
+KyAgICAgICAgfQo+ID4gKyAgICAgICAgYnVmW2VsZW1zaXplXSA9IDA7Cj4gPiArCj4gPiArICAg
+ICAgZmluZF9wYXRobmFtZShkYXRhLCByZWYtPmRpcmlkLCBmc19yb290LCByZWYtPm5hbWUsICZw
+KTsKPiA+ICsKPiA+ICsgICAgICBpZiAocHJpbnQpCj4gPiArICAgICAgICB7Cj4gPiArICAgICAg
+ICAgIGlmIChudW1fb25seSkKPiA+ICsgICAgICAgICAgICBncnViX3ByaW50ZigiSUQgJSJQUkl1
+R1JVQl9VSU5UNjRfVCJcbiIsIGtleV9vdXQub2Zmc2V0KTsKPiA+ICsgICAgICAgICAgZWxzZSBp
+ZiAocGF0aF9vbmx5KQo+ID4gKyAgICAgICAgICAgIGdydWJfcHJpbnRmKCIlc1xuIiwgcCk7Cj4g
+PiArICAgICAgICAgIGVsc2UKPiA+ICsgICAgICAgICAgICBncnViX3ByaW50ZigiSUQgJSJQUkl1
+R1JVQl9VSU5UNjRfVCIgcGF0aCAlc1xuIiwKPiA+IGtleV9vdXQub2Zmc2V0LCBwKTsKPiA+ICsg
+ICAgICAgIH0gZWxzZSB7Cj4gPiArICAgICAgICAgIGNoYXIgKm9sZCA9IG91dHB1dDsKPiA+ICsg
+ICAgICAgICAgaWYgKG51bV9vbmx5KQo+ID4gKyAgICAgICAgICAgIG91dHB1dCA9IGdydWJfeGFz
+cHJpbnRmKCIlcyUiUFJJdUdSVUJfVUlOVDY0X1QiXG4iLAo+ID4gKyAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgIG9sZCA/OiAiIiwga2V5X291dC5vZmZzZXQpOwo+ID4gKyAgICAg
+ICAgICBlbHNlIGlmIChwYXRoX29ubHkpCj4gPiArICAgICAgICAgICAgb3V0cHV0ID0gZ3J1Yl94
+YXNwcmludGYoIiVzJXNcbiIsIG9sZCA/OiAiIiwgcCk7Cj4gPiArICAgICAgICAgIGVsc2UKPiA+
+ICsgICAgICAgICAgICBvdXRwdXQgPSBncnViX3hhc3ByaW50ZigiJXNJRCAlIlBSSXVHUlVCX1VJ
+TlQ2NF9UIiBwYXRoICVzXG4iLAo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgIG9sZCA/OiAiIiwga2V5X291dC5vZmZzZXQsIHApOwo+ID4gKwo+ID4gKyAgICAgICAgICBp
+ZiAob2xkKQo+ID4gKyAgICAgICAgICAgIGdydWJfZnJlZShvbGQpOwo+ID4gKyAgICAgICAgfQo+
+ID4gKwo+ID4gKyAgICAgIHIgPSBuZXh0KGRhdGEsICZkZXNjLCAmZWxlbWFkZHIsICZlbGVtc2l6
+ZSwgJmtleV9vdXQpOwo+ID4gKyAgfSB3aGlsZShyID4gMCk7Cj4gPiArCj4gPiArICBpZiAob3V0
+cHV0KQo+ID4gKyAgICBncnViX2Vudl9zZXQodmFybmFtZSwgb3V0cHV0KTsKPiA+ICsKPiA+ICtv
+dXQ6Cj4gPiArICBmcmVlX2l0ZXJhdG9yKCZkZXNjKTsKPiA+ICsgIGdydWJfYnRyZnNfdW5tb3Vu
+dChkYXRhKTsKPiA+ICsKPiA+ICsgIGdydWJfZGV2aWNlX2Nsb3NlIChkZXYpOwo+ID4gKwo+ID4g
+KyAgcmV0dXJuIDA7Cj4gPiArfQo+ID4gKwo+ID4gIHN0YXRpYyBzdHJ1Y3QgZ3J1Yl9mcyBncnVi
+X2J0cmZzX2ZzID0gewo+ID4gICAgLm5hbWUgPSAiYnRyZnMiLAo+ID4gICAgLmZzX2RpciA9IGdy
+dWJfYnRyZnNfZGlyLAo+ID4gQEAgLTI0MTEsMTIgKzI4NDcsODggQEAgc3RhdGljIHN0cnVjdCBn
+cnViX2ZzIGdydWJfYnRyZnNfZnMgPSB7Cj4gPiAgI2VuZGlmCj4gPiAgfTsKPiA+Cj4gPiArc3Rh
+dGljIGdydWJfY29tbWFuZF90IGNtZF9pbmZvOwo+ID4gK3N0YXRpYyBncnViX2V4dGNtZF90IGNt
+ZF9saXN0X3N1YnZvbHM7Cj4gPiArCj4gPiArc3RhdGljIGNoYXIgKgo+ID4gK3N1YnZvbGlkX3Nl
+dF9lbnYgKHN0cnVjdCBncnViX2Vudl92YXIgKnZhciBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSks
+Cj4gPiArICAgICAgICAgICAgICAgICAgY29uc3QgY2hhciAqdmFsKQo+ID4gK3sKPiA+ICsgIHVu
+c2lnbmVkIGxvbmcgbG9uZyByZXN1bHQgPSAwOwo+ID4gKwo+ID4gKyAgZ3J1Yl9lcnJubyA9IEdS
+VUJfRVJSX05PTkU7Cj4gPiArICBpZiAoKnZhbCkKPiA+ICsgICAgewo+ID4gKyAgICAgIHJlc3Vs
+dCA9IGdydWJfc3RydG91bGwodmFsLCBOVUxMLCAxMCk7Cj4gPiArICAgICAgaWYgKGdydWJfZXJy
+bm8pCj4gPiArICAgICAgICByZXR1cm4gTlVMTDsKPiA+ICsgICAgfQo+ID4gKwo+ID4gKyAgZ3J1
+Yl9mcmVlIChidHJmc19kZWZhdWx0X3N1YnZvbCk7Cj4gPiArICBidHJmc19kZWZhdWx0X3N1YnZv
+bCA9IE5VTEw7Cj4gPiArICBidHJmc19kZWZhdWx0X3N1YnZvbGlkID0gcmVzdWx0Owo+ID4gKyAg
+cmV0dXJuIGdydWJfc3RyZHVwKHZhbCk7Cj4gPiArfQo+ID4gKwo+ID4gK3N0YXRpYyBjb25zdCBj
+aGFyICoKPiA+ICtzdWJ2b2xpZF9nZXRfZW52IChzdHJ1Y3QgZ3J1Yl9lbnZfdmFyICp2YXIgX19h
+dHRyaWJ1dGVfXyAoKHVudXNlZCkpLAo+ID4gKyAgICAgICAgICAgICAgICAgIGNvbnN0IGNoYXIg
+KnZhbCBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSkpCj4gPiArewo+ID4gKyAgaWYgKGJ0cmZzX2Rl
+ZmF1bHRfc3Vidm9sKQo+ID4gKyAgICByZXR1cm4gZ3J1Yl94YXNwcmludGYoInN1YnZvbDolcyIs
+IGJ0cmZzX2RlZmF1bHRfc3Vidm9sKTsKPiA+ICsgIGVsc2UgaWYgKGJ0cmZzX2RlZmF1bHRfc3Vi
+dm9saWQpCj4gPiArICAgIHJldHVybiBncnViX3hhc3ByaW50ZigiJSJQUkl1R1JVQl9VSU5UNjRf
+VCwgYnRyZnNfZGVmYXVsdF9zdWJ2b2xpZCk7Cj4gPiArICBlbHNlCj4gPiArICAgIHJldHVybiAi
+IjsKPiA+ICt9Cj4gPiArCj4gPiArc3RhdGljIGNoYXIgKgo+ID4gK3N1YnZvbF9zZXRfZW52IChz
+dHJ1Y3QgZ3J1Yl9lbnZfdmFyICp2YXIgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLAo+ID4gKyAg
+ICAgICAgICAgICAgICBjb25zdCBjaGFyICp2YWwpCj4gPiArewo+ID4gKyAgZ3J1Yl9mcmVlIChi
+dHJmc19kZWZhdWx0X3N1YnZvbCk7Cj4gPiArICBidHJmc19kZWZhdWx0X3N1YnZvbCA9IGdydWJf
+c3RyZHVwICh2YWwpOwo+ID4gKyAgYnRyZnNfZGVmYXVsdF9zdWJ2b2xpZCA9IDA7Cj4gPiArICBy
+ZXR1cm4gZ3J1Yl9zdHJkdXAodmFsKTsKPiA+ICt9Cj4gPiArCj4gPiArc3RhdGljIGNvbnN0IGNo
+YXIgKgo+ID4gK3N1YnZvbF9nZXRfZW52IChzdHJ1Y3QgZ3J1Yl9lbnZfdmFyICp2YXIgX19hdHRy
+aWJ1dGVfXyAoKHVudXNlZCkpLAo+ID4gKyAgICAgICAgICAgICAgICBjb25zdCBjaGFyICp2YWwg
+X19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpKQo+ID4gK3sKPiA+ICsgIGlmIChidHJmc19kZWZhdWx0
+X3N1YnZvbCkKPiA+ICsgICAgcmV0dXJuIGJ0cmZzX2RlZmF1bHRfc3Vidm9sOwo+ID4gKyAgZWxz
+ZSBpZiAoYnRyZnNfZGVmYXVsdF9zdWJ2b2xpZCkKPiA+ICsgICAgcmV0dXJuIGdydWJfeGFzcHJp
+bnRmKCJzdWJ2b2xpZDolIiBQUkl1R1JVQl9VSU5UNjRfVCwKPiA+ICsgICAgICAgICAgICAgICAg
+ICAgICAgICAgIGJ0cmZzX2RlZmF1bHRfc3Vidm9saWQpOwo+ID4gKyAgZWxzZQo+ID4gKyAgICBy
+ZXR1cm4gIiI7Cj4gPiArfQo+ID4gKwo+ID4gIEdSVUJfTU9EX0lOSVQgKGJ0cmZzKQo+ID4gIHsK
+PiA+ICAgIGdydWJfZnNfcmVnaXN0ZXIgKCZncnViX2J0cmZzX2ZzKTsKPiA+ICsgIGNtZF9pbmZv
+ID0gZ3J1Yl9yZWdpc3Rlcl9jb21tYW5kKCJidHJmcy1pbmZvIiwgZ3J1Yl9jbWRfYnRyZnNfaW5m
+bywKPiA+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIkRFVklDRSIsCj4gPiAr
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJQcmludCBCdHJGUyBpbmZvIGFib3V0
+IERFVklDRS4iKTsKPiA+ICsgIGNtZF9saXN0X3N1YnZvbHMgPSBncnViX3JlZ2lzdGVyX2V4dGNt
+ZCgiYnRyZnMtbGlzdC1zdWJ2b2xzIiwKPiA+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgZ3J1Yl9jbWRfYnRyZnNfbGlzdF9zdWJ2b2xzLCAwLAo+ID4gKyAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiWy1wfC1uXSBbLW8gdmFyXSBERVZJQ0Ui
+LAo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiUHJpbnQgbGlz
+dCBvZiBCdHJGUyBzdWJ2b2x1bWVzCj4gPiBvbiAiCj4gPiArICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICJERVZJQ0UuIiwgb3B0aW9ucyk7Cj4gPiArICBncnViX3JlZ2lz
+dGVyX3ZhcmlhYmxlX2hvb2sgKCJidHJmc19zdWJ2b2wiLCBzdWJ2b2xfZ2V0X2VudiwKPiA+ICsg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc3Vidm9sX3NldF9lbnYpOwo+ID4gKyAgZ3J1
+Yl9yZWdpc3Rlcl92YXJpYWJsZV9ob29rICgiYnRyZnNfc3Vidm9saWQiLCBzdWJ2b2xpZF9nZXRf
+ZW52LAo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBzdWJ2b2xpZF9zZXRfZW52
+KTsKPiA+ICB9Cj4gPgo+ID4gIEdSVUJfTU9EX0ZJTkkgKGJ0cmZzKQo+ID4gIHsKPiA+ICsgIGdy
+dWJfcmVnaXN0ZXJfdmFyaWFibGVfaG9vayAoImJ0cmZzX3N1YnZvbCIsIE5VTEwsIE5VTEwpOwo+
+ID4gKyAgZ3J1Yl9yZWdpc3Rlcl92YXJpYWJsZV9ob29rICgiYnRyZnNfc3Vidm9saWQiLCBOVUxM
+LCBOVUxMKTsKPiA+ICsgIGdydWJfdW5yZWdpc3Rlcl9jb21tYW5kIChjbWRfaW5mbyk7Cj4gPiAr
+ICBncnViX3VucmVnaXN0ZXJfZXh0Y21kIChjbWRfbGlzdF9zdWJ2b2xzKTsKPiA+ICAgIGdydWJf
+ZnNfdW5yZWdpc3RlciAoJmdydWJfYnRyZnNfZnMpOwo+ID4gIH0KPiA+ICsKPiA+ICsvLyB2aW06
+IHNpIGV0IHN3PTI6Cj4gPiBkaWZmIC0tZ2l0IGEvaW5jbHVkZS9ncnViL2J0cmZzLmggYi9pbmNs
+dWRlL2dydWIvYnRyZnMuaAo+ID4gaW5kZXggOWQ5M2ZiNmMxLi4yMzRhZDk3NjcgMTAwNjQ0Cj4g
+PiAtLS0gYS9pbmNsdWRlL2dydWIvYnRyZnMuaAo+ID4gKysrIGIvaW5jbHVkZS9ncnViL2J0cmZz
+LmgKPiA+IEBAIC0yOSw2ICsyOSw3IEBAIGVudW0KPiA+ICAgICAgR1JVQl9CVFJGU19JVEVNX1RZ
+UEVfUk9PVF9JVEVNID0gMHg4NCwKPiA+ICAgICAgR1JVQl9CVFJGU19JVEVNX1RZUEVfUk9PVF9C
+QUNLUkVGID0gMHg5MCwKPiA+ICAgICAgR1JVQl9CVFJGU19JVEVNX1RZUEVfREVWSUNFID0gMHhk
+OCwKPiA+ICsgICAgR1JVQl9CVFJGU19JVEVNX1RZUEVfUk9PVF9SRUYgPSAweDljLAo+ID4gICAg
+ICBHUlVCX0JUUkZTX0lURU1fVFlQRV9DSFVOSyA9IDB4ZTQKPiA+ICAgIH07Cj4gPgo+ID4gLS0K
+PiA+IDIuNDYuMgo+ID4KPiA+Cj4gPiBfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fXwo+ID4gR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKPiA+IEdydWItZGV2ZWxA
+Z251Lm9yZwo+ID4gaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1k
+ZXZlbAo+ID4KCj4gX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X18KPiBHcnViLWRldmVsIG1haWxpbmcgbGlzdAo+IEdydWItZGV2ZWxAZ251Lm9yZwo+IGh0dHBz
+Oi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwKCgpfX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcg
+bGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlz
+dGluZm8vZ3J1Yi1kZXZlbAo=
