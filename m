@@ -2,66 +2,66 @@ Return-Path: <grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org>
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 4A82DD0E6C1
-	for <grub-devel@archiver.kernel.org>; Mon, 21 Oct 2024 08:08:36 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 52303D111B0
+	for <grub-devel@archiver.kernel.org>; Mon,  4 Nov 2024 07:33:39 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1t2nRx-0004o7-5u; Mon, 21 Oct 2024 04:07:37 -0400
+	id 1t7ra8-0006SR-Kc; Mon, 04 Nov 2024 02:33:04 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1t2nRu-0004n8-Jr
- for grub-devel@gnu.org; Mon, 21 Oct 2024 04:07:34 -0400
+ (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1t7rZg-0006Fe-7X
+ for grub-devel@gnu.org; Mon, 04 Nov 2024 02:32:32 -0500
 Received: from mail-lj1-x234.google.com ([2a00:1450:4864:20::234])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1t2nRo-0001qe-8z
- for grub-devel@gnu.org; Mon, 21 Oct 2024 04:07:34 -0400
+ (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1t7rZX-0006VU-KI
+ for grub-devel@gnu.org; Mon, 04 Nov 2024 02:32:30 -0500
 Received: by mail-lj1-x234.google.com with SMTP id
- 38308e7fff4ca-2fb443746b8so41785851fa.0
- for <grub-devel@gnu.org>; Mon, 21 Oct 2024 01:07:27 -0700 (PDT)
+ 38308e7fff4ca-2fb5740a03bso35083201fa.1
+ for <grub-devel@gnu.org>; Sun, 03 Nov 2024 23:32:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=suse.com; s=google; t=1729498046; x=1730102846; darn=gnu.org;
+ d=suse.com; s=google; t=1730705542; x=1731310342; darn=gnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
  bh=rj36lxhCGqOOL99G79rYIwhbqoEFsZHnhws8Mn/h+pw=;
- b=UOh/1CubOUKKQu5zK4BOtGFoqRAXHofCXQRuUNBPKvooNKD6l3mxboJVPAGwAbneZQ
- OPC3IaWBJiQaZ8daLkvUQcUvXWjsRRnQfSRGgBsL/MGaIcnq/2zLWJWzA1qqxVCOOYte
- 1FGE5rLVaJ+Mg10kUxUyCKzqCxxG9osCarmarIa34IrJWHveAMphxezTqi8XBn+CgqDB
- Q2fh3n7URlmzXCEhCZae9eJIvYqgFpGS4IdnlLJxkNQaYGcOq7vwxP6MF5PtbyFlVFMq
- v/vFDUOjlwnLnGic5YIYSjM6w6HDHLT6ZU/oPhCi5FBSvuaOYH2bYqmdUVzujVsoMMTM
- /C3g==
+ b=evC9P24DYwTR4OfynsIZ3we9pvdMa0Bw5Nc4udAChEUazVbIYx3+cKWHL0vja50Mfu
+ 0nMLvSuvCdGtQ85R1yN4iNLv9r8NBcSqBwaQ5t6eUaLnVX+9nKUcvmcUy8O7rlaKwIFu
+ Nquvl77EE6nE609u2niQ9b0H4McR5oyd3L2RklhC3YiZZrlHAJ64F2zPplulKh7z/nCf
+ +0Dw3Ym2pAZdLkHHonRAsLVHMnQXRvT3Mv8z43jYq68q9GHKfVHOGY5KHfMHEwf31glR
+ q/CIPplUhGqG23WZZeZGS8pnOt0z6sjE/nlWyk/CXi6YPGRkLs2zIDZsUSQ1Hp3TnL5y
+ DNUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1729498046; x=1730102846;
+ d=1e100.net; s=20230601; t=1730705542; x=1731310342;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
  bh=rj36lxhCGqOOL99G79rYIwhbqoEFsZHnhws8Mn/h+pw=;
- b=WX66uMzoCJXfxLnqNEzhXvoj2DkKkWErztBNhicdWHUIk2RUS1zZE2s1fquplPNftR
- 9OxUbziVAPAmGt8LmD4e7JsHguMqiQN93ADChaNNHy1NX4FrikAZOjM6/CtCtjZ59Emr
- JkVEtaLukjw7POKC3hsBYaDxUwtuW5SLJJ+BVFW9hjE+VCCRxpupw/x4bEnjnK/hN093
- skURdiPl0Mxor4Ct4hUgYRMbHhIt3MpW1DWKqN4VxkK+momBnszhsmgdV32RyfrSjCdu
- +8FpCUIn1drxgP1lvRz9V20jcaiG0/jR1y3tpavx5FwRZoVlBca04MBHGe3Jl172xSs5
- G0Bg==
-X-Gm-Message-State: AOJu0YxUTReFY7hGp7eCHyjQmYAz1AiqEhorvTSBcmkPnhX8uyHjpUk5
- nRtud3UWnhlcM7TRlPUpW1GwGQy5kzncwap+KaFpz+7t2i9LQvOiG7VE306HaBnro2up4pFTNb1
- a
-X-Google-Smtp-Source: AGHT+IGhZdEOOa3K6ScGgy0pFAQiSo7VQiscoZ2lV/Zmb64R7wFkRRtLm9Titjtr/weiqtg9xISGMg==
-X-Received: by 2002:a2e:b896:0:b0:2fa:d25e:39e4 with SMTP id
- 38308e7fff4ca-2fb831e91f1mr44861421fa.36.1729498044748; 
- Mon, 21 Oct 2024 01:07:24 -0700 (PDT)
-Received: from localhost (111-240-137-26.dynamic-ip.hinet.net.
- [111.240.137.26]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-71ec1408989sm2276092b3a.213.2024.10.21.01.07.21
+ b=ncl+G90ExVuKi4WXu0MGA5dL12HCCcbrNavA+lN2MM8xxPCWly46+YrLU9jcENO3em
+ ppmeobIygGibnq7x6Y5WsgWHfQT5O09cD0FLNWdCvF7V0c3AMjukh3v78DLSaWe9CmCc
+ cQ9GPv+Tw++tjB6qKo+vjZNQJO/VKsHsP50xnAWWL+TrcGwpvKdeG80//jiXa84wSJa4
+ wwyzT3rIIk8C0ei7qgmKQaje49Qn452TTubfw88+9lB6b+ff3RQP9NAqptROkUICh9qO
+ 5KihR0ZY2dxoOihiusRf5Ip9MCZu6PyimGvaF3vl8YKlG9+A3IDQFiukjd4++Lf/1fgF
+ nK9g==
+X-Gm-Message-State: AOJu0YxBj4JwySeRRFSFn/f5g140vjHnlk6YC39UJHw4zZtWcFW9KQFy
+ WrQU4PUPX46e65/tb3FyieVNFvIJkSCiWFnO0Xjentf3WmrycFc7w+oxf1yk4GbI3V08h+b+Hc7
+ U
+X-Google-Smtp-Source: AGHT+IGkkmsdSlr6ZjhBH9e3mUKys3ZnYmlQwREoF6745qbELORbri0MgnemF3aNcIwm6I46kiaFDg==
+X-Received: by 2002:a2e:b1d4:0:b0:2fb:522c:7ee2 with SMTP id
+ 38308e7fff4ca-2fd059470c2mr73758181fa.21.1730705540731; 
+ Sun, 03 Nov 2024 23:32:20 -0800 (PST)
+Received: from localhost (111-240-133-9.dynamic-ip.hinet.net. [111.240.133.9])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-720bc3172f4sm6749051b3a.208.2024.11.03.23.32.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Oct 2024 01:07:23 -0700 (PDT)
+ Sun, 03 Nov 2024 23:32:18 -0800 (PST)
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH v20 02/33] libtasn1: import libtasn1-4.19.0
-Date: Mon, 21 Oct 2024 16:06:40 +0800
-Message-ID: <20241021080712.14138-3-glin@suse.com>
+Subject: [PATCH v21 02/33] libtasn1: import libtasn1-4.19.0
+Date: Mon,  4 Nov 2024 15:31:35 +0800
+Message-ID: <20241104073208.8692-3-glin@suse.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20241021080712.14138-1-glin@suse.com>
-References: <20241021080712.14138-1-glin@suse.com>
+In-Reply-To: <20241104073208.8692-1-glin@suse.com>
+References: <20241104073208.8692-1-glin@suse.com>
 MIME-Version: 1.0
 Received-SPF: pass client-ip=2a00:1450:4864:20::234;
  envelope-from=glin@suse.com; helo=mail-lj1-x234.google.com
