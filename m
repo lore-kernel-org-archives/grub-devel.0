@@ -2,69 +2,69 @@ Return-Path: <grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org>
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 52303D111B0
-	for <grub-devel@archiver.kernel.org>; Mon,  4 Nov 2024 07:33:39 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 6E47BD12D7F
+	for <grub-devel@archiver.kernel.org>; Mon, 11 Nov 2024 07:46:10 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1t7ra8-0006SR-Kc; Mon, 04 Nov 2024 02:33:04 -0500
+	id 1tAP74-0004CF-5I; Mon, 11 Nov 2024 02:45:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1t7rZg-0006Fe-7X
- for grub-devel@gnu.org; Mon, 04 Nov 2024 02:32:32 -0500
-Received: from mail-lj1-x234.google.com ([2a00:1450:4864:20::234])
+ (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1tAP72-0004By-SQ
+ for grub-devel@gnu.org; Mon, 11 Nov 2024 02:45:29 -0500
+Received: from mail-lj1-x229.google.com ([2a00:1450:4864:20::229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1t7rZX-0006VU-KI
- for grub-devel@gnu.org; Mon, 04 Nov 2024 02:32:30 -0500
-Received: by mail-lj1-x234.google.com with SMTP id
- 38308e7fff4ca-2fb5740a03bso35083201fa.1
- for <grub-devel@gnu.org>; Sun, 03 Nov 2024 23:32:23 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1tAP6w-0006X6-Fz
+ for grub-devel@gnu.org; Mon, 11 Nov 2024 02:45:28 -0500
+Received: by mail-lj1-x229.google.com with SMTP id
+ 38308e7fff4ca-2fb559b0b00so32862121fa.0
+ for <grub-devel@gnu.org>; Sun, 10 Nov 2024 23:45:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=suse.com; s=google; t=1730705542; x=1731310342; darn=gnu.org;
+ d=suse.com; s=google; t=1731311120; x=1731915920; darn=gnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
  bh=rj36lxhCGqOOL99G79rYIwhbqoEFsZHnhws8Mn/h+pw=;
- b=evC9P24DYwTR4OfynsIZ3we9pvdMa0Bw5Nc4udAChEUazVbIYx3+cKWHL0vja50Mfu
- 0nMLvSuvCdGtQ85R1yN4iNLv9r8NBcSqBwaQ5t6eUaLnVX+9nKUcvmcUy8O7rlaKwIFu
- Nquvl77EE6nE609u2niQ9b0H4McR5oyd3L2RklhC3YiZZrlHAJ64F2zPplulKh7z/nCf
- +0Dw3Ym2pAZdLkHHonRAsLVHMnQXRvT3Mv8z43jYq68q9GHKfVHOGY5KHfMHEwf31glR
- q/CIPplUhGqG23WZZeZGS8pnOt0z6sjE/nlWyk/CXi6YPGRkLs2zIDZsUSQ1Hp3TnL5y
- DNUw==
+ b=QXm4LaAAbD1zmk8M1Z4yFbt2jY4wn1ta+OXYsRyxJLQWoOLZtGOE/VINtk9zxO3Nml
+ 0wwJblkwoGKYNus34wB03EA2Bst6+aHobFQy6NmuufoCSh9QvNSzEMDHgMwmqjgXPjtN
+ td3hWk1TuSVjY2APPtVWwIjKYnIM9XrUo0O15fSx4HrHrvy1ZANQEBvjewIgEmjmIpxG
+ hZwdjKf4IOifNeSDCkbjqMeCreFgFPcQnNvrn7L4+DQ8kelXj8xP2RFe6Ys1K3dOceaY
+ jFfwCBqUM1KX+vD7/+zWFsjenUwUnsdttRyg9qz3537D/eexRwyyzAhT9VRc39bIOOQ+
+ n9kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1730705542; x=1731310342;
+ d=1e100.net; s=20230601; t=1731311120; x=1731915920;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
  bh=rj36lxhCGqOOL99G79rYIwhbqoEFsZHnhws8Mn/h+pw=;
- b=ncl+G90ExVuKi4WXu0MGA5dL12HCCcbrNavA+lN2MM8xxPCWly46+YrLU9jcENO3em
- ppmeobIygGibnq7x6Y5WsgWHfQT5O09cD0FLNWdCvF7V0c3AMjukh3v78DLSaWe9CmCc
- cQ9GPv+Tw++tjB6qKo+vjZNQJO/VKsHsP50xnAWWL+TrcGwpvKdeG80//jiXa84wSJa4
- wwyzT3rIIk8C0ei7qgmKQaje49Qn452TTubfw88+9lB6b+ff3RQP9NAqptROkUICh9qO
- 5KihR0ZY2dxoOihiusRf5Ip9MCZu6PyimGvaF3vl8YKlG9+A3IDQFiukjd4++Lf/1fgF
- nK9g==
-X-Gm-Message-State: AOJu0YxBj4JwySeRRFSFn/f5g140vjHnlk6YC39UJHw4zZtWcFW9KQFy
- WrQU4PUPX46e65/tb3FyieVNFvIJkSCiWFnO0Xjentf3WmrycFc7w+oxf1yk4GbI3V08h+b+Hc7
- U
-X-Google-Smtp-Source: AGHT+IGkkmsdSlr6ZjhBH9e3mUKys3ZnYmlQwREoF6745qbELORbri0MgnemF3aNcIwm6I46kiaFDg==
-X-Received: by 2002:a2e:b1d4:0:b0:2fb:522c:7ee2 with SMTP id
- 38308e7fff4ca-2fd059470c2mr73758181fa.21.1730705540731; 
- Sun, 03 Nov 2024 23:32:20 -0800 (PST)
-Received: from localhost (111-240-133-9.dynamic-ip.hinet.net. [111.240.133.9])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-720bc3172f4sm6749051b3a.208.2024.11.03.23.32.17
+ b=ImswIgq4xdw8oTruAdAsBfHp8daU+UpB376TXI83x+9/es+FNa2rMpZnfOYmVTMzvq
+ Tppwa2OODU+XxsbpCKlPFnYbLd4JaXM+uTZ2dG2wtF+8xU9tMKVamtjmPyUn9/8t4u37
+ eK71qXJXi39tIQ2Fvl8kTyAzfCi/nNo/fIa7PnMUZUWZxq6NvQR3hhsoEfASytAbAOAn
+ YIsc/eXWcv42oek9nbnpGUcbNE1opfO+iiCc2AX2GCqELWYjHH5WukQN4UpcKde9Au4Y
+ 5/AOToPhLskJJYtV5FB9URgr0UgkYOw63PzDOHgUp0Uqi/HRULPJkc5iwIov2SN0hpqJ
+ xyIw==
+X-Gm-Message-State: AOJu0YwmIfHOy1IY/On7stgaaBrb01j5jLq6d2lisT1ccmAWg59kTQ6N
+ XL1Vx0wRyy9SUYFIb0XDRXYgAWiCNOYYFZ8gducm3FHtTYRQzrYX6F0w74zAJOe7ZIFixWEBSwE
+ I
+X-Google-Smtp-Source: AGHT+IFT9e6gzcLNYnuggYk8S7SKITAQ1t8tAxhb7l7AwzkPcYiJvJkkVzaA/bpSTs/KAiWiqprQ6Q==
+X-Received: by 2002:a05:651c:2212:b0:2fb:5ae7:24eb with SMTP id
+ 38308e7fff4ca-2ff20111a49mr50535291fa.4.1731311119366; 
+ Sun, 10 Nov 2024 23:45:19 -0800 (PST)
+Received: from localhost (111-240-136-29.dynamic-ip.hinet.net.
+ [111.240.136.29]) by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-72407860a6bsm8388138b3a.6.2024.11.10.23.45.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 03 Nov 2024 23:32:18 -0800 (PST)
+ Sun, 10 Nov 2024 23:45:17 -0800 (PST)
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH v21 02/33] libtasn1: import libtasn1-4.19.0
-Date: Mon,  4 Nov 2024 15:31:35 +0800
-Message-ID: <20241104073208.8692-3-glin@suse.com>
+Subject: [PATCH v22 02/33] libtasn1: import libtasn1-4.19.0
+Date: Mon, 11 Nov 2024 15:44:36 +0800
+Message-ID: <20241111074508.32285-3-glin@suse.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20241104073208.8692-1-glin@suse.com>
-References: <20241104073208.8692-1-glin@suse.com>
+In-Reply-To: <20241111074508.32285-1-glin@suse.com>
+References: <20241111074508.32285-1-glin@suse.com>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::234;
- envelope-from=glin@suse.com; helo=mail-lj1-x234.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::229;
+ envelope-from=glin@suse.com; helo=mail-lj1-x229.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
