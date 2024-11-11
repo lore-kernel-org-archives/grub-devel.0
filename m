@@ -4,66 +4,65 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1070DD3ABEA
-	for <grub-devel@archiver.kernel.org>; Mon, 11 Nov 2024 18:33:53 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 5A373D3ABEA
+	for <grub-devel@archiver.kernel.org>; Mon, 11 Nov 2024 18:34:07 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tAZEE-0005hS-JO; Mon, 11 Nov 2024 13:33:34 -0500
+	id 1tAZE5-0005W2-LI; Mon, 11 Nov 2024 13:33:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <simonpatp@gmail.com>)
- id 1tAZEC-0005fu-Vy
- for grub-devel@gnu.org; Mon, 11 Nov 2024 13:33:33 -0500
-Received: from mail-lf1-x133.google.com ([2a00:1450:4864:20::133])
+ id 1tAZE0-0005KT-TY
+ for grub-devel@gnu.org; Mon, 11 Nov 2024 13:33:21 -0500
+Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <simonpatp@gmail.com>)
- id 1tAZEB-0007yw-AN
- for grub-devel@gnu.org; Mon, 11 Nov 2024 13:33:32 -0500
-Received: by mail-lf1-x133.google.com with SMTP id
- 2adb3069b0e04-539f6e1f756so5198553e87.0
- for <grub-devel@gnu.org>; Mon, 11 Nov 2024 10:33:30 -0800 (PST)
+ id 1tAZDz-0007y8-4E
+ for grub-devel@gnu.org; Mon, 11 Nov 2024 13:33:20 -0500
+Received: by mail-wr1-x434.google.com with SMTP id
+ ffacd0b85a97d-37d41894a32so2789334f8f.1
+ for <grub-devel@gnu.org>; Mon, 11 Nov 2024 10:33:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1731350010; x=1731954810; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1731349997; x=1731954797; darn=gnu.org;
  h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
  :date:message-id:reply-to;
- bh=0x5phtw0vwePM6zaqFbuLDODzKt7ngC3Y3fDb4Gz/nc=;
- b=lAyvFNxOH8iHT1wRuQS4n1SslPWm35OSKDO4avi9i2HdemFafL+c3E44cmH7YGhdt5
- 744whvyjC77k9ZPeVUXgNE8LIktBS7NFe2fQEVDrao/Tfw2JnIJVLdmnJJeBxXNUPcEM
- fvSdBOMNYCdV0VhKUbc+nkMTqGmNGemnYx+c7e7z5rJq/bf8UAZAS0tNkr0aBb5vm3jB
- h/EBD+khvQ7hsUPkdVIrt/dAdf/DiW0DmRT9WvjqBelo8YN9RRB7q4OazNvb31f1311K
- whqZZ/TJD1KS6mI9Ep2GgiVwVqFL8DayuFxicNusfQOEh77NRZteur5+8WdCvEgTuQhu
- B56w==
+ bh=o5iBfXgWwFzVB0RDne5QEjjq5z/cl1ViOP3po7Lb7eQ=;
+ b=TDZLtpl9a2IDwCAn4kcTSI/45Fy0e5X20xM8LfcPaz8SWdlDvHdXpCYherww29qDeK
+ CTSmKk3S0zwop7d54GtHDYXz/XPXTI2un+uTFaI0Bs49Oi2Tx5PX4Dj37PiAHecRRsJp
+ VaDwIwG5LO1MQRY2x/Di7tHnto0qiYF5Vy8NcmcEWjgNdb9y056K1vyvtKMk7cjQMd4B
+ 3pP/sNMfh2VkdaP00k4UH9NmtIJdAJW6TxF7sq0BSCCtrXJw6KbVDa62xgsZA3PskqFK
+ hvRienUstPYM1IfX6Ls25DRAW7eN/Hm7yns/PK396aZK9kKsMu4Hs0qFQlBg5IzlI0ll
+ eBeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1731350010; x=1731954810;
+ d=1e100.net; s=20230601; t=1731349997; x=1731954797;
  h=to:subject:message-id:date:from:mime-version:x-gm-message-state
  :from:to:cc:subject:date:message-id:reply-to;
- bh=0x5phtw0vwePM6zaqFbuLDODzKt7ngC3Y3fDb4Gz/nc=;
- b=OI8NQzVT2x0fxtQUobEghRkmgA81944Cf6vXVNLCAAmytHdedgsSpFwX2oz+a/OE6J
- PlIfIsq2D3TgqljWOJZjMpBI5eCEKcGMFKYICY1SEYJruLD2AS/zmdbZg5TPesVH4P7L
- sNYkqIHcnWyvCsegmC22AoYyfcCDO1GoWiJUyMuP2aO1rJ+zEovc2BLt3BfeaITltFBU
- bkQZGI2mFlXcwZ45mpKWVWStX9bpxtq6ctkAbCAnfZXXIx/Qeb324J493LOBSA/2Zx3P
- ehttQxlJin0wtS9L7LSEhFlkp3sL3wS6r0F00ORwTpFBppjDa03McIMtunWFQQqAxuES
- AwbA==
-X-Forwarded-Encrypted: i=1;
- AJvYcCX1AFC6qmtf2Q6c7DoDi7O9R/2dTcUvQ9httTj0x6xRPPFb0qEgJzdbhnqg7eEkUjDXBGPV/kqjwEwj@gnu.org
-X-Gm-Message-State: AOJu0YzUwmFU3oYFvWiOFuD8O2i1uh7V8WFDMlgFYeUQY+mfdR6Z/ctn
- tC37/ROetomu/Ty3aTgrX34hqPdujhVi8RXz8BsN8s58GYSsYbeJfoJcKCeuEepJqxdJZxlRo0c
- DoWsyjwlYeLZW3RhqtRv8sSgYNWcpvQcP
-X-Google-Smtp-Source: AGHT+IFEMhSM3Y5931WqHmu8DBOuKyPvSUCtUwHofPq58VwPlSRuTbajhFELAG5df4yBQVU4V8v5FrITggbwQYlHudE=
-X-Received: by 2002:a05:6512:1042:b0:539:e60a:6dd0 with SMTP id
- 2adb3069b0e04-53d862f8170mr6537619e87.51.1731350009441; Mon, 11 Nov 2024
- 10:33:29 -0800 (PST)
+ bh=o5iBfXgWwFzVB0RDne5QEjjq5z/cl1ViOP3po7Lb7eQ=;
+ b=jMzQFtiP2OaWX+T2ZpRiiYfpdrDajCx55aQW9Me+bvNTj3CRRMboNSJJvlw/SMpTZ1
+ nVklaNlIGdvku5yof0dkXPW69D091xFz1FnpCQBSSKORnPlKibPKZBQuaI90LMFiv5Dd
+ YIXY9XOK9AtSd0FED3lXCCECsLKOC3PNjxEprBJx/BWAPgeSpb8YlZsLfoEHR++wsACO
+ sOmE+uteI0lV/Q/KVNFEbMu1AVQuIx+jjqbtOJHbtyTh9Ga44SsWW94PabmnqYZHw0Gm
+ gY7Z51HJguSAgznJ1ARrhz/7oyWfpoEM1xSx4brdSAHKXNp+DDdXt6WaklHsnjgY3DcN
+ pzwg==
+X-Gm-Message-State: AOJu0YwneDhpeDD1KIELUPN3Z/nVZljAsOZv0AfsbbZXYeOlCFFEiwFm
+ Fn1cTqGF9OTPLt0GO9y1eayVx7NY4n7nXDCkpc3A8HcYXFc63boqMXveodfXIT2o1TLVx7LHW04
+ 1BUl4WWrZxqkgjhGNjN8p5nSI7njyfRGq
+X-Google-Smtp-Source: AGHT+IGNsWjPU3AMDCfCcq4a5TvWNh0uiJAGRVMBpWEbw45PzMofiwDlxXjNAhSuvGGLI3ezDAltvriiV5YPNLnzN7I=
+X-Received: by 2002:a05:6000:1546:b0:37d:47eb:b586 with SMTP id
+ ffacd0b85a97d-381f0f40e84mr10608279f8f.4.1731349996688; Mon, 11 Nov 2024
+ 10:33:16 -0800 (PST)
 MIME-Version: 1.0
 From: Patrick Plenefisch <simonpatp@gmail.com>
-Date: Mon, 11 Nov 2024 13:33:18 -0500
-Message-ID: <CAOCpoWdvSJ8MmLq41Q_JjMv8c-3b9N5D8kNVk5s1n+om3gvQbA@mail.gmail.com>
-Subject: [PATCH 2/4 v11] disk/lvm: Remove unused cache_pool
-To: Scottie Shore <scottie.shore@gmail.com>, Daniel Kiper <dkiper@net-space.pl>,
- The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="0000000000004c3a9d0626a756d8"
-Received-SPF: pass client-ip=2a00:1450:4864:20::133;
- envelope-from=simonpatp@gmail.com; helo=mail-lf1-x133.google.com
+Date: Mon, 11 Nov 2024 13:33:05 -0500
+Message-ID: <CAOCpoWdBjcJVw5WnhqqiwYqeyFZhAns2P4h03Cqf-mrSbLmtKA@mail.gmail.com>
+Subject: [PATCH 4/4 v11] lvm: Add support for cachevol lv
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <dkiper@net-space.pl>, 
+ Scottie Shore <scottie.shore@gmail.com>
+Content-Type: multipart/mixed; boundary="0000000000008902440626a755d6"
+Received-SPF: pass client-ip=2a00:1450:4864:20::434;
+ envelope-from=simonpatp@gmail.com; helo=mail-wr1-x434.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -87,124 +86,62 @@ Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---0000000000004c3a9d0626a756d8
+--0000000000008902440626a755d6
 Content-Type: text/plain; charset="UTF-8"
 
-cache_pool is never read or used, remove it
+Mark cachevol lv's as ignored features, which is true
+only if they are configured as "writethrough". This patch
+does not let grub boot from "writeback" cache-enabled lv's
 
 Signed-off-by: Patrick Plenefisch <simonpatp@gmail.com>
 ---
- grub-core/disk/lvm.c | 25 -------------------------
- 1 file changed, 25 deletions(-)
+ grub-core/disk/lvm.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/grub-core/disk/lvm.c b/grub-core/disk/lvm.c
-index 36023279f..286132d74 100644
+index abb5b12ae..02e359827 100644
 --- a/grub-core/disk/lvm.c
 +++ b/grub-core/disk/lvm.c
-@@ -37,7 +37,6 @@ GRUB_MOD_LICENSE ("GPLv3+");
- struct ignored_feature_lv
- {
-   struct grub_diskfilter_lv *lv;
--  char *cache_pool;
-   char *origin;
-   struct ignored_feature_lv *next;
- };
-@@ -127,7 +126,6 @@ grub_lvm_free_ignored_feature_lvs (struct
-ignored_feature_lv *ignored_feature_lv
-     }
-       grub_free (ignored_feature->lv);
-       grub_free (ignored_feature->origin);
--      grub_free (ignored_feature->cache_pool);
-       grub_free (ignored_feature);
-     }
- }
-@@ -844,28 +842,6 @@ grub_lvm_detect (grub_disk_t disk,
-
-               skip_lv = 1;
-
--              p2 = grub_strstr (p, "cache_pool = \"");
--              if (!p2)
--            goto ignored_feature_lv_fail;
--
--              p2 = grub_strchr (p2, '"');
--              if (!p2)
--            goto ignored_feature_lv_fail;
--
--              p3 = ++p2;
--              if (p3 == mda_end)
--            goto ignored_feature_lv_fail;
--              p3 = grub_strchr (p3, '"');
--              if (!p3)
--            goto ignored_feature_lv_fail;
--
--              sz = p3 - p2;
--
--              ignored_feature->cache_pool = grub_malloc (sz + 1);
--              if (!ignored_feature->cache_pool)
--            goto ignored_feature_lv_fail;
--              grub_memcpy (ignored_feature->cache_pool, p2, sz);
--              ignored_feature->cache_pool[sz] = '\0';
-
-               p2 = grub_strstr (p, "origin = \"");
-               if (!p2)
-@@ -898,7 +874,6 @@ grub_lvm_detect (grub_disk_t disk,
-               if (ignored_feature)
+@@ -811,6 +811,8 @@ grub_lvm_detect (grub_disk_t disk,
+            */
+           else if (grub_strncmp (p, "cache\"",
+                    sizeof ("cache\"") - 1) == 0
++                   || grub_strncmp (p, "cache+CACHE_USES_CACHEVOL\"",
++                   sizeof ("cache+CACHE_USES_CACHEVOL\"") - 1) == 0
+                    || grub_strncmp (p, "integrity\"",
+                    sizeof ("integrity\"") - 1) == 0)
              {
-               grub_free (ignored_feature->origin);
--              grub_free (ignored_feature->cache_pool);
-               if (ignored_feature->lv)
-                 {
-                   grub_free (ignored_feature->lv->fullname);
 -- 
 2.39.5
 
---0000000000004c3a9d0626a756d8
+--0000000000008902440626a755d6
 Content-Type: text/x-patch; charset="US-ASCII"; 
-	name="0002-disk-lvm-Remove-unused-cache_pool.patch"
+	name="0004-lvm-Add-support-for-cachevol-lv.patch"
 Content-Disposition: attachment; 
-	filename="0002-disk-lvm-Remove-unused-cache_pool.patch"
+	filename="0004-lvm-Add-support-for-cachevol-lv.patch"
 Content-Transfer-Encoding: base64
-Content-ID: <f_m3dcz3kx0>
-X-Attachment-Id: f_m3dcz3kx0
+Content-ID: <f_m3dctk7i0>
+X-Attachment-Id: f_m3dctk7i0
 
-RnJvbSBkYjkxYTJhMmE1NjVkYzRjYjFkOWU5MDIyMWRmM2VlMjFkZjE4MWIyIE1vbiBTZXAgMTcg
+RnJvbSAwYjI0YzkxZGRkYzNhOGVmMDM5ZmQyN2VhZTdmYmVhNTZjMDVhZWU1IE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBQYXRyaWNrIFBsZW5lZmlzY2ggPHNpbW9ucGF0cEBnbWFpbC5j
-b20+CkRhdGU6IFR1ZSwgMTMgQXVnIDIwMjQgMjA6MTU6MzcgLTA0MDAKU3ViamVjdDogW1BBVENI
-IDIvNF0gZGlzay9sdm06IFJlbW92ZSB1bnVzZWQgY2FjaGVfcG9vbAoKY2FjaGVfcG9vbCBpcyBu
-ZXZlciByZWFkIG9yIHVzZWQsIHJlbW92ZSBpdAoKU2lnbmVkLW9mZi1ieTogUGF0cmljayBQbGVu
-ZWZpc2NoIDxzaW1vbnBhdHBAZ21haWwuY29tPgotLS0KIGdydWItY29yZS9kaXNrL2x2bS5jIHwg
-MjUgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogMSBmaWxlIGNoYW5nZWQsIDI1IGRlbGV0aW9u
-cygtKQoKZGlmZiAtLWdpdCBhL2dydWItY29yZS9kaXNrL2x2bS5jIGIvZ3J1Yi1jb3JlL2Rpc2sv
-bHZtLmMKaW5kZXggMzYwMjMyNzlmLi4yODYxMzJkNzQgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9k
-aXNrL2x2bS5jCisrKyBiL2dydWItY29yZS9kaXNrL2x2bS5jCkBAIC0zNyw3ICszNyw2IEBAIEdS
-VUJfTU9EX0xJQ0VOU0UgKCJHUEx2MysiKTsKIHN0cnVjdCBpZ25vcmVkX2ZlYXR1cmVfbHYKIHsK
-ICAgc3RydWN0IGdydWJfZGlza2ZpbHRlcl9sdiAqbHY7Ci0gIGNoYXIgKmNhY2hlX3Bvb2w7CiAg
-IGNoYXIgKm9yaWdpbjsKICAgc3RydWN0IGlnbm9yZWRfZmVhdHVyZV9sdiAqbmV4dDsKIH07CkBA
-IC0xMjcsNyArMTI2LDYgQEAgZ3J1Yl9sdm1fZnJlZV9pZ25vcmVkX2ZlYXR1cmVfbHZzIChzdHJ1
-Y3QgaWdub3JlZF9mZWF0dXJlX2x2ICppZ25vcmVkX2ZlYXR1cmVfbHYKIAl9CiAgICAgICBncnVi
-X2ZyZWUgKGlnbm9yZWRfZmVhdHVyZS0+bHYpOwogICAgICAgZ3J1Yl9mcmVlIChpZ25vcmVkX2Zl
-YXR1cmUtPm9yaWdpbik7Ci0gICAgICBncnViX2ZyZWUgKGlnbm9yZWRfZmVhdHVyZS0+Y2FjaGVf
-cG9vbCk7CiAgICAgICBncnViX2ZyZWUgKGlnbm9yZWRfZmVhdHVyZSk7CiAgICAgfQogfQpAQCAt
-ODQ0LDI4ICs4NDIsNiBAQCBncnViX2x2bV9kZXRlY3QgKGdydWJfZGlza190IGRpc2ssCiAKIAkJ
-ICAgICAgc2tpcF9sdiA9IDE7CiAKLQkJICAgICAgcDIgPSBncnViX3N0cnN0ciAocCwgImNhY2hl
-X3Bvb2wgPSBcIiIpOwotCQkgICAgICBpZiAoIXAyKQotCQkJZ290byBpZ25vcmVkX2ZlYXR1cmVf
-bHZfZmFpbDsKLQotCQkgICAgICBwMiA9IGdydWJfc3RyY2hyIChwMiwgJyInKTsKLQkJICAgICAg
-aWYgKCFwMikKLQkJCWdvdG8gaWdub3JlZF9mZWF0dXJlX2x2X2ZhaWw7Ci0KLQkJICAgICAgcDMg
-PSArK3AyOwotCQkgICAgICBpZiAocDMgPT0gbWRhX2VuZCkKLQkJCWdvdG8gaWdub3JlZF9mZWF0
-dXJlX2x2X2ZhaWw7Ci0JCSAgICAgIHAzID0gZ3J1Yl9zdHJjaHIgKHAzLCAnIicpOwotCQkgICAg
-ICBpZiAoIXAzKQotCQkJZ290byBpZ25vcmVkX2ZlYXR1cmVfbHZfZmFpbDsKLQotCQkgICAgICBz
-eiA9IHAzIC0gcDI7Ci0KLQkJICAgICAgaWdub3JlZF9mZWF0dXJlLT5jYWNoZV9wb29sID0gZ3J1
-Yl9tYWxsb2MgKHN6ICsgMSk7Ci0JCSAgICAgIGlmICghaWdub3JlZF9mZWF0dXJlLT5jYWNoZV9w
-b29sKQotCQkJZ290byBpZ25vcmVkX2ZlYXR1cmVfbHZfZmFpbDsKLQkJICAgICAgZ3J1Yl9tZW1j
-cHkgKGlnbm9yZWRfZmVhdHVyZS0+Y2FjaGVfcG9vbCwgcDIsIHN6KTsKLQkJICAgICAgaWdub3Jl
-ZF9mZWF0dXJlLT5jYWNoZV9wb29sW3N6XSA9ICdcMCc7CiAKIAkJICAgICAgcDIgPSBncnViX3N0
-cnN0ciAocCwgIm9yaWdpbiA9IFwiIik7CiAJCSAgICAgIGlmICghcDIpCkBAIC04OTgsNyArODc0
-LDYgQEAgZ3J1Yl9sdm1fZGV0ZWN0IChncnViX2Rpc2tfdCBkaXNrLAogCQkgICAgICBpZiAoaWdu
-b3JlZF9mZWF0dXJlKQogCQkJewogCQkJICBncnViX2ZyZWUgKGlnbm9yZWRfZmVhdHVyZS0+b3Jp
-Z2luKTsKLQkJCSAgZ3J1Yl9mcmVlIChpZ25vcmVkX2ZlYXR1cmUtPmNhY2hlX3Bvb2wpOwogCQkJ
-ICBpZiAoaWdub3JlZF9mZWF0dXJlLT5sdikKIAkJCSAgICB7CiAJCQkgICAgICBncnViX2ZyZWUg
-KGlnbm9yZWRfZmVhdHVyZS0+bHYtPmZ1bGxuYW1lKTsKLS0gCjIuMzkuNQoK
---0000000000004c3a9d0626a756d8
+b20+CkRhdGU6IE1vbiwgMTEgTm92IDIwMjQgMTM6MTg6MzkgLTA1MDAKU3ViamVjdDogW1BBVENI
+IDQvNF0gbHZtOiBBZGQgc3VwcG9ydCBmb3IgY2FjaGV2b2wgbHYKCk1hcmsgY2FjaGV2b2wgbHYn
+cyBhcyBpZ25vcmVkIGZlYXR1cmVzLCB3aGljaCBpcyB0cnVlCm9ubHkgaWYgdGhleSBhcmUgY29u
+ZmlndXJlZCBhcyAid3JpdGV0aHJvdWdoIi4gVGhpcyBwYXRjaApkb2VzIG5vdCBsZXQgZ3J1YiBi
+b290IGZyb20gIndyaXRlYmFjayIgY2FjaGUtZW5hYmxlZCBsdidzCgpTaWduZWQtb2ZmLWJ5OiBQ
+YXRyaWNrIFBsZW5lZmlzY2ggPHNpbW9ucGF0cEBnbWFpbC5jb20+Ci0tLQogZ3J1Yi1jb3JlL2Rp
+c2svbHZtLmMgfCAyICsrCiAxIGZpbGUgY2hhbmdlZCwgMiBpbnNlcnRpb25zKCspCgpkaWZmIC0t
+Z2l0IGEvZ3J1Yi1jb3JlL2Rpc2svbHZtLmMgYi9ncnViLWNvcmUvZGlzay9sdm0uYwppbmRleCBh
+YmI1YjEyYWUuLjAyZTM1OTgyNyAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2Rpc2svbHZtLmMKKysr
+IGIvZ3J1Yi1jb3JlL2Rpc2svbHZtLmMKQEAgLTgxMSw2ICs4MTEsOCBAQCBncnViX2x2bV9kZXRl
+Y3QgKGdydWJfZGlza190IGRpc2ssCiAJCSAgICovCiAJCSAgZWxzZSBpZiAoZ3J1Yl9zdHJuY21w
+IChwLCAiY2FjaGVcIiIsCiAJCQkJICAgc2l6ZW9mICgiY2FjaGVcIiIpIC0gMSkgPT0gMAorCQkJ
+CSAgIHx8IGdydWJfc3RybmNtcCAocCwgImNhY2hlK0NBQ0hFX1VTRVNfQ0FDSEVWT0xcIiIsCisJ
+CQkJICAgc2l6ZW9mICgiY2FjaGUrQ0FDSEVfVVNFU19DQUNIRVZPTFwiIikgLSAxKSA9PSAwCiAJ
+CQkJICAgfHwgZ3J1Yl9zdHJuY21wIChwLCAiaW50ZWdyaXR5XCIiLAogCQkJCSAgIHNpemVvZiAo
+ImludGVncml0eVwiIikgLSAxKSA9PSAwKQogCQkgICAgewotLSAKMi4zOS41Cgo=
+--0000000000008902440626a755d6
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -214,5 +151,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---0000000000004c3a9d0626a756d8--
+--0000000000008902440626a755d6--
 
