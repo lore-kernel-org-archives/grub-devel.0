@@ -4,72 +4,75 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 636B0D12D79
-	for <grub-devel@archiver.kernel.org>; Mon, 11 Nov 2024 06:43:05 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 71304D12D7C
+	for <grub-devel@archiver.kernel.org>; Mon, 11 Nov 2024 07:46:10 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tAO7t-0007aL-6x; Mon, 11 Nov 2024 01:42:17 -0500
+	id 1tAP7L-0004Ej-RH; Mon, 11 Nov 2024 02:45:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <duanyayong@bytedance.com>)
- id 1tAO7p-0007WE-Pr
- for grub-devel@gnu.org; Mon, 11 Nov 2024 01:42:14 -0500
-Received: from mail-qv1-xf2b.google.com ([2607:f8b0:4864:20::f2b])
+ (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1tAP7K-0004EV-IJ
+ for grub-devel@gnu.org; Mon, 11 Nov 2024 02:45:46 -0500
+Received: from mail-lf1-x12f.google.com ([2a00:1450:4864:20::12f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <duanyayong@bytedance.com>)
- id 1tAO7m-0000jr-Sk
- for grub-devel@gnu.org; Mon, 11 Nov 2024 01:42:13 -0500
-Received: by mail-qv1-xf2b.google.com with SMTP id
- 6a1803df08f44-6cbce8d830dso30658176d6.1
- for <grub-devel@gnu.org>; Sun, 10 Nov 2024 22:42:10 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1tAP7I-0006Zm-D4
+ for grub-devel@gnu.org; Mon, 11 Nov 2024 02:45:45 -0500
+Received: by mail-lf1-x12f.google.com with SMTP id
+ 2adb3069b0e04-539e59dadebso4916610e87.0
+ for <grub-devel@gnu.org>; Sun, 10 Nov 2024 23:45:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=bytedance.com; s=google; t=1731307329; x=1731912129; darn=gnu.org;
- h=cc:to:subject:message-id:date:mime-version:in-reply-to:references
- :from:from:to:cc:subject:date:message-id:reply-to;
- bh=rXr4KLM9G3TghPph1F1R/lX/5+H2Xm3u14pM9p0wSH4=;
- b=jkd1iHTjoaSSEM55cDuQayXnt8Bvi29s8c28ma6m9xgL6D0xlEf6UfSNtjdJYmAFzl
- hE59D7xBEL5eF94hqoS6VltCdR2Tk0h0eAU40cEdjvKBkArJf/VpFeqkwwQE/W1pfPUp
- Zz2uA+dylqbILsYyT4SudL5mHnd3pYzV7ZSeSzRnyfEWtdDoLOT9rfTsWPSRW8NWDHHz
- PiQiMBKw9h2AQyCy87UT0DhFVitl9OJ9tERclnbOqVWDIDoi07+yHOtwNWdoqnfGxNbq
- D+oVQgCwZ1mM5DWYFxKgL8/IMaijtsWPlfz+dTNv/I7b9oVpTy6jVOpzHYEZ52KvVMp2
- 5STw==
+ d=suse.com; s=google; t=1731311142; x=1731915942; darn=gnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=8zE/SboCiEe1PwTu2AukcVTMBHY5BkePEFIfalvJYoM=;
+ b=M++6WAolW+MdUOFgfMzvCGggc3WcUfg0HV86zq0dHSf/o58W82j8ogJ1877Sxulc7T
+ wclxwARCOuQ2i7fGlC/RqRknRJ5BV6VCSbRhApzrPaRx3lUokiFCqltJcgE8+qaiFxPg
+ xd9MWnJpp35eiHzv1khJSqqUuyf/cvrjrorVQMUzEmyzsdPKVs05JAm7nUuAQW5QW61m
+ T5065E4W1dO4Fv57G4fXOKg5IavbT8QnQJGrEkGL3FSDrXF95tBvQsOI+6nHeV6HWvnA
+ /pIXu1zYbaxopQNYaXGtnoBlvbJf1M7e8fKxEdzQjLsbmVXi8XT3baksDDGL/1hE5zhO
+ uTlA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1731307329; x=1731912129;
- h=cc:to:subject:message-id:date:mime-version:in-reply-to:references
- :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=rXr4KLM9G3TghPph1F1R/lX/5+H2Xm3u14pM9p0wSH4=;
- b=Mq748K5JnGUrNjZX3HdGj8+DPk+DkTgd3HX6sWj0k1JS92yc35mj7G0tHfTVRpr861
- 04Mco1xD2M1t5hErEbcazLkf7ARqCSlMgp+MrYpBXQRNrbWY3+uCkcecQLiG5Om7w9Fp
- GlgBvvW33xkzAuuxaHMgKYW7YPGgMEpmzYJAgfGoPxeD1N1OH+dZ03p5uNmFHO+IlSaS
- HjILMMVMlEqFsG92SbFo4CKVfqIfX7XHPUCtiNPtbu5c6sq/0tquzmpPIbXBNON3eW2B
- dXpW7jo2pYcNQVU5X2oIldp2+Ct4rEkv6LqCvxuWl0g3m3tsl5owoRyzlnfqVQaYUsfX
- R+cQ==
-X-Gm-Message-State: AOJu0YyAY5jGGhVCy5vPMKSEHlI1Bp2VZGXdnu2zQ2OaMOu1/+ldRtDs
- KRtJyI0JGOxmq7T8gXG5u5Njhy/0Z6S9kt3yGC8QPD0mjzPOTZGxBRGMqClguypl0Zw+8ojwkg0
- T4cfjoTKIyWnmHW7hS/mS40c9cyg6CK78E4Vkrg==
-X-Google-Smtp-Source: AGHT+IFPwUzOHk/AQy7tFlLB/kA0OxP3OsYrOY+l+30fiXP/o3Jcy+PFM8Wo7l+78lynw42J4A/0DH9luVmxEOp5dro=
-X-Received: by 2002:a05:6214:450a:b0:6cb:7de8:feb9 with SMTP id
- 6a1803df08f44-6d39e1a6ec8mr175973376d6.34.1731307329479; Sun, 10 Nov 2024
- 22:42:09 -0800 (PST)
-Received: from 44278815321 named unknown by gmailapi.google.com with HTTPREST; 
- Sun, 10 Nov 2024 22:42:08 -0800
-References: <CAOfAXCH8uK0m_4dDnbhrWGkG6RmtmTaLkCq4W0ZWpurcKk+3zA@mail.gmail.com>
- <20241108121643.692638b8@crass-HP-ZBook-15-G2>
-In-Reply-To: <20241108121643.692638b8@crass-HP-ZBook-15-G2>
-Mime-Version: 1.0
-Date: Sun, 10 Nov 2024 22:42:08 -0800
-Message-ID: <CAOfAXCHFh7V_2-K16vT0+mzjR5KnJd9MXQMn5mWCQegJGJ0ekA@mail.gmail.com>
-Subject: Re: [External] Re: grub menu gets stuck issue report and fix patch
- merge request
-To: development@efficientek.com
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f2b;
- envelope-from=duanyayong@bytedance.com; helo=mail-qv1-xf2b.google.com
+ d=1e100.net; s=20230601; t=1731311142; x=1731915942;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=8zE/SboCiEe1PwTu2AukcVTMBHY5BkePEFIfalvJYoM=;
+ b=avHj3fHof0TAGBhPnfrKc8xypO5uFjtYN7n2Y3sR3lHcON48fZeBJ9UJZ0Xa2Ev8o9
+ IXPYHxIDJQF10Gep+ZwlbGd3eM5Hc1jKtYwlfi4iNSNM6UBEc3TZKBZSCp6gO6eOWaM0
+ +qSep8i4sLhXnk1UG2RuBLZOVF/H2CbVkEHWX+opub4uQHCI7VxdJHS/4+Ozbo0HdsIN
+ THpioXQc4I/vaNqOjTRsmO4ZRSQBowc6Gdi4FfDkTHEUQOIoK9PSbPedBuZaonEK9q7U
+ jSyDPXSVEV1H1LxZpttSzorkd5lmUl+I+aSE/x7UKGyWd5dhs8Kyl6O8IULZZmTrK/Ib
+ pXBQ==
+X-Gm-Message-State: AOJu0YzCjteU9aFJ68eBlCSiW39JeUvYgJZ1L2obU5yWvg34FJUoGZZp
+ Mfw6MrmVop1gEDNGXDt41+dNorR6ZMvJvB+WmmrocOglz7Lk4WBIHStA0j1CMVKX18ZTv1wkiNJ
+ A
+X-Google-Smtp-Source: AGHT+IFT3oMWQ4PeaHtnijeIu47qsfQptSeqGVwYmscbWdqihgP1DvcperIrBtnw8JcQ/nWVYUCGAA==
+X-Received: by 2002:a05:6512:3d19:b0:539:eb2f:a026 with SMTP id
+ 2adb3069b0e04-53d862cb488mr4957349e87.33.1731311142513; 
+ Sun, 10 Nov 2024 23:45:42 -0800 (PST)
+Received: from localhost (111-240-136-29.dynamic-ip.hinet.net.
+ [111.240.136.29]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-2e99a4f9796sm10008614a91.4.2024.11.10.23.45.41
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 10 Nov 2024 23:45:42 -0800 (PST)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: [PATCH v22 10/33] asn1_test: rename the main functions to the test
+ names
+Date: Mon, 11 Nov 2024 15:44:44 +0800
+Message-ID: <20241111074508.32285-11-glin@suse.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20241111074508.32285-1-glin@suse.com>
+References: <20241111074508.32285-1-glin@suse.com>
+MIME-Version: 1.0
+Received-SPF: pass client-ip=2a00:1450:4864:20::12f;
+ envelope-from=glin@suse.com; helo=mail-lf1-x12f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -84,243 +87,114 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: =?utf-8?b?5q615Lqa5YuHIHZpYSBHcnViLWRldmVs?= <grub-devel@gnu.org>
+From: Gary Lin via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: =?UTF-8?B?5q615Lqa5YuH?= <duanyayong@bytedance.com>,
- grub-devel <grub-devel@gnu.org>,
- =?UTF-8?B?5L2Y5byA6ZSQ?= <shekairui@bytedance.com>,
- =?UTF-8?B?6IOh5pil5Y2O?= <huchunhua.435@bytedance.com>,
- =?UTF-8?B?546L5by6?= <wangqiang.wq.frank@bytedance.com>,
- Li Yongqiang <liyongqiang@huaqin.com>,
- "sunming@huaqin.com" <sunming@huaqin.com>, dkiper <dkiper@net-space.pl>
-Content-Type: multipart/mixed; boundary="===============7569024713427518589=="
+Cc: Gary Lin <glin@suse.com>, Daniel Kiper <daniel.kiper@oracle.com>,
+ Hernan Gatta <hegatta@linux.microsoft.com>, Daniel Axtens <dja@axtens.net>,
+ shkhisti@microsoft.com, jaskaran.khurana@microsoft.com,
+ christopher.co@microsoft.com, daniel.mihai@microsoft.com, jaredz@redhat.com,
+ development@efficientek.com, jejb@linux.ibm.com, mchang@suse.com,
+ patrick.colp@oracle.com, Stefan Berger <stefanb@linux.ibm.com>,
+ Vladimir Serbinenko <phcoder@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============7569024713427518589==
-Content-Type: multipart/alternative; boundary="0000000000005efc0c06269d660a"
-
---0000000000005efc0c06269d660a
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Hi Glenn,
-
-Thanks very much for your tips. We already re-sent the patch by `git
-send-mail` with theme "*[PATCH] BugFix: grub menu gets stuck due to
-unreliable rdtsc instruction*" and cc @Daniel to get his attention to this
-patch.
-Waiting for your feedback.
-
--------------------------------------------------------------------
-Best Regards,
-Yayong Duan
-T2B 3F, Tik Yin New Jiangwan Plaza, Yangpu District, Shanghai, China
--------------------------------------------------------------------
-From: "Glenn Washburn"<development@efficientek.com>
-Date: Sat, Nov 9, 2024, 02:17
-Subject: [External] Re: grub menu gets stuck issue report and fix patch
-merge request
-To: "=E6=AE=B5=E4=BA=9A=E5=8B=87 via Grub-devel"<grub-devel@gnu.org>
-Cc: "=E6=AE=B5=E4=BA=9A=E5=8B=87"<duanyayong@bytedance.com>, "=E4=BD=98=E5=
-=BC=80=E9=94=90"<shekairui@bytedance.com>, "=E8=83=A1=E6=98=A5=E5=8D=8E"<
-huchunhua.435@bytedance.com>, "=E7=8E=8B=E5=BC=BA"<wangqiang.wq.frank@byted=
-ance.com>, "
-liyongqiang@huaqin.com"<liyongqiang@huaqin.com>, "sunming@huaqin.com"<
-sunming@huaqin.com>
-Hi =E6=AE=B5=E4=BA=9A=E5=8B=87,
-
-I think you will get more of a response if you use git-send to send
-this patch inline (not attached), and to CC Daniel (Daniel Kiper
-<dkiper@net-space.pl>). And do periodically check back in. I have the
-feeling that Daniel is overwhelmed with some large patch sets and may
-take some time to get to this.
-
-Glenn
-
-On Thu, 26 Sep 2024 03:11:04 -0500
-=E6=AE=B5=E4=BA=9A=E5=8B=87 via Grub-devel <grub-devel@gnu.org> wrote:
-
-> Hi All,
->
-> *We are working on Debian 10 OS version and Intel Xeon-2775TE HW model
-> platform. We found a grub issue that grub menu will be stuck with a 1/200
-> ratio in AC power on/off stress test. After multiple validation and we
-> co-worked with Intel, we found the root cause is unreliable "rdtsc"
-> instruction usage. *
->
-> *And I already raised a bug with url:
-> **https://savannah.gnu.org/bugs/index.php?66257
-> <https://savannah.gnu.org/bugs/index.php?66257>** and attached related
-fix
-> patch both to bug ticket and this mail's attachment. In patch, I did a
-> detailed explanation and some information from Intel's expert. We are
-eager
-> to merge this fix with grub so that all GNU grub users will meet this
-issue
-> any more.*
-> *If there is any problem, please let us know by mail or bug ticket.*
-> *We are all looking forward to your feedback!*
->
-> -------------------------------------------------------------------
-> Best Regards,
-> Will Duan
-> Shanghai Yangpu District DouYin New Jiangwan Square T2B 3F
-> -------------------------------------------------------------------
-
---0000000000005efc0c06269d660a
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<html><head></head><body><div id=3D"editor_version_7.26.0_DSuERb8t" style=
-=3D"word-break:break-word"><div style=3D"margin-top:4px;margin-bottom:4px;l=
-ine-height:1.6"><div dir=3D"auto" style=3D"font-size:14px">Hi Glenn,</div><=
-/div><div style=3D"margin-top:4px;margin-bottom:4px;line-height:1.6"><div d=
-ir=3D"auto" style=3D"font-size:14px"><br></div></div><div style=3D"margin-t=
-op:4px;margin-bottom:4px;line-height:1.6"><div dir=3D"auto" style=3D"font-s=
-ize:14px">Thanks very much for your tips. We already re-sent the patch by `=
-git send-mail` with theme &quot;<b>[PATCH] BugFix: grub menu gets stuck due=
- to unreliable rdtsc instruction</b>&quot; and cc @Daniel to get his attent=
-ion to this patch.</div></div><div style=3D"margin-top:4px;margin-bottom:4p=
-x;line-height:1.6"><div dir=3D"auto" style=3D"font-size:14px">Waiting for y=
-our feedback.</div></div><div style=3D"margin-top:4px;margin-bottom:4px;lin=
-e-height:1.6"><div dir=3D"auto" style=3D"font-size:14px"><br></div></div><d=
-iv style=3D"margin-top:4px;margin-bottom:4px;line-height:1.6"><div dir=3D"a=
-uto" style=3D"font-size:14px"><span style=3D"font-size:14px"><span style=3D=
-"font-family:arial,helvetica,sans-serif"><span style=3D"color:rgb(31,35,41)=
-">-------------------------------------------------------------------</span=
-></span></span><span style=3D"font-size:14px"><span>=C2=A0<wbr></span></spa=
-n></div></div><div style=3D"margin-top:4px;margin-bottom:4px;line-height:1.=
-6"><div dir=3D"auto" style=3D"font-size:14px"><span style=3D"font-size:14px=
-"><span style=3D"font-family:arial,helvetica,sans-serif"><span style=3D"col=
-or:rgb(31,35,41)">Best Regards,</span></span></span><span style=3D"font-siz=
-e:14px"><span>=C2=A0<wbr></span></span></div></div><div style=3D"margin-top=
-:4px;margin-bottom:4px;line-height:1.6"><div dir=3D"auto" style=3D"font-siz=
-e:14px"><span style=3D"font-size:14px"><span style=3D"font-family:arial,hel=
-vetica,sans-serif"><span style=3D"color:rgb(31,35,41)">Yayong Duan</span></=
-span></span></div></div><div style=3D"margin-top:4px;margin-bottom:4px;line=
--height:1.6"><div dir=3D"auto" style=3D"font-size:14px"><span style=3D"font=
--size:14px"><span style=3D"font-family:arial,helvetica,sans-serif"><span st=
-yle=3D"color:rgb(31,35,41)">T2B 3F, Tik Yin New Jiangwan Plaza, Yangpu Dist=
-rict, Shanghai, China</span></span></span></div></div><div style=3D"margin-=
-top:4px;margin-bottom:4px;line-height:1.6"><div dir=3D"auto" style=3D"font-=
-size:14px"><span style=3D"font-size:14px"><span style=3D"font-family:arial,=
-helvetica,sans-serif"><span style=3D"color:rgb(31,35,41)">-----------------=
---------------------------------------------------</span></span></span><spa=
-n style=3D"font-size:14px"><span>=C2=A0<wbr></span></span></div></div></div=
-><div class=3D"history-quote-wrapper" id=3D"lark-mail-quote-173130725"><div=
-><div id=3D"lark-mail-quote-173130707" class=3D"history-quote-wrapper"><div=
- class=3D"adit-html-block adit-html-block--collapsed" style=3D"border-left:=
-none;padding-left:0px"><div><div style=3D"padding:12px;background:rgb(245,2=
-46,247);color:rgb(31,35,41);border-radius:4px;margin-top:24px;margin-bottom=
-:12px" id=3D"lark-mail-meta-sbpepqdgc" class=3D"adit-html-block__attr histo=
-ry-quote-meta-wrapper history-quote-gap-tag"><div id=3D"lark-mail-quote-292=
-fa483c0c35c0605c494fab1412d07"><div style=3D"word-break:break-word"><div cl=
-ass=3D"lme-line-signal" style=3D""><span style=3D"white-space:nowrap">From:=
- </span> <span style=3D"white-space:nowrap">&quot;Glenn Washburn&quot;&lt;<=
-a href=3D"mailto:development@efficientek.com" style=3D"white-space:pre-wrap=
-;word-break:break-word;text-decoration:none;color:inherit" class=3D"quote-h=
-ead-meta-mailto">development@efficientek.com</a>&gt;</span></div><div class=
-=3D"lme-line-signal" style=3D""><span style=3D"white-space:nowrap">Date: </=
-span> Sat, Nov 9, 2024, 02:17</div><div class=3D"lme-line-signal" style=3D"=
-"><span style=3D"white-space:nowrap">Subject: </span> [External] Re: grub m=
-enu gets stuck issue report and fix patch merge request</div><div class=3D"=
-lme-line-signal" style=3D""><span style=3D"white-space:nowrap">To: </span> =
-<span style=3D"white-space:nowrap">&quot;=E6=AE=B5=E4=BA=9A=E5=8B=87 via Gr=
-ub-devel&quot;&lt;<a href=3D"mailto:grub-devel@gnu.org" style=3D"white-spac=
-e:pre-wrap;word-break:break-word;text-decoration:none;color:inherit" class=
-=3D"quote-head-meta-mailto">grub-devel@gnu.org</a>&gt;</span></div><div cla=
-ss=3D"lme-line-signal" style=3D""><span style=3D"white-space:nowrap">Cc: </=
-span> <span style=3D"white-space:nowrap">&quot;=E6=AE=B5=E4=BA=9A=E5=8B=87&=
-quot;&lt;<a href=3D"mailto:duanyayong@bytedance.com" style=3D"white-space:p=
-re-wrap;word-break:break-word;text-decoration:none;color:inherit" class=3D"=
-quote-head-meta-mailto">duanyayong@bytedance.com</a>&gt;</span>, <span styl=
-e=3D"white-space:nowrap">&quot;=E4=BD=98=E5=BC=80=E9=94=90&quot;&lt;<a href=
-=3D"mailto:shekairui@bytedance.com" style=3D"white-space:pre-wrap;word-brea=
-k:break-word;text-decoration:none;color:inherit" class=3D"quote-head-meta-m=
-ailto">shekairui@bytedance.com</a>&gt;</span>, <span style=3D"white-space:n=
-owrap">&quot;=E8=83=A1=E6=98=A5=E5=8D=8E&quot;&lt;<a href=3D"mailto:huchunh=
-ua.435@bytedance.com" style=3D"white-space:pre-wrap;word-break:break-word;t=
-ext-decoration:none;color:inherit" class=3D"quote-head-meta-mailto">huchunh=
-ua.435@bytedance.com</a>&gt;</span>, <span style=3D"white-space:nowrap">&qu=
-ot;=E7=8E=8B=E5=BC=BA&quot;&lt;<a href=3D"mailto:wangqiang.wq.frank@bytedan=
-ce.com" style=3D"white-space:pre-wrap;word-break:break-word;text-decoration=
-:none;color:inherit" class=3D"quote-head-meta-mailto">wangqiang.wq.frank@by=
-tedance.com</a>&gt;</span>, <span style=3D"white-space:nowrap"><span>&quot;=
-<a href=3D"mailto:liyongqiang@huaqin.com" target=3D"_blank">liyongqiang@hua=
-qin.com</a>&quot;&lt;</span><a href=3D"mailto:liyongqiang@huaqin.com" style=
-=3D"white-space:pre-wrap;word-break:break-word;text-decoration:none;color:i=
-nherit" class=3D"quote-head-meta-mailto">liyongqiang@huaqin.com</a>&gt;</sp=
-an>, <span style=3D"white-space:nowrap"><span>&quot;<a href=3D"mailto:sunmi=
-ng@huaqin.com" target=3D"_blank">sunming@huaqin.com</a>&quot;&lt;</span><a =
-href=3D"mailto:sunming@huaqin.com" style=3D"white-space:pre-wrap;word-break=
-:break-word;text-decoration:none;color:inherit" class=3D"quote-head-meta-ma=
-ilto">sunming@huaqin.com</a>&gt;</span></div></div></div></div><div><div cl=
-ass=3D"lme-line-signal">Hi =E6=AE=B5=E4=BA=9A=E5=8B=87,
-<br>
-<br>I think you will get more of a response if you use git-send to send
-<br>this patch inline (not attached), and to CC Daniel (Daniel Kiper
-<br><span>&lt;<a href=3D"mailto:dkiper@net-space.pl" target=3D"_blank">dkip=
-er@net-space.pl</a>&gt;). And do periodically check back in. I have the
-</span><br>feeling that Daniel is overwhelmed with some large patch sets an=
-d may
-<br>take some time to get to this.
-<br>
-<br>Glenn
-<br>
-<br>On Thu, 26 Sep 2024 03:11:04 -0500
-<br><span>=E6=AE=B5=E4=BA=9A=E5=8B=87 via Grub-devel &lt;<a href=3D"mailto:=
-grub-devel@gnu.org" target=3D"_blank">grub-devel@gnu.org</a>&gt; wrote:
-</span><br>
-<br>&gt; Hi All,
-<br>&gt;=20
-<br>&gt; *We are working on Debian 10 OS version and Intel Xeon-2775TE HW m=
-odel
-<br>&gt; platform. We found a grub issue that grub menu will be stuck with =
-a 1/200
-<br>&gt; ratio in AC power on/off stress test. After multiple validation an=
-d we
-<br>&gt; co-worked with Intel, we found the root cause is unreliable &quot;=
-rdtsc&quot;
-<br>&gt; instruction usage. *
-<br>&gt;=20
-<br>&gt; *And I already raised a bug with url:
-<br><span>&gt; **<a href=3D"https://savannah.gnu.org/bugs/index.php?66257" =
-target=3D"_blank">https://savannah.gnu.org/bugs/index.php?66257</a>
-</span><br><span>&gt; &lt;<a href=3D"https://savannah.gnu.org/bugs/index.ph=
-p?66257" target=3D"_blank">https://savannah.gnu.org/bugs/index.php?66257</a=
->&gt;** and attached related fix
-</span><br>&gt; patch both to bug ticket and this mail&#39;s attachment. In=
- patch, I did a
-<br>&gt; detailed explanation and some information from Intel&#39;s expert.=
- We are eager
-<br>&gt; to merge this fix with grub so that all GNU grub users will meet t=
-his issue
-<br>&gt; any more.*
-<br>&gt; *If there is any problem, please let us know by mail or bug ticket=
-.*
-<br>&gt; *We are all looking forward to your feedback!*
-<br>&gt;=20
-<br>&gt; ------------------------------------------------------------------=
--
-<br>&gt; Best Regards,
-<br>&gt; Will Duan
-<br>&gt; Shanghai Yangpu District DouYin New Jiangwan Square T2B 3F
-<br>&gt; ------------------------------------------------------------------=
--<br></div></div></div></div></div></div></div></body></html>
-
---0000000000005efc0c06269d660a--
-
-
---===============7569024713427518589==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============7569024713427518589==--
-
+VGhpcyBjb21taXQgY2hhbmdlcyB0aGUgbWFpbiBmdW5jdGlvbnMgaW4gdGhlIHRlc3RjYXNlcyB0
+byB0aGUgdGVzdApuYW1lcyBzbyB0aGF0IHRoZSByZWFsICdtYWluJyB0ZXN0IGZ1bmN0aW9uIGNh
+biBpbnZva2VzIHRoZW0uCgpTaWduZWQtb2ZmLWJ5OiBEYW5pZWwgQXh0ZW5zIDxkamFAYXh0ZW5z
+Lm5ldD4KU2lnbmVkLW9mZi1ieTogR2FyeSBMaW4gPGdsaW5Ac3VzZS5jb20+ClJldmlld2VkLWJ5
+OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFjbGUuY29tPgotLS0KIC4uLi10aGUtbWFp
+bi1mdW5jdGlvbnMtdG8tdGhlLXRlc3QtbmFtZS5wYXRjaCB8IDEyOSArKysrKysrKysrKysrKysr
+KysKIDEgZmlsZSBjaGFuZ2VkLCAxMjkgaW5zZXJ0aW9ucygrKQogY3JlYXRlIG1vZGUgMTAwNjQ0
+IGdydWItY29yZS9saWIvbGlidGFzbjEtcGF0Y2hlcy8wMDA4LWFzbjFfdGVzdC1yZW5hbWUtdGhl
+LW1haW4tZnVuY3Rpb25zLXRvLXRoZS10ZXN0LW5hbWUucGF0Y2gKCmRpZmYgLS1naXQgYS9ncnVi
+LWNvcmUvbGliL2xpYnRhc24xLXBhdGNoZXMvMDAwOC1hc24xX3Rlc3QtcmVuYW1lLXRoZS1tYWlu
+LWZ1bmN0aW9ucy10by10aGUtdGVzdC1uYW1lLnBhdGNoIGIvZ3J1Yi1jb3JlL2xpYi9saWJ0YXNu
+MS1wYXRjaGVzLzAwMDgtYXNuMV90ZXN0LXJlbmFtZS10aGUtbWFpbi1mdW5jdGlvbnMtdG8tdGhl
+LXRlc3QtbmFtZS5wYXRjaApuZXcgZmlsZSBtb2RlIDEwMDY0NAppbmRleCAwMDAwMDAwMDAuLmJk
+MzRiNDdmOAotLS0gL2Rldi9udWxsCisrKyBiL2dydWItY29yZS9saWIvbGlidGFzbjEtcGF0Y2hl
+cy8wMDA4LWFzbjFfdGVzdC1yZW5hbWUtdGhlLW1haW4tZnVuY3Rpb25zLXRvLXRoZS10ZXN0LW5h
+bWUucGF0Y2gKQEAgLTAsMCArMSwxMjkgQEAKK0Zyb20gYzBmMzliOWVhZTc0NWEzNmM0NGZjMGRm
+YTEwNjY3NTQwNWVhMTU0ZiBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb206IEdhcnkgTGlu
+IDxnbGluQHN1c2UuY29tPgorRGF0ZTogRnJpLCAxNiBBdWcgMjAyNCAxNDoxODo0NCArMDgwMAor
+U3ViamVjdDogW1BBVENIIDA4LzEzXSBhc24xX3Rlc3Q6IHJlbmFtZSB0aGUgbWFpbiBmdW5jdGlv
+bnMgdG8gdGhlIHRlc3QgbmFtZXMKKworVGhpcyBjb21taXQgY2hhbmdlcyB0aGUgbWFpbiBmdW5j
+dGlvbnMgaW4gdGhlIHRlc3RjYXNlcyB0byB0aGUgdGVzdAorbmFtZXMgc28gdGhhdCB0aGUgcmVh
+bCAnbWFpbicgdGVzdCBmdW5jdGlvbiBjYW4gaW52b2tlcyB0aGVtLgorCitTaWduZWQtb2ZmLWJ5
+OiBEYW5pZWwgQXh0ZW5zIDxkamFAYXh0ZW5zLm5ldD4KK1NpZ25lZC1vZmYtYnk6IEdhcnkgTGlu
+IDxnbGluQHN1c2UuY29tPgorUmV2aWV3ZWQtYnk6IERhbmllbCBLaXBlciA8ZGFuaWVsLmtpcGVy
+QG9yYWNsZS5jb20+CistLS0KKyBncnViLWNvcmUvdGVzdHMvYXNuMS90ZXN0cy9DVkUtMjAxOC0x
+MDAwNjU0LmMgICB8IDIgKy0KKyBncnViLWNvcmUvdGVzdHMvYXNuMS90ZXN0cy9UZXN0X292ZXJm
+bG93LmMgICAgICB8IDIgKy0KKyBncnViLWNvcmUvdGVzdHMvYXNuMS90ZXN0cy9UZXN0X3NpbXBs
+ZS5jICAgICAgICB8IDIgKy0KKyBncnViLWNvcmUvdGVzdHMvYXNuMS90ZXN0cy9UZXN0X3N0cmlu
+Z3MuYyAgICAgICB8IDIgKy0KKyBncnViLWNvcmUvdGVzdHMvYXNuMS90ZXN0cy9vYmplY3QtaWQt
+ZGVjb2RpbmcuYyB8IDIgKy0KKyBncnViLWNvcmUvdGVzdHMvYXNuMS90ZXN0cy9vYmplY3QtaWQt
+ZW5jb2RpbmcuYyB8IDIgKy0KKyBncnViLWNvcmUvdGVzdHMvYXNuMS90ZXN0cy9vY3RldC1zdHJp
+bmcuYyAgICAgICB8IDIgKy0KKyBncnViLWNvcmUvdGVzdHMvYXNuMS90ZXN0cy9yZXByb2R1Y2Vy
+cy5jICAgICAgICB8IDIgKy0KKyA4IGZpbGVzIGNoYW5nZWQsIDggaW5zZXJ0aW9ucygrKSwgOCBk
+ZWxldGlvbnMoLSkKKworZGlmZiAtLWdpdCBhL2dydWItY29yZS90ZXN0cy9hc24xL3Rlc3RzL0NW
+RS0yMDE4LTEwMDA2NTQuYyBiL2dydWItY29yZS90ZXN0cy9hc24xL3Rlc3RzL0NWRS0yMDE4LTEw
+MDA2NTQuYworaW5kZXggOThjMmE4YjhjLi5hOTM1YWI1NDEgMTAwNjQ0CistLS0gYS9ncnViLWNv
+cmUvdGVzdHMvYXNuMS90ZXN0cy9DVkUtMjAxOC0xMDAwNjU0LmMKKysrKyBiL2dydWItY29yZS90
+ZXN0cy9hc24xL3Rlc3RzL0NWRS0yMDE4LTEwMDA2NTQuYworQEAgLTI3LDcgKzI3LDcgQEAKKyAj
+aW5jbHVkZSAiQ1ZFLTIwMTgtMTAwMDY1NC0yX2FzbjFfdGFiLmgiCisgCisgaW50CistbWFpbiAo
+aW50IGFyZ2MsIGNoYXIgKmFyZ3ZbXSkKKyt0ZXN0X0NWRV8yMDE4XzEwMDA2NTQgKHZvaWQpCisg
+eworICAgaW50IHJlc3VsdCwgdmVyYm9zZSA9IDA7CisgICBhc24xX25vZGUgZGVmaW5pdGlvbnMg
+PSBOVUxMOworZGlmZiAtLWdpdCBhL2dydWItY29yZS90ZXN0cy9hc24xL3Rlc3RzL1Rlc3Rfb3Zl
+cmZsb3cuYyBiL2dydWItY29yZS90ZXN0cy9hc24xL3Rlc3RzL1Rlc3Rfb3ZlcmZsb3cuYworaW5k
+ZXggNzNlOWQ4YzY4Li5iYzI4ZDA4MjYgMTAwNjQ0CistLS0gYS9ncnViLWNvcmUvdGVzdHMvYXNu
+MS90ZXN0cy9UZXN0X292ZXJmbG93LmMKKysrKyBiL2dydWItY29yZS90ZXN0cy9hc24xL3Rlc3Rz
+L1Rlc3Rfb3ZlcmZsb3cuYworQEAgLTIzLDcgKzIzLDcgQEAKKyAjaW5jbHVkZSAiYXNuMV90ZXN0
+LmgiCisgCisgaW50CistbWFpbiAoaW50IGFyZ2MsIGNoYXIgKiphcmd2KQorK3Rlc3Rfb3ZlcmZs
+b3cgKHZvaWQpCisgeworICAgLyogVGVzdCB0aGF0IHZhbHVlcyBsYXJnZXIgdGhhbiBsb25nIGFy
+ZSByZWplY3RlZC4gIFRoaXMgaGFzIHdvcmtlZAorICAgICAgZmluZSB3aXRoIGFsbCB2ZXJzaW9u
+cyBvZiBsaWJ0YXNuMS4gKi8KK2RpZmYgLS1naXQgYS9ncnViLWNvcmUvdGVzdHMvYXNuMS90ZXN0
+cy9UZXN0X3NpbXBsZS5jIGIvZ3J1Yi1jb3JlL3Rlc3RzL2FzbjEvdGVzdHMvVGVzdF9zaW1wbGUu
+YworaW5kZXggM2FhOGNlMjFiLi4xMjk5M2JmYmEgMTAwNjQ0CistLS0gYS9ncnViLWNvcmUvdGVz
+dHMvYXNuMS90ZXN0cy9UZXN0X3NpbXBsZS5jCisrKysgYi9ncnViLWNvcmUvdGVzdHMvYXNuMS90
+ZXN0cy9UZXN0X3NpbXBsZS5jCitAQCAtNzMsNyArNzMsNyBAQCBzdGF0aWMgY29uc3Qgc3RydWN0
+IHR2IHR2W10gPSB7CisgfTsKKyAKKyBpbnQKKy1tYWluIChpbnQgYXJnYywgY2hhciAqYXJndltd
+KQorK3Rlc3Rfc2ltcGxlICh2b2lkKQorIHsKKyAgIGludCByZXN1bHQ7CisgICB1bnNpZ25lZCBj
+aGFyIGRlclsxMDBdOworZGlmZiAtLWdpdCBhL2dydWItY29yZS90ZXN0cy9hc24xL3Rlc3RzL1Rl
+c3Rfc3RyaW5ncy5jIGIvZ3J1Yi1jb3JlL3Rlc3RzL2FzbjEvdGVzdHMvVGVzdF9zdHJpbmdzLmMK
+K2luZGV4IGM0OTIyOWFmOS4uMjUzOGYyNTU4IDEwMDY0NAorLS0tIGEvZ3J1Yi1jb3JlL3Rlc3Rz
+L2FzbjEvdGVzdHMvVGVzdF9zdHJpbmdzLmMKKysrKyBiL2dydWItY29yZS90ZXN0cy9hc24xL3Rl
+c3RzL1Rlc3Rfc3RyaW5ncy5jCitAQCAtNzAsNyArNzAsNyBAQCBzdGF0aWMgY29uc3Qgc3RydWN0
+IHR2IGJlcltdID0geworIH07CisgCisgaW50CistbWFpbiAoaW50IGFyZ2MsIGNoYXIgKmFyZ3Zb
+XSkKKyt0ZXN0X3N0cmluZ3MgKHZvaWQpCisgeworICAgaW50IHJldDsKKyAgIHVuc2lnbmVkIGNo
+YXIgdGxbQVNOMV9NQVhfVExfU0laRV07CitkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL3Rlc3RzL2Fz
+bjEvdGVzdHMvb2JqZWN0LWlkLWRlY29kaW5nLmMgYi9ncnViLWNvcmUvdGVzdHMvYXNuMS90ZXN0
+cy9vYmplY3QtaWQtZGVjb2RpbmcuYworaW5kZXggMGE3N2RiNzUyLi5mZGJiOGVhMjEgMTAwNjQ0
+CistLS0gYS9ncnViLWNvcmUvdGVzdHMvYXNuMS90ZXN0cy9vYmplY3QtaWQtZGVjb2RpbmcuYwor
+KysrIGIvZ3J1Yi1jb3JlL3Rlc3RzL2FzbjEvdGVzdHMvb2JqZWN0LWlkLWRlY29kaW5nLmMKK0BA
+IC03MCw3ICs3MCw3IEBAIHN0YXRpYyBjb25zdCBzdHJ1Y3QgdHYgdHZbXSA9IHsKKyB9OworIAor
+IGludAorLW1haW4gKGludCBhcmdjLCBjaGFyICphcmd2W10pCisrdGVzdF9vYmplY3RfaWRfZGVj
+b2RpbmcgKHZvaWQpCisgeworICAgY2hhciBzdHJbMTI4XTsKKyAgIGludCByZXQsIHJldF9sZW47
+CitkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL3Rlc3RzL2FzbjEvdGVzdHMvb2JqZWN0LWlkLWVuY29k
+aW5nLmMgYi9ncnViLWNvcmUvdGVzdHMvYXNuMS90ZXN0cy9vYmplY3QtaWQtZW5jb2RpbmcuYwor
+aW5kZXggZTMyODM1ODMwLi5hNDk3MDE1ZTMgMTAwNjQ0CistLS0gYS9ncnViLWNvcmUvdGVzdHMv
+YXNuMS90ZXN0cy9vYmplY3QtaWQtZW5jb2RpbmcuYworKysrIGIvZ3J1Yi1jb3JlL3Rlc3RzL2Fz
+bjEvdGVzdHMvb2JqZWN0LWlkLWVuY29kaW5nLmMKK0BAIC04MCw3ICs4MCw3IEBAIHN0YXRpYyBj
+b25zdCBzdHJ1Y3QgdHYgdHZbXSA9IHsKKyB9OworIAorIGludAorLW1haW4gKGludCBhcmdjLCBj
+aGFyICphcmd2W10pCisrdGVzdF9vYmplY3RfaWRfZW5jb2RpbmcgKHZvaWQpCisgeworICAgdW5z
+aWduZWQgY2hhciBkZXJbMTI4XTsKKyAgIGludCByZXQsIGRlcl9sZW4sIGksIGo7CitkaWZmIC0t
+Z2l0IGEvZ3J1Yi1jb3JlL3Rlc3RzL2FzbjEvdGVzdHMvb2N0ZXQtc3RyaW5nLmMgYi9ncnViLWNv
+cmUvdGVzdHMvYXNuMS90ZXN0cy9vY3RldC1zdHJpbmcuYworaW5kZXggOGU4MDNhZjQxLi44YzQ5
+YzZlMGMgMTAwNjQ0CistLS0gYS9ncnViLWNvcmUvdGVzdHMvYXNuMS90ZXN0cy9vY3RldC1zdHJp
+bmcuYworKysrIGIvZ3J1Yi1jb3JlL3Rlc3RzL2FzbjEvdGVzdHMvb2N0ZXQtc3RyaW5nLmMKK0BA
+IC0xMDgsNyArMTA4LDcgQEAgc3RhdGljIGNvbnN0IHN0cnVjdCB0diB0dltdID0geworIH07Cisg
+CisgaW50CistbWFpbiAoaW50IGFyZ2MsIGNoYXIgKmFyZ3ZbXSkKKyt0ZXN0X29jdGV0X3N0cmlu
+ZyAodm9pZCkKKyB7CisgICB1bnNpZ25lZCBjaGFyIHN0clsxMDBdOworICAgdW5zaWduZWQgY2hh
+ciBkZXJbMTAwXTsKK2RpZmYgLS1naXQgYS9ncnViLWNvcmUvdGVzdHMvYXNuMS90ZXN0cy9yZXBy
+b2R1Y2Vycy5jIGIvZ3J1Yi1jb3JlL3Rlc3RzL2FzbjEvdGVzdHMvcmVwcm9kdWNlcnMuYworaW5k
+ZXggY2UyNGUwOTkxLi5lODQzYjc0YjkgMTAwNjQ0CistLS0gYS9ncnViLWNvcmUvdGVzdHMvYXNu
+MS90ZXN0cy9yZXByb2R1Y2Vycy5jCisrKysgYi9ncnViLWNvcmUvdGVzdHMvYXNuMS90ZXN0cy9y
+ZXByb2R1Y2Vycy5jCitAQCAtNDksNyArNDksNyBAQCBjb25zdCBhc24xX3N0YXRpY19ub2RlIHRh
+YltdID0geworIH07CisgCisgaW50CistbWFpbiAoaW50IGFyZ2MsIGNoYXIgKmFyZ3ZbXSkKKyt0
+ZXN0X3JlcHJvZHVjZXJzICh2b2lkKQorIHsKKyAgIGludCByZXN1bHQsIHZlcmJvc2UgPSAwOwor
+ICAgYXNuMV9ub2RlIGRlZmluaXRpb25zID0gTlVMTDsKKy0tIAorMi40My4wCisKLS0gCjIuNDMu
+MAoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWIt
+ZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5v
+cmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
