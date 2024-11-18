@@ -4,65 +4,64 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id E189CD43FEB
-	for <grub-devel@archiver.kernel.org>; Mon, 18 Nov 2024 08:05:27 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 6CA71D43FEB
+	for <grub-devel@archiver.kernel.org>; Mon, 18 Nov 2024 08:06:28 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tCwko-0005ic-DL; Mon, 18 Nov 2024 03:05:02 -0500
+	id 1tCwlv-00066l-Nw; Mon, 18 Nov 2024 03:06:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jeffbai@aosc.io>) id 1tCwkH-0005gt-Qo
- for grub-devel@gnu.org; Mon, 18 Nov 2024 03:04:29 -0500
-Received: from relay4.mymailcheap.com ([137.74.80.154])
+ (Exim 4.90_1) (envelope-from <jeffbai@aosc.io>) id 1tCwlu-00066B-DT
+ for grub-devel@gnu.org; Mon, 18 Nov 2024 03:06:10 -0500
+Received: from relay2.mymailcheap.com ([217.182.66.162])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jeffbai@aosc.io>) id 1tCwkF-0008LX-Pj
- for grub-devel@gnu.org; Mon, 18 Nov 2024 03:04:29 -0500
-Received: from nf1.mymailcheap.com (nf1.mymailcheap.com [51.75.14.91])
- by relay4.mymailcheap.com (Postfix) with ESMTPS id BB534202E4;
- Mon, 18 Nov 2024 08:04:25 +0000 (UTC)
+ (Exim 4.90_1) (envelope-from <jeffbai@aosc.io>) id 1tCwlr-0000Hy-NO
+ for grub-devel@gnu.org; Mon, 18 Nov 2024 03:06:09 -0500
+Received: from nf2.mymailcheap.com (nf2.mymailcheap.com [54.39.180.165])
+ by relay2.mymailcheap.com (Postfix) with ESMTPS id 01EAC3E8A5;
+ Mon, 18 Nov 2024 09:06:06 +0100 (CET)
 Received: from mail20.mymailcheap.com (mail20.mymailcheap.com [51.83.111.147])
- by nf1.mymailcheap.com (Postfix) with ESMTPSA id 5D9B540085;
- Mon, 18 Nov 2024 08:04:25 +0000 (UTC)
+ by nf2.mymailcheap.com (Postfix) with ESMTPSA id 19D50400F6;
+ Mon, 18 Nov 2024 08:06:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=aosc.io; s=default;
- t=1731917065; bh=RHR4lCV3trVZL0vgr4iXEDuI11R+9B4hBeDXBBZnroc=;
+ t=1731917164; bh=RHR4lCV3trVZL0vgr4iXEDuI11R+9B4hBeDXBBZnroc=;
  h=From:To:Cc:Subject:Date:From;
- b=gn68V4805sfPI8ldvIQKoaAjiz4fB5BOLPle1P9FAIhoqCb6Vi8JzDSCYRIvyWT+R
- 8xe7ka7Xc/n1ZbyKKDV+5AdlzH1yjZZacfQ84iLhJ0DWSgLiBvMGfWQpRB4L+JIVaf
- qcbOITb3oPXB1tf7PxvOC48jc/uQ3pNhNpuSak+E=
-Received: from JellyNote.localdomain (unknown [203.175.14.48])
+ b=mYgCTeYs/4OyW+55cEx9QY3IAPFO1j6iJLkaXH+5Axabiw7FysJ8H+8DhX/Q4ryAS
+ M/QKoMY3GORk0VZG+PKscuTH6+1weCroVskYFo69MXgn8C6nQ4bFnukUu3camjfOVQ
+ fI1QfSt3X8XiSH8CmSCFAbORz4DktJNWLwOdGB30=
+Received: from JellyNote.localdomain (unknown [61.183.83.60])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by mail20.mymailcheap.com (Postfix) with ESMTPSA id 6BC324086E;
- Mon, 18 Nov 2024 08:04:22 +0000 (UTC)
+ by mail20.mymailcheap.com (Postfix) with ESMTPSA id D97D74112F;
+ Mon, 18 Nov 2024 08:02:39 +0000 (UTC)
 From: Mingcong Bai <jeffbai@aosc.io>
 To: grub-devel@gnu.org
 Cc: sakiiily@aosc.io, cyan@cyano.uk, chenx97@aosc.io, fsf@live.com,
  Mingcong Bai <jeffbai@aosc.io>
 Subject: [PATCH v2] menu: add GRUB_RIGHT_TO_SELECT to toggle
  select-by-right-arrow-key
-Date: Mon, 18 Nov 2024 16:04:15 +0800
-Message-ID: <20241118080415.669509-1-jeffbai@aosc.io>
+Date: Mon, 18 Nov 2024 16:02:30 +0800
+Message-ID: <20241118080230.669189-1-jeffbai@aosc.io>
 X-Mailer: git-send-email 2.47.0
 MIME-Version: 1.0
+X-Rspamd-Queue-Id: 19D50400F6
+X-Rspamd-Server: nf2.mymailcheap.com
 X-Spamd-Result: default: False [1.40 / 10.00]; MID_CONTAINS_FROM(1.00)[];
  R_MISSING_CHARSET(0.50)[]; MIME_GOOD(-0.10)[text/plain];
- ARC_NA(0.00)[]; MIME_TRACE(0.00)[0:+]; TO_DN_SOME(0.00)[];
+ MIME_TRACE(0.00)[0:+]; ARC_NA(0.00)[]; TO_DN_SOME(0.00)[];
  ASN(0.00)[asn:16276, ipnet:51.83.0.0/16, country:FR];
  RCVD_COUNT_ONE(0.00)[1]; RCVD_VIA_SMTP_AUTH(0.00)[];
- FUZZY_RATELIMITED(0.00)[rspamd.com];
  SPFBL_URIBL_EMAIL_FAIL(0.00)[jeffbai.aosc.io:server
  fail,sakiiily.aosc.io:server fail]; 
  FREEMAIL_CC(0.00)[aosc.io,cyano.uk,live.com];
  FROM_HAS_DN(0.00)[]; RCPT_COUNT_FIVE(0.00)[6];
  FROM_EQ_ENVFROM(0.00)[]; TO_MATCH_ENVRCPT_SOME(0.00)[];
  FREEMAIL_ENVRCPT(0.00)[live.com]; RCVD_TLS_ALL(0.00)[]
-X-Rspamd-Server: nf1.mymailcheap.com
 X-Rspamd-Action: no action
-X-Rspamd-Queue-Id: 5D9B540085
-Received-SPF: pass client-ip=137.74.80.154; envelope-from=jeffbai@aosc.io;
- helo=relay4.mymailcheap.com
+Received-SPF: pass client-ip=217.182.66.162; envelope-from=jeffbai@aosc.io;
+ helo=relay2.mymailcheap.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
