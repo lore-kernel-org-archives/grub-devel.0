@@ -4,40 +4,39 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id B9C7ED58D76
-	for <grub-devel@archiver.kernel.org>; Mon, 25 Nov 2024 18:26:06 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1510FD58D76
+	for <grub-devel@archiver.kernel.org>; Mon, 25 Nov 2024 18:26:43 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tFdmQ-0007cA-91; Mon, 25 Nov 2024 13:25:50 -0500
+	id 1tFdn8-0008NT-3s; Mon, 25 Nov 2024 13:26:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1tFdmH-0007Zh-Mv
- for grub-devel@gnu.org; Mon, 25 Nov 2024 13:25:45 -0500
+ id 1tFdn5-0008Mr-2Q
+ for grub-devel@gnu.org; Mon, 25 Nov 2024 13:26:31 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1tFdmD-0007FK-UM
- for grub-devel@gnu.org; Mon, 25 Nov 2024 13:25:39 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:44826 "EHLO
+ id 1tFdn3-0007FK-7K
+ for grub-devel@gnu.org; Mon, 25 Nov 2024 13:26:30 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:44830 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2247746AbkKYSZd (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 25 Nov 2024 19:25:33 +0100
+ id S2247746AbkKYS02 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 25 Nov 2024 19:26:28 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 25 Nov 2024 19:25:31 +0100
+Date: Mon, 25 Nov 2024 19:26:27 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Patrick Plenefisch <simonpatp@gmail.com>
 Cc: Scottie Shore <scottie.shore@gmail.com>,
  The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 1/4 v11] disk/lvm: Make cache_lv more generic as
- ignored_feature_lv
-Message-ID: <20241125182531.jmeetfsciffiw4ia@tomti.i.net-space.pl>
-References: <CAOCpoWcjpqq5LwMWdYgfGxgFRUvmVwT8y-EajXLkxhMzMX47aw@mail.gmail.com>
+Subject: Re: [PATCH 2/4 v11] disk/lvm: Remove unused cache_pool
+Message-ID: <20241125182627.chwaty5xfmycykk5@tomti.i.net-space.pl>
+References: <CAOCpoWdvSJ8MmLq41Q_JjMv8c-3b9N5D8kNVk5s1n+om3gvQbA@mail.gmail.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <CAOCpoWcjpqq5LwMWdYgfGxgFRUvmVwT8y-EajXLkxhMzMX47aw@mail.gmail.com>
+In-Reply-To: <CAOCpoWdvSJ8MmLq41Q_JjMv8c-3b9N5D8kNVk5s1n+om3gvQbA@mail.gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -65,13 +64,10 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBOb3YgMTEsIDIwMjQgYXQgMDE6MzI6NTRQTSAtMDUwMCwgUGF0cmljayBQbGVuZWZp
-c2NoIHdyb3RlOgo+IFRoaXMgcGF0Y2ggaXNuJ3QgbmVjZXNzYXJ5IGJ5IGl0c2VsZiwgYnV0IHdo
-ZW4gY29tYmluZWQgd2l0aCB0aGUgbmV4dAo+IHR3byBwYXRjaHMgaXQgZW5oYW5jZXMgcmVhZGFi
-aWxpdHkgYXMgaWdub3JlZF9mZWF0dXJlc19sdiBpcyB0aGVuIHVzZWQKPiBmb3IgbXVsdGlwbGUg
-dHlwZXMgb2YgZXh0cmEgTFYncywgbm90IGp1c3QgY2FjaGUgTFYncwo+Cj4gU2lnbmVkLW9mZi1i
-eTogUGF0cmljayBQbGVuZWZpc2NoIDxzaW1vbnBhdHBAZ21haWwuY29tPgoKUmV2aWV3ZWQtYnk6
-IERhbmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGlu
-ZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9s
-aXN0aW5mby9ncnViLWRldmVsCg==
+T24gTW9uLCBOb3YgMTEsIDIwMjQgYXQgMDE6MzM6MThQTSAtMDUwMCwgUGF0cmljayBQbGVuZWZp
+c2NoIHdyb3RlOgo+IGNhY2hlX3Bvb2wgaXMgbmV2ZXIgcmVhZCBvciB1c2VkLCByZW1vdmUgaXQK
+Pgo+IFNpZ25lZC1vZmYtYnk6IFBhdHJpY2sgUGxlbmVmaXNjaCA8c2ltb25wYXRwQGdtYWlsLmNv
+bT4KClJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFjbGUuY29tPgoK
+RGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpH
+cnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5n
+bnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
