@@ -4,38 +4,39 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id B7133D3B98B
-	for <grub-devel@archiver.kernel.org>; Tue, 26 Nov 2024 14:01:35 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id C29FAD3B98B
+	for <grub-devel@archiver.kernel.org>; Tue, 26 Nov 2024 14:03:33 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tFw7g-0002wq-7g; Tue, 26 Nov 2024 09:01:00 -0500
+	id 1tFw9Y-0006xz-KR; Tue, 26 Nov 2024 09:02:59 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1tFw7U-0002mL-6p
- for grub-devel@gnu.org; Tue, 26 Nov 2024 09:00:49 -0500
+ id 1tFw9C-0006M1-B4
+ for grub-devel@gnu.org; Tue, 26 Nov 2024 09:02:34 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1tFw7S-0005Bc-8f
- for grub-devel@gnu.org; Tue, 26 Nov 2024 09:00:47 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:46452 "EHLO
+ id 1tFw9A-0005Bc-Tp
+ for grub-devel@gnu.org; Tue, 26 Nov 2024 09:02:34 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:46460 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2243726AbkKZOAn (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 26 Nov 2024 15:00:43 +0100
+ id S2243726AbkKZOCc (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 26 Nov 2024 15:02:32 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 26 Nov 2024 15:00:42 +0100
+Date: Tue, 26 Nov 2024 15:02:31 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Stefan Berger <stefanb@linux.ibm.com>
 Cc: grub-devel@gnu.org, glin@suse.com, avnish@linux.ibm.com
-Subject: Re: [PATCH v2 0/5] Enable Automatic Disk Unlock with TPM2 on ieee1275
-Message-ID: <20241126140042.2zzranhenvg5kxjt@tomti.i.net-space.pl>
+Subject: Re: [PATCH v2 1/5] tss2: Adjust bit fields for big endian targets
+Message-ID: <20241126140231.5ws27ghyvoesbx6m@tomti.i.net-space.pl>
 References: <20241125224142.1531174-1-stefanb@linux.ibm.com>
+ <20241125224142.1531174-2-stefanb@linux.ibm.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20241125224142.1531174-1-stefanb@linux.ibm.com>
+In-Reply-To: <20241125224142.1531174-2-stefanb@linux.ibm.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -63,15 +64,12 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBOb3YgMjUsIDIwMjQgYXQgMDU6NDE6MzdQTSAtMDUwMCwgU3RlZmFuIEJlcmdlciB3
-cm90ZToKPiBUaGlzIHNlcmllcyBvZiBwYXRjaGVzIGVuYWJsZXMgdGhlICdBdXRvbWF0aWMgRGlz
-ayBVbmxvY2sgd2l0aCBUUE0yJwo+IHN1cHBvcnQgZm9yIGllZWUxMjc1IFBvd2VyUEMgcGxhdGZv
-cm1zLiBJdCBhZGRzIGEgVENHMiBkcml2ZXIgZm9yIHRoaXMKPiBwbGF0Zm9ybSwgd2hpY2ggaGFz
-IHRoZSBzYW1lIEFQSSBhcyB0aGUgb25lIGZvciBFRkkuIEZ1cnRoZXIsIGl0IGFkanVzdHMKPiB0
-aGUgZGVmaW5pdGlvbiBvZiBUUE0gMiByZWxhdGVkIGJpdCBmaWVsZHMgZm9yIGJpZyBlbmRpYW4g
-dGFyZ2V0cy4KPgo+IFJlZ2FyZHMsCj4gICAgU3RlZmFuCj4KPiB2MjoKPiAgLSBBcHBsaWVkIEdh
-cnkncyBSLWIgdGFnIHRvIDEvNQoKSSB0aGluayBHYXJ5IHdvdWxkIGJlIE9LIHdpdGggIzEgYnV0
-ICMyIC0gIzUgc2hvdWxkIGJlIGNvbmZpcm1lZCBieSBoaW0uLi4KCkRhbmllbAoKX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5n
-IGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xp
-c3RpbmZvL2dydWItZGV2ZWwK
+T24gTW9uLCBOb3YgMjUsIDIwMjQgYXQgMDU6NDE6MzhQTSAtMDUwMCwgU3RlZmFuIEJlcmdlciB3
+cm90ZToKPiBUaGUgVFBNIGJpdCBmaWVsZHMgbmVlZCB0byBiZSBpbiByZXZlcnNlIG9yZGVyIGZv
+ciBiaWcgZW5kaWFuIHRhcmdldHMsCj4gc3VjaCBhcyBpZWVlMTI3NSBQb3dlclBDIHBsYXRmb3Jt
+cyB0aGF0IHJ1biBncnViIGluIGJpZyBlbmRpYW4gbW9kZS4KPgo+IFNpZ25lZC1vZmYtYnk6IFN0
+ZWZhbiBCZXJnZXIgPHN0ZWZhbmJAbGludXguaWJtLmNvbT4KPiBSZXZpZXdlZC1ieTogR2FyeSBM
+aW4gPGdsaW5Ac3VzZS5jb20+CgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lw
+ZXJAb3JhY2xlLmNvbT4KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3Jn
+Cmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
