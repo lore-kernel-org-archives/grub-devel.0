@@ -4,48 +4,51 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2A212E77188
-	for <grub-devel@archiver.kernel.org>; Fri, 27 Dec 2024 00:28:58 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 32164E7718B
+	for <grub-devel@archiver.kernel.org>; Fri, 27 Dec 2024 13:51:47 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tQyDK-0001v9-8O; Thu, 26 Dec 2024 19:28:26 -0500
+	id 1tRAkB-0008FN-5h; Fri, 27 Dec 2024 08:51:11 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <debian@felixdoerre.de>)
- id 1tQyDI-0001up-NV
- for grub-devel@gnu.org; Thu, 26 Dec 2024 19:28:24 -0500
+ id 1tRAk9-0008Ez-78
+ for grub-devel@gnu.org; Fri, 27 Dec 2024 08:51:09 -0500
 Received: from dogcraft.de ([2a01:4f9:4b:1948::2])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <debian@felixdoerre.de>)
- id 1tQyDG-0007GJ-GX
- for grub-devel@gnu.org; Thu, 26 Dec 2024 19:28:24 -0500
+ id 1tRAk4-0005ZO-SE
+ for grub-devel@gnu.org; Fri, 27 Dec 2024 08:51:08 -0500
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=felixdoerre.de; s=gen; h=Content-Transfer-Encoding:Content-Type:Subject:
- From:To:MIME-Version:Date:Message-ID:Sender:Reply-To:Cc:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ d=felixdoerre.de; s=gen; h=Content-Transfer-Encoding:Content-Type:In-Reply-To
+ :References:To:From:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Cc:
+ Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+ Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
  List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=c3/RgFWNF3iUS8NToDWKFFsjRABDXMRJpAVkNwlD89k=; b=o+n7L3BctiseDVdbriUVUz80k0
- HHmpxOg9xlZFXrSgByhT5cQ3dx3qjR2X99t635v505x5LK080Zo7D6MOZKvkeMsdLHUisVHCQLsdi
- 9Lgizp1tySYbrd9yOZXJJmVMWvSnqzCv/XbuCLNrBX7bwVW4Jb2hfUL4qWLl1D4nDs14vf+Mk3/lz
- HMdZBPKQlY1yh9far7lwCC3e8fJFUytFefAhqLPGTrYRumhWyCuG7vzPwSBUvsBiCUWJYPdJI16dM
- QEZ8N/HmEWbMD3hf19zYu1u5gh8LhL5QxlRpMkYxV4J6H3QGB0YcRLiC8Moh4gsNOdMPqoaCEVcFK
- 7lKuPdsw==;
+ bh=oBmQ3VVD+NfEUyy8F7cyUYMqsNKiJlDU2kYCsuQXkw4=; b=0B7RBn7Ud/SO1EvFfruvDbnTJE
+ /vMDOi4apWu2G1m3EROQxfqwLF6kbmenOKHpKxIf3as/DXhNLKyerzyObdsip0Dh8Per1j5UWrGTF
+ i1CJKCkl2kLL6hXsZftwF5FqfYcgVBKjCbUz8tH7uzYGtFKP5ozQu8yUYcNbABfPKgYEnfe/HJekT
+ bm5q/nn62J12X9FI1sUM7c/Bepd9JWuzvrhEM+RUbpsgd3O9qmSWtgCmi10IcZPs0/FvZwje1pusy
+ t1kkgYHV3RduiXsh5/5QNh5Fgfmju5YmKY7OCT1PvZnwj4HDUj1tPMBaqZTlviBFEDuHwPujIm/Cd
+ jSaJ7Dhw==;
 Received: from
- dynamic-2a02-3100-5dc5-c700-857f-82f1-5345-662c.310.pool.telefonica.de
- ([2a02:3100:5dc5:c700:857f:82f1:5345:662c]:41928)
+ dynamic-2a02-3100-593d-dd00-87f4-59fe-1f0c-16b4.310.pool.telefonica.de
+ ([2a02:3100:593d:dd00:87f4:59fe:1f0c:16b4]:42598)
  by dogcraft.de with esmtpsa (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
  (Exim 4.96) (envelope-from <debian@felixdoerre.de>)
- id 1tQyD8-009vtJ-0Y for grub-devel@gnu.org;
- Fri, 27 Dec 2024 01:28:15 +0100
-Message-ID: <4c7ecc19-b2f4-4a85-b3f1-b3103d4f2ac2@felixdoerre.de>
-Date: Fri, 27 Dec 2024 01:28:13 +0100
+ id 1tRAjz-005EvN-1r for grub-devel@gnu.org;
+ Fri, 27 Dec 2024 14:51:00 +0100
+Message-ID: <f0d36ce9-3acf-4cc4-a143-609c0b4d711c@felixdoerre.de>
+Date: Fri, 27 Dec 2024 14:50:58 +0100
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Content-Language: en-US
+Subject: Re: [PATCH] grub-mkconfig/10_linux: fix zfs root pool-name
+ identification
 To: grub-devel@gnu.org
-Subject: [PATCH] grub-mkconfig/10_linux: fix zfs root pool-name identification
+References: <4c7ecc19-b2f4-4a85-b3f1-b3103d4f2ac2@felixdoerre.de>
+Content-Language: en-US
+In-Reply-To: <4c7ecc19-b2f4-4a85-b3f1-b3103d4f2ac2@felixdoerre.de>
 Received-SPF: pass client-ip=2a01:4f9:4b:1948::2;
  envelope-from=debian@felixdoerre.de; helo=dogcraft.de
 X-Spam_score_int: -20
@@ -74,38 +77,17 @@ Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-V2hlbiBnZW5lcmF0aW5nIGdydWItY29uZmlnLCB3ZSB1c2Ugb3VyIG93biB0b29sICJncnViX3By
-b2JlIiB0bwppZGVudGlmeSB0aGUgbmFtZSBvZiB0aGUgenBvb2wgd2hlcmUgdGhlIGZpbGVzeXN0
-ZW0gcm9vdCBpcyBzdG9yZWQuCkhvd2V2ZXIsIHRoaXMgYXBwcm9hY2ggaXMgZmxhd2VkLiBaRlMg
-Y29udGludW91c2x5IGFkZHMgbmV3IGZlYXR1cmVzLCBhbmQKdXN1YWxseSB0aGUgcG9vbCB3aGVy
-ZSB0aGUgcm9vdCBmaWxlc3lzdGVtIGlzIHN0b3JlZCB3aWxsIHVzZSBtb3JlIGZlYXR1cmVzCnRo
-YW4gYXJlIGN1cnJlbnRseSBpbXBsZW1lbnRlZCBpbiBncnViLiBUaGF0J3Mgd2h5IG1vc3QgaW5z
-dGFsbGF0aW9uIGd1aWRlcwpzdWdnZXN0IHRvIGhhdmUgYSBwb29sIHRoYXQgZ3J1YiBjYW4gcmVh
-ZCwgYW5kIGEgZGlmZmVyZW50IHBvb2wgZm9yIHJvb3QKd2hlcmUgYWxsIGZlYXR1cmVzIGFyZSBl
-bmFibGVkLgoKSGF2aW5nIHR3byBwb29scyBzdGlsbCBjYXVzZXMgdGhlIGRldGVjdGlvbiBsb2dp
-YyB0byBmYWlsLCBhcyBncnViX3Byb2JlIHdpbGwgbm90IGJlCmFibGUgdG8gdW5kZXJzdGFuZCB0
-aGUgcG9vbCB3aGVyZSAiLyIgaXMgb24gYW5kIGRldGVybWluZSBpdHMgbGFiZWwuCkNvbmNlcHR1
-YWxseSBpdCBkb2VzIG5vdCBtYWtlIHNlbnNlLCB0aGF0IGdydWIgdHJpZXMgdG8gcGFyc2UgdGhp
-cyBwb29sIHdpdGgKaXRzIG93biB0b29sLCBhcyBncnViIHdpbGwgbmV2ZXIgb3BlbiBvciByZWFk
-IHRoaXMgcG9vbCwgaXQganVzdCBuZWVkcyB0byBwYXNzCml0cyBsYWJlbCBhcyByb290IGRldmlj
-ZSB0byBpbml0cmFtZnMgYW5kIG5ldmVyIG9wZW4gb3IgZmluZCBpdC4KCkZvciB0aGlzIHJlYXNv
-biBncnViIHNob3VsZCBub3QgdXNlIGl0cyBvd24gdG9vbCB0byBkZXRlcm1pbmUgdGhlIHBvb2wg
-bmFtZSwgYnV0IGFueQpvdGhlciB6ZnMgb3IgZ2VuZXJhbCBsaW51eCB0b29sIHRoYXQgY2FuIGlk
-ZW50aWZ5IHRoZSBjdXJyZW50bHkgbW91bnRlZCBwb29sLgoKQnVnOiBodHRwczovL3NhdmFubmFo
-LmdudS5vcmcvYnVncy8/NTk2MTQKQnVnOiBodHRwczovL3NhdmFubmFoLmdudS5vcmcvYnVncy8/
-NTg1NTUKLS0tCiAgdXRpbC9ncnViLmQvMTBfbGludXguaW4gfCA1ICsrLS0tCiAgMSBmaWxlIGNo
-YW5nZWQsIDIgaW5zZXJ0aW9ucygrKSwgMyBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS91dGls
-L2dydWIuZC8xMF9saW51eC5pbiBiL3V0aWwvZ3J1Yi5kLzEwX2xpbnV4LmluCmluZGV4IGNjMzkz
-YmU3ZS4uYWIzNTNjODVmIDEwMDY0NAotLS0gYS91dGlsL2dydWIuZC8xMF9saW51eC5pbgorKysg
-Yi91dGlsL2dydWIuZC8xMF9saW51eC5pbgpAQCAtNzMsOSArNzMsOCBAQCBjYXNlIHgiJEdSVUJf
-RlMiIGluCiAgCSAgICBHUlVCX0NNRExJTkVfTElOVVg9InJvb3RmbGFncz1zdWJ2b2w9JHtyb290
-c3Vidm9sfSAke0dSVUJfQ01ETElORV9MSU5VWH0iCiAgCWZpOzsKICAgICAgeHpmcykKLQlycG9v
-bD1gJHtncnViX3Byb2JlfSAtLWRldmljZSAke0dSVUJfREVWSUNFfSAtLXRhcmdldD1mc19sYWJl
-bCAyPi9kZXYvbnVsbCB8fCB0cnVlYAotCWJvb3Rmcz0iYG1ha2Vfc3lzdGVtX3BhdGhfcmVsYXRp
-dmVfdG9faXRzX3Jvb3QgLyB8IHNlZCAtZSAicyxAJCwsImAiCi0JTElOVVhfUk9PVF9ERVZJQ0U9
-IlpGUz0ke3Jwb29sfSR7Ym9vdGZzJS99IgorCWJvb3Rmcz1gZmluZG1udCAtLWRpcmVjdGlvbiBi
-YWNrd2FyZCAtLWZpcnN0LW9ubHkgLS1ub2hlYWRpbmdzIC1vIFNPVVJDRSAvYAorCUxJTlVYX1JP
-T1RfREVWSUNFPSJaRlM9JHtib290ZnN9IgogIAk7OwogIGVzYWMKICAKLS0gCjIuNDUuMgoKX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBt
-YWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWls
-bWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+SSd2ZSBhbHNvIHRha2VuIGEgcXVpY2sgbG9vayBhdCBhIHByZXZpb3VzIHBhdGNoIHN1Ym1pdHRl
+ZCBmb3IgdGhpcyBpc3N1ZSBbMF0sIGFwcGxpZWQgdG8gY3VycmVudCBtYXN0ZXIgYW5kIHRlc3Rl
+ZCBpdCBsb2NhbGx5LgpSZWdhcmRpbmcgdGhpcyBjb25jZXJuOgoKPiBGb3IgYW4gdW5rbm93biBy
+ZWFzb24geGdldHRleHQgaGFuZ3MgZHVyaW5nIGJ1aWxkIGFmdGVyIHRoaXMgcGF0Y2guCj4gQ291
+bGQgeW91IGNoZWNrIHdoYXQgaXMgZ29pbmcgb24/CgpUaGUgYnVpbGQgY29tcGxldGVzIHdpdGgg
+eGdldHRleHQgKEdOVSBnZXR0ZXh0LXRvb2xzKSAwLjIyLjUgYW5kIGdydWIucG90IGlzIGNyZWF0
+ZWQgd2l0aG91dCBtZSBzZWVpbmcgYW55IHByb2JsZW0uCgpJZiB5b3UgcHJlZmVyIHRoYXQgcGF0
+Y2gsIGFuZCB0aGUgaXNzdWUgc3RpbGwgcGVyc2lzdHMsIEknZCBiZSBoYXBweSB0byB0cnkgdG8g
+c29sdmUgdGhpcyBpc3N1ZSwgaWYgSSdtIGFibGUgdG8gcmVwcm9kdWNlIGl0LgoKLS0gCktpbmQg
+cmVnYXJkcywKRmVsaXggRMO2cnJlCgpbMF06IGh0dHBzOi8vbGlzdHMuZ251Lm9yZy9hcmNoaXZl
+L2h0bWwvZ3J1Yi1kZXZlbC8yMDIwLTEyL21zZzAwMjM5Lmh0bWwKCgpfX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApH
+cnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8v
+Z3J1Yi1kZXZlbAo=
