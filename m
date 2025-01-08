@@ -4,79 +4,77 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id E9306E77188
-	for <grub-devel@archiver.kernel.org>; Mon,  6 Jan 2025 07:07:15 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id AD070E77199
+	for <grub-devel@archiver.kernel.org>; Wed,  8 Jan 2025 07:06:06 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tUhCa-0002MO-6X; Mon, 06 Jan 2025 02:07:04 -0500
+	id 1tVQ8P-0004kL-PI; Wed, 08 Jan 2025 02:05:47 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1tUhCV-0002HJ-N9
- for grub-devel@gnu.org; Mon, 06 Jan 2025 02:07:00 -0500
-Received: from mail-ej1-x641.google.com ([2a00:1450:4864:20::641])
+ (Exim 4.90_1) (envelope-from <duanyayong@bytedance.com>)
+ id 1tVQ8G-0004ev-K3
+ for grub-devel@gnu.org; Wed, 08 Jan 2025 02:05:38 -0500
+Received: from mail-qv1-xf2e.google.com ([2607:f8b0:4864:20::f2e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1tUhCT-0001c9-4f
- for grub-devel@gnu.org; Mon, 06 Jan 2025 02:06:59 -0500
-Received: by mail-ej1-x641.google.com with SMTP id
- a640c23a62f3a-aa68b513abcso2620501866b.0
- for <grub-devel@gnu.org>; Sun, 05 Jan 2025 23:06:56 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <duanyayong@bytedance.com>)
+ id 1tVQ8C-00064g-Ku
+ for grub-devel@gnu.org; Wed, 08 Jan 2025 02:05:36 -0500
+Received: by mail-qv1-xf2e.google.com with SMTP id
+ 6a1803df08f44-6d8fd060e27so122387796d6.1
+ for <grub-devel@gnu.org>; Tue, 07 Jan 2025 23:05:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=suse.com; s=google; t=1736147215; x=1736752015; darn=gnu.org;
- h=in-reply-to:content-disposition:mime-version:references:message-id
- :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to;
- bh=K46sV7mlqoH09E3DAkFMq16os6nL9agAcRHKcDY4yT4=;
- b=UDe0Abf97/9bOpy8T2/JU7EIH8iiVZnCLuQbeHpTNueC7hBAGyzGgMG8uJTmUUVQts
- Q49rJN4C6sCUUiuqlAf+fR0X2Q8S8LKXxmGC83X19ZqE92mgZ61U+V9MLKxWuKU1ri4V
- ZaHEadMKRsxY6gbUqAZgSQcdwquuNzi3fdEq2A5PwtCQV82/t8IVh4CZ4jZIDO4X/Krt
- vWYgmtYmSbed6Tyr96OEwDAapC1AZdqcj0VKsBQiWPDDs9VVYWUnDYuvXIq0QkMzSuec
- BaDYLocAQSmRHeVx9KlE40e1worV2vNqYPzrjwNLtyCBlqhmnoctXyQlCSckn78zX2g/
- QjVg==
+ d=bytedance.com; s=google; t=1736319928; x=1736924728; darn=gnu.org;
+ h=cc:to:subject:message-id:date:references:mime-version:in-reply-to
+ :from:from:to:cc:subject:date:message-id:reply-to;
+ bh=WUtbataxaguk85xhOls0xqdZgQ9Ui8O2jq6PHjBrOls=;
+ b=QQNN7yiNDjsaVFTlb4pudUzuRRiFE5UrZLdvAfYjyPogRWtczecW+cWREiOSg2WeWO
+ m/11NwI+e5p3+2H0zzXdkdIIO+f6Kq8yyXf8TU5wLSdFb4S9KFK9SHQ2c5jMsl/Oja+d
+ 9tphXsUDHaLvfl3Ne6AFQx17Or0zD/xdRgX+0uizH0PvuK4WPedMw2ih87WUaljUZNHA
+ Rszk4n4ZzvLwDnUh1qqeXs4X4tzuDBrnBOttJRbiVxl2aO659PywzFKhN5n0DppP3hwv
+ rG1yrEJojQdr5l9fAQMAl5p38/kXfeb6ly8c7latTSLHL2n2h/Oz8hwmc/busP/9auFu
+ 1iEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1736147215; x=1736752015;
- h=in-reply-to:content-disposition:mime-version:references:message-id
- :subject:cc:to:from:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to;
- bh=K46sV7mlqoH09E3DAkFMq16os6nL9agAcRHKcDY4yT4=;
- b=OrObM6xsr8+FWhPTWRVdiep37COvD4WPVagMVsib0dYZ9fk8BFEG+CLDGUq0aGEODW
- y+5TPcRv31UrRJr9FhGc1qiB/gHCWWk6/cKyTE+7uuZbyxUa0CW4GK2zCX8oh2gCnEw2
- K7RuZfV5vWGs4jECSN7MzsP5jGcB/VYWua2CyL+a6MtAe41WM1cRJ+tCMx69s/+UmqeH
- hq7jMeSIUpxVCeVYMpNh5HjlcMszDhBx3VLK+N57HjZpsaxlnIjvW9MZumTT57wLJqog
- /rE30FltmLEatVG09Q9/72oT8mU6iVZ8uIWQJ3FK/NGuhfoBekkXRCxn6vYO0D9nJfKX
- 8wkw==
-X-Gm-Message-State: AOJu0Yzn+n3lWIclgPcHdQDVGc1DGxOSZcNAJC5A44NvKuOEzVEZcALf
- RlDYwaxRvErLPekV8S05zmg+CRKmn4rtUHJd0qY8RWCccYAW83NB8HAnLtXYWOM=
-X-Gm-Gg: ASbGncso4V5DKZ8l7LxZj2mOTxx4N9xh9aPkOoyUWi+FuQexsEGbqNtPPp6DQLt+nss
- p18izmWNRHB5CDA1jiAJDI7rq34gFF4EzXdOxXEqHdXGJVf+gqNgh6Oe4S8/k0XdjJxdY7gAaoh
- ER3I+uDnRVJxvOaQw+1Ua0bfYOy/hHnauH/S8e1/Geg2z++IaR68i7YDNY3pxsQxAEpr38EpSnB
- qljizN6NSqLoFg0gfu8vEL96zcnLTrE7uRGTMR2S4E0CsBn6lAWJFfiClW07vvJCpQJWQ/jNVLe
- 3KrMwfbMV5co
-X-Google-Smtp-Source: AGHT+IF13Yr8yWMpvuZH+DyPl/WN8XE05Xj+VLZRbWk+muM2LwYrUUauh7Lb8cCGuIxxeDquTi9imw==
-X-Received: by 2002:a17:906:6a10:b0:aa6:5e35:d72d with SMTP id
- a640c23a62f3a-aac2b0a5b72mr5467334666b.24.1736147214446; 
- Sun, 05 Jan 2025 23:06:54 -0800 (PST)
-Received: from GaryLaptop (111-240-156-158.dynamic-ip.hinet.net.
- [111.240.156.158]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-72aad8fe5fbsm31642909b3a.142.2025.01.05.23.06.52
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 05 Jan 2025 23:06:53 -0800 (PST)
-Date: Mon, 6 Jan 2025 15:06:49 +0800
-To: Stefan Berger <stefanb@linux.ibm.com>
-Subject: Re: [PATCH 10/10] docs: Update NV index mode of TPM2 key protector
-Message-ID: <itmhmwxzn75cuskrdj354zhxacygypf6aryc7zimlgwfojdjy3@slvzzs4syb5t>
-References: <20241219081220.22076-1-glin@suse.com>
- <20241219081220.22076-11-glin@suse.com>
- <1fa26acd-a329-4a9a-962c-64415025bca2@linux.ibm.com>
-MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <1fa26acd-a329-4a9a-962c-64415025bca2@linux.ibm.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::641;
- envelope-from=glin@suse.com; helo=mail-ej1-x641.google.com
+ d=1e100.net; s=20230601; t=1736319928; x=1736924728;
+ h=cc:to:subject:message-id:date:references:mime-version:in-reply-to
+ :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=WUtbataxaguk85xhOls0xqdZgQ9Ui8O2jq6PHjBrOls=;
+ b=DU4twXUjWoVQojC/okLwj28koGUjwqM4jX016Yth13iBlRaJoYPR4yEgilfPyvVM5S
+ gDQwJyrLiPGRZi32ES5lhAoC3OyZdkmVqNj72FCPEJebsF5qkZfdZFcuNlarSC64BA8m
+ rZETSWneBgr3IpJMXjDCgbu1brn+Wy9N/LJRbAF6xeYItPaMDLgw+LPa8XBRheSkTqf4
+ Q3fzngfHtATvr2XHPq6896XkPbbw22dRFLLjDfPliUMsoj7r+nDnJS3Y5RhkMvmZQUIC
+ st92WyfVAmjEnPVRreVCYLQocJhO8gPht2wqTa990yslyK8r7wodeoFmRiDr9buAobk5
+ tEQw==
+X-Gm-Message-State: AOJu0YzrLyBNLtzQUL5Iu5jeaHgr2YQTeeHweM2IJq899ekg36Krg6BJ
+ 3XNQoPENZQ0r8wxGHZVTpfo7F42n91xnr25tS9PTHHCXymq9YOY0mQSLEl1TW6FVPrtaCDAJ9l6
+ xxML4d4rKg4wKMqf7tmnwZ9wl0Tr8fyENSJ35qQ==
+X-Gm-Gg: ASbGnctzcm34BVnKBqdvN2KF4VBfVWGezDd1/JIzamJsLU2m7Sgh/RdbCcAV4IgEWEl
+ H5chpHjEPqOY2V2WCIxaZM9SaE6bTlFknEsB0fQUX
+X-Google-Smtp-Source: AGHT+IEg3kF+DBLpMZH2urlXsD+dJuuYT6Osl7HfgUvG04baN9P0xiLbpgIAwkDZ3HWXQdPTinl+AezR/HeAO5KLNQY=
+X-Received: by 2002:a05:6214:3289:b0:6d4:1d4a:70e9 with SMTP id
+ 6a1803df08f44-6df9b1f3028mr35036406d6.19.1736319927064; Tue, 07 Jan 2025
+ 23:05:27 -0800 (PST)
+Received: from 44278815321 named unknown by gmailapi.google.com with HTTPREST; 
+ Wed, 8 Jan 2025 02:05:26 -0500
+In-Reply-To: <CAOfAXCEXCQq5r7wfvyxoyZNfDtgmG-oYxiZESBY+rAaGgbLFhQ@mail.gmail.com>
+Mime-Version: 1.0
+References: <20241126153207.7buy6qaan5j7u5gs@tomti.i.net-space.pl>
+ <20241209064832.87166-1-duanyayong@bytedance.com>
+ <20241219194736.pi42bgabi5bracrq@tomti.i.net-space.pl>
+ <CAOfAXCEXCQq5r7wfvyxoyZNfDtgmG-oYxiZESBY+rAaGgbLFhQ@mail.gmail.com>
+Date: Wed, 8 Jan 2025 02:05:26 -0500
+X-Gm-Features: AbW1kva8kqdBees4joiwiSyauFEzZ_zrfdzj9jU1Ra3nURkn8uVOYp2oWm8aWnw
+Message-ID: <CAOfAXCGdw6OO=ftaTpWPOFeYakWZn5pvL9pUZgP0NT8G7KxW=w@mail.gmail.com>
+Subject: Re: [External] Re: [PATCH] BugFix: grub menu gets stuck due to
+ unserialized rdtsc
+To: Daniel Kiper <dkiper@net-space.pl>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f2e;
+ envelope-from=duanyayong@bytedance.com; helo=mail-qv1-xf2e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -91,227 +89,588 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Gary Lin via Grub-devel <grub-devel@gnu.org>
+From: =?utf-8?b?5q615Lqa5YuHIHZpYSBHcnViLWRldmVs?= <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Gary Lin <glin@suse.com>, The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <daniel.kiper@oracle.com>, mchang@suse.com,
- patrick.colp@oracle.com, jejb@linux.ibm.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Cc: =?UTF-8?B?5q615Lqa5YuH?= <duanyayong@bytedance.com>, grub-devel@gnu.org,
+ shekairui@bytedance.com, jinke.fan@bytedance.com, huchunhua.435@bytedance.com,
+ likunkun.123@bytedance.com, Li Yongqiang <liyongqiang@huaqin.com>,
+ Sun Ming <simon.sun@huaqin.com>
+Content-Type: multipart/mixed; boundary="===============2264736305666318979=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVGh1LCBKYW4gMDIsIDIwMjUgYXQgMDQ6NTA6NTNQTSAtMDUwMCwgU3RlZmFuIEJlcmdlciB3
-cm90ZToKPiAKPiAKPiBPbiAxMi8xOS8yNCAzOjEyIEFNLCBHYXJ5IExpbiB2aWEgR3J1Yi1kZXZl
-bCB3cm90ZToKPiA+IFRoaXMgY29tbWl0IHVwZGF0ZXMgdGhlIE5WIGluZGV4IG1vZGUgc2VjdGlv
-biBhbmQgdGhlIGdydWItcHJvdGVjdAo+ID4gc2VjdGlvbiB0byByZWZsZWN0IHRoZSByZWNlbnQg
-Y2hhbmdlcyBpbiBUUE0yIGtleSBwcm90ZWN0b3IgYW5kCj4gPiBncnViLXByb3RlY3QuCj4gPiAK
-PiA+IFNpZ25lZC1vZmYtYnk6IEdhcnkgTGluIDxnbGluQHN1c2UuY29tPgo+ID4gLS0tCj4gPiAg
-IGRvY3MvZ3J1Yi50ZXhpIHwgMTg1ICsrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysr
-KysrKysrKystLS0tLS0KPiA+ICAgMSBmaWxlIGNoYW5nZWQsIDE2MyBpbnNlcnRpb25zKCspLCAy
-MiBkZWxldGlvbnMoLSkKPiA+IAo+ID4gZGlmZiAtLWdpdCBhL2RvY3MvZ3J1Yi50ZXhpIGIvZG9j
-cy9ncnViLnRleGkKPiA+IGluZGV4IGFiYTQzZTM1ZS4uMDYzMjFlOTZkIDEwMDY0NAo+ID4gLS0t
-IGEvZG9jcy9ncnViLnRleGkKPiA+ICsrKyBiL2RvY3MvZ3J1Yi50ZXhpCj4gPiBAQCAtOTA0NCw0
-NiArOTA0NCwxMTggQEAgV2hlbi9BZnRlciB0aGUgc2hpbSBvciBHUlVCIGFyZSB1cGRhdGVkLCBp
-dCBvbmx5IHJlcXVpcmVzIHRvIHJ1biB0aGUgbGFzdAo+ID4gICBAc3Vic2VjdGlvbiBOViBpbmRl
-eCBtb2RlCj4gPiAgIEluc3RlYWQgb2Ygc3RvcmluZyB0aGUgc2VhbGVkIGtleSBpbiBhIGZpbGUs
-IE5WIGluZGV4IG1vZGUgdXNlcyB0aGUgVFBNCj4gPiAtbm9uLXZvbGF0aWxlIG1lbW9yeSB0byBz
-dG9yZSB0aGUgc2VhbGVkIGtleS4KPiA+ICtub24tdm9sYXRpbGUgbWVtb3J5IHRvIHN0b3JlIHRo
-ZSBzZWFsZWQga2V5IGFuZCBjb3VsZCBiZSB1c2VmdWwgd2hlbiBhY2Nlc3NpbmcKPiA+ICt0aGUg
-ZmlsZSBpcyBub3QgZmVhc2libGUuIEZvciBleGFtcGxlLCB0aGUgR1JVQiBpbWFnZSBtYXkgYmUg
-bG9hZGVkIGZyb20gYSByYXcKPiAKPiBpcyBub3QgcG9zc2libGUuCj4gCj4gPiArcGFydGl0aW9u
-IGluIHBvd2VycGMtaWVlZTEyNzUuIElmIHRoZSB3aG9sZSByb290IGZpbGUgc3lzdGVtIGluY2x1
-ZGUgJy9ib290Jwo+IAo+IEkgd291bGQgb21pdCBwb3dlcnBjLWllZWUxMjc1IHNpbmNlIHg4Nl82
-NCBoYXMgdGhlIHNhbWUgLSBvciBvbWl0IHRoZSB3aG9sZQo+IHNpbmNlIHNpbmNlICBpdCBpcyBu
-b3QgYW4gZXhhbXBsZSB3aGVyZSBpdCBpcyBub3QgcG9zc2libGUuCj4KTXkgaW50ZW50aW9uIGlz
-IHRvIGRlc2NyaWJlIHRoZSBwcm9ibGVtIEkgZW5jb3VudGVyIGFuZCB1c2UgaXQgYXMgYW4KZXhh
-bXBsZSBmb3IgTlYgaW5kZXggbW9kZS4gRm9yIFNMRVMsIGlmIHRoZSBkaXNrIGVuY3J5cHRpb24g
-aXMgZW5hYmxlZCwKdGhlIGRlZmF1bHQgbGF5b3V0IGZvciBQUEM2NCBpcyBhIHJhdyBQUmVQIHBh
-cnRpdGlvbiBhbmQgYW4gZW5jcnlwdGVkCnJvb3Rmcy4gV2l0aCBzdWNoIGRpc2sgbGF5b3V0LCBp
-dCdzIGRpZmZpY3VsdCB0byBmZXRjaCB0aGUga2V5IGZpbGUgZnJvbQp0aGUgcmF3IHBhcnRpdGlv
-biwgc28gTlYgaW5kZXggbW9kZSBiZWNvbWVzIG15IG9ubHkgY2hvaWNlLgoKPiA+ICtpcyBlbmNy
-eXB0ZWQsIHRoZW4gR1JVQiBtYXkgaGF2ZSBwcm9ibGVtIHRvIGFjY2VzcyB0aGUga2V5IGZpbGUu
-IFdpdGggTlYgaW5kZXgKPiAKPiBtYXkgbm90IGJlIGFibGUgdG8gYWNjZXNzIHRoZSBrZXkgZmls
-ZQo+IAo+ID4gK21vZGUsIEdSVUIgY2FuIGxvYWQgdGhlIGtleSBkaXJlY3RseSBmcm9tIHRoZSBU
-UE0gbm9uLXZvbGF0aWxlIG1lbW9yeSB0bwo+IAo+IC4uLiBmcm9tIFRQTSBub24tdm9sYXRpbGUg
-bWVtb3J5Cj4gCldpbGwgZml4IHRoZW0gaW4gdjIuCgo+ID4gK3VubG9jayB0aGUgcm9vdCBmaWxl
-IHN5c3RlbSBhbmQgY29udGludWUgdGhlIGJvb3QgcHJvY2Vzcy4KPiAKPiBIb3dldmVyLCB0aGUg
-TGludXggcm9vdCB1c2VyIG11c3QgYmUgY2FyZWZ1bCB3aG8gaGUgZ2l2ZXMgYWNjZXNzIHRvIHRo
-ZSBUUE0KPiAodHNzIGdyb3VwKSBzaW5jZSB0aG9zZSB1c2VycyB3aWxsIGFsc28gYmUgYWJsZSB0
-byBtb2RpZnkgdGhlIE5WIGluZGV4Cj4gdGhhdCdzIGhvbGRpbmcgdGhlIGtleS4KPiAKVGhhbmtz
-IGZvciBhZGRpbmcgdGhpcyByZW1pbmRlci4gVGhlIHJvb3QgdXNlciBjZXJ0YWlubHkgaGFzIHRv
-IGJlCnZlcnkgY2FyZWZ1bCB0byBzZXQgdHNzIGdyb3VwLgoKPiA+IC1UaGUgZm9sbG93aW5nIHNh
-bXBsZSBjb21tYW5kcyB1c2UgdHBtMi10b29scyAoQHVybHtodHRwczovL2dpdGh1Yi5jb20vdHBt
-Mi1zb2Z0d2FyZS90cG0yLXRvb2xzfSkKPiA+IC1jb21tYW5kcyB0byBzZWFsIEBmaWxle2x1a3Mu
-a2V5fSBpbnRvIHRoZSBzcGVjaWZpYyBOViBpbmRleDogQGtiZHsweDgxMDAwMDAwfS4KPiA+ICtU
-aGVyZSBhcmUgdHdvIHR5cGVzIG9mIFRQTSBoYW5kbGVzIHN1cHBvcnRlZCBieSBOViBpbmRleCBt
-b2RlOiBwZXJzaXN0ZW50Cj4gPiAraGFuZGxlIGFuZCBOViBpbmRleCBoYW5kbGUuCj4gPiAtRmly
-c3QsIHdlIG5lZWQgdG8gY3JlYXRlIHRoZSBvYmplY3QgZmlsZSBmb3IgdGhlIHByaW1hcnkga2V5
-LCBpLmUuIHN0b3JhZ2UKPiA+IC1yb290IGtleSAoU1JLKSB3aXRoIHRoZSBkZWZhdWx0IGtleSBz
-ZXR0aW5ncyBpbiBHUlVCOiBTSEEyNTYgaGFzaCBhbGdvcml0aG0KPiA+IC1hbmQgRUNDIGtleSBh
-bGdvcml0aG0uCj4gPiArQHN1YnN1YnNlY3Rpb24gUGVyc2lzdGVudCBoYW5kbGUKPiA+ICsKPiA+
-ICtUaGUgcmFuZ2Ugb2YgcGVyc2lzdGVudCBoYW5kbGVzIGlzIGZyb20gQGtiZHsweDgxMDAwMDAw
-fSB0byBAa2JkezB4ODFGRkZGRkZ9Lgo+ID4gK1RoZSBwZXJzaXN0ZW50IGhhbmRsZSBpcyBkZXNp
-Z25lZCB0byBtYWtlIFRQTSBvYmplY3RzIHBlcnNpc3RlbnQgdGhyb3VnaAo+ID4gK3Bvd2VyIGN5
-Y2xlcywgYW5kIG9ubHkgVFBNIG9iamVjdHMgYXJlIGFjY2VwdGVkLiBUaHVzLCBUUE0gMi4wIEtl
-eSBGaWxlIGZvcm1hdAo+IAo+IEkgd291bGQgbWVudGlvbiB0aGUga2V5cyBoZXJlIHNpbmNlIFRQ
-TSBvYmplY3RzIGRvZXNuJ3QgbWVhbiBtdWNoIHRvIG1vc3QKPiBwZW9wbGU6Cj4gCj4gVFBNIG9i
-amVjdHMsIHN1Y2ggYXMgUlNBIG9yIEVDIGtleXMsIGFyZSBhY2NlcHRlZAo+IApTdXJlLCB0aGF0
-IGdpdmVzIHRoZSBub3JtYWwgdXNlcnMgc29tZSBpZGVhIGFib3V0IFRQTSBvYmplY3RzLgoKPiA+
-ICtpcyBub3Qgc3VwcG9ydGVkIGJ5IHBlcnNpc3RlbnQgaGFuZGxlcy4gSGVyZSBpcyB0aGUgQGNv
-bW1hbmR7Z3J1Yi1wcm90ZWN0fQo+IAo+IFRoZSBmb2xsb3dpbmcgc2hvd3MgdGhlIEBjb21tYW5k
-e2dydWItcHJvdGVjdH0KPiAKPiA+ICtjb21tYW5kIHRvIHNlYWwgdGhlIGRpc2sga2V5LCBAZmls
-ZXtsdWtzLmtleX0sIGludG8gdGhlIHBlcnNpc3RlbnQgaGFuZGxlCj4gCj4gSSB3b3VsZCByZW1v
-dmUgdGhlIGNvbW1hcyBhcm91bmQgbHVrcy5rZXkuCj4gCj4gPiArQGtiZHsweDgxMDAwMDAwfSB3
-aXRoIHRoZSBQQ1JzIEBrYmR7MCwyLDQsN30uCj4gPiAgIEBleGFtcGxlCj4gPiAtIyBAa2Jke3Rw
-bTJfY3JlYXRlcHJpbWFyeSAtQyBvIC1nIHNoYTI1NiAtRyBlY2MgLWMgcHJpbWFyeS5jdHh9Cj4g
-PiArQGdyb3VwCj4gPiArIyBAa2Jke2dydWItcHJvdGVjdCBcCj4gPiArICAgICAgICAgICAgIC0t
-cHJvdGVjdG9yPXRwbTIgXAo+ID4gKyAgICAgICAgICAgICAtLWFjdGlvbj1hZGQgXAo+ID4gKyAg
-ICAgICAgICAgICAtLXRwbTItYmFuaz1zaGEyNTYgXAo+ID4gKyAgICAgICAgICAgICAtLXRwbTIt
-cGNycz0wLDIsNCw3IFwKPiA+ICsgICAgICAgICAgICAgLS10cG0yLWtleWZpbGU9bHVrcy5rZXkg
-XAo+ID4gKyAgICAgICAgICAgICAtLXRwbTItbnZpbmRleD0weDgxMDAwMDAwfQo+ID4gK0BlbmQg
-Z3JvdXAKPiA+ICAgQGVuZCBleGFtcGxlCj4gPiAtVGhlIG5leHQgY29tbWFuZHMgY29sbGVjdCB0
-aGUgY3VycmVudCB2YWx1ZXMgb2YgUENSIDAsIDIsIDQsIGFuZCA3IGFuZCBzYXZlcwo+ID4gLXRo
-ZW0gaW4gQGZpbGV7cGNyLmRhdH0uCj4gPiArVG8gdW5zZWFsIHRoZSBrZXksIHdlIGhhdmUgdG8g
-c3BlY2lmeSB0aGUgbW9kZSBAa2Jke252fSwgdGhlIHBlcnNpc3RlbnQgaGFuZGxlCj4gPiArQGti
-ZHsweDgxMDAwMDAwfSwgYW5kIHRoZSBQQ1JzIEBrYmR7MCwyLDQsN30gZm9yIHRoZSBAY29tbWFu
-ZHt0cG0yX2tleV9wcm90ZWN0b3JfaW5pdH0KPiA+ICtjb21tYW5kLgo+ID4gICBAZXhhbXBsZQo+
-ID4gLSMgQGtiZHt0cG0yX3N0YXJ0YXV0aHNlc3Npb24gLVMgc2Vzc2lvbi5kYXR9Cj4gPiAtIyBA
-a2Jke3RwbTJfcG9saWN5cGNyIC1TIHNlc3Npb24uZGF0IC1sIHNoYTI1NjowLDIsNCw3IC1mIHBj
-cnMuZGF0IC1MIHBvbGljeS5kYXR9Cj4gPiAtIyBAa2Jke3RwbTJfZmx1c2hjb250ZXh0IHNlc3Np
-b24uZGF0fQo+ID4gK2dydWI+IEBrYmR7dHBtMl9rZXlfcHJvdGVjdG9yX2luaXQgLS1tb2RlPW52
-IC0tbnZpbmRleD0weDgxMDAwMDAwIC0tcGNycz0wLDIsNCw3fQo+ID4gK2dydWI+IEBrYmR7Y3J5
-cHRvbW91bnQgLXUgPFVVSUQ+IC0tcHJvdGVjdG9yIHRwbTJ9Cj4gPiAgIEBlbmQgZXhhbXBsZQo+
-ID4gLVRoZSBsYXN0IGNvbW1hbmRzIHNlYWwgQGZpbGV7bHVrcy5rZXl9IHdpdGggdGhlIHByaW1h
-cnkga2V5IGFuZCBzdG9yZXMgdGhlCj4gPiAtcmVzdWx0IGluIEBrYmR7MHg4MTAwMDAwMH0uCj4g
-PiArSWYgdGhlIGtleSBpbiB0aGUgcGVyc2lzdGVudCBoYW5kbGUgYmVjb21lcyB1bndhbnRlZCwg
-dGhpcyBAY29tbWFuZHtncnViLXByb3RlY3R9Cj4gCj4gdGhlIGZvbGxvd2luZyBAY29tbWFuZC4u
-Cj4gCj4gPiArcmVtb3ZlcyB0aGUgc3BlY2lmaWVkIHBlcnNpc3RlbnQgaGFuZGxlIEBrYmR7MHg4
-MTAwMDAwMH0uCj4gPiAgIEBleGFtcGxlCj4gPiAtIyBAa2Jke2NhdCBsdWtzLmtleSB8IHRwbTJf
-Y3JlYXRlIC1DIHByaW1hcnkuY3R4IC11IGtleS5wdWIgLXIga2V5LnByaXYgLUwgcG9saWN5LmRh
-dCAtaS19Cj4gPiAtIyBAa2Jke3RwbTJfbG9hZCAtQyBwcmltYXJ5LmN0eCAtdSBrZXkucHViIC1y
-IGtleS5wcml2IC1uIHNlYWxpbmcubmFtZSAtYyBzZWFsaW5nLmN0eH0KPiA+IC0jIEBrYmR7dHBt
-Ml9ldmljdGNvbnRyb2wgLUMgbyAtYyBzZWFsaW5nLmN0eCAweDgxMDAwMDAwfQo+ID4gK0Bncm91
-cAo+ID4gKyMgQGtiZHtncnViLXByb3RlY3QgXAo+ID4gKyAgICAgICAgICAgICAtLXByb3RlY3Rv
-cj10cG0yIFwKPiA+ICsgICAgICAgICAgICAgLS1hY3Rpb249cmVtb3ZlIFwKPiA+ICsgICAgICAg
-ICAgICAgLS10cG0yLWV2aWN0IFwKPiA+ICsgICAgICAgICAgICAgLS10cG0yLW52aW5kZXg9MHg4
-MTAwMDAwMH0KPiA+ICtAZW5kIGdyb3VwCj4gPiAgIEBlbmQgZXhhbXBsZQo+ID4gLVRvIHVuc2Vh
-bCB0aGUga2V5LCB3ZSBoYXZlIHRvIHNwZWNpZnkgdGhlIG1vZGUgQGtiZHtudn0sIHRoZSBOViBp
-bmRleAo+ID4gLUBrYmR7MHg4MTAwMDAwMH0sIGFuZCB0aGUgUENScyBAa2JkezAsMiw0LDd9IGZv
-ciB0aGUgQGNvbW1hbmR7dHBtMl9rZXlfcHJvdGVjdG9yX2luaXR9Cj4gPiAtY29tbWFuZC4KPiA+
-ICtAc3Vic3Vic2VjdGlvbiBOViBpbmRleCBoYW5kbGUKPiA+ICsKPiA+ICtUaGUgcmFuZ2Ugb2Yg
-TlYgaW5kZXggaGFuZGxlcyBpcyBmcm9tIEBrYmR7MHgxMDAwMDAwfSB0byBAa2JkezB4MUZGRkZG
-Rn0uCj4gPiArVW5saWtlIHRoZSBwZXJzaXN0ZW50IGhhbmRsZSwgdGhlIE5WIGluZGV4IGhhbmRs
-ZSBhbGxvd3MgdGhlIHVzZXItZGVmaW5lZCBkYXRhLAo+IAo+IC4uIGFsbG93cyB1c2VyLWRlZmlu
-ZWQgZGF0YSwKPiAKPiA+ICtzbyBpdCBjYW4gZWFzaWx5IHN1cHBvcnQgYm90aCBUUE0gMi4wIEtl
-eSBGaWxlIGZvcm1hdCBhbmQgdGhlIHJhdyBmb3JtYXQuCj4gCj4gLi4uIGJvdGggdGhlIFRQTSAy
-LjAgS2V5IGZpbGUgZm9ybWF0IGFzIHdlbGwgYXMgdGhlIHJhdyBmb3JtYXQuCj4gCj4gPiArCj4g
-PiArVGhpcyBAa2Jke2dydWItcHJvdGVjdH0gY29tbWFuZCBzZWFscyB0aGUgZGlzayBrZXksIEBm
-aWxle2x1a3Mua2V5fSwgaW50byB0aGUKPiAKPiBUaGUgZm9sbG93aW5nIEBrYmR7Z3J1Yi1wcm90
-ZWN0fSBjb21tYW5kIHNlYWxzIHRoZSBkaXNrIGtleSBAZmlsZXtsdWtzLmtleX0KPiBpbnRvIHRo
-ZSBOViBpbmRleCBoYW5kbGUgQGtiZHsweDEwMDAwMDB9IHdpdGggdGhlIFBDUnMgQGtiZHswLDIs
-NCw3fSB3aGlsZQo+IHVzaW5nIHRoZSBUUE0gMi4wIEtleSBGaWxlIGZvcm1hdC4KPiAKPiA+ICtO
-ViBpbmRleCBoYW5kbGUgQGtiZHsweDEwMDAwMDB9IHdpdGggdGhlIFBDUnMgQGtiZHswLDIsNCw3
-fSBpbiBUUE0gMi4wIEtleQo+ID4gK0ZpbGUgZm9ybWF0Lgo+ID4gICBAZXhhbXBsZQo+ID4gLWdy
-dWI+IEBrYmR7dHBtMl9rZXlfcHJvdGVjdG9yX2luaXQgLS1tb2RlPW52IC0tbnZpbmRleD0weDgx
-MDAwMDAwIC0tcGNycz0wLDIsNCw3fQo+ID4gK0Bncm91cAo+ID4gKyMgQGtiZHtncnViLXByb3Rl
-Y3QgXAo+ID4gKyAgICAgICAgICAgICAtLXByb3RlY3Rvcj10cG0yIFwKPiA+ICsgICAgICAgICAg
-ICAgLS1hY3Rpb249YWRkIFwKPiA+ICsgICAgICAgICAgICAgLS10cG0ya2V5IFwKPiA+ICsgICAg
-ICAgICAgICAgLS10cG0yLWJhbms9c2hhMjU2IFwKPiA+ICsgICAgICAgICAgICAgLS10cG0yLXBj
-cnM9MCwyLDQsNyBcCj4gPiArICAgICAgICAgICAgIC0tdHBtMi1rZXlmaWxlPWx1a3Mua2V5IFwK
-PiA+ICsgICAgICAgICAgICAgLS10cG0yLW52aW5kZXg9MHgxMDAwMDAwfQo+ID4gK0BlbmQgZ3Jv
-dXAKPiA+ICtAZW5kIGV4YW1wbGUKPiA+ICsKPiA+ICtGdXJ0aGVybW9yZSwgaXQgaXMgYWxzbyBw
-b3NzaWJsZSB0byBpbnNlcnQgYW4gZXhpc3Rpbmcga2V5IGZpbGUsCj4gPiArQGZpbGV7c2VhbGVk
-LnRwbX0sIGludG8gdGhlIHNwZWNpZmljIE5WIGluZGV4IGhhbmRsZSB3aXRoIHRoZSB0cG0yLXRv
-b2xzCj4gCj4gLi4uIGludG8gYSBzcGVjaWZpYyAuLi4gdXNpbmcgdGhlIGZvbGxvd2luZyB0cG0y
-LXRvb2xzIC4uLiBjb21tYW5kcy4KPiAKSSdsbCBmaXggdGhvc2Ugc2VudGVuY2VzIGluIHYyLgoK
-PiA+ICsoQHVybHtodHRwczovL2dpdGh1Yi5jb20vdHBtMi1zb2Z0d2FyZS90cG0yLXRvb2xzfSkg
-Y29tbWFuZHMuCj4gPiArCj4gPiArQGV4YW1wbGUKPiA+ICtAZ3JvdXAKPiA+ICsjIEBrYmR7dHBt
-Ml9udmRlZmluZSAtQyBvIFwKPiA+ICsgICAgICAgICAgICAgLWEgIm93bmVycmVhZHxwb2xpY3l3
-cml0ZXxvd25lcndyaXRlIiBcCj4gCj4gQWxzbyBoZXJlIEkgYW0gbm90IHN1cmUgd2h5IHBvbGlj
-eXdyaXRlIGlzIHNldC4gIEkgZG9uJ3QgdGhpbmsgaXQgaGFzIHRvIGJlCj4gc2V0IHNpbmNlIG5v
-IHBvbGljeSBpcyBpbnZvbHZlZC4KPiAKSSBtaXN0YWtlbmx5IGFkZGVkIHBvbGljeXdyaXRlIGV2
-ZXJ5d2hlcmUuIEl0J3Mgbm90IG5lY2Vzc2FyeS4KCj4gPiArICAgICAgICAgICAgIC1zICQoc3Rh
-dCAtYyAlcyBzZWFsZWQudHBtKSBcCj4gPiArICAgICAgICAgICAgIDB4MTAwMDAwMH0KPiA+ICtA
-ZW5kIGdyb3VwCj4gPiArIyBAa2Jke3RwbTJfbnZ3cml0ZSAtQyBvIC1pIHNlYWxlZC50cG0gMHgx
-MDAwMDAwfQo+ID4gK0BlbmQgZXhhbXBsZQo+ID4gKwo+ID4gK1doZW4gdW5zZWFsaW5nIHRoZSBr
-ZXksIGlmIFRQTSAyLjAgS2V5IEZpbGUgZm9ybWF0IGlzIHVzZWQsIG9ubHkgdGhlIG1vZGUKPiAK
-PiBXaGVuIHVuc2VhbGluZyBhIGtleSBpbiBUUE0gMi4wIEtleSBGaWxlIGZvcm1hdCB0aGUgb25s
-eSB0aGUgbW9kZQo+IAo+ID4gK0BrYmR7bnZ9IGFuZCB0aGUgTlYgaW5kZXggaGFuZGxlIEBrYmR7
-MHgxMDAwMDAwfSBoYXZlIHRvIGJlIHNwZWNpZmllZCBmb3IKPiA+ICt0aGUgQGNvbW1hbmR7dHBt
-Ml9rZXlfcHJvdGVjdG9yX2luaXR9IGNvbW1hbmQuCj4gPiArCj4gPiArQGV4YW1wbGUKPiA+ICtn
-cnViPiBAa2Jke3RwbTJfa2V5X3Byb3RlY3Rvcl9pbml0IC0tbW9kZT1udiAtLW52aW5kZXg9MHgx
-MDAwMDAwfQo+ID4gICBncnViPiBAa2Jke2NyeXB0b21vdW50IC11IDxVVUlEPiAtLXByb3RlY3Rv
-ciB0cG0yfQo+ID4gICBAZW5kIGV4YW1wbGUKPiA+ICtJZiB0aGUga2V5IGluIHRoZSBOViBpbmRl
-eCBoYW5kbGUgYmVjb21lcyB1bndhbnRlZCwgdGhpcyBAY29tbWFuZHtncnViLXByb3RlY3R9Cj4g
-PiArY29tbWFuZCByZW1vdmVzIHRoZSBzcGVjaWZpZWQgTlYgaW5kZXggaGFuZGxlIEBrYmR7MHgx
-MDAwMDAwfS4KPiAKPiBTaW1wbGVyOiBUaGUgZm9sbG93aW5nIEBjb21tYW5ke2dydWItcHJvdGVj
-dH0gY29tbWFuZCBhbGxvd3MgdG8gcmVtb3ZlIHRoZQo+IHNwZWNpZmllZCBOViBpbmRleCBoYW5k
-bGUgQGtiZHsweDEwMDAwMDB9Lgo+IApJIHdpbGwgZml4IHRoZW0gaW4gdjIuCgpHYXJ5IExpbgoK
-PiA+ICsKPiA+ICtAZXhhbXBsZQo+ID4gK0Bncm91cAo+ID4gKyMgQGtiZHtncnViLXByb3RlY3Qg
-XAo+ID4gKyAgICAgICAgICAgICAtLXByb3RlY3Rvcj10cG0yIFwKPiA+ICsgICAgICAgICAgICAg
-LS1hY3Rpb249cmVtb3ZlIFwKPiA+ICsgICAgICAgICAgICAgLS10cG0yLWV2aWN0IFwKPiA+ICsg
-ICAgICAgICAgICAgLS10cG0yLW52aW5kZXg9MHgxMDAwMDAwfQo+ID4gK0BlbmQgZ3JvdXAKPiA+
-ICtAZW5kIGV4YW1wbGUKPiA+ICsKPiA+ICAgQHN1YnNlY3Rpb24gU2V0dGluZyB1cCBzb2Z0d2Fy
-ZSBUUE0gZm9yIEVNVSBwbGF0Zm9ybQo+ID4gICBJbiBvcmRlciB0byB0ZXN0IFRQTTIga2V5IHBy
-b3RlY3RvciBhbmQgVFBNMiBTb2Z0d2FyZSBTdGFjayAoVFNTMiksIGl0IGlzCj4gPiBAQCAtMTAw
-MDgsMTEgKzEwMDgwLDE2IEBAIHVuc2VhbGluZy4gKGRlZmF1bHQ6IEBzYW1wezd9KQo+ID4gICBA
-aXRlbSAtLXRwbTItc3JrPUB2YXJ7aGFuZGxlfQo+ID4gICBTZXQgdGhlIFNSSyBoYW5kbGUsIGUu
-Zy4gQHNhbXB7MHg4MTAwMDAwMH0sIGlmIHRoZSBTUksgaXMgdG8gYmUgbWFkZSBwZXJzaXN0ZW50
-Lgo+ID4gK0BpdGVtIC0tdHBtMi1udmluZGV4PUB2YXJ7aGFuZGxlfQo+ID4gK1NldCB0aGUgaGFu
-ZGxlLCBlLmcuIEBzYW1wezB4ODEwMDAwMDB9IG9yIEBzYW1wezB4MTAwMDAwMH0sIGZvciBOViBp
-bmRleCBtb2RlLgo+ID4gKwo+ID4gICBAaXRlbSAtLXRwbTJrZXkKPiA+ICAgVXNlIFRQTSAyLjAg
-S2V5IEZpbGUgZm9ybWF0Lgo+ID4gICBAZW5kIHRhYmxlCj4gPiArQHN1YnNlY3Rpb24gJ0FkZCcg
-YWN0aW9uCj4gPiArCj4gPiAgIEJlZm9yZSBzZWFsaW5nIHRoZSBrZXksIHBsZWFzZSBjaGVjayB0
-aGUgVFBNIFBDUiB1c2FnZQo+ID4gICAoQHB4cmVme1RQTTIga2V5IHByb3RlY3RvciwgVFBNIFBD
-UiB1c2FnZX0pIHRvIGNob29zZSBhIHByb3BlciBzZXQgb2YgUENScy4KPiA+IEBAIC0xMDAzOCwx
-MiArMTAxMTUsNzYgQEAgZ3J1Yj4gQGtiZHt0cG0yX2tleV9wcm90ZWN0b3JfaW5pdCAtVCAoaGQw
-LGdwdDEpL2VmaS9ncnViL3NlYWxlZC50cG19Cj4gPiAgIGdydWI+IEBrYmR7Y3J5cHRvbW91bnQg
-LXUgPFVVSUQ+IC1QIHRwbTJ9Cj4gPiAgIEBlbmQgZXhhbXBsZQo+ID4gK0Jlc2lkZXMgc2VhbGlu
-ZyB0aGUga2V5IGludG8gdGhlIGZpbGUsIEBjb21tYW5ke2dydWItcHJvdGVjdH0gY2FuIHNlYWwg
-dGhlCj4gPiAra2V5IGludG8gdGhlIFRQTSBub24tdm9sYXRpbGUgbWVtb3J5LiBIZXJlIGlzIHRo
-ZSBAY29tbWFuZHtncnViLXByb3RlY3R9Cj4gPiArY29tbWFuZCB0byBzZWFsIHRoZSBrZXkgaW50
-byB0aGUgTlYgaW5kZXggaGFuZGxlIEBzYW1wezB4MTAwMDAwMH0uCj4gPiArCj4gPiArQGV4YW1w
-bGUKPiA+ICtAZ3JvdXAKPiA+ICsjIEBrYmR7Z3J1Yi1wcm90ZWN0IC0tYWN0aW9uPWFkZCBcCj4g
-PiArICAgICAgICAgICAgICAgLS1wcm90ZWN0b3I9dHBtMiBcCj4gPiArICAgICAgICAgICAgICAg
-LS10cG0yLXBjcnM9MCwyLDQsNyBcCj4gPiArICAgICAgICAgICAgICAgLS10cG0ya2V5IFwKPiA+
-ICsgICAgICAgICAgICAgICAtLXRwbTIta2V5ZmlsZT1sdWtzLmtleSBcCj4gPiArICAgICAgICAg
-ICAgICAgLS10cG0yLW52aW5kZXg9MHgxMDAwMDAwfQo+ID4gK0BlbmQgZ3JvdXAKPiA+ICtAZW5k
-IGV4YW1wbGUKPiA+ICsKPiA+ICtMYXRlciwgR1JVQiBjYW4gZmV0Y2ggYW5kIHVuc2VhbCB0aGUg
-a2V5IGZyb20gQHNhbXB7MHgxMDAwMDAwfS4KPiA+ICsKPiA+ICtAZXhhbXBsZQo+ID4gK2dydWI+
-IEBrYmR7dHBtMl9rZXlfcHJvdGVjdG9yX2luaXQgLS1tb2RlPW52IC0tbnZpbmRleD0weDEwMDAw
-MDB9Cj4gPiArZ3J1Yj4gQGtiZHtjcnlwdG9tb3VudCAtdSA8VVVJRD4gLVAgdHBtMn0KPiA+ICtA
-ZW5kIGV4YW1wbGUKPiA+ICsKPiA+ICAgSW4gbW9zdCBvZiBjYXNlcywgdGhlIHVzZXIgb25seSBu
-ZWVkcyB0byBjcmVhdGUgdGhlIGtleSB3aXRoIHRoZSBgYWRkJyBhY3Rpb24uCj4gPiAgIElmIGF1
-dG8tdW5sb2NraW5nIGlzIHVud2FudGVkLCBqdXN0IHJlbW92ZSB0aGUgZmlsZSBhbmQgdGhlCj4g
-PiAgIEBjb21tYW5ke3RwbTJfa2V5X3Byb3RlY3Rvcl9pbml0fSBjb21tYW5kIGFuZCBpbnZva2Ug
-dGhlIEBjb21tYW5ke2NyeXB0b21vdW50fQo+ID4gICBjb21tYW5kIHdpdGhvdXQgQGtiZHstUCB0
-cG0yfS4KPiA+IC1UaGUgb25seSB1c2UgY2FzZSBmb3IgdGhlIGByZW1vdmUnIGFjdGlvbiBpcyB3
-aGVuIHRoZSBTUksgaXMgbWFkZSBwZXJzaXN0ZW50Lgo+ID4gK0BzdWJzZWN0aW9uICdSZW1vdmUn
-IGFjdGlvbgo+ID4gKwo+ID4gK1RoZSBgcmVtb3ZlJyBhY3Rpb24gaXMgdXNlZCB0byByZW1vdmUg
-dGhlIGhhbmRsZXMgZm9yIE5WIGluZGV4IG1vZGUgYW5kIHRoZQo+ID4gK3BlcnNpc3RlbnQgU1JL
-Lgo+ID4gKwo+ID4gK0BzdWJzdWJzZWN0aW9uIEhhbmRsZXMgZm9yIE5WIGluZGV4IG1vZGUKPiA+
-ICsKPiA+ICtUaGVyZSBhcmUgdHdvIHR5cGVzIG9mIFRQTSBoYW5kbGVzIHN1cHBvcnRlZCBieSBO
-ViBpbmRleCBtb2RlOiBwZXJzaXN0ZW50Cj4gPiAraGFuZGxlcyBhbmQgTlYgaW5kZXggaGFuZGxl
-cywgYW5kIEBjb21tYW5ke3RwbTJfZ2V0Y2FwfSBjYW4gYmUgdXNlZCB0bwo+ID4gK2NoZWNrIHRo
-ZSBleGlzdGluZyBoYW5kbGVzLgo+ID4gKwo+ID4gK1RvIGdldCB0aGUgZXhpc3RpbmcgcGVyc2lz
-dGVudCBoYW5kbGVzOgo+ID4gKwo+ID4gK0BleGFtcGxlCj4gPiArQGdyb3VwCj4gPiArIyBAa2Jk
-e3RwbTJfZ2V0Y2FwIGhhbmRsZXMtcGVyc2lzdGVudH0KPiA+ICstIDB4ODEwMDAwMDAKPiA+ICtA
-ZW5kIGdyb3VwCj4gPiArQGVuZCBleGFtcGxlCj4gPiArCj4gPiArU2ltaWxhcmx5LCB0byBnZXQg
-dGhlIGV4aXN0aW5nIG52LWluZGV4IGhhbmRsZXM6Cj4gPiArCj4gPiArQGV4YW1wbGUKPiA+ICtA
-Z3JvdXAKPiA+ICsjIEBrYmR7dHBtMl9nZXRjYXAgaGFuZGxlcy1udi1pbmRleH0KPiA+ICstIDB4
-MTAwMDAwMAo+ID4gK0BlbmQgZ3JvdXAKPiA+ICtAZW5kIGV4YW1wbGUKPiA+ICsKPiA+ICtJZiB0
-aGUgc2VhbGVkIGtleSBpbiB0aGUgaGFuZGxlIGlzIG5vdCBuZWVkZWQgYW55bW9yZSwgdGhlIHVz
-ZXIgY2FuIHJlbW92ZQo+ID4gK3RoZSBoYW5kbGUgd2l0aCBAa2Jkey0tdHBtMi1udmluZGV4fSBh
-bmQgQGtiZHstLXRwbTItZXZpY3R9LiBGb3IgZXhhbXBsZSwKPiA+ICt0aGlzIGNvbW1hbmQgcmVt
-b3ZlcyB0aGUgZGF0YSBmcm9tIEBzYW1wezB4MTAwMDAwMH0KPiA+ICsKPiA+ICtAZXhhbXBsZQo+
-ID4gK0Bncm91cAo+ID4gKyMgQGtiZHtncnViLXByb3RlY3QgLS1hY3Rpb249cmVtb3ZlIFwKPiA+
-ICsgICAgICAgICAgICAgICAtLXByb3RlY3Rvcj10cG0yIFwKPiA+ICsgICAgICAgICAgICAgICAt
-LXRwbTItZXZpY3QgXAo+ID4gKyAgICAgICAgICAgICAgIC0tdHBtMi1udmluZGV4IDB4MTAwMDAw
-MH0gXAo+ID4gK0BlbmQgZ3JvdXAKPiA+ICtAZW5kIGV4YW1wbGUKPiA+ICsKPiA+ICtAc3Vic3Vi
-c2VjdGlvbiBQZXJzaXN0ZW50IFNSSwo+ID4gICBUaGVyZSBhcmUgdHdvIHN1cHBvcnRlZCBTUktz
-IGluIEBjb21tYW5ke2dydWItcHJvdGVjdH06IEBzYW1we1JTQX0gYW5kIEBzYW1we0VDQ30uCj4g
-PiAgIER1ZSB0byBzbG93ZXIga2V5IGdlbmVyYXRpb24sIHNvbWUgdXNlcnMgb2YgdGhlIEBzYW1w
-e1JTQX0gU1JLIG1heSBwcmVmZXIKPiAKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9y
-ZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+--===============2264736305666318979==
+Content-Type: multipart/alternative; boundary="000000000000782cdd062b2c7c99"
+
+--000000000000782cdd062b2c7c99
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Daniel,
+Sorry for disturbing you again!
+May I know the ETA of my two patches arriving at grub master branch?
+Because we recognized that debian 12.10 version is going to be planned in
+debian community.
+We sincerely hope we can use this bugfix in debian 12.10.
+
+-------------------------------------------------------------------
+Best Regards,
+Will Duan  Data-SYS-STE-OS
+3F, T2B, Xinjiangwan Square, Douyin, Yangpu District, Shanghai
+-------------------------------------------------------------------
+From: "=E6=AE=B5=E4=BA=9A=E5=8B=87"<duanyayong@bytedance.com>
+Date: Fri, Dec 20, 2024, 17:02
+Subject: Re: [External] Re: [PATCH] BugFix: grub menu gets stuck due to
+unserialized rdtsc
+To: "Daniel Kiper"<dkiper@net-space.pl>
+Cc: <grub-devel@gnu.org>, <shekairui@bytedance.com>, <
+jinke.fan@bytedance.com>, <huchunhua.435@bytedance.com>, <
+likunkun.123@bytedance.com>, "Li Yongqiang"<liyongqiang@huaqin.com>, "Sun
+Ming"<simon.sun@huaqin.com>
+Got it. Thanks for your help Daniel!
+
+-------------------------------------------------------------------
+Best Regards,
+=E6=AE=B5=E4=BA=9A=E5=8B=87  Data-SYS-STE-=E6=93=8D=E4=BD=9C=E7=B3=BB=E7=BB=
+=9F
+=E4=B8=8A=E6=B5=B7=E5=B8=82=E6=9D=A8=E6=B5=A6=E5=8C=BA=E6=8A=96=E9=9F=B3=E6=
+=96=B0=E6=B1=9F=E6=B9=BE=E5=B9=BF=E5=9C=BA T2B 3F
+-------------------------------------------------------------------
+From: "Daniel Kiper"<dkiper@net-space.pl>
+Date: Fri, Dec 20, 2024, 03:49
+Subject: [External] Re: [PATCH] BugFix: grub menu gets stuck due to
+unserialized rdtsc
+To: "Duan Yayong"<duanyayong@bytedance.com>
+Cc: <grub-devel@gnu.org>, <shekairui@bytedance.com>, <
+jinke.fan@bytedance.com>, <huchunhua.435@bytedance.com>, <
+likunkun.123@bytedance.com>, "Li Yongqiang"<liyongqiang@huaqin.com>, "Sun
+Ming"<simon.sun@huaqin.com>
+On Mon, Dec 09, 2024 at 02:48:32PM +0800, Duan Yayong wrote:
+> This patch is used to fix grub menu gets stuck in server
+> AC poweron/poweroff stress test of x86_64, which is reproduced with 1/200
+> ratio. The root cause analysis as below:
+>
+> Q:
+> What's the code logic?
+> A:
+> "grub_tsc_init" function will init tsc by setting grub_tsc_rate,
+> which call stack is:
+>
+>   grub_tsc_init -> grub_tsc_calibrate_from_pmtimer -> grub_divmod64
+>
+> Among, "grub_divmod64" function needs "tsc_diff" as the second parameter.
+> In "grub_pmtimer_wait_count_tsc", we will call "grub_get_tsc" function to
+> get time stamp counter value to assign to "start_tsc" variable, and get
+> into "while(1)" loop space to get "end_tsc" variable value with same
+> function, after 3580 ticks, return "end_tsc - start_tsc".
+> Actually, "rdtsc" instruction will be called in "grub_get_tsc",
+> but "rdtsc" instruction is not reliable(for the reason see the next
+> question), which will cause "tsc_diff" to be a very big number larger
+> than (1UL << 32) or a negative number, so that grub_tsc_rate will be
+zero.
+> When "run_menu" function is startup, and calls "grub_tsc_get_time_ms"
+> function to get current time to check if timeout time reach, at this
+time,
+> "grub_tsc_get_time_ms" function will return zero due to zero
+> "grub_tsc_rate" variable, then grub menu gets stuck...
+>
+> Q:
+> What's the difference between rdtsc and rdtscp instructions
+> in x86_64 architecture? Here is more explanations from
+> Intel=C2=AE 64 and IA-32 Architectures Software Developer=E2=80=99s Manua=
+l
+> Volume 2B: https://cdrdv2.intel.com/v1/dl/getContent/671241.
+
+I would suggest to add document version number next time.
+
+> A:
+> In page 4-558 -> RDTSC=E2=80=94Read Time-Stamp Counter:
+>
+> The RDTSC instruction is not a serializing instruction.
+> It does not necessarily wait until all previous instructions
+> have been executed before reading the counter.
+> Similarly, subsequent instructions may begin execution before
+> the read operation is performed. The following items may guide
+> software seeking to order executions of RDTSC:
+>   - If software requires RDTSC to be executed only after all previous
+>     instructions have executed and all previous loads are globally
+visible,
+>     it can execute LFENCE immediately before RDTSC.
+>   - If software requires RDTSC to be executed only after all previous
+>     instructions have executed and all previous loads and stores are
+globally
+>     visible, it can execute the sequence MFENCE;LFENCE immediately before
+>     RDTSC.
+>   - If software requires RDTSC to be executed prior to execution of any
+>     subsequent instruction (including any memory accesses), it can
+execute
+>     the sequence LFENCE immediately after RDTSC.
+>
+> A:
+> In page 4-560 -> RDTSCP=E2=80=94Read Time-Stamp Counter and Processor ID:
+>
+> The RDTSCP instruction is not a serializing instruction,
+> but it does wait until all previous instructions have executed and all
+> previous loads are globally visible. 1 But it does not wait for previous
+> stores to be globally visible, and subsequent instructions may begin
+> execution before the read operation is performed. The following items
+> may guide softwareseeking to order executions of RDTSCP:
+>   - If software requires RDTSCP to be executed only after all previous
+>     stores are globally visible, it can execute MFENCE immediately before
+>     RDTSCP.
+>   - If software requires RDTSCP to be executed prior to execution of any
+>     subsequent instruction (including any memory accesses), itcan execute
+>     LFENCE immediately after RDTSCP.
+>
+> Q:
+> Why there is a cpuid serilizing instruction before rdtsc instruction,
+> but "grub_get_tsc" still cannot work as expect?
+>
+> A:
+> >From Intel=C2=AE 64 and IA-32 Architectures Software Developer's
+> Manual Volume 2A: Instruction Set Reference, A-L:
+> https://cdrdv2.intel.com/v1/dl/getContent/671199
+
+Ditto...
+
+> In page 3-222 -> CPUID=E2=80=94CPU Identification:
+> "CPUID" can be executed at any privilege level to serialize instruction
+execution.
+> Serializing instruction execution guarantees that any modifications to
+flags,
+> registers, and memory for previous instructions are completed before
+> the next instruction is fetched and executed.
+>
+> So we only kept the instruction "rdtsc" and its previous instruction in
+order
+> currently. But it is still out-of-order possibility between rdtsc
+> instruction and its subsequent instruction.
+>
+> Q:
+> Why do we do this fix?
+>
+> A:
+> In the one hand, Add "cpuid" instruction after "rdtsc" instruction
+> to make sure "rdtsc" instruction to be executed prior to execution
+> of any subsequent instruction, about serializing execution that all
+> previous instructions have been executed before "rdtsc", there is a
+> "cpuid" usage in original code.
+> In the other hand, using "cpuid" instruction ranther than "lfence"
+> can make sure a forward compatibility for previous HW.
+>
+> Base this fix, we did 1500 cycles power on/off stress test, and
+> did not reproduce this issue again.
+>
+> Signed-off-by: Duan Yayong <duanyayong@bytedance.com>
+> Signed-off-by: Li Yongqiang <liyongqiang@huaqin.com>
+> Signed-off-by: Sun Ming <simon.sun@huaqin.com>
+
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+> ---
+>  include/grub/i386/tsc.h | 6 ++++++
+>  1 file changed, 6 insertions(+)
+>
+> diff --git a/include/grub/i386/tsc.h b/include/grub/i386/tsc.h
+> index 947e62fa1..1814704fc 100644
+> --- a/include/grub/i386/tsc.h
+> +++ b/include/grub/i386/tsc.h
+> @@ -47,6 +47,12 @@ grub_get_tsc (void)
+>    /* Read TSC value.  We cannot use "=3DA", since this would use
+>       %rax on x86_64. */
+>    asm volatile ("rdtsc":"=3Da" (lo), "=3Dd" (hi));
+> +  /* Add CPUID instruction after rdtsc instruction to ensure
+> +   * rdtsc instruction's execution is prior to subsequent
+> +   * instruction to avoid out-of-order bewteen rdtsc and
+> +   * its subsequent instruction.
+> +   */
+> +  grub_cpuid (0,a,b,c,d);
+
+Wrong coding style for comment and code. I will fix both for you this
+time...
+
+Daniel
+
+--000000000000782cdd062b2c7c99
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><head></head><body><div id=3D"editor_version_7.33.0_zhAJiJNX" style=
+=3D"word-break:break-word"><div style=3D"margin-top:4px;margin-bottom:4px;l=
+ine-height:1.6"><div dir=3D"auto" style=3D"font-size:14px">Hi Daniel,=C2=A0=
+</div></div><div style=3D"margin-top:4px;margin-bottom:4px;line-height:1.6"=
+><div dir=3D"auto" style=3D"font-size:14px">Sorry for disturbing you again!=
+</div></div><div style=3D"margin-top:4px;margin-bottom:4px;line-height:1.6"=
+><div dir=3D"auto" style=3D"font-size:14px">May I know the ETA of my two pa=
+tches arriving at grub master branch?</div></div><div style=3D"margin-top:4=
+px;margin-bottom:4px;line-height:1.6"><div dir=3D"auto" style=3D"font-size:=
+14px">Because we recognized that debian 12.10 version is going to be planne=
+d in debian community.</div></div><div style=3D"margin-top:4px;margin-botto=
+m:4px;line-height:1.6"><div dir=3D"auto" style=3D"font-size:14px">We sincer=
+ely hope we can use this bugfix in debian 12.10.</div></div><div style=3D"m=
+argin-top:4px;margin-bottom:4px;line-height:1.6"><div dir=3D"auto" style=3D=
+"font-size:14px"><br></div></div><div style=3D"margin-top:4px;margin-bottom=
+:4px;line-height:1.6"><div dir=3D"auto" style=3D"font-size:14px"><span styl=
+e=3D"font-size:14px"><span style=3D"font-family:arial,helvetica,sans-serif"=
+><span style=3D"color:rgb(31,35,41)">--------------------------------------=
+-----------------------------</span></span></span><span style=3D"font-size:=
+14px"><span>=C2=A0<wbr></span></span></div></div><div style=3D"margin-top:4=
+px;margin-bottom:4px;line-height:1.6"><div dir=3D"auto" style=3D"font-size:=
+14px"><span style=3D"font-size:14px"><span style=3D"font-family:arial,helve=
+tica,sans-serif"><span style=3D"color:rgb(31,35,41)">Best Regards,</span></=
+span></span><span style=3D"font-size:14px"><span>=C2=A0<wbr></span></span><=
+/div></div><div style=3D"margin-top:4px;margin-bottom:4px;line-height:1.6">=
+<div dir=3D"auto" style=3D"font-size:14px"><span style=3D"font-size:14px"><=
+span style=3D"font-family:arial,helvetica,sans-serif"><span style=3D"color:=
+rgb(31,35,41)">Will Duan=C2=A0 Data-SYS-STE-OS</span></span></span></div></=
+div><div style=3D"margin-top:4px;margin-bottom:4px;line-height:1.6"><div di=
+r=3D"auto" style=3D"font-size:14px"><span style=3D"font-size:14px"><span st=
+yle=3D"font-family:&quot;PingFang SC&quot;,&quot;Segoe UI&quot;,Arial,&quot=
+;Microsoft YaHei&quot;,=E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91,=E5=AE=8B=E4=BD=
+=93,sans-serif"><span style=3D"color:rgb(42,47,69)"><span style=3D"backgrou=
+nd-color:rgb(255,255,255)">3F, T2B, Xinjiangwan Square, Douyin, Yangpu Dist=
+rict, Shanghai</span></span></span></span></div></div><div style=3D"margin-=
+top:4px;margin-bottom:4px;line-height:1.6"><div dir=3D"auto" style=3D"font-=
+size:14px"><span style=3D"font-size:14px"><span style=3D"font-family:arial,=
+helvetica,sans-serif"><span style=3D"color:rgb(31,35,41)">-----------------=
+--------------------------------------------------</span></span></span><spa=
+n style=3D"font-size:14px"><span>=C2=A0<wbr></span></span></div></div></div=
+><div class=3D"history-quote-wrapper" id=3D"lark-mail-quote-173631985"><div=
+><div style=3D"border-left:none;padding-left:0px" class=3D"adit-html-block =
+adit-html-block--collapsed"><div><div class=3D"adit-html-block__attr histor=
+y-quote-meta-wrapper history-quote-gap-tag" id=3D"lark-mail-meta-QlWwyrxt5"=
+ style=3D"padding:12px;background:rgb(245,246,247);color:rgb(31,35,41);bord=
+er-radius:4px;margin-top:24px;margin-bottom:12px"><div id=3D"lark-mail-quot=
+e-48237cd9fdf184e3d54386e153b5050a"><div style=3D"word-break:break-word"><d=
+iv style=3D"" class=3D"lme-line-signal"><span style=3D"white-space:nowrap">=
+From: </span> <span style=3D"white-space:nowrap">&quot;=E6=AE=B5=E4=BA=9A=
+=E5=8B=87&quot;&lt;<a class=3D"quote-head-meta-mailto" style=3D"white-space=
+:pre-wrap;word-break:break-word;text-decoration:none;color:inherit" href=3D=
+"mailto:duanyayong@bytedance.com">duanyayong@bytedance.com</a>&gt;</span></=
+div><div style=3D"" class=3D"lme-line-signal"><span style=3D"white-space:no=
+wrap">Date: </span> Fri, Dec 20, 2024, 17:02</div><div style=3D"" class=3D"=
+lme-line-signal"><span style=3D"white-space:nowrap">Subject: </span> Re: [E=
+xternal] Re: [PATCH] BugFix: grub menu gets stuck due to unserialized rdtsc=
+</div><div style=3D"" class=3D"lme-line-signal"><span style=3D"white-space:=
+nowrap">To: </span> <span style=3D"white-space:nowrap">&quot;Daniel Kiper&q=
+uot;&lt;<a class=3D"quote-head-meta-mailto" style=3D"white-space:pre-wrap;w=
+ord-break:break-word;text-decoration:none;color:inherit" href=3D"mailto:dki=
+per@net-space.pl">dkiper@net-space.pl</a>&gt;</span></div><div style=3D"" c=
+lass=3D"lme-line-signal"><span style=3D"white-space:nowrap">Cc: </span> <sp=
+an style=3D"white-space:nowrap">&lt;<a class=3D"quote-head-meta-mailto" sty=
+le=3D"white-space:pre-wrap;word-break:break-word;text-decoration:none;color=
+:inherit" href=3D"mailto:grub-devel@gnu.org">grub-devel@gnu.org</a>&gt;</sp=
+an>, <span style=3D"white-space:nowrap">&lt;<a class=3D"quote-head-meta-mai=
+lto" style=3D"white-space:pre-wrap;word-break:break-word;text-decoration:no=
+ne;color:inherit" href=3D"mailto:shekairui@bytedance.com">shekairui@bytedan=
+ce.com</a>&gt;</span>, <span style=3D"white-space:nowrap">&lt;<a class=3D"q=
+uote-head-meta-mailto" style=3D"white-space:pre-wrap;word-break:break-word;=
+text-decoration:none;color:inherit" href=3D"mailto:jinke.fan@bytedance.com"=
+>jinke.fan@bytedance.com</a>&gt;</span>, <span style=3D"white-space:nowrap"=
+>&lt;<a class=3D"quote-head-meta-mailto" style=3D"white-space:pre-wrap;word=
+-break:break-word;text-decoration:none;color:inherit" href=3D"mailto:huchun=
+hua.435@bytedance.com">huchunhua.435@bytedance.com</a>&gt;</span>, <span st=
+yle=3D"white-space:nowrap">&lt;<a class=3D"quote-head-meta-mailto" style=3D=
+"white-space:pre-wrap;word-break:break-word;text-decoration:none;color:inhe=
+rit" href=3D"mailto:likunkun.123@bytedance.com">likunkun.123@bytedance.com<=
+/a>&gt;</span>, <span style=3D"white-space:nowrap">&quot;Li Yongqiang&quot;=
+&lt;<a class=3D"quote-head-meta-mailto" style=3D"white-space:pre-wrap;word-=
+break:break-word;text-decoration:none;color:inherit" href=3D"mailto:liyongq=
+iang@huaqin.com">liyongqiang@huaqin.com</a>&gt;</span>, <span style=3D"whit=
+e-space:nowrap">&quot;Sun Ming&quot;&lt;<a class=3D"quote-head-meta-mailto"=
+ style=3D"white-space:pre-wrap;word-break:break-word;text-decoration:none;c=
+olor:inherit" href=3D"mailto:simon.sun@huaqin.com">simon.sun@huaqin.com</a>=
+&gt;</span></div></div></div></div><div><div><div style=3D"word-break:break=
+-word" id=3D"editor_version_7.33.0_SdQhqI5y"><div style=3D"margin-top:4px;m=
+argin-bottom:4px;line-height:1.6"><div style=3D"font-size:14px" dir=3D"auto=
+" class=3D"lme-line-signal">Got it. Thanks for your help Daniel!</div></div=
+><div style=3D"margin-top:4px;margin-bottom:4px;line-height:1.6"><div style=
+=3D"font-size:14px" dir=3D"auto" class=3D"lme-line-signal"><br></div></div>=
+<div style=3D"margin-top:4px;margin-bottom:4px;line-height:1.6"><div style=
+=3D"font-size:14px" dir=3D"auto" class=3D"lme-line-signal"><span style=3D"f=
+ont-size:14px"><span style=3D"font-family:arial,helvetica,sans-serif"><span=
+ style=3D"color:rgb(31,35,41)">--------------------------------------------=
+-----------------------</span></span></span><span style=3D"font-size:14px">=
+<span>=C2=A0<wbr></span></span></div></div><div style=3D"margin-top:4px;mar=
+gin-bottom:4px;line-height:1.6"><div style=3D"font-size:14px" dir=3D"auto" =
+class=3D"lme-line-signal"><span style=3D"font-size:14px"><span style=3D"fon=
+t-family:arial,helvetica,sans-serif"><span style=3D"color:rgb(31,35,41)">Be=
+st Regards,</span></span></span><span style=3D"font-size:14px"><span>=C2=A0=
+<wbr></span></span></div></div><div style=3D"margin-top:4px;margin-bottom:4=
+px;line-height:1.6"><div style=3D"font-size:14px" dir=3D"auto" class=3D"lme=
+-line-signal"><span style=3D"font-size:14px"><span style=3D"font-family:ari=
+al,helvetica,sans-serif"><span style=3D"color:rgb(31,35,41)">=E6=AE=B5=E4=
+=BA=9A=E5=8B=87=C2=A0 Data-SYS-STE-=E6=93=8D=E4=BD=9C=E7=B3=BB=E7=BB=9F</sp=
+an></span></span><span style=3D"font-size:14px"><span>=C2=A0<wbr></span></s=
+pan></div></div><div style=3D"margin-top:4px;margin-bottom:4px;line-height:=
+1.6"><div style=3D"font-size:14px" dir=3D"auto" class=3D"lme-line-signal"><=
+span style=3D"font-size:14px"><span style=3D"font-family:arial,helvetica,sa=
+ns-serif"><span style=3D"color:rgb(31,35,41)">=E4=B8=8A=E6=B5=B7=E5=B8=82=
+=E6=9D=A8=E6=B5=A6=E5=8C=BA=E6=8A=96=E9=9F=B3=E6=96=B0=E6=B1=9F=E6=B9=BE=E5=
+=B9=BF=E5=9C=BA T2B 3F</span></span></span></div></div><div style=3D"margin=
+-top:4px;margin-bottom:4px;line-height:1.6"><div style=3D"font-size:14px" d=
+ir=3D"auto" class=3D"lme-line-signal"><span style=3D"font-size:14px"><span =
+style=3D"font-family:arial,helvetica,sans-serif"><span style=3D"color:rgb(3=
+1,35,41)">-----------------------------------------------------------------=
+--</span></span></span><span style=3D"font-size:14px"><span>=C2=A0<wbr></sp=
+an></span></div></div></div><div id=3D"lark-mail-quote-173468526" class=3D"=
+history-quote-wrapper"><div><div class=3D"adit-html-block adit-html-block--=
+collapsed" style=3D"border-left:none;padding-left:0px"><div><div style=3D"p=
+adding:12px;background:rgb(245,246,247);color:rgb(31,35,41);border-radius:4=
+px;margin-top:24px;margin-bottom:12px" id=3D"lark-mail-meta-41h6rU5b8" clas=
+s=3D"adit-html-block__attr history-quote-meta-wrapper"><div id=3D"lark-mail=
+-quote-1d6486ba0426a5ffc885aef18a4d4aa8"><div style=3D"word-break:break-wor=
+d"><div class=3D"lme-line-signal" style=3D""><span style=3D"white-space:now=
+rap">From: </span> <span style=3D"white-space:nowrap">&quot;Daniel Kiper&qu=
+ot;&lt;<a rel=3D"nofollow noopener noreferrer" href=3D"mailto:dkiper@net-sp=
+ace.pl" style=3D"white-space:pre-wrap;word-break:break-word;text-decoration=
+:none;color:inherit" class=3D"quote-head-meta-mailto">dkiper@net-space.pl</=
+a>&gt;</span></div><div class=3D"lme-line-signal" style=3D""><span style=3D=
+"white-space:nowrap">Date: </span> Fri, Dec 20, 2024, 03:49</div><div class=
+=3D"lme-line-signal" style=3D""><span style=3D"white-space:nowrap">Subject:=
+ </span> [External] Re: [PATCH] BugFix: grub menu gets stuck due to unseria=
+lized rdtsc</div><div class=3D"lme-line-signal" style=3D""><span style=3D"w=
+hite-space:nowrap">To: </span> <span style=3D"white-space:nowrap">&quot;Dua=
+n Yayong&quot;&lt;<a rel=3D"nofollow noopener noreferrer" href=3D"mailto:du=
+anyayong@bytedance.com" style=3D"white-space:pre-wrap;word-break:break-word=
+;text-decoration:none;color:inherit" class=3D"quote-head-meta-mailto">duany=
+ayong@bytedance.com</a>&gt;</span></div><div class=3D"lme-line-signal" styl=
+e=3D""><span style=3D"white-space:nowrap">Cc: </span> <span style=3D"white-=
+space:nowrap">&lt;<a rel=3D"nofollow noopener noreferrer" href=3D"mailto:gr=
+ub-devel@gnu.org" style=3D"white-space:pre-wrap;word-break:break-word;text-=
+decoration:none;color:inherit" class=3D"quote-head-meta-mailto">grub-devel@=
+gnu.org</a>&gt;</span>, <span style=3D"white-space:nowrap">&lt;<a rel=3D"no=
+follow noopener noreferrer" href=3D"mailto:shekairui@bytedance.com" style=
+=3D"white-space:pre-wrap;word-break:break-word;text-decoration:none;color:i=
+nherit" class=3D"quote-head-meta-mailto">shekairui@bytedance.com</a>&gt;</s=
+pan>, <span style=3D"white-space:nowrap">&lt;<a rel=3D"nofollow noopener no=
+referrer" href=3D"mailto:jinke.fan@bytedance.com" style=3D"white-space:pre-=
+wrap;word-break:break-word;text-decoration:none;color:inherit" class=3D"quo=
+te-head-meta-mailto">jinke.fan@bytedance.com</a>&gt;</span>, <span style=3D=
+"white-space:nowrap">&lt;<a rel=3D"nofollow noopener noreferrer" href=3D"ma=
+ilto:huchunhua.435@bytedance.com" style=3D"white-space:pre-wrap;word-break:=
+break-word;text-decoration:none;color:inherit" class=3D"quote-head-meta-mai=
+lto">huchunhua.435@bytedance.com</a>&gt;</span>, <span style=3D"white-space=
+:nowrap">&lt;<a rel=3D"nofollow noopener noreferrer" href=3D"mailto:likunku=
+n.123@bytedance.com" style=3D"white-space:pre-wrap;word-break:break-word;te=
+xt-decoration:none;color:inherit" class=3D"quote-head-meta-mailto">likunkun=
+.123@bytedance.com</a>&gt;</span>, <span style=3D"white-space:nowrap">&quot=
+;Li Yongqiang&quot;&lt;<a rel=3D"nofollow noopener noreferrer" href=3D"mail=
+to:liyongqiang@huaqin.com" style=3D"white-space:pre-wrap;word-break:break-w=
+ord;text-decoration:none;color:inherit" class=3D"quote-head-meta-mailto">li=
+yongqiang@huaqin.com</a>&gt;</span>, <span style=3D"white-space:nowrap">&qu=
+ot;Sun Ming&quot;&lt;<a rel=3D"nofollow noopener noreferrer" href=3D"mailto=
+:simon.sun@huaqin.com" style=3D"white-space:pre-wrap;word-break:break-word;=
+text-decoration:none;color:inherit" class=3D"quote-head-meta-mailto">simon.=
+sun@huaqin.com</a>&gt;</span></div></div></div></div><div><div class=3D"lme=
+-line-signal">On Mon, Dec 09, 2024 at 02:48:32PM +0800, Duan Yayong wrote:
+<br>&gt; This patch is used to fix grub menu gets stuck in server
+<br>&gt; AC poweron/poweroff stress test of x86_64, which is reproduced wit=
+h 1/200
+<br>&gt; ratio. The root cause analysis as below:
+<br>&gt;
+<br>&gt; Q:
+<br>&gt; What&#39;s the code logic?
+<br>&gt; A:
+<br>&gt; &quot;grub_tsc_init&quot; function will init tsc by setting grub_t=
+sc_rate,
+<br>&gt; which call stack is:
+<br>&gt;
+<br>&gt; =C2=A0 grub_tsc_init -&gt; grub_tsc_calibrate_from_pmtimer -&gt; g=
+rub_divmod64
+<br>&gt;
+<br>&gt; Among, &quot;grub_divmod64&quot; function needs &quot;tsc_diff&quo=
+t; as the second parameter.
+<br>&gt; In &quot;grub_pmtimer_wait_count_tsc&quot;, we will call &quot;gru=
+b_get_tsc&quot; function to
+<br>&gt; get time stamp counter value to assign to &quot;start_tsc&quot; va=
+riable, and get
+<br>&gt; into &quot;while(1)&quot; loop space to get &quot;end_tsc&quot; va=
+riable value with same
+<br>&gt; function, after 3580 ticks, return &quot;end_tsc - start_tsc&quot;=
+.
+<br>&gt; Actually, &quot;rdtsc&quot; instruction will be called in &quot;gr=
+ub_get_tsc&quot;,
+<br>&gt; but &quot;rdtsc&quot; instruction is not reliable(for the reason s=
+ee the next
+<br>&gt; question), which will cause &quot;tsc_diff&quot; to be a very big =
+number larger
+<br>&gt; than (1UL &lt;&lt; 32) or a negative number, so that grub_tsc_rate=
+ will be zero.
+<br>&gt; When &quot;run_menu&quot; function is startup, and calls &quot;gru=
+b_tsc_get_time_ms&quot;
+<br>&gt; function to get current time to check if timeout time reach, at th=
+is time,
+<br>&gt; &quot;grub_tsc_get_time_ms&quot; function will return zero due to =
+zero
+<br>&gt; &quot;grub_tsc_rate&quot; variable, then grub menu gets stuck...
+<br>&gt;
+<br>&gt; Q:
+<br>&gt; What&#39;s the difference between rdtsc and rdtscp instructions
+<br>&gt; in x86_64 architecture? Here is more explanations from
+<br>&gt; Intel=C2=AE 64 and IA-32 Architectures Software Developer=E2=80=99=
+s Manual
+<br><span>&gt; Volume 2B: <a rel=3D"nofollow noopener noreferrer" href=3D"h=
+ttps://cdrdv2.intel.com/v1/dl/getContent/671241.">https://cdrdv2.intel.com/=
+v1/dl/getContent/671241.</a>
+</span><br>
+<br>I would suggest to add document version number next time.
+<br>
+<br>&gt; A:
+<br>&gt; In page 4-558 -&gt; RDTSC=E2=80=94Read Time-Stamp Counter:
+<br>&gt;
+<br>&gt; The RDTSC instruction is not a serializing instruction.
+<br>&gt; It does not necessarily wait until all previous instructions
+<br>&gt; have been executed before reading the counter.
+<br>&gt; Similarly, subsequent instructions may begin execution before
+<br>&gt; the read operation is performed. The following items may guide
+<br>&gt; software seeking to order executions of RDTSC:
+<br>&gt; =C2=A0 - If software requires RDTSC to be executed only after all =
+previous
+<br>&gt; =C2=A0 =C2=A0 instructions have executed and all previous loads ar=
+e globally visible,
+<br>&gt; =C2=A0 =C2=A0 it can execute LFENCE immediately before RDTSC.
+<br>&gt; =C2=A0 - If software requires RDTSC to be executed only after all =
+previous
+<br>&gt; =C2=A0 =C2=A0 instructions have executed and all previous loads an=
+d stores are globally
+<br>&gt; =C2=A0 =C2=A0 visible, it can execute the sequence MFENCE;LFENCE i=
+mmediately before
+<br>&gt; =C2=A0 =C2=A0 RDTSC.
+<br>&gt; =C2=A0 - If software requires RDTSC to be executed prior to execut=
+ion of any
+<br>&gt; =C2=A0 =C2=A0 subsequent instruction (including any memory accesse=
+s), it can execute
+<br>&gt; =C2=A0 =C2=A0 the sequence LFENCE immediately after RDTSC.
+<br>&gt;
+<br>&gt; A:
+<br>&gt; In page 4-560 -&gt; RDTSCP=E2=80=94Read Time-Stamp Counter and Pro=
+cessor ID:
+<br>&gt;
+<br>&gt; The RDTSCP instruction is not a serializing instruction,
+<br>&gt; but it does wait until all previous instructions have executed and=
+ all
+<br>&gt; previous loads are globally visible. 1 But it does not wait for pr=
+evious
+<br>&gt; stores to be globally visible, and subsequent instructions may beg=
+in
+<br>&gt; execution before the read operation is performed. The following it=
+ems
+<br>&gt; may guide softwareseeking to order executions of RDTSCP:
+<br>&gt; =C2=A0 - If software requires RDTSCP to be executed only after all=
+ previous
+<br>&gt; =C2=A0 =C2=A0 stores are globally visible, it can execute MFENCE i=
+mmediately before
+<br>&gt; =C2=A0 =C2=A0 RDTSCP.
+<br>&gt; =C2=A0 - If software requires RDTSCP to be executed prior to execu=
+tion of any
+<br>&gt; =C2=A0 =C2=A0 subsequent instruction (including any memory accesse=
+s), itcan execute
+<br>&gt; =C2=A0 =C2=A0 LFENCE immediately after RDTSCP.
+<br>&gt;
+<br>&gt; Q:
+<br>&gt; Why there is a cpuid serilizing instruction before rdtsc instructi=
+on,
+<br>&gt; but &quot;grub_get_tsc&quot; still cannot work as expect?
+<br>&gt;
+<br>&gt; A:
+<br>&gt; &gt;From Intel=C2=AE 64 and IA-32 Architectures Software Developer=
+&#39;s
+<br>&gt; Manual Volume 2A: Instruction Set Reference, A-L:
+<br><span>&gt; <a rel=3D"nofollow noopener noreferrer" href=3D"https://cdrd=
+v2.intel.com/v1/dl/getContent/671199">https://cdrdv2.intel.com/v1/dl/getCon=
+tent/671199</a>
+</span><br>
+<br>Ditto...
+<br>
+<br>&gt; In page 3-222 -&gt; CPUID=E2=80=94CPU Identification:
+<br>&gt; &quot;CPUID&quot; can be executed at any privilege level to serial=
+ize instruction execution.
+<br>&gt; Serializing instruction execution guarantees that any modification=
+s to flags,
+<br>&gt; registers, and memory for previous instructions are completed befo=
+re
+<br>&gt; the next instruction is fetched and executed.
+<br>&gt;
+<br>&gt; So we only kept the instruction &quot;rdtsc&quot; and its previous=
+ instruction in order
+<br>&gt; currently. But it is still out-of-order possibility between rdtsc
+<br>&gt; instruction and its subsequent instruction.
+<br>&gt;
+<br>&gt; Q:
+<br>&gt; Why do we do this fix?
+<br>&gt;
+<br>&gt; A:
+<br>&gt; In the one hand, Add &quot;cpuid&quot; instruction after &quot;rdt=
+sc&quot; instruction
+<br>&gt; to make sure &quot;rdtsc&quot; instruction to be executed prior to=
+ execution
+<br>&gt; of any subsequent instruction, about serializing execution that al=
+l
+<br>&gt; previous instructions have been executed before &quot;rdtsc&quot;,=
+ there is a
+<br>&gt; &quot;cpuid&quot; usage in original code.
+<br>&gt; In the other hand, using &quot;cpuid&quot; instruction ranther tha=
+n &quot;lfence&quot;
+<br>&gt; can make sure a forward compatibility for previous HW.
+<br>&gt;
+<br>&gt; Base this fix, we did 1500 cycles power on/off stress test, and
+<br>&gt; did not reproduce this issue again.
+<br>&gt;
+<br><span>&gt; Signed-off-by: Duan Yayong &lt;<a rel=3D"nofollow noopener n=
+oreferrer" href=3D"mailto:duanyayong@bytedance.com">duanyayong@bytedance.co=
+m</a>&gt;
+</span><br><span>&gt; Signed-off-by: Li Yongqiang &lt;<a rel=3D"nofollow no=
+opener noreferrer" href=3D"mailto:liyongqiang@huaqin.com">liyongqiang@huaqi=
+n.com</a>&gt;
+</span><br><span>&gt; Signed-off-by: Sun Ming &lt;<a rel=3D"nofollow noopen=
+er noreferrer" href=3D"mailto:simon.sun@huaqin.com">simon.sun@huaqin.com</a=
+>&gt;
+</span><br>
+<br><span>Reviewed-by: Daniel Kiper &lt;<a rel=3D"nofollow noopener norefer=
+rer" href=3D"mailto:daniel.kiper@oracle.com">daniel.kiper@oracle.com</a>&gt=
+;
+</span><br>
+<br>&gt; ---
+<br>&gt; =C2=A0include/grub/i386/tsc.h | 6 ++++++
+<br>&gt; =C2=A01 file changed, 6 insertions(+)
+<br>&gt;
+<br>&gt; diff --git a/include/grub/i386/tsc.h b/include/grub/i386/tsc.h
+<br>&gt; index 947e62fa1..1814704fc 100644
+<br>&gt; --- a/include/grub/i386/tsc.h
+<br>&gt; +++ b/include/grub/i386/tsc.h
+<br>&gt; @@ -47,6 +47,12 @@ grub_get_tsc (void)
+<br>&gt; =C2=A0 =C2=A0/* Read TSC value.=C2=A0 We cannot use &quot;=3DA&quo=
+t;, since this would use
+<br>&gt; =C2=A0 =C2=A0 =C2=A0 %rax on x86_64. */
+<br>&gt; =C2=A0 =C2=A0asm volatile (&quot;rdtsc&quot;:&quot;=3Da&quot; (lo)=
+, &quot;=3Dd&quot; (hi));
+<br>&gt; + =C2=A0/* Add CPUID instruction after rdtsc instruction to ensure
+<br>&gt; + =C2=A0 * rdtsc instruction&#39;s execution is prior to subsequen=
+t
+<br>&gt; + =C2=A0 * instruction to avoid out-of-order bewteen rdtsc and
+<br>&gt; + =C2=A0 * its subsequent instruction.
+<br>&gt; + =C2=A0 */
+<br>&gt; + =C2=A0grub_cpuid (0,a,b,c,d);
+<br>
+<br>Wrong coding style for comment and code. I will fix both for you this t=
+ime...
+<br>
+<br>Daniel<br></div></div></div></div></div></div></div></div></div></div><=
+/div></div></body></html>
+
+--000000000000782cdd062b2c7c99--
+
+
+--===============2264736305666318979==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============2264736305666318979==--
+
