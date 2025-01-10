@@ -4,81 +4,72 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 04768E77188
-	for <grub-devel@archiver.kernel.org>; Fri, 10 Jan 2025 07:29:34 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 4C6DAE77188
+	for <grub-devel@archiver.kernel.org>; Fri, 10 Jan 2025 12:50:55 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tW9SP-0005i3-WB; Fri, 10 Jan 2025 02:29:26 -0500
+	id 1tWETG-0002ar-8j; Fri, 10 Jan 2025 07:50:38 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1tW9SM-0005hU-1q
- for grub-devel@gnu.org; Fri, 10 Jan 2025 02:29:22 -0500
-Received: from mail-ej1-x642.google.com ([2a00:1450:4864:20::642])
+ (Exim 4.90_1) (envelope-from <sumeet4linux@gmail.com>)
+ id 1tWESy-0002OJ-PL
+ for grub-devel@gnu.org; Fri, 10 Jan 2025 07:50:23 -0500
+Received: from mail-yb1-xb34.google.com ([2607:f8b0:4864:20::b34])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1tW9SJ-0002EO-GG
- for grub-devel@gnu.org; Fri, 10 Jan 2025 02:29:21 -0500
-Received: by mail-ej1-x642.google.com with SMTP id
- a640c23a62f3a-aaf8f0ea963so346054066b.3
- for <grub-devel@gnu.org>; Thu, 09 Jan 2025 23:29:19 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <sumeet4linux@gmail.com>)
+ id 1tWESv-0000Xs-Qj
+ for grub-devel@gnu.org; Fri, 10 Jan 2025 07:50:19 -0500
+Received: by mail-yb1-xb34.google.com with SMTP id
+ 3f1490d57ef6-e54bd61e793so3307967276.2
+ for <grub-devel@gnu.org>; Fri, 10 Jan 2025 04:50:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=suse.com; s=google; t=1736494158; x=1737098958; darn=gnu.org;
- h=in-reply-to:content-disposition:mime-version:references:message-id
- :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to;
- bh=s6c/4oi7OP1CJ0LCPOVjhGAH6bjkchQHKyycdvIRUDs=;
- b=InnxMpqu9H+N/Y7jG90f31t7stfKTV08IiZKca5WsKwkcFpY7tMNc06GSmzTDAonf3
- a7mehDCZWI68IJoea4sC/ub4fYwVkTML8lceZMBlSZf8WiVp62NjXpIUoJTlVxS3EUOC
- i8mozx06WaH0+OCCKJ/b7jBziyXBuqcFCjjgHKddmzC71a4Ll/7G23TApvjuoW3ksdrS
- ideM2mXE6mQCvsI6AsbX+viX1UFgHta9+H5VJOdOJZNZcr5Gf4zjLb+6q7X7PVfbZ71j
- GAjWMYO+YFlV4Eze/v3a6FiT1T21cNgh07RjyjFsUhhSu8ulw7DjJWxNoyPDcAWxWIGs
- qIBw==
+ d=gmail.com; s=20230601; t=1736513415; x=1737118215; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:mime-version:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=Ea9F8lhcADnuZ6Slj5LYcOZ1TiQ5lAeG1fpHk4OtDdc=;
+ b=e47b7sDpS1EAwiQhh0NfGM8+PBRTfqfdKnOMy6dlbYBX+iyC4+nC2ThhoXqruk+xsl
+ szdpD2HChOffkZZkhd3L3mGn4uCKmqo7uVPcEet+dWQIaikkDuN5RhIKE9z9+JM62de9
+ vbBt7UNcn1bwzEqntgYEulyf6g46N3jJ15K84r8mb+sklcLSea3PIeX89Jh21xprTduU
+ JfJ6SyDTMp/tntulakJS1t5ciBgfgkVcIwDPIOd0EllVsvgmGHZvEUJABR8KsuJjsiYo
+ UfA9k1G0/jscz4dk8plE9C3zMP9OKjIRCt4XbvKixz5CmNHFNwCxZkAcxWMNJrUkFDxL
+ mz/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1736494158; x=1737098958;
- h=in-reply-to:content-disposition:mime-version:references:message-id
- :subject:cc:to:from:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to;
- bh=s6c/4oi7OP1CJ0LCPOVjhGAH6bjkchQHKyycdvIRUDs=;
- b=nW5rpqL3zbPZh+zZ0Ng90Y2VPP2T8viKLNf6xF0K6Szadqf1FXGAgITTV0VpgXAxCw
- bu6A0zogap+I//ed1TLk897TcXNJi9xq4IgSlQuDZsj2ZI8T5iANGAIJZ8xPL/WhxAD/
- yLmF8zIvmqFCaNdaRscbo2ggHGXHzhvjgNIF6tkBN7bEifYt0Bqaytc8qPZPeR0ZRPQq
- R07asqm5znLlbH81qS7UWylE7THyPP06IsjXNlKo1ntAY6o7+zj7eF1AMpRBsWijBWeJ
- n9W2DPhJszb/CLo5EimBY4hgjfpTXeNvduU/qcrNpi87K+4Ro9bDAQVIjERZjXS7Lx+V
- RXoQ==
-X-Gm-Message-State: AOJu0Yw1ezc8kkalR7AeUL4Qjl++nseVZ6sFMwAYF5IDjaYdSThLRM/L
- wLqeV6fE8fS1m5rE7UAoPUbGf1DhKNeuOWn4z63QlyIkf4j1CzlUXiTLYgLV8ag=
-X-Gm-Gg: ASbGncv+KiWaPLIMoetL9ePKCtE6Qao50jSvhZ2TWPwnRY9KNDSgpOFopzqqqWmY6KC
- 8XIHjMe5RSuYoxc5GJsrXTblFM2hM1SyWkYhwV7pCtpn99WI1C0OfGsVcOc8hg+69kbbi77bwJY
- CCXwp9oL8hD/KW+3SJ1Ul4tPzYw3LULy3E4/Sn4c/6+7jvdscAdpC9c3n8m57H9NwkpQBmRFpXf
- 1uqVNTNCVogl53eQaqK5CJE4hMbjUrtLi6uFZOlsLwBJrmUsJYb7MJJD1mfKwbOXBqMYDudmaeH
- eRDnSbTHXB78
-X-Google-Smtp-Source: AGHT+IGIyDU8Xu/c989ilCfqLjwDX7qIfAri0H0KApvMJRcW8yItitmiLucsvbXcgZa8wr0Bigrzqg==
-X-Received: by 2002:a17:907:7f1e:b0:aa6:7091:1e91 with SMTP id
- a640c23a62f3a-ab2ab66cf8cmr870055366b.11.1736494157671; 
- Thu, 09 Jan 2025 23:29:17 -0800 (PST)
-Received: from GaryLaptop (111-240-139-233.dynamic-ip.hinet.net.
- [111.240.139.233]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-21a9f219e44sm8474345ad.120.2025.01.09.23.29.15
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 09 Jan 2025 23:29:17 -0800 (PST)
-Date: Fri, 10 Jan 2025 15:29:12 +0800
-To: Stefan Berger <stefanb@linux.ibm.com>
-Subject: Re: [PATCH v2 09/10] tests/tpm2_key_protector_test: Amend the NV
- index mode test
-Message-ID: <btxtfztwtdfrbyxd4y6jsbfqqavy2tk3zonaxqqjmixkzytcq4@gy6twbp3da6y>
-References: <20250109035835.22002-1-glin@suse.com>
- <20250109035835.22002-10-glin@suse.com>
- <c44a8b7e-7a6d-488d-ac9b-fd5fd7998360@linux.ibm.com>
+ d=1e100.net; s=20230601; t=1736513415; x=1737118215;
+ h=cc:to:subject:message-id:date:from:mime-version:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=Ea9F8lhcADnuZ6Slj5LYcOZ1TiQ5lAeG1fpHk4OtDdc=;
+ b=H8hsLIfRUfrFL/+BJTNa1xQVsldDlJJrrOb36X0kr7/Sq3Y7H3s8lEHVHhLaUj7Oxs
+ TnTCEF2a7Aq546MNCpZdCFJ4e2ncsPkPPE1ta3DEpRWr9oBfQijwZVdkzJfVR5Wcw3QW
+ 6aYnNLoIohpnz7GGl49xXzOceENd5VcbLx1mNWcNrTeHKpTV8oFEdCznEby3LBSiX9qc
+ iPmZDAYKIsLTEeuX1faDEoMHcRXxbO+84PYE2hqWZ5zqQXUaRa0RchXAmKlu6PbG6RAE
+ YjKy9/iRdxQYBFvp9dW4TBarJYzM9viYQOkcnAk5l7U5NELwdYib5XIU720Uhh89L6q6
+ caww==
+X-Gm-Message-State: AOJu0Yw+s2A3lyhJ4nKd/mm46CotvK5ve7VZDBqjFHgnlTbu4/31I3Q3
+ fMGMbRzrAgd2+jEnvJV5NKjG0usupCgEI3gFdOEh6kWrtG03GTTThJ+2MwQM8WZVUWax1AcQ+5t
+ 96kla+5hE5ou8Bu4yuQq5p/WHeVBZYpMU
+X-Gm-Gg: ASbGncvImQSCwPY8ko0xTYBlVcR02pDxbn7YV3bKD9yZX/xW8BAUM5xLhPmI0jEonwV
+ 7Hw6l7I+1tOkPpg4toiHFfoKOeOav81oySFCeNVaJl3P6GXLCETw=
+X-Google-Smtp-Source: AGHT+IG8odUrAxjaOz+voGcqBG3oS2dQBtNVkRPah6165QngRVnjigUH9SqIMVNxtW+oRQn+Qr5DJeroonEdHRXEtQc=
+X-Received: by 2002:a05:690c:62ca:b0:6e2:ada7:ab3e with SMTP id
+ 00721157ae682-6f5312a2f5fmr85008197b3.30.1736513414906; Fri, 10 Jan 2025
+ 04:50:14 -0800 (PST)
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <c44a8b7e-7a6d-488d-ac9b-fd5fd7998360@linux.ibm.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::642;
- envelope-from=glin@suse.com; helo=mail-ej1-x642.google.com
+From: "Sumeet R.P." <sumeet4linux@gmail.com>
+Date: Fri, 10 Jan 2025 18:20:03 +0530
+X-Gm-Features: AbW1kvb1nWYv-KgFL27s-aO0PmSmjEY2Flvw4SX4c7c2vhSB4YMt0Huu6RDUmyw
+Message-ID: <CAJ9orWTUgsmROJHhggCJapk0FN44qTKZbhW=nYbbOAg9BOd+Kg@mail.gmail.com>
+Subject: latest grub2 compilation error for syminfo.lst
+To: grub-devel@gnu.org, adhamilt@gmail.com
+Cc: daniel.kiper@oracle.com, xxc3ncoredxx@gmail.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b34;
+ envelope-from=sumeet4linux@gmail.com; helo=mail-yb1-xb34.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -92,132 +83,103 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Gary Lin via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Gary Lin <glin@suse.com>, The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <daniel.kiper@oracle.com>, mchang@suse.com,
- patrick.colp@oracle.com, jejb@linux.ibm.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============0140504400978680791=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVGh1LCBKYW4gMDksIDIwMjUgYXQgMDI6MTM6MDJQTSAtMDUwMCwgU3RlZmFuIEJlcmdlciB3
-cm90ZToKPiAKPiAKPiBPbiAxLzgvMjUgMTA6NTggUE0sIEdhcnkgTGluIHdyb3RlOgo+ID4gU2lu
-Y2UgJ2dydWItcHJvdGVjdCcgYWxyZWFkeSBzdXBwb3J0cyBOViBpbmRleCBtb2RlLCB0cG0yX3Nl
-YWxfbnYoKSBpcwo+ID4gcmVwbGFjZWQgd2l0aCBvbmUgJ2dydWItcHJvdGVjdCcgY29tbWFuZCB0
-byBzaW1wbGlmeSB0aGUgdGVzdCBzY3JpcHQuCj4gPiAKPiA+IFR3byBtb3JlIE5WIGluZGV4IHRl
-c3QgY2FzZXMgYXJlIGFsc28gYWRkZWQgdG8gdGVzdCBrZXkgc2VhbGluZyBhbmQKPiA+IHVuc2Vh
-bGluZyB3aXRoIHRoZSBOViBpbmRleCBoYW5kbGUgMHgxMDAwMDAwLgo+ID4gCj4gPiBBbHNvLCB0
-aGVyZSBpcyBhIG1pbm9yIGZpeCB0byByZXNldCAncmV0JyB0byAwIHdoZW4gYSB0ZXN0IGNhc2Ug
-ZmFpbHMgc28KPiA+IHRoYXQgdGhlIG90aGVyIHRlc3QgY2FzZXMgY291bGQgY29udGludWUuCj4g
-PiAKPiA+IFNpZ25lZC1vZmYtYnk6IEdhcnkgTGluIDxnbGluQHN1c2UuY29tPgo+ID4gLS0tCj4g
-PiAgIHRlc3RzL3RwbTJfa2V5X3Byb3RlY3Rvcl90ZXN0LmluIHwgMTU1ICsrKysrKysrKystLS0t
-LS0tLS0tLS0tLS0tLS0tLS0KPiA+ICAgMSBmaWxlIGNoYW5nZWQsIDUxIGluc2VydGlvbnMoKyks
-IDEwNCBkZWxldGlvbnMoLSkKPiA+IAo+ID4gZGlmZiAtLWdpdCBhL3Rlc3RzL3RwbTJfa2V5X3By
-b3RlY3Rvcl90ZXN0LmluIGIvdGVzdHMvdHBtMl9rZXlfcHJvdGVjdG9yX3Rlc3QuaW4KPiA+IGlu
-ZGV4IGE5MmU1ZjQ5OC4uOWY0MTRlMzU2IDEwMDY0NAo+ID4gLS0tIGEvdGVzdHMvdHBtMl9rZXlf
-cHJvdGVjdG9yX3Rlc3QuaW4KPiA+ICsrKyBiL3Rlc3RzL3RwbTJfa2V5X3Byb3RlY3Rvcl90ZXN0
-LmluCj4gPiBAQCAtMjI1LDExMiArMjI1LDQ1IEBAIEVPRgo+ID4gICAgICAgZmkKPiA+ICAgfQo+
-ID4gLXRwbTJfc2VhbF9udiAoKSB7Cj4gPiAtICAgIGtleWZpbGU9IiQxIgo+ID4gLSAgICBudl9p
-bmRleD0iJDIiCj4gPiAtICAgIHBjcl9saXN0PSIkMyIKPiA+IC0KPiA+IC0gICAgcHJpbWFyeV9m
-aWxlPSR7dHBtMnRlc3RkaXJ9L3ByaW1hcnkuY3R4Cj4gPiAtICAgIHNlc3Npb25fZmlsZT0ke3Rw
-bTJ0ZXN0ZGlyfS9zZXNzaW9uLmRhdAo+ID4gLSAgICBwb2xpY3lfZmlsZT0ke3RwbTJ0ZXN0ZGly
-fS9wb2xpY3kuZGF0Cj4gPiAtICAgIGtleXB1Yl9maWxlPSR7dHBtMnRlc3RkaXJ9L2tleS5wdWIK
-PiA+IC0gICAga2V5cHJpdl9maWxlPSR7dHBtMnRlc3RkaXJ9L2tleS5wcml2Cj4gPiAtICAgIG5h
-bWVfZmlsZT0ke3RwbTJ0ZXN0ZGlyfS9zZWFsaW5nLm5hbWUKPiA+IC0gICAgc2VhbGluZ19jdHhf
-ZmlsZT0ke3RwbTJ0ZXN0ZGlyfS9zZWFsaW5nLmN0eAo+ID4gLQo+ID4gLSAgICAjIFNpbmNlIHdl
-IGRvbid0IHJ1biBhIHJlc291cmNlIG1hbmFnZXIgb24gb3VyIHN3dHBtIGluc3RhbmNlLCBpdCBo
-YXMKPiA+IC0gICAgIyB0byBmbHVzaCB0aGUgdHJhbnNpZW50IGhhbmRsZXMgYWZ0ZXIgdHBtMl9j
-cmVhdGVwcmltYXJ5LCB0cG0yX2NyZWF0ZQo+ID4gLSAgICAjIGFuZCB0cG0yX2xvYWQgdG8gYXZv
-aWQgdGhlIHBvdGVudGlhbCBvdXQtb2YtbWVtb3J5ICgweDkwMikgZXJyb3JzLgo+ID4gLSAgICAj
-IFJlZjogaHR0cHM6Ly9naXRodWIuY29tL3RwbTItc29mdHdhcmUvdHBtMi10b29scy9pc3N1ZXMv
-MTMzOCNpc3N1ZWNvbW1lbnQtNDY5Njg5Mzk4Cj4gPiAtCj4gPiAtICAgICMgQ3JlYXRlIHRoZSBw
-cmltYXJ5IG9iamVjdAo+ID4gLSAgICB0cG0yX2NyZWF0ZXByaW1hcnkgLVEgLUMgbyAtZyBzaGEy
-NTYgLUcgZWNjIC1jICIke3ByaW1hcnlfZmlsZX0iIHx8IHJldD0kPwo+ID4gLSAgICBpZiBbICIk
-e3JldH0iIC1uZSAwIF07IHRoZW4KPiA+IC0JZWNobyAiRmFpbGVkIHRvIGNyZWF0ZSB0aGUgcHJp
-bWFyeSBvYmplY3Q6ICR7cmV0fSIgPiYyCj4gPiAtCXJldHVybiAxCj4gPiAtICAgIGZpCj4gPiAt
-ICAgIHRwbTJfZmx1c2hjb250ZXh0IC10IHx8IHJldD0kPwo+ID4gLSAgICBpZiBbICIke3JldH0i
-IC1uZSAwIF07IHRoZW4KPiA+IC0JZWNobyAiRmFpbGVkIHRvIGZsdXNoIHRoZSB0cmFuc2llbnQg
-aGFuZGxlczogJHtyZXR9IiA+JjIKPiA+IC0JcmV0dXJuIDEKPiA+IC0gICAgZmkKPiA+IC0KPiA+
-IC0gICAgIyBDcmVhdGUgdGhlIHBvbGljeSBvYmplY3QKPiA+IC0gICAgdHBtMl9zdGFydGF1dGhz
-ZXNzaW9uIC1TICIke3Nlc3Npb25fZmlsZX0iIHx8IHJldD0kPwo+ID4gLSAgICBpZiBbICIke3Jl
-dH0iIC1uZSAwIF07IHRoZW4KPiA+IC0JZWNobyAiRmFpbGVkIHRvIHN0YXJ0IGF1dGggc2Vzc2lv
-bjogJHtyZXR9IiA+JjIKPiA+IC0JcmV0dXJuIDEKPiA+IC0gICAgZmkKPiA+IC0gICAgdHBtMl9w
-b2xpY3lwY3IgLVEgLVMgIiR7c2Vzc2lvbl9maWxlfSIgLWwgIiR7cGNyX2xpc3R9IiAtTCAiJHtw
-b2xpY3lfZmlsZX0iIHx8IHJldD0kPwo+ID4gLSAgICBpZiBbICIke3JldH0iIC1uZSAwIF07IHRo
-ZW4KPiA+IC0JZWNobyAiRmFpbGVkIHRvIGNyZWF0ZSB0aGUgcG9saWN5IG9iamVjdDogJHtyZXR9
-IiA+JjIKPiA+IC0JcmV0dXJuIDEKPiA+IC0gICAgZmkKPiA+IC0gICAgdHBtMl9mbHVzaGNvbnRl
-eHQgIiR7c2Vzc2lvbl9maWxlfSIgfHwgcmV0PSQ/Cj4gPiAtICAgIGlmIFsgIiR7cmV0fSIgLW5l
-IDAgXTsgdGhlbgo+ID4gLQllY2hvICJGYWlsZWQgdG8gZmx1c2ggdGhlIHRyYW5zaWVudCBoYW5k
-bGVzOiAke3JldH0iID4mMgo+ID4gLQlyZXR1cm4gMQo+ID4gLSAgICBmaQo+ID4gK3RwbTJfc2Vh
-bF91bnNlYWxfbnYoKSB7Cj4gPiArICAgIGhhbmRsZV90eXBlPSIkMSIKPiA+ICsgICAga2V5X3R5
-cGU9IiQyIgo+ID4gLSAgICAjIFNlYWwgdGhlIGtleSBpbnRvIFRQTQo+ID4gLSAgICB0cG0yX2Ny
-ZWF0ZSAtUSBcCj4gPiAtCS1DICIke3ByaW1hcnlfZmlsZX0iIFwKPiA+IC0JLXUgIiR7a2V5cHVi
-X2ZpbGV9IiBcCj4gPiAtCS1yICIke2tleXByaXZfZmlsZX0iIFwKPiA+IC0JLUwgIiR7cG9saWN5
-X2ZpbGV9IiBcCj4gPiAtCS1pICIke2tleWZpbGV9IiB8fCByZXQ9JD8KPiA+IC0gICAgaWYgWyAi
-JHtyZXR9IiAtbmUgMCBdOyB0aGVuCj4gPiAtCWVjaG8gIkZhaWxlZCB0byBzZWFsIFwiJHtrZXlm
-aWxlfVwiOiAke3JldH0iID4mMgo+ID4gLQlyZXR1cm4gMQo+ID4gLSAgICBmaQo+ID4gLSAgICB0
-cG0yX2ZsdXNoY29udGV4dCAtdCB8fCByZXQ9JD8KPiA+IC0gICAgaWYgWyAiJHtyZXR9IiAtbmUg
-MCBdOyB0aGVuCj4gPiAtCWVjaG8gIkZhaWxlZCB0byBmbHVzaCB0aGUgdHJhbnNpZW50IGhhbmRs
-ZXM6ICR7cmV0fSIgPiYyCj4gPiAtCXJldHVybiAxCj4gPiAtICAgIGZpCj4gPiArICAgIGV4dHJh
-X29wdD0iIgo+ID4gKyAgICBleHRyYV9ncnViX29wdD0iIgo+ID4gLSAgICB0cG0yX2xvYWQgLVEg
-XAo+ID4gLQktQyAiJHtwcmltYXJ5X2ZpbGV9IiBcCj4gPiAtCS11ICIke2tleXB1Yl9maWxlfSIg
-XAo+ID4gLQktciAiJHtrZXlwcml2X2ZpbGV9IiBcCj4gPiAtCS1uICIke25hbWVfZmlsZX0iIFwK
-PiA+IC0JLWMgIiR7c2VhbGluZ19jdHhfZmlsZX0iIHx8IHJldD0kPwo+ID4gLSAgICBpZiBbICIk
-e3JldH0iIC1uZSAwIF07IHRoZW4KPiA+IC0JZWNobyAiRmFpbGVkIHRvIGxvYWQgdGhlIHNlYWxl
-ZCBrZXkgaW50byBUUE06ICR7cmV0fSIgPiYyCj4gPiAtCXJldHVybiAxCj4gPiAtICAgIGZpCj4g
-PiAtICAgIHRwbTJfZmx1c2hjb250ZXh0IC10IHx8IHJldD0kPwo+ID4gLSAgICBpZiBbICIke3Jl
-dH0iIC1uZSAwIF07IHRoZW4KPiA+IC0JZWNobyAiRmFpbGVkIHRvIGZsdXNoIHRoZSB0cmFuc2ll
-bnQgaGFuZGxlczogJHtyZXR9IiA+JjIKPiA+IC0JcmV0dXJuIDEKPiA+ICsgICAgaWYgWyAiJGhh
-bmRsZV90eXBlIiA9PSAibnZpbmRleCIgXTsgdGhlbgo+ID4gKwludl9pbmRleD0iMHgxMDAwMDAw
-Igo+ID4gKyAgICBlbHNlCj4gPiArCW52X2luZGV4PSIweDgxMDAwMDAwIgo+ID4gICAgICAgZmkK
-PiA+IC0gICAgdHBtMl9ldmljdGNvbnRyb2wgLVEgLUMgbyAtYyAiJHtzZWFsaW5nX2N0eF9maWxl
-fSIgJHtudl9pbmRleH0gfHwgcmV0PSQ/Cj4gPiAtICAgIGlmIFsgIiR7cmV0fSIgLW5lIDAgXTsg
-dGhlbgo+ID4gLQllY2hvICJGYWlsZWQgdG8gc3RvcmUgdGhlIHNlYWxlZCBrZXkgaW50byAke252
-X2luZGV4fTogJHtyZXR9IiA+JjIKPiA+IC0JcmV0dXJuIDEKPiA+ICsgICAgaWYgWyAiJGtleV90
-eXBlIiA9PSAidHBtMmtleSIgXTsgdGhlbgo+ID4gKwlleHRyYV9vcHQ9Ii0tdHBtMmtleSIKPiA+
-ICsgICAgZWxzZQo+ID4gKwlleHRyYV9ncnViX29wdD0iLS1wY3JzPTAsMSIKPiA+ICAgICAgIGZp
-Cj4gPiAtICAgIHJldHVybiAwCj4gPiAtfQo+ID4gLQo+ID4gLXRwbTJfc2VhbF91bnNlYWxfbnYo
-KSB7Cj4gPiAtICAgIG52X2luZGV4PSIweDgxMDAwMDAwIgo+ID4gLSAgICBwY3JfbGlzdD0ic2hh
-MjU2OjAsMSIKPiA+IC0KPiA+ICAgICAgIGdydWJfY2ZnPSR7dHBtMnRlc3RkaXJ9L3Rlc3RjYXNl
-LmNmZwo+ID4gICAgICAgIyBTZWFsIHRoZSBrZXkgaW50byBhIE5WIGluZGV4IGd1YXJkZWQgYnkg
-UENSIDAgYW5kIDEKPiA+IC0gICAgdHBtMl9zZWFsX252ICIke2x1a3NrZXlmaWxlfSIgJHtudl9p
-bmRleH0gJHtwY3JfbGlzdH0gfHwgcmV0PSQ/Cj4gPiArICAgIGdydWItcHJvdGVjdCAke2V4dHJh
-X29wdH0gXAo+ID4gKwktLXRwbTItZGV2aWNlPSIke3RwbTJkZXZ9IiBcCj4gPiArCS0tYWN0aW9u
-PWFkZCBcCj4gPiArCS0tcHJvdGVjdG9yPXRwbTIgXAo+ID4gKwktLXRwbTItYmFuaz1zaGEyNTYg
-XAo+ID4gKwktLXRwbTItcGNycz0wLDEgXAo+ID4gKwktLXRwbTIta2V5ZmlsZT0iJHtsdWtza2V5
-ZmlsZX0iIFwKPiA+ICsJLS10cG0yLW52aW5kZXg9IiR7bnZfaW5kZXh9IiB8fCByZXQ9JD8KPiA+
-ICAgICAgIGlmIFsgIiR7cmV0fSIgLW5lIDAgXTsgdGhlbgo+ID4gLQllY2hvICJGYWlsZWQgdG8g
-c2VhbCB0aGUgc2VjcmV0IGtleSBpbnRvICR7bnZfaW5kZXh9IiA+JjIKPiA+ICsJZWNobyAiRmFp
-bGVkIHRvIHNlYWwgdGhlIHNlY3JldCBrZXkgaW50byAke252X2luZGV4fTogJHtyZXR9IiA+JjIK
-PiA+ICAgCXJldHVybiA5OQo+ID4gICAgICAgZmkKPiA+ICAgICAgICMgV3JpdGUgdGhlIFRQTSB1
-bnNlYWxpbmcgc2NyaXB0Cj4gPiAgICAgICBjYXQgPiAke2dydWJfY2ZnfSA8PEVPRgo+ID4gICBs
-b29wYmFjayBsdWtzIChob3N0KSR7bHVrc2ZpbGV9Cj4gPiAtdHBtMl9rZXlfcHJvdGVjdG9yX2lu
-aXQgLS1tb2RlPW52IC0tbnZpbmRleD0ke252X2luZGV4fSAtLXBjcnM9MCwxCj4gPiArdHBtMl9r
-ZXlfcHJvdGVjdG9yX2luaXQgLS1tb2RlPW52IC0tbnZpbmRleD0ke252X2luZGV4fSAke2V4dHJh
-X2dydWJfb3B0fQo+ID4gICBpZiBjcnlwdG9tb3VudCAtYSAtLXByb3RlY3RvciB0cG0yOyB0aGVu
-Cj4gPiAgICAgICBjYXQgKGNyeXB0bzApKzEKPiA+ICAgZmkKPiA+IEBAIC0zNDAsNyArMjczLDEy
-IEBAIEVPRgo+ID4gICAgICAgJHtncnVic2hlbGx9IC0tdGltZW91dD0ke3RpbWVvdXR9IC0tZW11
-LW9wdHM9Ii10ICR7dHBtMmRldn0iIDwgIiR7Z3J1Yl9jZmd9IiA+ICIke3Rlc3RvdXRwdXR9IiB8
-fCByZXQ9JD8KPiA+ICAgICAgICMgUmVtb3ZlIHRoZSBvYmplY3QgZnJvbSB0aGUgTlYgaW5kZXgK
-PiA+IC0gICAgdHBtMl9ldmljdGNvbnRyb2wgLVEgLUMgbyAtYyAiJHtudl9pbmRleH0iIHx8IDoK
-PiA+ICsgICAgZ3J1Yi1wcm90ZWN0IFwKPiA+ICsJLS10cG0yLWRldmljZT0iJHt0cG0yZGV2fSIg
-XAo+ID4gKwktLXByb3RlY3Rvcj10cG0yIFwKPiA+ICsJLS1hY3Rpb249cmVtb3ZlIFwKPiA+ICsJ
-LS10cG0yLW52aW5kZXg9JHtudl9pbmRleH0gXAo+ID4gKwktLXRwbTItZXZpY3QgfHwgOgo+ID4g
-ICAgICAgaWYgWyAiJHtyZXR9IiAtZXEgMCBdOyB0aGVuCj4gPiAgIAlpZiAhIGdyZXAgLXEgIl4k
-e3Z0ZXh0fSQiICIke3Rlc3RvdXRwdXR9IjsgdGhlbgo+ID4gQEAgLTM2NiwyNCArMzA0LDMzIEBA
-IHNya3Rlc3RzKz0oIkVDQyB0cmFuc2llbnQgZmFsbGJhY2tfc3JrIikKPiA+ICAgZm9yIGkgaW4g
-IiR7IXNya3Rlc3RzW0BdfSI7IGRvCj4gPiAgICAgICB0cG0yX3NlYWxfdW5zZWFsICR7c3JrdGVz
-dHNbJGldfSB8fCByZXQ9JD8KPiA+ICAgICAgIGlmIFsgIiR7cmV0fSIgLWVxIDAgXTsgdGhlbgo+
-ID4gLSAgICAgICAgZWNobyAiVFBNMiBbJHtzcmt0ZXN0c1skaV19XTogUEFTUyIKPiA+ICsgICAg
-ICAgIGVjaG8gIlRQTTIgW1NSS11bJHtzcmt0ZXN0c1skaV19XTogUEFTUyIKPiAKPiBUaGlzIHNo
-b3VsZCB1c2UgYSBcdC4KPiAKPiA+ICAgICAgIGVsaWYgWyAiJHtyZXR9IiAtZXEgMSBdOyB0aGVu
-Cj4gPiAtICAgICAgICBlY2hvICJUUE0yIFske3Nya3Rlc3RzWyRpXX1dOiBGQUlMIgo+ID4gKyAg
-ICAgICAgZWNobyAiVFBNMiBbU1JLXVske3Nya3Rlc3RzWyRpXX1dOiBGQUlMIgo+ID4gKwlyZXQ9
-MAo+IAo+IFNhbWUgaGVyZS4KPiAKV2lsbCBmaXggdGhlbSBpbiB2My4KCj4gV2l0aCB0aGVzZSAy
-IG5pdHMgZml4ZWQ6Cj4gCj4gUmV2aWV3ZWQtYnk6IFN0ZWZhbiBCZXJnZXIgPHN0ZWZhbmJAbGlu
-dXguaWJtLmNvbT4KPiAKVGhhbmtzIQoKR2FyeSBMaW4KCgpfX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRl
-dmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1k
-ZXZlbAo=
+--===============0140504400978680791==
+Content-Type: multipart/alternative; boundary="0000000000003e4d9b062b5989ff"
+
+--0000000000003e4d9b062b5989ff
+Content-Type: text/plain; charset="UTF-8"
+
+Hi,
+
+I got the latest grub code in tar file from
+https://git.savannah.gnu.org/cgit/grub.git/snapshot/grub-2.12.tar.gz  and
+after untarring it, I am facing compilation error as below while running
+"make" command (as mentioned in [3]).
+
+Followed below steps to compile the grub2 latest code.
+[1] ./autogen.sh
+[2] ./configure --with-platform=efi
+[3] make
+
+....
+ gcry_twofish.marker gcry_whirlpool.marker; do \
+  b=`basename $pp .marker`; \
+  if grep 'VIDEO_LIST_MARKER' $pp >/dev/null 2>&1; then \
+    echo $b; \
+  fi; \
+done) | sort -u > video.lst
+cp lib/libgcrypt-grub/cipher/crypto.lst crypto.lst
+*make[3]: *** No rule to make target '../grub-core/extra_deps.lst', needed
+by 'syminfo.lst'.  Stop.*
+make[3]: Leaving directory '/home/sumeet/grub-2.12/grub-core'
+make[2]: *** [Makefile:28855: all] Error 2
+make[2]: Leaving directory '/home/sumeet/grub-2.12/grub-core'
+make[1]: *** [Makefile:12131: all-recursive] Error 1
+make[1]: Leaving directory '/home/sumeet/grub-2.12'
+make: *** [Makefile:3958: all] Error 2
+
+I did try this available patch
+https://git.savannah.gnu.org/cgit/grub.git/commit/conf/Makefile.extra-dist?id=b835601c7639ed1890f2d3db91900a8506011a8e
+ at https://savannah.gnu.org/bugs/index.php?65065 , but it didn't help to
+fix this compilation error.
+
+Any input or suggestion to address this would be helpful.
+
+Regards,
+Sumeet.
+
+--0000000000003e4d9b062b5989ff
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hi<span style=3D"color:rgb(51,51,51);font-family:monospace=
+;font-size:13.3333px;white-space:pre">,</span><div><br><div>I got the lates=
+t grub code in tar file from=C2=A0<a href=3D"https://git.savannah.gnu.org/c=
+git/grub.git/snapshot/grub-2.12.tar.gz">https://git.savannah.gnu.org/cgit/g=
+rub.git/snapshot/grub-2.12.tar.gz</a>=C2=A0 and after untarring it, I am fa=
+cing compilation error as below while running &quot;make&quot; command (as =
+mentioned in [3]).</div><div><br></div><div>Followed below steps to compile=
+ the grub2 latest code.=C2=A0</div><div>[1] ./autogen.sh=C2=A0</div><div>[2=
+]=C2=A0./configure --with-platform=3Defi=C2=A0</div><div>[3] make=C2=A0</di=
+v><div><br></div><div>....</div><div>=C2=A0gcry_twofish.marker gcry_whirlpo=
+ol.marker; do \<br>=C2=A0 b=3D`basename $pp .marker`; \<br>=C2=A0 if grep &=
+#39;VIDEO_LIST_MARKER&#39; $pp &gt;/dev/null 2&gt;&amp;1; then \<br>=C2=A0 =
+=C2=A0 echo $b; \<br>=C2=A0 fi; \<br>done) | sort -u &gt; video.lst<br>cp l=
+ib/libgcrypt-grub/cipher/crypto.lst crypto.lst<br><b>make[3]: *** No rule t=
+o make target &#39;../grub-core/extra_deps.lst&#39;, needed by &#39;syminfo=
+.lst&#39;.=C2=A0 Stop.</b><br>make[3]: Leaving directory &#39;/home/sumeet/=
+grub-2.12/grub-core&#39;<br>make[2]: *** [Makefile:28855: all] Error 2<br>m=
+ake[2]: Leaving directory &#39;/home/sumeet/grub-2.12/grub-core&#39;<br>mak=
+e[1]: *** [Makefile:12131: all-recursive] Error 1<br>make[1]: Leaving direc=
+tory &#39;/home/sumeet/grub-2.12&#39;<br>make: *** [Makefile:3958: all] Err=
+or 2<br></div><div><br></div></div><div>I did try this available patch=C2=
+=A0 <a href=3D"https://git.savannah.gnu.org/cgit/grub.git/commit/conf/Makef=
+ile.extra-dist?id=3Db835601c7639ed1890f2d3db91900a8506011a8e">https://git.s=
+avannah.gnu.org/cgit/grub.git/commit/conf/Makefile.extra-dist?id=3Db835601c=
+7639ed1890f2d3db91900a8506011a8e</a>=C2=A0 =C2=A0at <a href=3D"https://sava=
+nnah.gnu.org/bugs/index.php?65065">https://savannah.gnu.org/bugs/index.php?=
+65065</a> , but it didn&#39;t help to fix this compilation error.=C2=A0</di=
+v><div><br></div><div>Any input or suggestion to address this would be help=
+ful.=C2=A0</div><div><br></div><div>Regards,</div><div>Sumeet.=C2=A0</div><=
+/div>
+
+--0000000000003e4d9b062b5989ff--
+
+
+--===============0140504400978680791==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============0140504400978680791==--
+
