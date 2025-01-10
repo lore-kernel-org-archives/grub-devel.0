@@ -4,72 +4,88 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 4C6DAE77188
-	for <grub-devel@archiver.kernel.org>; Fri, 10 Jan 2025 12:50:55 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id A31A3E77188
+	for <grub-devel@archiver.kernel.org>; Fri, 10 Jan 2025 13:59:34 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tWETG-0002ar-8j; Fri, 10 Jan 2025 07:50:38 -0500
+	id 1tWFXc-0001Ar-5k; Fri, 10 Jan 2025 08:59:12 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <sumeet4linux@gmail.com>)
- id 1tWESy-0002OJ-PL
- for grub-devel@gnu.org; Fri, 10 Jan 2025 07:50:23 -0500
-Received: from mail-yb1-xb34.google.com ([2607:f8b0:4864:20::b34])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <sumeet4linux@gmail.com>)
- id 1tWESv-0000Xs-Qj
- for grub-devel@gnu.org; Fri, 10 Jan 2025 07:50:19 -0500
-Received: by mail-yb1-xb34.google.com with SMTP id
- 3f1490d57ef6-e54bd61e793so3307967276.2
- for <grub-devel@gnu.org>; Fri, 10 Jan 2025 04:50:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1736513415; x=1737118215; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:mime-version:from:to:cc:subject
- :date:message-id:reply-to;
- bh=Ea9F8lhcADnuZ6Slj5LYcOZ1TiQ5lAeG1fpHk4OtDdc=;
- b=e47b7sDpS1EAwiQhh0NfGM8+PBRTfqfdKnOMy6dlbYBX+iyC4+nC2ThhoXqruk+xsl
- szdpD2HChOffkZZkhd3L3mGn4uCKmqo7uVPcEet+dWQIaikkDuN5RhIKE9z9+JM62de9
- vbBt7UNcn1bwzEqntgYEulyf6g46N3jJ15K84r8mb+sklcLSea3PIeX89Jh21xprTduU
- JfJ6SyDTMp/tntulakJS1t5ciBgfgkVcIwDPIOd0EllVsvgmGHZvEUJABR8KsuJjsiYo
- UfA9k1G0/jscz4dk8plE9C3zMP9OKjIRCt4XbvKixz5CmNHFNwCxZkAcxWMNJrUkFDxL
- mz/A==
+ (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
+ id 1tWFXZ-0001AO-Om
+ for grub-devel@gnu.org; Fri, 10 Jan 2025 08:59:09 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <osteffen@redhat.com>)
+ id 1tWFXS-0002PV-Va
+ for grub-devel@gnu.org; Fri, 10 Jan 2025 08:59:04 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1736517541;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=iExbxBRX1HgB3rXlKA96Y5anJVzGmVlXgJysFpueWO8=;
+ b=idcghkFoOB+FtXhWTh7bGIGweoyGToAi9c8gHyiAlKHIX6O6bcPRnKtxfsNceBKwftTSyZ
+ IPQbhTRSfcLpUZxALgzfTWJRQu54Pm0wv+8meGaVBZqOnqFPGOVKoiv/L4v9+ZYnFZ042/
+ pvM6uE8r5uceCRtlNERo+N9t/1QLoPA=
+Received: from mail-lf1-f72.google.com (mail-lf1-f72.google.com
+ [209.85.167.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-685-zZl_CMEANFywbzAQo0jiZw-1; Fri, 10 Jan 2025 08:57:05 -0500
+X-MC-Unique: zZl_CMEANFywbzAQo0jiZw-1
+X-Mimecast-MFC-AGG-ID: zZl_CMEANFywbzAQo0jiZw
+Received: by mail-lf1-f72.google.com with SMTP id
+ 2adb3069b0e04-53eca4ec061so1600596e87.1
+ for <grub-devel@gnu.org>; Fri, 10 Jan 2025 05:57:04 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1736513415; x=1737118215;
- h=cc:to:subject:message-id:date:from:mime-version:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=Ea9F8lhcADnuZ6Slj5LYcOZ1TiQ5lAeG1fpHk4OtDdc=;
- b=H8hsLIfRUfrFL/+BJTNa1xQVsldDlJJrrOb36X0kr7/Sq3Y7H3s8lEHVHhLaUj7Oxs
- TnTCEF2a7Aq546MNCpZdCFJ4e2ncsPkPPE1ta3DEpRWr9oBfQijwZVdkzJfVR5Wcw3QW
- 6aYnNLoIohpnz7GGl49xXzOceENd5VcbLx1mNWcNrTeHKpTV8oFEdCznEby3LBSiX9qc
- iPmZDAYKIsLTEeuX1faDEoMHcRXxbO+84PYE2hqWZ5zqQXUaRa0RchXAmKlu6PbG6RAE
- YjKy9/iRdxQYBFvp9dW4TBarJYzM9viYQOkcnAk5l7U5NELwdYib5XIU720Uhh89L6q6
- caww==
-X-Gm-Message-State: AOJu0Yw+s2A3lyhJ4nKd/mm46CotvK5ve7VZDBqjFHgnlTbu4/31I3Q3
- fMGMbRzrAgd2+jEnvJV5NKjG0usupCgEI3gFdOEh6kWrtG03GTTThJ+2MwQM8WZVUWax1AcQ+5t
- 96kla+5hE5ou8Bu4yuQq5p/WHeVBZYpMU
-X-Gm-Gg: ASbGncvImQSCwPY8ko0xTYBlVcR02pDxbn7YV3bKD9yZX/xW8BAUM5xLhPmI0jEonwV
- 7Hw6l7I+1tOkPpg4toiHFfoKOeOav81oySFCeNVaJl3P6GXLCETw=
-X-Google-Smtp-Source: AGHT+IG8odUrAxjaOz+voGcqBG3oS2dQBtNVkRPah6165QngRVnjigUH9SqIMVNxtW+oRQn+Qr5DJeroonEdHRXEtQc=
-X-Received: by 2002:a05:690c:62ca:b0:6e2:ada7:ab3e with SMTP id
- 00721157ae682-6f5312a2f5fmr85008197b3.30.1736513414906; Fri, 10 Jan 2025
- 04:50:14 -0800 (PST)
+ d=1e100.net; s=20230601; t=1736517423; x=1737122223;
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=iExbxBRX1HgB3rXlKA96Y5anJVzGmVlXgJysFpueWO8=;
+ b=NWGlHmXpTfBstoVDK5M9bjQOV8JQm2QKU1AEQ6gvYJtf7A7kEOvU3MDs0VTNfsYxn7
+ LL87EkDxa2CympelB7XARN86VRVS2oCe/Mn7xBAGJQkBfbc/xd9XUdX1eqsYQNh4vGZb
+ uPxNIEOiDBjPxlspgKympxE3lj4e2x4K9oXQQ2eHAe5e1detWuoWhkc0SolLuOGMj9v/
+ oHw4pl3iOfbb//cZKQtMcUnoSyvpvAsPFsxoCPMLOIZ6y5SAlItyDqZGhYTP+4iXzfeJ
+ JXlNjux7lh2q8d3JqikG8AxOnqb92To1y8UsCMLgayxboZUtrRR0dNyOKPmPr+ItCvjo
+ j3DQ==
+X-Gm-Message-State: AOJu0YyJRuQNr0qxXDRe3z+ZrzEpsv4gKjqsVoe5E1pLAZb8Jdb5Ql6I
+ +XJWC3KpNadn9MNHi+df/13m9XqN3c2YpPfT58TUly56+Aucbu6fPJ9ODyrYbrZ6feM5YVyRbyp
+ jzzu8mZuJuiVvohvHmkDT13SdqHknIpu5M+mCF6IkflUwwnzDKxvUN5UtJhYiFL0ewP4a8+pv+c
+ iqHeMia8zKuUFys8EeiyvuMBfh+CTVmH6Xk+eg
+X-Gm-Gg: ASbGncss+A9n16Xh/svUUjPBMwx8yQPsVd/0ErziElvRX9zVN9DNy+AioqQYjb9ksmq
+ JAcXcxLaoieYOCfo3HUtUTFWDc0AuuSG+VwylAQ==
+X-Received: by 2002:a05:6512:3b07:b0:542:8b0e:eef5 with SMTP id
+ 2adb3069b0e04-5428b0eef29mr2225810e87.14.1736517422772; 
+ Fri, 10 Jan 2025 05:57:02 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IHlWaJykjS9Jk7mYqdOeTWIH4FVE1TPFgZ3vKyj2ZaizkhqdXiD1AOBM7kjOPfimhYi7si9t+YP2v9GNIHIzqA=
+X-Received: by 2002:a05:6512:3b07:b0:542:8b0e:eef5 with SMTP id
+ 2adb3069b0e04-5428b0eef29mr2225804e87.14.1736517422347; Fri, 10 Jan 2025
+ 05:57:02 -0800 (PST)
 MIME-Version: 1.0
-From: "Sumeet R.P." <sumeet4linux@gmail.com>
-Date: Fri, 10 Jan 2025 18:20:03 +0530
-X-Gm-Features: AbW1kvb1nWYv-KgFL27s-aO0PmSmjEY2Flvw4SX4c7c2vhSB4YMt0Huu6RDUmyw
-Message-ID: <CAJ9orWTUgsmROJHhggCJapk0FN44qTKZbhW=nYbbOAg9BOd+Kg@mail.gmail.com>
-Subject: latest grub2 compilation error for syminfo.lst
-To: grub-devel@gnu.org, adhamilt@gmail.com
-Cc: daniel.kiper@oracle.com, xxc3ncoredxx@gmail.com
-Received-SPF: pass client-ip=2607:f8b0:4864:20::b34;
- envelope-from=sumeet4linux@gmail.com; helo=mail-yb1-xb34.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+References: <CAJ9orWTUgsmROJHhggCJapk0FN44qTKZbhW=nYbbOAg9BOd+Kg@mail.gmail.com>
+In-Reply-To: <CAJ9orWTUgsmROJHhggCJapk0FN44qTKZbhW=nYbbOAg9BOd+Kg@mail.gmail.com>
+From: Oliver Steffen <osteffen@redhat.com>
+Date: Fri, 10 Jan 2025 14:56:50 +0100
+X-Gm-Features: AbW1kvZmlrefkxxpjIK44ZgzVoJhZxLwP1GJolugPESBkYer9CTQntBJiitKiqA
+Message-ID: <CA+bRGFqih7Ev2j2mA_AgekXVXhYhBpj6L69rdgrGCYCQW4RFZQ@mail.gmail.com>
+Subject: Re: latest grub2 compilation error for syminfo.lst
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: adhamilt@gmail.com, daniel.kiper@oracle.com, xxc3ncoredxx@gmail.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: uVyYYC7HJ75KgYEXqfy2jBNOvAnRqlRnG1OQPNEzlmc_1736517423
+X-Mimecast-Originator: redhat.com
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=osteffen@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -24
+X-Spam_score: -2.5
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-2.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.432,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001,
+ RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -84,102 +100,46 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============0140504400978680791=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============0140504400978680791==
-Content-Type: multipart/alternative; boundary="0000000000003e4d9b062b5989ff"
-
---0000000000003e4d9b062b5989ff
-Content-Type: text/plain; charset="UTF-8"
-
-Hi,
-
-I got the latest grub code in tar file from
-https://git.savannah.gnu.org/cgit/grub.git/snapshot/grub-2.12.tar.gz  and
-after untarring it, I am facing compilation error as below while running
-"make" command (as mentioned in [3]).
-
-Followed below steps to compile the grub2 latest code.
-[1] ./autogen.sh
-[2] ./configure --with-platform=efi
-[3] make
-
-....
- gcry_twofish.marker gcry_whirlpool.marker; do \
-  b=`basename $pp .marker`; \
-  if grep 'VIDEO_LIST_MARKER' $pp >/dev/null 2>&1; then \
-    echo $b; \
-  fi; \
-done) | sort -u > video.lst
-cp lib/libgcrypt-grub/cipher/crypto.lst crypto.lst
-*make[3]: *** No rule to make target '../grub-core/extra_deps.lst', needed
-by 'syminfo.lst'.  Stop.*
-make[3]: Leaving directory '/home/sumeet/grub-2.12/grub-core'
-make[2]: *** [Makefile:28855: all] Error 2
-make[2]: Leaving directory '/home/sumeet/grub-2.12/grub-core'
-make[1]: *** [Makefile:12131: all-recursive] Error 1
-make[1]: Leaving directory '/home/sumeet/grub-2.12'
-make: *** [Makefile:3958: all] Error 2
-
-I did try this available patch
-https://git.savannah.gnu.org/cgit/grub.git/commit/conf/Makefile.extra-dist?id=b835601c7639ed1890f2d3db91900a8506011a8e
- at https://savannah.gnu.org/bugs/index.php?65065 , but it didn't help to
-fix this compilation error.
-
-Any input or suggestion to address this would be helpful.
-
-Regards,
-Sumeet.
-
---0000000000003e4d9b062b5989ff
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Hi<span style=3D"color:rgb(51,51,51);font-family:monospace=
-;font-size:13.3333px;white-space:pre">,</span><div><br><div>I got the lates=
-t grub code in tar file from=C2=A0<a href=3D"https://git.savannah.gnu.org/c=
-git/grub.git/snapshot/grub-2.12.tar.gz">https://git.savannah.gnu.org/cgit/g=
-rub.git/snapshot/grub-2.12.tar.gz</a>=C2=A0 and after untarring it, I am fa=
-cing compilation error as below while running &quot;make&quot; command (as =
-mentioned in [3]).</div><div><br></div><div>Followed below steps to compile=
- the grub2 latest code.=C2=A0</div><div>[1] ./autogen.sh=C2=A0</div><div>[2=
-]=C2=A0./configure --with-platform=3Defi=C2=A0</div><div>[3] make=C2=A0</di=
-v><div><br></div><div>....</div><div>=C2=A0gcry_twofish.marker gcry_whirlpo=
-ol.marker; do \<br>=C2=A0 b=3D`basename $pp .marker`; \<br>=C2=A0 if grep &=
-#39;VIDEO_LIST_MARKER&#39; $pp &gt;/dev/null 2&gt;&amp;1; then \<br>=C2=A0 =
-=C2=A0 echo $b; \<br>=C2=A0 fi; \<br>done) | sort -u &gt; video.lst<br>cp l=
-ib/libgcrypt-grub/cipher/crypto.lst crypto.lst<br><b>make[3]: *** No rule t=
-o make target &#39;../grub-core/extra_deps.lst&#39;, needed by &#39;syminfo=
-.lst&#39;.=C2=A0 Stop.</b><br>make[3]: Leaving directory &#39;/home/sumeet/=
-grub-2.12/grub-core&#39;<br>make[2]: *** [Makefile:28855: all] Error 2<br>m=
-ake[2]: Leaving directory &#39;/home/sumeet/grub-2.12/grub-core&#39;<br>mak=
-e[1]: *** [Makefile:12131: all-recursive] Error 1<br>make[1]: Leaving direc=
-tory &#39;/home/sumeet/grub-2.12&#39;<br>make: *** [Makefile:3958: all] Err=
-or 2<br></div><div><br></div></div><div>I did try this available patch=C2=
-=A0 <a href=3D"https://git.savannah.gnu.org/cgit/grub.git/commit/conf/Makef=
-ile.extra-dist?id=3Db835601c7639ed1890f2d3db91900a8506011a8e">https://git.s=
-avannah.gnu.org/cgit/grub.git/commit/conf/Makefile.extra-dist?id=3Db835601c=
-7639ed1890f2d3db91900a8506011a8e</a>=C2=A0 =C2=A0at <a href=3D"https://sava=
-nnah.gnu.org/bugs/index.php?65065">https://savannah.gnu.org/bugs/index.php?=
-65065</a> , but it didn&#39;t help to fix this compilation error.=C2=A0</di=
-v><div><br></div><div>Any input or suggestion to address this would be help=
-ful.=C2=A0</div><div><br></div><div>Regards,</div><div>Sumeet.=C2=A0</div><=
-/div>
-
---0000000000003e4d9b062b5989ff--
-
-
---===============0140504400978680791==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============0140504400978680791==--
-
+T24gRnJpLCBKYW4gMTAsIDIwMjUgYXQgMTo1MeKAr1BNIFN1bWVldCBSLlAuIDxzdW1lZXQ0bGlu
+dXhAZ21haWwuY29tPiB3cm90ZToKPgo+IEhpLAo+Cj4gSSBnb3QgdGhlIGxhdGVzdCBncnViIGNv
+ZGUgaW4gdGFyIGZpbGUgZnJvbSBodHRwczovL2dpdC5zYXZhbm5haC5nbnUub3JnL2NnaXQvZ3J1
+Yi5naXQvc25hcHNob3QvZ3J1Yi0yLjEyLnRhci5neiAgYW5kIGFmdGVyIHVudGFycmluZyBpdCwg
+SSBhbSBmYWNpbmcgY29tcGlsYXRpb24gZXJyb3IgYXMgYmVsb3cgd2hpbGUgcnVubmluZyAibWFr
+ZSIgY29tbWFuZCAoYXMgbWVudGlvbmVkIGluIFszXSkuCj4KPiBGb2xsb3dlZCBiZWxvdyBzdGVw
+cyB0byBjb21waWxlIHRoZSBncnViMiBsYXRlc3QgY29kZS4KPiBbMV0gLi9hdXRvZ2VuLnNoCgpJ
+IGFzc3VtZSB5b3UgcmFuIGJvb3RzdHJhcCBiZWZvcmUsIHJpZ2h0PwpJSVVDLCBydW5uaW5nIGF1
+dG9nZW4gaXMgbm90IHJlcXVpcmVkIGFmdGVyIGJvb3RzdHJhcCwgYnV0IEkgZG9uJ3QKdGhpbmsg
+aXQgaHVydHMuCgo+IFsyXSAuL2NvbmZpZ3VyZSAtLXdpdGgtcGxhdGZvcm09ZWZpCj4gWzNdIG1h
+a2UKPgoKSSBkb3dubG9hZGVkIHRoZSB0YXJiYWxsIHlvdSBtZW50aW9uZWQgYW5kIEkgZmluZAou
+L2dydWItY29yZS9leHRyYV9kZXBzLmxzdCBpbiBpdC4KCkkgYW0gYWJsZSB0byBidWlsZCBpdCB3
+aXRoCi4vYm9vdHN0cmFwCi4vY29uZmlndXJlIC0td2l0aC1wbGF0Zm9ybT1lZmkKbWFrZQoKQ2Fu
+IHlvdSBzaGFyZSBzb21lIG1vcmUgaW5mbyBvbiB3aGF0IHlvdSBhcmUgZG9pbmc/CgotIE9saXZl
+cgoKPiAuLi4uCj4gIGdjcnlfdHdvZmlzaC5tYXJrZXIgZ2NyeV93aGlybHBvb2wubWFya2VyOyBk
+byBcCj4gICBiPWBiYXNlbmFtZSAkcHAgLm1hcmtlcmA7IFwKPiAgIGlmIGdyZXAgJ1ZJREVPX0xJ
+U1RfTUFSS0VSJyAkcHAgPi9kZXYvbnVsbCAyPiYxOyB0aGVuIFwKPiAgICAgZWNobyAkYjsgXAo+
+ICAgZmk7IFwKPiBkb25lKSB8IHNvcnQgLXUgPiB2aWRlby5sc3QKPiBjcCBsaWIvbGliZ2NyeXB0
+LWdydWIvY2lwaGVyL2NyeXB0by5sc3QgY3J5cHRvLmxzdAo+IG1ha2VbM106ICoqKiBObyBydWxl
+IHRvIG1ha2UgdGFyZ2V0ICcuLi9ncnViLWNvcmUvZXh0cmFfZGVwcy5sc3QnLCBuZWVkZWQgYnkg
+J3N5bWluZm8ubHN0Jy4gIFN0b3AuCj4gbWFrZVszXTogTGVhdmluZyBkaXJlY3RvcnkgJy9ob21l
+L3N1bWVldC9ncnViLTIuMTIvZ3J1Yi1jb3JlJwo+IG1ha2VbMl06ICoqKiBbTWFrZWZpbGU6Mjg4
+NTU6IGFsbF0gRXJyb3IgMgo+IG1ha2VbMl06IExlYXZpbmcgZGlyZWN0b3J5ICcvaG9tZS9zdW1l
+ZXQvZ3J1Yi0yLjEyL2dydWItY29yZScKPiBtYWtlWzFdOiAqKiogW01ha2VmaWxlOjEyMTMxOiBh
+bGwtcmVjdXJzaXZlXSBFcnJvciAxCj4gbWFrZVsxXTogTGVhdmluZyBkaXJlY3RvcnkgJy9ob21l
+L3N1bWVldC9ncnViLTIuMTInCj4gbWFrZTogKioqIFtNYWtlZmlsZTozOTU4OiBhbGxdIEVycm9y
+IDIKPgo+IEkgZGlkIHRyeSB0aGlzIGF2YWlsYWJsZSBwYXRjaCAgaHR0cHM6Ly9naXQuc2F2YW5u
+YWguZ251Lm9yZy9jZ2l0L2dydWIuZ2l0L2NvbW1pdC9jb25mL01ha2VmaWxlLmV4dHJhLWRpc3Q/
+aWQ9YjgzNTYwMWM3NjM5ZWQxODkwZjJkM2RiOTE5MDBhODUwNjAxMWE4ZSAgIGF0IGh0dHBzOi8v
+c2F2YW5uYWguZ251Lm9yZy9idWdzL2luZGV4LnBocD82NTA2NSAsIGJ1dCBpdCBkaWRuJ3QgaGVs
+cCB0byBmaXggdGhpcyBjb21waWxhdGlvbiBlcnJvci4KPgo+IEFueSBpbnB1dCBvciBzdWdnZXN0
+aW9uIHRvIGFkZHJlc3MgdGhpcyB3b3VsZCBiZSBoZWxwZnVsLgo+Cj4gUmVnYXJkcywKPiBTdW1l
+ZXQuCj4gX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KPiBH
+cnViLWRldmVsIG1haWxpbmcgbGlzdAo+IEdydWItZGV2ZWxAZ251Lm9yZwo+IGh0dHBzOi8vbGlz
+dHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwKCgpfX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApH
+cnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8v
+Z3J1Yi1kZXZlbAo=
