@@ -4,88 +4,69 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id C335CC02182
-	for <grub-devel@archiver.kernel.org>; Tue, 21 Jan 2025 11:22:07 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 9F157C0218B
+	for <grub-devel@archiver.kernel.org>; Tue, 21 Jan 2025 17:03:12 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1taCK3-0001hh-5c; Tue, 21 Jan 2025 06:21:31 -0500
+	id 1taHdg-0000cn-Rk; Tue, 21 Jan 2025 12:02:10 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1taCK2-0001hS-9y
- for grub-devel@gnu.org; Tue, 21 Jan 2025 06:21:30 -0500
-Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1taCJv-00084q-W4
- for grub-devel@gnu.org; Tue, 21 Jan 2025 06:21:30 -0500
-Received: by mail-ej1-x634.google.com with SMTP id
- a640c23a62f3a-ab34a170526so799893666b.0
- for <grub-devel@gnu.org>; Tue, 21 Jan 2025 03:21:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=suse.com; s=google; t=1737458481; x=1738063281; darn=gnu.org;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :mime-version:references:mail-followup-to:message-id:subject:cc:to
- :from:date:from:to:cc:subject:date:message-id:reply-to;
- bh=EAlMpgDUysnM4Jhpv0arMa1IWaBi/z/PxF5xWvoWNCs=;
- b=Z9WBj/aosPPf+qYIboKNOHzKD3GbngM+v67DiJCBHV3G3eVQhP6WfH65vtHLa47CRh
- loiY/8bGWJnt7esm7QirWbMmIGl3BNYZhtJZbNjmyhENeYIHv9ByojqF97HiJorP6vka
- 9DD3xsY0jMThUfXH64LBgYznrjkoksKZ+Su2vsIQtOUZ5JILqvDwviX49DxaY5n9cPsV
- fPAk3h7y+kXbngJu+Hjfp988ag31m64s/vqVIuVH2gfPGsqBRAUR9N+tfzdqVb2n63i2
- 6Jt/dLmIcWKPTEkmBr8gWXHk+KDrVW5s3dkWQQuqRc5g9H1TbDL7pXWldEw5njkb3cg/
- eMOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1737458481; x=1738063281;
- h=in-reply-to:content-transfer-encoding:content-disposition
- :mime-version:references:mail-followup-to:message-id:subject:cc:to
- :from:date:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=EAlMpgDUysnM4Jhpv0arMa1IWaBi/z/PxF5xWvoWNCs=;
- b=TukKtca5Z//+LPfUDlDh04TJG5+6yb3ylVqX33yLNXmFt/gsNy+W9BB90c26sicGyf
- GGIFzYD3wZDcDkks5QVFhn+663S6xArkA4cqkBB5rCgJz2tpVnhwmhwuayaYl9PJF3cm
- D7IwitAmo2RRu00jk3VJPaq7AIBRwy/LGUSX/T7tc1G8FwmXEN5wAn8sNqRvAUdkcPmc
- 2jWopUkAw7IhSSBRfj7I4VCD6KIINkh+q1CHaPbpvZayEV1IE+6T+yYa2Lv0WT+Z53Wg
- 4nWeVrjYQRKU18QYYTeRxPsKoT7Zupwskuy2OzsDW6/YFLjIqTYp5THyT1PQ4hJL+/0e
- xSvg==
-X-Gm-Message-State: AOJu0Yx2TSwRXDNNnil9uxf0Y2bLNLsv/RuD+LorO7T5xP7gmKpxdY8H
- q48YxNugRe0wNtTMKtzvodeMXckWv5KUd8YgRsblTI7YKoiDTFYPrnEJn4tMpDw=
-X-Gm-Gg: ASbGncvlMwRUx7x04pUDHtSCdqI9znBiL4Ro14IzwSY5UvSLcfAJmLJOc0sjnUogb/h
- ilwRhVmiY6+pzrJ1KaWGonx5PbhAsjRZc8MpdskXcG6UORR1ASD2hzNaFhYlE250//iThsjnW3L
- iqb6TTAKvxqICYS9xwlSAnBp+tKWxx1JTCu+ueFpT9P/cK1GTBaWOrIuhdgedAuy+kM0P9UqeJB
- f3KbejSvHfzaGsXK+O7Rp1vJU6FsWJNlE2RLVnNV78IOIMvYE3e/Z2dM5i0Krg+V+Ot0M9ZuxR+
- OIfJer41Sp8EOzNnNFhIlU46mjAZXSSGLK4kEXsDIh5lFMTBb6JhzjL2oYCNMA==
-X-Google-Smtp-Source: AGHT+IHG4AXzmGAC0ymyU6sVBp28CKvtcQsL6TIdCjJWCZXwGFpxk31eDMiF5kZ8Wbt6fpxLdMiI+g==
-X-Received: by 2002:a17:907:7243:b0:aa6:87e8:1d08 with SMTP id
- a640c23a62f3a-ab38b0b9b3amr1485028566b.8.1737458481071; 
- Tue, 21 Jan 2025 03:21:21 -0800 (PST)
-Received: from localhost
- (2001-b011-300c-740d-7e57-58ff-fec7-948b.dynamic-ip6.hinet.net.
- [2001:b011:300c:740d:7e57:58ff:fec7:948b])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-72dab7f1b6csm9037533b3a.14.2025.01.21.03.21.20
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 21 Jan 2025 03:21:20 -0800 (PST)
-Date: Tue, 21 Jan 2025 19:21:18 +0800
-To: Pascal Hambourg <pascal@plouf.fr.eu.org>
-Subject: Re: [PATCH RESEND] grub-install: force journal draining to ensure
- data integrity
-Message-ID: <zcyvfm5aude4iutymsds5iil4z3n5co67b6em6fyft343s4hlh@hrpumalay4s6>
-Mail-Followup-To: Pascal Hambourg <pascal@plouf.fr.eu.org>, 
- The development of GNU GRUB <grub-devel@gnu.org>,
- Anthony Iliopoulos <ailiop@suse.com>
-References: <20250121062533.162996-1-mchang@suse.com>
- <575f5dc0-c180-400d-b794-52d371229970@plouf.fr.eu.org>
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1taHdC-0000Qz-KB
+ for grub-devel@gnu.org; Tue, 21 Jan 2025 12:01:45 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1taHdB-0005R7-1S
+ for grub-devel@gnu.org; Tue, 21 Jan 2025 12:01:38 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1737478892;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=6Tz+21qAAOFCYKSI8/2rCFDB7gANvPewxNsA1q27EJY=;
+ b=DXhrzomoywPhB6QE7ds7Byib2oCnOTsNzlNENkI/8wc6qCYHxS+9E+p+EtIB1sNH3B58Fb
+ VfvL75aztzjiPBXnY+9jofCrxTHRU49ebbb3n8XaBB+EHiTv2ZqcHAGmjkCG344AVn/c4M
+ Np61omIuSTL/xgK+aMvtrtU8CCGO7tM=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-427-b7gO2sT1PYO7MQCSl5iTqg-1; Tue,
+ 21 Jan 2025 12:01:31 -0500
+X-MC-Unique: b7gO2sT1PYO7MQCSl5iTqg-1
+X-Mimecast-MFC-AGG-ID: b7gO2sT1PYO7MQCSl5iTqg
+Received: from mx-prod-int-04.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-04.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.40])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 546B41955BDD; Tue, 21 Jan 2025 17:01:29 +0000 (UTC)
+Received: from lsandova-thinkpadp1gen5.rmtmx.csb (unknown [10.2.17.58])
+ by mx-prod-int-04.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP
+ id 7DD1819560AA; Tue, 21 Jan 2025 17:01:27 +0000 (UTC)
+From: Leo Sandoval <lsandova@redhat.com>
+To: grub-devel@gnu.org,
+	benh@kernel.crashing.org
+Subject: [PATCH] term/nns8250-spcr: return if redirection is disabled
+Date: Tue, 21 Jan 2025 11:01:26 -0600
+Message-ID: <20250121170126.295745-1-lsandova@redhat.com>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <575f5dc0-c180-400d-b794-52d371229970@plouf.fr.eu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::634;
- envelope-from=mchang@suse.com; helo=mail-ej1-x634.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- T_SPF_TEMPERROR=0.01 autolearn=ham autolearn_force=no
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.40
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: Z34nGL8iPw_Yi1McJVhQfIOONQ2aypmtWt3XQ-flu7E_1737478890
+X-Mimecast-Originator: redhat.com
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=lsandova@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -50
+X-Spam_score: -5.1
+X-Spam_bar: -----
+X-Spam_report: (-5.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-2.996,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -98,36 +79,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Michael Chang via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Michael Chang <mchang@suse.com>,
- The development of GNU GRUB <grub-devel@gnu.org>,
- Anthony Iliopoulos <ailiop@suse.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVHVlLCBKYW4gMjEsIDIwMjUgYXQgMDc6NDE6MDNBTSArMDEwMCwgUGFzY2FsIEhhbWJvdXJn
-IHdyb3RlOgo+IExlIDIxLzAxLzIwMjUgw6AgMDc6MjUsIE1pY2hhZWwgQ2hhbmcgdmlhIEdydWIt
-ZGV2ZWwgYSDDqWNyaXTCoDoKPiA+IEluIFhGUywgdGhlIHN5c3RlbSB3b3VsZCBlbmQgdXAgaW4g
-dW5ib290YWJsZSBzdGF0ZSBpZiBhbiBhYnJ1cHQgcG93ZXIKPiA+IG9mZiBhZnRlciBncnViLWlu
-c3RhbGwgaXMgb2NjdXJpbmcuIEl0IGNhbiBiZSBlYXNpbHkgcmVwcm9kdWNlZCB3aXRoLgo+ID4g
-Cj4gPiAgICBncnViLWluc3RhbGwgL2Rldi92ZGE7IHJlYm9vdCAtZgo+ID4gCj4gPiBUaGUgZ3J1
-YiBlcnJvciB3b3VsZCBzaG93IG1hbnkgZGlmZmVyZW50IGtpbmRzIG9mIGNvcnJ1cHRpb24gaW4K
-PiA+IGZpbGVzeXN0ZW0gYW5kIHRoZSBwcm9ibGVtIGJvaWxzIGRvd24gdG8gaW5jb21wbGV0ZWQg
-am91cm5hbCB0cmFuc2FjdGlvbgo+ID4gd2hpY2ggd291bGQgbGVhdmUgcGVuZGluZyB3cml0ZXMg
-YmVoaW5kIGluIHRoZSBvbi1kaXNrIGpvdXJuYWwuIEl0IGlzCj4gPiB0aGVyZWZvcmUgbmVjZXNz
-YXJ5IHRvIHJlY292ZXIgdGhlIHN5c3RlbSB2aWEgcmUtbW91bnRpbmcgdGhlIGZpbGVzeXN0ZW0K
-PiA+IGZyb20gbGludXggc3lzdGVtIHRoYXQgYWxsIHBlbmRpbmcgam91cm5hbCBsb2cgY2FuIGJl
-IHJlcGxheWVkLgo+IAo+IERvZXNuJ3QgaXQgYWxzbyBoYXBwZW4gYWZ0ZXIgdGhlIHVwZGF0ZSBv
-ZiBhbnkgZmlsZXMgR1JVQiByZWFkcywgc3VjaCBhcwo+IGdydWIuY2ZnLCBrZXJuZWwgaW1hZ2Vz
-IG9yIGluaXRyZHMgPwoKWWVzLCBidXQgdGhlIGtlcm5lbCBhbmQgaW5pdHJkIHVwZGF0ZXMgYXJl
-IGhhbmRsZWQgYnkgYWNjb21wYW55IGRyYWN1dAptb2R1bGVzLCB3aGljaCBhbHNvIGluY29ycG9y
-YXRlIGEgc2ltaWxhciBmaXggdG8gc3luY2hyb25pemUgdGhlCmZpbGVzeXN0ZW0gdXNpbmcgZnNm
-cmVlemUuIFRoZSBHUlVCIGZpeCBpcyBpbnNwaXJlZCBieSB0aGUgZml4IGluIGRyYWN1dAppbml0
-aWFsbHkgYnV0IGZvY3VzZXMgb24gR1JVQiByZWxhdGVkIGZpbGVzLCBzdWNoIGFzIEdSVUIgbW9k
-dWxlcyBhbmQKZ3J1Yi5jZmcgdG8gbWFrZSBpdCBjb21wbGV0ZS4KClRoYW5rcywKTWljaGFlbAoK
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+RnJvbTogQmVuamFtaW4gSGVycmVuc2NobWlkdCA8YmVuaEBrZXJuZWwuY3Jhc2hpbmcub3JnPgoK
+VGhlIE1pY3Jvc29mdCBzcGVjIGZvciBTUENSIHNheXMgIlRoZSBiYXNlIGFkZHJlc3Mgb2YgdGhl
+IFNlcmlhbCBQb3J0IHJlZ2lzdGVyCnNldCBkZXNjcmliZWQgdXNpbmcgdGhlIEFDUEkgR2VuZXJp
+YyBBZGRyZXNzIFN0cnVjdHVyZSwgb3IgMCBpZiBjb25zb2xlCnJlZGlyZWN0aW9uIGlzIGRpc2Fi
+bGVkLiIgc28gcmV0dXJuIGlmIGRpc2FibGUgKGJhc2UgYWRkcmVzcyA9IDApLiBJZiB0aGlzIGNo
+ZWNrCmlzIG5vdCBkb25lLCB3ZSBtYXkgZ2V0IGludmFsaWQgcG9ydHMgZm9yIHRob3NlIHBhcnRp
+Y3VsYXIgbWFjaGluZXMgdGhhdApyZWRpcmVjdGlvbiBpcyBkaXNhYmxlZCBhbmQgYXQgc29tZSBw
+b2ludCBoYW5naW5nIHRoZSBib290aW5nIGV4ZWN1dGlvbiB3aGVuCnJlYWRpbmcgdGhlIGdydWIu
+Y2ZnIGNvbmZpZ3VyYXRpb24gZmlsZS4KClNpZ25lZC1vZmYtYnk6IEJlbmphbWluIEhlcnJlbnNj
+aG1pZHQgPGJlbmhAa2VybmVsLmNyYXNoaW5nLm9yZz4KUmV2aWV3ZWQtYnk6IExlbyBTYW5kb3Zh
+bCA8bHNhbmRvdmFAcmVkaGF0LmNvbT4KLS0tCiBncnViLWNvcmUvdGVybS9uczgyNTAtc3Bjci5j
+IHwgNSArKysrKwogMSBmaWxlIGNoYW5nZWQsIDUgaW5zZXJ0aW9ucygrKQoKZGlmZiAtLWdpdCBh
+L2dydWItY29yZS90ZXJtL25zODI1MC1zcGNyLmMgYi9ncnViLWNvcmUvdGVybS9uczgyNTAtc3Bj
+ci5jCmluZGV4IDRlZmFhZjc2OC4uZmMzYmRkZWFmIDEwMDY0NAotLS0gYS9ncnViLWNvcmUvdGVy
+bS9uczgyNTAtc3Bjci5jCisrKyBiL2dydWItY29yZS90ZXJtL25zODI1MC1zcGNyLmMKQEAgLTc2
+LDYgKzc2LDExIEBAIGdydWJfbnM4MjUwX3NwY3JfaW5pdCAodm9pZCkKICAgICAgICAgY29uZmln
+LnNwZWVkID0gMTE1MjAwOwogICAgICAgICBicmVhazsKICAgICB9OworCisgIC8qIGlmIGJhc2Ug
+YWRkcmVzcyBpcyAwLCBpdCBtZWFucyByZWRpcmVjdGlvbiBpcyBkaXNhYmxlLCBzbyByZXR1cm4g
+aXQgKi8KKyAgaWYgKHNwY3ItPmJhc2VfYWRkci5hZGRyID09IDApCisgICAgcmV0dXJuIE5VTEw7
+CisKICAgc3dpdGNoIChzcGNyLT5iYXNlX2FkZHIuc3BhY2VfaWQpCiAgICAgewogICAgICAgY2Fz
+ZSBHUlVCX0FDUElfR0VOQUREUl9NRU1fU1BBQ0U6Ci0tIAoyLjQ3LjAKCgpfX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlz
+dApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGlu
+Zm8vZ3J1Yi1kZXZlbAo=
