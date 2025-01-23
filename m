@@ -4,33 +4,32 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 55625C02182
-	for <grub-devel@archiver.kernel.org>; Thu, 23 Jan 2025 17:45:05 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 4FB43C02182
+	for <grub-devel@archiver.kernel.org>; Thu, 23 Jan 2025 17:45:17 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tb1Fh-0003C0-Qz; Thu, 23 Jan 2025 12:44:25 -0500
+	id 1tb1Fi-0003CQ-KU; Thu, 23 Jan 2025 12:44:26 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <egori@altlinux.org>)
- id 1tb1Fg-0003BS-2R
+ id 1tb1Fg-0003Bf-Uk
  for grub-devel@gnu.org; Thu, 23 Jan 2025 12:44:24 -0500
 Received: from vmicros1.altlinux.org ([194.107.17.57])
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <egori@altlinux.org>) id 1tb1Fe-00022f-4O
- for grub-devel@gnu.org; Thu, 23 Jan 2025 12:44:23 -0500
+ (envelope-from <egori@altlinux.org>) id 1tb1Fe-00022h-4g
+ for grub-devel@gnu.org; Thu, 23 Jan 2025 12:44:24 -0500
 Received: from imap.altlinux.org (imap.altlinux.org [194.107.17.38])
- by vmicros1.altlinux.org (Postfix) with ESMTP id C63FF72C8FB;
+ by vmicros1.altlinux.org (Postfix) with ESMTP id BCC7E72C8F5;
  Thu, 23 Jan 2025 20:44:17 +0300 (MSK)
 Received: from localhost.localdomain.ru (obninsk.basealt.ru [217.15.195.17])
- by imap.altlinux.org (Postfix) with ESMTPSA id BD02F36D073C;
+ by imap.altlinux.org (Postfix) with ESMTPSA id A8E5A36D073B;
  Thu, 23 Jan 2025 20:44:17 +0300 (MSK)
 From: Egor Ignatov <egori@altlinux.org>
 To: grub-devel@gnu.org
-Subject: [PATCH 2/3] fs/xfs: Fix grub_xfs_iterate_dir return value in case of
- failure
-Date: Thu, 23 Jan 2025 20:44:14 +0300
-Message-ID: <20250123174415.1251915-3-egori@altlinux.org>
+Subject: [PATCH 1/3] fs/xfs: Handle root inode read failure in grub_xfs_mount
+Date: Thu, 23 Jan 2025 20:44:13 +0300
+Message-ID: <20250123174415.1251915-2-egori@altlinux.org>
 X-Mailer: git-send-email 2.42.4
 In-Reply-To: <20250123174415.1251915-1-egori@altlinux.org>
 References: <20250123174415.1251915-1-egori@altlinux.org>
@@ -61,32 +60,15 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-Q29tbWl0IGVmNzg1MGM3NTcgaW50cm9kdWNlZCBtdWx0aXBsZSBib3VuZGFyeSBjaGVja3MgaW4g
-Z3J1Yl94ZnNfaXRlcmF0ZV9kaXIoKQpidXQgaGFuZGxlZCB0aGUgZXJyb3IgaW5jb3JyZWN0bHkg
-cmV0dXJuaW5nIGVycm9yIGNvZGUgaW5zdGVhZCBvZiAwLgoKQWxzbyBjaGFuZ2UgdGhlIGVycm9y
-IG1lc3NhZ2Ugc28gdGhhdCBpdCBkb2Vzbid0IG1hdGNoIHRoZSBtZXNzYWdlCmluIGdydWJfeGZz
-X3JlYWRfaW5vZGUoKS4KCkZpeGVzOiBlZjc4NTBjNzU3IChmcy94ZnM6IEZpeCBpc3N1ZXMgZm91
-bmQgd2hpbGUgZnV6emluZyB0aGUgWEZTIGZpbGVzeXN0ZW0pCgpTaWduZWQtb2ZmLWJ5OiBFZ29y
-IElnbmF0b3YgPGVnb3JpQGFsdGxpbnV4Lm9yZz4KLS0tCiBncnViLWNvcmUvZnMveGZzLmMgfCAx
-MSArKysrKysrKystLQogMSBmaWxlIGNoYW5nZWQsIDkgaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlv
-bnMoLSkKCmRpZmYgLS1naXQgYS9ncnViLWNvcmUvZnMveGZzLmMgYi9ncnViLWNvcmUvZnMveGZz
-LmMKaW5kZXggN2M5MDNmMDFhMy4uYmEzMTU1OWM1YyAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2Zz
-L3hmcy5jCisrKyBiL2dydWItY29yZS9mcy94ZnMuYwpAQCAtODQ0LDcgKzg0NCwxMSBAQCBncnVi
-X3hmc19pdGVyYXRlX2RpciAoZ3J1Yl9mc2hlbHBfbm9kZV90IGRpciwKIAkgICAgZ3J1Yl91aW50
-OF90IGM7CiAKIAkgICAgaWYgKChpbm9wb3MgKyAoc21hbGxpbm8gPyA0IDogOCkpID4gKGdydWJf
-dWludDhfdCAqKSBkaXIgKyBncnViX3hmc19mc2hlbHBfc2l6ZSAoZGlyLT5kYXRhKSkKLQkgICAg
-ICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX0ZTLCAibm90IGEgY29ycmVjdCBYRlMg
-aW5vZGUiKTsKKwkgICAgICB7CisJCWdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9GUywgImludmFs
-aWQgWEZTIGlub2RlIik7CisJCXJldHVybiAwOworCSAgICAgIH0KKwogCiAJICAgIC8qIGlub3Bv
-cyBtaWdodCBiZSB1bmFsaWduZWQuICAqLwogCSAgICBpZiAoc21hbGxpbm8pCkBAIC05NjMsNyAr
-OTY3LDEwIEBAIGdydWJfeGZzX2l0ZXJhdGVfZGlyIChncnViX2ZzaGVscF9ub2RlX3QgZGlyLAog
-CiAJCWZpbGVuYW1lID0gKGNoYXIgKikoZGlyZW50cnkgKyAxKTsKIAkJaWYgKGZpbGVuYW1lICsg
-ZGlyZW50cnktPmxlbiArIDEgPiAoY2hhciAqKSBlbmQpCi0JCSAgcmV0dXJuIGdydWJfZXJyb3Ig
-KEdSVUJfRVJSX0JBRF9GUywgImludmFsaWQgWEZTIGRpcmVjdG9yeSBlbnRyeSIpOworCQkgIHsK
-KwkJICAgIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9GUywgImludmFsaWQgWEZTIGRpcmVjdG9y
-eSBlbnRyeSIpOworCQkgICAgcmV0dXJuIDA7CisJCSAgfQogCiAJCS8qIFRoZSBieXRlIGFmdGVy
-IHRoZSBmaWxlbmFtZSBpcyBmb3IgdGhlIGZpbGV0eXBlLCBwYWRkaW5nLCBvcgogCQkgICB0YWcs
-IHdoaWNoIGlzIG5vdCB1c2VkIGJ5IEdSVUIuICBTbyBpdCBjYW4gYmUgb3ZlcndyaXR0ZW4uICov
-Ci0tIAoyLjQyLjQKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9s
-aXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+U2lnbmVkLW9mZi1ieTogRWdvciBJZ25hdG92IDxlZ29yaUBhbHRsaW51eC5vcmc+Ci0tLQogZ3J1
+Yi1jb3JlL2ZzL3hmcy5jIHwgMiArKwogMSBmaWxlIGNoYW5nZWQsIDIgaW5zZXJ0aW9ucygrKQoK
+ZGlmZiAtLWdpdCBhL2dydWItY29yZS9mcy94ZnMuYyBiL2dydWItY29yZS9mcy94ZnMuYwppbmRl
+eCA4ZTAyYWI0YTMwLi43YzkwM2YwMWEzIDEwMDY0NAotLS0gYS9ncnViLWNvcmUvZnMveGZzLmMK
+KysrIGIvZ3J1Yi1jb3JlL2ZzL3hmcy5jCkBAIC0xMDUzLDYgKzEwNTMsOCBAQCBncnViX3hmc19t
+b3VudCAoZ3J1Yl9kaXNrX3QgZGlzaykKIAkgICAgICAgZ3J1Yl9jcHVfdG9fYmU2NChkYXRhLT5z
+YmxvY2sucm9vdGlubykpOwogCiAgIGdydWJfeGZzX3JlYWRfaW5vZGUgKGRhdGEsIGRhdGEtPmRp
+cm9wZW4uaW5vLCAmZGF0YS0+ZGlyb3Blbi5pbm9kZSk7CisgIGlmIChncnViX2Vycm5vKQorICAg
+IGdvdG8gZmFpbDsKIAogICByZXR1cm4gZGF0YTsKICBmYWlsOgotLSAKMi40Mi40CgoKX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWls
+aW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFu
+L2xpc3RpbmZvL2dydWItZGV2ZWwK
