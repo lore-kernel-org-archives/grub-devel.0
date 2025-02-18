@@ -4,180 +4,111 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 08964C021AA
-	for <grub-devel@archiver.kernel.org>; Tue, 18 Feb 2025 18:06:42 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id F1A56C021AA
+	for <grub-devel@archiver.kernel.org>; Tue, 18 Feb 2025 18:27:28 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tkRxD-00075y-0U; Tue, 18 Feb 2025 13:04:19 -0500
+	id 1tkSJG-0005mx-Tx; Tue, 18 Feb 2025 13:27:06 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1tkRwq-0005oX-Rl
- for grub-devel@gnu.org; Tue, 18 Feb 2025 13:03:57 -0500
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1tkRwp-0005Ay-4m
- for grub-devel@gnu.org; Tue, 18 Feb 2025 13:03:56 -0500
-Received: from pps.filterd (m0246629.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 51IGMZt3031371
- for <grub-devel@gnu.org>; Tue, 18 Feb 2025 18:03:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=
- content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=corp-2023-11-20; bh=CbvNG0KWou9ONU9S9a
- 1CwzmzvCJjMnwA0hIBo+UXu3w=; b=Czd8VUbTVE3zNypdVdV0XOltIyi+SoLxEv
- JF3Ww3bz3JX1J+3iSRTIeGt1SkciqTP+QdppoOiR83f5MQ3JCIAUw4n/bwiY/+sW
- R07BNwR50850HWT0BJmOFqgJsf3Vqu4EtSbQyL3RSApdOQWM6mtnncjIXl8jcc0T
- XL9o1eSpPZsui4InkgdRRrGXEFh9f/50MQb2En/5pxTyXLccoopiavAGSuIOiZ01
- RTQZzO+puNse+XFsRlLbPikSeREkoyEh1hQvXpomRHldMfz6ERCJ+hvFu9muhH7y
- 2YY++ztjMi1LD0x9yukqQUXEjJMyzlJZjTeNOKLyelcN+S5uHREQ==
-Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 44tqxh6uqm-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 18 Feb 2025 18:03:43 +0000 (GMT)
-Received: from pps.filterd
- (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.2/8.18.1.2)
- with ESMTP id 51IHgKV7024959
- for <grub-devel@gnu.org>; Tue, 18 Feb 2025 18:03:43 GMT
-Received: from nam10-dm6-obe.outbound.protection.outlook.com
- (mail-dm6nam10lp2045.outbound.protection.outlook.com [104.47.58.45])
- by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
- 44thc9cmpw-2
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Tue, 18 Feb 2025 18:03:43 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KQVWhCbgciB3IqsHO1fUBFCEwhso+RukFa2DlzNn9KBbUb+D8tdJm1EdmYzhNxza7mG+HXqdogT21gVOmsBuZm4rBuybAurlujRl9Kr24DL3LfcFJPC18glXKrYVF/Z78oDBiBUG51Q1pPNquhnOR942LXrOo8TAoS46Y64ZLuxPW3RolvypDmwiE7diAEkZbaRgfrS5p3I0RHa0iuBq+s9iZB97HjgiLopRh2q4rTQVRfQdubhmIZl9hlcjD5b8u0Xn1P6Hub5/YcUUiimiTZrvHZb93LzeDbdKk5M1O5sNNbYxseDomLntlSxYq1C6rxI3kQuz7hc/g2aq1rqIDQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CbvNG0KWou9ONU9S9a1CwzmzvCJjMnwA0hIBo+UXu3w=;
- b=aDUxP1P5X75s/tpRx1jt1ai6i5kS0PkRJ2W3fNZrDTR1D+IZI8OO+hCzOqUbjY6lIjE/Lc1pmRbP7Lxvz83QgxVdGD4oPUPLFyo2eI5TCaCtD/dNzX27ERlFenM8g3IndpakGBSjVJxpjGGardljs3kHfWF8glB8qPv9rWB3uVtzHTtcvAyVc/HGCZClNedWNT4QQAmK7DJyHD/n7u60Wx2Tj13/8GH9uoazPG6ix4mIkw2ty7m+xRH8NoBxcrXMl5g1bUtD5Mw0fTHWuNeXfm5Tn/iH32R5O+abJD9jFJpH5/UTQx+fz7KHSlfV1XDO5aAUdCyJRD/TGUXG1S/Wtw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
+ (Exim 4.90_1) (envelope-from <tobias.powalowski@googlemail.com>)
+ id 1tkSJD-0005mi-Q4
+ for grub-devel@gnu.org; Tue, 18 Feb 2025 13:27:04 -0500
+Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <tobias.powalowski@googlemail.com>)
+ id 1tkSJB-0008CT-Mn
+ for grub-devel@gnu.org; Tue, 18 Feb 2025 13:27:03 -0500
+Received: by mail-wr1-x42e.google.com with SMTP id
+ ffacd0b85a97d-38f1e8efe82so6464897f8f.0
+ for <grub-devel@gnu.org>; Tue, 18 Feb 2025 10:27:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=CbvNG0KWou9ONU9S9a1CwzmzvCJjMnwA0hIBo+UXu3w=;
- b=t8A4CfOah2PzI1mSACKj588csOFrWvfE/r0PQyVIHElJQQ4EK6bh8sjzAuRDMY0N2VFPsYdxu+HbHt0MrLpt34u9d8jquhLoEeNktabDY10CkvOxxYZ7aumUKl/bgKddc6EKch0skeYYtzpaC5R28Ve39oQCdvKMpyWGl6LnLuQ=
-Received: from CO1PR10MB4596.namprd10.prod.outlook.com (2603:10b6:303:6f::10)
- by SN7PR10MB6452.namprd10.prod.outlook.com (2603:10b6:806:2a3::12)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8445.16; Tue, 18 Feb
- 2025 18:03:41 +0000
-Received: from CO1PR10MB4596.namprd10.prod.outlook.com
- ([fe80::a1c4:7c4:9166:282e]) by CO1PR10MB4596.namprd10.prod.outlook.com
- ([fe80::a1c4:7c4:9166:282e%5]) with mapi id 15.20.8445.019; Tue, 18 Feb 2025
- 18:03:41 +0000
-To: grub-devel@gnu.org
-Subject: [SECURITY PATCH 42/73] gettext: Integer overflow leads to heap OOB
- write
-Date: Tue, 18 Feb 2025 19:00:48 +0100
-Message-Id: <20250218180119.16617-42-daniel.kiper@oracle.com>
-X-Mailer: git-send-email 2.11.0
-In-Reply-To: <Z7TKvT8eMxwbwXH4@tomti.i.net-space.pl>
-References: <Z7TKvT8eMxwbwXH4@tomti.i.net-space.pl>
-X-ClientProxiedBy: WA1P291CA0014.POLP291.PROD.OUTLOOK.COM
- (2603:10a6:1d0:19::22) To CO1PR10MB4596.namprd10.prod.outlook.com
- (2603:10b6:303:6f::10)
+ d=googlemail.com; s=20230601; t=1739903219; x=1740508019; darn=gnu.org;
+ h=in-reply-to:autocrypt:from:content-language:references:to:subject
+ :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=hrQ8G/EK72T1d04l+Uu0yxu1PNb0phGpNNvIHk7tgmY=;
+ b=QXRfwWQZIsG8UQwodZd6dMLggSKppVgd198zkvbx3bQDjZIwMlOUnp4bHs1oY4mjEC
+ fXO8W59swuEx6C0lkVuFsY/IzvsPAWZbYJGJWHZudF2+TySV0isM2SDeSwuTxaGDevpc
+ v8z3t79eL40aCoMyPvNlyrrua5Ab6rshbmFV/MCNs4t89NtILR0LUF8kTx+8gt2q5169
+ tbdWnlCS2EV0dEjkTmUToiNwrKRhEDVwoDZYyDNjappuSO9JW4i9d2jSlRdyMFewBVEF
+ bjERaC8Ag34iJP89i6L9+9I4jwoTjt2QViXozh2DtMFMlLjH+oTYavQ7pymNK7LDxTst
+ 5s6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1739903219; x=1740508019;
+ h=in-reply-to:autocrypt:from:content-language:references:to:subject
+ :user-agent:mime-version:date:message-id:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to;
+ bh=hrQ8G/EK72T1d04l+Uu0yxu1PNb0phGpNNvIHk7tgmY=;
+ b=bmbx/z0/T9a2qyPsXNP6NKhHcp78ioSl5RSou45VkWHuuhphLDqsCnXpT/NUuskp/W
+ GagBOBHZAx6DOnt/Y81xgneud9/5ts2191nQuPWesxy/tjGaNDdja1b1LAFrTAEarMiS
+ V1/AeHDphnLmjl5lT0urYU0Nh/pCJww7Zxi6N8zxiYOlMJx3loZD5sUEV46AgfLRDCXc
+ gP8NY1Y6h9l7wlwWO2W7dZeDMCFbRmWLzmuYRfgvai7uiSTx3vuus57I3wn3aJvmfXRB
+ yAdgJUTskZahdVLu8e6qSvAm3VFpjoav20smbdbo6j1B6yMPNhZo675nMh1I0iXMfaO9
+ 3oQg==
+X-Gm-Message-State: AOJu0YwzAv30lHxcdNIkCPCJ4oUxIHXsvHSEXwA+j02LeBX/Pmc/+Ei2
+ 0VjE+tZ4Pfe8LpV/nDVQnH0qXLEqz6H7BLK6QOMG2zfUiTjjx9lH+Mm7f6kFb4w=
+X-Gm-Gg: ASbGncv1BLnv9VMT11qwdBVOAXwmXf4agcdx60D1jOx0vLnzvC4urAkNWvtWpiJc7zy
+ GXaomQA7WFH07yG47RZwljw7usCwjxWrOhX8UNfJNk9IF3LeS50WxL44JgrJ8KCP7sYE05K0K2p
+ Hgy6cwxTaNtqMaCr/AO0UJkrV1+f64k4yKnbm8nIvv1B/0W9FWkeFLWaWzwTXIjxXDiOpgyE1gn
+ C3SzO60V+BWyWvwMbs75VG2STkfoHNPrmQSO7bPHINc6lpqqiof43U9lf+Hcu6kOtntNtLWS2j9
+ 0OBMtYJNjBS03hW3zzYpeIUApcd6lkXq4vtYDIwvQt9nfxfGnWkbehnIGtyGBASb
+X-Google-Smtp-Source: AGHT+IEQUvEF/WGHvHsswIIcnfkpPTImFoiuqViU6WUoRH8tIgcDm8kj/PxgK2fMPlebOGKnwcbguw==
+X-Received: by 2002:adf:ce8e:0:b0:38c:5fbf:10ca with SMTP id
+ ffacd0b85a97d-38f33f511c0mr14129795f8f.39.1739903219115; 
+ Tue, 18 Feb 2025 10:26:59 -0800 (PST)
+Received: from [10.89.63.70] (p4ff1f227.dip0.t-ipconnect.de. [79.241.242.39])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-38f259f7df2sm15685177f8f.84.2025.02.18.10.26.58
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 18 Feb 2025 10:26:58 -0800 (PST)
+Message-ID: <e365f7c1-c5b3-4114-ae66-2e1661954285@googlemail.com>
+Date: Tue, 18 Feb 2025 19:26:57 +0100
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR10MB4596:EE_|SN7PR10MB6452:EE_
-X-MS-Office365-Filtering-Correlation-Id: ccf98641-5206-4d01-94d2-08dd504693b9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|376014|1800799024;
-X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?RNw3tKcGL6LxAEKSk0PW6MwXvU8hq16LgdUvLLWVyiLpN+oiT9uSJY/+EnYm?=
- =?us-ascii?Q?6zj3Tlw62cGdvGpl54DIoYZ4RnsRK5Vk4Sb6zBPbfrRWG0pFUSo/bL3EEYPk?=
- =?us-ascii?Q?N7N3H/yGyyfquxClLXbAl5qyjWxBy1KI6O1obicV6AfzHwx4ZMReBPl9joA8?=
- =?us-ascii?Q?KE+g7SK6V8GWwSpf4rSARmoaIay/yN3UT4AHPVyDWvrNPc5uPJ3qUy1X5hgk?=
- =?us-ascii?Q?0uNG+Wldyv3ftW6U4Z/reFfLsZDVFo70upJDI/+tTbp4O0FTZ6hKHlt20KxZ?=
- =?us-ascii?Q?pXP4CAV8DXnvUTQvj1RcjQPobmBxB2KXa/g7lK0e4WzZHwU+dF/y2V//EJFo?=
- =?us-ascii?Q?ClWiuF0oQ4n0cOEbe+eiKYd7BoYxP5y1h0stYdzZZDfVSH99My6TCMmq28xz?=
- =?us-ascii?Q?odRIdLT8KunO/1sRMXaErrmoJBkIDw8fyjdFXo1Az36Pjlm32ky9qwa4gGi/?=
- =?us-ascii?Q?6MvidMqJoFdyNXN7ebW2VtpbEFeZnStUxvgFAOuKFyHXA/kthSsoxHLtzayn?=
- =?us-ascii?Q?4KXjVd0uB4QyN7tHKGtmb/QCdraH0FxSqNuM9ir+g1+ljPp0Zi2VzvMsx/ci?=
- =?us-ascii?Q?50ZqNZJcUkOeR40KeMHGO9Ah6P4cnp5qT9gILLLu10H3FVoxrubD8vL8ryD6?=
- =?us-ascii?Q?D2U6/rj8jZiLoLg3JESiGXsbBt4X0DgbxxJeErufDr6VoZ0BylQDSxxONmXn?=
- =?us-ascii?Q?nU2pmz5n3NBkkMQ6AYZOFH3Vtjbf0ZDwGM2jB2bKtldaRDSdVudEkADwNroX?=
- =?us-ascii?Q?wOWG9bSy4ZyICo5qWWf6CXxF7WQ86wKSf3xIWBFVmg2zVwahZAbaltOimuix?=
- =?us-ascii?Q?OfLOlTZ0ilil+EbpQSpY7Ld4wl6kWXQh2pASpQu+euAWLCZjscB5HX0yJ/wm?=
- =?us-ascii?Q?I3p8LExtcpSCSYixBP6blNIwXwFHjPLyC5P4ZF6SagraTYsr6udv6FBaeZkz?=
- =?us-ascii?Q?bT9vO1W7k1+YIzbEtcgDyBfo1Vu0rw755eNBTX5Mcv/o3ykNzbqnewfolSxm?=
- =?us-ascii?Q?bjFf2ybKm6z63H2mksKcooP2+U/nKxuZW19YfPIVhM0wptzETScce3jqMueS?=
- =?us-ascii?Q?D/03MbkTUSJg5ahmKNXLSwjtx+xv49qkZMY0362wB5KqrzbNvDNVjxdN5OpN?=
- =?us-ascii?Q?JggaXOectLvvwjZCeI3hSw0pQ6r8fJ9iYRQrymOAJ6TkvArFMi/1At2Tbu83?=
- =?us-ascii?Q?u3JrpC1bqeH1ex6P2uz3y0xkLrhHRjBvJ6gTNg2fVbgXumLl1WmYtavn3SlK?=
- =?us-ascii?Q?FBehd6VeFTzavIxwRCuvh6xS75jC03VhuEmaKkxGH4xIxCeG4LbWPQAzhs9y?=
- =?us-ascii?Q?Yn1lDJBGIF9+Qt/u++nLMI+dTDT0Ombf0mFZ9wMx6ald7mOZBWsKXlv4Me32?=
- =?us-ascii?Q?lvXsMGMRz5ZFI7pYcoGaDAAbHk8C?=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR10MB4596.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(376014)(1800799024); DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?6Hw8us9BWSUzdBB0NMBzDihhz5RHnmIarCWtS1xsrs9lIZ6aoniFHFepkNGu?=
- =?us-ascii?Q?e7gsLZc7ukPZmiPeo6tX4876dnZYn22C8DB73WGPO/Yx0c4cKopa0LpnA79r?=
- =?us-ascii?Q?HCwZ9e/ksutmVId85uKk0dJ3+zxxxWoxXGMMJFghnOmpF9IfLXQnunHBCZXK?=
- =?us-ascii?Q?HrTOCyk4+QDbNRmBU5i+gqA5nVh+5VnOi1Qqj/3lRtsWKlLeMfKVP72ABmsb?=
- =?us-ascii?Q?E7H3yB881no8UlSnxwDfZaolpfRhxg9KL2e3ulxqwFRfg6f4HuLy413aZrED?=
- =?us-ascii?Q?YcpB34BdER4OWYQBSJoHdvFfKnYjENH7RfBP+mkUgtSmbinx+gwKCMnC5Bjy?=
- =?us-ascii?Q?psOgIktYCuPMANAMbYP8L1xtziGRwI3qrjNcD2w0rbmejJgiokf7I8uHkVfb?=
- =?us-ascii?Q?GQxsgHmkfmTE40VOAxNNofdMGxv2ET/qMcpa44vgr7uoIJclNaH0GApMARO2?=
- =?us-ascii?Q?nv3tgosok3ak3PK5cAbJBJTGKsRc4GHtaiyAqEY53bsFO/m+CGD9XjQjxZsS?=
- =?us-ascii?Q?wIQ4thopfmSJOBLZexEOt7nrgZdikSh6Kr6BQT30RACvXu9JsDcQ52Lv5zhC?=
- =?us-ascii?Q?zEk/82N3jQW95W+UcglZm72YMGWlvUb1qPt3+fLTtEGuqGq4FXbQnJngVvst?=
- =?us-ascii?Q?CE4+e+DQ/LxhPa690JMqHlB5/wiOwhkT+OA1S7m87IshwoGo2nPiAAIvKgbM?=
- =?us-ascii?Q?248QpKHvjxwdP8inlICIjatqZi1peARea8iW2Uou7qF3DybEpQ45OoIx7/6l?=
- =?us-ascii?Q?Wzf6UE0QYrBgEIyidIfIDAF5+FKQ+7V2dZvZm9HHqjRGmg7++eVx6jCAFtuu?=
- =?us-ascii?Q?eGB3p4WHr9zbcVTcqg/+BBip1GZrNT0AmXSZsjOosZ/AposZTeWFUfzTdHJx?=
- =?us-ascii?Q?txelJhflwMqO+AoabUgJXnPMejO76YXUE0OHWkytKamoR+v18G0MHsmes8S9?=
- =?us-ascii?Q?SGslnIJOYett1BkKeprDHTtLU9p9dIubXTWUON9DDuIKWwGkGziwtOYnpaB8?=
- =?us-ascii?Q?+EsFMP0Y2NaBRWFXX+cmE76jkI3gziG+WGmf45e/nfEoiYPqH2ykh0JG6Pwj?=
- =?us-ascii?Q?66fP7hEy2rcDKhYF/02wlsfrjCpoJQ77sv/0fk6QqTfJ/Y1AhUNeKOmdUbDF?=
- =?us-ascii?Q?ra0mIGHj/lifqH8qDfZQz4sk+DqJ3eY8bcnB5dX8wv3oKJnZCbQgVMzy5qi9?=
- =?us-ascii?Q?ElIAWo3U4ulQ6bXDFkZh+IhDvSGbqNqGCG0buizMJ24pHKcgwu5erNUFr7+7?=
- =?us-ascii?Q?teUeLhk9I1tFTRGX2s9ohrVIZ++OEG/E3286AeJ3Gsmjnwxc5wusD9DBXOxp?=
- =?us-ascii?Q?XQRiX+5atzXitgPjbyj+DN3DWZkxnC9ypWb4V8+HcbCi/zF9Aso28GbcjXWq?=
- =?us-ascii?Q?2Uyd/kIRmW6lj5ZT/JB7pe7XvS8zP/0Cr2yW0k3BAwjA+gaZ7SDgIS5PO1a7?=
- =?us-ascii?Q?2zlO3M41B+e2DFK1ZRAF+ZwThsre++7BNjIh+SQvqf8Cm11xuEOBNmhEbqDY?=
- =?us-ascii?Q?QyxKk25t0SUSKIUU7KgBEk+WgxQTGj8HHdcGp9UIBdL50s6DzgORUaBn5zkP?=
- =?us-ascii?Q?Z9ojbBT5/ONgpnLSnP56/oQbpS2wmOTvUXs+Tz6dNdt7OQRM7Uxn2SAvG/hC?=
- =?us-ascii?Q?6Q=3D=3D?=
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: YIIkh7UY6jItQ3X0Dwm10g5G2gpzQ9n7CCI48X62VMm3kpqzh6H0W1kGOh09lHoyLDGwjrZ1I+Mh6WG3FsH4EAKhA/UDw38fnGfBs7RL6YJr8P14OWFp6X37EI0uoe6R2VYsv7epsi+YImyXjCxIp6JP5onX1kEDV5pwyqqa7QuJzSMPU8+72YysETSRqXCEHRZdzTDEQlUHI4l2uJ+UE/vXWK7MO5G5fjWLBtk7RAQT+rrJMr1u3lHTI9tjgMZgFBXAHvl4OijM7MmsehVpZiOv6d5d9ikurYnO2nvYEDHhbXFttmG8WkcDxcgXWmIdbV5X3qQAFypx8FjjiOc12vcq6pNP5EvVtX5yPqRLLQlJ9d6CjHIQTeYrUurCP5KDccH7jIrDnGezR1ECPRt6t4NmnRkbkZoBJJCfqyx8n46X011RFiromLOF+rc0OtDoV0Uu1gHhrYpT0qoXQ9cnwp28yzuaDA+PAFZpIkiEdPm8+odjzJqqgUbsqDK87qj90g0BhFWVRBH/NEv8xgqI0XndiND3NgCT/peKgnwItrWrJAq0mfEHzMD4Vy5srCS/dXYH2MFDCZz/xrDfLZKGKU8EEfqMLF/1RU71PeTmgJk=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ccf98641-5206-4d01-94d2-08dd504693b9
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR10MB4596.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Feb 2025 18:03:41.3542 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZsYLsCFesUMu5yNleiZ6U19D+p9o9r8YGVWtrPh8vsCIYNDfDByMBlUY8wMs5GN962reskGs4tFYYw76X8W6fw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR10MB6452
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1057,Hydra:6.0.680,FMLib:17.12.68.34
- definitions=2025-02-18_08,2025-02-18_01,2024-11-22_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 malwarescore=0
- adultscore=0 spamscore=0
- mlxlogscore=999 phishscore=0 bulkscore=0 suspectscore=0 mlxscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2501170000
- definitions=main-2502180127
-X-Proofpoint-ORIG-GUID: nJAnNjTF-l8F2_p3Ek0rmHBhNPsAs8fG
-X-Proofpoint-GUID: nJAnNjTF-l8F2_p3Ek0rmHBhNPsAs8fG
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=daniel.kiper@oracle.com; helo=mx0a-00069f02.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [SECURITY PATCH 00/73] GRUB2 vulnerabilities - 2025/02/18
+To: grub-devel@gnu.org
+References: <Z7TKvT8eMxwbwXH4@tomti.i.net-space.pl>
+Content-Language: en-US, de-DE
+Autocrypt: addr=tobias.powalowski@googlemail.com; keydata=
+ xsBNBE4j2kMBCADIc5H8FTVyhxTV1ucwPYD16xFm2ksvoIxRqUU60OJSoUIN14J9aUrpa226
+ P1MDnuUnnYeOq4OEP+N1I+CyfhhdldfaXMS5weEILDrWNSYof5R3y4gHc5cqTdoxqcw8VO4n
+ 9WDS9bYh2y8hXOutKpij+DKmdG7TD71dBIu3pIFACsTmN990LDzTdBn1gznmBHU3qEnYy6YN
+ V62t9hHTh8I3i1Qty0diLfLXhHkmEP2hdZ2hAW8qkxXPSAgqzcij6bqzXaIEtPIPZq9g5yLI
+ N5jq1zprSZ7rxkjYw9nRl/C0OYWzB2Fu8h4kwK9ay+Kb7uyVs8W+13kfPp/23akLKc1nABEB
+ AAHNNFRvYmlhcyBQb3dhbG93c2tpIDx0b2JpYXMucG93YWxvd3NraUBnb29nbGVtYWlsLmNv
+ bT7CwNIEEwEIAIYFgmLJeDkECwkIBwkQdx32Yn7faB9HFAAAAAAAHgAgc2FsdEBub3RhdGlv
+ bnMuc2VxdW9pYS1wZ3Aub3Jn3lzsTJodXa4iAHOuS+AXVbfyQcYAgueL7KMTfXCdJUIDFQgK
+ BBYCAwECF4ACGwMCHgEWIQRbfj+3G38QMpocA6t3HfZift9oHwAAnccH/3shtmvo0UJ6jYNM
+ V3s4GCZTvtTNMt2wPWMcN+TfByFfju1Gp+JF08IlP20jSXtxe2A3tsUt30zUVa0vFRuJwcHW
+ RMx3yvT9xpIHY0N6axkV8JdibCXIy2bPU7RtxgbpWlNzdzyYVrSPqROoHfZcd8n1HGb6//m3
+ MHOJnGipO7gHn+pgzyLHRkcqAaSssH4vhnd7q1fIY+Nxi0Ct9xZ+ZiHPWfvKdU89IfzAGC8H
+ 5kou0Kqb7cW/WUaygDIom0Rhed1aG0BVK6ZpMajEb990Pe1/X0SzPtPzLQCEC70erSJ1dRLy
+ bZmK9KkYvz1MG1m8lIRxw8VFoSNiIq3nD+whSJzOwE0ETiPaQwEIALiTKWbjLeBkbyfQ3Nqp
+ 3tTCGfGmsfAdP5YzZtI01pFq1PVYtsCO09Sitxlo37IukDBfIp1KvOpKCAOvDQvpCIYkMehq
+ C8vrjmRxYVe2wjRe9QSQ3UNbVP4pEAUUe9jj3h+EDazwNkHBZUf8ps8p2CzBtezRXhDckBqp
+ cacrpvOYsR1OWzV4ARu/QS/5HDzMzY75FL5ms08v4UXAM2kjV5wNMUl0silDwEB+oej5Piht
+ xGrqCGTsDMHU3McLL1aNFuMKKyZixxaHnk9kPS/xwWd/KnCjLWUV8EtfGt0b1zOwSnPnMFgZ
+ K5KEx2Tr9rXYGXRW/9Qt8LltwIAM8up2BbsAEQEAAcLAvgQYAQgAcgWCYsl4OQkQdx32Yn7f
+ aB9HFAAAAAAAHgAgc2FsdEBub3RhdGlvbnMuc2VxdW9pYS1wZ3Aub3Jn5EnEZyR1I6mUNjYl
+ r8+ud2+SBPaGL1bNdTTpNSBovKMCGwwWIQRbfj+3G38QMpocA6t3HfZift9oHwAAVggH/1cE
+ NNnXQy73l3bjfpGPlPMdP7OEPOgrmHAPnSH8hKrcjm6KMFnwansP/MRmAsphHZ6eXKzuJM2t
+ Xpoe42Ikp2QQC/fC6glCU3D8HTXciNXdRUYEbYoZIXxyYx+0F4GzoJqc5hpdno/8NjpbKbFj
+ WCD4bjJJ/WC2d1LPuB0mz4njMaKOlLJMMJo4oAcTWGzVEiITF/nHagSoGS6bSBxF1QE36kTh
+ pz0bVKfwlxgfCwLoqVHO8QMSZ8V7S1EhN2qd2PCOx1uRA95ShACh1UggbgqGGQRgGKnuRvZ2
+ R+F5fiya9va1HLXsYfCbgX5HEAG3dcLteyNHLyuJuXnK4D+BuXM=
+In-Reply-To: <Z7TKvT8eMxwbwXH4@tomti.i.net-space.pl>
+Received-SPF: pass client-ip=2a00:1450:4864:20::42e;
+ envelope-from=tobias.powalowski@googlemail.com; helo=mail-wr1-x42e.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=0.001,
- RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -190,41 +121,121 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Daniel Kiper via Grub-devel <grub-devel@gnu.org>
+From: Tobias Powalowski via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Cc: Tobias Powalowski <tobias.powalowski@googlemail.com>
+Content-Type: multipart/mixed; boundary="===============7248998434676043341=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-RnJvbTogTGlkb25nIENoZW4gPGxpZG9uZy5jaGVuQG9yYWNsZS5jb20+CgpUaGUgc2l6ZSBjYWxj
-dWxhdGlvbiBvZiB0aGUgdHJhbnNsYXRpb24gYnVmZmVyIGluCmdydWJfZ2V0dGV4dF9nZXRzdHJf
-ZnJvbV9wb3NpdGlvbigpIG1heSBvdmVyZmxvdwp0byAwIGxlYWRpbmcgdG8gaGVhcCBPT0Igd3Jp
-dGUuIFRoaXMgcGF0Y2ggZml4ZXMKdGhlIGlzc3VlIGJ5IHVzaW5nIGdydWJfYWRkKCkgYW5kIGNo
-ZWNraW5nIGZvcgphbiBvdmVyZmxvdy4KCkZpeGVzOiBDVkUtMjAyNC00NTc3NwoKUmVwb3J0ZWQt
-Ynk6IE5pbHMgTGFuZ2l1cyA8bmlsc0BsYW5naXVzLmRlPgpTaWduZWQtb2ZmLWJ5OiBMaWRvbmcg
-Q2hlbiA8bGlkb25nLmNoZW5Ab3JhY2xlLmNvbT4KUmV2aWV3ZWQtYnk6IERhbmllbCBLaXBlciA8
-ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+ClJldmlld2VkLWJ5OiBBbGVjIEJyb3duIDxhbGVjLnIu
-YnJvd25Ab3JhY2xlLmNvbT4KLS0tCiBncnViLWNvcmUvZ2V0dGV4dC9nZXR0ZXh0LmMgfCA3ICsr
-KysrKy0KIDEgZmlsZSBjaGFuZ2VkLCA2IGluc2VydGlvbnMoKyksIDEgZGVsZXRpb24oLSkKCmRp
-ZmYgLS1naXQgYS9ncnViLWNvcmUvZ2V0dGV4dC9nZXR0ZXh0LmMgYi9ncnViLWNvcmUvZ2V0dGV4
-dC9nZXR0ZXh0LmMKaW5kZXggNjNiYjFhYjczLi45ZmZjNzM0MjggMTAwNjQ0Ci0tLSBhL2dydWIt
-Y29yZS9nZXR0ZXh0L2dldHRleHQuYworKysgYi9ncnViLWNvcmUvZ2V0dGV4dC9nZXR0ZXh0LmMK
-QEAgLTI2LDYgKzI2LDcgQEAKICNpbmNsdWRlIDxncnViL2ZpbGUuaD4KICNpbmNsdWRlIDxncnVi
-L2tlcm5lbC5oPgogI2luY2x1ZGUgPGdydWIvaTE4bi5oPgorI2luY2x1ZGUgPGdydWIvc2FmZW1h
-dGguaD4KIAogR1JVQl9NT0RfTElDRU5TRSAoIkdQTHYzKyIpOwogCkBAIC05OSw2ICsxMDAsNyBA
-QCBncnViX2dldHRleHRfZ2V0c3RyX2Zyb21fcG9zaXRpb24gKHN0cnVjdCBncnViX2dldHRleHRf
-Y29udGV4dCAqY3R4LAogICBjaGFyICp0cmFuc2xhdGlvbjsKICAgc3RydWN0IHN0cmluZ19kZXNj
-cmlwdG9yIGRlc2M7CiAgIGdydWJfZXJyX3QgZXJyOworICBncnViX3NpemVfdCBhbGxvY19zejsK
-IAogICBpbnRlcm5hbF9wb3NpdGlvbiA9IChvZmYgKyBwb3NpdGlvbiAqIHNpemVvZiAoZGVzYykp
-OwogCkBAIC0xMDksNyArMTExLDEwIEBAIGdydWJfZ2V0dGV4dF9nZXRzdHJfZnJvbV9wb3NpdGlv
-biAoc3RydWN0IGdydWJfZ2V0dGV4dF9jb250ZXh0ICpjdHgsCiAgIGxlbmd0aCA9IGdydWJfY3B1
-X3RvX2xlMzIgKGRlc2MubGVuZ3RoKTsKICAgb2Zmc2V0ID0gZ3J1Yl9jcHVfdG9fbGUzMiAoZGVz
-Yy5vZmZzZXQpOwogCi0gIHRyYW5zbGF0aW9uID0gZ3J1Yl9tYWxsb2MgKGxlbmd0aCArIDEpOwor
-ICBpZiAoZ3J1Yl9hZGQgKGxlbmd0aCwgMSwgJmFsbG9jX3N6KSkKKyAgICByZXR1cm4gTlVMTDsK
-KworICB0cmFuc2xhdGlvbiA9IGdydWJfbWFsbG9jIChhbGxvY19zeik7CiAgIGlmICghdHJhbnNs
-YXRpb24pCiAgICAgcmV0dXJuIE5VTEw7CiAKLS0gCjIuMTEuMAoKCl9fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0Ckdy
-dWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9n
-cnViLWRldmVsCg==
+This is a multi-part message in MIME format.
+--===============7248998434676043341==
+Content-Type: multipart/alternative;
+ boundary="------------FY4PQ6aV1pXZNcu4jZ6lfp5O"
+Content-Language: en-US, de-DE
+
+This is a multi-part message in MIME format.
+--------------FY4PQ6aV1pXZNcu4jZ6lfp5O
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+
+Am 18.02.25 um 19:00 schrieb Daniel Kiper via Grub-devel:
+> I am posting all the GRUB2 upstream patches which fix all security bugs found
+> and reported up until now. Major Linux distros carry or will carry soon one
+> form or another of these patches. Now all the GRUB2 upstream patches are in
+> the GRUB2 git repository [2] too.
+
+Hi,
+
+will there be a new release tarball that will have the fixes included or 
+a patch that applies to latest stable tarball?
+
+Are we at Arch Linux again forced to switch to latest grub 
+commits/snapshots?
+
+Thanks for all your efforts.
+
+Best regards
+
+Tobias
+
+-- 
+Tobias Powalowski
+Arch Linux Developer (tpowa)
+https://www.archlinux.org
+tpowa@archlinux.org
+
+Archboot Developer
+https://archboot.com
+
+St. Martin-Apotheke
+Herzog-Georg-Str. 25
+89415 Lauingen
+https://www.st-martin-apo.de
+info@st-martin-apo.de
+
+--------------FY4PQ6aV1pXZNcu4jZ6lfp5O
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  </head>
+  <body>
+    <div class="moz-cite-prefix">Am 18.02.25 um 19:00 schrieb Daniel
+      Kiper via Grub-devel:<span style="white-space: pre-wrap">
+</span></div>
+    <blockquote type="cite"
+      cite="mid:Z7TKvT8eMxwbwXH4@tomti.i.net-space.pl">
+      <pre wrap="" class="moz-quote-pre">
+I am posting all the GRUB2 upstream patches which fix all security bugs found
+and reported up until now. Major Linux distros carry or will carry soon one
+form or another of these patches. Now all the GRUB2 upstream patches are in
+the GRUB2 git repository [2] too.
+</pre>
+    </blockquote>
+    <span style="white-space: pre-wrap">
+</span>
+    <p>Hi,</p>
+    <p>will there be a new release tarball that will have the fixes
+      included or a patch that applies to latest stable tarball? </p>
+    <p>Are we at Arch Linux again forced to switch to latest grub
+      commits/snapshots?</p>
+    <p>Thanks for all your efforts.</p>
+    <p>Best regards</p>
+    <p>Tobias<br>
+    </p>
+    <pre class="moz-signature" cols="72">-- 
+Tobias Powalowski
+Arch Linux Developer (tpowa)
+<a class="moz-txt-link-freetext" href="https://www.archlinux.org">https://www.archlinux.org</a>
+<a class="moz-txt-link-abbreviated" href="mailto:tpowa@archlinux.org">tpowa@archlinux.org</a>
+
+Archboot Developer
+<a class="moz-txt-link-freetext" href="https://archboot.com">https://archboot.com</a>
+
+St. Martin-Apotheke
+Herzog-Georg-Str. 25
+89415 Lauingen
+<a class="moz-txt-link-freetext" href="https://www.st-martin-apo.de">https://www.st-martin-apo.de</a>
+<a class="moz-txt-link-abbreviated" href="mailto:info@st-martin-apo.de">info@st-martin-apo.de</a></pre>
+  </body>
+</html>
+
+--------------FY4PQ6aV1pXZNcu4jZ6lfp5O--
+
+
+--===============7248998434676043341==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============7248998434676043341==--
+
