@@ -4,38 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id D81B9C021B1
-	for <grub-devel@archiver.kernel.org>; Thu, 20 Feb 2025 16:16:35 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 40298C021B1
+	for <grub-devel@archiver.kernel.org>; Thu, 20 Feb 2025 16:17:44 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tl9Dh-0004Kj-AP; Thu, 20 Feb 2025 11:16:13 -0500
+	id 1tl9F1-0005Jd-EX; Thu, 20 Feb 2025 11:17:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1tl9Dc-00047S-8n
- for grub-devel@gnu.org; Thu, 20 Feb 2025 11:16:08 -0500
+ id 1tl9Ex-0005Gq-VZ
+ for grub-devel@gnu.org; Thu, 20 Feb 2025 11:17:33 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1tl9Da-0007As-Kc
- for grub-devel@gnu.org; Thu, 20 Feb 2025 11:16:07 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:48382 "EHLO
+ id 1tl9Eu-0007k8-KA
+ for grub-devel@gnu.org; Thu, 20 Feb 2025 11:17:30 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:48386 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2198126AblBTQQF (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 20 Feb 2025 17:16:05 +0100
+ id S2198126AblBTQR0 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 20 Feb 2025 17:17:26 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 20 Feb 2025 17:16:04 +0100
+Date: Thu, 20 Feb 2025 17:17:25 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Leo Sandoval <lsandova@redhat.com>
-Cc: grub-devel@gnu.org, benh@kernel.crashing.org
-Subject: Re: [PATCH] term/nns8250-spcr: return if redirection is disabled
-Message-ID: <20250220161604.nkzque5bpay6km3j@tomti.i.net-space.pl>
-References: <20250121170126.295745-1-lsandova@redhat.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] disk/ahci.c: remove conditional operator for endtime
+Message-ID: <20250220161725.fbqcuav2u2iyu3gb@tomti.i.net-space.pl>
+References: <20250122201024.890935-1-lsandova@redhat.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20250121170126.295745-1-lsandova@redhat.com>
+In-Reply-To: <20250122201024.890935-1-lsandova@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -63,19 +63,12 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVHVlLCBKYW4gMjEsIDIwMjUgYXQgMTE6MDE6MjZBTSAtMDYwMCwgTGVvIFNhbmRvdmFsIHdy
-b3RlOgo+IEZyb206IEJlbmphbWluIEhlcnJlbnNjaG1pZHQgPGJlbmhAa2VybmVsLmNyYXNoaW5n
-Lm9yZz4KPgo+IFRoZSBNaWNyb3NvZnQgc3BlYyBmb3IgU1BDUiBzYXlzICJUaGUgYmFzZSBhZGRy
-ZXNzIG9mIHRoZSBTZXJpYWwgUG9ydCByZWdpc3Rlcgo+IHNldCBkZXNjcmliZWQgdXNpbmcgdGhl
-IEFDUEkgR2VuZXJpYyBBZGRyZXNzIFN0cnVjdHVyZSwgb3IgMCBpZiBjb25zb2xlCj4gcmVkaXJl
-Y3Rpb24gaXMgZGlzYWJsZWQuIiBzbyByZXR1cm4gaWYgZGlzYWJsZSAoYmFzZSBhZGRyZXNzID0g
-MCkuIElmIHRoaXMgY2hlY2sKPiBpcyBub3QgZG9uZSwgd2UgbWF5IGdldCBpbnZhbGlkIHBvcnRz
-IGZvciB0aG9zZSBwYXJ0aWN1bGFyIG1hY2hpbmVzIHRoYXQKPiByZWRpcmVjdGlvbiBpcyBkaXNh
-YmxlZCBhbmQgYXQgc29tZSBwb2ludCBoYW5naW5nIHRoZSBib290aW5nIGV4ZWN1dGlvbiB3aGVu
-Cj4gcmVhZGluZyB0aGUgZ3J1Yi5jZmcgY29uZmlndXJhdGlvbiBmaWxlLgo+Cj4gU2lnbmVkLW9m
-Zi1ieTogQmVuamFtaW4gSGVycmVuc2NobWlkdCA8YmVuaEBrZXJuZWwuY3Jhc2hpbmcub3JnPgo+
-IFJldmlld2VkLWJ5OiBMZW8gU2FuZG92YWwgPGxzYW5kb3ZhQHJlZGhhdC5jb20+CgpSZXZpZXdl
-ZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3JhY2xlLmNvbT4KCkRhbmllbAoKX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBt
-YWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWls
-bWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+T24gV2VkLCBKYW4gMjIsIDIwMjUgYXQgMDI6MTA6MjRQTSAtMDYwMCwgTGVvIFNhbmRvdmFsIHdy
+b3RlOgo+IFRoZSBjb25kaXRpb25hbCBtYWtlcyBubyBzZW5zZSB3aGVuIHRoZSB0d28gcG9zc2li
+bGUgZXhwcmVzc2lvbnMgaGF2ZSB0aGUgc2FtZQo+IHZhbHVlLCBzbyByZW1vdmUgaXQgKHBlcmhh
+cHMgdGhlIGNvbXBpbGVyIGRvZXMgaXQgZm9yIHVzIGJ1dCBiZXR0ZXIgdG8gcmVtb3ZlCj4gaXQp
+Lgo+Cj4gU2lnbmVkLW9mZi1ieTogTGVvIFNhbmRvdmFsIDxsc2FuZG92YUByZWRoYXQuY29tPgoK
+UmV2aWV3ZWQtYnk6IERhbmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5p
+ZWwKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWIt
+ZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5v
+cmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
