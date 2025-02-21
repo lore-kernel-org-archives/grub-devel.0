@@ -4,39 +4,37 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id BF523C021AA
-	for <grub-devel@archiver.kernel.org>; Fri, 21 Feb 2025 09:01:54 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id A3F87C021AA
+	for <grub-devel@archiver.kernel.org>; Fri, 21 Feb 2025 09:03:51 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tlOuW-000527-6G; Fri, 21 Feb 2025 04:01:28 -0500
+	id 1tlOwX-00064G-CD; Fri, 21 Feb 2025 04:03:33 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1tlOuU-00051s-B9
- for grub-devel@gnu.org; Fri, 21 Feb 2025 04:01:26 -0500
+ (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1tlOwU-00063g-8N
+ for grub-devel@gnu.org; Fri, 21 Feb 2025 04:03:31 -0500
 Received: from mx.mylinuxtime.de ([46.4.70.188])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1tlOuS-0004Ab-BM
- for grub-devel@gnu.org; Fri, 21 Feb 2025 04:01:26 -0500
+ (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1tlOwR-0004Jx-Uz
+ for grub-devel@gnu.org; Fri, 21 Feb 2025 04:03:29 -0500
 Received: from leda.eworm.net (p5085a8ac.dip0.t-ipconnect.de [80.133.168.172])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange ECDHE (prime256v1) server-signature RSA-PSS (4096 bits)
  server-digest SHA256) (No client certificate requested)
- by mx.mylinuxtime.de (Postfix) with ESMTPSA id A24E1255988;
- Fri, 21 Feb 2025 10:01:15 +0100 (CET)
+ by mx.mylinuxtime.de (Postfix) with ESMTPSA id 3E7A8255D3A;
+ Fri, 21 Feb 2025 10:02:55 +0100 (CET)
 Authentication-Results: mx.mylinuxtime.de;
  auth=pass smtp.auth=mail@eworm.de smtp.mailfrom=list@eworm.de
-Date: Fri, 21 Feb 2025 10:01:11 +0100
+Date: Fri, 21 Feb 2025 10:02:54 +0100
 From: Christian Hesse <list@eworm.de>
 To: Michael Chang via Grub-devel <grub-devel@gnu.org>
-Cc: Michael Chang <mchang@suse.com>, Tobias Powalowski
- <tobias.powalowski@googlemail.com>
-Subject: Re: Arch Linux latest git snapshot has too many issues to be a new
- release base
-Message-ID: <20250221100111.3554ca2a@leda.eworm.net>
-In-Reply-To: <72rffodssuonk4nktl2msx6tl5n6u6aiklh2byudbe4x7d65fg@g37h4ti4bwuz>
-References: <24fb88cb-b5b5-43e3-a02a-a2598b67a93c@googlemail.com>
- <72rffodssuonk4nktl2msx6tl5n6u6aiklh2byudbe4x7d65fg@g37h4ti4bwuz>
+Cc: Michael Chang <mchang@suse.com>
+Subject: Re: [PATCH] fs/ext2: Rework out-of-bounds read for inline and
+ external extents
+Message-ID: <20250221100254.03f2e337@leda.eworm.net>
+In-Reply-To: <20250221010613.1179224-1-mchang@suse.com>
+References: <20250221010613.1179224-1-mchang@suse.com>
 X-Mailer: Claws Mail 4.3.0 (GTK 3.24.48; x86_64-pc-linux-gnu)
 X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCveE/XdbL,L!{)6v%x4<jA|JaB-SKm74~Wa1m;
  |\QFlOg>\Bt!b#{; dS&h"7l=ow'^({02!2%XOugod|u*mYBVm-OS:VpZ"ZrRA4[Q&zye,^j;
@@ -44,12 +42,11 @@ X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCve
 Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUZFRFENy6KVTKEd23CiGHeqofJvrX4+vdHgItOAAAACXBIWXMAAA3XAAAN1wFCKJt4AAACUklEQVQ4y2VUTZeqMAxNxXG2Io5uGd64L35unbF9ax0b3OLxgFs4PcLff0lBHeb1QIq5uelNCEJNq/TIFGyeC+iugH0WJr+B1MvzWASpuP4CYHOB0VfoDdddwA7OIFQIEHjXDiCtV5e9QX0WMu8AG0mB7g7WP4GqeqVdsi4vv/5kFBvaF/zD7zDquL4DxbrDGDyAsgNYOsJOYzth4Q9ZF6iLV+6TLAT1pi2kuvgAtZxSjoG8cL+8vIn251uoe1OOEWwbIPU04gHsmMsoxyyhYsD2FdIigF1yxaVbBuSOCAlCoX324I7wNMhrO1bhOLsRoA6DC6wQ5eQiSG5BiWQfM4gN+uItQTRDMaJUhVbGyKWCuaaUGSVFVKpl4PdoDn3yY8J+YxQxyhlHfoYOyPgyDcO+cSQK6Bvabjcy2nwRo3pxgA8jslnCuYw23ESOzHAPYwo4ITNQMaOO+RGPEGhSlPEZBh2jmBEjQ5cKbxmr0ruAe/WCriUxW76I8T3h7vqY5VR5wXLdERodg2rHEzdxxk5KpXTL4FwnarvndKM5/MWDY5CuBBdQ+3/0ivsUJHicuHd+Xh3jOdBL+FjSGq4SPCwco+orpWlERRTNo7BHCvbNXFVSIQMp+P5QsIL9upmr8kMTUOfxEHoanwzKRcNAe76WbjBwex/RkdHu48xT5YqP70DaMOhBcTHmAVDxLaBdle93oJy1QKFUh2GXT4am+YH/GGel1CeI98GdMXsytjCKIq/9cMrlgxFCROv+3/BU1fijNpcVD6DxE8VfLBaxUGr1D5usgDYdjwiPAAAAAElFTkSuQmCC
 MIME-Version: 1.0
 X-Rspamd-Server: mx
-X-Rspamd-Queue-Id: A24E1255988
+X-Rspamd-Queue-Id: 3E7A8255D3A
 X-Spamd-Bar: /
-X-Stat-Signature: pmmp1a3618mgjq4jpgrdti5jcp3rt871
+X-Stat-Signature: 1xtuh8uk6zxaxskbtqgfae77uzfdw1fb
 X-Rspamd-Action: no action
-X-Spamd-Result: default: False [0.00 / 15.00];
-	TAGGED_RCPT(0.00)[]
+X-Spamd-Result: default: False [0.00 / 15.00]
 Received-SPF: pass client-ip=46.4.70.188; envelope-from=list@eworm.de;
  helo=mx.mylinuxtime.de
 X-Spam_score_int: -18
@@ -71,72 +68,67 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============5569064725171836017=="
+Content-Type: multipart/mixed; boundary="===============7975599716199468299=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============5569064725171836017==
-Content-Type: multipart/signed; boundary="Sig_/p0njq.qXMSkkEhd_ZQ.PIjw";
+--===============7975599716199468299==
+Content-Type: multipart/signed; boundary="Sig_/TF7S9qnmYQqm6_lcNOeiy=S";
  protocol="application/pgp-signature"; micalg=pgp-sha256
 
---Sig_/p0njq.qXMSkkEhd_ZQ.PIjw
+--Sig_/TF7S9qnmYQqm6_lcNOeiy=S
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 
-Michael Chang via Grub-devel <grub-devel@gnu.org> on Fri, 2025/02/21 15:55:
-> On Thu, Feb 20, 2025 at 12:27:12PM +0100, Tobias Powalowski via Grub-devel
-> wrote:
-> > It failed for my co-maintainer in 2 cases:
-> >=20
-> > - loopback device seems to be broken =20
+Michael Chang via Grub-devel <grub-devel@gnu.org> on Fri, 2025/02/21 09:06:
+> Previously, the number of extent entries was not properly capped based
+> on the actual available space. This could lead to insufficient reads for
+> external extents, since the computation was based solely on the inline
+> extent layout.
 >=20
-> Is the loopback file placed on an ext2/3/4 file system?
-
-It is...
-
-> If so, it might
-> be affected by '7e2f750f0a fs/ext2: Fix out-of-bounds read for inline
-> extents'. Please test if this new patch helps.
+> In this patch, when processing the extent header, we determine whether
+> the header is stored inline (i.e., at inode->blocks.dir_blocks) or in an
+> external extent block. We then clamp the number of entries accordingly
+> (using max_inline_ext for inline extents and max_external_ext for
+> external extent blocks).
 >=20
-> https://lists.gnu.org/archive/html/grub-devel/2025-02/msg00115.html
+> This change ensures that only the valid number of extent entries is
+> processed, preventing out-of-bound reads and potential filesystem
+> corruption.
+>=20
+> Fixes: 7e2f750f0a (fs/ext2: Fix out-of-bounds read for inline extents)
+>=20
+> Signed-off-by: Michael Chang <mchang@suse.com>
 
-... and that patch fixes the loopback functionality for me.
+Tested and it fixes reading from loopback disk on ext4 for me. Thanks!
 
-Just for reference... Without that patch the files were read with their
-correct size, but contained just null bytes:
-
-grub> loopback loop archlinux.iso
-grub> cat (loop)/arch/version
-<0><0><0><0><0><0><0><0><0><0><0><0><0><0><0><0><0>
-grub>
-
-So one fixed, thanks!
+Tested-by: Christian Hesse <mail@eworm.de>
 --=20
 main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH"
 "CX:;",b;for(a/*    Best regards             my address:    */=3D0;b=3Dc[a+=
 +];)
 putchar(b-1/(/*    Chris            cc -ox -xc - && ./x    */b/42*2-3)*42);}
 
---Sig_/p0njq.qXMSkkEhd_ZQ.PIjw
+--Sig_/TF7S9qnmYQqm6_lcNOeiy=S
 Content-Type: application/pgp-signature
 Content-Description: OpenPGP digital signature
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAEBCAAdFiEEXHmveYAHrRp+prOviUUh18yA9HYFAme4QNcACgkQiUUh18yA
-9Hbn8ggA6RMcCqHeYgH1ozXDTZye4DUsJ6LIck8rzEA5QGoO6XJuyUzOagHeUPMf
-YsADg57kKNUFDt9M80AQWmBSv2a3ZhHk6PQcv2nYEywTvVEcO3Gk7DKl4mdGcN3k
-szncY3CCqeLiKN6QRS9D4fIaHUW0jWispno+QO1OT8frntAcef5lgcIjFLvQaScQ
-D3fwXq0wXCKZUTTW5D7C0N6fC6LycAH4NY2yDMfq2jokMZvSUniFMFCJ7U8Q1QXw
-VwrPqkh4hUnGf1Ulnh2etdiX0posdSZcPzDM5Vq5k7uQ1WszNcd8A7PBKiiftm5K
-3dRcPxykcXZE9v39qmdYtDluIuoG5Q==
-=yh+L
+iQEzBAEBCAAdFiEEXHmveYAHrRp+prOviUUh18yA9HYFAme4QT4ACgkQiUUh18yA
+9HaD9ggAxHwu9O4sYD7l+wnOuJLnayMmCr/ZG3TPyZ3GqZKW2mjAX41f1bMwiLrE
+KzEquvYYv+sMcNVlvhWr0sRe4bLNW2ICq15600mXHoasOG2OVumOUg03Mh3JTNSp
+lswKnDZgulFQWqdK5SwJL3hPb5A6Ue1M5xwXo1jobufSfFoaKBkhgRJp7CKjzVQY
+sidTkXNHjup/qOwoZHnCxLAl+rlX9Wp1IaXoxs+dlpLD+bn+uVpqika6lrEtyDpR
+fdg7U107HdhwFxVB+ljzjcowXA3iubLaSDTR/hOzqNtXqc+AIqFJpTuK0SPMGRqU
+ISg5r1bPbxRtG6I7idJ8ZZOWUe5Q+w==
+=7Lpi
 -----END PGP SIGNATURE-----
 
---Sig_/p0njq.qXMSkkEhd_ZQ.PIjw--
+--Sig_/TF7S9qnmYQqm6_lcNOeiy=S--
 
 
---===============5569064725171836017==
+--===============7975599716199468299==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -146,5 +138,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============5569064725171836017==--
+--===============7975599716199468299==--
 
