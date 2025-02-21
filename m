@@ -4,57 +4,90 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id A3F87C021AA
-	for <grub-devel@archiver.kernel.org>; Fri, 21 Feb 2025 09:03:51 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id E3266C021AA
+	for <grub-devel@archiver.kernel.org>; Fri, 21 Feb 2025 09:20:05 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tlOwX-00064G-CD; Fri, 21 Feb 2025 04:03:33 -0500
+	id 1tlPBx-00007E-5K; Fri, 21 Feb 2025 04:19:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1tlOwU-00063g-8N
- for grub-devel@gnu.org; Fri, 21 Feb 2025 04:03:31 -0500
-Received: from mx.mylinuxtime.de ([46.4.70.188])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1tlOwR-0004Jx-Uz
- for grub-devel@gnu.org; Fri, 21 Feb 2025 04:03:29 -0500
-Received: from leda.eworm.net (p5085a8ac.dip0.t-ipconnect.de [80.133.168.172])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (prime256v1) server-signature RSA-PSS (4096 bits)
- server-digest SHA256) (No client certificate requested)
- by mx.mylinuxtime.de (Postfix) with ESMTPSA id 3E7A8255D3A;
- Fri, 21 Feb 2025 10:02:55 +0100 (CET)
-Authentication-Results: mx.mylinuxtime.de;
- auth=pass smtp.auth=mail@eworm.de smtp.mailfrom=list@eworm.de
-Date: Fri, 21 Feb 2025 10:02:54 +0100
-From: Christian Hesse <list@eworm.de>
-To: Michael Chang via Grub-devel <grub-devel@gnu.org>
-Cc: Michael Chang <mchang@suse.com>
-Subject: Re: [PATCH] fs/ext2: Rework out-of-bounds read for inline and
- external extents
-Message-ID: <20250221100254.03f2e337@leda.eworm.net>
-In-Reply-To: <20250221010613.1179224-1-mchang@suse.com>
-References: <20250221010613.1179224-1-mchang@suse.com>
-X-Mailer: Claws Mail 4.3.0 (GTK 3.24.48; x86_64-pc-linux-gnu)
-X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCveE/XdbL,L!{)6v%x4<jA|JaB-SKm74~Wa1m;
- |\QFlOg>\Bt!b#{; dS&h"7l=ow'^({02!2%XOugod|u*mYBVm-OS:VpZ"ZrRA4[Q&zye,^j;
- ftj!Hxx\1@; LM)Pz)|B%1#sfF; s; ,N?*K*^)
-Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUZFRFENy6KVTKEd23CiGHeqofJvrX4+vdHgItOAAAACXBIWXMAAA3XAAAN1wFCKJt4AAACUklEQVQ4y2VUTZeqMAxNxXG2Io5uGd64L35unbF9ax0b3OLxgFs4PcLff0lBHeb1QIq5uelNCEJNq/TIFGyeC+iugH0WJr+B1MvzWASpuP4CYHOB0VfoDdddwA7OIFQIEHjXDiCtV5e9QX0WMu8AG0mB7g7WP4GqeqVdsi4vv/5kFBvaF/zD7zDquL4DxbrDGDyAsgNYOsJOYzth4Q9ZF6iLV+6TLAT1pi2kuvgAtZxSjoG8cL+8vIn251uoe1OOEWwbIPU04gHsmMsoxyyhYsD2FdIigF1yxaVbBuSOCAlCoX324I7wNMhrO1bhOLsRoA6DC6wQ5eQiSG5BiWQfM4gN+uItQTRDMaJUhVbGyKWCuaaUGSVFVKpl4PdoDn3yY8J+YxQxyhlHfoYOyPgyDcO+cSQK6Bvabjcy2nwRo3pxgA8jslnCuYw23ESOzHAPYwo4ITNQMaOO+RGPEGhSlPEZBh2jmBEjQ5cKbxmr0ruAe/WCriUxW76I8T3h7vqY5VR5wXLdERodg2rHEzdxxk5KpXTL4FwnarvndKM5/MWDY5CuBBdQ+3/0ivsUJHicuHd+Xh3jOdBL+FjSGq4SPCwco+orpWlERRTNo7BHCvbNXFVSIQMp+P5QsIL9upmr8kMTUOfxEHoanwzKRcNAe76WbjBwex/RkdHu48xT5YqP70DaMOhBcTHmAVDxLaBdle93oJy1QKFUh2GXT4am+YH/GGel1CeI98GdMXsytjCKIq/9cMrlgxFCROv+3/BU1fijNpcVD6DxE8VfLBaxUGr1D5usgDYdjwiPAAAAAElFTkSuQmCC
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1tlPBv-00006n-4P
+ for grub-devel@gnu.org; Fri, 21 Feb 2025 04:19:27 -0500
+Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1tlPBt-00060t-49
+ for grub-devel@gnu.org; Fri, 21 Feb 2025 04:19:26 -0500
+Received: by mail-wr1-x42f.google.com with SMTP id
+ ffacd0b85a97d-38f2b7ce2f3so1367104f8f.0
+ for <grub-devel@gnu.org>; Fri, 21 Feb 2025 01:19:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=suse.com; s=google; t=1740129562; x=1740734362; darn=gnu.org;
+ h=in-reply-to:content-disposition:mime-version:references
+ :mail-followup-to:message-id:subject:cc:to:from:date:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=Lq8iP5bji07LWMqOslvCO9bP6bokyBLKPg1StmU+kWk=;
+ b=KZLo1n9szeFR8ZD9LG4o/aaNt0SplQwbZuVlIlY3dBeiA7w/sG2+f344S48hwp1fdP
+ Pnr6z0dDWhn1n7caI7Pk3m7ds1e/7fqORsiWMpNN05qL3l3IKdMhiu/f4d69qFLP38jd
+ BHLivjqzDslJLr0J+b6G4LTChqew/giGU9SHuHvMnzWhT2TzUANDkebljeQQeLgsoHen
+ 2WgYI26IrfPnWqWKTvjYluQaOix5CDVCKseOWYaWdDM6dpv+iZNwevQb/35PzGXBMCz7
+ 70JL+yo/eGOkCE2u4udARnba2BRAJ/4fPyrKYs7sEi+cIHibpjN8xqNoofZNRUWkmSAM
+ 3b7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1740129562; x=1740734362;
+ h=in-reply-to:content-disposition:mime-version:references
+ :mail-followup-to:message-id:subject:cc:to:from:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=Lq8iP5bji07LWMqOslvCO9bP6bokyBLKPg1StmU+kWk=;
+ b=j4hE/oxePI0iAAtAU6nLFKRWwljSVNwuzNym+6OMox1HPvyr6tlPqPLmS5iLih93YX
+ GYRZwZBBHpIIBQVvQe6hbdfaBqhAJAWCoUHWXnpPmwBIyr1dSPzrUnfUt0027PVm36dB
+ f26p7jBft8fzBzZ+w2PpuLhfABu+i7UfKsAeE2V79iM2kKZgmd6hOZ1dL13xXbdL2vr2
+ r+HEL0Cz5TPdF/srQBUYwEepLNaOUXRILP/SIfTDhXfw6jSuVLgfR54V6Ou+Jud1y3wC
+ D1UQ9KGNqR6j0W4DqwUI8hrm7ZEhbZX80BmpMKaG6g9nxTC6QRM0tONq4PcSADM30bZa
+ 2/pw==
+X-Gm-Message-State: AOJu0YxJGtT9pjPGXsNg45Gs9CdKx97SOE1i0r1Cles1P11t6e+1JZ5b
+ Z7+Zt2rLsqWJsYADqiD4wmq+JskbxY7qSwHd8ZIv1H2MLI8XtwCrBknWoI35N306vVwKIiHkGg0
+ o
+X-Gm-Gg: ASbGncuQawvye/dFVntNnzajmbRayF9oSoI0wj44nA7KQ6OnrFM1e5OT1/xngkdkxme
+ eCHOna8U7ToT9KYMFmuxlutRHrbqP1Yf9NkXshFU9U59saEr3iuMdIKJiSzLBvt26GxpNtzV5lB
+ CiRIgmYa8sgqStosJ/YxnEmhfso13W9lEshTSCmKd7DmgesGEe8GWlOrKSTfoTmdRfjNRsMzpmS
+ eFlB802OhawVeeDn0lgrcdMPmgK1vQ+D5WAH4y6ynl7/IA4sKMGKXhEx3JlyZz4OrbcvdQ1u8XD
+ C9+7kCkFmaRQYEha3AhQSJcF5DINDRoZ1RyTSsUoQ2ZHsPiFbtVISpJwk4WUQY8oglvadf5d/8A
+ O/qACOsd+sCl7I29tiQ==
+X-Google-Smtp-Source: AGHT+IFmrtGZJO//310NeYCNjZdsiYaFtr0c8BIAbEchnHuVGlx0HD8nSTriVXN5LmMHhCNeW3hBgw==
+X-Received: by 2002:a5d:6c6d:0:b0:38f:4cdc:5d2a with SMTP id
+ ffacd0b85a97d-38f70783feamr1443433f8f.4.1740129562348; 
+ Fri, 21 Feb 2025 01:19:22 -0800 (PST)
+Received: from localhost
+ (2001-b011-300c-18bf-7e57-58ff-fec7-948b.dynamic-ip6.hinet.net.
+ [2001:b011:300c:18bf:7e57:58ff:fec7:948b])
+ by smtp.gmail.com with UTF8SMTPSA id
+ d9443c01a7336-220d5590770sm132472055ad.231.2025.02.21.01.19.21
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 21 Feb 2025 01:19:21 -0800 (PST)
+Date: Fri, 21 Feb 2025 17:19:19 +0800
+To: Christian Hesse <list@eworm.de>
+Subject: Re: Arch Linux latest git snapshot has too many issues to be a new
+ release base
+Message-ID: <gk7xs5wkx4u2sn4kxw2aea73yqg3zikacbocw6gvsybuuujduy@rw6zbhojd62a>
+Mail-Followup-To: Christian Hesse <list@eworm.de>, 
+ Michael Chang via Grub-devel <grub-devel@gnu.org>,
+ Tobias Powalowski <tobias.powalowski@googlemail.com>
+References: <24fb88cb-b5b5-43e3-a02a-a2598b67a93c@googlemail.com>
+ <72rffodssuonk4nktl2msx6tl5n6u6aiklh2byudbe4x7d65fg@g37h4ti4bwuz>
+ <20250221100111.3554ca2a@leda.eworm.net>
 MIME-Version: 1.0
-X-Rspamd-Server: mx
-X-Rspamd-Queue-Id: 3E7A8255D3A
-X-Spamd-Bar: /
-X-Stat-Signature: 1xtuh8uk6zxaxskbtqgfae77uzfdw1fb
-X-Rspamd-Action: no action
-X-Spamd-Result: default: False [0.00 / 15.00]
-Received-SPF: pass client-ip=46.4.70.188; envelope-from=list@eworm.de;
- helo=mx.mylinuxtime.de
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
- RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Disposition: inline
+In-Reply-To: <20250221100111.3554ca2a@leda.eworm.net>
+Received-SPF: pass client-ip=2a00:1450:4864:20::42f;
+ envelope-from=mchang@suse.com; helo=mail-wr1-x42f.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -67,76 +100,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Michael Chang via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============7975599716199468299=="
+Cc: Michael Chang <mchang@suse.com>,
+ Michael Chang via Grub-devel <grub-devel@gnu.org>,
+ Tobias Powalowski <tobias.powalowski@googlemail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============7975599716199468299==
-Content-Type: multipart/signed; boundary="Sig_/TF7S9qnmYQqm6_lcNOeiy=S";
- protocol="application/pgp-signature"; micalg=pgp-sha256
-
---Sig_/TF7S9qnmYQqm6_lcNOeiy=S
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
-
-Michael Chang via Grub-devel <grub-devel@gnu.org> on Fri, 2025/02/21 09:06:
-> Previously, the number of extent entries was not properly capped based
-> on the actual available space. This could lead to insufficient reads for
-> external extents, since the computation was based solely on the inline
-> extent layout.
->=20
-> In this patch, when processing the extent header, we determine whether
-> the header is stored inline (i.e., at inode->blocks.dir_blocks) or in an
-> external extent block. We then clamp the number of entries accordingly
-> (using max_inline_ext for inline extents and max_external_ext for
-> external extent blocks).
->=20
-> This change ensures that only the valid number of extent entries is
-> processed, preventing out-of-bound reads and potential filesystem
-> corruption.
->=20
-> Fixes: 7e2f750f0a (fs/ext2: Fix out-of-bounds read for inline extents)
->=20
-> Signed-off-by: Michael Chang <mchang@suse.com>
-
-Tested and it fixes reading from loopback disk on ext4 for me. Thanks!
-
-Tested-by: Christian Hesse <mail@eworm.de>
---=20
-main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH"
-"CX:;",b;for(a/*    Best regards             my address:    */=3D0;b=3Dc[a+=
-+];)
-putchar(b-1/(/*    Chris            cc -ox -xc - && ./x    */b/42*2-3)*42);}
-
---Sig_/TF7S9qnmYQqm6_lcNOeiy=S
-Content-Type: application/pgp-signature
-Content-Description: OpenPGP digital signature
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAEBCAAdFiEEXHmveYAHrRp+prOviUUh18yA9HYFAme4QT4ACgkQiUUh18yA
-9HaD9ggAxHwu9O4sYD7l+wnOuJLnayMmCr/ZG3TPyZ3GqZKW2mjAX41f1bMwiLrE
-KzEquvYYv+sMcNVlvhWr0sRe4bLNW2ICq15600mXHoasOG2OVumOUg03Mh3JTNSp
-lswKnDZgulFQWqdK5SwJL3hPb5A6Ue1M5xwXo1jobufSfFoaKBkhgRJp7CKjzVQY
-sidTkXNHjup/qOwoZHnCxLAl+rlX9Wp1IaXoxs+dlpLD+bn+uVpqika6lrEtyDpR
-fdg7U107HdhwFxVB+ljzjcowXA3iubLaSDTR/hOzqNtXqc+AIqFJpTuK0SPMGRqU
-ISg5r1bPbxRtG6I7idJ8ZZOWUe5Q+w==
-=7Lpi
------END PGP SIGNATURE-----
-
---Sig_/TF7S9qnmYQqm6_lcNOeiy=S--
-
-
---===============7975599716199468299==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============7975599716199468299==--
-
+T24gRnJpLCBGZWIgMjEsIDIwMjUgYXQgMTA6MDE6MTFBTSArMDEwMCwgQ2hyaXN0aWFuIEhlc3Nl
+IHdyb3RlOgo+IE1pY2hhZWwgQ2hhbmcgdmlhIEdydWItZGV2ZWwgPGdydWItZGV2ZWxAZ251Lm9y
+Zz4gb24gRnJpLCAyMDI1LzAyLzIxIDE1OjU1Ogo+ID4gT24gVGh1LCBGZWIgMjAsIDIwMjUgYXQg
+MTI6Mjc6MTJQTSArMDEwMCwgVG9iaWFzIFBvd2Fsb3dza2kgdmlhIEdydWItZGV2ZWwKPiA+IHdy
+b3RlOgo+ID4gPiBJdCBmYWlsZWQgZm9yIG15IGNvLW1haW50YWluZXIgaW4gMiBjYXNlczoKPiA+
+ID4gCj4gPiA+IC0gbG9vcGJhY2sgZGV2aWNlIHNlZW1zIHRvIGJlIGJyb2tlbiAgCj4gPiAKPiA+
+IElzIHRoZSBsb29wYmFjayBmaWxlIHBsYWNlZCBvbiBhbiBleHQyLzMvNCBmaWxlIHN5c3RlbT8K
+PiAKPiBJdCBpcy4uLgo+IAo+ID4gSWYgc28sIGl0IG1pZ2h0Cj4gPiBiZSBhZmZlY3RlZCBieSAn
+N2UyZjc1MGYwYSBmcy9leHQyOiBGaXggb3V0LW9mLWJvdW5kcyByZWFkIGZvciBpbmxpbmUKPiA+
+IGV4dGVudHMnLiBQbGVhc2UgdGVzdCBpZiB0aGlzIG5ldyBwYXRjaCBoZWxwcy4KPiA+IAo+ID4g
+aHR0cHM6Ly9saXN0cy5nbnUub3JnL2FyY2hpdmUvaHRtbC9ncnViLWRldmVsLzIwMjUtMDIvbXNn
+MDAxMTUuaHRtbAo+IAo+IC4uLiBhbmQgdGhhdCBwYXRjaCBmaXhlcyB0aGUgbG9vcGJhY2sgZnVu
+Y3Rpb25hbGl0eSBmb3IgbWUuCj4gCj4gSnVzdCBmb3IgcmVmZXJlbmNlLi4uIFdpdGhvdXQgdGhh
+dCBwYXRjaCB0aGUgZmlsZXMgd2VyZSByZWFkIHdpdGggdGhlaXIKPiBjb3JyZWN0IHNpemUsIGJ1
+dCBjb250YWluZWQganVzdCBudWxsIGJ5dGVzOgo+IAo+IGdydWI+IGxvb3BiYWNrIGxvb3AgYXJj
+aGxpbnV4Lmlzbwo+IGdydWI+IGNhdCAobG9vcCkvYXJjaC92ZXJzaW9uCj4gPDA+PDA+PDA+PDA+
+PDA+PDA+PDA+PDA+PDA+PDA+PDA+PDA+PDA+PDA+PDA+PDA+PDA+Cj4gZ3J1Yj4KClllcy4gVGhp
+cyBoYXBwZW5zIGJlY2F1c2UgdGhlIGxvb3BiYWNrIGZpbGUgaXMgZnJhZ21lbnRlZCBhbmQgaXRz
+IGV4dGVudAptYXBwaW5nIGNhbm5vdCBiZSBmdWxseSBzdG9yZWQgaW4gdGhlIGlub2RlJ3MgaW5s
+aW5lIGFyZWEuIENvbnNlcXVlbnRseSwKdGhlIGZpbGVzeXN0ZW0gcHJvbW90ZXMgdGhlIGV4dGVu
+dCB0cmVlIHRvIHVzZSBhbiBleHRlcm5hbCBibG9jay4gVGhlCnByZXZpb3VzIHBhdGNoIG1pc3Rh
+a2VubHkgcHJvY2Vzc2VkIGV4dGVybmFsIGV4dGVudHMgdXNpbmcgdGhlIGlubGluZQpsYXlvdXQg
+YXNzdW1wdGlvbnMsIHdoaWNoIGxlZCB0byByZWFkaW5nIHRvbyBmZXcgZW50cmllcyBmcm9tIHRo
+ZQpleHRlcm5hbCBibG9jay4KCj4gCj4gU28gb25lIGZpeGVkLCB0aGFua3MhCgpUaGFua3MgZm9y
+IHlvdXIgdGVzdGluZy4gCgpNaWNoYWVsCgo+IC0tIAo+IG1haW4oYSl7Y2hhcipjPS8qICAgIFNj
+aG9lbmUgR3J1ZXNzZSAgICAgICAgICAgICAgICAgICAgICAgICAqLyJCP0lKajtNRUgiCj4gIkNY
+OjsiLGI7Zm9yKGEvKiAgICBCZXN0IHJlZ2FyZHMgICAgICAgICAgICAgbXkgYWRkcmVzczogICAg
+Ki89MDtiPWNbYSsrXTspCj4gcHV0Y2hhcihiLTEvKC8qICAgIENocmlzICAgICAgICAgICAgY2Mg
+LW94IC14YyAtICYmIC4veCAgICAqL2IvNDIqMi0zKSo0Mik7fQoKCgpfX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApH
+cnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8v
+Z3J1Yi1kZXZlbAo=
