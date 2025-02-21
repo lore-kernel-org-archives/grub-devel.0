@@ -4,59 +4,43 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 09C99C021AA
-	for <grub-devel@archiver.kernel.org>; Fri, 21 Feb 2025 10:07:37 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 850B0C021AA
+	for <grub-devel@archiver.kernel.org>; Fri, 21 Feb 2025 11:21:02 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tlPw0-0002I3-AC; Fri, 21 Feb 2025 05:07:04 -0500
+	id 1tlR5G-0004zz-Dt; Fri, 21 Feb 2025 06:20:42 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1tlPvy-0002Hl-Eb
- for grub-devel@gnu.org; Fri, 21 Feb 2025 05:07:02 -0500
-Received: from mx.mylinuxtime.de ([46.4.70.188])
+ (Exim 4.90_1) (envelope-from <pascal@plouf.fr.eu.org>)
+ id 1tlR5D-0004ze-0V
+ for grub-devel@gnu.org; Fri, 21 Feb 2025 06:20:39 -0500
+Received: from zenith.ipv6.plouf.fr.eu.org ([2001:7a8:6d23:1::1]
+ helo=zenith.plouf.fr.eu.org)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1tlPvv-0004y1-Sq
- for grub-devel@gnu.org; Fri, 21 Feb 2025 05:07:01 -0500
-Received: from leda.eworm.net (p5085a8ac.dip0.t-ipconnect.de [80.133.168.172])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (prime256v1) server-signature RSA-PSS (4096 bits)
- server-digest SHA256) (No client certificate requested)
- by mx.mylinuxtime.de (Postfix) with ESMTPSA id 7BA8A2563BA;
- Fri, 21 Feb 2025 11:06:56 +0100 (CET)
-Authentication-Results: mx.mylinuxtime.de;
- auth=pass smtp.auth=mail@eworm.de smtp.mailfrom=list@eworm.de
-Date: Fri, 21 Feb 2025 11:06:54 +0100
-From: Christian Hesse <list@eworm.de>
-To: Daniel Kiper via Grub-devel <grub-devel@gnu.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, alec.r.brown@oracle.com,
- b@horn.uk, dja@axtens.net, jan.setjeeilers@oracle.com,
- jonathanbaror@gmail.com, lidong.chen@oracle.com, mbenatto@redhat.com,
- mchang@suse.com, nils@langius.de, ross.philipson@oracle.com
-Subject: Re: [SECURITY PATCH 00/73] GRUB2 vulnerabilities - 2025/02/18
-Message-ID: <20250221110654.29b597c1@leda.eworm.net>
-In-Reply-To: <Z7TKvT8eMxwbwXH4@tomti.i.net-space.pl>
-References: <Z7TKvT8eMxwbwXH4@tomti.i.net-space.pl>
-X-Mailer: Claws Mail 4.3.0 (GTK 3.24.48; x86_64-pc-linux-gnu)
-X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCveE/XdbL,L!{)6v%x4<jA|JaB-SKm74~Wa1m;
- |\QFlOg>\Bt!b#{; dS&h"7l=ow'^({02!2%XOugod|u*mYBVm-OS:VpZ"ZrRA4[Q&zye,^j;
- ftj!Hxx\1@; LM)Pz)|B%1#sfF; s; ,N?*K*^)
-Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUZFRFENy6KVTKEd23CiGHeqofJvrX4+vdHgItOAAAACXBIWXMAAA3XAAAN1wFCKJt4AAACUklEQVQ4y2VUTZeqMAxNxXG2Io5uGd64L35unbF9ax0b3OLxgFs4PcLff0lBHeb1QIq5uelNCEJNq/TIFGyeC+iugH0WJr+B1MvzWASpuP4CYHOB0VfoDdddwA7OIFQIEHjXDiCtV5e9QX0WMu8AG0mB7g7WP4GqeqVdsi4vv/5kFBvaF/zD7zDquL4DxbrDGDyAsgNYOsJOYzth4Q9ZF6iLV+6TLAT1pi2kuvgAtZxSjoG8cL+8vIn251uoe1OOEWwbIPU04gHsmMsoxyyhYsD2FdIigF1yxaVbBuSOCAlCoX324I7wNMhrO1bhOLsRoA6DC6wQ5eQiSG5BiWQfM4gN+uItQTRDMaJUhVbGyKWCuaaUGSVFVKpl4PdoDn3yY8J+YxQxyhlHfoYOyPgyDcO+cSQK6Bvabjcy2nwRo3pxgA8jslnCuYw23ESOzHAPYwo4ITNQMaOO+RGPEGhSlPEZBh2jmBEjQ5cKbxmr0ruAe/WCriUxW76I8T3h7vqY5VR5wXLdERodg2rHEzdxxk5KpXTL4FwnarvndKM5/MWDY5CuBBdQ+3/0ivsUJHicuHd+Xh3jOdBL+FjSGq4SPCwco+orpWlERRTNo7BHCvbNXFVSIQMp+P5QsIL9upmr8kMTUOfxEHoanwzKRcNAe76WbjBwex/RkdHu48xT5YqP70DaMOhBcTHmAVDxLaBdle93oJy1QKFUh2GXT4am+YH/GGel1CeI98GdMXsytjCKIq/9cMrlgxFCROv+3/BU1fijNpcVD6DxE8VfLBaxUGr1D5usgDYdjwiPAAAAAElFTkSuQmCC
+ (Exim 4.90_1) (envelope-from <pascal@plouf.fr.eu.org>)
+ id 1tlR5A-0006wR-TK
+ for grub-devel@gnu.org; Fri, 21 Feb 2025 06:20:38 -0500
+Received: from [192.168.0.252] by zenith.plouf.fr.eu.org with esmtp (Exim 4.89)
+ (envelope-from <pascal@plouf.fr.eu.org>) id 1tlR54-0005nb-88
+ for grub-devel@gnu.org; Fri, 21 Feb 2025 12:20:30 +0100
+Message-ID: <e79d1d16-0ebb-4bb0-97be-eb6a9f7deeb8@plouf.fr.eu.org>
+Date: Fri, 21 Feb 2025 12:20:28 +0100
 MIME-Version: 1.0
-X-Rspamd-Server: mx
-X-Rspamd-Queue-Id: 7BA8A2563BA
-X-Spamd-Bar: /
-X-Stat-Signature: izxs7pf8axeq7sxwtobnzuyh5ucns7pn
-X-Rspamd-Action: no action
-X-Spamd-Result: default: False [0.00 / 15.00]
-Received-SPF: pass client-ip=46.4.70.188; envelope-from=list@eworm.de;
- helo=mx.mylinuxtime.de
-X-Spam_score_int: -18
-X-Spam_score: -1.9
+User-Agent: Mozilla Thunderbird
+From: Pascal Hambourg <pascal@plouf.fr.eu.org>
+Subject: [PATCH v2 RESEND] util/grub.d/30_os-prober.in: Fix
+ GRUB_OS_PROBER_SKIP_LIST for non-EFI
+To: grub-devel@gnu.org
+Content-Language: en-US
+Organization: Plouf !
+Received-SPF: permerror client-ip=2001:7a8:6d23:1::1;
+ envelope-from=pascal@plouf.fr.eu.org; helo=zenith.plouf.fr.eu.org
+X-Spam_score_int: -14
+X-Spam_score: -1.5
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
- RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.5 / 5.0 requ) BAYES_00=-1.9, KHOP_HELO_FCRDNS=0.4,
+ SPF_HELO_NONE=0.001, T_SPF_PERMERROR=0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -70,98 +54,84 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============4590894747406057199=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============4590894747406057199==
-Content-Type: multipart/signed; boundary="Sig_/LZYMfO2Of.FCFvWL7/poSp.";
- protocol="application/pgp-signature"; micalg=pgp-sha256
-
---Sig_/LZYMfO2Of.FCFvWL7/poSp.
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
-
-Daniel Kiper via Grub-devel <grub-devel@gnu.org> on Tue, 2025/02/18 19:00:
-> I am posting all the GRUB2 upstream patches which fix all security bugs
-> found and reported up until now. Major Linux distros carry or will carry
-> soon one form or another of these patches. Now all the GRUB2 upstream
-> patches are in the GRUB2 git repository [2] too.
-
-Let me investigate here...
-
-Most people do consider Arch Linux a major Linux distro, no? I do.
-So it is expected that we do ship a grub package "soon" that will carry "one
-form or another of these patches".
-
-Ok, what are these forms?
-Let's see what we have: Current git master has 212 commits since the last
-release, a whopping 73 of these being recent security fixes. That makes 139
-earlier commits randomly spread over the code base.
-
-First try: I started rebasing the 73 security commits on top of last releas=
-e.
-Even the very fist one had conflicts, so I gave up really soon with a really
-huge amount of work still ahead. Is every package maintainer supposed to do
-its own cherry-picking and backporting? IMHO this is not a viable "solution=
-".
-
-Second try: There's nothing else, no? So we pushed a package built from git
-master. Soon we realized that was suffering issues and pulled it from the
-repository.
-
-Currently all Arch Linux users are left with a package of the last release -
-without any fixes for the countless vulnerabilities. Wondering how other
-distributions handle this. Any anybody shed some light on this?
-
-=46rom my point of view as package maintainer I would like to see maintenance
-branches, at least one for the most recent release. This should carry
-important bug and security fixes. All distributions could base their packag=
-es
-on that, and provide really stable packages to their users, reducing the
-chance of random breakage.
-The current situation is just insane.
-
-Well, one of my issues is fixed and will hopefully be committed to master
-seen. I can not reproduce the other one - for what ever reason. Guess we wi=
-ll
-soon push another git package to our users. Holding thumbs...
-
-Thanks for listening and have a nice day!
---=20
-main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH"
-"CX:;",b;for(a/*    Best regards             my address:    */=3D0;b=3Dc[a+=
-+];)
-putchar(b-1/(/*    Chris            cc -ox -xc - && ./x    */b/42*2-3)*42);}
-
---Sig_/LZYMfO2Of.FCFvWL7/poSp.
-Content-Type: application/pgp-signature
-Content-Description: OpenPGP digital signature
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAEBCAAdFiEEXHmveYAHrRp+prOviUUh18yA9HYFAme4UD4ACgkQiUUh18yA
-9HZmkgf+NeXSj4JEGKU/PhudpiHq7KDAikfXNAJ+9X/GiIyoD7YGj/CUkAOsCROw
-Qq6qhR3t9yONm/uElxbWvxhj5fHn5rg1XXQ+CzLfDHj7iYyU8CD2AgKLkuUJ9kn8
-T1JzZ4T7axUqvflfjpdQAleqDv+XwrUu5Ins5w4kJmpSF0r8wLO77Pe8v/8YwT7k
-1ZfSYD4OVzhOnXfXIAUiz8dHqB7798TUpoZPyrrQwM6ZzGJxusk2tl55C1WHs3/L
-4231+fzG076s2FnhphWNZXA2ZB1rL5ON24iPPHrxJXl2+Rf0RIPklRvROhPrBfuS
-6UTCMjBpekdH9F6Q0xet7izyQvqhWg==
-=6qoy
------END PGP SIGNATURE-----
-
---Sig_/LZYMfO2Of.FCFvWL7/poSp.--
-
-
---===============4590894747406057199==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============4590894747406057199==--
-
+R1JVQiBkb2N1bWVudGF0aW9uIHN0YXRlczoKCuKAmEdSVUJfT1NfUFJPQkVSX1NLSVBfTElTVOKA
+mQogIExpc3Qgb2Ygc3BhY2Utc2VwYXJhdGVkIEZTIFVVSURzIG9mIGZpbGVzeXN0ZW1zIHRvIGJl
+IGlnbm9yZWQgZnJvbQogIG9zLXByb2JlciBvdXRwdXQuIEZvciBlZmkgY2hhaW5sb2FkZXJzIGl0
+4oCZcyA8VVVJRD5APEVGSSBGSUxFPgoKQnV0IHRoZSBhY3R1YWwgYmVoYXZpb3VyIGRvZXMgbm90
+IG1hdGNoIHRoaXMgZGVzY3JpcHRpb24uCgogIEdSVUJfT1NfUFJPQkVSX1NLSVBfTElTVD0iPFVV
+SUQ+IgoKZG9lcyBub3RoaW5nLiBJbiBvcmRlciB0byBza2lwIG5vbi1FRkkgYm9vdGxvYWRlcnMs
+IHlvdSBtdXN0IHNldAoKICBHUlVCX09TX1BST0JFUl9TS0lQX0xJU1Q9IjxVVUlEPkA8REVWSUNF
+PiIKCndoaWNoIGlzIGJvdGggYWJzdXJkICg8VVVJRD4gYW5kIDxERVZJQ0U+IGFyZSByZWR1bmRh
+bnQpIGFuZCB3cm9uZwooPERFVklDRT4gc3VjaCBhcyAvZGV2L3NkKiBtYXkgbm90IGJlIHBlcnNp
+c3RlbnQgYWNyb3NzIGJvb3RzKS4KCkFsc28sIGFueSBub24td29yZCBjaGFyYWN0ZXIgaXMgYWNj
+ZXB0ZWQgYXMgYSBzZXBhcmF0b3IsIGluY2x1ZGluZwonLScgYW5kICdAJyB3aGljaCBtYXkgYmUg
+cHJlc2VudCBpbiBVVUlEcy4gVGhpcyBjYW4gY2F1c2UgZmFsc2UKcG9zaXRpdmVzIGJlY2F1c2Ug
+b2YgcGFydGlhbCBVVUlEIG1hdGNoLgoKVGhpcyBwYXRjaCBmaXhlcyB0aGVzZSBmbGF3cyB3aGls
+ZSByZXRhaW5pbmcgc29tZSBiYWNrd2FyZApjb21wYXRpYmlsaXR5IHdpdGggcHJldmlvdXMgYmVo
+YXZpb3VyIHdoaWNoIG1heSBiZSBleHBlY3RlZCBieQpleGlzdGluZyBzZXR1cHM6Ci0gYWxzbyBh
+Y2NlcHQgPFVVSUQ+QC9kZXYvKiAod2l0aCB3YXJuaW5nKSBmb3Igbm9uLUVGSSBib290bG9hZGVy
+cwotIGFsc28gYWNjZXB0IGNvbW1hIGFuZCBzZW1pY29sb24gYXMgc2VwYXJhdG9yCgpGaXhlczog
+NTVlNzA2YzkgKEFkZCBHUlVCX09TX1BST0JFUl9TS0lQX0xJU1QgdG8gc2VsZWN0aXZlbHkgc2tp
+cHBpbmcgc3lzdGVtcykKU2lnbmVkLW9mZi1ieTogUGFzY2FsIEhhbWJvdXJnIDxwYXNjYWxAcGxv
+dWYuZnIuZXUub3JnPgotLS0KQ2hhbmdlcyBpbiB2MjoKLSBlbmZvcmNlIFVVSUQgYm91bmRhcmll
+cyB3aXRoIGNvcnJlY3Qgc2VwYXJhdG9ycwotIHdhcm4gaWYgQC9kZXYvKiBpcyBmb3VuZCBpbiBH
+UlVCX09TX1BST0JFUl9TS0lQX0xJU1QKLSB1cGRhdGUgZG9jdW1lbnRhdGlvbgotIGNhbGwgZ3J1
+Yi1wcm9iZSBvbmx5IHdoZW4gbmVlZGVkCgogZG9jcy9ncnViLnRleGkgICAgICAgICAgICAgIHwg
+IDcgKysrKystLQogdXRpbC9ncnViLmQvMzBfb3MtcHJvYmVyLmluIHwgMTkgKysrKysrKysrKysr
+Ky0tLS0tLQogMiBmaWxlcyBjaGFuZ2VkLCAxOCBpbnNlcnRpb25zKCspLCA4IGRlbGV0aW9ucygt
+KQoKZGlmZiAtLWdpdCBhL2RvY3MvZ3J1Yi50ZXhpIGIvZG9jcy9ncnViLnRleGkKaW5kZXggYTIy
+NWY5YTg4Li41OTRkNDc1ZmMgMTAwNjQ0Ci0tLSBhL2RvY3MvZ3J1Yi50ZXhpCisrKyBiL2RvY3Mv
+Z3J1Yi50ZXhpCkBAIC0xNTYxLDggKzE1NjEsMTEgQEAgdGhpcyBvcHRpb24gdG8gQHNhbXB7ZmFs
+c2V9IHRvIGVuYWJsZSB0aGlzIGZlYXR1cmUgaW4gdGhlCiBAY29tbWFuZHtncnViLW1rY29uZmln
+fSBjb21tYW5kLgogCiBAaXRlbSBHUlVCX09TX1BST0JFUl9TS0lQX0xJU1QKLUxpc3Qgb2Ygc3Bh
+Y2Utc2VwYXJhdGVkIEZTIFVVSURzIG9mIGZpbGVzeXN0ZW1zIHRvIGJlIGlnbm9yZWQgZnJvbSBv
+cy1wcm9iZXIKLW91dHB1dC4gRm9yIGVmaSBjaGFpbmxvYWRlcnMgaXQncyA8VVVJRD5AQDxFRkkg
+RklMRT4KK0xpc3Qgb2Ygc3BhY2Utc2VwYXJhdGVkIGNhc2UgaW5zZW5zaXRpdmUgVVVJRHMgb2Yg
+ZmlsZXN5c3RlbXMgdG8gYmUgaWdub3JlZAorZnJvbSBvcy1wcm9iZXIgb3V0cHV0LiBGb3IgRUZJ
+IGNoYWlubG9hZGVycyBpdCdzIDxVVUlEPkBAPEVGSSBGSUxFPi4gRm9yCitiYWNrd2FyZCBjb21w
+YXRpYmlsaXR5IHdpdGggcHJldmlvdXMgYmVoYXZpb3VyLCA8VVVJRD5AQC9kZXYvKiBpcyBhbHNv
+IGFjY2VwdGVkCitmb3Igbm9uLUVGSSBjaGFpbmxvYWRlcnMgZXZlbiBpZiB0aGUgZGV2aWNlIGRv
+ZXMgbm90IG1hdGNoLCBhbmQgY29tbWEgYW5kCitzZW1pY29sb24gYXJlIGFsc28gYWNjZXB0ZWQg
+YXMgc2VwYXJhdG9yLgogCiBAaXRlbSBHUlVCX0RJU0FCTEVfU1VCTUVOVQogTm9ybWFsbHksIEBj
+b21tYW5ke2dydWItbWtjb25maWd9IHdpbGwgZ2VuZXJhdGUgdG9wIGxldmVsIG1lbnUgZW50cnkg
+Zm9yCmRpZmYgLS1naXQgYS91dGlsL2dydWIuZC8zMF9vcy1wcm9iZXIuaW4gYi91dGlsL2dydWIu
+ZC8zMF9vcy1wcm9iZXIuaW4KaW5kZXggNjU2MzAxZWFmLi4zOTQ3NDc3NTkgMTAwNjQ0Ci0tLSBh
+L3V0aWwvZ3J1Yi5kLzMwX29zLXByb2Jlci5pbgorKysgYi91dGlsL2dydWIuZC8zMF9vcy1wcm9i
+ZXIuaW4KQEAgLTExNywxOSArMTE3LDI2IEBAIGlmIFsgIngkR1JVQl9UT1BfTEVWRUxfT1NfUFJP
+QkVSIiAhPSB4IF07IHRoZW4KICAgT1NQUk9CRUQ9JChncnViX21vdmVfdG9fZnJvbnQgIiRHUlVC
+X1RPUF9MRVZFTF9PU19QUk9CRVIiICR7T1NQUk9CRUR9KQogZmkKIAorY2FzZSAiJEdSVUJfT1Nf
+UFJPQkVSX1NLSVBfTElTVCIgaW4gKkAvW2REXVtlRV1bdlZdLyopCisJZ3J1Yl93YXJuICIkKGdl
+dHRleHRfcHJpbnRmICJHUlVCX09TX1BST0JFUl9TS0lQX0xJU1QgY29udGFpbnMgZGVwcmVjYXRl
+ZCA8VVVJRD5AL2Rldi8qIG5vdGF0aW9uLiBUaGUgQC9kZXYvKiBzdWZmaXggaXMgaWdub3JlZC4i
+KSIKK2VzYWMKKwogZm9yIE9TIGluICR7T1NQUk9CRUR9IDsgZG8KICAgREVWSUNFPSJgZWNobyAk
+e09TfSB8IGN1dCAtZCAnOicgLWYgMWAiCiAgIExPTkdOQU1FPSJgZWNobyAke09TfSB8IGN1dCAt
+ZCAnOicgLWYgMiB8IHRyICdeJyAnICdgIgogICBMQUJFTD0iYGVjaG8gJHtPU30gfCBjdXQgLWQg
+JzonIC1mIDMgfCB0ciAnXicgJyAnYCIKICAgQk9PVD0iYGVjaG8gJHtPU30gfCBjdXQgLWQgJzon
+IC1mIDRgIgotICBpZiBVVUlEPSJgJHtncnViX3Byb2JlfSAtLXRhcmdldD1mc191dWlkIC0tZGV2
+aWNlICR7REVWSUNFJUAqfWAiOyB0aGVuCi0gICAgRVhQVVVJRD0iJFVVSUQiCisgIHVuc2V0IFVV
+SUQKKyAgaWYgWyAtbiAiJHtHUlVCX09TX1BST0JFUl9TS0lQX0xJU1R9IiBdICYmIFVVSUQ9ImAk
+e2dydWJfcHJvYmV9IC0tdGFyZ2V0PWZzX3V1aWQgLS1kZXZpY2UgJHtERVZJQ0UlQCp9YCI7IHRo
+ZW4KKyAgICBTUEFDRT0nW1s6c3BhY2U6XSw7XScgIyByZWdleCBtYXRjaGluZyBzcGFjZXMgYW5k
+IGNvbW1vbiBzZXBhcmF0b3JzCiAKLSAgICBpZiBbIHgiJHtERVZJQ0UjKkB9IiAhPSB4IF0gOyB0
+aGVuCi0gICAgICBFWFBVVUlEPSIke0VYUFVVSUR9QCR7REVWSUNFIypAfSIKKyAgICBpZiBbIHgi
+JHtERVZJQ0UjIypAKn0iID0geCBdIDsgdGhlbgorICAgICAgRVhQVVVJRD0iJFVVSURAJHtERVZJ
+Q0UjKkB9IgorICAgIGVsc2UKKyAgICAgIEVYUFVVSUQ9IiRVVUlEKEAvZGV2Ly4qKT8iCiAgICAg
+ZmkKIAotICAgIGlmIFsgIngke0dSVUJfT1NfUFJPQkVSX1NLSVBfTElTVH0iICE9ICJ4IiBdICYm
+IFsgInhgZWNobyAke0dSVUJfT1NfUFJPQkVSX1NLSVBfTElTVH0gfCBncmVwIC1pIC1lICdcYick
+e0VYUFVVSUR9J1xiJ2AiICE9ICJ4IiBdIDsgdGhlbgorICAgIGlmIHByaW50ZiAlcyAiICR7R1JV
+Ql9PU19QUk9CRVJfU0tJUF9MSVNUfSAiIHwgZ3JlcCAtRXFpZSAiJHtTUEFDRX0ke0VYUFVVSUR9
+JHtTUEFDRX0iIDsgdGhlbgogICAgICAgZWNobyAiU2tpcHBlZCAke0xPTkdOQU1FfSBvbiAke0RF
+VklDRX0gYnkgdXNlciByZXF1ZXN0LiIgPiYyCiAgICAgICBjb250aW51ZQogICAgIGZpCkBAIC0y
+OTksNyArMzA2LDcgQEAgRU9GCiAgICAgICBlY2hvICIkdGl0bGVfY29ycmVjdGlvbl9jb2RlIgog
+ICAgIDs7CiAgICAgbWFjb3N4KQotICAgICAgaWYgWyAiJHtVVUlEfSIgXTsgdGhlbgorICAgICAg
+aWYgWyAiJHtVVUlEPWAke2dydWJfcHJvYmV9IC0tdGFyZ2V0PWZzX3V1aWQgLS1kZXZpY2UgJHtE
+RVZJQ0V9YH0iIF07IHRoZW4KIAlPU1hVVUlEPSIke1VVSUR9IgogCW9zeF9lbnRyeSB4bnVfa2Vy
+bmVsIDMyCiAJb3N4X2VudHJ5IHhudV9rZXJuZWw2NCA2NAotLSAKMi4zOS4yCgpfX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcg
+bGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlz
+dGluZm8vZ3J1Yi1kZXZlbAo=
