@@ -4,87 +4,60 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 923BCC021AA
-	for <grub-devel@archiver.kernel.org>; Fri, 21 Feb 2025 07:55:42 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id BF523C021AA
+	for <grub-devel@archiver.kernel.org>; Fri, 21 Feb 2025 09:01:54 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tlNsg-0001Fi-NJ; Fri, 21 Feb 2025 02:55:30 -0500
+	id 1tlOuW-000527-6G; Fri, 21 Feb 2025 04:01:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1tlNse-000196-HQ
- for grub-devel@gnu.org; Fri, 21 Feb 2025 02:55:28 -0500
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1tlNsc-0004UM-E3
- for grub-devel@gnu.org; Fri, 21 Feb 2025 02:55:28 -0500
-Received: by mail-wr1-x42d.google.com with SMTP id
- ffacd0b85a97d-38dcac27bcbso1769809f8f.0
- for <grub-devel@gnu.org>; Thu, 20 Feb 2025 23:55:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=suse.com; s=google; t=1740124523; x=1740729323; darn=gnu.org;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date:from:to:cc
- :subject:date:message-id:reply-to;
- bh=ZPsyceNXKIDfKELlbakC3aKwoH9/aDze9afCC267mlE=;
- b=bb5BZH5gYs8JkT0jGw/tC/WqH3UOpR62yIyNtvoLal8o+aMXMBWuAUzTwFNtuH1RkU
- pKnKdcnIUZQ8rWZF/vE+gxcnzOPVzlORTy0hXFjXnzBl+aiMfUCKx58DV/RDg0nSUAIx
- vUWuHdf9LpIO93VZ8DrdRSwyqgmuZrPD3UiT5HSxCgmSN95uqDqN+8a6FuS/e8whB49m
- cwRmooHmqmMHdhyL1s42M8RhIvEks5acOlNOsTkpR8jbltWa4mtF8mEuIN0wcYqUGPbc
- jp1HgtGZAll8aweED1COriS/y1p3IB7k0hCcD4n3oGJsS3nqj/tJHI419za8axuG/seP
- FbdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1740124523; x=1740729323;
- h=in-reply-to:content-disposition:mime-version:references
- :mail-followup-to:message-id:subject:cc:to:from:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=ZPsyceNXKIDfKELlbakC3aKwoH9/aDze9afCC267mlE=;
- b=AY7UVMLkxK2mLOXocWR03ZPZlS6PuJNy8MbU3ZoZsvGpWZxqLrsFW0pZ/VlXYyoNJL
- ptPYQCckaPmLciKd5RRci5P2rtQvdJz+1VTENGcsfB+sURKgvoOGQrsSHmF9kMwF3xwA
- eUslyiSEUwzS5VTIe3OskLP44M+SOSxuP05wXIyRsYeDCneAK2R7mi3YM4e1tbkA1nM0
- WXe+Wj0bKh11dkPZhkmvbcVT9kTYuBSqBa/r2Ofl832OwHwT+TZKrZTXZGu9KSbnFz/D
- asfKX1LW5huSjjbljjBqwXuPwmlbS6LpYqlEvcpM6h/qxafv7JsGnI6g6UAz7wVpRnqX
- zCrg==
-X-Gm-Message-State: AOJu0YwRrECX623sl0M/1GYbKhmR3Ahh2DreEIpOssrnsaFynWi8Puu0
- w5xTS7rDOWnTTLOEgCs8jJeCF1L3TQkzNy4w2CiIoaV+l7EboBzsfWv+Z6x60mrY5BrYSGAkzjM
- 3
-X-Gm-Gg: ASbGncuMpMsPF2zyNLGFnA3Xo07X0OpTv9WeuxXnFToEDZa5wKOQlV/xgvcLFfsBs+3
- AFqo+27Hbr9YVTX3DvFqREmh9a7n6txvsEguEUwNflMiP9qCpHQZ887rZwGN6gxBn7NQWcZKdR0
- SIp4ehboVq5WuoHN206cz7WhaqsYPnnjk+DXdKHqAiTx6ARxxCqiYpE1YI1QRxKxHaMD3URqPC7
- t/GmFV6K7uMma6KNpovlArAwVxqae9MSm8o0hSDLQq+g2KIfmXKrE7H+m3c6qOPFQDIZWPNG46Q
- meI6dc+GHlBuSYEoPZOPwN2HFdk0acKUQ/lh2reCSJfGBp+K4tSZRD6wnW0jUHWvmN5AjyJ2TAU
- yRhmzzQkw063jWSI4jQ==
-X-Google-Smtp-Source: AGHT+IHRJXIpMC9JwfcxzXCicSCaq/U3BIcB78tibWNRKcSi27qo1DpZxGwruYjCAamxyzKpd6K2gg==
-X-Received: by 2002:a05:6000:4712:b0:38f:32d5:3a92 with SMTP id
- ffacd0b85a97d-38f614b827bmr5207491f8f.12.1740124523054; 
- Thu, 20 Feb 2025 23:55:23 -0800 (PST)
-Received: from localhost
- (2001-b011-300c-18bf-7e57-58ff-fec7-948b.dynamic-ip6.hinet.net.
- [2001:b011:300c:18bf:7e57:58ff:fec7:948b])
- by smtp.gmail.com with UTF8SMTPSA id
- 41be03b00d2f7-adb57c5e025sm11790907a12.11.2025.02.20.23.55.22
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 20 Feb 2025 23:55:22 -0800 (PST)
-Date: Fri, 21 Feb 2025 15:55:19 +0800
-To: The development of GNU GRUB <grub-devel@gnu.org>
+ (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1tlOuU-00051s-B9
+ for grub-devel@gnu.org; Fri, 21 Feb 2025 04:01:26 -0500
+Received: from mx.mylinuxtime.de ([46.4.70.188])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1tlOuS-0004Ab-BM
+ for grub-devel@gnu.org; Fri, 21 Feb 2025 04:01:26 -0500
+Received: from leda.eworm.net (p5085a8ac.dip0.t-ipconnect.de [80.133.168.172])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange ECDHE (prime256v1) server-signature RSA-PSS (4096 bits)
+ server-digest SHA256) (No client certificate requested)
+ by mx.mylinuxtime.de (Postfix) with ESMTPSA id A24E1255988;
+ Fri, 21 Feb 2025 10:01:15 +0100 (CET)
+Authentication-Results: mx.mylinuxtime.de;
+ auth=pass smtp.auth=mail@eworm.de smtp.mailfrom=list@eworm.de
+Date: Fri, 21 Feb 2025 10:01:11 +0100
+From: Christian Hesse <list@eworm.de>
+To: Michael Chang via Grub-devel <grub-devel@gnu.org>
+Cc: Michael Chang <mchang@suse.com>, Tobias Powalowski
+ <tobias.powalowski@googlemail.com>
 Subject: Re: Arch Linux latest git snapshot has too many issues to be a new
  release base
-Message-ID: <72rffodssuonk4nktl2msx6tl5n6u6aiklh2byudbe4x7d65fg@g37h4ti4bwuz>
-Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>, 
- Tobias Powalowski <tobias.powalowski@googlemail.com>
+Message-ID: <20250221100111.3554ca2a@leda.eworm.net>
+In-Reply-To: <72rffodssuonk4nktl2msx6tl5n6u6aiklh2byudbe4x7d65fg@g37h4ti4bwuz>
 References: <24fb88cb-b5b5-43e3-a02a-a2598b67a93c@googlemail.com>
+ <72rffodssuonk4nktl2msx6tl5n6u6aiklh2byudbe4x7d65fg@g37h4ti4bwuz>
+X-Mailer: Claws Mail 4.3.0 (GTK 3.24.48; x86_64-pc-linux-gnu)
+X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCveE/XdbL,L!{)6v%x4<jA|JaB-SKm74~Wa1m;
+ |\QFlOg>\Bt!b#{; dS&h"7l=ow'^({02!2%XOugod|u*mYBVm-OS:VpZ"ZrRA4[Q&zye,^j;
+ ftj!Hxx\1@; LM)Pz)|B%1#sfF; s; ,N?*K*^)
+Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUZFRFENy6KVTKEd23CiGHeqofJvrX4+vdHgItOAAAACXBIWXMAAA3XAAAN1wFCKJt4AAACUklEQVQ4y2VUTZeqMAxNxXG2Io5uGd64L35unbF9ax0b3OLxgFs4PcLff0lBHeb1QIq5uelNCEJNq/TIFGyeC+iugH0WJr+B1MvzWASpuP4CYHOB0VfoDdddwA7OIFQIEHjXDiCtV5e9QX0WMu8AG0mB7g7WP4GqeqVdsi4vv/5kFBvaF/zD7zDquL4DxbrDGDyAsgNYOsJOYzth4Q9ZF6iLV+6TLAT1pi2kuvgAtZxSjoG8cL+8vIn251uoe1OOEWwbIPU04gHsmMsoxyyhYsD2FdIigF1yxaVbBuSOCAlCoX324I7wNMhrO1bhOLsRoA6DC6wQ5eQiSG5BiWQfM4gN+uItQTRDMaJUhVbGyKWCuaaUGSVFVKpl4PdoDn3yY8J+YxQxyhlHfoYOyPgyDcO+cSQK6Bvabjcy2nwRo3pxgA8jslnCuYw23ESOzHAPYwo4ITNQMaOO+RGPEGhSlPEZBh2jmBEjQ5cKbxmr0ruAe/WCriUxW76I8T3h7vqY5VR5wXLdERodg2rHEzdxxk5KpXTL4FwnarvndKM5/MWDY5CuBBdQ+3/0ivsUJHicuHd+Xh3jOdBL+FjSGq4SPCwco+orpWlERRTNo7BHCvbNXFVSIQMp+P5QsIL9upmr8kMTUOfxEHoanwzKRcNAe76WbjBwex/RkdHu48xT5YqP70DaMOhBcTHmAVDxLaBdle93oJy1QKFUh2GXT4am+YH/GGel1CeI98GdMXsytjCKIq/9cMrlgxFCROv+3/BU1fijNpcVD6DxE8VfLBaxUGr1D5usgDYdjwiPAAAAAElFTkSuQmCC
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <24fb88cb-b5b5-43e3-a02a-a2598b67a93c@googlemail.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::42d;
- envelope-from=mchang@suse.com; helo=mail-wr1-x42d.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Rspamd-Server: mx
+X-Rspamd-Queue-Id: A24E1255988
+X-Spamd-Bar: /
+X-Stat-Signature: pmmp1a3618mgjq4jpgrdti5jcp3rt871
+X-Rspamd-Action: no action
+X-Spamd-Result: default: False [0.00 / 15.00];
+	TAGGED_RCPT(0.00)[]
+Received-SPF: pass client-ip=46.4.70.188; envelope-from=list@eworm.de;
+ helo=mx.mylinuxtime.de
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
+ RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -97,41 +70,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Michael Chang via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Michael Chang <mchang@suse.com>,
- Tobias Powalowski <tobias.powalowski@googlemail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============5569064725171836017=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVGh1LCBGZWIgMjAsIDIwMjUgYXQgMTI6Mjc6MTJQTSArMDEwMCwgVG9iaWFzIFBvd2Fsb3dz
-a2kgdmlhIEdydWItZGV2ZWwgd3JvdGU6Cj4gSGkgRGFuaWVsLAo+IAo+IGFjY29yZGluZyB0byBt
-eSB1bmFuc3dlcmVkIG1haWwgMiBkYXlzIGFnbywgd2UgdHJpZWQgdG8gYnVtcCBncnViIHRvIGxh
-dGVzdAo+IGdpdCBzbmFwc2hvdC4KPiAKPiBJdCBmYWlsZWQgZm9yIG15IGNvLW1haW50YWluZXIg
-aW4gMiBjYXNlczoKPiAKPiAtIGxvb3BiYWNrIGRldmljZSBzZWVtcyB0byBiZSBicm9rZW4KCklz
-IHRoZSBsb29wYmFjayBmaWxlIHBsYWNlZCBvbiBhbiBleHQyLzMvNCBmaWxlIHN5c3RlbT8gSWYg
-c28sIGl0IG1pZ2h0CmJlIGFmZmVjdGVkIGJ5ICc3ZTJmNzUwZjBhIGZzL2V4dDI6IEZpeCBvdXQt
-b2YtYm91bmRzIHJlYWQgZm9yIGlubGluZQpleHRlbnRzJy4gUGxlYXNlIHRlc3QgaWYgdGhpcyBu
-ZXcgcGF0Y2ggaGVscHMuCgpodHRwczovL2xpc3RzLmdudS5vcmcvYXJjaGl2ZS9odG1sL2dydWIt
-ZGV2ZWwvMjAyNS0wMi9tc2cwMDExNS5odG1sCgo+IAo+IC0gZW5jcnlwdGVkIGRldmljZXMgaXMg
-bm90IHdvcmtpbmcgYW55bW9yZSBmb3IgaGltCgpJIGhhdmUgbm8gaWRlYSBhYm91dCB0aGlzLiBJ
-cyB0aGVyZSBhbnkgZXJyb3IgbWVzc2FnZSB0aGF0IGNvdWxkIGhlbHAgdG8KdW5kZXJzdGFuZCBo
-b3cgaXQgZmFpbGVkPwoKVGhhbmtzLApNaWNoYWVsCgo+IAo+IFdlIGRlY2lkZWQgdG8gcmVtb3Zl
-IGl0IGZyb20gb3VyIFt0ZXN0aW5nXSByZXBvc2l0b3J5IGFnYWluLCBpbiBvcmRlciB0byBub3QK
-PiBicmVhayB1c2VycyBzeXN0ZW1zLgo+IAo+IFNvIGFnYWluIEkgYW0gYXNraW5nIGhvdyBzaG91
-bGQgd2UgZGVhbCB3aXRoIHRoZSBzZWN1cml0eSBmbGF3cyB0aGF0IHdlcmUKPiBtZW50aW9uZWQs
-Cj4gCj4gaWYgbm8gbmV3IHJlbGVhc2UgaXMgdXBjb21pbmcsIHdoaWNoIGVuc3VyZXMgYXQgbGVh
-c3QgdG8gZnVuY3Rpb24gYXMgdGhlCj4gbGFzdCBwb2ludCByZWxlYXNlLgo+IAo+IFRoYW5rcyBm
-b3IgeW91ciBhbnN3ZXIuCj4gCj4gQmVzdCByZWdhcmRzCj4gCj4gVG9iaWFzCj4gCj4gLS0gCj4g
-VG9iaWFzIFBvd2Fsb3dza2kKPiBBcmNoIExpbnV4IERldmVsb3BlciAodHBvd2EpCj4gaHR0cHM6
-Ly93d3cuYXJjaGxpbnV4Lm9yZwo+IHRwb3dhQGFyY2hsaW51eC5vcmcKPiAKPiBBcmNoYm9vdCBE
-ZXZlbG9wZXIKPiBodHRwczovL2FyY2hib290LmNvbQo+IAo+IFN0LiBNYXJ0aW4tQXBvdGhla2UK
-PiBIZXJ6b2ctR2VvcmctU3RyLiAyNQo+IDg5NDE1IExhdWluZ2VuCj4gaHR0cHM6Ly93d3cuc3Qt
-bWFydGluLWFwby5kZQo+IGluZm9Ac3QtbWFydGluLWFwby5kZQo+IAo+IAo+IF9fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCj4gR3J1Yi1kZXZlbCBtYWlsaW5n
-IGxpc3QKPiBHcnViLWRldmVsQGdudS5vcmcKPiBodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1h
-bi9saXN0aW5mby9ncnViLWRldmVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcK
-aHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============5569064725171836017==
+Content-Type: multipart/signed; boundary="Sig_/p0njq.qXMSkkEhd_ZQ.PIjw";
+ protocol="application/pgp-signature"; micalg=pgp-sha256
+
+--Sig_/p0njq.qXMSkkEhd_ZQ.PIjw
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+
+Michael Chang via Grub-devel <grub-devel@gnu.org> on Fri, 2025/02/21 15:55:
+> On Thu, Feb 20, 2025 at 12:27:12PM +0100, Tobias Powalowski via Grub-devel
+> wrote:
+> > It failed for my co-maintainer in 2 cases:
+> >=20
+> > - loopback device seems to be broken =20
+>=20
+> Is the loopback file placed on an ext2/3/4 file system?
+
+It is...
+
+> If so, it might
+> be affected by '7e2f750f0a fs/ext2: Fix out-of-bounds read for inline
+> extents'. Please test if this new patch helps.
+>=20
+> https://lists.gnu.org/archive/html/grub-devel/2025-02/msg00115.html
+
+... and that patch fixes the loopback functionality for me.
+
+Just for reference... Without that patch the files were read with their
+correct size, but contained just null bytes:
+
+grub> loopback loop archlinux.iso
+grub> cat (loop)/arch/version
+<0><0><0><0><0><0><0><0><0><0><0><0><0><0><0><0><0>
+grub>
+
+So one fixed, thanks!
+--=20
+main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH"
+"CX:;",b;for(a/*    Best regards             my address:    */=3D0;b=3Dc[a+=
++];)
+putchar(b-1/(/*    Chris            cc -ox -xc - && ./x    */b/42*2-3)*42);}
+
+--Sig_/p0njq.qXMSkkEhd_ZQ.PIjw
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAEBCAAdFiEEXHmveYAHrRp+prOviUUh18yA9HYFAme4QNcACgkQiUUh18yA
+9Hbn8ggA6RMcCqHeYgH1ozXDTZye4DUsJ6LIck8rzEA5QGoO6XJuyUzOagHeUPMf
+YsADg57kKNUFDt9M80AQWmBSv2a3ZhHk6PQcv2nYEywTvVEcO3Gk7DKl4mdGcN3k
+szncY3CCqeLiKN6QRS9D4fIaHUW0jWispno+QO1OT8frntAcef5lgcIjFLvQaScQ
+D3fwXq0wXCKZUTTW5D7C0N6fC6LycAH4NY2yDMfq2jokMZvSUniFMFCJ7U8Q1QXw
+VwrPqkh4hUnGf1Ulnh2etdiX0posdSZcPzDM5Vq5k7uQ1WszNcd8A7PBKiiftm5K
+3dRcPxykcXZE9v39qmdYtDluIuoG5Q==
+=yh+L
+-----END PGP SIGNATURE-----
+
+--Sig_/p0njq.qXMSkkEhd_ZQ.PIjw--
+
+
+--===============5569064725171836017==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============5569064725171836017==--
+
