@@ -4,39 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id DA22FC021A4
-	for <grub-devel@archiver.kernel.org>; Mon, 24 Feb 2025 17:21:10 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1FE51C021A4
+	for <grub-devel@archiver.kernel.org>; Mon, 24 Feb 2025 17:25:59 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tmc8O-0007ie-68; Mon, 24 Feb 2025 12:20:48 -0500
+	id 1tmcD0-0005uC-WD; Mon, 24 Feb 2025 12:25:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1tmc7v-0007GW-3Z
- for grub-devel@gnu.org; Mon, 24 Feb 2025 12:20:22 -0500
+ id 1tmcCw-0005sW-PJ
+ for grub-devel@gnu.org; Mon, 24 Feb 2025 12:25:30 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1tmc7t-0006U7-OR
- for grub-devel@gnu.org; Mon, 24 Feb 2025 12:20:18 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58082 "EHLO
+ id 1tmcCs-0006wD-L7
+ for grub-devel@gnu.org; Mon, 24 Feb 2025 12:25:30 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58092 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2205551AblBXRUO (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 24 Feb 2025 18:20:14 +0100
+ id S2248354AblBXRZY (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 24 Feb 2025 18:25:24 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 24 Feb 2025 18:20:12 +0100
+Date: Mon, 24 Feb 2025 18:25:22 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Gary Lin <glin@suse.com>
-Subject: Re: [PATCH] docs: Replace @lbracechar{} and @rbracechar{} with @{
- and @}
-Message-ID: <20250224172012.rolji6q4xkr64efg@tomti.i.net-space.pl>
-References: <20250104074115.102095-1-development@efficientek.com>
+Cc: grub-devel@gnu.org, Jernej Jakob <jernej.jakob+savgnu@gmail.com>
+Subject: Re: [PATCH] docs: Do not reference non-existent "--dumb" option
+Message-ID: <20250224172522.j3veacwy6ffppmb5@tomti.i.net-space.pl>
+References: <20250104075032.102539-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20250104074115.102095-1-development@efficientek.com>
+In-Reply-To: <20250104075032.102539-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -64,13 +63,15 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gU2F0LCBKYW4gMDQsIDIwMjUgYXQgMDE6NDE6MTVBTSAtMDYwMCwgR2xlbm4gV2FzaGJ1cm4g
-d3JvdGU6Cj4gU3VwcG9ydCBmb3IgQGxicmFjZWNoYXJ7fSBhbmQgQHJicmFjZWNoYXJ7fSB3YXMg
-YWRkZWQgaW4gR05VIFRleGluZm8gNS4wLAo+IGJ1dCBtYW55IG9sZGVyIHN5c3RlbXMgbWF5IGhh
-dmUgdmVyc2lvbnMgbG93ZXIgdGhhbiB0aGlzLiBVc2UgQHsgYW5kIEB9Cj4gdG8gc3VwcG9ydCBh
-IHdpZGVyIHJhbmdlIG9mIEdOVSBUZXhpbmZvIHZlcnNpb25zLgo+Cj4gU2lnbmVkLW9mZi1ieTog
-R2xlbm4gV2FzaGJ1cm4gPGRldmVsb3BtZW50QGVmZmljaWVudGVrLmNvbT4KClJldmlld2VkLWJ5
-OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFjbGUuY29tPgoKRGFuaWVsCgpfX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxp
-bmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4v
-bGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+T24gU2F0LCBKYW4gMDQsIDIwMjUgYXQgMDE6NTA6MzJBTSAtMDYwMCwgR2xlbm4gV2FzaGJ1cm4g
+d3JvdGU6Cj4gVGhpcyBhcHBlYXJzIHRvIGJlIGEgcmVsaWMgZnJvbSBHUlVCIGxlZ2FjeSB0aGF0
+IHVzZWQgYSAtLWR1bWIgb3B0aW9uIGZvcgo+IGl0cyB0ZXJtaW5hbCBjb21tYW5kLiBUaGUgcHJv
+cGVyIHdheSB0byBkbyB0aGlzIGluIEdSVUIyIGlzIHRvIHNldCB0aGUKPiB0ZW1yaW5hbCB0byAi
+ZHVtYiIgdmlhIHRoZSB0ZXJtaW5mbyBjb21tYW5kLgo+Cj4gRml4ZXM6IGh0dHBzOi8vc2F2YW5u
+YWguZ251Lm9yZy9idWdzLz82NjMwMgo+IFJlcG9ydGVkLWJ5OiBKZXJuZWogSmFrb2IgPGplcm5l
+ai5qYWtvYitzYXZnbnVAZ21haWwuY29tPgo+IFNpZ25lZC1vZmYtYnk6IEdsZW5uIFdhc2hidXJu
+IDxkZXZlbG9wbWVudEBlZmZpY2llbnRlay5jb20+CgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVy
+IDxkYW5pZWwua2lwZXJAb3JhY2xlLmNvbT4KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1k
+ZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWIt
+ZGV2ZWwK
