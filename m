@@ -4,39 +4,42 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 226C1C19777
-	for <grub-devel@archiver.kernel.org>; Wed, 26 Feb 2025 13:27:25 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 06854C021BF
+	for <grub-devel@archiver.kernel.org>; Wed, 26 Feb 2025 13:32:26 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tnHRD-00069Q-PA; Wed, 26 Feb 2025 08:26:59 -0500
+	id 1tnHW2-0008AQ-L7; Wed, 26 Feb 2025 08:31:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1tnHRB-00068r-2j
- for grub-devel@gnu.org; Wed, 26 Feb 2025 08:26:57 -0500
+ id 1tnHVv-00088r-8h
+ for grub-devel@gnu.org; Wed, 26 Feb 2025 08:31:51 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1tnHR9-0001La-CF
- for grub-devel@gnu.org; Wed, 26 Feb 2025 08:26:56 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:34358 "EHLO
+ id 1tnHVt-00028D-KT
+ for grub-devel@gnu.org; Wed, 26 Feb 2025 08:31:50 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:34368 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2258158AblBZN0v (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 26 Feb 2025 14:26:51 +0100
+ id S2258158AblBZNbr (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 26 Feb 2025 14:31:47 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 26 Feb 2025 14:26:49 +0100
+Date: Wed, 26 Feb 2025 14:31:45 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Sergii Dmytruk <sergii.dmytruk@3mdeb.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] loader/i386/linux.c: Fix cleanup if kernel doesn't
- support 64-bit addressing
-Message-ID: <20250226132649.5pe2a4kitlmrcokx@tomti.i.net-space.pl>
-References: <20241101225440.30856-1-sergii.dmytruk@3mdeb.com>
+To: Duan Yayong <duanyayong@bytedance.com>
+Cc: grub-devel@gnu.org, shekairui@bytedance.com,
+ jinke.fan@bytedance.com, huchunhua.435@bytedance.com,
+ likunkun.123@bytedance.com, Li Yongqiang <liyongqiang@huaqin.com>,
+ Sun Ming <simon.sun@huaqin.com>
+Subject: Re: [PATCH] Bugfix: grub menu gets stuck
+Message-ID: <20250226133145.p5ckt5heck6vdglr@tomti.i.net-space.pl>
+References: <20241126153207.7buy6qaan5j7u5gs@tomti.i.net-space.pl>
+ <20241128034825.86394-1-duanyayong@bytedance.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20241101225440.30856-1-sergii.dmytruk@3mdeb.com>
+In-Reply-To: <20241128034825.86394-1-duanyayong@bytedance.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -64,12 +67,16 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gU2F0LCBOb3YgMDIsIDIwMjQgYXQgMTI6NTQ6NDBBTSArMDIwMCwgU2VyZ2lpIERteXRydWsg
-d3JvdGU6Cj4gU2ltcGx5IHJldHVybmluZyBmcm9tIGBncnViX2NtZF9saW51eCgpYCBkb2Vzbid0
-IGZyZWUgYGZpbGVgIHJlc291cmNlCj4gbm9yIGNhbGxzIGBncnViX2RsX3JlZihteV9tb2QpYC4g
-IEp1bXAgdG8gYGZhaWxgIGxhYmVsIGZvciBwcm9wZXIKPiBjbGVhbnVwIGxpa2Ugb3RoZXIgZXJy
-b3IgY2hlY2tzIGRvLgo+Cj4gU2lnbmVkLW9mZi1ieTogU2VyZ2lpIERteXRydWsgPHNlcmdpaS5k
-bXl0cnVrQDNtZGViLmNvbT4KClJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBl
-ckBvcmFjbGUuY29tPgoKRGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcK
-aHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+T24gVGh1LCBOb3YgMjgsIDIwMjQgYXQgMTE6NDg6MjZBTSArMDgwMCwgRHVhbiBZYXlvbmcgdmlh
+IEdydWItZGV2ZWwgd3JvdGU6Cj4gQWRkaW5nICJpZiAoZ3J1Yl90c2NfcmF0ZSA9PSAwKSIganVk
+Z2VtZW50IGp1c3QgaW4gY2FzZSBvdGhlciB1bmtub3duCj4gaW5zdHJ1Y3Rpb24gZXhjZXB0aW9u
+LCBzbyB0aGF0Cj4gImdydWJfdHNjX2NhbGlicmF0ZV9mcm9tX3BpdHx8Z3J1Yl90c2NfY2FsaWJy
+YXRlX2Zyb21fZWZpIiBnZXR0aW5nCj4gImdydWJfdHNjX3JhdGUiIG1ldGhvZHMgaGF2ZSBhIG9w
+cG9ydHVuaXR5IHRvIGJlIHBlcmZvcm1lZCBidXQKPiBjYXVzaW5nIGdydWIgbWVudSBzdHVja2lu
+Zy4KPgo+IFNpZ25lZC1vZmYtYnk6IER1YW4gWWF5b25nIDxkdWFueWF5b25nQGJ5dGVkYW5jZS5j
+b20+Cj4gU2lnbmVkLW9mZi1ieTogTGkgWW9uZ3FpYW5nIDxsaXlvbmdxaWFuZ0BodWFxaW4uY29t
+Pgo+IFNpZ25lZC1vZmYtYnk6IFN1biBNaW5nIDxzaW1vbi5zdW5AaHVhcWluLmNvbT4KClJldmll
+d2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFjbGUuY29tPgoKRGFuaWVsCgpf
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVs
+IG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21h
+aWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
