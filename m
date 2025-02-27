@@ -4,86 +4,61 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 34E5CC021BE
-	for <grub-devel@archiver.kernel.org>; Thu, 27 Feb 2025 06:29:16 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id A0181C021BE
+	for <grub-devel@archiver.kernel.org>; Thu, 27 Feb 2025 10:04:51 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tnXO3-0005Fr-43; Thu, 27 Feb 2025 01:28:47 -0500
+	id 1tnakt-0000FE-Gj; Thu, 27 Feb 2025 05:04:35 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1tnXO0-0005FH-O3
- for grub-devel@gnu.org; Thu, 27 Feb 2025 01:28:45 -0500
-Received: from mail-qk1-x72c.google.com ([2607:f8b0:4864:20::72c])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1tnXNy-0000Yj-JY
- for grub-devel@gnu.org; Thu, 27 Feb 2025 01:28:44 -0500
-Received: by mail-qk1-x72c.google.com with SMTP id
- af79cd13be357-7c2303a56d6so62424185a.3
- for <grub-devel@gnu.org>; Wed, 26 Feb 2025 22:28:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20230601.gappssmtp.com; s=20230601; t=1740637720;
- x=1741242520; darn=gnu.org; 
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=d7M5GjzyPlHvFckRktBQXF4S9UjCLY4MInvU5HhcmSM=;
- b=GiXgvSW2K0ACk9d+ZaQrAhT91iX57Bm2VNSC7H3QdO5v+4n/Zy/p59irtPaGsplWFY
- Sv+ALF30jIoad+0ezb5OHGqNzNtEjaLd7dUYU7QRgJN5vj0KUcc2tFp2rNCk2pIDlL2+
- xEvog0uyD2gX7m20MYMIvLm1an0kWy+Hk+waCRsnjvWAfaihxn4ZMNwlH9orhhL76Gi/
- R3Gq/xsWqGrbh4Ih941tVqtU2CQ/6AuOwLTXw5+76lEBXwMfkDzwSznoOu396v0A9Kh1
- YttgIccwCDOzDAOb2u21GQm98OLpNLh5dI/bZwvvKI5PAu2U4a9iTB7Y24PEEFEBss7U
- xQew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1740637720; x=1741242520;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=d7M5GjzyPlHvFckRktBQXF4S9UjCLY4MInvU5HhcmSM=;
- b=O3+B7RGpJns7PhQDwhDzUeLnmPI67TWMyZHCESSysrUzS/LxA6Il9R3kI6EL38Kogr
- x5Ghuz8n6kJ0p4+d7ux4Njw10Sl9w5zIrRPl2uDMlis4rp9aUGOihnDcRgh+fJPL4s+3
- xdCwRV0Yhh0O3NBcvRVAU/A75C1LNH7ipdqiHqsYvt3S58MZTZWF4+6AERdpp9gVVUaz
- +l8WZp6JKw5kV5RX90sbBrN+zSuqRMBdETVxrJzdijGZ0WIizdAHaTVqPMQ5h2bKDiPm
- grpmptHTOdBNma84JkasaGjizwKjf6R8uBc+4Dnfxgg5a+XpvH9C5yt9+2F2kodRZj06
- dRGQ==
-X-Gm-Message-State: AOJu0Yx/sfA3miecHQ4wTwa+jvgtgAJsZcDpATBKtvJU5FFVWtRwh6SM
- J/qPc/jD0Y29COq7xplVU0njTSAMkUVLGCgBRnVkoAM4aYc7uV2c16Wn0OqDDg==
-X-Gm-Gg: ASbGncsUxiDqP5fiIEkU14wL6pm7SBCPMK2KJpBuvLwfKx5ZKu/DI/jCrzdYErAV1/J
- U+UtkerrtpSUyi6ne0g9+DQPBljHHrAPetzziPUqcAJFpuXXlndg5FeYnowMv1UqchsJ4f7SFyl
- ez71kYuCU+CKQl4Ufq3dZYHV0fN2jKKEiz9qcsJMnksK+IkYkE6vkhssYc1aeaug/xil8XqFEUR
- 2PgvihAmBkDTfqHvFUe0GkZaGAIxDRmcuB7jDZ2XuIGQnAO44Q4ZMafglfPsbXaQlNo62Rg+HOX
- wGhNXMpIYMp+fSYBoVSawJlvDAkERjlxKe12HilfOxWRkg==
-X-Google-Smtp-Source: AGHT+IHUjZ2Clu+scrhBgMmd4DLFdo2Vgkj0vzTuiDPLWcJL+FX5yAD58kCMDpw/fsYOx5xbjifKsw==
-X-Received: by 2002:a05:620a:4143:b0:7c0:a3d5:488d with SMTP id
- af79cd13be357-7c0cf8ce35cmr3097480185a.21.1740637720017; 
- Wed, 26 Feb 2025 22:28:40 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([199.58.83.12])
- by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-6e8976ccbfasm6864036d6.72.2025.02.26.22.28.37
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 26 Feb 2025 22:28:39 -0800 (PST)
-Date: Thu, 27 Feb 2025 00:28:31 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Vladimir Serbinenko <phcoder@gmail.com>
-Subject: Re: [PATCH v4 5/6] commands/ls: Print full paths for file args
-Message-ID: <20250227002832.6855626e@crass-HP-ZBook-15-G2>
-In-Reply-To: <20250224171459.qublm3dahydsdehp@tomti.i.net-space.pl>
-References: <cover.1736132547.git.development@efficientek.com>
- <39adcb21e32007a4fe61f469c5ca1cef4d025b13.1736132547.git.development@efficientek.com>
- <20250224171459.qublm3dahydsdehp@tomti.i.net-space.pl>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.41; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1tnakq-0000F0-IS
+ for grub-devel@gnu.org; Thu, 27 Feb 2025 05:04:32 -0500
+Received: from mx.mylinuxtime.de ([46.4.70.188])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <list@eworm.de>) id 1tnakl-0005Vu-Gv
+ for grub-devel@gnu.org; Thu, 27 Feb 2025 05:04:29 -0500
+Received: from leda.eworm.net (unknown [169.150.201.5])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange ECDHE (prime256v1) server-signature RSA-PSS (4096 bits)
+ server-digest SHA256) (No client certificate requested)
+ by mx.mylinuxtime.de (Postfix) with ESMTPSA id D355C173639;
+ Thu, 27 Feb 2025 11:03:49 +0100 (CET)
+Authentication-Results: mx.mylinuxtime.de;
+ auth=pass smtp.auth=mail@eworm.de smtp.mailfrom=list@eworm.de
+Date: Thu, 27 Feb 2025 11:03:44 +0100
+From: Christian Hesse <list@eworm.de>
+To: Daniel Kiper via Grub-devel <grub-devel@gnu.org>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, alec.r.brown@oracle.com,
+ b@horn.uk, dja@axtens.net, jan.setjeeilers@oracle.com,
+ jonathanbaror@gmail.com, lidong.chen@oracle.com, mbenatto@redhat.com,
+ mchang@suse.com, nils@langius.de, ross.philipson@oracle.com
+Subject: Re: [SECURITY PATCH 00/73] GRUB2 vulnerabilities - 2025/02/18
+Message-ID: <20250227110344.45e8320b@leda.eworm.net>
+In-Reply-To: <Z7yDi8feZKYOQexq@tomti.i.net-space.pl>
+References: <Z7TKvT8eMxwbwXH4@tomti.i.net-space.pl>
+ <20250221110654.29b597c1@leda.eworm.net>
+ <Z7yDi8feZKYOQexq@tomti.i.net-space.pl>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.48; x86_64-pc-linux-gnu)
+X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCveE/XdbL,L!{)6v%x4<jA|JaB-SKm74~Wa1m;
+ |\QFlOg>\Bt!b#{; dS&h"7l=ow'^({02!2%XOugod|u*mYBVm-OS:VpZ"ZrRA4[Q&zye,^j;
+ ftj!Hxx\1@; LM)Pz)|B%1#sfF; s; ,N?*K*^)
+Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUZFRFENy6KVTKEd23CiGHeqofJvrX4+vdHgItOAAAACXBIWXMAAA3XAAAN1wFCKJt4AAACUklEQVQ4y2VUTZeqMAxNxXG2Io5uGd64L35unbF9ax0b3OLxgFs4PcLff0lBHeb1QIq5uelNCEJNq/TIFGyeC+iugH0WJr+B1MvzWASpuP4CYHOB0VfoDdddwA7OIFQIEHjXDiCtV5e9QX0WMu8AG0mB7g7WP4GqeqVdsi4vv/5kFBvaF/zD7zDquL4DxbrDGDyAsgNYOsJOYzth4Q9ZF6iLV+6TLAT1pi2kuvgAtZxSjoG8cL+8vIn251uoe1OOEWwbIPU04gHsmMsoxyyhYsD2FdIigF1yxaVbBuSOCAlCoX324I7wNMhrO1bhOLsRoA6DC6wQ5eQiSG5BiWQfM4gN+uItQTRDMaJUhVbGyKWCuaaUGSVFVKpl4PdoDn3yY8J+YxQxyhlHfoYOyPgyDcO+cSQK6Bvabjcy2nwRo3pxgA8jslnCuYw23ESOzHAPYwo4ITNQMaOO+RGPEGhSlPEZBh2jmBEjQ5cKbxmr0ruAe/WCriUxW76I8T3h7vqY5VR5wXLdERodg2rHEzdxxk5KpXTL4FwnarvndKM5/MWDY5CuBBdQ+3/0ivsUJHicuHd+Xh3jOdBL+FjSGq4SPCwco+orpWlERRTNo7BHCvbNXFVSIQMp+P5QsIL9upmr8kMTUOfxEHoanwzKRcNAe76WbjBwex/RkdHu48xT5YqP70DaMOhBcTHmAVDxLaBdle93oJy1QKFUh2GXT4am+YH/GGel1CeI98GdMXsytjCKIq/9cMrlgxFCROv+3/BU1fijNpcVD6DxE8VfLBaxUGr1D5usgDYdjwiPAAAAAElFTkSuQmCC
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72c;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72c.google.com
+X-Spamd-Bar: /
+X-Stat-Signature: 9oj1d1t8ym5xpauq3b3akuxq8t5zobae
+X-Spamd-Result: default: False [0.00 / 15.00]
+X-Rspamd-Server: mx
+X-Rspamd-Queue-Id: D355C173639
+X-Rspamd-Action: no action
+Received-SPF: pass client-ip=46.4.70.188; envelope-from=list@eworm.de;
+ helo=mx.mylinuxtime.de
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
+ RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -97,46 +72,70 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============1897185474525584572=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCAyNCBGZWIgMjAyNSAxODoxNDo1OSArMDEwMApEYW5pZWwgS2lwZXIgPGRraXBlckBu
-ZXQtc3BhY2UucGw+IHdyb3RlOgoKPiBPbiBNb24sIEphbiAwNiwgMjAyNSBhdCAwMTowMjo0M0FN
-IC0wNjAwLCBHbGVubiBXYXNoYnVybiB3cm90ZToKPiA+IEZvciBhcmd1bWVudHMgdGhhdCBhcmUg
-cGF0aHMgdG8gZmlsZXMsIHByaW50IHRoZSBmdWxsIHBhdGggb2YgdGhlIGZpbGUuCj4gPgo+ID4g
-U2lnbmVkLW9mZi1ieTogR2xlbm4gV2FzaGJ1cm4gPGRldmVsb3BtZW50QGVmZmljaWVudGVrLmNv
-bT4KPiA+IC0tLQo+ID4gIGdydWItY29yZS9jb21tYW5kcy9scy5jIHwgOCArKysrKy0tLQo+ID4g
-IDEgZmlsZSBjaGFuZ2VkLCA1IGluc2VydGlvbnMoKyksIDMgZGVsZXRpb25zKC0pCj4gPgo+ID4g
-ZGlmZiAtLWdpdCBhL2dydWItY29yZS9jb21tYW5kcy9scy5jIGIvZ3J1Yi1jb3JlL2NvbW1hbmRz
-L2xzLmMKPiA+IGluZGV4IGUzM2MxNjE1OGQ2My4uMzg0ZDNlM2NlZGU4IDEwMDY0NAo+ID4gLS0t
-IGEvZ3J1Yi1jb3JlL2NvbW1hbmRzL2xzLmMKPiA+ICsrKyBiL2dydWItY29yZS9jb21tYW5kcy9s
-cy5jCj4gPiBAQCAtOTgsNiArOTgsNyBAQCBzdGF0aWMgaW50Cj4gPiAgcHJpbnRfZmlsZSAoY29u
-c3QgY2hhciAqZmlsZW5hbWUsIGNvbnN0IHN0cnVjdCBncnViX2Rpcmhvb2tfaW5mbyAqaW5mbywK
-PiA+ICAJCSAgdm9pZCAqZGF0YSkKPiA+ICB7Cj4gPiArICBjaGFyICpwYXRobmFtZSA9IE5VTEw7
-Cj4gPiAgICBzdHJ1Y3QgZ3J1Yl9sc19saXN0X2ZpbGVzX2N0eCAqY3R4ID0gZGF0YTsKPiA+Cj4g
-PiAgICBpZiAoKCEgY3R4LT5hbGwpICYmIChmaWxlbmFtZVswXSA9PSAnLicpKQo+ID4gQEAgLTEx
-Nyw3ICsxMTgsNiBAQCBwcmludF9maWxlIChjb25zdCBjaGFyICpmaWxlbmFtZSwgY29uc3Qgc3Ry
-dWN0IGdydWJfZGlyaG9va19pbmZvICppbmZvLAo+ID4gICAgaWYgKCEgaW5mby0+ZGlyKQo+ID4g
-ICAgICB7Cj4gPiAgICAgICAgZ3J1Yl9maWxlX3QgZmlsZTsKPiA+IC0gICAgICBjaGFyICpwYXRo
-bmFtZTsKPiA+Cj4gPiAgICAgICAgaWYgKGN0eC0+ZGlybmFtZVtncnViX3N0cmxlbiAoY3R4LT5k
-aXJuYW1lKSAtIDFdID09ICcvJykKPiA+ICAJcGF0aG5hbWUgPSBncnViX3hhc3ByaW50ZiAoIiVz
-JXMiLCBjdHgtPmRpcm5hbWUsIGZpbGVuYW1lKTsKPiA+IEBAIC0xNDMsNyArMTQzLDYgQEAgcHJp
-bnRfZmlsZSAoY29uc3QgY2hhciAqZmlsZW5hbWUsIGNvbnN0IHN0cnVjdCBncnViX2Rpcmhvb2tf
-aW5mbyAqaW5mbywKPiA+ICAgICAgICBlbHNlCj4gPiAgCWdydWJfeHB1dHMgKCI/Pz8/Pz8/Pz8/
-Pz8iKTsKPiA+Cj4gPiAtICAgICAgZ3J1Yl9mcmVlIChwYXRobmFtZSk7Cj4gPiAgICAgICAgZ3J1
-Yl9lcnJubyA9IEdSVUJfRVJSX05PTkU7Cj4gPiAgICAgIH0KPiA+ICAgIGVsc2UKPiA+IEBAIC0x
-NjUsNyArMTY0LDEwIEBAIHByaW50X2ZpbGUgKGNvbnN0IGNoYXIgKmZpbGVuYW1lLCBjb25zdCBz
-dHJ1Y3QgZ3J1Yl9kaXJob29rX2luZm8gKmluZm8sCj4gPiAgCQkgICAgIGRhdGV0aW1lLmRheSwg
-ZGF0ZXRpbWUuaG91ciwKPiA+ICAJCSAgICAgZGF0ZXRpbWUubWludXRlLCBkYXRldGltZS5zZWNv
-bmQpOwo+ID4gICAgICB9Cj4gPiAtICBncnViX3ByaW50ZiAoIiVzJXNcbiIsIGZpbGVuYW1lLCBp
-bmZvLT5kaXIgPyAiLyIgOiAiIik7Cj4gPiArICBncnViX3ByaW50ZiAoIiVzJXNcbiIsIChjdHgt
-PmZpbGVuYW1lKSA/IHBhdGhuYW1lIDogZmlsZW5hbWUsCj4gCj4gIihwYXRobmFtZSAhPSBOVUxM
-KSA/IHBhdGhuYW1lIDogZmlsZW5hbWUiIHdvdWxkIG5vdCBiZSBtb3JlIG5hdHVyYWwvY29ycmVj
-dD8KCkkgdGhpbmsgdGhpcyBpcyBlcXVpdmFsZW50LiBZZXMsIHRoaXMgZG9lcyBzZWVtIG1vcmUg
-aW50dWl0aXZlLiBEbyB5b3UKd2FudCBtZSB0byB1cGRhdGUgYW5kIHNlbmQgYSB2NT8KCkdsZW5u
-Cgo+IAo+IE90aGVyd2lzZSBwYXRjaGVzIExHVE0uLi4KPiAKPiBEYW5pZWwKCl9fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBs
-aXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0
-aW5mby9ncnViLWRldmVsCg==
+--===============1897185474525584572==
+Content-Type: multipart/signed; boundary="Sig_/dwuD6Jnge/J6y=V_W+Vzh1r";
+ protocol="application/pgp-signature"; micalg=pgp-sha256
+
+--Sig_/dwuD6Jnge/J6y=V_W+Vzh1r
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+
+Daniel Kiper via Grub-devel <grub-devel@gnu.org> on Mon, 2025/02/24 15:34:
+> > [...]
+> > The current situation is just insane. =20
+>=20
+> I can understand your frustration but I am afraid we are not able to do
+> much about it at this point. Sorry... We have problems with finding
+> people doing security patches, forward porting, reviews, tests, etc.
+> So, simply we do not have resources to maintain point releases either.
+> Though if somebody wants step up and make it I am happy with that...
+
+Well, that is... unfortunate.
+But I can understand that, my time is limited as well.
+
+Anyway... Any chance for better communication? Would be nice to have
+information and access to the changes in advance (under embargo). That way =
+we
+could at least test and evaluation without pressure before pushing anything.
+Thanks!
+--=20
+main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH"
+"CX:;",b;for(a/*    Best regards             my address:    */=3D0;b=3Dc[a+=
++];)
+putchar(b-1/(/*    Chris            cc -ox -xc - && ./x    */b/42*2-3)*42);}
+
+--Sig_/dwuD6Jnge/J6y=V_W+Vzh1r
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAEBCAAdFiEEXHmveYAHrRp+prOviUUh18yA9HYFAmfAOIAACgkQiUUh18yA
+9HbXjAf/VipNWzf4UlpPqk1YQfKgE8rN/vM64kY1RUB+NP8XlFZ+ZgqmlR/nmfsB
+UeE+QGe402SUP4/gwhh6V8C9+Dha9YpWRf4XkAcMXMWmL4ZUi2Uya5RDwWDBlXIN
+mjK8tIGpR5IbbGAsrwC8xYvE/Heae9SkOGVQSXY0ZXa3JJQTKLNxoOKOLNju9z2J
+5Pmz3ooJO2BYOYTkov8ThQUoUilPFQTW6W+EGHHSHBvwLd/yoeG+CSCRHcCux8bN
+t8cHuaxzOLD8EiEN1lfGGC0vNlJ5sfw6GY8gQ8ESX3OnQjfQW0IWiuij8s3jzCxK
+hATV7NRyYeux/YuWlfCHxRsxHFYMqg==
+=tqRP
+-----END PGP SIGNATURE-----
+
+--Sig_/dwuD6Jnge/J6y=V_W+Vzh1r--
+
+
+--===============1897185474525584572==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============1897185474525584572==--
+
