@@ -4,70 +4,70 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 8A99CC19F32
-	for <grub-devel@archiver.kernel.org>; Sun,  2 Mar 2025 08:09:50 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id C15A8C19F32
+	for <grub-devel@archiver.kernel.org>; Sun,  2 Mar 2025 08:41:13 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1toeNy-0007Ya-2t; Sun, 02 Mar 2025 03:09:19 -0500
+	id 1toesZ-0004c7-LJ; Sun, 02 Mar 2025 03:40:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1toeNu-0007Y7-97
- for grub-devel@gnu.org; Sun, 02 Mar 2025 03:09:15 -0500
-Received: from mout.gmx.net ([212.227.17.21])
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1toesV-0004bf-Qs
+ for grub-devel@gnu.org; Sun, 02 Mar 2025 03:40:51 -0500
+Received: from mout.gmx.net ([212.227.15.18])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1toeNr-00034m-Rg
- for grub-devel@gnu.org; Sun, 02 Mar 2025 03:09:14 -0500
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1toesT-0007jX-OW
+ for grub-devel@gnu.org; Sun, 02 Mar 2025 03:40:51 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
- s=s31663417; t=1740902948; x=1741507748; i=scdbackup@gmx.net;
+ s=s31663417; t=1740904847; x=1741509647; i=scdbackup@gmx.net;
  bh=PDJ7Y78N7lXELc4nLkhWVt8fPNwT3KKJ9CSnNmq6k1s=;
  h=X-UI-Sender-Class:Date:From:To:Subject:Content-Type:
  Content-Transfer-Encoding:Cc:References:In-Reply-To:Message-Id:cc:
  content-transfer-encoding:content-type:date:from:message-id:
  mime-version:reply-to:subject:to;
- b=TraL6dkWSfWKtG8+TxUvwldWxf71AsEg6vrTKQjZxtp3vhpnd0qs/MZihMs0WvPF
- 973lNtcNAxep5siGDTGvF/MBSyNs10Kkr5dFhbduL/9o8LbaJ/XFRBU5zfTRSr3Op
- kHF8KKfUP3meVtyJBvGehPLZtXtHfbnUpkYDBjLejaCA/kM66TiFZ8wpaY8+6vDX/
- yF0n3jay/0y9RU7IrbY3y4WNl02lrmt6mORydcceY2pOCuaAEgOMKSDtTRnCkuYLh
- RQtXOdI58Sy7KjRUtqIc/jx64FphW1JDxch40KTnrC5qGNl8oWrk0iQ5sypscysmp
- SGKmRytcMCuR9Lhfsw==
+ b=fhVloS7vY086/S5m+0e6RGC9+X0Sk0+b27ICBDGA/tnCuQ0AzQQgjw7ZlUzF5Wyv
+ /8qfsLA5hefQABafIMDHHS8kcUvEQB7/UfsNaE6xYGleAEeDdIGRLxGtKPMuJFFHV
+ oSg5Z8HFJvCt2/z1Uj3A4p+6t4gOMnl3qHCeKIy4jD3zAvl4laIvmOXThyRnzb/xu
+ jF7/IONdrtJqPpqRh30e39SRQ2Qp7RsR+S1YAPfQJ/p/ruDegllPWDf8AwpXNyGIb
+ 454TD3ilSNzyGHloDDGcn4LT/iI5BKJ1/h2GJhBLHaoelxuEbpoz4sNhIbQ1/yeP+
+ l+6Yolc0C5kytTK66Q==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
 Received: from scdbackup.webframe.org ([91.8.171.113]) by mail.gmx.net
- (mrgmx105 [212.227.17.168]) with ESMTPSA (Nemesis) id
- 1MIx3C-1tZsQI2txq-00Xo8t; Sun, 02 Mar 2025 09:09:08 +0100
-Date: Sun, 02 Mar 2025 09:09:49 +0100
+ (mrgmx004 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 1N79uI-1tCNbn2T6a-00ry2t; Sun, 02 Mar 2025 09:40:47 +0100
+Date: Sun, 02 Mar 2025 09:41:28 +0100
 To: grub-devel@gnu.org
 Subject: Re: [SECURITY PATCH 18/73] fs/ntfs: Implement attribute verification
 References: <20250301164313.6c2d185f@crass-HP-ZBook-15-G2>
 In-Reply-To: <20250301164313.6c2d185f@crass-HP-ZBook-15-G2>
-Message-Id: <6169325138801793674@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:aqgVNeMx0M06SlLM3nY/xLvImlZd3PBNlvkmszoH/oqJ2tekAAQ
- iwvNQ82AVC45hHmePqigjJHJHNJXfGm8MZknfO4inQbt2+1ZDF9A5Czg7qQGUezQF9gopdC
- hkgru+aOGgbpM8YqmZk9hUb48QcQRmurjvA1+TlhAx132B+UXpvNFppKKwG6K0G2IQymg06
- Eabr7Nv6+yxSMvELXDRoA==
-UI-OutboundReport: notjunk:1;M01:P0:XslDu1rbaWk=;ur5DHhmjIYE+kiKS41TyZUgE6iI
- ZX50vh8gDUW37P+NmuwcdmuSnxJxWY67fI+idA7fGlugXZijGtKWmMbWVirLAcZ4H6umHuYJ5
- DXSBdPjSOw7WmGg2/84it/Cs8ttRD/mi/D4PHB5awguR7XSHjwPkXiPbhCCsBWRUVyBByYuZe
- bsTIs4ZtmTN+zt0qonTIyRLFZmB7WtjuUfmnSYibSSpk9mJ8DlOsryf7fnntakgXOtz2BjFHJ
- o8jL72sjmW+TdayeAHR8yGK9BFiqdEjH9wDHRBmY7AsqbVEMCK2/Ai0toDFF0aZ0jglr4TDa5
- jG/egU5acDfeH0pJ7+6cqa9rzih2BJvxflfvvZsNMo+w4ZNETHEpMTkm2Y3QLW+FcItfHfqkW
- GMmpmPZVGgA6t0KptsOzlser0Us8cHyZTooxr8SD7sDEH1UOXW5VOebBOp7o8ncuyGnwdLi9m
- kmr0iUlCPMRZseegTvaIiMNrQglE2vTHDLEBYAkc9j/liApW/NglG89V+0xeBbtAcag5Kb5DI
- swTtRvPZR8o9ZWEfs4d418Pn3vWLPZ1XvPVdi5I9Mup1GY57ZCMhvxmsOQFaV3ODVEv0M7YDI
- DdrU2wJWdzY3woxisd7sH3YAR7HZkJuY/lPiqoVVRfv2jzqLnMIMOD1/svDd4UTCLl5UQE1AY
- OV2Us9MV6hzf+E3WsqMjSBk8ljs3EaN/DD4lonMYW4W1MDy3V2V+2XJ7Fh84ZPv87YYZbC0cN
- kWcgH5oI5Jrn3tywn6BQsC+GthiBzAJhm80c1HWSi9Y9Y1h+a8h7p7qYoXGqC9RFDxxihCerN
- A6Ax5NGBhvJWLwAYL6Q/L/BbgrmOBZiJ5Mp8Cwv7Q5H2FULGIDMvFUikA6IF1BMvWvq5rmQR0
- VI2fCK1aJhxt8A09j+1puFdwrAqJMV7YkA/0a133X2BtSsseGSnnkuL1i1wBuihYspATQbKMr
- ijm2NoKtOnVPNHrwopEI5RS5Pl+Z4JJiovcSpr6e79Fcvsc9SXy+XUrENoyLeL+Ews9SBGLTj
- EHjP2+wPg34f1gHSZfTdFkrQsG+CfBMylYGv5kxh6s6AZg86ZpAnm/kOP96Bb+ruEJlWkuIKs
- LkHEd7uAUyDg+W4tDFHGyMOpa5SpNY7AP3EpZn2qn1zVAPdjiQwdLi6gHi1nWmFlIm1y1mNTP
- 4oKeBAtPmXvGzP7X1g+xWL1QVE5yQLyFRTUG3nC4w1TD6pCK6NbOqQqjyoZ3G9zh+OWZItz/M
- 0Tu/0rCCAz3fhPbe2Z7P6g2r13+wc/aAxYll2KtBnu5aXovKa9ZmGCDpiTYb/ubytFbhnALZy
- JNqTeem8DK22FfFqGCoGKiRqTl8/RKleUF1SLrBRxPWWVTNYQK/2ylTD+88y+aXGkahC//ZsK
- y+WSGa6h4jhQivos3rkXQ5s6ueW49LQA1JvujsEmzqfJA4JxMsC5+IFzcrFh8zDCuoZgZm/1d
- BihfVwxs+4xHBrGF1hHG6KsUIXOU=
-Received-SPF: pass client-ip=212.227.17.21; envelope-from=scdbackup@gmx.net;
+Message-Id: <6763325137028795388@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:9KyDsPItaraS96few3Y7nWYo9/Wvx8Y+YhkeegkUMIb/ykLIUc9
+ oo/SCzlNz+4lTFhjnV/bT3VATGUOnx2QvZ6pxaPd664WqiWzQ3dzbeHdkCB8rZ6oHpgzRfp
+ PmOnGuM0mjbCbucBUDsqSpAjv2OZFpzR/4w4zGhFzFhe/yBauHx6PWHgWdasx0+W6EujJ1F
+ Yh9qfpOHHCa4D53Ltoeqw==
+UI-OutboundReport: notjunk:1;M01:P0:+WfjDUQVu78=;fZDaJU0qTxsLOwTRT7i6/GRHQ/y
+ Okfq5CQQb31gYoi3sd4BzsbBnx9b+G9zUJP52mltHoXMHStXj3tzJFBWSgmBnrfWs1QrtNtUY
+ xffJnLnaEgI8QPsnFbh8CFc+OA+QpWokHjUQPbA1DwUjSJDUyQvzeNJaPXPGiSHi1xn5xXsoV
+ 9jeb2v5zjqhEoJUJ84vkcY04A8sM4DnG+sNz2akDolu1baA/9yzu4NwdCVeFzx6Rd9O6B5QKp
+ 4i3Ke5whYc5gYzxO8fYuOPy0oXOyaSRGzlMHk5LqHo+tuQWBpNJx1zdbCwzxzm80Uh/r0kICk
+ sE/bjmNvK2aGUP5puNrpV/PnMvgjkxVY2J+5x81bIebd//xZaiLhOwXfDx6jMl04w/UMDuFGa
+ DDHiMsczLFXfU3iMtGuJhd46CFQfysqWRWGNDPMsJ6VVL5UCQ1QAbyKAmGGygXLSshTJLykMK
+ EUX9Cc55ObDNyCVz0TchYeo52n4NYC7WmbsG7CK+B7j2RufE+dLSP8X5zq5MOI5zhWt6m71tG
+ GFZ/vCYfzkKZwJO09RrVofy1BvAanV7a0et/uk0gnnACJYDikKbeYu3/39DjlTgMGPIfdZWyO
+ 4TcTT0HaeMP2mUfsKwjLeRiSKhjpcEduhsutcOdON9Js36ed7JT8dcpneQ01lz//abNVwTTHO
+ mfqbHf9xS70Dlypltr4XWYRx311LgRHCySIydZVj603rxDQNgWnWRTBfGP0i302EyodI6FLLN
+ hrR/RF1D5TQhSuwWtn4GLyRm8mVfk+bddUbizmq+kHgeBpkGujNRFI0LvT9R7F0c4LUIM4lNe
+ 5lBprAhefYDByoYE2EG9GVWgfntaKWbIUgbHryMaA2Nu8mWU17iH6ijVlB6kqKZEpQcRge7s/
+ zY8KtslwA2TuyDRXQxR4huwQh1J4i6/QT4RWLFoXOHaVmr2WTgg5w12Ou7jJ9Bvd3EycCzOmB
+ C0ivuvMacZZVk0hctn/Wn7n/OdrDY4Qu5kYa1beOcraOrc4jJKNYddbt9Vo3mUR8si2IwVu6/
+ y6P9lxQl9sGyw4+g7ixx1d+mzO7ZyyO8b7tkdFavpzKKANY6nSAMk8y/lWinr22hcwo63NXg9
+ IWAiX16IipJTF+z6rHVLn1jTxwW3SNsc5yXJ/Nx/ZOyNOFz4PdUk0u3+yLL95cqhpGJqiamp3
+ xo86+wD+x30j6CjvtEC+dRA7gvuG13SnJHZIxFeciPCc6oAqAvlOXRa1V/B+jYqhxz4Dh8hmq
+ Vh9lT0+R95Ua3fA4yM1GmFhFtNb8izzCxpX9AP83PykhyrCpmI5yerfsxyaaq2T/6oFCP8mfI
+ m8cnqruB0wtYFnc4Lu3eRbidK/kebGJWmY1TqbZ+g3i3qImAl/qe53Tjzf3mbw3qaP6rfbr/x
+ fOrv3zrcA26MCeaZsTSupEx+7twOyhsfe9QCoINIIXusXev3f3fgAkJEf8QYD93j4MxDpOU9y
+ 3w9+aQ5MeazuWlD8q3zpiKLd/juo=
+Received-SPF: pass client-ip=212.227.15.18; envelope-from=scdbackup@gmx.net;
  helo=mout.gmx.net
 X-Spam_score_int: -27
 X-Spam_score: -2.8
