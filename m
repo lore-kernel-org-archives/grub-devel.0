@@ -4,39 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id E650DC021B8
-	for <grub-devel@archiver.kernel.org>; Tue,  4 Mar 2025 13:16:33 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 552A8C021B8
+	for <grub-devel@archiver.kernel.org>; Tue,  4 Mar 2025 13:18:31 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tpS88-0005CG-Oq; Tue, 04 Mar 2025 08:16:16 -0500
+	id 1tpSAD-0005fD-98; Tue, 04 Mar 2025 08:18:25 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1tpS7k-0005AC-NU
- for grub-devel@gnu.org; Tue, 04 Mar 2025 08:16:05 -0500
+ id 1tpSA6-0005cr-VD
+ for grub-devel@gnu.org; Tue, 04 Mar 2025 08:18:20 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1tpS7h-00081U-3E
- for grub-devel@gnu.org; Tue, 04 Mar 2025 08:15:51 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:39996 "EHLO
+ id 1tpSA5-00081U-KF
+ for grub-devel@gnu.org; Tue, 04 Mar 2025 08:18:18 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:40014 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2241906AblCDNPp (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 4 Mar 2025 14:15:45 +0100
+ id S2262513AblCDNSQ (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 4 Mar 2025 14:18:16 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 4 Mar 2025 14:15:44 +0100
+Date: Tue, 4 Mar 2025 14:18:15 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Andrew Hamilton <adhamilt@gmail.com>
-Cc: grub-devel@gnu.org, daniel.kiper@oracle.com, glin@suse.com
-Subject: Re: [PATCH 1/1] lib: Fix clang Build - Remove Duplicate Typedef in TSS
-Message-ID: <20250304131544.buqyusk4pwddsukb@tomti.i.net-space.pl>
-References: <20250302165404.93711-1-adhamilt@gmail.com>
- <20250302165404.93711-2-adhamilt@gmail.com>
+To: Vladimir Serbinenko <phcoder@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] kern: Unbreak support for nested partitions
+Message-ID: <20250304131815.xxzrweprd3aysyyp@tomti.i.net-space.pl>
+References: <20250302210227.7831-1-phcoder@gmail.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20250302165404.93711-2-adhamilt@gmail.com>
+In-Reply-To: <20250302210227.7831-1-phcoder@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -64,14 +63,12 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gU3VuLCBNYXIgMDIsIDIwMjUgYXQgMTA6NTQ6MDRBTSAtMDYwMCwgQW5kcmV3IEhhbWlsdG9u
-IHdyb3RlOgo+IHRzczJfc3RydWN0cy5oIGNvbnRhaW5zIGEgZHVwbGljYXRlIHR5cGVkZWYgYXMg
-Zm9sbG93czoKPiB0eXBlZGVmIFRQTVNfU0NIRU1FX0hBU0hfdCBUUE1TX1NDSEVNRV9LREYyX3Q7
-Cj4KPiBUaGlzIGNhdXNlcyBhIGJ1aWxkIGZhaWx1cmUgd2hlbiBjb21waWxpbmcgd2l0aCBjbGFu
-Zy4KPiBSZW1vdmUgdGhlIGR1cGxpY2F0ZSB0eXBlZGVmIHdoaWNoIGFsbG93cyBzdWNjZXNzZnVs
-bHkKPiBidWlsZGluZyBHUlVCIHdpdGggY2xhbmcuCj4KPiBTaWduZWQtb2ZmLWJ5OiBBbmRyZXcg
-SGFtaWx0b24gPGFkaGFtaWx0QGdtYWlsLmNvbT4KClJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIg
-PGRhbmllbC5raXBlckBvcmFjbGUuY29tPgoKRGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRl
-dmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1k
-ZXZlbAo=
+T24gTW9uLCBNYXIgMDMsIDIwMjUgYXQgMTI6MDI6MjFBTSArMDMwMCwgVmxhZGltaXIgU2VyYmlu
+ZW5rbyB3cm90ZToKPiBXaGVuIHVzaW5nIHN5bnRheCBoZDAsZ3RwMyxkZmx5MSB0aGVuIHB0ciBw
+b2ludHMgdG8gdHJhaWxpbmcgcGFydCAiLGRmbHkxIgo+IHNvIGl0J3MgaW1wcm9wZXIgdG8gY29u
+c2lkZXIgaXQgaW52YWxpZCBwYXJ0aXRpb24KPgo+IFNpZ25lZC1vZmYtYnk6IFZsYWRpbWlyIFNl
+cmJpbmVua28gPHBoY29kZXJAZ21haWwuY29tPgoKUmV2aWV3ZWQtYnk6IERhbmllbCBLaXBlciA8
+ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2
+ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRl
+dmVsCg==
