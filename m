@@ -4,86 +4,87 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id C2A86C282DE
-	for <grub-devel@archiver.kernel.org>; Sun, 16 Mar 2025 05:35:40 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 25E7BC35FF3
+	for <grub-devel@archiver.kernel.org>; Mon, 17 Mar 2025 09:37:12 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1ttgeQ-00056c-93; Sun, 16 Mar 2025 01:35:06 -0400
+	id 1tu6tj-0002gu-Ab; Mon, 17 Mar 2025 05:36:39 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1ttgeO-000545-5Y
- for grub-devel@gnu.org; Sun, 16 Mar 2025 01:35:04 -0400
-Received: from mail-qt1-x832.google.com ([2607:f8b0:4864:20::832])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1ttgeK-0001e6-3O
- for grub-devel@gnu.org; Sun, 16 Mar 2025 01:35:02 -0400
-Received: by mail-qt1-x832.google.com with SMTP id
- d75a77b69052e-4766cb762b6so32702421cf.0
- for <grub-devel@gnu.org>; Sat, 15 Mar 2025 22:34:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20230601.gappssmtp.com; s=20230601; t=1742103298;
- x=1742708098; darn=gnu.org; 
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=RiLKKCLoSE8qpr0DCqHltOR+GDHuvpFlwK+z9b6EBi8=;
- b=wdtldoTlZoV75Eh/vwOu6ntnEyyO7CyWKn80N2z9imXh/mC7P1+ZSDP8gqX5x9S14Z
- eH5QBFEgv9KOjxyoRaBABxoqXZKtREBGB2IStIcySOB6nhkMGvSuit32pprYusYVEk05
- j+V8hnx4hdQrQLshfB8i5At5Q1MewMtvuICopldOxuZLKDSINmXitz/5IE2KBHd0P9+R
- t7BOZKxrf7rXYB3rlh5VRpAGsVOkVKRMODyxv2NEhgcLYpZPaoRhHHYw33HLeNGRXTKc
- Aa2lF/IwqExtb25l1NG0fOYxS2k9PbPctVytxdYnDCBd23I+MwIZDADijsZZbfm85RQI
- 36iQ==
+ (Exim 4.90_1) (envelope-from <mlewando@redhat.com>)
+ id 1tu6td-0002gc-Au
+ for grub-devel@gnu.org; Mon, 17 Mar 2025 05:36:33 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mlewando@redhat.com>)
+ id 1tu6tb-0005w0-3U
+ for grub-devel@gnu.org; Mon, 17 Mar 2025 05:36:33 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1742204184;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=ISK5qYXsUvt0sp0Pk8p69uPjbnASYRJ07GrL90Z+uVY=;
+ b=M4I1PNcYpFwX153rOg1Wfv9q0B5B2KiUVUeizJ64GTAAIQNMGqFPBwttDnautc/coc3RV9
+ auaeprX+iL/pWoCSK8Oro19YzYSymdU3Kl0+WZgpAi99EnnDvGaSr01CxS/oHXNIWYYLF9
+ Y57SeYjGY1SgZxYxg6qGdGSeWqJWAQE=
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com
+ [209.85.216.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-452-y2o0l4UlNceEd_OJJyhVqw-1; Mon, 17 Mar 2025 05:36:22 -0400
+X-MC-Unique: y2o0l4UlNceEd_OJJyhVqw-1
+X-Mimecast-MFC-AGG-ID: y2o0l4UlNceEd_OJJyhVqw_1742204181
+Received: by mail-pj1-f72.google.com with SMTP id
+ 98e67ed59e1d1-2ff69646218so5170780a91.3
+ for <grub-devel@gnu.org>; Mon, 17 Mar 2025 02:36:22 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1742103298; x=1742708098;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=RiLKKCLoSE8qpr0DCqHltOR+GDHuvpFlwK+z9b6EBi8=;
- b=nuOIlPuKcrTDSkusH5GgOtugj2iRciONxhMblaQ7GZEm8rP5IZvMk2Ab9lmnqaYanT
- GpJokBXqX2ADFWyVYVPjq7vEsD2/c0LOHJwThQZ48OWqrP5AQlAUazeLvpLRW8MossrS
- 5M8VyDAq42xupMgruT4n/loEOfi7xzIUcqaTQjCHC3R4xFUueavY37KM9P1COspS8Wli
- QKSm3TAbaTvXU8XO75c79G2EG0xiwOOlbBPMPHSvL8H9/IbZRe8Q5LtUz0bd7FGwQA66
- OM1A5VFmqO4ZIjJoMPc0/2xhNdvTmDNX/H2VhMxDY3oMQI4vkzG+jzXQwi7R3SWhrrGf
- fnXQ==
-X-Gm-Message-State: AOJu0Yy9yy+MjJb/BttYbfEvqicaISHw0Ltu8bqx6q9kf1WCjS3UpN7/
- PNA/0gNzCMPkusIgB4TgUAK+cvgTedyLk8shoV86h9M/2M+mw9FqMEC+/eifKJM9Q8ax+jmM3xE
- =
-X-Gm-Gg: ASbGnctNQvpel7vkrd2z68TsbAazHcXC50GhqJfYAjQz0ELFz37/qNV86h43sTusGD1
- 4lKsayPgL64uYy0t+4A4w9ST/cXTO5PLpky8Oa0GZTwWIBkDJCbwzcex5e1ByAvyp/O4k8IS0++
- O9MnRTSZunY9Y/AgXfSimk9Wp1nXTfIWmkCHnLkbzW8MXQlUAHe1omMKsMiVPkrw+2YW+yALQd8
- pZXxoNJPl67LorBEx39lSvWDtbllRDlIZjtc8du3fd+rd0LpJPOVYYYM7C77zICacfRE3f+IKiH
- QqYgd35+DAMMv0ICjWc3Q/jdUAMSDU8VWJv9jyJY6DZiy6Rm19w0V3Vpta3ZdaWf
-X-Google-Smtp-Source: AGHT+IE598DsnHeutCI98CXR8eE4nUg6cIvycDK3JG6gAw2M4WvPj/WofEW4T/6PYSlphpPeF9QqnA==
-X-Received: by 2002:ac8:7fd0:0:b0:475:19cc:a81a with SMTP id
- d75a77b69052e-476babce656mr199009381cf.21.1742103298567; 
- Sat, 15 Mar 2025 22:34:58 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([199.58.83.12])
- by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-476bb65e9b5sm40993821cf.37.2025.03.15.22.34.56
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 15 Mar 2025 22:34:57 -0700 (PDT)
-Date: Sun, 16 Mar 2025 00:34:52 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: "Thomas Schmitt" <scdbackup@gmx.net>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2 0/6] Various test fixes proposed by Thomas Schmitt
-Message-ID: <20250316003452.6442e95f@crass-HP-ZBook-15-G2>
-In-Reply-To: <18811325313795624465@scdbackup.webframe.org>
-References: <cover.1740988397.git.development@efficientek.com>
- <18811325313795624465@scdbackup.webframe.org>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.41; x86_64-pc-linux-gnu)
+ d=1e100.net; s=20230601; t=1742204181; x=1742808981;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=ISK5qYXsUvt0sp0Pk8p69uPjbnASYRJ07GrL90Z+uVY=;
+ b=QL3g3ZHZiAUc3M+bwqiNJ+aJa0brOXhGzu9WH22t9kw0qFgNKZTlc06hrmohpprFNM
+ 7Tb3pRuqA6poIQorujH5qX4wOZxWkCK3XD5Uc+rpUdlQOuwxux87QEjI7SIRAFpmJHBG
+ 7H/wVhmCiitrkmsMXA/eBGhghNAnd3fHVKpKhhuYLvMRyBCxPFT4sYOKK60KC54+aBPi
+ Zj/dm6y/qLSNGYrsRHF5rBJrnnfPjaW/4Qj/RKusBafeDn8Vkx32S/hfXjjjQhQ42RVW
+ wbcJ/lgcbklrK7N0wnUzVLqm5W2nLrREE6yLj8TgOQPbSrbjEi640eQxoPxSnA8VC2IG
+ trrg==
+X-Gm-Message-State: AOJu0YzjLI06MufKZdcqvFkFi82GYlwsHZQM/pKSJviER9Dq6QF7j/tJ
+ rP6dmp64X64uIGpSUEavlxJLApUPXjbYuRm1nbTf524po+//HJhyknxQy4ecLEh3VL/xQE0EL0S
+ qWsJaETJK/PKay7a2EFaiK4JuHDieibSuHO0fl0TIxDTXV17ZBO8rp+yB83VliIN7qLPQnOoSRk
+ zJvMEB0l5AlkWykSAgVnK4h1VKyh1uOK6H1w==
+X-Gm-Gg: ASbGncssqgEQKDqAtj4fHv/TZb5n6T+zia8IH4r1/u/KwQYsNex53J4w2V8JbiYMCYA
+ M6YY4I1Z9X3KFce9vO+Z+AAc//Kt5tV5NYCIXaE4fqAW5tx+6BdV1ZJcL+XEkOhl8zHDvtP8U
+X-Received: by 2002:a17:90b:568c:b0:2ff:4f04:4261 with SMTP id
+ 98e67ed59e1d1-30151d65696mr11596861a91.34.1742204181023; 
+ Mon, 17 Mar 2025 02:36:21 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFnm1xEduOSwRVmPtfDBHJrcsJOaT/NZVWqUcsOie/7MpfQhfUDFtgP5Z15QNMGx5K7rJYCABftvo9NddcXBQI=
+X-Received: by 2002:a17:90b:568c:b0:2ff:4f04:4261 with SMTP id
+ 98e67ed59e1d1-30151d65696mr11596840a91.34.1742204180561; Mon, 17 Mar 2025
+ 02:36:20 -0700 (PDT)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::832;
- envelope-from=development@efficientek.com; helo=mail-qt1-x832.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <247bdb6cb82a1f0de055985984a60f29f47af6d4.camel@z-51.de>
+ <892ee859-c01e-42c5-9404-5b1540203ad4@gmail.com>
+In-Reply-To: <892ee859-c01e-42c5-9404-5b1540203ad4@gmail.com>
+Date: Mon, 17 Mar 2025 10:36:09 +0100
+X-Gm-Features: AQ5f1JofA4Xle2vrGHb3BDsVaF8rv4_37oh39B69oLKW_40Z5ZozXzvplC2NKAk
+Message-ID: <CA+tGYp6hsed-aFYR+JK7kybCqPqQHaoB5gt2B9BF1rTPWizjbg@mail.gmail.com>
+Subject: Re: Segfault with NTFS CVE fixes
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 5qa-3r1M4SiG14k9s0w4rKesX-1RwWzpMzpIDVOGGc4_1742204181
+X-Mimecast-Originator: redhat.com
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=mlewando@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -23
+X-Spam_score: -2.4
+X-Spam_bar: --
+X-Spam_report: (-2.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.333,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.01,
+ RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -96,78 +97,185 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Marta Lewandowska via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Cc: Marta Lewandowska <mlewando@redhat.com>, Felix Zielcke <fzielcke@z-51.de>,
+ 1100470@bugs.debian.org, 1100470-forwarded@bugs.debian.org
+Content-Type: multipart/mixed; boundary="===============3664959879085869460=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVHVlLCAwNCBNYXIgMjAyNSAxMDo1NjoxNSArMDEwMAoiVGhvbWFzIFNjaG1pdHQiIDxzY2Ri
-YWNrdXBAZ214Lm5ldD4gd3JvdGU6Cgo+IEhpLAo+IAo+IFRlc3RlZC1ieTogVGhvbWFzIFNjaG1p
-dHQgPHNjZGJhY2t1cEBnbXgubmV0Pgo+IAo+IHdpdGggcmVtYWluaW5nIHVucmVsYXRlZCBwcm9i
-bGVtcy4KPiAKPiAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQo+IFRlc3QgZGV0YWlsczoKPiAKPiBUaGUgcGF0Y2gg
-c2VyaWVzIGFwcGxpZWQgYnkgImdpdCBhbSIgd2l0aG91dCBwcm9ibGVtcyB0byBhIGJyYW5jaCBj
-bG9uZWQKPiBmcm9tIGZyZXNobHkgcHVsbGVkICJtYXN0ZXIiLgo+IAo+ICAgbWFrZSBjaGVjayBU
-RVNUUz1ncnViX2NtZF9jcnlwdG9tb3VudAo+IAo+IHByb2R1Y2VzCj4gCj4gICAjIFBBU1M6ICAx
-Cj4gCj4gTm8gcmVtYWluaW5nIGZpbGVzIGZyb20gdGhhdCBydW4gYXJlIHRvIHNlZSBpbiAvIGFu
-ZCAvdG1wLgo+IER1cmluZyB0aGUgIm1ha2UgY2hlY2siIGkgY291bGQgc2VlIGZpbGVzIGFwcGVh
-ciBhbmQgdmFuaXNoIGluIC90bXAuCj4gCj4gCj4gVGhlbiBpIHJhbiB0aGUgZnVsbCAibWFrZSBj
-aGVjayIgKHdoaWNoIGxhc3RzIHJlYWxseSBsb25nIG9uIGEgNCBHSHoKPiBYZW9uIHdpdGggInRv
-cCIgcmVwb3J0aW5nIHRoZSBzeXN0ZW0gYmVpbmcgbW9zdGx5IGlkbGUpLgo+IAo+IFRoZXNlIGZh
-aWx1cmVzIGRpZCBub3QgaGFwcGVuIGluIGp1bmUgMjAyNCwgd2hlbiBpIHJhbiAibWFrZSBjaGVj
-ayI6Cj4gCj4gICBGQUlMOiBudGZzX3Rlc3QKClRoaXMgd2FzIGludHJvZHVjZWQgYnkgdGhlIHNl
-Y3VyaXR5IGZpeGVzIGFuZCB0aGVyZSdzIGEgcGF0Y2ggb24gdGhlCmxpc3QgdG8gZml4IHRoaXMu
-Cgo+ICAgRkFJTDogemZzX3Rlc3QKCkkndmUgbm90IGxvb2tlZCBpbnRvIHRoaXMsIGJ1dCBJJ20g
-c2VlaW5nIGl0IGZhaWwgdG9vLgoKPiAKPiBPdGhlciBmYWlsdXJlcyB3aGljaCBpIGFscmVhZHkg
-aGFkIGluIDIwMjQgYXJlOgo+IAo+ICAgRkFJTDogaGZzX3Rlc3QKClRoaXMgc2hvdWxkIGZhaWwg
-b24gYW55dGhpbmcgYnV0IG5vdyBhbmNpZW50IGRlYmlhbiBzeXN0ZW1zLiBUaGlzIGlzCmR1ZSB0
-byB0aGUgcGFja2FnZSBoYXZpbmcgYSBjdXN0b20gcGF0Y2ggdGhhdCBhZGRlZCBmdW5jdGlvbmFs
-aXR5IGFuZApub3cgZG9lc24ndCwgSUlSQy4KCj4gICBGQUlMOiBsdWtzMV90ZXN0Cj4gICBGQUlM
-OiBsdWtzMl90ZXN0CgpUaGVzZSBzaG91bGQgbm90IGJlIGZhaWxpbmcuCgo+ICAgRkFJTDogZ3J1
-Yl9mdW5jX3Rlc3QKClRoaXMgaXMgZXhwZWN0ZWQsIGFuZCB3aWxsIGJlIGZvciB0aGUgZm9yZXNl
-ZWFibGUgZnV0dXJlLCB1bmZvcnR1bmF0ZWx5LgoKR2xlbm4KCj4gCj4gU29tZSB0ZXN0cyB3aGlj
-aCBmYWlsZWQgaW4gMjAyNCBidXQgZG9uJ3QgYW55IG1vcmU6Cj4gICBQQVNTOiBlcm9mc190ZXN0
-Cj4gICBQQVNTOiBleGZhdF90ZXN0Cj4gCj4gKE15IG1haWwgaW4ganVuZSAyMDI0IHdpdGggdGhl
-IGxpc3Qgb2YgdGVzdCBmYWlsdXJlcyB3YXMKPiAgRGF0ZTogVGh1LCAyMCBKdW4gMjAyNCAyMjow
-NTowMiArMDIwMAo+ICBNZXNzYWdlLUlkOiA8MjAyNDA2MjAyMDA1MDQuNDY2NjgzLTEtc2NkYmFj
-a3VwQGdteC5uZXQ+Cj4gUmVncmV0dGFibHkgaHR0cDovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9s
-aXN0aW5mby9ncnViLWRldmVsIGRvZXMgbm90Cj4gd29yayBmb3IgbWUgdG9kYXkuIFNvIGkgY2Fu
-bm90IGdpdmUgYSBsaW5rIGludG8gdGhlIGFyY2hpdmUuKQo+IAo+IEZpbGVzIHdoaWNoIHJlbWFp
-bmVkIGluIC90bXA6Cj4gCj4gICBncnViLWZzLXRlc3Rlci4yMDI1MDMwNDEwMDI0NDg4MDMyOTMx
-MC5udGZzLkpyVwo+ICAgZ3J1Yi1mcy10ZXN0ZXIuMjAyNTAzMDQxMDA3MzI4MDg2Mjc0NDUudmZh
-dDEyLkFLaQo+ICAgZ3J1Yi1mcy10ZXN0ZXIuMjAyNTAzMDQxMDIxMTE3NTM5NDYwNDMuemZzX3pz
-dGQuSGVJCj4gICBncnViLWZzLXRlc3Rlci4yMDI1MDMwNDEwMjEzMjU2MDM2MjkzNy5sdWtzMS5z
-ekgKPiAgIGdydWItZnMtdGVzdGVyLjIwMjUwMzA0MTAyMTQwMTI2Nzc2ODE4Lmx1a3MyLmVUVgo+
-ICAgdG1wLjN0NEFHY2tzVTgKPiAgIHRtcC41Y2g4UXhaVDZwCj4gICB0bXAuNm1zTHlhcUx1cQo+
-ICAgdG1wLkNlRlJxbUNObGYKPiAgIHRtcC5tNjBsN04wd3VqCj4gCj4gdG1wLkNlRlJxbUNObGYg
-bG9va3MgbGlrZSBhIEdSVUIgY29uZmlndXJhdGlvbi4KPiB0bXAubTYwbDdOMHd1aiBsb29rcyBs
-aWtlIHRoZSByZXN1bHQgb2YgR1JVQidzICJscyIgY29tbWFuZCwgcG9zc2libHkKPiB3aXRoIGEg
-Z3J1Yi1ta3Jlc2N1ZSBJU08gaW4gKGNkMCkuCj4gVGhlIGNvbnRlbnRzIG9mIHRoZSBvdGhlcnMg
-Z2l2ZSBtZSBubyBjbHVlLgo+IAo+IAo+IC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KPiAKPiBJIGFsc28gcmV2aWV3
-ZWQgdGhlIHBhdGNoZXMuCj4gKEdpdmUgbWUgYSBub3RlIGlmIGkgc2hhbGwgYWRkIHRoZSB0YWdz
-IGJ5IHNpbmdsZSBtYWlscyB0byB0aGUgcGF0Y2gKPiBtYWlscy4pCj4gCj4gCj4gPiBbUEFUQ0gg
-djIgMS82XSB0ZXN0cy91dGlsL2dydWItc2hlbGwtbHVrcy10ZXN0ZXI6IEFkZCBtaXNzaW5nIGxp
-bmUKPiA+ICAgIHRvIGNyZWF0ZSBSRVQgdmFyaWFibGUgaW4gY2xlYW51cAo+IAo+IFJldmlld2Vk
-LWJ5OiBUaG9tYXMgU2NobWl0dCA8c2NkYmFja3VwQGdteC5uZXQ+Cj4gCj4gCj4gPiBbUEFUQ0gg
-djIgMi82XSB0ZXN0czogQ2xlYW51cCBnZW5lcmF0ZWQgZmlsZXMgb24gZXhwZWN0ZWQgZmFpbHVy
-ZQo+ID4gICAgaW4gZ3J1Yl9jbWRfY3J5cHRvbW91bnQKPiAKPiBSZXZpZXdlZC1ieTogVGhvbWFz
-IFNjaG1pdHQgPHNjZGJhY2t1cEBnbXgubmV0Pgo+IChEZWVwbHkgaW1wcmVzc2VkIGJ5IHRoZSAi
-c2V0IC0tIiBnZXN0dXJlKQo+IAo+IAo+ID4gW1BBVENIIHYyIDMvNl0gdGVzdHMvZ3J1Yl9jbWRf
-Y3J5cHRvbW91bnQ6IENsZWFudXAgdGhlIGNyeXB0c2V0dXAKPiA+ICAgIHNjcmlwdCB1bmxlc3Mg
-ZGVidWcgaXMgZW5hYmxlZAo+IAo+IFJldmlld2VkLWJ5OiBUaG9tYXMgU2NobWl0dCA8c2NkYmFj
-a3VwQGdteC5uZXQ+Cj4gCj4gCj4gPiBbUEFUQ0ggdjIgNC82XSB0ZXN0cy9ncnViX2NtZF9jcnlw
-dG9tb3VudDogRGVmYXVsdCBUTVBESVIgdG8gL3RtcAo+IAo+IFJldmlld2VkLWJ5OiBUaG9tYXMg
-U2NobWl0dCA8c2NkYmFja3VwQGdteC5uZXQ+Cj4gCj4gCj4gPiBbUEFUQ0ggdjIgNS82XSB0ZXN0
-cy9ncnViX2NtZF9jcnlwdG9tb3VudDogUmVtb3ZlIHRlbXBvcmFyeQo+ID4gICAgZGlyZWN0b3Jp
-ZXMgaWYgc3VjY2Vzc2Z1bCBhbmQgZGVidWcgaXMgbm90IG9uCj4gCj4gU2lnbmVkLW9mZi1ieTog
-VGhvbWFzIFNjaG1pdHQgPHNjZGJhY2t1cEBnbXgubmV0Pgo+IAo+IAo+ID4gW1BBVENIIHYyIDYv
-Nl0gdGVzdHMvdXRpbC9ncnViLXNoZWxsOiBSZW1vdmUgdGhlIHdvcmsgZGlyZWN0b3J5IG9uCj4g
-PiAgICBzdWNjZXNzZnVsIHJ1biBhbmQgZGVidWcgaXMgbm90IG9uCj4gCj4gKEFscmVhZHkgY29u
-dGFpbnMgU2lnbmVkLW9mZi1ieTogVGhvbWFzIFNjaG1pdHQgPHNjZGJhY2t1cEBnbXgubmV0PiAp
-Cj4gCj4gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLQo+IAo+IEhhdmUgYSBuaWNlIGRheSA6KQo+IAo+IFRob21hcwo+
-IAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1k
-ZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9y
-Zy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+--===============3664959879085869460==
+Content-Type: multipart/alternative; boundary="0000000000004f23f606308685fc"
+
+--0000000000004f23f606308685fc
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+You're not the only ones who have bugs reported... we're got one and Arch
+as well. I sent this email to the list a week ago; I don't know where it
+got lost...
+
+---
+Hi,
+
+This patch also fixes an issue introduced by the original patch involving
+dual booting: grub-mount seg faults when trying to mount an ntfs volume,
+e.g., when grub-mkconfig is run. There are bugs for this on fedora [1] and
+arch [2], so further review of this patch is really appreciated!
+
+thanks!
+marta
+
+[1] https://bugzilla.redhat.com/show_bug.cgi?id=3D2350327
+[2]
+https://gitlab.archlinux.org/archlinux/packaging/packages/grub/-/issues/11
+
+
+On Sat, Mar 15, 2025 at 3:14=E2=80=AFPM Eric Valette <eric.valette@gmail.co=
+m> wrote:
+
+> On 15/03/2025 08:54, Felix Zielcke wrote:
+> > Hi,
+> >
+> > on Debian we got a bug report with a segfault in grub-mount when we
+> > added the CVE fixes to it:
+> >
+> > https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D1100470
+> >
+> > It crashes on all 3 Windows NTFS Partitions with this:
+> >
+> > Program received signal SIGSEGV, Segmentation fault.
+> > Download failed: Invalid argument.  Continuing without source file
+> > ./obj/grub-pc/../../grub-core/fs/ntfs.c.
+> > 0x000055555557de34 in find_attr (at=3Dat@entry=3D0x555555694ea0,
+> >       attr=3Dattr@entry=3D128 '\200') at ../../grub-core/fs/ntfs.c:390
+> > warning: 390    ../../grub-core/fs/ntfs.c: No such file or directory
+> >
+> > Line 390 is the same AFAICS on upstream grub.git and Debian packaging:
+> >
+> > while (at->attr_cur < mft_end && *at->attr_cur !=3D 0xFF)
+> >
+> > I don't know what is special on their NTFS partitions. I can't
+> > reproduce this with my own dual-boot system.
+> >
+> Just for the record :
+>
+>      1) NTFS fs have been created using W10 or W11 tools,
+>
+>      2) I did run from windows cmd line  chkdsk /r /x /f on one of the
+> three NTFS fs triggering the problem,
+>
+>      3) no error found
+>
+>      4) But it still segfault,
+>
+> --
+> Eric Valette
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--0000000000004f23f606308685fc
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr">You&#39;re not the only ones who have bug=
+s reported... we&#39;re got one and Arch as well. I sent this email to the =
+list a week ago; I don&#39;t know where it got lost...<div><br></div><div>-=
+--</div><div>Hi,</div><div><br></div><div>This patch also fixes=20
+an issue introduced by the original patch involving dual booting:=20
+grub-mount seg faults when trying to mount an ntfs volume, e.g., when=20
+grub-mkconfig is run. There are bugs for this on fedora [1] and arch=20
+[2], so further review of this patch is really appreciated!</div><div><br><=
+/div><div>thanks!</div><div>marta <br></div><div><br></div><div>[1] <a href=
+=3D"https://bugzilla.redhat.com/show_bug.cgi?id=3D2350327" target=3D"_blank=
+">https://bugzilla.redhat.com/show_bug.cgi?id=3D2350327</a></div><div>[2] <=
+a href=3D"https://gitlab.archlinux.org/archlinux/packaging/packages/grub/-/=
+issues/11" target=3D"_blank">https://gitlab.archlinux.org/archlinux/packagi=
+ng/packages/grub/-/issues/11</a></div></div><br></div><br><div class=3D"gma=
+il_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Sa=
+t, Mar 15, 2025 at 3:14=E2=80=AFPM Eric Valette &lt;<a href=3D"mailto:eric.=
+valette@gmail.com">eric.valette@gmail.com</a>&gt; wrote:<br></div><blockquo=
+te class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px =
+solid rgb(204,204,204);padding-left:1ex">On 15/03/2025 08:54, Felix Zielcke=
+ wrote:<br>
+&gt; Hi,<br>
+&gt;<br>
+&gt; on Debian we got a bug report with a segfault in grub-mount when we<br=
+>
+&gt; added the CVE fixes to it:<br>
+&gt;<br>
+&gt; <a href=3D"https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D1100470=
+" rel=3D"noreferrer" target=3D"_blank">https://bugs.debian.org/cgi-bin/bugr=
+eport.cgi?bug=3D1100470</a><br>
+&gt;<br>
+&gt; It crashes on all 3 Windows NTFS Partitions with this:<br>
+&gt;<br>
+&gt; Program received signal SIGSEGV, Segmentation fault.<br>
+&gt; Download failed: Invalid argument.=C2=A0 Continuing without source fil=
+e<br>
+&gt; ./obj/grub-pc/../../grub-core/fs/ntfs.c.<br>
+&gt; 0x000055555557de34 in find_attr (at=3Dat@entry=3D0x555555694ea0,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0attr=3Dattr@entry=3D128 &#39;\200&#39;) at .=
+./../grub-core/fs/ntfs.c:390<br>
+&gt; warning: 390=C2=A0 =C2=A0 ../../grub-core/fs/ntfs.c: No such file or d=
+irectory<br>
+&gt;<br>
+&gt; Line 390 is the same AFAICS on upstream grub.git and Debian packaging:=
+<br>
+&gt;<br>
+&gt; while (at-&gt;attr_cur &lt; mft_end &amp;&amp; *at-&gt;attr_cur !=3D 0=
+xFF)<br>
+&gt;<br>
+&gt; I don&#39;t know what is special on their NTFS partitions. I can&#39;t=
+<br>
+&gt; reproduce this with my own dual-boot system.<br>
+&gt;<br>
+Just for the record :<br>
+<br>
+=C2=A0=C2=A0=C2=A0=C2=A0 1) NTFS fs have been created using W10 or W11 tool=
+s,<br>
+<br>
+=C2=A0=C2=A0=C2=A0=C2=A0 2) I did run from windows cmd line=C2=A0 chkdsk /r=
+ /x /f on one of the <br>
+three NTFS fs triggering the problem,<br>
+<br>
+=C2=A0=C2=A0=C2=A0=C2=A0 3) no error found<br>
+<br>
+=C2=A0=C2=A0=C2=A0=C2=A0 4) But it still segfault,<br>
+<br>
+-- <br>
+Eric Valette<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div>
+
+--0000000000004f23f606308685fc--
+
+
+
+--===============3664959879085869460==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============3664959879085869460==--
+
+
