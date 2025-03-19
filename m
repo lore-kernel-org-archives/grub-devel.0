@@ -4,79 +4,82 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id BCDACC282EC
-	for <grub-devel@archiver.kernel.org>; Tue, 18 Mar 2025 14:23:36 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id CB286C35FFA
+	for <grub-devel@archiver.kernel.org>; Wed, 19 Mar 2025 08:44:43 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tuXqb-0003SM-1p; Tue, 18 Mar 2025 10:23:14 -0400
+	id 1tup2C-0000C7-9F; Wed, 19 Mar 2025 04:44:20 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1tuXqT-0003Mv-BS
- for grub-devel@gnu.org; Tue, 18 Mar 2025 10:23:05 -0400
-Received: from mail-ed1-x52e.google.com ([2a00:1450:4864:20::52e])
+ (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1tup29-0000BS-Mb
+ for grub-devel@gnu.org; Wed, 19 Mar 2025 04:44:17 -0400
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1tuXqQ-0000bu-2G
- for grub-devel@gnu.org; Tue, 18 Mar 2025 10:23:04 -0400
-Received: by mail-ed1-x52e.google.com with SMTP id
- 4fb4d7f45d1cf-5dc89df7eccso9468845a12.3
- for <grub-devel@gnu.org>; Tue, 18 Mar 2025 07:23:01 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1tup22-0006K5-S5
+ for grub-devel@gnu.org; Wed, 19 Mar 2025 04:44:17 -0400
+Received: by mail-wm1-x32d.google.com with SMTP id
+ 5b1f17b1804b1-43cf3192f3bso45008025e9.1
+ for <grub-devel@gnu.org>; Wed, 19 Mar 2025 01:44:08 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1742307779; x=1742912579; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=O2WeD7+sMmLkVBiG1B7q84oF/WERX5wKOgQ6Rl/IIy0=;
- b=KLuTAy0S1JzUY5CdD7EE6Ak3UTj8KmRnrF5sFuqKNHfLGDGahbGYKTaK7AWNCjCymi
- d/eLWxcr68ArZX0l4JG4EAQzB2LN0JN1jSoVHHxIFMz99L5IDuxKUCv1fQR2OqacIGGe
- 3zBPMYGo2GsWO3vQeOUcHQCpHjnlLVCVTfCIY953kBJHF7mWS/B6wmCnFfthFwor4R8k
- 4mTXCsRPritJPZyUVy+6ZQWOALaZQAYnxKMgWXeewxtIuA2h3Al4l/qhchBJ146BGTba
- CRXWFZwjwYSH7MWNREpnLZlZrfMHXJohH+G9QWMalP84DDxGa9KOxEXmwspeQn1Hfvnn
- Cglw==
+ d=suse.com; s=google; t=1742373847; x=1742978647; darn=gnu.org;
+ h=in-reply-to:content-disposition:mime-version:references:message-id
+ :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to;
+ bh=XTfNCIeC2dpeF5/4zzuXRDUCbob2WDthHGnXtT/MqKk=;
+ b=CAWp0wSu0EAg6aZBnq3jH6M4zgkGjQ3k5vVgDC9z5OIhZcFbvr75e8yFKxnZ+aklel
+ QjYjLGuyvrOJfTVicM1QgVyTHrkrxh7kNd6PK4yHCTziBMQGn8bTXEurCxiGCLKhuh4O
+ g09XmmVP5YU29TeuugSrV8uvYwvXvhV5BnFC5Uqwud8/R6N92lDkxKiok7LI0J7YeM2r
+ cCacpsC8czrXWj3gjbkYLJhjhzqZ2rrK6KzLeh5EufaJOY/X5PQbp5AfLu9Vvosn1/4L
+ DCgksXPMCf8DxqVTiPHgTIaCSJIP5fZwsGRaOKYZDTeDMnvoQUFXtj7VtDXyM2OsI05i
+ K8nw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1742307779; x=1742912579;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=O2WeD7+sMmLkVBiG1B7q84oF/WERX5wKOgQ6Rl/IIy0=;
- b=O+zzMnuuRlKAwLViUkupUtYju7FnfJJCw75B6A6QVcL87raEk85diTIylcd5g2TDOA
- Y1f/n1RkEl83tJrVdbW49vSOZRLgbCndjR94gZyzP8fa/gIo5/E89H/Z4DnPqj0NMQ11
- 2dCQa+HVNacRYtyIB2nKdIe9DfcPU6LD46/s6rogsUNCgcmxYSet2VsA4wgRj0GwQopY
- yKY+PKtA0gk3RJuy2739lsJADt5XK5oEPQcCwiJcBjDbZHF4Lc0LM2aB0PgJj5xi3iVy
- 7M7wCp5rJmD1QrPgourNvbO8dWg+UKqHA5UpYkJ9Nq6IqmE14R6wWfmFE0svDFcfwTJt
- q7Nw==
-X-Gm-Message-State: AOJu0YycIKZnPinl/6lavtdBMHhyTLbHmcAdGehWYSddNH63jEXn2Ww4
- rBl5zVvR7OBo102nY6sKAsd4ykTNQwGIzLh4OUyOph8kPezJupnHdvT50dLeQvoIiTYr4ZEw0Pe
- NYAToI98EJPTkTiEwZIVHxKPQUEvBzQ==
-X-Gm-Gg: ASbGnctQJMUK/I8ACm4+NJzf5FR2TNzMTigfp2VorXbOb02/9r9o+thQt45gUg7RoB0
- YATWnj5RM1sa3HDBQ+bQhJZOAvd5rH8at99PA4kjZBLyyAhG8emrIo44S6eBVGbiHr8pIr1fOFO
- 0RelcEBskDz/GokLwXSLvp7Rwm6g==
-X-Google-Smtp-Source: AGHT+IFoPI22Ws7FqFw8M39hPF8T4iRcB+SdnYQEvKz9Eb68G/LdLupec76R4XcSiw54ooPD1UxCveTlcbxQlKcRcAk=
-X-Received: by 2002:a17:907:6ea9:b0:ac1:e759:fbf2 with SMTP id
- a640c23a62f3a-ac330105cb1mr1775516066b.7.1742307779027; Tue, 18 Mar 2025
- 07:22:59 -0700 (PDT)
+ d=1e100.net; s=20230601; t=1742373847; x=1742978647;
+ h=in-reply-to:content-disposition:mime-version:references:message-id
+ :subject:cc:to:from:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=XTfNCIeC2dpeF5/4zzuXRDUCbob2WDthHGnXtT/MqKk=;
+ b=seoQxiDIvTMGbysWp7cPW9oYziP64drXUU+I9gGTMlZlYYiM6d22RlzPgyjIts6p0B
+ iCH2XKe4XEDajo/Pcv1vStJDK1F0xnomYS8uMMA/E4QcM2VGBlqbwGDNrTi5qV0GbKQ9
+ Ne82xUrZo+d/zFvsFSnUS3qh8v6AFkp1H0cKdxzAjOcsUsXDuk/3mCuO4g6nftBXc+do
+ aDuhgrW3pzEddWh0655wHRQJiTXUrV3I3p+zEbBOjrbmBoWtkHRWOdAAd8zGhocAGaVk
+ gxzczmy+jVOJpgfR8+VLUkdLXB+ZEpzDtmzOdY0x9UTSfuZiHj+9nTYlOUvV5hW6FZhg
+ 0k9g==
+X-Gm-Message-State: AOJu0YzFFtfxG7Q4yzRIpiMjfHfuruNaSv7LAAFgKztb572yBTbFU38h
+ Y0aHk5g0+jjpss+P0b9e9xMW5OOmEJd7W6p4zDB+TxlaBquT4jYZ2v+NzgcW82U=
+X-Gm-Gg: ASbGncshHFK72S9CFlasO3wtHpmkB1Jqrce242cRcvMJtsl8lNJlivyFSZO6+LLIPfW
+ zStjMgKeqUzdW0yJP165+Y0gd4Tcqq4yPdLGHSt4SWvcmzk577z/pZIK/WAEDrrKEQefGJWNa3V
+ mD0IgNgRObCGfqJXc5Bd6bHjt51j5bDhl1LdoDXxYBPZTvHWzIiQzBd450tn5spuCPUBvjJHKmR
+ b20liDyLfzIMUnvwrAU5Ay8glIwpBy48+JkAjQ/ODE3ag22oOJOBnxXwsfQy0oRMc4hEfN4z24I
+ 5hRVknT/32hIkkYKrHZb6qEPs++XN2ZCA5V6rBpO1yX+mndUaJg2BXq24pqBxNUgovw5zDWVbCd
+ v
+X-Google-Smtp-Source: AGHT+IEeFDnoXa+V+ydqKkPuHj/VSMK0z/tRl74p8m5YUPMOIwUFUKAjIpYzpu+jrv7H30I2c0PcuA==
+X-Received: by 2002:a05:600c:4f86:b0:43c:f81d:f with SMTP id
+ 5b1f17b1804b1-43d4378b705mr11544435e9.8.1742373846710; 
+ Wed, 19 Mar 2025 01:44:06 -0700 (PDT)
+Received: from GaryLaptop (111-240-141-182.dynamic-ip.hinet.net.
+ [111.240.141.182]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-43d43f84f9bsm12021785e9.33.2025.03.19.01.44.03
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 19 Mar 2025 01:44:06 -0700 (PDT)
+Date: Wed, 19 Mar 2025 16:43:58 +0800
+To: Glenn Washburn <development@efficientek.com>
+Subject: Re: [PATCH v3 09/10] tests/tpm2_key_protector_test: Amend the NV
+ index mode test
+Message-ID: <suaxvte4vrep5nduh3eiv5liggmnmgpbeaxj7j4k6vklr2et3d@gb5bk3t6iamq>
+References: <20250113030713.2119-1-glin@suse.com>
+ <20250113030713.2119-10-glin@suse.com>
+ <20250315034514.7b4b3e25@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
-References: <20250228130739.84606-2-b@horn.uk>
- <CAEaD8JOed3Sr2_MQAhnoWkHLFao-y8UyVBc8WK-WzA1F8Kvpaw@mail.gmail.com>
- <84ec51e6-1bf8-4658-8c40-50d54951af47@horn.uk>
- <CA+04=DaTj5yZ9wD7HY1ac6wtGDobjys1UwLVS9-cmvW3M1QR8A@mail.gmail.com>
-In-Reply-To: <CA+04=DaTj5yZ9wD7HY1ac6wtGDobjys1UwLVS9-cmvW3M1QR8A@mail.gmail.com>
-From: Andrew Hamilton <adhamilt@gmail.com>
-Date: Tue, 18 Mar 2025 09:22:46 -0500
-X-Gm-Features: AQ5f1JqnX8-EZtnD8JWa8qPHfAguKjcCKtvaJblOimJroN5laRLf93vKcv5fFk4
-Message-ID: <CA+04=DY_9fPM_qxxK=fu9eFQvJG-wniLBB7A6Z_XbaNxBjSWdg@mail.gmail.com>
-Subject: Re: [PATCH] fs/ntfs: Check at->attr_cur after calling next_attribute()
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: phcoder@gmail.com
-Received-SPF: pass client-ip=2a00:1450:4864:20::52e;
- envelope-from=adhamilt@gmail.com; helo=mail-ed1-x52e.google.com
+Content-Disposition: inline
+In-Reply-To: <20250315034514.7b4b3e25@crass-HP-ZBook-15-G2>
+Received-SPF: pass client-ip=2a00:1450:4864:20::32d;
+ envelope-from=glin@suse.com; helo=mail-wm1-x32d.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -90,316 +93,160 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Gary Lin via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============8411998412758177501=="
+Cc: Gary Lin <glin@suse.com>, Gary Lin via Grub-devel <grub-devel@gnu.org>,
+ Daniel Kiper <daniel.kiper@oracle.com>, mchang@suse.com,
+ patrick.colp@oracle.com, Stefan Berger <stefanb@linux.ibm.com>,
+ jejb@linux.ibm.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============8411998412758177501==
-Content-Type: multipart/alternative; boundary="00000000000042308206309ea441"
-
---00000000000042308206309ea441
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Unless someone else is already working on this, I started working on a
-patch for this as well as fixes to correct the NTFS Grub test failures -
-I=E2=80=99ll hopefully submit something for review in a few days.
-
-Once it is available - any additional testing that can be done would be
-appreciated.
-
-Thanks,
-Andrew
-
-On Mon, Mar 17, 2025 at 7:47=E2=80=AFAM Andrew Hamilton <adhamilt@gmail.com=
-> wrote:
-
-> For some fuzzers I=E2=80=99m working on, l happened to run into the same =
-issue
-> this patch is addressing and used a fix similar to what Vladimir suggeste=
-d
-> (keeping mft_end check and adding attr_cur !=3D NULL check). This fixes t=
-he
-> issue for me in my fuzzer so far.
->
-> Thanks,
-> Andrew
->
-> On Fri, Feb 28, 2025 at 7:12=E2=80=AFPM B Horn <b@horn.uk> wrote:
->
->>
->> On 28/02/2025 22:17, Vladimir 'phcoder' Serbinenko wrote:
->> > Why do you remove boundary check? Maybe it's better to add the second
->> > boundary check from below
->>
->> The issue stems from my original patches being rebased over `fs/ntfs:
->> Fix out-of-bounds read`, with both my patches and that commit fixing the
->> same fuzzed NTFS issue in the while-loop. I felt it was better to get it
->> to known good state as I verified my original patches against quite a
->> few NTFS volumes including several that caused the original OOB reads.
->>
->> Keeping the mft_end checks doesn't hurt after adding the attr_cur check
->> back in, just not much point as at->end should always be the same value.
->>
->> >
->> > Le ven. 28 f=C3=A9vr. 2025, 16:11, B Horn <b@horn.uk <mailto:b@horn.uk=
->> a
->> > =C3=A9crit :
->> >
->> >     On some NTFS volumes GRUB would enter an infinite loop when
->> >     next_attribute() returned NULL, which can happen in normal cases
->> when
->> >     the end of the attribute list is reached.
->> >     This would trigger a NULL deref, but as the null page is mapped on
->> the
->> >     majority of firmware, an infinite loop would occur as the while lo=
-op
->> >     didn't make any progress.
->> >
->> >     Fixing this by verifying the value of at->attr_cur on the next
->> iteration
->> >     of the loop, after it has been set to the result of
->> next_attribute().
->> >     Also removing the redundant check against mft_end as the
->> >     next_attribute() should handle that now.
->> >     A pointer to the end of the buffer is stored in at->end, which is
->> >     initialized the same way as mft_end was.
->> >
->> >     Fixes: https://savannah.gnu.org/bugs/index.php?66855 <https://
->> >     savannah.gnu.org/bugs/index.php?66855>
->> >
->> >     Reported-by: Andreas Klauer <andreas.klauer@metamorpher.de
->> >     <mailto:andreas.klauer@metamorpher.de>>
->> >     Signed-off-by: B Horn <b@horn.uk <mailto:b@horn.uk>>
->> >     ---
->> >       grub-core/fs/ntfs.c | 5 +----
->> >       1 file changed, 1 insertion(+), 4 deletions(-)
->> >
->> >     diff --git a/grub-core/fs/ntfs.c b/grub-core/fs/ntfs.c
->> >     index 960833a34..77531e627 100644
->> >     --- a/grub-core/fs/ntfs.c
->> >     +++ b/grub-core/fs/ntfs.c
->> >     @@ -311,8 +311,6 @@ free_attr (struct grub_ntfs_attr *at)
->> >       static grub_uint8_t *
->> >       find_attr (struct grub_ntfs_attr *at, grub_uint8_t attr)
->> >       {
->> >     -  grub_uint8_t *mft_end;
->> >     -
->> >         if (at->flags & GRUB_NTFS_AF_ALST)
->> >           {
->> >           retry:
->> >     @@ -386,8 +384,7 @@ find_attr (struct grub_ntfs_attr *at,
->> >     grub_uint8_t attr)
->> >             return NULL;
->> >           }
->> >         at->attr_cur =3D at->attr_nxt;
->> >     -  mft_end =3D at->mft->buf + (at->mft->data->mft_size <<
->> >     GRUB_NTFS_BLK_SHR);
->> >     -  while (at->attr_cur < mft_end && *at->attr_cur !=3D 0xFF)
->> >     +  while (at->attr_cur && *at->attr_cur !=3D 0xFF)
->> >           {
->> >             at->attr_nxt =3D next_attribute (at->attr_cur, at->end);
->> >             if (*at->attr_cur =3D=3D GRUB_NTFS_AT_ATTRIBUTE_LIST)
->> >     --
->> >     2.48.1
->> >
->> >
->> >     _______________________________________________
->> >     Grub-devel mailing list
->> >     Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
->> >     https://lists.gnu.org/mailman/listinfo/grub-devel <https://
->> >     lists.gnu.org/mailman/listinfo/grub-devel>
->> >
->> >
->> > _______________________________________________
->> > Grub-devel mailing list
->> > Grub-devel@gnu.org
->> > https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
-
---00000000000042308206309ea441
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">Unless someone else is already working on this, I started=
- working on a patch for this as well as fixes to correct the NTFS Grub test=
- failures - I=E2=80=99ll hopefully submit something for review in a few day=
-s.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Once it is available =
-- any additional testing that can be done would be appreciated.</div><div d=
-ir=3D"auto"><br></div><div dir=3D"auto">Thanks,</div><div dir=3D"auto">Andr=
-ew=C2=A0</div><div><br><div class=3D"gmail_quote gmail_quote_container"><di=
-v dir=3D"ltr" class=3D"gmail_attr">On Mon, Mar 17, 2025 at 7:47=E2=80=AFAM =
-Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmail.com">adhamilt@gmail.co=
-m</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin=
-:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><div dir=3D"auto">=
-For some fuzzers I=E2=80=99m working on, l happened to run into the same is=
-sue this patch is addressing and used a fix similar to what Vladimir sugges=
-ted (keeping mft_end check and adding attr_cur !=3D NULL check). This fixes=
- the issue for me in my fuzzer so far.</div><div dir=3D"auto"><br></div><di=
-v dir=3D"auto">Thanks,</div><div dir=3D"auto">Andrew=C2=A0</div><div><br><d=
-iv class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">On Fri, Feb =
-28, 2025 at 7:12=E2=80=AFPM B Horn &lt;<a href=3D"mailto:b@horn.uk" target=
-=3D"_blank">b@horn.uk</a>&gt; wrote:<br></div><blockquote class=3D"gmail_qu=
-ote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex=
-"><br>
-On 28/02/2025 22:17, Vladimir &#39;phcoder&#39; Serbinenko wrote:<br>
-&gt; Why do you remove boundary check? Maybe it&#39;s better to add the sec=
-ond <br>
-&gt; boundary check from below<br>
-<br>
-The issue stems from my original patches being rebased over `fs/ntfs: <br>
-Fix out-of-bounds read`, with both my patches and that commit fixing the <b=
-r>
-same fuzzed NTFS issue in the while-loop. I felt it was better to get it <b=
-r>
-to known good state as I verified my original patches against quite a <br>
-few NTFS volumes including several that caused the original OOB reads.<br>
-<br>
-Keeping the mft_end checks doesn&#39;t hurt after adding the attr_cur check=
- <br>
-back in, just not much point as at-&gt;end should always be the same value.=
-<br>
-<br>
-&gt; <br>
-&gt; Le ven. 28 f=C3=A9vr. 2025, 16:11, B Horn &lt;<a href=3D"mailto:b@horn=
-.uk" target=3D"_blank">b@horn.uk</a> &lt;mailto:<a href=3D"mailto:b@horn.uk=
-" target=3D"_blank">b@horn.uk</a>&gt;&gt; a <br>
-&gt; =C3=A9crit=C2=A0:<br>
-&gt; <br>
-&gt;=C2=A0 =C2=A0 =C2=A0On some NTFS volumes GRUB would enter an infinite l=
-oop when<br>
-&gt;=C2=A0 =C2=A0 =C2=A0next_attribute() returned NULL, which can happen in=
- normal cases when<br>
-&gt;=C2=A0 =C2=A0 =C2=A0the end of the attribute list is reached.<br>
-&gt;=C2=A0 =C2=A0 =C2=A0This would trigger a NULL deref, but as the null pa=
-ge is mapped on the<br>
-&gt;=C2=A0 =C2=A0 =C2=A0majority of firmware, an infinite loop would occur =
-as the while loop<br>
-&gt;=C2=A0 =C2=A0 =C2=A0didn&#39;t make any progress.<br>
-&gt; <br>
-&gt;=C2=A0 =C2=A0 =C2=A0Fixing this by verifying the value of at-&gt;attr_c=
-ur on the next iteration<br>
-&gt;=C2=A0 =C2=A0 =C2=A0of the loop, after it has been set to the result of=
- next_attribute().<br>
-&gt;=C2=A0 =C2=A0 =C2=A0Also removing the redundant check against mft_end a=
-s the<br>
-&gt;=C2=A0 =C2=A0 =C2=A0next_attribute() should handle that now.<br>
-&gt;=C2=A0 =C2=A0 =C2=A0A pointer to the end of the buffer is stored in at-=
-&gt;end, which is<br>
-&gt;=C2=A0 =C2=A0 =C2=A0initialized the same way as mft_end was.<br>
-&gt; <br>
-&gt;=C2=A0 =C2=A0 =C2=A0Fixes: <a href=3D"https://savannah.gnu.org/bugs/ind=
-ex.php?66855" rel=3D"noreferrer" target=3D"_blank">https://savannah.gnu.org=
-/bugs/index.php?66855</a> &lt;https://<br>
-&gt;=C2=A0 =C2=A0 =C2=A0<a href=3D"http://savannah.gnu.org/bugs/index.php?6=
-6855" rel=3D"noreferrer" target=3D"_blank">savannah.gnu.org/bugs/index.php?=
-66855</a>&gt;<br>
-&gt; <br>
-&gt;=C2=A0 =C2=A0 =C2=A0Reported-by: Andreas Klauer &lt;<a href=3D"mailto:a=
-ndreas.klauer@metamorpher.de" target=3D"_blank">andreas.klauer@metamorpher.=
-de</a><br>
-&gt;=C2=A0 =C2=A0 =C2=A0&lt;mailto:<a href=3D"mailto:andreas.klauer@metamor=
-pher.de" target=3D"_blank">andreas.klauer@metamorpher.de</a>&gt;&gt;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0Signed-off-by: B Horn &lt;<a href=3D"mailto:b@horn.=
-uk" target=3D"_blank">b@horn.uk</a> &lt;mailto:<a href=3D"mailto:b@horn.uk"=
- target=3D"_blank">b@horn.uk</a>&gt;&gt;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0---<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0grub-core/fs/ntfs.c | 5 +----<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A01 file changed, 1 insertion(+), 4 deletions(=
--)<br>
-&gt; <br>
-&gt;=C2=A0 =C2=A0 =C2=A0diff --git a/grub-core/fs/ntfs.c b/grub-core/fs/ntf=
-s.c<br>
-&gt;=C2=A0 =C2=A0 =C2=A0index 960833a34..77531e627 100644<br>
-&gt;=C2=A0 =C2=A0 =C2=A0--- a/grub-core/fs/ntfs.c<br>
-&gt;=C2=A0 =C2=A0 =C2=A0+++ b/grub-core/fs/ntfs.c<br>
-&gt;=C2=A0 =C2=A0 =C2=A0@@ -311,8 +311,6 @@ free_attr (struct grub_ntfs_att=
-r *at)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0static grub_uint8_t *<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0find_attr (struct grub_ntfs_attr *at, grub_u=
-int8_t attr)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
-&gt;=C2=A0 =C2=A0 =C2=A0-=C2=A0 grub_uint8_t *mft_end;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0-<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (at-&gt;flags &amp; GRUB_NTFS_AF_A=
-LST)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0retry:<br>
-&gt;=C2=A0 =C2=A0 =C2=A0@@ -386,8 +384,7 @@ find_attr (struct grub_ntfs_att=
-r *at,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0grub_uint8_t attr)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return NULL;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0at-&gt;attr_cur =3D at-&gt;attr_nxt;<=
-br>
-&gt;=C2=A0 =C2=A0 =C2=A0-=C2=A0 mft_end =3D at-&gt;mft-&gt;buf + (at-&gt;mf=
-t-&gt;data-&gt;mft_size &lt;&lt;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0GRUB_NTFS_BLK_SHR);<br>
-&gt;=C2=A0 =C2=A0 =C2=A0-=C2=A0 while (at-&gt;attr_cur &lt; mft_end &amp;&a=
-mp; *at-&gt;attr_cur !=3D 0xFF)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0+=C2=A0 while (at-&gt;attr_cur &amp;&amp; *at-&gt;a=
-ttr_cur !=3D 0xFF)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0at-&gt;attr_nxt =3D nex=
-t_attribute (at-&gt;attr_cur, at-&gt;end);<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (*at-&gt;attr_cur =
-=3D=3D GRUB_NTFS_AT_ATTRIBUTE_LIST)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0-- <br>
-&gt;=C2=A0 =C2=A0 =C2=A02.48.1<br>
-&gt; <br>
-&gt; <br>
-&gt;=C2=A0 =C2=A0 =C2=A0_______________________________________________<br>
-&gt;=C2=A0 =C2=A0 =C2=A0Grub-devel mailing list<br>
-&gt;=C2=A0 =C2=A0 =C2=A0<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_bl=
-ank">Grub-devel@gnu.org</a> &lt;mailto:<a href=3D"mailto:Grub-devel@gnu.org=
-" target=3D"_blank">Grub-devel@gnu.org</a>&gt;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0<a href=3D"https://lists.gnu.org/mailman/listinfo/g=
-rub-devel" rel=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/mailm=
-an/listinfo/grub-devel</a> &lt;https://<br>
-&gt;=C2=A0 =C2=A0 =C2=A0<a href=3D"http://lists.gnu.org/mailman/listinfo/gr=
-ub-devel" rel=3D"noreferrer" target=3D"_blank">lists.gnu.org/mailman/listin=
-fo/grub-devel</a>&gt;<br>
-&gt; <br>
-&gt; <br>
-&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu=
-.org</a><br>
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"n=
-oreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-de=
-vel</a><br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div></div>
-</blockquote></div></div>
-
---00000000000042308206309ea441--
-
-
---===============8411998412758177501==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============8411998412758177501==--
-
+T24gU2F0LCBNYXIgMTUsIDIwMjUgYXQgMDM6NDU6MTRBTSAtMDUwMCwgR2xlbm4gV2FzaGJ1cm4g
+d3JvdGU6Cj4gT24gTW9uLCAxMyBKYW4gMjAyNSAxMTowNzoxMiArMDgwMAo+IEdhcnkgTGluIHZp
+YSBHcnViLWRldmVsIDxncnViLWRldmVsQGdudS5vcmc+IHdyb3RlOgo+IAo+ID4gU2luY2UgJ2dy
+dWItcHJvdGVjdCcgYWxyZWFkeSBzdXBwb3J0cyBOViBpbmRleCBtb2RlLCB0cG0yX3NlYWxfbnYo
+KSBpcwo+ID4gcmVwbGFjZWQgd2l0aCBvbmUgJ2dydWItcHJvdGVjdCcgY29tbWFuZCB0byBzaW1w
+bGlmeSB0aGUgdGVzdCBzY3JpcHQuCj4gPiAKPiA+IFR3byBtb3JlIE5WIGluZGV4IHRlc3QgY2Fz
+ZXMgYXJlIGFsc28gYWRkZWQgdG8gdGVzdCBrZXkgc2VhbGluZyBhbmQKPiA+IHVuc2VhbGluZyB3
+aXRoIHRoZSBOViBpbmRleCBoYW5kbGUgMHgxMDAwMDAwLgo+ID4gCj4gPiBBbHNvLCB0aGVyZSBp
+cyBhIG1pbm9yIGZpeCB0byByZXNldCAncmV0JyB0byAwIHdoZW4gYSB0ZXN0IGNhc2UgZmFpbHMg
+c28KPiA+IHRoYXQgdGhlIG90aGVyIHRlc3QgY2FzZXMgY291bGQgY29udGludWUuCj4gCj4gSSBt
+aXNzZWQgdGhlIG9yaWdpbmFsIHBhdGNoIGZvciB0aGlzIHRlc3QsIHNvIHRoaXMgc2hvdWxkIGhh
+dmUgYmVlbgo+IHNhaWQgZWFybGllci4gVGhpcyBwYXRjaCBnb2VzIGEgbG9uZyB3YXkgaW4gcmVt
+b3ZpbmcgZXh0ZXJuYWwKPiBkZXBlbmRlbmNpZXMgZm9yIHRoaXMgdGVzdCwgYnV0IGl0IGRvZXNu
+J3QgcmVtb3ZlIGFsbCBvZiB0aGVtLiBQbGVhc2UKPiBkb2N1bWVudCBhbGwgZGViaWFuIHBhY2th
+Z2VzIG5lZWRlZCB0byBiZSBpbnN0YWxsZWQgdG8gcnVuIHRoaXMgdGVzdCBpbgo+IHRoZSBJTlNU
+QUxMIGZpbGUgYW5kIG5vdGUgdGhhdCB0aGV5IGFyZSBuZWVkZWQgZm9yIHRoZSB0cG0gdGVzdCAo
+YXMKPiBkb25lIGZvciBvdGhlciBkb2N1bWVudGVkIHBhY2thZ2VzKS4gVGhpcyBzaG91bGQgZ28g
+dW5kZXIgdGhlIHNlY3Rpb24KPiAiUHJlcmVxdWlzaXRlcyBmb3IgbWFrZS1jaGVjayIuCj4gClN1
+cmUuIEknbGwgYWRkIHN3dHBtIGFuZCB0cG0yLXRvb2xzIHRvIHRoZSBJTlNUQUxMIGZpbGUuCgpU
+aGFua3MsCgpHYXJ5IExpbgoKPiBUaGFua3MsCj4gR2xlbm4KPiAKPiA+IAo+ID4gU2lnbmVkLW9m
+Zi1ieTogR2FyeSBMaW4gPGdsaW5Ac3VzZS5jb20+Cj4gPiBSZXZpZXdlZC1ieTogU3RlZmFuIEJl
+cmdlciA8c3RlZmFuYkBsaW51eC5pYm0uY29tPgo+ID4gLS0tCj4gPiAgdGVzdHMvdHBtMl9rZXlf
+cHJvdGVjdG9yX3Rlc3QuaW4gfCAxNTUgKysrKysrKysrKy0tLS0tLS0tLS0tLS0tLS0tLS0tLQo+
+ID4gIDEgZmlsZSBjaGFuZ2VkLCA1MSBpbnNlcnRpb25zKCspLCAxMDQgZGVsZXRpb25zKC0pCj4g
+PiAKPiA+IGRpZmYgLS1naXQgYS90ZXN0cy90cG0yX2tleV9wcm90ZWN0b3JfdGVzdC5pbiBiL3Rl
+c3RzL3RwbTJfa2V5X3Byb3RlY3Rvcl90ZXN0LmluCj4gPiBpbmRleCBhOTJlNWY0OTguLjFiYTcw
+YTNkNSAxMDA2NDQKPiA+IC0tLSBhL3Rlc3RzL3RwbTJfa2V5X3Byb3RlY3Rvcl90ZXN0LmluCj4g
+PiArKysgYi90ZXN0cy90cG0yX2tleV9wcm90ZWN0b3JfdGVzdC5pbgo+ID4gQEAgLTIyNSwxMTIg
+KzIyNSw0NSBAQCBFT0YKPiA+ICAgICAgZmkKPiA+ICB9Cj4gPiAgCj4gPiAtdHBtMl9zZWFsX252
+ICgpIHsKPiA+IC0gICAga2V5ZmlsZT0iJDEiCj4gPiAtICAgIG52X2luZGV4PSIkMiIKPiA+IC0g
+ICAgcGNyX2xpc3Q9IiQzIgo+ID4gLQo+ID4gLSAgICBwcmltYXJ5X2ZpbGU9JHt0cG0ydGVzdGRp
+cn0vcHJpbWFyeS5jdHgKPiA+IC0gICAgc2Vzc2lvbl9maWxlPSR7dHBtMnRlc3RkaXJ9L3Nlc3Np
+b24uZGF0Cj4gPiAtICAgIHBvbGljeV9maWxlPSR7dHBtMnRlc3RkaXJ9L3BvbGljeS5kYXQKPiA+
+IC0gICAga2V5cHViX2ZpbGU9JHt0cG0ydGVzdGRpcn0va2V5LnB1Ygo+ID4gLSAgICBrZXlwcml2
+X2ZpbGU9JHt0cG0ydGVzdGRpcn0va2V5LnByaXYKPiA+IC0gICAgbmFtZV9maWxlPSR7dHBtMnRl
+c3RkaXJ9L3NlYWxpbmcubmFtZQo+ID4gLSAgICBzZWFsaW5nX2N0eF9maWxlPSR7dHBtMnRlc3Rk
+aXJ9L3NlYWxpbmcuY3R4Cj4gPiAtCj4gPiAtICAgICMgU2luY2Ugd2UgZG9uJ3QgcnVuIGEgcmVz
+b3VyY2UgbWFuYWdlciBvbiBvdXIgc3d0cG0gaW5zdGFuY2UsIGl0IGhhcwo+ID4gLSAgICAjIHRv
+IGZsdXNoIHRoZSB0cmFuc2llbnQgaGFuZGxlcyBhZnRlciB0cG0yX2NyZWF0ZXByaW1hcnksIHRw
+bTJfY3JlYXRlCj4gPiAtICAgICMgYW5kIHRwbTJfbG9hZCB0byBhdm9pZCB0aGUgcG90ZW50aWFs
+IG91dC1vZi1tZW1vcnkgKDB4OTAyKSBlcnJvcnMuCj4gPiAtICAgICMgUmVmOiBodHRwczovL2dp
+dGh1Yi5jb20vdHBtMi1zb2Z0d2FyZS90cG0yLXRvb2xzL2lzc3Vlcy8xMzM4I2lzc3VlY29tbWVu
+dC00Njk2ODkzOTgKPiA+IC0KPiA+IC0gICAgIyBDcmVhdGUgdGhlIHByaW1hcnkgb2JqZWN0Cj4g
+PiAtICAgIHRwbTJfY3JlYXRlcHJpbWFyeSAtUSAtQyBvIC1nIHNoYTI1NiAtRyBlY2MgLWMgIiR7
+cHJpbWFyeV9maWxlfSIgfHwgcmV0PSQ/Cj4gPiAtICAgIGlmIFsgIiR7cmV0fSIgLW5lIDAgXTsg
+dGhlbgo+ID4gLQllY2hvICJGYWlsZWQgdG8gY3JlYXRlIHRoZSBwcmltYXJ5IG9iamVjdDogJHty
+ZXR9IiA+JjIKPiA+IC0JcmV0dXJuIDEKPiA+IC0gICAgZmkKPiA+IC0gICAgdHBtMl9mbHVzaGNv
+bnRleHQgLXQgfHwgcmV0PSQ/Cj4gPiAtICAgIGlmIFsgIiR7cmV0fSIgLW5lIDAgXTsgdGhlbgo+
+ID4gLQllY2hvICJGYWlsZWQgdG8gZmx1c2ggdGhlIHRyYW5zaWVudCBoYW5kbGVzOiAke3JldH0i
+ID4mMgo+ID4gLQlyZXR1cm4gMQo+ID4gLSAgICBmaQo+ID4gLQo+ID4gLSAgICAjIENyZWF0ZSB0
+aGUgcG9saWN5IG9iamVjdAo+ID4gLSAgICB0cG0yX3N0YXJ0YXV0aHNlc3Npb24gLVMgIiR7c2Vz
+c2lvbl9maWxlfSIgfHwgcmV0PSQ/Cj4gPiAtICAgIGlmIFsgIiR7cmV0fSIgLW5lIDAgXTsgdGhl
+bgo+ID4gLQllY2hvICJGYWlsZWQgdG8gc3RhcnQgYXV0aCBzZXNzaW9uOiAke3JldH0iID4mMgo+
+ID4gLQlyZXR1cm4gMQo+ID4gLSAgICBmaQo+ID4gLSAgICB0cG0yX3BvbGljeXBjciAtUSAtUyAi
+JHtzZXNzaW9uX2ZpbGV9IiAtbCAiJHtwY3JfbGlzdH0iIC1MICIke3BvbGljeV9maWxlfSIgfHwg
+cmV0PSQ/Cj4gPiAtICAgIGlmIFsgIiR7cmV0fSIgLW5lIDAgXTsgdGhlbgo+ID4gLQllY2hvICJG
+YWlsZWQgdG8gY3JlYXRlIHRoZSBwb2xpY3kgb2JqZWN0OiAke3JldH0iID4mMgo+ID4gLQlyZXR1
+cm4gMQo+ID4gLSAgICBmaQo+ID4gLSAgICB0cG0yX2ZsdXNoY29udGV4dCAiJHtzZXNzaW9uX2Zp
+bGV9IiB8fCByZXQ9JD8KPiA+IC0gICAgaWYgWyAiJHtyZXR9IiAtbmUgMCBdOyB0aGVuCj4gPiAt
+CWVjaG8gIkZhaWxlZCB0byBmbHVzaCB0aGUgdHJhbnNpZW50IGhhbmRsZXM6ICR7cmV0fSIgPiYy
+Cj4gPiAtCXJldHVybiAxCj4gPiAtICAgIGZpCj4gPiArdHBtMl9zZWFsX3Vuc2VhbF9udigpIHsK
+PiA+ICsgICAgaGFuZGxlX3R5cGU9IiQxIgo+ID4gKyAgICBrZXlfdHlwZT0iJDIiCj4gPiAgCj4g
+PiAtICAgICMgU2VhbCB0aGUga2V5IGludG8gVFBNCj4gPiAtICAgIHRwbTJfY3JlYXRlIC1RIFwK
+PiA+IC0JLUMgIiR7cHJpbWFyeV9maWxlfSIgXAo+ID4gLQktdSAiJHtrZXlwdWJfZmlsZX0iIFwK
+PiA+IC0JLXIgIiR7a2V5cHJpdl9maWxlfSIgXAo+ID4gLQktTCAiJHtwb2xpY3lfZmlsZX0iIFwK
+PiA+IC0JLWkgIiR7a2V5ZmlsZX0iIHx8IHJldD0kPwo+ID4gLSAgICBpZiBbICIke3JldH0iIC1u
+ZSAwIF07IHRoZW4KPiA+IC0JZWNobyAiRmFpbGVkIHRvIHNlYWwgXCIke2tleWZpbGV9XCI6ICR7
+cmV0fSIgPiYyCj4gPiAtCXJldHVybiAxCj4gPiAtICAgIGZpCj4gPiAtICAgIHRwbTJfZmx1c2hj
+b250ZXh0IC10IHx8IHJldD0kPwo+ID4gLSAgICBpZiBbICIke3JldH0iIC1uZSAwIF07IHRoZW4K
+PiA+IC0JZWNobyAiRmFpbGVkIHRvIGZsdXNoIHRoZSB0cmFuc2llbnQgaGFuZGxlczogJHtyZXR9
+IiA+JjIKPiA+IC0JcmV0dXJuIDEKPiA+IC0gICAgZmkKPiA+ICsgICAgZXh0cmFfb3B0PSIiCj4g
+PiArICAgIGV4dHJhX2dydWJfb3B0PSIiCj4gPiAgCj4gPiAtICAgIHRwbTJfbG9hZCAtUSBcCj4g
+PiAtCS1DICIke3ByaW1hcnlfZmlsZX0iIFwKPiA+IC0JLXUgIiR7a2V5cHViX2ZpbGV9IiBcCj4g
+PiAtCS1yICIke2tleXByaXZfZmlsZX0iIFwKPiA+IC0JLW4gIiR7bmFtZV9maWxlfSIgXAo+ID4g
+LQktYyAiJHtzZWFsaW5nX2N0eF9maWxlfSIgfHwgcmV0PSQ/Cj4gPiAtICAgIGlmIFsgIiR7cmV0
+fSIgLW5lIDAgXTsgdGhlbgo+ID4gLQllY2hvICJGYWlsZWQgdG8gbG9hZCB0aGUgc2VhbGVkIGtl
+eSBpbnRvIFRQTTogJHtyZXR9IiA+JjIKPiA+IC0JcmV0dXJuIDEKPiA+IC0gICAgZmkKPiA+IC0g
+ICAgdHBtMl9mbHVzaGNvbnRleHQgLXQgfHwgcmV0PSQ/Cj4gPiAtICAgIGlmIFsgIiR7cmV0fSIg
+LW5lIDAgXTsgdGhlbgo+ID4gLQllY2hvICJGYWlsZWQgdG8gZmx1c2ggdGhlIHRyYW5zaWVudCBo
+YW5kbGVzOiAke3JldH0iID4mMgo+ID4gLQlyZXR1cm4gMQo+ID4gKyAgICBpZiBbICIkaGFuZGxl
+X3R5cGUiID09ICJudmluZGV4IiBdOyB0aGVuCj4gPiArCW52X2luZGV4PSIweDEwMDAwMDAiCj4g
+PiArICAgIGVsc2UKPiA+ICsJbnZfaW5kZXg9IjB4ODEwMDAwMDAiCj4gPiAgICAgIGZpCj4gPiAg
+Cj4gPiAtICAgIHRwbTJfZXZpY3Rjb250cm9sIC1RIC1DIG8gLWMgIiR7c2VhbGluZ19jdHhfZmls
+ZX0iICR7bnZfaW5kZXh9IHx8IHJldD0kPwo+ID4gLSAgICBpZiBbICIke3JldH0iIC1uZSAwIF07
+IHRoZW4KPiA+IC0JZWNobyAiRmFpbGVkIHRvIHN0b3JlIHRoZSBzZWFsZWQga2V5IGludG8gJHtu
+dl9pbmRleH06ICR7cmV0fSIgPiYyCj4gPiAtCXJldHVybiAxCj4gPiArICAgIGlmIFsgIiRrZXlf
+dHlwZSIgPT0gInRwbTJrZXkiIF07IHRoZW4KPiA+ICsJZXh0cmFfb3B0PSItLXRwbTJrZXkiCj4g
+PiArICAgIGVsc2UKPiA+ICsJZXh0cmFfZ3J1Yl9vcHQ9Ii0tcGNycz0wLDEiCj4gPiAgICAgIGZp
+Cj4gPiAgCj4gPiAtICAgIHJldHVybiAwCj4gPiAtfQo+ID4gLQo+ID4gLXRwbTJfc2VhbF91bnNl
+YWxfbnYoKSB7Cj4gPiAtICAgIG52X2luZGV4PSIweDgxMDAwMDAwIgo+ID4gLSAgICBwY3JfbGlz
+dD0ic2hhMjU2OjAsMSIKPiA+IC0KPiA+ICAgICAgZ3J1Yl9jZmc9JHt0cG0ydGVzdGRpcn0vdGVz
+dGNhc2UuY2ZnCj4gPiAgCj4gPiAgICAgICMgU2VhbCB0aGUga2V5IGludG8gYSBOViBpbmRleCBn
+dWFyZGVkIGJ5IFBDUiAwIGFuZCAxCj4gPiAtICAgIHRwbTJfc2VhbF9udiAiJHtsdWtza2V5Zmls
+ZX0iICR7bnZfaW5kZXh9ICR7cGNyX2xpc3R9IHx8IHJldD0kPwo+ID4gKyAgICBncnViLXByb3Rl
+Y3QgJHtleHRyYV9vcHR9IFwKPiA+ICsJLS10cG0yLWRldmljZT0iJHt0cG0yZGV2fSIgXAo+ID4g
+KwktLWFjdGlvbj1hZGQgXAo+ID4gKwktLXByb3RlY3Rvcj10cG0yIFwKPiA+ICsJLS10cG0yLWJh
+bms9c2hhMjU2IFwKPiA+ICsJLS10cG0yLXBjcnM9MCwxIFwKPiA+ICsJLS10cG0yLWtleWZpbGU9
+IiR7bHVrc2tleWZpbGV9IiBcCj4gPiArCS0tdHBtMi1udmluZGV4PSIke252X2luZGV4fSIgfHwg
+cmV0PSQ/Cj4gPiAgICAgIGlmIFsgIiR7cmV0fSIgLW5lIDAgXTsgdGhlbgo+ID4gLQllY2hvICJG
+YWlsZWQgdG8gc2VhbCB0aGUgc2VjcmV0IGtleSBpbnRvICR7bnZfaW5kZXh9IiA+JjIKPiA+ICsJ
+ZWNobyAiRmFpbGVkIHRvIHNlYWwgdGhlIHNlY3JldCBrZXkgaW50byAke252X2luZGV4fTogJHty
+ZXR9IiA+JjIKPiA+ICAJcmV0dXJuIDk5Cj4gPiAgICAgIGZpCj4gPiAgCj4gPiAgICAgICMgV3Jp
+dGUgdGhlIFRQTSB1bnNlYWxpbmcgc2NyaXB0Cj4gPiAgICAgIGNhdCA+ICR7Z3J1Yl9jZmd9IDw8
+RU9GCj4gPiAgbG9vcGJhY2sgbHVrcyAoaG9zdCkke2x1a3NmaWxlfQo+ID4gLXRwbTJfa2V5X3By
+b3RlY3Rvcl9pbml0IC0tbW9kZT1udiAtLW52aW5kZXg9JHtudl9pbmRleH0gLS1wY3JzPTAsMQo+
+ID4gK3RwbTJfa2V5X3Byb3RlY3Rvcl9pbml0IC0tbW9kZT1udiAtLW52aW5kZXg9JHtudl9pbmRl
+eH0gJHtleHRyYV9ncnViX29wdH0KPiA+ICBpZiBjcnlwdG9tb3VudCAtYSAtLXByb3RlY3RvciB0
+cG0yOyB0aGVuCj4gPiAgICAgIGNhdCAoY3J5cHRvMCkrMQo+ID4gIGZpCj4gPiBAQCAtMzQwLDcg
+KzI3MywxMiBAQCBFT0YKPiA+ICAgICAgJHtncnVic2hlbGx9IC0tdGltZW91dD0ke3RpbWVvdXR9
+IC0tZW11LW9wdHM9Ii10ICR7dHBtMmRldn0iIDwgIiR7Z3J1Yl9jZmd9IiA+ICIke3Rlc3RvdXRw
+dXR9IiB8fCByZXQ9JD8KPiA+ICAKPiA+ICAgICAgIyBSZW1vdmUgdGhlIG9iamVjdCBmcm9tIHRo
+ZSBOViBpbmRleAo+ID4gLSAgICB0cG0yX2V2aWN0Y29udHJvbCAtUSAtQyBvIC1jICIke252X2lu
+ZGV4fSIgfHwgOgo+ID4gKyAgICBncnViLXByb3RlY3QgXAo+ID4gKwktLXRwbTItZGV2aWNlPSIk
+e3RwbTJkZXZ9IiBcCj4gPiArCS0tcHJvdGVjdG9yPXRwbTIgXAo+ID4gKwktLWFjdGlvbj1yZW1v
+dmUgXAo+ID4gKwktLXRwbTItbnZpbmRleD0ke252X2luZGV4fSBcCj4gPiArCS0tdHBtMi1ldmlj
+dCB8fCA6Cj4gPiAgCj4gPiAgICAgIGlmIFsgIiR7cmV0fSIgLWVxIDAgXTsgdGhlbgo+ID4gIAlp
+ZiAhIGdyZXAgLXEgIl4ke3Z0ZXh0fSQiICIke3Rlc3RvdXRwdXR9IjsgdGhlbgo+ID4gQEAgLTM2
+NiwyNCArMzA0LDMzIEBAIHNya3Rlc3RzKz0oIkVDQyB0cmFuc2llbnQgZmFsbGJhY2tfc3JrIikK
+PiA+ICBmb3IgaSBpbiAiJHshc3JrdGVzdHNbQF19IjsgZG8KPiA+ICAgICAgdHBtMl9zZWFsX3Vu
+c2VhbCAke3Nya3Rlc3RzWyRpXX0gfHwgcmV0PSQ/Cj4gPiAgICAgIGlmIFsgIiR7cmV0fSIgLWVx
+IDAgXTsgdGhlbgo+ID4gLSAgICAgICAgZWNobyAiVFBNMiBbJHtzcmt0ZXN0c1skaV19XTogUEFT
+UyIKPiA+ICsJZWNobyAiVFBNMiBbU1JLXVske3Nya3Rlc3RzWyRpXX1dOiBQQVNTIgo+ID4gICAg
+ICBlbGlmIFsgIiR7cmV0fSIgLWVxIDEgXTsgdGhlbgo+ID4gLSAgICAgICAgZWNobyAiVFBNMiBb
+JHtzcmt0ZXN0c1skaV19XTogRkFJTCIKPiA+ICsJZWNobyAiVFBNMiBbU1JLXVske3Nya3Rlc3Rz
+WyRpXX1dOiBGQUlMIgo+ID4gKwlyZXQ9MAo+ID4gICAgICBlbHNlCj4gPiAtCWVjaG8gIlVuZXhw
+ZWN0ZWQgZmFpbHVyZSBbJHtzcmt0ZXN0c1skaV19XSIgPiYyCj4gPiArCWVjaG8gIlVuZXhwZWN0
+ZWQgZmFpbHVyZSBbU1JLXVske3Nya3Rlc3RzWyRpXX1dIiA+JjIKPiA+ICAJZXhpdCAke3JldH0K
+PiA+ICAgICAgZmkKPiA+ICBkb25lCj4gPiAgCj4gPiAtIyBUZXN0Y2FzZSBmb3IgTlYgaW5kZXgg
+bW9kZQo+ID4gLXRwbTJfc2VhbF91bnNlYWxfbnYgfHwgcmV0PSQ/Cj4gPiAtaWYgWyAiJHtyZXR9
+IiAtZXEgMCBdOyB0aGVuCj4gPiAtICAgIGVjaG8gIlRQTTIgW05WIEluZGV4XTogUEFTUyIKPiA+
+IC1lbGlmIFsgIiR7cmV0fSIgLWVxIDEgXTsgdGhlbgo+ID4gLSAgICBlY2hvICJUUE0yIFtOViBJ
+bmRleF06IEZBSUwiCj4gPiAtZWxzZQo+ID4gLSAgICBlY2hvICJVbmV4cGVjdGVkIGZhaWx1cmUg
+W05WIGluZGV4XSIgPiYyCj4gPiAtICAgIGV4aXQgJHtyZXR9Cj4gPiAtZmkKPiA+ICsjIFRlc3Rj
+YXNlcyBmb3IgTlYgaW5kZXggbW9kZQo+ID4gK2RlY2xhcmUgLWEgbnZ0ZXN0cz0oKQo+ID4gK252
+dGVzdHMrPSgicGVyc2lzdGVudCByYXciKQo+ID4gK252dGVzdHMrPSgibnZpbmRleCByYXciKQo+
+ID4gK252dGVzdHMrPSgibnZpbmRleCB0cG0ya2V5IikKPiA+ICsKPiA+ICtmb3IgaSBpbiAiJHsh
+bnZ0ZXN0c1tAXX0iOyBkbwo+ID4gKyAgICB0cG0yX3NlYWxfdW5zZWFsX252ICR7bnZ0ZXN0c1sk
+aV19IHx8IHJldD0kPwo+ID4gKyAgICBpZiBbICIke3JldH0iIC1lcSAwIF07IHRoZW4KPiA+ICsJ
+ZWNobyAiVFBNMiBbTlYgSW5kZXhdWyR7bnZ0ZXN0c1skaV19XTogUEFTUyIKPiA+ICsgICAgZWxp
+ZiBbICIke3JldH0iIC1lcSAxIF07IHRoZW4KPiA+ICsJZWNobyAiVFBNMiBbTlYgSW5kZXhdWyR7
+bnZ0ZXN0c1skaV19XTogRkFJTCIKPiA+ICsJcmV0PTAKPiA+ICsgICAgZWxzZQo+ID4gKwllY2hv
+ICJVbmV4cGVjdGVkIGZhaWx1cmUgW05WIGluZGV4XVske252dGVzdHNbJGldfV0iID4mMgo+ID4g
+KwlleGl0ICR7cmV0fQo+ID4gKyAgICBmaQo+ID4gK2RvbmUKPiA+ICAKPiA+ICBleGl0IDAKCl9f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwg
+bWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFp
+bG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
