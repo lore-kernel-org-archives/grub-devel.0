@@ -4,74 +4,77 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 59AF2C35FFC
-	for <grub-devel@archiver.kernel.org>; Sat, 22 Mar 2025 13:43:01 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id E71B8C35FFC
+	for <grub-devel@archiver.kernel.org>; Sat, 22 Mar 2025 14:14:16 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tvz7N-0000ZP-FB; Sat, 22 Mar 2025 09:42:29 -0400
+	id 1tvzbh-0007iF-3s; Sat, 22 Mar 2025 10:13:49 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <didier@slint.fr>) id 1tvz7K-0000Z5-Kc
- for grub-devel@gnu.org; Sat, 22 Mar 2025 09:42:26 -0400
-Received: from darkstar.slint.fr ([172.105.89.79])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <didier@slint.fr>) id 1tvz7G-00041L-Ng
- for grub-devel@gnu.org; Sat, 22 Mar 2025 09:42:24 -0400
-Received: from [192.168.243.155] (unknown [80.215.231.157])
- by darkstar.slint.fr (Postfix) with ESMTPSA id 6AF5E164541
- for <grub-devel@gnu.org>; Sat, 22 Mar 2025 13:41:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=slint.fr; s=default;
- t=1742647312; bh=p/83aGl6sPOAf1gzHtbLkx4bx/FpzF4/B5WC8UFl71c=;
- h=Date:Subject:To:References:From:In-Reply-To:From;
- b=bi0Wwvj3ThZVZ5EF3+S/vnFNDqQp5nUI1R5JsRFmjghKbYUSvA2/pSbO6z6flBSJJ
- Dwkw/9UOqn6RC/fxYgUNFgNwr8IeJ/CkLs3E+Xu6vvAfnZ2hiY7N+7QtQuCc0UD0PG
- cUOIOkGgpJ2w1p8/JBUWzcrKRABSCFkCZ0PwFalpv6d9ay5V0Fjr4hRysCwfm4xKWi
- 0ksU7TmeGIv9m1WDRUSUnUNEYK7IV+LF9XoeojXjJBs/UJ6PFTBuXYvdtAI+L3AHpH
- bghoXq3MbAWrgLSBUQv1yTzqKWRLzs9Q0Fm3gs9mOJDr3iSH07xT2P4vdjJ/ZrQ1kU
- af9eSUehKSwFg==
-Message-ID: <ad37eb6c-4f3c-43f4-9ec7-3023ba424ff4@slint.fr>
-Date: Sat, 22 Mar 2025 13:42:17 +0100
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1tvzbf-0007hz-7K
+ for grub-devel@gnu.org; Sat, 22 Mar 2025 10:13:47 -0400
+Received: from mail-lj1-x22c.google.com ([2a00:1450:4864:20::22c])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1tvzbd-0004DM-1O
+ for grub-devel@gnu.org; Sat, 22 Mar 2025 10:13:46 -0400
+Received: by mail-lj1-x22c.google.com with SMTP id
+ 38308e7fff4ca-30c0517142bso30841971fa.1
+ for <grub-devel@gnu.org>; Sat, 22 Mar 2025 07:13:44 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1742652822; x=1743257622; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=ct3AnWMXO6u+fR/Fu6q+MiEem4WzqvLJR0reMRyWR2U=;
+ b=JDj38iWEC5e4WBkV6iE+2uMdlEaeIo7PBpmUmmXbHFKcmBqGJmCgbe1Bsa42aMLUwK
+ gRD5lZsZvOEMbK0Zq3yNCKTAflJ+YoUWTE9VIlzapTw4WygPwX173O4qn16RDqA2t5PN
+ TibYNI/kw21SQFLHSHbk0d/oEg7KzuUxGHJpNfL7iIh5pyaAKnuHsEY/UOMmcuQ7iGWg
+ IZgmC4qfNhwDxiqB1O3R+gX1PHQB088k9dZn9FYXkCkFBxV4/+36A4MnTx0kJ0tNncuw
+ DcrfSjxAKbesOMFwY0OwYarOY8ErOYD8P8DxxicjfleAaFBrias9kjGwS0ZcePDZ59YA
+ HFNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1742652822; x=1743257622;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=ct3AnWMXO6u+fR/Fu6q+MiEem4WzqvLJR0reMRyWR2U=;
+ b=Xkc+vzJGSapWQSUo11mm/EdxDTnpYeMBLemANVqNCT4HQGM4ue1fFL1L1CQvjJS3Gn
+ LjRPRtLqCVc6LUxn4NXosT6EgzcUzp8wmclk58yqMCtAeHERu3xpX3OVzfzjF0HI2+nN
+ wa78e3/3/YyneaFT4rzA+KSwbUr8bvxCH1baBplwJ4f0QR1jdjb2wONRDoj8SitiQ6s6
+ S1FysrcwcLatiSJRW+FvzirfK1QtIu+7vyaePLvyQba+AbOYHu/K4kORBbYQB2mz30c1
+ +YcOR+lmH8eNMrwXPzEh26lF5Sv2cnwMk6DBl7/1DFhhpQmUZLNI3TrKzMnEVGof+bKI
+ g25w==
+X-Gm-Message-State: AOJu0Yxxfgdmy09QkiY2pD4g+pEcPm95BVc4yYIkVWJKOYvlpZu61ODR
+ 6UaM2HF3kMxipzpUNfuNACzwHorrTIgUc6JyYlmOI0tGGTFTzbrfLQ+eW1qDkPRI+XgVy4rrJwl
+ /pGZ+zVBCtAiaZBO6On/86ITPdpbDdg==
+X-Gm-Gg: ASbGnct26YtV6REwN0UtBVvu/8ZPvyRMPHaz8Nliz5OH0TTqYLOlqjcRX1qR4K6RuJQ
+ PO1LoKC1quSkjEvJzwsEJDRQiO2QpBZfNz1EbknL6EbPLAxN3t7m5LGoMaGcbi8S0Axhe5Ttvcs
+ 7R5lBw7a0Q/sO81C31rUZqbCKr9To=
+X-Google-Smtp-Source: AGHT+IHodxF/JTv+kxF4jJj1aoqGNQFoihmZMYGxu3rYfao6cJtFFWeHuJlbUyb4XaykPG1Nscg/DgfnidaHNzQ+YTk=
+X-Received: by 2002:a05:651c:541:b0:30b:b78e:c449 with SMTP id
+ 38308e7fff4ca-30d7e22262fmr26776261fa.11.1742652822068; Sat, 22 Mar 2025
+ 07:13:42 -0700 (PDT)
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC] Rust in GRUB
-To: grub-devel@gnu.org
 References: <CAEaD8JPf2yn4CHVz6gogKqr7sbS+rgoDT8AHQ2wkq7oLG-RU3A@mail.gmail.com>
  <xlaszckjsJ2RaEvB79J23nl3ERNXzLzaOypACV9TPrwVlYAdDK5CCSG0Hmswt-GPQP3Zk5a0uLx-YkSw1qJp5KADS2-G91K6k_5VD08iBrw=@fomin.one>
-Content-Language: en-US
-Autocrypt: addr=didier@slint.fr; keydata=
- xsBNBFY6fG8BCADH4Hf/OaE2MwXRFMrU/9oDd+YPqR/wkhmIv0veDio84fsWA5qMz1De7TEv
- dNuxIVYTznuVOd/9lpdfxQ1KV9rgD7yoBPLmjbQA1vVjB+1QylIQUV0B9AYFUsxZP32Ic2pg
- TS3US/WiZyx+/jS50ri4kvT9iDtIEu7WBWFr8YMOoq3oLkHI8Y7gBG0WsK9XYN09glhtI+bA
- jLPr/ezwEg5M3FDb4U7XFq7GcA6EEzanKMAOHdZl3lta7dv5gpgdj+38j5jPfV1cJW+J1fha
- 63X72xxXGs7V6J7NGpnW7SAKfTAMXsPXZwwGIuqMQs1Z89I+2ZPJPOoV8zMncTsWzHStABEB
- AAHNH0RpZGllciBTcGFpZXIgPGRpZGllckBzbGludC5mcj7CwHkEEwEKACMCGwMHCwkIBwMC
- AQYVCAIJCgsEFgIDAQIeAQIXgAUCYZVPGAAKCRDVAgLvYMA+6pOxCADB2pKmm/LgncWREzob
- Z6M+RsvgzvGS/48ik/E/TH2KyPO/hn+Fzbj4MmMwQdqz5YPfdBmkcM7WyDzkPaukzfS8QUvl
- VKyWQ92pqpbI/JUeShI+DLMKV7LZxiPinMBuKmpyLdpxuhk08g2+6F8X6ztbl8mbXQy5jcIZ
- zKQ442N0D4wnn8VXM0tb0uonmqc6ly7dcmkQ/GI7Q0tF/hkn4n3g1Lh6+K1jBqEIC9vn/c6X
- yf67ec+CwbE0GtgVM1FR1R0J1y/6vkYWr7gZHhnzgwKr6k1wzCGkVUyCSpFwB2oeANT9c0qP
- rgn4YjoYQIHS3vMWd630vRyOfqwetWXmVjPxzsBNBFY6fG8BCACqDQKHSw0ElDkwPPpNguL0
- ujOyygO30xlLyfW9pWOEycHSLhLzvDTlFkvr5IxvyCDBIFBdzpkeQqh1+ZxrFliwWyj+9/ro
- JlIjxeAyNs2xQZ7tQM6K5xtbUs8O5YtkCCO3OegAiLgmzzgxes79Qy+V3ciKbl+vrsNu7T9r
- o3zZhyinci1eOCcKEtXFPQW5P4woB+6+JheN9pIiDkjojmdC+xkvDadP7kJYKp19Itys/CbN
- vxEoOLsgeJhsZSmNU2QNhXkLfr7+AC99fb/c5ZDTNPRBqgLJCp+gTxn1QVJrAbq2OP3refmS
- RxdA3yUDMjxEeHwDNZJL9aEtTDlTzPk5ABEBAAHCwF8EGAEKAAkCGwwFAmGVT44ACgkQ1QIC
- 72DAPuqjhwgApl0pdNIrbU+8Hn0mr3CTEXxPaTbAU2bYFPDiBaEvXsBGoz8xJ6EZQnywbC7o
- l5wFtVT08LKDewLHaL78zS+Q8rv5sNmWwzMAaipFtZg67e/rU3V5tw4E12nUghyMzQpngUur
- lZPMFlB9IZN9681cXuv2sZzAZlR2+3PsSAftpPQxReoSC7hj3dfiCiAis19G3A184HClA5MB
- I5heGinSz7R/AXhkiej8HZZzz9ZPkS7aeL8HsZKqCwZvViutbGmpm+V70JnbRAHLFjYb+Se3
- rdUWWAXcca4Ry8HCLTo5iK9xCTQh5gEuJ7ROdOXeY4SvMiqWjYhlrsR0qhTv9q/gfg==
-In-Reply-To: <xlaszckjsJ2RaEvB79J23nl3ERNXzLzaOypACV9TPrwVlYAdDK5CCSG0Hmswt-GPQP3Zk5a0uLx-YkSw1qJp5KADS2-G91K6k_5VD08iBrw=@fomin.one>
-Received-SPF: pass client-ip=172.105.89.79; envelope-from=didier@slint.fr;
- helo=darkstar.slint.fr
-X-Spam_score_int: -16
-X-Spam_score: -1.7
-X-Spam_bar: -
-X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
- DKIM_SIGNED=0.1, RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001,
- RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ <ad37eb6c-4f3c-43f4-9ec7-3023ba424ff4@slint.fr>
+In-Reply-To: <ad37eb6c-4f3c-43f4-9ec7-3023ba424ff4@slint.fr>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Sat, 22 Mar 2025 17:13:32 +0300
+X-Gm-Features: AQ5f1Jr-lIkJAANUuqhWkepiMWxdvuPhT1pSd7pfQ06tG1YNsj_Ut3tcb7ZSyFw
+Message-ID: <CAEaD8JOyaTqfmNMMhF8gvhSDRPU4oei4G_WAr8E55=X3Mx61xg@mail.gmail.com>
+Subject: Re: [RFC] Rust in GRUB
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Didier Spaier <didier@slint.fr>
+Received-SPF: pass client-ip=2a00:1450:4864:20::22c;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x22c.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -84,51 +87,190 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Didier Spaier via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Didier Spaier <didier@slint.fr>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============1521078733586508583=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gMjIvMDMvMjAyNSAwOTo0MiwgTWF4aW0gRm9taW4gd3JvdGU6Cj4gT24gRnJpZGF5LCBNYXJj
-aCAyMXN0LCAyMDI1IGF0IDg6NTEgUE0sIFZsYWRpbWlyICdwaGNvZGVyJyBTZXJiaW5lbmtvIDxw
-aGNvZGVyQGdtYWlsLmNvbT4gd3JvdGU6Cj4gCj4+IEhlbGxvLCBJIHdhcyBwbGF5aW5nIHdpdGgg
-YWRkaW5nIFJ1c3QgZW1iZWRkZWQgaW4gR1JVQi4gSeKAmXZlIHB1c2hlZCByZXN1bHRzIHRvIDIg
-cmVwb3M6Cj4+IE1vZHVsZSBnb2VzIHRvIGh0dHBzOi8vZ2l0aHViLmNvbS9waGNvZGVyL2dydWIt
-cnVzdC1oZWxsby90cmVlL21hc3Rlcgo+PiBDaGFuZ2VzIGluIEdSVUIgYXJlIGZvdW5kIGF0IGh0
-dHBzOi8vZ2l0aHViLmNvbS9waGNvZGVyL0dSVUIvdHJlZS9ydXN0Cj4+IE5vdGVzIG9uIGltcGxl
-bWVudGF0aW9uOgo+PiBPbmx5IGkzODYtcGMgaXMgaW1wbGVtZW50ZWQgcmlnaHQgbm93IGJ1dCBp
-dOKAmXMgbm90IGEgdGVjaG5pY2FsIGxpbWl0LCBqdXN0IG90aGVycyBhcmUgbm90IGltcGxlbWVu
-dGVkIHlldC4KPj4gSSBjaGFuZ2VkIEdSVUIgdG8gdXNlIEVUX0RZTiAoLnNvKSBiaW5hcmllcyBh
-cyBtb2R1bGVzIGluc3RlYWQgb2YgRVRfUkVMICgubykuCj4+IEkgZGlzYWJsZWQgbXJlZ3Bhcm09
-My4gLVogcmVncGFybT0zIGluIFJ1c3QgZ2VuZXJhbGx5IHdvcmtzIGJ1dCB0aGUgY2FsbHMgdG8g
-bWVtY3B5KCkgc3RpbGwgdXNlcyByZWdwYXJtPTAgY2FsbGluZyBjb252ZW50aW9uLiBQZXJoYXBz
-IGl04oCZcyBhIGJ1ZyBvbiBSdXN0IHNpZGUsIHBlcmhhcHMgd2UgbmVlZCBhbiBhZGFwdGVyIG9u
-IG91ciBzaWRlLgo+PiBJdOKAmXMgY29tcGlsZWQgd2l0aCBwYW5pYz1hYm9ydC4gVW53aW5kaW5n
-IHBhbmljcyByZXF1aXJlIHJ1c3RfZWhfcGVyc29uYWxpdHkgdGhhdCBpc27igJl0IGltcGxlbWVu
-dGVkIHlldC4KPj4gc3JjL2xpYi5ycyBpcyBhbiBleGFtcGxlIG9mIGhlbGxvIHdvcmxkIGFuZCBn
-cnViX2xpYi5ycyBpcyBhIGdydWItcnVzdCBhZGFwdGVyLiBJZGVhbGx5IHRoZXkgc2hvdWxkIGJl
-IGluIHNlcGFyYXRlIGNyYXRlcwo+PiBFdmVyeSBtb2R1bGUgbm93IHB1bGxzIGluIHJ1c3QgcnVu
-dGltZS4gSWRrIGhvdyB0byBzd2l0Y2ggdG8gYSBzaGFyZWQgcnVudGltZQo+PiBDb25zaWRlciBp
-dCBtb3JlIGFuIGV4cGVyaW1lbnQgYW5kIHJlcXVlc3QgZm9yIGNvbW1lbnRzIHRoYW4gYSB3b3Jr
-aW5nIHByb2R1Y3QuIEkgd291bGQgYmUgaW50ZXJlc3RlZCB0byBoZWFyIGFueSBjb21tZW50cy4g
-RXNwZWNpYWxseSBpdOKAmXMgaW50ZXJlc3RpbmcgdG8gaGVhciBmcm9tIFJ1c3QgZm9sa3MgYXMg
-dG8gaG93IHRvIG1ha2UgaXQgbW9yZSBpZGlvbWF0aWMgUnVzdC4KPiAKPiBJIGZvdW5kIGl0IGlu
-ZGljYXRpdmUgdGhhdCB0aGUgcG9zdCBhYm91dCBpbnRyb2R1Y2luZyBSdXN0IGludG8gdGhlIHBy
-b2plY3QgbGFja3MgYW55IHRlY2huaWNhbCBkaXNjdXNzaW9uIGFib3V0IHRoZSBtZXJpdHMgb2Yg
-ZG9pbmcgc28uIFRoaXMgYWdyZWVzIHdpdGggdGhlIFJ1c3QgY3JpdGljaXNtIHBvaW50IHRoYXQg
-YnJpbmdpbmcgUnVzdCBpbnRvIHByb2plY3QgaXMgb2Z0ZW4gY2F1c2VkIGJ5IHByb2dyYW1tZXJz
-IHdhbnRpbmcgdG8gc2hvdyBvZmYgKCJtZS9wcm9qZWN0IGlzIGNvb2wgYmVjYXVzZSBpdCBoYXMg
-UnVzdCIpIHJhdGhlciB0aGFuIHRlY2huaWNhbCBtZXJpdHMuCj4gCj4gQmVzdCByZWdhcmRzLAo+
-IE1heGltIEZvbWluCgpIZWxsbywKCmJ5IGxhY2sgb2Yga25vd2xlZGdlIEkgaGF2ZSBubyBpZGVh
-IGFib3V0IG1lcml0cyBvZiBydXN0IGNvbXBhcmVkIHRvIGFueSBvdGhlcgpwcm9ncmFtbWluZyBs
-YW5ndWFnZS4KCkdlbmVyYWxseSBzcGVha2luZyBteSB3aXNoIGFzIGFuIGVuZCB1c2VyIGFuZCBw
-YWNrYWdlciBpcyB0aGF0IHByb3ZpZGluZyBhIG5ldwpzdGFibGUgcmVsZWFzZSB0YWtlcyBwcmlv
-cml0eSBvdmVyIGFueSBlbmhhbmNlbWVudCBvciBhZGRpdGlvbiBvZiBuZXcgZmVhdHVyZXMuCgpN
-YXliZSBub3QgYW4gaXNzdWUgZm9yIERlYmlhbiwgYnV0IGhvdyBtYW55IGRpc3RyaWJ1dGlvbnMg
-aGF2ZSB0aGUgcmVzb3VyY2VzCm5lZWRlZCB0byBjaGVjayBhbmQgY2FycnkgaHVuZHJlZHMgb2Yg
-cGF0Y2hlcz8KCkNoZWVycywKRGlkaWVyCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5v
-cmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============1521078733586508583==
+Content-Type: multipart/alternative; boundary="0000000000006d242e0630eefaa0"
+
+--0000000000006d242e0630eefaa0
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+I understand your frustration and I share it and will try to do as much as
+reasonable to decrease amount of carried patches. Rust experiments do not
+and should not take over release and patch integration work. They are
+independent and effort for rust is minimal. Please put discussion about
+topics other than Rust in a different thread.
+
+Le sam. 22 mars 2025, 16:43, Didier Spaier via Grub-devel <
+grub-devel@gnu.org> a =C3=A9crit :
+
+> On 22/03/2025 09:42, Maxim Fomin wrote:
+> > On Friday, March 21st, 2025 at 8:51 PM, Vladimir 'phcoder' Serbinenko <
+> phcoder@gmail.com> wrote:
+> >
+> >> Hello, I was playing with adding Rust embedded in GRUB. I=E2=80=99ve p=
+ushed
+> results to 2 repos:
+> >> Module goes to https://github.com/phcoder/grub-rust-hello/tree/master
+> >> Changes in GRUB are found at https://github.com/phcoder/GRUB/tree/rust
+> >> Notes on implementation:
+> >> Only i386-pc is implemented right now but it=E2=80=99s not a technical=
+ limit,
+> just others are not implemented yet.
+> >> I changed GRUB to use ET_DYN (.so) binaries as modules instead of
+> ET_REL (.o).
+> >> I disabled mregparm=3D3. -Z regparm=3D3 in Rust generally works but th=
+e
+> calls to memcpy() still uses regparm=3D0 calling convention. Perhaps it=
+=E2=80=99s a
+> bug on Rust side, perhaps we need an adapter on our side.
+> >> It=E2=80=99s compiled with panic=3Dabort. Unwinding panics require
+> rust_eh_personality that isn=E2=80=99t implemented yet.
+> >> src/lib.rs is an example of hello world and grub_lib.rs is a grub-rust
+> adapter. Ideally they should be in separate crates
+> >> Every module now pulls in rust runtime. Idk how to switch to a shared
+> runtime
+> >> Consider it more an experiment and request for comments than a working
+> product. I would be interested to hear any comments. Especially it=E2=80=
+=99s
+> interesting to hear from Rust folks as to how to make it more idiomatic
+> Rust.
+> >
+> > I found it indicative that the post about introducing Rust into the
+> project lacks any technical discussion about the merits of doing so. This
+> agrees with the Rust criticism point that bringing Rust into project is
+> often caused by programmers wanting to show off ("me/project is cool
+> because it has Rust") rather than technical merits.
+> >
+> > Best regards,
+> > Maxim Fomin
+>
+> Hello,
+>
+> by lack of knowledge I have no idea about merits of rust compared to any
+> other
+> programming language.
+>
+> Generally speaking my wish as an end user and packager is that providing =
+a
+> new
+> stable release takes priority over any enhancement or addition of new
+> features.
+>
+> Maybe not an issue for Debian, but how many distributions have the
+> resources
+> needed to check and carry hundreds of patches?
+>
+> Cheers,
+> Didier
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--0000000000006d242e0630eefaa0
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">I understand your frustration and I share it and will try=
+ to do as much as reasonable to decrease amount of carried patches. Rust ex=
+periments do not and should not take over release and patch integration wor=
+k. They are independent and effort for rust is minimal. Please put discussi=
+on about topics other than Rust in a different thread.</div><br><div class=
+=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr=
+">Le sam. 22 mars 2025, 16:43, Didier Spaier via Grub-devel &lt;<a href=3D"=
+mailto:grub-devel@gnu.org">grub-devel@gnu.org</a>&gt; a =C3=A9crit=C2=A0:<b=
+r></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border=
+-left:1px #ccc solid;padding-left:1ex">On 22/03/2025 09:42, Maxim Fomin wro=
+te:<br>
+&gt; On Friday, March 21st, 2025 at 8:51 PM, Vladimir &#39;phcoder&#39; Ser=
+binenko &lt;<a href=3D"mailto:phcoder@gmail.com" target=3D"_blank" rel=3D"n=
+oreferrer">phcoder@gmail.com</a>&gt; wrote:<br>
+&gt; <br>
+&gt;&gt; Hello, I was playing with adding Rust embedded in GRUB. I=E2=80=99=
+ve pushed results to 2 repos:<br>
+&gt;&gt; Module goes to <a href=3D"https://github.com/phcoder/grub-rust-hel=
+lo/tree/master" rel=3D"noreferrer noreferrer" target=3D"_blank">https://git=
+hub.com/phcoder/grub-rust-hello/tree/master</a><br>
+&gt;&gt; Changes in GRUB are found at <a href=3D"https://github.com/phcoder=
+/GRUB/tree/rust" rel=3D"noreferrer noreferrer" target=3D"_blank">https://gi=
+thub.com/phcoder/GRUB/tree/rust</a><br>
+&gt;&gt; Notes on implementation:<br>
+&gt;&gt; Only i386-pc is implemented right now but it=E2=80=99s not a techn=
+ical limit, just others are not implemented yet.<br>
+&gt;&gt; I changed GRUB to use ET_DYN (.so) binaries as modules instead of =
+ET_REL (.o).<br>
+&gt;&gt; I disabled mregparm=3D3. -Z regparm=3D3 in Rust generally works bu=
+t the calls to memcpy() still uses regparm=3D0 calling convention. Perhaps =
+it=E2=80=99s a bug on Rust side, perhaps we need an adapter on our side.<br=
+>
+&gt;&gt; It=E2=80=99s compiled with panic=3Dabort. Unwinding panics require=
+ rust_eh_personality that isn=E2=80=99t implemented yet.<br>
+&gt;&gt; src/<a href=3D"http://lib.rs" rel=3D"noreferrer noreferrer" target=
+=3D"_blank">lib.rs</a> is an example of hello world and <a href=3D"http://g=
+rub_lib.rs" rel=3D"noreferrer noreferrer" target=3D"_blank">grub_lib.rs</a>=
+ is a grub-rust adapter. Ideally they should be in separate crates<br>
+&gt;&gt; Every module now pulls in rust runtime. Idk how to switch to a sha=
+red runtime<br>
+&gt;&gt; Consider it more an experiment and request for comments than a wor=
+king product. I would be interested to hear any comments. Especially it=E2=
+=80=99s interesting to hear from Rust folks as to how to make it more idiom=
+atic Rust.<br>
+&gt; <br>
+&gt; I found it indicative that the post about introducing Rust into the pr=
+oject lacks any technical discussion about the merits of doing so. This agr=
+ees with the Rust criticism point that bringing Rust into project is often =
+caused by programmers wanting to show off (&quot;me/project is cool because=
+ it has Rust&quot;) rather than technical merits.<br>
+&gt; <br>
+&gt; Best regards,<br>
+&gt; Maxim Fomin<br>
+<br>
+Hello,<br>
+<br>
+by lack of knowledge I have no idea about merits of rust compared to any ot=
+her<br>
+programming language.<br>
+<br>
+Generally speaking my wish as an end user and packager is that providing a =
+new<br>
+stable release takes priority over any enhancement or addition of new featu=
+res.<br>
+<br>
+Maybe not an issue for Debian, but how many distributions have the resource=
+s<br>
+needed to check and carry hundreds of patches?<br>
+<br>
+Cheers,<br>
+Didier<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
+
+--0000000000006d242e0630eefaa0--
+
+
+--===============1521078733586508583==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============1521078733586508583==--
+
