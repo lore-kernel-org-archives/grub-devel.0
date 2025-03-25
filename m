@@ -4,80 +4,177 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2D0AEC35FFC
-	for <grub-devel@archiver.kernel.org>; Tue, 25 Mar 2025 12:26:49 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id AFB98C35FFC
+	for <grub-devel@archiver.kernel.org>; Tue, 25 Mar 2025 15:38:57 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tx3M7-0005QJ-N6; Tue, 25 Mar 2025 08:26:07 -0400
+	id 1tx6MM-00037L-38; Tue, 25 Mar 2025 11:38:34 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1tx3M5-0005Q7-I8
- for grub-devel@gnu.org; Tue, 25 Mar 2025 08:26:05 -0400
-Received: from mail-lj1-x233.google.com ([2a00:1450:4864:20::233])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1tx3M0-0002vw-4Y
- for grub-devel@gnu.org; Tue, 25 Mar 2025 08:26:05 -0400
-Received: by mail-lj1-x233.google.com with SMTP id
- 38308e7fff4ca-307325f2436so55184351fa.0
- for <grub-devel@gnu.org>; Tue, 25 Mar 2025 05:25:59 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1tx6MI-00036z-NO
+ for grub-devel@gnu.org; Tue, 25 Mar 2025 11:38:31 -0400
+Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1tx6MF-0003Sb-JT
+ for grub-devel@gnu.org; Tue, 25 Mar 2025 11:38:30 -0400
+Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 52PBfmGV017682;
+ Tue, 25 Mar 2025 15:38:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
+ :content-type:date:from:in-reply-to:message-id:mime-version
+ :references:subject:to; s=corp-2023-11-20; bh=y1T+McLkd9uVhjq1h2
+ SI2ala+fFRPofBBlZnDN9H1lU=; b=cYEVnwc/4dndrq+OJIkDgNWGb+VpYHxdiI
+ Vl6r4JuFIL086k6oOJGA+WzbR2qIysuvRkpq+wQswWXG08bjhY2/R1NtsFPdslFO
+ GZjIQwO4DTdQKfGcijFLBHl5As9DfWXGrF5CBYulrW7b4EkzXnEC7nsEAMWzybUj
+ bszyVVqkMdlJobFKyu7ukCJOiBt021o6mlOt2HYNU4CCgiAMaxQqBoF5DMJ8Upn6
+ dMvNvYHjF43AhKFs+XZXSzm2/yqStIpuO+MvXtE4Tdc8YTJd1pLkG1qrdwJ/a1ji
+ COW8wErfDfdHmckhRls1zYBjQAg02Q/7THyeFOgR+TGSCXOLMx8A==
+Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com
+ (iadpaimrmta02.appoci.oracle.com [147.154.18.20])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 45hnrsffcn-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Tue, 25 Mar 2025 15:38:21 +0000 (GMT)
+Received: from pps.filterd
+ (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+ by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.2/8.18.1.2)
+ with ESMTP id 52PEw3ue022844; Tue, 25 Mar 2025 15:38:19 GMT
+Received: from nam10-dm6-obe.outbound.protection.outlook.com
+ (mail-dm6nam10lp2047.outbound.protection.outlook.com [104.47.58.47])
+ by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
+ 45jjcdtppt-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Tue, 25 Mar 2025 15:38:19 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lLuebLelZlCRGM68QvXdVPZM3rl7jpZMLaeTpErSJYQd32IkdINkytgXBIgWZPLtNiwndR6QkAOSoj+YJBNeAQc29IMZjx3Z9GwqhkU48lijR8GoNp3Eq5otobLpTONSt1XxeuEG0JINoYw4OBrlKTdv30jHPAl7tl/0Sju23LMeC37c9g7LXMQMnmxFsGs3RRCx7KDfYI/rvfnuoEc9t8naEUoZYExJ7hxyDAuEv7hZadYpfmBHABoyGkm4097kASK6HGqKG1QN13AxQgfcXUYCItrM4jSmrstQA1l+CpBog3xwcyitiHCcblxiXowOeC1SrBeBbIi8VMxgIXrmJQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=y1T+McLkd9uVhjq1h2SI2ala+fFRPofBBlZnDN9H1lU=;
+ b=JqEmZYg0iIqwRKJeV8vmSidk4pZbdCdKDB1HlqO0ZQCc3OFzS+GojeH/keD6W/WP7p/ICB68uxs452jMXb+0NS0uKR+Y1OR7CTr2o6Kd2NNcrwj2AHhw15msE4+lES2QCLKK0wrELfc6ICrk2tqt5spAdeAFGkSOUa94kdnd/jWUjuuuNmcllZd0LfI6155Ao4YY1M1OYB0F++gdqq0/LF0pfUk5feSSz57aw2okYheG3PpbQWFlymh+ORMAL9R2z5pX8PGx+HDFmjUc8Hq+j2tv/negV3qkM+kMX0DIAUPjkp4eJFO6J8x94ni/VWgfp0lWU7VxBUArIkYv2DMhkg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1742905557; x=1743510357; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=rnvfSykKybVZucJHjN40cQsR8wsWXflz48YaIrcN+a0=;
- b=BuKlJa7Xgq+zy0geybuekJ9oakX1ESwhLq3/bWoAv7rftO4nfIjyWpb9YUVgR+9kE4
- cvyNghUzXJfP/4uz5a9JeLUh/JUjOXNg27EqpTYEtri5how5ibg4AnrUPikvJrJ4u1vF
- Wks1TqBCdzdoelVQNlcG7STogSU66GPdqFG8xExCNq597tAdBPveRheGa4pvSabzNejM
- QgZD/82oHr4LNi+faliw3qJ+Cz8tUHfqYIJZxAH0sXr7upMjff+MkjQlGtO7WqgvliKr
- YDfYw72YATapMYG7OyCOrqgQ8UHUl8bDyTVIkJIhGoYsFYuzlMZ7bPOgQ5DKBHkRd6QG
- +r/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1742905557; x=1743510357;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=rnvfSykKybVZucJHjN40cQsR8wsWXflz48YaIrcN+a0=;
- b=ksHch9Y9RB77LNW84JUBv4swsiNWy6/oDHIHpDRXKsMUNDUEu2TVcdpj7p6L8uQPTf
- 6vlh2uWn5+bRd9KAI3X0BqBiEzXt5GACFfc8AGA4ZMNPeNKhZDxLj6nVEgSSZHS0dJgW
- Ea0CgPLXEL4OrMgebrVuifFiq8PFA8zEukprwmFC93HZNO6/+SXpKkgc0mFfRJW3WUOm
- EM1FRZu8rQcJnRu5D/AKpkPNj7P0SAUVTkIkT46E549sKhJtkiWgNpIp1FckeLn3Ghb3
- XYStTwuI2Lo4GF9UdvU/ZsjMVwn/rwIMw2ARCvCmAwrb64w0Hu6IwRvXJNrBEGP6i9jf
- h1Vw==
-X-Gm-Message-State: AOJu0YxNlhRngW0Od+DFZWMuUVayPFhpEhXVBYukyxCgIoyaIPJ+TBd1
- dEn4qZtzzq+mEoBb/FVqIXkJ9zr2CsMFq1o+qHjsLJ1nDmJ0pjFltP7pXRLiW3kBejaI7SSaLpi
- 08/5tc381fcOp2Wq8kLGFcM/U+Lo=
-X-Gm-Gg: ASbGncsoUlyWUs8MdK3YlhzgQJTwgU5YigTtSEvs+MoV5iN3H0PTu8SMpUPNg2ALs8a
- MX1tWuaners7W6sYADBRSQxgRNeXDjSjuINY7F4jfJzv8SP+YzlI/Y1teeNvnczaakCJTeFTctE
- tWYXZoqQKDLiRgrxFrTINAvXXhd04=
-X-Google-Smtp-Source: AGHT+IFAbMBm6dWAx83oIceO9hqxbaWt6rx2HN5bScfBaI9Rkk2Iy1bZ5As931JcWhaOvf5+ElVWEHB6uOlBw254atc=
-X-Received: by 2002:a2e:b61a:0:b0:30b:fe62:2329 with SMTP id
- 38308e7fff4ca-30d7e21aa03mr50593531fa.11.1742905556834; Tue, 25 Mar 2025
- 05:25:56 -0700 (PDT)
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=y1T+McLkd9uVhjq1h2SI2ala+fFRPofBBlZnDN9H1lU=;
+ b=MH/qQIalQaFTbfPHjuv/Uo345wC9xs5yjrDICxp/TvXhup3IV9IVtP3N/u++XsBYcPBc0cPEk9sJPpY5s46LF9C9bADasAmWx7n3HM6IimZ+MHygs7RZErF4SHmAmG1JlUbNpAZYBIE6HxbiYvLm+dmnnGJwAib8PKlz+wIKthg=
+Received: from CO1PR10MB4596.namprd10.prod.outlook.com (2603:10b6:303:6f::10)
+ by DM3PPF905D77450.namprd10.prod.outlook.com (2603:10b6:f:fc00::c37)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8534.42; Tue, 25 Mar
+ 2025 15:37:50 +0000
+Received: from CO1PR10MB4596.namprd10.prod.outlook.com
+ ([fe80::a1c4:7c4:9166:282e]) by CO1PR10MB4596.namprd10.prod.outlook.com
+ ([fe80::a1c4:7c4:9166:282e%4]) with mapi id 15.20.8534.040; Tue, 25 Mar 2025
+ 15:37:49 +0000
+Date: Tue, 25 Mar 2025 16:37:43 +0100
+To: Gary Lin <glin@suse.com>
+Subject: Re: [PATCH v3 05/10] tss2: Add TPM 2.0 NV index commands
+Message-ID: <Z+LNx6k6hl28bPyq@tomti.i.net-space.pl>
+References: <20250113030713.2119-1-glin@suse.com>
+ <20250113030713.2119-6-glin@suse.com>
+Content-Disposition: inline
+In-Reply-To: <20250113030713.2119-6-glin@suse.com>
+X-ClientProxiedBy: WA2P291CA0048.POLP291.PROD.OUTLOOK.COM
+ (2603:10a6:1d0:1f::10) To CO1PR10MB4596.namprd10.prod.outlook.com
+ (2603:10b6:303:6f::10)
 MIME-Version: 1.0
-References: <20250325071516.1239583-1-alec.r.brown@oracle.com>
- <20250325071516.1239583-3-alec.r.brown@oracle.com>
-In-Reply-To: <20250325071516.1239583-3-alec.r.brown@oracle.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 25 Mar 2025 15:25:45 +0300
-X-Gm-Features: AQ5f1JpSsR2PUapLqQ9xU3wpUpHaLZM6mE4-Cd2vJQuUHs5gS8y5ciA_4yxOKV0
-Message-ID: <CAEaD8JMLzHfL-7Q1y5QrRD=rGR7JLbdfQ6+vy+sZ12eX+aL9-A@mail.gmail.com>
-Subject: Re: [PATCH v2 2/3] blsuki: Check for mounted /boot in emu
-To: Alec Brown <alec.r.brown@oracle.com>
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
- christopher.obbard@linaro.org, Daniel Kiper <daniel.kiper@oracle.com>,
- Jan Setje-Eilers <jan.setjeeilers@oracle.com>, 
- Mate Kukri <mate.kukri@canonical.com>, Peter Jones <pjones@redhat.com>, 
- Ross Philipson <ross.philipson@oracle.com>, 93sam@debian.org
-Received-SPF: pass client-ip=2a00:1450:4864:20::233;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x233.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR10MB4596:EE_|DM3PPF905D77450:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4f6438ac-8b51-4ef7-496b-08dd6bb2ffd6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|376014|7053199007;
+X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?hYNZopmDlLbuy/p7vCevT7OQGbjHeMlQSaPrmWFBeJ2h4ebR4diE1OrH0GEx?=
+ =?us-ascii?Q?nB3gb2hstPYq2mjBQ5TC6tQgWrZppl7XerNHrc7k/tK8vbQWemrg8KlniSwR?=
+ =?us-ascii?Q?NKPRj5Zr7Sr4qc/w2yOQQJInwYtgfPi/YVQOXZcOYIbvDXr0S1EGdjahjJ46?=
+ =?us-ascii?Q?rdcwp0U1XsUf8cU0M4b6GmzBbb1diudMT3cV0FTu6YKjSeEe46QCRxQLLWGA?=
+ =?us-ascii?Q?pwQSi0pOi12z4qZeecL8X3rP9BSE+dSZyRCwXJhkVTVrWWafUEOGuRJSCLFq?=
+ =?us-ascii?Q?n6qSYtENJSzX1Uoa9pbqNU9D/IEQ7c/PCqTeSysR5f4BSANfg4tpbDH1hh4/?=
+ =?us-ascii?Q?6rzUCpbMdsXgy1BV6CuJcD58I4SNjKZcixzAyZXGqpTpG3oU+vQgXRAPYXJJ?=
+ =?us-ascii?Q?vHNGmtTA7Hoo83v73rxaCUWrCEgrh+6h73qe2c4Pz1jSFXEor3lEdg80M/tc?=
+ =?us-ascii?Q?4KcWNoPtBhaGiEyj4Xb4dERIoCP73toSg2AOVZSEhxM9AamnVOkEPRJOiGq/?=
+ =?us-ascii?Q?GQeT7fL2Zgj0yy8yu6bNmkWRlOIj7C724BfkDnWwYgrg/kz3jyez8yKYbVUn?=
+ =?us-ascii?Q?rCIcaEbmlvls7wvy2ib11sw/RIvJ3X9HuYV3fO4e4qgj48HB1VDN2tPYSuqH?=
+ =?us-ascii?Q?/QhhK/Uxczn7KD1QxU6NpJoDKpVqwbf7ZdVtG0c1qVPNXDwpBtIGlGrAd0oZ?=
+ =?us-ascii?Q?VnulyUKTrecWMT8yAXUIxKTKwxzFspxH1ion1skz9Vi52zuTcrsNaYiEGPUm?=
+ =?us-ascii?Q?TlfxQGDn6WsoPv0g42B8tuYmKMh1B/w+UjXkBK2iQwsNTKSJjgIdU6wk21iL?=
+ =?us-ascii?Q?/fk+Q3EaNO0XzQwCuds+NL2AiLS9uLIHKU4RLFb64xtigg17XOzXHwu6y+DI?=
+ =?us-ascii?Q?sY0ov7Gxp2PbXn/CexXYzBXaVkCNZodGBFRVA/0FzvfWsPNu4WWDIqiOoYvO?=
+ =?us-ascii?Q?jbL0zT5IJTxEnv0QyGOGq+QQEz1kQb/BpTFVDJPuN58EGJdbF/BueGNTGj9F?=
+ =?us-ascii?Q?wQLnVof/Xmcj9YWdfaQD6AFvIFMtpM++jiuvWXZ6wfyAKlM89lm1PgeoaYuh?=
+ =?us-ascii?Q?u7b8TcykOnbVmIRqRKFL+cBcO4A80rmMD7uvqFnxDvH6hL1tIV5FE5WX7Ihe?=
+ =?us-ascii?Q?vJ8tyJP1/SgPVbBOXPVGi1I1IscREjgZEQHTO/xuLoEj0+J7n9tdeTwGg51S?=
+ =?us-ascii?Q?L1+Tx8yk8xnCTu0EbViOEg/iF6TwW3qFmDCRwM7PVGzrJ6GMmPSno6ANU+cL?=
+ =?us-ascii?Q?QQube/Nhun2RWcY6QkKGpeU3KW32+oGoUPqdfokC1+cx+//NYVO2XjJ2lzYg?=
+ =?us-ascii?Q?hMoQOYPUvc7jly9GMzt+oT7vm94WXELCH6T6qwqE44oL0A=3D=3D?=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CO1PR10MB4596.namprd10.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(7053199007); DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Ug1PfZKXNj8S9z348BYJLimbDr6L2LPbz/37FNDisdynvvKiw631gT3Kftet?=
+ =?us-ascii?Q?GaZAlqqNqOPYllNreV+Asb82xj+ulqR22rcY4L5QAhxp6tfLvI5bH0ggUNUQ?=
+ =?us-ascii?Q?iEHg6QiBNNcGFIN6ksW1zVhCa+pCoJpbqHiVMx1cjjqH9UUvxoaCGqZ7vmHG?=
+ =?us-ascii?Q?QyPREfTSamHsRIeLkMqJ6m1kfeXkMOKz4hY+IXv8KGWuVbq7+V8VB/Fx2Kvo?=
+ =?us-ascii?Q?51zsBQ7t3MOPFRa3Uvkjlpaou3gTVP2dHAyj+T6r/1XGF70QKZSfynYub3Wq?=
+ =?us-ascii?Q?8y0ClhtkwkGtB0icWbzIpbfgvgV6wMX5Zvqz3nHuk0OTx/4GLeMOcfuMJbJV?=
+ =?us-ascii?Q?YVlf/RlEsaDzfzWCoTDzZ/1vL+Gt8aaxe+ft1JU79P3rRgj3kC4b7p+hpg2U?=
+ =?us-ascii?Q?g7l53z7izJhoj4/50e01aEk5KFadaB6pWgN6n7n1KDS4zk6DP3nuyXUa2HXF?=
+ =?us-ascii?Q?AiYGwK9qOu4kbugrBTIt6jpZyzTAvIIcDPAF9mYHYTZ+95VhX1KOA6+tZgJj?=
+ =?us-ascii?Q?ioNtCW1Du4MCRL8IwiMqpBllO7QhvMNuHb9hbCaqk8Nn/v/YNEy687jaZVSG?=
+ =?us-ascii?Q?5FwD5VsE6lwar0dRSrMuOVtosuhtm1luBITIQHTwcY7AGYxdedhUc5rx04QH?=
+ =?us-ascii?Q?4RLEyVERyhJZkXEUa7bJ8b5g3tTQxs33IoJoLSDQywGIVSEAc6vhMAFCsP0+?=
+ =?us-ascii?Q?J102dBLQY7ZqBeVhvlRBiIoV9QzaC+O6twSlEsvCKbCAklHJxnRpzawMuK2/?=
+ =?us-ascii?Q?SqRhnxs7lS6ceyKqLdML907kDFyOKch1RURQL7f2Kriy3INs3SKjnQKHoJy/?=
+ =?us-ascii?Q?qk4N9mGoSKUPKslx/HoYneFwOFIFg8kh1YM97UnwXrL3M0SFSNworbzNXLZs?=
+ =?us-ascii?Q?bMUgCVZDq47ClnDriDAxWRmMduN68z5/mpIix9rcOGeXVWbnDhDBDKPeRHT0?=
+ =?us-ascii?Q?YYbC6N2uyjjnn4MvAdO90nQcnClS893CrJNw5msswH6Iq3MdLIfBpbi4sMe6?=
+ =?us-ascii?Q?U7g1BE65KT9tBx9Tr+CSOS9YKdpW0tHyI4/u3vSEVL1MT0qnUc5Vu9w7BvDD?=
+ =?us-ascii?Q?2wR040XUIGQeNxZ/P38UD8DgleHhgwpI6Pb6YX6KsdxY70/6RL354155kjoe?=
+ =?us-ascii?Q?TOBGctztTmAcSa8LZgp5nesm4RJXhI4Qp5dswFB2ypcFR4LtEXSfkcgpigC9?=
+ =?us-ascii?Q?ZypXah+qVJ0d6XcMD76IyekQmSstYiiKc+RY/5VdNyPRUE232mF9NbfhRUbc?=
+ =?us-ascii?Q?JRj3yDo48w02LAesCYmD0YiHN956IabQRItH2duv4rYjOSa/d28DO+eNBoWc?=
+ =?us-ascii?Q?AeOtAXmqpwfhQ//NKRkIuDeZyXLRItalzxLF9si8Y/CVwd0oGU8kqBJtu7m/?=
+ =?us-ascii?Q?nUHlgBpX618i8FWp9YzK3jkqpfsmSGMFL+gL6xfJsyEcWNDBLhefbgRL1G0S?=
+ =?us-ascii?Q?ALPRvdzUMWEyam1R6dDL3FZuERKCFJ8rbYJtIEkGeG+m0nqWTzY5KeurIPd7?=
+ =?us-ascii?Q?xeVRje64C/VIVWXFWJkBjlBjyqhNbtaWPbtFKwdmPv2Zj2cuWTr/DaC6JoAe?=
+ =?us-ascii?Q?I70he6sijptAOTa3fsulF4ok6jt1DaJ49xh5vLxP?=
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: DOess+chiJeUrEUCb3FL80JKoX8qoz5Q26GbVYqurlyep3jKraw/5SsuhZ7IrRmMYoI+iwuFvfEkRHppbbQ9+J2acpGPPVdyBqAvjr/xi/7Ov4VpqMkrQMtOf1KdmWcEQVR/Yc3zJdAms+84LQTXO7s8Rx7L067uAU2GD/Xy12I1vKRyPMMSJFRHXM8+YH+0tKU8gP+h++dUoMo9XKFXkTPWbm7wqpyHBQY6WQTcOy6RANjWVzhS5YqobgrlPfhvGVRTJbuJSltXAaYU95lyV/lOAF9SR+FWhJa21WUjhzF/Nvb4nrv/NVR6BIQpx/A++XvMq7FBrdJMp3QzkDn5U2bOx7JYmJe3onHhMHwMDD3OcbxgH/qPM84uH0RhMB7TKpX+1t/W/iV/IA9r1DSRg2fuYSQyAit5dRcwE5VyWLDRkVmASVMPEHgycKgR+kInJ5Yv4YgW3br/Gf7/Blqa0rhR2/CtuGLtFkNVO8UgRyHKJr/cBPxsmp2+ncNiiFbaWMDP563JBK5wI0x6mkH6Yr1CK7cogx56DKYjVfUnQeEClHz779xksB0Zzd2p0cWw1I+HHAlPLuedjKBp+kce5ddjJi8dXRMfp9AZWaVHV3o=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4f6438ac-8b51-4ef7-496b-08dd6bb2ffd6
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR10MB4596.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Mar 2025 15:37:49.8435 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +y+KA+D5xteTpAA80DP3/Jm1q2JivHrKnh9C/iez2jqWKGHe9cyyhyHJfAHP9joescnT3faZ3BJb3JPJfHCssA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PPF905D77450
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1093,Hydra:6.0.680,FMLib:17.12.68.34
+ definitions=2025-03-25_06,2025-03-25_02,2024-11-22_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
+ phishscore=0 suspectscore=0
+ adultscore=0 malwarescore=0 spamscore=0 mlxlogscore=999 mlxscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2502280000
+ definitions=main-2503250110
+X-Proofpoint-GUID: X9msiUUxLj4ncotjnpHaJb_qbBA2xvxY
+X-Proofpoint-ORIG-GUID: X9msiUUxLj4ncotjnpHaJb_qbBA2xvxY
+Received-SPF: pass client-ip=205.220.165.32;
+ envelope-from=daniel.kiper@oracle.com; helo=mx0a-00069f02.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=0.001,
+ RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -90,690 +187,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Daniel Kiper via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============2987268253676605129=="
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>, mchang@suse.com,
+ patrick.colp@oracle.com, Stefan Berger <stefanb@linux.ibm.com>,
+ jejb@linux.ibm.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============2987268253676605129==
-Content-Type: multipart/alternative; boundary="00000000000097b287063129d2f8"
-
---00000000000097b287063129d2f8
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Le mar. 25 mars 2025, 10:15, Alec Brown <alec.r.brown@oracle.com> a =C3=A9c=
-rit :
-
-> Irritatingly, BLS defines paths relatives to the mountpoint of the
-> filesystem which contains its snippets, not / or any other fixed
-> location. So grub2-emu needs to know whether /boot is a separate
-> filesystem from / and conditionally prepend a path.
->
-> Signed-off-by: Robbie Harwood <rharwood@redhat.com>
-> Signed-off-by: Alec Brown <alec.r.brown@oracle.com>
-> ---
->  grub-core/Makefile.core.def     |  4 +++
->  grub-core/commands/blsuki.c     | 54 ++++++++++++++++++++++++++++-----
->  grub-core/osdep/linux/getroot.c |  8 +++++
->  grub-core/osdep/unix/getroot.c  | 10 ++++++
->  include/grub/emu/misc.h         |  2 +-
->  5 files changed, 70 insertions(+), 8 deletions(-)
->
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index f3b776c0a..9a0e7bc55 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -367,6 +367,10 @@ kernel =3D {
->    emu =3D kern/emu/cache_s.S;
->    emu =3D kern/emu/hostdisk.c;
->    emu =3D osdep/unix/hostdisk.c;
-> +  emu =3D osdep/relpath.c;
-> +  emu =3D osdep/getroot.c;
-> +  emu =3D osdep/unix/getroot.c;
-> +  emu =3D osdep/devmapper/getroot.c;
->    emu =3D osdep/exec.c;
->    extra_dist =3D osdep/unix/exec.c;
->    emu =3D osdep/devmapper/hostdisk.c;
-> diff --git a/grub-core/commands/blsuki.c b/grub-core/commands/blsuki.c
-> index 0f77fb568..12a9a1ed1 100644
-> --- a/grub-core/commands/blsuki.c
-> +++ b/grub-core/commands/blsuki.c
-> @@ -32,6 +32,13 @@
->  #include <grub/lib/envblk.h>
->  #include <grub/lib/vercmp.h>
->
-> +#ifdef GRUB_MACHINE_EMU
-> +#include <grub/emu/misc.h>
-> +#define GRUB_BOOT_DEVICE "/boot"
-> +#else
-> +#define GRUB_BOOT_DEVICE ""
-> +#endif
-> +
->  GRUB_MOD_LICENSE ("GPLv3+");
->
->  #define GRUB_BLS_CONFIG_PATH "/loader/entries/"
-> @@ -53,8 +60,40 @@ struct keyval
->
->  static grub_blsuki_entry_t *entries =3D NULL;
->
-> +/*
-> + * Cache probing in blsuki_update_boot_device(). Used for linux entry
-> also.
-> + */
-> +static int separate_boot =3D -1;
->
-
-On non-emu it's an unused static. It might trigger a warning. I'd prefer
-this to be inside ifdef.
-
-+
->  #define FOR_BLSUKI_ENTRIES(var) FOR_LIST_ELEMENTS (var, entries)
->
-> +/*
-> + * BLS appears to make paths relative to the filesystem that snippets ar=
-e
-> + * on, not /.  Attempt to cope.
-> + */
-> +static char *blsuki_update_boot_device (char *tmp)
-> +{
-> +#ifdef GRUB_MACHINE_EMU
-> +  char *ret;
-> +
-> +  if (separate_boot !=3D -1)
-> +    goto probed;
-> +
-> +  separate_boot =3D 0;
-> +
-> +  ret =3D grub_make_system_path_relative_to_its_root (GRUB_BOOT_DEVICE);
-> +
-> +  if (ret !=3D NULL)
-> +    separate_boot =3D 1;
->
-Are you sure that !=3D NULL is the right check? It looks like it should be
-strcmp with "/". How do you get a NULL here? Shouldn't happen if the path
-exists.
-
-> +
-> + probed:
-> +  if (!separate_boot)
-> +    return grub_stpcpy (tmp, " ");
-> +#endif
-> +
-> +  return grub_stpcpy (tmp, " " GRUB_BOOT_DEVICE);
-> +}
-> +
->  static grub_err_t
->  blsuki_add_keyval (grub_blsuki_entry_t *entry, char *key, char *val)
->  {
-> @@ -645,7 +684,7 @@ bls_create_entry (grub_blsuki_entry_t *entry)
->
->        for (i =3D 0; early_initrds !=3D NULL && early_initrds[i] !=3D NUL=
-L; i++)
->         {
-> -         if (grub_add (initrd_size, sizeof (" "), &initrd_size) ||
-> +         if (grub_add (initrd_size, sizeof (" " GRUB_BOOT_DEVICE),
-> &initrd_size) ||
->               grub_add (initrd_size, grub_strlen (initrd_prefix),
-> &initrd_size) ||
->               grub_add (initrd_size, grub_strlen (early_initrds[i]),
-> &initrd_size) ||
->               grub_add (initrd_size, 1, &initrd_size))
-> @@ -657,7 +696,7 @@ bls_create_entry (grub_blsuki_entry_t *entry)
->
->        for (i =3D 0; initrds !=3D NULL && initrds[i] !=3D NULL; i++)
->         {
-> -         if (grub_add (initrd_size, sizeof (" "), &initrd_size) ||
-> +         if (grub_add (initrd_size, sizeof (" " GRUB_BOOT_DEVICE),
-> &initrd_size) ||
->               grub_add (initrd_size, grub_strlen (initrds[i]),
-> &initrd_size) ||
->               grub_add (initrd_size, 1, &initrd_size))
->             {
-> @@ -683,7 +722,7 @@ bls_create_entry (grub_blsuki_entry_t *entry)
->        for (i =3D 0; early_initrds !=3D NULL && early_initrds[i] !=3D NUL=
-L; i++)
->         {
->           grub_dprintf ("blsuki", "adding early initrd %s\n",
-> early_initrds[i]);
-> -         tmp =3D grub_stpcpy (tmp, " ");
-> +         tmp =3D blsuki_update_boot_device (tmp);
->           tmp =3D grub_stpcpy (tmp, initrd_prefix);
->           tmp =3D grub_stpcpy (tmp, early_initrds[i]);
->           grub_free (early_initrds[i]);
-> @@ -692,7 +731,7 @@ bls_create_entry (grub_blsuki_entry_t *entry)
->        for (i =3D 0; initrds !=3D NULL && initrds[i] !=3D NULL; i++)
->         {
->           grub_dprintf ("blsuki", "adding initrd %s\n", initrds[i]);
-> -         tmp =3D grub_stpcpy (tmp, " ");
-> +         tmp =3D blsuki_update_boot_device (tmp);
->           tmp =3D grub_stpcpy (tmp, initrds[i]);
->         }
->        tmp =3D grub_stpcpy (tmp, "\n");
-> @@ -711,7 +750,7 @@ bls_create_entry (grub_blsuki_entry_t *entry)
->             }
->         }
->
-> -      if (grub_add (sizeof ("devicetree "), grub_strlen (devicetree),
-> &dt_size) ||
-> +      if (grub_add (sizeof ("devicetree " GRUB_BOOT_DEVICE), grub_strlen
-> (devicetree), &dt_size) ||
->           grub_add (dt_size, 1, &dt_size))
->         {
->           grub_error (GRUB_ERR_OUT_OF_RANGE, "overflow detected
-> calculating device tree buffer size");
-> @@ -735,7 +774,7 @@ bls_create_entry (grub_blsuki_entry_t *entry)
->         }
->        tmp =3D dt;
->        tmp =3D grub_stpcpy (dt, "devicetree");
-> -      tmp =3D grub_stpcpy (tmp, " ");
-> +      tmp =3D blsuki_update_boot_device (tmp);
->        if (add_dt_prefix =3D=3D true)
->         tmp =3D grub_stpcpy (tmp, prefix);
->        tmp =3D grub_stpcpy (tmp, devicetree);
-> @@ -748,9 +787,10 @@ bls_create_entry (grub_blsuki_entry_t *entry)
->
->    sdval =3D grub_env_get ("save_default");
->    savedefault =3D ((NULL !=3D sdval) && (grub_strcmp (sdval, "true") =3D=
-=3D 0));
-> -  src =3D grub_xasprintf ("%slinux %s%s%s\n"
-> +  src =3D grub_xasprintf ("%slinux %s%s%s%s\n"
->                         "%s%s",
->                         savedefault ? "savedefault\n" : "",
-> +                       separate_boot ? GRUB_BOOT_DEVICE : "",
->                         clinux, options ? " " : "", options ? options : "=
-",
->                         initrd ? initrd : "", dt ? dt : "");
->
-> diff --git a/grub-core/osdep/linux/getroot.c
-> b/grub-core/osdep/linux/getroot.c
-> index 527d4f0c5..2fc212276 100644
-> --- a/grub-core/osdep/linux/getroot.c
-> +++ b/grub-core/osdep/linux/getroot.c
-> @@ -131,6 +131,7 @@ struct mountinfo_entry
->    char fstype[ESCAPED_PATH_MAX + 1], device[ESCAPED_PATH_MAX + 1];
->  };
->
-> +#ifdef GRUB_UTIL
->  static char **
->  grub_util_raid_getmembers (const char *name, int bootable)
->  {
-> @@ -191,6 +192,7 @@ grub_util_raid_getmembers (const char *name, int
-> bootable)
->
->    return devicelist;
->  }
-> +#endif
->
->  /* Statting something on a btrfs filesystem always returns a virtual
-> device
->     major/minor pair rather than the real underlying device, because btrf=
-s
-> @@ -579,6 +581,7 @@ out:
->    return ret;
->  }
->
-> +#ifdef GRUB_UTIL
->  static char *
->  get_mdadm_uuid (const char *os_dev)
->  {
-> @@ -636,6 +639,7 @@ out:
->
->    return name;
->  }
-> +#endif
->
->  static int
->  grub_util_is_imsm (const char *os_dev)
-> @@ -968,6 +972,7 @@ grub_util_part_to_disk (const char *os_dev, struct
-> stat *st,
->    return path;
->  }
->
-> +#ifdef GRUB_UTIL
->  static char *
->  grub_util_get_raid_grub_dev (const char *os_dev)
->  {
-> @@ -1070,6 +1075,7 @@ grub_util_get_raid_grub_dev (const char *os_dev)
->    }
->    return grub_dev;
->  }
-> +#endif
->
->  enum grub_dev_abstraction_types
->  grub_util_get_dev_abstraction_os (const char *os_dev)
-> @@ -1086,6 +1092,7 @@ grub_util_get_dev_abstraction_os (const char *os_de=
-v)
->    return GRUB_DEV_ABSTRACTION_NONE;
->  }
->
-> +#ifdef GRUB_UTIL
->  int
->  grub_util_pull_device_os (const char *os_dev,
->                           enum grub_dev_abstraction_types ab)
-> @@ -1142,6 +1149,7 @@ grub_util_get_grub_dev_os (const char *os_dev)
->
->    return grub_dev;
->  }
-> +#endif
->
->  char *
->  grub_make_system_path_relative_to_its_root_os (const char *path)
-> diff --git a/grub-core/osdep/unix/getroot.c
-> b/grub-core/osdep/unix/getroot.c
-> index c7aa202ab..1380638d3 100644
-> --- a/grub-core/osdep/unix/getroot.c
-> +++ b/grub-core/osdep/unix/getroot.c
-> @@ -17,6 +17,14 @@
->   */
->
->  #include <config.h>
-> +#undef _GL_INLINE_HEADER_BEGIN
-> +#undef _GL_INLINE_HEADER_END
-> +#undef _GL_GNUC_PREREQ
-> +#undef _GL_ATTRIBUTE_COLD
-> +#undef _GL_ATTRIBUTE_CONST
-> +#undef _GL_ATTRIBUTE_DEALLOC
-> +#undef _GL_ATTRIBUTE_FALLTHROUGH
-> +#undef _GL_ATTRIBUTE_MALLOC
->  #include <config-util.h>
->
->  #include <sys/stat.h>
-> @@ -566,6 +574,7 @@ grub_guess_root_devices (const char *dir_in)
->
->  #endif
->
-> +#ifdef GRUB_UTIL
->  void
->  grub_util_pull_lvm_by_command (const char *os_dev)
->  {
-> @@ -662,6 +671,7 @@ out:
->    free (buf);
->    free (vgid);
->  }
-> +#endif
->
->  /* ZFS has similar problems to those of btrfs (see above).  */
->  void
-> diff --git a/include/grub/emu/misc.h b/include/grub/emu/misc.h
-> index fefbec499..542f4c18d 100644
-> --- a/include/grub/emu/misc.h
-> +++ b/include/grub/emu/misc.h
-> @@ -39,7 +39,7 @@ void grub_fini_all (void);
->  void grub_find_zpool_from_dir (const char *dir,
->                                char **poolname, char **poolfs);
->
-> -char *grub_make_system_path_relative_to_its_root (const char *path)
-> +char * EXPORT_FUNC(grub_make_system_path_relative_to_its_root) (const
-> char *path)
->   WARN_UNUSED_RESULT;
->  int
->  grub_util_device_is_mapped (const char *dev);
-> --
-> 2.27.0
->
->
-
---00000000000097b287063129d2f8
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote gmail_quote_contai=
-ner"><div dir=3D"ltr" class=3D"gmail_attr">Le mar. 25 mars 2025, 10:15, Ale=
-c Brown &lt;<a href=3D"mailto:alec.r.brown@oracle.com">alec.r.brown@oracle.=
-com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" =
-style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Irr=
-itatingly, BLS defines paths relatives to the mountpoint of the<br>
-filesystem which contains its snippets, not / or any other fixed<br>
-location. So grub2-emu needs to know whether /boot is a separate<br>
-filesystem from / and conditionally prepend a path.<br>
-<br>
-Signed-off-by: Robbie Harwood &lt;<a href=3D"mailto:rharwood@redhat.com" ta=
-rget=3D"_blank" rel=3D"noreferrer">rharwood@redhat.com</a>&gt;<br>
-Signed-off-by: Alec Brown &lt;<a href=3D"mailto:alec.r.brown@oracle.com" ta=
-rget=3D"_blank" rel=3D"noreferrer">alec.r.brown@oracle.com</a>&gt;<br>
----<br>
-=C2=A0grub-core/Makefile.core.def=C2=A0 =C2=A0 =C2=A0|=C2=A0 4 +++<br>
-=C2=A0grub-core/commands/blsuki.c=C2=A0 =C2=A0 =C2=A0| 54 +++++++++++++++++=
-+++++++++++-----<br>
-=C2=A0grub-core/osdep/linux/getroot.c |=C2=A0 8 +++++<br>
-=C2=A0grub-core/osdep/unix/getroot.c=C2=A0 | 10 ++++++<br>
-=C2=A0include/grub/emu/misc.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 2 +-=
-<br>
-=C2=A05 files changed, 70 insertions(+), 8 deletions(-)<br>
-<br>
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def<br>
-index f3b776c0a..9a0e7bc55 100644<br>
---- a/grub-core/Makefile.core.def<br>
-+++ b/grub-core/Makefile.core.def<br>
-@@ -367,6 +367,10 @@ kernel =3D {<br>
-=C2=A0 =C2=A0emu =3D kern/emu/cache_s.S;<br>
-=C2=A0 =C2=A0emu =3D kern/emu/hostdisk.c;<br>
-=C2=A0 =C2=A0emu =3D osdep/unix/hostdisk.c;<br>
-+=C2=A0 emu =3D osdep/relpath.c;<br>
-+=C2=A0 emu =3D osdep/getroot.c;<br>
-+=C2=A0 emu =3D osdep/unix/getroot.c;<br>
-+=C2=A0 emu =3D osdep/devmapper/getroot.c;<br>
-=C2=A0 =C2=A0emu =3D osdep/exec.c;<br>
-=C2=A0 =C2=A0extra_dist =3D osdep/unix/exec.c;<br>
-=C2=A0 =C2=A0emu =3D osdep/devmapper/hostdisk.c;<br>
-diff --git a/grub-core/commands/blsuki.c b/grub-core/commands/blsuki.c<br>
-index 0f77fb568..12a9a1ed1 100644<br>
---- a/grub-core/commands/blsuki.c<br>
-+++ b/grub-core/commands/blsuki.c<br>
-@@ -32,6 +32,13 @@<br>
-=C2=A0#include &lt;grub/lib/envblk.h&gt;<br>
-=C2=A0#include &lt;grub/lib/vercmp.h&gt;<br>
-<br>
-+#ifdef GRUB_MACHINE_EMU<br>
-+#include &lt;grub/emu/misc.h&gt;<br>
-+#define GRUB_BOOT_DEVICE &quot;/boot&quot;<br>
-+#else<br>
-+#define GRUB_BOOT_DEVICE &quot;&quot;<br>
-+#endif<br>
-+<br>
-=C2=A0GRUB_MOD_LICENSE (&quot;GPLv3+&quot;);<br>
-<br>
-=C2=A0#define GRUB_BLS_CONFIG_PATH &quot;/loader/entries/&quot;<br>
-@@ -53,8 +60,40 @@ struct keyval<br>
-<br>
-=C2=A0static grub_blsuki_entry_t *entries =3D NULL;<br>
-<br>
-+/*<br>
-+ * Cache probing in blsuki_update_boot_device(). Used for linux entry also=
-.<br>
-+ */<br>
-+static int separate_boot =3D -1;<br></blockquote></div></div><div dir=3D"a=
-uto"><br></div><div dir=3D"auto">On non-emu it&#39;s an unused static. It m=
-ight trigger a warning. I&#39;d prefer this to be inside ifdef.</div><div d=
-ir=3D"auto"><br></div><div dir=3D"auto"><div class=3D"gmail_quote gmail_quo=
-te_container"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;=
-border-left:1px #ccc solid;padding-left:1ex">
-+<br>
-=C2=A0#define FOR_BLSUKI_ENTRIES(var) FOR_LIST_ELEMENTS (var, entries)<br>
-<br>
-+/*<br>
-+ * BLS appears to make paths relative to the filesystem that snippets are<=
-br>
-+ * on, not /.=C2=A0 Attempt to cope.<br>
-+ */<br>
-+static char *blsuki_update_boot_device (char *tmp)<br>
-+{<br>
-+#ifdef GRUB_MACHINE_EMU<br>
-+=C2=A0 char *ret;<br>
-+<br>
-+=C2=A0 if (separate_boot !=3D -1)<br>
-+=C2=A0 =C2=A0 goto probed;<br>
-+<br>
-+=C2=A0 separate_boot =3D 0;<br>
-+<br>
-+=C2=A0 ret =3D grub_make_system_path_relative_to_its_root (GRUB_BOOT_DEVIC=
-E);<br>
-+<br>
-+=C2=A0 if (ret !=3D NULL)<br>
-+=C2=A0 =C2=A0 separate_boot =3D 1;<br></blockquote></div></div><div dir=3D=
-"auto">Are you sure that !=3D NULL is the right check? It looks like it sho=
-uld be strcmp with &quot;/&quot;. How do you get a NULL here? Shouldn&#39;t=
- happen if the path exists.</div><div dir=3D"auto"><div class=3D"gmail_quot=
-e gmail_quote_container"><blockquote class=3D"gmail_quote" style=3D"margin:=
-0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-+<br>
-+ probed:<br>
-+=C2=A0 if (!separate_boot)<br>
-+=C2=A0 =C2=A0 return grub_stpcpy (tmp, &quot; &quot;);<br>
-+#endif<br>
-+<br>
-+=C2=A0 return grub_stpcpy (tmp, &quot; &quot; GRUB_BOOT_DEVICE);<br>
-+}<br>
-+<br>
-=C2=A0static grub_err_t<br>
-=C2=A0blsuki_add_keyval (grub_blsuki_entry_t *entry, char *key, char *val)<=
-br>
-=C2=A0{<br>
-@@ -645,7 +684,7 @@ bls_create_entry (grub_blsuki_entry_t *entry)<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0for (i =3D 0; early_initrds !=3D NULL &amp;&amp;=
- early_initrds[i] !=3D NULL; i++)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (grub_add (initrd_size, sizeof (&quot=
-; &quot;), &amp;initrd_size) ||<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (grub_add (initrd_size, sizeof (&quot=
-; &quot; GRUB_BOOT_DEVICE), &amp;initrd_size) ||<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_add (initrd_size, gru=
-b_strlen (initrd_prefix), &amp;initrd_size) ||<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_add (initrd_size, gru=
-b_strlen (early_initrds[i]), &amp;initrd_size) ||<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_add (initrd_size, 1, =
-&amp;initrd_size))<br>
-@@ -657,7 +696,7 @@ bls_create_entry (grub_blsuki_entry_t *entry)<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0for (i =3D 0; initrds !=3D NULL &amp;&amp; initr=
-ds[i] !=3D NULL; i++)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (grub_add (initrd_size, sizeof (&quot=
-; &quot;), &amp;initrd_size) ||<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (grub_add (initrd_size, sizeof (&quot=
-; &quot; GRUB_BOOT_DEVICE), &amp;initrd_size) ||<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_add (initrd_size, gru=
-b_strlen (initrds[i]), &amp;initrd_size) ||<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_add (initrd_size, 1, =
-&amp;initrd_size))<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-@@ -683,7 +722,7 @@ bls_create_entry (grub_blsuki_entry_t *entry)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0for (i =3D 0; early_initrds !=3D NULL &amp;&amp;=
- early_initrds[i] !=3D NULL; i++)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_dprintf (&quot;blsuki&quot;, &quot;=
-adding early initrd %s\n&quot;, early_initrds[i]);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0tmp =3D grub_stpcpy (tmp, &quot; &quot;)=
-;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0tmp =3D blsuki_update_boot_device (tmp);=
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 tmp =3D grub_stpcpy (tmp, initrd_prefix)=
-;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 tmp =3D grub_stpcpy (tmp, early_initrds[=
-i]);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_free (early_initrds[i]);<br>
-@@ -692,7 +731,7 @@ bls_create_entry (grub_blsuki_entry_t *entry)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0for (i =3D 0; initrds !=3D NULL &amp;&amp; initr=
-ds[i] !=3D NULL; i++)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_dprintf (&quot;blsuki&quot;, &quot;=
-adding initrd %s\n&quot;, initrds[i]);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0tmp =3D grub_stpcpy (tmp, &quot; &quot;)=
-;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0tmp =3D blsuki_update_boot_device (tmp);=
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 tmp =3D grub_stpcpy (tmp, initrds[i]);<b=
-r>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0tmp =3D grub_stpcpy (tmp, &quot;\n&quot;);<br>
-@@ -711,7 +750,7 @@ bls_create_entry (grub_blsuki_entry_t *entry)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
--=C2=A0 =C2=A0 =C2=A0 if (grub_add (sizeof (&quot;devicetree &quot;), grub_=
-strlen (devicetree), &amp;dt_size) ||<br>
-+=C2=A0 =C2=A0 =C2=A0 if (grub_add (sizeof (&quot;devicetree &quot; GRUB_BO=
-OT_DEVICE), grub_strlen (devicetree), &amp;dt_size) ||<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_add (dt_size, 1, &amp;dt_size))<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_error (GRUB_ERR_OUT_OF_RANGE, &quot=
-;overflow detected calculating device tree buffer size&quot;);<br>
-@@ -735,7 +774,7 @@ bls_create_entry (grub_blsuki_entry_t *entry)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0tmp =3D dt;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0tmp =3D grub_stpcpy (dt, &quot;devicetree&quot;)=
-;<br>
--=C2=A0 =C2=A0 =C2=A0 tmp =3D grub_stpcpy (tmp, &quot; &quot;);<br>
-+=C2=A0 =C2=A0 =C2=A0 tmp =3D blsuki_update_boot_device (tmp);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0if (add_dt_prefix =3D=3D true)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 tmp =3D grub_stpcpy (tmp, prefix);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0tmp =3D grub_stpcpy (tmp, devicetree);<br>
-@@ -748,9 +787,10 @@ bls_create_entry (grub_blsuki_entry_t *entry)<br>
-<br>
-=C2=A0 =C2=A0sdval =3D grub_env_get (&quot;save_default&quot;);<br>
-=C2=A0 =C2=A0savedefault =3D ((NULL !=3D sdval) &amp;&amp; (grub_strcmp (sd=
-val, &quot;true&quot;) =3D=3D 0));<br>
--=C2=A0 src =3D grub_xasprintf (&quot;%slinux %s%s%s\n&quot;<br>
-+=C2=A0 src =3D grub_xasprintf (&quot;%slinux %s%s%s%s\n&quot;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 &quot;%s%s&quot;,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 savedefault ? &quot;savedefault\n&quot; : &quot;&quot;,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0separate_boot ? GRUB_BOOT_DEVICE : &quot;&quot;,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 clinux, options ? &quot; &quot; : &quot;&quot;, options ? option=
-s : &quot;&quot;,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 initrd ? initrd : &quot;&quot;, dt ? dt : &quot;&quot;);<br>
-<br>
-diff --git a/grub-core/osdep/linux/getroot.c b/grub-core/osdep/linux/getroo=
-t.c<br>
-index 527d4f0c5..2fc212276 100644<br>
---- a/grub-core/osdep/linux/getroot.c<br>
-+++ b/grub-core/osdep/linux/getroot.c<br>
-@@ -131,6 +131,7 @@ struct mountinfo_entry<br>
-=C2=A0 =C2=A0char fstype[ESCAPED_PATH_MAX + 1], device[ESCAPED_PATH_MAX + 1=
-];<br>
-=C2=A0};<br>
-<br>
-+#ifdef GRUB_UTIL<br>
-=C2=A0static char **<br>
-=C2=A0grub_util_raid_getmembers (const char *name, int bootable)<br>
-=C2=A0{<br>
-@@ -191,6 +192,7 @@ grub_util_raid_getmembers (const char *name, int bootab=
-le)<br>
-<br>
-=C2=A0 =C2=A0return devicelist;<br>
-=C2=A0}<br>
-+#endif<br>
-<br>
-=C2=A0/* Statting something on a btrfs filesystem always returns a virtual =
-device<br>
-=C2=A0 =C2=A0 major/minor pair rather than the real underlying device, beca=
-use btrfs<br>
-@@ -579,6 +581,7 @@ out:<br>
-=C2=A0 =C2=A0return ret;<br>
-=C2=A0}<br>
-<br>
-+#ifdef GRUB_UTIL<br>
-=C2=A0static char *<br>
-=C2=A0get_mdadm_uuid (const char *os_dev)<br>
-=C2=A0{<br>
-@@ -636,6 +639,7 @@ out:<br>
-<br>
-=C2=A0 =C2=A0return name;<br>
-=C2=A0}<br>
-+#endif<br>
-<br>
-=C2=A0static int<br>
-=C2=A0grub_util_is_imsm (const char *os_dev)<br>
-@@ -968,6 +972,7 @@ grub_util_part_to_disk (const char *os_dev, struct stat=
- *st,<br>
-=C2=A0 =C2=A0return path;<br>
-=C2=A0}<br>
-<br>
-+#ifdef GRUB_UTIL<br>
-=C2=A0static char *<br>
-=C2=A0grub_util_get_raid_grub_dev (const char *os_dev)<br>
-=C2=A0{<br>
-@@ -1070,6 +1075,7 @@ grub_util_get_raid_grub_dev (const char *os_dev)<br>
-=C2=A0 =C2=A0}<br>
-=C2=A0 =C2=A0return grub_dev;<br>
-=C2=A0}<br>
-+#endif<br>
-<br>
-=C2=A0enum grub_dev_abstraction_types<br>
-=C2=A0grub_util_get_dev_abstraction_os (const char *os_dev)<br>
-@@ -1086,6 +1092,7 @@ grub_util_get_dev_abstraction_os (const char *os_dev)=
-<br>
-=C2=A0 =C2=A0return GRUB_DEV_ABSTRACTION_NONE;<br>
-=C2=A0}<br>
-<br>
-+#ifdef GRUB_UTIL<br>
-=C2=A0int<br>
-=C2=A0grub_util_pull_device_os (const char *os_dev,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 enum grub_dev_abstraction_types ab)<br>
-@@ -1142,6 +1149,7 @@ grub_util_get_grub_dev_os (const char *os_dev)<br>
-<br>
-=C2=A0 =C2=A0return grub_dev;<br>
-=C2=A0}<br>
-+#endif<br>
-<br>
-=C2=A0char *<br>
-=C2=A0grub_make_system_path_relative_to_its_root_os (const char *path)<br>
-diff --git a/grub-core/osdep/unix/getroot.c b/grub-core/osdep/unix/getroot.=
-c<br>
-index c7aa202ab..1380638d3 100644<br>
---- a/grub-core/osdep/unix/getroot.c<br>
-+++ b/grub-core/osdep/unix/getroot.c<br>
-@@ -17,6 +17,14 @@<br>
-=C2=A0 */<br>
-<br>
-=C2=A0#include &lt;config.h&gt;<br>
-+#undef _GL_INLINE_HEADER_BEGIN<br>
-+#undef _GL_INLINE_HEADER_END<br>
-+#undef _GL_GNUC_PREREQ<br>
-+#undef _GL_ATTRIBUTE_COLD<br>
-+#undef _GL_ATTRIBUTE_CONST<br>
-+#undef _GL_ATTRIBUTE_DEALLOC<br>
-+#undef _GL_ATTRIBUTE_FALLTHROUGH<br>
-+#undef _GL_ATTRIBUTE_MALLOC<br>
-=C2=A0#include &lt;config-util.h&gt;<br>
-<br>
-=C2=A0#include &lt;sys/stat.h&gt;<br>
-@@ -566,6 +574,7 @@ grub_guess_root_devices (const char *dir_in)<br>
-<br>
-=C2=A0#endif<br>
-<br>
-+#ifdef GRUB_UTIL<br>
-=C2=A0void<br>
-=C2=A0grub_util_pull_lvm_by_command (const char *os_dev)<br>
-=C2=A0{<br>
-@@ -662,6 +671,7 @@ out:<br>
-=C2=A0 =C2=A0free (buf);<br>
-=C2=A0 =C2=A0free (vgid);<br>
-=C2=A0}<br>
-+#endif<br>
-<br>
-=C2=A0/* ZFS has similar problems to those of btrfs (see above).=C2=A0 */<b=
-r>
-=C2=A0void<br>
-diff --git a/include/grub/emu/misc.h b/include/grub/emu/misc.h<br>
-index fefbec499..542f4c18d 100644<br>
---- a/include/grub/emu/misc.h<br>
-+++ b/include/grub/emu/misc.h<br>
-@@ -39,7 +39,7 @@ void grub_fini_all (void);<br>
-=C2=A0void grub_find_zpool_from_dir (const char *dir,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0char **poolname, char **poolfs);<br>
-<br>
--char *grub_make_system_path_relative_to_its_root (const char *path)<br>
-+char * EXPORT_FUNC(grub_make_system_path_relative_to_its_root) (const char=
- *path)<br>
-=C2=A0 WARN_UNUSED_RESULT;<br>
-=C2=A0int<br>
-=C2=A0grub_util_device_is_mapped (const char *dev);<br>
--- <br>
-2.27.0<br>
-<br>
-</blockquote></div></div></div>
-
---00000000000097b287063129d2f8--
-
-
---===============2987268253676605129==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============2987268253676605129==--
-
+T24gTW9uLCBKYW4gMTMsIDIwMjUgYXQgMTE6MDc6MDhBTSArMDgwMCwgR2FyeSBMaW4gd3JvdGU6
+Cj4gVGhlIGZvbGxvd2luZyBUUE0gMi4wIGNvbW1hbmRzIGFyZSBpbnRyb2R1Y2VkIHRvIHRzczIg
+dG8gYWNjZXNzIHRoZQo+IFRQTSBub24tdm9sYXRpbGUgbWVtb3J5IGFzc29jaWF0ZWQgd2l0aCB0
+aGUgTlYgaW5kZXggaGFuZGxlcy4KPgo+IC0gVFBNMl9OVl9EZWZpbmVTcGFjZQo+IC0gVFBNMl9O
+Vl9VbmRlZmluZVNwYWNlCj4gLSBUUE0yX05WX1JlYWRQdWJsaWMKPiAtIFRQTTJfTlZfUmVhZAo+
+IC0gVFBNMl9OVl9Xcml0ZQo+Cj4gVGhlIHJlbGF0ZWQgbWFyc2hhbC91bm1hcnNoYWwgZnVuY3Rp
+b25zIGFyZSBhbHNvIGludHJvZHVjZWQuCj4KPiBTaWduZWQtb2ZmLWJ5OiBHYXJ5IExpbiA8Z2xp
+bkBzdXNlLmNvbT4KPiBSZXZpZXdlZC1ieTogU3RlZmFuIEJlcmdlciA8c3RlZmFuYkBsaW51eC5p
+Ym0uY29tPgoKUmV2aWV3ZWQtYnk6IERhbmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5j
+b20+IGV4Y2VwdCBvbmUgbml0IGJlbG93Li4uCgo+IGRpZmYgLS1naXQgYS9ncnViLWNvcmUvbGli
+L3RzczIvdHNzMl9tdS5jIGIvZ3J1Yi1jb3JlL2xpYi90c3MyL3RzczJfbXUuYwo+IGluZGV4IDg2
+MTM0Y2MwYS4uODE2ZTViMzdmIDEwMDY0NAo+IC0tLSBhL2dydWItY29yZS9saWIvdHNzMi90c3My
+X211LmMKPiArKysgYi9ncnViLWNvcmUvbGliL3RzczIvdHNzMl9tdS5jCj4gQEAgLTE3LDYgKzE3
+LDcgQEAKPiAgICogIGFsb25nIHdpdGggR1JVQi4gIElmIG5vdCwgc2VlIDxodHRwOi8vd3d3Lmdu
+dS5vcmcvbGljZW5zZXMvPi4KPiAgICovCj4KPiArI2luY2x1ZGUgPGdydWIvbW0uaD4KCkkgYW0g
+bm90IHN1cmUgd2h5IHlvdSBpbmNsdWRlIGdydWIvbW0uaC4uLgoKPiAgI2luY2x1ZGUgPGdydWIv
+bWlzYy5oPgo+Cj4gICNpbmNsdWRlIDx0c3MyX211Lmg+CgpEYW5pZWwKCl9fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0
+CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5m
+by9ncnViLWRldmVsCg==
