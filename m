@@ -4,87 +4,78 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id DD2D8C3600C
-	for <grub-devel@archiver.kernel.org>; Thu, 27 Mar 2025 17:57:45 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id DC305C3600B
+	for <grub-devel@archiver.kernel.org>; Thu, 27 Mar 2025 18:11:35 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1txrTV-0008BO-20; Thu, 27 Mar 2025 13:57:05 -0400
+	id 1txrhF-0004VI-Pq; Thu, 27 Mar 2025 14:11:17 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1txrTC-00088F-2u
- for grub-devel@gnu.org; Thu, 27 Mar 2025 13:56:46 -0400
-Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lidong.chen@oracle.com>)
- id 1txrT8-0008Cp-Qw
- for grub-devel@gnu.org; Thu, 27 Mar 2025 13:56:45 -0400
-Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 52RFfrWs025730
- for <grub-devel@gnu.org>; Thu, 27 Mar 2025 17:56:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
- :content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=corp-2023-11-20; bh=w9jCn
- W3dZiPBLRqt8mKsWcZ7AmrmVu9x74pxyk0MvIY=; b=cduNqkYSCqK/DAO8FI2vA
- iNxPAyLHlYGx4wVwehN1ST/2tEFUQGidAfY3pSvT6aQ/YU7tftJ+/YYDtk5Pkazt
- C9HnWkM5UNeJQt/0HOlnhcDLdfJVhqQ+bCVkedg3W1J6p93lMmYs/Yrkjnd2tTb6
- iiJnfeBlZNvSyManLzi6w9tJ9TdG4gag+yrLFBzL8TOxVIvE/Nr8Go85AArWrkex
- xMEizkr+fKmximkZTsLc4g6H1BOc56R00A3ZDkrBPeyIv8Stf6byedsh9KKYjSWb
- dVK55PENGnYMGgO3vQ1qEw5XFJD/YMI4vewfxVaQ80qXSbyVYWrLeUokn3yFdFtX
- A==
-Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta02.appoci.oracle.com [147.154.114.232])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 45hnrsnchg-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Thu, 27 Mar 2025 17:56:39 +0000 (GMT)
-Received: from pps.filterd
- (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.2/8.18.1.2)
- with ESMTP id 52RHIqNY029885
- for <grub-devel@gnu.org>; Thu, 27 Mar 2025 17:56:39 GMT
-Received: from pps.reinject (localhost [127.0.0.1])
- by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
- 45jjc44jbn-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Thu, 27 Mar 2025 17:56:39 +0000
-Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com
- (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
- by pps.reinject (8.17.1.5/8.17.1.5) with ESMTP id 52RHtR0l008548
- for <grub-devel@gnu.org>; Thu, 27 Mar 2025 17:56:38 GMT
-Received: from localhost
- (lidochen-ol8-1.allregionaliads.osdevelopmeniad.oraclevcn.com
- [100.100.250.72])
- by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id
- 45jjc44jb6-1; Thu, 27 Mar 2025 17:56:38 +0000
-To: grub-devel@gnu.org, daniel.kiper@oracle.com, ross.philipson@oracle.com
-Subject: [PATCH 3/5] loader/i386/linux: Fix resource leak
-Date: Thu, 27 Mar 2025 17:56:33 +0000
-Message-Id: <20250327175635.925615-4-lidong.chen@oracle.com>
-X-Mailer: git-send-email 2.39.3
-In-Reply-To: <20250327175635.925615-1-lidong.chen@oracle.com>
-References: <20250327175635.925615-1-lidong.chen@oracle.com>
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1txrh3-0004UX-QB
+ for grub-devel@gnu.org; Thu, 27 Mar 2025 14:11:06 -0400
+Received: from mail-lj1-x232.google.com ([2a00:1450:4864:20::232])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1txrgz-0001cH-WD
+ for grub-devel@gnu.org; Thu, 27 Mar 2025 14:11:04 -0400
+Received: by mail-lj1-x232.google.com with SMTP id
+ 38308e7fff4ca-30bd21f887aso10235661fa.1
+ for <grub-devel@gnu.org>; Thu, 27 Mar 2025 11:11:01 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1743099059; x=1743703859; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=XfcWWqq6CH7Vdur0UEyCINASHxzgCbwsStN275BsxuE=;
+ b=j3xJO1TbfklIatFTIhJlE5v734w0H9RnKIhTSRuAH4xtnOrkGyCmN6OyvC53v+sb/E
+ zbGZAN8MKCBwagq7XqMnZUXZ+6xvE47hiEoz5mBoKF0jnRp8pXc4QbmBVReJEd67T/OV
+ XTSsPsyfda/ZUcI6epNyakla9WYMrwqgInAfBBQGMyQl5UxJnghsQDack4Py7jKkUFI2
+ KKWDgSMeLoUn+5CPwxQ+XZSYn93RmeWqBmrXVgAUC6vnEH1GogTY01LALd3wTsLQr6h+
+ bwd1HaVVYuqN7wBYUyq0vkWKtWCwSc4jMCqEPNXmk9Pq7LcyThJ3dfypfKKnWU+juY2c
+ wn4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1743099059; x=1743703859;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=XfcWWqq6CH7Vdur0UEyCINASHxzgCbwsStN275BsxuE=;
+ b=Gnoc7sF0Fug5WgkNURZO5lwNXD3Jt0K512B+UeBpNpydIcv7/QRSHQJTdnwIzgja4f
+ JiV9G9FECs8K92N8uulnLr8s+fwlG/ZfAdk3o0Eep73aQjW0wnvzjGOqIHIiY8S0GmvE
+ A2lUrUUhnXw4Pk3gAn06LPhNz2+fFzyTgoUO1BzaAqCJasrsqtO5Xo0XV/mWUFXauqoj
+ AH/5OA3TojgItqKtXkpc4lmzavCSj35oDjfgO8dG9He+WIAFQWjgGcPj6ffgm0ycuaJN
+ MWfuNFurqywF1kAwetktU2U3cDZCu/iXIIenH8Crf77WaN/oqAah24xLJPQQdkrl0iyQ
+ opGQ==
+X-Gm-Message-State: AOJu0YxlwbTYC4G/Z7ZERLvBTOsJtWrVO1WqP1PRERsSUt2kwB1JqL+L
+ AlmBMSzfnSkqmVBy/dd4Z1ioxwnZDPjxn4br5DN0JfGNMJhmnUnbFtRuG81tNNsZ34x7COJ7iA/
+ YjHOm75oGqy5BndlpueeGIDbn/PxnOA==
+X-Gm-Gg: ASbGncttOkt5pnp84XnDzSo3zKvxew54my5fAN9GGWwIErLbkBtJV8JCpaTVYOF0/wU
+ vnncCQBAysAIWETjX3nuBDvuMvd0D0TvYXa+6zLjC2+Mm2p6tNg7XT86QjPPjmPrZQnOd9JtNVU
+ YpM9jwN4WFYbYPBAQpQzX5P05J4Q==
+X-Google-Smtp-Source: AGHT+IF8WS4QuIHXJrwMbIq7BZgucO/Xc2avWx24gqdK7AmgKibII+uBm4lRKI8+VrxrqyTyrBhswfuETmMmB8HXpE0=
+X-Received: by 2002:a05:651c:1507:b0:30b:c91d:35cb with SMTP id
+ 38308e7fff4ca-30dc5db1ab1mr24084251fa.4.1743099058931; Thu, 27 Mar 2025
+ 11:10:58 -0700 (PDT)
 MIME-Version: 1.0
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1095,Hydra:6.0.680,FMLib:17.12.68.34
- definitions=2025-03-27_03,2025-03-26_02,2024-11-22_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
- spamscore=0 bulkscore=0
- suspectscore=0 mlxscore=0 mlxlogscore=999 malwarescore=0 adultscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2502280000
- definitions=main-2503270122
-X-Proofpoint-GUID: Oe_l1CWQEEd3UnwLVi9lom5nfOIgRpXS
-X-Proofpoint-ORIG-GUID: Oe_l1CWQEEd3UnwLVi9lom5nfOIgRpXS
-Received-SPF: pass client-ip=205.220.165.32;
- envelope-from=lidong.chen@oracle.com; helo=mx0a-00069f02.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+References: <20250327175635.925615-1-lidong.chen@oracle.com>
+ <20250327175635.925615-5-lidong.chen@oracle.com>
+In-Reply-To: <20250327175635.925615-5-lidong.chen@oracle.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Thu, 27 Mar 2025 21:10:50 +0300
+X-Gm-Features: AQ5f1JqTMkRTX9GrrMgYC1t7ffZR19rCqwD5yq19PEZW_J6c1aTH_dqcoAGaNnQ
+Message-ID: <CAEaD8JNO9UMfEZNsP5EM-W7pGuVV_k4FQ57BeMbB5BZdqSgDdg@mail.gmail.com>
+Subject: Re: [PATCH 4/5] fs/btrfs: Fix memory leaks
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+ Ross Philipson <ross.philipson@oracle.com>, 
+ Lidong Chen <lidong.chen@oracle.com>
+Received-SPF: pass client-ip=2a00:1450:4864:20::232;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x232.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_MED=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -97,29 +88,149 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Lidong Chen via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Lidong Chen <lidong.chen@oracle.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============2267898015076920969=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-SW4gZ3J1Yl9jbWRfaW5pdHJkKCksIGluaXRyZF9jdHggaXMgYWxsb2NhdGVkIGJlZm9yZSBjYWxs
-aW5nCmdydWJfcmVsb2NhdG9yX2FsbG9jX2NodW5rX2FsaWduKCkuIFdoZW4gdGhhdCBmdW5jdGlv
-biBmYWlscywKaW5pdHJkX2N0eCBzaG91bGQgYmUgZnJlZWQgYmVmb3JlIGV4aXRpbmcgZ3J1Yl9j
-bWRfaW5pdHJkKCkuCgpGaXhlczogQ0lEIDQ3Mzg1MgoKU2lnbmVkLW9mZi1ieTogTGlkb25nIENo
-ZW4gPGxpZG9uZy5jaGVuQG9yYWNsZS5jb20+Ci0tLQogZ3J1Yi1jb3JlL2xvYWRlci9pMzg2L2xp
-bnV4LmMgfCA1ICsrKystCiAxIGZpbGUgY2hhbmdlZCwgNCBpbnNlcnRpb25zKCspLCAxIGRlbGV0
-aW9uKC0pCgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2xvYWRlci9pMzg2L2xpbnV4LmMgYi9ncnVi
-LWNvcmUvbG9hZGVyL2kzODYvbGludXguYwppbmRleCBiN2MxZTA1N2UuLmZkMGIwMmE4ZSAxMDA2
-NDQKLS0tIGEvZ3J1Yi1jb3JlL2xvYWRlci9pMzg2L2xpbnV4LmMKKysrIGIvZ3J1Yi1jb3JlL2xv
-YWRlci9pMzg2L2xpbnV4LmMKQEAgLTExMjgsNyArMTEyOCwxMCBAQCBncnViX2NtZF9pbml0cmQg
-KGdydWJfY29tbWFuZF90IGNtZCBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSksCiAJCQkJCSAgICBH
-UlVCX1JFTE9DQVRPUl9QUkVGRVJFTkNFX0hJR0gsCiAJCQkJCSAgICAxKTsKICAgICBpZiAoZXJy
-KQotICAgICAgcmV0dXJuIGVycjsKKyAgICAgIHsKKwlncnViX2Vycm5vID0gZXJyOworCWdvdG8g
-ZmFpbDsKKyAgICAgIH0KICAgICBpbml0cmRfbWVtID0gZ2V0X3ZpcnR1YWxfY3VycmVudF9hZGRy
-ZXNzIChjaCk7CiAgICAgaW5pdHJkX21lbV90YXJnZXQgPSBnZXRfcGh5c2ljYWxfdGFyZ2V0X2Fk
-ZHJlc3MgKGNoKTsKICAgfQotLSAKMi4zNC4xCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBn
-bnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+--===============2267898015076920969==
+Content-Type: multipart/alternative; boundary="000000000000374e68063156e0e0"
+
+--000000000000374e68063156e0e0
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Reviewed-By : Vladimir Serbinenko<phcoder@gmail.com>
+
+Le jeu. 27 mars 2025, 20:57, Lidong Chen via Grub-devel <grub-devel@gnu.org=
+>
+a =C3=A9crit :
+
+> Fix memory leaks in grub_btrfs_extent_read() and
+> grub_btrfs_dir().
+>
+> Fixes: CID 473842
+> Fixes: CID 473871
+>
+> Signed-off-by: Lidong Chen <lidong.chen@oracle.com>
+> ---
+>  grub-core/fs/btrfs.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+>
+> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+> index 9c1e925c9..7bf8d922f 100644
+> --- a/grub-core/fs/btrfs.c
+> +++ b/grub-core/fs/btrfs.c
+> @@ -1538,7 +1538,10 @@ grub_btrfs_extent_read (struct grub_btrfs_data
+> *data,
+>           err =3D lower_bound (data, &key_in, &key_out, tree,
+>                              &elemaddr, &elemsize, &desc, 0);
+>           if (err)
+> -           return -1;
+> +           {
+> +             grub_free (desc.data);
+> +             return -1;
+> +           }
+>           if (key_out.object_id !=3D ino
+>               || key_out.type !=3D GRUB_BTRFS_ITEM_TYPE_EXTENT_ITEM)
+>             {
+> @@ -2115,6 +2118,7 @@ grub_btrfs_dir (grub_device_t device, const char
+> *path,
+>    if (err)
+>      {
+>        grub_btrfs_unmount (data);
+> +      grub_free (desc.data);
+>        return err;
+>      }
+>    if (key_out.type !=3D GRUB_BTRFS_ITEM_TYPE_DIR_ITEM
+> --
+> 2.34.1
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--000000000000374e68063156e0e0
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">Reviewed-By : Vladimir Serbinenko&lt;<a href=3D"mailto:ph=
+coder@gmail.com">phcoder@gmail.com</a>&gt;</div><br><div class=3D"gmail_quo=
+te gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">Le jeu. 27 =
+mars 2025, 20:57, Lidong Chen via Grub-devel &lt;<a href=3D"mailto:grub-dev=
+el@gnu.org">grub-devel@gnu.org</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockq=
+uote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc =
+solid;padding-left:1ex">Fix memory leaks in grub_btrfs_extent_read() and<br=
+>
+grub_btrfs_dir().<br>
+<br>
+Fixes: CID 473842<br>
+Fixes: CID 473871<br>
+<br>
+Signed-off-by: Lidong Chen &lt;<a href=3D"mailto:lidong.chen@oracle.com" ta=
+rget=3D"_blank" rel=3D"noreferrer">lidong.chen@oracle.com</a>&gt;<br>
+---<br>
+=C2=A0grub-core/fs/btrfs.c | 6 +++++-<br>
+=C2=A01 file changed, 5 insertions(+), 1 deletion(-)<br>
+<br>
+diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c<br>
+index 9c1e925c9..7bf8d922f 100644<br>
+--- a/grub-core/fs/btrfs.c<br>
++++ b/grub-core/fs/btrfs.c<br>
+@@ -1538,7 +1538,10 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data=
+,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 err =3D lower_bound (data, &amp;key_in, =
+&amp;key_out, tree,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;elemaddr, &amp;elemsize, &amp;desc, 0);=
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (err)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return -1;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_free (desc.data);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return -1;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (key_out.object_id !=3D ino<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 || key_out.type !=3D GRUB_=
+BTRFS_ITEM_TYPE_EXTENT_ITEM)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
+@@ -2115,6 +2118,7 @@ grub_btrfs_dir (grub_device_t device, const char *pat=
+h,<br>
+=C2=A0 =C2=A0if (err)<br>
+=C2=A0 =C2=A0 =C2=A0{<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_btrfs_unmount (data);<br>
++=C2=A0 =C2=A0 =C2=A0 grub_free (desc.data);<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0return err;<br>
+=C2=A0 =C2=A0 =C2=A0}<br>
+=C2=A0 =C2=A0if (key_out.type !=3D GRUB_BTRFS_ITEM_TYPE_DIR_ITEM<br>
+-- <br>
+2.34.1<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
+
+--000000000000374e68063156e0e0--
+
+
+--===============2267898015076920969==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============2267898015076920969==--
+
