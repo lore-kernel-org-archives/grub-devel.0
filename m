@@ -4,77 +4,88 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 9A7E3C36017
-	for <grub-devel@archiver.kernel.org>; Tue,  1 Apr 2025 10:36:54 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 9CB93C36017
+	for <grub-devel@archiver.kernel.org>; Tue,  1 Apr 2025 10:43:00 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tzYzA-0001oS-E6; Tue, 01 Apr 2025 06:36:49 -0400
+	id 1tzZ4u-0002Zf-Nx; Tue, 01 Apr 2025 06:42:44 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1tzYz4-0001nr-8a
- for grub-devel@gnu.org; Tue, 01 Apr 2025 06:36:44 -0400
-Received: from mail-lf1-x130.google.com ([2a00:1450:4864:20::130])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1tzYz2-0004GO-8s
- for grub-devel@gnu.org; Tue, 01 Apr 2025 06:36:41 -0400
-Received: by mail-lf1-x130.google.com with SMTP id
- 2adb3069b0e04-549967c72bcso5800301e87.3
- for <grub-devel@gnu.org>; Tue, 01 Apr 2025 03:36:39 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1743503797; x=1744108597; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=uoeaf4cFCCl9a3ppWy0x23NoS5K2tOqKW/VhYZGWEh8=;
- b=R/RwL9tUHamYt+7jqohjH73pXHK4u5qBbT4QEqRgHkMR0OO7jIRNY6REIRCu7GKFxB
- K5J3D3eWzBskCaWGDIG+oc6S7UddzNbtynz3PF0CEBNC6ZHdezQhQdy9FpMooxBbzq1i
- BdbHavKnGnJ5DFCxw35qaqUSPo/fx7spe2WN2BR0+yrBOedVOhX6oeG1d6L9Cnz6R1Yx
- 5lDPF58LRvfhIHKYGoUWk9HBEVK+ivHxCm/zNE7TgFmInJkRB3aQrmkEU8As05G4dy9H
- FId8TdL8nP9KODPdeUNhKAs7VTKgYL838rg3ZTuZ17i/HT5uTSk+v7eAMgBygA3/iGoB
- ekQg==
+ (Exim 4.90_1) (envelope-from <mate.kukri@canonical.com>)
+ id 1tzZ4r-0002Z7-I9
+ for grub-devel@gnu.org; Tue, 01 Apr 2025 06:42:41 -0400
+Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mate.kukri@canonical.com>)
+ id 1tzZ4o-0005EX-Sq
+ for grub-devel@gnu.org; Tue, 01 Apr 2025 06:42:40 -0400
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com
+ [209.85.218.70])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 4A89B3F181
+ for <grub-devel@gnu.org>; Tue,  1 Apr 2025 10:42:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1743504154;
+ bh=F55YzQBzHEVFsq5tJ20SsfWZhbKjQ6QNeMHVfHk8GIE=;
+ h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+ To:Content-Type;
+ b=LJDQwjB1O2l0D0HF1lKsLSCO10DsJfqsqKEUQDwGJjghuYLSlggTZt1C213/xkFw2
+ D85pNODLaJg3z7nFKUFDwDbFFpMOpilnFUYqmrJduiBAViEsrCJKRxL4aDPcy8nrgW
+ R/uVO/kvquNdVWBJzJSzWUTFviLxq32/LBjOubv6vgWm/yA+IVFCISTT4nPwppkuqj
+ NihiuZCpTm1LavQzRbEOpOGI7DDNWOHEhS+f3wj4KtQRsYFnZbyWSeScMrwaxzIdPs
+ Ge4ESQiziv2Cem0l+/Y2MRux/uXq2M/rZL+s0QJsQpjbmoB3B3evpeYfyXjTf/SpSS
+ vaF7xc0fHDilw==
+Received: by mail-ej1-f70.google.com with SMTP id
+ a640c23a62f3a-ac28a2c7c48so443374666b.3
+ for <grub-devel@gnu.org>; Tue, 01 Apr 2025 03:42:34 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1743503797; x=1744108597;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=uoeaf4cFCCl9a3ppWy0x23NoS5K2tOqKW/VhYZGWEh8=;
- b=deh/AXrWzMHePirz+iUhUqzsPvIXC7Hg41zKpwVBqr9ZQpt8D9t68BqY4kNNJQwBR6
- mfCbpOjsa1Fpxu2QDGWWFe8ht+5Bh4UVqjXXVxpzhcwRdHep2gq+GdciHzC61rzTbFaD
- RV6ZVo0NtJIpGtcAhc3R2/N15mxDeZW2gAX7sPgaMMhZ0GtUP1X+aQK1udiDeA68rUE2
- NRGBQt5pU7b3D3EsRw8Fz+EAR48NtaeQHZRrC3POOgG8xaFkGJoJv7VhZkdd6fVgmwnJ
- puUXs6CK8qftxXqSzm9AI/4hhASZKJndIxlQt6F+M/cm5tytvsRwmGj8lgRxLI3DgI/P
- A4lA==
-X-Gm-Message-State: AOJu0YwtKccANyvea9+ki/v3mBb9THzLlr0ZWfdr4LEyFB127IPmBUHU
- wZNhqor3YEFBal4W7M8FPJbfF2VY/T+19MtnhDcTNVZTxdZalhLVeXT96aLba7c7/1HQHz3CliA
- BNdnxg29VPJ3bGH0C1r2ab+fXL5m/4dxG
-X-Gm-Gg: ASbGncskv8KYjiquh/cC64ip3p9u+XD45WHBqMIO2BEhToOkkFFYAK5T8JyHfqQ4eWY
- tkv2bMwD0cqf4FdZUgrximLDHLNixlmorwjxBHTxKI7LVsO3sUQqFV9i1FQ33AdcAsfuKlrHN5W
- 6uJ9gdsQK4yNvj16aSFZPtHpHK
-X-Google-Smtp-Source: AGHT+IES7rxfF+Hgjc8QddQ/G2nLHgpNGkMHUywUAmraK2/YQA0iFq/uwCtYqypBfpVBSwULwpcK+epIX26HymvZymg=
-X-Received: by 2002:a05:6512:ea1:b0:549:7d70:52a9 with SMTP id
- 2adb3069b0e04-54b1113c1bdmr3632952e87.47.1743503797242; Tue, 01 Apr 2025
- 03:36:37 -0700 (PDT)
+ d=1e100.net; s=20230601; t=1743504154; x=1744108954;
+ h=content-transfer-encoding:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=F55YzQBzHEVFsq5tJ20SsfWZhbKjQ6QNeMHVfHk8GIE=;
+ b=C7XrTA9XDKkNdzFFZKQzI8V1JTWbykG0SdZv1IHHH7FkfiayjwSroP/IVbNSeoPKi0
+ z4oHekCui00YrAZtFl4GKroSJyiQFu+iNEa+w2rCaJKmBlj1RRKcm3LiLHleE57U0+jf
+ l9Bcdq/khvO2aIYBAn4EqBxljH2gruBNkJCjSE3byJ9EJjYmGP/RYN0JbfPK1y5Ew/Kw
+ NbFb9YjoOD4EashdWU7HkTR8TGFCB3Hy6+yagoHRMWcCYIXbcBhlcznZXY+ZmRsMPOh1
+ BivbvRnCjXwibS8U/336Y2xMR8IZHIqgYgiueD7f21Rva7+6n3Yr+VJGfY+YClTGG9YK
+ hJFw==
+X-Gm-Message-State: AOJu0YxfERvN5vVSr3pXy2SjiroZja8HDjjMsYFWWwJaIlTA0jAGystx
+ yu6Rf5PDaU3HDHvafNC7KUS84GHNRQ6aM0BmOzFq5DrU2CjrFzokXlxwQI2UlPGmu1w8Bmp9Qmt
+ 75M9MJmlYkiFL/YM6y4nywaQ66a56oHuUbRt42+Nehg7AKHZLik5/STiuxGmrwTO0KuuVJpDrdU
+ Cwx5PAXQZBIAW6aJByEXFR0uWvVE2qha6qSVSkv7FwVfRK95mJlQ==
+X-Gm-Gg: ASbGncuXhmaU77DXXP3VPOgIDsnSZ1woYxbsQPm0JZcCtJlkwdm/uE2ignBS5HHO06O
+ 9QlpSWp4pcbFwtaobsqqrkLR6QW3AKh5HwXKfrVRW5femoHUwh37j8W6Q+6XC1tpYzpYXXgGsLb
+ BVrWPQ
+X-Received: by 2002:a17:906:7955:b0:ac3:b372:6d10 with SMTP id
+ a640c23a62f3a-ac738975daamr1252067366b.4.1743504153766; 
+ Tue, 01 Apr 2025 03:42:33 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGeH9R70sMMkkGvXIdIgj7XFxDJQSLyZTgZ+AL0cfDgnmNB7gPK0XIDRIhoBndAoOH4au1rF7zNhHnJsNjhrZc=
+X-Received: by 2002:a17:906:7955:b0:ac3:b372:6d10 with SMTP id
+ a640c23a62f3a-ac738975daamr1252065266b.4.1743504153235; Tue, 01 Apr 2025
+ 03:42:33 -0700 (PDT)
 MIME-Version: 1.0
-References: <985816b8-35e6-4083-994f-ec9138bd35d2@redhat.com>
-In-Reply-To: <985816b8-35e6-4083-994f-ec9138bd35d2@redhat.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 1 Apr 2025 13:36:26 +0300
-X-Gm-Features: AQ5f1JoRcEBUZBMcGtyf7FMolsQpQr8I2ycGXWzm6mHytXlRxJIhx7V-SpZxzug
-Message-ID: <CAEaD8JP9NUOc5RQdcgWcN7cRxej79E0JNzpFMd-xqqjUhCQCbw@mail.gmail.com>
-Subject: Re: [PATCH GRUB] fs/xfs: fix large extent counters incompat feature
- support
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: linux-xfs@vger.kernel.org, Anthony Iliopoulos <ailiop@suse.com>, 
- Marta Lewandowska <mlewando@redhat.com>,
- Andrey Albershteyn <aalbersh@redhat.com>, Jon DeVree <nuxi@vault24.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::130;
- envelope-from=phcoder@gmail.com; helo=mail-lf1-x130.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+References: <20250401102645.126390-1-mate.kukri@canonical.com>
+In-Reply-To: <20250401102645.126390-1-mate.kukri@canonical.com>
+From: Mate Kukri <mate.kukri@canonical.com>
+Date: Tue, 1 Apr 2025 11:42:21 +0100
+X-Gm-Features: AQ5f1JoPZYhN-bCdwAakF-sCNkIryk0sw42ELz11x3unJ-J5DfveXxy588006sk
+Message-ID: <CAAfJHtqsFSavTs_f8G_AN6Fg0Jhmdwupq2RkTbWBWgx41mW_bQ@mail.gmail.com>
+Subject: Re: [PATCH v3 0/5] shim loader protocol changes
+To: grub-devel@gnu.org
+Received-SPF: pass client-ip=185.125.188.123;
+ envelope-from=mate.kukri@canonical.com;
+ helo=smtp-relay-internal-1.canonical.com
+X-Spam_score_int: -55
+X-Spam_score: -5.6
+X-Spam_bar: -----
+X-Spam_report: (-5.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.198,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001,
+ RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -89,159 +100,47 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============6184550820016097408=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============6184550820016097408==
-Content-Type: multipart/alternative; boundary="0000000000007fd5560631b51cf8"
-
---0000000000007fd5560631b51cf8
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Reviewed-By : Vladimir Serbinenko phcoder@gmail.com
-
-Le mer. 4 d=C3=A9c. 2024, 17:12, Eric Sandeen <sandeen@redhat.com> a =C3=A9=
-crit :
-
-> When large extent counter / NREXT64 support was added to grub, it missed
-> a couple of direct reads of nextents which need to be changed to the new
-> NREXT64-aware helper as well. Without this, we'll have mis-reads of some
-> directories with this feature enabled.
->
-> (The large extent counter fix likely raced on merge with
-> 07318ee7e ("fs/xfs: Fix XFS directory extent parsing") which added the ne=
-w
-> direct nextents reads just prior, causing this issue.)
->
-> Fixes: aa7c1322671e ("fs/xfs: Add large extent counters incompat feature
-> support")
-> Signed-off-by: Eric Sandeen <sandeen@redhat.com>
-> ---
->
-> diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c
-> index 8e02ab4a3..92046f9bd 100644
-> --- a/grub-core/fs/xfs.c
-> +++ b/grub-core/fs/xfs.c
-> @@ -926,7 +926,7 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
->              * Leaf and tail information are only in the data block if th=
-e
-> number
->              * of extents is 1.
->              */
-> -           if (dir->inode.nextents =3D=3D grub_cpu_to_be32_compile_time =
-(1))
-> +           if (grub_xfs_get_inode_nextents(&dir->inode) =3D=3D 1)
->               {
->                 struct grub_xfs_dirblock_tail *tail =3D grub_xfs_dir_tail
-> (dir->data, dirblock);
->
-> @@ -980,7 +980,7 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
->                  * The expected number of directory entries is only
-> tracked for the
->                  * single extent case.
->                  */
-> -               if (dir->inode.nextents =3D=3D grub_cpu_to_be32_compile_t=
-ime
-> (1))
-> +               if (grub_xfs_get_inode_nextents(&dir->inode) =3D=3D 1)
->                   {
->                     /* Check if last direntry in this block is reached. *=
-/
->                     entries--;
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---0000000000007fd5560631b51cf8
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">Reviewed-By : Vladimir Serbinenko <a href=3D"mailto:phcod=
-er@gmail.com">phcoder@gmail.com</a></div><br><div class=3D"gmail_quote gmai=
-l_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">Le mer. 4 d=C3=A9c=
-. 2024, 17:12, Eric Sandeen &lt;<a href=3D"mailto:sandeen@redhat.com">sande=
-en@redhat.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gma=
-il_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-lef=
-t:1ex">When large extent counter / NREXT64 support was added to grub, it mi=
-ssed<br>
-a couple of direct reads of nextents which need to be changed to the new<br=
->
-NREXT64-aware helper as well. Without this, we&#39;ll have mis-reads of som=
-e<br>
-directories with this feature enabled.<br>
-<br>
-(The large extent counter fix likely raced on merge with<br>
-07318ee7e (&quot;fs/xfs: Fix XFS directory extent parsing&quot;) which adde=
-d the new<br>
-direct nextents reads just prior, causing this issue.)<br>
-<br>
-Fixes: aa7c1322671e (&quot;fs/xfs: Add large extent counters incompat featu=
-re support&quot;)<br>
-Signed-off-by: Eric Sandeen &lt;<a href=3D"mailto:sandeen@redhat.com" targe=
-t=3D"_blank" rel=3D"noreferrer">sandeen@redhat.com</a>&gt;<br>
----<br>
-<br>
-diff --git a/grub-core/fs/xfs.c b/grub-core/fs/xfs.c<br>
-index 8e02ab4a3..92046f9bd 100644<br>
---- a/grub-core/fs/xfs.c<br>
-+++ b/grub-core/fs/xfs.c<br>
-@@ -926,7 +926,7 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Leaf and tail information=
- are only in the data block if the number<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* of extents is 1.<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (dir-&gt;inode.nextents =3D=3D=
- grub_cpu_to_be32_compile_time (1))<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (grub_xfs_get_inode_nextents(&=
-amp;dir-&gt;inode) =3D=3D 1)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct grub_xfs_dir=
-block_tail *tail =3D grub_xfs_dir_tail (dir-&gt;data, dirblock);<br>
-<br>
-@@ -980,7 +980,7 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* The expecte=
-d number of directory entries is only tracked for the<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* single exte=
-nt case.<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (dir-&gt;inode.n=
-extents =3D=3D grub_cpu_to_be32_compile_time (1))<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (grub_xfs_get_in=
-ode_nextents(&amp;dir-&gt;inode) =3D=3D 1)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* Ch=
-eck if last direntry in this block is reached. */<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 entri=
-es--;<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
-
---0000000000007fd5560631b51cf8--
-
-
---===============6184550820016097408==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============6184550820016097408==--
-
+Tk9URSB0aGF0IGxlYXZpbmcgaW4gdGhlIHNoaW0gbG9jayBmYWxsYmFjayBoYXMgYSBkb3duc2lk
+ZSwgd2hpY2ggaXMKdGhhdCB0aGUgZm9sbG93aW5nIGNvbnRyaXZlZCBzY2VuYXJpbyB3aWxsIGxl
+dCBhbGwgY2hlY2tzIHBhc3MsIGFuZApjcmVhdGUgdW5hdm9pZGFibGUgY3Jhc2hlczoKMS4geW91
+IGFyZSBydW5uaW5nIGEgc3lzdGVtIHdpdGggYSByZWFsIE5YIG1vZGUKMi4geW91IGhhdmUgc2ln
+bmVkIGFuIE5YX0NPTVBBVCArIE5YX1JFUVVJUkUgKG5vIG9uZSBzaG91bGQgX2V2ZXJfCnNpZ24g
+TlhfQ09NUEFUIHdpdGhvdXQgTlhfUkVRVUlSRSkgc2hpbSAxNS44ICh0aGlzIHdpbGwgc3dpdGNo
+IE5YIG1vZGUKb24gaW4gdGhlIGZpcm13YXJlKQozLiB5b3UgaGF2ZSBzaWduZWQgYW4gTlhfQ09N
+UEFUIEdSVUIgKHNoaW0gd2lsbCBsZXQgdGhlIEdSVUIgcGFzcyBhbmQKdGhlIEdSVUIgd2lsbCBy
+dW4pCjQuIHlvdSBoYXZlIHNpZ25lZCBhIE5YX0NPTVBBVCBrZXJuZWwgKHNoaW1fbG9jay0+dmVy
+aWZ5KCkgd2lsbCBhbGxvdwp0aGUga2VybmVsLCBidXQgR1JVQiB3aWxsIHVzZSB0aGUgbGVnYWN5
+IGxvYWRlciBkdWUgdG8gdGhlIHByZXNlbmNlIG9mCm9ubHkgc2hpbSAxNS44KQoKVGhlIHJlYXNv
+bnMgSSBhbSBjYWxsaW5nIHNhaWQgY3Jhc2hlcyB1bmF2b2lkYWJsZSBpcyBkdWUgdG86Ci0gZm9y
+IDEuIG5vIGFwaSB0byBxdWVyeSB0aGUgZmlybXdhcmUgTlggbW9kZSBiZWluZyBvbiBvciBub3QK
+LSBmb3IgMi4sIG5vIGFwaSB0byBxdWVyeSBzaGltIE5YX0NPTVBBVCBvciBOWF9SRVFVSVJFOgog
+IE5YX0NPTVBBVCBpcyBvbmx5IGF2YWlsYWJsZSB2aWEgZ3Jvc3MgaGFja3MgdGhhdCBwYXJzZSB0
+aGUgc2hpbSBQRQpoZWFkZXIgaW4gbWVtb3J5LAogIGFuZCB0aGUgTW9rUG9saWN5IHZhcmlhYmxl
+IChhbmQgTlhfUkVRVUlSRSkgaXMgb25seSBleHBvc2VkIHZpYSBFRkkKdmFycyBvciBjb25maWcg
+dGFibGVzIGlmCiAgdXNpbmcgbm9uLWRlZmF1bHQgdmFsdWUuCi0gc28gZ3J1YiBpbiAzLiBoYXMg
+bm8gcmVsaWFibGUgd2F5IHRvIHRlbGwgaWYgaXQgY2FuIGV2ZXIgYWxsb3cgdGhlCmxlZ2FjeSBs
+b2FkZXIgZmFsbGJhY2ssIGhlbmNlIHdoeSBJIGluaXRpYWxseSByZW1vdmVkIGl0LgoKT24gVHVl
+LCBBcHIgMSwgMjAyNSBhdCAxMToyNuKAr0FNIE1hdGUgS3VrcmkgPG1hdGUua3VrcmlAY2Fub25p
+Y2FsLmNvbT4gd3JvdGU6Cj4KPiBKdWxpYW4gQW5kcmVzIEtsb2RlICgxKToKPiAgIGVmaTogUHJv
+dmlkZSB3cmFwcGVycyBmb3IgbG9hZF9pbWFnZSwgc3RhcnRfaW1hZ2UsIHVubG9hZF9pbWFnZQo+
+Cj4gTWF0ZSBLdWtyaSAoNCk6Cj4gICBlZmkvc2I6IEFkZCBzdXBwb3J0IGZvciB0aGUgc2hpbSBs
+b2FkZXIgcHJvdG9jb2wKPiAgIGVmaS9zYjogQWRkIEFQSSBmb3IgcmV0cmlldmluZyBzaGltIGxv
+YWRlciBpbWFnZSBoYW5kbGVzCj4gICBsb2FkZXIvZWZpL2NoYWlubG9hZGVyOiBVc2Ugc2hpbSBs
+b2FkZXIgaW1hZ2UgaGFuZGxlIHdoZXJlIGF2YWlsYWJsZQo+ICAgbG9hZGVyL2VmaS9saW51eDog
+VXNlIHNoaW0gbG9hZGVyIGltYWdlIGhhbmRsZSB3aGVyZSBhdmFpbGFibGUKPgo+ICBncnViLWNv
+cmUva2Vybi9lZmkvZWZpLmMgICAgICAgICAgIHwgNTcgKysrKysrKysrKysrKysrKysrKysrKysK
+PiAgZ3J1Yi1jb3JlL2tlcm4vZWZpL3NiLmMgICAgICAgICAgICB8IDc0ICsrKysrKysrKysrKysr
+KysrKystLS0tLS0tLS0tLQo+ICBncnViLWNvcmUvbG9hZGVyL2VmaS9jaGFpbmxvYWRlci5jIHwg
+MzAgKysrKysrLS0tLS0tCj4gIGdydWItY29yZS9sb2FkZXIvZWZpL2xpbnV4LmMgICAgICAgfCAy
+NiArKysrKystLS0tLQo+ICBpbmNsdWRlL2dydWIvZWZpL2FwaS5oICAgICAgICAgICAgIHwgIDUg
+KysKPiAgaW5jbHVkZS9ncnViL2VmaS9lZmkuaCAgICAgICAgICAgICB8IDQyICsrKysrKysrKysr
+KysrKysrCj4gIGluY2x1ZGUvZ3J1Yi9lZmkvc2IuaCAgICAgICAgICAgICAgfCAgNiArKy0KPiAg
+NyBmaWxlcyBjaGFuZ2VkLCAxODcgaW5zZXJ0aW9ucygrKSwgNTMgZGVsZXRpb25zKC0pCj4KPiAt
+LQo+IDIuMzkuNQo+CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9s
+aXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
