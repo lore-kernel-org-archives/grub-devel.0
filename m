@@ -4,97 +4,82 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 0A077C36014
-	for <grub-devel@archiver.kernel.org>; Tue,  1 Apr 2025 10:28:16 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 09BF2C36017
+	for <grub-devel@archiver.kernel.org>; Tue,  1 Apr 2025 10:35:58 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1tzYpj-0005GD-9m; Tue, 01 Apr 2025 06:27:03 -0400
+	id 1tzYy9-0001E9-BR; Tue, 01 Apr 2025 06:35:45 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mate.kukri@canonical.com>)
- id 1tzYpg-0005Ey-MQ
- for grub-devel@gnu.org; Tue, 01 Apr 2025 06:27:00 -0400
-Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mate.kukri@canonical.com>)
- id 1tzYpe-0002IA-Ok
- for grub-devel@gnu.org; Tue, 01 Apr 2025 06:27:00 -0400
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id E23DD3FE07
- for <grub-devel@gnu.org>; Tue,  1 Apr 2025 10:26:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1743503210;
- bh=JqAbuK3We7hDKK9L9sS8umWZHNpZ2EOFGEZvOT8sKEc=;
- h=From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
- MIME-Version;
- b=v4n6kdjdaerHsqByGv338boWc0KxoRmCrUSRhjxcbHvHo3EFU/4f+MjusKk6u0obJ
- lfuJhawvV3cZn5HbUnkMnCKAbBO41DpgzO8b82p8MtKUK+BQ68f3wumqf2Zm5a9Vvl
- ALG3BCl5h1LBDlosFX3NQZfC4zRdot47jtV8pCrmfRRmR/pJq+821i11LWt91kvnh+
- 6872Uov/acyzSnSwJMiP6Skdo65+a3bxDsLeYnjITpSw5wN+bM0HGykVHnWFPde5Jb
- E6zlJU2kMsy8s7mQb6uThTX7LRNdw/idnRvxCcxU3TH6ln/cLtkHjJ6BiBPDOOMg6u
- mnMWSJvu7i2DQ==
-Received: by mail-wr1-f71.google.com with SMTP id
- ffacd0b85a97d-39131f2bbe5so2140308f8f.3
- for <grub-devel@gnu.org>; Tue, 01 Apr 2025 03:26:50 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1tzYy6-000181-HI
+ for grub-devel@gnu.org; Tue, 01 Apr 2025 06:35:42 -0400
+Received: from mail-lj1-x22f.google.com ([2a00:1450:4864:20::22f])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1tzYy4-00049E-8B
+ for grub-devel@gnu.org; Tue, 01 Apr 2025 06:35:42 -0400
+Received: by mail-lj1-x22f.google.com with SMTP id
+ 38308e7fff4ca-30eef9ce7feso3570291fa.0
+ for <grub-devel@gnu.org>; Tue, 01 Apr 2025 03:35:39 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1743503738; x=1744108538; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=KErD3tY5SH1fMAEK7KFtOPepkD+sGQGHJzR+ly7+uRE=;
+ b=Xyo4sDB1BjxGhDQeqFhx+eVrDU507lXa5ogWvyTWE/bSdMilVp40dYhADw6UA/hPDD
+ lv2TgyDSx/yyRH7Dqm6Us8EnCerqosKZ/tEaLLIoPdBUYftv3/G3tBq66zrkW3DcMTw8
+ rmkpzLO1HTS2NTaAbG505HPWQYMfHWrAT5sjlE/qTw18dxxVecxEimx+XCSzvhbfQlbc
+ sFDYgXpxsTrOHEBshfSz3n/ohaINlLabig7fBEfXWDzWRrONDbEhlGmTBdiZfcY6hly1
+ RoWyMHLd6SaSAP/dOkYdtsJ5Y+EaenCJxOp3TT/9o1MX5VI9wBoslHjQGIvwd19uLBHd
+ g6yg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1743503210; x=1744108010;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=JqAbuK3We7hDKK9L9sS8umWZHNpZ2EOFGEZvOT8sKEc=;
- b=f5hYg2L6btPde7IcBegkvCT8QS2FODroNypcJXfXzaeBgq3TPm/HM/HOde3WBvOQj4
- gTwwqmYrddyo1DHw0e3IADxrNiyBOhjqu3Im0YYLxAaRvOSUgp1v7sd81K3Y03/7AOEF
- NLpi+Kzv6y+HtmDIeaZq8/ErlhXBDS8lDNmBxuWwkuI/7dj9P6lRaxU1ChMsX4kdLgf8
- UpAKCqDvKYijhvnqDZ3TH4J/0F6M5/Z0UWPF1GDIK3HK3CUh8SyILbfyHdUatcx7jVbP
- gEXyS8QRwk1VzMJ4aFipE9gQe+LX2I9Owo6PERIPYm40Qb9h91UgMwEf2pxA9ZzjKCcu
- /kWQ==
-X-Gm-Message-State: AOJu0YzL8NIu6t3i3DCiCML1JJfSstaoGWLCSblEL+ohqkbKfLrjEYFC
- C26j2tYy5smfm0qg2r8NKVkS9ZDGk17ly823jn6W90ue4a134lALe5zzfRGx+XTbVot1YRHpnBM
- PKz4F4jR8Chr+kcdzWat1RvV2/kZrS3fYhU8FgI5wYanRngoF2ozzC27i3T7DQPnAwQmp+IjJ
-X-Gm-Gg: ASbGncvaQoM+1vHEzMEhptxFR9zZRoOKFrT4HoxfzttcN03RZJA5d2RRkmIyW2eB5he
- sPIn2pBPWmQ435YXCcRqswtt0/nicHYX+5JS6kyQVt4hHotxnQc9s7/V0sZt3wx2sRfgPfnqyF/
- CMwbkbfFdD6vAE5HU1JBuO0EPi6XliyaLx65To4yZTOf0zGRW6dsGHABDX11o9FY01MglK9lVrT
- 5I6doZNVWUXu5oyC6Mn7SfroqQ61FEXohS91aa23WjfHjwCmnmcQg1Uc7j7RYXysDDhEJrdIhEe
- 4oKFSGQ/zfErailmiw341UVt8WFvND5KChOdP9m8gnXSRhXcMW4FzCn7rH9J8fNbR2uT4NzYv0F
- UFGwIjWgjh1LBw9NNsZxaaSw=
-X-Received: by 2002:a05:6000:2701:b0:39c:2264:43ea with SMTP id
- ffacd0b85a97d-39c2264456bmr2119288f8f.3.1743503209750; 
- Tue, 01 Apr 2025 03:26:49 -0700 (PDT)
-X-Google-Smtp-Source: AGHT+IGvDk7Rn6Ng3WjJL0abr2TZsKBufq53zM6b2vbFBlQavtcdrHC1x/uGfEIKSTUyqubWv5r0qg==
-X-Received: by 2002:a05:6000:2701:b0:39c:2264:43ea with SMTP id
- ffacd0b85a97d-39c2264456bmr2119274f8f.3.1743503209399; 
- Tue, 01 Apr 2025 03:26:49 -0700 (PDT)
-Received: from lungo.pbs.mkukri.xyz
- (3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.4.0.0.0.b.8.1.0.b.8.0.1.0.0.2.ip6.arpa.
- [2001:8b0:18b0:42::3]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-39c1845e66esm7766464f8f.18.2025.04.01.03.26.48
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Apr 2025 03:26:49 -0700 (PDT)
-From: Mate Kukri <mate.kukri@canonical.com>
-To: grub-devel@gnu.org
-Cc: Mate Kukri <mate.kukri@canonical.com>
-Subject: [PATCH v3 2/5] efi/sb: Add support for the shim loader protocol
-Date: Tue,  1 Apr 2025 11:26:42 +0100
-Message-Id: <20250401102645.126390-3-mate.kukri@canonical.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20250401102645.126390-1-mate.kukri@canonical.com>
-References: <20250401102645.126390-1-mate.kukri@canonical.com>
+ d=1e100.net; s=20230601; t=1743503738; x=1744108538;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=KErD3tY5SH1fMAEK7KFtOPepkD+sGQGHJzR+ly7+uRE=;
+ b=ZsD3sS97DY/qOkQT7YXDJNe+NTqAlLH47eMijdwlrI0oyrY8Y2rFWczaqONkdb8KKx
+ sv9TbTIQQI43AIH0EKcuHgxNcaKhV8u8CfnOmEOjb/lJXMqjI13mlU9rD1om3oIJabOM
+ cIoR85fAwVdi12JM8FImKkCtEDVgKs8uVWPVOIfST5AD+hyzuoPYPGijH6ySGzZPQUVW
+ OHTqOO+nlvZvq7QxixR9AcmteyhYOxlQ+ZFubnSc6JoAoENxoe9Gt2jCvfDU4YpzpZ+j
+ PO9blVp7n2ZiSW+dCdo/uARTAFCwokKLRIdehJYaHxrpZ85w6SqSrEJ4vIAuDsldv4Bw
+ j9yg==
+X-Gm-Message-State: AOJu0Yyyv2AvX/evi9jarCN9EMYTNY+t0UV2D70e0U7ZLv/ObRLhECoU
+ rBDiT9N+Y7OFSeqEtaythc3/P2DuddIPLJ3lPI/oOwD24dHZg4mlfNC2lVGogFLSKi3zK8vwwjz
+ DMfnjv2S3NFguOozISxV3kNzYK68=
+X-Gm-Gg: ASbGnctrQsijnlSpsOcEHLPA1KuBWCkQ/+paJPpxPrrrJgaK2oJjfmU+YvsbFuH+xRn
+ OXFrnJemydH7wp6sVCXSKmsleIeZYeHzDMuwSnRRcXiU1f7770TIE5CbVzUDEyVW+C9Mz4Mssvz
+ GzxOgxv5M2fomY9QQSQPybEJ7xNpBpBGfZ9/U=
+X-Google-Smtp-Source: AGHT+IGrVaofnfduifQSkgl8HDtv4X2cii1SU0oHHBg63qUwHQxAfalZS7K1zQz/pycJ/3NGN+7fPQTQKrzWeb2w9Cs=
+X-Received: by 2002:a2e:9a0b:0:b0:30b:be23:3ad with SMTP id
+ 38308e7fff4ca-30de0248a20mr40128571fa.10.1743503737632; Tue, 01 Apr 2025
+ 03:35:37 -0700 (PDT)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=185.125.188.123;
- envelope-from=mate.kukri@canonical.com;
- helo=smtp-relay-internal-1.canonical.com
-X-Spam_score_int: -55
-X-Spam_score: -5.6
-X-Spam_bar: -----
-X-Spam_report: (-5.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.198,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001,
- RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, SPF_HELO_NONE=0.001,
+References: <20250325071516.1239583-1-alec.r.brown@oracle.com>
+ <20250325071516.1239583-4-alec.r.brown@oracle.com>
+ <CAEaD8JN+RzUGxY3q_9kpUgmSNxCjsWC6q=fweRVKNNYAnduQYQ@mail.gmail.com>
+ <IA1PR10MB68301BE778ED45723089760FBCA12@IA1PR10MB6830.namprd10.prod.outlook.com>
+In-Reply-To: <IA1PR10MB68301BE778ED45723089760FBCA12@IA1PR10MB6830.namprd10.prod.outlook.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Tue, 1 Apr 2025 13:35:27 +0300
+X-Gm-Features: AQ5f1JrN5DfEqEcVnAC4tBNmZkD_bkgqyDzwQrTNYZRi_pPIpiOsUkc3Hs1k8KY
+Message-ID: <CAEaD8JOyLp-yvy1cB+m8RMgytJK_QyOjJkqGtX-Njvh_pcrM9g@mail.gmail.com>
+Subject: Re: [PATCH v2 3/3] blsuki: Add uki command to load Unified Kernel
+ Image entries
+To: Alec Brown <alec.r.brown@oracle.com>
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+ christopher.obbard@linaro.org, Daniel Kiper <daniel.kiper@oracle.com>,
+ Jan Setje-Eilers <jan.setjeeilers@oracle.com>, 
+ Mate Kukri <mate.kukri@canonical.com>, Peter Jones <pjones@redhat.com>, 
+ Ross Philipson <ross.philipson@oracle.com>, 93sam@debian.org
+Received-SPF: pass client-ip=2a00:1450:4864:20::22f;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x22f.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -109,118 +94,169 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============3123921712549855534=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-VXNlIGxvYWRlciBwcm90b2NvbCBmb3IgaW1hZ2UgdmVyaWZpY2F0aW9uIHdoZXJlIGF2YWlsYWJs
-ZSwgb3RoZXJ3aXNlCmZhbGwgYmFjayB0byB0aGUgb2xkIHNoaW0gbG9jayBwcm90b2NvbC4KClNp
-Z25lZC1vZmYtYnk6IE1hdGUgS3VrcmkgPG1hdGUua3VrcmlAY2Fub25pY2FsLmNvbT4KLS0tCiBn
-cnViLWNvcmUva2Vybi9lZmkvc2IuYyAgICAgIHwgNTggKysrKysrKysrKysrKysrKysrKystLS0t
-LS0tLS0tLS0tLS0tCiBncnViLWNvcmUvbG9hZGVyL2VmaS9saW51eC5jIHwgIDYgKystLQogaW5j
-bHVkZS9ncnViL2VmaS9hcGkuaCAgICAgICB8ICA1ICsrKysKIGluY2x1ZGUvZ3J1Yi9lZmkvc2Iu
-aCAgICAgICAgfCAgMiArLQogNCBmaWxlcyBjaGFuZ2VkLCA0MSBpbnNlcnRpb25zKCspLCAzMCBk
-ZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9ncnViLWNvcmUva2Vybi9lZmkvc2IuYyBiL2dydWIt
-Y29yZS9rZXJuL2VmaS9zYi5jCmluZGV4IDhkM2U0MTM2MC4uMzRiYTMyM2VlIDEwMDY0NAotLS0g
-YS9ncnViLWNvcmUva2Vybi9lZmkvc2IuYworKysgYi9ncnViLWNvcmUva2Vybi9lZmkvc2IuYwpA
-QCAtMzEsOCArMzEsMTAgQEAKICNpbmNsdWRlIDxncnViL3ZlcmlmeS5oPgogCiBzdGF0aWMgZ3J1
-Yl9ndWlkX3Qgc2hpbV9sb2NrX2d1aWQgPSBHUlVCX0VGSV9TSElNX0xPQ0tfR1VJRDsKK3N0YXRp
-YyBncnViX2d1aWRfdCBzaGltX2xvYWRlcl9ndWlkID0gR1JVQl9FRklfU0hJTV9JTUFHRV9MT0FE
-RVJfR1VJRDsKIAotc3RhdGljIGJvb2wgc2hpbV9sb2NrX2VuYWJsZWQgPSBmYWxzZTsKK3N0YXRp
-YyBncnViX2VmaV9sb2FkZXJfdCAqc2hpbV9sb2FkZXIgPSBOVUxMOworc3RhdGljIGdydWJfZWZp
-X3NoaW1fbG9ja19wcm90b2NvbF90ICpzaGltX2xvY2sgPSBOVUxMOwogCiAvKgogICogRGV0ZXJt
-aW5lIHdoZXRoZXIgd2UncmUgaW4gc2VjdXJlIGJvb3QgbW9kZS4KQEAgLTk1LDE0ICs5Nyw2IEBA
-IGdydWJfZWZpX2dldF9zZWN1cmVib290ICh2b2lkKQogICBpZiAoIShhdHRyICYgR1JVQl9FRklf
-VkFSSUFCTEVfUlVOVElNRV9BQ0NFU1MpICYmICptb2tzYnN0YXRlID09IDEpCiAgICAgewogICAg
-ICAgc2VjdXJlYm9vdCA9IEdSVUJfRUZJX1NFQ1VSRUJPT1RfTU9ERV9ESVNBQkxFRDsKLSAgICAg
-IC8qCi0gICAgICAgKiBUT0RPOiBSZXBsYWNlIHRoaXMgYWxsIHdpdGggc2hpbSdzIExvYWRJbWFn
-ZSBwcm90b2NvbCwgZGVsZWdhdGluZyBwb2xpY3kgdG8gaXQuCi0gICAgICAgKgotICAgICAgICog
-V2UgbmVlZCB0byBzZXQgc2hpbV9sb2NrX2VuYWJsZWQgaGVyZSBiZWNhdXNlIHdlIGRpc2FibGVk
-IHNlY3VyZSBib290Ci0gICAgICAgKiB2YWxpZGF0aW9uICppbnNpZGUqIHNoaW0gYnV0IG5vdCBp
-biB0aGUgZmlybXdhcmUsIHNvIHdlIHNldCB0aGlzIHZhcmlhYmxlCi0gICAgICAgKiBoZXJlIHRv
-IHRyaWdnZXIgdGhhdCBjb2RlIHBhdGgsIHdoZXJlYXMgdGhlIGFjdHVhbCB2ZXJpZmllciBpcyBu
-b3QgZW5hYmxlZC4KLSAgICAgICAqLwotICAgICAgc2hpbV9sb2NrX2VuYWJsZWQgPSB0cnVlOwog
-ICAgICAgZ290byBvdXQ7CiAgICAgfQogCkBAIC0xODMsMTUgKzE3NywyNCBAQCBzaGltX2xvY2tf
-dmVyaWZpZXJfaW5pdCAoZ3J1Yl9maWxlX3QgaW8gX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLAog
-c3RhdGljIGdydWJfZXJyX3QKIHNoaW1fbG9ja192ZXJpZmllcl93cml0ZSAodm9pZCAqY29udGV4
-dCBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSksIHZvaWQgKmJ1ZiwgZ3J1Yl9zaXplX3Qgc2l6ZSkK
-IHsKLSAgZ3J1Yl9lZmlfc2hpbV9sb2NrX3Byb3RvY29sX3QgKnNsID0gZ3J1Yl9lZmlfbG9jYXRl
-X3Byb3RvY29sICgmc2hpbV9sb2NrX2d1aWQsIDApOworICBncnViX2VmaV9oYW5kbGVfdCBpbWFn
-ZV9oYW5kbGU7CiAKLSAgaWYgKCFzbCkKLSAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJf
-QUNDRVNTX0RFTklFRCwgTl8oInNoaW1fbG9jayBwcm90b2NvbCBub3QgZm91bmQiKSk7CisgIGlm
-IChzaGltX2xvYWRlcikKKyAgICB7CisKKyAgICAgIGlmIChzaGltX2xvYWRlci0+bG9hZF9pbWFn
-ZSAoZmFsc2UsIGdydWJfZWZpX2ltYWdlX2hhbmRsZSwgTlVMTCwgYnVmLCBzaXplLCAmaW1hZ2Vf
-aGFuZGxlKSAhPSBHUlVCX0VGSV9TVUNDRVNTKQorICAgICAgICByZXR1cm4gZ3J1Yl9lcnJvciAo
-R1JVQl9FUlJfQkFEX1NJR05BVFVSRSwgTl8oImJhZCBzaGltIHNpZ25hdHVyZSIpKTsKIAotICBp
-ZiAoc2wtPnZlcmlmeSAoYnVmLCBzaXplKSAhPSBHUlVCX0VGSV9TVUNDRVNTKQotICAgIHJldHVy
-biBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfU0lHTkFUVVJFLCBOXygiYmFkIHNoaW0gc2lnbmF0
-dXJlIikpOworICAgICAgcmV0dXJuIEdSVUJfRVJSX05PTkU7CisgICAgfQorICBpZiAoc2hpbV9s
-b2NrKQorICAgIHsKKyAgICAgIGlmIChzbC0+dmVyaWZ5IChidWYsIHNpemUpICE9IEdSVUJfRUZJ
-X1NVQ0NFU1MpCisgICAgICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfU0lHTkFU
-VVJFLCBOXygiYmFkIHNoaW0gc2lnbmF0dXJlIikpOworICAgICAgcmV0dXJuIEdSVUJfRVJSX05P
-TkU7CisgICAgfQogCi0gIHJldHVybiBHUlVCX0VSUl9OT05FOworICByZXR1cm4gZ3J1Yl9lcnJv
-ciAoR1JVQl9FUlJfQUNDRVNTX0RFTklFRCwgTl8oInNoaW0gcHJvdG9jb2xzIG5vdCBmb3VuZCIp
-KTsKIH0KIAogc3RydWN0IGdydWJfZmlsZV92ZXJpZmllciBzaGltX2xvY2tfdmVyaWZpZXIgPQpA
-QCAtMjA1LDExICsyMDgsMTcgQEAgdm9pZAogZ3J1Yl9zaGltX2xvY2tfdmVyaWZpZXJfc2V0dXAg
-KHZvaWQpCiB7CiAgIHN0cnVjdCBncnViX21vZHVsZV9oZWFkZXIgKmhlYWRlcjsKLSAgZ3J1Yl9l
-Zmlfc2hpbV9sb2NrX3Byb3RvY29sX3QgKnNsID0KLSAgICBncnViX2VmaV9sb2NhdGVfcHJvdG9j
-b2wgKCZzaGltX2xvY2tfZ3VpZCwgMCk7CiAKLSAgLyogc2hpbV9sb2NrIGlzIG1pc3NpbmcsIGNo
-ZWNrIGlmIEdSVUIgaW1hZ2UgaXMgYnVpbHQgd2l0aCAtLWRpc2FibGUtc2hpbS1sb2NrLiAqLwot
-ICBpZiAoIXNsKQorICAvKiBTZWN1cmUgQm9vdCBpcyBvZmYuIElnbm9yZSBzaGltLiAqLworICBp
-ZiAoZ3J1Yl9lZmlfZ2V0X3NlY3VyZWJvb3QgKCkgIT0gR1JVQl9FRklfU0VDVVJFQk9PVF9NT0RF
-X0VOQUJMRUQpCisgICAgcmV0dXJuOworCisgIC8qIEZpbmQgYm90aCBzaGltIHByb3RvY29scyAq
-LworICBzaGltX2xvYWRlciA9IGdydWJfZWZpX2xvY2F0ZV9wcm90b2NvbCAoJnNoaW1fbG9hZGVy
-X2d1aWQsIDApOworICBzaGltX2xvY2sgPSBncnViX2VmaV9sb2NhdGVfcHJvdG9jb2wgKCZzaGlt
-X2xvY2tfZ3VpZCwgMCk7CisKKyAgLyogc2hpbSBpcyBtaXNzaW5nLCBjaGVjayBpZiBHUlVCIGlt
-YWdlIGlzIGJ1aWx0IHdpdGggLS1kaXNhYmxlLXNoaW0tbG9jay4gKi8KKyAgaWYgKCFzaGltX2xv
-YWRlciAmJiAhc2hpbV9sb2NrKQogICAgIHsKICAgICAgIEZPUl9NT0RVTEVTIChoZWFkZXIpCiAJ
-ewpAQCAtMjE4LDIxICsyMjcsMTggQEAgZ3J1Yl9zaGltX2xvY2tfdmVyaWZpZXJfc2V0dXAgKHZv
-aWQpCiAJfQogICAgIH0KIAotICAvKiBTZWN1cmUgQm9vdCBpcyBvZmYuIERvIG5vdCBsb2FkIHNo
-aW1fbG9jay4gKi8KLSAgaWYgKGdydWJfZWZpX2dldF9zZWN1cmVib290ICgpICE9IEdSVUJfRUZJ
-X1NFQ1VSRUJPT1RfTU9ERV9FTkFCTEVEKQotICAgIHJldHVybjsKLQogICAvKiBFbmZvcmNlIHNo
-aW1fbG9ja192ZXJpZmllci4gKi8KICAgZ3J1Yl92ZXJpZmllcl9yZWdpc3RlciAoJnNoaW1fbG9j
-a192ZXJpZmllcik7CiAKLSAgc2hpbV9sb2NrX2VuYWJsZWQgPSB0cnVlOworICAvKiBSZWdpc3Rl
-ciBzaGltIGxvYWRlciBpZiBzdXBwb3J0ZWQuICovCisgIGdydWJfZWZpX3JlZ2lzdGVyX2xvYWRl
-ciAoc2hpbV9sb2FkZXIpOwogCiAgIGdydWJfZW52X3NldCAoInNoaW1fbG9jayIsICJ5Iik7CiAg
-IGdydWJfZW52X2V4cG9ydCAoInNoaW1fbG9jayIpOwogfQogCiBib29sCi1ncnViX2lzX3NoaW1f
-bG9ja19lbmFibGVkICh2b2lkKQorZ3J1Yl9pc191c2luZ19sZWdhY3lfc2hpbV9sb2NrX3Byb3Rv
-Y29sICh2b2lkKQogewotICByZXR1cm4gc2hpbV9sb2NrX2VuYWJsZWQ7CisgIHJldHVybiAhc2hp
-bV9sb2FkZXIgJiYgc2hpbV9sb2NrOwogfQpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2xvYWRlci9l
-ZmkvbGludXguYyBiL2dydWItY29yZS9sb2FkZXIvZWZpL2xpbnV4LmMKaW5kZXggNzM0MmYzZWU3
-Li45Y2Q4NGFiMTIgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9sb2FkZXIvZWZpL2xpbnV4LmMKKysr
-IGIvZ3J1Yi1jb3JlL2xvYWRlci9lZmkvbGludXguYwpAQCAtNDYxLDEwICs0NjEsMTAgQEAgZ3J1
-Yl9jbWRfbGludXggKGdydWJfY29tbWFuZF90IGNtZCBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSks
-CiAKICAgZ3J1Yl9kbF9yZWYgKG15X21vZCk7CiAKLSAgaWYgKGdydWJfaXNfc2hpbV9sb2NrX2Vu
-YWJsZWQgKCkgPT0gdHJ1ZSkKKyAgaWYgKGdydWJfaXNfdXNpbmdfbGVnYWN5X3NoaW1fbG9ja19w
-cm90b2NvbCAoKSA9PSB0cnVlKQogICAgIHsKICNpZiBkZWZpbmVkKF9faTM4Nl9fKSB8fCBkZWZp
-bmVkKF9feDg2XzY0X18pCi0gICAgICBncnViX2RwcmludGYgKCJsaW51eCIsICJzaGltX2xvY2sg
-ZW5hYmxlZCwgZmFsbGluZyBiYWNrIHRvIGxlZ2FjeSBMaW51eCBrZXJuZWwgbG9hZGVyXG4iKTsK
-KyAgICAgIGdydWJfZHByaW50ZiAoImxpbnV4IiwgInVzaW5nIGxlZ2FjeSBzaGltX2xvY2sgcHJv
-dG9jb2wsIGZhbGxpbmcgYmFjayB0byBsZWdhY3kgTGludXgga2VybmVsIGxvYWRlclxuIik7CiAK
-ICAgICAgIGVyciA9IGdydWJfY21kX2xpbnV4X3g4Nl9sZWdhY3kgKGNtZCwgYXJnYywgYXJndik7
-CiAKQEAgLTQ3Myw3ICs0NzMsNyBAQCBncnViX2NtZF9saW51eCAoZ3J1Yl9jb21tYW5kX3QgY21k
-IF9fYXR0cmlidXRlX18gKCh1bnVzZWQpKSwKICAgICAgIGVsc2UKIAlnb3RvIGZhaWw7CiAjZWxz
-ZQotICAgICAgZ3J1Yl9kcHJpbnRmICgibGludXgiLCAic2hpbV9sb2NrIGVuYWJsZWQsIHRyeWlu
-ZyBMaW51eCBrZXJuZWwgRUZJIHN0dWIgbG9hZGVyXG4iKTsKKyAgICAgIGdydWJfZHByaW50ZiAo
-ImxpbnV4IiwgInVzaW5nIGxlZ2FjeSBzaGltX2xvY2sgcHJvdG9jb2wgb24gbm9uLXg4Niwgb25s
-eSBkYiB2ZXJpZmlhYmxlIGtlcm5lbHMgd2lsbCB3b3JrXG4iKTsKICNlbmRpZgogICAgIH0KIApk
-aWZmIC0tZ2l0IGEvaW5jbHVkZS9ncnViL2VmaS9hcGkuaCBiL2luY2x1ZGUvZ3J1Yi9lZmkvYXBp
-LmgKaW5kZXggYjY4NmU4YWZlLi45YWU5MDg3MjkgMTAwNjQ0Ci0tLSBhL2luY2x1ZGUvZ3J1Yi9l
-ZmkvYXBpLmgKKysrIGIvaW5jbHVkZS9ncnViL2VmaS9hcGkuaApAQCAtMzY0LDYgKzM2NCwxMSBA
-QAogICAgIHsgMHhhYiwgMHhiNiwgMHgzZCwgMHhkOCwgMHgxMCwgMHhkZCwgMHg4YiwgMHgyMyB9
-IFwKICAgfQogCisjZGVmaW5lIEdSVUJfRUZJX1NISU1fSU1BR0VfTE9BREVSX0dVSUQgXAorICB7
-IDB4MWY0OTIwNDEsIDB4ZmFkYiwgMHg0ZTU5LCBcCisgICAgezB4OWUsIDB4NTcsIDB4N2MsIDB4
-YWYsIDB4ZTcsIDB4M2EsIDB4NTUsIDB4YWIgfSBcCisgIH0KKwogI2RlZmluZSBHUlVCX0VGSV9S
-TkdfUFJPVE9DT0xfR1VJRCBcCiAgIHsgMHgzMTUyYmNhNSwgMHhlYWRlLCAweDQzM2QsIFwKICAg
-ICB7IDB4ODYsIDB4MmUsIDB4YzAsIDB4MWMsIDB4ZGMsIDB4MjksIDB4MWYsIDB4NDQgfSBcCmRp
-ZmYgLS1naXQgYS9pbmNsdWRlL2dydWIvZWZpL3NiLmggYi9pbmNsdWRlL2dydWIvZWZpL3NiLmgK
-aW5kZXggNDlhOWFkMDFjLi40Y2FlODgzNzYgMTAwNjQ0Ci0tLSBhL2luY2x1ZGUvZ3J1Yi9lZmkv
-c2IuaAorKysgYi9pbmNsdWRlL2dydWIvZWZpL3NiLmgKQEAgLTMyLDcgKzMyLDcgQEAgZXh0ZXJu
-IGdydWJfdWludDhfdAogRVhQT1JUX0ZVTkMgKGdydWJfZWZpX2dldF9zZWN1cmVib290KSAodm9p
-ZCk7CiAKIGV4dGVybiBib29sCi1FWFBPUlRfRlVOQyAoZ3J1Yl9pc19zaGltX2xvY2tfZW5hYmxl
-ZCkgKHZvaWQpOworRVhQT1JUX0ZVTkMgKGdydWJfaXNfdXNpbmdfbGVnYWN5X3NoaW1fbG9ja19w
-cm90b2NvbCkgKHZvaWQpOwogCiBleHRlcm4gdm9pZAogZ3J1Yl9zaGltX2xvY2tfdmVyaWZpZXJf
-c2V0dXAgKHZvaWQpOwotLSAKMi4zOS41CgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUu
-b3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+--===============3123921712549855534==
+Content-Type: multipart/alternative; boundary="000000000000f240290631b5187e"
+
+--000000000000f240290631b5187e
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Le jeu. 27 mars 2025, 23:44, Alec Brown <alec.r.brown@oracle.com> a =C3=A9c=
+rit :
+
+> On Wed, Mar 26, 2025 at 5:43 AM, Vladimir 'phcoder' Serbinenko <
+> phcoder@gmail.com> wrote:
+> >>
+> >>
+> >>
+> >> +#ifdef GRUB_MACHINE_EFI
+> >> +#include <grub/efi/efi.h>
+> >> +#include <grub/efi/disk.h>
+> >> +#include <grub/efi/pe32.h>
+> >> +#endif
+> >> +
+> >>
+> > Can UKI work without EFI? I think of scenario of putting e.g. EFI disk
+> into
+> > coreboot or BIOS machine.
+>
+> No UKI only works EFI systems.
+>
+
+Can GRUB parse image and get kernel and initrd out of it and load like
+Linux? What prevents add doing so. This is not a problem for this patch per
+se but I want to understand
+
+>
+> >>
+> > What's the purpose of fallback? It's not what user/script has requested=
+.
+> It
+> > needs to be at very least disableable
+>
+> The fallback code was from some of the old blscfg code I was working with
+> and
+> I added the UKI default directory. I'll add an option in case the user
+> wants
+> this behavior.
+>
+> >
+> >>
+> >>
+> >> +       }
+> >> +      else if (cmd_type =3D=3D GRUB_UKI_CMD)
+> >> +       {
+> >> +#ifdef GRUB_MACHINE_EFI
+> >> +         grub_efi_loaded_image_t *image;
+> >> +         image =3D grub_efi_get_loaded_image (grub_efi_image_handle);
+> >> +         devid =3D grub_efidisk_get_device_name (image->device_handle=
+);
+> >> +#endif
+> >>
+> > This uses grub image location. What about a scenario when booted from
+> > external drive and I want to boot into install on primary disk?
+>
+> Maybe I might not understand this scenario very well, but would it be
+> better
+> to load the UKI directory using the "--path" option? This bit of code is
+> trying to locate the EFI system partition of the default directory. I'm n=
+ot
+> entirely sure the best way to find the default directory if it were to be
+> on
+> a different drive.
+>
+Does --path disable default path scanning?
+
+--000000000000f240290631b5187e
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote gmail_quote_contai=
+ner"><div dir=3D"ltr" class=3D"gmail_attr">Le jeu. 27 mars 2025, 23:44, Ale=
+c Brown &lt;<a href=3D"mailto:alec.r.brown@oracle.com">alec.r.brown@oracle.=
+com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" =
+style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">On =
+Wed, Mar 26, 2025 at 5:43 AM, Vladimir &#39;phcoder&#39; Serbinenko &lt;<a =
+href=3D"mailto:phcoder@gmail.com" target=3D"_blank" rel=3D"noreferrer">phco=
+der@gmail.com</a>&gt; wrote:<br>
+&gt;&gt;<br>
+&gt;&gt;<br>
+&gt;&gt;<br>
+&gt;&gt; +#ifdef GRUB_MACHINE_EFI<br>
+&gt;&gt; +#include &lt;grub/efi/efi.h&gt;<br>
+&gt;&gt; +#include &lt;grub/efi/disk.h&gt;<br>
+&gt;&gt; +#include &lt;grub/efi/pe32.h&gt;<br>
+&gt;&gt; +#endif<br>
+&gt;&gt; +<br>
+&gt;&gt;<br>
+&gt; Can UKI work without EFI? I think of scenario of putting e.g. EFI disk=
+ into<br>
+&gt; coreboot or BIOS machine.<br>
+<br>
+No UKI only works EFI systems.<br></blockquote></div></div><div dir=3D"auto=
+"><br></div><div dir=3D"auto">Can GRUB parse image and get kernel and initr=
+d out of it and load like Linux? What prevents add doing so. This is not a =
+problem for this patch per se but I want to understand</div><div dir=3D"aut=
+o"><div class=3D"gmail_quote gmail_quote_container"><blockquote class=3D"gm=
+ail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-le=
+ft:1ex"><br>
+&gt;&gt;<br>
+&gt; What&#39;s the purpose of fallback? It&#39;s not what user/script has =
+requested. It<br>
+&gt; needs to be at very least disableable<br>
+<br>
+The fallback code was from some of the old blscfg code I was working with a=
+nd<br>
+I added the UKI default directory. I&#39;ll add an option in case the user =
+wants<br>
+this behavior.<br>
+<br>
+&gt;<br>
+&gt;&gt;<br>
+&gt;&gt;<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 else if (cmd_type =3D=3D GRUB_UKI_CMD)<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
+&gt;&gt; +#ifdef GRUB_MACHINE_EFI<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_efi_loaded_image_t *image;=
+<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0image =3D grub_efi_get_loaded_i=
+mage (grub_efi_image_handle);<br>
+&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0devid =3D grub_efidisk_get_devi=
+ce_name (image-&gt;device_handle);<br>
+&gt;&gt; +#endif<br>
+&gt;&gt;<br>
+&gt; This uses grub image location. What about a scenario when booted from<=
+br>
+&gt; external drive and I want to boot into install on primary disk?<br>
+<br>
+Maybe I might not understand this scenario very well, but would it be bette=
+r<br>
+to load the UKI directory using the &quot;--path&quot; option? This bit of =
+code is<br>
+trying to locate the EFI system partition of the default directory. I&#39;m=
+ not<br>
+entirely sure the best way to find the default directory if it were to be o=
+n<br>
+a different drive.<br></blockquote></div></div><div dir=3D"auto">Does --pat=
+h disable default path scanning?</div></div>
+
+--000000000000f240290631b5187e--
+
+
+--===============3123921712549855534==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============3123921712549855534==--
+
