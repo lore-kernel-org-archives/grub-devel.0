@@ -4,71 +4,70 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1B28FC3600C
-	for <grub-devel@archiver.kernel.org>; Thu,  3 Apr 2025 22:33:56 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 92464C3600C
+	for <grub-devel@archiver.kernel.org>; Thu,  3 Apr 2025 22:38:26 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1u0T7x-0008Ob-LO; Thu, 03 Apr 2025 18:33:37 -0400
+	id 1u0TCH-0000ci-LY; Thu, 03 Apr 2025 18:38:05 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u0T7v-0008OP-HB
- for grub-devel@gnu.org; Thu, 03 Apr 2025 18:33:36 -0400
-Received: from mail-lj1-x22d.google.com ([2a00:1450:4864:20::22d])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u0TCF-0000bt-8L
+ for grub-devel@gnu.org; Thu, 03 Apr 2025 18:38:03 -0400
+Received: from mail-lj1-x231.google.com ([2a00:1450:4864:20::231])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u0T7t-0007by-Jh
- for grub-devel@gnu.org; Thu, 03 Apr 2025 18:33:35 -0400
-Received: by mail-lj1-x22d.google.com with SMTP id
- 38308e7fff4ca-30ddad694c1so14904231fa.2
- for <grub-devel@gnu.org>; Thu, 03 Apr 2025 15:33:32 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u0TCC-0007zZ-A8
+ for grub-devel@gnu.org; Thu, 03 Apr 2025 18:38:02 -0400
+Received: by mail-lj1-x231.google.com with SMTP id
+ 38308e7fff4ca-30bf1d48843so11983461fa.2
+ for <grub-devel@gnu.org>; Thu, 03 Apr 2025 15:37:58 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1743719611; x=1744324411; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1743719877; x=1744324677; darn=gnu.org;
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=rlpuBZyfmDDilRH3pekBtrZMaMPNtz1ENUef4IIDxqU=;
- b=Tnec748sPkdzxU0ie4SHWqiGt5GyPlnUNrJJlWxA/gh7bZwdEUtZOXZV/fBMm+3kam
- I2HD7Jd5ryeGA8sRXY4Ot3T/GXlnvNE/HG4+LQfKsjiH0edGiQ3sWO8qxdwnOJAAQeod
- gDykRCyTtgeUkt13lL/W4C3TkHGIDUxket9gNf2tGXfGnudpzl+PehsXjlCJb3ZnyLML
- m4JQp1rQ6yh4yWnr5SulbR8IyjCWaS5QVdVX4wJLIgwZzYtw6vJl/rpNceMDqZzLIQvo
- 6SUonyE6TwnRc85nBFaQmFgbaOXSDZj2dRAt6BoZjW3aV5TnSvqcOL9xkyXusCKw8vkJ
- MASw==
+ bh=+GLlB53vI/6a+TXJJfyeb4SvtTKeT0smE8iWmLfOUWE=;
+ b=hy67+MC2pzZMCXUtlCaU6SwRAZTXnkzgygu7YLgDrBY/+LdoQmu5HWdJCbsWFH9yKN
+ 5M8DhpP4WLsA3sfe/v7sJgD3RsZIcNJCruXVK17V6lAMhGEGc6tO24Ddsm69+lf87lZw
+ +7eOc0f0KdYcqYCTBujNS9HV5wsv0vYdtUjieyJBKqVgABXgLnCWbXnREl49OVPoed2R
+ D71ewXf1zSzLQE9u4IwIgiDS26wSIvBblPuH2gNItppJDcYgAZ38K/6RH5Rj0ZcDpZAv
+ dGOOGGL2V5gW9ziaThZBDjea/AeRWmSR5EcCKjYmPUQxcDuirloWqdFziRiUi++6pjcg
+ b6kA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1743719611; x=1744324411;
+ d=1e100.net; s=20230601; t=1743719877; x=1744324677;
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=rlpuBZyfmDDilRH3pekBtrZMaMPNtz1ENUef4IIDxqU=;
- b=ZXY1VVPJIbgghwxnycYR7WNkQXjaFEVHBfsz24MS8jKn5joL8kqxnAkdA+Oi1XTgTZ
- dsGBxMfmN/KnBq3xuTmiFQJCsfdoGpCQAmFWCHsLDVWZDWXNLFgtu9FQ1fc1iE1P4rxm
- bA7kqrXoCXKomL/1a4hNdAhL307cBVMGZplHtuPKBMeVRCgNYtqKjHltQbTAwmAdEGzc
- eZUwLURtUneNf2/i5dWvEKULmuA/0Ij1KtPdGJmIIA/dKx4XXbUCpwiIGRNp8+oxrZgp
- Ljo+b4YnGpAR8t+nLkK73bRBZmABB5lUA41g/iCf4PnArJac/aKJeu2r53Rmh4us9jUQ
- m69g==
-X-Gm-Message-State: AOJu0Yzq2l8un4XsOQV9qC2wpGW+Mp/9S36mHQI8BBshzvbzDHDgzDnO
- qqInfXL3tL50S6OKvwMdhL00KeMoOV/gKWK0scHMvYQJhOLFT0us19iTo6M8UberCZsS8xKPyA0
- 9moQDyqi/3pRAo/WxsiUWI+TZ10cdS83F
-X-Gm-Gg: ASbGnculJgxaOw7XlkRq/kNF0hqC7DmolHDxeD1hD2iwqCc5FXZR+GwSSoNGLctgbNB
- QXTOPUJVrHjijfnvvTCVxPx7KxdUVzKGjvHSnX2NhAlM41GLHYVvzqD9wDH7BfPKGsnFf/hOTmB
- VNy0fgOr3klXMV/hfD0kwcvGen
-X-Google-Smtp-Source: AGHT+IFcizaRqsaPUHtcmNoywyT/pGtlTmz+afnHHSlSAInAdHKgwLR7l/AGZwuMg+ncBQ4UTW5GhQUlb5f/rGsZRwc=
-X-Received: by 2002:a2e:bd01:0:b0:30d:62a6:4431 with SMTP id
- 38308e7fff4ca-30f0bf21bfamr1203781fa.9.1743719610647; Thu, 03 Apr 2025
- 15:33:30 -0700 (PDT)
+ bh=+GLlB53vI/6a+TXJJfyeb4SvtTKeT0smE8iWmLfOUWE=;
+ b=agpaDg2iSsAUNlphBQ3PGCTN/G762oz8i6+ZPRGJXklCbqcBscdqaGceUH2ZUu4RbQ
+ ybp7lNx7wwk6NZAkXsWu0jzgYuCAA7/mGGlfl0xLowclEvR5cw/TUbbvgyBrJvqz97FP
+ ff440AdyYaSHVWrcoYuzsUu1039HEhJsc5iHUG6znFTPbs0KGp7JoY7iORYFnQdh/cOe
+ d6a/8524uIiAZeXkPUkDbz24JKfYVMXCH7aNomx/HZCs31HIjhVtWV4V3wQT2n8m5cCv
+ h1oWE6XEX00deeSRppPjvbTAJRVC884vxEee/rlsQejQsGFpWEY54vuuMTX25rGYGukW
+ H/NQ==
+X-Gm-Message-State: AOJu0YxatSr9G13Fx1GQselUx4JEL73BXndJkgJYgQHUuVDXKgcIG/vY
+ 5+jEh2t9CxvmqkIr0Nbsjh6EX5dGOsjU4l5D2+5okBqEn9GELEdKLTkqhMiq9c3XtFFgdHxLkMS
+ KrUs1AECedr9T1gxq8tzvmtWKB2tyqhQ8
+X-Gm-Gg: ASbGncvl4yWYfRUCCeibjQVdrkcXxrCqfPmnwxYjMzAo/zCDdYNNHE4RrQLNgubk28V
+ p59Lf31hoc5ii2X1y6pZpTGa92ub0KnyNTVda0oPK81qsLoVhHXOFlAQx4xAIbpi8aHXQs6BMUg
+ kkHBw9nup7VIVPAk+V/M5SyW8y
+X-Google-Smtp-Source: AGHT+IHaTf/FIJRut/f9wZlmxZL8w4DejQKNszyVg1jNAld7CHTiuqwChPtOSVpe150h3wO5PL4mUXX7/rSVSJz7gpo=
+X-Received: by 2002:a05:651c:1142:b0:30d:e104:b67c with SMTP id
+ 38308e7fff4ca-30f0c088158mr1216021fa.39.1743719876583; Thu, 03 Apr 2025
+ 15:37:56 -0700 (PDT)
 MIME-Version: 1.0
 References: <20250401125921.2794962-1-phcoder@gmail.com>
- <20250401125921.2794962-3-phcoder@gmail.com>
- <20250403145126.n4clbdyjriroqf2i@tomti.i.net-space.pl>
-In-Reply-To: <20250403145126.n4clbdyjriroqf2i@tomti.i.net-space.pl>
+ <20250401125921.2794962-4-phcoder@gmail.com>
+ <20250403145942.2fgp7guoz5ak6sxt@tomti.i.net-space.pl>
+In-Reply-To: <20250403145942.2fgp7guoz5ak6sxt@tomti.i.net-space.pl>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 4 Apr 2025 01:33:20 +0300
-X-Gm-Features: ATxdqUFrkURkfQpzvE5mjPlymXEpvcCankJR77muBTgubhjVrhsC-Q8BJXcrNEY
-Message-ID: <CAEaD8JOzx2kD=jyVef5sFA8K0-vt10JHJ2yOggcsm4viwBWV0g@mail.gmail.com>
-Subject: Re: [PATCH 3/7] Adjust import script, definitions and API users for
- libgcrypt 1.10
+Date: Fri, 4 Apr 2025 01:37:46 +0300
+X-Gm-Features: ATxdqUEMgriC-o9vX5TUS5d7Vf8q1nNwerld-lhBopcrUX9BQVPClEE73BWgEpQ
+Message-ID: <CAEaD8JMgMoZ+EoF_ceKkHRpFmCre_CQucsg=mhK4SKR6bHnF5Q@mail.gmail.com>
+Subject: Re: [PATCH 4/7] Add DSA and RSA SEXP tests
 To: Daniel Kiper <dkiper@net-space.pl>
 Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::22d;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x22d.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::231;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x231.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -89,111 +88,311 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============6428915197957133161=="
+Content-Type: multipart/mixed; boundary="===============6804227647777117052=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============6428915197957133161==
-Content-Type: multipart/alternative; boundary="000000000000fb0bc00631e75b82"
+--===============6804227647777117052==
+Content-Type: multipart/alternative; boundary="000000000000d4e8900631e76bb3"
 
---000000000000fb0bc00631e75b82
+--000000000000d4e8900631e76bb3
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Le jeu. 3 avr. 2025, 17:51, Daniel Kiper <dkiper@net-space.pl> a =C3=A9crit=
+Le jeu. 3 avr. 2025, 17:59, Daniel Kiper <dkiper@net-space.pl> a =C3=A9crit=
  :
 
-> On Tue, Apr 01, 2025 at 03:58:54PM +0300, Vladimir Serbinenko wrote:
+> On Tue, Apr 01, 2025 at 03:58:55PM +0300, Vladimir Serbinenko wrote:
+> > This allows us to test purely the integration of the implementation
+> > of DSA and RSA from libgcrypt without concerning with additional
+> > code.
+> >
+> > Signed-off-by: Vladimir Serbinenko <phcoder@gmail.com>
+> > ---
+> >  grub-core/tests/dsa_sexp_test.c | 125 ++++++++++++++++++++++++++++++++
+> >  grub-core/tests/rsa_sexp_test.c |  99 +++++++++++++++++++++++++
+> >  2 files changed, 224 insertions(+)
+> >  create mode 100644 grub-core/tests/dsa_sexp_test.c
+> >  create mode 100644 grub-core/tests/rsa_sexp_test.c
+> >
+> > diff --git a/grub-core/tests/dsa_sexp_test.c
+> b/grub-core/tests/dsa_sexp_test.c
+> > new file mode 100644
+> > index 000000000..5b7b7b143
+> > --- /dev/null
+> > +++ b/grub-core/tests/dsa_sexp_test.c
+> > @@ -0,0 +1,125 @@
+> > +/*
+> > + *  GRUB  --  GRand Unified Bootloader
+> > + *  Copyright (C) 2024 Free Software Foundation, Inc.
 >
-> Missing commit message...
+> s/2024/2025/
 >
-> Is it possible to split this patch into smaller ones?
+> Please fix the same issue in the second file too...
 >
-> And should not these changes go to separate patches in
-> grub-core/lib/libgcrypt-patches?
+> > + *  GRUB is free software: you can redistribute it and/or modify
+> > + *  it under the terms of the GNU General Public License as published =
+by
+> > + *  the Free Software Foundation, either version 3 of the License, or
+> > + *  (at your option) any later version.
+> > + *
+> > + *  GRUB is distributed in the hope that it will be useful,
+> > + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> > + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> > + *  GNU General Public License for more details.
+> > + *
+> > + *  You should have received a copy of the GNU General Public License
+> > + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> > + */
+> > +
+> > +#include <grub/test.h>
+> > +#include <grub/crypto.h>
+> > +#include <grub/gcrypt/gcrypt.h>
+> > +
+> > +GRUB_MOD_LICENSE ("GPLv3+");
+> > +
+> > +static char pubkey_dump[] =3D {
+> > +  0x28, 0x31, 0x30, 0x3a, 0x70, 0x75, 0x62, 0x6c,
+> > +  0x69, 0x63, 0x2d, 0x6b, 0x65, 0x79, 0x28, 0x33,
+> > +  0x3a, 0x64, 0x73, 0x61, 0x28, 0x31, 0x3a, 0x70,
+> > +  0x31, 0x32, 0x39, 0x3a, 0x00, 0xc0, 0x50, 0x14,
+> > +  0x4c, 0x97, 0x10, 0x69, 0x07, 0xa7, 0xe9, 0x2b,
+> > +  0xe5, 0xc6, 0x88, 0xe1, 0x6d, 0xd8, 0x38, 0x28,
+> > +  0x09, 0x49, 0x5b, 0xe8, 0xa3, 0x04, 0xb8, 0xc4,
+> > +  0x6e, 0x98, 0xc1, 0xc2, 0xb0, 0x2a, 0xe0, 0xe2,
+> > +  0x1a, 0x30, 0xd2, 0xdb, 0x45, 0x1a, 0x88, 0x80,
+> > +  0x28, 0x24, 0xb0, 0xbf, 0xc2, 0xbd, 0xe9, 0xf6,
+> > +  0x9d, 0xa2, 0x01, 0x94, 0xe6, 0x7f, 0xa0, 0xb6,
+> > +  0xe4, 0x39, 0xfc, 0x54, 0xba, 0x99, 0xb6, 0xbe,
+> > +  0x39, 0xee, 0xa5, 0xd9, 0xa0, 0x35, 0x3c, 0x2d,
+> > +  0x3e, 0x96, 0xc3, 0x96, 0xa5, 0x0d, 0x2b, 0xbf,
+> > +  0x3b, 0xa3, 0xe2, 0xe8, 0x89, 0xed, 0x60, 0xe0,
+> > +  0x43, 0x61, 0xb6, 0x73, 0xf6, 0xa7, 0xb4, 0x56,
+> > +  0x76, 0x04, 0xf7, 0x8b, 0xf1, 0x84, 0xaa, 0x3e,
+> > +  0xe0, 0x08, 0xad, 0xdd, 0xc2, 0x36, 0xfd, 0x3d,
+> > +  0xd0, 0xad, 0xf4, 0x3a, 0x7e, 0x80, 0x8c, 0x52,
+> > +  0x2b, 0x04, 0xa8, 0x03, 0x27, 0x29, 0x28, 0x31,
+> > +  0x3a, 0x71, 0x32, 0x31, 0x3a, 0x00, 0xd5, 0x34,
+> > +  0xd2, 0xc5, 0x1c, 0x26, 0xdf, 0xb0, 0xba, 0x78,
+> > +  0x75, 0xe5, 0xe9, 0x36, 0x6b, 0x04, 0x03, 0xe2,
+> > +  0x57, 0x3f, 0x29, 0x28, 0x31, 0x3a, 0x67, 0x31,
+> > +  0x32, 0x38, 0x3a, 0x3b, 0xa0, 0xac, 0xa3, 0xa1,
+> > +  0xd1, 0x04, 0x23, 0x5f, 0x9f, 0xbc, 0x6d, 0x9e,
+> > +  0x88, 0x2a, 0x28, 0xc1, 0x48, 0xaf, 0xa5, 0x17,
+> > +  0x59, 0x3a, 0x17, 0x33, 0x56, 0xaa, 0x8d, 0x27,
+> > +  0x64, 0xfe, 0x8e, 0x8a, 0x2e, 0xba, 0xf2, 0x66,
+> > +  0xcc, 0x66, 0xbd, 0xa4, 0xfe, 0xa9, 0x07, 0x0d,
+> > +  0xae, 0x8c, 0x9f, 0x70, 0xf7, 0x87, 0xaa, 0x01,
+> > +  0x47, 0x6b, 0xf9, 0x0f, 0x09, 0x18, 0x42, 0x76,
+> > +  0xc4, 0xa3, 0xb9, 0x55, 0x11, 0x8d, 0xa3, 0xa5,
+> > +  0x69, 0x30, 0x91, 0xb7, 0x03, 0xef, 0x7f, 0x12,
+> > +  0xe6, 0xb9, 0x78, 0x73, 0xe0, 0xc0, 0x4f, 0xc6,
+> > +  0xd9, 0x43, 0x99, 0x95, 0x0b, 0x4d, 0x58, 0xd3,
+> > +  0x6b, 0x76, 0xb0, 0x6a, 0xcf, 0x68, 0x6d, 0xf0,
+> > +  0xd9, 0xc1, 0x88, 0x43, 0x9d, 0xf9, 0x04, 0xcb,
+> > +  0xc9, 0x82, 0x6c, 0xee, 0xd4, 0x9c, 0xbd, 0x1c,
+> > +  0x4d, 0x54, 0x29, 0x83, 0xa9, 0x5e, 0xaa, 0x10,
+> > +  0xa7, 0xc1, 0x04, 0x29, 0x28, 0x31, 0x3a, 0x79,
+> > +  0x31, 0x32, 0x39, 0x3a, 0x00, 0x82, 0x33, 0xf1,
+> > +  0x91, 0xe3, 0xf2, 0x12, 0x93, 0x5a, 0xed, 0x0c,
+> > +  0x9d, 0xec, 0x67, 0xaa, 0xa7, 0x97, 0x7f, 0x9f,
+> > +  0x5e, 0xef, 0x6a, 0x3e, 0xa4, 0x7f, 0x9b, 0xed,
+> > +  0x65, 0xd7, 0xba, 0x40, 0x6d, 0xe1, 0xde, 0xc1,
+> > +  0x14, 0x4c, 0x9b, 0x28, 0x5c, 0x03, 0x8e, 0x1a,
+> > +  0xd4, 0x1b, 0x80, 0x1b, 0x07, 0xd6, 0x84, 0x04,
+> > +  0x49, 0x6c, 0x1b, 0x08, 0x84, 0x15, 0x54, 0x62,
+> > +  0xca, 0xd5, 0x75, 0xff, 0xc8, 0xb3, 0x81, 0x76,
+> > +  0x82, 0x91, 0x35, 0x80, 0x20, 0x73, 0x2a, 0x21,
+> > +  0xca, 0x22, 0x06, 0xa7, 0x73, 0x99, 0x75, 0x7e,
+> > +  0x5e, 0xa6, 0x09, 0x59, 0x66, 0x2c, 0xcd, 0xb1,
+> > +  0x8d, 0x3b, 0xc0, 0x68, 0xc5, 0x41, 0xa0, 0x9d,
+> > +  0x82, 0x15, 0xc4, 0xdd, 0x47, 0x1c, 0x5b, 0xa9,
+> > +  0x74, 0x18, 0xaf, 0x72, 0x63, 0x6b, 0x0a, 0x4e,
+> > +  0x95, 0x09, 0x7a, 0xb5, 0x4b, 0x98, 0x85, 0xb9,
+> > +  0x6d, 0x9d, 0x3b, 0x73, 0x8c, 0x29, 0x29, 0x29,
+> > +};
 >
-No, they are changes to GRUB, not libgcrypt
+> Where do these numbers come from?
+>
+Just a sample key I generated with gnupg. Added a comment
 
 >
-> Additionally, git complains in that way:
+> > +static char sig_dump[] =3D {
+> > +  0x28, 0x37, 0x3a, 0x73, 0x69, 0x67, 0x2d, 0x76,
+> > +  0x61, 0x6c, 0x28, 0x33, 0x3a, 0x64, 0x73, 0x61,
+> > +  0x28, 0x31, 0x3a, 0x72, 0x32, 0x30, 0x3a, 0xb6,
+> > +  0x60, 0x37, 0xef, 0x02, 0x7c, 0x7c, 0x6e, 0x4f,
+> > +  0x66, 0x8c, 0x7c, 0x26, 0x77, 0xd9, 0x33, 0x90,
+> > +  0xba, 0x7c, 0xfb, 0x29, 0x28, 0x31, 0x3a, 0x73,
+> > +  0x32, 0x30, 0x3a, 0x83, 0xc0, 0x84, 0x72, 0xc6,
+> > +  0x1c, 0x85, 0x6f, 0x8b, 0x9b, 0xb0, 0x38, 0x38,
+> > +  0xb2, 0xb6, 0xdf, 0x1c, 0x52, 0x96, 0x1b, 0x29,
+> > +  0x29, 0x29,
+> > +};
 >
->   Applying: Adjust import script, definitions and API users for libgcrypt
-> 1.10
->   .git/rebase-apply/patch:878: trailing whitespace.
->
->   .git/rebase-apply/patch:879: trailing whitespace.
->
->   .git/rebase-apply/patch:882: trailing whitespace.
->
->   .git/rebase-apply/patch:892: trailing whitespace.
->
->   .git/rebase-apply/patch:904: trailing whitespace.
->
->   warning: squelched 15 whitespace errors
->   warning: 20 lines add whitespace errors.
->
-> Probably at least some of these issues could be fixed. If not all...
->
-Those come from patches and space has special meaning in patches, so we
-can't remove them
-
+> Ditto. Similar problems are in the second file...
 >
 > Daniel
 >
 
---000000000000fb0bc00631e75b82
+--000000000000d4e8900631e76bb3
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 <div dir=3D"auto"><div><br><br><div class=3D"gmail_quote gmail_quote_contai=
-ner"><div dir=3D"ltr" class=3D"gmail_attr">Le jeu. 3 avr. 2025, 17:51, Dani=
+ner"><div dir=3D"ltr" class=3D"gmail_attr">Le jeu. 3 avr. 2025, 17:59, Dani=
 el Kiper &lt;<a href=3D"mailto:dkiper@net-space.pl">dkiper@net-space.pl</a>=
 &gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=
 =3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">On Tue, =
-Apr 01, 2025 at 03:58:54PM +0300, Vladimir Serbinenko wrote:<br>
+Apr 01, 2025 at 03:58:55PM +0300, Vladimir Serbinenko wrote:<br>
+&gt; This allows us to test purely the integration of the implementation<br=
+>
+&gt; of DSA and RSA from libgcrypt without concerning with additional<br>
+&gt; code.<br>
+&gt;<br>
+&gt; Signed-off-by: Vladimir Serbinenko &lt;<a href=3D"mailto:phcoder@gmail=
+.com" target=3D"_blank" rel=3D"noreferrer">phcoder@gmail.com</a>&gt;<br>
+&gt; ---<br>
+&gt;=C2=A0 grub-core/tests/dsa_sexp_test.c | 125 ++++++++++++++++++++++++++=
+++++++<br>
+&gt;=C2=A0 grub-core/tests/rsa_sexp_test.c |=C2=A0 99 +++++++++++++++++++++=
+++++<br>
+&gt;=C2=A0 2 files changed, 224 insertions(+)<br>
+&gt;=C2=A0 create mode 100644 grub-core/tests/dsa_sexp_test.c<br>
+&gt;=C2=A0 create mode 100644 grub-core/tests/rsa_sexp_test.c<br>
+&gt;<br>
+&gt; diff --git a/grub-core/tests/dsa_sexp_test.c b/grub-core/tests/dsa_sex=
+p_test.c<br>
+&gt; new file mode 100644<br>
+&gt; index 000000000..5b7b7b143<br>
+&gt; --- /dev/null<br>
+&gt; +++ b/grub-core/tests/dsa_sexp_test.c<br>
+&gt; @@ -0,0 +1,125 @@<br>
+&gt; +/*<br>
+&gt; + *=C2=A0 GRUB=C2=A0 --=C2=A0 GRand Unified Bootloader<br>
+&gt; + *=C2=A0 Copyright (C) 2024 Free Software Foundation, Inc.<br>
 <br>
-Missing commit message...<br>
+s/2024/2025/<br>
 <br>
-Is it possible to split this patch into smaller ones?<br>
+Please fix the same issue in the second file too...<br>
 <br>
-And should not these changes go to separate patches in<br>
-grub-core/lib/libgcrypt-patches?<br></blockquote></div></div><div dir=3D"au=
-to">No, they are changes to GRUB, not libgcrypt=C2=A0</div><div dir=3D"auto=
-"><div class=3D"gmail_quote gmail_quote_container"><blockquote class=3D"gma=
-il_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-lef=
-t:1ex">
+&gt; + *=C2=A0 GRUB is free software: you can redistribute it and/or modify=
 <br>
-Additionally, git complains in that way:<br>
+&gt; + *=C2=A0 it under the terms of the GNU General Public License as publ=
+ished by<br>
+&gt; + *=C2=A0 the Free Software Foundation, either version 3 of the Licens=
+e, or<br>
+&gt; + *=C2=A0 (at your option) any later version.<br>
+&gt; + *<br>
+&gt; + *=C2=A0 GRUB is distributed in the hope that it will be useful,<br>
+&gt; + *=C2=A0 but WITHOUT ANY WARRANTY; without even the implied warranty =
+of<br>
+&gt; + *=C2=A0 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.=C2=A0 S=
+ee the<br>
+&gt; + *=C2=A0 GNU General Public License for more details.<br>
+&gt; + *<br>
+&gt; + *=C2=A0 You should have received a copy of the GNU General Public Li=
+cense<br>
+&gt; + *=C2=A0 along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www=
+.gnu.org/licenses/" rel=3D"noreferrer noreferrer" target=3D"_blank">http://=
+www.gnu.org/licenses/</a>&gt;.<br>
+&gt; + */<br>
+&gt; +<br>
+&gt; +#include &lt;grub/test.h&gt;<br>
+&gt; +#include &lt;grub/crypto.h&gt;<br>
+&gt; +#include &lt;grub/gcrypt/gcrypt.h&gt;<br>
+&gt; +<br>
+&gt; +GRUB_MOD_LICENSE (&quot;GPLv3+&quot;);<br>
+&gt; +<br>
+&gt; +static char pubkey_dump[] =3D {<br>
+&gt; +=C2=A0 0x28, 0x31, 0x30, 0x3a, 0x70, 0x75, 0x62, 0x6c,<br>
+&gt; +=C2=A0 0x69, 0x63, 0x2d, 0x6b, 0x65, 0x79, 0x28, 0x33,<br>
+&gt; +=C2=A0 0x3a, 0x64, 0x73, 0x61, 0x28, 0x31, 0x3a, 0x70,<br>
+&gt; +=C2=A0 0x31, 0x32, 0x39, 0x3a, 0x00, 0xc0, 0x50, 0x14,<br>
+&gt; +=C2=A0 0x4c, 0x97, 0x10, 0x69, 0x07, 0xa7, 0xe9, 0x2b,<br>
+&gt; +=C2=A0 0xe5, 0xc6, 0x88, 0xe1, 0x6d, 0xd8, 0x38, 0x28,<br>
+&gt; +=C2=A0 0x09, 0x49, 0x5b, 0xe8, 0xa3, 0x04, 0xb8, 0xc4,<br>
+&gt; +=C2=A0 0x6e, 0x98, 0xc1, 0xc2, 0xb0, 0x2a, 0xe0, 0xe2,<br>
+&gt; +=C2=A0 0x1a, 0x30, 0xd2, 0xdb, 0x45, 0x1a, 0x88, 0x80,<br>
+&gt; +=C2=A0 0x28, 0x24, 0xb0, 0xbf, 0xc2, 0xbd, 0xe9, 0xf6,<br>
+&gt; +=C2=A0 0x9d, 0xa2, 0x01, 0x94, 0xe6, 0x7f, 0xa0, 0xb6,<br>
+&gt; +=C2=A0 0xe4, 0x39, 0xfc, 0x54, 0xba, 0x99, 0xb6, 0xbe,<br>
+&gt; +=C2=A0 0x39, 0xee, 0xa5, 0xd9, 0xa0, 0x35, 0x3c, 0x2d,<br>
+&gt; +=C2=A0 0x3e, 0x96, 0xc3, 0x96, 0xa5, 0x0d, 0x2b, 0xbf,<br>
+&gt; +=C2=A0 0x3b, 0xa3, 0xe2, 0xe8, 0x89, 0xed, 0x60, 0xe0,<br>
+&gt; +=C2=A0 0x43, 0x61, 0xb6, 0x73, 0xf6, 0xa7, 0xb4, 0x56,<br>
+&gt; +=C2=A0 0x76, 0x04, 0xf7, 0x8b, 0xf1, 0x84, 0xaa, 0x3e,<br>
+&gt; +=C2=A0 0xe0, 0x08, 0xad, 0xdd, 0xc2, 0x36, 0xfd, 0x3d,<br>
+&gt; +=C2=A0 0xd0, 0xad, 0xf4, 0x3a, 0x7e, 0x80, 0x8c, 0x52,<br>
+&gt; +=C2=A0 0x2b, 0x04, 0xa8, 0x03, 0x27, 0x29, 0x28, 0x31,<br>
+&gt; +=C2=A0 0x3a, 0x71, 0x32, 0x31, 0x3a, 0x00, 0xd5, 0x34,<br>
+&gt; +=C2=A0 0xd2, 0xc5, 0x1c, 0x26, 0xdf, 0xb0, 0xba, 0x78,<br>
+&gt; +=C2=A0 0x75, 0xe5, 0xe9, 0x36, 0x6b, 0x04, 0x03, 0xe2,<br>
+&gt; +=C2=A0 0x57, 0x3f, 0x29, 0x28, 0x31, 0x3a, 0x67, 0x31,<br>
+&gt; +=C2=A0 0x32, 0x38, 0x3a, 0x3b, 0xa0, 0xac, 0xa3, 0xa1,<br>
+&gt; +=C2=A0 0xd1, 0x04, 0x23, 0x5f, 0x9f, 0xbc, 0x6d, 0x9e,<br>
+&gt; +=C2=A0 0x88, 0x2a, 0x28, 0xc1, 0x48, 0xaf, 0xa5, 0x17,<br>
+&gt; +=C2=A0 0x59, 0x3a, 0x17, 0x33, 0x56, 0xaa, 0x8d, 0x27,<br>
+&gt; +=C2=A0 0x64, 0xfe, 0x8e, 0x8a, 0x2e, 0xba, 0xf2, 0x66,<br>
+&gt; +=C2=A0 0xcc, 0x66, 0xbd, 0xa4, 0xfe, 0xa9, 0x07, 0x0d,<br>
+&gt; +=C2=A0 0xae, 0x8c, 0x9f, 0x70, 0xf7, 0x87, 0xaa, 0x01,<br>
+&gt; +=C2=A0 0x47, 0x6b, 0xf9, 0x0f, 0x09, 0x18, 0x42, 0x76,<br>
+&gt; +=C2=A0 0xc4, 0xa3, 0xb9, 0x55, 0x11, 0x8d, 0xa3, 0xa5,<br>
+&gt; +=C2=A0 0x69, 0x30, 0x91, 0xb7, 0x03, 0xef, 0x7f, 0x12,<br>
+&gt; +=C2=A0 0xe6, 0xb9, 0x78, 0x73, 0xe0, 0xc0, 0x4f, 0xc6,<br>
+&gt; +=C2=A0 0xd9, 0x43, 0x99, 0x95, 0x0b, 0x4d, 0x58, 0xd3,<br>
+&gt; +=C2=A0 0x6b, 0x76, 0xb0, 0x6a, 0xcf, 0x68, 0x6d, 0xf0,<br>
+&gt; +=C2=A0 0xd9, 0xc1, 0x88, 0x43, 0x9d, 0xf9, 0x04, 0xcb,<br>
+&gt; +=C2=A0 0xc9, 0x82, 0x6c, 0xee, 0xd4, 0x9c, 0xbd, 0x1c,<br>
+&gt; +=C2=A0 0x4d, 0x54, 0x29, 0x83, 0xa9, 0x5e, 0xaa, 0x10,<br>
+&gt; +=C2=A0 0xa7, 0xc1, 0x04, 0x29, 0x28, 0x31, 0x3a, 0x79,<br>
+&gt; +=C2=A0 0x31, 0x32, 0x39, 0x3a, 0x00, 0x82, 0x33, 0xf1,<br>
+&gt; +=C2=A0 0x91, 0xe3, 0xf2, 0x12, 0x93, 0x5a, 0xed, 0x0c,<br>
+&gt; +=C2=A0 0x9d, 0xec, 0x67, 0xaa, 0xa7, 0x97, 0x7f, 0x9f,<br>
+&gt; +=C2=A0 0x5e, 0xef, 0x6a, 0x3e, 0xa4, 0x7f, 0x9b, 0xed,<br>
+&gt; +=C2=A0 0x65, 0xd7, 0xba, 0x40, 0x6d, 0xe1, 0xde, 0xc1,<br>
+&gt; +=C2=A0 0x14, 0x4c, 0x9b, 0x28, 0x5c, 0x03, 0x8e, 0x1a,<br>
+&gt; +=C2=A0 0xd4, 0x1b, 0x80, 0x1b, 0x07, 0xd6, 0x84, 0x04,<br>
+&gt; +=C2=A0 0x49, 0x6c, 0x1b, 0x08, 0x84, 0x15, 0x54, 0x62,<br>
+&gt; +=C2=A0 0xca, 0xd5, 0x75, 0xff, 0xc8, 0xb3, 0x81, 0x76,<br>
+&gt; +=C2=A0 0x82, 0x91, 0x35, 0x80, 0x20, 0x73, 0x2a, 0x21,<br>
+&gt; +=C2=A0 0xca, 0x22, 0x06, 0xa7, 0x73, 0x99, 0x75, 0x7e,<br>
+&gt; +=C2=A0 0x5e, 0xa6, 0x09, 0x59, 0x66, 0x2c, 0xcd, 0xb1,<br>
+&gt; +=C2=A0 0x8d, 0x3b, 0xc0, 0x68, 0xc5, 0x41, 0xa0, 0x9d,<br>
+&gt; +=C2=A0 0x82, 0x15, 0xc4, 0xdd, 0x47, 0x1c, 0x5b, 0xa9,<br>
+&gt; +=C2=A0 0x74, 0x18, 0xaf, 0x72, 0x63, 0x6b, 0x0a, 0x4e,<br>
+&gt; +=C2=A0 0x95, 0x09, 0x7a, 0xb5, 0x4b, 0x98, 0x85, 0xb9,<br>
+&gt; +=C2=A0 0x6d, 0x9d, 0x3b, 0x73, 0x8c, 0x29, 0x29, 0x29,<br>
+&gt; +};<br>
 <br>
-=C2=A0 Applying: Adjust import script, definitions and API users for libgcr=
-ypt 1.10<br>
-=C2=A0 .git/rebase-apply/patch:878: trailing whitespace.<br>
+Where do these numbers come from?<br></blockquote></div></div><div dir=3D"a=
+uto">Just a sample key I generated with gnupg. Added a comment</div><div di=
+r=3D"auto"><div class=3D"gmail_quote gmail_quote_container"><blockquote cla=
+ss=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pa=
+dding-left:1ex">
 <br>
-=C2=A0 .git/rebase-apply/patch:879: trailing whitespace.<br>
+&gt; +static char sig_dump[] =3D {<br>
+&gt; +=C2=A0 0x28, 0x37, 0x3a, 0x73, 0x69, 0x67, 0x2d, 0x76,<br>
+&gt; +=C2=A0 0x61, 0x6c, 0x28, 0x33, 0x3a, 0x64, 0x73, 0x61,<br>
+&gt; +=C2=A0 0x28, 0x31, 0x3a, 0x72, 0x32, 0x30, 0x3a, 0xb6,<br>
+&gt; +=C2=A0 0x60, 0x37, 0xef, 0x02, 0x7c, 0x7c, 0x6e, 0x4f,<br>
+&gt; +=C2=A0 0x66, 0x8c, 0x7c, 0x26, 0x77, 0xd9, 0x33, 0x90,<br>
+&gt; +=C2=A0 0xba, 0x7c, 0xfb, 0x29, 0x28, 0x31, 0x3a, 0x73,<br>
+&gt; +=C2=A0 0x32, 0x30, 0x3a, 0x83, 0xc0, 0x84, 0x72, 0xc6,<br>
+&gt; +=C2=A0 0x1c, 0x85, 0x6f, 0x8b, 0x9b, 0xb0, 0x38, 0x38,<br>
+&gt; +=C2=A0 0xb2, 0xb6, 0xdf, 0x1c, 0x52, 0x96, 0x1b, 0x29,<br>
+&gt; +=C2=A0 0x29, 0x29,<br>
+&gt; +};<br>
 <br>
-=C2=A0 .git/rebase-apply/patch:882: trailing whitespace.<br>
-<br>
-=C2=A0 .git/rebase-apply/patch:892: trailing whitespace.<br>
-<br>
-=C2=A0 .git/rebase-apply/patch:904: trailing whitespace.<br>
-<br>
-=C2=A0 warning: squelched 15 whitespace errors<br>
-=C2=A0 warning: 20 lines add whitespace errors.<br>
-<br>
-Probably at least some of these issues could be fixed. If not all...<br></b=
-lockquote></div></div><div dir=3D"auto">Those come from patches and space h=
-as special meaning in patches, so we can&#39;t remove them</div><div dir=3D=
-"auto"><div class=3D"gmail_quote gmail_quote_container"><blockquote class=
-=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
-ing-left:1ex">
+Ditto. Similar problems are in the second file...<br>
 <br>
 Daniel<br>
 </blockquote></div></div></div>
 
---000000000000fb0bc00631e75b82--
+--000000000000d4e8900631e76bb3--
 
 
---===============6428915197957133161==
+--===============6804227647777117052==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -203,5 +402,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============6428915197957133161==--
+--===============6804227647777117052==--
 
