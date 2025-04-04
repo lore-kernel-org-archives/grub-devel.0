@@ -4,72 +4,72 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 6436CC36010
-	for <grub-devel@archiver.kernel.org>; Fri,  4 Apr 2025 13:45:05 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id B9B10C36010
+	for <grub-devel@archiver.kernel.org>; Fri,  4 Apr 2025 13:48:00 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1u0hLg-0004Ax-Sn; Fri, 04 Apr 2025 09:44:44 -0400
+	id 1u0hOj-0004pM-CN; Fri, 04 Apr 2025 09:47:53 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <khaliidcaliy@gmail.com>)
- id 1u0hLf-0004Ak-2W
- for grub-devel@gnu.org; Fri, 04 Apr 2025 09:44:43 -0400
-Received: from mail-ej1-x62c.google.com ([2a00:1450:4864:20::62c])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u0hOg-0004oq-0k
+ for grub-devel@gnu.org; Fri, 04 Apr 2025 09:47:50 -0400
+Received: from mail-lj1-x231.google.com ([2a00:1450:4864:20::231])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <khaliidcaliy@gmail.com>)
- id 1u0hLd-0001y4-06
- for grub-devel@gnu.org; Fri, 04 Apr 2025 09:44:42 -0400
-Received: by mail-ej1-x62c.google.com with SMTP id
- a640c23a62f3a-ac298c8fa50so344112466b.1
- for <grub-devel@gnu.org>; Fri, 04 Apr 2025 06:44:40 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u0hOd-0002UR-Uy
+ for grub-devel@gnu.org; Fri, 04 Apr 2025 09:47:49 -0400
+Received: by mail-lj1-x231.google.com with SMTP id
+ 38308e7fff4ca-30bf1d48843so17659301fa.2
+ for <grub-devel@gnu.org>; Fri, 04 Apr 2025 06:47:47 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1743774279; x=1744379079; darn=gnu.org;
- h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
- :date:message-id:reply-to;
- bh=zhpKYpx2lS+xNU9W4XYDm9DzX6PL7h9KJ60oUyOIQNw=;
- b=Km/eD9CUB+pUJeuYxiwB/X8ndy/NQskR8gInWRkePk5sHwWsXTwD9p0J5tNuhLqaz9
- xUh/TfAeD48hBbyDCbxfBZ14M3pihPCn9GBqEdksQqKDse53DWBD12S0N/1Q5z/qqY+h
- mLk6MXRctzlpH83noV369CSmv0dvLGPS3iu7PbrIy5ZF5nXedOoWME9a0fxQ18q9ufjQ
- czQV2+PrAItogFkUAzphlj445d+ifclUQQsC8fppCn/rJBkUaYxcUhgf5JByGliTvOJd
- sjl0D0L4Vk9dKrjuLrMJdkp0ucH+jOePXUJi47cvp9Rw/VXCumtqaemqGtANGLzSnlJc
- 5Ikw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1743774279; x=1744379079;
- h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+ d=gmail.com; s=20230601; t=1743774464; x=1744379264; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :from:to:cc:subject:date:message-id:reply-to;
- bh=zhpKYpx2lS+xNU9W4XYDm9DzX6PL7h9KJ60oUyOIQNw=;
- b=XeMcpiNtDdnzHQDA7FFtyapo+zFX5APo7E55Toey3FJquV8/a/9bPTtvwk8uYbfscN
- pb+49Uo1jlYf7ydgaf21EFOvwxgaFoXJfhxHGiv/ABZsGgiZbhAFK2fizGkB1qahAzCO
- 6I7A5dhiEHSi5bxFDamK4vEAZkbIU5QW+HwXm0NgX+BntidrhsECVbd8mkV1RUEeFCK8
- J9li1rQtnR6nUki2gzNbAmQ9qv3dcwtgrnrgO36t4xZEVTQA1dKVmyp93cwP6Naqtz+7
- VUCfUw5k1m3kHa3xnEsd7GpoGA7kdLJz1IuKqBkdkMMZ8Y3fq25dqK/NVoLw+bIaF26p
- 5z4w==
-X-Gm-Message-State: AOJu0Yw7fA47RnTcZGEl6Xb4OJpx0bzGYLGzgyrFvlcpTf1kfVYTLj7G
- WttmH7OiTgZlnPgRHi5oj0H2jD3WIs9SdFP76RP+2AwboFmlkGTYJFtHCo3jJN8kvaJ2gTTQ48X
- xDEH3tY30DChACUJ2RYUo3U4+CwkFTS6D
-X-Gm-Gg: ASbGncvJzpvKcKKA0NzKYex/lYavE8Ua01mQLhRIN+5FLbvp8Mt1GVyPuF5KMSdV8lq
- gtmUnEZMT/SPufQ56vhjrnkvbLtsRoM0pmOT9lX+H1pwtMRFUgfipGQoykZk0xmMhG+1Vcg/m0w
- kN62LAx1KtHh4mBnuhUHAGU+2s
-X-Google-Smtp-Source: AGHT+IH4bttSw7fvpmJuFpGFLfXnj2A5s3dKNpfmJPI2QIdB0IzEujpslfg8GmXQxTNPDVyAkbu2mIkvQ0tbIsxgNk8=
-X-Received: by 2002:a17:907:948c:b0:abf:7636:3cab with SMTP id
- a640c23a62f3a-ac7d17d874dmr306721766b.29.1743774278619; Fri, 04 Apr 2025
- 06:44:38 -0700 (PDT)
+ bh=DowYN9iFdXjGPNtymlQLwkzWK2gFimyEjBragJLYp94=;
+ b=nZYZNgnwSMuVDX8fuxrMeEqiKkIhUI3m30XDWHKn6ceWJQlQp7YefxwIfA5hQLQyJD
+ vGeR3dkdc5A1Xu3fGK7xlVytxmh+pp6rN0Ub6YEzmR8Oy6by8zz7O1ezmmVcuZLI23Ek
+ mubbBvmbiKRnpqbmFya0RTNugNF/6BE5CZDJpqqRwg2xZhVYSp8AvNWQJAxZ9YCXv5Gl
+ H4M1xnc83ulX5LSg81LkzHy2huJYOCFqkJQ83y36Ssj/BsA4GGfh6ds4JPOhGVpRnSt9
+ eyw/qu5aCFhQDsu7+Fg72OWpaBjgrCr863zbtzq7JKmy79/UIiYUbeyqDfPK0DQ2TUXK
+ zwHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1743774464; x=1744379264;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=DowYN9iFdXjGPNtymlQLwkzWK2gFimyEjBragJLYp94=;
+ b=iP6xOpane97NKI7rEGqPXUpbCpkIAWMEDtPwMkOs2dce803XwLJFoUKcX2NBB+bY3i
+ oEgHYamk6qJ4WcP9/PeBUijUbLXoWN/z0dCJCclMQ3kpg85+JcM2vZUcIkY0sUJpZJqB
+ es+xtZOv/pMh3PWirEyDOD7dtxnpUZuiSc5PAUfke9N36GSkAlSSKPSGCS1QttQVQKA3
+ YL+whDXu/HUoW4EMPjWfET1PmH3Y1UznuDAj3CT6y7+JwpclCHuj9kJNl+SQsHmJCvdK
+ N42VvQHS7V4Uv6pe8xWXf8iTKQR1NsVxkMhCqj78yhHA/xiTpS3boWRaJ/oTADXsiNAA
+ 2wug==
+X-Gm-Message-State: AOJu0YxMg0kDKIb2IpWBEyW1COeOuZAUk1xsKOn2g+Uos4ghCTdxd7e+
+ tQYdzQ2xrly5dJSXeAC6kAaETRXU06iRa7eeYN6g+vLpWV8zGbbNPrq1zqx3WVsfw82EZb2H3g/
+ 8gERBuWoCJ4JbQz/PCdNF2IRLbybPYw==
+X-Gm-Gg: ASbGncscAeL1MtWlTf8QG6pfwtWV/89NAewYlPuKLOI5FKLK+Z7cnl/u/ZVEUXr34bM
+ YB4hpErEOKIoY9yVuWg9H6WQSegXEncIiPdr502fo1JhVM7OcExxhdCsSDBHDFHztYxwoReoqo5
+ DLN3lF/CzL4wZH7Mlcrt3Gd/wtJAME
+X-Google-Smtp-Source: AGHT+IGjCqcPBT3d+DEDLKF4qfqW9231cLSL7+24Emd3qtRYXGUbMBktemAIIo0mEh98FLR+zc4Z03+LJ511AMvt5Q4=
+X-Received: by 2002:a05:651c:158b:b0:30b:f775:bae0 with SMTP id
+ 38308e7fff4ca-30f0c086c20mr9883201fa.36.1743774462989; Fri, 04 Apr 2025
+ 06:47:42 -0700 (PDT)
 MIME-Version: 1.0
-From: khaliid caliy <khaliidcaliy@gmail.com>
-Date: Fri, 4 Apr 2025 16:44:26 +0300
-X-Gm-Features: ATxdqUEI6E8IYtCPmwPVW3nzKIDyFECL-DXIiiA1M3g8HIAN5Ws4tmMkiiScT30
-Message-ID: <CADnyKV-9PHiqssfLDSZwTxHdxt-hL-aGRuCS71=SsR9yTgYT-A@mail.gmail.com>
-Subject: [PATCH] kern/x86_64/efi/startup: Suggestion in the startup code
-To: grub-devel@gnu.org
-Received-SPF: pass client-ip=2a00:1450:4864:20::62c;
- envelope-from=khaliidcaliy@gmail.com; helo=mail-ej1-x62c.google.com
+References: <CADnyKV-9PHiqssfLDSZwTxHdxt-hL-aGRuCS71=SsR9yTgYT-A@mail.gmail.com>
+In-Reply-To: <CADnyKV-9PHiqssfLDSZwTxHdxt-hL-aGRuCS71=SsR9yTgYT-A@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Fri, 4 Apr 2025 16:47:34 +0300
+X-Gm-Features: ATxdqUEEJbv0g5WGcPalqVT7F8pSq2va89sa7_Dle9LvXOZWP4Ecj1LHbYugxYE
+Message-ID: <CAEaD8JNYe-LK=uzQxWhv=6fQU9FtLfZgtGjh9pVborpWwnV78g@mail.gmail.com>
+Subject: Re: [PATCH] kern/x86_64/efi/startup: Suggestion in the startup code
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::231;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x231.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -84,28 +84,125 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============2805492925836738149=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-SnVzdCBzaW1wbGUgc3VnZ2VzdGlvbiwgaSBzdGlsbCBkb24ndCBrbm93IHRoZSByZWFzb24gYmVo
-aW5kIGl0LiBTbwpwbGVhc2UgaWYgaXNuJ3QgaWRlYWwsIGkgYXBvbG9naWVzCgpNeSBzdWdnZXN0
-aW9uIGlzIHNpbmNlIHRoZSBgZ3J1Yl9tYWluYCBkb2Vzbid0IHJldHVybiB0byB0aGUgbG93IGxl
-dmVsCmFzc2VtYmx5IGNvZGUsIHdoeSBkaWRuJ3QgZ2V0IHVzZWQgYGptcGAgaW5zdHJ1Y3Rpb24g
-aW5zdGVhZCBvZgpgY2FsbGAuIEkgdGhpbmsgaW4gdGhpcyBjb250ZXh0IGptcCBpcyBzbGlnaHRs
-eSBiZXR0ZXIgdGhhbiBjYWxsLAphYm91dCAyIGN5Y2xlcyBmYXN0ZXIuIFdoaWxlIHRoaXMgaXNu
-J3QgbWF0Y2gsICBidXQgaXQgd2lsbCBhdCBsZWFzdApyZXNvbHZlIHNvbWUgY29uZnVzaW9uLiBP
-dGhlciB0aGFuIHRoYXQgdGhlIGJvb3QgcHJvY2VzcyBpcyBmaW5lIGFuZApubyBpc3N1ZXMuCgpQ
-YXRjaApkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2tlcm4veDg2XzY0L2VmaS9zdGFydHVwLlMKYi9n
-cnViLWNvcmUva2Vybi94ODZfNjQvZWZpL3N0YXJ0dXAuUwppbmRleCA5MzU3ZTVjNWQuLmE1MWIw
-NzQyNyAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2tlcm4veDg2XzY0L2VmaS9zdGFydHVwLlMKKysr
-IGIvZ3J1Yi1jb3JlL2tlcm4veDg2XzY0L2VmaS9zdGFydHVwLlMKQEAgLTMxLDUgKzMxLDQgQEAg
-X3N0YXJ0OgogICAgICAgbW92cSAgICAlcmR4LCBFWFRfQyhncnViX2VmaV9zeXN0ZW1fdGFibGUp
-KCVyaXApCgogICAgICAgYW5kcSAgICAkfjB4ZiwgJXJzcAotICAgICAgIGNhbGwgICAgRVhUX0Mo
-Z3J1Yl9tYWluKQotICAgICAgIC8qIERvZXNuJ3QgcmV0dXJuLiAgKi8KKyAgICAgICBqbXAgICAg
-IEVYVF9DKGdydWJfbWFpbikKCklmIHRoZXJlIGlzIGEgcmVhc29uIG90aGVyIHRoYW4gdGhhdCBp
-IG1lbnRpb25lZCBhYm92ZSwgdGhlbiBwbGVhc2UgbGV0IG1lIGtub3cuCgpCZXN0IFJlZ2FyZHMK
-a2hhYWxpZCBjYWxpCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9s
-aXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============2805492925836738149==
+Content-Type: multipart/alternative; boundary="0000000000006f5dda0631f421c3"
+
+--0000000000006f5dda0631f421c3
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Call results in a nicer stacktrace. And 2 cycles is nothing in the context
+of them being executed only once
+
+Le ven. 4 avr. 2025, 16:45, khaliid caliy <khaliidcaliy@gmail.com> a =C3=A9=
+crit :
+
+> Just simple suggestion, i still don't know the reason behind it. So
+> please if isn't ideal, i apologies
+>
+> My suggestion is since the `grub_main` doesn't return to the low level
+> assembly code, why didn't get used `jmp` instruction instead of
+> `call`. I think in this context jmp is slightly better than call,
+> about 2 cycles faster. While this isn't match,  but it will at least
+> resolve some confusion. Other than that the boot process is fine and
+> no issues.
+>
+> Patch
+> diff --git a/grub-core/kern/x86_64/efi/startup.S
+> b/grub-core/kern/x86_64/efi/startup.S
+> index 9357e5c5d..a51b07427 100644
+> --- a/grub-core/kern/x86_64/efi/startup.S
+> +++ b/grub-core/kern/x86_64/efi/startup.S
+> @@ -31,5 +31,4 @@ _start:
+>        movq    %rdx, EXT_C(grub_efi_system_table)(%rip)
+>
+>        andq    $~0xf, %rsp
+> -       call    EXT_C(grub_main)
+> -       /* Doesn't return.  */
+> +       jmp     EXT_C(grub_main)
+>
+> If there is a reason other than that i mentioned above, then please let m=
+e
+> know.
+>
+> Best Regards
+> khaalid cali
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--0000000000006f5dda0631f421c3
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">Call results in a nicer stacktrace. And 2 cycles is nothi=
+ng in the context of them being executed only once</div><br><div class=3D"g=
+mail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">Le =
+ven. 4 avr. 2025, 16:45, khaliid caliy &lt;<a href=3D"mailto:khaliidcaliy@g=
+mail.com">khaliidcaliy@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><bloc=
+kquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #cc=
+c solid;padding-left:1ex">Just simple suggestion, i still don&#39;t know th=
+e reason behind it. So<br>
+please if isn&#39;t ideal, i apologies<br>
+<br>
+My suggestion is since the `grub_main` doesn&#39;t return to the low level<=
+br>
+assembly code, why didn&#39;t get used `jmp` instruction instead of<br>
+`call`. I think in this context jmp is slightly better than call,<br>
+about 2 cycles faster. While this isn&#39;t match,=C2=A0 but it will at lea=
+st<br>
+resolve some confusion. Other than that the boot process is fine and<br>
+no issues.<br>
+<br>
+Patch<br>
+diff --git a/grub-core/kern/x86_64/efi/startup.S<br>
+b/grub-core/kern/x86_64/efi/startup.S<br>
+index 9357e5c5d..a51b07427 100644<br>
+--- a/grub-core/kern/x86_64/efi/startup.S<br>
++++ b/grub-core/kern/x86_64/efi/startup.S<br>
+@@ -31,5 +31,4 @@ _start:<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0movq=C2=A0 =C2=A0 %rdx, EXT_C(grub_efi_system_ta=
+ble)(%rip)<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0andq=C2=A0 =C2=A0 $~0xf, %rsp<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0call=C2=A0 =C2=A0 EXT_C(grub_main)<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Doesn&#39;t return.=C2=A0 */<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0jmp=C2=A0 =C2=A0 =C2=A0EXT_C(grub_main)<br>
+<br>
+If there is a reason other than that i mentioned above, then please let me =
+know.<br>
+<br>
+Best Regards<br>
+khaalid cali<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
+
+--0000000000006f5dda0631f421c3--
+
+
+--===============2805492925836738149==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============2805492925836738149==--
+
