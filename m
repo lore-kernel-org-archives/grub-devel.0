@@ -4,73 +4,47 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 81D37C36010
-	for <grub-devel@archiver.kernel.org>; Mon,  7 Apr 2025 19:13:15 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 40822C36010
+	for <grub-devel@archiver.kernel.org>; Mon,  7 Apr 2025 19:14:55 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1u1rts-000713-Ja; Mon, 07 Apr 2025 15:12:52 -0400
+	id 1u1rva-0007U4-BE; Mon, 07 Apr 2025 15:14:38 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u1rto-00070Z-KF
- for grub-devel@gnu.org; Mon, 07 Apr 2025 15:12:49 -0400
-Received: from mail-lj1-x235.google.com ([2a00:1450:4864:20::235])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u1rtm-0000nu-Iq
- for grub-devel@gnu.org; Mon, 07 Apr 2025 15:12:48 -0400
-Received: by mail-lj1-x235.google.com with SMTP id
- 38308e7fff4ca-30db3f3c907so43426421fa.1
- for <grub-devel@gnu.org>; Mon, 07 Apr 2025 12:12:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1744053163; x=1744657963; darn=gnu.org;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=SE7WpPOGBS4otnJDcUZ9NwTYiziJP8ho2y3sAw1VBmA=;
- b=Wpk1rFHVXsViGKoflcmRUzjB/JzZCCOhdrGpt/xT2dA1g6ANWWycxfY1qbBCLuHTck
- FRzqRCGBU8hHqYQiVFvwEmQA9CivejaFL4bnjI4AisGPtuPAKsmxO+aG2ATSQcWPN4VQ
- dO9HfqLrlB3sa1Gu3Ka/Lvqp15W6xMqbx3EuVHjBbO/c1d7x/B74jmxvvGjcz9igmTze
- GPyQ9jeftwFnoXjIuL4GBTP8EXIn3hg1MEBoN3469WTPS03xpCWYVBAuI01dIgBYawqF
- exI+NjKf8UE/Irn/ixSQPQ5yh9L1I4Aym3ALydNWtHIPFQASr7+83haHe6vz6Co9CjRy
- cZ4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1744053163; x=1744657963;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=SE7WpPOGBS4otnJDcUZ9NwTYiziJP8ho2y3sAw1VBmA=;
- b=EeHF4nGvB5CCK+kP5O/PNgNFxEF8lqphEOSkyyfNQtYxNaw/EGkdBs6eaPCc2KC38v
- aCRUTt5tR9fDZH11+Jl0OPAh9Jji2FaeJqSj3LBN+JlWsSIVsUJc2vksY8kBXb7TA7gj
- 5ziOjnLFZV+G5DoYIgRsvi9EH9H78NHo9NPJSTpD0gL7BTJATQTtfzbyByyd22vYuY5s
- 0NOviDWsB9Xtefa0UaDjBc5vpgU+GNh9pGSoIfu/sGoGxSkJ1uvGku0U7cwY5KpqnWkq
- vOv/Dpjlsp73J+kwI2Qqrdm7k7aSQWuTui1mTpTFre7DpRuVfu7ofeb3vwRyzAaBuyyI
- K3Jg==
-X-Gm-Message-State: AOJu0Yx8mzIQwpw7Sxl/lWoRaMu3WFg3rHa3X5DJ1zxiX2eGHZyZRzgr
- +DrTk0IqnaViOSUhAylWI0qOjz2HTnT/7j6fSeoZKe53AT9oqv6l52LsFZvJNz/1RfqZgGnxDuE
- 7mqfArpQPvWT3bc4yXucrO8hjzcE8Nw==
-X-Gm-Gg: ASbGnctIulTua6uz2h5h3f6rJN7bK9ftLs26WX+/qbdGH3v4lBVShkOO2Yqk1toft3n
- a9/MXpSWSGMcxSS5jtZNHm1T3X4gFQUQ2B5tqWlLBeZ/RXI7faB7i4MHYrgrzIvm/rkMOSqo4Bq
- M++MJZOX37p8IQZ1zvxaxMmjMj1QqFMAX5YrLd
-X-Google-Smtp-Source: AGHT+IGm5Jb7Ki7HzbmcJxwBUc9c1qyhTHflbuAlyR4PNeNwCjNitSjOMwYUhm7Pz2qsEViY4yY+2+VdXNEmRyieN2A=
-X-Received: by 2002:a05:651c:1556:b0:30b:a20b:eccc with SMTP id
- 38308e7fff4ca-30f0a118e41mr43932421fa.11.1744053163161; Mon, 07 Apr 2025
- 12:12:43 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1u1rvY-0007TU-AN
+ for grub-devel@gnu.org; Mon, 07 Apr 2025 15:14:36 -0400
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1u1rvW-0000sF-Lu
+ for grub-devel@gnu.org; Mon, 07 Apr 2025 15:14:36 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:40258 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2239940AblDGTO3 convert rfc822-to-8bit (ORCPT
+ <rfc822;grub-devel@gnu.org>); Mon, 7 Apr 2025 21:14:29 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Mon, 7 Apr 2025 21:14:28 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Vladimir Serbinenko <phcoder@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v8 0/9] Update libgcrypt to 1.11
+Message-ID: <20250407191428.7cik3qn4fyyrrwgs@tomti.i.net-space.pl>
+References: <20250403230630.3572282-1-phcoder@gmail.com>
 MIME-Version: 1.0
-References: <20250407183002.601690-1-tobias.heider@canonical.com>
-In-Reply-To: <20250407183002.601690-1-tobias.heider@canonical.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 7 Apr 2025 22:12:34 +0300
-X-Gm-Features: ATxdqUGpDOMGX7ZZRtQ_7shHYMPf4A6BUr54Z3QuepBQ79pxJ9c-0GfQtdFHokY
-Message-ID: <CAEaD8JNsUSnTXwuzYR8MDL8OOuRSkXTUBvorFTeq9aUSfw-9wQ@mail.gmail.com>
-Subject: Re: [PATCH] arm64: Limit memory allocations to 4GB boundary
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::235;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x235.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Disposition: inline
+In-Reply-To: <20250403230630.3572282-1-phcoder@gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
+ RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -84,118 +58,88 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============5037916263378507629=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============5037916263378507629==
-Content-Type: multipart/alternative; boundary="00000000000042802d06323505e8"
-
---00000000000042802d06323505e8
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Why does it crash? Is it because of MMU or is it because of relocations?
-Arm is trickier than x64 add we can't be sure that there is any memory
-under 4GiB mark. Entire memory may be married above 4GiB
-
-Le lun. 7 avr. 2025, 21:31, Tobias Heider <tobias.heider@canonical.com> a
-=C3=A9crit :
-
-> Some Qualcomm Snapdragon X Elite based machines like the Lenovo Thinkpad
-> T14s
-> crash when trying to use memory above 0xffffffff.
-> Enforcing the same 4GB limit as we do on x86_64 fixes the issue.
->
-> Signed-off-by: Tobias Heider <tobias.heider@canonical.com>
-> ---
->  include/grub/arm64/efi/memory.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/include/grub/arm64/efi/memory.h
-> b/include/grub/arm64/efi/memory.h
-> index c6cb32417..2c64918e3 100644
-> --- a/include/grub/arm64/efi/memory.h
-> +++ b/include/grub/arm64/efi/memory.h
-> @@ -1,6 +1,6 @@
->  #ifndef GRUB_MEMORY_CPU_HEADER
->  #include <grub/efi/memory.h>
->
-> -#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffffffULL
-> +#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffff
->
->  #endif /* ! GRUB_MEMORY_CPU_HEADER */
-> --
-> 2.48.1
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---00000000000042802d06323505e8
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">Why does it crash? Is it because of MMU or is it because =
-of relocations? Arm is trickier than x64 add we can&#39;t be sure that ther=
-e is any memory under 4GiB mark. Entire memory may be married above 4GiB</d=
-iv><br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" cl=
-ass=3D"gmail_attr">Le lun. 7 avr. 2025, 21:31, Tobias Heider &lt;<a href=3D=
-"mailto:tobias.heider@canonical.com">tobias.heider@canonical.com</a>&gt; a =
-=C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margi=
-n:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Some Qualcomm Sna=
-pdragon X Elite based machines like the Lenovo Thinkpad T14s<br>
-crash when trying to use memory above 0xffffffff.<br>
-Enforcing the same 4GB limit as we do on x86_64 fixes the issue.<br>
-<br>
-Signed-off-by: Tobias Heider &lt;<a href=3D"mailto:tobias.heider@canonical.=
-com" target=3D"_blank" rel=3D"noreferrer">tobias.heider@canonical.com</a>&g=
-t;<br>
----<br>
-=C2=A0include/grub/arm64/efi/memory.h | 2 +-<br>
-=C2=A01 file changed, 1 insertion(+), 1 deletion(-)<br>
-<br>
-diff --git a/include/grub/arm64/efi/memory.h b/include/grub/arm64/efi/memor=
-y.h<br>
-index c6cb32417..2c64918e3 100644<br>
---- a/include/grub/arm64/efi/memory.h<br>
-+++ b/include/grub/arm64/efi/memory.h<br>
-@@ -1,6 +1,6 @@<br>
-=C2=A0#ifndef GRUB_MEMORY_CPU_HEADER<br>
-=C2=A0#include &lt;grub/efi/memory.h&gt;<br>
-<br>
--#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffffffULL<br>
-+#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffff<br>
-<br>
-=C2=A0#endif /* ! GRUB_MEMORY_CPU_HEADER */<br>
--- <br>
-2.48.1<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
-
---00000000000042802d06323505e8--
-
-
---===============5037916263378507629==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============5037916263378507629==--
-
+T24gRnJpLCBBcHIgMDQsIDIwMjUgYXQgMDI6MDU6MDJBTSArMDMwMCwgVmxhZGltaXIgU2VyYmlu
+ZW5rbyB3cm90ZToKPiBVcGRhdGUgbGliZ2NyeXB0IHRvIDEuMTEgYW5kIHJlbGF0ZWQgY2hhbmdl
+cwoKVW5mb3J0dW5hdGVseSBpdCBicmVha3Mgc29tZSBidWlsZHMuLi4KCiAgLi9jb25maWd1cmUg
+LS10YXJnZXQ9YXJtLWxpbnV4LWdudWVhYmloZiAtLXdpdGgtcGxhdGZvcm09Y29yZWJvb3QKICBt
+YWtlCgogIGdjYyAtREhBVkVfQ09ORklHX0ggLUkuICAtV2FsbCAtVyAtREdSVUJfVVRJTD0xIC1E
+X0ZJTEVfT0ZGU0VUX0JJVFM9NjQgLUkuL2luY2x1ZGUgLURHUlVCX0ZJTEU9XCJncnViLWNvcmUv
+bGliL2xpYmdjcnlwdC1ncnViL2NpcGhlci9pbml0LmNcIiAtSS4gLUkuIC1JLiAtSS4gLUkuL2lu
+Y2x1ZGUgLUkuL2luY2x1ZGUgLUkuL2dydWItY29yZS9saWIvbGliZ2NyeXB0LWdydWIvc3JjLyAg
+LUkuL2dydWItY29yZS9saWIvbGliZ2NyeXB0X3dyYXAgLUkuL2dydWItY29yZS9saWIvcG9zaXhf
+d3JhcCAtRF9HQ1JZUFRfSU5fTElCR0NSWVBUPTEgLURfR0NSWVBUX0NPTkZJR19IX0lOQ0xVREVE
+PTEgLUkuL2luY2x1ZGUvZ3J1Yi9nY3J5cHQgLURfRklMRV9PRkZTRVRfQklUUz02NCAtc3RkPWdu
+dTk5IC1mbm8tY29tbW9uICAtV2FsbCAtVyAtV3NoYWRvdyAtV3BvaW50ZXItYXJpdGggLVd1bmRl
+ZiAtV2NoYXItc3Vic2NyaXB0cyAtV2NvbW1lbnQgLVdkZXByZWNhdGVkLWRlY2xhcmF0aW9ucyAt
+V2Rpc2FibGVkLW9wdGltaXphdGlvbiAtV2Rpdi1ieS16ZXJvIC1XZmxvYXQtZXF1YWwgLVdmb3Jt
+YXQtZXh0cmEtYXJncyAtV2Zvcm1hdC1zZWN1cml0eSAtV2Zvcm1hdC15MmsgLVdpbXBsaWNpdCAt
+V2ltcGxpY2l0LWZ1bmN0aW9uLWRlY2xhcmF0aW9uIC1XaW1wbGljaXQtaW50IC1XbWFpbiAtV21p
+c3NpbmctYnJhY2VzIC1XbWlzc2luZy1mb3JtYXQtYXR0cmlidXRlIC1XbXVsdGljaGFyIC1XcGFy
+ZW50aGVzZXMgLVdyZXR1cm4tdHlwZSAtV3NlcXVlbmNlLXBvaW50IC1Xc2hhZG93IC1Xc2lnbi1j
+b21wYXJlIC1Xc3dpdGNoIC1XdHJpZ3JhcGhzIC1XdW5rbm93bi1wcmFnbWFzIC1XdW51c2VkIC1X
+dW51c2VkLWZ1bmN0aW9uIC1XdW51c2VkLWxhYmVsIC1XdW51c2VkLXBhcmFtZXRlciAtV3VudXNl
+ZC12YWx1ZSAgLVd1bnVzZWQtdmFyaWFibGUgLVd3cml0ZS1zdHJpbmdzIC1XbmVzdGVkLWV4dGVy
+bnMgLVdzdHJpY3QtcHJvdG90eXBlcyAtV2Nhc3QtYWxpZ24gIC1XZXh0cmEgLVdhdHRyaWJ1dGVz
+IC1XZW5kaWYtbGFiZWxzIC1XaW5pdC1zZWxmIC1XaW50LXRvLXBvaW50ZXItY2FzdCAtV2ludmFs
+aWQtcGNoIC1XbWlzc2luZy1maWVsZC1pbml0aWFsaXplcnMgLVdub25udWxsIC1Xb3ZlcmZsb3cg
+LVd2bGEgLVdwb2ludGVyLXRvLWludC1jYXN0IC1Xc3RyaWN0LWFsaWFzaW5nIC1XdmFyaWFkaWMt
+bWFjcm9zIC1Xdm9sYXRpbGUtcmVnaXN0ZXItdmFyIC1XcG9pbnRlci1zaWduIC1XbWlzc2luZy1p
+bmNsdWRlLWRpcnMgLVdtaXNzaW5nLXByb3RvdHlwZXMgLVdtaXNzaW5nLWRlY2xhcmF0aW9ucyAt
+V2Zvcm1hdD0yIC1XZXJyb3IgIC1Xbm8tZXJyb3I9c2lnbi1jb21wYXJlIC1Xbm8tbWlzc2luZy1m
+aWVsZC1pbml0aWFsaXplcnMgLVduby1yZWR1bmRhbnQtZGVjbHMgLVduby11bmRlZiAtZm5vLWJ1
+aWx0aW4gIC1NVCBncnViLWNvcmUvbGliL2xpYmdjcnlwdC1ncnViL2NpcGhlci9saWJncnViZ2Ny
+eV9hLWluaXQubyAtTUQgLU1QIC1NRiBncnViLWNvcmUvbGliL2xpYmdjcnlwdC1ncnViL2NpcGhl
+ci8uZGVwcy11dGlsL2xpYmdydWJnY3J5X2EtaW5pdC5UcG8gLWMgLW8gZ3J1Yi1jb3JlL2xpYi9s
+aWJnY3J5cHQtZ3J1Yi9jaXBoZXIvbGliZ3J1YmdjcnlfYS1pbml0Lm8gYHRlc3QgLWYgJ2dydWIt
+Y29yZS9saWIvbGliZ2NyeXB0LWdydWIvY2lwaGVyL2luaXQuYycgfHwgZWNobyAnLi8nYGdydWIt
+Y29yZS9saWIvbGliZ2NyeXB0LWdydWIvY2lwaGVyL2luaXQuYwogIGdydWItY29yZS9saWIvbGli
+Z2NyeXB0LWdydWIvY2lwaGVyL2dvc3QyODE0Ny5jOjQ0OjIxOiBmYXRhbCBlcnJvcjogZ29zdC1z
+Yi5oOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CiAgICNpbmNsdWRlICJnb3N0LXNiLmgiCiAg
+ICAgICAgICAgICAgICAgICAgICAgXgogIGNvbXBpbGF0aW9uIHRlcm1pbmF0ZWQuCiAgTWFrZWZp
+bGU6NjEwMTogcmVjaXBlIGZvciB0YXJnZXQgJ2dydWItY29yZS9saWIvbGliZ2NyeXB0LWdydWIv
+Y2lwaGVyL2xpYmdydWJnY3J5X2EtZ29zdDI4MTQ3Lm8nIGZhaWxlZAogIG1ha2VbMl06ICoqKiBb
+Z3J1Yi1jb3JlL2xpYi9saWJnY3J5cHQtZ3J1Yi9jaXBoZXIvbGliZ3J1YmdjcnlfYS1nb3N0Mjgx
+NDcub10gRXJyb3IgMQogIG1ha2VbMl06ICoqKiBXYWl0aW5nIGZvciB1bmZpbmlzaGVkIGpvYnMu
+Li4uCiAgbXYgLWYgZ3J1Yi1jb3JlL2xpYi9saWJnY3J5cHQtZ3J1Yi9jaXBoZXIvLmRlcHMtdXRp
+bC9saWJncnViZ2NyeV9hLWFyY2ZvdXIuVHBvIGdydWItY29yZS9saWIvbGliZ2NyeXB0LWdydWIv
+Y2lwaGVyLy5kZXBzLXV0aWwvbGliZ3J1YmdjcnlfYS1hcmNmb3VyLlBvCiAgbXYgLWYgZ3J1Yi1j
+b3JlL3ZpZGVvL2ZiLy5kZXBzLXV0aWwvbGliZ3J1Ym1vZHNfYS12aWRlb19mYi5UcG8gZ3J1Yi1j
+b3JlL3ZpZGVvL2ZiLy5kZXBzLXV0aWwvbGliZ3J1Ym1vZHNfYS12aWRlb19mYi5QbwogIG12IC1m
+IGdydWItY29yZS92aWRlby9mYi8uZGVwcy11dGlsL2xpYmdydWJtb2RzX2EtZmJibGl0LlRwbyBn
+cnViLWNvcmUvdmlkZW8vZmIvLmRlcHMtdXRpbC9saWJncnVibW9kc19hLWZiYmxpdC5QbwogIG12
+IC1mIGdydWItY29yZS9saWIvbGliZ2NyeXB0LWdydWIvY2lwaGVyLy5kZXBzLXV0aWwvbGliZ3J1
+YmdjcnlfYS1nb3N0cjM0MTEtOTQuVHBvIGdydWItY29yZS9saWIvbGliZ2NyeXB0LWdydWIvY2lw
+aGVyLy5kZXBzLXV0aWwvbGliZ3J1YmdjcnlfYS1nb3N0cjM0MTEtOTQuUG8KICBtdiAtZiBncnVi
+LWNvcmUvbGliL2xpYmdjcnlwdC1ncnViL2NpcGhlci8uZGVwcy11dGlsL2xpYmdydWJnY3J5X2Et
+Y3JjLlRwbyBncnViLWNvcmUvbGliL2xpYmdjcnlwdC1ncnViL2NpcGhlci8uZGVwcy11dGlsL2xp
+YmdydWJnY3J5X2EtY3JjLlBvCiAgbXYgLWYgZ3J1Yi1jb3JlL2xpYi9saWJnY3J5cHQtZ3J1Yi9j
+aXBoZXIvLmRlcHMtdXRpbC9saWJncnViZ2NyeV9hLWluaXQuVHBvIGdydWItY29yZS9saWIvbGli
+Z2NyeXB0LWdydWIvY2lwaGVyLy5kZXBzLXV0aWwvbGliZ3J1YmdjcnlfYS1pbml0LlBvCiAgZ3J1
+Yi1jb3JlL2xpYi9saWJnY3J5cHQtZ3J1Yi9jaXBoZXIvaGFzaC1jb21tb24uYzogSW4gZnVuY3Rp
+b24g4oCYX2djcnlfbWRfYmxvY2tfd3JpdGXigJk6CiAgZ3J1Yi1jb3JlL2xpYi9saWJnY3J5cHQt
+Z3J1Yi9jaXBoZXIvaGFzaC1jb21tb24uYzo2NzoxNzogd2FybmluZzogY29tcGFyaXNvbiBiZXR3
+ZWVuIHNpZ25lZCBhbmQgdW5zaWduZWQgaW50ZWdlciBleHByZXNzaW9ucyBbLVdzaWduLWNvbXBh
+cmVdCiAgICAgaWYgKGhkLT5jb3VudCA+IGJsb2Nrc2l6ZSkKICAgICAgICAgICAgICAgICAgIF4K
+ICBncnViLWNvcmUvbGliL2xpYmdjcnlwdC1ncnViL2NpcGhlci9oYXNoLWNvbW1vbi5jOjc2OjIx
+OiB3YXJuaW5nOiBjb21wYXJpc29uIGJldHdlZW4gc2lnbmVkIGFuZCB1bnNpZ25lZCBpbnRlZ2Vy
+IGV4cHJlc3Npb25zIFstV3NpZ24tY29tcGFyZV0KICAgICAgICAgaWYgKGhkLT5jb3VudCA9PSBi
+bG9ja3NpemUpICAvKiBGbHVzaCB0aGUgYnVmZmVyLiAqLwoKSXMgaXQgcG9zc2libGUgdG8gZml4
+IHNvbWUgd2FybmluZ3MgdG9vPyBUaGVyZSBhcmUgbW9yZSBvZiB0aGVtLi4uCgpBbmQuLi4KCiAg
+SW1wb3J0aW5nIGxpYmdjcnlwdC4uLgogIFdBUk5JTkc6IEMgZmlsZSBpc24ndCBhIG1vZHVsZTog
+Ymxha2UyLmMKICBwYXRjaGluZyBmaWxlIGdydWItY29yZS9saWIvbGliZ2NyeXB0LWdydWIvY2lw
+aGVyL21kLmMKICBIdW5rICM3IHN1Y2NlZWRlZCBhdCA4OTcgKG9mZnNldCAtMSBsaW5lcykuCiAg
+cGF0Y2hpbmcgZmlsZSBncnViLWNvcmUvbGliL2xpYmdjcnlwdC1ncnViL2NpcGhlci9rZWNjYWsu
+YwogIHBhdGNoaW5nIGZpbGUgZ3J1Yi1jb3JlL2xpYi9saWJnY3J5cHQtZ3J1Yi9tcGkvbXBpdXRp
+bC5jCiAgcGF0Y2hpbmcgZmlsZSBncnViLWNvcmUvbGliL2xpYmdjcnlwdC1ncnViL3NyYy9zZXhw
+LmMKICBwYXRjaGluZyBmaWxlIGdydWItY29yZS9saWIvbGliZ2NyeXB0LWdydWIvY2lwaGVyL2Fy
+aWEuYwogIHBhdGNoaW5nIGZpbGUgZ3J1Yi1jb3JlL2xpYi9saWJnY3J5cHQtZ3J1Yi9jaXBoZXIv
+cnNhLWNvbW1vbi5jCiAgSHVuayAjNCBzdWNjZWVkZWQgYXQgMTEwMiAob2Zmc2V0IDEwMCBsaW5l
+cykuCgpQbGVhc2UgZml4IGJsYWtlMi5jIHdhcm5pbmcgYW5kIGh1bmtzIG9mZnNldHMuCgpEYW5p
+ZWwKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWIt
+ZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5v
+cmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
