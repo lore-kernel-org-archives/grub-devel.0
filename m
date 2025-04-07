@@ -4,79 +4,72 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id F1E79C36010
-	for <grub-devel@archiver.kernel.org>; Mon,  7 Apr 2025 19:06:26 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 81D37C36010
+	for <grub-devel@archiver.kernel.org>; Mon,  7 Apr 2025 19:13:15 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1u1rnF-0005GQ-UW; Mon, 07 Apr 2025 15:06:01 -0400
+	id 1u1rts-000713-Ja; Mon, 07 Apr 2025 15:12:52 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u1rnE-0005G2-Lh
- for grub-devel@gnu.org; Mon, 07 Apr 2025 15:06:00 -0400
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u1rto-00070Z-KF
+ for grub-devel@gnu.org; Mon, 07 Apr 2025 15:12:49 -0400
+Received: from mail-lj1-x235.google.com ([2a00:1450:4864:20::235])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u1rnC-0008Kj-U8
- for grub-devel@gnu.org; Mon, 07 Apr 2025 15:06:00 -0400
-Received: by mail-wm1-x333.google.com with SMTP id
- 5b1f17b1804b1-4394a823036so44174305e9.0
- for <grub-devel@gnu.org>; Mon, 07 Apr 2025 12:05:57 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u1rtm-0000nu-Iq
+ for grub-devel@gnu.org; Mon, 07 Apr 2025 15:12:48 -0400
+Received: by mail-lj1-x235.google.com with SMTP id
+ 38308e7fff4ca-30db3f3c907so43426421fa.1
+ for <grub-devel@gnu.org>; Mon, 07 Apr 2025 12:12:46 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1744052755; x=1744657555; darn=gnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=eiF0tqikn2SYOqTCMSD7sLD1vGeN3JvFRNcXo+MlaoA=;
- b=RC7WHQdDAfdlmMgzplSe+Mbg8fJFa4bigk+qJdKbbMc1VGJmeFv0jnnPjkrejsFOiB
- 3B3U91QcEZVmi3yp6rwk7Vk/RAn/lOpIU6xmDF8sy8Aq5dvuXKgskrnlfuzSszNsezcr
- V5b80Fu/4tv8fEUeZXYJzqCTYRUXSYq8podWU4xR6UvE9ym/QpZ4Egnd79gWVz1ePai9
- 4ya4ukm+wfzB2e5hMC0QsJkIdaT4FM4D26XwF1O7jM/hBenX75HpAw5kddUeDqI0GYn0
- ZDeyDagLOfVdULVzb1zoThp1ZtWw8RthCJ6rNqFfh4Vi8nx2+Sphj3bScI+xtmogkesU
- axYw==
+ d=gmail.com; s=20230601; t=1744053163; x=1744657963; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=SE7WpPOGBS4otnJDcUZ9NwTYiziJP8ho2y3sAw1VBmA=;
+ b=Wpk1rFHVXsViGKoflcmRUzjB/JzZCCOhdrGpt/xT2dA1g6ANWWycxfY1qbBCLuHTck
+ FRzqRCGBU8hHqYQiVFvwEmQA9CivejaFL4bnjI4AisGPtuPAKsmxO+aG2ATSQcWPN4VQ
+ dO9HfqLrlB3sa1Gu3Ka/Lvqp15W6xMqbx3EuVHjBbO/c1d7x/B74jmxvvGjcz9igmTze
+ GPyQ9jeftwFnoXjIuL4GBTP8EXIn3hg1MEBoN3469WTPS03xpCWYVBAuI01dIgBYawqF
+ exI+NjKf8UE/Irn/ixSQPQ5yh9L1I4Aym3ALydNWtHIPFQASr7+83haHe6vz6Co9CjRy
+ cZ4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1744052755; x=1744657555;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=eiF0tqikn2SYOqTCMSD7sLD1vGeN3JvFRNcXo+MlaoA=;
- b=JNxqOHi2CyGD4+KANl+jxFAA5dq66ISB6ibsySEy1RegptQPRJ+FD7dQwPNSKuQD8J
- te92vPhn3SIw28wkXl4PaUpRP87B0xNKQeYtkvFg4DAq3kCsKczVpb6lMPT/qCwmqyee
- 0qcJ18wD2Qn3YNgv5iSfT89/ZRr3ra+MuOfo0gOQd9vqGMx7BufFEnCcI9+OLPlMh2lo
- VgD+rKY0u6BfTQpXq4Liy3FWjIJ/BUK++vDVdtm2o2ebrpg9sMTb3ugNzstKgFCKWgmF
- Nzv6s8F709xDhAw0KA/UZKEB5I1sqSTTPMUzNRkEAYI91JkAoWl8IjD30t28izS9PX0D
- wozg==
-X-Gm-Message-State: AOJu0Yx9zcWsQCdV3GkDFiAOVHoIFrQeVEsRWcpi5EPMGz7JVcMNnACe
- kGQr6paQlziubtXNbEbXf2ZyLwHXi1cGUIy0TqJMyuGK36x2UL7SeyLgjw==
-X-Gm-Gg: ASbGnctq/lQG+T4dyG0hEyEOM6je/91Z4VrHUGtjzz21US9Fu0id3hQ3KB9pIFaoifB
- eOSljSEmS0pKidMUVvkUPb1adM5hB28ULWjExGYbYW7tZwMheaY1R3/8ESLhOzdp5J3pP3EG/y2
- dqWAbILORmPQgRe/L5QBlcza7aVqfelk6Sq2M674EsgtJ/Na8YXRlrjkukf4z4TUcH1nZHJMu6b
- 10Yd6e0fMwE2nmDKPdEs38Bdok7ZZDT/yXiADymGqu6szyojAefphTYaXrMOV49NTfm9DlZ6lvU
- 4jaPp9hZHhWpeWWFdwdT7+iiJZFOMQE3Kc+5Q378qtQVbO3tLltwMc9WinNHE8eZs5P8xdsvJOo
- =
-X-Google-Smtp-Source: AGHT+IFknPJT0Mo8I+ketE1nMA+GMk+sOGrGncioGpCqdp0aqkEZESDQu2QjNq1Vc80ZvN2ocjqRig==
-X-Received: by 2002:a05:6000:40c8:b0:399:6d53:68d9 with SMTP id
- ffacd0b85a97d-39d6fd18e6fmr7627741f8f.38.1744052754984; 
- Mon, 07 Apr 2025 12:05:54 -0700 (PDT)
-Received: from localhost (95-25-219-158.broadband.corbina.ru. [95.25.219.158])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-43ec34a895fsm138260855e9.13.2025.04.07.12.05.54
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Apr 2025 12:05:54 -0700 (PDT)
-From: Vladimir Serbinenko <phcoder@gmail.com>
-To: grub-devel@gnu.org
-Cc: Vladimir Serbinenko <phcoder@gmail.com>
-Subject: [PATCH] ia64: Reset grub_errno on failure to allocate
-Date: Mon,  7 Apr 2025 22:05:40 +0300
-Message-ID: <20250407190549.2241164-1-phcoder@gmail.com>
-X-Mailer: git-send-email 2.49.0
+ d=1e100.net; s=20230601; t=1744053163; x=1744657963;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=SE7WpPOGBS4otnJDcUZ9NwTYiziJP8ho2y3sAw1VBmA=;
+ b=EeHF4nGvB5CCK+kP5O/PNgNFxEF8lqphEOSkyyfNQtYxNaw/EGkdBs6eaPCc2KC38v
+ aCRUTt5tR9fDZH11+Jl0OPAh9Jji2FaeJqSj3LBN+JlWsSIVsUJc2vksY8kBXb7TA7gj
+ 5ziOjnLFZV+G5DoYIgRsvi9EH9H78NHo9NPJSTpD0gL7BTJATQTtfzbyByyd22vYuY5s
+ 0NOviDWsB9Xtefa0UaDjBc5vpgU+GNh9pGSoIfu/sGoGxSkJ1uvGku0U7cwY5KpqnWkq
+ vOv/Dpjlsp73J+kwI2Qqrdm7k7aSQWuTui1mTpTFre7DpRuVfu7ofeb3vwRyzAaBuyyI
+ K3Jg==
+X-Gm-Message-State: AOJu0Yx8mzIQwpw7Sxl/lWoRaMu3WFg3rHa3X5DJ1zxiX2eGHZyZRzgr
+ +DrTk0IqnaViOSUhAylWI0qOjz2HTnT/7j6fSeoZKe53AT9oqv6l52LsFZvJNz/1RfqZgGnxDuE
+ 7mqfArpQPvWT3bc4yXucrO8hjzcE8Nw==
+X-Gm-Gg: ASbGnctIulTua6uz2h5h3f6rJN7bK9ftLs26WX+/qbdGH3v4lBVShkOO2Yqk1toft3n
+ a9/MXpSWSGMcxSS5jtZNHm1T3X4gFQUQ2B5tqWlLBeZ/RXI7faB7i4MHYrgrzIvm/rkMOSqo4Bq
+ M++MJZOX37p8IQZ1zvxaxMmjMj1QqFMAX5YrLd
+X-Google-Smtp-Source: AGHT+IGm5Jb7Ki7HzbmcJxwBUc9c1qyhTHflbuAlyR4PNeNwCjNitSjOMwYUhm7Pz2qsEViY4yY+2+VdXNEmRyieN2A=
+X-Received: by 2002:a05:651c:1556:b0:30b:a20b:eccc with SMTP id
+ 38308e7fff4ca-30f0a118e41mr43932421fa.11.1744053163161; Mon, 07 Apr 2025
+ 12:12:43 -0700 (PDT)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::333;
- envelope-from=phcoder@gmail.com; helo=mail-wm1-x333.google.com
+References: <20250407183002.601690-1-tobias.heider@canonical.com>
+In-Reply-To: <20250407183002.601690-1-tobias.heider@canonical.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Mon, 7 Apr 2025 22:12:34 +0300
+X-Gm-Features: ATxdqUGpDOMGX7ZZRtQ_7shHYMPf4A6BUr54Z3QuepBQ79pxJ9c-0GfQtdFHokY
+Message-ID: <CAEaD8JNsUSnTXwuzYR8MDL8OOuRSkXTUBvorFTeq9aUSfw-9wQ@mail.gmail.com>
+Subject: Re: [PATCH] arm64: Limit memory allocations to 4GB boundary
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::235;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x235.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -91,25 +84,118 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============5037916263378507629=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-VGhlIGNvZGUgZ29lcyBvbiB0byBhbGxvY2F0ZSBtZW1vcnkgaW4gYW5vdGhlciByZWdpb24gb24g
-ZmFpbHVyZSwgaGVuY2UKaXQgc2hvdWxkIGRpc2NhcmQgdGhlIGVycm9yLgoKU2lnbmVkLW9mZi1i
-eTogVmxhZGltaXIgU2VyYmluZW5rbyA8cGhjb2RlckBnbWFpbC5jb20+Ci0tLQogZ3J1Yi1jb3Jl
-L2xvYWRlci9pYTY0L2VmaS9saW51eC5jIHwgMSArCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRp
-b24oKykKCmRpZmYgLS1naXQgYS9ncnViLWNvcmUvbG9hZGVyL2lhNjQvZWZpL2xpbnV4LmMgYi9n
-cnViLWNvcmUvbG9hZGVyL2lhNjQvZWZpL2xpbnV4LmMKaW5kZXggM2RkMmU4MjM2Li45OWNiMjQ0
-ZDggMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9sb2FkZXIvaWE2NC9lZmkvbGludXguYworKysgYi9n
-cnViLWNvcmUvbG9hZGVyL2lhNjQvZWZpL2xpbnV4LmMKQEAgLTM4Myw2ICszODMsNyBAQCBncnVi
-X2xvYWRfZWxmNjQgKGdydWJfZmlsZV90IGZpbGUsIHZvaWQgKmJ1ZmZlciwgY29uc3QgY2hhciAq
-ZmlsZW5hbWUpCiAgICAgewogICAgICAga2VybmVsX21lbSA9IGdydWJfZWZpX2FsbG9jYXRlX2Zp
-eGVkIChsb3dfYWRkciwga2VybmVsX3BhZ2VzKTsKICAgICAgIHJlbG9jX29mZnNldCA9IDA7Cisg
-ICAgICBncnViX2Vycm5vID0gR1JVQl9FUlJfTk9ORTsKICAgICB9CiAgIC8qIFRyeSB0byByZWxv
-Y2F0ZS4gICovCiAgIGlmICghIGtlcm5lbF9tZW0gJiYgKCFyZWxvY2F0ZSB8fCBncnViX3N0cmNt
-cCAocmVsb2NhdGUsICJvZmYiKSAhPSAwKSkKLS0gCjIuNDkuMAoKCl9fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0Ckdy
-dWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9n
-cnViLWRldmVsCg==
+--===============5037916263378507629==
+Content-Type: multipart/alternative; boundary="00000000000042802d06323505e8"
+
+--00000000000042802d06323505e8
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Why does it crash? Is it because of MMU or is it because of relocations?
+Arm is trickier than x64 add we can't be sure that there is any memory
+under 4GiB mark. Entire memory may be married above 4GiB
+
+Le lun. 7 avr. 2025, 21:31, Tobias Heider <tobias.heider@canonical.com> a
+=C3=A9crit :
+
+> Some Qualcomm Snapdragon X Elite based machines like the Lenovo Thinkpad
+> T14s
+> crash when trying to use memory above 0xffffffff.
+> Enforcing the same 4GB limit as we do on x86_64 fixes the issue.
+>
+> Signed-off-by: Tobias Heider <tobias.heider@canonical.com>
+> ---
+>  include/grub/arm64/efi/memory.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/include/grub/arm64/efi/memory.h
+> b/include/grub/arm64/efi/memory.h
+> index c6cb32417..2c64918e3 100644
+> --- a/include/grub/arm64/efi/memory.h
+> +++ b/include/grub/arm64/efi/memory.h
+> @@ -1,6 +1,6 @@
+>  #ifndef GRUB_MEMORY_CPU_HEADER
+>  #include <grub/efi/memory.h>
+>
+> -#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffffffULL
+> +#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffff
+>
+>  #endif /* ! GRUB_MEMORY_CPU_HEADER */
+> --
+> 2.48.1
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--00000000000042802d06323505e8
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">Why does it crash? Is it because of MMU or is it because =
+of relocations? Arm is trickier than x64 add we can&#39;t be sure that ther=
+e is any memory under 4GiB mark. Entire memory may be married above 4GiB</d=
+iv><br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" cl=
+ass=3D"gmail_attr">Le lun. 7 avr. 2025, 21:31, Tobias Heider &lt;<a href=3D=
+"mailto:tobias.heider@canonical.com">tobias.heider@canonical.com</a>&gt; a =
+=C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margi=
+n:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Some Qualcomm Sna=
+pdragon X Elite based machines like the Lenovo Thinkpad T14s<br>
+crash when trying to use memory above 0xffffffff.<br>
+Enforcing the same 4GB limit as we do on x86_64 fixes the issue.<br>
+<br>
+Signed-off-by: Tobias Heider &lt;<a href=3D"mailto:tobias.heider@canonical.=
+com" target=3D"_blank" rel=3D"noreferrer">tobias.heider@canonical.com</a>&g=
+t;<br>
+---<br>
+=C2=A0include/grub/arm64/efi/memory.h | 2 +-<br>
+=C2=A01 file changed, 1 insertion(+), 1 deletion(-)<br>
+<br>
+diff --git a/include/grub/arm64/efi/memory.h b/include/grub/arm64/efi/memor=
+y.h<br>
+index c6cb32417..2c64918e3 100644<br>
+--- a/include/grub/arm64/efi/memory.h<br>
++++ b/include/grub/arm64/efi/memory.h<br>
+@@ -1,6 +1,6 @@<br>
+=C2=A0#ifndef GRUB_MEMORY_CPU_HEADER<br>
+=C2=A0#include &lt;grub/efi/memory.h&gt;<br>
+<br>
+-#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffffffULL<br>
++#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffff<br>
+<br>
+=C2=A0#endif /* ! GRUB_MEMORY_CPU_HEADER */<br>
+-- <br>
+2.48.1<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
+
+--00000000000042802d06323505e8--
+
+
+--===============5037916263378507629==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============5037916263378507629==--
+
