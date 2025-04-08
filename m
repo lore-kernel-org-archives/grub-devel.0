@@ -4,70 +4,70 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 45D40C369A2
-	for <grub-devel@archiver.kernel.org>; Tue,  8 Apr 2025 15:15:43 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id B1E95C369A2
+	for <grub-devel@archiver.kernel.org>; Tue,  8 Apr 2025 15:17:25 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1u2Aff-0000n0-Np; Tue, 08 Apr 2025 11:15:28 -0400
+	id 1u2AhO-0001Gy-Ne; Tue, 08 Apr 2025 11:17:14 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u2Afa-0000kG-5S
- for grub-devel@gnu.org; Tue, 08 Apr 2025 11:15:23 -0400
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u2AhL-0001GX-NM
+ for grub-devel@gnu.org; Tue, 08 Apr 2025 11:17:12 -0400
+Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u2AfY-0007lj-6f
- for grub-devel@gnu.org; Tue, 08 Apr 2025 11:15:21 -0400
-Received: by mail-wr1-x42d.google.com with SMTP id
- ffacd0b85a97d-391342fc1f6so5036859f8f.1
- for <grub-devel@gnu.org>; Tue, 08 Apr 2025 08:15:19 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u2AhH-0008Da-RI
+ for grub-devel@gnu.org; Tue, 08 Apr 2025 11:17:09 -0400
+Received: by mail-wm1-x32f.google.com with SMTP id
+ 5b1f17b1804b1-43d2d952eb1so38724035e9.1
+ for <grub-devel@gnu.org>; Tue, 08 Apr 2025 08:17:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1744125318; x=1744730118; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1744125425; x=1744730225; darn=gnu.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:to
  :from:from:to:cc:subject:date:message-id:reply-to;
  bh=BrH9kLwIhx7YzhGdiDoCF1Zr89+FKKZNyNR/25YdT98=;
- b=Rn7QTulVsKt8GaQapHbk24quiEWbcXU8CvELo92J1MRlYiBV25goV/BvCO2lZChWtI
- OjrtnxcLj135ETuMBis68EKY5LlwU/BRixq8awF2DgytJamusrIhCxTn6gAtO0CL50ig
- 6kT7WnrXIw6Q08MXcVNKVajLyPVh31Gz8Q6KwHdWxAfWg+hQLmy0Gz2pLpFEnXumOV/v
- nuj8C3DnJG0MN53LKQNFdhivbhgorNO5tgf2/djAwy8jIiwhWwdxSJLDYQRYEtqTWCCm
- L3okkErrCri2lVTCUp3Pxfa+S/Vww5y/dbY8vrDpgkdbxnqHQS7iJ/qnQBkfogNWeKFt
- vafA==
+ b=jrTmNMFw8GlLdrq6FZKSBtg51tzCJk4RjtXjuGgWyQ3+SpyPxb/XJrjZoMivJRcGBh
+ VSdDvqxICHus2a9GYEwVqGW70kV0xRzGpVCIsD+ziYtWtKB0akIiZzzDT39B4brYxDXn
+ WV4QvBtsZu2jFGYJM8OINuG9AEiDx5HRfA2GRIfmLvBsm3JU417nZQqWbikaAXKkHZHM
+ KzLZ/BISTgz+EpTrCJgvNzhj4GYUoMvwOzqayOuXVLOyX6tQB/6A0dxzHnMlHK2uuEYX
+ tZrnwzZKfI/w9f6+Gp1C9n+1o7Ixa5VX74YoDIkbuzb6jiHoqDhW+ngkuqhj4r9Ek5zR
+ VPeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1744125318; x=1744730118;
+ d=1e100.net; s=20230601; t=1744125425; x=1744730225;
  h=content-transfer-encoding:mime-version:message-id:date:subject:to
  :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
  bh=BrH9kLwIhx7YzhGdiDoCF1Zr89+FKKZNyNR/25YdT98=;
- b=HQ23xabFMZCy5MNPFKCIUSlIK4Siu6LhlCFfLDIkMvLP7k2ZbdhXXHjoMIabhYNBor
- r38Ot0GuFBniZJw0MABC98B6/qVF2lulwmPOHuXBEoLCGROLiS+So8r6TsjxXgAAPI1r
- JFsLjOf95vcKgDovnQUMsZGUK8bwBw2Ub+rWRT42OZM55y7qDQ8XpZUhdQ7Zx+CK4N7X
- tLBxByZHygW2fiahRMhdE7sZS0rO46gdaW7npf9IKWJCjvg5Si/Q75ltMe/nTT8QsCyy
- n2JaGE/nU6txAeo7OAmMNf+ds0+77ZDYzW/Qt1iyiGLdBGqs22WXCrEnV9QK+rbxvy03
- bXhg==
-X-Gm-Message-State: AOJu0Yx0o/zH7zZWPLiuQTaeDGSom8JEAmZDSIGmtgOTXbcc+Oy2j+NW
- 3bFW6+p7mw3iU2cor7I7xpwx+PVCE/F9CmtSrC03PCmGfIdQ1+AatJ7xbQ/T
-X-Gm-Gg: ASbGncvhwj3ABDENDxAB9bqNH1hWE0Jdk5S+rhcf6zeogyzbHWMW6Ro745Vjk23yOSS
- NZKxkOAvA1V7yIPQbBxu95TMp9velWze9AmfVuz7DzKR9FDbSKl1DmI4cBJKPNl8IDxIeQgWMik
- 7dDrYF5qAXVp1WhK8AfyonfDpYH8ch+71dfRcXPJbPmfTRw8UK/VphPDqUoWkIAI4elFK2pF6fA
- 7BlbbOFFTN2e56lBeDJKfRoUTjn+TD3Ec9CcRwU5G4E5S/yRC701deg+bBcIwEWNBCEBfNS3+iw
- Yw8QC+u15IdRbNBSOgYBoCXaXmR3TYpAhPBx55q0ogx4gw==
-X-Google-Smtp-Source: AGHT+IEEmmZTGps42l4Gsx0Bf0dC8OuaVhFnDkiBMyMNEg19R01vNpz2VuW1eodvK3n5q/TxkvLGEw==
-X-Received: by 2002:a5d:5f83:0:b0:38b:d7d2:12f6 with SMTP id
- ffacd0b85a97d-39d0873fce3mr14002925f8f.2.1744125318028; 
- Tue, 08 Apr 2025 08:15:18 -0700 (PDT)
+ b=jm1IHW92e3Jvl9QpPRoSYi6w3cSISzv0rq8DlgvmjrsutuKrxSCpI+BBiLWS0HLrsP
+ bwSpjKy0eTWmSb8qynHgQM5bAkJKKg+r97Rkvn4cPlhHgpTaDbwL2I9+maIdKx89vOdo
+ AjgKUClxAVK2CBNHb2Cmi9Y8F9gm+2kUk/wZBijsPzeuqywrS37NP8aPO6Dys1bpYzej
+ LAXbALSgPNtV40c/rzonFLfRvx/ElpKIIalf8JG+8fQAq4FuzxpOCyF0DrEvEVsJ+0W7
+ ULco+tBITEL4TlsuAIVtl/M41BKIO6QLNoeACuJEOJRc+5+HrR0xZMUXrrPHb9mdGzXG
+ V80Q==
+X-Gm-Message-State: AOJu0YwZsl6gojdtUhD3iK+ORqZQpOMdyYuZ0J7XWazM62ruJ9GaagyW
+ WtCI7/E0pja9+YdNGwJWsNJ+M1j332yVKbKLe7K+cy/S3G5j7YCBtMUOoQKc
+X-Gm-Gg: ASbGnctGZgVMMkjMpaor50Q+gYKGeP8Hv5WRP0xFdrd0wJ7hZfiOQe+ZJgf6bFg0D6q
+ cI0ZYZV1/+qLDgsuMIFNL8caC83X3U1lu8nfTIYdKe4dsRAq8c8GUfHDRVaAO2MFXD8rCGRbsfX
+ 1z21fFUR5T6x0tCGAeyIM+pIuAiM7kv1amJRZAJEsL/32O77A1zyNaYaQUQriSRex6ypVr9Z2vf
+ WhUQYdYCnirYwa25Y9zwxI+6aY7BJHdbFiYUWUmsZjkZHzO/Cv4s4FxGk9TOjsroao77Kk3Zlxh
+ 6bAvxn4isWB1yq5qNxPtTuiFnA3NYOsVIao=
+X-Google-Smtp-Source: AGHT+IEC+ywTZS9t4gmUENOEp2k2twxjBM+4akey+PyvxO3+tGN6pDmTTDKinlRJUypcCM5q9FQI0Q==
+X-Received: by 2002:a05:600c:a013:b0:43c:f8fc:f686 with SMTP id
+ 5b1f17b1804b1-43ee0616fedmr154148865e9.3.1744125424672; 
+ Tue, 08 Apr 2025 08:17:04 -0700 (PDT)
 Received: from localhost ([5.166.19.28]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-39c3020d661sm15572513f8f.66.2025.04.08.08.15.17
+ 5b1f17b1804b1-43ec163156bsm32055725e9.7.2025.04.08.08.17.03
  for <grub-devel@gnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Apr 2025 08:15:17 -0700 (PDT)
+ Tue, 08 Apr 2025 08:17:04 -0700 (PDT)
 From: Vladimir Serbinenko <phcoder@gmail.com>
 To: grub-devel@gnu.org
 Subject: [PATCH 0/3] Use -shared compilation instead of -Wl,-r
-Date: Tue,  8 Apr 2025 18:08:34 +0300
-Message-ID: <20250408151425.3302110-2-phcoder@gmail.com>
+Date: Tue,  8 Apr 2025 15:16:22 +0000
+Message-ID: <20250408151657.3303174-1-phcoder@gmail.com>
 X-Mailer: git-send-email 2.49.0
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::42d;
- envelope-from=phcoder@gmail.com; helo=mail-wr1-x42d.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::32f;
+ envelope-from=phcoder@gmail.com; helo=mail-wm1-x32f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
