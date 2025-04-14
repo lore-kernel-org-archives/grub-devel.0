@@ -4,66 +4,68 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 85230C369B2
-	for <grub-devel@archiver.kernel.org>; Mon, 14 Apr 2025 09:47:41 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 0BE3BC369B2
+	for <grub-devel@archiver.kernel.org>; Mon, 14 Apr 2025 09:48:34 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1u4GPW-00079q-Pt; Mon, 14 Apr 2025 05:47:27 -0400
+	id 1u4GQY-0007fW-DU; Mon, 14 Apr 2025 05:48:30 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u4GPS-00078A-L5
- for grub-devel@gnu.org; Mon, 14 Apr 2025 05:47:22 -0400
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u4GPp-0007Nq-OI
+ for grub-devel@gnu.org; Mon, 14 Apr 2025 05:47:50 -0400
 Received: from mail-lj1-x22f.google.com ([2a00:1450:4864:20::22f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u4GPQ-0000km-Lx
- for grub-devel@gnu.org; Mon, 14 Apr 2025 05:47:22 -0400
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u4GPn-0000ou-9f
+ for grub-devel@gnu.org; Mon, 14 Apr 2025 05:47:45 -0400
 Received: by mail-lj1-x22f.google.com with SMTP id
- 38308e7fff4ca-30c461a45f8so36334041fa.1
- for <grub-devel@gnu.org>; Mon, 14 Apr 2025 02:47:20 -0700 (PDT)
+ 38308e7fff4ca-30ddad694c1so40746791fa.2
+ for <grub-devel@gnu.org>; Mon, 14 Apr 2025 02:47:42 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1744624038; x=1745228838; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1744624060; x=1745228860; darn=gnu.org;
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=6ZaJZ3ttqzpAWr1DLui3OJCul4NLJMy2bYqXWZTtkz8=;
- b=Rbykt7vBEXt7NYDcMEki2PJircN79eA6A+bKbUoBL+CAX0SdUMk7poz7TPi93V6wa5
- H7neBk0i+7U2ebLfGmSCnWJcjk71Yv7AQZw+pS2bS+1t9iE8C9GgaQZs4iURA7hE4k6P
- oA7BaBwTV27deZcDP+X3K2ERN7MOUN/5PhG8vZCxVj+I2zhJnmR2Rzwf6CA3tauWt7Bh
- RDkYiF9Lw6Z1rJnUyNHbEN6/29T4q7m0hn0FmwbGq8LJXjtIngGqYqlpRah63UobAS3d
- 4in0ojZcgrs1rvmdWNo4FGe6CmzAbRIJZdXO+/s3HDuiQOkLJR9S0A4QaaqucLVg9BoN
- hHWw==
+ bh=KBCIe06GGFuV2ASWl129k+ZbAinc0UIXmvmvYCMQ+IM=;
+ b=R/AzDF/9Ckxb1P96NeFCHVtvEEr/9/TaHs5S08SFYMIAb59Now53t1u91cGxzX8gAy
+ xsubFAEk8Vfq6mGnDRaLjybrixPMSJq2YdN1k4x/SeYcHDZ6b5jzSqMhv5zUQucWzgOk
+ VL4ZJbdJdg6ax1y4uZYYOFeU2iqPEkcFjDlx4IqWE/WW4dfDZNY9t6Tl5ahNprm3GEog
+ MwkXIcVPlUsUsPqZWK5cRBYQWgeybTOACoWjafHt4AMxg/jkIQx7fpO/BszhWEzaphOj
+ 0ca6sAF2h7EOKOXJU3RHsXWPqwpvYGusJ2NBpwPVb+amTCSVgy6grwwvv4u57uE6Jyqe
+ 2QqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1744624038; x=1745228838;
+ d=1e100.net; s=20230601; t=1744624060; x=1745228860;
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=6ZaJZ3ttqzpAWr1DLui3OJCul4NLJMy2bYqXWZTtkz8=;
- b=g6QJuIVR625Bi8XUIoW/tH7+TgtXNUd3nxUoSCCNO5WZWosogsbqSfKm5Vf0K0+tcj
- SBT6fBaqQpYvvT4GRN3OXex8CjML/weGJ3skGWl7bKopohDWrzVTbmCxEspE554zdvGD
- b7eZtcRyj3ogZm9NzjORSN4QCXiwwQHzeHOtEILCRArZB0VoKHAG7S+Jo2QKhXEfvS8g
- eFeHL74+Q73Zgm3AhBaVuuuMWjkt8wh9uvakxPQQd6+tcLm+lBwsPn2IbXS1oj1V9xLH
- tSV1gY1WuWU312buT+xvyl7RYI5+Lnpicf3WtOb9VCxVsrvHv1ejr4t3tRGe2K+sbNR6
- C1sg==
-X-Gm-Message-State: AOJu0YyvxkjFrrhfBRRFLsKjaPVVFHGor5SYTvcoSCRQTUYoid8aMNPl
- WqDf2dRjrjT1coCbh+uj95EQhE96wz/wMEzJUJa4jPpXQ/pSDv5Mes9PfXUoZVTSU6VYJbgBqEa
- RxYKPq+vDFMNqVStJfPpnlxi/BibY9Q==
-X-Gm-Gg: ASbGnct6SGEAqmIxgO9pqjn2fgue8604mhrIuCJB9ShctB1hxloi5hyYcd8c43nOJGz
- YyZ61bY40DORRC3gCoi8cg95cz9DLVxdvQXFOaUIT7u1NXmYPvQ98n5l4/H7dCsQvpkrH9458+f
- +06M204YRtGSagkUZw/evdCK4=
-X-Google-Smtp-Source: AGHT+IHrZS3/Xf6zJxFaGFispSrXlwWXRIxtXVj6UHIW19rxGyYT1rTydN1FRqqMLi4DS7uOB0LWUua/b3Mcqt1+syM=
-X-Received: by 2002:a05:651c:905:b0:30b:cc6a:fff7 with SMTP id
- 38308e7fff4ca-310499d1794mr32858431fa.6.1744624037398; Mon, 14 Apr 2025
- 02:47:17 -0700 (PDT)
+ bh=KBCIe06GGFuV2ASWl129k+ZbAinc0UIXmvmvYCMQ+IM=;
+ b=q2SwYrij0ZBqp6whWWrY1E0vi1t01PVaiZ45J4fZQrv+HiIhNq4grVgz+vCLqfwSYL
+ 6E6COsOTyYRGzQMUHDvxhBPtU+tB/+xfdVIy0kpNOB1Yh7LBrmPECt4Mhxkw69CsD0AS
+ wb3PypAtPf2ZRusEYtSJit3JC0LvRVFDQ0F3Qh5dHZZyI/Bt00YNbI66Th2uH7woqqbh
+ PHoSU4SJm258+l0si/jMkBEbres7RR3jQ26Zqs6BDB5UBJPEDaaSO6Wu3yR58XNXRB7+
+ MA38ytsE2ULxzcc2BZATz2VRgEyH7xUijOKySlIXqyXPJvrxG82hynxCAz/X22tOdtbF
+ 1VzA==
+X-Gm-Message-State: AOJu0YyWH8SCbuvZH73j3fSEke2QA4d1yxZhW7Rc8VtfS3KyRhcEOKeK
+ /KEwBNqoRn1XLHJLlJhNC6dv2HWSpIc+ZHn/jxT1Yfaz4ATxbaLMOPQhQnEVQ0TZIdR3F6MKq68
+ 50HwRtR2jdfnPC1UCuNqH1175XNSfxQ==
+X-Gm-Gg: ASbGncuS2n7AxE68pOdR/YJTyEGBgenMVWIGfQ785X4nx0FojNqvDlN/+RY7dH6G4lr
+ Rqe42n8LbIgR3c64MDgkGh4orPZk5CBgShB2qJhjO72QD0zXOXErRfuz5HMs2bPB5jFbxrjzCyk
+ uwP9h4S8xyOKKxhTqODO5UpU8=
+X-Google-Smtp-Source: AGHT+IFfWrkAY+al6UzGS4hlgofPWlUS2aqoiHIj9vZNL/TXf0DeaERZjipdUkLoRWLjwJT4Hw0RMRTBT3xKEhzVj+A=
+X-Received: by 2002:a05:651c:220a:b0:300:3307:389d with SMTP id
+ 38308e7fff4ca-310499faf74mr35711231fa.19.1744624059459; Mon, 14 Apr 2025
+ 02:47:39 -0700 (PDT)
 MIME-Version: 1.0
 References: <20240621081919.212329-1-rmetrich@redhat.com>
-In-Reply-To: <20240621081919.212329-1-rmetrich@redhat.com>
+ <CA+tGYp7H2UxJFkSQQDW+rAUHrahi01VUyhR6=Y49qeSwHBhnLg@mail.gmail.com>
+In-Reply-To: <CA+tGYp7H2UxJFkSQQDW+rAUHrahi01VUyhR6=Y49qeSwHBhnLg@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 14 Apr 2025 12:47:05 +0300
-X-Gm-Features: ATxdqUHC5_okLLMLNraqsUEpvmNmW5ZeQOlJevOrlRn2oPClPEVfbJ5TzvbVzo8
-Message-ID: <CAEaD8JNcna3PHAyX1BBZGPf8VzB3TjJ+CD+D2_dg3EP-8jwBsQ@mail.gmail.com>
+Date: Mon, 14 Apr 2025 12:47:29 +0300
+X-Gm-Features: ATxdqUFcfNfxbkRTUFKdlD3AnBIsAK2Htuj6lAz9rLD-YDLpneZCp1vDtN96HAg
+Message-ID: <CAEaD8JOpFMGEbPA9trqMPNkbaPXKKuOXdHc-8dwQ+PbYR5sP5Q@mail.gmail.com>
 Subject: Re: [PATCH v1] grub-probe: detect DDF container similar to IMSM
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: =?UTF-8?Q?Renaud_M=C3=A9trich?= <rmetrich@redhat.com>, 
+Cc: Marta Lewandowska <mlewando@redhat.com>,
+ =?UTF-8?Q?Renaud_M=C3=A9trich?= <rmetrich@redhat.com>, 
  Daniel Kiper <dkiper@net-space.pl>
 Received-SPF: pass client-ip=2a00:1450:4864:20::22f;
  envelope-from=phcoder@gmail.com; helo=mail-lj1-x22f.google.com
@@ -87,130 +89,151 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============4701603057294293836=="
+Content-Type: multipart/mixed; boundary="===============6380717024936021428=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============4701603057294293836==
-Content-Type: multipart/alternative; boundary="000000000000040f6b0632b9f0dd"
+--===============6380717024936021428==
+Content-Type: multipart/alternative; boundary="00000000000054b03f0632b9f166"
 
---000000000000040f6b0632b9f0dd
+--00000000000054b03f0632b9f166
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Le ven. 21 juin 2024, 11:21, Renaud M=C3=A9trich <rmetrich@redhat.com> a =
-=C3=A9crit :
+Thank you for bringing this up
 
-> DDF and IMSM are very similar in handling, especially these should not
-> be considered as RAID abstraction.
-> This fixes the requirement of having a device map when probing DDF
-> containers.
->
-Do you mean that DDF is handled by BIOS/UEFI? If so, looks good. Can you
-add this to commit message?
+Regards
+Vladimir 'phcoder' Serbinenko
 
+Le lun. 14 avr. 2025, 12:25, Marta Lewandowska via Grub-devel <
+grub-devel@gnu.org> a =C3=A9crit :
+
+> Hi Daniel, Vladimir,
+> Could one of you please provide some feedback for Renaud's patch..?
 >
-> Fixes https://issues.redhat.com/browse/RHEL-44336
+> thanks!
+> marta
 >
-> Signed-off-by: Renaud M=C3=A9trich <rmetrich@redhat.com>
-> ---
->  grub-core/osdep/linux/getroot.c | 19 +++++++++++++------
->  1 file changed, 13 insertions(+), 6 deletions(-)
+> On Fri, Jun 21, 2024 at 10:21=E2=80=AFAM Renaud M=C3=A9trich <rmetrich@re=
+dhat.com>
+> wrote:
 >
-> diff --git a/grub-core/osdep/linux/getroot.c
-> b/grub-core/osdep/linux/getroot.c
-> index 7dd775d2a..0c6c12945 100644
-> --- a/grub-core/osdep/linux/getroot.c
-> +++ b/grub-core/osdep/linux/getroot.c
-> @@ -119,7 +119,7 @@ struct btrfs_ioctl_search_args {
->                                 struct btrfs_ioctl_fs_info_args)
->
->  static int
-> -grub_util_is_imsm (const char *os_dev);
-> +grub_util_is_imsm_or_ddf (const char *os_dev);
->
->
->  #define ESCAPED_PATH_MAX (4 * PATH_MAX)
-> @@ -635,10 +635,10 @@ out:
->  }
->
->  static int
-> -grub_util_is_imsm (const char *os_dev)
-> +grub_util_is_imsm_or_ddf (const char *os_dev)
->  {
->    int retry;
-> -  int is_imsm =3D 0;
-> +  int is_imsm_or_ddf =3D 0;
->    int container_seen =3D 0;
->    const char *dev =3D os_dev;
->
-> @@ -699,10 +699,17 @@ grub_util_is_imsm (const char *os_dev)
->           if (strncmp (buf, "MD_METADATA=3Dimsm",
->                        sizeof ("MD_METADATA=3Dimsm") - 1) =3D=3D 0)
->             {
-> -             is_imsm =3D 1;
-> +             is_imsm_or_ddf =3D 1;
->               grub_util_info ("%s is imsm", dev);
->               break;
->             }
-> +         if (strncmp (buf, "MD_METADATA=3Dddf",
-> +                      sizeof ("MD_METADATA=3Dddf") - 1) =3D=3D 0)
-> +           {
-> +             is_imsm_or_ddf =3D 1;
-> +             grub_util_info ("%s is ddf", dev);
-> +             break;
-> +           }
->         }
->
->        free (buf);
-> @@ -713,7 +720,7 @@ grub_util_is_imsm (const char *os_dev)
->
->    if (dev !=3D os_dev)
->      free ((void *) dev);
-> -  return is_imsm;
-> +  return is_imsm_or_ddf;
->  }
->
->  char *
-> @@ -1078,7 +1085,7 @@ grub_util_get_dev_abstraction_os (const char *os_de=
-v)
->
->    /* Check for RAID.  */
->    if (!strncmp (os_dev, "/dev/md", 7) && ! grub_util_device_is_mapped
-> (os_dev)
-> -      && !grub_util_is_imsm (os_dev))
-> +      && !grub_util_is_imsm_or_ddf (os_dev))
->      return GRUB_DEV_ABSTRACTION_RAID;
->    return GRUB_DEV_ABSTRACTION_NONE;
->  }
-> --
-> 2.45.2
->
->
+>> DDF and IMSM are very similar in handling, especially these should not
+>> be considered as RAID abstraction.
+>> This fixes the requirement of having a device map when probing DDF
+>> containers.
+>>
+>> Fixes https://issues.redhat.com/browse/RHEL-44336
+>>
+>> Signed-off-by: Renaud M=C3=A9trich <rmetrich@redhat.com>
+>> ---
+>>  grub-core/osdep/linux/getroot.c | 19 +++++++++++++------
+>>  1 file changed, 13 insertions(+), 6 deletions(-)
+>>
+>> diff --git a/grub-core/osdep/linux/getroot.c
+>> b/grub-core/osdep/linux/getroot.c
+>> index 7dd775d2a..0c6c12945 100644
+>> --- a/grub-core/osdep/linux/getroot.c
+>> +++ b/grub-core/osdep/linux/getroot.c
+>> @@ -119,7 +119,7 @@ struct btrfs_ioctl_search_args {
+>>                                 struct btrfs_ioctl_fs_info_args)
+>>
+>>  static int
+>> -grub_util_is_imsm (const char *os_dev);
+>> +grub_util_is_imsm_or_ddf (const char *os_dev);
+>>
+>>
+>>  #define ESCAPED_PATH_MAX (4 * PATH_MAX)
+>> @@ -635,10 +635,10 @@ out:
+>>  }
+>>
+>>  static int
+>> -grub_util_is_imsm (const char *os_dev)
+>> +grub_util_is_imsm_or_ddf (const char *os_dev)
+>>  {
+>>    int retry;
+>> -  int is_imsm =3D 0;
+>> +  int is_imsm_or_ddf =3D 0;
+>>    int container_seen =3D 0;
+>>    const char *dev =3D os_dev;
+>>
+>> @@ -699,10 +699,17 @@ grub_util_is_imsm (const char *os_dev)
+>>           if (strncmp (buf, "MD_METADATA=3Dimsm",
+>>                        sizeof ("MD_METADATA=3Dimsm") - 1) =3D=3D 0)
+>>             {
+>> -             is_imsm =3D 1;
+>> +             is_imsm_or_ddf =3D 1;
+>>               grub_util_info ("%s is imsm", dev);
+>>               break;
+>>             }
+>> +         if (strncmp (buf, "MD_METADATA=3Dddf",
+>> +                      sizeof ("MD_METADATA=3Dddf") - 1) =3D=3D 0)
+>> +           {
+>> +             is_imsm_or_ddf =3D 1;
+>> +             grub_util_info ("%s is ddf", dev);
+>> +             break;
+>> +           }
+>>         }
+>>
+>>        free (buf);
+>> @@ -713,7 +720,7 @@ grub_util_is_imsm (const char *os_dev)
+>>
+>>    if (dev !=3D os_dev)
+>>      free ((void *) dev);
+>> -  return is_imsm;
+>> +  return is_imsm_or_ddf;
+>>  }
+>>
+>>  char *
+>> @@ -1078,7 +1085,7 @@ grub_util_get_dev_abstraction_os (const char
+>> *os_dev)
+>>
+>>    /* Check for RAID.  */
+>>    if (!strncmp (os_dev, "/dev/md", 7) && ! grub_util_device_is_mapped
+>> (os_dev)
+>> -      && !grub_util_is_imsm (os_dev))
+>> +      && !grub_util_is_imsm_or_ddf (os_dev))
+>>      return GRUB_DEV_ABSTRACTION_RAID;
+>>    return GRUB_DEV_ABSTRACTION_NONE;
+>>  }
+>> --
+>> 2.45.2
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---000000000000040f6b0632b9f0dd
+--00000000000054b03f0632b9f166
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto"><div><div><br></div><div><br></div><div class=3D"gmail_qu=
-ote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">Le ven. 21=
- juin 2024, 11:21, Renaud M=C3=A9trich &lt;<a href=3D"mailto:rmetrich@redha=
-t.com">rmetrich@redhat.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote=
- class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc soli=
-d;padding-left:1ex">DDF and IMSM are very similar in handling, especially t=
-hese should not<br>
+<div dir=3D"auto"><div>Thank you for bringing this up</div><div><br></div><=
+div data-smartmail=3D"gmail_signature">Regards<br>Vladimir &#39;phcoder&#39=
+; Serbinenko<br></div></div><br><div class=3D"gmail_quote gmail_quote_conta=
+iner"><div dir=3D"ltr" class=3D"gmail_attr">Le lun. 14 avr. 2025, 12:25, Ma=
+rta Lewandowska via Grub-devel &lt;<a href=3D"mailto:grub-devel@gnu.org">gr=
+ub-devel@gnu.org</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"=
+gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-=
+left:1ex"><div dir=3D"ltr"><div>Hi Daniel, Vladimir,</div><div>Could one of=
+ you please provide some feedback for Renaud&#39;s patch..?</div><div><br><=
+/div><div>thanks!</div><div>marta</div></div><br><div class=3D"gmail_quote"=
+><div dir=3D"ltr" class=3D"gmail_attr">On Fri, Jun 21, 2024 at 10:21=E2=80=
+=AFAM Renaud M=C3=A9trich &lt;<a href=3D"mailto:rmetrich@redhat.com" target=
+=3D"_blank" rel=3D"noreferrer">rmetrich@redhat.com</a>&gt; wrote:<br></div>=
+<blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-=
+left:1px solid rgb(204,204,204);padding-left:1ex">DDF and IMSM are very sim=
+ilar in handling, especially these should not<br>
 be considered as RAID abstraction.<br>
 This fixes the requirement of having a device map when probing DDF<br>
-containers.<br></blockquote></div></div><div dir=3D"auto">Do you mean that =
-DDF is handled by BIOS/UEFI? If so, looks good. Can you add this to commit =
-message?</div><div dir=3D"auto"><div class=3D"gmail_quote gmail_quote_conta=
-iner"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-l=
-eft:1px #ccc solid;padding-left:1ex">
+containers.<br>
 <br>
 Fixes <a href=3D"https://issues.redhat.com/browse/RHEL-44336" rel=3D"norefe=
 rrer noreferrer" target=3D"_blank">https://issues.redhat.com/browse/RHEL-44=
@@ -306,12 +329,20 @@ Grub-devel@gnu.org</a><br>
 <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
 rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
 rub-devel</a><br>
-</blockquote></div></div></div>
+</blockquote></div>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
 
---000000000000040f6b0632b9f0dd--
+--00000000000054b03f0632b9f166--
 
 
---===============4701603057294293836==
+--===============6380717024936021428==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -321,5 +352,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============4701603057294293836==--
+--===============6380717024936021428==--
 
