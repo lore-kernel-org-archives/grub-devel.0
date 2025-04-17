@@ -4,80 +4,76 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 0189EC369CA
-	for <grub-devel@archiver.kernel.org>; Thu, 17 Apr 2025 07:44:06 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 6722DC369CA
+	for <grub-devel@archiver.kernel.org>; Thu, 17 Apr 2025 09:57:48 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1u5JuD-0007mJ-Ji; Thu, 17 Apr 2025 03:43:29 -0400
+	id 1u5Lzt-0001Dc-BI; Thu, 17 Apr 2025 05:57:29 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1u5Ju6-0007lf-U6
- for grub-devel@gnu.org; Thu, 17 Apr 2025 03:43:24 -0400
-Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u5Lzp-0001Bu-SH
+ for grub-devel@gnu.org; Thu, 17 Apr 2025 05:57:26 -0400
+Received: from mail-lf1-x131.google.com ([2a00:1450:4864:20::131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1u5Jty-0004pf-Er
- for grub-devel@gnu.org; Thu, 17 Apr 2025 03:43:22 -0400
-Received: by mail-wr1-x431.google.com with SMTP id
- ffacd0b85a97d-3913b539aabso247737f8f.2
- for <grub-devel@gnu.org>; Thu, 17 Apr 2025 00:43:12 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u5Lzo-00024o-1L
+ for grub-devel@gnu.org; Thu, 17 Apr 2025 05:57:25 -0400
+Received: by mail-lf1-x131.google.com with SMTP id
+ 2adb3069b0e04-5499d2134e8so690240e87.0
+ for <grub-devel@gnu.org>; Thu, 17 Apr 2025 02:57:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=suse.com; s=google; t=1744875790; x=1745480590; darn=gnu.org;
- h=in-reply-to:content-disposition:mime-version:references:message-id
- :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to;
- bh=1JUZCvj5xgKBkKn9boJNv1NzUwa4Q2Lq+ykurG63K7s=;
- b=E3Yx+J/3QGMr0ffEwEwCWUbKHNgRQ8KmhnWwHsC3nJksLX0Ni7KMiMvzGoYqQOIn3C
- z+6UTlCkpDK+UtlN+Y5g7THAar7l/LYJqFBTwy6LncEdb9679qUOC7lCq2QjwtIv8VRh
- x49EHFTm2RWXylxUXRWCOqplGoDVKh4e8Ifw//xDuvwdldcUS6d/gGzzH0rgVx8xPf7b
- Pl4aJmgA/06jJbJepczyRComOJW7zs2lSNCHwEGEXNDhJv9AnRItKreMpzKntukTKgMB
- zzYlMYUMpXjhZ3ELf6w27WP5S6uA6gvgWS9NGLwlpT230swxM3gELTPw8rP3euEz4k3i
- yxxA==
+ d=gmail.com; s=20230601; t=1744883842; x=1745488642; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=HrbNsKiQhsaSJE1lbnS/2fNxcENowVDOJ/NPNc2RgnM=;
+ b=PvBMISn5EXFGUO8cc4E/PkCTBM8NLTyznTdn4uO4YrLINwSEuxdx8wkZLEaekF1wzb
+ TMa4pWSypFfp3Lv9RXv2SuSwnZyzoC8YxfuyZK2ZWZkRXUj5V77MPHSfPWV9KCsudfWK
+ w9ZVIjtkIGSJ2ETmv2Sl7fFXRNIGwQGrRwvR8zv+d3apWhmp+XDyRlIUseo9Oe94Xvls
+ EggQRisLaIij6uqtcevFBXSIypHzlVkFd/ZwPMEnO+/2hRa8PFXcy8mfzhmumeF1EnuN
+ DUWgR0aslbF2lfy1hdfxS7Xem5hvO6IJWY8U0w+M9qH0Vsw2a5bHK8dj6Eyu3NwIX+bg
+ HnUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1744875790; x=1745480590;
- h=in-reply-to:content-disposition:mime-version:references:message-id
- :subject:cc:to:from:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to;
- bh=1JUZCvj5xgKBkKn9boJNv1NzUwa4Q2Lq+ykurG63K7s=;
- b=ODYL0zTpckGzwRHRN2UdzfKWqDF8LPxZGfFGeSQWbRhBdb3O1JUd86JTgWFBfjmCDw
- 0mjIkIMxbfXUXgK12Q3Lzodv8CmRfCUooSzf5iwqEf0uyqEyn56opR4TDohhZ8ckXOo0
- eaSqV1V3rQZmATHtyBPx1kTcqT4esDDe8Ltbo+KEltgjMKpsQ7tSQ5/PulRAM1ooDege
- +ub+plh8IILpx8fEsjQxNOfkpwV6NbOfPPSDG2VbsmBvrp53/1hk5qEMR6JVbDpvwgwg
- vGrkEZt9Oyicy0yzmsU3yFq6X5XMj9Jlz1yqSPoYLrJncbwEa36+SaDb8beyLqM0tYpy
- MJNg==
-X-Gm-Message-State: AOJu0Yyb9WMIkwZPF3nc7KuHmZb3lgqiP795nujDm7qtJ0rI8MX1iTjh
- BlqB1z5AFM/wH5I6kuxG7dxlEJx5T+qmW/Gc0fRYovS5Jlm9LA/YkLaJwu5Rzhg=
-X-Gm-Gg: ASbGncuYnaT6pWHHwtl8GR1q8tRPxI82zgPR0StCJrDoETq5Qz6jQeDdl24m0ncOgM5
- h9UpvGYLuy00HiutgMhg+Kc1N7FfN8LLwFpC+MnWrSELe6VMMyoN5/tJH4cEcyPD48rpUBjGrmM
- IrW+Hccan/WHzwxh+X1GZaqPRGvB5TQJjirIq8A9tR58L8+JvmEboNohw4sC7wNN4M4MFPKgF3T
- ghkV4tkhnO4gXWJtxwtoZ6TEYi8sMExLRI7S2gpCFa5pmWfgg9vmRx7iGwxYHI4cKKhLWA0YlUh
- pkd1XmH1Iq4KuafXyBAJXOs6AbJrhW2GJ/112K42RJZBxVkJPf13pwOvUM0clKjY3ZhcO+vWDd7
- MRkI3J5c=
-X-Google-Smtp-Source: AGHT+IH3MUqF+pgaPQ3UNNAskyfdjDUcP1ORb//xbDpAttcGAiVlYRMXYWH33xEwHMEMXT3gYCCcbw==
-X-Received: by 2002:a05:6000:40cb:b0:391:4559:8761 with SMTP id
- ffacd0b85a97d-39ee5b98edamr4079226f8f.36.1744875790189; 
- Thu, 17 Apr 2025 00:43:10 -0700 (PDT)
-Received: from GaryLaptop (111-240-154-223.dynamic-ip.hinet.net.
- [111.240.154.223]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-22c33feb488sm26906235ad.254.2025.04.17.00.43.06
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Apr 2025 00:43:09 -0700 (PDT)
-Date: Thu, 17 Apr 2025 15:43:02 +0800
-To: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
-Subject: Re: [PATCH v2 20/21] appendedsig: The grub command's trusted and
- distrusted support
-Message-ID: <k7hmynwo2jkvo5cnglatvwqwzon5k2bvmaxzarp42mwdzkbhch@crp7wuiln4j7>
-References: <20250326193242.703506-1-sudhakar@linux.ibm.com>
- <20250326193242.703506-21-sudhakar@linux.ibm.com>
+ d=1e100.net; s=20230601; t=1744883842; x=1745488642;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=HrbNsKiQhsaSJE1lbnS/2fNxcENowVDOJ/NPNc2RgnM=;
+ b=YWtpjeSMYSrVsiYn72gwlYStKIasS15FoYrlkAFYwM24VKLh8CCyQMcbFTB4YJHdKJ
+ K7UGZHLw6LtlgO3yKra2zCgJy/RST7/JMTWAilb0Z7IQEvzUTdL48gtFUhOG+1f2rDTA
+ wnh1N7gRXBW83sBrChfLfKlDluORA9ejFdO/YhOe7S+1RQJaXB4260E2qpov6ZhX8L+k
+ b6VjHoG26Sx9aDP8eTU4jjxWW5Ppu+SKDpdTMswGMyPMM3jqdQ6LLNxp34yyhu5EHR0k
+ +VkDhmLLW4WiZuVBWsQn5VI6hIAWLWXvMW3tFgGXTgpaTGvFKDrNKlI+6OwaeHADIDeZ
+ uYWA==
+X-Gm-Message-State: AOJu0YxYTNRhu3G41luivVo7zJOe4T1yednRpBHHjwZXU91wQL3uCqUl
+ 8TFiyPt6E/CKB+4LOaAE7mdNkFLVxID5/IuOJPli7YNZ/8ifl+WIsXAhpYphm34VUi8Vvx84PLn
+ 3Uzu1JWLHGL5lDnw/Zmnogg3Oa6lQMA/J
+X-Gm-Gg: ASbGncsM85JiJkVcqWcAHBPfDdz1F0peeC67X3N3b2LPXemOcZfTzc+ByF/vIieNNne
+ gAzmYoxexbR54xpFVVEftNI39hTfFl0oqu85CtfX6QFvJd4Zt4XWmTQ0N8Z/dLdQTqhUpgGmvjU
+ kzffthOz6pacSPtpriJVrJHBE=
+X-Google-Smtp-Source: AGHT+IEjX4vf4P/c4m2fyCgd/bG9FWyUrd+tti7QJ4GrNxKI+ZfMZj3JLUarsC4VZ81ONyRMbfU5O1YxyJPUcFG/rjI=
+X-Received: by 2002:a05:6512:2308:b0:549:8ebe:b3c8 with SMTP id
+ 2adb3069b0e04-54d64a9290emr1828694e87.11.1744883841501; Thu, 17 Apr 2025
+ 02:57:21 -0700 (PDT)
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20250326193242.703506-21-sudhakar@linux.ibm.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::431;
- envelope-from=glin@suse.com; helo=mail-wr1-x431.google.com
+References: <20250416195914.3936384-1-paymon@encs.concordia.ca>
+ <CAEaD8JOdCPmcND+uLENgKdRETddkchgUn5rQfPtsWuwYV_xEWQ@mail.gmail.com>
+ <7k6z7ibdia6hcb5xckg4hkfxxqfqdeokkxg7vekhcs3ilmbghy@erx5dseo7ift>
+ <CAEaD8JPy5v2ARL8QQtiswF98PcO8SvgoPkHs5LdzQLzgbUaHiw@mail.gmail.com>
+In-Reply-To: <CAEaD8JPy5v2ARL8QQtiswF98PcO8SvgoPkHs5LdzQLzgbUaHiw@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Thu, 17 Apr 2025 12:57:11 +0300
+X-Gm-Features: ATxdqUFluSphPH-_GIYmPrAqMb2xGwMIrKkk2MhSk4fkaYJy1YxsTpdDxy5aN3I
+Message-ID: <CAEaD8JNr2YX_yW34G-vjEN-G-1_VcefY34N9FAJU=XJtj7z0mw@mail.gmail.com>
+Subject: Re: [PATCH] efi/mm: relax memory type request we're asking for from
+ allocate_pages()
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::131;
+ envelope-from=phcoder@gmail.com; helo=mail-lf1-x131.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -91,91 +87,116 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Gary Lin via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Gary Lin <glin@suse.com>, grub-devel@gnu.org, dja@axtens.net,
- jan.setjeeilers@oracle.com, julian.klode@canonical.com,
- mate.kukri@canonical.com, pjones@redhat.com, msuchanek@suse.com,
- mlewando@redhat.com, stefanb@linux.ibm.com, avnish@linux.ibm.com,
- nayna@linux.ibm.com, ltcgcw@linux.vnet.ibm.com, ssrish@linux.ibm.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============0965550058356713118=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVGh1LCBNYXIgMjcsIDIwMjUgYXQgMDE6MDI6NDFBTSArMDUzMCwgU3VkaGFrYXIgS3VwcHVz
-YW15IHdyb3RlOgo+IFRvIHN1cHBvcnQgdGhlIGZvbGxvd2luZyB0cnVzdGVkIGFuZCBkaXN0cnVz
-dGVkIGNvbW1hbmRzCj4gCj4gICAxLiB0cnVzdGVkX2xpc3Q6Cj4gICAgICAgICBJdCB3aWxsIHNo
-b3cgdGhlIGxpc3Qgb2YgdHJ1c3RlZCBjZXJ0aWZpY2F0ZXMgYW5kIGJpbmFyeSBoYXNoZXMKPiAg
-IDIuIGRpc3RydXN0ZWRfbGlzdDoKPiAgICAgICAgIEl0IHdpbGwgc2hvdyB0aGUgbGlzdCBvZiBk
-aXN0cnVzdGVkIGNlcnRpZmljYXRlcyBhbmQgYmluYXJ5L2NlcnRpZmljYXRlIGhhc2hlcwo+ICAg
-My4gdHJ1c3RlZF9jZXJ0aWZpY2F0ZToKPiAgICAgICAgIEl0IHdpbGwgYWRkIHRoZSB0cnVzdGVk
-IGNlcnRpZmljYXRlIHRvIHRoZSB0cnVzdGVkIGxpc3QKVGhlcmUgYXJlIGEgZmV3IGJ1Z3MgaW4g
-Z3J1Yl9jbWRfZGlzdHJ1c3RlZF9jZXJ0KCkuCgo+ICAgNC4gdHJ1c3RlZF9zaWduYXR1cmU6Cj4g
-ICAgICAgICBJdCB3aWxsIGFkZCB0aGUgY2VydGlmaWNhdGUvYmluYXJ5IGhhc2ggdG8gdGhlIHRy
-dXN0ZWQgbGlzdAo+ICAgNS4gZGlzdHJ1c3RlZF9jZXJ0aWZpY2F0ZToKPiAgICAgICAgIEl0IHdp
-bGwgcmVtb3ZlIHRoZSB0cnVzdGVkIGNlcnRpZmljYXRlIGZyb20gdHJzdXRlZCBsaXN0Cj4gICA2
-LiBkaXN0cnVzdGVkX3NpZ25hdHVyZToKPiAgICAgICAgIEl0IHdpbGwgYWRkIHRoZSBjZXJ0aWZp
-Y2F0ZS9iaW5hcnkgaGFzaCB0byB0aGUgZGlzdHJzdXRlZCBsaXN0Cj4gCj4gTm90ZTotCj4gICAg
-VGhlIGFkZGl0aW9uL2RlbGV0aW9uIG9mIHRydXN0ZWQgY2VydGlmaWNhdGVzIGFuZCBiaW5hcnkg
-aGFzaGVzCj4gYXJlIG5vdCBhbGxvd2VkIGluIGdydWIgY29tbWFuZCBwcm9tcHQgd2hpbGUgc2Vj
-dXJlIGJvb3QgaXMgZW5hYmxlZC4KPiAKPiBTaWduZWQtb2ZmLWJ5OiBTdWRoYWthciBLdXBwdXNh
-bXkgPHN1ZGhha2FyQGxpbnV4LmlibS5jb20+Cj4gUmV2aWV3ZWQtYnk6IEF2bmlzaCBDaG91aGFu
-IDxhdm5pc2hAbGludXguaWJtLmNvbT4KPiAtLS0KPiAgZ3J1Yi1jb3JlL2NvbW1hbmRzL2FwcGVu
-ZGVkc2lnL2FwcGVuZGVkc2lnLmMgfCA1MTggKysrKysrKysrKysrKy0tLS0tLQo+ICAxIGZpbGUg
-Y2hhbmdlZCwgMzUxIGluc2VydGlvbnMoKyksIDE2NyBkZWxldGlvbnMoLSkKPiAKPiBkaWZmIC0t
-Z2l0IGEvZ3J1Yi1jb3JlL2NvbW1hbmRzL2FwcGVuZGVkc2lnL2FwcGVuZGVkc2lnLmMgYi9ncnVi
-LWNvcmUvY29tbWFuZHMvYXBwZW5kZWRzaWcvYXBwZW5kZWRzaWcuYwo+IGluZGV4IDU2MzFmMGFi
-NC4uNmY2NjVhYWIyIDEwMDY0NAo+IC0tLSBhL2dydWItY29yZS9jb21tYW5kcy9hcHBlbmRlZHNp
-Zy9hcHBlbmRlZHNpZy5jCj4gKysrIGIvZ3J1Yi1jb3JlL2NvbW1hbmRzL2FwcGVuZGVkc2lnL2Fw
-cGVuZGVkc2lnLmMKPiBAQCAtMTE3LDYgKzExNywzNiBAQCBzdGF0aWMgZW51bQoKLS0tLS0+OC0t
-LS0tCgo+ICsKPiArc3RhdGljIGdydWJfZXJyX3QKPiArZ3J1Yl9jbWRfZGlzdHJ1c3RlZF9jZXJ0
-IChncnViX2NvbW1hbmRfdCBjbWQgX19hdHRyaWJ1dGVfXygodW51c2VkKSksIGludCBhcmdjLCBj
-aGFyICoqYXJncykKPiArewo+ICsgIGdydWJfc2l6ZV90IGNlcnRfbnVtID0gMCwgaSA9IDE7Cj4g
-KyAgc3RydWN0IHg1MDlfY2VydGlmaWNhdGUgKmN1cnJlbnRfY2VydCA9IGRiLmtleXM7Cj4gKyAg
-c3RydWN0IHg1MDlfY2VydGlmaWNhdGUgKnByZXZpb3VzX2NlcnQgPSBkYi5rZXlzOwo+ICsKPiAr
-ICBpZiAoYXJnYyAhPSAxKQo+ICsgICAgewo+ICsgICAgICBncnViX3ByaW50ZiAoTl8oInRydXN0
-ZWQgY2VydGlmaWNhdGUgbnVtYmVyIGlzIGV4cGVjdGVkXG4iCj4gKyAgICAgICAgICAgICAgICAg
-ICAgICAiRXhhbXBsZTpcblx0ZGlzdHJ1c3RlZF9jZXJ0aWZpY2F0ZSA8Q0VSVF9OVU1FUj5cbiIp
-KTsKPiArICAgICAgcmV0dXJuIEdSVUJfRVJSX0JBRF9BUkdVTUVOVDsKPiArICAgIH0KPiArCj4g
-KyAgaWYgKGNoZWNrX3NpZ3MgPT0gY2hlY2tfc2lnc19mb3JjZWQpCj4gKyAgICB7Cj4gKyAgICAg
-IGdydWJfcHJpbnRmICgiV2FybmluZzogc2luY2Ugc2VjdXJlIGJvb3QgaXMgZW5hYmxlZCwgIgo+
-ICsgICAgICAgICAgICAgICAgICAgInJlbW92aW5nIG9mIHRydXN0ZWQgY2VydGlmaWNhdGUgaXMg
-bm90IHBlcm1pdHRlZCFcbiIpOwo+ICsgICAgICByZXR1cm4gZ3J1Yl9lcnJubzsKPiArICAgIH0K
-PiArCj4gKyAgY2VydF9udW0gPSBncnViX3N0cnRvdWwgKGFyZ3NbMF0sIE5VTEwsIDEwKTsKPiAr
-ICBpZiAoY2VydF9udW0gPCAxKQo+ICsgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JB
-RF9BUkdVTUVOVCwKPiArICAgICAgICAgICAgICAgICAgICAgICBOXygidHJ1c3RlZCBjZXJ0aWZp
-Y2F0ZSBudW1iZXIgc2hvdWxkIHRvIGJlZ2luIHdpdGggMSIpKTsKPiArCj4gKyAgaWYgKGNlcnRf
-bnVtID4gZGIua2V5X2VudHJpZXMpCj4gKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJf
-QkFEX0FSR1VNRU5ULAo+ICsgICAgICAgICAgICAgICAgICAgICAgIE5fKCJ0cnVzdGVkIGNlcnRp
-ZmljYXRlIG51bWJlciBzaG91bGQgbm90IGV4Y2VlZCAlIiBQUkl1R1JVQl9TSVpFICIiKSwKPiAr
-ICAgICAgICAgICAgICAgICAgICAgICBkYi5rZXlfZW50cmllcyk7Cj4gKyAgZWxzZSBpZiAoY2Vy
-dF9udW0gPCBkYi5rZXlfZW50cmllcykKPiArICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VS
-Ul9CQURfQVJHVU1FTlQsCj4gKyAgICAgICAgICAgICAgICAgICAgICAgTl8oInRoZXJlIGlzIG5v
-IGNlcnRpZmljYXRlIG9uIHRoZSB0cnVzdGVkIGxpc3QuIHNvLCBub3QgcGVybWl0dGVkIikpOwpU
-aGUgJ2Vsc2UgaWYnIGxvb2tzIHdyb25nIHNpbmNlIGl0J3MgdG90YWxseSBmaW5lIHRvIGhhdmUg
-YSBjZXJ0IG51bWJlcgpzbWFsbGVyIHRoYW4gZGIua2V5X2VudHJpZXMuIFBlciB0aGUgZXJyb3Ig
-bWVzc2FnZSwgaXQgc2hvdWxkIGJlCidkYi5rZXlfZW50cmllcyA9PSAwJy4KCj4gKwo+ICsgIGZv
-ciAoaSA9IDE7IGkgPCBkYi5rZXlfZW50cmllczsgaSsrKQpJdCBoYXMgdG8gYmUgJ2kgPD0gZGIu
-a2V5X2VudHJpZXMnLiBPdGhlcndpc2UsIHRoZSBsYXN0IGNlcnRpZmljYXRlIGluCnRoZSBsaXN0
-IGlzIGFsd2F5cyBpZ25vcmVkLgoKPiArICAgIHsKPiArICAgICAgaWYgKGNlcnRfbnVtID09IDEp
-Cj4gICAgICAgICAgewo+IC0gICAgICAgICAgZ3J1Yl9wcmludGYgKCIlMDJ4OiIsIGNlcnQtPnNl
-cmlhbFtpXSk7Cj4gKyAgICAgICAgICBwcmV2aW91c19jZXJ0ID0gY3VycmVudF9jZXJ0LT5uZXh0
-OwpDaGFuZ2luZyAncHJldmlvdXNfY2VydCcgaGVyZSB3b24ndCBhZmZlY3QgJ2RiLmtleXMnLCBz
-byB0aGUgbmV4dCB1c2VyCm9mICdkYi5rZXlzJyB3aWxsIGdldCAnY3VycmVudF9jZXJ0JyBpbnN0
-ZWFkIG9mICdjdXJyZW50X2NlcnQtPm5leHQnLAphbmQgdGhpcyBsZWFkcyB0byBjcmFzaC4gSSdk
-IHN1Z2dlc3QgdG8gYWRkOgoKCSAgICAgZGIua2V5cyA9IGN1cnJlbnRfY2VydC0+bmV4dDsKCj4g
-KyAgICAgICAgICBicmVhazsKPiArICAgICAgICB9Cj4gKyAgICAgIGVsc2UgaWYgKGNlcnRfbnVt
-ID09IGkpCj4gKyAgICAgICAgewo+ICsgICAgICAgICAgcHJldmlvdXNfY2VydC0+bmV4dCA9IGN1
-cnJlbnRfY2VydC0+bmV4dDsKPiArICAgICAgICAgIGJyZWFrOwo+ICAgICAgICAgIH0KPiAtICAg
-ICAgZ3J1Yl9wcmludGYgKCIlMDJ4XG4iLCBjZXJ0LT5zZXJpYWxbY2VydC0+c2VyaWFsX2xlbiAt
-IDFdKTsKPiAgCj4gLSAgICAgIGdydWJfcHJpbnRmICgiXHRDTjogJXNcblxuIiwgY2VydC0+c3Vi
-amVjdCk7Cj4gLSAgICAgIGNlcnRfbnVtKys7Cj4gKyAgICAgIHByZXZpb3VzX2NlcnQgPSBjdXJy
-ZW50X2NlcnQ7Cj4gKyAgICAgIGN1cnJlbnRfY2VydCA9IGN1cnJlbnRfY2VydC0+bmV4dDsKPiAg
-ICAgIH0KPiAgCj4gKyAgY2VydGlmaWNhdGVfcmVsZWFzZSAoY3VycmVudF9jZXJ0KTsKPiArICBn
-cnViX2ZyZWUgKGN1cnJlbnRfY2VydCk7Cj4gKwonZGIua2V5X2VudHJpZXMnIHdhc24ndCB1cGRh
-dGVkIGluIHRoZSB3aG9sZSBmdW5jdGlvbi4KCiAgICAgZGIua2V5X2VudHJpZXMtLTsKCj4gICAg
-cmV0dXJuIEdSVUJfRVJSX05PTkU7Cj4gIH0KPiAgCgpDaGVlcnMsCgpHYXJ5IExpbgoKX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWls
-aW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFu
-L2xpc3RpbmZvL2dydWItZGV2ZWwK
+--===============0965550058356713118==
+Content-Type: multipart/alternative; boundary="0000000000008c15780632f66d1c"
+
+--0000000000008c15780632f66d1c
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Le jeu. 17 avr. 2025, 00:09, Vladimir 'phcoder' Serbinenko <
+phcoder@gmail.com> a =C3=A9crit :
+
+>
+>> > If so I see a solution in having a code that would check paging table
+>> and
+>> > then decide on maximum usable memory
+>>
+>> any other arch doing this that i can imitate?
+>>
+> None currently. It could look like something along the lines:
+> * Allocate pages
+> * Check that they are mapped properly
+> * If not, add missing pagetable entries.
+>
+I made a draft of a new workaround:
+https://github.com/phcoder/GRUB/commit/2205039c48883c1a214c2a2e2f74f3f3e090=
+7505
+
+Testing it is a problem as original report dates back to 2011 and it's
+impossible to know if any newer system is affected. I guess I'll have to
+modify tianocore to have this bug.
+
+
+
+>
+>> --
+>>
+>>                Paymon
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>
+
+--0000000000008c15780632f66d1c
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote gmail_quote_contai=
+ner"><div dir=3D"ltr" class=3D"gmail_attr">Le jeu. 17 avr. 2025, 00:09, Vla=
+dimir &#39;phcoder&#39; Serbinenko &lt;<a href=3D"mailto:phcoder@gmail.com"=
+>phcoder@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=
+=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
+ing-left:1ex"><div dir=3D"auto"><div><div class=3D"gmail_quote"><blockquote=
+ class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc soli=
+d;padding-left:1ex"><br>
+&gt; If so I see a solution in having a code that would check paging table =
+and<br>
+&gt; then decide on maximum usable memory<br>
+<br>
+any other arch doing this that i can imitate?<br></blockquote></div></div><=
+div dir=3D"auto">None currently. It could look like something along the lin=
+es:</div><div dir=3D"auto">* Allocate pages</div><div dir=3D"auto">* Check =
+that they are mapped properly</div><div dir=3D"auto">* If not, add missing =
+pagetable entries.</div></div></blockquote></div></div><div dir=3D"auto">I =
+made a draft of a new workaround:=C2=A0</div><div dir=3D"auto"><a href=3D"h=
+ttps://github.com/phcoder/GRUB/commit/2205039c48883c1a214c2a2e2f74f3f3e0907=
+505">https://github.com/phcoder/GRUB/commit/2205039c48883c1a214c2a2e2f74f3f=
+3e0907505</a></div><div dir=3D"auto"><br></div><div dir=3D"auto">Testing it=
+ is a problem as original report dates back to 2011 and it&#39;s impossible=
+ to know if any newer system is affected. I guess I&#39;ll have to modify t=
+ianocore to have this bug.</div><div dir=3D"auto"><br></div><div dir=3D"aut=
+o"><br></div><div dir=3D"auto"><div class=3D"gmail_quote gmail_quote_contai=
+ner"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-le=
+ft:1px #ccc solid;padding-left:1ex"><div dir=3D"auto"><div dir=3D"auto"><br=
+></div><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote class=3D"gm=
+ail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-le=
+ft:1ex">
+<br>
+-- <br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Paymon<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer noreferrer" target=
+=3D"_blank">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman=
+/listinfo/grub-devel</a><br>
+</blockquote></div></div></div>
+</blockquote></div></div></div>
+
+--0000000000008c15780632f66d1c--
+
+
+--===============0965550058356713118==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============0965550058356713118==--
+
