@@ -4,63 +4,52 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 5FDFCC369B2
-	for <grub-devel@archiver.kernel.org>; Thu, 17 Apr 2025 15:13:45 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1A353C369C9
+	for <grub-devel@archiver.kernel.org>; Thu, 17 Apr 2025 18:35:26 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1u5QvS-00015f-0A; Thu, 17 Apr 2025 11:13:14 -0400
+	id 1u5U4o-0007sQ-FR; Thu, 17 Apr 2025 14:35:06 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <paymon@encs.concordia.ca>)
- id 1u5QvO-000156-HC
- for grub-devel@gnu.org; Thu, 17 Apr 2025 11:13:10 -0400
-Received: from perseverance.encs.concordia.ca ([132.205.96.94])
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <paymon@encs.concordia.ca>) id 1u5QvM-0001jr-81
- for grub-devel@gnu.org; Thu, 17 Apr 2025 11:13:10 -0400
-X-Scanned-By: MIMEDefang 3.1 on perseverance.encs.concordia.ca at 2025-04-17
- 11:13:04 EDT
-Received: from frostbite.encs.concordia.ca (frostbite.encs.concordia.ca
- [132.205.47.172] port 57472)
- by perseverance.encs.concordia.ca (envelope-from paymon@encs.concordia.ca)
- (8.17.1/8.17.1) with ESMTP id 53HFD4FY006379
- for <grub-devel@gnu.org>; Thu, 17 Apr 2025 11:13:04 -0400
-DKIM-Filter: OpenDKIM Filter v2.11.0 perseverance.encs.concordia.ca
- 53HFD4FY006379
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=encs.concordia.ca;
- s=perseverance-2024; t=1744902784;
- bh=fo+1xBANEn6+s/yIdvrsHZls29k8YZeYOJ2jUL+4C4A=;
- h=Date:From:To:Subject:References:In-Reply-To:From;
- b=Zlc9QrOmzTrqzu09v+aPGXSfKQ30ZgrQaC6KGh6o72+jzW5Aez0aRFOX19yAgmhGb
- ajtqjVALIMYlOgBFTx6X77bbhrNDCip9zrutAPXx/14kdjQ1PgIkZwcPyxrMTwDw8z
- Jt6SjJ9Glt56I9EHNVWsIlvjOrVgt1+8ADDGOF3Q=
-Received: by frostbite.encs.concordia.ca (Postfix, from userid 60092)
- id 3F0352909D5E; Thu, 17 Apr 2025 11:13:04 -0400 (EDT)
-Date: Thu, 17 Apr 2025 11:13:04 -0400
-From: Paymon <paymon@encs.concordia.ca>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] efi/mm: relax memory type request we're asking for from
- allocate_pages()
-Message-ID: <6eovbev6m6mqrouuhu27rxk2rfknwjvtergwuvhpa3fcesnyqp@deg47d3d63na>
-References: <20250416195914.3936384-1-paymon@encs.concordia.ca>
- <CAEaD8JOdCPmcND+uLENgKdRETddkchgUn5rQfPtsWuwYV_xEWQ@mail.gmail.com>
- <7k6z7ibdia6hcb5xckg4hkfxxqfqdeokkxg7vekhcs3ilmbghy@erx5dseo7ift>
- <CAEaD8JPy5v2ARL8QQtiswF98PcO8SvgoPkHs5LdzQLzgbUaHiw@mail.gmail.com>
- <CAEaD8JNr2YX_yW34G-vjEN-G-1_VcefY34N9FAJU=XJtj7z0mw@mail.gmail.com>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1u5U4l-0007ok-Em
+ for grub-devel@gnu.org; Thu, 17 Apr 2025 14:35:03 -0400
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1u5U4j-0008UM-NJ
+ for grub-devel@gnu.org; Thu, 17 Apr 2025 14:35:03 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:41638 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2261973AblDQSe4 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 17 Apr 2025 20:34:56 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 17 Apr 2025 20:34:53 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Eric Sandeen <sandeen@redhat.com>
+Cc: grub-devel@gnu.org, linux-xfs@vger.kernel.org,
+ Anthony Iliopoulos <ailiop@suse.com>,
+ Marta Lewandowska <mlewando@redhat.com>, Jon DeVree <nuxi@vault24.org>
+Subject: Re: [PATCH GRUB] fs/xfs: fix large extent counters incompat feature
+ support
+Message-ID: <20250417183453.75qm4nt6otdktjij@tomti.i.net-space.pl>
+References: <985816b8-35e6-4083-994f-ec9138bd35d2@redhat.com>
+ <0e47cb04-542c-460a-a5b9-e9b0f3ef6c1f@redhat.com>
+ <5c60155e-baa6-4a6c-a872-587397cf677a@redhat.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <CAEaD8JNr2YX_yW34G-vjEN-G-1_VcefY34N9FAJU=XJtj7z0mw@mail.gmail.com>
-Received-SPF: pass client-ip=132.205.96.94;
- envelope-from=paymon@encs.concordia.ca; helo=perseverance.encs.concordia.ca
-X-Spam_score_int: -19
-X-Spam_score: -2.0
-X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_MSPIKE_H3=0.001,
- RCVD_IN_MSPIKE_WL=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <5c60155e-baa6-4a6c-a872-587397cf677a@redhat.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
+ RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -79,14 +68,13 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVGh1LCBBcHIgMTcsIDIwMjUgYXQgMTI6NTc6MTFQTSArMDMwMCwgVmxhZGltaXIgJ3BoY29k
-ZXInIFNlcmJpbmVua28gd3JvdGU6Cj4gSSBtYWRlIGEgZHJhZnQgb2YgYSBuZXcgd29ya2Fyb3Vu
-ZDoKPiBodHRwczovL2dpdGh1Yi5jb20vcGhjb2Rlci9HUlVCL2NvbW1pdC8yMjA1MDM5YzQ4ODgz
-YzFhMjE0YzJhMmUyZjc0ZjNmM2UwOTA3NTA1Cgpkb24ndCBoYXZlIGFjY2VzcyB0byB0aGF0IG1h
-Y2hpbmUgdG9kYXk7IHdpbGwgZ2l2ZSBpdCBhIHRyeSB0b21vcnJvdy4KCmkgbWlnaHQgaGF2ZSBn
-byBhdApbdGhpc10oaHR0cHM6Ly9naXRodWIuY29tL3BoY29kZXIvR1JVQi9jb21taXQvMjIwNTAz
-OWM0ODg4M2MxYTIxNGMyYTJlMmY3NGYzZjNlMDkwNzUwNSNkaWZmLThlMzc0NjJlZjJiYzg1Y2Vh
-ZmJkMjg4YmYxMjRhMDIxN2U5NmFkYjdhMmYwMGIxNDY1YWRiZDYwN2I4YTk2ZTZSNS1SMzcpCgot
-LSAKCiAgICAgICAgICAgICAgIFBheW1vbgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUu
-b3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+T24gVHVlLCBBcHIgMTUsIDIwMjUgYXQgMDg6MDg6MTJQTSAtMDUwMCwgRXJpYyBTYW5kZWVuIHZp
+YSBHcnViLWRldmVsIHdyb3RlOgo+IENhbiBJIGJyaWJlIHNvbWVvbmUgdG8gbWVyZ2UgdGhpcyBm
+aXgsIHBlcmhhcHM/IDspCj4KPiBPbiAzLzI3LzI1IDI6NDggUE0sIEVyaWMgU2FuZGVlbiB3cm90
+ZToKPiA+IEdydWIgZm9sa3MsIHBpbmcgb24gdGhpcz8gSXQgaGFzIDIgcmV2aWV3cyBhbmQgdGVz
+dGluZyBidXQgSSBkb24ndCBzZWUgaXQKPiA+IG1lcmdlZCB5ZXQuCgpIdWghIFRoaXMgc29tZWhv
+dyBmYWxsZW4gdGhyb3VnaCB0aGUgY3JhY2tzLiBTb3JyeSBhYm91dCB0aGF0Li4uCgpSZXZpZXdl
+ZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3JhY2xlLmNvbT4KCkRhbmllbAoKX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBt
+YWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWls
+bWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
