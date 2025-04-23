@@ -4,90 +4,84 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id E4E14C369CB
-	for <grub-devel@archiver.kernel.org>; Wed, 23 Apr 2025 18:29:56 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id A3C98C369CB
+	for <grub-devel@archiver.kernel.org>; Wed, 23 Apr 2025 22:27:55 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1u7eqF-0006I2-0u; Wed, 23 Apr 2025 14:29:03 -0400
+	id 1u7iYo-0003Y6-B4; Wed, 23 Apr 2025 18:27:20 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1u7eqC-0006HJ-Vu
- for grub-devel@gnu.org; Wed, 23 Apr 2025 14:29:01 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1u7eq9-0008JL-22
- for grub-devel@gnu.org; Wed, 23 Apr 2025 14:29:00 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1745432935;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=ucLUlVC3pPiyb8mQPOl65fTd65Ka/g/AFELrwnwwp8s=;
- b=i9atDsLsel3evLa9LY1enV9H9lm31y3lx3/jfJ1GM/1Q70yC5rXpygzvdnQ11Y4Dn15VyY
- VqRB3lMzolEGQsKMPw/hV+IIumXb+ON0c2ALxG4qlk2CWAwW4k9+PmcHviMrq6FtO2wxIn
- RT5LoubHut/sT1UD+DltWEEqdN8uxg0=
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-353-hZIiwAVQOM-acA0J3ZxMBA-1; Wed, 23 Apr 2025 14:28:49 -0400
-X-MC-Unique: hZIiwAVQOM-acA0J3ZxMBA-1
-X-Mimecast-MFC-AGG-ID: hZIiwAVQOM-acA0J3ZxMBA_1745432929
-Received: by mail-qv1-f70.google.com with SMTP id
- 6a1803df08f44-6ed0cc28f7dso4015076d6.0
- for <grub-devel@gnu.org>; Wed, 23 Apr 2025 11:28:49 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1u7iYj-0003WN-C3
+ for grub-devel@gnu.org; Wed, 23 Apr 2025 18:27:14 -0400
+Received: from mail-yw1-x112f.google.com ([2607:f8b0:4864:20::112f])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1u7iYe-0007FE-EH
+ for grub-devel@gnu.org; Wed, 23 Apr 2025 18:27:11 -0400
+Received: by mail-yw1-x112f.google.com with SMTP id
+ 00721157ae682-6fead317874so4393767b3.0
+ for <grub-devel@gnu.org>; Wed, 23 Apr 2025 15:27:07 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20230601.gappssmtp.com; s=20230601; t=1745447227;
+ x=1746052027; darn=gnu.org; 
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=azCQ9atWQLUTZUqdSyh955nx18ukC+vplpsk+uu0q+E=;
+ b=BGHubKywqcFlZrPb+WzodbZ9cUNPFNpVhNiWJma7PPuCnbavr3Q4gWQf1AIYCUO43J
+ Rs1bjQOvjxnaYtGDIx4ZYq+PVkThwlQ8Q3yXHdRVF1Vghn/bu8Gn5u1PX+ZoJXS8NLZE
+ Drpm3REK5S2TC0YTX/ZhkHIStOF2BfRHjNBdUwq5i3Gu2Uh48/25D4oVbG1gKhIUILJX
+ bwYl2Cscx8KubBF7Qf6o/AhkqqQXZvpcHq10zLZhLMpb/wBanopU9M02VzREwTeh7hyF
+ k85fBl44ZbH4nLkRbv68M5iYW+EVfPZu8FjhlYwbznSVSKvFWbkbOJGW1T79Cyq2ryuc
+ 6fzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1745432929; x=1746037729;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=teGrYJsjDdV+n46K4W7DTrXHunqtbsU87Lp2lUukEpY=;
- b=Y72kDGEdyDWlaooPUX1Jm2z2QWSUS6970Cxb0n6f1chW7Wkdcpj/8myzUcj+/k5TkL
- lHM7EaqvV4MEXf1FHlC0psSwzedwhmye8GkcznwGz1P87/b9cKWe9rjJfIg8fTucBluI
- LZVMcpsYkmdx2guTyr8wAwY3lMlmDFm8qWRHnw/JZKMIzO8NH/s0zaPuuBbhgFJ3D2mP
- PtFaixtFwvSfBNipyAEm9+ZEgZGd4GIBhYGDeZ4gRqe7mh0vHYpdjH/WqiBzWQ34GlXz
- uMdWn5mdAgSp0TsXUF6GyqBeMhrjBs4dCv0WbVispM6m2fDrseazpMHBbeq47DJ2d33E
- 8SMw==
-X-Gm-Message-State: AOJu0YwO/hTm5P1H+PmuLWeDjzYLY48XiP9lDAr+OIRppJIt2NnGjH0Q
- HwDvmYh/M/hiPSVODboTOfuTemeRoqeYscA49RaFkEsR6tqIlL5MY/3iJNUZ7PWOypnvF/tXPy3
- 8scwfRsqpg7Zk82h9DDNtl8CTfJjtKug2sCQimgzytt5mScgqs0Fzj7sql//qODJvZ9whd316bE
- zbBefFb8hXuH2/XloXQkkd1olXg7jCvQe9WA==
-X-Gm-Gg: ASbGncuoTvmEfdXMuzKT5Q80oMD2PBa7KAG/Di26OhaaQlzovd5r3UyHVzud6l3oDM0
- ioRS+yRgP2BWSoQZ/vrdMO1a/LapwekI/x3vyOPP6Qy4YlB+UHcxlm5ktzXfUGWRWIn8iUPq+Vo
- UgUL03Fa2lpNxlVMYBe79IvT2b
-X-Received: by 2002:a05:6214:1c8e:b0:6f2:a4cf:5fd9 with SMTP id
- 6a1803df08f44-6f2c46b075bmr323987376d6.45.1745432929021; 
- Wed, 23 Apr 2025 11:28:49 -0700 (PDT)
-X-Google-Smtp-Source: AGHT+IGPLhGzHM2gQrfwZmuzurKPqh1vUogNSPaDT+lO7c3Fn+Hxailp4KtWA6ee5D+/fpAexsX2uFWuXaUe8McObRU=
-X-Received: by 2002:a05:6214:1c8e:b0:6f2:a4cf:5fd9 with SMTP id
- 6a1803df08f44-6f2c46b075bmr323987086d6.45.1745432928580; Wed, 23 Apr 2025
- 11:28:48 -0700 (PDT)
+ d=1e100.net; s=20230601; t=1745447227; x=1746052027;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=azCQ9atWQLUTZUqdSyh955nx18ukC+vplpsk+uu0q+E=;
+ b=rHvo+Wv6QEnZrcxMjTl7Ibcry1It5MC3zo3E15EBjHXnckcSRmpNDdWOWpqUwKl2Ww
+ EmcDNYTgZKvBjvLhklawQxFJhk6nYZ8w4r/cJqOTMDu4kxtgRk+aoPnBtXRzvHD3bhfw
+ uo+Q1nW34qbCJUTi5PPWrZWMMM4IS45kVl/QMI0R1ytd82LHwjFhZhDGBiVCxF2lPdlv
+ i/AuAb9r/XPqd+0fFqcsNm0g682SjQEQxJh4AbKKgvw9uLGaeW8JsoBNU6mZdSmK21cG
+ xs+J+wCwA/roUiVb/iHB/v5tLnRuXltcUx+t/l7vpglvUgNw+Lofboj2vc4aJGpbzFyz
+ xdCw==
+X-Gm-Message-State: AOJu0YwFr0BcWvHawWnNIFrlys2fNsgjERj20H402AiZ50uYUrPNWZa1
+ y6oU8+FkFP6l8STeYNtEVJfEBHIdW+SwRJ2KUqRLkVPj+h6WmMC+wqZOOlQ31Rgx9/zCT9pcSd8
+ =
+X-Gm-Gg: ASbGnctEVQaPaXjAnP3jEUvNAnku1jhsCMsu4WEWxLXgydqL5Of8QoVvBFwR21U7gvW
+ +jkOPzRuGWO/K2GWOo74V/GT7LKHPNzWWzxNnDSObMq3LScEshJkGdCm7ogq16kt5dVvdJ23M1+
+ Zsn3BY5eBVQUpTbHQyC5gxzVf86MtyFKNFxC/JYlufcADDtzEUOrIxkJRw7/IXmy8NHBMKh+bSn
+ EO23EVz4ElwYZLYd6y5q267cP0jhsxugIYxMsquchADCJ3+NuudRLhAXkNJQ4544B/YlQFR29Gx
+ 91CyvzazCHWI9c7hKBiOQ/MjOFhNKNvk5zKm4NXjPlh1ip9dVqlRPvjSjoNe
+X-Google-Smtp-Source: AGHT+IFbViVNf2RKU0Z6ixH2/PKF+7PeDvmblrYR44u4G5ngUcHnfq8zHVEmASivNVnpwyiA4VNjdw==
+X-Received: by 2002:a05:690c:6b81:b0:703:d7a6:6267 with SMTP id
+ 00721157ae682-7083ec87e53mr8570237b3.21.1745447226860; 
+ Wed, 23 Apr 2025 15:27:06 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([199.58.83.12])
+ by smtp.gmail.com with ESMTPSA id
+ 00721157ae682-70841aec4c6sm14847b3.102.2025.04.23.15.27.05
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 23 Apr 2025 15:27:06 -0700 (PDT)
+Date: Wed, 23 Apr 2025 17:27:00 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Vladimir Serbinenko <phcoder@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Disable gfxterm_menu and cmdline_cat tests
+Message-ID: <20250423172700.1873a1af@crass-HP-ZBook-15-G2>
+In-Reply-To: <20250408185150.3523786-1-phcoder@gmail.com>
+References: <20250408185150.3523786-1-phcoder@gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.41; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-References: <20250411220105.311277-1-lsandova@redhat.com>
- <CAEaD8JOm542Uf=XsZsgN2YabL2nD+i3CHoDpgaBCeKZ7m-O6Lg@mail.gmail.com>
- <CACF7NTggHOuqC-35UaQvUQU6PdZ3qY6w6+uVd3ofdJ0Xhh6S2A@mail.gmail.com>
- <CAEaD8JNqSA2N_QsjCL43huPd3LuAX8JMUsGbBRjLCqNBXgt-KA@mail.gmail.com>
-In-Reply-To: <CAEaD8JNqSA2N_QsjCL43huPd3LuAX8JMUsGbBRjLCqNBXgt-KA@mail.gmail.com>
-Date: Wed, 23 Apr 2025 12:28:37 -0600
-X-Gm-Features: ATxdqUH160gO8TkaRYBFnwivjfqn1aAPGw5xvOaTz_n5EOMdOiG38qZEItNHCIU
-Message-ID: <CACF7NTj=ryK4+rztSx44qgrX2+T8hJ-DhmGJDqPFy2KN4Pq+1g@mail.gmail.com>
-Subject: Re: [PATCH 1/2] Include function name on debug traces
-To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 6-RgVDf51Jj18pSIYl_3WxHABCp2_M20vgyS6bTlX7k_1745432929
-X-Mimecast-Originator: redhat.com
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=lsandova@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -23
-X-Spam_score: -2.4
-X-Spam_bar: --
-X-Spam_report: (-2.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.294,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H5=0.001,
- RCVD_IN_MSPIKE_WL=0.001, RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001,
- RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::112f;
+ envelope-from=development@efficientek.com; helo=mail-yw1-x112f.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -101,336 +95,217 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Leo Sandoval via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Leo Sandoval <lsandova@redhat.com>,
- The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============3461946500426548107=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============3461946500426548107==
-Content-Type: multipart/alternative; boundary="000000000000b0108906337645a0"
-
---000000000000b0108906337645a0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Wed, Apr 23, 2025 at 10:30=E2=80=AFAM Vladimir 'phcoder' Serbinenko <
-phcoder@gmail.com> wrote:
-
->
->
-> Le mer. 23 avr. 2025, 01:39, Leo Sandoval <lsandova@redhat.com> a =C3=A9c=
-rit :
->
->>
->>
->> On Tue, Apr 15, 2025 at 9:28=E2=80=AFAM Vladimir 'phcoder' Serbinenko <
->> phcoder@gmail.com> wrote:
->>
->>> What is the code size increase on i386-pc? Did you test it? This is
->>> likely to result in a big one
->>>
->>
->> I did not test the binary size impact but  du'ing does not show
->> much degradation (around 24kb increase) on my fedora box
->>
->
-> The size of modules is mostly irrelevant. What matters are the core sizes=
-.
-> ./grub-mkimage -O i386-pc -p /boot/grub -o core.img biosdisk part_msdos
-> ext2
-> Resulting core has to be under 31K for all the filesystems (replace ext2
-> with different FS) except btrfs and zfs
->
-
-Thanks for the pointers. These are the sizes then
-
--rw-r--r--. 1 root root 34K Apr 23 20:19 core-no-function-name.img
--rw-r--r--. 1 root root 35K Apr 23 20:20 core-with-function-name.img <---
-
-(or in bytes
-
--rw-r--r--. 1 root root 34524 Apr 23 20:19 core-no-function-name.img
--rw-r--r--. 1 root root 34870 Apr 23 20:20 core-with-function-name.img
-)
-
-so, in both cases img files are both > 31K, so is there something am I
-missing?
-
-I used the command you suggested, same params.
-
-
->> before patch
->>
->> # du  /boot/grub2/
->> 3404 /boot/grub2/i386-pc
->> 5484 /boot/grub2/locale
->> 2344 /boot/grub2/fonts
->> 11252 /boot/grub2/
->>
->> with patch
->>
->> # du  /boot/grub2/
->> 3428 /boot/grub2/i386-pc
->> 5484 /boot/grub2/locale
->> 2344 /boot/grub2/fonts
->> 11276 /boot/grub2/
->>
->>
->>
->>
->>>
->>> Regards
->>> Vladimir 'phcoder' Serbinenko
->>>
->>> Le sam. 12 avr. 2025, 01:03, Leo Sandoval via Grub-devel <
->>> grub-devel@gnu.org> a =C3=A9crit :
->>>
->>>> Together with the line number, the debug trace with the function name
->>>> provides a bit more context and could be useful when inspecting log.
->>>>
->>>> Signed-off-by: Leo Sandoval <lsandova@redhat.com>
->>>> ---
->>>>  grub-core/kern/misc.c | 4 ++--
->>>>  include/grub/misc.h   | 5 +++--
->>>>  2 files changed, 5 insertions(+), 4 deletions(-)
->>>>
->>>> diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
->>>> index 2b79223935..90c71d7cea 100644
->>>> --- a/grub-core/kern/misc.c
->>>> +++ b/grub-core/kern/misc.c
->>>> @@ -231,14 +231,14 @@ grub_debug_enabled (const char * condition)
->>>>  }
->>>>
->>>>  void
->>>> -grub_real_dprintf (const char *file, const int line, const char
->>>> *condition,
->>>> +grub_real_dprintf (const char *file, const char *function, const int
->>>> line, const char *condition,
->>>>                    const char *fmt, ...)
->>>>  {
->>>>    va_list args;
->>>>
->>>>    if (grub_debug_enabled (condition))
->>>>      {
->>>> -      grub_printf ("%s:%d:%s: ", file, line, condition);
->>>> +      grub_printf ("%s:%s:%d:%s: ", file, function, line, condition);
->>>>        va_start (args, fmt);
->>>>        grub_vprintf (fmt, args);
->>>>        va_end (args);
->>>> diff --git a/include/grub/misc.h b/include/grub/misc.h
->>>> index e087e7b3e8..881af5ca98 100644
->>>> --- a/include/grub/misc.h
->>>> +++ b/include/grub/misc.h
->>>> @@ -35,7 +35,7 @@
->>>>  #define ARRAY_SIZE(array) (sizeof (array) / sizeof (array[0]))
->>>>  #define COMPILE_TIME_ASSERT(cond) switch (0) { case 1: case !(cond): =
-;
->>>> }
->>>>
->>>> -#define grub_dprintf(condition, ...) grub_real_dprintf(GRUB_FILE,
->>>> __LINE__, condition, __VA_ARGS__)
->>>> +#define grub_dprintf(condition, ...) grub_real_dprintf(GRUB_FILE,
->>>> __FUNCTION__, __LINE__, condition, __VA_ARGS__)
->>>>
->>>>  void *EXPORT_FUNC(grub_memmove) (void *dest, const void *src,
->>>> grub_size_t n);
->>>>  char *EXPORT_FUNC(grub_strcpy) (char *dest, const char *src);
->>>> @@ -410,9 +410,10 @@ grub_puts (const char *s)
->>>>  int EXPORT_FUNC(grub_puts_) (const char *s);
->>>>  int EXPORT_FUNC(grub_debug_enabled) (const char *condition);
->>>>  void EXPORT_FUNC(grub_real_dprintf) (const char *file,
->>>> +                                     const int function,
->>>>                                       const int line,
->>>>                                       const char *condition,
->>>> -                                     const char *fmt, ...)
->>>> __attribute__ ((format (GNU_PRINTF, 4, 5)));
->>>> +                                     const char *fmt, ...)
->>>> __attribute__ ((format (GNU_PRINTF, 5, 6)));
->>>>  int EXPORT_FUNC(grub_printf) (const char *fmt, ...) __attribute__
->>>> ((format (GNU_PRINTF, 1, 2)));
->>>>  int EXPORT_FUNC(grub_printf_) (const char *fmt, ...) __attribute__
->>>> ((format (GNU_PRINTF, 1, 2)));
->>>>  int EXPORT_FUNC(grub_vprintf) (const char *fmt, va_list args);
->>>> --
->>>> 2.48.1
->>>>
->>>>
->>>> _______________________________________________
->>>> Grub-devel mailing list
->>>> Grub-devel@gnu.org
->>>> https://lists.gnu.org/mailman/listinfo/grub-devel
->>>>
->>>
-
---000000000000b0108906337645a0
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
-mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Wed, Apr 23,=
- 2025 at 10:30=E2=80=AFAM Vladimir &#39;phcoder&#39; Serbinenko &lt;<a href=
-=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt; wrote:<br></div><bl=
-ockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-lef=
-t:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"auto"><div><div>=
-<br></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_at=
-tr">Le mer. 23 avr. 2025, 01:39, Leo Sandoval &lt;<a href=3D"mailto:lsandov=
-a@redhat.com" target=3D"_blank">lsandova@redhat.com</a>&gt; a =C3=A9crit=C2=
-=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px=
- 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D=
-"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote"><div dir=3D=
-"ltr" class=3D"gmail_attr">On Tue, Apr 15, 2025 at 9:28=E2=80=AFAM Vladimir=
- &#39;phcoder&#39; Serbinenko &lt;<a href=3D"mailto:phcoder@gmail.com" rel=
-=3D"noreferrer" target=3D"_blank">phcoder@gmail.com</a>&gt; wrote:<br></div=
-><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border=
--left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"auto"><div>W=
-hat is the code size increase on i386-pc? Did you test it? This is likely t=
-o result in a big one</div></div></blockquote><div><br></div><div>I did not=
- test the binary size impact but=C2=A0 du&#39;ing does not show much=C2=A0d=
-egradation (around 24kb increase) on my fedora box</div></div></div></block=
-quote></div></div><div dir=3D"auto"><br></div><div dir=3D"auto">The size of=
- modules is mostly irrelevant. What matters are the core sizes.</div><div d=
-ir=3D"auto">./grub-mkimage -O i386-pc -p /boot/grub -o core.img biosdisk pa=
-rt_msdos ext2=C2=A0</div><div dir=3D"auto">Resulting core has to be under 3=
-1K for all the filesystems (replace ext2 with different FS) except btrfs an=
-d zfs</div></div></blockquote><div><br></div><div>Thanks for the pointers. =
-These are the sizes then</div><div><br></div><div>-rw-r--r--. 1 root root 3=
-4K Apr 23 20:19 core-no-function-name.img<br>-rw-r--r--. 1 root root 35K Ap=
-r 23 20:20 core-with-function-name.img &lt;---=C2=A0</div><div><br></div><d=
-iv>(or in bytes</div><div><br></div><div>-rw-r--r--. 1 root root 34524 Apr =
-23 20:19 core-no-function-name.img<br>-rw-r--r--. 1 root root 34870 Apr 23 =
-20:20 core-with-function-name.img<br></div><div>)</div><div>=C2=A0</div><di=
-v>so, in both cases img files are both &gt; 31K, so is there something am I=
- missing?</div><div><br></div><div>I used the command you suggested, same p=
-arams.</div><div><br></div><blockquote class=3D"gmail_quote" style=3D"margi=
-n:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex=
-"><div dir=3D"auto"><div dir=3D"auto"><div class=3D"gmail_quote"><blockquot=
-e class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px s=
-olid rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr"><div class=3D"gmai=
-l_quote"><div><br></div><div>before patch<br><br># du =C2=A0/boot/grub2/<br=
->3404=09/boot/grub2/i386-pc<br>5484=09/boot/grub2/locale<br>2344=09/boot/gr=
-ub2/fonts<br>11252=09/boot/grub2/<br><br>with patch<br><br># du =C2=A0/boot=
-/grub2/<br>3428=09/boot/grub2/i386-pc<br>5484=09/boot/grub2/locale<br>2344=
-=09/boot/grub2/fonts<br>11276=09/boot/grub2/<br></div><div><br></div><div><=
-br></div><div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin=
-:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"=
-><div dir=3D"auto"><div><br></div><div>Regards<br>Vladimir &#39;phcoder&#39=
-; Serbinenko<br></div></div><br><div class=3D"gmail_quote"><div dir=3D"ltr"=
- class=3D"gmail_attr">Le sam. 12 avr. 2025, 01:03, Leo Sandoval via Grub-de=
-vel &lt;<a href=3D"mailto:grub-devel@gnu.org" rel=3D"noreferrer" target=3D"=
-_blank">grub-devel@gnu.org</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote=
- class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px so=
-lid rgb(204,204,204);padding-left:1ex">Together with the line number, the d=
-ebug trace with the function name<br>
-provides a bit more context and could be useful when inspecting log.<br>
-<br>
-Signed-off-by: Leo Sandoval &lt;<a href=3D"mailto:lsandova@redhat.com" rel=
-=3D"noreferrer noreferrer" target=3D"_blank">lsandova@redhat.com</a>&gt;<br=
->
----<br>
-=C2=A0grub-core/kern/misc.c | 4 ++--<br>
-=C2=A0include/grub/misc.h=C2=A0 =C2=A0| 5 +++--<br>
-=C2=A02 files changed, 5 insertions(+), 4 deletions(-)<br>
-<br>
-diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c<br>
-index 2b79223935..90c71d7cea 100644<br>
---- a/grub-core/kern/misc.c<br>
-+++ b/grub-core/kern/misc.c<br>
-@@ -231,14 +231,14 @@ grub_debug_enabled (const char * condition)<br>
-=C2=A0}<br>
-<br>
-=C2=A0void<br>
--grub_real_dprintf (const char *file, const int line, const char *condition=
-,<br>
-+grub_real_dprintf (const char *file, const char *function, const int line,=
- const char *condition,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0const =
-char *fmt, ...)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0va_list args;<br>
-<br>
-=C2=A0 =C2=A0if (grub_debug_enabled (condition))<br>
-=C2=A0 =C2=A0 =C2=A0{<br>
--=C2=A0 =C2=A0 =C2=A0 grub_printf (&quot;%s:%d:%s: &quot;, file, line, cond=
-ition);<br>
-+=C2=A0 =C2=A0 =C2=A0 grub_printf (&quot;%s:%s:%d:%s: &quot;, file, functio=
-n, line, condition);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0va_start (args, fmt);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_vprintf (fmt, args);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0va_end (args);<br>
-diff --git a/include/grub/misc.h b/include/grub/misc.h<br>
-index e087e7b3e8..881af5ca98 100644<br>
---- a/include/grub/misc.h<br>
-+++ b/include/grub/misc.h<br>
-@@ -35,7 +35,7 @@<br>
-=C2=A0#define ARRAY_SIZE(array) (sizeof (array) / sizeof (array[0]))<br>
-=C2=A0#define COMPILE_TIME_ASSERT(cond) switch (0) { case 1: case !(cond): =
-; }<br>
-<br>
--#define grub_dprintf(condition, ...) grub_real_dprintf(GRUB_FILE, __LINE__=
-, condition, __VA_ARGS__)<br>
-+#define grub_dprintf(condition, ...) grub_real_dprintf(GRUB_FILE, __FUNCTI=
-ON__, __LINE__, condition, __VA_ARGS__)<br>
-<br>
-=C2=A0void *EXPORT_FUNC(grub_memmove) (void *dest, const void *src, grub_si=
-ze_t n);<br>
-=C2=A0char *EXPORT_FUNC(grub_strcpy) (char *dest, const char *src);<br>
-@@ -410,9 +410,10 @@ grub_puts (const char *s)<br>
-=C2=A0int EXPORT_FUNC(grub_puts_) (const char *s);<br>
-=C2=A0int EXPORT_FUNC(grub_debug_enabled) (const char *condition);<br>
-=C2=A0void EXPORT_FUNC(grub_real_dprintf) (const char *file,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0const int functi=
-on,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 const int line,=
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 const char *con=
-dition,<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0const char *fmt,=
- ...) __attribute__ ((format (GNU_PRINTF, 4, 5)));<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0const char *fmt,=
- ...) __attribute__ ((format (GNU_PRINTF, 5, 6)));<br>
-=C2=A0int EXPORT_FUNC(grub_printf) (const char *fmt, ...) __attribute__ ((f=
-ormat (GNU_PRINTF, 1, 2)));<br>
-=C2=A0int EXPORT_FUNC(grub_printf_) (const char *fmt, ...) __attribute__ ((=
-format (GNU_PRINTF, 1, 2)));<br>
-=C2=A0int EXPORT_FUNC(grub_vprintf) (const char *fmt, va_list args);<br>
--- <br>
-2.48.1<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer noreferrer" target=
-=3D"_blank">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman=
-/listinfo/grub-devel</a><br>
-</blockquote></div>
-</blockquote></div></div>
-</blockquote></div></div></div>
-</blockquote></div></div>
-
---000000000000b0108906337645a0--
-
-
-
---===============3461946500426548107==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============3461946500426548107==--
-
-
+T24gVHVlLCAgOCBBcHIgMjAyNSAxODo1MTozOCArMDAwMApWbGFkaW1pciBTZXJiaW5lbmtvIDxw
+aGNvZGVyQGdtYWlsLmNvbT4gd3JvdGU6Cgo+IFRob3NlIHRlc3RzIGZhaWwgZGVwZW5kaW5nIG9u
+IHRoZSB2ZXJzaW9uIG9mIHVuaWZvbnQuIEFzIHdlIGRvbid0IGRpc3RyaWJ1dGUKPiBvdXIgb3du
+IHVuaWZvbnQgaXQgZmFpbHMgZm9yIG1vc3QgdXNlcnMuIERpc2FibGUgdGhlbSBzbyB0aGF0IHRo
+ZXkgZG9uJ3QgbWFzawo+IHJlYWwgZmFpbHVyZXMuIFRoZXkgY2FuIGJlIHJlaW5zdGF0ZWQgb25j
+ZSB3ZSBzb2x2ZSB1bmlmb250IHByb2JsZW0KPiAKPiBTaWduZWQtb2ZmLWJ5OiBWbGFkaW1pciBT
+ZXJiaW5lbmtvIDxwaGNvZGVyQGdtYWlsLmNvbT4KPiAtLS0KPiAgZ3J1Yi1jb3JlL01ha2VmaWxl
+LmNvcmUuZGVmICAgICAgICB8ICAxMCAtLQo+ICBncnViLWNvcmUvdGVzdHMvY21kbGluZV9jYXRf
+dGVzdC5jIHwgMTI1IC0tLS0tLS0tLS0tLS0tLS0tLS0tCj4gIGdydWItY29yZS90ZXN0cy9nZnh0
+ZXJtX21lbnUuYyAgICAgfCAxODAgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KPiAgMyBm
+aWxlcyBjaGFuZ2VkLCAzMTUgZGVsZXRpb25zKC0pCj4gIGRlbGV0ZSBtb2RlIDEwMDY0NCBncnVi
+LWNvcmUvdGVzdHMvY21kbGluZV9jYXRfdGVzdC5jCj4gIGRlbGV0ZSBtb2RlIDEwMDY0NCBncnVi
+LWNvcmUvdGVzdHMvZ2Z4dGVybV9tZW51LmMKPiAKPiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL01h
+a2VmaWxlLmNvcmUuZGVmIGIvZ3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVmCj4gaW5kZXggNTZl
+NDA3Mzc2Li45MWM3ZTFhOGEgMTAwNjQ0Cj4gLS0tIGEvZ3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUu
+ZGVmCj4gKysrIGIvZ3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVmCj4gQEAgLTIyNjksMTYgKzIy
+NjksNiBAQCBtb2R1bGUgPSB7Cj4gICAgY29tbW9uID0gdGVzdHMvdmlkZW90ZXN0X2NoZWNrc3Vt
+LmM7Cj4gIH07Cj4gIAo+IC1tb2R1bGUgPSB7Cj4gLSAgbmFtZSA9IGdmeHRlcm1fbWVudTsKPiAt
+ICBjb21tb24gPSB0ZXN0cy9nZnh0ZXJtX21lbnUuYzsKPiAtfTsKPiAtCj4gLW1vZHVsZSA9IHsK
+PiAtICBuYW1lID0gY21kbGluZV9jYXRfdGVzdDsKPiAtICBjb21tb24gPSB0ZXN0cy9jbWRsaW5l
+X2NhdF90ZXN0LmM7Cj4gLX07CgpIb3cgYWJvdXQgd2UganVzdCBjb21tZW50IHRoZXNlIGxpbmVz
+IGFuZCBhZGQgdGhlIGNvbW1pdCBtZXNzYWdlIGFzIGEKY29tbWVudC4gVGhpcyBtYWtlcyBpdCB2
+ZXJ5IGVhc3kgdG8gcmUtZW5hYmxlIHRoZSB0ZXN0cyBpZiBkZXNpcmVkIGFuZAplYXNpZXIgZm9y
+IHRob3NlIHVuYXdhcmUgdG8gcmVjb2duaXplIHRoYXQgdGhlIHRlc3RzIGV2ZW4gZXhpc3QuIFRo
+aXMKd291bGQgaW1wbHkgbm90IGRlbGV0aW5nIHRoZSBmaWxlcyBlaXRoZXIuCgpHbGVubgoKPiAt
+Cj4gIG1vZHVsZSA9IHsKPiAgICBuYW1lID0gYml0bWFwOwo+ICAgIGNvbW1vbiA9IHZpZGVvL2Jp
+dG1hcC5jOwo+IGRpZmYgLS1naXQgYS9ncnViLWNvcmUvdGVzdHMvY21kbGluZV9jYXRfdGVzdC5j
+IGIvZ3J1Yi1jb3JlL3Rlc3RzL2NtZGxpbmVfY2F0X3Rlc3QuYwo+IGRlbGV0ZWQgZmlsZSBtb2Rl
+IDEwMDY0NAo+IGluZGV4IDQ3NDhkMWJiMC4uMDAwMDAwMDAwCj4gLS0tIGEvZ3J1Yi1jb3JlL3Rl
+c3RzL2NtZGxpbmVfY2F0X3Rlc3QuYwo+ICsrKyAvZGV2L251bGwKPiBAQCAtMSwxMjUgKzAsMCBA
+QAo+IC0vKgo+IC0gKiAgR1JVQiAgLS0gIEdSYW5kIFVuaWZpZWQgQm9vdGxvYWRlcgo+IC0gKiAg
+Q29weXJpZ2h0IChDKSAyMDEzIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgSW5jLgo+IC0gKgo+
+IC0gKiAgR1JVQiBpcyBmcmVlIHNvZnR3YXJlOiB5b3UgY2FuIHJlZGlzdHJpYnV0ZSBpdCBhbmQv
+b3IgbW9kaWZ5Cj4gLSAqICBpdCB1bmRlciB0aGUgdGVybXMgb2YgdGhlIEdOVSBHZW5lcmFsIFB1
+YmxpYyBMaWNlbnNlIGFzIHB1Ymxpc2hlZCBieQo+IC0gKiAgdGhlIEZyZWUgU29mdHdhcmUgRm91
+bmRhdGlvbiwgZWl0aGVyIHZlcnNpb24gMyBvZiB0aGUgTGljZW5zZSwgb3IKPiAtICogIChhdCB5
+b3VyIG9wdGlvbikgYW55IGxhdGVyIHZlcnNpb24uCj4gLSAqCj4gLSAqICBHUlVCIGlzIGRpc3Ry
+aWJ1dGVkIGluIHRoZSBob3BlIHRoYXQgaXQgd2lsbCBiZSB1c2VmdWwsCj4gLSAqICBidXQgV0lU
+SE9VVCBBTlkgV0FSUkFOVFk7IHdpdGhvdXQgZXZlbiB0aGUgaW1wbGllZCB3YXJyYW50eSBvZgo+
+IC0gKiAgTUVSQ0hBTlRBQklMSVRZIG9yIEZJVE5FU1MgRk9SIEEgUEFSVElDVUxBUiBQVVJQT1NF
+LiAgU2VlIHRoZQo+IC0gKiAgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgZm9yIG1vcmUgZGV0
+YWlscy4KPiAtICoKPiAtICogIFlvdSBzaG91bGQgaGF2ZSByZWNlaXZlZCBhIGNvcHkgb2YgdGhl
+IEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlCj4gLSAqICBhbG9uZyB3aXRoIEdSVUIuICBJZiBu
+b3QsIHNlZSA8aHR0cDovL3d3dy5nbnUub3JnL2xpY2Vuc2VzLz4uCj4gLSAqLwo+IC0KPiAtLyog
+QWxsIHRlc3RzIG5lZWQgdG8gaW5jbHVkZSB0ZXN0LmggZm9yIEdSVUIgdGVzdGluZyBmcmFtZXdv
+cmsuICAqLwo+IC0jaW5jbHVkZSA8Z3J1Yi90ZXN0Lmg+Cj4gLSNpbmNsdWRlIDxncnViL2RsLmg+
+Cj4gLSNpbmNsdWRlIDxncnViL3ZpZGVvLmg+Cj4gLSNpbmNsdWRlIDxncnViL3ZpZGVvX2ZiLmg+
+Cj4gLSNpbmNsdWRlIDxncnViL2NvbW1hbmQuaD4KPiAtI2luY2x1ZGUgPGdydWIvZm9udC5oPgo+
+IC0jaW5jbHVkZSA8Z3J1Yi9wcm9jZnMuaD4KPiAtI2luY2x1ZGUgPGdydWIvZW52Lmg+Cj4gLSNp
+bmNsdWRlIDxncnViL25vcm1hbC5oPgo+IC0jaW5jbHVkZSA8Z3J1Yi90aW1lLmg+Cj4gLQo+IC1H
+UlVCX01PRF9MSUNFTlNFICgiR1BMdjMrIik7Cj4gLQo+IC0KPiAtc3RhdGljIGNvbnN0IGNoYXIg
+dGVzdGZpbGVbXSA9Cj4gLSAgLyogQ2hpbmVzZSAmIFVURi04IHRlc3QgZnJvbSBDYXJib24gSmlh
+by4gKi8KPiAtICAi5LuO56Gs55uY55qE56ys5LiA5Li75YiG5Yy65ZCv5YqoXG4iCj4gLSAgIlRo
+ZSBxdWljayBicm93biBmb3gganVtcGVkIG92ZXIgdGhlIGxhenkgZG9nLlxuIgo+IC0gIC8qIENo
+YXJhY3RlcnMgdXNlZDoKPiAtICAgICBDb2RlIHBvaW50ICBEZXNjcmlwdGlvbiAgICAgICAgICAg
+ICAgICAgICAgVVRGLTggZW5jb2RpbmcKPiAtICAgICAtLS0tLS0tLS0tLSAtLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0tLS0tLS0gLS0tLS0tLS0tLS0tLS0KPiAtICAgICBVKzI2M0EgICAgICB1bmZp
+bGxlZCBzbWlsZXkgZmFjZSAgICAgICAgICAgRTIgOTggQkEKPiAtICAgICBVKzAwQTEgICAgICBp
+bnZlcnRlZCBleGNsYW1hdGlvbiBwb2ludCAgICAgQzIgQTEKPiAtICAgICBVKzAwQTMgICAgICBC
+cml0aXNoIHBvdW5kIGN1cnJlbmN5IHN5bWJvbCAgQzIgQTMKPiAtICAgICBVKzAzQzQgICAgICBH
+cmVlayB0YXUgICAgICAgICAgICAgICAgICAgICAgQ0YgODQKPiAtICAgICBVKzAwRTQgICAgICBs
+b3dlcmNhc2UgbGV0dGVyIGEgd2l0aCB1bWxhdXQgQzMgQTQKPiAtICAgICBVKzIxMjQgICAgICBz
+ZXQgJ1onIHN5bWJvbCAoaW50ZWdlcnMpICAgICAgRTIgODQgQTQKPiAtICAgICBVKzIyODYgICAg
+ICBzdWJzZXQgc3ltYm9sICAgICAgICAgICAgICAgICAgRTIgOEEgODYKPiAtICAgICBVKzIxMUQg
+ICAgICBzZXQgJ1InIHN5bWJvbCAocmVhbCBudW1iZXJzKSAgRTIgODQgOUQgICovCj4gLSAgIlVu
+aWNvZGUgdGVzdDogaGFwcHlceEUyXHg5OFx4QkEgXHhDMlx4QTMgNS4wMCIKPiAtICAiIFx4QzJc
+eEExXHhDRlx4ODRceEMzXHhBNHUhICIKPiAtICAiIFx4RTJceDg0XHhBNFx4RTJceDhBXHg4Nlx4
+RTJceDg0XHg5RFxuIgo+IC0gIC8qIFRlc3QgaGFuZGxpbmcgb2YgYmFkIChub24tVVRGOCkgc2Vx
+dWVuY2VzKi8KPiAtICAiXHg5OUhlbGxvXHhjMkhlbGxvXHhjMVx4ODFIZWxsb1xuIjsKPiAtOwo+
+IC0KPiAtc3RhdGljIGNoYXIgKgo+IC1nZXRfdGVzdF90eHQgKGdydWJfc2l6ZV90ICpzeikKPiAt
+ewo+IC0gICpzeiA9IGdydWJfc3RybGVuICh0ZXN0ZmlsZSk7Cj4gLSAgcmV0dXJuIGdydWJfc3Ry
+ZHVwICh0ZXN0ZmlsZSk7Cj4gLX0KPiAtCj4gLXN0cnVjdCBncnViX3Byb2Nmc19lbnRyeSB0ZXN0
+X3R4dCA9Cj4gLXsKPiAtICAubmFtZSA9ICJ0ZXN0LnR4dCIsCj4gLSAgLmdldF9jb250ZW50cyA9
+IGdldF90ZXN0X3R4dAo+IC19Owo+IC0KPiAtI2RlZmluZSBGT05UX05BTUUgIlVua25vd24gUmVn
+dWxhciAxNiIKPiAtCj4gLS8qIEZ1bmN0aW9uYWwgdGVzdCBtYWluIG1ldGhvZC4gICovCj4gLXN0
+YXRpYyB2b2lkCj4gLWNtZGxpbmVfY2F0X3Rlc3QgKHZvaWQpCj4gLXsKPiAtICB1bnNpZ25lZCBp
+Owo+IC0gIGdydWJfZm9udF90IGZvbnQ7Cj4gLQo+IC0gIGdydWJfZGxfbG9hZCAoImdmeHRlcm0i
+KTsKPiAtICBncnViX2Vycm5vID0gR1JVQl9FUlJfTk9ORTsKPiAtCj4gLSAgZm9udCA9IGdydWJf
+Zm9udF9nZXQgKEZPTlRfTkFNRSk7Cj4gLSAgaWYgKGZvbnQgJiYgZ3J1Yl9zdHJjbXAgKGZvbnQt
+Pm5hbWUsIEZPTlRfTkFNRSkgIT0gMCkKPiAtICAgIGZvbnQgPSAwOwo+IC0gIGlmICghZm9udCkK
+PiAtICAgIGZvbnQgPSBncnViX2ZvbnRfbG9hZCAoInVuaWNvZGUiKTsKPiAtCj4gLSAgaWYgKCFm
+b250KQo+IC0gICAgewo+IC0gICAgICBncnViX3Rlc3RfYXNzZXJ0ICgwLCAidW5pY29kZSBmb250
+IG5vdCBmb3VuZDogJXMiLCBncnViX2Vycm1zZyk7Cj4gLSAgICAgIHJldHVybjsKPiAtICAgIH0K
+PiAtCj4gLSAgZ3J1Yl9wcm9jZnNfcmVnaXN0ZXIgKCJ0ZXN0LnR4dCIsICZ0ZXN0X3R4dCk7Cj4g
+LQo+IC0gIGZvciAoaSA9IDA7IGkgPCBHUlVCX1RFU1RfVklERU9fU01BTExfTl9NT0RFUzsgaSsr
+KQo+IC0gICAgewo+IC0gICAgICBncnViX3ZpZGVvX2NhcHR1cmVfc3RhcnQgKCZncnViX3Rlc3Rf
+dmlkZW9fbW9kZXNbaV0sCj4gLQkJCQlncnViX3ZpZGVvX2Zic3RkX2NvbG9ycywKPiAtCQkJCWdy
+dWJfdGVzdF92aWRlb19tb2Rlc1tpXS5udW1iZXJfb2ZfY29sb3JzKTsKPiAtICAgICAgZ3J1Yl90
+ZXJtaW5hbF9pbnB1dF9mYWtlX3NlcXVlbmNlICgoaW50IFtdKQo+IC0JCQkJCSB7ICAnYycsICdh
+JywgJ3QnLCAnICcsCj4gLQkJCQkJICAgICAnKCcsICdwJywgJ3InLCAnbycsICdjJywgJyknLAo+
+IC0JCQkJCSAgICAgJy8nLCAndCcsICdlJywgJ3MnLCAndCcsICcuJywKPiAtCQkJCQkgICAgICd0
+JywgJ3gnLCAndCcsICdcbicsCj4gLQkJCQkJICAgICBHUlVCX1RFUk1fTk9fS0VZLAo+IC0JCQkJ
+CSAgICAgR1JVQl9URVJNX05PX0tFWSwgR1JVQl9URVJNX0VTQ30sCj4gLQkJCQkJIDIzKTsKPiAt
+Cj4gLSAgICAgIGdydWJfdmlkZW9fY2hlY2tzdW0gKCJjbWRsaW5lX2NhdCIpOwo+IC0KPiAtICAg
+ICAgaWYgKCFncnViX3Rlc3RfdXNlX2dmeHRlcm0gKCkpCj4gLQlncnViX2NtZGxpbmVfcnVuICgx
+LCAwKTsKPiAtCj4gLSAgICAgIGdydWJfdGVzdF91c2VfZ2Z4dGVybV9lbmQgKCk7Cj4gLQo+IC0g
+ICAgICBncnViX3Rlcm1pbmFsX2lucHV0X2Zha2Vfc2VxdWVuY2VfZW5kICgpOwo+IC0gICAgICBn
+cnViX3ZpZGVvX2NoZWNrc3VtX2VuZCAoKTsKPiAtICAgICAgZ3J1Yl92aWRlb19jYXB0dXJlX2Vu
+ZCAoKTsKPiAtICAgIH0KPiAtCj4gLSAgZ3J1Yl9wcm9jZnNfdW5yZWdpc3RlciAoJnRlc3RfdHh0
+KTsKPiAtfQo+IC0KPiAtLyogUmVnaXN0ZXIgZXhhbXBsZV90ZXN0IG1ldGhvZCBhcyBhIGZ1bmN0
+aW9uYWwgdGVzdC4gICovCj4gLUdSVUJfRlVOQ1RJT05BTF9URVNUIChjbWRsaW5lX2NhdF90ZXN0
+LCBjbWRsaW5lX2NhdF90ZXN0KTsKPiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL3Rlc3RzL2dmeHRl
+cm1fbWVudS5jIGIvZ3J1Yi1jb3JlL3Rlc3RzL2dmeHRlcm1fbWVudS5jCj4gZGVsZXRlZCBmaWxl
+IG1vZGUgMTAwNjQ0Cj4gaW5kZXggZWE0MzUyNzAzLi4wMDAwMDAwMDAKPiAtLS0gYS9ncnViLWNv
+cmUvdGVzdHMvZ2Z4dGVybV9tZW51LmMKPiArKysgL2Rldi9udWxsCj4gQEAgLTEsMTgwICswLDAg
+QEAKPiAtLyoKPiAtICogIEdSVUIgIC0tICBHUmFuZCBVbmlmaWVkIEJvb3Rsb2FkZXIKPiAtICog
+IENvcHlyaWdodCAoQykgMjAxMyBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIEluYy4KPiAtICoK
+PiAtICogIEdSVUIgaXMgZnJlZSBzb2Z0d2FyZTogeW91IGNhbiByZWRpc3RyaWJ1dGUgaXQgYW5k
+L29yIG1vZGlmeQo+IC0gKiAgaXQgdW5kZXIgdGhlIHRlcm1zIG9mIHRoZSBHTlUgR2VuZXJhbCBQ
+dWJsaWMgTGljZW5zZSBhcyBwdWJsaXNoZWQgYnkKPiAtICogIHRoZSBGcmVlIFNvZnR3YXJlIEZv
+dW5kYXRpb24sIGVpdGhlciB2ZXJzaW9uIDMgb2YgdGhlIExpY2Vuc2UsIG9yCj4gLSAqICAoYXQg
+eW91ciBvcHRpb24pIGFueSBsYXRlciB2ZXJzaW9uLgo+IC0gKgo+IC0gKiAgR1JVQiBpcyBkaXN0
+cmlidXRlZCBpbiB0aGUgaG9wZSB0aGF0IGl0IHdpbGwgYmUgdXNlZnVsLAo+IC0gKiAgYnV0IFdJ
+VEhPVVQgQU5ZIFdBUlJBTlRZOyB3aXRob3V0IGV2ZW4gdGhlIGltcGxpZWQgd2FycmFudHkgb2YK
+PiAtICogIE1FUkNIQU5UQUJJTElUWSBvciBGSVRORVNTIEZPUiBBIFBBUlRJQ1VMQVIgUFVSUE9T
+RS4gIFNlZSB0aGUKPiAtICogIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGZvciBtb3JlIGRl
+dGFpbHMuCj4gLSAqCj4gLSAqICBZb3Ugc2hvdWxkIGhhdmUgcmVjZWl2ZWQgYSBjb3B5IG9mIHRo
+ZSBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZQo+IC0gKiAgYWxvbmcgd2l0aCBHUlVCLiAgSWYg
+bm90LCBzZWUgPGh0dHA6Ly93d3cuZ251Lm9yZy9saWNlbnNlcy8+Lgo+IC0gKi8KPiAtCj4gLS8q
+IEFsbCB0ZXN0cyBuZWVkIHRvIGluY2x1ZGUgdGVzdC5oIGZvciBHUlVCIHRlc3RpbmcgZnJhbWV3
+b3JrLiAgKi8KPiAtI2luY2x1ZGUgPGdydWIvdGVzdC5oPgo+IC0jaW5jbHVkZSA8Z3J1Yi9kbC5o
+Pgo+IC0jaW5jbHVkZSA8Z3J1Yi92aWRlby5oPgo+IC0jaW5jbHVkZSA8Z3J1Yi92aWRlb19mYi5o
+Pgo+IC0jaW5jbHVkZSA8Z3J1Yi9jb21tYW5kLmg+Cj4gLSNpbmNsdWRlIDxncnViL2ZvbnQuaD4K
+PiAtI2luY2x1ZGUgPGdydWIvcHJvY2ZzLmg+Cj4gLSNpbmNsdWRlIDxncnViL2Vudi5oPgo+IC0j
+aW5jbHVkZSA8Z3J1Yi9ub3JtYWwuaD4KPiAtI2luY2x1ZGUgPGdydWIvdGltZS5oPgo+IC0KPiAt
+R1JVQl9NT0RfTElDRU5TRSAoIkdQTHYzKyIpOwo+IC0KPiAtCj4gLXN0YXRpYyBjb25zdCBjaGFy
+IHRlc3RmaWxlW10gPQo+IC0gICJtZW51ZW50cnkgXCJ0ZXN0XCIge1xuIgo+IC0gICJcdHRydWVc
+biIKPiAtICAifVxuIgo+IC0gICJtZW51ZW50cnkgXCJzzJsgb8ybIHQgb8ySIHPMkiB1IG/Mlcya
+IDguMDQgbcyCbsyDYcyKaMyKesyGeMyjIGHMoSBizKJnzKIgdeG3jm/ht47MgiBvzILht44gT8y3
+IGHMlsyjIGHMkcyQXCIgLS1jbGFzcyB1YnVudHUgLS1jbGFzcyBsaW51eCAtLWNsYXNzIG9zIHtc
+biIKPiAtICAiXHR0cnVlXG4iCj4gLSAgIn1cbiIKPiAtICAibWVudWVudHJ5IFwiINeU1rfXqNee
+15zXnCjXmNeV1rnXkda4KSDXnNa215rWsFwiIC0tY2xhc3Mgb3BlbnN1c2UgLS1jbGFzcyBsaW51
+eCAtLWNsYXNzIG9zIHtcbiIKPiAtICAiXHR0cnVlXG4iCj4gLSAgIn1cbiIKPiAtICAibWVudWVu
+dHJ5IFwi2KfZhNix2YXZhNmEINis2ZDYr9in2Ysg2YTZkNmD2Y5cIiAtLWNsYXNzIGdlbnRvbyAt
+LWNsYXNzIGxpbnV4IC0tY2xhc3Mgb3Mge1xuIgo+IC0gICJcdHRydWVcbiIKPiAtICAifVxuIgo+
+IC0gICJtZW51ZW50cnkgXCLhvZHPgM+MzrPPhc2Fzr/OvVwiIC0tY2xhc3Mga3VidW50dSAtLWNs
+YXNzIGxpbnV4IC0tY2xhc3Mgb3Mge1xuIgo+IC0gICJcdHRydWVcbiIKPiAtICAifVxuIgo+IC0g
+ICJtZW51ZW50cnkgXCLYs9mR2Y4g2YbZkdmQINmG2Y7ZkSDZhtmR2Ywg2YbZkdmSXCIgLS1jbGFz
+cyBsaW51eG1pbnQgLS1jbGFzcyBsaW51eCAtLWNsYXNzIG9zIHtcbiIKPiAtICAiXHR0cnVlXG4i
+Cj4gLSAgIn1cbiIKPiAtICAvKiBDaGluZXNlICYgVVRGLTggdGVzdCBmcm9tIENhcmJvbiBKaWFv
+LiAqLwo+IC0gICJtZW51ZW50cnkgXCLku47noaznm5jnmoTnrKzkuIDkuLvliIbljLrlkK/liqhc
+IiAtLWNsYXNzIFwid2luZG93cyB4cFwiIC0tY2xhc3Mgd2luZG93cyAtLWNsYXNzIG9zIHtcbiIK
+PiAtICAiXHR0cnVlXG4iCj4gLSAgIn1cbiIKPiAtICAidGltZW91dD0zXG4iOwo+IC0KPiAtc3Rh
+dGljIGNoYXIgKgo+IC1nZXRfdGVzdF9jZmcgKGdydWJfc2l6ZV90ICpzeikKPiAtewo+IC0gICpz
+eiA9IGdydWJfc3RybGVuICh0ZXN0ZmlsZSk7Cj4gLSAgcmV0dXJuIGdydWJfc3RyZHVwICh0ZXN0
+ZmlsZSk7Cj4gLX0KPiAtCj4gLXN0cnVjdCBncnViX3Byb2Nmc19lbnRyeSB0ZXN0X2NmZyA9Cj4g
+LXsKPiAtICAubmFtZSA9ICJ0ZXN0LmNmZyIsCj4gLSAgLmdldF9jb250ZW50cyA9IGdldF90ZXN0
+X2NmZwo+IC19Owo+IC0KPiAtc3RydWN0Cj4gLXsKPiAtICBjb25zdCBjaGFyICpuYW1lOwo+IC0g
+IGNvbnN0IGNoYXIgKnZhcjsKPiAtICBjb25zdCBjaGFyICp2YWw7Cj4gLX0gdGVzdHNbXSA9Cj4g
+LSAgewo+IC0gICAgeyAiZ2Z4dGVybV9tZW51IiwgTlVMTCwgTlVMTCB9LAo+IC0gICAgeyAiZ2Z4
+bWVudSIsICJ0aGVtZSIsICJzdGFyZmllbGQvdGhlbWUudHh0IiB9LAo+IC0gICAgeyAiZ2Z4dGVy
+bV9hciIsICJsYW5nIiwgImVuQGFyYWJpYyIgfSwKPiAtICAgIHsgImdmeHRlcm1fY3lyIiwgImxh
+bmciLCAiZW5AY3lyaWxsaWMiIH0sCj4gLSAgICB7ICJnZnh0ZXJtX2hlYiIsICJsYW5nIiwgImVu
+QGhlYnJldyIgfSwKPiAtICAgIHsgImdmeHRlcm1fZ3JlIiwgImxhbmciLCAiZW5AZ3JlZWsiIH0s
+Cj4gLSAgICB7ICJnZnh0ZXJtX3J1IiwgImxhbmciLCAicnUiIH0sCj4gLSAgICB7ICJnZnh0ZXJt
+X2ZyIiwgImxhbmciLCAiZnIiIH0sCj4gLSAgICB7ICJnZnh0ZXJtX3F1b3QiLCAibGFuZyIsICJl
+bkBxdW90IiB9LAo+IC0gICAgeyAiZ2Z4dGVybV9waWdsYXRpbiIsICJsYW5nIiwgImVuQHBpZ2xh
+dGluIiB9LAo+IC0gICAgeyAiZ2Z4dGVybV9jaCIsICJsYW5nIiwgImRlX0NIIiB9LAo+IC0gICAg
+eyAiZ2Z4dGVybV9yZWQiLCAibWVudV9jb2xvcl9ub3JtYWwiLCAicmVkL2JsdWUiIH0sCj4gLSAg
+ICB7ICJnZnh0ZXJtX2hpZ2giLCAibWVudV9jb2xvcl9oaWdobGlnaHQiLCAiYmx1ZS9yZWQiIH0s
+Cj4gLSAgfTsKPiAtCj4gLSNkZWZpbmUgRk9OVF9OQU1FICJVbmtub3duIFJlZ3VsYXIgMTYiCj4g
+LQo+IC0vKiBGdW5jdGlvbmFsIHRlc3QgbWFpbiBtZXRob2QuICAqLwo+IC1zdGF0aWMgdm9pZAo+
+IC1nZnh0ZXJtX21lbnUgKHZvaWQpCj4gLXsKPiAtICB1bnNpZ25lZCBpLCBqOwo+IC0gIGdydWJf
+Zm9udF90IGZvbnQ7Cj4gLQo+IC0gIGdydWJfZGxfbG9hZCAoInBuZyIpOwo+IC0gIGdydWJfZGxf
+bG9hZCAoImdldHRleHQiKTsKPiAtICBncnViX2RsX2xvYWQgKCJnZnh0ZXJtIik7Cj4gLQo+IC0g
+IGdydWJfZXJybm8gPSBHUlVCX0VSUl9OT05FOwo+IC0KPiAtICBncnViX2RsX2xvYWQgKCJnZnht
+ZW51Iik7Cj4gLQo+IC0gIGZvbnQgPSBncnViX2ZvbnRfZ2V0IChGT05UX05BTUUpOwo+IC0gIGlm
+IChmb250ICYmIGdydWJfc3RyY21wIChmb250LT5uYW1lLCBGT05UX05BTUUpICE9IDApCj4gLSAg
+ICBmb250ID0gMDsKPiAtICBpZiAoIWZvbnQpCj4gLSAgICBmb250ID0gZ3J1Yl9mb250X2xvYWQg
+KCJ1bmljb2RlIik7Cj4gLQo+IC0gIGlmICghZm9udCkKPiAtICAgIHsKPiAtICAgICAgZ3J1Yl90
+ZXN0X2Fzc2VydCAoMCwgInVuaWNvZGUgZm9udCBub3QgZm91bmQ6ICVzIiwgZ3J1Yl9lcnJtc2cp
+Owo+IC0gICAgICByZXR1cm47Cj4gLSAgICB9Cj4gLQo+IC0gIGdydWJfcHJvY2ZzX3JlZ2lzdGVy
+ICgidGVzdC5jZmciLCAmdGVzdF9jZmcpOwo+IC0KPiAtICBmb3IgKGogPSAwOyBqIDwgQVJSQVlf
+U0laRSAodGVzdHMpOyBqKyspCj4gLSAgICBmb3IgKGkgPSAwOyBpIDwgR1JVQl9URVNUX1ZJREVP
+X1NNQUxMX05fTU9ERVM7IGkrKykKPiAtICAgICAgewo+IC0JZ3J1Yl91aW50NjRfdCBzdGFydDsK
+PiAtCj4gLSNpZiBkZWZpbmVkIChHUlVCX01BQ0hJTkVfTUlQU19RRU1VX01JUFMpIHx8IGRlZmlu
+ZWQgKEdSVUJfTUFDSElORV9JRUVFMTI3NSkKPiAtCWlmIChncnViX3Rlc3RfdmlkZW9fbW9kZXNb
+aV0ud2lkdGggPiAxMDI0KQo+IC0JICBjb250aW51ZTsKPiAtCWlmIChncnViX3N0cmNtcCAodGVz
+dHNbal0ubmFtZSwgImdmeG1lbnUiKSA9PSAwCj4gLQkgICAgJiYgZ3J1Yl90ZXN0X3ZpZGVvX21v
+ZGVzW2ldLndpZHRoID4gODAwKQo+IC0JICBjb250aW51ZTsKPiAtI2VuZGlmCj4gLQlzdGFydCA9
+IGdydWJfZ2V0X3RpbWVfbXMgKCk7Cj4gLQo+IC0JZ3J1Yl92aWRlb19jYXB0dXJlX3N0YXJ0ICgm
+Z3J1Yl90ZXN0X3ZpZGVvX21vZGVzW2ldLAo+IC0JCQkJICBncnViX3ZpZGVvX2Zic3RkX2NvbG9y
+cywKPiAtCQkJCSAgZ3J1Yl90ZXN0X3ZpZGVvX21vZGVzW2ldLm51bWJlcl9vZl9jb2xvcnMpOwo+
+IC0JaWYgKGdydWJfZXJybm8pCj4gLQkgIHsKPiAtCSAgICBncnViX3Rlc3RfYXNzZXJ0ICgwLCAi
+Y2FuJ3Qgc3RhcnQgY2FwdHVyZTogJWQ6ICVzIiwKPiAtCQkJICAgICAgZ3J1Yl9lcnJubywgZ3J1
+Yl9lcnJtc2cpOwo+IC0JICAgIHJldHVybjsKPiAtCSAgfQo+IC0JZ3J1Yl90ZXJtaW5hbF9pbnB1
+dF9mYWtlX3NlcXVlbmNlICgoaW50IFtdKSB7IC0xLCAtMSwgLTEsIEdSVUJfVEVSTV9LRVlfRE9X
+TiwgLTEsICdlJywKPiAtCSAgICAgIC0xLCBHUlVCX1RFUk1fS0VZX1JJR0hULCAtMSwgJ3gnLCAt
+MSwgIEdSVUJfVEVSTV9FU0MsIC0xLCBHUlVCX1RFUk1fRVNDIH0sIDE0KTsKPiAtCj4gLQlncnVi
+X3ZpZGVvX2NoZWNrc3VtICh0ZXN0c1tqXS5uYW1lKTsKPiAtCj4gLQlpZiAoZ3J1Yl90ZXN0X3Vz
+ZV9nZnh0ZXJtICgpKQo+IC0JICByZXR1cm47Cj4gLQo+IC0JZ3J1Yl9lbnZfY29udGV4dF9vcGVu
+ICgpOwo+IC0JaWYgKHRlc3RzW2pdLnZhcikKPiAtCSAgZ3J1Yl9lbnZfc2V0ICh0ZXN0c1tqXS52
+YXIsIHRlc3RzW2pdLnZhbCk7Cj4gLQlncnViX25vcm1hbF9leGVjdXRlICgiKHByb2MpL3Rlc3Qu
+Y2ZnIiwgMSwgMCk7Cj4gLQlncnViX2Vudl9jb250ZXh0X2Nsb3NlICgpOwo+IC0KPiAtCWdydWJf
+dGVzdF91c2VfZ2Z4dGVybV9lbmQgKCk7Cj4gLQo+IC0JZ3J1Yl90ZXJtaW5hbF9pbnB1dF9mYWtl
+X3NlcXVlbmNlX2VuZCAoKTsKPiAtCWdydWJfdmlkZW9fY2hlY2tzdW1fZW5kICgpOwo+IC0JZ3J1
+Yl92aWRlb19jYXB0dXJlX2VuZCAoKTsKPiAtCj4gLQlpZiAodGVzdHNbal0udmFyKQo+IC0JICBn
+cnViX2Vudl91bnNldCAodGVzdHNbal0udmFyKTsKPiAtCWdydWJfcHJpbnRmICgiJXMgJWR4JWR4
+JXMgZG9uZSAlbGxkIG1zXG4iLCB0ZXN0c1tqXS5uYW1lLAo+IC0JCSAgICAgZ3J1Yl90ZXN0X3Zp
+ZGVvX21vZGVzW2ldLndpZHRoLAo+IC0JCSAgICAgZ3J1Yl90ZXN0X3ZpZGVvX21vZGVzW2ldLmhl
+aWdodCwKPiAtCQkgICAgIGdydWJfdmlkZW9fY2hlY2tzdW1fZ2V0X21vZGVuYW1lICgpLCAobG9u
+ZyBsb25nKSAoZ3J1Yl9nZXRfdGltZV9tcyAoKSAtIHN0YXJ0KSk7Cj4gLSAgICAgIH0KPiAtCj4g
+LSAgZ3J1Yl9wcm9jZnNfdW5yZWdpc3RlciAoJnRlc3RfY2ZnKTsKPiAtfQo+IC0KPiAtLyogUmVn
+aXN0ZXIgZXhhbXBsZV90ZXN0IG1ldGhvZCBhcyBhIGZ1bmN0aW9uYWwgdGVzdC4gICovCj4gLUdS
+VUJfRlVOQ1RJT05BTF9URVNUIChnZnh0ZXJtX21lbnUsIGdmeHRlcm1fbWVudSk7CgpfX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxp
+bmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4v
+bGlzdGluZm8vZ3J1Yi1kZXZlbAo=
