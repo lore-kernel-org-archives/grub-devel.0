@@ -4,66 +4,70 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id CC5B6C369CB
-	for <grub-devel@archiver.kernel.org>; Wed, 23 Apr 2025 15:12:45 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 50C86C369CB
+	for <grub-devel@archiver.kernel.org>; Wed, 23 Apr 2025 16:30:41 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1u7blc-0004eJ-8h; Wed, 23 Apr 2025 11:12:05 -0400
+	id 1u7czB-0005tN-TA; Wed, 23 Apr 2025 12:30:09 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u7blZ-0004dt-Om
- for grub-devel@gnu.org; Wed, 23 Apr 2025 11:12:01 -0400
-Received: from mail-lj1-x22c.google.com ([2a00:1450:4864:20::22c])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u7cz9-0005r8-JX
+ for grub-devel@gnu.org; Wed, 23 Apr 2025 12:30:07 -0400
+Received: from mail-lj1-x229.google.com ([2a00:1450:4864:20::229])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u7blW-0008Fw-8c
- for grub-devel@gnu.org; Wed, 23 Apr 2025 11:12:01 -0400
-Received: by mail-lj1-x22c.google.com with SMTP id
- 38308e7fff4ca-310447fe59aso209261fa.0
- for <grub-devel@gnu.org>; Wed, 23 Apr 2025 08:11:57 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1u7cz6-0003OK-SA
+ for grub-devel@gnu.org; Wed, 23 Apr 2025 12:30:07 -0400
+Received: by mail-lj1-x229.google.com with SMTP id
+ 38308e7fff4ca-30c091b54aaso819931fa.3
+ for <grub-devel@gnu.org>; Wed, 23 Apr 2025 09:30:04 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1745421116; x=1746025916; darn=gnu.org;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=sUavCpng6maLV6t3sCeN8d/B1AVOnXD19VvTB0z4Hkw=;
- b=DSdm6AJ7BV/Hee7EjIrzAw0d5sbtxAlsLRF4etxnOh/Eq2cQxgdbCaudKm5UpPMlJ9
- n9m62WT09Eey3sTcAT7lYsKC/2nts74bJoSQ2MqAFG37MQCnLSdnqIs9XHSp+fBHEZ2B
- w/9rxKVa1aJfTv/mGQipXw96R6PtSzP1K7u1pEG2TwKP6VSNfVgyFjoz/FVrjLrdzBXI
- n/NutW6eBq5llS7bGzjCynzoXHQ3B7ReaTpnlUAUt1zGWP/IrHJ7V90ec+AhwdWCgITC
- SvAjxUEX6jttRFsS+Da6hFxYAmKpUibqPNx9AKrf+4jaJPWg4i90v+65ztN3U1qoy1C3
- M9iw==
+ d=gmail.com; s=20230601; t=1745425802; x=1746030602; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=chnfjaIZKc7jzfsxRnj0j5qOa+l1mOt2pdUADUJX4d0=;
+ b=hKT1Cm14RGRSZEKYEs38Ri8vWfjt7z5GpeyJ4sGn8Xizuq2g1ZL2HtJyInzb9RTwgd
+ 4ecsyoot9ZCECfX0RUmJdNAK2LazQQ7Us0f9VxTF9PGdipHzCZd2U58Ztxlp/d7iDuX6
+ Bgs553DAxcVWDw9lE8OOcmasRsfrkqsX1WgL6kjGuyDdiF6yzn6Uf5wfKI9LamDyOtDC
+ uvyAslfiLwwNDV1wTRHTO3irwpBEYkdVmQVcDddrmL0QdjwYqQOqDeFf4RPkbvejejO1
+ VCE7beJlkHqtMAo97ZMZ/oKLgwKLH1kKofro0tD7i5Vt4vLjZEKdnwAInb6ofYJMRgEy
+ 9xLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1745421116; x=1746025916;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=sUavCpng6maLV6t3sCeN8d/B1AVOnXD19VvTB0z4Hkw=;
- b=lt0kUmIQh6osXYV8Wr6FAjcza/odnhkYBxkdw054NkQ8+rmKa5sUaVaBTwzHotecbl
- LsINecGnT4Z4umzA/dUPiYgD6si389Q7F6swalEzAkN39T703cZJbTD5wG0EUmTGqg0g
- mvThtbdIRtiPCgnYHcpAj24Mz82SGiDlHJRu7nqcx+ig+vrM/FruaFjBbvSMF2Lsdflb
- +oTlvKi3ESzwIeaRFbiwZ9CFFP7wB35t5GkYeps0k6IqcLcsW+xTuzbNzJJ6W6rPqU8u
- MRc5UMdp+aj7hpHM3rig4dIdjORg0ZWklMpkIVRrhGUcWWhonV1GsLiBv0f64RdlDlXL
- mKXg==
-X-Gm-Message-State: AOJu0YwhD+8LsHS4P7suRSyQf3Qz6fapIqOhpbUUKsUXTj84eVLyV3sy
- +CmvsoRSJJSR8Y8Bw7AtGkZIpZU65u99BzVlrKsyzhXFjpNTQM6bZ3G9bdAqAFNkaBM9m3s8x6U
- 1CD1XeWsgXRqUXKju3r2BlCbH+5vYy7QC
-X-Gm-Gg: ASbGncuvDwMArNWjGIDYhME+ikU+RMJKkXlNbzxgON3CjRpTx1h/5JLxxMJZidCvLLl
- Dmj/pVKHyr2ZFVR0fYAMu6HDhkxoURHxSlxal/titvG4jBrs3pCV1sVdjjDNkgr4pjFpFLaGm6v
- W6LstD61EvMaZLH7hArL78nj4=
-X-Google-Smtp-Source: AGHT+IFv2/B3WjsNiNmPCifV1HjRT4dZeFwUWf9Ftyn9pCIzpoERO/9clrJCLXQhDyI7f2pM2pqqTvvsqem3E20bpVI=
-X-Received: by 2002:a05:651c:514:b0:30b:d562:c154 with SMTP id
- 38308e7fff4ca-31090504201mr68797531fa.19.1745421115794; Wed, 23 Apr 2025
- 08:11:55 -0700 (PDT)
+ d=1e100.net; s=20230601; t=1745425802; x=1746030602;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=chnfjaIZKc7jzfsxRnj0j5qOa+l1mOt2pdUADUJX4d0=;
+ b=Dh14exwtfcaejzTAMsIWZu4fojNgsW4s34KZdPKr6gLs79GymfWIAkHk3ttENpEKpL
+ NjY2FAcDnys4c+u7eRq5d3cCD6IgbNsAZJP5izUrjiuhBZ5VPmKk95EH/moavHb1Nqia
+ r3Y4y4Qsxb81tFmxzXNUt8pP+9YVaR2avem9gFnF3hCrkPCucs3aLX8so/vnKW6SXWSw
+ WOgJZNOC6ioQUHQWpbAiubaBfYIrhBRWn3nKL0kgS1i2Tk5CZWi/TVxEPmVA5FHwGKLD
+ jLkXcveDNmpaR6/LaC0dVpTEcx6Qw4c2vUEQZXEL+qt9Ou07qIf8njLul/gKAwLIgXtt
+ 8NyA==
+X-Gm-Message-State: AOJu0YwAjW6OzD7xyoMbf7bk+f9E3711kHDkQ04EsZGX9SzD9odozzCW
+ u5n9AYhcueb+KtxF31l+u6hqxqnjsgdD9SNJB+ihLZ4EhSUUxARQL3o4PW9cH1wzW8YgyHfyM3k
+ 51wCm2kcxdCRP+vDIr1CVrKk+xEo928P1
+X-Gm-Gg: ASbGncsw4LM7/qzs6D/6DUCAc7HyFSgv5QaONsHlFjgK+6/kZtfQzQmj2GUvJBQ/FDF
+ VxbV65Q/G4gsMegFqS/4zGWs5yuSKK+TQ8VNLZes/EHDMu7s8BM0D7EfubulZn44PhQyw8bNxPK
+ +XaneF/Ma/Dc6e9vgMet4TPik=
+X-Google-Smtp-Source: AGHT+IHsz+o8O3IAfoYFSRX0OyycrqlpIHRlataes3ySh9XJldo8rpbhXnOlRgAZ+uhoA77xXOjpQuvqTdjk0rC60sY=
+X-Received: by 2002:a2e:a99c:0:b0:30c:6f3a:dce9 with SMTP id
+ 38308e7fff4ca-310904dc6famr62223741fa.10.1745425801856; Wed, 23 Apr 2025
+ 09:30:01 -0700 (PDT)
 MIME-Version: 1.0
-References: <CAAHNG4aqXF4G6i7KiXeg9K+3dHe77wHX6oLJWk1y2htWGJio8g@mail.gmail.com>
-In-Reply-To: <CAAHNG4aqXF4G6i7KiXeg9K+3dHe77wHX6oLJWk1y2htWGJio8g@mail.gmail.com>
+References: <20250411220105.311277-1-lsandova@redhat.com>
+ <CAEaD8JOm542Uf=XsZsgN2YabL2nD+i3CHoDpgaBCeKZ7m-O6Lg@mail.gmail.com>
+ <CACF7NTggHOuqC-35UaQvUQU6PdZ3qY6w6+uVd3ofdJ0Xhh6S2A@mail.gmail.com>
+In-Reply-To: <CACF7NTggHOuqC-35UaQvUQU6PdZ3qY6w6+uVd3ofdJ0Xhh6S2A@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Wed, 23 Apr 2025 18:11:46 +0300
-X-Gm-Features: ATxdqUFCPFfiLQgNwRSz9UUHFqqgrgYV957us75H_j1Ba3eIRX4Rmx7REG7zOoM
-Message-ID: <CAEaD8JMoZn3osttQOvaN=ix8dG9ZYP9BFWgyuAa1mvOQyEcWEA@mail.gmail.com>
-Subject: Re: Testing for specific PCI devices
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::22c;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x22c.google.com
+Date: Wed, 23 Apr 2025 19:29:52 +0300
+X-Gm-Features: ATxdqUF1jN8WXgnfClUhmo5RGTL13X7xpu5w1WCcR062k7-C04PcsWn8rcxQCvc
+Message-ID: <CAEaD8JNqSA2N_QsjCL43huPd3LuAX8JMUsGbBRjLCqNBXgt-KA@mail.gmail.com>
+Subject: Re: [PATCH 1/2] Include function name on debug traces
+To: Leo Sandoval <lsandova@redhat.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::229;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x229.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -84,84 +88,280 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============1412565592921295461=="
+Content-Type: multipart/mixed; boundary="===============0288618305261610643=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============1412565592921295461==
-Content-Type: multipart/alternative; boundary="000000000000972be90633738575"
+--===============0288618305261610643==
+Content-Type: multipart/alternative; boundary="000000000000e6d1070633749ca5"
 
---000000000000972be90633738575
+--000000000000e6d1070633749ca5
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hello. Such a functionality would be beneficial for GRUB. For more details
-I'd have to see at least the proposed interface if not the actual patches
+Le mer. 23 avr. 2025, 01:39, Leo Sandoval <lsandova@redhat.com> a =C3=A9cri=
+t :
 
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Le mer. 23 avr. 2025, 11:56, Yair Yarom <irush@cs.huji.ac.il> a =C3=A9crit =
-:
-
-> Hi,
->
-> We have a netboot environment, and for some machines we need to add
-> different kernel parameters (or different initrd) according to specific
-> devices - usually network devices, iommu, etc. things that cannot be tune=
-d
-> after the kernel is up.
->
-> For this we developed a 'testpci' grub command that can be used as an 'if=
-'
-> condition test. Is this of any interest to the community? I'm not sure
-> what's the proper method for sending such ideas/patches.
->
-> Regards,
->     Yair.
 >
 >
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> On Tue, Apr 15, 2025 at 9:28=E2=80=AFAM Vladimir 'phcoder' Serbinenko <
+> phcoder@gmail.com> wrote:
+>
+>> What is the code size increase on i386-pc? Did you test it? This is
+>> likely to result in a big one
+>>
+>
+> I did not test the binary size impact but  du'ing does not show
+> much degradation (around 24kb increase) on my fedora box
 >
 
---000000000000972be90633738575
+The size of modules is mostly irrelevant. What matters are the core sizes.
+./grub-mkimage -O i386-pc -p /boot/grub -o core.img biosdisk part_msdos
+ext2
+Resulting core has to be under 31K for all the filesystems (replace ext2
+with different FS) except btrfs and zfs
+
+>
+> before patch
+>
+> # du  /boot/grub2/
+> 3404 /boot/grub2/i386-pc
+> 5484 /boot/grub2/locale
+> 2344 /boot/grub2/fonts
+> 11252 /boot/grub2/
+>
+> with patch
+>
+> # du  /boot/grub2/
+> 3428 /boot/grub2/i386-pc
+> 5484 /boot/grub2/locale
+> 2344 /boot/grub2/fonts
+> 11276 /boot/grub2/
+>
+>
+>
+>
+>>
+>> Regards
+>> Vladimir 'phcoder' Serbinenko
+>>
+>> Le sam. 12 avr. 2025, 01:03, Leo Sandoval via Grub-devel <
+>> grub-devel@gnu.org> a =C3=A9crit :
+>>
+>>> Together with the line number, the debug trace with the function name
+>>> provides a bit more context and could be useful when inspecting log.
+>>>
+>>> Signed-off-by: Leo Sandoval <lsandova@redhat.com>
+>>> ---
+>>>  grub-core/kern/misc.c | 4 ++--
+>>>  include/grub/misc.h   | 5 +++--
+>>>  2 files changed, 5 insertions(+), 4 deletions(-)
+>>>
+>>> diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
+>>> index 2b79223935..90c71d7cea 100644
+>>> --- a/grub-core/kern/misc.c
+>>> +++ b/grub-core/kern/misc.c
+>>> @@ -231,14 +231,14 @@ grub_debug_enabled (const char * condition)
+>>>  }
+>>>
+>>>  void
+>>> -grub_real_dprintf (const char *file, const int line, const char
+>>> *condition,
+>>> +grub_real_dprintf (const char *file, const char *function, const int
+>>> line, const char *condition,
+>>>                    const char *fmt, ...)
+>>>  {
+>>>    va_list args;
+>>>
+>>>    if (grub_debug_enabled (condition))
+>>>      {
+>>> -      grub_printf ("%s:%d:%s: ", file, line, condition);
+>>> +      grub_printf ("%s:%s:%d:%s: ", file, function, line, condition);
+>>>        va_start (args, fmt);
+>>>        grub_vprintf (fmt, args);
+>>>        va_end (args);
+>>> diff --git a/include/grub/misc.h b/include/grub/misc.h
+>>> index e087e7b3e8..881af5ca98 100644
+>>> --- a/include/grub/misc.h
+>>> +++ b/include/grub/misc.h
+>>> @@ -35,7 +35,7 @@
+>>>  #define ARRAY_SIZE(array) (sizeof (array) / sizeof (array[0]))
+>>>  #define COMPILE_TIME_ASSERT(cond) switch (0) { case 1: case !(cond): ;=
+ }
+>>>
+>>> -#define grub_dprintf(condition, ...) grub_real_dprintf(GRUB_FILE,
+>>> __LINE__, condition, __VA_ARGS__)
+>>> +#define grub_dprintf(condition, ...) grub_real_dprintf(GRUB_FILE,
+>>> __FUNCTION__, __LINE__, condition, __VA_ARGS__)
+>>>
+>>>  void *EXPORT_FUNC(grub_memmove) (void *dest, const void *src,
+>>> grub_size_t n);
+>>>  char *EXPORT_FUNC(grub_strcpy) (char *dest, const char *src);
+>>> @@ -410,9 +410,10 @@ grub_puts (const char *s)
+>>>  int EXPORT_FUNC(grub_puts_) (const char *s);
+>>>  int EXPORT_FUNC(grub_debug_enabled) (const char *condition);
+>>>  void EXPORT_FUNC(grub_real_dprintf) (const char *file,
+>>> +                                     const int function,
+>>>                                       const int line,
+>>>                                       const char *condition,
+>>> -                                     const char *fmt, ...)
+>>> __attribute__ ((format (GNU_PRINTF, 4, 5)));
+>>> +                                     const char *fmt, ...)
+>>> __attribute__ ((format (GNU_PRINTF, 5, 6)));
+>>>  int EXPORT_FUNC(grub_printf) (const char *fmt, ...) __attribute__
+>>> ((format (GNU_PRINTF, 1, 2)));
+>>>  int EXPORT_FUNC(grub_printf_) (const char *fmt, ...) __attribute__
+>>> ((format (GNU_PRINTF, 1, 2)));
+>>>  int EXPORT_FUNC(grub_vprintf) (const char *fmt, va_list args);
+>>> --
+>>> 2.48.1
+>>>
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>>
+>>
+
+--000000000000e6d1070633749ca5
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto"><div>Hello. Such a functionality would be beneficial for =
-GRUB. For more details I&#39;d have to see at least the proposed interface =
-if not the actual patches</div><div><br></div><div data-smartmail=3D"gmail_=
-signature">Regards<br>Vladimir &#39;phcoder&#39; Serbinenko<br></div></div>=
-<br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=
-=3D"gmail_attr">Le mer. 23 avr. 2025, 11:56, Yair Yarom &lt;<a href=3D"mail=
-to:irush@cs.huji.ac.il">irush@cs.huji.ac.il</a>&gt; a =C3=A9crit=C2=A0:<br>=
-</div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-l=
-eft:1px #ccc solid;padding-left:1ex"><div dir=3D"ltr"><div>Hi,</div><div><b=
-r></div><div>We have a netboot environment, and for some machines we need t=
-o add different kernel parameters (or different initrd) according to specif=
-ic devices - usually network devices, iommu, etc. things that cannot be tun=
-ed after the kernel is up.<br></div><div><br></div><div>For this we develop=
-ed a &#39;testpci&#39; grub command that can be used as an &#39;if&#39; con=
-dition test. Is this of any interest to the community? I&#39;m not sure wha=
-t&#39;s the proper method for sending such ideas/patches.</div><div><br></d=
-iv><div>Regards,</div><div>=C2=A0=C2=A0=C2=A0 Yair.</div><div><br></div><br=
-></div>
+<div dir=3D"auto"><div><div><br></div><br><div class=3D"gmail_quote gmail_q=
+uote_container"><div dir=3D"ltr" class=3D"gmail_attr">Le mer. 23 avr. 2025,=
+ 01:39, Leo Sandoval &lt;<a href=3D"mailto:lsandova@redhat.com">lsandova@re=
+dhat.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_qu=
+ote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex=
+"><div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote=
+"><div dir=3D"ltr" class=3D"gmail_attr">On Tue, Apr 15, 2025 at 9:28=E2=80=
+=AFAM Vladimir &#39;phcoder&#39; Serbinenko &lt;<a href=3D"mailto:phcoder@g=
+mail.com" target=3D"_blank" rel=3D"noreferrer">phcoder@gmail.com</a>&gt; wr=
+ote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px=
+ 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D=
+"auto"><div>What is the code size increase on i386-pc? Did you test it? Thi=
+s is likely to result in a big one</div></div></blockquote><div><br></div><=
+div>I did not test the binary size impact but=C2=A0 du&#39;ing does not sho=
+w much=C2=A0degradation (around 24kb increase) on my fedora box</div></div>=
+</div></blockquote></div></div><div dir=3D"auto"><br></div><div dir=3D"auto=
+">The size of modules is mostly irrelevant. What matters are the core sizes=
+.</div><div dir=3D"auto">./grub-mkimage -O i386-pc -p /boot/grub -o core.im=
+g biosdisk part_msdos ext2=C2=A0</div><div dir=3D"auto">Resulting core has =
+to be under 31K for all the filesystems (replace ext2 with different FS) ex=
+cept btrfs and zfs</div><div dir=3D"auto"><div class=3D"gmail_quote gmail_q=
+uote_container"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8e=
+x;border-left:1px #ccc solid;padding-left:1ex"><div dir=3D"ltr"><div class=
+=3D"gmail_quote"><div><br></div><div>before patch<br><br># du =C2=A0/boot/g=
+rub2/<br>3404	/boot/grub2/i386-pc<br>5484	/boot/grub2/locale<br>2344	/boot/=
+grub2/fonts<br>11252	/boot/grub2/<br><br>with patch<br><br># du =C2=A0/boot=
+/grub2/<br>3428	/boot/grub2/i386-pc<br>5484	/boot/grub2/locale<br>2344	/boo=
+t/grub2/fonts<br>11276	/boot/grub2/<br></div><div><br></div><div><br></div>=
+<div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px =
+0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=
+=3D"auto"><div><br></div><div>Regards<br>Vladimir &#39;phcoder&#39; Serbine=
+nko<br></div></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D=
+"gmail_attr">Le sam. 12 avr. 2025, 01:03, Leo Sandoval via Grub-devel &lt;<=
+a href=3D"mailto:grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">g=
+rub-devel@gnu.org</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D=
+"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(2=
+04,204,204);padding-left:1ex">Together with the line number, the debug trac=
+e with the function name<br>
+provides a bit more context and could be useful when inspecting log.<br>
+<br>
+Signed-off-by: Leo Sandoval &lt;<a href=3D"mailto:lsandova@redhat.com" rel=
+=3D"noreferrer noreferrer" target=3D"_blank">lsandova@redhat.com</a>&gt;<br=
+>
+---<br>
+=C2=A0grub-core/kern/misc.c | 4 ++--<br>
+=C2=A0include/grub/misc.h=C2=A0 =C2=A0| 5 +++--<br>
+=C2=A02 files changed, 5 insertions(+), 4 deletions(-)<br>
+<br>
+diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c<br>
+index 2b79223935..90c71d7cea 100644<br>
+--- a/grub-core/kern/misc.c<br>
++++ b/grub-core/kern/misc.c<br>
+@@ -231,14 +231,14 @@ grub_debug_enabled (const char * condition)<br>
+=C2=A0}<br>
+<br>
+=C2=A0void<br>
+-grub_real_dprintf (const char *file, const int line, const char *condition=
+,<br>
++grub_real_dprintf (const char *file, const char *function, const int line,=
+ const char *condition,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0const =
+char *fmt, ...)<br>
+=C2=A0{<br>
+=C2=A0 =C2=A0va_list args;<br>
+<br>
+=C2=A0 =C2=A0if (grub_debug_enabled (condition))<br>
+=C2=A0 =C2=A0 =C2=A0{<br>
+-=C2=A0 =C2=A0 =C2=A0 grub_printf (&quot;%s:%d:%s: &quot;, file, line, cond=
+ition);<br>
++=C2=A0 =C2=A0 =C2=A0 grub_printf (&quot;%s:%s:%d:%s: &quot;, file, functio=
+n, line, condition);<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0va_start (args, fmt);<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_vprintf (fmt, args);<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0va_end (args);<br>
+diff --git a/include/grub/misc.h b/include/grub/misc.h<br>
+index e087e7b3e8..881af5ca98 100644<br>
+--- a/include/grub/misc.h<br>
++++ b/include/grub/misc.h<br>
+@@ -35,7 +35,7 @@<br>
+=C2=A0#define ARRAY_SIZE(array) (sizeof (array) / sizeof (array[0]))<br>
+=C2=A0#define COMPILE_TIME_ASSERT(cond) switch (0) { case 1: case !(cond): =
+; }<br>
+<br>
+-#define grub_dprintf(condition, ...) grub_real_dprintf(GRUB_FILE, __LINE__=
+, condition, __VA_ARGS__)<br>
++#define grub_dprintf(condition, ...) grub_real_dprintf(GRUB_FILE, __FUNCTI=
+ON__, __LINE__, condition, __VA_ARGS__)<br>
+<br>
+=C2=A0void *EXPORT_FUNC(grub_memmove) (void *dest, const void *src, grub_si=
+ze_t n);<br>
+=C2=A0char *EXPORT_FUNC(grub_strcpy) (char *dest, const char *src);<br>
+@@ -410,9 +410,10 @@ grub_puts (const char *s)<br>
+=C2=A0int EXPORT_FUNC(grub_puts_) (const char *s);<br>
+=C2=A0int EXPORT_FUNC(grub_debug_enabled) (const char *condition);<br>
+=C2=A0void EXPORT_FUNC(grub_real_dprintf) (const char *file,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0const int functi=
+on,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 const int line,=
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 const char *con=
+dition,<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0const char *fmt,=
+ ...) __attribute__ ((format (GNU_PRINTF, 4, 5)));<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0const char *fmt,=
+ ...) __attribute__ ((format (GNU_PRINTF, 5, 6)));<br>
+=C2=A0int EXPORT_FUNC(grub_printf) (const char *fmt, ...) __attribute__ ((f=
+ormat (GNU_PRINTF, 1, 2)));<br>
+=C2=A0int EXPORT_FUNC(grub_printf_) (const char *fmt, ...) __attribute__ ((=
+format (GNU_PRINTF, 1, 2)));<br>
+=C2=A0int EXPORT_FUNC(grub_vprintf) (const char *fmt, va_list args);<br>
+-- <br>
+2.48.1<br>
+<br>
+<br>
 _______________________________________________<br>
 Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
+<a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer noreferrer" target=
+=3D"_blank">Grub-devel@gnu.org</a><br>
 <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
+rrer noreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman=
+/listinfo/grub-devel</a><br>
 </blockquote></div>
+</blockquote></div></div>
+</blockquote></div></div></div>
 
---000000000000972be90633738575--
+--000000000000e6d1070633749ca5--
 
 
---===============1412565592921295461==
+--===============0288618305261610643==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -171,5 +371,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============1412565592921295461==--
+--===============0288618305261610643==--
 
