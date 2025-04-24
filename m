@@ -4,69 +4,89 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 494B1C369AB
-	for <grub-devel@archiver.kernel.org>; Thu, 24 Apr 2025 10:44:29 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 67196C369C2
+	for <grub-devel@archiver.kernel.org>; Thu, 24 Apr 2025 13:42:59 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1u7u3w-0004Mn-FH; Thu, 24 Apr 2025 06:44:12 -0400
+	id 1u7wqP-00077f-Bl; Thu, 24 Apr 2025 09:42:25 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <irush@cs.huji.ac.il>)
- id 1u7u3p-0004Gw-Gn
- for grub-devel@gnu.org; Thu, 24 Apr 2025 06:44:07 -0400
-Received: from kabab.cs.huji.ac.il ([132.65.116.210])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:256)
- (Exim 4.90_1) (envelope-from <irush@cs.huji.ac.il>)
- id 1u7u3k-00006K-EB
- for grub-devel@gnu.org; Thu, 24 Apr 2025 06:44:03 -0400
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=cs.huji.ac.il; s=57791128; 
- h=Content-Type:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version;
- bh=uLXh46urFYn85Wcs711K3JSZaWAn90cNH/sRwKopWuo=; 
- b=hinU84r9fIbjDMPiZUGwtJ9FOQ6FZjTcvHown1AnSLtV83lI9r/mqesMVO8BBWfM2R716RDQFIc+jM0Hjboc5+9IgIR9gsMkVZgDg3iL6yjOIT62ywLqUTphrP5FodJsoShj8hV1oc7/YPxteqdTbTPYMuAHnF0M76kLcfHbBJGv8volM+aqiVeeUkmsSgl0/6b3alJByqyv3umqhIS7QFwe8GMJUPIf0MZmxBWBDyPv6exPCnLbyGAis7IL6BtfhObzBvtCDdDCi/jB2qYbxKMmqrsYnIuoSBOUWryqWW0u6zydXcdoN5FxD2SkBfYOWFxYWA24c3r1oQost1is/w==;
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=cse.huji.ac.il; s=57791128; 
- h=Content-Type:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version;
- bh=uLXh46urFYn85Wcs711K3JSZaWAn90cNH/sRwKopWuo=; 
- b=y3eR7tT8vYvalfWfpJ4lQ5Pbhun0vpVjeRJU581K00tOKfWxYlBdytqIMu2V3FM38Rhc6v9YD3hvXFTNSZfviGEhvCPUgvebtMhQ8Jf2n8fbNLClR5tRPSe/nyij5m1AKz+JJ+MqDyR2Ulyo8K5dGt6f/xdPsxXKhnrNjn9c2vmCR+SkuULYAuXFiZjC/Ag/aVBO3Sr19fUW3h2AILgIzRA8y7xrSDkq6MS0OKzuwXuyoxr32w1wf1DimBo7zpudKCcx3QnttpHAsPVXsJnVbcVIr8790hujsqC3ZDoxh8RS7/n8EVwoHsnsdEraEHMSSGbEWWsTl4Bd8tfiuFpM/g==;
-Received: from e-14.cs.huji.ac.il
- ([132.65.116.46] helo=outmail.cs.huji.ac.il ident=exim)
- by kabab.cs.huji.ac.il with esmtp id 1u7u3L-00008g-1i
- for grub-devel@gnu.org; Thu, 24 Apr 2025 13:43:35 +0300
-Received: from [209.85.208.53] (helo=mail-ed1-f53.google.com)
- by outmail.cs.huji.ac.il with esmtpsa id 1u7u3K-0000000010y-4Awf
- for grub-devel@gnu.org; Thu, 24 Apr 2025 13:43:35 +0300
-Received: by mail-ed1-f53.google.com with SMTP id
- 4fb4d7f45d1cf-5e5bc066283so1551997a12.0
- for <grub-devel@gnu.org>; Thu, 24 Apr 2025 03:43:34 -0700 (PDT)
-X-Gm-Message-State: AOJu0YwaKAVEHKYxpE54fJd8s+4pg1Ka9HLGaD7EgbhxwN6P38VBFgLR
- QvThcQ+RgA57VXK1xLP1JA+EJxmBI6ZZjUM8a2kvDt7wYqArMNslztCRYF4jAg54KghEbM9HuwL
- TlTN2icm20OeWOdl0Wj/r94GkZQD+X1ud+Ogq
-X-Google-Smtp-Source: AGHT+IEciHeyJz/hlNBcXOSCnSRkZ16LDIin9t5K/pen9PoFYG5fhnbG4zcVx0RkBQ3zXuDoZUsRdV6iJaTazsLXdd8=
-X-Received: by 2002:a17:907:78b:b0:acb:3a0d:8a82 with SMTP id
- a640c23a62f3a-ace572a2e06mr224413666b.32.1745491414110; Thu, 24 Apr 2025
- 03:43:34 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <mate.kukri@canonical.com>)
+ id 1u7wqN-00076p-M1
+ for grub-devel@gnu.org; Thu, 24 Apr 2025 09:42:23 -0400
+Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mate.kukri@canonical.com>)
+ id 1u7wqK-0005FG-Ro
+ for grub-devel@gnu.org; Thu, 24 Apr 2025 09:42:23 -0400
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com
+ [209.85.218.69])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id D9861419FE
+ for <grub-devel@gnu.org>; Thu, 24 Apr 2025 13:42:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1745502125;
+ bh=03fqxotQI2wKg6wy+HjoPDic1Nngm6L8+oPvT9EVblQ=;
+ h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+ To:Content-Type;
+ b=f7XlzovmWnRj6YKMDWLlosgVFTDZywO/zb4qnyYRZbqmUWVuchaeFNbszwLoies9C
+ x8Q6rfRnkLDFPbD1m3iHYBVyw8lo3xXmlrK85p1G6uIiQRkCGE8l76PvlEeORDNTpA
+ tquL3BbhY30i/9j3rOhdF5BVVx3MDOkq4WvvEuUGc9rNrddKoXkKq5OEE3c/bHHTG2
+ tZwSM9woeWDnfEB4cyRCTd/zmfoSVjr2/DXWZm0Juhj89Bpeopok5EXld2PFZ84FuH
+ OiVCrbDYvd2ZX2IQGobleNwYSOcqKo9DMrJ97lbbSye2erGMmAzNm7Q13DfC+zgMul
+ cTzD05os2gpXg==
+Received: by mail-ej1-f69.google.com with SMTP id
+ a640c23a62f3a-ac3e0c1336dso92953066b.3
+ for <grub-devel@gnu.org>; Thu, 24 Apr 2025 06:42:04 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1745502113; x=1746106913;
+ h=content-transfer-encoding:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=03fqxotQI2wKg6wy+HjoPDic1Nngm6L8+oPvT9EVblQ=;
+ b=jwFvFmNuGT0mnmhfNQKleVJHc47eCFh0KVry3YVxjsFHTcf9Js2fmKzW+bH7RbCvBS
+ jDto2aa9XB656r6X5rGQUnrb/x2iCIGNhvI4AbyUVaRJVPu75jvamrqKYGmyYvyVBSW4
+ ao3MQA+7WyfS3IjhIhkEkEMXyKeIRmfRrCuf6KOnS9Iv0dnhE2HtbcO+3ZXTQppuKYJM
+ iMzYQdBXPX8kJHMD5DM6IUvq9/oh29ttHtiMHX9LSvIppRQZeHg99gO8/JdrE81l3Ix0
+ 2Cf88MtT/ceq9FXnZNIxTNFKkC8F+ALOXHuxyv7115EoLaCylCFEm3Se3QLGuj358hCt
+ V5mg==
+X-Gm-Message-State: AOJu0YwnSlByCsqWNSyybPNzd7nkZcOsvYmtavsCx0zjSlvvmhPc1hKJ
+ kKgsUqR5aIydSS9dD0TqyfYY7VpJmmkPiATpg+spoeBIgcBzIuYenqdy7BbZTGPh3bEABgCboON
+ 2XV59OIRtkdjlOxd4b/D2MoY8BdNKqV8pZWF7nzDWQmxQPgb9FCMMKn8eIIazek1wZopo2vAaQ/
+ 2VOx8/Cpp17Ioxtv7qYoTQhhVkqFXbvhvBxdx83XFnfKUMXWo=
+X-Gm-Gg: ASbGncsR0N8PX6qOvSZV0KyVE1S0I0/B7c+bjFwCSRFsccUVUubbQkeeG/OjEUc23CW
+ Nn27tNP1d1bbydV7HtsnBOzgWR70LsJeFBnDT9He7Wqas556TFuIKcve5YT1/xu/uK9r+ouxtZL
+ gu
+X-Received: by 2002:a17:906:3e03:b0:ace:63b0:6f70 with SMTP id
+ a640c23a62f3a-ace63b06fcemr71948966b.61.1745502113285; 
+ Thu, 24 Apr 2025 06:41:53 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFM2dO1nsnmyQF8dr1bDSyMLnNXmVRMgK8shy3oIO5cS3UDxgSG/RuRDC2cEKjRclkKm8gpXYksSTqtnZaqdy8=
+X-Received: by 2002:a17:906:3e03:b0:ace:63b0:6f70 with SMTP id
+ a640c23a62f3a-ace63b06fcemr71947966b.61.1745502112921; Thu, 24 Apr 2025
+ 06:41:52 -0700 (PDT)
 MIME-Version: 1.0
-References: <CAAHNG4aqXF4G6i7KiXeg9K+3dHe77wHX6oLJWk1y2htWGJio8g@mail.gmail.com>
- <CAEaD8JMoZn3osttQOvaN=ix8dG9ZYP9BFWgyuAa1mvOQyEcWEA@mail.gmail.com>
-In-Reply-To: <CAEaD8JMoZn3osttQOvaN=ix8dG9ZYP9BFWgyuAa1mvOQyEcWEA@mail.gmail.com>
-From: Yair Yarom <irush@cs.huji.ac.il>
-Date: Thu, 24 Apr 2025 13:43:21 +0300
-X-Gmail-Original-Message-ID: <CAAHNG4YVvEKCCAGHTJJm16d2jk0z4gS9vFwCHJbpfnhZrUXwgg@mail.gmail.com>
-X-Gm-Features: ATxdqUGuMdKC4dNEsPZU5VBNYX0W1pL6cBKSRtXsIaS8HcBkvcqto-2pfrXeIGs
-Message-ID: <CAAHNG4YVvEKCCAGHTJJm16d2jk0z4gS9vFwCHJbpfnhZrUXwgg@mail.gmail.com>
-Subject: Re: Testing for specific PCI devices
+References: <20250408151425.3302110-2-phcoder@gmail.com>
+In-Reply-To: <20250408151425.3302110-2-phcoder@gmail.com>
+From: Mate Kukri <mate.kukri@canonical.com>
+Date: Thu, 24 Apr 2025 14:41:40 +0100
+X-Gm-Features: ATxdqUENr-xq-eHFVP4QhnpOQMnE9s8diGJE1LrKGYiMTZh6P_Ry8YOUwh0WmMo
+Message-ID: <CAAfJHtogjeL4ryamf_eGY8U-TzKZHzPkYMDf+FzMSWPzkXJYDA@mail.gmail.com>
+Subject: Re: [PATCH 0/3] Use -shared compilation instead of -Wl,-r
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: none client-ip=132.65.116.210; envelope-from=irush@cs.huji.ac.il;
- helo=kabab.cs.huji.ac.il
-X-Spam_score_int: -19
-X-Spam_score: -2.0
-X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, HTML_MESSAGE=0.001,
- RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_NONE=0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=185.125.188.123;
+ envelope-from=mate.kukri@canonical.com;
+ helo=smtp-relay-internal-1.canonical.com
+X-Spam_score_int: -51
+X-Spam_score: -5.2
+X-Spam_bar: -----
+X-Spam_report: (-5.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.84,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001,
+ RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -80,137 +100,28 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============5975679496330411251=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============5975679496330411251==
-Content-Type: multipart/alternative; boundary="000000000000b28669063383e3ec"
-
---000000000000b28669063383e3ec
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Hi,
-
-Sure, I've uploaded my changes to github:
-https://github.com/irush-cs/grub/tree/irush/testpci
-
-Generally, this is a 'testpci' command that accepts one or more PCI device
-IDs in the form "xxxx:yyyy" as arguments, or reads lines from a file given
-by the --file parameter, and returns true if one or more of those PCI
-devices is present, and false otherwise.
-
-Thanks,
-    Yair.
-
-
-
-On Wed, 23 Apr 2025 at 18:13, Vladimir 'phcoder' Serbinenko <
-phcoder@gmail.com> wrote:
-
-> Hello. Such a functionality would be beneficial for GRUB. For more detail=
-s
-> I'd have to see at least the proposed interface if not the actual patches
->
-> Regards
-> Vladimir 'phcoder' Serbinenko
->
-> Le mer. 23 avr. 2025, 11:56, Yair Yarom <irush@cs.huji.ac.il> a =C3=A9cri=
-t :
->
->> Hi,
->>
->> We have a netboot environment, and for some machines we need to add
->> different kernel parameters (or different initrd) according to specific
->> devices - usually network devices, iommu, etc. things that cannot be tun=
-ed
->> after the kernel is up.
->>
->> For this we developed a 'testpci' grub command that can be used as an
->> 'if' condition test. Is this of any interest to the community? I'm not s=
-ure
->> what's the proper method for sending such ideas/patches.
->>
->> Regards,
->>     Yair.
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---000000000000b28669063383e3ec
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><div>Hi,</div><div><br></div><div>Sure, I=
-&#39;ve uploaded my changes to github:<br></div><div><a href=3D"https://git=
-hub.com/irush-cs/grub/tree/irush/testpci">https://github.com/irush-cs/grub/=
-tree/irush/testpci</a></div><div><br></div><div>Generally, this is a &#39;t=
-estpci&#39; command that accepts one or more PCI device IDs in the form &qu=
-ot;xxxx:yyyy&quot; as arguments, or reads lines from a file given by the --=
-file parameter, and returns true if one or more of those PCI devices is pre=
-sent, and false otherwise.</div><div><br></div><div>Thanks,</div><div>=C2=
-=A0=C2=A0=C2=A0 Yair.</div><div><br></div><br></div><br><div class=3D"gmail=
-_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Wed,=
- 23 Apr 2025 at 18:13, Vladimir &#39;phcoder&#39; Serbinenko &lt;<a href=3D=
-"mailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt; wrote:<br></div><block=
-quote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1=
-px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"auto"><div>Hello. S=
-uch a functionality would be beneficial for GRUB. For more details I&#39;d =
-have to see at least the proposed interface if not the actual patches</div>=
-<div><br></div><div>Regards<br>Vladimir &#39;phcoder&#39; Serbinenko<br></d=
-iv></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_att=
-r">Le mer. 23 avr. 2025, 11:56, Yair Yarom &lt;<a href=3D"mailto:irush@cs.h=
-uji.ac.il" target=3D"_blank">irush@cs.huji.ac.il</a>&gt; a =C3=A9crit=C2=A0=
-:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.=
-8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"lt=
-r"><div>Hi,</div><div><br></div><div>We have a netboot environment, and for=
- some machines we need to add different kernel parameters (or different ini=
-trd) according to specific devices - usually network devices, iommu, etc. t=
-hings that cannot be tuned after the kernel is up.<br></div><div><br></div>=
-<div>For this we developed a &#39;testpci&#39; grub command that can be use=
-d as an &#39;if&#39; condition test. Is this of any interest to the communi=
-ty? I&#39;m not sure what&#39;s the proper method for sending such ideas/pa=
-tches.</div><div><br></div><div>Regards,</div><div>=C2=A0=C2=A0=C2=A0 Yair.=
-</div><div><br></div><br></div>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer" target=3D"_blank">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div><div><br clear=3D"all"></div></div>
-
---000000000000b28669063383e3ec--
-
-
---===============5975679496330411251==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============5975679496330411251==--
-
+aWEzMi1lZmkgYnVpbGQgYnJlYWtzIHdpdGggdGhlc2UgcGF0Y2hlcywgZ3J1Yi1ta2ltYWdlIHNl
+ZW1zIHRvIGJlCm1pc3NpbmcgcmVsb2NhdGlvbiB0eXBlIDgKCk9uIFR1ZSwgQXByIDgsIDIwMjUg
+YXQgNDoxNuKAr1BNIFZsYWRpbWlyIFNlcmJpbmVua28gPHBoY29kZXJAZ21haWwuY29tPiB3cm90
+ZToKPgo+IC1XbCwtciBpcyBhIHBhcnRpYWwgbGlua2luZyBhbmQgdGhpcyBmaWxlIGlzIG9ubHkg
+aW50ZW5kZWQgYXMgaW50ZXJtZWRpYXRlCj4gcmVzdWx0IGZvciBsaW5rZXIsIG5vdCByZWFsbHkg
+aW50ZW5kZWQgZm9yIGFueSBvdGhlciB1c2UuIFRvIG1ha2UgdGhlbQo+IHVzYWJsZSB3ZSBlbmQg
+dXAgZG9pbmcgYWxsIHRoZSBsaW5rZXIgam9iIHR3aWNlIG92ZXI6IGluIG1raW1hZ2UgYW5kCj4g
+aW4gcnVudGltZS4gLXNoYXJlZCBvbiB0aGUgb3RoZXIgaGFuZCBpcyBtZWFudCB0byBiZSBsb2Fk
+ZWQgYW5kIHJlbG9jYXRlZAo+IGFuZCBoZW5jZSBpdCdzIHNpbXBsZXIgdG8gdXNlLgo+Cj4gVGVz
+dGVkIG9uCj4gaTM4Ni1wYywgeDg2XzY0LWVmaSwgcG93ZXJwYy1pZWVlMTI3NSwgYXJtLWVmaSwg
+cmlzY3Y2NC1lZmksCj4gYXJtNjQtZWZpLCBzcGFyYzY0LWllZWUxMjc1LCBtaXBzZWwtbG9vbmdz
+b24sIG1pcHMtbWFsdGEgYW5kCj4gbG9vbmdhcmNoNjQtZWZpIHVzaW5nIHFlbXUKPgo+IFRlc3Rl
+ZCBvbiBpYTY0LWVmaSB1c2luZyBza2kKPiBUZXN0ZWQgb24gZW11Cj4KPiBDb3VsZG4ndCB0ZXN0
+IG9uIHJpc2N2MzIgYXMgSSBjb3VsZG4ndCBmaW5kIHJpc2N2MzItZWZpIGZvciBxZW11LCBvciBh
+bnkKPiBib2FyZCBmb3IgdGhpcyBtYXR0ZXIuCj4KPgo+IF9fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fCj4gR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKPiBHcnVi
+LWRldmVsQGdudS5vcmcKPiBodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9n
+cnViLWRldmVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+XwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0
+cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
