@@ -4,67 +4,67 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 887D2C369C2
-	for <grub-devel@archiver.kernel.org>; Fri, 25 Apr 2025 16:20:33 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id D5645C369C2
+	for <grub-devel@archiver.kernel.org>; Fri, 25 Apr 2025 16:57:08 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1u8LmM-0005qM-1K; Fri, 25 Apr 2025 12:19:54 -0400
+	id 1u8MM8-0001G1-FY; Fri, 25 Apr 2025 12:56:52 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <khaliidcaliy@gmail.com>)
- id 1u8LmH-0005nn-82
- for grub-devel@gnu.org; Fri, 25 Apr 2025 12:19:50 -0400
-Received: from mail-ed1-x52e.google.com ([2a00:1450:4864:20::52e])
+ id 1u8MLz-0001Dx-44
+ for grub-devel@gnu.org; Fri, 25 Apr 2025 12:56:46 -0400
+Received: from mail-ed1-x52a.google.com ([2a00:1450:4864:20::52a])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <khaliidcaliy@gmail.com>)
- id 1u8LmF-0002Vu-KI
- for grub-devel@gnu.org; Fri, 25 Apr 2025 12:19:48 -0400
-Received: by mail-ed1-x52e.google.com with SMTP id
- 4fb4d7f45d1cf-5e8be1bdb7bso3946764a12.0
- for <grub-devel@gnu.org>; Fri, 25 Apr 2025 09:19:47 -0700 (PDT)
+ id 1u8MLx-0007YA-A1
+ for grub-devel@gnu.org; Fri, 25 Apr 2025 12:56:42 -0400
+Received: by mail-ed1-x52a.google.com with SMTP id
+ 4fb4d7f45d1cf-5eb92df4fcbso4721159a12.0
+ for <grub-devel@gnu.org>; Fri, 25 Apr 2025 09:56:40 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1745597986; x=1746202786; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1745600198; x=1746204998; darn=gnu.org;
  h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
  :date:message-id:reply-to;
- bh=8rtjzRLfMcSwfm0msdfvW6BJMRhxVdWW9iDgYEaB0iQ=;
- b=htaAribsUjEYuY75cU32oisS+vGVYY/NDW/Ha2G6lODkb9soT2tjqs/BWvUZ71DyQq
- V7TMhOJYzgmNS7RzHtUQbIRIeePTOicX0Ie3t2kSzSEhy5McM/TK82/4ZgP8lc9IkTOO
- Fj1bcbHM6+k1M6w8jpOMxf14mwe9J6npccYc5axdh14zPn5/53Q46QS4GBXvGM9b82bJ
- tKSKdpmhCyMU79EzafEQUAc4oPp97pPVBRBR5xxnk6yiLxpKXHnK1c47QtzJHyQ0o/if
- kJ7W4WeHwPDbaoOAkk1HLaq2V0UAxEX/lsoKjNzJ+vyr8Iniq6faEKOFAFsgJX2sdWza
- cVKA==
+ bh=kzn3xEfLYblMOKIRIHtAqf+JwO7n4I5k6lXGU41le+o=;
+ b=HPbaiQ7J0q/SQ/XICcWu0AewmLpTPB0Vsw7OKAISSvXhQkFsVEKRlCVHkwq6Eic+VA
+ MHsxDAjJhd318D7Oceh66gIyITZmRH/VC0iHSpsUO1HXWQEzsszOYT/iYiKD55HQni5v
+ kK0XZ+bLlub8OfYsQb1mXzqhSvsJVN5TXHr5ir7pKFPkTYhqH5UZz6TJZaaK0NoYQhkz
+ /czP4qsYLvXxpyT+50kJETSEbuh2ajAKu4Z9fukOWiiZ/k3ZSYd+eZsHACb08gQd7lYq
+ Xs2vsYcWeB/Rd5smWjesyvUir1kiG7mxkzoQrpE/pToj7+kHtfGJ5Jtb6As+ZOIA7iGa
+ v7CQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1745597986; x=1746202786;
+ d=1e100.net; s=20230601; t=1745600198; x=1746204998;
  h=to:subject:message-id:date:from:mime-version:x-gm-message-state
  :from:to:cc:subject:date:message-id:reply-to;
- bh=8rtjzRLfMcSwfm0msdfvW6BJMRhxVdWW9iDgYEaB0iQ=;
- b=pUBfyYBYciADo93bGdQDCWKpWZ05sigTQrZ0x9zuWtGF7AkzQ9HCNfD2p785uoQOYU
- vRBeax0bN57wVw5h3l28I+3tWM9huERUDo/dJ7T0wRAHl7VbxA/9Nx6i7W4c/F596l8o
- a6bADefLnrICIKT8S412ejtOICYTdFqyxh/94M948/unhaSL9hMr6zNuhP0VttEWImrY
- T8cPjZLfA8w/3HbZiry2MbUMEXzwhlMRfCo4jQfQGUKaVt6pvl2XU1MJ/HN1jSETJmBv
- NiiOIBOw2kjzXjyVDaI3VIhF3rw2zb6+7A/FbZ8D/WV9OctUtUZPGv3hduyCTAml8iL2
- SFQQ==
-X-Gm-Message-State: AOJu0YzAnR6Cdlqn+FTG1Xo4pKtTeS6mJIT0Xwn9IaEn8LZJZNgZSllZ
- pW1m1Aafiv74IS7qR1zexZTv/xz/jV7eJrgncUVKzPQV27bwRkzvuRQUfxvVmR2HLiXILmpXDRN
- KLsJ1UHyqqxRU5/NXK0ni3YQw6KFxIw==
-X-Gm-Gg: ASbGncs9dFe0K9QWrLVG4YfvT1p6BG3H/p9IzhlKhySfMypdJAsRgdZlGBrNFBKGpmZ
- DaCu6gbzpmKbmAgPrRH3c6AreHyw/uw2rG4uPJ69KMOhCMhLQDUJZBUs8+wduZAIS5BZF5qtRRs
- 0Z6iZRSjWODsop2fNQVxp9
-X-Google-Smtp-Source: AGHT+IFH1OkVEFGhmhn872O75jNx7y5QR4+KZylDPppB16RbV9Jd4zL5ir42NA2uqOnP5qqYKGjULT49nZ/1Jq9DLAM=
-X-Received: by 2002:a17:907:1c27:b0:aca:c49a:aec5 with SMTP id
- a640c23a62f3a-ace7104e389mr259799166b.8.1745597985465; Fri, 25 Apr 2025
- 09:19:45 -0700 (PDT)
+ bh=kzn3xEfLYblMOKIRIHtAqf+JwO7n4I5k6lXGU41le+o=;
+ b=sZiqYQ0Vwt9qKVcQVCTN9rc/d8jsZLUPviYDAxNEcr9a8X9ZE/c3fM5RZNaSjFByyF
+ Py/8jnUUp3rvEhyDir7YnvSMwfqtqJS3T9rxT7WgShMKqw2/kN0PdQQkGAVKTcn04jOS
+ etHpfont93TNDdUSJX53j5ROfWOQMiuQfs98HElcLQe78nAJ3fheDp9MkUsvW9AkVQD6
+ y5o6BuQZSvbMmvjZu3MQtFYBYo3aAgwih/rYfGzSTVOxMBi9phrsln7GV33txPQy3dx9
+ 6NykN/UpysTXnBaHZx+VOApe/gWyxhBs/eJKyHJTXJs5gZujoPKf7jG5XxAqoG9rgNjn
+ aAYA==
+X-Gm-Message-State: AOJu0Yy0g8W4ENWkYqgPUmISI3b7vWdP2iA41ZIOKg748Fgf+6NB8jiI
+ ACA7ArwQVkuHsOCGM5LGDxqF6la/ndM4ZlcO6qJOE1La7kWavmWE6IWINdaSBqCSu74VJg7xQ3g
+ VpzZxFRQHzELzniccoDgZz67K+k5xHe1S
+X-Gm-Gg: ASbGnctzHyfEs71gwCkCgjXubSQtv4d10k70Xlkxi8FyEHCUIQCuaCxoQGISIl9DZv8
+ eYwXXYj1pEBg8Ey8UyNHaWIby/Ez/qNljmBwHDP8COWuiZVK9N3rj/pU1ahan52lhnxk00AW0Zo
+ F44+Xy7q+VBKu+xj3CqHU7A+jlKtIncIE=
+X-Google-Smtp-Source: AGHT+IHkETu0llZyON50wX/gxK5VEqw7yDHixe6z8xJsqIngxDby+aGNfOifA1splmmtkIM2PcUeDh4LfpNZaxfP3sQ=
+X-Received: by 2002:a17:907:98b:b0:ac2:d0e6:2b99 with SMTP id
+ a640c23a62f3a-ace84960963mr8506266b.36.1745600198353; Fri, 25 Apr 2025
+ 09:56:38 -0700 (PDT)
 MIME-Version: 1.0
 From: khaliid caliy <khaliidcaliy@gmail.com>
-Date: Fri, 25 Apr 2025 19:19:34 +0300
-X-Gm-Features: ATxdqUHB8uSplCR3lfFu-zkhSgFd2kykC0e6qm1zHwa5sILwHwXjXLJ5odJBOb0
-Message-ID: <CADnyKV-EvQAe5jx=Yv=5ABMORyYREOS29cn688XyK-7JdVddRA@mail.gmail.com>
+Date: Fri, 25 Apr 2025 19:56:26 +0300
+X-Gm-Features: ATxdqUHfzTNIZbhZFGK7nBuWjjqYfWHfgsex3GfHRFQ3NGcP0FhQ64n6bUo1Lac
+Message-ID: <CADnyKV9dQibe5T+e1NkEd_ZB9vvwjxTYO11rJMRKnJe409=uSg@mail.gmail.com>
 Subject: Re: [PATCH 0/1] loader/efi/chainloader: Enhance error message of
- chainloader
+ chainloader command
 To: grub-devel@gnu.org
-Received-SPF: pass client-ip=2a00:1450:4864:20::52e;
- envelope-from=khaliidcaliy@gmail.com; helo=mail-ed1-x52e.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::52a;
+ envelope-from=khaliidcaliy@gmail.com; helo=mail-ed1-x52a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -99,7 +99,7 @@ bnRpcmUgVUVGSSBwYXJ0LiBJIGRvbid0IGtub3cgdGhlIHBoaWxvc29waHkgb2YgZ3J1YiBjb2Rp
 bmcgc3R5bGUKd2VsbCBidXQgaSBmb3VuZCBvdXQgZXJyb3IgbWVzc2FnZXMgaGFyZCBjb2RlZCBp
 biBhIGxvdCBvZiBncnViIGNvZGUKc28gaXQgaXMgaW1wb3NzaWJsZSB0byBtYWludGFpbiBhIHRh
 YmxlIG9mIHN0cmluZyBiZWNhdXNlIGlmIHdlIGRvCnRoZW4gZWFjaCBVRUZJIGNvbW1hbmQsIGRy
-aXZlciBvciBhbnkgY29kZSByZWxhdGVkIHRvIHVlZmkgbXVzdCB1c2UKdGhhdCB0YWJsZSB3aGlj
+aXZlciBvciBhbnkgY29kZSByZWxhdGVkIHRvIFVFRkkgbXVzdCB1c2UKdGhhdCB0YWJsZSB3aGlj
 aCBtYXkgcmVzdWx0IGEgbGFyZ2UgbW9kaWZpY2F0aW9uIGFuZCBkdXBsaWNhdGlvbi4KTGFyZ2Ug
 bW9kaWZpY2F0aW9ucyBhbHdheXMgaGF2ZSBwcm9ibGVtcy4gU28gd2hhdCBkbyB5b3UgdGhpbms/
 CgpSZWdhcmRzIGtoYWFsaWQuCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
