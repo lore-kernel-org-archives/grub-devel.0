@@ -4,80 +4,88 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id A9A1AC369DC
-	for <grub-devel@archiver.kernel.org>; Fri,  2 May 2025 00:25:35 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id AF915C3ABA5
+	for <grub-devel@archiver.kernel.org>; Fri,  2 May 2025 04:08:36 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uAeD8-0000Xq-Sn; Thu, 01 May 2025 20:25:03 -0400
+	id 1uAhgy-0008Pj-90; Fri, 02 May 2025 00:08:04 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1uAeD3-0000X7-OP
- for grub-devel@gnu.org; Thu, 01 May 2025 20:25:00 -0400
-Received: from mail-ej1-x62e.google.com ([2a00:1450:4864:20::62e])
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1uAhgw-0008PS-1f
+ for grub-devel@gnu.org; Fri, 02 May 2025 00:08:02 -0400
+Received: from mail-yb1-xb34.google.com ([2607:f8b0:4864:20::b34])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1uAeCy-0002Ml-Mo
- for grub-devel@gnu.org; Thu, 01 May 2025 20:24:57 -0400
-Received: by mail-ej1-x62e.google.com with SMTP id
- a640c23a62f3a-ac2aeada833so287863266b.0
- for <grub-devel@gnu.org>; Thu, 01 May 2025 17:24:48 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1uAhgt-0004PS-I9
+ for grub-devel@gnu.org; Fri, 02 May 2025 00:08:01 -0400
+Received: by mail-yb1-xb34.google.com with SMTP id
+ 3f1490d57ef6-e732386e4b7so1546075276.1
+ for <grub-devel@gnu.org>; Thu, 01 May 2025 21:07:58 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1746145487; x=1746750287; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=Obh1pTk0bAHrY18dwXaDS3cagPkrZykft1B1jZUCXWg=;
- b=SJmCTENXDFXmyP1uLatTiR3wgzHOMf+g0jDpCPKhcXmr5hkU2/KVaQVAup0D5a+SjY
- d9ApI7hZqwZ5h0Yx4GaSxuYcLyvSg/1yWQwJ1c3oRiYNHVl7RsUMXx4x76E6ro0TgJdr
- vHx6YjA1pD3Imb3SIIfKu5qUDW2xxuAMm4RBnxj9AOpaW2tc16eKOq16iVj0KhrVJDpM
- OwvjXEOgOoRLY7tTXUX7DrvU6xtgt2TllzuwcnqDmW/M2EOGCn8PP6SqeoE8JOE/QoE2
- dIGkwQtYpZDwccnSg4bFhAEpQxvIcJJbUJAilDtjJlPsGd9yipV8zCEHIJc1zlAXOpmU
- InMg==
+ d=efficientek-com.20230601.gappssmtp.com; s=20230601; t=1746158878;
+ x=1746763678; darn=gnu.org; 
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=7L/088OvDCc9L8OLWyE7FnLkplyvT7MWHvut3TCYrfY=;
+ b=mqHZ5FGkYVsc9wonsGE4GELZQCPvaS3ZJftX5lcNq8qNWqhVXydeAwjn0nyvMdaItC
+ 9cFILPk9MvIodPxBqZp9ZUvT/1iz4ZQjZTvvSv9ZavyvukULfurNxFr9cXjnvoorF3OV
+ eT0r6f6JiuvZef0zq3Xyg0gVMVVgS2wTPQr7h3AHnyTGYfE1tXFdDVKxEBUQFTmfACKx
+ x4kJ0qIr6xE0gQxzOaEJXrPjyVYOnBcNcVQYw7d4uNXJaOagDKJ56XBG0pWksG/tMMet
+ EsKu5mDAq7YqMOYuf4u4/fGwD9uCP1wJEHP8w75yVkOdWM+Q6AiFMBx8xjs/d9uojR8O
+ dN2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1746145487; x=1746750287;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=Obh1pTk0bAHrY18dwXaDS3cagPkrZykft1B1jZUCXWg=;
- b=MxQGfZZPjSq/TorS5W5a/qXI9Cv5TbOCskMq8xM5Utzgy99aZsLBQH7MpeLi9dRsXJ
- ImgLaVrqwQCFF7hDTrXX1nJon3SbUwIbIvHSFkLb7ukAvq1aSEcixn34x6GT0kaVsLej
- ygZpK5IVLHHAx5dP7Xo1OboWwMxElsBN2WeJPl4UYVFltllYdPLmLMzZpqrRl9QNKdN9
- 8f2tor+c1X6yGJ87CEDfgBfOcXgTn9MC9M4z/wVpWtwNWgd7X+kdbvJ8AVwl+B1sMOFV
- pUGDGfHUBymOw8p/Q9sH5mTvcbbzfa0l78hVAGi8MqeYdi81yg01+5P4d5dgMCddnBkb
- VuUQ==
-X-Gm-Message-State: AOJu0YzRNVNpW36oC647VbfAq98n37t8xx8GtJIJZUrNBn64zbWO8HDv
- JCx3xwqVnGgU0/u7bhnFWSne6rbl+O+9BeTgo4QollMaHxg7+yPz5d2Kr0fyKLnI/UEEkMzMbZ9
- kZsp2f/BmDTfXJe1hEjsRlVPyCvs=
-X-Gm-Gg: ASbGncuocFBdkqUVJ7a5J3QVHs4+oTOkQLGpV1RoiRLzYYDIrQ6NEfNJQAsay93A3ok
- 6rG+Hp4yw42H98sv8FNwmnCZXovwhUUvOB8OqdmYmZzqF6Yffh10GqXReh6q9JtGAO4wqE7e+Lu
- TZgflIEhzAnlJWTAwV8LoSH1iP
-X-Google-Smtp-Source: AGHT+IEQQm8hlUcXclD1zPZ7o0i+jSopAJNa4t7LiW4bTAO6LC8/XCPP75/pUUe0Ilt/V6gjCZwcapI30Z3J3kYO3pM=
-X-Received: by 2002:a17:907:c20c:b0:aca:95eb:12e with SMTP id
- a640c23a62f3a-ad17af33d06mr85350166b.24.1746145487060; Thu, 01 May 2025
- 17:24:47 -0700 (PDT)
-MIME-Version: 1.0
+ d=1e100.net; s=20230601; t=1746158878; x=1746763678;
+ h=content-transfer-encoding:mime-version:reply-to:references
+ :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=7L/088OvDCc9L8OLWyE7FnLkplyvT7MWHvut3TCYrfY=;
+ b=K5xTqtuqzvWV3zKHAncou6TuSP4XjZjUZT8t8JDWm5h1l6IxInYaDJB78sQGlh/QBL
+ j6VBZoI6vshRZvqJUGBkFPh59lWrElx83Oh5pkKkVf7HEdcEDxhHAQu3y60ytIXpjJbx
+ ikQerItBQO5+OuPnrUgMGp/7ddoYtnRJncIx+/U/5nRXwaeq7f1ciAyqJlc6Ik60zvIs
+ h2INxCWgGro8sW/GHzIdmgVYcnUCSW9UeU0GTKGrVqaSDhbcLhsPB7eGKk9DUkYsoy74
+ TRX/4urnfSrIHr0MCfyzi/lgvCXzzSHGTWtlEBIcLRZlJBZQZK1HjL5anz+AAFVfisl7
+ MT4w==
+X-Gm-Message-State: AOJu0Yy6YI3mb4SIEmQ/jS4GM7NH79p7ZwD4EdYN66AabbYP2Vs8PE2d
+ jHT17LbOxeJC2zVcPOKX4lTmY0Y+e3Io6lAKecJO24CCRL05Gv3kDcg8TnnbcA==
+X-Gm-Gg: ASbGnctIsH9VNfUXwNDnM2uWeBGmuryb+Zfc2jomtxDG9qGyFCUVVb35wkUSK7a0Lfu
+ gnrbxc8Ix6NnOgI9wPNDDkb//ZnOkyilmMqhirqZXu5GaQDw0/VGa6osdGsqVb+V4oYndcxHmrQ
+ SlCL5o79l/ho/i84MNWDSd3aOT5wqUFxj6lX5KZxLzTHAus8RqcxSPtO3h2v/JSLbh7oeMymRzj
+ YKeRrCU1XK3Mq+xsrRKah5tZx8uJUaAejKXL58JIjN0rqEwSqBLkZCYOJTn/PFtr90esHHFASry
+ g5cMy0q+T5vW53p623t+keEusOukvjOFZRxdXL+y5qannW3ZQLKmQzfjfRXi
+X-Google-Smtp-Source: AGHT+IHb6zqwOCBjKf8Glf5UNx0Q0iF2PwojlFCYhQagOSgYbWYft6xmAOxyLS+hbqLrhK/XgJW9xw==
+X-Received: by 2002:a05:6902:1448:b0:e75:61dd:d709 with SMTP id
+ 3f1490d57ef6-e756562a4f1mr1883690276.46.1746158877946; 
+ Thu, 01 May 2025 21:07:57 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([199.58.83.12])
+ by smtp.gmail.com with ESMTPSA id
+ 3f1490d57ef6-e755e7a897asm458126276.38.2025.05.01.21.07.55
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 01 May 2025 21:07:57 -0700 (PDT)
+Date: Thu, 1 May 2025 23:07:50 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Andrew Hamilton <adhamilt@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, b@horn.uk,
+ dkiper@net-space.pl, phcoder@gmail.com, mlewando@redhat.com,
+ andreas.klauer@metamorpher.de, eric.valette@gmail.com, fzielcke@z-51.de,
+ mate.kukri@canonical.com
+Subject: Re: [PATCH v3] fs/ntfs: Correct NULL Deref / Possible Infinite Loop
+Message-ID: <20250501230750.6e9f02d3@crass-HP-ZBook-15-G2>
+In-Reply-To: <CA+04=DZuSAO2dFpMBcrWqBKF4=Nj1VRiai64jN=9+D8jODAYTQ@mail.gmail.com>
 References: <20250320232800.4395-1-adhamilt@gmail.com>
  <20250501175048.736e7bff@crass-HP-ZBook-15-G2>
-In-Reply-To: <20250501175048.736e7bff@crass-HP-ZBook-15-G2>
-From: Andrew Hamilton <adhamilt@gmail.com>
-Date: Thu, 1 May 2025 19:24:33 -0500
-X-Gm-Features: ATxdqUH4_uHQpM0SP8EAmDLbR6MH7vhjRc_GVdMmpdihqylCHgje6F0dK-N_6sM
-Message-ID: <CA+04=DZuSAO2dFpMBcrWqBKF4=Nj1VRiai64jN=9+D8jODAYTQ@mail.gmail.com>
-Subject: Re: [PATCH v3] fs/ntfs: Correct NULL Deref / Possible Infinite Loop
-To: development@efficientek.com
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, b@horn.uk,
- dkiper@net-space.pl, phcoder@gmail.com, 
- mlewando@redhat.com, andreas.klauer@metamorpher.de, eric.valette@gmail.com, 
- fzielcke@z-51.de, mate.kukri@canonical.com
-Received-SPF: pass client-ip=2a00:1450:4864:20::62e;
- envelope-from=adhamilt@gmail.com; helo=mail-ej1-x62e.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ <CA+04=DZuSAO2dFpMBcrWqBKF4=Nj1VRiai64jN=9+D8jODAYTQ@mail.gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.41; x86_64-pc-linux-gnu)
+MIME-Version: 1.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::b34;
+ envelope-from=development@efficientek.com; helo=mail-yb1-xb34.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -92,212 +100,78 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============8726428393238364553=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============8726428393238364553==
-Content-Type: multipart/alternative; boundary="0000000000007b826106341c2d5f"
-
---0000000000007b826106341c2d5f
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Hi Glenn,
-
-This patch was focused on the most serious issue being seen by people where
-GRUB might hang during startup and grub-mount may crash.
-
-There are remaining issues in NTFS, I saw the same failures you are seeing
-from the filesystem tests.
-
-I have been working on fixing the rest of the grub-fstest failures, but it
-has turned out to be quite involved so it's taking some time.  There are
-some issues in the validate_attribute function (like the run size
-calculation seems wrong) and also how validate_attribute is used in some
-places (I think it's being mixed between attributes and attribute-lists).
-It is complicated by trying to fix the regression while also trying to
-avoid reintroducing the fuzzing identified issues that were being fixed
-originally.
-
-I'm still working at it, and intend to submit a new patch when I have it.
-Sorry for the slowness, it's something I try to do whenever I have some
-free time.  If anyone is an NTFS expert I'd be more than happy to hand it
-off ;)
-
-
-Thanks,
-Andrew
-
-On Thu, May 1, 2025 at 5:50=E2=80=AFPM Glenn Washburn <development@efficien=
-tek.com>
-wrote:
-
-> On Thu, 20 Mar 2025 18:28:00 -0500
-> Andrew Hamilton <adhamilt@gmail.com> wrote:
->
-> > A regression was introduced recently as a part of the series of
-> > filesystem related patches to address some CVEs found in GRUB.
-> >
-> > This issue may cause either an infinite loop at startup when
-> > accessing certain valid NTFS file systems, or may cause a crash
-> > due to a NULL pointer deference on systems where "NULL" address
-> > is invalid (such as may happen when calling grub-mount from
-> > the operating system level).
-> >
-> > Correct this issue by checking that at->attr_cur is within bounds
-> > inside find_attr.
-> >
-> > Fixes: https://savannah.gnu.org/bugs/?66855
->
-> The NTFS filesystem test is failing even though this change is
-> included. grub-fstest is failing to detect the generated NTFS
-> filesystem as NTFS. The debug log shows these lines:
->
-> grub-core/kern/fs.c:56:fs: Detecting ntfs...
-> grub-core/fs/ntfs.c:212:ntfs: spare=3D800 min_size=3D73 attr_size=3D72
-> grub-core/kern/fs.c:79:fs: error: no $INDEX_ROOT.
-> grub-core/kern/fs.c:80:fs: ntfs detection failed.
->
-> Based on where this error message is generated, it looks like the issue
-> is in find_attr(). So this change looks like a partial fix.
->
-> Glenn
->
-> > Co-authored-by: B Horn <b@horn.uk>
-> > Co-authored-by: Andrew Hamilton <adhamilt@gmail.com>
-> > Signed-off-by: Andrew Hamilton <adhamilt@gmail.com>
-> > ---
-> > V2 -> V3: Changed NULL check to >=3D at->mft->buf
-> >
-> >  grub-core/fs/ntfs.c | 3 ++-
-> >  1 file changed, 2 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/grub-core/fs/ntfs.c b/grub-core/fs/ntfs.c
-> > index 960833a34..767b93c21 100644
-> > --- a/grub-core/fs/ntfs.c
-> > +++ b/grub-core/fs/ntfs.c
-> > @@ -387,7 +387,8 @@ find_attr (struct grub_ntfs_attr *at, grub_uint8_t
-> attr)
-> >      }
-> >    at->attr_cur =3D at->attr_nxt;
-> >    mft_end =3D at->mft->buf + (at->mft->data->mft_size <<
-> GRUB_NTFS_BLK_SHR);
-> > -  while (at->attr_cur < mft_end && *at->attr_cur !=3D 0xFF)
-> > +  while (at->attr_cur >=3D at->mft->buf && at->attr_cur < mft_end
-> > +         && *at->attr_cur !=3D 0xFF)
-> >      {
-> >        at->attr_nxt =3D next_attribute (at->attr_cur, at->end);
-> >        if (*at->attr_cur =3D=3D GRUB_NTFS_AT_ATTRIBUTE_LIST)
->
-
---0000000000007b826106341c2d5f
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Hi Glenn,<div><br></div><div>This patch was focused on the=
- most serious issue being seen by people where GRUB might hang during start=
-up and grub-mount may crash.=C2=A0</div><div><br></div><div>There are remai=
-ning issues in NTFS, I saw the same failures you are seeing from the=C2=A0f=
-ilesystem tests.</div><div><br></div><div>I have been working on fixing the=
- rest of the grub-fstest failures, but it has turned out to be quite involv=
-ed so it&#39;s taking some time.=C2=A0 There are some issues in the validat=
-e_attribute function (like the run size calculation seems wrong) and also h=
-ow validate_attribute is used in some places (I think it&#39;s being mixed =
-between attributes and attribute-lists). It is complicated by trying to fix=
- the regression while also trying to avoid reintroducing the fuzzing identi=
-fied issues that were being fixed originally.</div><div><br></div><div>I&#3=
-9;m still working at it, and intend to submit a new patch when I have it. S=
-orry for the slowness, it&#39;s something I try to do whenever I have some =
-free time.=C2=A0 If anyone is an NTFS expert I&#39;d be more than happy to =
-hand it off ;)=C2=A0</div><div><br></div><div><br></div><div>Thanks,</div><=
-div>Andrew</div></div><br><div class=3D"gmail_quote gmail_quote_container">=
-<div dir=3D"ltr" class=3D"gmail_attr">On Thu, May 1, 2025 at 5:50=E2=80=AFP=
-M Glenn Washburn &lt;<a href=3D"mailto:development@efficientek.com">develop=
-ment@efficientek.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quo=
-te" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204=
-);padding-left:1ex">On Thu, 20 Mar 2025 18:28:00 -0500<br>
-Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmail.com" target=3D"_blank"=
->adhamilt@gmail.com</a>&gt; wrote:<br>
-<br>
-&gt; A regression was introduced recently as a part of the series of<br>
-&gt; filesystem related patches to address some CVEs found in GRUB.<br>
-&gt; <br>
-&gt; This issue may cause either an infinite loop at startup when<br>
-&gt; accessing certain valid NTFS file systems, or may cause a crash<br>
-&gt; due to a NULL pointer deference on systems where &quot;NULL&quot; addr=
-ess<br>
-&gt; is invalid (such as may happen when calling grub-mount from<br>
-&gt; the operating system level).<br>
-&gt; <br>
-&gt; Correct this issue by checking that at-&gt;attr_cur is within bounds<b=
-r>
-&gt; inside find_attr.<br>
-&gt; <br>
-&gt; Fixes: <a href=3D"https://savannah.gnu.org/bugs/?66855" rel=3D"norefer=
-rer" target=3D"_blank">https://savannah.gnu.org/bugs/?66855</a><br>
-<br>
-The NTFS filesystem test is failing even though this change is<br>
-included. grub-fstest is failing to detect the generated NTFS<br>
-filesystem as NTFS. The debug log shows these lines:<br>
-<br>
-grub-core/kern/fs.c:56:fs: Detecting ntfs...<br>
-grub-core/fs/ntfs.c:212:ntfs: spare=3D800 min_size=3D73 attr_size=3D72<br>
-grub-core/kern/fs.c:79:fs: error: no $INDEX_ROOT.<br>
-grub-core/kern/fs.c:80:fs: ntfs detection failed.<br>
-<br>
-Based on where this error message is generated, it looks like the issue<br>
-is in find_attr(). So this change looks like a partial fix.<br>
-<br>
-Glenn<br>
-<br>
-&gt; Co-authored-by: B Horn &lt;<a href=3D"mailto:b@horn.uk" target=3D"_bla=
-nk">b@horn.uk</a>&gt;<br>
-&gt; Co-authored-by: Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmail.c=
-om" target=3D"_blank">adhamilt@gmail.com</a>&gt;<br>
-&gt; Signed-off-by: Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmail.co=
-m" target=3D"_blank">adhamilt@gmail.com</a>&gt;<br>
-&gt; ---<br>
-&gt; V2 -&gt; V3: Changed NULL check to &gt;=3D at-&gt;mft-&gt;buf<br>
-&gt; <br>
-&gt;=C2=A0 grub-core/fs/ntfs.c | 3 ++-<br>
-&gt;=C2=A0 1 file changed, 2 insertions(+), 1 deletion(-)<br>
-&gt; <br>
-&gt; diff --git a/grub-core/fs/ntfs.c b/grub-core/fs/ntfs.c<br>
-&gt; index 960833a34..767b93c21 100644<br>
-&gt; --- a/grub-core/fs/ntfs.c<br>
-&gt; +++ b/grub-core/fs/ntfs.c<br>
-&gt; @@ -387,7 +387,8 @@ find_attr (struct grub_ntfs_attr *at, grub_uint8_t=
- attr)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 }<br>
-&gt;=C2=A0 =C2=A0 at-&gt;attr_cur =3D at-&gt;attr_nxt;<br>
-&gt;=C2=A0 =C2=A0 mft_end =3D at-&gt;mft-&gt;buf + (at-&gt;mft-&gt;data-&gt=
-;mft_size &lt;&lt; GRUB_NTFS_BLK_SHR);<br>
-&gt; -=C2=A0 while (at-&gt;attr_cur &lt; mft_end &amp;&amp; *at-&gt;attr_cu=
-r !=3D 0xFF)<br>
-&gt; +=C2=A0 while (at-&gt;attr_cur &gt;=3D at-&gt;mft-&gt;buf &amp;&amp; a=
-t-&gt;attr_cur &lt; mft_end<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;&amp; *at-&gt;attr_cur !=3D 0x=
-FF)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 {<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 at-&gt;attr_nxt =3D next_attribute (at-&gt;=
-attr_cur, at-&gt;end);<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (*at-&gt;attr_cur =3D=3D GRUB_NTFS_AT_AT=
-TRIBUTE_LIST)<br>
-</blockquote></div>
-
---0000000000007b826106341c2d5f--
-
-
---===============8726428393238364553==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============8726428393238364553==--
-
+T24gVGh1LCAxIE1heSAyMDI1IDE5OjI0OjMzIC0wNTAwCkFuZHJldyBIYW1pbHRvbiA8YWRoYW1p
+bHRAZ21haWwuY29tPiB3cm90ZToKCj4gSGkgR2xlbm4sCj4gCj4gVGhpcyBwYXRjaCB3YXMgZm9j
+dXNlZCBvbiB0aGUgbW9zdCBzZXJpb3VzIGlzc3VlIGJlaW5nIHNlZW4gYnkgcGVvcGxlIHdoZXJl
+Cj4gR1JVQiBtaWdodCBoYW5nIGR1cmluZyBzdGFydHVwIGFuZCBncnViLW1vdW50IG1heSBjcmFz
+aC4KPiAKPiBUaGVyZSBhcmUgcmVtYWluaW5nIGlzc3VlcyBpbiBOVEZTLCBJIHNhdyB0aGUgc2Ft
+ZSBmYWlsdXJlcyB5b3UgYXJlIHNlZWluZwo+IGZyb20gdGhlIGZpbGVzeXN0ZW0gdGVzdHMuCj4g
+Cj4gSSBoYXZlIGJlZW4gd29ya2luZyBvbiBmaXhpbmcgdGhlIHJlc3Qgb2YgdGhlIGdydWItZnN0
+ZXN0IGZhaWx1cmVzLCBidXQgaXQKPiBoYXMgdHVybmVkIG91dCB0byBiZSBxdWl0ZSBpbnZvbHZl
+ZCBzbyBpdCdzIHRha2luZyBzb21lIHRpbWUuICBUaGVyZSBhcmUKPiBzb21lIGlzc3VlcyBpbiB0
+aGUgdmFsaWRhdGVfYXR0cmlidXRlIGZ1bmN0aW9uIChsaWtlIHRoZSBydW4gc2l6ZQo+IGNhbGN1
+bGF0aW9uIHNlZW1zIHdyb25nKSBhbmQgYWxzbyBob3cgdmFsaWRhdGVfYXR0cmlidXRlIGlzIHVz
+ZWQgaW4gc29tZQo+IHBsYWNlcyAoSSB0aGluayBpdCdzIGJlaW5nIG1peGVkIGJldHdlZW4gYXR0
+cmlidXRlcyBhbmQgYXR0cmlidXRlLWxpc3RzKS4KPiBJdCBpcyBjb21wbGljYXRlZCBieSB0cnlp
+bmcgdG8gZml4IHRoZSByZWdyZXNzaW9uIHdoaWxlIGFsc28gdHJ5aW5nIHRvCj4gYXZvaWQgcmVp
+bnRyb2R1Y2luZyB0aGUgZnV6emluZyBpZGVudGlmaWVkIGlzc3VlcyB0aGF0IHdlcmUgYmVpbmcg
+Zml4ZWQKPiBvcmlnaW5hbGx5Lgo+IAo+IEknbSBzdGlsbCB3b3JraW5nIGF0IGl0LCBhbmQgaW50
+ZW5kIHRvIHN1Ym1pdCBhIG5ldyBwYXRjaCB3aGVuIEkgaGF2ZSBpdC4KPiBTb3JyeSBmb3IgdGhl
+IHNsb3duZXNzLCBpdCdzIHNvbWV0aGluZyBJIHRyeSB0byBkbyB3aGVuZXZlciBJIGhhdmUgc29t
+ZQo+IGZyZWUgdGltZS4gIElmIGFueW9uZSBpcyBhbiBOVEZTIGV4cGVydCBJJ2QgYmUgbW9yZSB0
+aGFuIGhhcHB5IHRvIGhhbmQgaXQKPiBvZmYgOykKClRoYW5rcyBmb3IgdGhlIGNsYXJpZmljYXRp
+b24uIE15IGVtYWlsIHdhcyBzZW5kIHRvIHJhaXNlIGF3YXJlbmVzcywgYXMKSSBoYWRuJ3Qgc2Vl
+biB0aGlzIGlzc3VlIGJlaW5nIGRpc2N1c3NlZCBvbiB0aGUgbGlzdC4gR2xhZCB0byBrbm93IHRo
+YXQKdGhpcyBpc3N1ZSBpcyBrbm93biBhbmQgYmVpbmcgd29ya2VkIG9uLiBNdWNoIGFwcHJlY2lh
+dGVkLCBjYXJyeSBvbi4KCkdsZW5uCgo+IAo+IAo+IFRoYW5rcywKPiBBbmRyZXdrZXJuZWwvcHJp
+bnRrL3ByaW50ay5jCj4gCj4gT24gVGh1LCBNYXkgMSwgMjAyNSBhdCA1OjUw4oCvUE0gR2xlbm4g
+V2FzaGJ1cm4gPGRldmVsb3BtZW50QGVmZmljaWVudGVrLmNvbT4KPiB3cm90ZToKPiAKPiA+IE9u
+IFRodSwgMjAgTWFyIDIwMjUgMTg6Mjg6MDAgLTA1MDAKPiA+IEFuZHJldyBIYW1pbHRvbiA8YWRo
+YW1pbHRAZ21haWwuY29tPiB3cm90ZToKPiA+Cj4gPiA+IEEgcmVncmVzc2lvbiB3YXMgaW50cm9k
+dWNlZCByZWNlbnRseSBhcyBhIHBhcnQgb2YgdGhlIHNlcmllcyBvZgo+ID4gPiBmaWxlc3lzdGVt
+IHJlbGF0ZWQgcGF0Y2hlcyB0byBhZGRyZXNzIHNvbWUgQ1ZFcyBmb3VuZCBpbiBHUlVCLgo+ID4g
+Pgo+ID4gPiBUaGlzIGlzc3VlIG1heSBjYXVzZSBlaXRoZXIgYW4gaW5maW5pdGUgbG9vcCBhdCBz
+dGFydHVwIHdoZW4KPiA+ID4gYWNjZXNzaW5nIGNlcnRhaW4gdmFsaWQgTlRGUyBmaWxlIHN5c3Rl
+bXMsIG9yIG1heSBjYXVzZSBhIGNyYXNoCj4gPiA+IGR1ZSB0byBhIE5VTEwgcG9pbnRlciBkZWZl
+cmVuY2Ugb24gc3lzdGVtcyB3aGVyZSAiTlVMTCIgYWRkcmVzcwo+ID4gPiBpcyBpbnZhbGlkIChz
+dWNoIGFzIG1heSBoYXBwZW4gd2hlbiBjYWxsaW5nIGdydWItbW91bnQgZnJvbQo+ID4gPiB0aGUg
+b3BlcmF0aW5nIHN5c3RlbSBsZXZlbCkuCj4gPiA+Cj4gPiA+IENvcnJlY3QgdGhpcyBpc3N1ZSBi
+eSBjaGVja2luZyB0aGF0IGF0LT5hdHRyX2N1ciBpcyB3aXRoaW4gYm91bmRzCj4gPiA+IGluc2lk
+ZSBmaW5kX2F0dHIuCj4gPiA+Cj4gPiA+IEZpeGVzOiBodHRwczovL3NhdmFubmFoLmdudS5vcmcv
+YnVncy8/NjY4NTUKPiA+Cj4gPiBUaGUgTlRGUyBmaWxlc3lzdGVtIHRlc3QgaXMgZmFpbGluZyBl
+dmVuIHRob3VnaCB0aGlzIGNoYW5nZSBpcwo+ID4gaW5jbHVkZWQuIGdydWItZnN0ZXN0IGlzIGZh
+aWxpbmcgdG8gZGV0ZWN0IHRoZSBnZW5lcmF0ZWQgTlRGUwo+ID4gZmlsZXN5c3RlbSBhcyBOVEZT
+LiBUaGUgZGVidWcgbG9nIHNob3dzIHRoZXNlIGxpbmVzOgo+ID4KPiA+IGdydWItY29yZS9rZXJu
+L2ZzLmM6NTY6ZnM6IERldGVjdGluZyBudGZzLi4uCj4gPiBncnViLWNvcmUvZnMvbnRmcy5jOjIx
+MjpudGZzOiBzcGFyZT04MDAgbWluX3NpemU9NzMgYXR0cl9zaXplPTcyCj4gPiBncnViLWNvcmUv
+a2Vybi9mcy5jOjc5OmZzOiBlcnJvcjogbm8gJElOREVYX1JPT1QuCj4gPiBncnViLWNvcmUva2Vy
+bi9mcy5jOjgwOmZzOiBudGZzIGRldGVjdGlvbiBmYWlsZWQuCj4gPgo+ID4gQmFzZWQgb24gd2hl
+cmUgdGhpcyBlcnJvciBtZXNzYWdlIGlzIGdlbmVyYXRlZCwgaXQgbG9va3MgbGlrZSB0aGUgaXNz
+dWUKPiA+IGlzIGluIGZpbmRfYXR0cigpLiBTbyB0aGlzIGNoYW5nZSBsb29rcyBsaWtlIGEgcGFy
+dGlhbCBmaXguCj4gPgo+ID4gR2xlbm4KPiA+Cj4gPiA+IENvLWF1dGhvcmVkLWJ5OiBCIEhvcm4g
+PGJAaG9ybi51az4KPiA+ID4gQ28tYXV0aG9yZWQtYnk6IEFuZHJldyBIYW1pbHRvbiA8YWRoYW1p
+bHRAZ21haWwuY29tPgo+ID4gPiBTaWduZWQtb2ZmLWJ5OiBBbmRyZXcgSGFtaWx0b24gPGFkaGFt
+aWx0QGdtYWlsLmNvbT4KPiA+ID4gLS0tCj4gPiA+IFYyIC0+IFYzOiBDaGFuZ2VkIE5VTEwgY2hl
+Y2sgdG8gPj0gYXQtPm1mdC0+YnVmCj4gPiA+Cj4gPiA+ICBncnViLWNvcmUvZnMvbnRmcy5jIHwg
+MyArKy0KPiA+ID4gIDEgZmlsZSBjaGFuZ2VkLCAyIGluc2VydGlvbnMoKyksIDEgZGVsZXRpb24o
+LSkKPiA+ID4KPiA+ID4gZGlmZiAtLWdpdCBhL2dydWItY29yZS9mcy9udGZzLmMgYi9ncnViLWNv
+cmUvZnMvbnRmcy5jCj4gPiA+IGluZGV4IDk2MDgzM2EzNC4uNzY3YjkzYzIxIDEwMDY0NAo+ID4g
+PiAtLS0gYS9ncnViLWNvcmUvZnMvbnRmcy5jCj4gPiA+ICsrKyBiL2dydWItY29yZS9mcy9udGZz
+LmMKPiA+ID4gQEAgLTM4Nyw3ICszODcsOCBAQCBmaW5kX2F0dHIgKHN0cnVjdCBncnViX250ZnNf
+YXR0ciAqYXQsIGdydWJfdWludDhfdAo+ID4gYXR0cikKPiA+ID4gICAgICB9Cj4gPiA+ICAgIGF0
+LT5hdHRyX2N1ciA9IGF0LT5hdHRyX254dDsKPiA+ID4gICAgbWZ0X2VuZCA9IGF0LT5tZnQtPmJ1
+ZiArIChhdC0+bWZ0LT5kYXRhLT5tZnRfc2l6ZSA8PAo+ID4gR1JVQl9OVEZTX0JMS19TSFIpOwo+
+ID4gPiAtICB3aGlsZSAoYXQtPmF0dHJfY3VyIDwgbWZ0X2VuZCAmJiAqYXQtPmF0dHJfY3VyICE9
+IDB4RkYpCj4gPiA+ICsgIHdoaWxlIChhdC0+YXR0cl9jdXIgPj0gYXQtPm1mdC0+YnVmICYmIGF0
+LT5hdHRyX2N1ciA8IG1mdF9lbmQKPiA+ID4gKyAgICAgICAgICYmICphdC0+YXR0cl9jdXIgIT0g
+MHhGRikKPiA+ID4gICAgICB7Cj4gPiA+ICAgICAgICBhdC0+YXR0cl9ueHQgPSBuZXh0X2F0dHJp
+YnV0ZSAoYXQtPmF0dHJfY3VyLCBhdC0+ZW5kKTsKPiA+ID4gICAgICAgIGlmICgqYXQtPmF0dHJf
+Y3VyID09IEdSVUJfTlRGU19BVF9BVFRSSUJVVEVfTElTVCkKPiA+CgpfX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApH
+cnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8v
+Z3J1Yi1kZXZlbAo=
