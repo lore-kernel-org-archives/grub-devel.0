@@ -4,55 +4,73 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id BCBF0C3ABBE
-	for <grub-devel@archiver.kernel.org>; Thu,  8 May 2025 12:49:06 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2A325C3ABC0
+	for <grub-devel@archiver.kernel.org>; Thu,  8 May 2025 14:29:17 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uD0g2-0006Vw-B0; Thu, 08 May 2025 08:48:38 -0400
+	id 1uD2Ey-0005CV-R2; Thu, 08 May 2025 10:28:48 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <irush@cs.huji.ac.il>)
- id 1uD0fz-0006Vg-9b
- for grub-devel@gnu.org; Thu, 08 May 2025 08:48:35 -0400
-Received: from kabab.cs.huji.ac.il ([132.65.116.210])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:256)
- (Exim 4.90_1) (envelope-from <irush@cs.huji.ac.il>)
- id 1uD0fv-0005PD-4o
- for grub-devel@gnu.org; Thu, 08 May 2025 08:48:35 -0400
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=cs.huji.ac.il; s=57791128; 
- h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:Cc:To:From;
- bh=JwHbrwdsqwOGp4Mpw92kecqsFKlnBfAKFgdOAbAnNm8=; 
- b=3tFLUkH6sHcO5MBx08ZuIPBagrnWu9XdmNGZb3dabmqUyQMSpfpXuQw1DuixqhsGqwnz8wSrBmg9IVhVVh3UjmPkqUZZBxlIccvRYuVmcJrlzX9UBHv8ODzPOs+LNh5cd1GSvqit7Kk4UZ6uq7CiGPnIaOAtZoWWgCy/bHi8QaW1q+0+xTMX8kEO4sXv1A9Hvsqrgi8ltzdOb580xI2HtRvTDcWHyKmYHbkIKxDot5UpJbNCT1Vy+X3SY0bTHV4eNTVG4lqtCwcdGNbsloCLx1QXUTDPAy5wyNunUQaKDiQ6vocdbRMBY63qJ52vZ+KFRyRwGSnDdFTFRokbDJ2pEg==;
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=cse.huji.ac.il; s=57791128; 
- h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:Cc:To:From;
- bh=JwHbrwdsqwOGp4Mpw92kecqsFKlnBfAKFgdOAbAnNm8=; 
- b=QtS1XeddnCbdVkF5M40ckfEFANCqiRZP1+/7UWIDDZY4gSH8YtEuiLf/59isnYUYJP8aR7VkbEc2piYhjoVj7Md/jn4/COXs3S3flfhcNYkEPLvWoRtwD4uqNfckQSS/O2k8zLGWshHGsnwZYryWTQ1tcgulzxG3ZV4QadMmzbEn8Lq78EvX0ERRuHZ0PL8rit4XnycaztJhLXM6B1Z8RJ7YOKfzrSsZhkDgDrxV190ZaEKoggN1JkzBPFno6eJBXsZRHqfjJyctMRW0s1/N28X2xDMlet0G+0jS4s5CWkTvncXJKrnyOCkBe+LmxvvcCyCfoCDv4Q6bWksuvP5pKw==;
-Received: from newt.cs.huji.ac.il ([132.65.80.208] ident=Debian-exim)
- by kabab.cs.huji.ac.il with esmtp
- id 1uD0fW-000Ien-Fa; Thu, 08 May 2025 15:48:06 +0300
-Received: from irush by newt.cs.huji.ac.il with local (Exim 4.96)
- (envelope-from <irush@cs.huji.ac.il>) id 1uD0fW-002PcJ-0p;
- Thu, 08 May 2025 15:48:06 +0300
-From: Yair Yarom <irush@cs.huji.ac.il>
-To: grub-devel@gnu.org
-Cc: Yair Yarom <irush@cs.huji.ac.il>
-Subject: [PATCH] testpci: initial module
-Date: Thu,  8 May 2025 15:47:48 +0300
-Message-Id: <20250508124748.574221-1-irush@cs.huji.ac.il>
-X-Mailer: git-send-email 2.39.5
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uD2Ex-0005Bv-04
+ for grub-devel@gnu.org; Thu, 08 May 2025 10:28:47 -0400
+Received: from mail-lj1-x231.google.com ([2a00:1450:4864:20::231])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uD2Et-00037V-SA
+ for grub-devel@gnu.org; Thu, 08 May 2025 10:28:46 -0400
+Received: by mail-lj1-x231.google.com with SMTP id
+ 38308e7fff4ca-30effbfaf61so13333391fa.0
+ for <grub-devel@gnu.org>; Thu, 08 May 2025 07:28:41 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1746714519; x=1747319319; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=SUumWObpsX3sdgDAtcjvI90BOshko9DnGwFu7uHv+3Q=;
+ b=hQmSwNcJ19JokHnkkrwU6hBh1xx1RarF06D8EyfcmI7TgnDgB5ml0WbOfjy+JWy+se
+ fMFUgfVm7ahnSmljadOxKSAbNVYbxmDC+eCy3MinNkW89rdtwX8zxI6KZW5+P2Lbslpl
+ ShxxDfHzHLBrTzwh8KblE+1ZcDmlyHQcAQvh/hVkRYYgOuGFDgx5pt5Jf1vUUf6mMq4j
+ okTXceE2iN84zfWxjZrSQjsgIGjAPe2v4ADO3jg9cr1ESO8EAdqu4Sq7M++dSq7wIj1z
+ PRGsDIqABO+ng6rAQEtIU53O+ofmVv31X2Y68ysVVed9m28luo1PheVP7pklGBP+XVbN
+ 4N9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1746714519; x=1747319319;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=SUumWObpsX3sdgDAtcjvI90BOshko9DnGwFu7uHv+3Q=;
+ b=g3f2rR0m9kQtLvIP8qrq9M+isfppYphymN2fMTwwDVlhXJwXEeQCUlpxVE2Dcja3dH
+ YZRGLJ3fwQNZ4avriU6neb+4DAat1a12xF94dJJzc2T3MI3GZGFNi1Ih/LNek4C7YCtF
+ edlJWR9MLtMICyoMajWFeY4kSQl4LuIn4S71e6Kb7Xgx6v7lyEycd4HLafasnUeM7MYs
+ 22mx8YqcDYWe3ASQ8V1rtqW+zSG80w3EmPmBeyZhOtcvFnwPCXnNQ5MuGNH+LsLhgQx4
+ x1bMwdaZHOpJlGsEDlpZfl8X6QNMNRm1uKEp8xRWl8DtSHdBJ7nB+xJycOZlt9Bb+ONe
+ /kZw==
+X-Gm-Message-State: AOJu0Ywaj+3wIE5fB+MdsTOtc+pY/78PYVyH+BxkAiwdrYf42k91PmvM
+ +BgnMqOxiXVcjuGwSYHpVR9fAHoiiqgVVQx9IgBbOl5Ye9VVCcUcxxrEH4rYsHQArCgD0nWCMJN
+ lGqE4DQtnQ1XHwqfmw8tkxEDRed8UQRB5sVM=
+X-Gm-Gg: ASbGncv5kHU2XyT2pTOPM3kCQuXaX92YHjhd5L0HI3KAQCv9cUMDGi21mj8uXmWWdoH
+ NUqHjS2F9UoNglW8tFyqiY/k06XxuATdR7zAQkHxLvSxm8a797qebzQ+JmKIcb78W1ASdGSd/BO
+ s1MLjD3Q42zs/OVgd0pR9ghQ==
+X-Google-Smtp-Source: AGHT+IFCrkgXPAlf/MCTWsitmfbZpsW0rXsHlSn9LQbpkK4UmQISpzXfmwAXDSQfHc1qua7SgF5ydCu33hOtFxrqaZs=
+X-Received: by 2002:a05:651c:2112:b0:30b:aaca:9b2e with SMTP id
+ 38308e7fff4ca-326b6c022edmr15675481fa.0.1746714519085; Thu, 08 May 2025
+ 07:28:39 -0700 (PDT)
 MIME-Version: 1.0
-Received-SPF: none client-ip=132.65.116.210; envelope-from=irush@cs.huji.ac.il;
- helo=kabab.cs.huji.ac.il
-X-Spam_score_int: -19
-X-Spam_score: -2.0
+References: <20250508124748.574221-1-irush@cs.huji.ac.il>
+In-Reply-To: <20250508124748.574221-1-irush@cs.huji.ac.il>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Thu, 8 May 2025 17:28:27 +0300
+X-Gm-Features: ATxdqUGYC0P1hYSVQ_rAFAej0-OMexFdv5V0VRqNCDUQhEaOiSdWftOZkU5pgd0
+Message-ID: <CAEaD8JOW58yY_DbegmCgKmGvGvE5YpAw0pm=OFOfdoyDmrxH-w@mail.gmail.com>
+Subject: Re: [PATCH] testpci: initial module
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::231;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x231.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001, SPF_HELO_NONE=0.001,
- SPF_NONE=0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -66,133 +84,531 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============0426961188174115158=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-SW5pdGlhbCB0ZXN0cGNpIG1vZHVsZSBhbmQgY29tbWFuZCB1c2VkIHRvIHF1ZXJ5IGlmIFBDSSBk
-ZXZpY2VzIGFyZQpwcmVzZW50LgoKLS0tCiBkb2NzL2dydWIudGV4aSAgICAgICAgICAgICAgIHwg
-ICA4ICsrCiBncnViLWNvcmUvTWFrZWZpbGUuY29yZS5kZWYgIHwgICA3ICsrCiBncnViLWNvcmUv
-Y29tbWFuZHMvdGVzdHBjaS5jIHwgMTY3ICsrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysr
-KysrCiAzIGZpbGVzIGNoYW5nZWQsIDE4MiBpbnNlcnRpb25zKCspCiBjcmVhdGUgbW9kZSAxMDA2
-NDQgZ3J1Yi1jb3JlL2NvbW1hbmRzL3Rlc3RwY2kuYwoKZGlmZiAtLWdpdCBhL2RvY3MvZ3J1Yi50
-ZXhpIGIvZG9jcy9ncnViLnRleGkKaW5kZXggMmIzZDUzNmQzLi4yOTZjNjBiNzIgMTAwNjQ0Ci0t
-LSBhL2RvY3MvZ3J1Yi50ZXhpCisrKyBiL2RvY3MvZ3J1Yi50ZXhpCkBAIC00MTM5LDYgKzQxMzks
-NyBAQCBNb2R1bGVzIGNhbiBiZSBsb2FkZWQgdmlhIHRoZSBAY29tbWFuZHtpbnNtb2R9IChAcHhy
-ZWZ7aW5zbW9kfSkgY29tbWFuZC4KICogdGVzdF9tb2R1bGU6OgogKiB0ZXN0X2Jsb2NrYXJnX21v
-ZHVsZTo6CiAqIHRlc3Rsb2FkX21vZHVsZTo6CisqIHRlc3RwY2lfbW9kdWxlOjoKICogdGVzdHNw
-ZWVkX21vZHVsZTo6CiAqIHRmdHBfbW9kdWxlOjoKICogdGdhX21vZHVsZTo6CkBAIC01NzI4LDYg
-KzU3MjksMTIgQEAgYXJndW1lbnQgZnVuY3Rpb24gaW4gR1JVQiBpbnRlcm5hbCBmdW5jdGlvbnMg
-dmlhIGEgdGVzdCBjb21tYW5kCiBUaGlzIG1vZHVsZSBpcyBpbnRlbmRlZCBmb3IgcGVyZm9ybWlu
-ZyBhIGZ1bmN0aW9uYWwgdGVzdCBvZiBzb21lIGZpbGUgcmVhZGluZyAvCiBzZWVraW5nIGZ1bmN0
-aW9ucyBpbiBHUlVCIGludGVybmFscyB2aWEgYSB0ZXN0IGNvbW1hbmQgQGNvbW1hbmR7dGVzdGxv
-YWR9LgogCitAbm9kZSB0ZXN0cGNpX21vZHVsZQorQHNlY3Rpb24gdGVzdHBjaQorVGhpcyBtb2R1
-bGUgcHJvdmlkZXMgc3VwcG9ydCBmb3IgdGhlIEBjb21tYW5ke3Rlc3RwY2l9IGNvbW1hbmQuIFRo
-aXMKK2NvbW1hbmQgY2FuIGJlIHVzZWQgdG8gdGVzdCBpZiBzcGVjaWZpYyBQQ0kgLyBQQ0llIGRl
-dmljZXMgYXJlIGZvdW5kIG9uCit0aGUgc3lzdGVtLgorCiBAbm9kZSB0ZXN0c3BlZWRfbW9kdWxl
-CiBAc2VjdGlvbiB0ZXN0c3BlZWQKIFRoaXMgbW9kdWxlIHByb3ZpZGVzIHN1cHBvcnQgZm9yIHRo
-ZSBAY29tbWFuZHt0ZXN0c3BlZWR9IGNvbW1hbmQgdG8gdGVzdCBhbmQKQEAgLTg0OTgsNiArODUw
-NSw3IEBAIEdSVUIgc2hlbGwgbWF5IHByb3ZpZGUgbW9yZSBpbmZvcm1hdGlvbiBvbiBwYXJhbWV0
-ZXJzIGFuZCB1c2FnZS4KIEBpdGVtIEBjb21tYW5ke3N5c2xpbnV4X3NvdXJjZX0gLSBFeGVjdXRl
-IHN5c2xpbnV4IGNvbmZpZyBpbiBzYW1lIGNvbnRleHQKIEBpdGVtIEBjb21tYW5ke3Rlc3RfYmxv
-Y2thcmd9IC0gUHJpbnQgYW5kIGV4ZWN1dGUgYmxvY2sgYXJndW1lbnQuLCAwCiBAaXRlbSBAY29t
-bWFuZHt0ZXN0bG9hZH0gLSBMb2FkIHRoZSBzYW1lIGZpbGUgaW4gbXVsdGlwbGUgd2F5cy4KK0Bp
-dGVtIEBjb21tYW5ke3Rlc3RwY2l9IC0gVGVzdCBpZiBhIFBDSSBkZXZpY2UgaXMgcHJlc2VudC4K
-IEBpdGVtIEBjb21tYW5ke3Rlc3RzcGVlZH0gLSBUZXN0IGZpbGUgcmVhZCBzcGVlZC4KIEBpdGVt
-IEBjb21tYW5ke3RnYXRlc3R9IC0gVGVzdHMgbG9hZGluZyBvZiBUR0EgYml0bWFwLgogQGl0ZW0g
-QGNvbW1hbmR7dGltZX0gLSBNZWFzdXJlIHRpbWUgdXNlZCBieSBDT01NQU5ECmRpZmYgLS1naXQg
-YS9ncnViLWNvcmUvTWFrZWZpbGUuY29yZS5kZWYgYi9ncnViLWNvcmUvTWFrZWZpbGUuY29yZS5k
-ZWYKaW5kZXggZjcwZTAyZTY5Li5mMThkMjMwNGQgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9NYWtl
-ZmlsZS5jb3JlLmRlZgorKysgYi9ncnViLWNvcmUvTWFrZWZpbGUuY29yZS5kZWYKQEAgLTEwMzIs
-NiArMTAzMiwxMyBAQCBtb2R1bGUgPSB7CiAgIGVuYWJsZSA9IHBjaTsKIH07CiAKK21vZHVsZSA9
-IHsKKyAgbmFtZSA9IHRlc3RwY2k7CisgIGNvbW1vbiA9IGNvbW1hbmRzL3Rlc3RwY2kuYzsKKwor
-ICBlbmFibGUgPSBwY2k7Cit9OworCiBtb2R1bGUgPSB7CiAgIG5hbWUgPSBtZW1ydzsKICAgY29t
-bW9uID0gY29tbWFuZHMvbWVtcncuYzsKZGlmZiAtLWdpdCBhL2dydWItY29yZS9jb21tYW5kcy90
-ZXN0cGNpLmMgYi9ncnViLWNvcmUvY29tbWFuZHMvdGVzdHBjaS5jCm5ldyBmaWxlIG1vZGUgMTAw
-NjQ0CmluZGV4IDAwMDAwMDAwMC4uYWFlYjQ1ZTU1Ci0tLSAvZGV2L251bGwKKysrIGIvZ3J1Yi1j
-b3JlL2NvbW1hbmRzL3Rlc3RwY2kuYwpAQCAtMCwwICsxLDE2NyBAQAorLyogdGVzdHBjaS5jIC0g
-VGVzdCBpZiBQQ0kgZXhpc3RzIGJ5IElELiAgKi8KKy8qCisgKiAgR1JVQiAgLS0gIEdSYW5kIFVu
-aWZpZWQgQm9vdGxvYWRlcgorICogIENvcHlyaWdodCAoQykgMjAyNSAgRnJlZSBTb2Z0d2FyZSBG
-b3VuZGF0aW9uLCBJbmMuCisgKgorICogIEdSVUIgaXMgZnJlZSBzb2Z0d2FyZTogeW91IGNhbiBy
-ZWRpc3RyaWJ1dGUgaXQgYW5kL29yIG1vZGlmeQorICogIGl0IHVuZGVyIHRoZSB0ZXJtcyBvZiB0
-aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgYXMgcHVibGlzaGVkIGJ5CisgKiAgdGhlIEZy
-ZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgZWl0aGVyIHZlcnNpb24gMyBvZiB0aGUgTGljZW5zZSwg
-b3IKKyAqICAoYXQgeW91ciBvcHRpb24pIGFueSBsYXRlciB2ZXJzaW9uLgorICoKKyAqICBHUlVC
-IGlzIGRpc3RyaWJ1dGVkIGluIHRoZSBob3BlIHRoYXQgaXQgd2lsbCBiZSB1c2VmdWwsCisgKiAg
-YnV0IFdJVEhPVVQgQU5ZIFdBUlJBTlRZOyB3aXRob3V0IGV2ZW4gdGhlIGltcGxpZWQgd2FycmFu
-dHkgb2YKKyAqICBNRVJDSEFOVEFCSUxJVFkgb3IgRklUTkVTUyBGT1IgQSBQQVJUSUNVTEFSIFBV
-UlBPU0UuICBTZWUgdGhlCisgKiAgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgZm9yIG1vcmUg
-ZGV0YWlscy4KKyAqCisgKiAgWW91IHNob3VsZCBoYXZlIHJlY2VpdmVkIGEgY29weSBvZiB0aGUg
-R05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UKKyAqICBhbG9uZyB3aXRoIEdSVUIuICBJZiBub3Qs
-IHNlZSA8aHR0cDovL3d3dy5nbnUub3JnL2xpY2Vuc2VzLz4uCisgKi8KKworI2luY2x1ZGUgPGdy
-dWIvZGwuaD4KKyNpbmNsdWRlIDxncnViL2V4dGNtZC5oPgorI2luY2x1ZGUgPGdydWIvbW0uaD4K
-KyNpbmNsdWRlIDxncnViL2ZpbGUuaD4KKyNpbmNsdWRlIDxncnViL25vcm1hbC5oPgorI2luY2x1
-ZGUgPGdydWIvcGNpLmg+CisKK0dSVUJfTU9EX0xJQ0VOU0UgKCJHUEx2MysiKTsKKworc3RhdGlj
-IGNvbnN0IHN0cnVjdCBncnViX2FyZ19vcHRpb24gb3B0aW9uc1tdID0geworICB7ImZpbGUiLCAw
-LCAwLCAicmVhZCBkZXZpY2UgbGlzdCBmcm9tIGZpbGUiLCAiRklMRSIsIEFSR19UWVBFX1NUUklO
-R30sCisgIHswLCAwLCAwLCAwLCAwLCAwfQorfTsKKworc3RydWN0IGdydWJfdGVzdHBjaV9kZXZs
-aXN0IHsKKyAgY2hhcioqIGRldmljZXM7CisgIGludCBuX2RldmljZXM7CisgIGludCBzX2Rldmlj
-ZXM7CisgIGJvb2wgZm91bmQ7Cit9OworCitzdGF0aWMgaW50CitncnViX3Rlc3RwY2lfaXRlciAo
-Z3J1Yl9wY2lfZGV2aWNlX3QgZGV2ICBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSksCisgICAgICAg
-ICAgICAgICAgICAgZ3J1Yl9wY2lfaWRfdCBwY2lpZCwKKyAgICAgICAgICAgICAgICAgICB2b2lk
-ICpkYXRhKSB7CisKKyAgc3RydWN0IGdydWJfdGVzdHBjaV9kZXZsaXN0KiBkZXZsaXN0ID0gKHN0
-cnVjdCBncnViX3Rlc3RwY2lfZGV2bGlzdCopZGF0YTsKKworICBjaGFyKiBkZXZpY2UgPSBncnVi
-X3hhc3ByaW50ZiAoIiUwNHg6JTA0eCIsIHBjaWlkICYgMHhGRkZGLCBwY2lpZCA+PiAxNik7Cisg
-IGZvciAoaW50IGkgPSAwOyBpIDwgZGV2bGlzdC0+bl9kZXZpY2VzOyBpKyspIHsKKyAgICBpZiAo
-Z3J1Yl9zdHJjYXNlY21wKGRldmljZSwgZGV2bGlzdC0+ZGV2aWNlc1tpXSkgPT0gMCkgeworICAg
-ICAgZ3J1Yl9mcmVlKGRldmljZSk7CisgICAgICBkZXZsaXN0LT5mb3VuZCA9IHRydWU7CisgICAg
-ICByZXR1cm4gMTsKKyAgICB9CisgIH0KKworICBncnViX2ZyZWUoZGV2aWNlKTsKKyAgcmV0dXJu
-IDA7Cit9CisKK3N0YXRpYyB2b2lkCit0ZXN0cGNpX2FkZF9kZXZpY2VfdG9fbGlzdChzdHJ1Y3Qg
-Z3J1Yl90ZXN0cGNpX2Rldmxpc3QqIGRldmxpc3QsCisgICAgICAgICAgICAgICAgICAgICAgICAg
-ICBjaGFyKiBkZXZpY2UpCit7CisgIGlmIChkZXZsaXN0LT5uX2RldmljZXMgPT0gZGV2bGlzdC0+
-c19kZXZpY2VzKSB7CisgICAgZGV2bGlzdC0+c19kZXZpY2VzICo9IDI7CisgICAgZGV2bGlzdC0+
-ZGV2aWNlcyA9IGdydWJfcmVhbGxvYyhkZXZsaXN0LT5kZXZpY2VzLAorICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgZGV2bGlzdC0+c19kZXZpY2VzICogc2l6ZW9mKGNoYXIqKSk7
-CisgICAgaWYgKCEoZGV2bGlzdC0+ZGV2aWNlcykpIHsKKyAgICAgIHJldHVybjsKKyAgICB9Cisg
-IH0KKyAgZGV2bGlzdC0+ZGV2aWNlc1tkZXZsaXN0LT5uX2RldmljZXMrK10gPSBncnViX3N0cmR1
-cChkZXZpY2UpOworfQorCitzdGF0aWMgZ3J1Yl9lcnJfdAorZ3J1Yl9jbWRfdGVzdHBjaSAoZ3J1
-Yl9leHRjbWRfY29udGV4dF90IGN0eHQsCisgICAgICAgICAgICAgICAgICBpbnQgYXJnYywgY2hh
-ciAqKmFyZ3MpCit7CisKKyAgc3RydWN0IGdydWJfdGVzdHBjaV9kZXZsaXN0IGRldmxpc3Q7CisK
-KyAgZGV2bGlzdC5mb3VuZCA9IGZhbHNlOworICBkZXZsaXN0Lm5fZGV2aWNlcyA9IDA7CisgIGRl
-dmxpc3Quc19kZXZpY2VzID0gYXJnYyArIChjdHh0LT5zdGF0ZVswXS5zZXQgPyA1IDogMCk7Cisg
-IGRldmxpc3QuZGV2aWNlcyA9IGdydWJfbWFsbG9jKGRldmxpc3Quc19kZXZpY2VzICogc2l6ZW9m
-KGNoYXIqKSk7CisgIGlmICghKGRldmxpc3QuZGV2aWNlcykpIHsKKyAgICByZXR1cm4gR1JVQl9F
-UlJfT1VUX09GX01FTU9SWTsKKyAgfQorCisgIGZvciAoaW50IGkgPSAwOyBpIDwgYXJnYzsgaSsr
-KSB7CisgICAgdGVzdHBjaV9hZGRfZGV2aWNlX3RvX2xpc3QoJmRldmxpc3QsIGFyZ3NbaV0pOwor
-ICAgIGlmICghKGRldmxpc3QuZGV2aWNlcykpIHsKKyAgICAgIHJldHVybiBHUlVCX0VSUl9PVVRf
-T0ZfTUVNT1JZOworICAgIH0KKyAgfQorCisgIC8qIGRldmljZSBsaXN0IGZyb20gZmlsZSAqLwor
-ICBpZiAoY3R4dC0+c3RhdGVbMF0uc2V0KSB7CisKKyAgICBncnViX2ZpbGVfdCBsaXN0ZmlsZSA9
-IGdydWJfZmlsZV9vcGVuKGN0eHQtPnN0YXRlWzBdLmFyZywgR1JVQl9GSUxFX1RZUEVfTk9ORSk7
-CisgICAgaWYgKGxpc3RmaWxlKSB7CisKKyAgICAgIGNoYXIgKmJ1ZiA9IE5VTEw7CisgICAgICB3
-aGlsZSAoZ3J1Yl9mcmVlIChidWYpLCAoYnVmID0gZ3J1Yl9maWxlX2dldGxpbmUgKGxpc3RmaWxl
-KSkpIHsKKworICAgICAgICAvKiByZW1vdmUgY29tbWVudHMgKi8KKyAgICAgICAgY2hhciAqcCA9
-IGdydWJfc3RyY2hyKGJ1ZiwgJyMnKTsKKyAgICAgICAgaWYgKHApIHsKKyAgICAgICAgICAqcCA9
-ICdcMCc7CisgICAgICAgIH0KKworICAgICAgICAvKiByZW1vdmUgc3VmZml4IHNwYWNlcyAqLwor
-ICAgICAgICBwID0gYnVmICsgZ3J1Yl9zdHJsZW4oYnVmKSAtIDE7CisgICAgICAgIHdoaWxlIChw
-ID49IGJ1ZiAmJiAqcCAmJiBncnViX2lzc3BhY2UoKnApKSB7CisgICAgICAgICAgKnAtLSA9ICdc
-MCc7CisgICAgICAgIH0KKworICAgICAgICAvKiByZW1vdmUgcHJlZml4IHNwYWNlcyAqLworICAg
-ICAgICBwID0gYnVmOworICAgICAgICB3aGlsZSAoKnAgJiYgZ3J1Yl9pc3NwYWNlKCpwKSkgewor
-ICAgICAgICAgIHArKzsKKyAgICAgICAgfQorCisgICAgICAgIC8qIGlnbm9yZSBlbXB0eSAqLwor
-ICAgICAgICBpZiAoKnAgPT0gJ1wwJykKKyAgICAgICAgICBjb250aW51ZTsKKworICAgICAgICB0
-ZXN0cGNpX2FkZF9kZXZpY2VfdG9fbGlzdCgmZGV2bGlzdCwgcCk7CisgICAgICAgIGlmICghKGRl
-dmxpc3QuZGV2aWNlcykpIHsKKyAgICAgICAgICByZXR1cm4gR1JVQl9FUlJfT1VUX09GX01FTU9S
-WTsKKyAgICAgICAgfQorCisgICAgICB9CisKKyAgICAgIGdydWJfZmlsZV9jbG9zZSAobGlzdGZp
-bGUpOworICAgIH0KKyAgfQorCisgIGZvciAoaW50IGQgPSAwIDsgZCA8IGRldmxpc3Qubl9kZXZp
-Y2VzOyBkKyspIHsKKyAgICBpZiAoZ3J1Yl9zdHJsZW4oZGV2bGlzdC5kZXZpY2VzW2RdKSAhPSA5
-IHx8IGRldmxpc3QuZGV2aWNlc1tkXVs0XSAhPSAnOicpIHsKKyAgICAgIGdydWJfcHJpbnRmKCJi
-YWQgaW5wdXQgZGV2aWNlICglZCkgXCIlc1wiLCBleHBlY3RlZCB4eHh4Onh4eHhcbiIsIGQsIGRl
-dmxpc3QuZGV2aWNlc1tkXSk7CisgICAgfQorICB9CisKKyAgZ3J1Yl9wY2lfaXRlcmF0ZSAoZ3J1
-Yl90ZXN0cGNpX2l0ZXIsICh2b2lkKikmZGV2bGlzdCk7CisKKyAgZm9yIChpbnQgaSA9IDA7IGkg
-PCBkZXZsaXN0Lm5fZGV2aWNlczsgaSsrKSB7CisgICAgZ3J1Yl9mcmVlKGRldmxpc3QuZGV2aWNl
-c1tpXSk7CisgIH0KKyAgZ3J1Yl9mcmVlKGRldmxpc3QuZGV2aWNlcyk7CisgIHJldHVybiBkZXZs
-aXN0LmZvdW5kID8gR1JVQl9FUlJfTk9ORSA6IEdSVUJfRVJSX1RFU1RfRkFJTFVSRTsKK30KKwor
-c3RhdGljIGdydWJfZXh0Y21kX3QgY21kOworCitHUlVCX01PRF9JTklUKHRlc3RwY2kpCit7Cisg
-IGNtZCA9IGdydWJfcmVnaXN0ZXJfZXh0Y21kICgidGVzdHBjaSIsIGdydWJfY21kX3Rlc3RwY2ks
-IDAsCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiWzxkZXZpZD4gWy4uLl1dIFstLWZp
-bGUgPGZpbGVuYW1lPl0iLAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgTl8oIkNoZWNr
-IGlmIGFueSBvZiB0aGUgUENJIGRldmljZXMgZXhpc3QuIiksIG9wdGlvbnMpOworfQorCitHUlVC
-X01PRF9GSU5JKHRlc3RwY2kpCit7CisgIGdydWJfdW5yZWdpc3Rlcl9leHRjbWQgKGNtZCk7Cit9
-Ci0tIAoyLjM5LjUKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9s
-aXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============0426961188174115158==
+Content-Type: multipart/alternative; boundary="0000000000006f27820634a0aa8b"
+
+--0000000000006f27820634a0aa8b
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Le jeu. 8 mai 2025, 15:49, Yair Yarom <irush@cs.huji.ac.il> a =C3=A9crit :
+
+> Initial testpci module and command used to query if PCI devices are
+> present.
+>
+> ---
+>  docs/grub.texi               |   8 ++
+>  grub-core/Makefile.core.def  |   7 ++
+>  grub-core/commands/testpci.c | 167 +++++++++++++++++++++++++++++++++++
+>  3 files changed, 182 insertions(+)
+>  create mode 100644 grub-core/commands/testpci.c
+>
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index 2b3d536d3..296c60b72 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -4139,6 +4139,7 @@ Modules can be loaded via the @command{insmod}
+> (@pxref{insmod}) command.
+>  * test_module::
+>  * test_blockarg_module::
+>  * testload_module::
+> +* testpci_module::
+>  * testspeed_module::
+>  * tftp_module::
+>  * tga_module::
+> @@ -5728,6 +5729,12 @@ argument function in GRUB internal functions via a
+> test command
+>  This module is intended for performing a functional test of some file
+> reading /
+>  seeking functions in GRUB internals via a test command @command{testload=
+}.
+>
+> +@node testpci_module
+> +@section testpci
+> +This module provides support for the @command{testpci} command. This
+> +command can be used to test if specific PCI / PCIe devices are found on
+> +the system.
+> +
+>
+This needs more details. How to use it, format of the arguments and format
+of the file. Is possible to know it from reading the code but this
+shouldn't be a requirement.
+
+>
+> +#include <grub/dl.h>
+> +#include <grub/extcmd.h>
+> +#include <grub/mm.h>
+> +#include <grub/file.h>
+> +#include <grub/normal.h>
+>
+What requires normal.h? Just curious
+
+> +static const struct grub_arg_option options[] =3D {
+> +  {"file", 0, 0, "read device list from file", "FILE", ARG_TYPE_STRING},
+>
+You can also add a short option.
+
+> +struct grub_testpci_devlist {
+> +  char** devices;
+> +  int n_devices;
+> +  int s_devices;
+>
+What is s_devices? Maybe a more descriptive name? From reading code I see
+that it's the number of allocated devices. Maybe name it allocated_devices?
+
+> +  bool found;
+> +};
+> +
+> +static int
+> +grub_testpci_iter (grub_pci_device_t dev  __attribute__ ((unused)),
+> +                   grub_pci_id_t pciid,
+> +                   void *data) {
+> +
+> +  struct grub_testpci_devlist* devlist =3D (struct
+> grub_testpci_devlist*)data;
+> +
+> +  char* device =3D grub_xasprintf ("%04x:%04x", pciid & 0xFFFF, pciid >>
+> 16);
+>
+You forgot to check that allocation succeeded. The easiest way around it is
+to allocate it on stack and use snprintf. 10 bytes should be enough
+
+> +
+> +static void
+> +testpci_add_device_to_list(struct grub_testpci_devlist* devlist,
+> +                           char* device)
+> +{
+> +  if (devlist->n_devices =3D=3D devlist->s_devices) {
+> +    devlist->s_devices *=3D 2;
+> +    devlist->devices =3D grub_realloc(devlist->devices,
+> +                                    devlist->s_devices * sizeof(char*));
+> +    if (!(devlist->devices)) {
+>
+Memory leak if I remember realloc semantics correctly.
+
+> +      return;
+> +    }
+> +  }
+> +  devlist->devices[devlist->n_devices++] =3D grub_strdup(device);
+>
+You forgot the check for the error.
+
+> +}
+> +
+> +static grub_err_t
+> +grub_cmd_testpci (grub_extcmd_context_t ctxt,
+> +                  int argc, char **args)
+> +{
+> +
+> +  struct grub_testpci_devlist devlist;
+> +
+> +  devlist.found =3D false;
+> +  devlist.n_devices =3D 0;
+> +  devlist.s_devices =3D argc + (ctxt->state[0].set ? 5 : 0);
+> +  devlist.devices =3D grub_malloc(devlist.s_devices * sizeof(char*));
+> +  if (!(devlist.devices)) {
+> +    return GRUB_ERR_OUT_OF_MEMORY;
+>
+return grub_errno;
+
+> +  }
+> +
+> +  for (int i =3D 0; i < argc; i++) {
+> +    testpci_add_device_to_list(&devlist, args[i]);
+> +    if (!(devlist.devices)) {
+> +      return GRUB_ERR_OUT_OF_MEMORY;
+>
+Ditto
+
+> +    }
+> +  }
+> +
+> +  /* device list from file */
+> +  if (ctxt->state[0].set) {
+> +
+> +    grub_file_t listfile =3D grub_file_open(ctxt->state[0].arg,
+> GRUB_FILE_TYPE_NONE);
+>
+File type is wrong
+
+> +    if (listfile) {
+>
+You need to pass on the error if the file fails to open. Not just do
+without it
+
+> +
+> +      char *buf =3D NULL;
+> +      while (grub_free (buf), (buf =3D grub_file_getline (listfile))) {
+> +
+> +        /* remove comments */
+> +        char *p =3D grub_strchr(buf, '#');
+> +        if (p) {
+> +          *p =3D '\0';
+> +        }
+> +
+> +        /* remove suffix spaces */
+> +        p =3D buf + grub_strlen(buf) - 1;
+> +        while (p >=3D buf && *p && grub_isspace(*p)) {
+> +          *p-- =3D '\0';
+> +        }
+> +
+> +        /* remove prefix spaces */
+> +        p =3D buf;
+> +        while (*p && grub_isspace(*p)) {
+> +          p++;
+> +        }
+> +
+> +        /* ignore empty */
+> +        if (*p =3D=3D '\0')
+> +          continue;
+> +
+> +        testpci_add_device_to_list(&devlist, p);
+> +        if (!(devlist.devices)) {
+> +          return GRUB_ERR_OUT_OF_MEMORY;
+>
+Ditto
+
+> +        }
+> +
+> +      }
+> +
+> +      grub_file_close (listfile);
+> +    }
+> +  }
+> +
+> +  for (int d =3D 0 ; d < devlist.n_devices; d++) {
+> +    if (grub_strlen(devlist.devices[d]) !=3D 9 || devlist.devices[d][4] =
+!=3D
+> ':') {
+> +      grub_printf("bad input device (%d) \"%s\", expected xxxx:xxxx\n",
+> d, devlist.devices[d]);
+>
+Return an error.
+
+> +    }
+> +  }
+> +
+> +  grub_pci_iterate (grub_testpci_iter, (void*)&devlist);
+> +
+> +  for (int i =3D 0; i < devlist.n_devices; i++) {
+> +    grub_free(devlist.devices[i]);
+> +  }
+> +  grub_free(devlist.devices);
+> +  return devlist.found ? GRUB_ERR_NONE : GRUB_ERR_TEST_FAILURE;
+>
+You need to call grub_error here
+
+> +}
+> +
+> +static grub_extcmd_t cmd;
+> +
+> +GRUB_MOD_INIT(testpci)
+> +{
+> +  cmd =3D grub_register_extcmd ("testpci", grub_cmd_testpci, 0,
+> +                              "[<devid> [...]] [--file <filename>]",
+> +                              N_("Check if any of the PCI devices
+> exist."), options);
+> +}
+> +
+> +GRUB_MOD_FINI(testpci)
+> +{
+> +  grub_unregister_extcmd (cmd);
+> +}
+> --
+> 2.39.5
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+Regards
+Vladimir 'phcoder' Serbinenko
+
+--0000000000006f27820634a0aa8b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><div><br></div><br><div class=3D"gmail_quote"><div d=
+ir=3D"ltr" class=3D"gmail_attr">Le jeu. 8 mai 2025, 15:49, Yair Yarom &lt;<=
+a href=3D"mailto:irush@cs.huji.ac.il" target=3D"_blank" rel=3D"noreferrer">=
+irush@cs.huji.ac.il</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=
+=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
+ing-left:1ex">Initial testpci module and command used to query if PCI devic=
+es are<br>
+present.<br>
+<br>
+---<br>
+=C2=A0docs/grub.texi=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+|=C2=A0 =C2=A08 ++<br>
+=C2=A0grub-core/Makefile.core.def=C2=A0 |=C2=A0 =C2=A07 ++<br>
+=C2=A0grub-core/commands/testpci.c | 167 ++++++++++++++++++++++++++++++++++=
++<br>
+=C2=A03 files changed, 182 insertions(+)<br>
+=C2=A0create mode 100644 grub-core/commands/testpci.c<br>
+<br>
+diff --git a/docs/grub.texi b/docs/grub.texi<br>
+index 2b3d536d3..296c60b72 100644<br>
+--- a/docs/grub.texi<br>
++++ b/docs/grub.texi<br>
+@@ -4139,6 +4139,7 @@ Modules can be loaded via the @command{insmod} (@pxre=
+f{insmod}) command.<br>
+=C2=A0* test_module::<br>
+=C2=A0* test_blockarg_module::<br>
+=C2=A0* testload_module::<br>
++* testpci_module::<br>
+=C2=A0* testspeed_module::<br>
+=C2=A0* tftp_module::<br>
+=C2=A0* tga_module::<br>
+@@ -5728,6 +5729,12 @@ argument function in GRUB internal functions via a t=
+est command<br>
+=C2=A0This module is intended for performing a functional test of some file=
+ reading /<br>
+=C2=A0seeking functions in GRUB internals via a test command @command{testl=
+oad}.<br>
+<br>
++@node testpci_module<br>
++@section testpci<br>
++This module provides support for the @command{testpci} command. This<br>
++command can be used to test if specific PCI / PCIe devices are found on<br=
+>
++the system.<br>
++<br></blockquote></div></div><div dir=3D"auto">This needs more details. Ho=
+w to use it, format of the arguments and format of the file. Is possible to=
+ know it from reading the code but this shouldn&#39;t be a requirement.</di=
+v><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote class=3D"gmail_q=
+uote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1e=
+x"><br>
++#include &lt;grub/dl.h&gt;<br>
++#include &lt;grub/extcmd.h&gt;<br>
++#include &lt;grub/mm.h&gt;<br>
++#include &lt;grub/file.h&gt;<br>
++#include &lt;grub/normal.h&gt;<br></blockquote></div></div><div dir=3D"aut=
+o">What requires normal.h? Just curious=C2=A0</div><div dir=3D"auto"><div c=
+lass=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 =
+0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
++static const struct grub_arg_option options[] =3D {<br>
++=C2=A0 {&quot;file&quot;, 0, 0, &quot;read device list from file&quot;, &q=
+uot;FILE&quot;, ARG_TYPE_STRING},<br></blockquote></div></div><div dir=3D"a=
+uto">You can also add a short option.</div><div dir=3D"auto"><div class=3D"=
+gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;b=
+order-left:1px #ccc solid;padding-left:1ex">
++struct grub_testpci_devlist {<br>
++=C2=A0 char** devices;<br>
++=C2=A0 int n_devices;<br>
++=C2=A0 int s_devices;<br></blockquote></div></div><div dir=3D"auto">What i=
+s s_devices? Maybe a more descriptive name? From reading code I see that it=
+&#39;s the number of allocated devices. Maybe name it allocated_devices?</d=
+iv><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote class=3D"gmail_=
+quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1=
+ex">
++=C2=A0 bool found;<br>
++};<br>
++<br>
++static int<br>
++grub_testpci_iter (grub_pci_device_t dev=C2=A0 __attribute__ ((unused)),<b=
+r>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_=
+pci_id_t pciid,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0void =
+*data) {<br>
++<br>
++=C2=A0 struct grub_testpci_devlist* devlist =3D (struct grub_testpci_devli=
+st*)data;<br>
++<br>
++=C2=A0 char* device =3D grub_xasprintf (&quot;%04x:%04x&quot;, pciid &amp;=
+ 0xFFFF, pciid &gt;&gt; 16);<br></blockquote></div></div><div dir=3D"auto">=
+You forgot to check that allocation succeeded. The easiest way around it is=
+ to allocate it on stack and use snprintf. 10 bytes should be enough</div><=
+div dir=3D"auto"><div class=3D"gmail_quote"><blockquote class=3D"gmail_quot=
+e" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
++<br>
++static void<br>
++testpci_add_device_to_list(struct grub_testpci_devlist* devlist,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0char* device)<br>
++{<br>
++=C2=A0 if (devlist-&gt;n_devices =3D=3D devlist-&gt;s_devices) {<br>
++=C2=A0 =C2=A0 devlist-&gt;s_devices *=3D 2;<br>
++=C2=A0 =C2=A0 devlist-&gt;devices =3D grub_realloc(devlist-&gt;devices,<br=
+>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 devlist-&gt;s_devices =
+* sizeof(char*));<br>
++=C2=A0 =C2=A0 if (!(devlist-&gt;devices)) {<br></blockquote></div></div><d=
+iv dir=3D"auto">Memory leak if I remember realloc semantics correctly.</div=
+><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote class=3D"gmail_qu=
+ote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex=
+">
++=C2=A0 =C2=A0 =C2=A0 return;<br>
++=C2=A0 =C2=A0 }<br>
++=C2=A0 }<br>
++=C2=A0 devlist-&gt;devices[devlist-&gt;n_devices++] =3D grub_strdup(device=
+);<br></blockquote></div></div><div dir=3D"auto">You forgot the check for t=
+he error.</div><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote cla=
+ss=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;pa=
+dding-left:1ex">
++}<br>
++<br>
++static grub_err_t<br>
++grub_cmd_testpci (grub_extcmd_context_t ctxt,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 int argc, c=
+har **args)<br>
++{<br>
++<br>
++=C2=A0 struct grub_testpci_devlist devlist;<br>
++<br>
++=C2=A0 devlist.found =3D false;<br>
++=C2=A0 devlist.n_devices =3D 0;<br>
++=C2=A0 devlist.s_devices =3D argc + (ctxt-&gt;state[0].set ? 5 : 0);<br>
++=C2=A0 devlist.devices =3D grub_malloc(devlist.s_devices * sizeof(char*));=
+<br>
++=C2=A0 if (!(devlist.devices)) {<br>
++=C2=A0 =C2=A0 return GRUB_ERR_OUT_OF_MEMORY;<br></blockquote></div></div><=
+div dir=3D"auto">return grub_errno;</div><div dir=3D"auto"><div class=3D"gm=
+ail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;bor=
+der-left:1px #ccc solid;padding-left:1ex">
++=C2=A0 }<br>
++<br>
++=C2=A0 for (int i =3D 0; i &lt; argc; i++) {<br>
++=C2=A0 =C2=A0 testpci_add_device_to_list(&amp;devlist, args[i]);<br>
++=C2=A0 =C2=A0 if (!(devlist.devices)) {<br>
++=C2=A0 =C2=A0 =C2=A0 return GRUB_ERR_OUT_OF_MEMORY;<br></blockquote></div>=
+</div><div dir=3D"auto">Ditto</div><div dir=3D"auto"><div class=3D"gmail_qu=
+ote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-le=
+ft:1px #ccc solid;padding-left:1ex">
++=C2=A0 =C2=A0 }<br>
++=C2=A0 }<br>
++<br>
++=C2=A0 /* device list from file */<br>
++=C2=A0 if (ctxt-&gt;state[0].set) {<br>
++<br>
++=C2=A0 =C2=A0 grub_file_t listfile =3D grub_file_open(ctxt-&gt;state[0].ar=
+g, GRUB_FILE_TYPE_NONE);<br></blockquote></div></div><div dir=3D"auto">File=
+ type is wrong</div><div dir=3D"auto"><div class=3D"gmail_quote"><blockquot=
+e class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc sol=
+id;padding-left:1ex">
++=C2=A0 =C2=A0 if (listfile) {<br></blockquote></div></div><div dir=3D"auto=
+">You need to pass on the error if the file fails to open. Not just do with=
+out it</div><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote class=
+=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
+ing-left:1ex">
++<br>
++=C2=A0 =C2=A0 =C2=A0 char *buf =3D NULL;<br>
++=C2=A0 =C2=A0 =C2=A0 while (grub_free (buf), (buf =3D grub_file_getline (l=
+istfile))) {<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* remove comments */<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 char *p =3D grub_strchr(buf, &#39;#&#39;);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (p) {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 *p =3D &#39;\0&#39;;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* remove suffix spaces */<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 p =3D buf + grub_strlen(buf) - 1;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 while (p &gt;=3D buf &amp;&amp; *p &amp;&amp; =
+grub_isspace(*p)) {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 *p-- =3D &#39;\0&#39;;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* remove prefix spaces */<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 p =3D buf;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 while (*p &amp;&amp; grub_isspace(*p)) {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 p++;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* ignore empty */<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (*p =3D=3D &#39;\0&#39;)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 continue;<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 testpci_add_device_to_list(&amp;devlist, p);<b=
+r>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (!(devlist.devices)) {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return GRUB_ERR_OUT_OF_MEMORY;<br></blo=
+ckquote></div></div><div dir=3D"auto">Ditto</div><div dir=3D"auto"><div cla=
+ss=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 =
+.8ex;border-left:1px #ccc solid;padding-left:1ex">
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 grub_file_close (listfile);<br>
++=C2=A0 =C2=A0 }<br>
++=C2=A0 }<br>
++<br>
++=C2=A0 for (int d =3D 0 ; d &lt; devlist.n_devices; d++) {<br>
++=C2=A0 =C2=A0 if (grub_strlen(devlist.devices[d]) !=3D 9 || devlist.device=
+s[d][4] !=3D &#39;:&#39;) {<br>
++=C2=A0 =C2=A0 =C2=A0 grub_printf(&quot;bad input device (%d) \&quot;%s\&qu=
+ot;, expected xxxx:xxxx\n&quot;, d, devlist.devices[d]);<br></blockquote></=
+div></div><div dir=3D"auto">Return an error.</div><div dir=3D"auto"><div cl=
+ass=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0=
+ .8ex;border-left:1px #ccc solid;padding-left:1ex">
++=C2=A0 =C2=A0 }<br>
++=C2=A0 }<br>
++<br>
++=C2=A0 grub_pci_iterate (grub_testpci_iter, (void*)&amp;devlist);<br>
++<br>
++=C2=A0 for (int i =3D 0; i &lt; devlist.n_devices; i++) {<br>
++=C2=A0 =C2=A0 grub_free(devlist.devices[i]);<br>
++=C2=A0 }<br>
++=C2=A0 grub_free(devlist.devices);<br>
++=C2=A0 return devlist.found ? GRUB_ERR_NONE : GRUB_ERR_TEST_FAILURE;<br></=
+blockquote></div></div><div dir=3D"auto">You need to call grub_error here</=
+div><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote class=3D"gmail=
+_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:=
+1ex">
++}<br>
++<br>
++static grub_extcmd_t cmd;<br>
++<br>
++GRUB_MOD_INIT(testpci)<br>
++{<br>
++=C2=A0 cmd =3D grub_register_extcmd (&quot;testpci&quot;, grub_cmd_testpci=
+, 0,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;[&lt;devid&gt; [...]] [--file &lt;fil=
+ename&gt;]&quot;,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 N_(&quot;Check if any of the PCI devices ex=
+ist.&quot;), options);<br>
++}<br>
++<br>
++GRUB_MOD_FINI(testpci)<br>
++{<br>
++=C2=A0 grub_unregister_extcmd (cmd);<br>
++}<br>
+-- <br>
+2.39.5<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer noreferrer" target=
+=3D"_blank">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman=
+/listinfo/grub-devel</a><br>
+</blockquote></div></div><div data-smartmail=3D"gmail_signature">Regards<br=
+>Vladimir &#39;phcoder&#39; Serbinenko<br></div></div>
+
+--0000000000006f27820634a0aa8b--
+
+
+--===============0426961188174115158==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============0426961188174115158==--
+
