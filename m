@@ -4,68 +4,68 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 43F93C3ABBC
-	for <grub-devel@archiver.kernel.org>; Fri,  9 May 2025 12:45:27 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id C2916C3ABC3
+	for <grub-devel@archiver.kernel.org>; Fri,  9 May 2025 12:48:18 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uDN61-0007MX-Jq; Fri, 09 May 2025 08:44:57 -0400
+	id 1uDN8r-00012L-Kr; Fri, 09 May 2025 08:47:53 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uDN60-0007ML-8s
- for grub-devel@gnu.org; Fri, 09 May 2025 08:44:56 -0400
-Received: from mail-lj1-x231.google.com ([2a00:1450:4864:20::231])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uDN8p-00011N-B2
+ for grub-devel@gnu.org; Fri, 09 May 2025 08:47:51 -0400
+Received: from mail-lj1-x22c.google.com ([2a00:1450:4864:20::22c])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uDN5x-0003aJ-Qt
- for grub-devel@gnu.org; Fri, 09 May 2025 08:44:56 -0400
-Received: by mail-lj1-x231.google.com with SMTP id
- 38308e7fff4ca-310447fe59aso20663491fa.0
- for <grub-devel@gnu.org>; Fri, 09 May 2025 05:44:52 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uDN8m-0003vz-AK
+ for grub-devel@gnu.org; Fri, 09 May 2025 08:47:51 -0400
+Received: by mail-lj1-x22c.google.com with SMTP id
+ 38308e7fff4ca-30ddad694c1so22684451fa.2
+ for <grub-devel@gnu.org>; Fri, 09 May 2025 05:47:47 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1746794689; x=1747399489; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1746794864; x=1747399664; darn=gnu.org;
  h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :from:to:cc:subject:date:message-id:reply-to;
- bh=jxIVFr9d+o3PeFJg3AKPFdfQe2+PLQ+rDO3vZ1bxEj4=;
- b=MldDe8xWjz2djjQfsrcXbpj1DKO+zdB9WddB8X9IR8iMOYHVpISyjszjw/v3qCkh4u
- huq9wr+u5jVtzKRzk8ICyRZugT494wiTP2yfrTUv+PZaw5CKQolwOpMONB3tgVAQoSiW
- PI42UcsKzWHheYPhvleg+/SXfSRmf0fE1eBIjsxP/xk27m3lPRktKnI/BUaqJ0dRxYv0
- /n+G2jk8fqkdlx5i0XkvOULZLxSDKsnJ3mX5ry/lybXjuwBYPvgh7LPLdEiTpfuqLJY2
- cibotsUkldHxdD3j2TP1MA/Tg8/l55JQFNB1koCcKdI8TUTvmX0IFwJ2NSu0N0TnePRS
- T+aQ==
+ bh=/UHdmi5e++N7SlR1yE0hPogeLcbKXFnZmu6LSKWQ37U=;
+ b=P2gp2WUH1eX2Sh9gMX2aNUiJ6eBPiTi5GK4QrrXAzMO1UUd08lEjCRJXBIsjiP5dC3
+ 8v7ZFKl2Zedw4iHVwSxJmNhDO4wZZs80AZM4GTESdgn5epaMkuPkBRyYP7HylFQ2DYKl
+ fcOwSSbkXR3/MRGIqS/ZaY0fdQ517qDo2/wHFHJ+ufgVnMeBU9UnMvr29Zrfki8TORku
+ MCCsD0NWe9bCs10XAcnJ37KttyExW/MdeQs/PJVj18hp4TT0F5eiCV8AvUyMt7b2UFth
+ DyqSoGVd3FDvMrW9Ae1Brk1TfunVy6qJeK6uaNuk5Dg7in3yo/EW36oXphBVI/0QEE3v
+ YYVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1746794689; x=1747399489;
+ d=1e100.net; s=20230601; t=1746794864; x=1747399664;
  h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=jxIVFr9d+o3PeFJg3AKPFdfQe2+PLQ+rDO3vZ1bxEj4=;
- b=sh7y4RiquNz81U90w2xm42DxIf4JDde/ah6GA00nQ2xuazKAO9cJcr0CDPWZz/e4E0
- 4oNRWz6v2b7euZp65ozkhGuG1W85+c5jQiKNUQL9YfA087yuJjKmRFktwuM5QsciV9ac
- xG7nX1Z4k0zoADva2rrwxwflJceYDkleXFZyuNNQqmEPAfJU5Y3Lwl8FdTo+6vyt5Uyw
- fSJbfBNFnxSC+WjtxCmw9PkFRj4X/mbvRxZ65HqnknZJQlBAklaHAhyi3jX4HohTh29w
- o64MaWCICX009zxh6i2C6pV3rbPHpwujnBNl959XMJ4bjGoHtsR57Yz97zmt+NUORa03
- bm2w==
-X-Gm-Message-State: AOJu0YwBkQxTmhV8/wFQdzI3Lnkas/o75QsHoXO6288AH4W1U+P5h3S9
- yoQr7KnrwF/vwiajf/PD7JBd3JACey0uChnQbacgJ3uJKan0TuXCUvxFNVJBP5ky1ujZGwPDh1i
- zU9DwO0S4jzLSaiRdusBgo15OLsjZKNRY
-X-Gm-Gg: ASbGncvI/ZAaqrHbn50nPV9Bf1s12PQXRMMkFCGNIiAtny/72bNiKjrPMRZPzxRJAoP
- wenYLWxm/Qs0w3LHtosGK7Y/ps1N4QZnZ5zWhBHkeEKznk9crqqnPfUfU/SQSpzi2/6ON0nuDNR
- XgUSBy29BocZ1nxdDlfPnhb/dKC1WDWe1y
-X-Google-Smtp-Source: AGHT+IEfi1JfX7CsMhN2RzHkOgf1fM/R/rSTs6ok6Lb7+h3yXAoN7polwA3pKqJcuw6ofywhzqmnYYN8FImO96+ajlo=
-X-Received: by 2002:a05:651c:221f:b0:31e:9d54:62bc with SMTP id
- 38308e7fff4ca-326c455d890mr11644441fa.14.1746794689072; Fri, 09 May 2025
- 05:44:49 -0700 (PDT)
+ bh=/UHdmi5e++N7SlR1yE0hPogeLcbKXFnZmu6LSKWQ37U=;
+ b=TwUi0pxFHV0NzLcrzFt7dapTU/Mn3fJ5LbOi8onLUmBa2/ZyD6Wqn2C9KIeFJilnSx
+ atWLFR77IaIidlIHF+XAVR0ezxlQkyFi8Qsx7uCuoxK3atfBFvea98WDGnYxD7Gj4y36
+ x1m7qTd7X95y29gPFfQnt3O7zAN/c3+PBclGKjHySsFEE92nZbqiqKkuoQSRIrctGHii
+ 4zaovkc9pmTJNZ9dlSBNmVp4/t/AuqXUmrLC4K76QB0yNf5/bQ2yk2ycNRtcca4FafjF
+ AvIby4+AOjvghyZVZHtCZqNeVAlMGbKqThXjs5wnz7CvWwDBmMA0fKpk5Ab4Hi3ItXxS
+ 0A9A==
+X-Gm-Message-State: AOJu0Yz5IfFCe6ugMbVsAL5FbbRA4Z9Ws4wRUGn0Kqxt+Fy8WX7/mAUA
+ ZrZ8RHpgTqQUT2kmO06EG+oIvCk0SRuNpe8dBx4xj1XxPfWQ9ENF3AhXZJCHJPIagGl2b/ELr4s
+ bwN4KiFCDAcO83jgd8/pgbUZ3lfQCFHTv
+X-Gm-Gg: ASbGncsAZG5qKqSWyxLpt/twnXINvRIsMIU/0teZwbwjgpojj1b/V5cvd8uQyl8MM71
+ PLMDADaSz9BeiWze1St3Pf7VQ1ulqJ7ZuemSdYiXOuoJ+37kWXbgADQJl/XfSBqElPsrZkzkZOV
+ QTn/MEP8gx0yLbEiwDfwkQwg==
+X-Google-Smtp-Source: AGHT+IGyelhWdEc9NvbbPFQQqK4dZHJVex3rLjIY92fvX//3u/3NIZdAg8Av1PRCyf2Q/lLDsr8Lc5laC0xWFhyhag4=
+X-Received: by 2002:a05:651c:1513:b0:30d:e104:9ad3 with SMTP id
+ 38308e7fff4ca-326c46ae439mr14060921fa.40.1746794864267; Fri, 09 May 2025
+ 05:47:44 -0700 (PDT)
 MIME-Version: 1.0
 References: <20250508170214.26577-1-daniel.kiper@oracle.com>
- <20250508170214.26577-4-daniel.kiper@oracle.com>
-In-Reply-To: <20250508170214.26577-4-daniel.kiper@oracle.com>
+ <20250508170214.26577-3-daniel.kiper@oracle.com>
+In-Reply-To: <20250508170214.26577-3-daniel.kiper@oracle.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 9 May 2025 15:44:40 +0300
-X-Gm-Features: AX0GCFvXku-IdHAn9QeyWVA0GgyC-Wpmsi0FmaVhT400c8rqzdLyfoC4jqaJN7M
-Message-ID: <CAEaD8JPXjDYRtry5dRjCKD3xhQtrvJKqyJT0nW0gDBhOTtz4xw@mail.gmail.com>
-Subject: Re: [SECURITY PATCH 3/8] disk/diskfilter: Introduce the "cryptocheck"
- command
+Date: Fri, 9 May 2025 15:47:34 +0300
+X-Gm-Features: AX0GCFv82Zi30C8w_kvmhDIIX4UaT0z3egxW6rI4zUkVTTS1FcAHSzJ9tw5JrxU
+Message-ID: <CAEaD8JN0dnWarGtcnOYY1jgWSc25zVaXeXVvVP+-0Et20ujuLA@mail.gmail.com>
+Subject: Re: [SECURITY PATCH 2/8] commands/search: Introduce the
+ --cryptodisk-only argument
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::231;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x231.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::22c;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x22c.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -86,167 +86,166 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============1943357837994126120=="
+Content-Type: multipart/mixed; boundary="===============4822458765864217066=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============1943357837994126120==
-Content-Type: multipart/alternative; boundary="000000000000f013e60634b354a2"
+--===============4822458765864217066==
+Content-Type: multipart/alternative; boundary="00000000000061564a0634b35f19"
 
---000000000000f013e60634b354a2
+--00000000000061564a0634b35f19
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Le jeu. 8 mai 2025, 20:04, Daniel Kiper via Grub-devel <grub-devel@gnu.org>
+Small nitpick, otherwise
+Reviewed-by: Vladimir Serbinenko phcoder@gmail.com
+
+Le jeu. 8 mai 2025, 20:03, Daniel Kiper via Grub-devel <grub-devel@gnu.org>
 a =C3=A9crit :
 
 > From: Maxim Suhanov <dfirblog@gmail.com>
 >
-> This command examines a given diskfilter device, e.g., an LVM disk,
-> and checks if underlying disks, physical volumes, are cryptodisks,
-> e.g., LUKS disks, this layout is called "LVM-on-LUKS".
+> This allows users to restrict the "search" command's scope to
+> encrypted disks only.
 >
-> The return value is 0 when all underlying disks (of a given device)
-> are cryptodisks (1 if at least one disk is unencrypted or in an
-> unknown state).
+> Typically, this command is used to "rebase" $root and $prefix
+> before loading additional configuration files via "source" or
+> "configfile". Unfortunately, this leads to security problems,
+> like CVE-2023-4001, when an unexpected, attacker-controlled
+> device is chosen by the "search" command.
 >
-> Users are encouraged to include the relevant check before loading
-> anything from an LVM disk that is supposed to be encrypted.
+> The --cryptodisk-only argument allows users to ensure that the
+> file system picked is encrypted.
 >
-> This further supports the CLI authentication, blocking bypass
-> attempts when booting from an encrypted LVM disk.
+> This feature supports the CLI authentication, blocking bypass
+> attempts.
 >
 > Signed-off-by: Maxim Suhanov <dfirblog@gmail.com>
 > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 > ---
->  grub-core/disk/diskfilter.c | 75
-> +++++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 75 insertions(+)
+>  grub-core/commands/search.c      | 20 ++++++++++++++++++++
+>  grub-core/commands/search_wrap.c |  7 ++++++-
+>  grub-core/normal/main.c          |  3 ++-
+>  include/grub/search.h            |  7 ++++---
+>  4 files changed, 32 insertions(+), 5 deletions(-)
 >
-> diff --git a/grub-core/disk/diskfilter.c b/grub-core/disk/diskfilter.c
-> index cc5062691..9eda22e3f 100644
-> --- a/grub-core/disk/diskfilter.c
-> +++ b/grub-core/disk/diskfilter.c
-> @@ -20,6 +20,7 @@
->  #include <grub/dl.h>
->  #include <grub/disk.h>
->  #include <grub/mm.h>
-> +#include <grub/command.h>
->  #include <grub/err.h>
->  #include <grub/misc.h>
->  #include <grub/diskfilter.h>
-> @@ -1377,6 +1378,73 @@ grub_diskfilter_get_pv_from_disk (grub_disk_t disk=
+> diff --git a/grub-core/commands/search.c b/grub-core/commands/search.c
+> index 263f1501c..f6bfef958 100644
+> --- a/grub-core/commands/search.c
+> +++ b/grub-core/commands/search.c
+> @@ -86,6 +86,26 @@ iterate_device (const char *name, void *data)
+>        grub_device_close (dev);
+>      }
+>
+> +  /* Limit to encrypted disks when requested. */
+> +  if (ctx->flags & SEARCH_FLAGS_CRYPTODISK_ONLY)
+> +    {
+> +      grub_device_t dev;
+> +
+> +      dev =3D grub_device_open (name);
+> +      if (dev =3D=3D NULL)
+> +       {
+> +         grub_errno =3D GRUB_ERR_NONE;
+> +         return 0;
+> +       }
+> +      if (dev->disk =3D=3D NULL || dev->disk->dev->id !=3D
+> GRUB_DISK_DEVICE_CRYPTODISK_ID)
+> +       {
+> +         grub_device_close (dev);
+> +         grub_errno =3D GRUB_ERR_NONE;
+>
+I think this grub_errno setting is redundant as device_open succeeded
+
+> +         return 0;
+> +       }
+> +      grub_device_close (dev);
+> +    }
+> +
+>  #ifdef DO_SEARCH_FS_UUID
+>  #define compare_fn grub_strcasecmp
+>  #else
+> diff --git a/grub-core/commands/search_wrap.c
+> b/grub-core/commands/search_wrap.c
+> index 318581f3b..5f536006c 100644
+> --- a/grub-core/commands/search_wrap.c
+> +++ b/grub-core/commands/search_wrap.c
+> @@ -41,6 +41,7 @@ static const struct grub_arg_option options[] =3D
+>       ARG_TYPE_STRING},
+>      {"no-floppy",      'n', 0, N_("Do not probe any floppy drive."), 0,
+> 0},
+>      {"efidisk-only",   0, 0, N_("Only probe EFI disks."), 0, 0},
+> +    {"cryptodisk-only",        0, 0, N_("Only probe encrypted disks."),
+> 0, 0},
+>      {"hint",           'h', GRUB_ARG_OPTION_REPEATABLE,
+>       N_("First try the device HINT. If HINT ends in comma, "
+>         "also try subpartitions"), N_("HINT"), ARG_TYPE_STRING},
+> @@ -75,6 +76,7 @@ enum options
+>      SEARCH_SET,
+>      SEARCH_NO_FLOPPY,
+>      SEARCH_EFIDISK_ONLY,
+> +    SEARCH_CRYPTODISK_ONLY,
+>      SEARCH_HINT,
+>      SEARCH_HINT_IEEE1275,
+>      SEARCH_HINT_BIOS,
+> @@ -189,6 +191,9 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc=
 ,
->  }
->  #endif
+> char **args)
+>    if (state[SEARCH_EFIDISK_ONLY].set)
+>      flags |=3D SEARCH_FLAGS_EFIDISK_ONLY;
 >
-> +static int
+> +  if (state[SEARCH_CRYPTODISK_ONLY].set)
+> +    flags |=3D SEARCH_FLAGS_CRYPTODISK_ONLY;
+> +
+>    if (state[SEARCH_LABEL].set)
+>      grub_search_label (id, var, flags, hints, nhints);
+>    else if (state[SEARCH_FS_UUID].set)
+> @@ -210,7 +215,7 @@ GRUB_MOD_INIT(search)
+>    cmd =3D
+>      grub_register_extcmd ("search", grub_cmd_search,
+>                           GRUB_COMMAND_FLAG_EXTRACTOR |
+> GRUB_COMMAND_ACCEPT_DASH,
+> -                         N_("[-f|-l|-u|-s|-n] [--hint HINT [--hint HINT]
+> ...]"
+> +                         N_("[-f|-l|-u|-s|-n] [--cryptodisk-only] [--hin=
+t
+> HINT [--hint HINT] ...]"
+>                              " NAME"),
+>                           N_("Search devices by file, filesystem label"
+>                              " or filesystem UUID."
+> diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
+> index 04d058f55..96abfda2f 100644
+> --- a/grub-core/normal/main.c
+> +++ b/grub-core/normal/main.c
+> @@ -511,7 +511,8 @@ static const char *features[] =3D {
+>    "feature_chainloader_bpb", "feature_ntldr",
+> "feature_platform_search_hint",
+>    "feature_default_font_path", "feature_all_video_module",
+>    "feature_menuentry_id", "feature_menuentry_options",
+> "feature_200_final",
+> -  "feature_nativedisk_cmd", "feature_timeout_style"
+> +  "feature_nativedisk_cmd", "feature_timeout_style",
+> +  "feature_search_cryptodisk_only"
+>  };
 >
-Please use bool if you want to return boolean or grub_err_t if you return
-error codes. Int is undescriptive.
-
-> +grub_diskfilter_check_pvs_encrypted (grub_disk_t disk, int *pvs_cnt)
-> +{
-> +  struct grub_diskfilter_lv *lv =3D disk->data;
-> +  struct grub_diskfilter_pv *pv;
-> +
-> +  *pvs_cnt =3D 0;
-> +
-> +  if (lv->vg->pvs)
-> +    for (pv =3D lv->vg->pvs; pv; pv =3D pv->next)
-> +      {
-> +        (*pvs_cnt)++;
-> +
-> +        if (pv->disk =3D=3D NULL)
-> +          {
-> +            /* Can be a partially activated VG, bail out. */
-> +            return GRUB_ERR_TEST_FAILURE;
-> +          }
-> +
-> +        if (pv->disk->dev->id !=3D GRUB_DISK_DEVICE_CRYPTODISK_ID)
-> +          {
-> +            /* All backing devices must be cryptodisks, stop. */
-> +            return GRUB_ERR_TEST_FAILURE;
-> +          }
-> +      }
-> +  return GRUB_ERR_NONE;
-> +}
-> +
-> +static grub_err_t
-> +grub_cmd_cryptocheck (grub_command_t cmd __attribute__ ((unused)),
-> +               int argc, char **args)
-> +{
-> +  grub_disk_t disk;
-> +  int check_pvs_res;
-> +  int namelen;
-> +  int pvs_cnt;
-> +
-> +  if (argc !=3D 1)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("disk name expected"));
-> +
-> +  namelen =3D grub_strlen (args[0]);
-> +  if (namelen > 2 && (args[0][0] =3D=3D '(') && (args[0][namelen - 1] =
-=3D=3D ')'))
-> +    args[0][namelen - 1] =3D 0;
-> +  else
-> +    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("invalid disk: %s"),
-> +                       args[0]);
-> +
-> +  if (!is_valid_diskfilter_name (&args[0][1]))
-> +    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("unrecognized disk:
-> %s"),
-> +                       &args[0][1]);
-> +
-> +  disk =3D grub_disk_open (&args[0][1]);
-> +  if (disk =3D=3D NULL)
-> +    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("no such disk: %s"),
-> +                       &args[0][1]);
-> +
-> +  check_pvs_res =3D grub_diskfilter_check_pvs_encrypted (disk, &pvs_cnt)=
-;
-> +  grub_disk_close (disk);
-> +
-> +  grub_printf("%s is %sencrypted (%d pv%s examined)\n", &args[0][1],
-> +              (check_pvs_res =3D=3D GRUB_ERR_NONE) ? "" : "un",
-> +              pvs_cnt,
-> +              (pvs_cnt > 1) ? "s" : "");
+>  GRUB_MOD_INIT(normal)
+> diff --git a/include/grub/search.h b/include/grub/search.h
+> index ffd2411ca..3eabaf0cc 100644
+> --- a/include/grub/search.h
+> +++ b/include/grub/search.h
+> @@ -21,9 +21,10 @@
 >
-Please make this translatable
-
-> +
-> +  return check_pvs_res;
->
-Please set grub_errno properly
-
-> +}
-> +
->  static struct grub_disk_dev grub_diskfilter_dev =3D
+>  enum search_flags
 >    {
->      .name =3D "diskfilter",
-> @@ -1393,14 +1461,21 @@ static struct grub_disk_dev grub_diskfilter_dev =
-=3D
->      .next =3D 0
+> -    SEARCH_FLAGS_NONE          =3D 0,
+> -    SEARCH_FLAGS_NO_FLOPPY     =3D 1,
+> -    SEARCH_FLAGS_EFIDISK_ONLY  =3D 2
+> +    SEARCH_FLAGS_NONE            =3D 0,
+> +    SEARCH_FLAGS_NO_FLOPPY       =3D 1,
+> +    SEARCH_FLAGS_EFIDISK_ONLY    =3D 2,
+> +    SEARCH_FLAGS_CRYPTODISK_ONLY =3D 4
 >    };
 >
-> +static grub_command_t cmd;
-> +
->
->  GRUB_MOD_INIT(diskfilter)
->  {
->    grub_disk_dev_register (&grub_diskfilter_dev);
-> +  cmd =3D grub_register_command ("cryptocheck", grub_cmd_cryptocheck,
-> +                                N_("DEVICE"),
-> +                                N_("Check if a logical volume resides on
-> encrypted disks."));
->  }
->
->  GRUB_MOD_FINI(diskfilter)
->  {
->    grub_disk_dev_unregister (&grub_diskfilter_dev);
-> +  if (cmd !=3D NULL)
-> +    grub_unregister_command (cmd);
->    free_array ();
->  }
+>  void grub_search_fs_file (const char *key, const char *var,
 > --
 > 2.11.0
 >
@@ -257,183 +256,183 @@ Please set grub_errno properly
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---000000000000f013e60634b354a2
+--00000000000061564a0634b35f19
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto"><div><div><br></div><br><div class=3D"gmail_quote gmail_q=
-uote_container"><div dir=3D"ltr" class=3D"gmail_attr">Le jeu. 8 mai 2025, 2=
-0:04, Daniel Kiper via Grub-devel &lt;<a href=3D"mailto:grub-devel@gnu.org"=
->grub-devel@gnu.org</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=
-=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
-ing-left:1ex">From: Maxim Suhanov &lt;<a href=3D"mailto:dfirblog@gmail.com"=
- target=3D"_blank" rel=3D"noreferrer">dfirblog@gmail.com</a>&gt;<br>
+<div dir=3D"auto"><div><div>Small nitpick, otherwise</div><div dir=3D"auto"=
+>Reviewed-by: Vladimir Serbinenko <a href=3D"mailto:phcoder@gmail.com">phco=
+der@gmail.com</a></div><br><div class=3D"gmail_quote gmail_quote_container"=
+><div dir=3D"ltr" class=3D"gmail_attr">Le jeu. 8 mai 2025, 20:03, Daniel Ki=
+per via Grub-devel &lt;<a href=3D"mailto:grub-devel@gnu.org">grub-devel@gnu=
+.org</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote"=
+ style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Fr=
+om: Maxim Suhanov &lt;<a href=3D"mailto:dfirblog@gmail.com" target=3D"_blan=
+k" rel=3D"noreferrer">dfirblog@gmail.com</a>&gt;<br>
 <br>
-This command examines a given diskfilter device, e.g., an LVM disk,<br>
-and checks if underlying disks, physical volumes, are cryptodisks,<br>
-e.g., LUKS disks, this layout is called &quot;LVM-on-LUKS&quot;.<br>
+This allows users to restrict the &quot;search&quot; command&#39;s scope to=
 <br>
-The return value is 0 when all underlying disks (of a given device)<br>
-are cryptodisks (1 if at least one disk is unencrypted or in an<br>
-unknown state).<br>
+encrypted disks only.<br>
 <br>
-Users are encouraged to include the relevant check before loading<br>
-anything from an LVM disk that is supposed to be encrypted.<br>
+Typically, this command is used to &quot;rebase&quot; $root and $prefix<br>
+before loading additional configuration files via &quot;source&quot; or<br>
+&quot;configfile&quot;. Unfortunately, this leads to security problems,<br>
+like CVE-2023-4001, when an unexpected, attacker-controlled<br>
+device is chosen by the &quot;search&quot; command.<br>
 <br>
-This further supports the CLI authentication, blocking bypass<br>
-attempts when booting from an encrypted LVM disk.<br>
+The --cryptodisk-only argument allows users to ensure that the<br>
+file system picked is encrypted.<br>
+<br>
+This feature supports the CLI authentication, blocking bypass<br>
+attempts.<br>
 <br>
 Signed-off-by: Maxim Suhanov &lt;<a href=3D"mailto:dfirblog@gmail.com" targ=
 et=3D"_blank" rel=3D"noreferrer">dfirblog@gmail.com</a>&gt;<br>
 Reviewed-by: Daniel Kiper &lt;<a href=3D"mailto:daniel.kiper@oracle.com" ta=
 rget=3D"_blank" rel=3D"noreferrer">daniel.kiper@oracle.com</a>&gt;<br>
 ---<br>
-=C2=A0grub-core/disk/diskfilter.c | 75 ++++++++++++++++++++++++++++++++++++=
-+++++++++<br>
-=C2=A01 file changed, 75 insertions(+)<br>
+=C2=A0grub-core/commands/search.c=C2=A0 =C2=A0 =C2=A0 | 20 ++++++++++++++++=
+++++<br>
+=C2=A0grub-core/commands/search_wrap.c |=C2=A0 7 ++++++-<br>
+=C2=A0grub-core/normal/main.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 3 +=
++-<br>
+=C2=A0include/grub/search.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=
+=A0 7 ++++---<br>
+=C2=A04 files changed, 32 insertions(+), 5 deletions(-)<br>
 <br>
-diff --git a/grub-core/disk/diskfilter.c b/grub-core/disk/diskfilter.c<br>
-index cc5062691..9eda22e3f 100644<br>
---- a/grub-core/disk/diskfilter.c<br>
-+++ b/grub-core/disk/diskfilter.c<br>
-@@ -20,6 +20,7 @@<br>
-=C2=A0#include &lt;grub/dl.h&gt;<br>
-=C2=A0#include &lt;grub/disk.h&gt;<br>
-=C2=A0#include &lt;grub/mm.h&gt;<br>
-+#include &lt;grub/command.h&gt;<br>
-=C2=A0#include &lt;grub/err.h&gt;<br>
-=C2=A0#include &lt;grub/misc.h&gt;<br>
-=C2=A0#include &lt;grub/diskfilter.h&gt;<br>
-@@ -1377,6 +1378,73 @@ grub_diskfilter_get_pv_from_disk (grub_disk_t disk,<=
-br>
-=C2=A0}<br>
-=C2=A0#endif<br>
+diff --git a/grub-core/commands/search.c b/grub-core/commands/search.c<br>
+index 263f1501c..f6bfef958 100644<br>
+--- a/grub-core/commands/search.c<br>
++++ b/grub-core/commands/search.c<br>
+@@ -86,6 +86,26 @@ iterate_device (const char *name, void *data)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_device_close (dev);<br>
+=C2=A0 =C2=A0 =C2=A0}<br>
 <br>
-+static int<br></blockquote></div></div><div dir=3D"auto">Please use bool i=
-f you want to return boolean or grub_err_t if you return error codes. Int i=
-s undescriptive.</div><div dir=3D"auto"><div class=3D"gmail_quote gmail_quo=
-te_container"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;=
-border-left:1px #ccc solid;padding-left:1ex">
-+grub_diskfilter_check_pvs_encrypted (grub_disk_t disk, int *pvs_cnt)<br>
-+{<br>
-+=C2=A0 struct grub_diskfilter_lv *lv =3D disk-&gt;data;<br>
-+=C2=A0 struct grub_diskfilter_pv *pv;<br>
++=C2=A0 /* Limit to encrypted disks when requested. */<br>
++=C2=A0 if (ctx-&gt;flags &amp; SEARCH_FLAGS_CRYPTODISK_ONLY)<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 grub_device_t dev;<br>
 +<br>
-+=C2=A0 *pvs_cnt =3D 0;<br>
++=C2=A0 =C2=A0 =C2=A0 dev =3D grub_device_open (name);<br>
++=C2=A0 =C2=A0 =C2=A0 if (dev =3D=3D NULL)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_errno =3D GRUB_ERR_NONE;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
++=C2=A0 =C2=A0 =C2=A0 if (dev-&gt;disk =3D=3D NULL || dev-&gt;disk-&gt;dev-=
+&gt;id !=3D GRUB_DISK_DEVICE_CRYPTODISK_ID)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_device_close (dev);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_errno =3D GRUB_ERR_NONE;<br></block=
+quote></div></div><div dir=3D"auto">I think this grub_errno setting is redu=
+ndant as device_open succeeded=C2=A0</div><div dir=3D"auto"><div class=3D"g=
+mail_quote gmail_quote_container"><blockquote class=3D"gmail_quote" style=
+=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
++=C2=A0 =C2=A0 =C2=A0 grub_device_close (dev);<br>
++=C2=A0 =C2=A0 }<br>
 +<br>
-+=C2=A0 if (lv-&gt;vg-&gt;pvs)<br>
-+=C2=A0 =C2=A0 for (pv =3D lv-&gt;vg-&gt;pvs; pv; pv =3D pv-&gt;next)<br>
-+=C2=A0 =C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 (*pvs_cnt)++;<br>
+=C2=A0#ifdef DO_SEARCH_FS_UUID<br>
+=C2=A0#define compare_fn grub_strcasecmp<br>
+=C2=A0#else<br>
+diff --git a/grub-core/commands/search_wrap.c b/grub-core/commands/search_w=
+rap.c<br>
+index 318581f3b..5f536006c 100644<br>
+--- a/grub-core/commands/search_wrap.c<br>
++++ b/grub-core/commands/search_wrap.c<br>
+@@ -41,6 +41,7 @@ static const struct grub_arg_option options[] =3D<br>
+=C2=A0 =C2=A0 =C2=A0 ARG_TYPE_STRING},<br>
+=C2=A0 =C2=A0 =C2=A0{&quot;no-floppy&quot;,=C2=A0 =C2=A0 =C2=A0 &#39;n&#39;=
+, 0, N_(&quot;Do not probe any floppy drive.&quot;), 0, 0},<br>
+=C2=A0 =C2=A0 =C2=A0{&quot;efidisk-only&quot;,=C2=A0 =C2=A00, 0, N_(&quot;O=
+nly probe EFI disks.&quot;), 0, 0},<br>
++=C2=A0 =C2=A0 {&quot;cryptodisk-only&quot;,=C2=A0 =C2=A0 =C2=A0 =C2=A0 0, =
+0, N_(&quot;Only probe encrypted disks.&quot;), 0, 0},<br>
+=C2=A0 =C2=A0 =C2=A0{&quot;hint&quot;,=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0&#39;h&#39;, GRUB_ARG_OPTION_REPEATABLE,<br>
+=C2=A0 =C2=A0 =C2=A0 N_(&quot;First try the device HINT. If HINT ends in co=
+mma, &quot;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;also try subpartitions&quot;), N_(&quot;H=
+INT&quot;), ARG_TYPE_STRING},<br>
+@@ -75,6 +76,7 @@ enum options<br>
+=C2=A0 =C2=A0 =C2=A0SEARCH_SET,<br>
+=C2=A0 =C2=A0 =C2=A0SEARCH_NO_FLOPPY,<br>
+=C2=A0 =C2=A0 =C2=A0SEARCH_EFIDISK_ONLY,<br>
++=C2=A0 =C2=A0 SEARCH_CRYPTODISK_ONLY,<br>
+=C2=A0 =C2=A0 =C2=A0SEARCH_HINT,<br>
+=C2=A0 =C2=A0 =C2=A0SEARCH_HINT_IEEE1275,<br>
+=C2=A0 =C2=A0 =C2=A0SEARCH_HINT_BIOS,<br>
+@@ -189,6 +191,9 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc, =
+char **args)<br>
+=C2=A0 =C2=A0if (state[SEARCH_EFIDISK_ONLY].set)<br>
+=C2=A0 =C2=A0 =C2=A0flags |=3D SEARCH_FLAGS_EFIDISK_ONLY;<br>
+<br>
++=C2=A0 if (state[SEARCH_CRYPTODISK_ONLY].set)<br>
++=C2=A0 =C2=A0 flags |=3D SEARCH_FLAGS_CRYPTODISK_ONLY;<br>
 +<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (pv-&gt;disk =3D=3D NULL)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* Can be a partially activated =
-VG, bail out. */<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return GRUB_ERR_TEST_FAILURE;<br=
->
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (pv-&gt;disk-&gt;dev-&gt;id !=3D GRUB_DISK_=
-DEVICE_CRYPTODISK_ID)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* All backing devices must be c=
-ryptodisks, stop. */<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return GRUB_ERR_TEST_FAILURE;<br=
->
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-+=C2=A0 =C2=A0 =C2=A0 }<br>
-+=C2=A0 return GRUB_ERR_NONE;<br>
-+}<br>
-+<br>
-+static grub_err_t<br>
-+grub_cmd_cryptocheck (grub_command_t cmd __attribute__ ((unused)),<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0int argc, char **ar=
-gs)<br>
-+{<br>
-+=C2=A0 grub_disk_t disk;<br>
-+=C2=A0 int check_pvs_res;<br>
-+=C2=A0 int namelen;<br>
-+=C2=A0 int pvs_cnt;<br>
-+<br>
-+=C2=A0 if (argc !=3D 1)<br>
-+=C2=A0 =C2=A0 return grub_error (GRUB_ERR_BAD_ARGUMENT, N_(&quot;disk name=
- expected&quot;));<br>
-+<br>
-+=C2=A0 namelen =3D grub_strlen (args[0]);<br>
-+=C2=A0 if (namelen &gt; 2 &amp;&amp; (args[0][0] =3D=3D &#39;(&#39;) &amp;=
-&amp; (args[0][namelen - 1] =3D=3D &#39;)&#39;))<br>
-+=C2=A0 =C2=A0 args[0][namelen - 1] =3D 0;<br>
-+=C2=A0 else<br>
-+=C2=A0 =C2=A0 return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_(&quot;invalid=
- disk: %s&quot;),<br>
+=C2=A0 =C2=A0if (state[SEARCH_LABEL].set)<br>
+=C2=A0 =C2=A0 =C2=A0grub_search_label (id, var, flags, hints, nhints);<br>
+=C2=A0 =C2=A0else if (state[SEARCH_FS_UUID].set)<br>
+@@ -210,7 +215,7 @@ GRUB_MOD_INIT(search)<br>
+=C2=A0 =C2=A0cmd =3D<br>
+=C2=A0 =C2=A0 =C2=A0grub_register_extcmd (&quot;search&quot;, grub_cmd_sear=
+ch,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 GRUB_COMMAND_FLAG_EXTRACTOR | GRUB_COMMAND_ACCEPT_DASH,<b=
+r>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0N_(&quot;[-f|-l|-u|-s|-n] [--hint HINT [--hint HINT] ...]&=
+quot;<br>
 +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0args[0]);<br>
-+<br>
-+=C2=A0 if (!is_valid_diskfilter_name (&amp;args[0][1]))<br>
-+=C2=A0 =C2=A0 return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_(&quot;unrecog=
-nized disk: %s&quot;),<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0&amp;args[0][1]);<br>
-+<br>
-+=C2=A0 disk =3D grub_disk_open (&amp;args[0][1]);<br>
-+=C2=A0 if (disk =3D=3D NULL)<br>
-+=C2=A0 =C2=A0 return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_(&quot;no such=
- disk: %s&quot;),<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0&amp;args[0][1]);<br>
-+<br>
-+=C2=A0 check_pvs_res =3D grub_diskfilter_check_pvs_encrypted (disk, &amp;p=
-vs_cnt);<br>
-+=C2=A0 grub_disk_close (disk);<br>
-+<br>
-+=C2=A0 grub_printf(&quot;%s is %sencrypted (%d pv%s examined)\n&quot;, &am=
-p;args[0][1],<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (check_pvs_res =3D=3D GRU=
-B_ERR_NONE) ? &quot;&quot; : &quot;un&quot;,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 pvs_cnt,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (pvs_cnt &gt; 1) ? &quot;=
-s&quot; : &quot;&quot;);<br></blockquote></div></div><div dir=3D"auto">Plea=
-se make this translatable</div><div dir=3D"auto"><div class=3D"gmail_quote =
-gmail_quote_container"><blockquote class=3D"gmail_quote" style=3D"margin:0 =
-0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-+<br>
-+=C2=A0 return check_pvs_res;<br></blockquote></div></div><div dir=3D"auto"=
->Please set grub_errno properly</div><div dir=3D"auto"><div class=3D"gmail_=
-quote gmail_quote_container"><blockquote class=3D"gmail_quote" style=3D"mar=
-gin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-+}<br>
-+<br>
-=C2=A0static struct grub_disk_dev grub_diskfilter_dev =3D<br>
+=A0 =C2=A0 =C2=A0N_(&quot;[-f|-l|-u|-s|-n] [--cryptodisk-only] [--hint HINT=
+ [--hint HINT] ...]&quot;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot; NAME&quot;),<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 N_(&quot;Search devices by file, filesystem label&quot;<b=
+r>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot; or filesystem UUID.&quot;<br>
+diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c<br>
+index 04d058f55..96abfda2f 100644<br>
+--- a/grub-core/normal/main.c<br>
++++ b/grub-core/normal/main.c<br>
+@@ -511,7 +511,8 @@ static const char *features[] =3D {<br>
+=C2=A0 =C2=A0&quot;feature_chainloader_bpb&quot;, &quot;feature_ntldr&quot;=
+, &quot;feature_platform_search_hint&quot;,<br>
+=C2=A0 =C2=A0&quot;feature_default_font_path&quot;, &quot;feature_all_video=
+_module&quot;,<br>
+=C2=A0 =C2=A0&quot;feature_menuentry_id&quot;, &quot;feature_menuentry_opti=
+ons&quot;, &quot;feature_200_final&quot;,<br>
+-=C2=A0 &quot;feature_nativedisk_cmd&quot;, &quot;feature_timeout_style&quo=
+t;<br>
++=C2=A0 &quot;feature_nativedisk_cmd&quot;, &quot;feature_timeout_style&quo=
+t;,<br>
++=C2=A0 &quot;feature_search_cryptodisk_only&quot;<br>
+=C2=A0};<br>
+<br>
+=C2=A0GRUB_MOD_INIT(normal)<br>
+diff --git a/include/grub/search.h b/include/grub/search.h<br>
+index ffd2411ca..3eabaf0cc 100644<br>
+--- a/include/grub/search.h<br>
++++ b/include/grub/search.h<br>
+@@ -21,9 +21,10 @@<br>
+<br>
+=C2=A0enum search_flags<br>
 =C2=A0 =C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0.name =3D &quot;diskfilter&quot;,<br>
-@@ -1393,14 +1461,21 @@ static struct grub_disk_dev grub_diskfilter_dev =3D=
-<br>
-=C2=A0 =C2=A0 =C2=A0.next =3D 0<br>
+-=C2=A0 =C2=A0 SEARCH_FLAGS_NONE=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =3D 0,<b=
+r>
+-=C2=A0 =C2=A0 SEARCH_FLAGS_NO_FLOPPY=C2=A0 =C2=A0 =C2=A0=3D 1,<br>
+-=C2=A0 =C2=A0 SEARCH_FLAGS_EFIDISK_ONLY=C2=A0 =3D 2<br>
++=C2=A0 =C2=A0 SEARCH_FLAGS_NONE=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=3D 0,<br>
++=C2=A0 =C2=A0 SEARCH_FLAGS_NO_FLOPPY=C2=A0 =C2=A0 =C2=A0 =C2=A0=3D 1,<br>
++=C2=A0 =C2=A0 SEARCH_FLAGS_EFIDISK_ONLY=C2=A0 =C2=A0 =3D 2,<br>
++=C2=A0 =C2=A0 SEARCH_FLAGS_CRYPTODISK_ONLY =3D 4<br>
 =C2=A0 =C2=A0};<br>
 <br>
-+static grub_command_t cmd;<br>
-+<br>
-<br>
-=C2=A0GRUB_MOD_INIT(diskfilter)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0grub_disk_dev_register (&amp;grub_diskfilter_dev);<br>
-+=C2=A0 cmd =3D grub_register_command (&quot;cryptocheck&quot;, grub_cmd_cr=
-yptocheck,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 N_(&quot;DEVICE&quot;),<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 N_(&quot;Check if a logical volume r=
-esides on encrypted disks.&quot;));<br>
-=C2=A0}<br>
-<br>
-=C2=A0GRUB_MOD_FINI(diskfilter)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0grub_disk_dev_unregister (&amp;grub_diskfilter_dev);<br>
-+=C2=A0 if (cmd !=3D NULL)<br>
-+=C2=A0 =C2=A0 grub_unregister_command (cmd);<br>
-=C2=A0 =C2=A0free_array ();<br>
-=C2=A0}<br>
+=C2=A0void grub_search_fs_file (const char *key, const char *var,<br>
 -- <br>
 2.11.0<br>
 <br>
@@ -447,10 +446,10 @@ rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
 rub-devel</a><br>
 </blockquote></div></div></div>
 
---000000000000f013e60634b354a2--
+--00000000000061564a0634b35f19--
 
 
---===============1943357837994126120==
+--===============4822458765864217066==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -460,5 +459,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============1943357837994126120==--
+--===============4822458765864217066==--
 
