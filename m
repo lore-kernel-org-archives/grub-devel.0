@@ -4,83 +4,73 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 5F010C3ABC9
-	for <grub-devel@archiver.kernel.org>; Sat, 10 May 2025 14:09:00 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id F2FF0C3ABC3
+	for <grub-devel@archiver.kernel.org>; Sat, 10 May 2025 15:08:40 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uDksP-00072G-Mp; Sat, 10 May 2025 10:08:29 -0400
+	id 1uDloI-0005Fu-Gj; Sat, 10 May 2025 11:08:20 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <khaliidcaliy@gmail.com>)
- id 1uDksO-0006zP-Es
- for grub-devel@gnu.org; Sat, 10 May 2025 10:08:28 -0400
-Received: from mail-ej1-x629.google.com ([2a00:1450:4864:20::629])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uDloF-0005Fi-Ev
+ for grub-devel@gnu.org; Sat, 10 May 2025 11:08:15 -0400
+Received: from mail-lj1-x232.google.com ([2a00:1450:4864:20::232])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <khaliidcaliy@gmail.com>)
- id 1uDksM-0000I5-1q
- for grub-devel@gnu.org; Sat, 10 May 2025 10:08:27 -0400
-Received: by mail-ej1-x629.google.com with SMTP id
- a640c23a62f3a-ace94273f0dso583287166b.3
- for <grub-devel@gnu.org>; Sat, 10 May 2025 07:08:25 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uDloD-0007WF-9A
+ for grub-devel@gnu.org; Sat, 10 May 2025 11:08:15 -0400
+Received: by mail-lj1-x232.google.com with SMTP id
+ 38308e7fff4ca-326cf24aa35so12141881fa.2
+ for <grub-devel@gnu.org>; Sat, 10 May 2025 08:08:12 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1746886103; x=1747490903; darn=gnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=Dl16Csz8UMGUHbyAXLpdDttTI/68kWyjKZEzDTxyLNk=;
- b=kOKWk/MJyygdNXddXs+g4N+jTYcQpnXT/Us6aZmmSn6MpyTQxDGoRqMbl41VE/rkkF
- jAX6qIVWc0PKIygI/gvHOfZtpTLTA4ax7+cZyn5AwiVbx6iYJYLArtk7CPBb+fvH5DGl
- YeaOii8w0min8GReiMNPUiktdKTDWvEDjtbX/vGMklkyXGoFDJ/+lqD195xLyrXmQ/sI
- dRaJA2bCESaTgDeSxBzzDMUyfjvOiHmIVL9zZ/y6ROfgEOlvY5mt1u0qRhtcVm5jLUgH
- 8yDpKtt7LGoBfUFMVSmJWPPhSi2AZ2e/Gk1F6LStzIfZ/qsZOovtvbtmch+c8n+9tpBz
- blNA==
+ d=gmail.com; s=20230601; t=1746889690; x=1747494490; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=uptaupP3SXfjfPnnAOhn3cUcwOhMgFENU2N0vma/kAA=;
+ b=SLRiPAk4GH6QJdCwBi+U7EvfhFGYjwNePm9m+KZV5Ehz1G0pQiKpoh4cG81WjlNZV0
+ BFlcjHSHddM33/0u/2WynDdEfmiofUYAL/pBenSvlbitx+Fc6yiicBuFUaXRFojmO7DW
+ o52TN6RvrQ4s/v6SXTFgIc+FytbYqhf6XoIB/F7t8qc6HRDwdSRz3k6TwMPVTziG7wNF
+ ZTa4/CEox6KtAw6XN6+5x6CjSfOXb8KCcyh6bZiu/vJMtv2mBJLufhrm8nWVWQqU1CiQ
+ SLLzm2xjLPzXSaJuyqZaDWr/sQspWcPpDNXekmGMWO0oxga8s5dfX7oaq3MjbxCsaWPw
+ 8w/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1746886103; x=1747490903;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=Dl16Csz8UMGUHbyAXLpdDttTI/68kWyjKZEzDTxyLNk=;
- b=H3lBdy1dltkswBmyYSgKXH30NeHf/ieOB0vRhtTsM39jiTKzJHgudoJCmNOInOPWGG
- 4e+pnkaFqxrHUuJmEO3CXYPsfBxxZ6ySTuuDvhwfhNB2aBqY1bRWx4muYaVjQGAAn1WF
- vP5ftxnhbcwIAcEvUG6G0bQXz4cZd8qANteBQvnuvQw2BmaRenW8YiB7gDsV++LtMlUO
- LGdI5Aw9mXCae9erGPs0gUvlegYvrSZ3eHK8CQjVnuMlQkodgdVFkd27fnkSLt+Iuw4f
- nBhqEnO5TE3Rv3BjNw0EiTMk++SQKanObF7UtZSUM0XL2kVChWI7E7f6cSkhvE4g529F
- Bs1A==
-X-Gm-Message-State: AOJu0Yxdl9EIoZOh5NihWwIpv2zeGYlQt7lZcDdVh2BPm53moPcfJ8Ks
- mQzLEkSBW8oEyBFqLEFxY4Wl9ULQIV6WHT+p1FdOmyM6jlCdO3ey0GjjejME
-X-Gm-Gg: ASbGncvuz+U+zOdK8v3BvGfktxFaRYafBVq/41PZm4dyYC0RFNj/+Y+iPh4VseR39ae
- 8XRIQPqRGFZUSxsMA83cQV9wldaRpJdZc1rumuoLpNUdEEjTaR2pdq82zhwV2yCqCZnV93TJV6c
- F9LFyZlu+R8z6hRuuCQ4+iK6J7qWqJFHODA8z5QUObD3aVwQuPcPDsE4BesYIFyYt8UqUtndbN5
- CHmRuhR6rw3jUqV7k+M6mCMJtBGdmZsdp81Ap6Y7cSpec5sUuZituyrkib1Ba6K33NEy5ovYiZL
- IvXSAz239TxMH1pILkxf7GecTlJzm9/4xRq4khsuPAoNfMjck3WqgmMF6jdBTsS+Zw==
-X-Google-Smtp-Source: AGHT+IEss5IUw6KyjM+pSL79547rZBQQY2XDm1q01CshCXOqbESYHrptYw65wrXleI/6jVqUrvtk5w==
-X-Received: by 2002:a17:907:da0:b0:ac7:2f8b:6844 with SMTP id
- a640c23a62f3a-ad218f2e665mr499776566b.23.1746886102259; 
- Sat, 10 May 2025 07:08:22 -0700 (PDT)
-Received: from localhost.localdomain ([41.79.198.12])
- by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-5fc9d70062esm3009995a12.53.2025.05.10.07.08.21
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 10 May 2025 07:08:21 -0700 (PDT)
-From: khaalid cali <khaliidcaliy@gmail.com>
-X-Google-Original-From: khaalid cali <khaliidcaliy@gmail.com
-To: grub-devel@gnu.org
-Cc: khaalid <khaliidcaly@gmail.com>,
-	khalid Ali <khaliidcaliy@gmail.com>
-Subject: [PATCH v2] commands/efi: add a command to dump all uefi runtime
- variables
-Date: Sat, 10 May 2025 14:07:34 +0000
-Message-ID: <20250510140734.709-1-khaliidcaliy@gmail.com>
-X-Mailer: git-send-email 2.49.0
+ d=1e100.net; s=20230601; t=1746889690; x=1747494490;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=uptaupP3SXfjfPnnAOhn3cUcwOhMgFENU2N0vma/kAA=;
+ b=F9/Xjn3CcbsCMS9uSbTnNji4GsCMrTKNp4dAvaH1z/M5Mv5hoTrzGtw5cOHwFocB/Z
+ dvJq0y4b/ZHYDIKpwh7mYWe3BXXZx1140BrOAJHn8zFOsl7jWoc5ukOIGz1/3xFdlZ92
+ wG1gPMZtetcv2x+Xq0wNQmMIMD46NZkO+4mRrSa4gtJo0Ay21yA52Bp1IZKg8xH0lflL
+ 8/j2P1JfotGxn+3tTFRCh+TgwMwGXKdAp8UHoFyrvBDiiQvPaXUFDW21TAzMiy4Ze5UW
+ VAs1ONMnVq3lxWZnrYAchsHtKalB7lxf8jqeGTPrYJJ55Lw5E4c/1g2cuRk3/sbghUgb
+ OxAg==
+X-Gm-Message-State: AOJu0Yw8J3NXw1ZI+1ZoclAQQfOvppSIbHQCEVIicogy1zt7TFgeiLCK
+ OTGMLLdVbx2u/ox0+779C3yOyklhCUWwLq7LqnCsnxQiyPZfTozNJ9aYOhOk53bWV678Jf6zf5a
+ 9emPhtdyIdY3K5qx+vuepErtZpDBitwpY2Fg=
+X-Gm-Gg: ASbGncvbptepE6KDeC9Pt/ImmM+v+JSl4iHvjbog6FGfFsc+ycTqs8nR5VyABzjucRM
+ o+5hkqDgcrQDzq7ysaJ9ihA3x0H7Q97J1IDmbcanin/vEU40NSI0jt5GFF6abq5gSAeSQgmH8Wd
+ Q0fsX94UiQNXRveucudCulg6egz/Ps7+b4I1FRDAvkOcOev7naM3s+LQE=
+X-Google-Smtp-Source: AGHT+IF5pNlAoWqw4T2oMVegC6G/DRW+Exc3+TerdmCsXfLQq6xCsexaObgQZlx5Cl5eMqkEMxX6DLQAjOriU48svQM=
+X-Received: by 2002:a2e:a542:0:b0:30c:5c6:91e0 with SMTP id
+ 38308e7fff4ca-326c459a4abmr34255991fa.2.1746889689798; Sat, 10 May 2025
+ 08:08:09 -0700 (PDT)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::629;
- envelope-from=khaliidcaliy@gmail.com; helo=mail-ej1-x629.google.com
+References: <20250510140734.709-1-khaliidcaliy@gmail.com>
+In-Reply-To: <20250510140734.709-1-khaliidcaliy@gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Sat, 10 May 2025 18:07:59 +0300
+X-Gm-Features: AX0GCFtamBBTGjI7SqcYMwzpDPVPE77RZ0z7UEoPVR_pGeclNkpQy6s9MjBkRBY
+Message-ID: <CAEaD8JOUFe0tW03umtNsFDb2oEj5OJZV=HwKyWDHbXQbBwsGHw@mail.gmail.com>
+Subject: Re: [PATCH v2] commands/efi: add a command to dump all uefi runtime
+ variables
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::232;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x232.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -95,108 +85,313 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============7384425151322120448=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-RnJvbToga2hhYWxpZCA8a2hhbGlpZGNhbHlAZ21haWwuY29tPgoKVGhpcyBjb21tYW5kIGlzIGlu
-dGVuZGVkIHRvIHByaW50IG9yIGR1bXAgYWxsIFVFRkkgcnVudGltZSBzZXJ2aWNlcy4KVGhlIHN0
-cnVjdHVyZSB3aWxsIGxvb2sgbGlrZSBlZml2YXIgdG9vbCwgc2luY2UgdmlzdWFsbHkgbW9zdCBw
-ZW9wbGUgYXJlCmZhbWlsaWFyIHdpdGggaXQuIElmIHRoZSB2YXJpYWJsZSBjb250ZW50IGlzIHN0
-cmluZyB0aGVuIGR1bXAgaXQgYXMKc3RyaW5nLCBvdGhlcndpc2UgZm9yIG5vbiBzdHJpbmcgdmFy
-aWFibGVzIHByaW50IHRoZW0gYXMgcmF3IGhleDsganVzdAp0aGUgd2F5IGVmaXZhciBjb21tYW5k
-IGRvZXMuCgpDaGFuZ2VzIGluIHYyOgogLSBEdW1wIGFsbCB2YXJpYWJsZXMgYXMgaGV4IHVzaW5n
-IGhleGR1bXAoKSBhbmQgbGV0IGl0IGhhbmRsZSBpdC4KICAgSWRlbnRpZnlpbmcgc3RyaW5nIHR5
-cGUgYW5kIGVuY29kaW5nIG1ldGhvZCBpcyBhbG90IGNvbXBsaWNhdGVkLAogICBlcnJvciBwcm9u
-ZS4KIC0gRml4IGxpY2Vuc2UgYW5kIGxlZ2FsIGlzc3VlCiAtIE1ha2UgaW50ZXJuYWxpemF0aW9u
-IG9mIHNvbWUgbWVzc2FnZXMgYmVpbmcgcHJpbnRlZAogLSBTdHJvbmcgZXJyb3IgaGFuZGxpbmcu
-CiAtIEFib3V0IGVycm9yIGhhbmRsaW5nIGkgY2hhbmdlZCBhIHBsYWNlIGJlaW5nIHN1Z2dlc3Rl
-ZCB0byBjaGFuZ2UKICAgR1JVQl9FUlJfQkFEX01PRFVMRSwgaSBjaGFuZ2VkIHRvIEdSVUJfRVJS
-X0JVRy4gSSBjb3VsZG4ndCBnZXQgbW9zdAogICBhcHByaWNpYXRlIGVycm9yIHR5cGUgc28gdGhl
-IHJlYXNvbiBpIGNob3NlIHRoYXQgY29kZSBpcywgaWYgdGhlCiAgIHJldHJpZXZhbCBmYWlscywg
-aSBjb25zaWRlcmVkIGl0IGFzIGEgQlVHIHRoYXQgbmVlZHMgaW50ZXJ2ZW50aW9uLgogICBUaGF0
-IGlzIGEgYnVnIHByZXNlbnQgb24gdGhpcyBjb2RlLCBmaXJtd2FyZSBvciBncnViIGFic3RyYWN0
-aW9ucywgCiAgIGJlY2F1c2UgdmFyaWFibGUgcmV0cmlldmFsIHNob3VsZG4ndCBmYWlsLgoKU2ln
-bmVkLW9mZi1ieToga2hhbGlkIEFsaSA8a2hhbGlpZGNhbGl5QGdtYWlsLmNvbT4KLS0tCiBncnVi
-LWNvcmUvTWFrZWZpbGUuY29yZS5kZWYgICAgICAgfCAgIDQgKy0KIGdydWItY29yZS9jb21tYW5k
-cy9lZmkvbHNlZml2YXIuYyB8IDEyMSArKysrKysrKysrKysrKysrKysrKysrKysrKysrKysKIDIg
-ZmlsZXMgY2hhbmdlZCwgMTIzIGluc2VydGlvbnMoKyksIDIgZGVsZXRpb25zKC0pCiBjcmVhdGUg
-bW9kZSAxMDA2NDQgZ3J1Yi1jb3JlL2NvbW1hbmRzL2VmaS9sc2VmaXZhci5jCgpkaWZmIC0tZ2l0
-IGEvZ3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVmIGIvZ3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUu
-ZGVmCmluZGV4IGVmM2RjMmRkMC4uOGI5Y2YyYTY4IDEwMDY0NAotLS0gYS9ncnViLWNvcmUvTWFr
-ZWZpbGUuY29yZS5kZWYKKysrIGIvZ3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVmCkBAIC04NDEs
-OCArODQxLDggQEAgbW9kdWxlID0gewogfTsKIAogbW9kdWxlID0gewotICBuYW1lID0gZWZpdmFy
-OwotICBlZmkgPSBjb21tYW5kcy9lZmkvZWZpdmFyLmM7CisgIG5hbWUgPSBsc2VmaXZhcjsKKyAg
-ZWZpID0gY29tbWFuZHMvZWZpL2xzZWZpdmFyLmM7CiAgIGVuYWJsZSA9IGVmaTsKIH07CiAKZGlm
-ZiAtLWdpdCBhL2dydWItY29yZS9jb21tYW5kcy9lZmkvbHNlZml2YXIuYyBiL2dydWItY29yZS9j
-b21tYW5kcy9lZmkvbHNlZml2YXIuYwpuZXcgZmlsZSBtb2RlIDEwMDY0NAppbmRleCAwMDAwMDAw
-MDAuLjVlYjAxYjcxYQotLS0gL2Rldi9udWxsCisrKyBiL2dydWItY29yZS9jb21tYW5kcy9lZmkv
-bHNlZml2YXIuYwpAQCAtMCwwICsxLDEyMSBAQAorLyogZWZpdmFyLmMgLSBkdW1wIHJ1bnRpbWUg
-dWVmaSB2YXJpYWJsZXMuICovCisvKgorICogIEdSVUIgIC0tICBHUmFuZCBVbmlmaWVkIEJvb3Rs
-b2FkZXIKKyAqICBDb3B5cmlnaHQgKEMpIDIwMjUgIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwg
-SW5jLgorICoKKyAqICBHUlVCIGlzIGZyZWUgc29mdHdhcmU6IHlvdSBjYW4gcmVkaXN0cmlidXRl
-IGl0IGFuZC9vciBtb2RpZnkKKyAqICBpdCB1bmRlciB0aGUgdGVybXMgb2YgdGhlIEdOVSBHZW5l
-cmFsIFB1YmxpYyBMaWNlbnNlIGFzIHB1Ymxpc2hlZCBieQorICogIHRoZSBGcmVlIFNvZnR3YXJl
-IEZvdW5kYXRpb24sIGVpdGhlciB2ZXJzaW9uIDMgb2YgdGhlIExpY2Vuc2UsIG9yCisgKiAgKGF0
-IHlvdXIgb3B0aW9uKSBhbnkgbGF0ZXIgdmVyc2lvbi4KKyAqCisgKiAgR1JVQiBpcyBkaXN0cmli
-dXRlZCBpbiB0aGUgaG9wZSB0aGF0IGl0IHdpbGwgYmUgdXNlZnVsLAorICogIGJ1dCBXSVRIT1VU
-IEFOWSBXQVJSQU5UWTsgd2l0aG91dCBldmVuIHRoZSBpbXBsaWVkIHdhcnJhbnR5IG9mCisgKiAg
-TUVSQ0hBTlRBQklMSVRZIG9yIEZJVE5FU1MgRk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFLiAgU2Vl
-IHRoZQorICogIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGZvciBtb3JlIGRldGFpbHMuCisg
-KgorICogIFlvdSBzaG91bGQgaGF2ZSByZWNlaXZlZCBhIGNvcHkgb2YgdGhlIEdOVSBHZW5lcmFs
-IFB1YmxpYyBMaWNlbnNlCisgKiAgYWxvbmcgd2l0aCBHUlVCLiAgSWYgbm90LCBzZWUgPGh0dHA6
-Ly93d3cuZ251Lm9yZy9saWNlbnNlcy8+LgorICovCisKKworCisjaW5jbHVkZSA8Z3J1Yi9kbC5o
-PgorI2luY2x1ZGUgPGdydWIvbWlzYy5oPgorI2luY2x1ZGUgPGdydWIvY29tbWFuZC5oPgorI2lu
-Y2x1ZGUgPGdydWIvY2hhcnNldC5oPgorI2luY2x1ZGUgPGdydWIvZWZpL2VmaS5oPgorI2luY2x1
-ZGUgPGdydWIvZWZpL2FwaS5oPgorI2luY2x1ZGUgPGdydWIvbGliL2hleGR1bXAuaD4KKworR1JV
-Ql9NT0RfTElDRU5TRSAoIkdQTHYzKyIpOworCisKK3N0YXRpYyB2b2lkCitkdW1wX3ZhcmlhYmxl
-X2RhdGEoY29uc3QgY2hhciAqdmFyaWFibGVfbmFtZSwgZ3J1Yl9ndWlkX3QgKnZhcmlhYmxlX2d1
-aWQpCit7CisgICAgZ3J1Yl9lZmlfc3RhdHVzX3Qgc3RhdHVzOworICAgIGdydWJfZWZpX3VpbnQz
-Ml90IGF0dHJpYnV0ZXM7CisgICAgZ3J1Yl9zaXplX3QgZGF0YV9zaXplOworICAgIHZvaWQgKmRh
-dGE7CisKKyAgICBzdGF0dXMgPSBncnViX2VmaV9nZXRfdmFyaWFibGVfd2l0aF9hdHRyaWJ1dGVz
-KHZhcmlhYmxlX25hbWUsIHZhcmlhYmxlX2d1aWQsCisgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAmZGF0YV9zaXplLCAmZGF0YSwgJmF0dHJpYnV0ZXMp
-OworICAgIGlmIChzdGF0dXMgIT0gR1JVQl9FRklfU1VDQ0VTUykKKyAgICB7CisgICAgICAgIGdy
-dWJfZXJyb3IoR1JVQl9FUlJfQlVHLCAiRmFpbGVkIHRvIHJldHJpZXZlIHZhcmlhYmxlIGRhdGEg
-MHglIiBQUkl4R1JVQl9FRklfVUlOVE5fVCwgc3RhdHVzKTsKKyAgICAgICAgcmV0dXJuOworICAg
-IH0KKworICAgIGdydWJfcHJpbnRmKCJBdHRyaWJ1dGVzOlxuIik7CisgICAgaWYgKGF0dHJpYnV0
-ZXMgJiBHUlVCX0VGSV9WQVJJQUJMRV9OT05fVk9MQVRJTEUpCisgICAgICAgIGdydWJfcHJpbnRm
-KE5fKCJcdE5vbi1Wb2xhdGlsZVxuIikpOworICAgIGlmIChhdHRyaWJ1dGVzICYgR1JVQl9FRklf
-VkFSSUFCTEVfQk9PVFNFUlZJQ0VfQUNDRVNTKQorICAgICAgICBncnViX3ByaW50ZihOXygiXHRC
-b290IFNlcnZpY2UgQWNjZXNzXG4iKSk7CisgICAgaWYgKGF0dHJpYnV0ZXMgJiBHUlVCX0VGSV9W
-QVJJQUJMRV9SVU5USU1FX0FDQ0VTUykKKyAgICAgICAgZ3J1Yl9wcmludGYoTl8oIlx0UnVudGlt
-ZSBTZXJ2aWNlIEFjY2Vzc1xuIikpOworCisgICAgZ3J1Yl9wcmludGYoIlZhbHVlOlxuIik7Cisg
-ICAgaGV4ZHVtcCgwLCBkYXRhLCBkYXRhX3NpemUpOworICAgIGdydWJfZnJlZShkYXRhKTsKK30K
-Kworc3RhdGljIGdydWJfZXJyX3QgCitkdW1wX2VmaV92YXJpYWJsZXModm9pZCkKK3sKKwlncnVi
-X2VmaV9zdGF0dXNfdCBzdGF0dXM7CisJZ3J1Yl9lZmlfcnVudGltZV9zZXJ2aWNlc190ICpyOwor
-CWdydWJfZWZpX3VpbnRuX3QgdmFyaWFibGVfbmFtZV9zaXplID0gNTEyOworCWdydWJfZWZpX2No
-YXIxNl90ICp2YXJpYWJsZV9uYW1lOworCWdydWJfdWludDhfdCAqdmFyaWFibGVfbmFtZV9zdHJp
-bmcgPSBOVUxMOworCWdydWJfZ3VpZF90IHZlbmRvcl9ndWlkOworCisJciA9IGdydWJfZWZpX3N5
-c3RlbV90YWJsZS0+cnVudGltZV9zZXJ2aWNlczsKKworCXZhcmlhYmxlX25hbWUgPSBncnViX21h
-bGxvYyh2YXJpYWJsZV9uYW1lX3NpemUpOworCWlmICghdmFyaWFibGVfbmFtZSkKKyAgICAJCXJl
-dHVybiBncnViX2Vycm5vOworCSp2YXJpYWJsZV9uYW1lID0gMDsgLyogU3RhcnQgd2l0aCBlbXB0
-eSBzdHJpbmcgKi8KKworCXdoaWxlICgxKQorCXsKKyAgICAJCXN0YXR1cyA9IHItPmdldF9uZXh0
-X3ZhcmlhYmxlX25hbWUoJnZhcmlhYmxlX25hbWVfc2l6ZSwgdmFyaWFibGVfbmFtZSwgJnZlbmRv
-cl9ndWlkKTsKKyAgICAJCWlmIChzdGF0dXMgPT0gR1JVQl9FRklfTk9UX0ZPVU5EKQorICAgICAg
-ICAJCWJyZWFrOworICAgIAkJdmFyaWFibGVfbmFtZV9zdHJpbmcgPSBncnViX3JlYWxsb2ModmFy
-aWFibGVfbmFtZV9zdHJpbmcsIHZhcmlhYmxlX25hbWVfc2l6ZSk7CisJCWlmICh2YXJpYWJsZV9u
-YW1lX3N0cmluZyA9PSBOVUxMKQorCQkJcmV0dXJuIGdydWJfZXJybm87CisgICAgCQlncnViX3V0
-ZjE2X3RvX3V0ZjgodmFyaWFibGVfbmFtZV9zdHJpbmcsIHZhcmlhYmxlX25hbWUsIHZhcmlhYmxl
-X25hbWVfc2l6ZSk7CisJCWdydWJfcHJpbnRmKCIlcEctJXNcbiIsJnZlbmRvcl9ndWlkLCB2YXJp
-YWJsZV9uYW1lX3N0cmluZyk7CisJCWR1bXBfdmFyaWFibGVfZGF0YSgoY2hhciopdmFyaWFibGVf
-bmFtZV9zdHJpbmcsICZ2ZW5kb3JfZ3VpZCk7CisJfQorCisJZ3J1Yl9mcmVlKHZhcmlhYmxlX25h
-bWUpOworCWdydWJfZnJlZSh2YXJpYWJsZV9uYW1lX3N0cmluZyk7CisJcmV0dXJuIEdSVUJfRVJS
-X05PTkU7Cit9CQorCitzdGF0aWMgZ3J1Yl9lcnJfdAorZ3J1Yl9jbWRfbHNlZml2YXIgKGdydWJf
-Y29tbWFuZF90IGNtZCBfX2F0dHJpYnV0ZV9fKCh1bnVzZWQpKSwKKwkJIGludCBhcmdjICwgY2hh
-ciAqKmFyZ3YpCit7CisJaWYgKGFyZ2MgPT0gMCkKKwl7CisJCWdydWJfcHJpbnRmKCJVc2FnZTog
-bHNlZml2YXIgWy1sXVxuIik7CisJCXJldHVybiBHUlVCX0VSUl9CQURfQVJHVU1FTlQ7CisJfQor
-CWlmICghZ3J1Yl9zdHJjbXAoYXJndlswXSwgIi1sIikpCisJCXJldHVybiBkdW1wX2VmaV92YXJp
-YWJsZXMoKTsKKworCXJldHVybiBHUlVCX0VSUl9OT05FOworfQorCitzdGF0aWMgZ3J1Yl9jb21t
-YW5kX3QgY21kOworCitHUlVCX01PRF9JTklUKGxzZWZpdmFyKQoreworCWNtZCA9IGdydWJfcmVn
-aXN0ZXJfY29tbWFuZCgibHNlZml2YXIiLCBncnViX2NtZF9sc2VmaXZhciwgTlVMTCwgTl8oIkRp
-c3BsYXkgVUVGSSB2YXJpYWJsZXMuIikpOworfQorR1JVQl9NT0RfRklOSShsc2VmaXZhcikKK3sK
-KwlncnViX3VucmVnaXN0ZXJfY29tbWFuZChjbWQpOworfQotLSAKMi40OS4wCgoKX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5n
-IGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xp
-c3RpbmZvL2dydWItZGV2ZWwK
+--===============7384425151322120448==
+Content-Type: multipart/alternative; boundary="0000000000006c1d9c0634c9739b"
+
+--0000000000006c1d9c0634c9739b
+Content-Type: text/plain; charset="UTF-8"
+
+>
+>
+>  - About error handling i changed a place being suggested to change
+>    GRUB_ERR_BAD_MODULE, i changed to GRUB_ERR_BUG
+
+ERR_BUG is for an internal bugs aka should never happen. ERR_IO is a better
+possibility.
+
+> +
+> +
+> +static void
+> +dump_variable_data(const char *variable_name, grub_guid_t *variable_guid)
+> +{
+> +    grub_efi_status_t status;
+> +    grub_efi_uint32_t attributes;
+> +    grub_size_t data_size;
+> +    void *data;
+> +
+> +    status = grub_efi_get_variable_with_attributes(variable_name,
+> variable_guid,
+> +                                                   &data_size, &data,
+> &attributes);
+> +    if (status != GRUB_EFI_SUCCESS)
+> +    {
+> +        grub_error(GRUB_ERR_BUG, "Failed to retrieve variable data 0x%"
+> PRIxGRUB_EFI_UINTN_T, status);
+>
+Error messages start with lowercase.
+
++        return;
+> +    }
+> +
+> +    grub_printf("Attributes:\n");
+>
+Needs translation
+
+> +    if (attributes & GRUB_EFI_VARIABLE_NON_VOLATILE)
+> +        grub_printf(N_("\tNon-Volatile\n"));
+>
+N_ doesn't translate, only marks for translation. You need to use printf_
+or simple _. Here and following.
+
+> +
+> +       variable_name = grub_malloc(variable_name_size);
+>
+Here and in following: buffer size is in char16s, not bytes, so you need to
+use calloc with size argument equal to size of(char16s)
+
+> +       if (!variable_name)
+> +               return grub_errno;
+> +       *variable_name = 0; /* Start with empty string */
+> +
+> +       while (1)
+> +       {
+> +               status = r->get_next_variable_name(&variable_name_size,
+> variable_name, &vendor_guid);
+> +               if (status == GRUB_EFI_NOT_FOUND)
+> +                       break;
+>
+You don't handle EFI_BUFFER_TOO_SMALL
+
+> +               variable_name_string = grub_realloc(variable_name_string,
+> variable_name_size);
+
+You need variable_name_size * GRUB_MAX_UTF8_PER_UTF16 + 1 bytes to hold
+UTF-8 string.
+
+> +               if (variable_name_string == NULL)
+> +                       return grub_errno;
+>
+Here you have a memory leak
+
+> +               grub_utf16_to_utf8(variable_name_string, variable_name,
+> variable_name_size);
+>
+You need to set last char to \0. Look at other users
+
+> +               grub_printf("%pG-%s\n",&vendor_guid, variable_name_string);
+> +               dump_variable_data((char*)variable_name_string,
+> &vendor_guid);
+> +       }
+> +
+> +       grub_free(variable_name);
+> +       grub_free(variable_name_string);
+> +       return GRUB_ERR_NONE;
+> +}
+> +
+> +static grub_err_t
+> +grub_cmd_lsefivar (grub_command_t cmd __attribute__((unused)),
+> +                int argc , char **argv)
+> +{
+> +       if (argc == 0)
+> +       {
+> +               grub_printf("Usage: lsefivar [-l]\n");
+> +               return GRUB_ERR_BAD_ARGUMENT;
+> +       }
+>
+Please use extcmd for argument parsing and documentation
+
+> +       if (!grub_strcmp(argv[0], "-l"))
+> +               return dump_efi_variables();
+> +
+> +       return GRUB_ERR_NONE;
+> +}
+> +
+> +static grub_command_t cmd;
+> +
+> +GRUB_MOD_INIT(lsefivar)
+> +{
+> +       cmd = grub_register_command("lsefivar", grub_cmd_lsefivar, NULL,
+> N_("Display UEFI variables."));
+> +}
+> +GRUB_MOD_FINI(lsefivar)
+> +{
+> +       grub_unregister_command(cmd);
+> +}
+> --
+> 2.49.0
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+Regards
+Vladimir 'phcoder' Serbinenko
+
+--0000000000006c1d9c0634c9739b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><div class=3D"gmail_quote"><blockquote class=3D"gmai=
+l_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left=
+:1ex"><br>
+=C2=A0- About error handling i changed a place being suggested to change<br=
+>
+=C2=A0 =C2=A0GRUB_ERR_BAD_MODULE, i changed to GRUB_ERR_BUG</blockquote></d=
+iv></div><div dir=3D"auto">ERR_BUG is for an internal bugs aka should never=
+ happen. ERR_IO is a better possibility.</div><div dir=3D"auto"><div class=
+=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8=
+ex;border-left:1px #ccc solid;padding-left:1ex">
++<br>
++<br>
++static void<br>
++dump_variable_data(const char *variable_name, grub_guid_t *variable_guid)<=
+br>
++{<br>
++=C2=A0 =C2=A0 grub_efi_status_t status;<br>
++=C2=A0 =C2=A0 grub_efi_uint32_t attributes;<br>
++=C2=A0 =C2=A0 grub_size_t data_size;<br>
++=C2=A0 =C2=A0 void *data;<br>
++<br>
++=C2=A0 =C2=A0 status =3D grub_efi_get_variable_with_attributes(variable_na=
+me, variable_guid,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;data_size, &amp;data, &amp;attribute=
+s);<br>
++=C2=A0 =C2=A0 if (status !=3D GRUB_EFI_SUCCESS)<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_error(GRUB_ERR_BUG, &quot;Failed to retri=
+eve variable data 0x%&quot; PRIxGRUB_EFI_UINTN_T, status);<br></blockquote>=
+</div></div><div dir=3D"auto">Error messages start with lowercase.=C2=A0</d=
+iv><div dir=3D"auto"><br></div><div dir=3D"auto"><div class=3D"gmail_quote"=
+><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1=
+px #ccc solid;padding-left:1ex">
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 return;<br>
++=C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 =C2=A0 grub_printf(&quot;Attributes:\n&quot;);<br></blockquote></di=
+v></div><div dir=3D"auto">Needs translation</div><div dir=3D"auto"><div cla=
+ss=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 =
+.8ex;border-left:1px #ccc solid;padding-left:1ex">
++=C2=A0 =C2=A0 if (attributes &amp; GRUB_EFI_VARIABLE_NON_VOLATILE)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_printf(N_(&quot;\tNon-Volatile\n&quot;));=
+<br></blockquote></div></div><div dir=3D"auto">N_ doesn&#39;t translate, on=
+ly marks for translation. You need to use printf_ or simple _. Here and fol=
+lowing.=C2=A0</div><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote=
+ class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc soli=
+d;padding-left:1ex">
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0variable_name =3D grub_malloc(variable_name_siz=
+e);<br></blockquote></div></div><div dir=3D"auto">Here and in following: bu=
+ffer size is in char16s, not bytes, so you need to use calloc with size arg=
+ument equal to size of(char16s)</div><div dir=3D"auto"><div class=3D"gmail_=
+quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-=
+left:1px #ccc solid;padding-left:1ex">
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (!variable_name)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return grub_errno;<=
+br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0*variable_name =3D 0; /* Start with empty strin=
+g */<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0while (1)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0status =3D r-&gt;ge=
+t_next_variable_name(&amp;variable_name_size, variable_name, &amp;vendor_gu=
+id);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (status =3D=3D G=
+RUB_EFI_NOT_FOUND)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0break;<br></blockquote></div></div><div dir=3D"auto">You don&#39;=
+t handle EFI_BUFFER_TOO_SMALL</div><div dir=3D"auto"><div class=3D"gmail_qu=
+ote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-le=
+ft:1px #ccc solid;padding-left:1ex">
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0variable_name_strin=
+g =3D grub_realloc(variable_name_string, variable_name_size);</blockquote><=
+/div></div><div dir=3D"auto">You need variable_name_size *=C2=A0<span style=
+=3D"background-color:rgb(255,255,255);color:rgb(0,0,0);font-size:13.3333px"=
+>GRUB_MAX_UTF8_PER_UTF16</span>=C2=A0+ 1 bytes to hold UTF-8 string.<br></d=
+iv><div dir=3D"auto"></div><div dir=3D"auto"><div class=3D"gmail_quote"><bl=
+ockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #=
+ccc solid;padding-left:1ex">
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (variable_name_s=
+tring =3D=3D NULL)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0return grub_errno;<br></blockquote></div></div><div dir=3D"auto">=
+Here you have a memory leak</div><div dir=3D"auto"><div class=3D"gmail_quot=
+e"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left=
+:1px #ccc solid;padding-left:1ex">
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_utf16_to_utf8(=
+variable_name_string, variable_name, variable_name_size);<br></blockquote><=
+/div></div><div dir=3D"auto">You need to set last char to \0. Look at other=
+ users</div><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote class=
+=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
+ing-left:1ex">
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_printf(&quot;%=
+pG-%s\n&quot;,&amp;vendor_guid, variable_name_string);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dump_variable_data(=
+(char*)variable_name_string, &amp;vendor_guid);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_free(variable_name);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_free(variable_name_string);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0return GRUB_ERR_NONE;<br>
++}=C2=A0 =C2=A0 =C2=A0 <br>
++<br>
++static grub_err_t<br>
++grub_cmd_lsefivar (grub_command_t cmd __attribute__((unused)),<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 int argc , char **=
+argv)<br>
++{<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (argc =3D=3D 0)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_printf(&quot;U=
+sage: lsefivar [-l]\n&quot;);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return GRUB_ERR_BAD=
+_ARGUMENT;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br></blockquote></div></div><div dir=3D"auto"=
+>Please use extcmd for argument parsing and documentation</div><div dir=3D"=
+auto"><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D=
+"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (!grub_strcmp(argv[0], &quot;-l&quot;))<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return dump_efi_var=
+iables();<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0return GRUB_ERR_NONE;<br>
++}<br>
++<br>
++static grub_command_t cmd;<br>
++<br>
++GRUB_MOD_INIT(lsefivar)<br>
++{<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0cmd =3D grub_register_command(&quot;lsefivar&qu=
+ot;, grub_cmd_lsefivar, NULL, N_(&quot;Display UEFI variables.&quot;));<br>
++}<br>
++GRUB_MOD_FINI(lsefivar)<br>
++{<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_unregister_command(cmd);<br>
++}<br>
+-- <br>
+2.49.0<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer noreferrer" target=
+=3D"_blank">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman=
+/listinfo/grub-devel</a><br>
+</blockquote></div></div><div data-smartmail=3D"gmail_signature">Regards<br=
+>Vladimir &#39;phcoder&#39; Serbinenko<br></div></div>
+
+--0000000000006c1d9c0634c9739b--
+
+
+--===============7384425151322120448==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============7384425151322120448==--
+
