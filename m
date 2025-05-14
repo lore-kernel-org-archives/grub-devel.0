@@ -4,87 +4,77 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id D6CE3C3ABD7
-	for <grub-devel@archiver.kernel.org>; Tue, 13 May 2025 14:18:12 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id B7594C3ABD8
+	for <grub-devel@archiver.kernel.org>; Wed, 14 May 2025 12:13:44 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uEqRl-0005bS-QH; Tue, 13 May 2025 10:17:30 -0400
+	id 1uFAyu-0003JG-4h; Wed, 14 May 2025 08:13:05 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mlewando@redhat.com>)
- id 1uEqRe-0005Jj-4h
- for grub-devel@gnu.org; Tue, 13 May 2025 10:17:23 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mlewando@redhat.com>)
- id 1uEqRa-0005m0-NQ
- for grub-devel@gnu.org; Tue, 13 May 2025 10:17:21 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1747145830;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=BdbGDTub9C36FlloUwJGYOQy1EF24wq1p0LAEuraufY=;
- b=GrvSvp+/W9xCcOGvrjrXHWECpeS8AkaS6UPUwoz5+w9Hq+zkf4KyV/xEzcRTLi96CTYc9z
- RFl1cqhMCpd1Uo+fLdfxIJn94CZGfzwHJh5TdbLFdySktAOIQg/l7BOSmXXEKg+9oZw3j1
- BMXm1gWBOwLCH0zvmuylM2dm2jDcJAo=
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com
- [209.85.214.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-433-iQhu2-UEM763SOh1wOIzoQ-1; Tue, 13 May 2025 10:17:06 -0400
-X-MC-Unique: iQhu2-UEM763SOh1wOIzoQ-1
-X-Mimecast-MFC-AGG-ID: iQhu2-UEM763SOh1wOIzoQ_1747145825
-Received: by mail-pl1-f199.google.com with SMTP id
- d9443c01a7336-22fb8cfff31so40249925ad.1
- for <grub-devel@gnu.org>; Tue, 13 May 2025 07:17:05 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <chench246@gmail.com>)
+ id 1uFAyq-0003GF-0P
+ for grub-devel@gnu.org; Wed, 14 May 2025 08:13:00 -0400
+Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <chench246@gmail.com>)
+ id 1uFAym-0002HW-0A
+ for grub-devel@gnu.org; Wed, 14 May 2025 08:12:59 -0400
+Received: by mail-pf1-x42a.google.com with SMTP id
+ d2e1a72fcca58-7399838db7fso770787b3a.0
+ for <grub-devel@gnu.org>; Wed, 14 May 2025 05:12:54 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1747224773; x=1747829573; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=JOW8+THfuw4IyRB4McR7asgJk2gbLZTAkLioR45db78=;
+ b=Loe3WE33LdOzEEJ3mCF0eHaZCVwZ678AjRgFh/3rmzRBofctNio9CGoxCBVlceNRCk
+ gP6N88XNU0Uj1YrkKAVzSmV6QIy7mDMV6B7jxyR9GnMwFISnxxlZhKXCzdJGkUQexrFr
+ fzljEiSKTOnW3vvqX/W6/ppigrLXyS3puKWmwV7d3I0oblTbGDAN5hNlLYp5hEtaZ/tq
+ aeqDZ1FLp9cRjDXTSeqqMC2Qnvrge+51ADi0rDe/n4GA68gYgwWf/IPC3A4VLZ/LzkDE
+ V7WoliVYaZV/nOEEbJTZOD5qjwUT6Pf7Zs5Nz/ZxslUWO6sy3jiueFVdQ2eJkIkc6V76
+ tHbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1747145825; x=1747750625;
+ d=1e100.net; s=20230601; t=1747224773; x=1747829573;
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=BdbGDTub9C36FlloUwJGYOQy1EF24wq1p0LAEuraufY=;
- b=GRQnugjRiH0Eb6YrL2BXvikgW7AOXR65XzamaleMqQhj0rbT/3L6xyoqPvUAu/WbpH
- 9oFhTm288VQs/5ly0/Ux8PMPyCzgbBWceFEzEicQ7bwEF6yfVCXT1kuwTg4sunWKyXFO
- gU+Wkf2mzCAnVygCXUvfjYPPNAgGvwD/EAMwDk1DVPWBED7U8n5dHQXGNviBKUJAAhIR
- pTsIXTjHImlvXCRUy465XeSppnm9E/WO8eBrzy7zH3ciL+uMC0Ronc5NtxYhMxW24nsz
- B8MPgZTAb2U7tY/4GSPfQX5Ok0P52jFrXOKbigesBBHHdX8iTmdN1qRr8ldNK8Yl8+Us
- /ipQ==
-X-Gm-Message-State: AOJu0YxIuewcIDviDlTWGDrTritJ4tdel4KyZDzowWLjH866ts0yppz5
- UYDPQBsbb8VQyW2KPU4N2TeeYKeIe5yOHP2V/0kC/inrfJV3PHgQPc/Jq+HDbeRTsIGDd6rp7lo
- idxNVrU94w1u8wZp921HEseBOrSniKbtiHz97TUNvgs2x36p1hT+XXcQ1twNhN64TfYNRP8EcCN
- BG/Kn8Oj7jk8l8J/50MhRyqDc=
-X-Gm-Gg: ASbGncs6GihACMsUq87cUeelCVMPGPdHHMMqtaOy4OsagQTW4QQyK68dhmqTGdN2Qcr
- EfC1Xj4PiqmZiZF/Yc2PkTXxI4om78zsQIH1+V45Cyu2UMzUnoWmaXB+6xIHXwXtQ9bnl
-X-Received: by 2002:a17:903:3bc5:b0:22e:364b:4f3e with SMTP id
- d9443c01a7336-22fc91a887cmr232912915ad.49.1747145824829; 
- Tue, 13 May 2025 07:17:04 -0700 (PDT)
-X-Google-Smtp-Source: AGHT+IE+2w3TPOZPZUJNd3hhqJOde3HsJ5TAeZeF0UabknXu0LF+jNQ6l9HMF7S7oa4YFaaYmIkrn6CWisiGe3oStMQ=
-X-Received: by 2002:a17:903:3bc5:b0:22e:364b:4f3e with SMTP id
- d9443c01a7336-22fc91a887cmr232912495ad.49.1747145824322; Tue, 13 May 2025
- 07:17:04 -0700 (PDT)
+ bh=JOW8+THfuw4IyRB4McR7asgJk2gbLZTAkLioR45db78=;
+ b=VYcSJZIhB1XA1itdZDZagZJ0Wwnl9Y0PFn2EvzJT55X15k4GTdqO2/Th5hNRAO6KEm
+ w3m1ZfwLDIX9xxjtMvvtNkiHOoQ8m5BGZmcGJ9dXYn5a2+lDNupd18Q+38elkqA3R+tt
+ ksGKjDAiGnGZboVuCLAjk7lsfqGEnGBHuzO8+LpXvb8zhK7QRz7I2C5JiAgNwgVUZqVn
+ jHQziZ6mZMPQxJkTarpuaE5VFtIiUv4OQTsW49n0QppssFE+WZmekTdrJe2J3wdLimE6
+ AUPjiu5L41eacZgpxKRu5a8bZSml826f/rheQGaSDoubiwkFjnGYkA9PqEGt1Vp/twzV
+ 1QWg==
+X-Gm-Message-State: AOJu0YxZCf/B78Ww1IrKtbbaC6jdgQ2fxkPw7Dp+49DofuRPkFxXXy/L
+ 7CqBnQMFveuIa1HkETrUqIQJb3rfGF8l6ublXpEq9DFG1X+ObkFrQtTKQvt/lgGG+KsiJ9QW91Q
+ MiKmNNsjvLteErlSZqvtkMEJ4LyhC3wioTS8=
+X-Gm-Gg: ASbGncsJzQx2jx9vd4Xj+j6jEmcuSksccscdEDXRrKSqoTxYftj8JIHMJnDmAYmByEG
+ t/mTEy+tYo43Jm7NREYP7qrE8WtST9Y7He9Z6+E7ZU3IDqdcJqowT3GwxgKRFcMibtEqFpyqsIf
+ WFP9cmaeVWfYxEbGp5vg898L627XZ2Iw==
+X-Google-Smtp-Source: AGHT+IGNbXv0ntiYa2Q6HHBuRcUdSO5O5UsWUUvDVhU0hoqfwBvwNzYXtSWxn3ZRTLCHMYwWjLvWiS5aP+cH8BvPpPc=
+X-Received: by 2002:a05:6a00:1787:b0:736:3ea8:4813 with SMTP id
+ d2e1a72fcca58-74288f85a5cmr5192712b3a.2.1747224773014; Wed, 14 May 2025
+ 05:12:53 -0700 (PDT)
 MIME-Version: 1.0
-References: <20250326193242.703506-1-sudhakar@linux.ibm.com>
-In-Reply-To: <20250326193242.703506-1-sudhakar@linux.ibm.com>
-Date: Tue, 13 May 2025 16:16:52 +0200
-X-Gm-Features: AX0GCFsFJ_1EuVuL7N1lrbgTOXOB6g8Xd4xhqodNvJYdTIjewO65nOFnPjAXu_U
-Message-ID: <CA+tGYp587jm5RMwgE6hmQVO+yHV+VEouB0_jPi5kwrk-m3ENzA@mail.gmail.com>
-Subject: Re: [PATCH v2 00/21] Appended Signature Secure Boot Support for
- PowerPC
-To: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: S8qcpVIXpSSykBal5_AVKZjV_gsdfaI3ig9IXNKKxIc_1747145825
-X-Mimecast-Originator: redhat.com
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=mlewando@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.549,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H5=0.001,
- RCVD_IN_MSPIKE_WL=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001, SPF_HELO_NONE=0.001,
+References: <20241031113458.12111-1-chench246@gmail.com>
+In-Reply-To: <20241031113458.12111-1-chench246@gmail.com>
+From: hao chen <chench246@gmail.com>
+Date: Wed, 14 May 2025 20:12:41 +0800
+X-Gm-Features: AX0GCFvmbLl-l1QiI06mqNehk0Z4YodTsNTO7j3estu6S26yW3m2Z4noTjkwbJo
+Message-ID: <CABO9D1J4vc4Ge8dxRJ2JA6_cc+d9OZFQ7_0ZzJive1TCJiMQMg@mail.gmail.com>
+Subject: Fwd: [PATCH] efi/tpcm: Add TPCM module support
+To: grub-devel@gnu.org
+Cc: daniel.kiper@oracle.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42a;
+ envelope-from=chench246@gmail.com; helo=mail-pf1-x42a.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -98,631 +88,1001 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Marta Lewandowska via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Marta Lewandowska <mlewando@redhat.com>, grub-devel@gnu.org, dja@axtens.net,
- jan.setjeeilers@oracle.com, julian.klode@canonical.com,
- mate.kukri@canonical.com, pjones@redhat.com, msuchanek@suse.com,
- stefanb@linux.ibm.com, avnish@linux.ibm.com, nayna@linux.ibm.com,
- ltcgcw@linux.vnet.ibm.com, ssrish@linux.ibm.com
-Content-Type: multipart/mixed; boundary="===============8046164797497809370=="
+Content-Type: multipart/mixed; boundary="===============2111356330335925075=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============8046164797497809370==
-Content-Type: multipart/alternative; boundary="0000000000003aece9063505165d"
+--===============2111356330335925075==
+Content-Type: multipart/alternative; boundary="000000000000f03bcb063517776a"
 
---0000000000003aece9063505165d
+--000000000000f03bcb063517776a
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Red Hat has been carrying patches 1-13 of this set for like four years now.
-We would be willing to test the remainder, with the hope that at least
-those first 13 will get accepted sometime soon. Is that reasonable?
+[PATCH RESEND]   efi/tpcm: Add TPCM module support
 
-thanks,
-marta
+Hi GRUB maintainers,
 
-On Wed, Mar 26, 2025 at 8:33=E2=80=AFPM Sudhakar Kuppusamy <sudhakar@linux.=
-ibm.com>
-wrote:
+I submitted the following patch a few months ago, but haven't yet received
+any feedback.
 
-> This patch set contains v2 of the consolidated version of the patch
-> sets for secure boot using appended signatures on powerpc,
-> rebased on top of git HEAD.
->
-> The v1 series is at
-> https://lists.gnu.org/archive/html/grub-devel/2024-12/msg00071.html
->
-> Linux on Power LPAR secure boot ensures the integrity of the Linux boot
-> stack. The hypervisor and partition firmware are part of the core root of
-> trust. The partition firmware verifies the signature on the GRUB image
-> before handing control to GRUB. Similarly, GRUB verifies the signature on
-> the kernel image before booting the OS. This ensures that every image
-> running at the boot time is verified and trusted. UEFI platforms relies
-> on PECOFF based signature scheme. Since Power is not a UEFI platform, an
-> alternative mechanism is needed. Power already uses appended signatures
-> on the Linux Kernel, and is now extended to sign the grub as well.
->
-> Linux on Power also allows multiple signers, and if any one of the
-> signature passes, then the image passes the validation. Appended signatur=
-e
-> scheme uses CMS structure to contain signatures. On Power, the multiple
-> signature support relies on the multiple signers features already support=
-ed
-> by CMS standards. It does require that all the signers should sign at the
-> same time and are not allowed to add or remove the signatures randomly.
->
-> By default, Linux LPAR secure boot uses static key management[1]. This
-> means
-> that each image embeds the keys it needs to verify the image it loads.
-> For example, the keys used to verify the GRUB image are built into the
-> firmware image. Similarly, the keys used for verifying the kernel image
-> are built into the GRUB image. These are pre-defined keys and they cannot
-> be modified at runtime. The drawback of this approach is that key rotatio=
-ns
-> results in both firmware and OS updates. This is where dynamic key
-> management is useful.
->
-> An admin can switch from static keys to dynamic keys by coordinating with
-> Hardware Management Console(HMC) admin and enabling the required flags
-> for the given LPAR.
->
-> The dynamic key management relies on the Platform KeyStore(PKS)[2] storag=
-e
-> allocation for each LPAR with individually managed access controls to
-> store sensitive information securely. Once switched to dynamic keys, HMC
-> advertises this flag to the PowerVM, which then initializes the PKS
-> with the default secvars. It also creates a variable SB_VERSION that
-> represents the secure boot key management mode. The default secvars are
-> used by Partition firmware, grub and the linux kernel to reads keys for
-> verification. These secvars can be managed by user interface exposed via
-> linux kernel. The linux kernel already supports this interface and
-> it is available in the upstream kernel.
->
-> This patchset adds the appended signature support both for signing and
-> verification and the key management to the grub component. The whole
-> patchset can be split into following four main parts:
->
-> The series has following four main parts:
->
-> 1.) Sign grub.elf with an appended signature. (Patches 1 - 3)
->
-> These patches provide some infrastructure and documentation for
-> signing grub's core.elf with a Linux-kernel-module style appended
-> signature.
->
-> An appended signature is a 'dumb' signature over the contents of a
-> file. (It is distinct from schemes like Authenticode that are aware of
-> the structure of the file and only sign certain parts.) The signature
-> is wrapped in a PKCS#7 message, and is appended to the signed file
-> along with some metadata and a magic string. The signatures are
-> validated against a public key which is usually provided as an x509
-> certificate.
->
-> Because some platforms, such as powerpc-ieee1275, may load grub from a
-> raw disk partition rather than a filesystem, we extend grub-install to
-> add an ELF note that allows us to specify the size and location of the
-> signature.
->
-> 2.) Enable appended signature verification using builtin keys (Patches 4 =
--
-> 10).
->
-> Part of a secure boot chain is allowing grub to verify the boot
-> kernel. For UEFI platforms, this is usually delegated to the
-> shim. However, for platforms that do not implement UEFI, an
-> alternative scheme is required.
->
-> This part teaches grub how to verify Linux kernel-style appended
-> signatures. Kernels on powerpc are already signed with this scheme and
-> can be verified by IMA for kexec.
->
-> As PKCS#7 messages and x509 certificates are both based on ASN.1, we
-> import libtasn1 to parse them. Because ASN.1 isn't self-documenting,
-> we import from GNUTLS the information we need to navigate their
-> structure.
->
-> This section is composed of the following patches:
->
->  - patch 4 is a small fix to allow persistent modules to work on the
->    emu target.
->
->  - patches 5 and 6 are small refactorings.
->
->  - patch 7 allows x509 certificates to be built in to the grub core
->    in much the same way as PGP keys.
->
->  - patch 8 brings in the code from GNUTLS that allows us to parse
->    PKCS#7 and x509 with libtasn1.
->
->  - patch 9 is our PKCS#7 and x509 parser. They're minimal and fairly
->    strict parsers that extract only the bits we need to verify the
->    signatures.
->
->  - patch 10 is the guts of the appended signature verifier. It uses
->    the verifier infrastructure like pgp, and adds a number of
->    user-friendly commands that mirror the pgp module.
->
->  - patch 11 adds tests, and patch 12 adds documentation.
->
-> 3.) Enable lockdown if secure boot is enabled (Patch 13)
->
-> If the 'ibm,secure-boot' property of the root node is 2 or greater,
-> enter lockdown.The main appended signature module now tests for lockdown =
-to
-> enter 'forced' mode.
->
-> 4.) Enable accessing keys dynamically from Platform KeyStore (Patch 14 -
-> 21)
->
-> This part teaches grub how to read db and dbx variables from platform
-> keystore
-> using client interface call then load keys from those two variable, and
-> use it
-> to verify Linux kernel.
->
-> This section is composed of the following patches:
->
->  - patch 14 is an exposes an interface in ieee1275 for reading secure boo=
-t
-> variable
->    db and dbx from Platform Keystore.
->
->  - patch 15 is a read secure boot variables such as db and dbx from PKS
-> and
-> extract certificates from ESL.
->
->  - patch 16 is creates the trusted and distrusted lists.
->
->  - patch 17 is verify the kernel using trusted and distrusted lists
->
->  - patch 18 sets the use_static_keys flag if DB not available in PKS,
->    and patch 19  is reads the DB default keys from ELF Note and
->    store it in trusted lists if use_static_keys flag is set.
->
->  - patch 20 adds trusted and distrusted commands, and patch 21 adds
-> documentation.
->
->  Thanks to Stefan Berger, Avnish Chouhan, Michal Suchanek, and
->  Vladimir Serbinenko for providing review comments on v1.
->
-> I've pushed this all to
-> https://github.com/SudhakarKuppusamy1/grub/tree/appendedsig-2.13
->
-> [1]
-> https://www.ibm.com/docs/en/linux-on-systems?topic=3Dservers-guest-secure=
--boot-static-keys
-> [2]
-> https://community.ibm.com/community/user/power/blogs/chris-engel1/2020/11=
-/20/powervm-introduces-the-platform-keystore
->
-> Alastair D'Silva (1):
->   grub-install: support embedding x509 certificates
->
-> Daniel Axtens (11):
->   docs/grub: Document signing grub under UEFI
->   docs/grub: Document signing grub with an appended signature
->   dl: provide a fake grub_dl_set_persistent for the emu target
->   pgp: factor out rsa_pad
->   crypto: move storage for grub_crypto_pk_* to crypto.c
->   appended signatures: import GNUTLS's ASN.1 description files
->   appended signatures: parse PKCS#7 signedData and X.509 certificates
->   appended signatures: support verifying appended signatures
->   appended signatures: verification tests
->   appended signatures: documentation
->   ieee1275: enter lockdown based on /ibm,secure-boot
->
-> Rashmica Gupta (1):
->   powerpc-ieee1275: Add support for signing grub with an appended
->     signature
->
-> Sudhakar Kuppusamy (8):
->   ieee1275: Platform Keystore (PKS) Support
->   ieee1275: Read the DB and DBX secure boot variables
->   appendedsig: The creation of trusted and distrusted lists
->   appendedsig: While verifying the kernel, use trusted and distrusted
->     lists
->   powerpc_ieee1275: set use_static_keys flag
->   appendedsig: Reads the default DB keys from ELF Note
->   appendedsig: The grub command's trusted and distrusted support
->   appendedsig: documentation
->
->  docs/grub.texi                                |  283 +++-
->  grub-core/Makefile.am                         |    2 +
->  grub-core/Makefile.core.def                   |   31 +
->  grub-core/commands/appendedsig/appendedsig.c  | 1411 +++++++++++++++++
->  grub-core/commands/appendedsig/appendedsig.h  |  110 ++
->  grub-core/commands/appendedsig/asn1util.c     |   98 ++
->  .../commands/appendedsig/gnutls_asn1_tab.c    |  121 ++
->  grub-core/commands/appendedsig/pkcs7.c        |  460 ++++++
->  .../commands/appendedsig/pkix_asn1_tab.c      |  484 ++++++
->  grub-core/commands/appendedsig/x509.c         |  953 +++++++++++
->  grub-core/commands/pgp.c                      |   34 +-
->  grub-core/kern/file.c                         |   34 +
->  grub-core/kern/ieee1275/init.c                |   46 +
->  grub-core/kern/powerpc/ieee1275/ieee1275.c    |  140 ++
->  .../kern/powerpc/ieee1275/platform_keystore.c |  346 ++++
->  grub-core/lib/crypto.c                        |    4 +
->  grub-core/lib/pkcs1_v15.c                     |   59 +
->  grub-core/term/tparm.c                        |    1 -
->  grub-core/tests/appended_signature_test.c     |  258 +++
->  grub-core/tests/appended_signatures.h         |  975 ++++++++++++
->  grub-core/tests/lib/functional_test.c         |    1 +
->  include/grub/dl.h                             |   11 +
->  include/grub/file.h                           |    3 +
->  include/grub/kernel.h                         |    2 +
->  include/grub/lockdown.h                       |    3 +-
->  include/grub/pkcs1_v15.h                      |   27 +
->  include/grub/powerpc/ieee1275/ieee1275.h      |   14 +
->  .../grub/powerpc/ieee1275/platform_keystore.h |  226 +++
->  include/grub/types.h                          |   11 +
->  include/grub/util/install.h                   |   10 +-
->  include/grub/util/mkimage.h                   |    4 +-
->  util/grub-install-common.c                    |   34 +-
->  util/grub-mkimage.c                           |   25 +-
->  util/grub-mkimagexx.c                         |   38 +-
->  util/mkimage.c                                |   39 +-
->  35 files changed, 6229 insertions(+), 69 deletions(-)
->  create mode 100644 grub-core/commands/appendedsig/appendedsig.c
->  create mode 100644 grub-core/commands/appendedsig/appendedsig.h
->  create mode 100644 grub-core/commands/appendedsig/asn1util.c
->  create mode 100644 grub-core/commands/appendedsig/gnutls_asn1_tab.c
->  create mode 100644 grub-core/commands/appendedsig/pkcs7.c
->  create mode 100644 grub-core/commands/appendedsig/pkix_asn1_tab.c
->  create mode 100644 grub-core/commands/appendedsig/x509.c
->  create mode 100644 grub-core/kern/powerpc/ieee1275/ieee1275.c
->  create mode 100644 grub-core/kern/powerpc/ieee1275/platform_keystore.c
->  create mode 100644 grub-core/lib/pkcs1_v15.c
->  create mode 100644 grub-core/tests/appended_signature_test.c
->  create mode 100644 grub-core/tests/appended_signatures.h
->  create mode 100644 include/grub/pkcs1_v15.h
->  create mode 100644 include/grub/powerpc/ieee1275/platform_keystore.h
->
-> --
-> 2.43.5
->
->
+Could someone kindly review it? Please let me know if there's anything I
+can improve or clarify.
 
---0000000000003aece9063505165d
+Thank you very much for your time!
+
+Best regards,
+chench
+
+
+
+---------- Forwarded message ---------
+=E5=8F=91=E4=BB=B6=E4=BA=BA=EF=BC=9A chench246 <chench246@gmail.com>
+Date: 2024=E5=B9=B410=E6=9C=8831=E6=97=A5=E5=91=A8=E5=9B=9B 19:35
+Subject: [PATCH] efi/tpcm: Add TPCM module support
+To: <grub-devel@gnu.org>
+Cc: chench246 <chench246@hotmail.com>, hao chen <chench246@gmail.com>
+
+
+From: chench246 <chench246@hotmail.com>
+
+TPCM(Trusted Platform Control Module) is a Chinese standard and has similar
+function
+to tpm, but tpcm adds the function of active monitoring and control to the
+system.
+It can realize active startup measurement when the system starts,as well as
+dynamic
+measurement and monitoring when the program is running, further enhance the
+security
+of the system.
+
+Signed-off-by: hao chen <chench246@gmail.com>
+---
+ grub-core/Makefile.core.def   |   7 ++
+ grub-core/commands/efi/tpcm.c | 163 ++++++++++++++++++++++++++++++++++
+ grub-core/commands/tpcm.c     |  99 +++++++++++++++++++++
+ include/grub/efi/tpcm.h       |  60 +++++++++++++
+ include/grub/err.h            |   3 +-
+ 5 files changed, 331 insertions(+), 1 deletion(-)
+ create mode 100755 grub-core/commands/efi/tpcm.c
+ create mode 100755 grub-core/commands/tpcm.c
+ create mode 100644 include/grub/efi/tpcm.h
+
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 063ef5dd7..f1250601b 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -2562,6 +2562,13 @@ module =3D {
+   enable =3D efi;
+ };
+
++module =3D {
++  name =3D tpcm;
++  common =3D commands/tpcm.c;
++  efi =3D commands/efi/tpcm.c;
++  enable =3D x86_64_efi;
++};
++
+ module =3D {
+   name =3D tr;
+   common =3D commands/tr.c;
+diff --git a/grub-core/commands/efi/tpcm.c b/grub-core/commands/efi/tpcm.c
+new file mode 100755
+index 000000000..bc97e800c
+--- /dev/null
++++ b/grub-core/commands/efi/tpcm.c
+@@ -0,0 +1,163 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2018  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ *
++ *  EFI TPCM support code.
++ */
++
++#include <grub/err.h>
++#include <grub/efi/tpcm.h>
++
++
++static grub_uint32_t g_measured_id =3D STAGE_START;
++
++/*
++    get_tpcm_stage:
++      TPCM does not make a distinction with the type of
++    measured target, so we use g_measured_id directly
++    for the stage.
++ */
++static grub_uint32_t get_tpcm_stage(void)
++{
++    grub_uint32_t stage =3D STAGE_INVALID;
++
++    stage =3D g_measured_id;
++
++    if (stage < STAGE_START || stage > STAGE_END)
++        stage =3D STAGE_INVALID;
++
++    return stage;
++}
++
++/*
++    update_measured_id:
++      update g_measured_id +1 every time measured, and g_measured_id
++    will never be decreased.
++ */
++static void update_measured_id(void)
++{
++    g_measured_id++;
++}
++
++/*
++    measure_memory:
++      measure the memery region--(addr, size) through the TPCM protocol.
++    if TPCM protocol is not exist in BIOS, it will return SUCC to keep
++    compatible with non-measurement-support bios; if TPCM protocol is
++    exist but not enabled, it will also return SUCC.
++ */
++static grub_err_t measure_memory(enum grub_file_type type
+__attribute__((unused)),
++                                 char *desc,
++                                 grub_addr_t addr,
++                                 grub_size_t size)
++{
++    grub_efi_handle_t   *handles =3D 0;
++    grub_efi_uintn_t    num_handles;
++    grub_efi_handle_t   grub_c2p_handle =3D 0;
++    grub_err_t  test_c2p_err =3D GRUB_ERR_BAD_OS;
++    grub_guid_t         c2p_guid =3D C2PGUID;
++    grub_uint32_t       measure_result =3D 0;
++    grub_uint32_t       control_result =3D 0;
++    grub_efi_boolean_t    verify_enable =3D 0;
++    grub_size_t         desc_len =3D 0;
++
++    handles =3D grub_efi_locate_handle(GRUB_EFI_BY_PROTOCOL, &c2p_guid,
+NULL, &num_handles);
++    if (handles && (num_handles > 0))
++    {
++        struct c2p_protocol *c2p;
++
++        grub_c2p_handle =3D handles[0];
++        grub_dprintf ("tpcm", "measue memory addr 0x%lx size 0x%lx  \n",
+addr, size);
++        c2p =3D grub_efi_open_protocol(grub_c2p_handle, &c2p_guid,
++                                      GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL)=
+;
++        if (c2p)
++        {
++            verify_enable =3D c2p->verify_is_enabled (c2p);
++            if (verify_enable)
++            {
++                struct addr_range range;
++                grub_efi_status_t status =3D 0;
++                grub_uint32_t stage =3D STAGE_INVALID;
++
++                range.start  =3D addr;
++                range.length =3D size;
++
++                stage =3D get_tpcm_stage();
++                if (stage !=3D STAGE_INVALID)
++                {
++                    desc_len =3D grub_strlen(desc) + 1;
++                    status =3D c2p->verify_raw (c2p, stage,
+(grub_uint64_t)desc, desc_len, 1, &range, &measure_result, &control_result)=
+;
++                    if ((!status) && ((control_result &
+MEASURE_ACTION_MASK) =3D=3D 0) )
++                    {
++                        grub_dprintf ("tpcm", "verify_raw success.
+stage[%d]desc:[%s]\n", stage, desc);
++                        test_c2p_err =3D GRUB_ERR_NONE;
++                    }
++                    else
++                    {
++                        grub_dprintf ("tpcm", "verify_raw error\n");
++                        while(1)
++                        {
++                            grub_error (GRUB_ERR_TPCM_VERIFY, "tpcm verify
+error. stage[%d]desc[%s]\n", stage, desc);
++                            asm volatile ("hlt");
++                        }
++                    }
++                }
++                else {
++                    grub_dprintf ("tpcm", "invalid stage\n");
++                }
++
++                update_measured_id();
++
++            }
++            else {
++                grub_dprintf ("tpcm", "image verify not enabled\n");
++                test_c2p_err =3D GRUB_ERR_NONE;
++            }
++        }
++        else
++            grub_dprintf ("tpcm", "open c2p protocol failed\n");
++    }
++    else
++    {
++        /* keep compatible with non-measurement-support bios. */
++        grub_dprintf ("tpcm", "not found C2P protocol\n");
++        test_c2p_err =3D GRUB_ERR_NONE;
++    }
++
++    return test_c2p_err;
++}
++
++/*
++    grub_tpcm_measure_memory:
++ */
++grub_err_t grub_tpcm_measure_memory(void *context, grub_addr_t buf,
+grub_size_t size)
++{
++    char *p_context =3D (char *)context;
++    char *p, *p_desc;
++    char tmp[TPCM_MAX_BUF_SIZE] =3D {'0'};
++    enum grub_file_type type;
++
++    if (!p_context)
++        return GRUB_ERR_BUG;
++
++    p =3D grub_strchr(p_context, '|');
++    p_desc =3D p + 1;
++    grub_memcpy(tmp, p_context, (p-p_context));
++    type =3D grub_strtoul(tmp, 0, 10);
++
++    return measure_memory(type, p_desc, buf, size);
++}
++
+diff --git a/grub-core/commands/tpcm.c b/grub-core/commands/tpcm.c
+new file mode 100755
+index 000000000..1c8bd77ce
+--- /dev/null
++++ b/grub-core/commands/tpcm.c
+@@ -0,0 +1,99 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2018  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ *
++ *  Core TPCM support code.
++ */
++
++#include <grub/err.h>
++#include <grub/verify.h>
++#include <grub/dl.h>
++#include <grub/efi/tpcm.h>
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++static char context_buf[TPCM_MAX_BUF_SIZE];
++
++static grub_err_t grub_tpcm_verify_init(grub_file_t io,
++                      enum grub_file_type type,
++                      void **context,
++                      enum grub_verify_flags *flags)
++{
++    grub_memset(context_buf, 0, TPCM_MAX_BUF_SIZE);
++    grub_snprintf(context_buf, TPCM_MAX_BUF_SIZE, "%d|%s", (type &
+GRUB_FILE_TYPE_MASK), io->name);
++    *context =3D context_buf;
++    *flags |=3D GRUB_VERIFY_FLAGS_SINGLE_CHUNK;
++
++    return GRUB_ERR_NONE;
++}
++
++static grub_err_t grub_tpcm_verify_write(void *context, void *buf ,
+grub_size_t size )
++{
++    return grub_tpcm_measure_memory(context, (grub_addr_t)buf, size);
++}
++
++static grub_err_t grub_tpcm_verify_string (char *str, enum
+grub_verify_string_type type)
++{
++    const char *prefix =3D NULL;
++    char *description, *context;
++    grub_err_t status;
++
++    switch (type)
++    {
++    case GRUB_VERIFY_KERNEL_CMDLINE:
++      prefix =3D "kernel_cmdline: ";
++      break;
++    case GRUB_VERIFY_MODULE_CMDLINE:
++      prefix =3D "module_cmdline: ";
++      break;
++    case GRUB_VERIFY_COMMAND:
++      prefix =3D "grub_cmd: ";
++      break;
++    }
++
++    context =3D grub_zalloc(grub_strlen (str) + grub_strlen (prefix) + 1 +
+4);  /* 4 for type */
++    if (!context)
++        return grub_errno;
++
++    grub_snprintf(context, 4, "%d|", (type & GRUB_FILE_TYPE_MASK));
++    description =3D context + grub_strlen(context);
++    grub_memcpy(description, prefix, grub_strlen (prefix));
++    grub_memcpy(description + grub_strlen (prefix), str, grub_strlen (str)
++ 1);
++
++    status =3D grub_tpcm_measure_memory(context, (grub_addr_t)str,
+grub_strlen(str));
++
++    grub_free(context);
++
++    return status;
++}
++
++struct grub_file_verifier grub_tpcm_verifier =3D {
++    .name =3D "tpcm",
++    .init  =3D grub_tpcm_verify_init,
++    .write =3D grub_tpcm_verify_write,
++    .verify_string =3D grub_tpcm_verify_string,
++};
++
++GRUB_MOD_INIT (tpcm)
++{
++    grub_verifier_register(&grub_tpcm_verifier);
++}
++
++GRUB_MOD_FINI (tpcm)
++{
++    grub_verifier_unregister(&grub_tpcm_verifier);
++}
++
+diff --git a/include/grub/efi/tpcm.h b/include/grub/efi/tpcm.h
+new file mode 100644
+index 000000000..a4e0c765a
+--- /dev/null
++++ b/include/grub/efi/tpcm.h
+@@ -0,0 +1,60 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2018  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_EFI_TPCM_HEADER
++#define GRUB_EFI_TPCM_HEADER 1
++
++#include <grub/file.h>
++#include <grub/efi/api.h>
++#include <grub/efi/efi.h>
++
++#define C2PGUID         {0xf89ab5cd, 0x2829, 0x422f, {0xa5, 0xf3, 0x03,
+0x28, 0xe0, 0x6c, 0xfc, 0xbb}}
++#define MEASURE_RESULT_MASK          (0xff00)
++#define MEASURE_RESULT_SHIFT         (16)
++#define MEASURE_ACTION_MASK          (0x1)
++#define TPCM_MAX_BUF_SIZE            128
++
++/*
++   stage layout:
++     2000~2999: +1 every time
++*/
++
++#define STAGE_START      2000
++#define STAGE_END        2999
++#define STAGE_INVALID    3000
++
++struct addr_range {
++    grub_uint64_t start;
++    grub_uint64_t length;
++};
++struct c2p_protocol {
++    grub_efi_status_t (__grub_efi_api *verify_raw) (struct c2p_protocol
+*this,
++                                    grub_uint32_t measure_stage,
++                                    grub_uint64_t image_info,
++                                    grub_uint32_t image_info_size,
++                                    grub_uint32_t num_addr_range,
++                                    struct addr_range ranges[],
++                                    grub_uint32_t *measure_result,
++                                    grub_uint32_t *control_result);
++    grub_efi_boolean_t (__grub_efi_api *verify_is_enabled)(struct
+c2p_protocol *this);
++};
++typedef struct c2p_protocol c2p_protocol_t;
++
++grub_err_t grub_tpcm_measure_memory(void *context, grub_addr_t buf,
+grub_size_t size);
++
++#endif
+diff --git a/include/grub/err.h b/include/grub/err.h
+index 1c07034cd..f5268dd47 100644
+--- a/include/grub/err.h
++++ b/include/grub/err.h
+@@ -73,7 +73,8 @@ typedef enum
+     GRUB_ERR_NET_NO_DOMAIN,
+     GRUB_ERR_EOF,
+     GRUB_ERR_BAD_SIGNATURE,
+-    GRUB_ERR_BAD_FIRMWARE
++    GRUB_ERR_BAD_FIRMWARE,
++    GRUB_ERR_TPCM_VERIFY
+   }
+ grub_err_t;
+
+--=20
+2.17.1
+
+--000000000000f03bcb063517776a
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div>Red Hat has been carrying patches 1-13 of this set fo=
-r like four years now. We would be willing to test the remainder, with the =
-hope that at least those first 13 will get accepted sometime soon. Is that =
-reasonable?</div><div><br></div><div>thanks,</div><div>marta</div></div><br=
-><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D=
-"gmail_attr">On Wed, Mar 26, 2025 at 8:33=E2=80=AFPM Sudhakar Kuppusamy &lt=
-;<a href=3D"mailto:sudhakar@linux.ibm.com">sudhakar@linux.ibm.com</a>&gt; w=
-rote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0p=
-x 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">This patch=
- set contains v2 of the consolidated version of the patch<br>
-sets for secure boot using appended signatures on powerpc,<br>
-rebased on top of git HEAD.<br>
+<div dir=3D"ltr"><div dir=3D"ltr"><br>[PATCH RESEND]=C2=A0=C2=A0
+
+efi/tpcm: Add TPCM module support<div><br></div><div>Hi GRUB maintainers,</=
+div><div><br></div><div>I submitted the following patch a few months ago, b=
+ut haven&#39;t yet received any feedback.</div><div><br></div><div>Could so=
+meone kindly review it? Please let me know if there&#39;s anything I can im=
+prove or clarify.<br><br>Thank you very much for your time!<br><br>Best reg=
+ards,</div><div>chench</div><div><br></div><div><br></div><div><br><div cla=
+ss=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">---------- Forward=
+ed message ---------<br>=E5=8F=91=E4=BB=B6=E4=BA=BA=EF=BC=9A <strong class=
+=3D"gmail_sendername" dir=3D"auto">chench246</strong> <span dir=3D"auto">&l=
+t;<a href=3D"mailto:chench246@gmail.com" target=3D"_blank">chench246@gmail.=
+com</a>&gt;</span><br>Date: 2024=E5=B9=B410=E6=9C=8831=E6=97=A5=E5=91=A8=E5=
+=9B=9B 19:35<br>Subject: [PATCH] efi/tpcm: Add TPCM module support<br>To:  =
+&lt;<a href=3D"mailto:grub-devel@gnu.org" target=3D"_blank">grub-devel@gnu.=
+org</a>&gt;<br>Cc: chench246 &lt;<a href=3D"mailto:chench246@hotmail.com" t=
+arget=3D"_blank">chench246@hotmail.com</a>&gt;, hao chen &lt;<a href=3D"mai=
+lto:chench246@gmail.com" target=3D"_blank">chench246@gmail.com</a>&gt;<br><=
+/div><br><br>From: chench246 &lt;<a href=3D"mailto:chench246@hotmail.com" t=
+arget=3D"_blank">chench246@hotmail.com</a>&gt;<br>
 <br>
-The v1 series is at <a href=3D"https://lists.gnu.org/archive/html/grub-deve=
-l/2024-12/msg00071.html" rel=3D"noreferrer" target=3D"_blank">https://lists=
-.gnu.org/archive/html/grub-devel/2024-12/msg00071.html</a><br>
+TPCM(Trusted Platform Control Module) is a Chinese standard and has similar=
+ function<br>
+to tpm, but tpcm adds the function of active monitoring and control to the =
+system.<br>
+It can realize active startup measurement when the system starts,as well as=
+ dynamic<br>
+measurement and monitoring when the program is running, further enhance the=
+ security<br>
+of the system.<br>
 <br>
-Linux on Power LPAR secure boot ensures the integrity of the Linux boot<br>
-stack. The hypervisor and partition firmware are part of the core root of<b=
-r>
-trust. The partition firmware verifies the signature on the GRUB image<br>
-before handing control to GRUB. Similarly, GRUB verifies the signature on<b=
-r>
-the kernel image before booting the OS. This ensures that every image<br>
-running at the boot time is verified and trusted. UEFI platforms relies<br>
-on PECOFF based signature scheme. Since Power is not a UEFI platform, an<br=
->
-alternative mechanism is needed. Power already uses appended signatures<br>
-on the Linux Kernel, and is now extended to sign the grub as well.<br>
+Signed-off-by: hao chen &lt;<a href=3D"mailto:chench246@gmail.com" target=
+=3D"_blank">chench246@gmail.com</a>&gt;<br>
+---<br>
+=C2=A0grub-core/Makefile.core.def=C2=A0 =C2=A0|=C2=A0 =C2=A07 ++<br>
+=C2=A0grub-core/commands/efi/tpcm.c | 163 +++++++++++++++++++++++++++++++++=
++<br>
+=C2=A0grub-core/commands/tpcm.c=C2=A0 =C2=A0 =C2=A0|=C2=A0 99 +++++++++++++=
+++++++++<br>
+=C2=A0include/grub/efi/tpcm.h=C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 60 ++++++++=
++++++<br>
+=C2=A0include/grub/err.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 =
+=C2=A03 +-<br>
+=C2=A05 files changed, 331 insertions(+), 1 deletion(-)<br>
+=C2=A0create mode 100755 grub-core/commands/efi/tpcm.c<br>
+=C2=A0create mode 100755 grub-core/commands/tpcm.c<br>
+=C2=A0create mode 100644 include/grub/efi/tpcm.h<br>
 <br>
-Linux on Power also allows multiple signers, and if any one of the<br>
-signature passes, then the image passes the validation. Appended signature<=
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def<br>
+index 063ef5dd7..f1250601b 100644<br>
+--- a/grub-core/Makefile.core.def<br>
++++ b/grub-core/Makefile.core.def<br>
+@@ -2562,6 +2562,13 @@ module =3D {<br>
+=C2=A0 =C2=A0enable =3D efi;<br>
+=C2=A0};<br>
+<br>
++module =3D {<br>
++=C2=A0 name =3D tpcm;<br>
++=C2=A0 common =3D commands/tpcm.c;<br>
++=C2=A0 efi =3D commands/efi/tpcm.c;<br>
++=C2=A0 enable =3D x86_64_efi;<br>
++};<br>
++<br>
+=C2=A0module =3D {<br>
+=C2=A0 =C2=A0name =3D tr;<br>
+=C2=A0 =C2=A0common =3D commands/tr.c;<br>
+diff --git a/grub-core/commands/efi/tpcm.c b/grub-core/commands/efi/tpcm.c<=
 br>
-scheme uses CMS structure to contain signatures. On Power, the multiple<br>
-signature support relies on the multiple signers features already supported=
+new file mode 100755<br>
+index 000000000..bc97e800c<br>
+--- /dev/null<br>
++++ b/grub-core/commands/efi/tpcm.c<br>
+@@ -0,0 +1,163 @@<br>
++/*<br>
++ *=C2=A0 GRUB=C2=A0 --=C2=A0 GRand Unified Bootloader<br>
++ *=C2=A0 Copyright (C) 2018=C2=A0 Free Software Foundation, Inc.<br>
++ *<br>
++ *=C2=A0 GRUB is free software: you can redistribute it and/or modify<br>
++ *=C2=A0 it under the terms of the GNU General Public License as published=
+ by<br>
++ *=C2=A0 the Free Software Foundation, either version 3 of the License, or=
 <br>
-by CMS standards. It does require that all the signers should sign at the<b=
-r>
-same time and are not allowed to add or remove the signatures randomly.<br>
-<br>
-By default, Linux LPAR secure boot uses static key management[1]. This mean=
-s<br>
-that each image embeds the keys it needs to verify the image it loads.<br>
-For example, the keys used to verify the GRUB image are built into the<br>
-firmware image. Similarly, the keys used for verifying the kernel image<br>
-are built into the GRUB image. These are pre-defined keys and they cannot<b=
-r>
-be modified at runtime. The drawback of this approach is that key rotations=
-<br>
-results in both firmware and OS updates. This is where dynamic key<br>
-management is useful.<br>
-<br>
-An admin can switch from static keys to dynamic keys by coordinating with<b=
-r>
-Hardware Management Console(HMC) admin and enabling the required flags<br>
-for the given LPAR.<br>
-<br>
-The dynamic key management relies on the Platform KeyStore(PKS)[2] storage<=
-br>
-allocation for each LPAR with individually managed access controls to<br>
-store sensitive information securely. Once switched to dynamic keys, HMC<br=
++ *=C2=A0 (at your option) any later version.<br>
++ *<br>
++ *=C2=A0 GRUB is distributed in the hope that it will be useful,<br>
++ *=C2=A0 but WITHOUT ANY WARRANTY; without even the implied warranty of<br=
 >
-advertises this flag to the PowerVM, which then initializes the PKS<br>
-with the default secvars. It also creates a variable SB_VERSION that<br>
-represents the secure boot key management mode. The default secvars are<br>
-used by Partition firmware, grub and the linux kernel to reads keys for<br>
-verification. These secvars can be managed by user interface exposed via<br=
->
-linux kernel. The linux kernel already supports this interface and<br>
-it is available in the upstream kernel.<br>
-<br>
-This patchset adds the appended signature support both for signing and<br>
-verification and the key management to the grub component. The whole<br>
-patchset can be split into following four main parts:<br>
-<br>
-The series has following four main parts:<br>
-<br>
-1.) Sign grub.elf with an appended signature. (Patches 1 - 3)<br>
-<br>
-These patches provide some infrastructure and documentation for<br>
-signing grub&#39;s core.elf with a Linux-kernel-module style appended<br>
-signature.<br>
-<br>
-An appended signature is a &#39;dumb&#39; signature over the contents of a<=
-br>
-file. (It is distinct from schemes like Authenticode that are aware of<br>
-the structure of the file and only sign certain parts.) The signature<br>
-is wrapped in a PKCS#7 message, and is appended to the signed file<br>
-along with some metadata and a magic string. The signatures are<br>
-validated against a public key which is usually provided as an x509<br>
-certificate.<br>
-<br>
-Because some platforms, such as powerpc-ieee1275, may load grub from a<br>
-raw disk partition rather than a filesystem, we extend grub-install to<br>
-add an ELF note that allows us to specify the size and location of the<br>
-signature.<br>
-<br>
-2.) Enable appended signature verification using builtin keys (Patches 4 - =
-10).<br>
-<br>
-Part of a secure boot chain is allowing grub to verify the boot<br>
-kernel. For UEFI platforms, this is usually delegated to the<br>
-shim. However, for platforms that do not implement UEFI, an<br>
-alternative scheme is required.<br>
-<br>
-This part teaches grub how to verify Linux kernel-style appended<br>
-signatures. Kernels on powerpc are already signed with this scheme and<br>
-can be verified by IMA for kexec.<br>
-<br>
-As PKCS#7 messages and x509 certificates are both based on ASN.1, we<br>
-import libtasn1 to parse them. Because ASN.1 isn&#39;t self-documenting,<br=
->
-we import from GNUTLS the information we need to navigate their<br>
-structure.<br>
-<br>
-This section is composed of the following patches:<br>
-<br>
-=C2=A0- patch 4 is a small fix to allow persistent modules to work on the<b=
-r>
-=C2=A0 =C2=A0emu target.<br>
-<br>
-=C2=A0- patches 5 and 6 are small refactorings.<br>
-<br>
-=C2=A0- patch 7 allows x509 certificates to be built in to the grub core<br=
->
-=C2=A0 =C2=A0in much the same way as PGP keys.<br>
-<br>
-=C2=A0- patch 8 brings in the code from GNUTLS that allows us to parse<br>
-=C2=A0 =C2=A0PKCS#7 and x509 with libtasn1.<br>
-<br>
-=C2=A0- patch 9 is our PKCS#7 and x509 parser. They&#39;re minimal and fair=
-ly<br>
-=C2=A0 =C2=A0strict parsers that extract only the bits we need to verify th=
++ *=C2=A0 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.=C2=A0 See th=
 e<br>
-=C2=A0 =C2=A0signatures.<br>
++ *=C2=A0 GNU General Public License for more details.<br>
++ *<br>
++ *=C2=A0 You should have received a copy of the GNU General Public License=
 <br>
-=C2=A0- patch 10 is the guts of the appended signature verifier. It uses<br=
->
-=C2=A0 =C2=A0the verifier infrastructure like pgp, and adds a number of<br>
-=C2=A0 =C2=A0user-friendly commands that mirror the pgp module.<br>
++ *=C2=A0 along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www.gnu.=
+org/licenses/" rel=3D"noreferrer" target=3D"_blank">http://www.gnu.org/lice=
+nses/</a>&gt;.<br>
++ *<br>
++ *=C2=A0 EFI TPCM support code.<br>
++ */<br>
++<br>
++#include &lt;grub/err.h&gt;<br>
++#include &lt;grub/efi/tpcm.h&gt;<br>
++<br>
++<br>
++static grub_uint32_t g_measured_id =3D STAGE_START;<br>
++<br>
++/*<br>
++=C2=A0 =C2=A0 get_tpcm_stage:<br>
++=C2=A0 =C2=A0 =C2=A0 TPCM does not make a distinction with the type of<br>
++=C2=A0 =C2=A0 measured target, so we use g_measured_id directly<br>
++=C2=A0 =C2=A0 for the stage.<br>
++ */<br>
++static grub_uint32_t get_tpcm_stage(void)<br>
++{<br>
++=C2=A0 =C2=A0 grub_uint32_t stage =3D STAGE_INVALID;<br>
++<br>
++=C2=A0 =C2=A0 stage =3D g_measured_id;<br>
++<br>
++=C2=A0 =C2=A0 if (stage &lt; STAGE_START || stage &gt; STAGE_END)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 stage =3D STAGE_INVALID;<br>
++<br>
++=C2=A0 =C2=A0 return stage;<br>
++}<br>
++<br>
++/*<br>
++=C2=A0 =C2=A0 update_measured_id:<br>
++=C2=A0 =C2=A0 =C2=A0 update g_measured_id +1 every time measured, and g_me=
+asured_id<br>
++=C2=A0 =C2=A0 will never be decreased.<br>
++ */<br>
++static void update_measured_id(void)<br>
++{<br>
++=C2=A0 =C2=A0 g_measured_id++;<br>
++}<br>
++<br>
++/*<br>
++=C2=A0 =C2=A0 measure_memory:<br>
++=C2=A0 =C2=A0 =C2=A0 measure the memery region--(addr, size) through the T=
+PCM protocol.<br>
++=C2=A0 =C2=A0 if TPCM protocol is not exist in BIOS, it will return SUCC t=
+o keep<br>
++=C2=A0 =C2=A0 compatible with non-measurement-support bios; if TPCM protoc=
+ol is<br>
++=C2=A0 =C2=A0 exist but not enabled, it will also return SUCC.<br>
++ */<br>
++static grub_err_t measure_memory(enum grub_file_type type __attribute__((u=
+nused)),<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0char *desc,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_addr_t addr,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_size_t size)<br>
++{<br>
++=C2=A0 =C2=A0 grub_efi_handle_t=C2=A0 =C2=A0*handles =3D 0;<br>
++=C2=A0 =C2=A0 grub_efi_uintn_t=C2=A0 =C2=A0 num_handles;<br>
++=C2=A0 =C2=A0 grub_efi_handle_t=C2=A0 =C2=A0grub_c2p_handle =3D 0;<br>
++=C2=A0 =C2=A0 grub_err_t=C2=A0 test_c2p_err =3D GRUB_ERR_BAD_OS;<br>
++=C2=A0 =C2=A0 grub_guid_t=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0c2p_guid =3D C2=
+PGUID;<br>
++=C2=A0 =C2=A0 grub_uint32_t=C2=A0 =C2=A0 =C2=A0 =C2=A0measure_result =3D 0=
+;<br>
++=C2=A0 =C2=A0 grub_uint32_t=C2=A0 =C2=A0 =C2=A0 =C2=A0control_result =3D 0=
+;<br>
++=C2=A0 =C2=A0 grub_efi_boolean_t=C2=A0 =C2=A0 verify_enable =3D 0;<br>
++=C2=A0 =C2=A0 grub_size_t=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0desc_len =3D 0;=
 <br>
-=C2=A0- patch 11 adds tests, and patch 12 adds documentation.<br>
-<br>
-3.) Enable lockdown if secure boot is enabled (Patch 13)<br>
-<br>
-If the &#39;ibm,secure-boot&#39; property of the root node is 2 or greater,=
-<br>
-enter lockdown.The main appended signature module now tests for lockdown to=
-<br>
-enter &#39;forced&#39; mode.<br>
-<br>
-4.) Enable accessing keys dynamically from Platform KeyStore (Patch 14 - 21=
++<br>
++=C2=A0 =C2=A0 handles =3D grub_efi_locate_handle(GRUB_EFI_BY_PROTOCOL, &am=
+p;c2p_guid, NULL, &amp;num_handles);<br>
++=C2=A0 =C2=A0 if (handles &amp;&amp; (num_handles &gt; 0))<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct c2p_protocol *c2p;<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_c2p_handle =3D handles[0];<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_dprintf (&quot;tpcm&quot;, &quot;measue m=
+emory addr 0x%lx size 0x%lx=C2=A0 \n&quot;, addr, size);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 c2p =3D grub_efi_open_protocol(grub_c2p_handle=
+, &amp;c2p_guid,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 GRUB_EFI_OPEN_P=
+ROTOCOL_GET_PROTOCOL);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (c2p)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 verify_enable =3D c2p-&gt;verify=
+_is_enabled (c2p);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (verify_enable)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct addr_range =
+range;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_efi_status_t =
+status =3D 0;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t stag=
+e =3D STAGE_INVALID;<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 range.start=C2=A0 =
+=3D addr;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 range.length =3D s=
+ize;<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 stage =3D get_tpcm=
+_stage();<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (stage !=3D STA=
+GE_INVALID)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 desc=
+_len =3D grub_strlen(desc) + 1;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 stat=
+us =3D c2p-&gt;verify_raw (c2p, stage, (grub_uint64_t)desc, desc_len, 1, &a=
+mp;range, &amp;measure_result, &amp;control_result);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (=
+(!status) &amp;&amp; ((control_result &amp; MEASURE_ACTION_MASK) =3D=3D 0) =
 )<br>
-<br>
-This part teaches grub how to read db and dbx variables from platform keyst=
-ore<br>
-using client interface call then load keys from those two variable, and use=
- it<br>
-to verify Linux kernel.<br>
-<br>
-This section is composed of the following patches:<br>
-<br>
-=C2=A0- patch 14 is an exposes an interface in ieee1275 for reading secure =
-boot <br>
-variable<br>
-=C2=A0 =C2=A0db and dbx from Platform Keystore.<br>
-<br>
-=C2=A0- patch 15 is a read secure boot variables such as db and dbx from PK=
-S and <br>
-extract certificates from ESL.<br>
-<br>
-=C2=A0- patch 16 is creates the trusted and distrusted lists.<br>
-<br>
-=C2=A0- patch 17 is verify the kernel using trusted and distrusted lists<br=
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br=
 >
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 grub_dprintf (&quot;tpcm&quot;, &quot;verify_raw success. stage[=
+%d]desc:[%s]\n&quot;, stage, desc);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 test_c2p_err =3D GRUB_ERR_NONE;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br=
+>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else=
 <br>
-=C2=A0- patch 18 sets the use_static_keys flag if DB not available in PKS,<=
-br>
-=C2=A0 =C2=A0and patch 19=C2=A0 is reads the DB default keys from ELF Note =
-and<br>
-=C2=A0 =C2=A0store it in trusted lists if use_static_keys flag is set.<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br=
+>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 grub_dprintf (&quot;tpcm&quot;, &quot;verify_raw error\n&quot;);=
 <br>
-=C2=A0- patch 20 adds trusted and distrusted commands, and patch 21 adds <b=
-r>
-documentation.<br>
-<br>
-=C2=A0Thanks to Stefan Berger, Avnish Chouhan, Michal Suchanek, and<br>
-=C2=A0Vladimir Serbinenko for providing review comments on v1.<br>
-<br>
-I&#39;ve pushed this all to<br>
-<a href=3D"https://github.com/SudhakarKuppusamy1/grub/tree/appendedsig-2.13=
-" rel=3D"noreferrer" target=3D"_blank">https://github.com/SudhakarKuppusamy=
-1/grub/tree/appendedsig-2.13</a><br>
-<br>
-[1]<a href=3D"https://www.ibm.com/docs/en/linux-on-systems?topic=3Dservers-=
-guest-secure-boot-static-keys" rel=3D"noreferrer" target=3D"_blank">https:/=
-/www.ibm.com/docs/en/linux-on-systems?topic=3Dservers-guest-secure-boot-sta=
-tic-keys</a><br>
-[2]<a href=3D"https://community.ibm.com/community/user/power/blogs/chris-en=
-gel1/2020/11/20/powervm-introduces-the-platform-keystore" rel=3D"noreferrer=
-" target=3D"_blank">https://community.ibm.com/community/user/power/blogs/ch=
-ris-engel1/2020/11/20/powervm-introduces-the-platform-keystore</a><br>
-<br>
-Alastair D&#39;Silva (1):<br>
-=C2=A0 grub-install: support embedding x509 certificates<br>
-<br>
-Daniel Axtens (11):<br>
-=C2=A0 docs/grub: Document signing grub under UEFI<br>
-=C2=A0 docs/grub: Document signing grub with an appended signature<br>
-=C2=A0 dl: provide a fake grub_dl_set_persistent for the emu target<br>
-=C2=A0 pgp: factor out rsa_pad<br>
-=C2=A0 crypto: move storage for grub_crypto_pk_* to crypto.c<br>
-=C2=A0 appended signatures: import GNUTLS&#39;s ASN.1 description files<br>
-=C2=A0 appended signatures: parse PKCS#7 signedData and X.509 certificates<=
-br>
-=C2=A0 appended signatures: support verifying appended signatures<br>
-=C2=A0 appended signatures: verification tests<br>
-=C2=A0 appended signatures: documentation<br>
-=C2=A0 ieee1275: enter lockdown based on /ibm,secure-boot<br>
-<br>
-Rashmica Gupta (1):<br>
-=C2=A0 powerpc-ieee1275: Add support for signing grub with an appended<br>
-=C2=A0 =C2=A0 signature<br>
-<br>
-Sudhakar Kuppusamy (8):<br>
-=C2=A0 ieee1275: Platform Keystore (PKS) Support<br>
-=C2=A0 ieee1275: Read the DB and DBX secure boot variables<br>
-=C2=A0 appendedsig: The creation of trusted and distrusted lists<br>
-=C2=A0 appendedsig: While verifying the kernel, use trusted and distrusted<=
-br>
-=C2=A0 =C2=A0 lists<br>
-=C2=A0 powerpc_ieee1275: set use_static_keys flag<br>
-=C2=A0 appendedsig: Reads the default DB keys from ELF Note<br>
-=C2=A0 appendedsig: The grub command&#39;s trusted and distrusted support<b=
-r>
-=C2=A0 appendedsig: documentation<br>
-<br>
-=C2=A0docs/grub.texi=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 283 +++-<b=
-r>
-=C2=A0grub-core/Makefile.am=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=A0 2 +<br>
-=C2=A0grub-core/Makefile.core.def=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=A031 +<br>
-=C2=A0grub-core/commands/appendedsig/appendedsig.c=C2=A0 | 1411 +++++++++++=
-++++++<br>
-=C2=A0grub-core/commands/appendedsig/appendedsig.h=C2=A0 |=C2=A0 110 ++<br>
-=C2=A0grub-core/commands/appendedsig/asn1util.c=C2=A0 =C2=A0 =C2=A0|=C2=A0 =
-=C2=A098 ++<br>
-=C2=A0.../commands/appendedsig/gnutls_asn1_tab.c=C2=A0 =C2=A0 |=C2=A0 121 +=
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 while(1) <br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 grub_error (GRUB_ERR_TPCM_VERIFY, &quot;tpcm verif=
+y error. stage[%d]desc[%s]\n&quot;, stage, desc);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 asm volatile (&quot;hlt&quot;);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 }<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br=
+>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub=
+_dprintf (&quot;tpcm&quot;, &quot;invalid stage\n&quot;);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
 +<br>
-=C2=A0grub-core/commands/appendedsig/pkcs7.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 |=
-=C2=A0 460 ++++++<br>
-=C2=A0.../commands/appendedsig/pkix_asn1_tab.c=C2=A0 =C2=A0 =C2=A0 |=C2=A0 =
-484 ++++++<br>
-=C2=A0grub-core/commands/appendedsig/x509.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0|=C2=A0 953 +++++++++++<br>
-=C2=A0grub-core/commands/pgp.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 =C2=A034 +-<br>
-=C2=A0grub-core/kern/file.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=A034 +<br>
-=C2=A0grub-core/kern/ieee1275/init.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 |=C2=A0 =C2=A046 +<br>
-=C2=A0grub-core/kern/powerpc/ieee1275/ieee1275.c=C2=A0 =C2=A0 |=C2=A0 140 +=
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 update_measured_id=
+();<br>
 +<br>
-=C2=A0.../kern/powerpc/ieee1275/platform_keystore.c |=C2=A0 346 ++++<br>
-=C2=A0grub-core/lib/crypto.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 =C2=A0 4 +<br>
-=C2=A0grub-core/lib/pkcs1_v15.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=A059 +<br>
-=C2=A0grub-core/term/tparm.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 =C2=A0 1 -<br>
-=C2=A0grub-core/tests/appended_signature_test.c=C2=A0 =C2=A0 =C2=A0|=C2=A0 =
-258 +++<br>
-=C2=A0grub-core/tests/appended_signatures.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0|=C2=A0 975 ++++++++++++<br>
-=C2=A0grub-core/tests/lib/functional_test.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0|=C2=A0 =C2=A0 1 +<br>
-=C2=A0include/grub/dl.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=A011 +<br>
-=C2=A0include/grub/file.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=A0 3 +<br>
-=C2=A0include/grub/kernel.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=A0 2 +<br>
-=C2=A0include/grub/lockdown.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=A0 3 +-<br>
-=C2=A0include/grub/pkcs1_v15.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 =C2=A027 +<br>
-=C2=A0include/grub/powerpc/ieee1275/ieee1275.h=C2=A0 =C2=A0 =C2=A0 |=C2=A0 =
-=C2=A014 +<br>
-=C2=A0.../grub/powerpc/ieee1275/platform_keystore.h |=C2=A0 226 +++<br>
-=C2=A0include/grub/types.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 =C2=A011 +<br>
-=C2=A0include/grub/util/install.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=A010 +-<br>
-=C2=A0include/grub/util/mkimage.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=A0 4 +-<br>
-=C2=A0util/grub-install-common.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 =C2=A034 +-<br>
-=C2=A0util/grub-mkimage.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=A025 +-<br>
-=C2=A0util/grub-mkimagexx.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=A038 +-<br>
-=C2=A0util/mkimage.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 =C2=A039 +=
--<br>
-=C2=A035 files changed, 6229 insertions(+), 69 deletions(-)<br>
-=C2=A0create mode 100644 grub-core/commands/appendedsig/appendedsig.c<br>
-=C2=A0create mode 100644 grub-core/commands/appendedsig/appendedsig.h<br>
-=C2=A0create mode 100644 grub-core/commands/appendedsig/asn1util.c<br>
-=C2=A0create mode 100644 grub-core/commands/appendedsig/gnutls_asn1_tab.c<b=
-r>
-=C2=A0create mode 100644 grub-core/commands/appendedsig/pkcs7.c<br>
-=C2=A0create mode 100644 grub-core/commands/appendedsig/pkix_asn1_tab.c<br>
-=C2=A0create mode 100644 grub-core/commands/appendedsig/x509.c<br>
-=C2=A0create mode 100644 grub-core/kern/powerpc/ieee1275/ieee1275.c<br>
-=C2=A0create mode 100644 grub-core/kern/powerpc/ieee1275/platform_keystore.=
-c<br>
-=C2=A0create mode 100644 grub-core/lib/pkcs1_v15.c<br>
-=C2=A0create mode 100644 grub-core/tests/appended_signature_test.c<br>
-=C2=A0create mode 100644 grub-core/tests/appended_signatures.h<br>
-=C2=A0create mode 100644 include/grub/pkcs1_v15.h<br>
-=C2=A0create mode 100644 include/grub/powerpc/ieee1275/platform_keystore.h<=
-br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_dprintf (&quo=
+t;tpcm&quot;, &quot;image verify not enabled\n&quot;);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 test_c2p_err =3D G=
+RUB_ERR_NONE;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_dprintf (&quot;tpcm&quot;, =
+&quot;open c2p protocol failed\n&quot;);<br>
++=C2=A0 =C2=A0 }<br>
++=C2=A0 =C2=A0 else<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* keep compatible with non-measurement-suppor=
+t bios. */<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_dprintf (&quot;tpcm&quot;, &quot;not foun=
+d C2P protocol\n&quot;);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 test_c2p_err =3D GRUB_ERR_NONE;<br>
++=C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 =C2=A0 return test_c2p_err;<br>
++}<br>
++<br>
++/*<br>
++=C2=A0 =C2=A0 grub_tpcm_measure_memory:<br>
++ */<br>
++grub_err_t grub_tpcm_measure_memory(void *context, grub_addr_t buf, grub_s=
+ize_t size)<br>
++{<br>
++=C2=A0 =C2=A0 char *p_context =3D (char *)context;<br>
++=C2=A0 =C2=A0 char *p, *p_desc;<br>
++=C2=A0 =C2=A0 char tmp[TPCM_MAX_BUF_SIZE] =3D {&#39;0&#39;};<br>
++=C2=A0 =C2=A0 enum grub_file_type type;<br>
++<br>
++=C2=A0 =C2=A0 if (!p_context)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 return GRUB_ERR_BUG;<br>
++<br>
++=C2=A0 =C2=A0 p =3D grub_strchr(p_context, &#39;|&#39;);<br>
++=C2=A0 =C2=A0 p_desc =3D p + 1;<br>
++=C2=A0 =C2=A0 grub_memcpy(tmp, p_context, (p-p_context));<br>
++=C2=A0 =C2=A0 type =3D grub_strtoul(tmp, 0, 10);<br>
++<br>
++=C2=A0 =C2=A0 return measure_memory(type, p_desc, buf, size);<br>
++}<br>
++<br>
+diff --git a/grub-core/commands/tpcm.c b/grub-core/commands/tpcm.c<br>
+new file mode 100755<br>
+index 000000000..1c8bd77ce<br>
+--- /dev/null<br>
++++ b/grub-core/commands/tpcm.c<br>
+@@ -0,0 +1,99 @@<br>
++/*<br>
++ *=C2=A0 GRUB=C2=A0 --=C2=A0 GRand Unified Bootloader<br>
++ *=C2=A0 Copyright (C) 2018=C2=A0 Free Software Foundation, Inc.<br>
++ *<br>
++ *=C2=A0 GRUB is free software: you can redistribute it and/or modify<br>
++ *=C2=A0 it under the terms of the GNU General Public License as published=
+ by<br>
++ *=C2=A0 the Free Software Foundation, either version 3 of the License, or=
+<br>
++ *=C2=A0 (at your option) any later version.<br>
++ *<br>
++ *=C2=A0 GRUB is distributed in the hope that it will be useful,<br>
++ *=C2=A0 but WITHOUT ANY WARRANTY; without even the implied warranty of<br=
+>
++ *=C2=A0 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.=C2=A0 See th=
+e<br>
++ *=C2=A0 GNU General Public License for more details.<br>
++ *<br>
++ *=C2=A0 You should have received a copy of the GNU General Public License=
+<br>
++ *=C2=A0 along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www.gnu.=
+org/licenses/" rel=3D"noreferrer" target=3D"_blank">http://www.gnu.org/lice=
+nses/</a>&gt;.<br>
++ *<br>
++ *=C2=A0 Core TPCM support code.<br>
++ */<br>
++<br>
++#include &lt;grub/err.h&gt;<br>
++#include &lt;grub/verify.h&gt;<br>
++#include &lt;grub/dl.h&gt;<br>
++#include &lt;grub/efi/tpcm.h&gt;<br>
++<br>
++GRUB_MOD_LICENSE (&quot;GPLv3+&quot;);<br>
++<br>
++static char context_buf[TPCM_MAX_BUF_SIZE];<br>
++<br>
++static grub_err_t grub_tpcm_verify_init(grub_file_t io,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 enum grub_file_type type,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 void **context, <br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 enum grub_verify_flags *flags)<br>
++{<br>
++=C2=A0 =C2=A0 grub_memset(context_buf, 0, TPCM_MAX_BUF_SIZE);<br>
++=C2=A0 =C2=A0 grub_snprintf(context_buf, TPCM_MAX_BUF_SIZE, &quot;%d|%s&qu=
+ot;, (type &amp; GRUB_FILE_TYPE_MASK), io-&gt;name);<br>
++=C2=A0 =C2=A0 *context =3D context_buf;<br>
++=C2=A0 =C2=A0 *flags |=3D GRUB_VERIFY_FLAGS_SINGLE_CHUNK;<br>
++<br>
++=C2=A0 =C2=A0 return GRUB_ERR_NONE;<br>
++}<br>
++<br>
++static grub_err_t grub_tpcm_verify_write(void *context, void *buf , grub_s=
+ize_t size )<br>
++{<br>
++=C2=A0 =C2=A0 return grub_tpcm_measure_memory(context, (grub_addr_t)buf, s=
+ize);<br>
++}<br>
++<br>
++static grub_err_t grub_tpcm_verify_string (char *str, enum grub_verify_str=
+ing_type type)<br>
++{<br>
++=C2=A0 =C2=A0 const char *prefix =3D NULL;<br>
++=C2=A0 =C2=A0 char *description, *context;<br>
++=C2=A0 =C2=A0 grub_err_t status;<br>
++<br>
++=C2=A0 =C2=A0 switch (type)<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 case GRUB_VERIFY_KERNEL_CMDLINE:<br>
++=C2=A0 =C2=A0 =C2=A0 prefix =3D &quot;kernel_cmdline: &quot;;<br>
++=C2=A0 =C2=A0 =C2=A0 break;<br>
++=C2=A0 =C2=A0 case GRUB_VERIFY_MODULE_CMDLINE:<br>
++=C2=A0 =C2=A0 =C2=A0 prefix =3D &quot;module_cmdline: &quot;;<br>
++=C2=A0 =C2=A0 =C2=A0 break;<br>
++=C2=A0 =C2=A0 case GRUB_VERIFY_COMMAND:<br>
++=C2=A0 =C2=A0 =C2=A0 prefix =3D &quot;grub_cmd: &quot;;<br>
++=C2=A0 =C2=A0 =C2=A0 break;<br>
++=C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 =C2=A0 context =3D grub_zalloc(grub_strlen (str) + grub_strlen (pre=
+fix) + 1 + 4);=C2=A0 /* 4 for type */<br>
++=C2=A0 =C2=A0 if (!context)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 return grub_errno;<br>
++<br>
++=C2=A0 =C2=A0 grub_snprintf(context, 4, &quot;%d|&quot;, (type &amp; GRUB_=
+FILE_TYPE_MASK));<br>
++=C2=A0 =C2=A0 description =3D context + grub_strlen(context);<br>
++=C2=A0 =C2=A0 grub_memcpy(description, prefix, grub_strlen (prefix));<br>
++=C2=A0 =C2=A0 grub_memcpy(description + grub_strlen (prefix), str, grub_st=
+rlen (str) + 1);<br>
++<br>
++=C2=A0 =C2=A0 status =3D grub_tpcm_measure_memory(context, (grub_addr_t)st=
+r, grub_strlen(str));<br>
++<br>
++=C2=A0 =C2=A0 grub_free(context);<br>
++<br>
++=C2=A0 =C2=A0 return status;<br>
++}<br>
++<br>
++struct grub_file_verifier grub_tpcm_verifier =3D {<br>
++=C2=A0 =C2=A0 .name =3D &quot;tpcm&quot;,<br>
++=C2=A0 =C2=A0 .init=C2=A0 =3D grub_tpcm_verify_init,<br>
++=C2=A0 =C2=A0 .write =3D grub_tpcm_verify_write,<br>
++=C2=A0 =C2=A0 .verify_string =3D grub_tpcm_verify_string,<br>
++};<br>
++<br>
++GRUB_MOD_INIT (tpcm)<br>
++{<br>
++=C2=A0 =C2=A0 grub_verifier_register(&amp;grub_tpcm_verifier);<br>
++}<br>
++<br>
++GRUB_MOD_FINI (tpcm)<br>
++{<br>
++=C2=A0 =C2=A0 grub_verifier_unregister(&amp;grub_tpcm_verifier);<br>
++}<br>
++<br>
+diff --git a/include/grub/efi/tpcm.h b/include/grub/efi/tpcm.h<br>
+new file mode 100644<br>
+index 000000000..a4e0c765a<br>
+--- /dev/null<br>
++++ b/include/grub/efi/tpcm.h<br>
+@@ -0,0 +1,60 @@<br>
++/*<br>
++ *=C2=A0 GRUB=C2=A0 --=C2=A0 GRand Unified Bootloader<br>
++ *=C2=A0 Copyright (C) 2018=C2=A0 Free Software Foundation, Inc.<br>
++ *<br>
++ *=C2=A0 GRUB is free software: you can redistribute it and/or modify<br>
++ *=C2=A0 it under the terms of the GNU General Public License as published=
+ by<br>
++ *=C2=A0 the Free Software Foundation, either version 3 of the License, or=
+<br>
++ *=C2=A0 (at your option) any later version.<br>
++ *<br>
++ *=C2=A0 GRUB is distributed in the hope that it will be useful,<br>
++ *=C2=A0 but WITHOUT ANY WARRANTY; without even the implied warranty of<br=
+>
++ *=C2=A0 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.=C2=A0 See th=
+e<br>
++ *=C2=A0 GNU General Public License for more details.<br>
++ *<br>
++ *=C2=A0 You should have received a copy of the GNU General Public License=
+<br>
++ *=C2=A0 along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www.gnu.=
+org/licenses/" rel=3D"noreferrer" target=3D"_blank">http://www.gnu.org/lice=
+nses/</a>&gt;.<br>
++ */<br>
++<br>
++#ifndef GRUB_EFI_TPCM_HEADER<br>
++#define GRUB_EFI_TPCM_HEADER 1<br>
++<br>
++#include &lt;grub/file.h&gt;<br>
++#include &lt;grub/efi/api.h&gt;<br>
++#include &lt;grub/efi/efi.h&gt;<br>
++<br>
++#define C2PGUID=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{0xf89ab5cd, 0x2829, 0x42=
+2f, {0xa5, 0xf3, 0x03, 0x28, 0xe0, 0x6c, 0xfc, 0xbb}}<br>
++#define MEASURE_RESULT_MASK=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (0xff00)<br>
++#define MEASURE_RESULT_SHIFT=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(16)<br>
++#define MEASURE_ACTION_MASK=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (0x1)<br>
++#define TPCM_MAX_BUF_SIZE=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 128<br>
++<br>
++/*<br>
++=C2=A0 =C2=A0stage layout:<br>
++=C2=A0 =C2=A0 =C2=A02000~2999: +1 every time<br>
++*/<br>
++<br>
++#define STAGE_START=C2=A0 =C2=A0 =C2=A0 2000<br>
++#define STAGE_END=C2=A0 =C2=A0 =C2=A0 =C2=A0 2999<br>
++#define STAGE_INVALID=C2=A0 =C2=A0 3000<br>
++<br>
++struct addr_range {<br>
++=C2=A0 =C2=A0 grub_uint64_t start;<br>
++=C2=A0 =C2=A0 grub_uint64_t length;<br>
++};<br>
++struct c2p_protocol {<br>
++=C2=A0 =C2=A0 grub_efi_status_t (__grub_efi_api *verify_raw) (struct c2p_p=
+rotocol *this,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t measure_=
+stage,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint64_t image_in=
+fo,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t image_in=
+fo_size,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t num_addr=
+_range,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct addr_range rang=
+es[],<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t *measure=
+_result,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_uint32_t *control=
+_result);<br>
++=C2=A0 =C2=A0 grub_efi_boolean_t (__grub_efi_api *verify_is_enabled)(struc=
+t c2p_protocol *this);<br>
++};<br>
++typedef struct c2p_protocol c2p_protocol_t;<br>
++<br>
++grub_err_t grub_tpcm_measure_memory(void *context, grub_addr_t buf, grub_s=
+ize_t size);<br>
++<br>
++#endif<br>
+diff --git a/include/grub/err.h b/include/grub/err.h<br>
+index 1c07034cd..f5268dd47 100644<br>
+--- a/include/grub/err.h<br>
++++ b/include/grub/err.h<br>
+@@ -73,7 +73,8 @@ typedef enum<br>
+=C2=A0 =C2=A0 =C2=A0GRUB_ERR_NET_NO_DOMAIN,<br>
+=C2=A0 =C2=A0 =C2=A0GRUB_ERR_EOF,<br>
+=C2=A0 =C2=A0 =C2=A0GRUB_ERR_BAD_SIGNATURE,<br>
+-=C2=A0 =C2=A0 GRUB_ERR_BAD_FIRMWARE<br>
++=C2=A0 =C2=A0 GRUB_ERR_BAD_FIRMWARE,<br>
++=C2=A0 =C2=A0 GRUB_ERR_TPCM_VERIFY<br>
+=C2=A0 =C2=A0}<br>
+=C2=A0grub_err_t;<br>
 <br>
 -- <br>
-2.43.5<br>
+2.17.1<br>
 <br>
-</blockquote></div>
+</div></div></div>
+</div>
 
---0000000000003aece9063505165d--
+--000000000000f03bcb063517776a--
 
 
-
---===============8046164797497809370==
+--===============2111356330335925075==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -732,6 +1092,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============8046164797497809370==--
-
+--===============2111356330335925075==--
 
