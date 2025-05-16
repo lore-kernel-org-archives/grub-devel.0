@@ -4,38 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 51C4DC3ABD8
-	for <grub-devel@archiver.kernel.org>; Fri, 16 May 2025 16:24:17 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 3D2DEC3ABC9
+	for <grub-devel@archiver.kernel.org>; Fri, 16 May 2025 16:30:28 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uFxqf-000878-AN; Fri, 16 May 2025 12:23:49 -0400
+	id 1uFxwv-0006UL-Rm; Fri, 16 May 2025 12:30:18 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1uFxqd-000860-PN
- for grub-devel@gnu.org; Fri, 16 May 2025 12:23:47 -0400
+ id 1uFxwt-0006TC-Jr
+ for grub-devel@gnu.org; Fri, 16 May 2025 12:30:15 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1uFxqc-00068T-1h
- for grub-devel@gnu.org; Fri, 16 May 2025 12:23:47 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:54756 "EHLO
+ id 1uFxws-0006tO-5I
+ for grub-devel@gnu.org; Fri, 16 May 2025 12:30:15 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54766 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S999098AblEPQXl (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 16 May 2025 18:23:41 +0200
+ id S998677AblEPQaM (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 16 May 2025 18:30:12 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 16 May 2025 18:23:40 +0200
+Date: Fri, 16 May 2025 18:30:10 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: khaalid cali <khaliidcaliy@gmail.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 0/2] commands/efi/lsefi: Fix memory leak
-Message-ID: <20250516162340.ideeroryms3ucehh@tomti.i.net-space.pl>
-References: <20250513110136.1568-1-khaliidcaliy@gmail.com>
+Subject: Re: [PATCH 1/2] loader/efi/linux: Fix memory leak
+Message-ID: <20250516163010.pqvos47jicatkk6d@tomti.i.net-space.pl>
+References: <20250513110325.1586-1-khaliidcaliy@gmail.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20250513110136.1568-1-khaliidcaliy@gmail.com>
+In-Reply-To: <20250513110325.1586-1-khaliidcaliy@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -63,28 +63,25 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVHVlLCBNYXkgMTMsIDIwMjUgYXQgMTE6MDE6MzZBTSArMDAwMCwga2hhYWxpZCBjYWxpIHdy
-b3RlOgo+IEZyb206IGtoYWFsaWQgPGtoYWxpaWRjYWxpeUBnbWFpbC5jb20+CgpZb3UgY2FuIGRy
-b3AgdGhpcyBpZiBpdCBpcyB5b3VyIHBhdGNoLgoKPiBJdCB3YXMgZm9yZ290dGVuIHRvIGZyZWUg
-YGhhbmRsZXNgIGFycmF5IG9mIGhhbmRsZXMgcmV0dXJuZWQgYnkKClBsZWFzZSB1c2UgIiBpbnN0
-ZWFkIG9mIGAgYW5kL29yICcuCgo+IGBncnViX2VmaV9sb2NhdGVfaGFuZGxlYC4gVGhpcyBpcyBx
-dWl0ZSBhIGxhcmdlIGFtb3VudCBvZiBtZW1vcnksIGl0IGRlcGVuZHMgaG93IG1hbnkgaGFuZGxl
-cyBiZWluZyByZXR1cm5lZCB3aGljaCBjYW4gYmUgaHVuZHJlbmRzLgoKUGxlYXNlIHdyYXAgbGlu
-ZXMgbW9yZSBvciBsZXNzIGF0IDgwIGNoYXJhY3RlcnMuCgo+IFNpZ25lZC1vZmYtYnk6IEtoYWxp
-ZCBBbGkgPGtoYWxpaWRjYWxpeUBnbWFpbC5jb20+Cj4gLS0tCj4gIGdydWItY29yZS9jb21tYW5k
-cy9lZmkvbHNlZmkuYyB8IDIgKy0KPiAgMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAx
-IGRlbGV0aW9uKC0pCj4KPiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2NvbW1hbmRzL2VmaS9sc2Vm
-aS5jIGIvZ3J1Yi1jb3JlL2NvbW1hbmRzL2VmaS9sc2VmaS5jCj4gaW5kZXggN2I4MzE2ZDQxLi4w
-MTZmM2VhZmUgMTAwNjQ0Cj4gLS0tIGEvZ3J1Yi1jb3JlL2NvbW1hbmRzL2VmaS9sc2VmaS5jCj4g
-KysrIGIvZ3J1Yi1jb3JlL2NvbW1hbmRzL2VmaS9sc2VmaS5jCj4gQEAgLTEyOCw3ICsxMjgsNyBA
-QCBncnViX2NtZF9sc2VmaSAoZ3J1Yl9jb21tYW5kX3QgY21kIF9fYXR0cmlidXRlX18gKCh1bnVz
-ZWQpKSwKPiAgCX0KPgo+ICAgICAgfQo+IC0KPiArICAgIGdydWJfZnJlZShoYW5kbGVzKTsKCkdv
-b2QgY2F0Y2ghCgpDb3VsZCB5b3UgZml4IGluZGVudGlvbiBhbmQgYWRkIHNwYWNlIGJlZm9yZSAi
-KCI/IFsxXQoKQWRkaXRpb25hbGx5LCBJIGNhbiBzZWUgc2ltaWxhciBpc3N1ZXMgYXJvdW5kIGdy
-dWJfZWZpX2xvY2F0ZV9oYW5kbGUoKQpjYWxscyBpbiBvdGhlciBwbGFjZXMgdG9vLCBlLmcuLCBn
-cnViLWNvcmUvY29tbWFuZHMvZWZpL3RwbS5jLiBDb3VsZCB5b3UKZml4IHRoYXQgdG9vPyBZb3Ug
-Y2FuIGRvIHRoYXQgaW4gdGhlIHNhbWUgcGF0Y2guCgo+ICAgIHJldHVybiAwOwo+ICB9CgpEYW5p
-ZWwKClsxXSBodHRwczovL3d3dy5nbnUub3JnL3NvZnR3YXJlL2dydWIvbWFudWFsL2dydWItZGV2
-L2dydWItZGV2Lmh0bWwjQ29kaW5nLXN0eWxlCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdu
-dS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+VGhlIHBhdGNoIHNldCBpcyBtaXNzaW5nIGNvdmVyIGxldHRlci4KCk9uIFR1ZSwgTWF5IDEzLCAy
+MDI1IGF0IDExOjAzOjI1QU0gKzAwMDAsIGtoYWFsaWQgY2FsaSB3cm90ZToKPiBGcm9tOiBraGFh
+bGlkIDxraGFsaWlkY2FsaXlAZ21haWwuY29tPgoKQWdhaW4sIHlvdSBjYW4gZHJvcCB0aGlzIGZy
+b20gYWxsIHBhdGNoZXMuCgo+IEl0IHdhcyBmb3Jnb3R0ZW4gdG8gZnJlZSBtZW1wYXRoIGVudGly
+ZWx5Lgo+Cj4gU2lnbmVkLW9mZi1ieTogS2hhbGlkIEFsaSA8a2hhbGlpZGNhbGl5QGdtYWlsLmNv
+bT4KPiAtLS0KPiAgZ3J1Yi1jb3JlL2xvYWRlci9lZmkvbGludXguYyB8IDkgKysrKysrKystCj4g
+IDEgZmlsZSBjaGFuZ2VkLCA4IGluc2VydGlvbnMoKyksIDEgZGVsZXRpb24oLSkKPgo+IGRpZmYg
+LS1naXQgYS9ncnViLWNvcmUvbG9hZGVyL2VmaS9saW51eC5jIGIvZ3J1Yi1jb3JlL2xvYWRlci9l
+ZmkvbGludXguYwo+IGluZGV4IGI0NWEzY2M2MS4uN2M3ZGIzZTNhIDEwMDY0NAo+IC0tLSBhL2dy
+dWItY29yZS9sb2FkZXIvZWZpL2xpbnV4LmMKPiArKysgYi9ncnViLWNvcmUvbG9hZGVyL2VmaS9s
+aW51eC5jCj4gQEAgLTIxMiw4ICsyMTIsMTEgQEAgZ3J1Yl9hcmNoX2VmaV9saW51eF9ib290X2lt
+YWdlIChncnViX2FkZHJfdCBhZGRyLCBncnViX3NpemVfdCBzaXplLCBjaGFyICphcmdzKQo+ICAJ
+CQkgIChncnViX2VmaV9kZXZpY2VfcGF0aF90ICopIG1lbXBhdGgsCj4gIAkJCSAgKHZvaWQgKikg
+YWRkciwgc2l6ZSwgJmltYWdlX2hhbmRsZSk7Cj4gICAgaWYgKHN0YXR1cyAhPSBHUlVCX0VGSV9T
+VUNDRVNTKQo+ICsgIHsKPiArICAgIGdydWJfZnJlZShtZW1wYXRoKTsKCldyb25nIGNvZGluZyBz
+dHlsZSwgbWlzc2luZyBzcGFjZSBiZWZvcmUgIigiLiBQbGVhc2UgZml4IHRoaXMgaW4gYWxsIHBh
+dGNoZXMuCgo+ICAgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9PUywgImNhbm5v
+dCBsb2FkIGltYWdlIDB4JWx4Iiwgc3RhdHVzKTsKClRoaXMgbGluZSBzdWdnZXN0cyB0aGUgcGF0
+Y2ggYWRkaW5nIHN0YXR1cyBjb2RlIHRvIHRoZSBlcnJvciBtZXNzYWdlCnNob3VsZCBiZSBwYXJ0
+IG9mIHRoaXMgc2VyaWVzLgoKRGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5v
+cmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
