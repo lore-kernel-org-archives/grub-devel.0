@@ -4,74 +4,88 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 28D48C2D0CD
-	for <grub-devel@archiver.kernel.org>; Mon, 19 May 2025 18:17:47 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1BAD2C2D0CD
+	for <grub-devel@archiver.kernel.org>; Mon, 19 May 2025 18:21:03 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uH53F-0001pE-HR; Mon, 19 May 2025 14:17:25 -0400
+	id 1uH56b-0002In-4P; Mon, 19 May 2025 14:20:54 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uH53A-0001p0-UP
- for grub-devel@gnu.org; Mon, 19 May 2025 14:17:20 -0400
-Received: from mail-lj1-x22f.google.com ([2a00:1450:4864:20::22f])
+ (Exim 4.90_1) (envelope-from <yesshedi@gmail.com>)
+ id 1uH56N-0002IB-Vo
+ for grub-devel@gnu.org; Mon, 19 May 2025 14:20:46 -0400
+Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uH538-0008Ma-LQ
- for grub-devel@gnu.org; Mon, 19 May 2025 14:17:20 -0400
-Received: by mail-lj1-x22f.google.com with SMTP id
- 38308e7fff4ca-30db1bc464dso44623521fa.0
- for <grub-devel@gnu.org>; Mon, 19 May 2025 11:17:17 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <yesshedi@gmail.com>)
+ id 1uH56K-0000V4-Bw
+ for grub-devel@gnu.org; Mon, 19 May 2025 14:20:38 -0400
+Received: by mail-pf1-x436.google.com with SMTP id
+ d2e1a72fcca58-73bf5aa95e7so4370334b3a.1
+ for <grub-devel@gnu.org>; Mon, 19 May 2025 11:20:34 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1747678635; x=1748283435; darn=gnu.org;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ d=gmail.com; s=20230601; t=1747678833; x=1748283633; darn=gnu.org;
+ h=content-transfer-encoding:in-reply-to:from:content-language
+ :references:cc:to:subject:user-agent:mime-version:date:message-id
  :from:to:cc:subject:date:message-id:reply-to;
- bh=74T1zuTYNZx1mMWeihNXHMTdVTh8aUgcG+koBqikO4Y=;
- b=PrraS/50f7M8FL9emt9PmBxwN/hTbsRLPg6J66wM0iigyrINMhyw3hBQV8zdmoAK8Q
- i7iaRMbPokZ5nc7jkkWy39d0Nw6A/keGY5m7zJmNaGbkm0gyTMYUaJmfXUqWtnkkHude
- Bc0cY4GThgitd9qQd+WreXHKVEI3/yTWVlu5g9v8Hozku82OtdHrJ4O5aMGEmb5jsRmt
- JwCF6cP5mpnKG5uOMvjS0QTaLkT5pXQHm8UJgMzfCxvKKaOhbflck5Y2a1kzcrL87fTM
- Lx0e/XfGdMSpG+3mxz301ICEcha3f4O8Jfi88CcNiwWO6uZQg5ax2+5M0g9KPlRCX9pn
- n6zw==
+ bh=EmYTjej6gpUdj1grWGcZHy39sJkwDCl+G0eqs8d1yQs=;
+ b=l2G27rKRcbVZaStXsfu1ByO6ucpSnq7wBD7hT3y0t5+ZJwOclBohY5C8ckT3bztTMm
+ 4elF2H/f6ICnXaXXQrfCyqbV5Kiln91LL6pQDAfvHveEQC0CLPYCTSS5L4bvUly5oVEH
+ wA51Q0gD4z/8fKC5wBF6FNhJtSAGLN9NCaMhQNytKBY6eoEyW0YCGAwTScqxW23n2LsJ
+ aoGjHmGa0Upj32bRxNUK4s0clm+Cdu2+61ARPyXQID/issyWxnM636ooMr83FuvcQXs1
+ MJ34w8NTdKrKggTBsq1+8gIYnszl0svBmNexfagJtHLh7PhCho0Tq3utTX8Dzrkuc4ya
+ X18w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1747678635; x=1748283435;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ d=1e100.net; s=20230601; t=1747678833; x=1748283633;
+ h=content-transfer-encoding:in-reply-to:from:content-language
+ :references:cc:to:subject:user-agent:mime-version:date:message-id
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=74T1zuTYNZx1mMWeihNXHMTdVTh8aUgcG+koBqikO4Y=;
- b=H+ABKHzqmTHRGTMhAnXOaYayZwrMaPmOFZsunRUF3s08f3Yy2Rf5jFi1hmPa43ZI3F
- JyOL8BHsa+FE3W6mXtQAFhgb/lpobzOSoHhr+ArE7MnG2NaDqHffAtNSDY2NsORGOv2D
- C8Uq/MZGGjXizOlTEmzerX7L82+B8jYW1q+NL7E7TQ6G7TFy+wAPMIR6aJuMo5LDQIfC
- wLXTjxnjKOrD3mCoxwy7ciJuGMKJL5ni7N2moGYmHYRXVXHSZrlBkGb+apsQxfIaS2BI
- jUKleXATR1g9eEzYMu03KRoNQYsRbl+GFWMFGsNFZQXGgchLKHRffUlk5O2Gop8E+rsK
- kqUQ==
-X-Gm-Message-State: AOJu0YzJbhGEgUP+W3NpfLgPqIMqZVyVm+s/AttI6wG9ExTCJIvt9Z9/
- yYmn7ucilsq5PsWqiruDjEYrN2XqyIzn0Ez8LKj8hvnmmB6/gJFqwrM1sxdEqxjvLPFDDK1Ea7o
- MVdq4H2D0TXFtEgkQyhtyUAv4tPDp0LPBlNX7
-X-Gm-Gg: ASbGncsUJOzMZ2JjD0vV8/aH4jyc4Bl6kGbwtpTDZFR/8/qOjCxB6i+0oejMISX6Ut2
- 2yS93kzrVHEk0dhXjBmaltOolVQcJUIGM2XbBUVy2ckc11Gurw8s3k/uGYDOD9WeovT77pb0Oa6
- 1h7LfzmEaYwVSEqYGBVUG1wi7Kozx2oz/2WA==
-X-Google-Smtp-Source: AGHT+IGegxl87dkf4cTXtkHL0FV1NktLJwFXY7WyUU7e8/DO33MuVTKToXZpltH07Ettp1xOPKBHz42iz0iNfp9t8yk=
-X-Received: by 2002:a2e:b88e:0:b0:30d:e104:b795 with SMTP id
- 38308e7fff4ca-328077d4cf2mr46510181fa.39.1747678635082; Mon, 19 May 2025
- 11:17:15 -0700 (PDT)
+ bh=EmYTjej6gpUdj1grWGcZHy39sJkwDCl+G0eqs8d1yQs=;
+ b=XaEbhzRiKRGLJMc3g07rB2it/w5s/0dfBElEFr9XzjfDCQA9biPCSL35tlQ9AaiyBQ
+ +UUry0D3MNH6CWU6ulZpv07sVL0UH8kEOTMpGwsNUysy2CtssMdIdrXEGFkMeSLgAVpQ
+ fPjQCvLxH3S6psRfzzLnMRPq+LnM+396eUiYfJfz+C5dR4d/7q7iQUXtdXxeX/e2wnh4
+ IO1ZAOvfvS+8JpDKeLfvs3T1E6WDyFT02L2yi51vMiAV0HGCptMoiaGola7EwA6EfSna
+ j/0mqOnlfotkc7cZwCgcy6ca527BOECagpaLRRn4CsYSJiWAflLXe0/kQIsYQin+sysv
+ cFDg==
+X-Gm-Message-State: AOJu0YwYydW1Vvsic7xeI2c/hwcRl9Iy9WhNLZqlQfuigV9V34zEB4hr
+ vroyiR5JueaoQ4hdQUcKMAVZxyXV7rdB0A3PiYM5IBCASUvnN6lW3tlb
+X-Gm-Gg: ASbGncvcFrq2USp2y377qk2Kw417uu8GutUqIvc4dSYIpovkc8l2NaUU+QDbdDTKfII
+ dAiQcxVTcqGn40vwoxLYShnyfFn7vqGonygia9wz+fsAuIhsyDvk0wVKjqB4o/leYPqbZ7PVCY5
+ W/cj8P1ZxGttgNc5g6RHXT2Gnob7meILVp/LuQacOFaJl0AAc66J4KR8mLb9QELZ8V6HL0nqEGn
+ aHMTU6SOtLpQ2Gkbr5QyevVKU1ClrF6DkY5RxaLebGFvddMgjnwiGhg02rZg95xOWvqc46lQxwr
+ rGbrNQmCasnwn2BQ6ZjhB4yHa6Pb3LXO75HSzr84LgYtxXulYNz3bf8TtY+9KqNR66wOyOvW
+X-Google-Smtp-Source: AGHT+IH5mmjzheRnSN9zeXbiqWAk+sqe6vfiFGpGVXfNdVfWd2nGfd+cIhK02C0wawr6aDP90osYEg==
+X-Received: by 2002:a05:6a21:69b:b0:204:4573:d855 with SMTP id
+ adf61e73a8af0-2162188b8d0mr18709663637.9.1747678832723; 
+ Mon, 19 May 2025 11:20:32 -0700 (PDT)
+Received: from [192.168.1.5] ([223.181.109.7])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-742a97375e9sm6565714b3a.73.2025.05.19.11.20.29
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 19 May 2025 11:20:32 -0700 (PDT)
+Message-ID: <37a231a3-5082-40c1-9f38-9b8b663f9321@gmail.com>
+Date: Mon, 19 May 2025 23:50:27 +0530
 MIME-Version: 1.0
-References: <20250518075121.76584-1-yesshedi@gmail.com>
- <20250518075121.76584-2-yesshedi@gmail.com>
-In-Reply-To: <20250518075121.76584-2-yesshedi@gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 19 May 2025 21:17:05 +0300
-X-Gm-Features: AX0GCFtymex_dEPBQXvnLXYzTGcSTFBYoqZhutvCVxc2_rSd67AN6KEskCumyJY
-Message-ID: <CAEaD8JMpv1p3Ewu=KHsEvdo_UBpcTdA0693Z0fETQ83cmEod4g@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v1 1/2] envblk: ignore empty new lines while parsing env
  files
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::22f;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x22f.google.com
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, alexey.makhalov@broadcom.com,
+ daniel.kiper@oracle.com, Shreenidhi Shedi <shreenidhi.shedi@broadcom.com>
+References: <20250518075121.76584-1-yesshedi@gmail.com>
+ <20250518075121.76584-2-yesshedi@gmail.com>
+ <20250519171345.jbl5r65uabinse67@tomti.i.net-space.pl>
+Content-Language: en-US
+From: Shreenidhi Shedi <yesshedi@gmail.com>
+In-Reply-To: <20250519171345.jbl5r65uabinse67@tomti.i.net-space.pl>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::436;
+ envelope-from=yesshedi@gmail.com; helo=mail-pf1-x436.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -86,130 +100,34 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============2698934415553568234=="
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============2698934415553568234==
-Content-Type: multipart/alternative; boundary="00000000000039c62506358124f7"
-
---00000000000039c62506358124f7
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Are those empty lines result of manual editing of envblk? You should not do
-this
-
-Regards
-
-Le dim. 18 mai 2025, 11:01, Shreenidhi Shedi <yesshedi@gmail.com> a =C3=A9c=
-rit :
-
-> From: Shreenidhi Shedi <shreenidhi.shedi@broadcom.com>
->
-> Environment files may contain empty lines, which should be
-> ignored during parsing. Currently, these lines are not skipped and
-> resulting in incorrect behavior. This patch adds a check to skip empty
-> lines along with those starting with `#'.
->
-> Signed-off-by: Shreenidhi Shedi <shreenidhi.shedi@broadcom.com>
-> Reviewed-by: Alexey Makhalov  <alexey.makhalov@broadcom.com>
-> ---
->  grub-core/lib/envblk.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/grub-core/lib/envblk.c b/grub-core/lib/envblk.c
-> index 2e4e78b13..f08dabaad 100644
-> --- a/grub-core/lib/envblk.c
-> +++ b/grub-core/lib/envblk.c
-> @@ -235,7 +235,7 @@ grub_envblk_iterate (grub_envblk_t envblk,
->
->    while (p < pend)
->      {
-> -      if (*p !=3D '#')
-> +      if (*p !=3D '#' && *p !=3D '\n')
->          {
->            char *name;
->            char *value;
-> --
-> 2.49.0
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---00000000000039c62506358124f7
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div dir=3D"auto"><div>Are those empty lines result of ma=
-nual editing of envblk? You should not do this</div><div><br></div><div dat=
-a-smartmail=3D"gmail_signature">Regards</div></div><br><div class=3D"gmail_=
-quote"><div dir=3D"ltr" class=3D"gmail_attr">Le dim. 18 mai 2025, 11:01, Sh=
-reenidhi Shedi &lt;<a href=3D"mailto:yesshedi@gmail.com" target=3D"_blank" =
-rel=3D"noreferrer">yesshedi@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<br></div>=
-<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
-x #ccc solid;padding-left:1ex">From: Shreenidhi Shedi &lt;<a href=3D"mailto=
-:shreenidhi.shedi@broadcom.com" rel=3D"noreferrer noreferrer" target=3D"_bl=
-ank">shreenidhi.shedi@broadcom.com</a>&gt;<br>
-<br>
-Environment files may contain empty lines, which should be<br>
-ignored during parsing. Currently, these lines are not skipped and<br>
-resulting in incorrect behavior. This patch adds a check to skip empty<br>
-lines along with those starting with `#&#39;.<br>
-<br>
-Signed-off-by: Shreenidhi Shedi &lt;<a href=3D"mailto:shreenidhi.shedi@broa=
-dcom.com" rel=3D"noreferrer noreferrer" target=3D"_blank">shreenidhi.shedi@=
-broadcom.com</a>&gt;<br>
-Reviewed-by: Alexey Makhalov=C2=A0 &lt;<a href=3D"mailto:alexey.makhalov@br=
-oadcom.com" rel=3D"noreferrer noreferrer" target=3D"_blank">alexey.makhalov=
-@broadcom.com</a>&gt;<br>
----<br>
-=C2=A0grub-core/lib/envblk.c | 2 +-<br>
-=C2=A01 file changed, 1 insertion(+), 1 deletion(-)<br>
-<br>
-diff --git a/grub-core/lib/envblk.c b/grub-core/lib/envblk.c<br>
-index 2e4e78b13..f08dabaad 100644<br>
---- a/grub-core/lib/envblk.c<br>
-+++ b/grub-core/lib/envblk.c<br>
-@@ -235,7 +235,7 @@ grub_envblk_iterate (grub_envblk_t envblk,<br>
-<br>
-=C2=A0 =C2=A0while (p &lt; pend)<br>
-=C2=A0 =C2=A0 =C2=A0{<br>
--=C2=A0 =C2=A0 =C2=A0 if (*p !=3D &#39;#&#39;)<br>
-+=C2=A0 =C2=A0 =C2=A0 if (*p !=3D &#39;#&#39; &amp;&amp; *p !=3D &#39;\n&#3=
-9;)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0char *name;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0char *value;<br>
---<br>
-2.49.0<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer noreferrer" target=
-=3D"_blank">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman=
-/listinfo/grub-devel</a><br>
-</blockquote></div></div>
-
---00000000000039c62506358124f7--
-
-
---===============2698934415553568234==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============2698934415553568234==--
-
+T24gMTkvMDUvMjUgMjI6NDMsIERhbmllbCBLaXBlciB3cm90ZToKPiBPbiBTdW4sIE1heSAxOCwg
+MjAyNSBhdCAwMToyMToyMFBNICswNTMwLCBTaHJlZW5pZGhpIFNoZWRpIHdyb3RlOgo+PiBGcm9t
+OiBTaHJlZW5pZGhpIFNoZWRpIDxzaHJlZW5pZGhpLnNoZWRpQGJyb2FkY29tLmNvbT4KPj4KPj4g
+RW52aXJvbm1lbnQgZmlsZXMgbWF5IGNvbnRhaW4gZW1wdHkgbGluZXMsIHdoaWNoIHNob3VsZCBi
+ZQo+PiBpZ25vcmVkIGR1cmluZyBwYXJzaW5nLiBDdXJyZW50bHksIHRoZXNlIGxpbmVzIGFyZSBu
+b3Qgc2tpcHBlZCBhbmQKPj4gcmVzdWx0aW5nIGluIGluY29ycmVjdCBiZWhhdmlvci4gVGhpcyBw
+YXRjaCBhZGRzIGEgY2hlY2sgdG8gc2tpcCBlbXB0eQo+PiBsaW5lcyBhbG9uZyB3aXRoIHRob3Nl
+IHN0YXJ0aW5nIHdpdGggYCMnLgo+Pgo+PiBTaWduZWQtb2ZmLWJ5OiBTaHJlZW5pZGhpIFNoZWRp
+IDxzaHJlZW5pZGhpLnNoZWRpQGJyb2FkY29tLmNvbT4KPj4gUmV2aWV3ZWQtYnk6IEFsZXhleSBN
+YWtoYWxvdiAgPGFsZXhleS5tYWtoYWxvdkBicm9hZGNvbS5jb20+Cj4gCj4gUGxlYXNlIGRvIG5v
+dCBhZGQgUkJzIGlmIHJldmlld3MgaGF2ZSBub3QgYmVlbiBkb25lIGluIHB1YmxpYy4KPiBUaG9z
+ZSBnaXZlbiBvbiB0aGUgZ3J1Yi1kZXZlbCBjb3VudHMgb25seS4KPiAKPj4gLS0tCj4+ICAgZ3J1
+Yi1jb3JlL2xpYi9lbnZibGsuYyB8IDIgKy0KPj4gICAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRp
+b24oKyksIDEgZGVsZXRpb24oLSkKPj4KPj4gZGlmZiAtLWdpdCBhL2dydWItY29yZS9saWIvZW52
+YmxrLmMgYi9ncnViLWNvcmUvbGliL2VudmJsay5jCj4+IGluZGV4IDJlNGU3OGIxMy4uZjA4ZGFi
+YWFkIDEwMDY0NAo+PiAtLS0gYS9ncnViLWNvcmUvbGliL2VudmJsay5jCj4+ICsrKyBiL2dydWIt
+Y29yZS9saWIvZW52YmxrLmMKPj4gQEAgLTIzNSw3ICsyMzUsNyBAQCBncnViX2VudmJsa19pdGVy
+YXRlIChncnViX2VudmJsa190IGVudmJsaywKPj4KPj4gICAgIHdoaWxlIChwIDwgcGVuZCkKPj4g
+ICAgICAgewo+PiAtICAgICAgaWYgKCpwICE9ICcjJykKPj4gKyAgICAgIGlmICgqcCAhPSAnIycg
+JiYgKnAgIT0gJ1xuJykKPiAKPiBXaHkgZG8gbm90IGFkZCAnXHInIHRvbz8KPiAKPiBEYW5pZWwK
+Ck9uIHN1Z2dlc3Rpb24gcmVnYXJkaW5nIFJCcywgd2lsbCBrZWVwIGl0IGluIG1pbmQgZ29pbmcg
+Zm9yd2FyZC4KCkkgd2lsbCBhZGQgY2hlY2sgdG8gaWdub3JlICdccicgYW5kIHNlbmQgdjIgc2hv
+cnRseS4KClRoYW5rcyBmb3IgdGhlIHJldmlldy4KCi0tIApTaGVkaQoKX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QK
+R3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZv
+L2dydWItZGV2ZWwK
