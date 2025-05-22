@@ -4,86 +4,79 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 7D207C54E65
-	for <grub-devel@archiver.kernel.org>; Thu, 22 May 2025 03:22:01 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id A30CDC54E65
+	for <grub-devel@archiver.kernel.org>; Thu, 22 May 2025 03:22:09 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uHwUQ-0001BR-5t; Wed, 21 May 2025 23:21:02 -0400
+	id 1uHwVS-00034m-Ah; Wed, 21 May 2025 23:22:06 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1uHwUP-0001Ai-8Z
- for grub-devel@gnu.org; Wed, 21 May 2025 23:21:01 -0400
-Received: from mail-il1-x12d.google.com ([2607:f8b0:4864:20::12d])
+ id 1uHwVQ-0002ui-Ar
+ for grub-devel@gnu.org; Wed, 21 May 2025 23:22:04 -0400
+Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1uHwUN-000168-6m
- for grub-devel@gnu.org; Wed, 21 May 2025 23:21:00 -0400
-Received: by mail-il1-x12d.google.com with SMTP id
- e9e14a558f8ab-3db7b3de375so55827465ab.1
- for <grub-devel@gnu.org>; Wed, 21 May 2025 20:20:58 -0700 (PDT)
+ id 1uHwVM-0001Hg-GR
+ for grub-devel@gnu.org; Wed, 21 May 2025 23:22:03 -0400
+Received: by mail-ej1-x634.google.com with SMTP id
+ a640c23a62f3a-ad52d9be53cso925691166b.2
+ for <grub-devel@gnu.org>; Wed, 21 May 2025 20:21:58 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1747884056; x=1748488856; darn=gnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=7brkkF8E7ymC475HEaELlpgKyC8QfOVWRbpuugkWMY0=;
- b=JdsxhnKsz8KvkHSnLOcZ1sVNWr37GE4fBHfkWfBM5y+bb+w+P1MreqqfhYkI2berNq
- mPZPwSUxc9H/h5oo+ZfcbUYSsqS/AQfawZ8rYNLEq4TSC3uT6qAF34ukOyT4e+W04q03
- Ajf0wFMd7lTrNVfhZocTxqPmps6hJJyMtrMATw6m7uFwXtVV02+Sw4c+eoFYWC3m+qKL
- NuIHP/dei+YmkB9SD9v6dzzC1q7JFtt/mA3Xkq0ysVVBSphPGF1eGex094rOQURpAPX+
- zkOeBM56SoSQxxyNE3+1VImsDhQZIHFdIUdINt5J9B7Osk01OBWcuGhl5ctTkPQxv66s
- cgVg==
+ d=gmail.com; s=20230601; t=1747884116; x=1748488916; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=yOqaIWng2kJfJSbC/C2DveAaI8Y5W5ipBAlnm0fZies=;
+ b=kNwdxeY1zNoShbaiT6ESiGC/1z//TLDthkx8TkTHsi3d5YA8zEeCvhmAnG7oaagoSW
+ 0/sfwO5QekGhuqRIokmw4QuBqO711Eon9pOct7fujzeOI7TtDnxETcAbMHD+pfOOtxGa
+ u/JYVNi9lQoMQamm0IKQjVjlIK6vb0IQW+PmrLx46iUw7KMtCd71ixl4cNCT4Rj3Oh9H
+ s8+LwnzIklqiVnF2LDfIT80dQT8u3VE0zajMxvxQb0a65DbG84gr9DkBAFG+uPgjXCHs
+ Qh6LLAmDM8nesoT80k2qmzzLH6htOi/X4g2PcEj/mrHV5fELbvTu6++ap+SFcoG6NeGL
+ K6Bg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1747884056; x=1748488856;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=7brkkF8E7ymC475HEaELlpgKyC8QfOVWRbpuugkWMY0=;
- b=pCnOdBT0K9k/xk5vL7iFoYlMqIkyZVR1si7hgMcuHNLk6I8gYRaf/poh6gH1BlMzIf
- ua25XJ5J+9Yz3hdh+EBT1Q/BZObVmU1PxtOr9CWctys2YMldtuPmWnqc6x2okYRc+y2D
- tPpl8ycZFwx+c1XDGecgNJLr3fckal0a8a0+Lb+FMv400ZpV8xH/P6yHWxgvEYBoFO3K
- RgWMlmCIa/Y4MBVhFtX/iujBOzx+4UyvoCY8BEpDXYvnn1W9ky8ewKZbNiC1lZTjBdDJ
- PqzGw+oIgSJ5Gue0lCNY6odmHSb/wUODJ0O/aelAcqo0ryFogh40JD5QNu9cnGWJoPrp
- n84w==
-X-Gm-Message-State: AOJu0YxoGV5tFkAfIIKUYsdqS8h6MOGsDRDPxLOW/0n27T0y2AerWMMR
- 9ZlSkQku0efgVGAJlKbpBEY3ReOpEiknhsBSdLGGolMUC/RdfumTDieB7Nqzc/m1
-X-Gm-Gg: ASbGncvKQCyzfJWxXAyRNzibEfI9X4VlEo9DZR1RZRkjnXcSY4q1pShEUJnmyBBWPgf
- F5JUBb4ovMSpSJBkFJDOLdPpOkkTkZjQC52qPDpB4lf/KSnyenqjx9WmrnhsYRx0cQLnjbJSWYc
- lZM4Jun4JACzmKQglrhVNi7+blNGnAZ0ihLXZa3l9/7c0FpubomoctLIbGxyFoIwsgTnXsm39ku
- NnNTIYv0bASDwDio5W4YlPXq/qSxMbOR4OsOYdmcdoe8X1dqCP55Hayj07Lbek2F/sBdF3z9R5V
- HtO2E697aRvJWdBi/F1aZy2mJj2pjcMotsm//AROHVGtmr6YOm9QFr76D3tLD1CTMY8tMVx9SjI
- TmhRDyH3MuR0MuaOTS4U1cO5JCxJ8r3CsB6OLKvmz+CwjxpjqRpw=
-X-Google-Smtp-Source: AGHT+IE0l152H75icgxpXqe9PBWXffbeVTeGLRSxP+0EjwJsErtIIKb0SDhJ73npFzv8DZJlbMjW/w==
-X-Received: by 2002:a05:6e02:160d:b0:3dc:7bc9:5058 with SMTP id
- e9e14a558f8ab-3dc7bc95214mr96329045ab.7.1747884056259; 
- Wed, 21 May 2025 20:20:56 -0700 (PDT)
-Received: from localhost.localdomain
- (204-144-197-247.cgn.imoncommunications.net. [204.144.197.247])
- by smtp.gmail.com with ESMTPSA id
- e9e14a558f8ab-3dc669b21b8sm22303335ab.37.2025.05.21.20.20.54
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 21 May 2025 20:20:55 -0700 (PDT)
-From: Andrew Hamilton <adhamilt@gmail.com>
-To: grub-devel@gnu.org
-Cc: daniel.kiper@oracle.com, phcoder@gmail.com, development@efficientek.com,
- Andrew Hamilton <adhamilt@gmail.com>
-Subject: [PATCH v3 4/5] fs/ntfs: Correct possible infinite loops / hangs
-Date: Wed, 21 May 2025 22:20:40 -0500
-Message-Id: <20250522032041.32043-5-adhamilt@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20250522032041.32043-1-adhamilt@gmail.com>
-References: <20250522032041.32043-1-adhamilt@gmail.com>
+ d=1e100.net; s=20230601; t=1747884116; x=1748488916;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=yOqaIWng2kJfJSbC/C2DveAaI8Y5W5ipBAlnm0fZies=;
+ b=gxUl02geEUl7X8HGPdahYWJ5MizXroKsVtJW48BM9cwr3nHrp0ukCMXhHOVNIE8Jxm
+ qJ7OKHo8XLmR5z+ftEsAMiuvvNQzQBjNs/HWiI0ir3HJTLUsn4TnukeghhnvYBAIxwu3
+ ZPoGy0ZXMXMpDultPVNp/DI5BEC3FVjjc28a9fV6zzIC1FLiYlf+OqlebgiRrHr46qAF
+ mMR6dgrb6jQ3xSy1+PmVhf+s2onoqvqYQ3cLsYwCWHQm/d3K5Fp1y7dHuEOYzIqxxiGV
+ HXqEasByB8R48CbPdOoSJ/FCKPjPJdA5aQTkhyRlF4JBcZ1q4Z6vtT5RKmN4hPEn8SSB
+ 2Phg==
+X-Gm-Message-State: AOJu0YwwAEWWS9rmYkpAsl4xrOZyiZYjHEkl3JVaPFFJkdgrVgmNrulQ
+ 0ZFBfHK+vBoNvQJ6MroWf07P9R50almSL4ZhOZi/xmoVaUnxYizZ88NuG4FEexFikQ+juV3xbbR
+ jmDaYqmzKO4k3KsFg0JvZWwxxEv8835wqrRwL
+X-Gm-Gg: ASbGncvLFl5vIJJo1w8f/rNbQnGAYrJ1hcjje4yFhISjSmXlKu4UB7D0nBDmrnKc0Uf
+ nXrVj53ObYSObmMj9hAYmzTPIDRHjjxu7mT5mib9oIYO0/0luheO1n1ccgs/85bmFIUkynd51jH
+ O/S3dk2mYwZqRhguBUhMT3Eu+JD+v0szaYm3c=
+X-Google-Smtp-Source: AGHT+IEE97QjJX2kQj4LE0QHBonUAe6JvRA1lqunvrCWDbINc9NaHyQaYRE8NXncCAvt4DvgQLHASCZzEe7S/ZGwJSI=
+X-Received: by 2002:a17:906:3491:b0:ad5:40ab:ad38 with SMTP id
+ a640c23a62f3a-ad540abc1d8mr1518147966b.51.1747884115902; Wed, 21 May 2025
+ 20:21:55 -0700 (PDT)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::12d;
- envelope-from=adhamilt@gmail.com; helo=mail-il1-x12d.google.com
+References: <20250520020318.24602-1-adhamilt@gmail.com>
+ <20250520020318.24602-5-adhamilt@gmail.com>
+ <aCyu7s1Ff2Q+GML3@tomti.i.net-space.pl>
+In-Reply-To: <aCyu7s1Ff2Q+GML3@tomti.i.net-space.pl>
+From: Andrew Hamilton <adhamilt@gmail.com>
+Date: Wed, 21 May 2025 22:21:43 -0500
+X-Gm-Features: AX0GCFvTXx_Trigy3nUTTxIZUs2zA8Qfbqj2HWi7Kuik13Qil2wK0eiAWZ6Ihko
+Message-ID: <CA+04=DZv43n--29kCQorB5kiqvJjLieOUwmUMWw4OMk4RfiUFw@mail.gmail.com>
+Subject: Re: [PATCH v2 4/4] fs/ntfs: Correct possible access violations and
+ hangs
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org, phcoder@gmail.com, development@efficientek.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::634;
+ envelope-from=adhamilt@gmail.com; helo=mail-ej1-x634.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -98,84 +91,440 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============5833956529195105731=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-Q29ycmVjdCBzZXZlcmFsIGluZmluaXRlIGxvb3BzIC8gaGFuZ3MgZm91bmQgZHVyaW5nIGZ1enpp
-bmcuClRoZSBpc3N1ZXMgZml4ZWQgaGVyZSBjb3VsZCBvY2N1ciBpZiBjZXJ0YWluIHNwZWNpZmlj
-IG1hbGZvcm1lZCBOVEZTCmZpbGUgc3lzdGVtcyB3ZXJlIHByZXNlbnRlZCB0byBHUlVCLiBDdXJy
-ZW50bHksIEdSVUIgZG9lcyBub3QgYWxsb3cgTlRGUwpmaWxlIHN5c3RlbSBhY2Nlc3Mgd2hlbiBs
-b2NrZG93biBtb2RlIGlzIGVuZm9yY2VkLCBzbyB0aGVzZSBzaG91bGQgYmUgb2YKbWluaW1hbCBp
-bXBhY3QuCgpUaGUgY2hhbmdlcyBtYWRlIGluIHRoaXMgY29tbWl0IGdlbmVyYWxseSBjb3JyZWN0
-IGlzc3VlcyBzdWNoIGFzIGF0dGVtcHRpbmcKdG8gaXRlcmF0ZSB0aHJvdWdoIGEgYnVmZmVyIHVz
-aW5nIGEgbGVuZ3RoIHJlYWQgZnJvbSB0aGUgTlRGUyBmaWxlIHN5c3RlbQp3aXRob3V0IGNvbmZp
-cm1pbmcgdGhlIGxlbmd0aCBpcyBsYXJnZXIgdGhhbiAwLgoKU2lnbmVkLW9mZi1ieTogQW5kcmV3
-IEhhbWlsdG9uIDxhZGhhbWlsdEBnbWFpbC5jb20+Ci0tLQogZ3J1Yi1jb3JlL2ZzL250ZnMuYyB8
-IDMzICsrKysrKysrKysrKysrKysrKysrKysrKysrKysrLS0tLQogMSBmaWxlIGNoYW5nZWQsIDI5
-IGluc2VydGlvbnMoKyksIDQgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2Zz
-L250ZnMuYyBiL2dydWItY29yZS9mcy9udGZzLmMKaW5kZXggNWY3YTFlY2M5Li41YjBhMThmM2Qg
-MTAwNjQ0Ci0tLSBhL2dydWItY29yZS9mcy9udGZzLmMKKysrIGIvZ3J1Yi1jb3JlL2ZzL250ZnMu
-YwpAQCAtNDI4LDcgKzQyOCw3IEBAIGZpbmRfYXR0ciAoc3RydWN0IGdydWJfbnRmc19hdHRyICph
-dCwgZ3J1Yl91aW50OF90IGF0dHIpCiAKICAgICAgIGlmICgqYXQtPmF0dHJfY3VyID09IEdSVUJf
-TlRGU19BVF9BVFRSSUJVVEVfTElTVCkKIAlhdC0+YXR0cl9lbmQgPSBhdC0+YXR0cl9jdXI7Ci0g
-ICAgICBpZiAoKCphdC0+YXR0cl9jdXIgPT0gYXR0cikgfHwgKGF0dHIgPT0gMCkpCisgICAgICBp
-ZiAoKCphdC0+YXR0cl9jdXIgPT0gYXR0cikgfHwgKGF0dHIgPT0gMCkgfHwgKG5zaXplID09IDAp
-KQogCXJldHVybiBhdC0+YXR0cl9jdXI7CiAgICAgICBhdC0+YXR0cl9jdXIgPSBhdC0+YXR0cl9u
-eHQ7CiAgICAgfQpAQCAtNTYzLDYgKzU2Myw3IEBAIGxvY2F0ZV9hdHRyIChzdHJ1Y3QgZ3J1Yl9u
-dGZzX2F0dHIgKmF0LCBzdHJ1Y3QgZ3J1Yl9udGZzX2ZpbGUgKm1mdCwKIAkgICAgIGdydWJfdWlu
-dDhfdCBhdHRyKQogewogICBncnViX3VpbnQ4X3QgKnBhOworICBncnViX3VpbnQ4X3QgKmxhc3Rf
-cGE7CiAKICAgaWYgKGluaXRfYXR0ciAoYXQsIG1mdCkgIT0gR1JVQl9FUlJfTk9ORSkKICAgICBy
-ZXR1cm4gTlVMTDsKQEAgLTU3MiwxMyArNTczLDE2IEBAIGxvY2F0ZV9hdHRyIChzdHJ1Y3QgZ3J1
-Yl9udGZzX2F0dHIgKmF0LCBzdHJ1Y3QgZ3J1Yl9udGZzX2ZpbGUgKm1mdCwKICAgICByZXR1cm4g
-TlVMTDsKICAgaWYgKChhdC0+ZmxhZ3MgJiBHUlVCX05URlNfQUZfQUxTVCkgPT0gMCkKICAgICB7
-CisgICAgICAvKiBVc2VkIHRvIG1ha2Ugc3VyZSB3ZSdyZSBub3Qgc3R1Y2sgaW4gYSBsb29wLiAq
-LworICAgICAgbGFzdF9wYSA9IE5VTEw7CiAgICAgICB3aGlsZSAoMSkKIAl7CiAJICBwYSA9IGZp
-bmRfYXR0ciAoYXQsIGF0dHIpOwotCSAgaWYgKHBhID09IE5VTEwpCisJICBpZiAocGEgPT0gTlVM
-TCB8fCBwYSA9PSBsYXN0X3BhKQogCSAgICBicmVhazsKIAkgIGlmIChhdC0+ZmxhZ3MgJiBHUlVC
-X05URlNfQUZfQUxTVCkKIAkgICAgcmV0dXJuIHBhOworCSAgbGFzdF9wYSA9IHBhOwogCX0KICAg
-ICAgIGdydWJfZXJybm8gPSBHUlVCX0VSUl9OT05FOwogICAgICAgZnJlZV9hdHRyIChhdCk7CkBA
-IC05MDgsNiArOTEyLDcgQEAgbGlzdF9maWxlIChzdHJ1Y3QgZ3J1Yl9udGZzX2ZpbGUgKmRpcm8s
-IGdydWJfdWludDhfdCAqcG9zLCBncnViX3VpbnQ4X3QgKmVuZF9wb3MKIHsKICAgZ3J1Yl91aW50
-OF90ICpucDsKICAgaW50IG5zOworICBncnViX3VpbnQxNl90IHBvc19pbmNyOwogCiAgIHdoaWxl
-ICgxKQogICAgIHsKQEAgLTk3MCw3ICs5NzUsMTIgQEAgbGlzdF9maWxlIChzdHJ1Y3QgZ3J1Yl9u
-dGZzX2ZpbGUgKmRpcm8sIGdydWJfdWludDhfdCAqcG9zLCBncnViX3VpbnQ4X3QgKmVuZF9wb3MK
-IAogCSAgZ3J1Yl9mcmVlICh1c3RyKTsKIAl9Ci0gICAgICBwb3MgKz0gdTE2YXQgKHBvcywgOCk7
-CisJcG9zX2luY3IgPSB1MTZhdCAocG9zLCA4KTsKKwlpZiAocG9zX2luY3IgPiAwKQorCSAgcG9z
-ICs9IHBvc19pbmNyOworCWVsc2UKKwkgIHJldHVybiAwOworCiAgICAgfQogICByZXR1cm4gMDsK
-IH0KQEAgLTEwODEsNiArMTA5MSw4IEBAIGdydWJfbnRmc19pdGVyYXRlX2RpciAoZ3J1Yl9mc2hl
-bHBfbm9kZV90IGRpciwKICAgaW50IHJldCA9IDA7CiAgIGdydWJfc2l6ZV90IGJpdG1hcF9sZW47
-CiAgIHN0cnVjdCBncnViX250ZnNfZmlsZSAqbWZ0OworICAvKiBVc2VkIHRvIG1ha2Ugc3VyZSB3
-ZSdyZSBub3Qgc3R1Y2sgaW4gYSBsb29wLiAqLworICBncnViX3VpbnQ4X3QgKmxhc3RfcG9zID0g
-TlVMTDsKICAgZ3J1Yl91aW50MzJfdCB0bXBfbGVuOwogCiAgIG1mdCA9IChzdHJ1Y3QgZ3J1Yl9u
-dGZzX2ZpbGUgKikgZGlyOwpAQCAtMTEwMSwxMSArMTExMywxMiBAQCBncnViX250ZnNfaXRlcmF0
-ZV9kaXIgKGdydWJfZnNoZWxwX25vZGVfdCBkaXIsCiAgIHdoaWxlICgxKQogICAgIHsKICAgICAg
-IGN1cl9wb3MgPSBmaW5kX2F0dHIgKGF0LCBHUlVCX05URlNfQVRfSU5ERVhfUk9PVCk7Ci0gICAg
-ICBpZiAoY3VyX3BvcyA9PSBOVUxMKQorICAgICAgaWYgKGN1cl9wb3MgPT0gTlVMTCB8fCBjdXJf
-cG9zID09IGxhc3RfcG9zKQogCXsKIAkgIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9GUywgIm5v
-ICRJTkRFWF9ST09UIik7CiAJICBnb3RvIGRvbmU7CiAJfQorICAgICAgbGFzdF9wb3MgPSBjdXJf
-cG9zOwogCiAgICAgICAvKiBSZXNpZGVudCwgTmFtZWxlbj00LCBPZmZzZXQ9MHgxOCwgRmxhZ3M9
-MHgwMCwgTmFtZT0iJEkzMCIgKi8KICAgICAgIGlmICgodTMyYXQgKGN1cl9wb3MsIDgpICE9IDB4
-MTgwNDAwKSB8fApAQCAtMTEzMywxMCArMTE0NiwxOCBAQCBncnViX250ZnNfaXRlcmF0ZV9kaXIg
-KGdydWJfZnNoZWxwX25vZGVfdCBkaXIsCiAgIC8qIE5vIG5lZWQgdG8gY2hlY2sgZXJyb3JzIGhl
-cmUsIGFzIGl0IHdpbGwgYWxyZWFkeSBiZSBmaW5lICovCiAgIGluaXRfYXR0ciAoYXQsIG1mdCk7
-CiAKKyAgbGFzdF9wb3MgPSBOVUxMOwogICB3aGlsZSAoKGN1cl9wb3MgPSBmaW5kX2F0dHIgKGF0
-LCBHUlVCX05URlNfQVRfQklUTUFQKSkgIT0gTlVMTCkKICAgICB7CiAgICAgICBpbnQgb2ZzOwog
-CisgICAgICBpZiAoY3VyX3BvcyA9PSBsYXN0X3BvcykKKyAgICAgIHsKKyAgICAgICAgZ3J1Yl9l
-cnJvciAoR1JVQl9FUlJfQkFEX0ZTLCAiYml0bWFwIGF0dHJpYnV0ZSBsb29wIik7CisgICAgICAg
-IGdvdG8gZG9uZTsKKyAgICAgIH0KKyAgICAgIGxhc3RfcG9zID0gY3VyX3BvczsKKwogICAgICAg
-b2ZzID0gY3VyX3Bvc1sweEFdOwogICAgICAgLyogTmFtZWxlbj00LCBOYW1lPSIkSTMwIiAqLwog
-ICAgICAgaWYgKChjdXJfcG9zWzldID09IDQpICYmCkBAIC0xMjAxLDYgKzEyMjIsNyBAQCBncnVi
-X250ZnNfaXRlcmF0ZV9kaXIgKGdydWJfZnNoZWxwX25vZGVfdCBkaXIsCiAgICAgfQogCiAgIGZy
-ZWVfYXR0ciAoYXQpOworICBsYXN0X3BvcyA9IE5VTEw7CiAgIGN1cl9wb3MgPSBsb2NhdGVfYXR0
-ciAoYXQsIG1mdCwgR1JVQl9OVEZTX0FUX0lOREVYX0FMTE9DQVRJT04pOwogICB3aGlsZSAoY3Vy
-X3BvcyAhPSBOVUxMKQogICAgIHsKQEAgLTEyMTAsNiArMTIzMiw5IEBAIGdydWJfbnRmc19pdGVy
-YXRlX2RpciAoZ3J1Yl9mc2hlbHBfbm9kZV90IGRpciwKIAkgICh1MzJhdCAoY3VyX3BvcywgMHg0
-NCkgPT0gMHgzMDAwMzMpKQogCWJyZWFrOwogICAgICAgY3VyX3BvcyA9IGZpbmRfYXR0ciAoYXQs
-IEdSVUJfTlRGU19BVF9JTkRFWF9BTExPQ0FUSU9OKTsKKyAgICAgIGlmIChjdXJfcG9zID09IGxh
-c3RfcG9zKQorICAgICAgICBicmVhazsKKyAgICAgIGxhc3RfcG9zID0gY3VyX3BvczsKICAgICB9
-CiAKICAgaWYgKCghY3VyX3BvcykgJiYgKGJpdG1hcCkpCi0tIAoyLjM5LjUKCgpfX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcg
-bGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlz
-dGluZm8vZ3J1Yi1kZXZlbAo=
+--===============5833956529195105731==
+Content-Type: multipart/alternative; boundary="000000000000d643cc0635b0fb1a"
+
+--000000000000d643cc0635b0fb1a
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+I've sent out a v3 just now with fixes for these.
+
+Thanks,
+Andrew
+
+On Tue, May 20, 2025 at 11:34=E2=80=AFAM Daniel Kiper <daniel.kiper@oracle.=
+com>
+wrote:
+
+> I think you should change the order of this patch and patch #3.
+>
+> On Mon, May 19, 2025 at 09:03:18PM -0500, Andrew Hamilton wrote:
+> > Correct several memory access violations and hangs found during fuzzing=
+.
+> > The issues fixed here could occur if certain specific malformed NTFS
+> > file systems were presented to GRUB. Currently, GRUB does not allow NTF=
+S
+> > file system access when lockdown mode is enforced, so these should be o=
+f
+> > minimal impact.
+> >
+> > The changes made in this commit generally correct issues where pointers
+> > into data buffers were being calculated using lengths read from the
+> > NTFS file system without sufficient bounds / sanity checking; attemptin=
+g
+> > to iterate through a buffer using a length read from the NTFS file syst=
+em
+> > without confirming the length is larger than 0 (possible hang / infinit=
+e
+> > loop); or attempting to access elements of a structure to free them, wh=
+en
+> > the structure pointer is null.
+>
+> s/null/NULL/
+>
+> Is it possible to group the changes logically and put them in
+> separate patches? The leftovers can be put into one last patch.
+>
+> > Signed-off-by: Andrew Hamilton <adhamilt@gmail.com>
+> > ---
+> >  grub-core/fs/ntfs.c | 95 ++++++++++++++++++++++++++++++++++++++-------
+> >  1 file changed, 80 insertions(+), 15 deletions(-)
+> >
+> > diff --git a/grub-core/fs/ntfs.c b/grub-core/fs/ntfs.c
+> > index 0d087acd8..45fff2400 100644
+> > --- a/grub-core/fs/ntfs.c
+> > +++ b/grub-core/fs/ntfs.c
+> > @@ -246,6 +246,7 @@ fixup (grub_uint8_t *buf, grub_size_t len, const
+> grub_uint8_t *magic)
+> >    grub_uint16_t ss;
+> >    grub_uint8_t *pu;
+> >    grub_uint16_t us;
+> > +  grub_uint16_t pu_offset;
+> >
+> >    COMPILE_TIME_ASSERT ((1 << GRUB_NTFS_BLK_SHR) =3D=3D
+> GRUB_DISK_SECTOR_SIZE);
+> >
+> > @@ -255,7 +256,10 @@ fixup (grub_uint8_t *buf, grub_size_t len, const
+> grub_uint8_t *magic)
+> >    ss =3D u16at (buf, 6) - 1;
+> >    if (ss !=3D len)
+> >      return grub_error (GRUB_ERR_BAD_FS, "size not match");
+> > -  pu =3D buf + u16at (buf, 4);
+> > +  pu_offset =3D u16at (buf, 4);
+> > +  if (pu_offset >=3D (len * GRUB_DISK_SECTOR_SIZE - (2 * ss)))
+> > +    return grub_error (GRUB_ERR_BAD_FS, "pu offset size incorrect");
+> > +  pu =3D buf + pu_offset;
+> >    us =3D u16at (pu, 0);
+> >    buf -=3D 2;
+> >    while (ss > 0)
+> > @@ -373,6 +377,7 @@ find_attr (struct grub_ntfs_attr *at, grub_uint8_t
+> attr)
+> >
+> >             new_pos =3D &at->emft_buf[first_attr_off (at->emft_buf)];
+> >             end =3D &at->emft_buf[emft_buf_size];
+> > +           at->end =3D end;
+> >
+> >             while (new_pos && *new_pos !=3D 0xFF)
+> >               {
+> > @@ -395,7 +400,8 @@ find_attr (struct grub_ntfs_attr *at, grub_uint8_t
+> attr)
+> >      }
+> >    at->attr_cur =3D at->attr_nxt;
+> >    mft_end =3D at->mft->buf + (at->mft->data->mft_size <<
+> GRUB_NTFS_BLK_SHR);
+> > -  while (at->attr_cur >=3D at->mft->buf && at->attr_cur < mft_end &&
+> *at->attr_cur !=3D 0xFF)
+> > +  while (at->attr_cur >=3D at->mft->buf && at->attr_cur < (mft_end - 4=
+)
+> > +         && *at->attr_cur !=3D 0xFF)
+> >      {
+> >        /* We can't use validate_attribute here because this logic
+> >         * seems to be used for both parsing through attributes
+> > @@ -412,7 +418,7 @@ find_attr (struct grub_ntfs_attr *at, grub_uint8_t
+> attr)
+> >
+> >        if (*at->attr_cur =3D=3D GRUB_NTFS_AT_ATTRIBUTE_LIST)
+> >       at->attr_end =3D at->attr_cur;
+> > -      if ((*at->attr_cur =3D=3D attr) || (attr =3D=3D 0))
+> > +      if ((*at->attr_cur =3D=3D attr) || (attr =3D=3D 0) || (nsize =3D=
+=3D 0))
+> >       return at->attr_cur;
+> >        at->attr_cur =3D at->attr_nxt;
+> >      }
+> > @@ -442,13 +448,23 @@ find_attr (struct grub_ntfs_attr *at, grub_uint8_=
+t
+> attr)
+> >             return NULL;
+> >           }
+> >         at->attr_nxt =3D at->edat_buf;
+> > -       at->attr_end =3D at->edat_buf + u32at (pa, 0x30);
+> > +       grub_uint32_t edat_offset =3D u32at (pa, 0x30);
+> > +       if (edat_offset >=3D n) {
+> > +         grub_error (GRUB_ERR_BAD_FS, "edat offset is out of bounds");
+> > +         return NULL;
+> > +       }
+> > +       at->attr_end =3D at->edat_buf + edat_offset;
+> >         pa_end =3D at->edat_buf + n;
+> >       }
+> >        else
+> >       {
+> >         at->attr_nxt =3D at->attr_end + res_attr_data_off (pa);
+> > -       at->attr_end =3D at->attr_end + u32at (pa, 4);
+> > +       grub_uint32_t edat_offset =3D u32at (pa, 4);
+> > +       if ((at->attr_end + edat_offset) >=3D (at->end)) {
+> > +         grub_error (GRUB_ERR_BAD_FS, "edat offset is out of bounds");
+> > +         return NULL;
+> > +       }
+> > +       at->attr_end =3D at->attr_end + edat_offset;
+> >         pa_end =3D at->mft->buf + (at->mft->data->mft_size <<
+> GRUB_NTFS_BLK_SHR);
+> >       }
+> >        at->flags |=3D GRUB_NTFS_AF_ALST;
+> > @@ -470,7 +486,7 @@ find_attr (struct grub_ntfs_attr *at, grub_uint8_t
+> attr)
+> >           at->attr_nxt =3D NULL;
+> >       }
+> >
+> > -      if (at->attr_nxt >=3D at->attr_end || at->attr_nxt =3D=3D NULL)
+> > +      if ((at->attr_nxt + GRUB_NTFS_ATTRIBUTE_HEADER_SIZE) >=3D
+> at->attr_end || at->attr_nxt =3D=3D NULL)
+> >       return NULL;
+> >
+> >        if ((at->flags & GRUB_NTFS_AF_MMFT) && (attr =3D=3D
+> GRUB_NTFS_AT_DATA))
+> > @@ -537,13 +553,16 @@ locate_attr (struct grub_ntfs_attr *at, struct
+> grub_ntfs_file *mft,
+> >      return NULL;
+> >    if ((at->flags & GRUB_NTFS_AF_ALST) =3D=3D 0)
+> >      {
+> > +      /* Used to make sure we're not stuck in a loop. */
+> > +      grub_uint8_t *last_pa =3D NULL;
+>
+> Missing empty line...
+>
+> >        while (1)
+> >       {
+> >         pa =3D find_attr (at, attr);
+> > -       if (pa =3D=3D NULL)
+> > +       if (pa =3D=3D NULL || pa =3D=3D last_pa)
+> >           break;
+> >         if (at->flags & GRUB_NTFS_AF_ALST)
+> >           return pa;
+> > +       last_pa =3D pa;
+> >       }
+> >        grub_errno =3D GRUB_ERR_NONE;
+> >        free_attr (at);
+> > @@ -639,6 +658,7 @@ read_data (struct grub_ntfs_attr *at, grub_uint8_t
+> *pa, grub_uint8_t *dest,
+> >          grub_disk_read_hook_t read_hook, void *read_hook_data)
+> >  {
+> >    struct grub_ntfs_rlst cc, *ctx;
+> > +  grub_uint8_t *end_ptr =3D (pa + len);
+> >
+> >    if (len =3D=3D 0)
+> >      return 0;
+> > @@ -671,7 +691,13 @@ read_data (struct grub_ntfs_attr *at, grub_uint8_t
+> *pa, grub_uint8_t *dest,
+> >        return 0;
+> >      }
+> >
+> > -  ctx->cur_run =3D pa + u16at (pa, 0x20);
+> > +  grub_uint16_t run_offset =3D u16at (pa, 0x20);
+>
+> Please move variable definition to proper place...
+>
+> Daniel
+>
+
+--000000000000d643cc0635b0fb1a
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">I&#39;ve sent out a v3 just now with fixes for these.<div>=
+<br></div><div>Thanks,</div><div>Andrew</div></div><br><div class=3D"gmail_=
+quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Tue, =
+May 20, 2025 at 11:34=E2=80=AFAM Daniel Kiper &lt;<a href=3D"mailto:daniel.=
+kiper@oracle.com">daniel.kiper@oracle.com</a>&gt; wrote:<br></div><blockquo=
+te class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px =
+solid rgb(204,204,204);padding-left:1ex">I think you should change the orde=
+r of this patch and patch #3.<br>
+<br>
+On Mon, May 19, 2025 at 09:03:18PM -0500, Andrew Hamilton wrote:<br>
+&gt; Correct several memory access violations and hangs found during fuzzin=
+g.<br>
+&gt; The issues fixed here could occur if certain specific malformed NTFS<b=
+r>
+&gt; file systems were presented to GRUB. Currently, GRUB does not allow NT=
+FS<br>
+&gt; file system access when lockdown mode is enforced, so these should be =
+of<br>
+&gt; minimal impact.<br>
+&gt;<br>
+&gt; The changes made in this commit generally correct issues where pointer=
+s<br>
+&gt; into data buffers were being calculated using lengths read from the<br=
+>
+&gt; NTFS file system without sufficient bounds / sanity checking; attempti=
+ng<br>
+&gt; to iterate through a buffer using a length read from the NTFS file sys=
+tem<br>
+&gt; without confirming the length is larger than 0 (possible hang / infini=
+te<br>
+&gt; loop); or attempting to access elements of a structure to free them, w=
+hen<br>
+&gt; the structure pointer is null.<br>
+<br>
+s/null/NULL/<br>
+<br>
+Is it possible to group the changes logically and put them in<br>
+separate patches? The leftovers can be put into one last patch.<br>
+<br>
+&gt; Signed-off-by: Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmail.co=
+m" target=3D"_blank">adhamilt@gmail.com</a>&gt;<br>
+&gt; ---<br>
+&gt;=C2=A0 grub-core/fs/ntfs.c | 95 ++++++++++++++++++++++++++++++++++++++-=
+------<br>
+&gt;=C2=A0 1 file changed, 80 insertions(+), 15 deletions(-)<br>
+&gt;<br>
+&gt; diff --git a/grub-core/fs/ntfs.c b/grub-core/fs/ntfs.c<br>
+&gt; index 0d087acd8..45fff2400 100644<br>
+&gt; --- a/grub-core/fs/ntfs.c<br>
+&gt; +++ b/grub-core/fs/ntfs.c<br>
+&gt; @@ -246,6 +246,7 @@ fixup (grub_uint8_t *buf, grub_size_t len, const g=
+rub_uint8_t *magic)<br>
+&gt;=C2=A0 =C2=A0 grub_uint16_t ss;<br>
+&gt;=C2=A0 =C2=A0 grub_uint8_t *pu;<br>
+&gt;=C2=A0 =C2=A0 grub_uint16_t us;<br>
+&gt; +=C2=A0 grub_uint16_t pu_offset;<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 COMPILE_TIME_ASSERT ((1 &lt;&lt; GRUB_NTFS_BLK_SHR) =3D=
+=3D GRUB_DISK_SECTOR_SIZE);<br>
+&gt;<br>
+&gt; @@ -255,7 +256,10 @@ fixup (grub_uint8_t *buf, grub_size_t len, const =
+grub_uint8_t *magic)<br>
+&gt;=C2=A0 =C2=A0 ss =3D u16at (buf, 6) - 1;<br>
+&gt;=C2=A0 =C2=A0 if (ss !=3D len)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 return grub_error (GRUB_ERR_BAD_FS, &quot;size not=
+ match&quot;);<br>
+&gt; -=C2=A0 pu =3D buf + u16at (buf, 4);<br>
+&gt; +=C2=A0 pu_offset =3D u16at (buf, 4);<br>
+&gt; +=C2=A0 if (pu_offset &gt;=3D (len * GRUB_DISK_SECTOR_SIZE - (2 * ss))=
+)<br>
+&gt; +=C2=A0 =C2=A0 return grub_error (GRUB_ERR_BAD_FS, &quot;pu offset siz=
+e incorrect&quot;);<br>
+&gt; +=C2=A0 pu =3D buf + pu_offset;<br>
+&gt;=C2=A0 =C2=A0 us =3D u16at (pu, 0);<br>
+&gt;=C2=A0 =C2=A0 buf -=3D 2;<br>
+&gt;=C2=A0 =C2=A0 while (ss &gt; 0)<br>
+&gt; @@ -373,6 +377,7 @@ find_attr (struct grub_ntfs_attr *at, grub_uint8_t=
+ attr)<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0new_pos =3D &amp;at-&gt=
+;emft_buf[first_attr_off (at-&gt;emft_buf)];<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0end =3D &amp;at-&gt;emf=
+t_buf[emft_buf_size];<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0at-&gt;end =3D end;<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0while (new_pos &amp;&am=
+p; *new_pos !=3D 0xFF)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
+&gt; @@ -395,7 +400,8 @@ find_attr (struct grub_ntfs_attr *at, grub_uint8_t=
+ attr)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 }<br>
+&gt;=C2=A0 =C2=A0 at-&gt;attr_cur =3D at-&gt;attr_nxt;<br>
+&gt;=C2=A0 =C2=A0 mft_end =3D at-&gt;mft-&gt;buf + (at-&gt;mft-&gt;data-&gt=
+;mft_size &lt;&lt; GRUB_NTFS_BLK_SHR);<br>
+&gt; -=C2=A0 while (at-&gt;attr_cur &gt;=3D at-&gt;mft-&gt;buf &amp;&amp; a=
+t-&gt;attr_cur &lt; mft_end &amp;&amp; *at-&gt;attr_cur !=3D 0xFF)<br>
+&gt; +=C2=A0 while (at-&gt;attr_cur &gt;=3D at-&gt;mft-&gt;buf &amp;&amp; a=
+t-&gt;attr_cur &lt; (mft_end - 4)<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;&amp; *at-&gt;attr_cur !=3D 0x=
+FF)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 {<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* We can&#39;t use validate_attribute here=
+ because this logic<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* seems to be used for both parsing t=
+hrough attributes<br>
+&gt; @@ -412,7 +418,7 @@ find_attr (struct grub_ntfs_attr *at, grub_uint8_t=
+ attr)<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (*at-&gt;attr_cur =3D=3D GRUB_NTFS_AT_AT=
+TRIBUTE_LIST)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0at-&gt;attr_end =3D at-&gt;attr_cur;<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 if ((*at-&gt;attr_cur =3D=3D attr) || (attr =3D=
+=3D 0))<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 if ((*at-&gt;attr_cur =3D=3D attr) || (attr =3D=
+=3D 0) || (nsize =3D=3D 0))<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0return at-&gt;attr_cur;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 at-&gt;attr_cur =3D at-&gt;attr_nxt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 }<br>
+&gt; @@ -442,13 +448,23 @@ find_attr (struct grub_ntfs_attr *at, grub_uint8=
+_t attr)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return NULL;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0at-&gt;attr_nxt =3D at-&gt;edat_buf;<=
+br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0at-&gt;attr_end =3D at-&gt;edat_buf + u32a=
+t (pa, 0x30);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_uint32_t edat_offset =3D u32at (pa, 0=
+x30);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (edat_offset &gt;=3D n) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_error (GRUB_ERR_BAD_FS, &quot;=
+edat offset is out of bounds&quot;);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return NULL;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0at-&gt;attr_end =3D at-&gt;edat_buf + edat=
+_offset;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0pa_end =3D at-&gt;edat_buf + n;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0at-&gt;attr_nxt =3D at-&gt;attr_end +=
+ res_attr_data_off (pa);<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0at-&gt;attr_end =3D at-&gt;attr_end + u32a=
+t (pa, 4);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_uint32_t edat_offset =3D u32at (pa, 4=
+);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0if ((at-&gt;attr_end + edat_offset) &gt;=
+=3D (at-&gt;end)) {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_error (GRUB_ERR_BAD_FS, &quot;=
+edat offset is out of bounds&quot;);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return NULL;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0at-&gt;attr_end =3D at-&gt;attr_end + edat=
+_offset;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0pa_end =3D at-&gt;mft-&gt;buf + (at-&=
+gt;mft-&gt;data-&gt;mft_size &lt;&lt; GRUB_NTFS_BLK_SHR);<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 at-&gt;flags |=3D GRUB_NTFS_AF_ALST;<br>
+&gt; @@ -470,7 +486,7 @@ find_attr (struct grub_ntfs_attr *at, grub_uint8_t=
+ attr)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0at-&gt;attr_nxt =3D NULL;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt;<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 if (at-&gt;attr_nxt &gt;=3D at-&gt;attr_end || a=
+t-&gt;attr_nxt =3D=3D NULL)<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 if ((at-&gt;attr_nxt + GRUB_NTFS_ATTRIBUTE_HEADE=
+R_SIZE) &gt;=3D at-&gt;attr_end || at-&gt;attr_nxt =3D=3D NULL)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0return NULL;<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 if ((at-&gt;flags &amp; GRUB_NTFS_AF_MMFT) =
+&amp;&amp; (attr =3D=3D GRUB_NTFS_AT_DATA))<br>
+&gt; @@ -537,13 +553,16 @@ locate_attr (struct grub_ntfs_attr *at, struct g=
+rub_ntfs_file *mft,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 return NULL;<br>
+&gt;=C2=A0 =C2=A0 if ((at-&gt;flags &amp; GRUB_NTFS_AF_ALST) =3D=3D 0)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 /* Used to make sure we&#39;re not stuck in a lo=
+op. */<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 grub_uint8_t *last_pa =3D NULL;<br>
+<br>
+Missing empty line...<br>
+<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 while (1)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0pa =3D find_attr (at, attr);<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0if (pa =3D=3D NULL)<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (pa =3D=3D NULL || pa =3D=3D last_pa)<b=
+r>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0break;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (at-&gt;flags &amp; GRUB_NTFS_AF_A=
+LST)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return pa;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0last_pa =3D pa;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_errno =3D GRUB_ERR_NONE;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 free_attr (at);<br>
+&gt; @@ -639,6 +658,7 @@ read_data (struct grub_ntfs_attr *at, grub_uint8_t=
+ *pa, grub_uint8_t *dest,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_disk_read_hook_t read_hook, voi=
+d *read_hook_data)<br>
+&gt;=C2=A0 {<br>
+&gt;=C2=A0 =C2=A0 struct grub_ntfs_rlst cc, *ctx;<br>
+&gt; +=C2=A0 grub_uint8_t *end_ptr =3D (pa + len);<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 if (len =3D=3D 0)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 return 0;<br>
+&gt; @@ -671,7 +691,13 @@ read_data (struct grub_ntfs_attr *at, grub_uint8_=
+t *pa, grub_uint8_t *dest,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 return 0;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 }<br>
+&gt;<br>
+&gt; -=C2=A0 ctx-&gt;cur_run =3D pa + u16at (pa, 0x20);<br>
+&gt; +=C2=A0 grub_uint16_t run_offset =3D u16at (pa, 0x20);<br>
+<br>
+Please move variable definition to proper place...<br>
+<br>
+Daniel<br>
+</blockquote></div>
+
+--000000000000d643cc0635b0fb1a--
+
+
+--===============5833956529195105731==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============5833956529195105731==--
+
