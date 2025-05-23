@@ -4,77 +4,87 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 77267C3DA6D
-	for <grub-devel@archiver.kernel.org>; Fri, 23 May 2025 12:24:33 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id AEDC2C54ED0
+	for <grub-devel@archiver.kernel.org>; Fri, 23 May 2025 16:53:29 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uIRRK-00017P-TN; Fri, 23 May 2025 08:23:54 -0400
+	id 1uIVdr-0007Tv-Bj; Fri, 23 May 2025 12:53:07 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1uIRRH-00016j-LP
- for grub-devel@gnu.org; Fri, 23 May 2025 08:23:51 -0400
-Received: from mail-ed1-x52c.google.com ([2a00:1450:4864:20::52c])
+ (Exim 4.90_1) (envelope-from <yesshedi@gmail.com>)
+ id 1uIVdp-0007Tl-KP
+ for grub-devel@gnu.org; Fri, 23 May 2025 12:53:05 -0400
+Received: from mail-pg1-x52f.google.com ([2607:f8b0:4864:20::52f])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1uIRRD-0001Jh-Rz
- for grub-devel@gnu.org; Fri, 23 May 2025 08:23:51 -0400
-Received: by mail-ed1-x52c.google.com with SMTP id
- 4fb4d7f45d1cf-601956fa3beso10846731a12.0
- for <grub-devel@gnu.org>; Fri, 23 May 2025 05:23:45 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <yesshedi@gmail.com>)
+ id 1uIVdo-0001F6-3R
+ for grub-devel@gnu.org; Fri, 23 May 2025 12:53:05 -0400
+Received: by mail-pg1-x52f.google.com with SMTP id
+ 41be03b00d2f7-af908bb32fdso118266a12.1
+ for <grub-devel@gnu.org>; Fri, 23 May 2025 09:53:03 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1748003023; x=1748607823; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=Bq2Q2h3hPcrtgN1R6BkbqPfRuz3fFC7531K/UyWF4iE=;
- b=d2Z4dMi9pxCwbSY8lkxSy32yhFAbrubFpUJMdzzeJ5Xtj7h91Nj8EeKcPTmjXZ5X5I
- qhb05HP+O1jGTzxEkJo1KJwftrno3grXEod66P3YG9ECpq9wLE5kGozk8PJcwQl8HN66
- 5InYFouxmWkG5VwIb5UnCXO6rGOE1hIKN1n9Es005yHGUSt7VIwH0KAmCMNPNOPsyQgn
- ezVfLfLWDlIUjwLGryIgqtre2itP7mfLBQpbN1dTOb7uaSanc9PuO+ZGrKt2Ml7cscl1
- HFLys/aEJ7aVmE3JUI0wzts79Xy519LyC3qwSutuKkMUUa4UagN0uxrZv4QenGsbUNns
- Bsjw==
+ d=gmail.com; s=20230601; t=1748019182; x=1748623982; darn=gnu.org;
+ h=content-transfer-encoding:in-reply-to:from:content-language
+ :references:cc:to:subject:user-agent:mime-version:date:message-id
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=XFrFm3J21bux8sRXH47OwL3PkeIWaqyJHvKkYsxTAJ4=;
+ b=nJ3E27IKCwhK7MLZKGCnXbxxvU7+SelwSJB43Ot9HRAyRWSYsxFt/BEAG9gSiVgpqC
+ pHV+nac4A6qjXj6jnoPp7FuPxE27n5XbyRfzw/FO5zSrsmfpTpO6uAsc2ftZfin4+JeW
+ Wphmr/QXqGleETC9cZ250cFYJ9hsAbXDfa38vTGn/2KWiJHVBCdeBQ+l1cq02K4iCu18
+ xHf0GJqfwIKEo6kOCdTYOMVIjCkORrys/W10qWI3AfgUnXX9kNTGvBYb+LNmVQPDnX4n
+ +/HJZ44QbIUAM22kS4bTGa5FLRnI3tLFHYymH3isPWgbKifmHMUdr3CILl7/EIav3gc5
+ cBfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1748003023; x=1748607823;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=Bq2Q2h3hPcrtgN1R6BkbqPfRuz3fFC7531K/UyWF4iE=;
- b=sC9S7w1KfixyfnCmh7VnC05DNuw22bJT0eLCIKDQZWZZVtuq+s2WngBhuJVnHAYOmF
- np1biA8XYpdvFCH8Nvdbbyoq6vAxADbAkTZKAj/V4b3XrpLvq4RpBf4cmw8WkwrE1qVQ
- 2d4ldRejFcgXr5Qc3v23AHqv/3Hwy+Ltch6yWGzSrs9UlE99FrEWUp+28i1JQbfJnT85
- 2PLBS8gKiA/7tc8tsLRUgYhWfkUZbaKTzMgvSrZ/n+4YBqU/BwwB1gVwlg0CSv1025/a
- 0200vn/1iUwF3wsAxhpRyJTlcdhHsBOduw9KGhIdTaxpAjD7UYtYGCePgHgcLP5eHiG9
- MwrQ==
-X-Gm-Message-State: AOJu0YxoQrZnKGy6ZIqnHlszF171aEn6gGpcRKdFnzsiVh5hLHMMU0DN
- oeKrBa7GHrsrP3CEIFHWmkWvcskfhGYgZufyFh/hnVgvyMww9LMXPcL5VTCe+ahli3Ut2cV3Puc
- hSD6VX+cxT/4ddm1eYmcFbTFyd9lBBw1piw==
-X-Gm-Gg: ASbGncvWUwvm+mcFAEsdxV57U4UYBUuDaKuUczS6DTpp0RSCoslXw9PCj67gK62lqMQ
- lAKeXDdV3JTjYVYuewIaXYpgPG97uVYWJZ9vUYbB4eDfxoaf7zNP7TcH/H3UYo90bjHve4k2RO7
- VaDhNjcxLnGJlNCiGCfARYPHzl6Dr36/1w0ZQ=
-X-Google-Smtp-Source: AGHT+IFcfdrEppoxYjHxyu+ZqwhKdEDWKIuSuYIg3MzNJ+a/xu1a8ZibMwtNpfRPdTzbii9ebIKG3BS0swxEbfCVlrs=
-X-Received: by 2002:a17:906:f204:b0:ad5:2e64:983e with SMTP id
- a640c23a62f3a-ad52e649f1dmr2204134666b.10.1748003023270; Fri, 23 May 2025
- 05:23:43 -0700 (PDT)
+ d=1e100.net; s=20230601; t=1748019182; x=1748623982;
+ h=content-transfer-encoding:in-reply-to:from:content-language
+ :references:cc:to:subject:user-agent:mime-version:date:message-id
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=XFrFm3J21bux8sRXH47OwL3PkeIWaqyJHvKkYsxTAJ4=;
+ b=UpHrkgSRqSahU7eXIiDF5O+uqP/7EaskZ/NySbHgCkFvePenlCfD/vnKOsFOUd5gQQ
+ PRAkDp0941+esq45h9oXD+DfYki2nqBNnkTOHNrCeQnbOE8UMTVGxqbJFtyJbCO6vqWJ
+ gKPEZagYAzyfJUXxjHFMycBsiZAJJKJ8Tk+nIrd+Mau01OQ026D9PHUUnLW6lvFnIxvm
+ gFoJHC69L4UEWooIxdCvcaOALSKFzJlRgQnNfqadCXaptz6fA10aQQwEnR733zKg/JCP
+ WZsBjZxdXAFnQalUGcrxi3Fr2oE0WvYGX+a/SFGFg0yq2XhJ+wM5nQjv1nhrowQ41sXK
+ NyWw==
+X-Gm-Message-State: AOJu0YzY+iA4mxGJM1ouUGyLDKebinuwUjJb8frB5ti/Mlp9xSmRfgxp
+ 9JvPLw71fq1Pj5tEMWMFeqHNXURW0rv87cPrWybeBvKFxaIUc08rxo2c
+X-Gm-Gg: ASbGncsgh1XEjVIJNSqOJdwu49JQ88ht3Lx7ZQl5RqxtE8o7UVuH4ukVf5pu3/bstGw
+ 6WNrloskjYi0RSMwSj0OL5aPdw9DY8avA/FIlEPl6qnIos+Xamxu2coIn2XYJ9Q9PXnCxrCJGqc
+ vgxtlWVipmD5MpI1fsGzQR9yJcoCAx5jfW8ES768MO2FS031bboHjoiRJdZW6t6QybwxtvR+7cH
+ FXWLg73jEE14z8W7gdHGR4t4aVvq8FFTDcf9eSSLQdPFB4YZwry6xX/x/rnF5cQcqxxGfSGIG/p
+ sDZeg4q56JB0vqFYnPTgG6S/Tdm6U9OmDDRz3lA3E4LAQl/GsDyWFEbwIr+4sku4
+X-Google-Smtp-Source: AGHT+IHKiTLkfKOxW0qZXoI1y3Jwi/s5EjjIgzek5Oh/5By3KwwHJ3/kKadOg22on1TGan4ZwRMiuA==
+X-Received: by 2002:a17:903:1a30:b0:232:59b:5923 with SMTP id
+ d9443c01a7336-23414e0f2ffmr2547355ad.23.1748019181963; 
+ Fri, 23 May 2025 09:53:01 -0700 (PDT)
+Received: from [192.168.1.5] ([223.185.128.119])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-231d4ac959esm126668655ad.33.2025.05.23.09.52.59
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 23 May 2025 09:53:01 -0700 (PDT)
+Message-ID: <81a3f16e-1750-4443-ab21-f49429ff9864@gmail.com>
+Date: Fri, 23 May 2025 22:22:57 +0530
 MIME-Version: 1.0
-References: <20250418145400.55884-1-adhamilt@gmail.com>
-In-Reply-To: <20250418145400.55884-1-adhamilt@gmail.com>
-From: Andrew Hamilton <adhamilt@gmail.com>
-Date: Fri, 23 May 2025 07:23:32 -0500
-X-Gm-Features: AX0GCFv5DA-AWxhk6-ZTCru7VS6BXYQjUGFH6N_3k75M9zE8cTinOe3ISc7RWlY
-Message-ID: <CA+04=DbauwBrFyQJSA0vDRHhLLQoeXkgnt_ATu=TZjyHmCB3gQ@mail.gmail.com>
-Subject: Re: [PATCH v3 0/2] Support dates outside of 1901..2038 range
-To: grub-devel@gnu.org
-Cc: daniel.kiper@oracle.com, masayuki.moriyama@miraclelinux.com, 
- andrea.biardi@viavisolutions.com
-Received-SPF: pass client-ip=2a00:1450:4864:20::52c;
- envelope-from=adhamilt@gmail.com; helo=mail-ed1-x52c.google.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] cmdline: fix command line parsing in grub
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org, alexey.makhalov@broadcom.com,
+ Shreenidhi Shedi <shreenidhi.shedi@broadcom.com>
+References: <20250519181955.94588-1-yesshedi@gmail.com>
+ <20250519181955.94588-3-yesshedi@gmail.com>
+ <aCyHlZJrEx7AmpEP@tomti.i.net-space.pl>
+Content-Language: en-US
+From: Shreenidhi Shedi <yesshedi@gmail.com>
+In-Reply-To: <aCyHlZJrEx7AmpEP@tomti.i.net-space.pl>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::52f;
+ envelope-from=yesshedi@gmail.com; helo=mail-pg1-x52f.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -89,103 +99,33 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============4725241228434424582=="
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============4725241228434424582==
-Content-Type: multipart/alternative; boundary="00000000000044bb2a0635ccab38"
-
---00000000000044bb2a0635ccab38
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Hello,
-
-I was wondering if this was still on the radar.
-
-Thanks,
-Andrew
-
-On Fri, Apr 18, 2025 at 9:54=E2=80=AFAM Andrew Hamilton <adhamilt@gmail.com=
-> wrote:
-
-> Support dates outside of 1901..2038.
-> Add tests for dates outside this range.
-> Vast majority of the work was done by Vladimir Serbinenko
->
-> Fixes: https://savannah.gnu.org/bugs/?63894
-> Fixes: https://savannah.gnu.org/bugs/?66301
->
-> V2 -> V3: Added additional commentary to datetime.c to describe
->  the origin of some of the numbers used in calculations.
->
-> Andrew Hamilton (2):
->   datetime: Support dates outside of 1901..2038 range
->   date_unit_test: test dates outside of 32-bit unix range
->
->  grub-core/lib/datetime.c | 48 ++++++++++++++++++++++++++++++++--------
->  include/grub/datetime.h  | 15 ++++++-------
->  tests/date_unit_test.c   | 35 +++++++++++++++++++++--------
->  3 files changed, 72 insertions(+), 26 deletions(-)
->
-> --
-> 2.39.5
->
->
-
---00000000000044bb2a0635ccab38
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">Hello,</div><div dir=3D"auto"><br></div><div dir=3D"auto"=
->I was wondering if this was still on the radar.</div><div dir=3D"auto"><br=
-></div><div dir=3D"auto">Thanks,</div><div dir=3D"auto">Andrew</div><div><b=
-r><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=
-=3D"gmail_attr">On Fri, Apr 18, 2025 at 9:54=E2=80=AFAM Andrew Hamilton &lt=
-;<a href=3D"mailto:adhamilt@gmail.com">adhamilt@gmail.com</a>&gt; wrote:<br=
-></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-=
-left:1px #ccc solid;padding-left:1ex">Support dates outside of 1901..2038.<=
-br>
-Add tests for dates outside this range.<br>
-Vast majority of the work was done by Vladimir Serbinenko<br>
-<br>
-Fixes: <a href=3D"https://savannah.gnu.org/bugs/?63894" rel=3D"noreferrer" =
-target=3D"_blank">https://savannah.gnu.org/bugs/?63894</a><br>
-Fixes: <a href=3D"https://savannah.gnu.org/bugs/?66301" rel=3D"noreferrer" =
-target=3D"_blank">https://savannah.gnu.org/bugs/?66301</a><br>
-<br>
-V2 -&gt; V3: Added additional commentary to datetime.c to describe<br>
-=C2=A0the origin of some of the numbers used in calculations.<br>
-<br>
-Andrew Hamilton (2):<br>
-=C2=A0 datetime: Support dates outside of 1901..2038 range<br>
-=C2=A0 date_unit_test: test dates outside of 32-bit unix range<br>
-<br>
-=C2=A0grub-core/lib/datetime.c | 48 ++++++++++++++++++++++++++++++++-------=
--<br>
-=C2=A0include/grub/datetime.h=C2=A0 | 15 ++++++-------<br>
-=C2=A0tests/date_unit_test.c=C2=A0 =C2=A0| 35 +++++++++++++++++++++--------=
-<br>
-=C2=A03 files changed, 72 insertions(+), 26 deletions(-)<br>
-<br>
--- <br>
-2.39.5<br>
-<br>
-</blockquote></div></div>
-
---00000000000044bb2a0635ccab38--
-
-
---===============4725241228434424582==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============4725241228434424582==--
-
+T24gMjAvMDUvMjUgMTk6MTUsIERhbmllbCBLaXBlciB3cm90ZToKPiBPbiBNb24sIE1heSAxOSwg
+MjAyNSBhdCAxMTo0OTo1NVBNICswNTMwLCBTaHJlZW5pZGhpIFNoZWRpIHdyb3RlOgo+PiBGcm9t
+OiBTaHJlZW5pZGhpIFNoZWRpIDxzaHJlZW5pZGhpLnNoZWRpQGJyb2FkY29tLmNvbT4KPj4KPj4g
+UHJldmlvdXNseSwgdGhlIGNvbW1hbmQgbGluZSBjb25zdHJ1Y3Rpb24gZnVuY3Rpb24KPj4gKGdy
+dWJfY3JlYXRlX2xvYWRlcl9jbWRsaW5lKSBlc2NhcGVkIHNpbmdsZSBhbmQgZG91YmxlIHF1b3Rl
+cywgd2hpY2ggaXMKPj4gdW5uZWNlc3NhcnkgYW5kIHBvdGVudGlhbGx5IHByb2JsZW1hdGljIHNp
+bmNlIHRoZSBrZXJuZWwgY29tbWFuZCBsaW5lCj4+IGhhbmRsZXIgZG9lcyBub3Qgc3VwcG9ydCBl
+c2NhcGVkIHF1b3Rlcy4gVGhpcyBwYXRjaCByZW1vdmVzIHRoZSBlc2NhcGluZwo+PiBvZiB0aGVz
+ZSBjaGFyYWN0ZXJzLCBlbnN1cmluZyB0aGF0IHRoZSBjb25zdHJ1Y3RlZCBjb21tYW5kIGxpbmUg
+aXMKPj4gcGFzc2VkIHRvIHRoZSBrZXJuZWwgYXMgaW50ZW5kZWQuCj4+Cj4+IEZvciBleGFtcGxl
+Ogo+Pgo+PiBJbiAvYm9vdC9ncnViL2dydWIuY2ZnCj4+IC4uLgo+PiBzZXQgdXNlcl9jbWRsaW5l
+PSJkeW5kYmc9JytwOyBmdW5jIHNtcF9jYWxsaW4gLXAnIgo+PiAuLi4KPj4gbWVudWVudHJ5ICJQ
+aG90b24iIHsKPj4gICAgbGludXggL2Jvb3QvJHBob3Rvbl9saW51eCByb290PSRyb290cGFydGl0
+aW9uICRwaG90b25fY21kbGluZSAkc3lzdGVtZF9jbWRsaW5lICR1c2VyX2NtZGxpbmUKPj4gICAg
+aWYgWyAtZiAvYm9vdC8kcGhvdG9uX2luaXRyZCBdOyB0aGVuCj4+ICAgICAgaW5pdHJkIC9ib290
+LyRwaG90b25faW5pdHJkCj4+ICAgIGZpCj4+IH0KPj4gLi4uCj4+Cj4+IFBvc3QgcmVib290LAo+
+Pgo+PiAkIGNhdCAvcHJvYy9jbWRsaW5lCj4+IC4uLiBkeW5kYmc9XCcrcDsgZnVuYyBzbXBfY2Fs
+bGluIC1wXCcKPiAKPiBBRklBQ1QgVmxhZGltaXIgaGFzIG1vcmUgY29tcGxldGUgZml4IGZvciB0
+aGlzIGlzc3VlLiBJIGFza2VkIGhpbSB0bwo+IHBvc3QgaXQgb25jZSBhZ2Fpbi4uLgo+IAo+IERh
+bmllbAoKSGkgRGFuaWVsLAoKQ2FuIHlvdSBwbGVhc2UgYWRkIFZsYWRpbWlyIHRvIHRoaXMgdGhy
+ZWFkPyBUaGlzIGlzIGEgcmVncmVzc2lvbiBhbmQgaWYgCndlIGNhbiBnZXQgYSBiZXR0ZXIgZml4
+LCBJIGNhbiB0ZXN0IGl0IGFuZCBwcm92aWRlIGFuIHVwZGF0ZS4KCi0tIApTaGVkaQoKX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWls
+aW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFu
+L2xpc3RpbmZvL2dydWItZGV2ZWwK
