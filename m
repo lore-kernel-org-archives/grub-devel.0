@@ -4,45 +4,46 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 10026C54ED1
-	for <grub-devel@archiver.kernel.org>; Tue, 27 May 2025 11:50:05 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id A77BFC54ED1
+	for <grub-devel@archiver.kernel.org>; Tue, 27 May 2025 12:08:03 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uJso2-000669-Hv; Tue, 27 May 2025 07:49:18 -0400
+	id 1uJt5Y-000755-B0; Tue, 27 May 2025 08:07:25 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <projects@jwo.cz>) id 1uJsnz-00065s-Az
- for grub-devel@gnu.org; Tue, 27 May 2025 07:49:15 -0400
+ (Exim 4.90_1) (envelope-from <projects@jwo.cz>) id 1uJt52-0006wu-AF
+ for grub-devel@gnu.org; Tue, 27 May 2025 08:06:55 -0400
 Received: from [185.137.144.10] (helo=wolf.jwo.cz)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <projects@jwo.cz>) id 1uJsnq-0003Aj-QT
- for grub-devel@gnu.org; Tue, 27 May 2025 07:49:15 -0400
+ (Exim 4.90_1) (envelope-from <projects@jwo.cz>) id 1uJt4y-0005lu-01
+ for grub-devel@gnu.org; Tue, 27 May 2025 08:06:52 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=jwo.cz; s=wolf;
- t=1748346542; bh=jVY/hm/aGf4ZVfxJMjNJsUvUmEU583LeSCXLjYFWS/U=;
- h=Date:Subject:To:References:From:In-Reply-To:From;
- b=WTAXrvsMLPO9tJ0I2F/O2S6GWG16f6WW5xMj1qoiPRjDvl4Y17yY0PvPPRbM7m4H6
- 1dZ82kz6fTIje/9jA7wXSkiL+UQUBifp+inm8mdKXDem9pE3wkUHHOCCyZLfOb/PKW
- E4NpR7rX+6BXQGRH7ArwwnyDdSR/Vp26Nd4R2ca51f+YBaRHaydd4HAHTV6AqZN/iC
- 7WzoPeEuN2ZeUwHeHCXCfEQlrsdZ7AA6s4D+ml+pbRDUHYyiWiNW4eV8kROYJ9eVPD
- Lu1phhJ1DGt45xwSloERDwepfoltFbzu/ufcGneJGbRbA7VVnsksnRcW48D6UQlDAP
- /8rZpzI5Hyl0Q==
+ t=1748347582; bh=81hRDMckJx+CZPAY/lnBqotOxI8PgegdTwkFowqDXEY=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=JV0inLi+NX+kl9evgCRWiEzbZQQaYiesTlTJ6h3S49FGgWquAdVdTScUS1WJMnpxw
+ POzygAAR82GQ4+/BfLfiutgCUOLaPJ7/mVO5PKRyqy4rrLWWAw6VJbfechl5bJ2QK+
+ gGa1lxkacLiFqMMP3AswYYZiKJZIWpJaeDkPqFATl7tmd2cZYD23Nv1va7Cr6qyg3U
+ Piuh66y6vdSCF8KdWyGTJM65ALoZecDcMVQ/jwh/Zl785aW4PNdR6TkNvp4Q5QldIC
+ dYduKSSa+rpZLsiEkEuKQuiSBNi9SWklRtAeoiNzZOf4qB+2TkBdu17F6V1i8r6cB7
+ jzA8CnvAl43Mw==
 Received: from [10.42.1.2] (ks.jwo.cz [147.229.206.39])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ key-exchange X25519 server-signature ECDSA (prime256v1))
  (No client certificate requested)
  (Authenticated sender: wolkerj@jwo.cz)
- by wolf.jwo.cz (Postfix) with ESMTPSA id 2F04C4F4ED3
- for <grub-devel@gnu.org>; Tue, 27 May 2025 11:49:02 +0000 (UTC)
-Message-ID: <d8c1144d-5e35-4f42-905d-d7e853a9b15f@jwo.cz>
-Date: Tue, 27 May 2025 13:43:43 +0200
+ by wolf.jwo.cz (Postfix) with ESMTPSA id 68C734F4F73;
+ Tue, 27 May 2025 12:06:22 +0000 (UTC)
+Message-ID: <c86bd39e-37c6-490a-bba5-2bde12d75514@jwo.cz>
+Date: Tue, 27 May 2025 14:01:04 +0200
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: Add character echo for password input
-To: grub-devel@gnu.org
-References: <2oc6hir0y51-2oc91edv1sm@nsmail7.0.0--kylin--1>
+Subject: Re: [PATCH 2/3] Option to set title of submenus
+To: Avnish Chouhan <avnish@linux.ibm.com>
+References: <mailman.5394.1748289237.3672.grub-devel@gnu.org>
+ <88a22fdaedaa4bd56ed4c51fe204600a@linux.ibm.com>
 Content-Language: en-US
-In-Reply-To: <2oc6hir0y51-2oc91edv1sm@nsmail7.0.0--kylin--1>
+In-Reply-To: <88a22fdaedaa4bd56ed4c51fe204600a@linux.ibm.com>
 X-Host-Lookup-Failed: Reverse DNS lookup failed for 185.137.144.10 (failed)
 Received-SPF: pass client-ip=185.137.144.10; envelope-from=projects@jwo.cz;
  helo=wolf.jwo.cz
@@ -69,26 +70,20 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 From: =?utf-8?q?Ji=C5=99=C3=AD_=27bindiff=27_Wolker_via_Grub-devel?=
  <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: =?UTF-8?B?SmnFmcOtICdiaW5kaWZmJyBXb2xrZXI=?= <projects@jwo.cz>
+Cc: =?UTF-8?B?SmnFmcOtICdiaW5kaWZmJyBXb2xrZXI=?= <projects@jwo.cz>,
+ grub-devel-request@gnu.org, grub-devel@gnu.org
 Content-Transfer-Encoding: base64
 Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-PiBJIGhhdmUgc3VibWl0dGVkIGEgcGF0Y2jCoCB0aXRsZWQgImxpYi1jcnlwdG8tQWRkLWNoYXJh
-Y3Rlci1lY2hvLWZvci0gCj4gcGFzc3dwcmQtaW5wdXQucGF0aCIgd2hpY2gKPiAKPiBhZGRyZXNz
-ZXMgdGhlIGlzc3VlIG9mIGFkZGluZyBjaGFyYWN0ZXIgZWNobyBmdW5jdGlvbmFsaXR5IGR1cmlu
-ZyAKPiBwYXNzd29yZCBpbnB1dCBpbiBHUlVCMi4KPiAKPiBUaGlzIGNoYW5nZSBhaW1zIHRvIGlt
-cHJvdmUgdXNlciBleHBlcmllbmNlIGJ5IHByb3ZpZGluZyB2aXN1YWwgZmVlZGJhY2sgCj4gd2hl
-biB0eXBpbmcgcGFzc3dvcmRzLgoKQXMgYSBHUlVCIHVzZXIsIEkgd291bGQgZXhwZWN0IHRoaXMg
-YmVoYXZpb3IgdG8gYmUgY29uZmlndXJhYmxlLCBzaW5jZSAKc29tZSB1c2VycyBtaWdodCBwcmVm
-ZXIgYSBsaXR0bGUgYml0IG1vcmUgb2Ygc2VjdXJpdHkgcHJvdmlkZWQgYnkgbm90IAplY2hvaW5n
-IHRoZSBjaGFyYWN0ZXJzLiBDb25zaWRlciBjaGVja2luZyBmb3Igc29tZSBib29sZWFuIGVudmly
-b25tZW50IAp2YXJpYWJsZSB1c2luZyDigJhncnViX2Vudl9nZXRfYm9vbCgp4oCZLgoKPiAKPiBU
-aGUgY2hhbmdlcyBpbmNsdWRlOgo+IC0gSW1wbGVtZW50YXRpb24gb2YgY2hhcmFjdGVyIGVjaG8g
-KCcqJykgZHVyaW5nIHBhc3N3b3JkIGVudHJ5Lgo+IC0gRW5zdXJpbmcgY29tcGF0aWJpbGl0eSB3
-aXRoIGV4aXN0aW5nIGZ1bmN0aW9uYWxpdGllcy4KPiAKPiBDb3VsZCB5b3Uga2luZGx5IHJldmll
-dyB0aGUgcHJvcG9zZWQgY2hhbmdlcyBhdCB5b3VyIGVhcmxpZXN0IGNvbnZlbmllbmNlPwoKVGhh
-bmtzLgpiaW5kaWZmCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9s
-aXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+PiBIaSBKacWZw60sCj4gCj4gU29tZXRoaW5nIGxpa2UgdGhpcyBiZWxvdyBtaWdodCBiZSBiZXR0
+ZXIgaGVyZSEKPiAKPiBb4oCmIHNvdXJjZSBjb2RlIGZpeGVzIOKApl0KCkhpIEF2bmlzaCwKClRo
+YW5rcyBmb3IgeW91IGZpeCBzdWdnZXN0aW9ucy4KCkkgZGlkIG5vdCB3cml0ZSBhbnl0aGluZyBp
+biB0aGUgR05VIGNvZGluZyBzdHlsZSBmb3IgYSBsb25nIHRpbWUuIEFsc28sCnVzaW5nIG15IGRl
+ZmF1bHQgbWFpbCBjbGllbnQgd2FzIGFic29sdXRlbHkgd3JvbmcgKGFuZCBsYXp5KSBkZWNpc2lv
+biDigJMKaXQgZGlkIGNvcnJ1cHQgd2hpdGVzcGFjZSBpbiB0aGUgcGF0Y2hlcy4KCkknbSBzb3Jy
+eSBhbmQgSSdsbCBzZW5kIHJldmlld2VkIHBhdGNoZXMgaW4gYSBmZXcgbWludXRlcy4KClRoYW5r
+cy4KYmluZGlmZgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlz
+dHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
