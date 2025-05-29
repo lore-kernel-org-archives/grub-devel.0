@@ -4,76 +4,76 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 73320C54FB3
-	for <grub-devel@archiver.kernel.org>; Thu, 29 May 2025 19:14:23 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id C212DC5B549
+	for <grub-devel@archiver.kernel.org>; Thu, 29 May 2025 23:57:22 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uKihe-0002q3-K0; Thu, 29 May 2025 15:14:10 -0400
+	id 1uKn7B-0004yb-Vd; Thu, 29 May 2025 19:56:49 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <abouabdellatif.9@gmail.com>)
- id 1uKhXw-0002Ig-8q
- for grub-devel@gnu.org; Thu, 29 May 2025 14:00:04 -0400
-Received: from mail-pj1-x1034.google.com ([2607:f8b0:4864:20::1034])
+ (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
+ id 1uKn79-0004up-8d
+ for grub-devel@gnu.org; Thu, 29 May 2025 19:56:47 -0400
+Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <abouabdellatif.9@gmail.com>)
- id 1uKhXu-0007Qt-29
- for grub-devel@gnu.org; Thu, 29 May 2025 14:00:03 -0400
-Received: by mail-pj1-x1034.google.com with SMTP id
- 98e67ed59e1d1-311bd8ce7e4so939428a91.3
- for <grub-devel@gnu.org>; Thu, 29 May 2025 11:00:01 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
+ id 1uKn77-0000pn-1L
+ for grub-devel@gnu.org; Thu, 29 May 2025 19:56:46 -0400
+Received: by mail-ej1-x634.google.com with SMTP id
+ a640c23a62f3a-adb2e9fd208so128487566b.3
+ for <grub-devel@gnu.org>; Thu, 29 May 2025 16:56:44 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1748541600; x=1749146400; darn=gnu.org;
- h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
- :date:message-id:reply-to;
- bh=at4lEPmCz2CDuumEZxvxkdGP1DXEJ7u++mA6t4mZarQ=;
- b=KG6zExnTAKK3h0shJbI85eaEizfgpthFRVoL7bSYl2wK/tGVpYmhSl6G6wsJyAUhrn
- 120IZt9+7kS2NTv1iwu99X20ssyBPIoayAxYM8b4vBeXc3n5EkESYHl/SZ20CG4Fx2A/
- oJ5YF6gyrPWQHJ84pZ8xa87TcVIyPEYB8zArCBsq+YyfddjxubkbaLoROrw4PlQ92n8z
- idoNB9Td7m+ImvGsuNgs8pgCE0YSkzqprfRwumfno9z72DG3kuWA/BvDShkAZQaT0LaC
- SGerwfoBPW3i3iHeqtjlJDPMMFgy7Nlz5FiQ1WtjJIBjDWgUTcvrBYzgzhQTTVynQgGI
- slbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1748541600; x=1749146400;
- h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+ d=gmail.com; s=20230601; t=1748563002; x=1749167802; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :from:to:cc:subject:date:message-id:reply-to;
- bh=at4lEPmCz2CDuumEZxvxkdGP1DXEJ7u++mA6t4mZarQ=;
- b=WD+C52s4C/eYL9R2m+86NtMonbyvW/nYO46MdQX6IS5494wezK004J2RzAmIcRYYEs
- UUFf1LFsiJwP7IZigO18GWnMLUwmb7EkCE3HrJXVfA8EfjPQB4z6xLHj548mkWujW1l1
- W48lGaOqxnI0LVy8cKgfIkK6bTwc9q2kffn7/7fdjRhcB1qlQX3aBN/J32CuYtex4NNV
- 3T7147X2CWZEZMOiSlIOaX02d8fm/jX63l7JrsJNyyVJg1pbChp9hnoQDROfL+lrPkC1
- Ru/4V1fu7vc5WtMsW3R67mv7MHJ045r60HSTR2wJkIVSr9ONWPCKb7blr7A3yBPIaGuK
- +EMA==
-X-Gm-Message-State: AOJu0YxFWshVyvw8YQEfa4d5GaMcfVjQrHgpTyJCTt+W33FXrj6ZMblM
- 2c1+AyM7BW1ptpI+GwUxjQkdVoxJ4APd0IdxAebcPEKd8g3Wdnc6u0dHaBSI4pRUE42uawOceZO
- efG7ERhirNlPMX9/otYJqK5RlgIUW6qw+yjEz
-X-Gm-Gg: ASbGncscvNEhGQE6AbVSmmqlwMMglQdza79v6m/GFJyOUhoUUeeGv6Qy1ev/TeK4I48
- uXLxL0L0C+QhWLCxqZfgTnJxDB98e0nJXxVFbZhBVnm/UpA39b3yUltagWfgOTv8lTwYK2pGDH2
- 1q05Fq4W4wcfa1anT33aWVuk3CaLZlWuLp
-X-Google-Smtp-Source: AGHT+IHf7dNrFoLUbw6f2f0XCJBkBB5kqo3gaHp5yX7+rxdr5Vh0PbkeBFV++RLj+mnnJelQiz1tnoc+SemQn+S8cWg=
-X-Received: by 2002:a17:90b:3f10:b0:311:e8cc:4256 with SMTP id
- 98e67ed59e1d1-31241a7fe52mr617137a91.22.1748541599852; Thu, 29 May 2025
- 10:59:59 -0700 (PDT)
+ bh=Z6IcZoC4vACZSbdbScsrJcyWjfWfMcADN2FJoFM0GbQ=;
+ b=CaDy/txCVDJOZkaaqRwjzG/LUWrZIoaPbFe1G2+htkqbBq9pOU9kcEscFDTrFIDUJd
+ GyOAjczxNNMnhdIuFDH3RFJo/mJ/LYZ6wJLv483SQOLfJYvTGkQBKQjckas8pm9DVc5p
+ MQkTmZDSSFXg0RHdcQVshYQjajDz+jHOGGGlP2KqXCgUV563QqrsTbcbY5goHmh++2g9
+ zLnPA+3q3Oh+y2SkK+te3pZa7uulrMd5ivB4KwVjEUnZIW5Qn8k50AkF0fpG5ANrj9GX
+ k4N8qecCBPyklr26f/FegKqSvuRQ/t0ahyiRnt4VNVgtjq0bJmJ6X4uBwncRYeCWnQ7M
+ OUgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1748563002; x=1749167802;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=Z6IcZoC4vACZSbdbScsrJcyWjfWfMcADN2FJoFM0GbQ=;
+ b=bKatTUtSCbBiB6IvecTHHDPWt1f2jnDHWhUga5fNTa3BIAWbvwlkwFjzYRXXapT/Uw
+ qIh9BfOfaVK0EV2K90ALhM7/TTtgpiXXm3xTNKdDbyjqSOe9ecCvLBlIqIfcvuimBFKd
+ KpmcacYS1TC88k6E94FAjeD/xdWE877vqI7RRpGQoAcI50YryMYflTK+FZTyz+pH5FXQ
+ 3vuGFefnk9MCfjuENtCV3sjgMtGOCxPU3vwAmEV6RC76ySHrWwX5nYjGi1HZAJ+ze2Ms
+ 7s2KgatWuKvt4dnudndE8IKHqc4xmhTSKczrXDlLmjlv3SKsCzoTf3rQ+5NS/1Iss86Y
+ H3VA==
+X-Gm-Message-State: AOJu0YythpIiJIjOjomaYvnnOSaL1fgAKLpDJRrKV7YWNdRe7qUuErbU
+ 7o/vq0iOHh4CLDjkqjkyHThdz3wLQXYRvTBwOib0w9rLpUsrSDSoghjw4T2k3CagzON8hrVuSUE
+ MJRSLT4FvRmmRfY8tJD1PLtm0UwakFMjJyA==
+X-Gm-Gg: ASbGncthoc5H9LNnxBO4i9/BenVobdYwN75AXj1Vh+ncTGFOr1wbsSVZikiH5xND7Dv
+ GHb0inMGw8FA4PzdDRKsUy2TxwL+8SW6Wsj0tXfHUXtYjGINAZZU6vZzP9cHRhVq9yJ0Jt/aN6c
+ 5sVebXiOhSLZP91vlC2r6NFMiaqt8agdc7908=
+X-Google-Smtp-Source: AGHT+IHlwaPsvajoUatRWKGlVEzKMCQcEJ0JczxcPh9BLhSKJIeQvNCDlYJT2A0/oU+Uo8lewuMMLC3pwp+jlhlw7wc=
+X-Received: by 2002:a17:907:1c09:b0:ad5:5b2e:655b with SMTP id
+ a640c23a62f3a-adb322afc94mr123469266b.25.1748563002229; Thu, 29 May 2025
+ 16:56:42 -0700 (PDT)
 MIME-Version: 1.0
-From: abouelabbes abdellatif <abouabdellatif.9@gmail.com>
-Date: Thu, 29 May 2025 18:59:47 +0100
-X-Gm-Features: AX0GCFuEuO8lg3sFufuMGLH57meF2RTGVZnNbUOHFw8keIVUw0vJvhfthXLwrVQ
-Message-ID: <CAMKe+6ptzoCwwZub4Qqq=SRa5vdJGLzPcd=aV7J1x11+HVahTg@mail.gmail.com>
-Subject: Interest in GRUB Development and Learning Internals
-To: grub-devel@gnu.org
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1034;
- envelope-from=abouabdellatif.9@gmail.com; helo=mail-pj1-x1034.google.com
-X-Spam_score_int: -15
-X-Spam_score: -1.6
+References: <CAMKe+6ptzoCwwZub4Qqq=SRa5vdJGLzPcd=aV7J1x11+HVahTg@mail.gmail.com>
+In-Reply-To: <CAMKe+6ptzoCwwZub4Qqq=SRa5vdJGLzPcd=aV7J1x11+HVahTg@mail.gmail.com>
+From: Andrew Hamilton <adhamilt@gmail.com>
+Date: Thu, 29 May 2025 18:56:30 -0500
+X-Gm-Features: AX0GCFuOZJgzjy51aLFw11RhH9ETWrdxTjW8PdV_3g1Zlbzo4rNTvm-t8cIABUg
+Message-ID: <CA+04=Dbr-WO35E8Bs+WtUb5opx2Ar_REsD32xHh5QfvC8S1org@mail.gmail.com>
+Subject: Re: Interest in GRUB Development and Learning Internals
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::634;
+ envelope-from=adhamilt@gmail.com; helo=mail-ej1-x634.google.com
+X-Spam_score_int: -10
+X-Spam_score: -1.1
 X-Spam_bar: -
-X-Spam_report: (-1.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
- HTML_OBFUSCATE_05_10=0.26, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ FREEMAIL_REPLY=1, HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Thu, 29 May 2025 15:14:08 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -86,62 +86,136 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============7202562336446843477=="
+Content-Type: multipart/mixed; boundary="===============4732824435039451245=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============7202562336446843477==
-Content-Type: multipart/alternative; boundary="000000000000ef2af506364a1009"
+--===============4732824435039451245==
+Content-Type: multipart/alternative; boundary="0000000000009d876506364f0cc0"
 
---000000000000ef2af506364a1009
+--0000000000009d876506364f0cc0
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Dear GRUB Development Team,
+Hello,
 
-My name is Abdellatif Abouelabbes, and I am currently studying and
-experimenting with operating system development. As part of this learning
-process, I have been exploring the GRUB bootloader and how it interacts
-with the Multiboot2 specification.
+It may be helpful to read the Install instructions here to see how to build
+GRUB from source
+https://cgit.git.savannah.gnu.org/cgit/grub.git/tree/INSTALL
 
-I am very interested in understanding the internals of GRUB 2 and possibly
-contributing to the project in the future. I would appreciate any guidance
-on how to get started with building GRUB from source, understanding its
-modular architecture, and participating in development discussions.
+As part of that you can do =E2=80=98make html=E2=80=99 to generate the late=
+st version of
+the GRUB manual which has a bunch of info. There is an older version
+published online but it doesn=E2=80=99t have as much info on modules availa=
+ble
+https://www.gnu.org/software/grub/manual/grub/grub.html
 
-Thank you for maintaining such an important and powerful open-source
-project. I look forward to learning from this community and contributing
-where I can.
+This has some more info on developing GRUB which may be helpful
+https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html
 
-Best regards,
-Abdellatif Abouelabbes
-Azli, Marrakech, Morocco
-Email: abouabdellatif.9@gmail.com
-GitHub: https://github.com/abdellatif71
+Multiboot2 related
+https://www.gnu.org/software/grub/manual/multiboot2/multiboot.html
 
---000000000000ef2af506364a1009
+This historical discussion on this mailing list
+https://lists.gnu.org/archive/html/grub-devel/
+
+Hopefully this helps some.
+
+Andrew
+
+On Thu, May 29, 2025 at 2:14=E2=80=AFPM abouelabbes abdellatif <
+abouabdellatif.9@gmail.com> wrote:
+
+> Dear GRUB Development Team,
+>
+> My name is Abdellatif Abouelabbes, and I am currently studying and
+> experimenting with operating system development. As part of this learning
+> process, I have been exploring the GRUB bootloader and how it interacts
+> with the Multiboot2 specification.
+>
+> I am very interested in understanding the internals of GRUB 2 and possibl=
+y
+> contributing to the project in the future. I would appreciate any guidanc=
+e
+> on how to get started with building GRUB from source, understanding its
+> modular architecture, and participating in development discussions.
+>
+> Thank you for maintaining such an important and powerful open-source
+> project. I look forward to learning from this community and contributing
+> where I can.
+>
+> Best regards,
+>
+> Abdellatif Abouelabbes
+> Azli, Marrakech, Morocco
+> Email: abouabdellatif.9@gmail.com
+> GitHub: https://github.com/abdellatif71
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--0000000000009d876506364f0cc0
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">Dear GRUB Development Team,<br><br>My name is Abdellatif A=
-bouelabbes, and I am currently studying and experimenting with operating sy=
-stem development. As part of this learning process, I have been exploring t=
-he GRUB bootloader and how it interacts with the Multiboot2 specification.<=
-br><br>I am very interested in understanding the internals of GRUB 2 and po=
-ssibly contributing to the project in the future. I would appreciate any gu=
-idance on how to get started with building GRUB from source, understanding =
-its modular architecture, and participating in development discussions.<br>=
-<br>Thank you for maintaining such an important and powerful open-source pr=
-oject. I look forward to learning from this community and contributing wher=
-e I can.<br><br>Best regards, =C2=A0<br>Abdellatif Abouelabbes =C2=A0<br>Az=
-li, Marrakech, Morocco =C2=A0<br>Email: <a href=3D"mailto:abouabdellatif.9@=
-gmail.com">abouabdellatif.9@gmail.com</a> =C2=A0<br>GitHub: <a href=3D"http=
-s://github.com/abdellatif71">https://github.com/abdellatif71</a>=C2=A0=C2=
-=A0<br></div>
+<div dir=3D"auto">Hello,</div><div dir=3D"auto"><br></div><div dir=3D"auto"=
+>It may be helpful to read the Install instructions here to see how to buil=
+d GRUB from source</div><div dir=3D"auto"><div><a href=3D"https://cgit.git.=
+savannah.gnu.org/cgit/grub.git/tree/INSTALL">https://cgit.git.savannah.gnu.=
+org/cgit/grub.git/tree/INSTALL</a></div><br></div><div dir=3D"auto">As part=
+ of that you can do =E2=80=98make html=E2=80=99 to generate the latest vers=
+ion of the GRUB manual which has a bunch of info. There is an older version=
+ published online but it doesn=E2=80=99t have as much info on modules avail=
+able=C2=A0</div><div dir=3D"auto"><div><a href=3D"https://www.gnu.org/softw=
+are/grub/manual/grub/grub.html">https://www.gnu.org/software/grub/manual/gr=
+ub/grub.html</a></div><br></div><div dir=3D"auto">This has some more info o=
+n developing GRUB which may be helpful</div><div dir=3D"auto"><div><a href=
+=3D"https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html">https:=
+//www.gnu.org/software/grub/manual/grub-dev/grub-dev.html</a></div><br></di=
+v><div dir=3D"auto">Multiboot2 related</div><div dir=3D"auto"><div><a href=
+=3D"https://www.gnu.org/software/grub/manual/multiboot2/multiboot.html">htt=
+ps://www.gnu.org/software/grub/manual/multiboot2/multiboot.html</a></div><b=
+r></div><div dir=3D"auto">This historical discussion on this mailing list</=
+div><div dir=3D"auto"><div><a href=3D"https://lists.gnu.org/archive/html/gr=
+ub-devel/">https://lists.gnu.org/archive/html/grub-devel/</a></div><div dir=
+=3D"auto"><br></div><div dir=3D"auto">Hopefully this helps some.</div><div =
+dir=3D"auto"><br></div><div dir=3D"auto">Andrew</div><br><div class=3D"gmai=
+l_quote gmail_quote_container" dir=3D"auto"><div dir=3D"ltr" class=3D"gmail=
+_attr">On Thu, May 29, 2025 at 2:14=E2=80=AFPM abouelabbes abdellatif &lt;<=
+a href=3D"mailto:abouabdellatif.9@gmail.com">abouabdellatif.9@gmail.com</a>=
+&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px =
+0px 0px 0.8ex;border-left-width:1px;border-left-style:solid;padding-left:1e=
+x;border-left-color:rgb(204,204,204)"><div dir=3D"ltr">Dear GRUB Developmen=
+t Team,<br><br>My name is Abdellatif Abouelabbes, and I am currently studyi=
+ng and experimenting with operating system development. As part of this lea=
+rning process, I have been exploring the GRUB bootloader and how it interac=
+ts with the Multiboot2 specification.<br><br>I am very interested in unders=
+tanding the internals of GRUB 2 and possibly contributing to the project in=
+ the future. I would appreciate any guidance on how to get started with bui=
+lding GRUB from source, understanding its modular architecture, and partici=
+pating in development discussions.<br><br>Thank you for maintaining such an=
+ important and powerful open-source project. I look forward to learning fro=
+m this community and contributing where I can.<br><br>Best regards, =C2=A0<=
+/div><div dir=3D"ltr"><br>Abdellatif Abouelabbes =C2=A0<br>Azli, Marrakech,=
+ Morocco =C2=A0<br>Email: <a href=3D"mailto:abouabdellatif.9@gmail.com" tar=
+get=3D"_blank">abouabdellatif.9@gmail.com</a> =C2=A0<br>GitHub: <a href=3D"=
+https://github.com/abdellatif71" target=3D"_blank">https://github.com/abdel=
+latif71</a>=C2=A0=C2=A0<br></div>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div></div>
 
---000000000000ef2af506364a1009--
+--0000000000009d876506364f0cc0--
 
 
---===============7202562336446843477==
+--===============4732824435039451245==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -151,5 +225,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============7202562336446843477==--
+--===============4732824435039451245==--
 
