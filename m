@@ -4,82 +4,73 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 87874C5AD49
-	for <grub-devel@archiver.kernel.org>; Fri, 30 May 2025 17:43:24 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1B226C5AD49
+	for <grub-devel@archiver.kernel.org>; Fri, 30 May 2025 23:21:07 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uL3l0-0003jf-4h; Fri, 30 May 2025 13:43:02 -0400
+	id 1uL91j-0001wk-NC; Fri, 30 May 2025 19:20:39 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <khaliidcaliy@gmail.com>)
- id 1uL3kw-0003jO-NW
- for grub-devel@gnu.org; Fri, 30 May 2025 13:42:59 -0400
-Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
+ (Exim 4.90_1) (envelope-from <volticks@gmail.com>)
+ id 1uL91i-0001wb-DE
+ for grub-devel@gnu.org; Fri, 30 May 2025 19:20:38 -0400
+Received: from mail-ed1-x52b.google.com ([2a00:1450:4864:20::52b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <khaliidcaliy@gmail.com>)
- id 1uL3kt-0004nI-4F
- for grub-devel@gnu.org; Fri, 30 May 2025 13:42:57 -0400
-Received: by mail-ej1-x630.google.com with SMTP id
- a640c23a62f3a-ad56829fabdso347552366b.1
- for <grub-devel@gnu.org>; Fri, 30 May 2025 10:42:54 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <volticks@gmail.com>)
+ id 1uL91g-0004nX-4j
+ for grub-devel@gnu.org; Fri, 30 May 2025 19:20:38 -0400
+Received: by mail-ed1-x52b.google.com with SMTP id
+ 4fb4d7f45d1cf-604f5691bceso4431119a12.0
+ for <grub-devel@gnu.org>; Fri, 30 May 2025 16:20:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1748626973; x=1749231773; darn=gnu.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to;
- bh=gFtoztowyZtRro95ipKYv/LsHwrlc0RjzPm7f06xJ64=;
- b=YH1JZa0kx4C1/NodmZHOcEEFQiRRIWj9d3ouNCSSp76DgXVtDaKRxVMdSQb7+4hz5Y
- YEQ7EvppzfmiVnTZFv4mHkVwKDc3uEHbgDvJfGuQ7BNOtt7MnxWxLewbcPHuLFGbvfgH
- s7AR+XDHjbcel4EV+JGZnIUf/MjEvrgfCqPPPPA5D9mLxd2DrZdKH8RrE/sDcn+nQXUZ
- e2y8jNPild3h8sSMC4nBSxw2Q2l0Shxw0vC3vvB17Vpxe/pa+RWTD6Zjz/NmYVS0ywaY
- Hu7E/Ez5SkQtK4YDcw90W4/c480UYLxS0qiMntfObJA8YVmTesWT/NlZz2MOZ1KQN5fd
- Ho4A==
+ d=gmail.com; s=20230601; t=1748647232; x=1749252032; darn=gnu.org;
+ h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=7HGpn3Xj3mJOf6Hc1wMMfIPKXjHxEzgombUV/RpRaG0=;
+ b=g4GtPgJDBW+H5HBqedkbQaA5OxWZZpMSUlgLRk8DPIhGiIU2xD2AQuuGG7Xs+pcJwm
+ tg/xd3oZfLuy5j+WbJQlvOER9n6dIx/Uj/3rdeoqk37SYVntalra0kvQTkxiFvarb8j+
+ D5x31bqrPvDh/mkfcdL15sVfQBv+XDnAeiu8ihn4z9d2sAQy5jenWpbFrRIcoJtUqHJR
+ qbVPjLlrGkL4zLwCq+kZqNuq1+/76evUkmloFGDOZ/drDG1saQGkqqw3u3O7Q6w1u3F0
+ gu4PKWHJR7ISj41VKVZxuAVq96XXCnoY6h0lKpV8x24Kp5Txv3uOY5jvZ51/tHlY6c3I
+ v0hQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1748626973; x=1749231773;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=gFtoztowyZtRro95ipKYv/LsHwrlc0RjzPm7f06xJ64=;
- b=pEgxDYk1V0wbfFRAGntwVLY0uTouW6suFLgyjHkhi8o38LUQbRkaf/KPvB20wVvj+j
- Op6xSJqMEPZsx1gUAPRHw4Rkbc23lLmAXhvqZQpZcspOMoH23680Q67ZF41dQwFL7fhm
- 6mFHu3udsrpee8xiNG84KNQPkhAAkW7uOT6ZBTKPrBbELqw9CxAFsNWs52SbQkFRbbyY
- iyW78Y+/BXigjYYGtdVokk6i3DgrbaseT4P7I0neBoNgxBRO0Ph36udiWKz6HfysXgqN
- KN+ptoNFB3KVJAM/+oLssVCJsAcoGD8q37JPLzau0E3PRQLO/+UcC5+2FhPx2VevVS/g
- 3y4Q==
-X-Gm-Message-State: AOJu0YxrxHk8rV8VqWltHx8huLTjFF28AaMTg3/h35NjC2v5TzDPIO8P
- 5vWE7PX5E7xHm7psI13hVDCwS1C6PTEpYljYpSMqOqcIgEeRrXX+hOwmL20Pl9ERr38=
-X-Gm-Gg: ASbGncvekl0kp5vNN4uXKdxUKo0gUDIGlVrFB0vYQtm7SOk7XvKoSjW2nPPQaMQSNo6
- oiFd0uEXpVlCxlhiHHLehTGd9JZEQ1cIQTL8uoL8J4VDscOiMF0bNEZXQOCBheVrA+PPtTJk/xz
- 3f/qNi9f7efDioBJV6XdIUNgLuwrgQSL7b089+fmqB034feChxU9QD7byZZt2puFke0e4DP8Fnt
- tQyrUnePYMrZ46Rznyrv//jmFCbExDNRr7qGDt83uy918vvj/qfxTjwxpwA0h0bgzaGdKRMhDYC
- yBBMbo9cumR7ws78Fb2yET2OFYnTcIe1bCqakNbu/3omF7dIVpc0onvj2JTbBJDNZ4zu2tMjXYy
- 1
-X-Google-Smtp-Source: AGHT+IG0Hxumx6A8/NRk2QiIMl76EHWAjfvFb4UG7KMcyZkTsoOFpENtSBFFbwWQSrfH4UJXAE6Qlw==
-X-Received: by 2002:a17:907:3fa4:b0:ad8:a4a6:6ab1 with SMTP id
- a640c23a62f3a-adb325838a0mr404052366b.44.1748626972482; 
- Fri, 30 May 2025 10:42:52 -0700 (PDT)
-Received: from localhost.localdomain ([41.79.198.22])
- by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-ada5d7fef72sm362208266b.34.2025.05.30.10.42.51
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 30 May 2025 10:42:51 -0700 (PDT)
-From: Khalid Ali <khaliidcaliy@gmail.com>
-X-Google-Original-From: Khalid Ali <khaliidcaliy@gmail.com
-To: grub-devel@gnu.org
-Cc: Khalid Ali <khaliidcaliy@gmail.com>
-Subject: [RFC PATCH v1] kern/efi: Add centralized UEFI error printer
-Date: Fri, 30 May 2025 17:41:38 +0000
-Message-ID: <20250530174203.1159-1-khaliidcaliy@gmail.com>
-X-Mailer: git-send-email 2.49.0
+ d=1e100.net; s=20230601; t=1748647232; x=1749252032;
+ h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=7HGpn3Xj3mJOf6Hc1wMMfIPKXjHxEzgombUV/RpRaG0=;
+ b=gtES+98ALJ/kGaW/Va+2BSXc/Zx8PhEng6z9LcGTHQi9wdYEjeVhq8s7gT+/BM3Ti/
+ 7NeIceqWf2tyNk5eer8Tw2rDVlUdrh9tyTEMGuY4hI///YEkaerFghRvWFF140yxZOWa
+ xmFzVtH189vjLaUJdebvzPOPgAtLbFzzF9LXEPbXjPMY7hfPH5czpKDBIWiDtXc//Qxh
+ 2JCbMk5EhxQ2KfSFUkF7GkbCvX5PBPvUvJ6JA5XWuKsJ5I6UtP+6orihB89/eHuuir97
+ 6eoAyF+pUmd3+Bd9VrWYBtMp4JF25oQKAC4b1Mz0b2DM4kvWWxAQylMKvtdSnnNOZOCr
+ JW0A==
+X-Gm-Message-State: AOJu0YwEAtDtDV/pjLR+NALaFk5uI8dMfsHZXbVAUyuJ4yFobxa6Isge
+ ESObHIpiXvBaGZe+X1Gj0NqtEeL62VvNUPGWql1qxSAcaF75WnTnvfnOKtMaOvoUyNfwSmCXPvh
+ uN6S+Hl8iM0u8iZ6/p5zfpISu0msyTlFhZ9Dp
+X-Gm-Gg: ASbGncsqeAJWZORKY8k/iWPkVL03L0BLL5BDXZXowZm2zKEJyGs3UQlXUQP4DnYp8uD
+ mb2QSdzfoTO9jObGq7bIhbCaEGwNQHiTseEgAJPbwLM1TJSnvxM1+4Rh0zhGQ+w5b69HyPBcICW
+ xQe5huKmB8v96BzB0/A7xjHQR6u5aaRWoH9L7ys6lZ4ZxH3ds9y3LQZMKiddrnf2ZWag==
+X-Google-Smtp-Source: AGHT+IFj41WWR2OtCr7RZowVHHxeUbfaOp/Fczpb8yUm62WwC42vebaM1bmCW8hNAiRRS+lZ5Nw9sDL4Wf/tfMrWeLw=
+X-Received: by 2002:a05:6402:1d53:b0:602:2d06:6b2d with SMTP id
+ 4fb4d7f45d1cf-6056db3d818mr4737779a12.4.1748647232507; Fri, 30 May 2025
+ 16:20:32 -0700 (PDT)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::630;
- envelope-from=khaliidcaliy@gmail.com; helo=mail-ej1-x630.google.com
+From: cyber <volticks@gmail.com>
+Date: Sat, 31 May 2025 00:20:20 +0100
+X-Gm-Features: AX0GCFt-aNXuf6nVwCYPGroAXdfgAcy5hnAt_wnM47OXMASSlunA1oy0c-e25a4
+Message-ID: <CAJcW-dg8Bk3uRuQkbCare-q9cgy1=G9M=2p8ZPm3b2BA8Xt7eg@mail.gmail.com>
+Subject: Regarding bug in affs filesystem parser
+To: grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="00000000000021ea9b063662a9ee"
+Received-SPF: pass client-ip=2a00:1450:4864:20::52b;
+ envelope-from=volticks@gmail.com; helo=mail-ed1-x52b.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -94,131 +85,238 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-VGhpcyBSRkMgcGF0Y2ggaW50cm9kdWNlcyBhIFVFRkkgZXJyb3IgbWVzc2FnZSBwcmludGVyIHRo
-YXQgdHJhbnNsYXRlcwpVRUZJIHN0YXR1cyBjb2RlcyBmcm9tIGhleGFkZWNpbWFsIHZhbHVlcyBp
-bnRvIGh1bWFuLXJlYWRhYmxlIHN0cmluZ3MuCgpUaGUgaWRlYSBpcyBpbnNwaXJlZCBieSB0aGUg
-R05VIEMgTGlicmFyeSdzICJwZXJyb3IoKSIgZnVuY3Rpb24sIHdoaWNoIHRyYW5zbGF0ZXMKImVy
-cm5vIiB2YWx1ZXMgaW50byBkZXNjcmlwdGl2ZSBlcnJvciBtZXNzYWdlcy4gU2ltaWxhcmx5LCB0
-aGlzIGltcGxlbWVudGF0aW9uIGVsaW1pbmF0ZXMKdGhlIG5lZWQgZm9yIGNvbmRpdGlvbmFsIHN0
-YXRlbWVudHMgd2hlbiBwcmludGluZyBVRUZJIGVycm9yIG1lc3NhZ2VzLiBJbiBzaG9ydCwgaXQn
-cyBhICJwZXJyb3IiLWxpa2UKbWVjaGFuaXNtIHRhaWxvcmVkIGZvciBVRUZJIHN0YXR1cyBjb2Rl
-cyBpbiBHUlVCLgoKVGhlIGZ1bmN0aW9uIHRha2VzIHRocmVlIHBhcmFtZXRlcjoKICAtICJncnVi
-X2Vycl90IGVyciI6IGlmIHRoZSBjYWxsZXIgZGVzaXJlcyB0byBzZXQgZXJybm8uIENhbGxlciBj
-YW4gc2FmZWx5CiAgICByZXR1cm4gZXJybm8gaWYgaXQgd2FudHMgdG8gcmV0dXJuIHN0YXR1cyBj
-b2RlLgogIC0gImNvbnN0IGNoYXIgKnMiOiBhIG51bGwtdGVybWluYXRlZCBzdHJpbmcgdGhhdCBm
-dXJ0aGVyCiAgICBkZXNjcmliZXMgdGhlIGVycm9yIGNvbnRleHQsIGxpa2UgdGhlIHJlYXNvbiBv
-ZiBmYWlsdXJlLgogIC0gIkVGSV9TVEFUVVMgc3RhdHVzIjogdGhlIFVFRkkgc3RhdHVzIGNvZGUg
-cmV0dXJuZWQgYnkgYSBjYWxsIHRvIFVFRkkKICAgIHNlcnZpY2UsIHRvIHRyYW5zbGF0ZSB0byBz
-dHJpbmcuCgpBZGRpdGlvbmFsbHksIGlmIHRoaXMgcGF0Y2ggaXMgYWNjZXB0ZWQsIGl0IG1heWJl
-IGJldHRlciBpZiB3ZSBwcm9wb2dhdGUKdGhpcyBmdW5jdGlvbiB0aHJvdWdob3V0IFVFRkkgc3Vi
-c3lzdGVtLiBUaGF0IHdvdWxkIG1lYW4gcmVwbGFjaW5nIHNvbWUKZ3J1Yl9lcnJvcigpIGNhbGxz
-IHRvIHRoaXMgZnVuY3Rpb24gYXMgaXQgaXMgdGhlIG9uZSB3aG8gaXMgY2FsbGluZyBpdAppbnRl
-cm5hbGx5LCBwdXR0aW5nIG9uIFVFRkkgc2VydmljZSBjYWxscyBpbiBjYXNlIG9mIGZhaWx1cmUg
-dG8gY2hlY2sgYW5kIHByaW50CnN0YXR1cyBjb2Rlcy4gVGhlbiB0aGUgY2FsbGVyIGNhbiBzYWZl
-bHkgcmV0dXJuICJncnViX2Vycm5vIiBpZiB0aGVyZQp3ZXJlIGEgZmFpbHVyZS4gVGhlIGJlbmVm
-aXQgd291bGQgYmUgY2xlYXJlciwgYW5kIG1vcmUgZGVzY3JpcHRpdmUgZXJyb3IgbWVzc2FnZXMs
-Cmluc3RlYWQgb2YgcmF3IGhleCBjb2RlcyBhbmQgcmVkdWN0aW9uIG9mIHRoZSBhbW91bnQgb2Yg
-Y29kZSBuZWVkZWQgZm9yCnByaW50aW5nIGVycm9yIG1lc3NhZ2VzIGxpa2UgY29uZGl0aW9uYWwg
-c3RhdGVtZW50cy4gVGhpcyB3aWxsIGltcHJvdmUgdXNlciBleHBlcmllbmNlLCAKZGVidWdnaW5n
-IGNsYXJpdHkgYW5kIGNvZGUgcmVhZGFiaWxpdHkuCgpMb29raW5nIGZvcndhcmQgZm9yIHlvdXIg
-ZmVlZGJhY2sgYW5kIHdoYXQgY29tbXVuaXR5IHRoaW5rIG9mIHRoaXMgaWRlYQphbmQgdGhlIGNv
-ZGUuIEFkZGl0aW9uYWxseSBpIGxlZnQgc29tZXRoaW5nIGkgZmVsdCB3b3J0aCBkaWN1c3Npbmcg
-d2l0aAp0aGUgY29tbXVpbnR5LCB3aGljaCBpcyBpZiB0cmFuc2xhdGlvbiBpcyBpZGVhbCBvbiB0
-aGlzIGNvbnRleHQuCgpCZXN0IHJlZ2FyZApraGFhbGlkCgpTaWduZWQtb2ZmLWJ5OiBLaGFsaWQg
-QWxpIDxraGFsaWlkY2FsaXlAZ21haWwuY29tPgotLS0KIGdydWItY29yZS9rZXJuL2VmaS9lcnIu
-YyB8IDgxICsrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysKIGluY2x1ZGUv
-Z3J1Yi9lZmkvYXBpLmggICB8ICA2ICsrKwogaW5jbHVkZS9ncnViL2VmaS9lZmkuaCAgIHwgIDMg
-KysKIDMgZmlsZXMgY2hhbmdlZCwgOTAgaW5zZXJ0aW9ucygrKQogY3JlYXRlIG1vZGUgMTAwNjQ0
-IGdydWItY29yZS9rZXJuL2VmaS9lcnIuYwoKZGlmZiAtLWdpdCBhL2dydWItY29yZS9rZXJuL2Vm
-aS9lcnIuYyBiL2dydWItY29yZS9rZXJuL2VmaS9lcnIuYwpuZXcgZmlsZSBtb2RlIDEwMDY0NApp
-bmRleCAwMDAwMDAwMDAuLmI4NzBiMjZiYQotLS0gL2Rldi9udWxsCisrKyBiL2dydWItY29yZS9r
-ZXJuL2VmaS9lcnIuYwpAQCAtMCwwICsxLDgxIEBACisvKiBlcnIuYyAtIHVlZmkgc3BlY2lmaWMg
-ZXJyb3IgaGFuZGxpbmcgcm91dGluZSAqLworLyoKKyAqICBHUlVCICAtLSAgR1JhbmQgVW5pZmll
-ZCBCb290bG9hZGVyCisgKiAgQ29weXJpZ2h0IChDKSAyMDI1IEZyZWUgU29mdHdhcmUgRm91bmRh
-dGlvbiwgSW5jLgorICoKKyAqICBHUlVCIGlzIGZyZWUgc29mdHdhcmU6IHlvdSBjYW4gcmVkaXN0
-cmlidXRlIGl0IGFuZC9vciBtb2RpZnkKKyAqICBpdCB1bmRlciB0aGUgdGVybXMgb2YgdGhlIEdO
-VSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGFzIHB1Ymxpc2hlZCBieQorICogIHRoZSBGcmVlIFNv
-ZnR3YXJlIEZvdW5kYXRpb24sIGVpdGhlciB2ZXJzaW9uIDMgb2YgdGhlIExpY2Vuc2UsIG9yCisg
-KiAgKGF0IHlvdXIgb3B0aW9uKSBhbnkgbGF0ZXIgdmVyc2lvbi4KKyAqCisgKiAgR1JVQiBpcyBk
-aXN0cmlidXRlZCBpbiB0aGUgaG9wZSB0aGF0IGl0IHdpbGwgYmUgdXNlZnVsLAorICogIGJ1dCBX
-SVRIT1VUIEFOWSBXQVJSQU5UWTsgd2l0aG91dCBldmVuIHRoZSBpbXBsaWVkIHdhcnJhbnR5IG9m
-CisgKiAgTUVSQ0hBTlRBQklMSVRZIG9yIEZJVE5FU1MgRk9SIEEgUEFSVElDVUxBUiBQVVJQT1NF
-LiAgU2VlIHRoZQorICogIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGZvciBtb3JlIGRldGFp
-bHMuCisgKgorICogIFlvdSBzaG91bGQgaGF2ZSByZWNlaXZlZCBhIGNvcHkgb2YgdGhlIEdOVSBH
-ZW5lcmFsIFB1YmxpYyBMaWNlbnNlCisgKiAgYWxvbmcgd2l0aCBHUlVCLiAgSWYgbm90LCBzZWUg
-PGh0dHA6Ly93d3cuZ251Lm9yZy9saWNlbnNlcy8+LgorICovCisKKyNpbmNsdWRlIDxncnViL2Vy
-ci5oPgorI2luY2x1ZGUgPGdydWIvbWlzYy5oPgorI2luY2x1ZGUgPGdydWIvZWZpL2FwaS5oPgor
-I2luY2x1ZGUgPGdydWIvZWZpL2VmaS5oPgorCitzdHJ1Y3QgZ3J1Yl9lZmlfZXJyCit7CisgICAg
-Z3J1Yl9lZmlfc3RhdHVzX3Qgc3RhdHVzOworICAgIGNvbnN0IGNoYXIgKmVycm9yX21zZzsKK307
-CisKKy8qIEVGSSBlcnJvciB0YWJsZToga2VlcCBlbnRyaWVzIHNvcnRlZCBhbHBoYWJldGljYWxs
-eS4gKi8KK3N0YXRpYyBjb25zdCBzdHJ1Y3QgZ3J1Yl9lZmlfZXJyIGdydWJfZWZpX2Vycl90YWJs
-ZVtdID0gCit7CisgICAge0dSVUJfRUZJX0FCT1JURUQsICJhYm9ydGVkIn0sCisgICAge0dSVUJf
-RUZJX0FDQ0VTU19ERU5JRUQsICJhY2Nlc3MgZGVuaWVkIn0sCisgICAge0dSVUJfRUZJX0FMUkVB
-RFlfU1RBUlRFRCwgImFscmVhZHkgc3RhcnRlZCJ9LAorICAgIHtHUlVCX0VGSV9CQURfQlVGRkVS
-X1NJWkUsICJiYWQgYnVmZmVyIHNpemUifSwKKyAgICB7R1JVQl9FRklfQlVGRkVSX1RPT19TTUFM
-TCwgImJ1ZmZlciB0b28gc21hbGwifSwKKyAgICB7R1JVQl9FRklfQ1JDX0VSUk9SLCAiY3JjIGVy
-cm9yIn0sCisgICAge0dSVUJfRUZJX0RFVklDRV9FUlJPUiwgImRldmljZSBlcnJvciJ9LAorICAg
-IHtHUlVCX0VGSV9FTkRfT0ZfRklMRSwgImVuZCBvZiBmaWxlIn0sCisgICAge0dSVUJfRUZJX0VO
-RF9PRl9NRURJQSwgImVuZCBvZiBtZWRpYSJ9LAorICAgIHtHUlVCX0VGSV9IVFRQX0VSUk9SLCAi
-aHR0cCBlcnJvciJ9LAorICAgIHtHUlVCX0VGSV9JQ01QX0VSUk9SLCAiaWNtcCBlcnJvciJ9LAor
-ICAgIHtHUlVCX0VGSV9JTkNPTVBBVElCTEVfVkVSU0lPTiwgImluY29tcGF0aWJsZSB2ZXJzaW9u
-In0sCisgICAge0dSVUJfRUZJX0lOVkFMSURfUEFSQU1FVEVSLCAiaW52YWxpZCBwYXJhbWV0ZXIi
-fSwKKyAgICB7R1JVQl9FRklfSVBfQUREUkVTU19DT05GTElDVCwgImlwIGFkZHJlc3MgY29uZmxp
-Y3QifSwKKyAgICB7R1JVQl9FRklfTE9BRF9FUlJPUiwgImxvYWQgZXJyb3IifSwKKyAgICB7R1JV
-Ql9FRklfTUVESUFfQ0hBTkdFRCwgIm1lZGlhIGNoYW5nZWQifSwKKyAgICB7R1JVQl9FRklfTk9f
-TUFQUElORywgIm5vIG1hcHBpbmcifSwKKyAgICB7R1JVQl9FRklfTk9fTUVESUEsICJubyBtZWRp
-YSJ9LAorICAgIHtHUlVCX0VGSV9OT19SRVNQT05TRSwgIm5vIHJlc3BvbnNlIn0sCisgICAge0dS
-VUJfRUZJX05PVF9GT1VORCwgIm5vdCBmb3VuZCJ9LAorICAgIHtHUlVCX0VGSV9OT1RfUkVBRFks
-ICJub3QgcmVhZHkifSwKKyAgICB7R1JVQl9FRklfTk9UX1NUQVJURUQsICJub3Qgc3RhcnRlZCJ9
-LAorICAgIHtHUlVCX0VGSV9PVVRfT0ZfUkVTT1VSQ0VTLCAib3V0IG9mIHJlc291cmNlcyJ9LAor
-ICAgIHtHUlVCX0VGSV9QUk9UT0NPTF9FUlJPUiwgInByb3RvY29sIGVycm9yIn0sCisgICAge0dS
-VUJfRUZJX1NFQ1VSSVRZX1ZJT0xBVElPTiwgInNlY3VyaXR5IHZpb2xhdGlvbiJ9LAorICAgIHtH
-UlVCX0VGSV9TVUNDRVNTLCAic3VjY2VzcyJ9LAorICAgIHtHUlVCX0VGSV9URlRQX0VSUk9SLCAi
-dGZ0cCBlcnJvciJ9LAorICAgIHtHUlVCX0VGSV9USU1FT1VULCAidGltZWQgb3V0In0sCisgICAg
-e0dSVUJfRUZJX1VOU1BFQ0lGSUVEX1RJTUVaT05FLCAidW5zcGVjaWZpZWQgdGltZXpvbmUifSwK
-KyAgICB7R1JVQl9FRklfVU5TVVBQT1JURUQsICJ1bnN1cHBvcnRlZCJ9LAorICAgIHtHUlVCX0VG
-SV9WT0xVTUVfQ09SUlVQVEVELCAidm9sdW1lIGNvcnJ1cHRlZCJ9LAorICAgIHtHUlVCX0VGSV9W
-T0xVTUVfRlVMTCwgInZvbHVtZSBmdWxsIn0sCisgICAge0dSVUJfRUZJX1dSSVRFX1BST1RFQ1RF
-RCwgIndyaXRlIHByb3RlY3RlZCJ9Cit9OworCit2b2lkCitncnViX2VmaV9wZXJyb3IoZ3J1Yl9l
-cnJfdCBlcnIsIGNvbnN0IGNoYXIgKnMsIGdydWJfZWZpX3N0YXR1c190IHN0YXR1cykKK3sKKyAg
-ICBmb3IgKGdydWJfc2l6ZV90IGkgPSAwOyBpIDwgQVJSQVlfU0laRShncnViX2VmaV9lcnJfdGFi
-bGUpOyBpKyspIAorICAgIHsKKyAgICAgICAgaWYgKGdydWJfZWZpX2Vycl90YWJsZVtpXS5zdGF0
-dXMgPT0gc3RhdHVzKQorICAgICAgICB7CisgICAgICAgICAgICBncnViX2Vycm9yIChlcnIsICIl
-cyA6ICVzIiwgcywgZ3J1Yl9lZmlfZXJyX3RhYmxlW2ldLmVycm9yX21zZyk7CisgICAgICAgICAg
-ICByZXR1cm47IC8qIHdlIGdvdCB3aGF0IHdlIG5lZWRlZCwgdGhhdCBpcyBlbm91Z2gqLworICAg
-ICAgICB9IAorICAgIH0KKyAgICBncnViX2Vycm9yIChlcnIsICIlcyA6IHVua25vd24gZXJyb3Ii
-LCBzKTsKK30KXCBObyBuZXdsaW5lIGF0IGVuZCBvZiBmaWxlCmRpZmYgLS1naXQgYS9pbmNsdWRl
-L2dydWIvZWZpL2FwaS5oIGIvaW5jbHVkZS9ncnViL2VmaS9hcGkuaAppbmRleCBiNjg2ZThhZmUu
-LmY3NGJjMDI4NyAxMDA2NDQKLS0tIGEvaW5jbHVkZS9ncnViL2VmaS9hcGkuaAorKysgYi9pbmNs
-dWRlL2dydWIvZWZpL2FwaS5oCkBAIC02MzIsNiArNjMyLDEyIEBAIHR5cGVkZWYgZ3J1Yl9lZmlf
-dWludG5fdCBncnViX2VmaV9zdGF0dXNfdDsKICNkZWZpbmUgR1JVQl9FRklfSU5DT01QQVRJQkxF
-X1ZFUlNJT04JR1JVQl9FRklfRVJST1JfQ09ERSAoMjUpCiAjZGVmaW5lIEdSVUJfRUZJX1NFQ1VS
-SVRZX1ZJT0xBVElPTglHUlVCX0VGSV9FUlJPUl9DT0RFICgyNikKICNkZWZpbmUgR1JVQl9FRklf
-Q1JDX0VSUk9SCQlHUlVCX0VGSV9FUlJPUl9DT0RFICgyNykKKyNkZWZpbmUgR1JVQl9FRklfRU5E
-X09GX01FRElBIEdSVUJfRUZJX0VSUk9SX0NPREUgKDI4KQorI2RlZmluZSBHUlVCX0VGSV9FTkRf
-T0ZfRklMRSBHUlVCX0VGSV9FUlJPUl9DT0RFICgzMSkKKyNkZWZpbmUgR1JVQl9FRklfSU5WQUxJ
-RF9MQU5HVUFHRSBHUlVCX0VGSV9FUlJPUl9DT0RFICgzMikKKyNkZWZpbmUgR1JVQl9FRklfQ09N
-UFJPTUlTRURfREFUQSBHUlVCX0VGSV9FUlJPUl9DT0RFICgzMykKKyNkZWZpbmUgR1JVQl9FRklf
-SVBfQUREUkVTU19DT05GTElDVCBHUlVCX0VGSV9FUlJPUl9DT0RFICgzNCkKKyNkZWZpbmUgR1JV
-Ql9FRklfSFRUUF9FUlJPUiBHUlVCX0VGSV9FUlJPUl9DT0RFICgzNSkKIAogI2RlZmluZSBHUlVC
-X0VGSV9XQVJOX1VOS05PV05fR0xZUEgJR1JVQl9FRklfV0FSTklOR19DT0RFICgxKQogI2RlZmlu
-ZSBHUlVCX0VGSV9XQVJOX0RFTEVURV9GQUlMVVJFCUdSVUJfRUZJX1dBUk5JTkdfQ09ERSAoMikK
-ZGlmZiAtLWdpdCBhL2luY2x1ZGUvZ3J1Yi9lZmkvZWZpLmggYi9pbmNsdWRlL2dydWIvZWZpL2Vm
-aS5oCmluZGV4IGE1Y2Q5OWU1YS4uOGU5MWVhYWQ0IDEwMDY0NAotLS0gYS9pbmNsdWRlL2dydWIv
-ZWZpL2VmaS5oCisrKyBiL2luY2x1ZGUvZ3J1Yi9lZmkvZWZpLmgKQEAgLTEyMiw2ICsxMjIsOSBA
-QCBleHRlcm4gdm9pZCAoKkVYUE9SVF9WQVIoZ3J1Yl9lZmlfbmV0X2NvbmZpZykpIChncnViX2Vm
-aV9oYW5kbGVfdCBobmQsCiB2b2lkICoKIEVYUE9SVF9GVU5DIChncnViX2VmaV9maW5kX2NvbmZp
-Z3VyYXRpb25fdGFibGUpIChjb25zdCBncnViX2d1aWRfdCAqdGFyZ2V0X2d1aWQpOwogCit2b2lk
-CitFWFBPUlRfRlVOQyAoZ3J1Yl9lZmlfcGVycm9yKSAoZ3J1Yl9lcnJfdCBlcnIsIGNvbnN0IGNo
-YXIgKnMsIGdydWJfZWZpX3N0YXR1c190IHN0YXR1cyk7CisKICNpZiBkZWZpbmVkKF9fYXJtX18p
-IHx8IGRlZmluZWQoX19hYXJjaDY0X18pIHx8IGRlZmluZWQoX19yaXNjdikgfHwgZGVmaW5lZChf
-X2xvb25nYXJjaF9fKQogdm9pZCAqRVhQT1JUX0ZVTkMoZ3J1Yl9lZmlfZ2V0X2Zpcm13YXJlX2Zk
-dCkodm9pZCk7CiBncnViX2Vycl90IEVYUE9SVF9GVU5DKGdydWJfZWZpX2dldF9yYW1fYmFzZSko
-Z3J1Yl9hZGRyX3QgKik7Ci0tIAoyLjQ5LjAKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdu
-dS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--00000000000021ea9b063662a9ee
+Content-Type: multipart/alternative; boundary="00000000000021ea9a063662a9ec"
+
+--00000000000021ea9a063662a9ec
+Content-Type: text/plain; charset="UTF-8"
+
+Hey there,
+
+I spoke with Daniel in April about a bug in the affs file system parser, so
+I'm trying to post a patch for it here along with the details. Sorry for
+the delay.
+
+in affs.c, line 412:
+```c
+  /* Create the directory entries for `.' and `..'.  */
+  node = orig_node = grub_zalloc (sizeof (*node));
+  if (!node)
+    return 1;
+
+  *node = *dir;
+  if (hook (".", GRUB_FSHELP_DIR, node, hook_data))
+    return 1;
+  if (dir->parent)
+    {
+      *node = *dir->parent;
+      if (hook ("..", GRUB_FSHELP_DIR, node, hook_data))
+return 1;
+    }
+```
+
+Inside `grub_affs_iterate_dir`, `node` will be freed inside `hook` if the
+path does not match ".". If the hook returns 0, then when returning  to
+`grub_affs_iterate_dir` we eventually reach line 472, where `node` will be
+freed again -- at this point `node` and `orig_node` have the same value.
+Another potential path for this is entering the function and after
+returning from `grub_affs_create_node` it will also be free'd on line 462.
+Both of these stem from the fact that both node and orig_node still have
+the same value assigned on line 413 which can be freed when going into the
+hook logic.
+
+I've attached a reproducer affs filesystem file and a simple grub script to
+be run inside grub-emu which demonstrates the bug, all that's needed is to:
+```
+grub-emu -d <path to grub.cfg dir>
+```
+You may also have to change the path inside grub.cfg to point to the affs
+filesystem file. When done correctly you should observe a double free error.
+
+To mitigate this the attached patch should work but might not be the
+optimal solution. Instead of using `node` for the hook logic, we allocate a
+separate node which is used. This is very similar to the code in the
+`grub_hfsplus_iterate_dir` function:
+
+hfsplus.c, line 851
+```c
+  {
+    struct grub_fshelp_node *fsnode;
+    fsnode = grub_malloc (sizeof (*fsnode));
+    if (!fsnode)
+      return 1;
+    *fsnode = *dir;
+    if (hook (".", GRUB_FSHELP_DIR, fsnode, hook_data))
+      return 1;
+  }
+
+```
+
+This area from what I can tell doesnt have this issue.
+
+Please let me know if there are any problems, thanks.
+Here's the patch:
+
+diff --git a/grub-core/fs/affs.c b/grub-core/fs/affs.c
+index 520a001c7..9e3564b33 100644
+--- a/grub-core/fs/affs.c
++++ b/grub-core/fs/affs.c
+@@ -414,15 +414,19 @@ grub_affs_iterate_dir (grub_fshelp_node_t dir,
+   if (!node)
+     return 1;
+
+-  *node = *dir;
+-  if (hook (".", GRUB_FSHELP_DIR, node, hook_data))
+-    return 1;
+-  if (dir->parent)
+-    {
+-      *node = *dir->parent;
+-      if (hook ("..", GRUB_FSHELP_DIR, node, hook_data))
+- return 1;
++  {
++    struct grub_fshelp_node *temp_node = grub_zalloc(sizeof(*node));
++    if (!temp_node)
++      return 1;
++    *temp_node = *dir;
++    if (hook(".", GRUB_FSHELP_DIR, temp_node, hook_data))
++      return 1;
++    if (dir->parent) {
++      *temp_node = *dir->parent;
++      if (hook("..", GRUB_FSHELP_DIR, temp_node, hook_data))
++        return 1;
++    }
++  }
+
+--00000000000021ea9a063662a9ec
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Hey there,</div><div><br></div><div>I spoke with Dani=
+el in April about a bug in the affs file system parser, so I&#39;m trying t=
+o post a patch for it here along with the details. Sorry for the delay. <br=
+></div><div><br></div><div>in affs.c, line 412:<br>```c<br>=C2=A0 /* Create=
+ the directory entries for `.&#39; and `..&#39;. =C2=A0*/<br>=C2=A0 node =
+=3D orig_node =3D grub_zalloc (sizeof (*node));<br>=C2=A0 if (!node)<br>=C2=
+=A0 =C2=A0 return 1;<br><br>=C2=A0 *node =3D *dir;<br>=C2=A0 if (hook (&quo=
+t;.&quot;, GRUB_FSHELP_DIR, node, hook_data))<br>=C2=A0 =C2=A0 return 1;<br=
+>=C2=A0 if (dir-&gt;parent)<br>=C2=A0 =C2=A0 {<br>=C2=A0 =C2=A0 =C2=A0 *nod=
+e =3D *dir-&gt;parent;<br>=C2=A0 =C2=A0 =C2=A0 if (hook (&quot;..&quot;, GR=
+UB_FSHELP_DIR, node, hook_data))<br>	return 1;<br>=C2=A0 =C2=A0 }<br>```<br=
+><br>Inside `grub_affs_iterate_dir`, `node` will be freed inside `hook` if =
+the path does not match &quot;.&quot;. If the hook returns 0, then when ret=
+urning =C2=A0to `grub_affs_iterate_dir` we eventually reach line 472, where=
+ `node` will be freed again -- at this point `node` and `orig_node` have th=
+e same value. Another potential path for this is entering the function and =
+after returning from `grub_affs_create_node` it will also be free&#39;d on =
+line 462. Both of these stem from the fact that both node and orig_node sti=
+ll have the same value assigned on line 413 which can be freed when going i=
+nto the hook logic.<br><br>I&#39;ve attached a reproducer affs filesystem f=
+ile and a simple grub script to be run inside grub-emu which demonstrates t=
+he bug, all that&#39;s needed is to:<br>```<br>grub-emu -d &lt;path to grub=
+.cfg dir&gt;<br>```<br>You may also have to change the path inside grub.cfg=
+ to point to the affs filesystem file. When done correctly you should obser=
+ve a double free error.<br><br>To mitigate this the attached patch should w=
+ork but might not be the optimal solution. Instead of using `node` for the =
+hook logic, we allocate a separate node which is used. This is very similar=
+ to the code in the `grub_hfsplus_iterate_dir` function:<br><br>hfsplus.c, =
+line 851<br>```c<br>=C2=A0 {<br>=C2=A0 =C2=A0 struct grub_fshelp_node *fsno=
+de;<br>=C2=A0 =C2=A0 fsnode =3D grub_malloc (sizeof (*fsnode));<br>=C2=A0 =
+=C2=A0 if (!fsnode)<br>=C2=A0 =C2=A0 =C2=A0 return 1;<br>=C2=A0 =C2=A0 *fsn=
+ode =3D *dir;<br>=C2=A0 =C2=A0 if (hook (&quot;.&quot;, GRUB_FSHELP_DIR, fs=
+node, hook_data))<br>=C2=A0 =C2=A0 =C2=A0 return 1;<br>=C2=A0 }<br><br>```<=
+br><br>This area from what I can tell doesnt have this issue.</div><div><br=
+></div><div>Please let me know if there are any problems, thanks.</div><div=
+>Here&#39;s the patch:</div><div><br></div><div>diff --git a/grub-core/fs/a=
+ffs.c b/grub-core/fs/affs.c<br>index 520a001c7..9e3564b33 100644<br>--- a/g=
+rub-core/fs/affs.c<br>+++ b/grub-core/fs/affs.c<br>@@ -414,15 +414,19 @@ gr=
+ub_affs_iterate_dir (grub_fshelp_node_t dir,<br>=C2=A0 =C2=A0if (!node)<br>=
+=C2=A0 =C2=A0 =C2=A0return 1;<br>=C2=A0<br>- =C2=A0*node =3D *dir;<br>- =C2=
+=A0if (hook (&quot;.&quot;, GRUB_FSHELP_DIR, node, hook_data))<br>- =C2=A0 =
+=C2=A0return 1;<br>- =C2=A0if (dir-&gt;parent)<br>- =C2=A0 =C2=A0{<br>- =C2=
+=A0 =C2=A0 =C2=A0*node =3D *dir-&gt;parent;<br>- =C2=A0 =C2=A0 =C2=A0if (ho=
+ok (&quot;..&quot;, GRUB_FSHELP_DIR, node, hook_data))<br>-	return 1;<br>+ =
+=C2=A0{<br>+ =C2=A0 =C2=A0struct grub_fshelp_node *temp_node =3D grub_zallo=
+c(sizeof(*node));<br>+ =C2=A0 =C2=A0if (!temp_node)<br>+ =C2=A0 =C2=A0 =C2=
+=A0return 1;<br>+ =C2=A0 =C2=A0*temp_node =3D *dir;<br>+ =C2=A0 =C2=A0if (h=
+ook(&quot;.&quot;, GRUB_FSHELP_DIR, temp_node, hook_data))<br>+ =C2=A0 =C2=
+=A0 =C2=A0return 1;<br>+ =C2=A0 =C2=A0if (dir-&gt;parent) {<br>+ =C2=A0 =C2=
+=A0 =C2=A0*temp_node =3D *dir-&gt;parent;<br>+ =C2=A0 =C2=A0 =C2=A0if (hook=
+(&quot;..&quot;, GRUB_FSHELP_DIR, temp_node, hook_data))<br>+ =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0return 1;</div><div><a class=3D"gmail_plusreply" id=3D"plusRe=
+plyChip-0">+</a>=C2=A0=C2=A0=C2=A0 }<br>+ =C2=A0}</div><div><br></div></div=
+>
+
+--00000000000021ea9a063662a9ec--
+
+--00000000000021ea9b063662a9ee
+Content-Type: application/octet-stream; name="tst.affs"
+Content-Disposition: attachment; filename="tst.affs"
+Content-Transfer-Encoding: base64
+Content-ID: <f_mbbdzn8c0>
+X-Attachment-Id: f_mbbdzn8c0
+
+RE9TQf////4AAAABQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
+QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUEA
+AAAC/////v////4AAAABzMzMzEFBQUEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADx8fHzAAAAAQ==
+--00000000000021ea9b063662a9ee
+Content-Type: application/octet-stream; name="grub.cfg"
+Content-Disposition: attachment; filename="grub.cfg"
+Content-Transfer-Encoding: base64
+Content-ID: <f_mbbdzn9a1>
+X-Attachment-Id: f_mbbdzn9a1
+
+bG9vcGJhY2sgLWQgbG9vcDA7IGxvb3BiYWNrIGxvb3AwIC4uL2dydWJfdGVzdHMvdHN0LmFmZnM7
+IGxzIChsb29wMCkvdXNyL2FhYTsgbHMgKGxvb3AwKQo=
+--00000000000021ea9b063662a9ee
+Content-Type: text/x-patch; charset="US-ASCII"; name="affs_patch.patch"
+Content-Disposition: attachment; filename="affs_patch.patch"
+Content-Transfer-Encoding: base64
+Content-ID: <f_mbbdzn9u2>
+X-Attachment-Id: f_mbbdzn9u2
+
+ZGlmZiAtLWdpdCBhL2dydWItY29yZS9mcy9hZmZzLmMgYi9ncnViLWNvcmUvZnMvYWZmcy5jCmlu
+ZGV4IDUyMGEwMDFjNy4uOWUzNTY0YjMzIDEwMDY0NAotLS0gYS9ncnViLWNvcmUvZnMvYWZmcy5j
+CisrKyBiL2dydWItY29yZS9mcy9hZmZzLmMKQEAgLTQxNCwxNSArNDE0LDE5IEBAIGdydWJfYWZm
+c19pdGVyYXRlX2RpciAoZ3J1Yl9mc2hlbHBfbm9kZV90IGRpciwKICAgaWYgKCFub2RlKQogICAg
+IHJldHVybiAxOwogCi0gICpub2RlID0gKmRpcjsKLSAgaWYgKGhvb2sgKCIuIiwgR1JVQl9GU0hF
+TFBfRElSLCBub2RlLCBob29rX2RhdGEpKQotICAgIHJldHVybiAxOwotICBpZiAoZGlyLT5wYXJl
+bnQpCi0gICAgewotICAgICAgKm5vZGUgPSAqZGlyLT5wYXJlbnQ7Ci0gICAgICBpZiAoaG9vayAo
+Ii4uIiwgR1JVQl9GU0hFTFBfRElSLCBub2RlLCBob29rX2RhdGEpKQotCXJldHVybiAxOworICB7
+CisgICAgc3RydWN0IGdydWJfZnNoZWxwX25vZGUgKnRlbXBfbm9kZSA9IGdydWJfemFsbG9jKHNp
+emVvZigqbm9kZSkpOworICAgIGlmICghdGVtcF9ub2RlKQorICAgICAgcmV0dXJuIDE7CisgICAg
+KnRlbXBfbm9kZSA9ICpkaXI7CisgICAgaWYgKGhvb2soIi4iLCBHUlVCX0ZTSEVMUF9ESVIsIHRl
+bXBfbm9kZSwgaG9va19kYXRhKSkKKyAgICAgIHJldHVybiAxOworICAgIGlmIChkaXItPnBhcmVu
+dCkgeworICAgICAgKnRlbXBfbm9kZSA9ICpkaXItPnBhcmVudDsKKyAgICAgIGlmIChob29rKCIu
+LiIsIEdSVUJfRlNIRUxQX0RJUiwgdGVtcF9ub2RlLCBob29rX2RhdGEpKQorICAgICAgICByZXR1
+cm4gMTsKICAgICB9CisgIH0KIAogICBoYXNodGFibGUgPSBncnViX2NhbGxvYyAoZGF0YS0+aHRz
+aXplLCBzaXplb2YgKCpoYXNodGFibGUpKTsKICAgaWYgKCFoYXNodGFibGUpCg==
+--00000000000021ea9b063662a9ee
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--00000000000021ea9b063662a9ee--
+
