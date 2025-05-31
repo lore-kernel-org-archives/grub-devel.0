@@ -4,73 +4,80 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1B226C5AD49
-	for <grub-devel@archiver.kernel.org>; Fri, 30 May 2025 23:21:07 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id F417CC5AD49
+	for <grub-devel@archiver.kernel.org>; Sat, 31 May 2025 00:53:49 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uL91j-0001wk-NC; Fri, 30 May 2025 19:20:39 -0400
+	id 1uLATV-0006R0-0z; Fri, 30 May 2025 20:53:25 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <volticks@gmail.com>)
- id 1uL91i-0001wb-DE
- for grub-devel@gnu.org; Fri, 30 May 2025 19:20:38 -0400
-Received: from mail-ed1-x52b.google.com ([2a00:1450:4864:20::52b])
+ (Exim 4.90_1) (envelope-from <arraybolt3@gmail.com>)
+ id 1uLATQ-0006Qd-9O
+ for grub-devel@gnu.org; Fri, 30 May 2025 20:53:21 -0400
+Received: from mail-il1-x135.google.com ([2607:f8b0:4864:20::135])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <volticks@gmail.com>)
- id 1uL91g-0004nX-4j
- for grub-devel@gnu.org; Fri, 30 May 2025 19:20:38 -0400
-Received: by mail-ed1-x52b.google.com with SMTP id
- 4fb4d7f45d1cf-604f5691bceso4431119a12.0
- for <grub-devel@gnu.org>; Fri, 30 May 2025 16:20:35 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <arraybolt3@gmail.com>)
+ id 1uLATO-0005cg-Fc
+ for grub-devel@gnu.org; Fri, 30 May 2025 20:53:20 -0400
+Received: by mail-il1-x135.google.com with SMTP id
+ e9e14a558f8ab-3dd755bc266so1675695ab.3
+ for <grub-devel@gnu.org>; Fri, 30 May 2025 17:53:17 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1748647232; x=1749252032; darn=gnu.org;
- h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+ d=gmail.com; s=20230601; t=1748652796; x=1749257596; darn=gnu.org;
+ h=mime-version:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to;
- bh=7HGpn3Xj3mJOf6Hc1wMMfIPKXjHxEzgombUV/RpRaG0=;
- b=g4GtPgJDBW+H5HBqedkbQaA5OxWZZpMSUlgLRk8DPIhGiIU2xD2AQuuGG7Xs+pcJwm
- tg/xd3oZfLuy5j+WbJQlvOER9n6dIx/Uj/3rdeoqk37SYVntalra0kvQTkxiFvarb8j+
- D5x31bqrPvDh/mkfcdL15sVfQBv+XDnAeiu8ihn4z9d2sAQy5jenWpbFrRIcoJtUqHJR
- qbVPjLlrGkL4zLwCq+kZqNuq1+/76evUkmloFGDOZ/drDG1saQGkqqw3u3O7Q6w1u3F0
- gu4PKWHJR7ISj41VKVZxuAVq96XXCnoY6h0lKpV8x24Kp5Txv3uOY5jvZ51/tHlY6c3I
- v0hQ==
+ bh=BbI37kxQG7vp7V0ecTz+o356PMVwkE8qF6C+9oXMa5E=;
+ b=E7vWclO/bIj2tnzRdMW27uEzObzv6pyslbfmKbny9rxJuNQ2JVyB5jU/htmxWD1qL5
+ 6qzVbs2NiJjcCA6JS2uVUeH9iPYVUD/fAwUwfaVIuoW7jTYJaY2Oc/5w2dhOhqlRWq0w
+ fsJEgKrjWyHPRsLVATlI62OfV6xNKzzrGmqYbajdEEiYomdbqrJo6DDHo/2ByJhy/hmS
+ 2gRqMqxVfe2brYlWDBCEuoCvVBTfICqNK2P5e+xN4UYxuOp/leI80dtr4pQyoJEOjWng
+ XCeYAs87htO2ioVgntxd3/A2AzJStjglEthcdV7VhfJY38lQxFNIUO290RgPVoYhVhG6
+ 8VOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1748647232; x=1749252032;
- h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+ d=1e100.net; s=20230601; t=1748652796; x=1749257596;
+ h=mime-version:message-id:subject:cc:to:from:date:x-gm-message-state
  :from:to:cc:subject:date:message-id:reply-to;
- bh=7HGpn3Xj3mJOf6Hc1wMMfIPKXjHxEzgombUV/RpRaG0=;
- b=gtES+98ALJ/kGaW/Va+2BSXc/Zx8PhEng6z9LcGTHQi9wdYEjeVhq8s7gT+/BM3Ti/
- 7NeIceqWf2tyNk5eer8Tw2rDVlUdrh9tyTEMGuY4hI///YEkaerFghRvWFF140yxZOWa
- xmFzVtH189vjLaUJdebvzPOPgAtLbFzzF9LXEPbXjPMY7hfPH5czpKDBIWiDtXc//Qxh
- 2JCbMk5EhxQ2KfSFUkF7GkbCvX5PBPvUvJ6JA5XWuKsJ5I6UtP+6orihB89/eHuuir97
- 6eoAyF+pUmd3+Bd9VrWYBtMp4JF25oQKAC4b1Mz0b2DM4kvWWxAQylMKvtdSnnNOZOCr
- JW0A==
-X-Gm-Message-State: AOJu0YwEAtDtDV/pjLR+NALaFk5uI8dMfsHZXbVAUyuJ4yFobxa6Isge
- ESObHIpiXvBaGZe+X1Gj0NqtEeL62VvNUPGWql1qxSAcaF75WnTnvfnOKtMaOvoUyNfwSmCXPvh
- uN6S+Hl8iM0u8iZ6/p5zfpISu0msyTlFhZ9Dp
-X-Gm-Gg: ASbGncsqeAJWZORKY8k/iWPkVL03L0BLL5BDXZXowZm2zKEJyGs3UQlXUQP4DnYp8uD
- mb2QSdzfoTO9jObGq7bIhbCaEGwNQHiTseEgAJPbwLM1TJSnvxM1+4Rh0zhGQ+w5b69HyPBcICW
- xQe5huKmB8v96BzB0/A7xjHQR6u5aaRWoH9L7ys6lZ4ZxH3ds9y3LQZMKiddrnf2ZWag==
-X-Google-Smtp-Source: AGHT+IFj41WWR2OtCr7RZowVHHxeUbfaOp/Fczpb8yUm62WwC42vebaM1bmCW8hNAiRRS+lZ5Nw9sDL4Wf/tfMrWeLw=
-X-Received: by 2002:a05:6402:1d53:b0:602:2d06:6b2d with SMTP id
- 4fb4d7f45d1cf-6056db3d818mr4737779a12.4.1748647232507; Fri, 30 May 2025
- 16:20:32 -0700 (PDT)
-MIME-Version: 1.0
-From: cyber <volticks@gmail.com>
-Date: Sat, 31 May 2025 00:20:20 +0100
-X-Gm-Features: AX0GCFt-aNXuf6nVwCYPGroAXdfgAcy5hnAt_wnM47OXMASSlunA1oy0c-e25a4
-Message-ID: <CAJcW-dg8Bk3uRuQkbCare-q9cgy1=G9M=2p8ZPm3b2BA8Xt7eg@mail.gmail.com>
-Subject: Regarding bug in affs filesystem parser
+ bh=BbI37kxQG7vp7V0ecTz+o356PMVwkE8qF6C+9oXMa5E=;
+ b=v0mE5CMU1pkvpsmixP+rs2xdp7qCjyP81WCiielbD4paZTjQOAOJ/293/RF4FfcUb3
+ lPcxrl3d9sRFJoyFQPaCegvAJ1Ivc6n1D2mAR7UYTWKqNqpT0FjQIdrTBkJkAQW56B9B
+ /oAmLx88pvcujkO0FyKiq9NviWIkLy/09OR2pQk7Fgzzt3/IlA8Yrw+QRjTGn5lZyMec
+ rl/+Pw0Zp7VKWZdIL7hRsLAkcu3F3r5gKJ9ZOysEnoRObPTNFBBabkMH61+drCy4fltl
+ vNeSV52sVdUCvSOuzKvKtZtczBeSG8jViiZe6+qsGMcCCJ/wgdCZytbjmzw1T5qEXFbK
+ v95w==
+X-Gm-Message-State: AOJu0YzCfrlZT/iiOW+BC4AtZRaSaYGBX2PX6vH+fvhHZP/W/s2MhsEl
+ 42NVQcHOjg2GLcowuQv/Xve5UPQ6e6n/jiJrEwIUvnznqp0KJg1ggqblMHvHWA==
+X-Gm-Gg: ASbGncvCFQbGmC19vCFCnT+bu8uGPwBtCxSH1I5NCKO8lzEvKGBGJNFDVcbW8oUKq8T
+ 5sd7Qnj0kmk6jJR6gha7yvAZCAnJIIyheP/eQfFWaGUuuZaXEinmkq1JA/OehTd+Cv89IEEFfnb
+ EzlylZTh8YXAeOl1Xvmw9nqhOFt9pjq4pA0DnJvi4krilMR1Y3AYE9JunSdY5NZtrUt6spSv4h0
+ Q+IskHN80Zo8h3Y7VVrSGma5Vh/olTb2Kuxg5HbNHjpBdX0yWToA7IkoBLzcENgTGq3uJanAjDu
+ 85ccmoxzVJ1TpaFp2Ezs7YWYT8JPSICnLa0JpWRFk6mmS5RIU9JuOjDoE0M=
+X-Google-Smtp-Source: AGHT+IFBp8jvSDh7cqJxttpiA7HS/7CdCn/3Aos/r+reLqDQMP2JD0NugBpqWmHlxR6RaVV0ItgB/A==
+X-Received: by 2002:a05:6e02:180a:b0:3d4:6d6f:6e1f with SMTP id
+ e9e14a558f8ab-3dd99ca9400mr17312735ab.6.1748652796488; 
+ Fri, 30 May 2025 17:53:16 -0700 (PDT)
+Received: from kf-m2g5 ([2607:fb91:729:c9c7:4a01:2714:55f9:a90c])
+ by smtp.gmail.com with ESMTPSA id
+ e9e14a558f8ab-3dd935288dbsm10137105ab.8.2025.05.30.17.53.15
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 30 May 2025 17:53:15 -0700 (PDT)
+Date: Fri, 30 May 2025 19:53:06 -0500
+From: Aaron Rainbolt <arraybolt3@gmail.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="00000000000021ea9b063662a9ee"
-Received-SPF: pass client-ip=2a00:1450:4864:20::52b;
- envelope-from=volticks@gmail.com; helo=mail-ed1-x52b.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Cc: xen-devel@lists.xenproject.org, dkiper@net-space.pl, phcoder@gmail.com
+Subject: [PATCH v2 0/1] Xen: Add Xen command line parsing
+Message-ID: <20250530195306.41af4199@kf-m2g5>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.41; x86_64-pc-linux-gnu)
+MIME-Version: 1.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::135;
+ envelope-from=arraybolt3@gmail.com; helo=mail-il1-x135.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -85,230 +92,105 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary="===============8567519050651204235=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---00000000000021ea9b063662a9ee
-Content-Type: multipart/alternative; boundary="00000000000021ea9a063662a9ec"
+--===============8567519050651204235==
+Content-Type: multipart/signed; boundary="Sig_/9Nfny_rgglLe_w6W9jAdx9J";
+ protocol="application/pgp-signature"; micalg=pgp-sha512
 
---00000000000021ea9a063662a9ec
-Content-Type: text/plain; charset="UTF-8"
-
-Hey there,
-
-I spoke with Daniel in April about a bug in the affs file system parser, so
-I'm trying to post a patch for it here along with the details. Sorry for
-the delay.
-
-in affs.c, line 412:
-```c
-  /* Create the directory entries for `.' and `..'.  */
-  node = orig_node = grub_zalloc (sizeof (*node));
-  if (!node)
-    return 1;
-
-  *node = *dir;
-  if (hook (".", GRUB_FSHELP_DIR, node, hook_data))
-    return 1;
-  if (dir->parent)
-    {
-      *node = *dir->parent;
-      if (hook ("..", GRUB_FSHELP_DIR, node, hook_data))
-return 1;
-    }
-```
-
-Inside `grub_affs_iterate_dir`, `node` will be freed inside `hook` if the
-path does not match ".". If the hook returns 0, then when returning  to
-`grub_affs_iterate_dir` we eventually reach line 472, where `node` will be
-freed again -- at this point `node` and `orig_node` have the same value.
-Another potential path for this is entering the function and after
-returning from `grub_affs_create_node` it will also be free'd on line 462.
-Both of these stem from the fact that both node and orig_node still have
-the same value assigned on line 413 which can be freed when going into the
-hook logic.
-
-I've attached a reproducer affs filesystem file and a simple grub script to
-be run inside grub-emu which demonstrates the bug, all that's needed is to:
-```
-grub-emu -d <path to grub.cfg dir>
-```
-You may also have to change the path inside grub.cfg to point to the affs
-filesystem file. When done correctly you should observe a double free error.
-
-To mitigate this the attached patch should work but might not be the
-optimal solution. Instead of using `node` for the hook logic, we allocate a
-separate node which is used. This is very similar to the code in the
-`grub_hfsplus_iterate_dir` function:
-
-hfsplus.c, line 851
-```c
-  {
-    struct grub_fshelp_node *fsnode;
-    fsnode = grub_malloc (sizeof (*fsnode));
-    if (!fsnode)
-      return 1;
-    *fsnode = *dir;
-    if (hook (".", GRUB_FSHELP_DIR, fsnode, hook_data))
-      return 1;
-  }
-
-```
-
-This area from what I can tell doesnt have this issue.
-
-Please let me know if there are any problems, thanks.
-Here's the patch:
-
-diff --git a/grub-core/fs/affs.c b/grub-core/fs/affs.c
-index 520a001c7..9e3564b33 100644
---- a/grub-core/fs/affs.c
-+++ b/grub-core/fs/affs.c
-@@ -414,15 +414,19 @@ grub_affs_iterate_dir (grub_fshelp_node_t dir,
-   if (!node)
-     return 1;
-
--  *node = *dir;
--  if (hook (".", GRUB_FSHELP_DIR, node, hook_data))
--    return 1;
--  if (dir->parent)
--    {
--      *node = *dir->parent;
--      if (hook ("..", GRUB_FSHELP_DIR, node, hook_data))
-- return 1;
-+  {
-+    struct grub_fshelp_node *temp_node = grub_zalloc(sizeof(*node));
-+    if (!temp_node)
-+      return 1;
-+    *temp_node = *dir;
-+    if (hook(".", GRUB_FSHELP_DIR, temp_node, hook_data))
-+      return 1;
-+    if (dir->parent) {
-+      *temp_node = *dir->parent;
-+      if (hook("..", GRUB_FSHELP_DIR, temp_node, hook_data))
-+        return 1;
-+    }
-+  }
-
---00000000000021ea9a063662a9ec
-Content-Type: text/html; charset="UTF-8"
+--Sig_/9Nfny_rgglLe_w6W9jAdx9J
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div>Hey there,</div><div><br></div><div>I spoke with Dani=
-el in April about a bug in the affs file system parser, so I&#39;m trying t=
-o post a patch for it here along with the details. Sorry for the delay. <br=
-></div><div><br></div><div>in affs.c, line 412:<br>```c<br>=C2=A0 /* Create=
- the directory entries for `.&#39; and `..&#39;. =C2=A0*/<br>=C2=A0 node =
-=3D orig_node =3D grub_zalloc (sizeof (*node));<br>=C2=A0 if (!node)<br>=C2=
-=A0 =C2=A0 return 1;<br><br>=C2=A0 *node =3D *dir;<br>=C2=A0 if (hook (&quo=
-t;.&quot;, GRUB_FSHELP_DIR, node, hook_data))<br>=C2=A0 =C2=A0 return 1;<br=
->=C2=A0 if (dir-&gt;parent)<br>=C2=A0 =C2=A0 {<br>=C2=A0 =C2=A0 =C2=A0 *nod=
-e =3D *dir-&gt;parent;<br>=C2=A0 =C2=A0 =C2=A0 if (hook (&quot;..&quot;, GR=
-UB_FSHELP_DIR, node, hook_data))<br>	return 1;<br>=C2=A0 =C2=A0 }<br>```<br=
-><br>Inside `grub_affs_iterate_dir`, `node` will be freed inside `hook` if =
-the path does not match &quot;.&quot;. If the hook returns 0, then when ret=
-urning =C2=A0to `grub_affs_iterate_dir` we eventually reach line 472, where=
- `node` will be freed again -- at this point `node` and `orig_node` have th=
-e same value. Another potential path for this is entering the function and =
-after returning from `grub_affs_create_node` it will also be free&#39;d on =
-line 462. Both of these stem from the fact that both node and orig_node sti=
-ll have the same value assigned on line 413 which can be freed when going i=
-nto the hook logic.<br><br>I&#39;ve attached a reproducer affs filesystem f=
-ile and a simple grub script to be run inside grub-emu which demonstrates t=
-he bug, all that&#39;s needed is to:<br>```<br>grub-emu -d &lt;path to grub=
-.cfg dir&gt;<br>```<br>You may also have to change the path inside grub.cfg=
- to point to the affs filesystem file. When done correctly you should obser=
-ve a double free error.<br><br>To mitigate this the attached patch should w=
-ork but might not be the optimal solution. Instead of using `node` for the =
-hook logic, we allocate a separate node which is used. This is very similar=
- to the code in the `grub_hfsplus_iterate_dir` function:<br><br>hfsplus.c, =
-line 851<br>```c<br>=C2=A0 {<br>=C2=A0 =C2=A0 struct grub_fshelp_node *fsno=
-de;<br>=C2=A0 =C2=A0 fsnode =3D grub_malloc (sizeof (*fsnode));<br>=C2=A0 =
-=C2=A0 if (!fsnode)<br>=C2=A0 =C2=A0 =C2=A0 return 1;<br>=C2=A0 =C2=A0 *fsn=
-ode =3D *dir;<br>=C2=A0 =C2=A0 if (hook (&quot;.&quot;, GRUB_FSHELP_DIR, fs=
-node, hook_data))<br>=C2=A0 =C2=A0 =C2=A0 return 1;<br>=C2=A0 }<br><br>```<=
-br><br>This area from what I can tell doesnt have this issue.</div><div><br=
-></div><div>Please let me know if there are any problems, thanks.</div><div=
->Here&#39;s the patch:</div><div><br></div><div>diff --git a/grub-core/fs/a=
-ffs.c b/grub-core/fs/affs.c<br>index 520a001c7..9e3564b33 100644<br>--- a/g=
-rub-core/fs/affs.c<br>+++ b/grub-core/fs/affs.c<br>@@ -414,15 +414,19 @@ gr=
-ub_affs_iterate_dir (grub_fshelp_node_t dir,<br>=C2=A0 =C2=A0if (!node)<br>=
-=C2=A0 =C2=A0 =C2=A0return 1;<br>=C2=A0<br>- =C2=A0*node =3D *dir;<br>- =C2=
-=A0if (hook (&quot;.&quot;, GRUB_FSHELP_DIR, node, hook_data))<br>- =C2=A0 =
-=C2=A0return 1;<br>- =C2=A0if (dir-&gt;parent)<br>- =C2=A0 =C2=A0{<br>- =C2=
-=A0 =C2=A0 =C2=A0*node =3D *dir-&gt;parent;<br>- =C2=A0 =C2=A0 =C2=A0if (ho=
-ok (&quot;..&quot;, GRUB_FSHELP_DIR, node, hook_data))<br>-	return 1;<br>+ =
-=C2=A0{<br>+ =C2=A0 =C2=A0struct grub_fshelp_node *temp_node =3D grub_zallo=
-c(sizeof(*node));<br>+ =C2=A0 =C2=A0if (!temp_node)<br>+ =C2=A0 =C2=A0 =C2=
-=A0return 1;<br>+ =C2=A0 =C2=A0*temp_node =3D *dir;<br>+ =C2=A0 =C2=A0if (h=
-ook(&quot;.&quot;, GRUB_FSHELP_DIR, temp_node, hook_data))<br>+ =C2=A0 =C2=
-=A0 =C2=A0return 1;<br>+ =C2=A0 =C2=A0if (dir-&gt;parent) {<br>+ =C2=A0 =C2=
-=A0 =C2=A0*temp_node =3D *dir-&gt;parent;<br>+ =C2=A0 =C2=A0 =C2=A0if (hook=
-(&quot;..&quot;, GRUB_FSHELP_DIR, temp_node, hook_data))<br>+ =C2=A0 =C2=A0=
- =C2=A0 =C2=A0return 1;</div><div><a class=3D"gmail_plusreply" id=3D"plusRe=
-plyChip-0">+</a>=C2=A0=C2=A0=C2=A0 }<br>+ =C2=A0}</div><div><br></div></div=
->
+The purpose of this patch is to allow the Xen hypervisor to pass extra
+data to GRUB in the form of a kernel command line, allowing the host to
+customize the boot process of the guest. The command line from Xen is
+parsed, and any variables within that start with the string
+`xen_grub_env_` are exposed as environment variables. The grub.cfg
+script can then use those environment variables as it sees fit.
 
---00000000000021ea9a063662a9ec--
+The main reason for doing this is to allow implementing boot modes in
+Qubes OS while also using in-VM kernels. For more context on Qubes boot
+modes, see [1]. In order for this to work with in-VM kernels, it is
+necessary for dom0 to pass kernel parameters to the guest without
+modifying the guest's grub.cfg manually. This patch allows this to be
+done, by allowing dom0 to pass kernel parameters to GRUB, which then
+provides them to grub.cfg as an environment variable. The grub.cfg
+script within the VM can then append those variables to the kernel
+command line.
 
---00000000000021ea9b063662a9ee
-Content-Type: application/octet-stream; name="tst.affs"
-Content-Disposition: attachment; filename="tst.affs"
-Content-Transfer-Encoding: base64
-Content-ID: <f_mbbdzn8c0>
-X-Attachment-Id: f_mbbdzn8c0
+The patch has been tested with both PV and PVH virtual machines, using
+an otherwise unpatched GRUB source tree, building the patch on top of
+the tip of git master at the time of this writing (commit 73d1c95). My
+testing environment is a fully updated Arch Linux system with Xen built
+from the stable-4.20 branch.
 
-RE9TQf////4AAAABQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
-QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
-QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
-QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
-QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
-QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
-QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
-QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFB
-QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUEA
-AAAC/////v////4AAAABzMzMzEFBQUEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADx8fHzAAAAAQ==
---00000000000021ea9b063662a9ee
-Content-Type: application/octet-stream; name="grub.cfg"
-Content-Disposition: attachment; filename="grub.cfg"
-Content-Transfer-Encoding: base64
-Content-ID: <f_mbbdzn9a1>
-X-Attachment-Id: f_mbbdzn9a1
+Changes from the previous version of the patch:
 
-bG9vcGJhY2sgLWQgbG9vcDA7IGxvb3BiYWNrIGxvb3AwIC4uL2dydWJfdGVzdHMvdHN0LmFmZnM7
-IGxzIChsb29wMCkvdXNyL2FhYTsgbHMgKGxvb3AwKQo=
---00000000000021ea9b063662a9ee
-Content-Type: text/x-patch; charset="US-ASCII"; name="affs_patch.patch"
-Content-Disposition: attachment; filename="affs_patch.patch"
-Content-Transfer-Encoding: base64
-Content-ID: <f_mbbdzn9u2>
-X-Attachment-Id: f_mbbdzn9u2
+* Added documentation for the future to the GRUB manual.
+* Fixed error checking when allocating memory.
+* Enhanced coding style, code efficiency, and comments based on Daniel
+  Kiper's previous review and my own re-review.
+* Added an explicit null termination check on the Xen-provided kernel
+  command line before parsing.
+* Fixed some memory management issues that could result in unnecessary
+  memory consumption (one memory leak and a couple of places where an
+  extra byte was allocated that didn't need to be).
 
-ZGlmZiAtLWdpdCBhL2dydWItY29yZS9mcy9hZmZzLmMgYi9ncnViLWNvcmUvZnMvYWZmcy5jCmlu
-ZGV4IDUyMGEwMDFjNy4uOWUzNTY0YjMzIDEwMDY0NAotLS0gYS9ncnViLWNvcmUvZnMvYWZmcy5j
-CisrKyBiL2dydWItY29yZS9mcy9hZmZzLmMKQEAgLTQxNCwxNSArNDE0LDE5IEBAIGdydWJfYWZm
-c19pdGVyYXRlX2RpciAoZ3J1Yl9mc2hlbHBfbm9kZV90IGRpciwKICAgaWYgKCFub2RlKQogICAg
-IHJldHVybiAxOwogCi0gICpub2RlID0gKmRpcjsKLSAgaWYgKGhvb2sgKCIuIiwgR1JVQl9GU0hF
-TFBfRElSLCBub2RlLCBob29rX2RhdGEpKQotICAgIHJldHVybiAxOwotICBpZiAoZGlyLT5wYXJl
-bnQpCi0gICAgewotICAgICAgKm5vZGUgPSAqZGlyLT5wYXJlbnQ7Ci0gICAgICBpZiAoaG9vayAo
-Ii4uIiwgR1JVQl9GU0hFTFBfRElSLCBub2RlLCBob29rX2RhdGEpKQotCXJldHVybiAxOworICB7
-CisgICAgc3RydWN0IGdydWJfZnNoZWxwX25vZGUgKnRlbXBfbm9kZSA9IGdydWJfemFsbG9jKHNp
-emVvZigqbm9kZSkpOworICAgIGlmICghdGVtcF9ub2RlKQorICAgICAgcmV0dXJuIDE7CisgICAg
-KnRlbXBfbm9kZSA9ICpkaXI7CisgICAgaWYgKGhvb2soIi4iLCBHUlVCX0ZTSEVMUF9ESVIsIHRl
-bXBfbm9kZSwgaG9va19kYXRhKSkKKyAgICAgIHJldHVybiAxOworICAgIGlmIChkaXItPnBhcmVu
-dCkgeworICAgICAgKnRlbXBfbm9kZSA9ICpkaXItPnBhcmVudDsKKyAgICAgIGlmIChob29rKCIu
-LiIsIEdSVUJfRlNIRUxQX0RJUiwgdGVtcF9ub2RlLCBob29rX2RhdGEpKQorICAgICAgICByZXR1
-cm4gMTsKICAgICB9CisgIH0KIAogICBoYXNodGFibGUgPSBncnViX2NhbGxvYyAoZGF0YS0+aHRz
-aXplLCBzaXplb2YgKCpoYXNodGFibGUpKTsKICAgaWYgKCFoYXNodGFibGUpCg==
---00000000000021ea9b063662a9ee
+The patch has been thoroughly tested by booting a patched GRUB with
+various different parameters passed to it via the Xen-provided kernel
+command line. The effects of these parameters on the bootloader's
+environment were then tested, and then an Arch Linux image was booted
+to ensure that boot still worked. The full list of test cases and their
+results can be seen at [2] (pastebinned so as to not overload people's
+email clients with 185-character-long lines).
+
+[1] https://github.com/QubesOS/qubes-linux-pvgrub2/pull/16
+[2] https://bpa.st/Z45A
+
+Aaron Rainbolt (1):
+  kern/xen: Add Xen command line parsing
+
+ docs/grub.texi                |  50 +++++
+ grub-core/Makefile.core.def   |   2 +
+ grub-core/kern/i386/xen/pvh.c |  14 ++
+ grub-core/kern/main.c         |  12 ++
+ grub-core/kern/xen/cmdline.c  | 344 ++++++++++++++++++++++++++++++++++
+ include/grub/xen.h            |   2 +
+ 6 files changed, 424 insertions(+)
+ create mode 100644 grub-core/kern/xen/cmdline.c
+
+--=20
+2.49.0
+
+
+--Sig_/9Nfny_rgglLe_w6W9jAdx9J
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEudh48PFXwyPDa0wGpwkWDXPHkQkFAmg6UvIACgkQpwkWDXPH
+kQkteA//ZYj9rrDDUrtS9Kt1C5YBArGy51VcG6GAZ6svAqiTdaiXpEDZYXhFC3m8
+iBumFWNFxyf2o4Ngk9w3lrE2kIZFRh5ZAkpqxs1BcrAa0QojAcehW7RcVXBGd1GE
+CBxJeG1y3rQHZOePHzLfZEpYdlpaDkr5yd/0FsBEYdiWLODsnQxKf99I93rrXtg4
+l1NxhUQyXurrSxqVZwa/KZxsx4TOVNIkIQPv6mIRwm4tGYubi+K+6a9/CwQ+l95+
+K6/gi9jQyR6F92mLOGT4H4TU+z1QiBOv+p4BbbjLsxbeI4BjHp7LcE4AxZBGerS0
+Vxubh+jgrnMmGmejYPK6hE6h8ElneEjfhYpI4Aye3UncSeURwAVHczhOSmwAfg/w
+lTBvF18NVIe0AA6chKMmhDFTB7K9a/rmLp8Onm0vDxRvsuR4Q8+CHXmiMvzAAtXZ
+iPD8gh9CsSWqdk78J4xUOzv9fg1fzzIx8gi4mrzKfcyaSF+KyECbO1kVxbVxF5Aw
+6qw0rbNp67CoqQ2K8jql9en6OxjgGyjfgAeCFwRJ6Btn/nXAr5me3+3gEKFMdhSc
+pRhsPw0NeF0QMRC/rJMVPxwyK9G3ziJ/fot6ISIR2libbOAw4e57fiMJ+z6j4kTq
+f4RMyl8q+AwqSZH2l2hTZzNrGvM3v1ins6JYErTvK2q014lp8BY=
+=wxbL
+-----END PGP SIGNATURE-----
+
+--Sig_/9Nfny_rgglLe_w6W9jAdx9J--
+
+
+--===============8567519050651204235==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -318,5 +200,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---00000000000021ea9b063662a9ee--
+--===============8567519050651204235==--
 
