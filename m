@@ -4,80 +4,114 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id D3E55C54FB3
-	for <grub-devel@archiver.kernel.org>; Sun,  1 Jun 2025 16:23:24 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 107DBC5B549
+	for <grub-devel@archiver.kernel.org>; Mon,  2 Jun 2025 09:50:59 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uLlST-0007t7-8I; Sun, 01 Jun 2025 12:22:49 -0400
+	id 1uM1oQ-0006tU-UJ; Mon, 02 Jun 2025 05:50:34 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1uLlSR-0007sx-HY
- for grub-devel@gnu.org; Sun, 01 Jun 2025 12:22:47 -0400
-Received: from mail-ed1-x532.google.com ([2a00:1450:4864:20::532])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1uLlSN-0001Oj-B2
- for grub-devel@gnu.org; Sun, 01 Jun 2025 12:22:47 -0400
-Received: by mail-ed1-x532.google.com with SMTP id
- 4fb4d7f45d1cf-6045a3a2c5eso4985684a12.2
- for <grub-devel@gnu.org>; Sun, 01 Jun 2025 09:22:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1748794961; x=1749399761; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=Ybgyk/gaIqzeoXU6hWf5pURSsOr28AUNASmMw55sLQo=;
- b=SomBrkllwRlovfWPlx7tV1aUDCmcCRB1eXg9wYZx7Naf1po3/pVybMOXQy5PrCkmpi
- 0hLaBi8ww4xNFVfZyS2MWYV4oZACXJdlo7TVJvzmRSb2ust9KdFPQTnybKHmtIIdtG/w
- zNlD87GF8POcrzOKbyFfwAHhAKI1CHJQRjmghv614Su+agzPYWLqmk3aHmcULHpeO6C0
- Na9Lg8DWYfsYN+Ypg8CIO3TDNS4ToDTs+dUw37KNHh5IoRSG/2aVuS1GPWK8ucYuLEqD
- lyT2SEKCm2H+fARVbYnrkx0pyDBT5k5Xiw9GEd+ViqYjCJ6iseTxtHOuwNEVh2fXo+sQ
- rC6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1748794961; x=1749399761;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=Ybgyk/gaIqzeoXU6hWf5pURSsOr28AUNASmMw55sLQo=;
- b=LdmjxzZbqwMAHwfoBqFy7Zsd2czojcbQVPfuB76WH0w+kwJ8aGjkePMcwanoccyGWl
- IMYavJr+S34ORYdqvgNDtjZ6aVxjcTOHnLYdlxYYnZxUJypS7VZ8+RdFmsjm5vtfWd3q
- 9hWslQ4lAcsW2PybnLVIgV/w2LjYw79CO7R6QUdTrWts6SsghBjLSh3Bvmr3cP5MZau3
- BmsKfRO5qGi0FTAShC+AwUDS6XDH5hcA7olEpQ0A4/rUMSXLT9DBsKFVO80VXeOTY3ty
- ppw1MTEpFEhBoX65vxv6cegUs7Jq6Omnu2ECUUg39g/a8buQP7QMr96Dva3c/5GilaZd
- eu1w==
-X-Gm-Message-State: AOJu0Ywkpt5dgXaSY/HWjg2uhXuxbSFxk2b2oIHDLQLQUchOifO2dJ5k
- O3lsoPECXEXWgkYdmtUuCzQFLiSz6mI3FaKXbOGM71sjYgR6Xq13oCzOUiEDCP9kGjKzNFnioy7
- GzdWTSBE8tIE2129BDl3VAv+UmJF14hAJ7pim
-X-Gm-Gg: ASbGncsOehU/LW6PW/bJXuCz5cnFqa/9M8xfa0jr7m+XqRobtK5AOxvzcIMId0LioaU
- nXwUV8z9C8Af1EK8ecrpBKLlsUh1mMzNRtZUEWwQo0xogD8/RS0pu5Fw0DJFWNV7/PnyC/h99Dq
- 4A083blbvemhRlzSb1wUnl2Q4H7ju+2KhBeY0=
-X-Google-Smtp-Source: AGHT+IEQSmwVEQSELGm7s9GmzrShLa8h0RoFxk2qE5zJWx12I21BN1jdjZy4StAagL9hQXE0exYOvYKW7LaPDm9FXJY=
-X-Received: by 2002:a17:906:c14e:b0:ad9:401b:84e2 with SMTP id
- a640c23a62f3a-adb494d651fmr510727566b.39.1748794960550; Sun, 01 Jun 2025
- 09:22:40 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <avnish@linux.ibm.com>)
+ id 1uM1oM-0006so-0x
+ for grub-devel@gnu.org; Mon, 02 Jun 2025 05:50:31 -0400
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <avnish@linux.ibm.com>)
+ id 1uM1oI-0001kF-Sh
+ for grub-devel@gnu.org; Mon, 02 Jun 2025 05:50:29 -0400
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 551KFIlU021055;
+ Mon, 2 Jun 2025 09:50:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=pp1; bh=UyLyDd
+ cSjzD8layLg8TqDn2AHZTR0E7myjhzXwSWGWk=; b=VESVy+U+k4qe3EGVO5E8Aj
+ 74HP5pqM7Di6ZWkbJ3MQQhzzPKZJTZ/fULHrLbqx9YdvaJNfQ97agC+IC05CinL+
+ lRaN5P+XCA8MY2f8IFRjihsk+Q8ffrgTOsJKgY/n3QW3EeScMgVvUX46wnwjJLcV
+ BTdra3NdYhVyxmgqEiG0cXfVdKZRR0VkBI+2b628HEaMggx63jsJ7l/OZoaLqjag
+ 1PO6jzN2pqAvskPzadNed/GPf9/372g/ugpApj3vu8BQaPP3Mom1DR0VUc6JXHgF
+ rxosx/iDCi8v7CtGUOc0qsuBl5MYxjLUMVoi9MWPDseUtzTPYSLBXqgUfQ5T1Olw
+ ==
+Received: from pps.reinject (localhost [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 46yr6p8f8f-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Mon, 02 Jun 2025 09:50:23 +0000 (GMT)
+Received: from m0353725.ppops.net (m0353725.ppops.net [127.0.0.1])
+ by pps.reinject (8.18.0.8/8.18.0.8) with ESMTP id 5529ixnc002776;
+ Mon, 2 Jun 2025 09:50:22 GMT
+Received: from ppma13.dal12v.mail.ibm.com
+ (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 46yr6p8f8d-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Mon, 02 Jun 2025 09:50:22 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma13.dal12v.mail.ibm.com (8.18.1.2/8.18.1.2) with ESMTP id 55290JOY030439;
+ Mon, 2 Jun 2025 09:50:22 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+ by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 470eak5cve-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Mon, 02 Jun 2025 09:50:22 +0000
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com
+ [10.241.53.102])
+ by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 5529oLce17236542
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Mon, 2 Jun 2025 09:50:21 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id E02F85805A;
+ Mon,  2 Jun 2025 09:50:20 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 9D59E5803F;
+ Mon,  2 Jun 2025 09:50:20 +0000 (GMT)
+Received: from ltc.linux.ibm.com (unknown [9.5.196.140])
+ by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+ Mon,  2 Jun 2025 09:50:20 +0000 (GMT)
 MIME-Version: 1.0
-References: <20250319124757.1805528-1-rmetrich@redhat.com>
- <20250319124757.1805528-2-rmetrich@redhat.com>
- <CA+04=DbrjWaXSfajdy6_gPbCcKyWn0qh_9qgm6Yvre-3B_020g@mail.gmail.com>
- <1ac22f79-2f18-4cf0-a4ed-99bdf45c265f@redhat.com>
-In-Reply-To: <1ac22f79-2f18-4cf0-a4ed-99bdf45c265f@redhat.com>
-From: Andrew Hamilton <adhamilt@gmail.com>
-Date: Sun, 1 Jun 2025 11:22:28 -0500
-X-Gm-Features: AX0GCFsuCo0EFGQDyQtwYr86N9Py82iCDUlgz4W663ApIVwMnt7F3gkbMhlsn3I
-Message-ID: <CA+04=DZ+Yzz7AHm2MNxWC9OgZrv=bW+hB1jQgwhDyMqw0kk5Tg@mail.gmail.com>
-Subject: Re: [PATCH v6 2/2] efi: new 'connectefi' command
-To: =?UTF-8?Q?Renaud_M=C3=A9trich?= <rmetrich@redhat.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, dkiper@net-space.pl
-Received-SPF: pass client-ip=2a00:1450:4864:20::532;
- envelope-from=adhamilt@gmail.com; helo=mail-ed1-x532.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Date: Mon, 02 Jun 2025 15:20:20 +0530
+From: Avnish Chouhan <avnish@linux.ibm.com>
+To: arraybolt3@gmail.com
+Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH v2 1/1] kern/xen: Add Xen command line parsing
+In-Reply-To: <mailman.7533.1748684032.3672.grub-devel@gnu.org>
+References: <mailman.7533.1748684032.3672.grub-devel@gnu.org>
+Message-ID: <5b77f588c18f37715308e97c2794f390@linux.ibm.com>
+X-Sender: avnish@linux.ibm.com
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUwNjAyMDA4MSBTYWx0ZWRfX5CERZ7+AjSZ+
+ qRyC9B0IPDxu6AT1K6AdnIzAAFsYC1ehnINloPUbxris2JvuiF10zinCZ7ts8+SBbfVkLVgu6rY
+ uIQ190/81mFbNjL1vMbJGKddqKWkGqJWsOPWLnI5K1LwSPHMWReGS/r4nkYXHDZcmtdScydWXn4
+ r+6UOeKhx4N1v6SDXKJrtA9qkCWlnP4sAQ5fPc2i1k7WxdVs6lFyWT2/jutt3mIdDVT1arG49BI
+ Fk6RnTFXa83NFYuOiSob8aCLpa68Df6o2vzYTIo7SdM33RklCTFa1mGPZnabHCC+soQxqESQ0ZH
+ HBzc65iYAQygFC6b7kx7zR1yXhxHT8IuNge4RxMLjsBF5/SH/tecgHwEjNUpQtGqKxUT1VI62Jh
+ sZH2M89r1e8LQdREStht9StxqLTUEF4VzGOosqnZk6xGTJY5OMWAVbcOcn0oD0s3RuPh/55z
+X-Proofpoint-ORIG-GUID: nfN08FfivSGQ_6yBte786XoGlO16eD3l
+X-Proofpoint-GUID: oGWk2gJUQL_nGOt5zMNGzV6nVVKCEYll
+X-Authority-Analysis: v=2.4 cv=V4l90fni c=1 sm=1 tr=0 ts=683d73df cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=kj9zAlcOel0A:10 a=6IFa9wvqVegA:10 a=mDV3o1hIAAAA:8 a=pGLkceISAAAA:8
+ a=cWRNjhkoAAAA:8 a=Fge5bmqsNnsDHT6CNHQA:9
+ a=CjuIK1q_8ugA:10 a=sVa6W5Aao32NNC1mekxh:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1099,Hydra:6.0.736,FMLib:17.12.80.40
+ definitions=2025-06-02_04,2025-05-30_01,2025-03-28_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 spamscore=0
+ adultscore=0 impostorscore=0 lowpriorityscore=0 mlxscore=0 clxscore=1015
+ suspectscore=0 bulkscore=0 malwarescore=0 mlxlogscore=999
+ priorityscore=1501 classifier=spam authscore=0 authtc=n/a authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.19.0-2505160000
+ definitions=main-2506020081
+Received-SPF: pass client-ip=148.163.158.5; envelope-from=avnish@linux.ibm.com;
+ helo=mx0b-001b2d01.pphosted.com
+X-Spam_score_int: -36
+X-Spam_score: -3.7
+X-Spam_bar: ---
+X-Spam_report: (-3.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H5=-1, RCVD_IN_MSPIKE_WL=-0.01,
+ RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -91,1228 +125,377 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============2756881162984339613=="
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============2756881162984339613==
-Content-Type: multipart/alternative; boundary="00000000000068a1490636850eb4"
-
---00000000000068a1490636850eb4
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Thank you for explaining.  I would suggest adding some maximum number of
-iterations to prevent an infinite loop if perhaps the EFI is misbehaving
-inside the "loop:" section.  Not sure the right limit, but there must be
-some maximum allowed assuming worst case conditions or maximum allow based
-on protocols.
-
-
-Thanks,
-Andrew
-
-On Sat, May 31, 2025 at 4:32=E2=80=AFAM Renaud M=C3=A9trich <rmetrich@redha=
-t.com> wrote:
-
-> Hi Andrew,
->
-> Sorry I missed your email.
->
-> IMHO the "goto" is useful here to be able to loop again at same "s"
-> level: we actually want to redo the operation without going one step
-> further.
->
-> Let me explain with an example.
->
-> We want to connect PCIROOT, then PCI level, then SCSI I/O level.
->
-> There is only one PCIROOT, then you can have multiple levels of PCI.
->
-> Whenever you enable a PCI handle, you may have new PCI handles showing
-> up, so you want to enable them through listing all the handles again and
-> processing them.
->
-> Only once we didn't enable some new PCI handle in the current loop, we
-> are ready to enable the next level, which is SCSI I/O devices.
->
-> For these devices, however, all we do is let the UEFI function enable
-> them recursively.
->
-> If we were letting the UEFI function enable recursively the PCI devices,
-> then almost everything would be enabled and this could potentially take
-> a long time.
->
-> Renaud.
->
-> Le 3/20/25 =C3=A0 1:28 AM, Andrew Hamilton a =C3=A9crit :
-> > Hello,
-> >
-> > I just had one question about the use of the 'goto' and the 'loop'
-> > label in the below code... see my question below the 'loop' label.
-> > Let me know if I just misunderstand or am wrong.
-> >
-> > Thank you!
-> > Andrew
-> >
-> > On Wed, Mar 19, 2025 at 7:53=E2=80=AFAM Renaud M=C3=A9trich via Grub-de=
-vel
-> > <grub-devel@gnu.org> wrote:
-> >> When network booting is used, trying to chainload to the local disk
-> >> (which is used in deployment tools such as Red Hat Satellite) may fail
-> >> when searching for the boot loader, e.g. /EFI/redhat/shimx64.efi:
-> >> the boot loader file is listed, but not readable, because UEFI DISK I/=
-O
-> >> and/or SCSI DISK I/O devices are not connected.
-> >> Sometimes devices are connected but not the partition of the disk
-> >> matching $prefix, causing partition to not be found by"chainloader".
-> >>
-> >> This issue was seen already on:
-> >> - VMWare systems with efi.quickboot enabled (which is the default)
-> >> - QEMU/KVM when network booting and not enabling any disk
-> >> - Physical hardware such as Cisco and HPE systems
-> >>
-> >> Typical chainload configuration used:
-> >> -------- 8< ---------------- 8< ---------------- 8< --------
-> >> unset prefix
-> >> search --file --set=3Dprefix /EFI/redhat/shimx64.efi
-> >> if [ -n "$prefix" ]; then
-> >>    chainloader ($prefix)/EFI/redhat/shimx64.efi
-> >> ...
-> >> -------- 8< ---------------- 8< ---------------- 8< --------
-> >>
-> >> This patch introduces a new "connectefi pciroot|disk|all" command whic=
-h
-> >> recursively connects all EFI devices starting from a given controller
-> >> type:
-> >> - if 'pciroot' is specified, recursion is performed for all PCI root
-> >>    handles
-> >> - if 'disk' is specified, recursion is performed for all SCSI and DISK
-> >>    I/O handles (recommended usage to avoid connecting unwanted handles
-> >>    which may impact Grub performances)
-> >> - if 'all' is specified, recursion is performed on all handles (not
-> >>    recommended since it may heavily impact Grub performances)
-> >>
-> >> Typical grub.cfg snippet would then be:
-> >> -------- 8< ---------------- 8< ---------------- 8< --------
-> >> connectefi disk
-> >> unset prefix
-> >> search --file --set=3Dprefix /EFI/redhat/shimx64.efi
-> >> if [ -n "$prefix" ]; then
-> >>    chainloader ($prefix)/EFI/redhat/shimx64.efi
-> >> ...
-> >> -------- 8< ---------------- 8< ---------------- 8< --------
-> >>
-> >> The code is easily extensible to handle other arguments in the future =
-if
-> >> needed.
-> >>
-> >> Signed-off-by: Renaud M=C3=A9trich <rmetrich@redhat.com>
-> >> ---
-> >>   NEWS                                |   5 +-
-> >>   grub-core/Makefile.core.def         |   6 +
-> >>   grub-core/commands/efi/connectefi.c | 212 ++++++++++++++++++++++++++=
-++
-> >>   grub-core/commands/efi/lsefi.c      |   3 +-
-> >>   grub-core/disk/efi/efidisk.c        |  13 ++
-> >>   grub-core/kern/efi/efi.c            |  13 ++
-> >>   include/grub/efi/api.h              |   2 +-
-> >>   include/grub/efi/disk.h             |   2 +
-> >>   include/grub/efi/efi.h              |   5 +
-> >>   9 files changed, 258 insertions(+), 3 deletions(-)
-> >>   create mode 100644 grub-core/commands/efi/connectefi.c
-> >>
-> >> diff --git a/NEWS b/NEWS
-> >> index 310130962..48d9dd4dd 100644
-> >> --- a/NEWS
-> >> +++ b/NEWS
-> >> @@ -32,6 +32,9 @@ New in 2.06:
-> >>   * BootHole and BootHole2 fixes.
-> >>   * ...and tons of other fixes and cleanups...
-> >>
-> >> +* New/improved platform support:
-> >> +  * New `connectefi' command on EFI platforms.
-> >> +
-> >>   New in 2.04:
-> >>
-> >>   * GCC 8 and 9 support.
-> >> @@ -118,7 +121,7 @@ New in 2.02:
-> >>     * Prefer pmtimer for TSC calibration.
-> >>
-> >>   * New/improved platform support:
-> >> -  * New `efifwsetup' and `lsefi' commands on EFI platforms.
-> >> +  * New `efifwsetup', `lsefi' commands on EFI platforms.
-> >>     * New `cmosdump' and `cmosset' commands on platforms with CMOS
-> support.
-> >>     * New command `pcidump' for PCI platforms.
-> >>     * Improve opcode parsing in ACPI halt implementation.
-> >> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> >> index f70e02e69..55e43ea88 100644
-> >> --- a/grub-core/Makefile.core.def
-> >> +++ b/grub-core/Makefile.core.def
-> >> @@ -840,6 +840,12 @@ module =3D {
-> >>     enable =3D efi;
-> >>   };
-> >>
-> >> +module =3D {
-> >> +  name =3D connectefi;
-> >> +  efi =3D commands/efi/connectefi.c;
-> >> +  enable =3D efi;
-> >> +};
-> >> +
-> >>   module =3D {
-> >>     name =3D blocklist;
-> >>     common =3D commands/blocklist.c;
-> >> diff --git a/grub-core/commands/efi/connectefi.c
-> b/grub-core/commands/efi/connectefi.c
-> >> new file mode 100644
-> >> index 000000000..5049c2abe
-> >> --- /dev/null
-> >> +++ b/grub-core/commands/efi/connectefi.c
-> >> @@ -0,0 +1,212 @@
-> >> +/*
-> >> + *  GRUB  --  GRand Unified Bootloader
-> >> + *  Copyright (C) 2022  Free Software Foundation, Inc.
-> >> + *
-> >> + *  GRUB is free software: you can redistribute it and/or modify
-> >> + *  it under the terms of the GNU General Public License as published
-> by
-> >> + *  the Free Software Foundation, either version 3 of the License, or
-> >> + *  (at your option) any later version.
-> >> + *
-> >> + *  GRUB is distributed in the hope that it will be useful,
-> >> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> >> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> >> + *  GNU General Public License for more details.
-> >> + *
-> >> + *  You should have received a copy of the GNU General Public License
-> >> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> >> + */
-> >> +#include <grub/types.h>
-> >> +#include <grub/mm.h>
-> >> +#include <grub/misc.h>
-> >> +#include <grub/efi/api.h>
-> >> +#include <grub/efi/pci.h>
-> >> +#include <grub/efi/efi.h>
-> >> +#include <grub/command.h>
-> >> +#include <grub/err.h>
-> >> +#include <grub/i18n.h>
-> >> +
-> >> +GRUB_MOD_LICENSE ("GPLv3+");
-> >> +
-> >> +struct grub_efi_already_handled
-> >> +{
-> >> +  struct grub_efi_already_handled *next;
-> >> +  struct grub_efi_already_handled **prev;
-> >> +  grub_efi_handle_t handle;
-> >> +};
-> >> +
-> >> +static struct grub_efi_already_handled *already_handled;
-> >> +
-> >> +static struct grub_efi_already_handled *
-> >> +is_in_list (grub_efi_handle_t handle)
-> >> +{
-> >> +  struct grub_efi_already_handled *e;
-> >> +
-> >> +  FOR_LIST_ELEMENTS (e, already_handled)
-> >> +    if (e->handle =3D=3D handle)
-> >> +      return e;
-> >> +
-> >> +  return NULL;
-> >> +}
-> >> +
-> >> +static void
-> >> +free_handle_list (void)
-> >> +{
-> >> +  struct grub_efi_already_handled *e;
-> >> +  while ((e =3D already_handled) !=3D NULL)
-> >> +    {
-> >> +      already_handled =3D already_handled->next;
-> >> +      grub_free (e);
-> >> +    }
-> >> +}
-> >> +
-> >> +typedef enum searched_item_flag
-> >> +{
-> >> +  SEARCHED_ITEM_FLAG_LOOP =3D 1,
-> >> +  SEARCHED_ITEM_FLAG_RECURSIVE =3D 2
-> >> +} searched_item_flags;
-> >> +
-> >> +typedef struct searched_item
-> >> +{
-> >> +  grub_efi_guid_t guid;
-> >> +  const char *name;
-> >> +  searched_item_flags flags;
-> >> +} searched_items;
-> >> +
-> >> +static grub_err_t
-> >> +grub_cmd_connectefi (grub_command_t cmd __attribute__ ((unused)),
-> >> +                    int argc, char **args)
-> >> +{
-> >> +  unsigned s;
-> >> +  searched_items pciroot_items[] =3D
-> >> +    {
-> >> +      { GRUB_EFI_PCI_ROOT_IO_GUID, "PCI root",
-> SEARCHED_ITEM_FLAG_RECURSIVE }
-> >> +    };
-> >> +  searched_items disk_items[] =3D
-> >> +    {
-> >> +      { GRUB_EFI_PCI_ROOT_IO_GUID, "PCI root", 0 },
-> >> +      { GRUB_EFI_PCI_IO_GUID, "PCI", SEARCHED_ITEM_FLAG_LOOP },
-> >> +      { GRUB_EFI_SCSI_IO_PROTOCOL_GUID, "SCSI I/O",
-> SEARCHED_ITEM_FLAG_RECURSIVE },
-> >> +      { GRUB_EFI_DISK_IO_PROTOCOL_GUID, "DISK I/O",
-> SEARCHED_ITEM_FLAG_RECURSIVE }
-> >> +    };
-> >> +  searched_items *items =3D NULL;
-> >> +  unsigned nitems =3D 0;
-> >> +  grub_err_t grub_err =3D GRUB_ERR_NONE;
-> >> +  unsigned total_connected =3D 0;
-> >> +
-> >> +  if (argc !=3D 1)
-> >> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument
-> expected"));
-> >> +
-> >> +  if (grub_strcmp(args[0], "pciroot") =3D=3D 0)
-> >> +    {
-> >> +      items =3D pciroot_items;
-> >> +      nitems =3D ARRAY_SIZE (pciroot_items);
-> >> +    }
-> >> +  else if (grub_strcmp(args[0], "disk") =3D=3D 0)
-> >> +    {
-> >> +      items =3D disk_items;
-> >> +      nitems =3D ARRAY_SIZE (disk_items);
-> >> +    }
-> >> +  else if (grub_strcmp(args[0], N_("all")) =3D=3D 0)
-> >> +    {
-> >> +      items =3D NULL;
-> >> +      nitems =3D 1;
-> >> +    }
-> >> +  else
-> >> +    return grub_error (GRUB_ERR_BAD_ARGUMENT,
-> >> +                      N_("unexpected argument `%s'"), args[0]);
-> >> +
-> >> +  for (s =3D 0; s < nitems; s++)
-> >> +    {
-> >> +      grub_efi_handle_t *handles;
-> >> +      grub_efi_uintn_t num_handles;
-> >> +      unsigned i, connected =3D 0, loop =3D 0;
-> >> +
-> >> +loop:
-> > In the section later that uses 'goto' to get back here, is there a
-> > potential this code will enter an infinite loop since I assume the
-> > increment of 's' is being skipped by the 'goto'?  Any reason the
-> > 'goto' later in the code can't use a 'continue'?
-> >
-> >> +      loop++;
-> >> +      if (items !=3D NULL)
-> >> +       {
-> >> +         grub_dprintf ("efi", "step '%s' loop %d:\n", items[s].name,
-> loop);
-> >> +         handles =3D grub_efi_locate_handle (GRUB_EFI_BY_PROTOCOL,
-> >> +                                           &items[s].guid, 0,
-> &num_handles);
-> >> +       }
-> >> +      else
-> >> +       handles =3D grub_efi_locate_handle (GRUB_EFI_ALL_HANDLES,
-> >> +                                         NULL, NULL, &num_handles);
-> >> +
-> >> +      if (!handles)
-> >> +       continue;
-> >> +
-> >> +      for (i =3D 0; i < num_handles; i++)
-> >> +       {
-> >> +         grub_efi_handle_t handle =3D handles[i];
-> >> +         grub_efi_status_t status;
-> >> +         unsigned j;
-> >> +
-> >> +         /* Skip already handled handles  */
-> >> +         if (is_in_list (handle) !=3D NULL)
-> >> +           {
-> >> +             grub_dprintf ("efi", "  handle %p: already processed\n",
-> >> +                                  handle);
-> >> +             continue;
-> >> +           }
-> >> +
-> >> +         status =3D grub_efi_connect_controller(handle, NULL, NULL,
-> >> +                       !items || items[s].flags &
-> SEARCHED_ITEM_FLAG_RECURSIVE ? 1 : 0);
-> >> +         if (status =3D=3D GRUB_EFI_SUCCESS)
-> >> +           {
-> >> +             connected++;
-> >> +             total_connected++;
-> >> +             grub_dprintf ("efi", "  handle %p: connected\n", handle)=
-;
-> >> +           }
-> >> +         else
-> >> +           grub_dprintf ("efi", "  handle %p: failed to connect
-> (%d)\n",
-> >> +                                handle, (grub_efi_int8_t) status);
-> >> +
-> >> +         struct grub_efi_already_handled *item =3D grub_malloc(sizeof
-> (*item));
-> >> +         if (!item)
-> >> +           break; /* fatal  */
-> >> +         grub_list_push (GRUB_AS_LIST_P (&already_handled),
-> GRUB_AS_LIST (item));
-> >> +         item->handle =3D handle;
-> >> +       }
-> >> +
-> >> +      grub_free (handles);
-> >> +      if (grub_err !=3D GRUB_ERR_NONE)
-> >> +       break; /* fatal  */
-> >> +
-> >> +      if (items && items[s].flags & SEARCHED_ITEM_FLAG_LOOP &&
-> connected)
-> >> +       {
-> >> +         connected =3D 0;
-> >> +         goto loop;
-> >> +       }
-> >> +
-> >> +      free_handle_list ();
-> >> +    }
-> >> +
-> >> +  free_handle_list ();
-> >> +
-> >> +  if (total_connected)
-> >> +    grub_efidisk_reenumerate_disks ();
-> >> +
-> >> +  return grub_err;
-> >> +}
-> >> +
-> >> +static grub_command_t cmd;
-> >> +
-> >> +GRUB_MOD_INIT(connectefi)
-> >> +{
-> >> +  cmd =3D grub_register_command ("connectefi", grub_cmd_connectefi,
-> >> +                              /* TRANSLATORS: only translate 'all'
-> keyword */
-> >> +                              N_("pciroot|disk|all"),
-> >> +                              N_("Connect EFI handles."
-> >> +                                 " If 'pciroot' is specified, connect
-> PCI"
-> >> +                                 " root EFI handles recursively."
-> >> +                                 " If 'disk' is specified, connect
-> SCSI"
-> >> +                                 " and DISK I/O EFI handles
-> recursively."
-> >> +                                 " If 'all' is specified, connect all=
-"
-> >> +                                 " EFI handles recursively."));
-> >> +}
-> >> +
-> >> +GRUB_MOD_FINI(connectefi)
-> >> +{
-> >> +  grub_unregister_command (cmd);
-> >> +}
-> >> diff --git a/grub-core/commands/efi/lsefi.c
-> b/grub-core/commands/efi/lsefi.c
-> >> index bda25a3a9..8a82ababf 100644
-> >> --- a/grub-core/commands/efi/lsefi.c
-> >> +++ b/grub-core/commands/efi/lsefi.c
-> >> @@ -19,6 +19,7 @@
-> >>   #include <grub/mm.h>
-> >>   #include <grub/misc.h>
-> >>   #include <grub/efi/api.h>
-> >> +#include <grub/efi/disk.h>
-> >>   #include <grub/efi/edid.h>
-> >>   #include <grub/efi/pci.h>
-> >>   #include <grub/efi/efi.h>
-> >> @@ -35,7 +36,7 @@ static struct known_protocol
-> >>     const char *name;
-> >>   } known_protocols[] =3D
-> >>     {
-> >> -    { GRUB_EFI_DISK_IO_GUID, "disk" },
-> >> +    { GRUB_EFI_DISK_IO_PROTOCOL_GUID, "disk" },
-> >>       { GRUB_EFI_BLOCK_IO_GUID, "block" },
-> >>       { GRUB_EFI_SERIAL_IO_GUID, "serial" },
-> >>       { GRUB_EFI_SIMPLE_NETWORK_GUID, "network" },
-> >> diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk=
-.c
-> >> index 3b5ed5691..525d59838 100644
-> >> --- a/grub-core/disk/efi/efidisk.c
-> >> +++ b/grub-core/disk/efi/efidisk.c
-> >> @@ -396,6 +396,19 @@ enumerate_disks (void)
-> >>     free_devices (devices);
-> >>   }
-> >>
-> >> +void
-> >> +grub_efidisk_reenumerate_disks (void)
-> >> +{
-> >> +  free_devices (fd_devices);
-> >> +  free_devices (hd_devices);
-> >> +  free_devices (cd_devices);
-> >> +  fd_devices =3D 0;
-> >> +  hd_devices =3D 0;
-> >> +  cd_devices =3D 0;
-> >> +
-> >> +  enumerate_disks ();
-> >> +}
-> >> +
-> >>   static int
-> >>   grub_efidisk_iterate (grub_disk_dev_iterate_hook_t hook, void
-> *hook_data,
-> >>                        grub_disk_pull_t pull)
-> >> diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-> >> index b93ae3aba..b7c861b1e 100644
-> >> --- a/grub-core/kern/efi/efi.c
-> >> +++ b/grub-core/kern/efi/efi.c
-> >> @@ -96,6 +96,19 @@ grub_efi_locate_handle
-> (grub_efi_locate_search_type_t search_type,
-> >>     return buffer;
-> >>   }
-> >>
-> >> +grub_efi_status_t
-> >> +grub_efi_connect_controller (grub_efi_handle_t controller_handle,
-> >> +                            grub_efi_handle_t *driver_image_handle,
-> >> +                            grub_efi_device_path_protocol_t
-> *remaining_device_path,
-> >> +                            grub_efi_boolean_t recursive)
-> >> +{
-> >> +  grub_efi_boot_services_t *b;
-> >> +
-> >> +  b =3D grub_efi_system_table->boot_services;
-> >> +  return efi_call_4 (b->connect_controller, controller_handle,
-> >> +                    driver_image_handle, remaining_device_path,
-> recursive);
-> >> +}
-> >> +
-> >>   void *
-> >>   grub_efi_open_protocol (grub_efi_handle_t handle,
-> >>                          grub_guid_t *protocol,
-> >> diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-> >> index b686e8afe..d73a10c28 100644
-> >> --- a/include/grub/efi/api.h
-> >> +++ b/include/grub/efi/api.h
-> >> @@ -79,7 +79,7 @@
-> >>       { 0x8e, 0x3f, 0x00, 0xa0, 0xc9, 0x69, 0x72, 0x3b } \
-> >>     }
-> >>
-> >> -#define GRUB_EFI_DISK_IO_GUID  \
-> >> +#define GRUB_EFI_DISK_IO_PROTOCOL_GUID \
-> >>     { 0xce345171, 0xba0b, 0x11d2, \
-> >>       { 0x8e, 0x4f, 0x00, 0xa0, 0xc9, 0x69, 0x72, 0x3b } \
-> >>     }
-> >> diff --git a/include/grub/efi/disk.h b/include/grub/efi/disk.h
-> >> index 254475c84..6845c2f1f 100644
-> >> --- a/include/grub/efi/disk.h
-> >> +++ b/include/grub/efi/disk.h
-> >> @@ -27,6 +27,8 @@ grub_efi_handle_t
-> >>   EXPORT_FUNC(grub_efidisk_get_device_handle) (grub_disk_t disk);
-> >>   char *EXPORT_FUNC(grub_efidisk_get_device_name) (grub_efi_handle_t
-> *handle);
-> >>
-> >> +void EXPORT_FUNC(grub_efidisk_reenumerate_disks) (void);
-> >> +
-> >>   void grub_efidisk_init (void);
-> >>   void grub_efidisk_fini (void);
-> >>
-> >> diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-> >> index a5cd99e5a..60d0b2bf8 100644
-> >> --- a/include/grub/efi/efi.h
-> >> +++ b/include/grub/efi/efi.h
-> >> @@ -44,6 +44,11 @@ EXPORT_FUNC(grub_efi_locate_handle)
-> (grub_efi_locate_search_type_t search_type,
-> >>                                       grub_guid_t *protocol,
-> >>                                       void *search_key,
-> >>                                       grub_efi_uintn_t *num_handles);
-> >> +grub_efi_status_t
-> >> +EXPORT_FUNC(grub_efi_connect_controller) (grub_efi_handle_t
-> controller_handle,
-> >> +                                         grub_efi_handle_t
-> *driver_image_handle,
-> >> +
->  grub_efi_device_path_protocol_t *remaining_device_path,
-> >> +                                         grub_efi_boolean_t recursive=
-);
-> >>   void *EXPORT_FUNC(grub_efi_open_protocol) (grub_efi_handle_t handle,
-> >>                                             grub_guid_t *protocol,
-> >>                                             grub_efi_uint32_t
-> attributes);
-> >> --
-> >> 2.48.1
-> >>
-> >>
-> >> _______________________________________________
-> >> Grub-devel mailing list
-> >> Grub-devel@gnu.org
-> >> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---00000000000068a1490636850eb4
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Thank you for explaining.=C2=A0 I would suggest adding som=
-e maximum number of iterations to prevent an infinite loop if perhaps the E=
-FI is misbehaving inside the &quot;loop:&quot; section.=C2=A0 Not sure the =
-right limit, but there must be some maximum allowed assuming worst case con=
-ditions or maximum allow based on protocols.<div><br></div><div><br></div><=
-div>Thanks,</div><div>Andrew</div></div><br><div class=3D"gmail_quote gmail=
-_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Sat, May 31, 202=
-5 at 4:32=E2=80=AFAM Renaud M=C3=A9trich &lt;<a href=3D"mailto:rmetrich@red=
-hat.com">rmetrich@redhat.com</a>&gt; wrote:<br></div><blockquote class=3D"g=
-mail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204=
-,204,204);padding-left:1ex">Hi Andrew,<br>
-<br>
-Sorry I missed your email.<br>
-<br>
-IMHO the &quot;goto&quot; is useful here to be able to loop again at same &=
-quot;s&quot; <br>
-level: we actually want to redo the operation without going one step <br>
-further.<br>
-<br>
-Let me explain with an example.<br>
-<br>
-We want to connect PCIROOT, then PCI level, then SCSI I/O level.<br>
-<br>
-There is only one PCIROOT, then you can have multiple levels of PCI.<br>
-<br>
-Whenever you enable a PCI handle, you may have new PCI handles showing <br>
-up, so you want to enable them through listing all the handles again and <b=
-r>
-processing them.<br>
-<br>
-Only once we didn&#39;t enable some new PCI handle in the current loop, we =
-<br>
-are ready to enable the next level, which is SCSI I/O devices.<br>
-<br>
-For these devices, however, all we do is let the UEFI function enable <br>
-them recursively.<br>
-<br>
-If we were letting the UEFI function enable recursively the PCI devices, <b=
-r>
-then almost everything would be enabled and this could potentially take <br=
->
-a long time.<br>
-<br>
-Renaud.<br>
-<br>
-Le 3/20/25 =C3=A0 1:28 AM, Andrew Hamilton a =C3=A9crit=C2=A0:<br>
-&gt; Hello,<br>
-&gt;<br>
-&gt; I just had one question about the use of the &#39;goto&#39; and the &#=
-39;loop&#39;<br>
-&gt; label in the below code... see my question below the &#39;loop&#39; la=
-bel.<br>
-&gt; Let me know if I just misunderstand or am wrong.<br>
-&gt;<br>
-&gt; Thank you!<br>
-&gt; Andrew<br>
-&gt;<br>
-&gt; On Wed, Mar 19, 2025 at 7:53=E2=80=AFAM Renaud M=C3=A9trich via Grub-d=
-evel<br>
-&gt; &lt;<a href=3D"mailto:grub-devel@gnu.org" target=3D"_blank">grub-devel=
-@gnu.org</a>&gt; wrote:<br>
-&gt;&gt; When network booting is used, trying to chainload to the local dis=
-k<br>
-&gt;&gt; (which is used in deployment tools such as Red Hat Satellite) may =
-fail<br>
-&gt;&gt; when searching for the boot loader, e.g. /EFI/redhat/shimx64.efi:<=
-br>
-&gt;&gt; the boot loader file is listed, but not readable, because UEFI DIS=
-K I/O<br>
-&gt;&gt; and/or SCSI DISK I/O devices are not connected.<br>
-&gt;&gt; Sometimes devices are connected but not the partition of the disk<=
-br>
-&gt;&gt; matching $prefix, causing partition to not be found by&quot;chainl=
-oader&quot;.<br>
-&gt;&gt;<br>
-&gt;&gt; This issue was seen already on:<br>
-&gt;&gt; - VMWare systems with efi.quickboot enabled (which is the default)=
-<br>
-&gt;&gt; - QEMU/KVM when network booting and not enabling any disk<br>
-&gt;&gt; - Physical hardware such as Cisco and HPE systems<br>
-&gt;&gt;<br>
-&gt;&gt; Typical chainload configuration used:<br>
-&gt;&gt; -------- 8&lt; ---------------- 8&lt; ---------------- 8&lt; -----=
----<br>
-&gt;&gt; unset prefix<br>
-&gt;&gt; search --file --set=3Dprefix /EFI/redhat/shimx64.efi<br>
-&gt;&gt; if [ -n &quot;$prefix&quot; ]; then<br>
-&gt;&gt;=C2=A0 =C2=A0 chainloader ($prefix)/EFI/redhat/shimx64.efi<br>
-&gt;&gt; ...<br>
-&gt;&gt; -------- 8&lt; ---------------- 8&lt; ---------------- 8&lt; -----=
----<br>
-&gt;&gt;<br>
-&gt;&gt; This patch introduces a new &quot;connectefi pciroot|disk|all&quot=
-; command which<br>
-&gt;&gt; recursively connects all EFI devices starting from a given control=
-ler<br>
-&gt;&gt; type:<br>
-&gt;&gt; - if &#39;pciroot&#39; is specified, recursion is performed for al=
-l PCI root<br>
-&gt;&gt;=C2=A0 =C2=A0 handles<br>
-&gt;&gt; - if &#39;disk&#39; is specified, recursion is performed for all S=
-CSI and DISK<br>
-&gt;&gt;=C2=A0 =C2=A0 I/O handles (recommended usage to avoid connecting un=
-wanted handles<br>
-&gt;&gt;=C2=A0 =C2=A0 which may impact Grub performances)<br>
-&gt;&gt; - if &#39;all&#39; is specified, recursion is performed on all han=
-dles (not<br>
-&gt;&gt;=C2=A0 =C2=A0 recommended since it may heavily impact Grub performa=
-nces)<br>
-&gt;&gt;<br>
-&gt;&gt; Typical grub.cfg snippet would then be:<br>
-&gt;&gt; -------- 8&lt; ---------------- 8&lt; ---------------- 8&lt; -----=
----<br>
-&gt;&gt; connectefi disk<br>
-&gt;&gt; unset prefix<br>
-&gt;&gt; search --file --set=3Dprefix /EFI/redhat/shimx64.efi<br>
-&gt;&gt; if [ -n &quot;$prefix&quot; ]; then<br>
-&gt;&gt;=C2=A0 =C2=A0 chainloader ($prefix)/EFI/redhat/shimx64.efi<br>
-&gt;&gt; ...<br>
-&gt;&gt; -------- 8&lt; ---------------- 8&lt; ---------------- 8&lt; -----=
----<br>
-&gt;&gt;<br>
-&gt;&gt; The code is easily extensible to handle other arguments in the fut=
-ure if<br>
-&gt;&gt; needed.<br>
-&gt;&gt;<br>
-&gt;&gt; Signed-off-by: Renaud M=C3=A9trich &lt;<a href=3D"mailto:rmetrich@=
-redhat.com" target=3D"_blank">rmetrich@redhat.com</a>&gt;<br>
-&gt;&gt; ---<br>
-&gt;&gt;=C2=A0 =C2=A0NEWS=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 =C2=
-=A05 +-<br>
-&gt;&gt;=C2=A0 =C2=A0grub-core/Makefile.core.def=C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0|=C2=A0 =C2=A06 +<br>
-&gt;&gt;=C2=A0 =C2=A0grub-core/commands/efi/connectefi.c | 212 ++++++++++++=
-++++++++++++++++<br>
-&gt;&gt;=C2=A0 =C2=A0grub-core/commands/efi/lsefi.c=C2=A0 =C2=A0 =C2=A0 |=
-=C2=A0 =C2=A03 +-<br>
-&gt;&gt;=C2=A0 =C2=A0grub-core/disk/efi/efidisk.c=C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 |=C2=A0 13 ++<br>
-&gt;&gt;=C2=A0 =C2=A0grub-core/kern/efi/efi.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 |=C2=A0 13 ++<br>
-&gt;&gt;=C2=A0 =C2=A0include/grub/efi/api.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 |=C2=A0 =C2=A02 +-<br>
-&gt;&gt;=C2=A0 =C2=A0include/grub/efi/disk.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0|=C2=A0 =C2=A02 +<br>
-&gt;&gt;=C2=A0 =C2=A0include/grub/efi/efi.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 |=C2=A0 =C2=A05 +<br>
-&gt;&gt;=C2=A0 =C2=A09 files changed, 258 insertions(+), 3 deletions(-)<br>
-&gt;&gt;=C2=A0 =C2=A0create mode 100644 grub-core/commands/efi/connectefi.c=
-<br>
-&gt;&gt;<br>
-&gt;&gt; diff --git a/NEWS b/NEWS<br>
-&gt;&gt; index 310130962..48d9dd4dd 100644<br>
-&gt;&gt; --- a/NEWS<br>
-&gt;&gt; +++ b/NEWS<br>
-&gt;&gt; @@ -32,6 +32,9 @@ New in 2.06:<br>
-&gt;&gt;=C2=A0 =C2=A0* BootHole and BootHole2 fixes.<br>
-&gt;&gt;=C2=A0 =C2=A0* ...and tons of other fixes and cleanups...<br>
-&gt;&gt;<br>
-&gt;&gt; +* New/improved platform support:<br>
-&gt;&gt; +=C2=A0 * New `connectefi&#39; command on EFI platforms.<br>
-&gt;&gt; +<br>
-&gt;&gt;=C2=A0 =C2=A0New in 2.04:<br>
-&gt;&gt;<br>
-&gt;&gt;=C2=A0 =C2=A0* GCC 8 and 9 support.<br>
-&gt;&gt; @@ -118,7 +121,7 @@ New in 2.02:<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0* Prefer pmtimer for TSC calibration.<br>
-&gt;&gt;<br>
-&gt;&gt;=C2=A0 =C2=A0* New/improved platform support:<br>
-&gt;&gt; -=C2=A0 * New `efifwsetup&#39; and `lsefi&#39; commands on EFI pla=
-tforms.<br>
-&gt;&gt; +=C2=A0 * New `efifwsetup&#39;, `lsefi&#39; commands on EFI platfo=
-rms.<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0* New `cmosdump&#39; and `cmosset&#39; commands=
- on platforms with CMOS support.<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0* New command `pcidump&#39; for PCI platforms.<=
-br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0* Improve opcode parsing in ACPI halt implement=
-ation.<br>
-&gt;&gt; diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core=
-.def<br>
-&gt;&gt; index f70e02e69..55e43ea88 100644<br>
-&gt;&gt; --- a/grub-core/Makefile.core.def<br>
-&gt;&gt; +++ b/grub-core/Makefile.core.def<br>
-&gt;&gt; @@ -840,6 +840,12 @@ module =3D {<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0enable =3D efi;<br>
-&gt;&gt;=C2=A0 =C2=A0};<br>
-&gt;&gt;<br>
-&gt;&gt; +module =3D {<br>
-&gt;&gt; +=C2=A0 name =3D connectefi;<br>
-&gt;&gt; +=C2=A0 efi =3D commands/efi/connectefi.c;<br>
-&gt;&gt; +=C2=A0 enable =3D efi;<br>
-&gt;&gt; +};<br>
-&gt;&gt; +<br>
-&gt;&gt;=C2=A0 =C2=A0module =3D {<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0name =3D blocklist;<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0common =3D commands/blocklist.c;<br>
-&gt;&gt; diff --git a/grub-core/commands/efi/connectefi.c b/grub-core/comma=
-nds/efi/connectefi.c<br>
-&gt;&gt; new file mode 100644<br>
-&gt;&gt; index 000000000..5049c2abe<br>
-&gt;&gt; --- /dev/null<br>
-&gt;&gt; +++ b/grub-core/commands/efi/connectefi.c<br>
-&gt;&gt; @@ -0,0 +1,212 @@<br>
-&gt;&gt; +/*<br>
-&gt;&gt; + *=C2=A0 GRUB=C2=A0 --=C2=A0 GRand Unified Bootloader<br>
-&gt;&gt; + *=C2=A0 Copyright (C) 2022=C2=A0 Free Software Foundation, Inc.<=
-br>
-&gt;&gt; + *<br>
-&gt;&gt; + *=C2=A0 GRUB is free software: you can redistribute it and/or mo=
-dify<br>
-&gt;&gt; + *=C2=A0 it under the terms of the GNU General Public License as =
-published by<br>
-&gt;&gt; + *=C2=A0 the Free Software Foundation, either version 3 of the Li=
-cense, or<br>
-&gt;&gt; + *=C2=A0 (at your option) any later version.<br>
-&gt;&gt; + *<br>
-&gt;&gt; + *=C2=A0 GRUB is distributed in the hope that it will be useful,<=
-br>
-&gt;&gt; + *=C2=A0 but WITHOUT ANY WARRANTY; without even the implied warra=
-nty of<br>
-&gt;&gt; + *=C2=A0 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.=C2=
-=A0 See the<br>
-&gt;&gt; + *=C2=A0 GNU General Public License for more details.<br>
-&gt;&gt; + *<br>
-&gt;&gt; + *=C2=A0 You should have received a copy of the GNU General Publi=
-c License<br>
-&gt;&gt; + *=C2=A0 along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http:/=
-/www.gnu.org/licenses/" rel=3D"noreferrer" target=3D"_blank">http://www.gnu=
-.org/licenses/</a>&gt;.<br>
-&gt;&gt; + */<br>
-&gt;&gt; +#include &lt;grub/types.h&gt;<br>
-&gt;&gt; +#include &lt;grub/mm.h&gt;<br>
-&gt;&gt; +#include &lt;grub/misc.h&gt;<br>
-&gt;&gt; +#include &lt;grub/efi/api.h&gt;<br>
-&gt;&gt; +#include &lt;grub/efi/pci.h&gt;<br>
-&gt;&gt; +#include &lt;grub/efi/efi.h&gt;<br>
-&gt;&gt; +#include &lt;grub/command.h&gt;<br>
-&gt;&gt; +#include &lt;grub/err.h&gt;<br>
-&gt;&gt; +#include &lt;grub/i18n.h&gt;<br>
-&gt;&gt; +<br>
-&gt;&gt; +GRUB_MOD_LICENSE (&quot;GPLv3+&quot;);<br>
-&gt;&gt; +<br>
-&gt;&gt; +struct grub_efi_already_handled<br>
-&gt;&gt; +{<br>
-&gt;&gt; +=C2=A0 struct grub_efi_already_handled *next;<br>
-&gt;&gt; +=C2=A0 struct grub_efi_already_handled **prev;<br>
-&gt;&gt; +=C2=A0 grub_efi_handle_t handle;<br>
-&gt;&gt; +};<br>
-&gt;&gt; +<br>
-&gt;&gt; +static struct grub_efi_already_handled *already_handled;<br>
-&gt;&gt; +<br>
-&gt;&gt; +static struct grub_efi_already_handled *<br>
-&gt;&gt; +is_in_list (grub_efi_handle_t handle)<br>
-&gt;&gt; +{<br>
-&gt;&gt; +=C2=A0 struct grub_efi_already_handled *e;<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 FOR_LIST_ELEMENTS (e, already_handled)<br>
-&gt;&gt; +=C2=A0 =C2=A0 if (e-&gt;handle =3D=3D handle)<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 return e;<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 return NULL;<br>
-&gt;&gt; +}<br>
-&gt;&gt; +<br>
-&gt;&gt; +static void<br>
-&gt;&gt; +free_handle_list (void)<br>
-&gt;&gt; +{<br>
-&gt;&gt; +=C2=A0 struct grub_efi_already_handled *e;<br>
-&gt;&gt; +=C2=A0 while ((e =3D already_handled) !=3D NULL)<br>
-&gt;&gt; +=C2=A0 =C2=A0 {<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 already_handled =3D already_handled-&gt;next=
-;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 grub_free (e);<br>
-&gt;&gt; +=C2=A0 =C2=A0 }<br>
-&gt;&gt; +}<br>
-&gt;&gt; +<br>
-&gt;&gt; +typedef enum searched_item_flag<br>
-&gt;&gt; +{<br>
-&gt;&gt; +=C2=A0 SEARCHED_ITEM_FLAG_LOOP =3D 1,<br>
-&gt;&gt; +=C2=A0 SEARCHED_ITEM_FLAG_RECURSIVE =3D 2<br>
-&gt;&gt; +} searched_item_flags;<br>
-&gt;&gt; +<br>
-&gt;&gt; +typedef struct searched_item<br>
-&gt;&gt; +{<br>
-&gt;&gt; +=C2=A0 grub_efi_guid_t guid;<br>
-&gt;&gt; +=C2=A0 const char *name;<br>
-&gt;&gt; +=C2=A0 searched_item_flags flags;<br>
-&gt;&gt; +} searched_items;<br>
-&gt;&gt; +<br>
-&gt;&gt; +static grub_err_t<br>
-&gt;&gt; +grub_cmd_connectefi (grub_command_t cmd __attribute__ ((unused)),=
-<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 int argc, char **args)<br>
-&gt;&gt; +{<br>
-&gt;&gt; +=C2=A0 unsigned s;<br>
-&gt;&gt; +=C2=A0 searched_items pciroot_items[] =3D<br>
-&gt;&gt; +=C2=A0 =C2=A0 {<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 { GRUB_EFI_PCI_ROOT_IO_GUID, &quot;PCI root&=
-quot;, SEARCHED_ITEM_FLAG_RECURSIVE }<br>
-&gt;&gt; +=C2=A0 =C2=A0 };<br>
-&gt;&gt; +=C2=A0 searched_items disk_items[] =3D<br>
-&gt;&gt; +=C2=A0 =C2=A0 {<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 { GRUB_EFI_PCI_ROOT_IO_GUID, &quot;PCI root&=
-quot;, 0 },<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 { GRUB_EFI_PCI_IO_GUID, &quot;PCI&quot;, SEA=
-RCHED_ITEM_FLAG_LOOP },<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 { GRUB_EFI_SCSI_IO_PROTOCOL_GUID, &quot;SCSI=
- I/O&quot;, SEARCHED_ITEM_FLAG_RECURSIVE },<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 { GRUB_EFI_DISK_IO_PROTOCOL_GUID, &quot;DISK=
- I/O&quot;, SEARCHED_ITEM_FLAG_RECURSIVE }<br>
-&gt;&gt; +=C2=A0 =C2=A0 };<br>
-&gt;&gt; +=C2=A0 searched_items *items =3D NULL;<br>
-&gt;&gt; +=C2=A0 unsigned nitems =3D 0;<br>
-&gt;&gt; +=C2=A0 grub_err_t grub_err =3D GRUB_ERR_NONE;<br>
-&gt;&gt; +=C2=A0 unsigned total_connected =3D 0;<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 if (argc !=3D 1)<br>
-&gt;&gt; +=C2=A0 =C2=A0 return grub_error (GRUB_ERR_BAD_ARGUMENT, N_(&quot;=
-one argument expected&quot;));<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 if (grub_strcmp(args[0], &quot;pciroot&quot;) =3D=3D 0)<br=
->
-&gt;&gt; +=C2=A0 =C2=A0 {<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 items =3D pciroot_items;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 nitems =3D ARRAY_SIZE (pciroot_items);<br>
-&gt;&gt; +=C2=A0 =C2=A0 }<br>
-&gt;&gt; +=C2=A0 else if (grub_strcmp(args[0], &quot;disk&quot;) =3D=3D 0)<=
-br>
-&gt;&gt; +=C2=A0 =C2=A0 {<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 items =3D disk_items;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 nitems =3D ARRAY_SIZE (disk_items);<br>
-&gt;&gt; +=C2=A0 =C2=A0 }<br>
-&gt;&gt; +=C2=A0 else if (grub_strcmp(args[0], N_(&quot;all&quot;)) =3D=3D =
-0)<br>
-&gt;&gt; +=C2=A0 =C2=A0 {<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 items =3D NULL;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 nitems =3D 1;<br>
-&gt;&gt; +=C2=A0 =C2=A0 }<br>
-&gt;&gt; +=C2=A0 else<br>
-&gt;&gt; +=C2=A0 =C2=A0 return grub_error (GRUB_ERR_BAD_ARGUMENT,<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 N_(&quot;unexpected argument `%s&#39;&quot;), args[0]);<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 for (s =3D 0; s &lt; nitems; s++)<br>
-&gt;&gt; +=C2=A0 =C2=A0 {<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 grub_efi_handle_t *handles;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 grub_efi_uintn_t num_handles;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 unsigned i, connected =3D 0, loop =3D 0;<br>
-&gt;&gt; +<br>
-&gt;&gt; +loop:<br>
-&gt; In the section later that uses &#39;goto&#39; to get back here, is the=
-re a<br>
-&gt; potential this code will enter an infinite loop since I assume the<br>
-&gt; increment of &#39;s&#39; is being skipped by the &#39;goto&#39;?=C2=A0=
- Any reason the<br>
-&gt; &#39;goto&#39; later in the code can&#39;t use a &#39;continue&#39;?<b=
-r>
-&gt;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 loop++;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 if (items !=3D NULL)<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_dprintf (&quot;efi&quot;, =
-&quot;step &#39;%s&#39; loop %d:\n&quot;, items[s].name, loop);<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0handles =3D grub_efi_locate_han=
-dle (GRUB_EFI_BY_PROTOCOL,<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0&amp;items[s].guid, 0, &amp;num_handles);<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 else<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0handles =3D grub_efi_locate_handle (GR=
-UB_EFI_ALL_HANDLES,<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0NULL, NULL, &amp;num_handles);<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 if (!handles)<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0continue;<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 for (i =3D 0; i &lt; num_handles; i++)<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_efi_handle_t handle =3D ha=
-ndles[i];<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_efi_status_t status;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned j;<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* Skip already handled handles=
-=C2=A0 */<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (is_in_list (handle) !=3D NU=
-LL)<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_dprintf (&qu=
-ot;efi&quot;, &quot;=C2=A0 handle %p: already processed\n&quot;,<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 handle);<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0continue;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0status =3D grub_efi_connect_con=
-troller(handle, NULL, NULL,<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0!items || items[s].flags &amp; SEARCHED_ITEM_FLAG_RECUR=
-SIVE ? 1 : 0);<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (status =3D=3D GRUB_EFI_SUCC=
-ESS)<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0connected++;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0total_connected++=
-;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_dprintf (&qu=
-ot;efi&quot;, &quot;=C2=A0 handle %p: connected\n&quot;, handle);<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0else<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_dprintf (&quot;efi&=
-quot;, &quot;=C2=A0 handle %p: failed to connect (%d)\n&quot;,<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 handle, (grub_efi_int8_t) =
-status);<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0struct grub_efi_already_handled=
- *item =3D grub_malloc(sizeof (*item));<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!item)<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0break; /* fatal=C2=A0 */=
-<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_list_push (GRUB_AS_LIST_P =
-(&amp;already_handled), GRUB_AS_LIST (item));<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0item-&gt;handle =3D handle;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 grub_free (handles);<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 if (grub_err !=3D GRUB_ERR_NONE)<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0break; /* fatal=C2=A0 */<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 if (items &amp;&amp; items[s].flags &amp; SE=
-ARCHED_ITEM_FLAG_LOOP &amp;&amp; connected)<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0connected =3D 0;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto loop;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 free_handle_list ();<br>
-&gt;&gt; +=C2=A0 =C2=A0 }<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 free_handle_list ();<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 if (total_connected)<br>
-&gt;&gt; +=C2=A0 =C2=A0 grub_efidisk_reenumerate_disks ();<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 return grub_err;<br>
-&gt;&gt; +}<br>
-&gt;&gt; +<br>
-&gt;&gt; +static grub_command_t cmd;<br>
-&gt;&gt; +<br>
-&gt;&gt; +GRUB_MOD_INIT(connectefi)<br>
-&gt;&gt; +{<br>
-&gt;&gt; +=C2=A0 cmd =3D grub_register_command (&quot;connectefi&quot;, gru=
-b_cmd_connectefi,<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* TRANSLATORS: only translate &#=
-39;all&#39; keyword */<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 N_(&quot;pciroot|disk|all&quot;),=
-<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 N_(&quot;Connect EFI handles.&quo=
-t;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot; If &#39;pciro=
-ot&#39; is specified, connect PCI&quot;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot; root EFI hand=
-les recursively.&quot;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot; If &#39;disk&=
-#39; is specified, connect SCSI&quot;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot; and DISK I/O =
-EFI handles recursively.&quot;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot; If &#39;all&#=
-39; is specified, connect all&quot;<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot; EFI handles r=
-ecursively.&quot;));<br>
-&gt;&gt; +}<br>
-&gt;&gt; +<br>
-&gt;&gt; +GRUB_MOD_FINI(connectefi)<br>
-&gt;&gt; +{<br>
-&gt;&gt; +=C2=A0 grub_unregister_command (cmd);<br>
-&gt;&gt; +}<br>
-&gt;&gt; diff --git a/grub-core/commands/efi/lsefi.c b/grub-core/commands/e=
-fi/lsefi.c<br>
-&gt;&gt; index bda25a3a9..8a82ababf 100644<br>
-&gt;&gt; --- a/grub-core/commands/efi/lsefi.c<br>
-&gt;&gt; +++ b/grub-core/commands/efi/lsefi.c<br>
-&gt;&gt; @@ -19,6 +19,7 @@<br>
-&gt;&gt;=C2=A0 =C2=A0#include &lt;grub/mm.h&gt;<br>
-&gt;&gt;=C2=A0 =C2=A0#include &lt;grub/misc.h&gt;<br>
-&gt;&gt;=C2=A0 =C2=A0#include &lt;grub/efi/api.h&gt;<br>
-&gt;&gt; +#include &lt;grub/efi/disk.h&gt;<br>
-&gt;&gt;=C2=A0 =C2=A0#include &lt;grub/efi/edid.h&gt;<br>
-&gt;&gt;=C2=A0 =C2=A0#include &lt;grub/efi/pci.h&gt;<br>
-&gt;&gt;=C2=A0 =C2=A0#include &lt;grub/efi/efi.h&gt;<br>
-&gt;&gt; @@ -35,7 +36,7 @@ static struct known_protocol<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0const char *name;<br>
-&gt;&gt;=C2=A0 =C2=A0} known_protocols[] =3D<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0{<br>
-&gt;&gt; -=C2=A0 =C2=A0 { GRUB_EFI_DISK_IO_GUID, &quot;disk&quot; },<br>
-&gt;&gt; +=C2=A0 =C2=A0 { GRUB_EFI_DISK_IO_PROTOCOL_GUID, &quot;disk&quot; =
-},<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0{ GRUB_EFI_BLOCK_IO_GUID, &quot;block&qu=
-ot; },<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0{ GRUB_EFI_SERIAL_IO_GUID, &quot;serial&=
-quot; },<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0{ GRUB_EFI_SIMPLE_NETWORK_GUID, &quot;ne=
-twork&quot; },<br>
-&gt;&gt; diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efi=
-disk.c<br>
-&gt;&gt; index 3b5ed5691..525d59838 100644<br>
-&gt;&gt; --- a/grub-core/disk/efi/efidisk.c<br>
-&gt;&gt; +++ b/grub-core/disk/efi/efidisk.c<br>
-&gt;&gt; @@ -396,6 +396,19 @@ enumerate_disks (void)<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0free_devices (devices);<br>
-&gt;&gt;=C2=A0 =C2=A0}<br>
-&gt;&gt;<br>
-&gt;&gt; +void<br>
-&gt;&gt; +grub_efidisk_reenumerate_disks (void)<br>
-&gt;&gt; +{<br>
-&gt;&gt; +=C2=A0 free_devices (fd_devices);<br>
-&gt;&gt; +=C2=A0 free_devices (hd_devices);<br>
-&gt;&gt; +=C2=A0 free_devices (cd_devices);<br>
-&gt;&gt; +=C2=A0 fd_devices =3D 0;<br>
-&gt;&gt; +=C2=A0 hd_devices =3D 0;<br>
-&gt;&gt; +=C2=A0 cd_devices =3D 0;<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 enumerate_disks ();<br>
-&gt;&gt; +}<br>
-&gt;&gt; +<br>
-&gt;&gt;=C2=A0 =C2=A0static int<br>
-&gt;&gt;=C2=A0 =C2=A0grub_efidisk_iterate (grub_disk_dev_iterate_hook_t hoo=
-k, void *hook_data,<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 grub_disk_pull_t pull)<br>
-&gt;&gt; diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c<b=
-r>
-&gt;&gt; index b93ae3aba..b7c861b1e 100644<br>
-&gt;&gt; --- a/grub-core/kern/efi/efi.c<br>
-&gt;&gt; +++ b/grub-core/kern/efi/efi.c<br>
-&gt;&gt; @@ -96,6 +96,19 @@ grub_efi_locate_handle (grub_efi_locate_search_=
-type_t search_type,<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0return buffer;<br>
-&gt;&gt;=C2=A0 =C2=A0}<br>
-&gt;&gt;<br>
-&gt;&gt; +grub_efi_status_t<br>
-&gt;&gt; +grub_efi_connect_controller (grub_efi_handle_t controller_handle,=
-<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_efi_handle_t *driver_image_handle,<=
-br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_efi_device_path_protocol_t *remaini=
-ng_device_path,<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_efi_boolean_t recursive)<br>
-&gt;&gt; +{<br>
-&gt;&gt; +=C2=A0 grub_efi_boot_services_t *b;<br>
-&gt;&gt; +<br>
-&gt;&gt; +=C2=A0 b =3D grub_efi_system_table-&gt;boot_services;<br>
-&gt;&gt; +=C2=A0 return efi_call_4 (b-&gt;connect_controller, controller_ha=
-ndle,<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 driver_image_handle, remaining_device_path, recursive);<br>
-&gt;&gt; +}<br>
-&gt;&gt; +<br>
-&gt;&gt;=C2=A0 =C2=A0void *<br>
-&gt;&gt;=C2=A0 =C2=A0grub_efi_open_protocol (grub_efi_handle_t handle,<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 grub_guid_t *protocol,<br>
-&gt;&gt; diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h<br>
-&gt;&gt; index b686e8afe..d73a10c28 100644<br>
-&gt;&gt; --- a/include/grub/efi/api.h<br>
-&gt;&gt; +++ b/include/grub/efi/api.h<br>
-&gt;&gt; @@ -79,7 +79,7 @@<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0{ 0x8e, 0x3f, 0x00, 0xa0, 0xc9, 0x69, 0x=
-72, 0x3b } \<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0}<br>
-&gt;&gt;<br>
-&gt;&gt; -#define GRUB_EFI_DISK_IO_GUID=C2=A0 \<br>
-&gt;&gt; +#define GRUB_EFI_DISK_IO_PROTOCOL_GUID \<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0{ 0xce345171, 0xba0b, 0x11d2, \<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0{ 0x8e, 0x4f, 0x00, 0xa0, 0xc9, 0x69, 0x=
-72, 0x3b } \<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0}<br>
-&gt;&gt; diff --git a/include/grub/efi/disk.h b/include/grub/efi/disk.h<br>
-&gt;&gt; index 254475c84..6845c2f1f 100644<br>
-&gt;&gt; --- a/include/grub/efi/disk.h<br>
-&gt;&gt; +++ b/include/grub/efi/disk.h<br>
-&gt;&gt; @@ -27,6 +27,8 @@ grub_efi_handle_t<br>
-&gt;&gt;=C2=A0 =C2=A0EXPORT_FUNC(grub_efidisk_get_device_handle) (grub_disk=
-_t disk);<br>
-&gt;&gt;=C2=A0 =C2=A0char *EXPORT_FUNC(grub_efidisk_get_device_name) (grub_=
-efi_handle_t *handle);<br>
-&gt;&gt;<br>
-&gt;&gt; +void EXPORT_FUNC(grub_efidisk_reenumerate_disks) (void);<br>
-&gt;&gt; +<br>
-&gt;&gt;=C2=A0 =C2=A0void grub_efidisk_init (void);<br>
-&gt;&gt;=C2=A0 =C2=A0void grub_efidisk_fini (void);<br>
-&gt;&gt;<br>
-&gt;&gt; diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h<br>
-&gt;&gt; index a5cd99e5a..60d0b2bf8 100644<br>
-&gt;&gt; --- a/include/grub/efi/efi.h<br>
-&gt;&gt; +++ b/include/grub/efi/efi.h<br>
-&gt;&gt; @@ -44,6 +44,11 @@ EXPORT_FUNC(grub_efi_locate_handle) (grub_efi_l=
-ocate_search_type_t search_type,<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0gr=
-ub_guid_t *protocol,<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0vo=
-id *search_key,<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0gr=
-ub_efi_uintn_t *num_handles);<br>
-&gt;&gt; +grub_efi_status_t<br>
-&gt;&gt; +EXPORT_FUNC(grub_efi_connect_controller) (grub_efi_handle_t contr=
-oller_handle,<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0grub_efi_handle_t *driver_image_handle,<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0grub_efi_device_path_protocol_t *remaining_device_path,<br>
-&gt;&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0grub_efi_boolean_t recursive);<br>
-&gt;&gt;=C2=A0 =C2=A0void *EXPORT_FUNC(grub_efi_open_protocol) (grub_efi_ha=
-ndle_t handle,<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0grub_guid_t *protocol,<br>
-&gt;&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0grub_efi_uint32_t attributes);<br>
-&gt;&gt; --<br>
-&gt;&gt; 2.48.1<br>
-&gt;&gt;<br>
-&gt;&gt;<br>
-&gt;&gt; _______________________________________________<br>
-&gt;&gt; Grub-devel mailing list<br>
-&gt;&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel=
-@gnu.org</a><br>
-&gt;&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=
-=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/gr=
-ub-devel</a><br>
-</blockquote></div>
-
---00000000000068a1490636850eb4--
-
-
---===============2756881162984339613==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============2756881162984339613==--
-
+PiBNZXNzYWdlOiAxCj4gRGF0ZTogRnJpLCAzMCBNYXkgMjAyNSAxOTo1NDozOCAtMDUwMAo+IEZy
+b206IEFhcm9uIFJhaW5ib2x0IDxhcnJheWJvbHQzQGdtYWlsLmNvbT4KPiBUbzogZ3J1Yi1kZXZl
+bEBnbnUub3JnCj4gQ2M6IHhlbi1kZXZlbEBsaXN0cy54ZW5wcm9qZWN0Lm9yZywgZGtpcGVyQG5l
+dC1zcGFjZS5wbCwKPiAJcGhjb2RlckBnbWFpbC5jb20KPiBTdWJqZWN0OiBbUEFUQ0ggdjIgMS8x
+XSBrZXJuL3hlbjogQWRkIFhlbiBjb21tYW5kIGxpbmUgcGFyc2luZwo+IE1lc3NhZ2UtSUQ6IDwy
+MDI1MDUzMDE5NTQzOC40ZDI0MzE1N0BrZi1tMmc1Pgo+IENvbnRlbnQtVHlwZTogdGV4dC9wbGFp
+bjsgY2hhcnNldD0idXRmLTgiCj4gCj4gWGVuIHRyYWRpdGlvbmFsbHkgYWxsb3dzIGN1c3RvbWl6
+aW5nIGd1ZXN0IGJlaGF2aW9yIGJ5IHBhc3NpbmcgCj4gYXJndW1lbnRzCj4gdG8gdGhlIFZNIGtl
+cm5lbCB2aWEgdGhlIGtlcm5lbCBjb21tYW5kIGxpbmUuIFRoaXMgaXMgbm8gbG9uZ2VyIAo+IHBv
+c3NpYmxlCj4gd2hlbiB1c2luZyBHUlVCIHdpdGggWGVuLCBhcyB0aGUga2VybmVsIGNvbW1hbmQg
+bGluZSBpcyBkZWNpZGVkIGJ5IHRoZQo+IEdSVUIgY29uZmlndXJhdGlvbiBmaWxlIHdpdGhpbiB0
+aGUgZ3Vlc3QsIG5vdCBkYXRhIHBhc3NlZCB0byB0aGUgZ3Vlc3QKPiBieSBYZW4uCj4gCj4gVG8g
+d29yayBhcm91bmQgdGhpcyBsaW1pdGF0aW9uLCBlbmFibGUgR1JVQiB0byBwYXJzZSBhIGNvbW1h
+bmQgbGluZQo+IHBhc3NlZCB0byBpdCBieSBYZW4sIGFuZCBleHBvc2UgZGF0YSBmcm9tIHRoZSBj
+b21tYW5kIGxpbmUgdG8gdGhlIEdSVUIKPiBjb25maWd1cmF0aW9uIGFzIGVudmlyb25tZW50IHZh
+cmlhYmxlcy4gVGhlc2UgdmFyaWFibGVzIGNhbiBiZSB1c2VkIGluCj4gdGhlIEdSVUIgY29uZmln
+dXJhdGlvbiBmb3IgYW55IGRlc2lyZWQgcHVycG9zZSwgc3VjaCBhcyBleHRlbmRpbmcgdGhlCj4g
+a2VybmVsIGNvbW1hbmQgbGluZSBwYXNzZWQgdG8gdGhlIGd1ZXN0LiBUaGUgY29tbWFuZCBsaW5l
+IGZvcm1hdCBpcwo+IGluc3BpcmVkIGJ5IHRoZSBMaW51eCBrZXJuZWwncyBjb21tYW5kIGxpbmUg
+Zm9ybWF0Lgo+IAo+IFRvIHJlZHVjZSB0aGUgcmlzayBvZiBtaXN1c2UsIGFidXNlLCBvciBhY2Np
+ZGVudHMgaW4gcHJvZHVjdGlvbiwgdGhlCj4gY29tbWFuZCBsaW5lIHdpbGwgb25seSBiZSBwYXJz
+ZWQgaWYgaXQgY29uc2lzdHMgZW50aXJlbHkgb2YgNy1iaXQgQVNDSUkKPiBjaGFyYWN0ZXJzLCBv
+bmx5IGFscGhhYmV0aWNhbCBjaGFyYWN0ZXJzIGFuZCB1bmRlcnNjb3JlcyBhcmUgcGVybWl0dGVk
+Cj4gaW4gdmFyaWFibGUgbmFtZXMsIGFuZCBhbGwgdmFyaWFibGUgbmFtZXMgbXVzdCBzdGFydCB3
+aXRoIHRoZSBzdHJpbmcKPiAieGVuX2dydWJfZW52XyIuIFRoaXMgYWxzbyBhbGxvd3Mgcm9vbSBm
+b3IgZXhwYW5kaW5nIHRoZSBjb21tYW5kIGxpbmUKPiBhcmd1bWVudHMgYWNjZXB0ZWQgYnkgR1JV
+QiBpbiB0aGUgZnV0dXJlLCBpbiBjYXNlIGFkZGl0aW9uYWwgQVBJcyB1c2luZwo+IHRoZSBYZW4g
+a2VybmVsIGNvbW1hbmQgbGluZSBuZWVkIHRvIGJlIGludHJvZHVjZWQuCj4gCj4gU2lnbmVkLW9m
+Zi1ieTogQWFyb24gUmFpbmJvbHQgPGFycmF5Ym9sdDNAZ21haWwuY29tPgo+IC0tLQo+ICBkb2Nz
+L2dydWIudGV4aSAgICAgICAgICAgICAgICB8ICA1MCArKysrKwo+ICBncnViLWNvcmUvTWFrZWZp
+bGUuY29yZS5kZWYgICB8ICAgMiArCj4gIGdydWItY29yZS9rZXJuL2kzODYveGVuL3B2aC5jIHwg
+IDE0ICsrCj4gIGdydWItY29yZS9rZXJuL21haW4uYyAgICAgICAgIHwgIDEyICsrCj4gIGdydWIt
+Y29yZS9rZXJuL3hlbi9jbWRsaW5lLmMgIHwgMzQ0ICsrKysrKysrKysrKysrKysrKysrKysrKysr
+KysrKysrKysKPiAgaW5jbHVkZS9ncnViL3hlbi5oICAgICAgICAgICAgfCAgIDIgKwo+ICA2IGZp
+bGVzIGNoYW5nZWQsIDQyNCBpbnNlcnRpb25zKCspCj4gIGNyZWF0ZSBtb2RlIDEwMDY0NCBncnVi
+LWNvcmUva2Vybi94ZW4vY21kbGluZS5jCj4gCj4gZGlmZiAtLWdpdCBhL2RvY3MvZ3J1Yi50ZXhp
+IGIvZG9jcy9ncnViLnRleGkKPiBpbmRleCAzNGIzNDg0Li5jZTgyNDgzIDEwMDY0NAo+IC0tLSBh
+L2RvY3MvZ3J1Yi50ZXhpCj4gKysrIGIvZG9jcy9ncnViLnRleGkKPiBAQCAtMzI3MSw2ICszMjcx
+LDcgQEAgR1JVQi4gIE90aGVycyBtYXkgYmUgdXNlZCBmcmVlbHkgaW4gR1JVQgo+IGNvbmZpZ3Vy
+YXRpb24gZmlsZXMuCj4gIEBtZW51Cj4gICogU3BlY2lhbCBlbnZpcm9ubWVudCB2YXJpYWJsZXM6
+Ogo+ICAqIEVudmlyb25tZW50IGJsb2NrOjoKPiArKiBQYXNzaW5nIGVudmlyb25tZW50IHZhcmlh
+YmxlcyB0aHJvdWdoIFhlbjo6Cj4gIEBlbmQgbWVudQo+IAo+IAo+IEBAIC0zODcxLDYgKzM4NzIs
+NTUgQEAgdXNpbmcgQklPUyBvciBFRkkgZnVuY3Rpb25zIChubyBBVEEsIFVTQiBvciAKPiBJRUVF
+MTI3NSkuCj4gIEBjb21tYW5ke2dydWItbWtjb25maWd9IHVzZXMgdGhpcyBmYWNpbGl0eSB0byBp
+bXBsZW1lbnQKPiAgQHNhbXB7R1JVQl9TQVZFREVGQVVMVH0gKEBweHJlZntTaW1wbGUgY29uZmln
+dXJhdGlvbn0pLgo+IAo+ICtAbm9kZSBQYXNzaW5nIGVudmlyb25tZW50IHZhcmlhYmxlcyB0aHJv
+dWdoIFhlbgo+ICtAc2VjdGlvbiBQYXNzaW5nIGVudmlyb25tZW50IHZhcmlhYmxlcyB0aHJvdWdo
+IFhlbgo+ICsKPiArSWYgeW91IGFyZSB1c2luZyBhIEdSVUIgaW1hZ2UgYXMgdGhlIGtlcm5lbCBm
+b3IgYSBQViBvciBQVkggWGVuIAo+IHZpcnR1YWwKPiArbWFjaGluZSwgeW91IGNhbiBwYXNzIGVu
+dmlyb25tZW50IHZhcmlhYmxlcyBmcm9tIFhlbidzIGRvbTAgdG8gdGhlIFZNIAo+IHRocm91Z2gK
+PiArdGhlIFhlbi1wcm92aWRlZCBrZXJuZWwgY29tbWFuZCBsaW5lLiBXaGVuIGNvbWJpbmVkIHdp
+dGggYSBwcm9wZXJseSAKPiBjb25maWd1cmVkCj4gK2d1ZXN0LCB0aGlzIGNhbiBiZSB1c2VkIHRv
+IGN1c3RvbWl6ZSB0aGUgZ3Vlc3QncyBiZWhhdmlvciBvbiBib290dXAgCj4gdmlhIHRoZQo+ICtW
+TSdzIFhlbiBjb25maWd1cmF0aW9uIGZpbGUuCj4gKwo+ICtHUlVCIHdpbGwgcGFyc2UgdGhlIGtl
+cm5lbCBjb21tYW5kIGxpbmUgcGFzc2VkIHRvIGl0IGJ5IFhlbiBkdXJpbmcgCj4gYm9vdHVwLgo+
+ICtUaGUgY29tbWFuZCBsaW5lIHdpbGwgYmUgc3BsaXQgaW50byBzcGFjZS1kZWxpbWl0ZWQgd29y
+ZHMuIFNpbmdsZSBhbmQKPiArZG91YmxlIHF1b3RlcyBtYXkgYmUgdXNlZCB0byBxdW90ZSB3b3Jk
+cyBvciBwb3J0aW9ucyBvZiB3b3JkcyB0aGF0IAo+IGNvbnRhaW4KPiArc3BhY2VzLiBBcmJpdHJh
+cnkgY2hhcmFjdGVycyBtYXkgYmUgYmFja3NsYXNoLWVzY2FwZWQgdG8gbWFrZSB0aGVtIGEgCj4g
+bGl0ZXJhbAo+ICtjb21wb25lbnQgb2YgYSB3b3JkIHJhdGhlciB0aGFuIGJlaW5nIHBhcnNlZCBh
+cyBxdW90ZXMgb3Igd29yZCAKPiBzZXBhcmF0b3JzLiBUaGUKPiArY29tbWFuZCBsaW5lIG11c3Qg
+Y29uc2lzdCBlbnRpcmVseSBvZiBwcmludGFibGUgNy1iaXQgQVNDSUkgY2hhcmFjdGVycyAKPiBh
+bmQKPiArc3BhY2VzLiBJZiBhIG5vbi1wcmludGluZyBBU0NJSSBjaGFyYWN0ZXIgaXMgZm91bmQg
+YW55d2hlcmUgaW4gdGhlIAo+IGNvbW1hbmQKPiArbGluZSwgdGhlIGVudGlyZSBjb21tYW5kIGxp
+bmUgd2lsbCBiZSBpZ25vcmVkIGJ5IEdSVUIuCj4gKwo+ICtFYWNoIHdvcmQgc2hvdWxkIGJlIGEg
+dmFyaWFibGUgYXNzaWdubWVudCBpbiB0aGUgZm9ybWF0IGBgdmFyaWFibGUnJyAKPiBvcgo+ICtg
+YHZhcmlhYmxlPXZhbHVlJycuIFZhcmlhYmxlIG5hbWVzIG11c3QgY29udGFpbiBvbmx5IHRoZSBj
+aGFyYWN0ZXJzIAo+IEEtWiwgYS16LAo+ICthbmQgdW5kZXJzY29yZSAoYGBfJycpLiBWYXJpYWJs
+ZSBuYW1lcyBtdXN0IGJlZ2luIHdpdGggdGhlIHN0cmluZwo+ICtgYHhlbl9ncnViX2Vudl8nJy4g
+VmFyaWFibGUgdmFsdWVzIGNhbiBjb250YWluIGFyYml0cmFyeSBwcmludGFibGUgCj4gNy1iaXQK
+PiArQVNDSUkgY2hhcmFjdGVycyBhbmQgc3BhY2UuIElmIGFueSB2YXJpYWJsZSBjb250YWlucyBh
+biBpbGxlZ2FsIG5hbWUsIAo+IHRoYXQKPiArdmFyaWFibGUgd2lsbCBiZSBpZ25vcmVkLgo+ICsK
+PiArSWYgYSB2YXJpYWJsZSBuYW1lIGFuZCB2YWx1ZSBhcmUgYm90aCBzcGVjaWZpZWQsIHRoZSB2
+YXJpYWJsZSB3aWxsIGJlIAo+IHNldCB0bwo+ICt0aGUgc3BlY2lmaWVkIHZhbHVlLiBJZiBvbmx5
+IGEgdmFyaWFibGUgbmFtZSBpcyBzcGVjaWZpZWQsIHRoZSAKPiB2YXJpYWJsZSdzCj4gK3ZhbHVl
+IHdpbGwgYmUgc2V0IHRvIGBgMScnLgo+ICsKPiArVGhlIGZvbGxvd2luZyBpcyBhIHNpbXBsZSBl
+eGFtcGxlIG9mIGhvdyB0byB1c2UgdGhpcyBmdW5jdGlvbmFsaXR5IHRvIAo+IGFwcGVuZAo+ICth
+cmJpdHJhcnkgdmFyaWFibGVzIHRvIGEgZ3Vlc3QncyBrZXJuZWwgY29tbWFuZCBsaW5lOgo+ICsK
+PiArQGV4YW1wbGUKPiArIyBJbiB0aGUgWGVuIGNvbmZpZ3VyYXRpb24gZmlsZSBmb3IgdGhlIGd1
+ZXN0Cj4gK25hbWUgPSAibGludXhfdm0iCj4gK3R5cGUgPSAicHZoIgo+ICtrZXJuZWwgPSAiL3Bh
+dGgvdG8vZ3J1Yi1pMzg2LXhlbl9wdmguYmluIgo+ICtleHRyYSA9ICJ4ZW5fZ3J1Yl9lbnZfa2Vy
+bmVsYXBwZW5kPSdsb2dsZXZlbD0zJyIKPiArbWVtb3J5ID0gMTAyNAo+ICtkaXNrID0gWyAiZmls
+ZTovc3J2L3Ztcy9saW51eF92bS5pbWcsc2RhLHciIF0KPiArCj4gKyMgSW4gdGhlIGd1ZXN0J3Mg
+R1JVQiBjb25maWd1cmF0aW9uIGZpbGUKPiArbWVudWVudHJ5ICJMaW51eCBWTSB3aXRoIGRvbTAt
+c3BlY2lmaWVkIGtlcm5lbCBwYXJhbWV0ZXJzIiBAewo+ICsgICAgc2VhcmNoIC0tc2V0PXJvb3Qg
+LS1sYWJlbCBsaW51eF92bSAtLWhpbnQgaGQwLG1zZG9zMQo+ICsgICAgbGludXggL2Jvb3Qvdm1s
+aW51eiByb290PUxBQkVMPWxpbnV4X3ZtIAo+ICRAe3hlbl9ncnViX2Vudl9rZXJuZWxhcHBlbmRA
+fQo+ICsgICAgaW5pdHJkIC9ib290L2luaXRyZC5pbWcKPiArQH0KPiArQGVuZCBleGFtcGxlCj4g
+Kwo+ICBAbm9kZSBNb2R1bGVzCj4gIEBjaGFwdGVyIE1vZHVsZXMKPiAKPiBkaWZmIC0tZ2l0IGEv
+Z3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVmIGIvZ3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVm
+Cj4gaW5kZXggZjcwZTAyZS4uNzllNjgxYSAxMDA2NDQKPiAtLS0gYS9ncnViLWNvcmUvTWFrZWZp
+bGUuY29yZS5kZWYKPiArKysgYi9ncnViLWNvcmUvTWFrZWZpbGUuY29yZS5kZWYKPiBAQCAtMjQ4
+LDYgKzI0OCw3IEBAIGtlcm5lbCA9IHsKPiAgICB4ZW4gPSB0ZXJtL3hlbi9jb25zb2xlLmM7Cj4g
+ICAgeGVuID0gZGlzay94ZW4veGVuZGlzay5jOwo+ICAgIHhlbiA9IGNvbW1hbmRzL2Jvb3QuYzsK
+PiArICB4ZW4gPSBrZXJuL3hlbi9jbWRsaW5lLmM7Cj4gCj4gICAgaTM4Nl94ZW5fcHZoID0gY29t
+bWFuZHMvYm9vdC5jOwo+ICAgIGkzODZfeGVuX3B2aCA9IGRpc2sveGVuL3hlbmRpc2suYzsKPiBA
+QCAtMjU1LDYgKzI1Niw3IEBAIGtlcm5lbCA9IHsKPiAgICBpMzg2X3hlbl9wdmggPSBrZXJuL2kz
+ODYveGVuL3RzYy5jOwo+ICAgIGkzODZfeGVuX3B2aCA9IGtlcm4vaTM4Ni94ZW4vcHZoLmM7Cj4g
+ICAgaTM4Nl94ZW5fcHZoID0ga2Vybi94ZW4vaW5pdC5jOwo+ICsgIGkzODZfeGVuX3B2aCA9IGtl
+cm4veGVuL2NtZGxpbmUuYzsKPiAgICBpMzg2X3hlbl9wdmggPSB0ZXJtL3hlbi9jb25zb2xlLmM7
+Cj4gCj4gICAgaWE2NF9lZmkgPSBrZXJuL2lhNjQvZWZpL3N0YXJ0dXAuUzsKPiBkaWZmIC0tZ2l0
+IGEvZ3J1Yi1jb3JlL2tlcm4vaTM4Ni94ZW4vcHZoLmMgCj4gYi9ncnViLWNvcmUva2Vybi9pMzg2
+L3hlbi9wdmguYwo+IGluZGV4IDkxZmJjYTguLjEyZGYyZDggMTAwNjQ0Cj4gLS0tIGEvZ3J1Yi1j
+b3JlL2tlcm4vaTM4Ni94ZW4vcHZoLmMKPiArKysgYi9ncnViLWNvcmUva2Vybi9pMzg2L3hlbi9w
+dmguYwo+IEBAIC0zMjEsNiArMzIxLDggQEAgdm9pZAo+ICBncnViX3hlbl9zZXR1cF9wdmggKHZv
+aWQpCj4gIHsKPiAgICBncnViX2FkZHJfdCBwYXI7Cj4gKyAgY29uc3QgY2hhciAqeGVuX2NtZGxp
+bmU7CgpIaSBBYXJvbiwKCkluaXRpYWxpemluZyB4ZW5fY21kbGluZSB3b3VsZCBiZSBnb29kIQoK
+PiArICBpbnQgaTsKPiAKPiAgICBncnViX3hlbl9jcHVpZF9iYXNlICgpOwo+ICAgIGdydWJfeGVu
+X3NldHVwX2h5cGVyY2FsbF9wYWdlICgpOwo+IEBAIC0zNTIsNiArMzU0LDE4IEBAIGdydWJfeGVu
+X3NldHVwX3B2aCAodm9pZCkKPiAgICBncnViX3hlbl9tbV9pbml0X3JlZ2lvbnMgKCk7Cj4gCj4g
+ICAgZ3J1Yl9yc2RwX2FkZHIgPSBwdmhfc3RhcnRfaW5mby0+cnNkcF9wYWRkcjsKPiArCj4gKyAg
+eGVuX2NtZGxpbmUgPSAoY29uc3QgY2hhciAqKSBwdmhfc3RhcnRfaW5mby0+Y21kbGluZV9wYWRk
+cjsKPiArICBmb3IgKGkgPSAwOyBpIDwgTUFYX0dVRVNUX0NNRExJTkU7IGkrKykKPiArICAgIHsK
+PiArICAgICAgaWYgKHhlbl9jbWRsaW5lW2ldID09ICdcMCcpCj4gKyAgICAgICAgewo+ICsgICAg
+ICAgICAgZ3J1Yl9zdHJuY3B5ICgoY2hhciAqKSBncnViX3hlbl9zdGFydF9wYWdlX2FkZHItPmNt
+ZF9saW5lLAo+ICsJCQkoY2hhciAqKSBwdmhfc3RhcnRfaW5mby0+Y21kbGluZV9wYWRkciwKPiAr
+CQkJTUFYX0dVRVNUX0NNRExJTkUpOwoKSW5kZW50YXRpb24gc2VlbXMgb2ZmIQoKZ3J1Yl9zdHJu
+Y3B5ICgoY2hhciAqKSBncnViX3hlbl9zdGFydF9wYWdlX2FkZHItPmNtZF9saW5lLAogICAgICAg
+ICAgICAgICAoY2hhciAqKSBwdmhfc3RhcnRfaW5mby0+Y21kbGluZV9wYWRkciwgCk1BWF9HVUVT
+VF9DTURMSU5FKTsKCj4gKyAgICAgICAgICBicmVhazsKPiArICAgICAgICB9Cj4gKyAgICB9Cj4g
+IH0KPiAKPiAgZ3J1Yl9lcnJfdAo+IGRpZmYgLS1naXQgYS9ncnViLWNvcmUva2Vybi9tYWluLmMg
+Yi9ncnViLWNvcmUva2Vybi9tYWluLmMKPiBpbmRleCAxNDNhMjMyLi5mOTZiMTZmIDEwMDY0NAo+
+IC0tLSBhL2dydWItY29yZS9rZXJuL21haW4uYwo+ICsrKyBiL2dydWItY29yZS9rZXJuL21haW4u
+Ywo+IEBAIC00MCw2ICs0MCwxMCBAQAo+ICBzdGF0aWMgYm9vbCBjbGlfZGlzYWJsZWQgPSBmYWxz
+ZTsKPiAgc3RhdGljIGJvb2wgY2xpX25lZWRfYXV0aCA9IGZhbHNlOwo+IAo+ICsjaWYgZGVmaW5l
+ZCAoR1JVQl9NQUNISU5FX1hFTikgfHwgZGVmaW5lZCAoR1JVQl9NQUNISU5FX1hFTl9QVkgpCj4g
+KyNpbmNsdWRlIDxncnViL3hlbi5oPgo+ICsjZW5kaWYKPiArCj4gIGdydWJfYWRkcl90Cj4gIGdy
+dWJfbW9kdWxlc19nZXRfZW5kICh2b2lkKQo+ICB7Cj4gQEAgLTM1MSw2ICszNTUsMTQgQEAgZ3J1
+Yl9tYWluICh2b2lkKQo+ICAgIGdydWJfZW52X2V4cG9ydCAoInJvb3QiKTsKPiAgICBncnViX2Vu
+dl9leHBvcnQgKCJwcmVmaXgiKTsKPiAKPiArICAvKgo+ICsgICAqIFBhcnNlIGNvbW1hbmQgbGlu
+ZSBwYXJhbWV0ZXJzIGZyb20gWGVuIGFuZCBleHBvcnQgdGhlbSBhcyAKPiBlbnZpcm9ubWVudAo+
+ICsgICAqIHZhcmlhYmxlcwo+ICsgICAqLwoKU3VnZ2VzdGlvbjoKCi8qCiogUGFyc2UgY29tbWFu
+ZCBsaW5lIHBhcmFtZXRlcnMgZnJvbSBYZW4KKiBhbmQgZXhwb3J0IHRoZW0gYXMgZW52aXJvbm1l
+bnQgdmFyaWFibGVzLgoqLwoKT3IKCi8qIFBhcnNlIGNvbW1hbmQgbGluZSBwYXJhbWV0ZXJzIGZy
+b20gWGVuIGFuZCBleHBvcnQgdGhlbSBhcyBlbnZpcm9ubWVudCAKdmFyaWFibGVzLiAqLwoKCj4g
+KyNpZiBkZWZpbmVkIChHUlVCX01BQ0hJTkVfWEVOKSB8fCBkZWZpbmVkIChHUlVCX01BQ0hJTkVf
+WEVOX1BWSCkKPiArICBncnViX3BhcnNlX3hlbl9jbWRsaW5lICgpOwo+ICsjZW5kaWYKPiArCj4g
+ICAgLyogUmVjbGFpbSBzcGFjZSB1c2VkIGZvciBtb2R1bGVzLiAgKi8KPiAgICByZWNsYWltX21v
+ZHVsZV9zcGFjZSAoKTsKPiAKPiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2tlcm4veGVuL2NtZGxp
+bmUuYyAKPiBiL2dydWItY29yZS9rZXJuL3hlbi9jbWRsaW5lLmMKPiBuZXcgZmlsZSBtb2RlIDEw
+MDY0NAo+IGluZGV4IDAwMDAwMDAuLjhkMzQyMmQKPiAtLS0gL2Rldi9udWxsCj4gKysrIGIvZ3J1
+Yi1jb3JlL2tlcm4veGVuL2NtZGxpbmUuYwo+IEBAIC0wLDAgKzEsMzQ0IEBACj4gKy8qCj4gKyAq
+ICBHUlVCICAtLSAgR1JhbmQgVW5pZmllZCBCb290bG9hZGVyCj4gKyAqICBDb3B5cmlnaHQgKEMp
+IDIwMjUgIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgSW5jLgo+ICsgKgo+ICsgKiAgR1JVQiBp
+cyBmcmVlIHNvZnR3YXJlOiB5b3UgY2FuIHJlZGlzdHJpYnV0ZSBpdCBhbmQvb3IgbW9kaWZ5Cj4g
+KyAqICBpdCB1bmRlciB0aGUgdGVybXMgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNl
+IGFzIHB1Ymxpc2hlZCAKPiBieQo+ICsgKiAgdGhlIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwg
+ZWl0aGVyIHZlcnNpb24gMyBvZiB0aGUgTGljZW5zZSwgb3IKPiArICogIChhdCB5b3VyIG9wdGlv
+bikgYW55IGxhdGVyIHZlcnNpb24uCj4gKyAqCj4gKyAqICBHUlVCIGlzIGRpc3RyaWJ1dGVkIGlu
+IHRoZSBob3BlIHRoYXQgaXQgd2lsbCBiZSB1c2VmdWwsCj4gKyAqICBidXQgV0lUSE9VVCBBTlkg
+V0FSUkFOVFk7IHdpdGhvdXQgZXZlbiB0aGUgaW1wbGllZCB3YXJyYW50eSBvZgo+ICsgKiAgTUVS
+Q0hBTlRBQklMSVRZIG9yIEZJVE5FU1MgRk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFLiAgU2VlIHRo
+ZQo+ICsgKiAgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgZm9yIG1vcmUgZGV0YWlscy4KPiAr
+ICoKPiArICogIFlvdSBzaG91bGQgaGF2ZSByZWNlaXZlZCBhIGNvcHkgb2YgdGhlIEdOVSBHZW5l
+cmFsIFB1YmxpYyBMaWNlbnNlCj4gKyAqICBhbG9uZyB3aXRoIEdSVUIuICBJZiBub3QsIHNlZSA8
+aHR0cDovL3d3dy5nbnUub3JnL2xpY2Vuc2VzLz4uCj4gKyAqLwo+ICsKPiArI2luY2x1ZGUgPGdy
+dWIvZW52Lmg+Cj4gKyNpbmNsdWRlIDxncnViL21pc2MuaD4KPiArI2luY2x1ZGUgPGdydWIvbW0u
+aD4KPiArI2luY2x1ZGUgPGdydWIveGVuLmg+Cj4gKwo+ICtlbnVtIHBhcnNlX2ZsYWdzCj4gK3sK
+PiArICBQQVJTRVJfSElUX0JBQ0tTTEFTSCA9IDB4MSwKPiArICBQQVJTRVJfSU5fU0lOR0xFX1FV
+T1RFUyA9IDB4MiwKPiArICBQQVJTRVJfSU5fRE9VQkxFX1FVT1RFUyA9IDB4NCwKPiArfTsKPiAr
+Cj4gKyNkZWZpbmUgUEFSU0VSX0JBU0VfV09SRF9MRU4gMTYKPiArCj4gK3N0YXRpYyBncnViX3Np
+emVfdCB3b3JkX2xpc3RfbGVuOwo+ICtzdGF0aWMgY2hhciAqKndvcmRfbGlzdDsKCkluaXRpYWxp
+emluZyB3b3JkX2xpc3Qgd291bGQgYmUgZ29vZCEKCj4gK3N0YXRpYyBncnViX3NpemVfdCBjdXJy
+ZW50X3dvcmRfbGVuOwo+ICtzdGF0aWMgZ3J1Yl9zaXplX3QgY3VycmVudF93b3JkX3BvczsKPiAr
+c3RhdGljIGNoYXIgKmN1cnJlbnRfd29yZDsKCkluaXRpYWxpemluZyBjdXJyZW50X3dvcmQgd291
+bGQgYmUgZ29vZCEKCj4gK3N0YXRpYyBjaGFyIGN1cnJlbnRfY2hhcjsKPiArCj4gK3N0YXRpYyBi
+b29sCj4gK2FwcGVuZF9jaGFyX3RvX3dvcmQgKGJvb2wgYWxsb3dfbnVsbCkKPiArewo+ICsgIC8q
+Cj4gKyAgICogRmFpbCBpZiB0aGUgY3VycmVudCBjaGFyIGlzIG91dHNpZGUgb2YgdGhlIHJhbmdl
+IDB4MjAgdG8gMHg3RS4gSWYKPiArICAgKiBhbGxvd19udWxsIGlzIHRydWUsIG1ha2UgYW4gZXhj
+ZXB0aW9uIGZvciAweDAwLiBUaGlzIGlzIGEgCj4gc2FmZWd1YXJkCj4gKyAgICogYWdhaW5zdCBs
+aWtlbHktaW52YWxpZCBkYXRhLgo+ICsgICAqLwo+ICsgIGlmICggKCEoY3VycmVudF9jaGFyID49
+IDB4MjApIHx8ICEoY3VycmVudF9jaGFyIDw9IDB4N0UpICkKPiArICAgICAgJiYgKGN1cnJlbnRf
+Y2hhciAhPSAnXDAnIHx8IGFsbG93X251bGwgPT0gZmFsc2UpKQo+ICsgICAgcmV0dXJuIGZhbHNl
+Owo+ICsKPiArICBpZiAoY3VycmVudF93b3JkX3BvcyA9PSBjdXJyZW50X3dvcmRfbGVuKQo+ICsg
+ICAgewo+ICsgICAgICBjdXJyZW50X3dvcmRfbGVuICo9IDI7Cj4gKyAgICAgIGN1cnJlbnRfd29y
+ZCA9IGdydWJfcmVhbGxvYyAoY3VycmVudF93b3JkLCBjdXJyZW50X3dvcmRfbGVuKTsKPiArICAg
+ICAgaWYgKGN1cnJlbnRfd29yZCA9PSBOVUxMKQo+ICsgICAgICAgIHsKPiArICAgICAgICAgIGN1
+cnJlbnRfd29yZF9sZW4gLz0gMjsKPiArICAgICAgICAgIHJldHVybiBmYWxzZTsKPiArICAgICAg
+ICB9Cj4gKyAgICB9Cj4gKwo+ICsgIGN1cnJlbnRfd29yZFtjdXJyZW50X3dvcmRfcG9zXSA9IGN1
+cnJlbnRfY2hhcjsKPiArICBjdXJyZW50X3dvcmRfcG9zKys7Cj4gKyAgcmV0dXJuIHRydWU7Cj4g
+K30KPiArCj4gK3N0YXRpYyBib29sCj4gK2FwcGVuZF93b3JkX3RvX2xpc3QgKHZvaWQpCj4gK3sK
+PiArICAvKiBOby1vcCBvbiBlbXB0eSB3b3Jkcy4gKi8KPiArICBpZiAoY3VycmVudF93b3JkX3Bv
+cyA9PSAwKQo+ICsgICAgcmV0dXJuIHRydWU7Cj4gKwo+ICsgIGN1cnJlbnRfY2hhciA9ICdcMCc7
+Cj4gKyAgaWYgKGFwcGVuZF9jaGFyX3RvX3dvcmQgKHRydWUpID09IGZhbHNlKQo+ICsgICAgewo+
+ICsgICAgICBncnViX2Vycm9yIChHUlVCX0VSUl9CVUcsCj4gKwkJICAiY291bGRuJ3QgYXBwZW5k
+IG51bGwgdGVybWluYXRvciB0byB3b3JkIGR1cmluZyBYZW4gY21kbGluZSAKPiBwYXJzaW5nIik7
+CgpJbmRlbnRpb24gc2VlbXMgb2ZmIQpTdWdnZXN0aW9uOgoKZ3J1Yl9lcnJvciAoR1JVQl9FUlJf
+QlVHLCAiY291bGRuJ3QgYXBwZW5kIG51bGwgdGVybWluYXRvcgogICAgICAgICAgICAgdG8gd29y
+ZCBkdXJpbmcgWGVuIGNtZGxpbmUgcGFyc2luZyIpOwoKCj4gKyAgICAgIGdydWJfcHJpbnRfZXJy
+b3IgKCk7Cj4gKyAgICAgIGdydWJfZXhpdCAoKTsKPiArICAgIH0KPiArCj4gKyAgY3VycmVudF93
+b3JkX2xlbiA9IGdydWJfc3RybGVuIChjdXJyZW50X3dvcmQpICsgMTsKPiArICBjdXJyZW50X3dv
+cmQgPSBncnViX3JlYWxsb2MgKGN1cnJlbnRfd29yZCwgY3VycmVudF93b3JkX2xlbik7Cj4gKyAg
+aWYgKGN1cnJlbnRfd29yZCA9PSBOVUxMKQo+ICsgICAgcmV0dXJuIGZhbHNlOwoKQWRkaW5nIGEg
+bGluZSBhZnRlciAiaWYgc3RhdGVtZW50IiB3b3VsZCBiZSBnb29kLiBQbGVhc2UgY29uc2lkZXIg
+dGhpcyAKc3VnZ2VzdGlvbiBpbiBvdGhlciBwYXJ0cyBvZiB0aGUgY29kZSEKCj4gKyAgd29yZF9s
+aXN0X2xlbisrOwo+ICsgIHdvcmRfbGlzdCA9IGdydWJfcmVhbGxvYyAod29yZF9saXN0LCB3b3Jk
+X2xpc3RfbGVuICogc2l6ZW9mIChjaGFyIAo+ICopKTsKPiArICBpZiAod29yZF9saXN0ID09IE5V
+TEwpCj4gKyAgICByZXR1cm4gZmFsc2U7CgpTYW1lIGFzIGFib3ZlLgoKPiArICB3b3JkX2xpc3Rb
+d29yZF9saXN0X2xlbiAtIDFdID0gY3VycmVudF93b3JkOwo+ICsKPiArICBjdXJyZW50X3dvcmRf
+bGVuID0gUEFSU0VSX0JBU0VfV09SRF9MRU47Cj4gKyAgY3VycmVudF93b3JkX3BvcyA9IDA7Cj4g
+KyAgY3VycmVudF93b3JkID0gZ3J1Yl9tYWxsb2MgKGN1cnJlbnRfd29yZF9sZW4pOwo+ICsgIGlm
+IChjdXJyZW50X3dvcmQgPT0gTlVMTCkKPiArICAgIHJldHVybiBmYWxzZTsKPiArCj4gKyAgcmV0
+dXJuIHRydWU7Cj4gK30KPiArCj4gK3N0YXRpYyBib29sCj4gK2NoZWNrX2tleV9pc19zYWZlIChj
+aGFyICprZXksIGdydWJfc2l6ZV90IGxlbikKPiArewo+ICsgIGdydWJfc2l6ZV90IGk7Cj4gKwo+
+ICsgIGZvciAoaSA9IDA7IGkgPCBsZW47IGkrKykKPiArICB7Cj4gKyAgICAvKgo+ICsgICAgICog
+RW5zdXJlIG9ubHkgYS16LCBBLVosIGFuZCBfIGFyZSBhbGxvd2VkLgo+ICsgICAgICovCgovKiBF
+bnN1cmUgb25seSBhLXosIEEtWiwgYW5kIF8gYXJlIGFsbG93ZWQuICovCgo+ICsgICAgaWYgKCEg
+KCAoa2V5W2ldID49ICdBJyAmJiBrZXlbaV0gPD0gJ1onKQo+ICsgICAgICAgICAgfHwgKGtleVtp
+XSA+PSAnYScgJiYga2V5W2ldIDw9ICd6JykKPiArICAgICAgICAgIHx8IChrZXlbaV0gPT0gJ18n
+KSApICkKCmlmICghICggKGtleVtpXSA+PSAnQScgJiYga2V5W2ldIDw9ICdaJykKICAgICB8fCAo
+a2V5W2ldID49ICdhJyAmJiBrZXlbaV0gPD0gJ3onKQogICAgIHx8IChrZXlbaV0gPT0gJ18nKSAp
+ICkKCj4gKyAgICAgIHJldHVybiBmYWxzZTsKPiArICB9Cj4gKyAgcmV0dXJuIHRydWU7Cj4gK30K
+PiArCj4gK3ZvaWQKPiArZ3J1Yl9wYXJzZV94ZW5fY21kbGluZSAodm9pZCkKPiArewo+ICsgIGNv
+bnN0IGNoYXIgKmNtZGxpbmUgPSAoY29uc3QgY2hhciAqKSAKPiBncnViX3hlbl9zdGFydF9wYWdl
+X2FkZHItPmNtZF9saW5lOwo+ICsgIGJvb2wgY21kbGluZV92YWxpZCA9IGZhbHNlOwo+ICsgIGNo
+YXIgKipwYXJhbV9rZXlzID0gTlVMTDsKPiArICBjaGFyICoqcGFyYW1fdmFscyA9IE5VTEw7Cj4g
+KyAgZ3J1Yl9zaXplX3QgcGFyYW1fZGljdF9sZW4gPSAwOwo+ICsgIGdydWJfc2l6ZV90IHBhcmFt
+X2RpY3RfcG9zID0gMDsKPiArICBlbnVtIHBhcnNlX2ZsYWdzIHBhcnNlX2ZsYWdzID0gMDsKPiAr
+ICBncnViX3NpemVfdCBpID0gMDsKPiArCj4gKyAgLyoKPiArICAgKiBUaGUgZm9sbG93aW5nIGFs
+Z29yaXRobSBpcyB1c2VkIHRvIHBhcnNlIHRoZSBYZW4gY29tbWFuZCBsaW5lOgo+ICsgICAqCj4g
+KyAgICogLSBUaGUgY29tbWFuZCBsaW5lIGlzIHNwbGl0IGludG8gc3BhY2Utc2VwYXJhdGVkIHdv
+cmRzLgo+ICsgICAqICAgLSBTaW5nbGUgYW5kIGRvdWJsZSBxdW90ZXMgbWF5IGJlIHVzZWQgdG8g
+c3VwcHJlc3MgdGhlIAo+IHNwbGl0dGluZwo+ICsgICAqICAgICBiZWhhdmlvciBvZiBzcGFjZXMu
+Cj4gKyAgICogICAtIERvdWJsZSBxdW90ZXMgYXJlIGFwcGVuZGVkIHRvIHRoZSBjdXJyZW50IHdv
+cmQgdmVyYmF0aW0gaWYgCj4gdGhleQo+ICsgICAqICAgICBhcHBlYXIgd2l0aGluIGEgc2luZ2xl
+LXF1b3RlZCBzdHJpbmcgcG9ydGlvbiwgYW5kIHZpY2UgdmVyc2EuCj4gKyAgICogICAtIEJhY2tz
+bGFzaGVzIG1heSBiZSB1c2VkIHRvIGNhdXNlIHRoZSBuZXh0IGNoYXJhY3RlciB0byBiZQo+ICsg
+ICAqICAgICBhcHBlbmRlZCB0byB0aGUgY3VycmVudCB3b3JkIHZlcmJhdGltLiBUaGlzIGlzIG9u
+bHkgdXNlZnVsIAo+IHdoZW4KPiArICAgKiAgICAgdXNlZCB0byBlc2NhcGUgcXVvdGVzLCBzcGFj
+ZXMsIGFuZCBiYWNrc2xhc2hlcywgYnV0IGZvciAKPiBzaW1wbGljaXR5Cj4gKyAgICogICAgIHdl
+IGFsbG93IGJhY2tzbGFzaC1lc2NhcGluZyBhbnl0aGluZy4KPiArICAgKiAtIEFmdGVyIHNwbGl0
+dGluZyB0aGUgY29tbWFuZCBsaW5lIGludG8gd29yZHMsIGVhY2ggd29yZCBpcyAKPiBjaGVja2Vk
+IHRvCj4gKyAgICogICBzZWUgaWYgaXQgY29udGFpbnMgYW4gZXF1YWxzIHNpZ24uCj4gKyAgICog
+ICAtIElmIGl0IGRvZXMsIGl0IGlzIHNwbGl0IG9uIHRoZSBlcXVhbHMgc2lnbiBpbnRvIGEga2V5
+LXZhbHVlIAo+IHBhaXIuIFRoZQo+ICsgICAqICAgICBrZXkgaXMgdGhlbiB0cmVhdGVkIGFzIGFu
+IHZhcmlhYmxlIG5hbWUsIGFuZCB0aGUgdmFsdWUgaXMgCj4gdHJlYXRlZCBhcwo+ICsgICAqICAg
+ICB0aGUgdmFyaWFibGUncyB2YWx1ZS4KPiArICAgKiAgIC0gSWYgaXQgZG9lcyBub3QsIHRoZSBl
+bnRpcmUgd29yZCBpcyB0cmVhdGVkIGFzIGEgdmFyaWFibGUgCj4gbmFtZS4gVGhlCj4gKyAgICog
+ICAgIHZhcmlhYmxlJ3MgdmFsdWUgaXMgaW1wbGljaXRseSBjb25zaWRlcmVkIHRvIGJlIGAxYC4K
+PiArICAgKiAtIEFsbCB2YXJpYWJsZXMgZGV0ZWN0ZWQgb24gdGhlIGNvbW1hbmQgbGluZSBhcmUg
+Y2hlY2tlZCB0byBzZWUgCj4gaWYgdGhlaXIKPiArICAgKiAgIG5hbWVzIGJlZ2luIHdpdGggdGhl
+IHN0cmluZyBgeGVuX2dydWJfZW52X2AuIFZhcmlhYmxlcyB0aGF0IGRvIAo+IG5vdCBwYXNzCj4g
+KyAgICogICB0aGlzIGNoZWNrIGFyZSBkaXNjYXJkZWQsIHZhcmlhYmxlcyB0aGF0IGRvIHBhc3Mg
+dGhpcyBjaGVjayBhcmUKPiArICAgKiAgIGV4cG9ydGVkIHNvIHRoZXkgYXJlIGF2YWlsYWJsZSB0
+byB0aGUgR1JVQiBjb25maWd1cmF0aW9uLgo+ICsgICAqLwo+ICsKPiArICBjdXJyZW50X3dvcmRf
+bGVuID0gUEFSU0VSX0JBU0VfV09SRF9MRU47Cj4gKyAgY3VycmVudF93b3JkID0gZ3J1Yl9tYWxs
+b2MgKGN1cnJlbnRfd29yZF9sZW4pOwo+ICsgIGlmIChjdXJyZW50X3dvcmQgPT0gTlVMTCkKPiAr
+ICAgIGdvdG8gY2xlYW51cDsKPiArCj4gKyAgZm9yIChpID0gMDsgaSA8IE1BWF9HVUVTVF9DTURM
+SU5FOyBpKyspCj4gKyAgICB7Cj4gKyAgICAgIGlmIChjbWRsaW5lW2ldID09ICdcMCcpCj4gKyAg
+ICAgICAgewo+ICsgICAgICAgICAgY21kbGluZV92YWxpZCA9IHRydWU7Cj4gKyAgICAgICAgICBi
+cmVhazsKPiArICAgICAgICB9Cj4gKyAgICB9Cj4gKwo+ICsgIGlmIChjbWRsaW5lX3ZhbGlkID09
+IGZhbHNlKQo+ICsgICAgewo+ICsgICAgICBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfQVJHVU1F
+TlQsCj4gKwkJICAiQ29tbWFuZCBsaW5lIGZyb20gWGVuIGlzIG5vdCBOVUwtdGVybWluYXRlZCIp
+OwoKSW5kZW50aW9uIHNlZW1zIG9mZiEKCmdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9BUkdVTUVO
+VCwKICAgICAgICAgICAgICJDb21tYW5kIGxpbmUgZnJvbSBYZW4gaXMgbm90IE5VTC10ZXJtaW5h
+dGVkIik7Cgo+ICsgICAgICBncnViX3ByaW50X2Vycm9yICgpOwo+ICsgICAgICBnb3RvIGNsZWFu
+dXA7Cj4gKyAgICB9Cj4gKwo+ICsgIGZvciAoaSA9IDA7IGkgPCBncnViX3N0cmxlbiAoY21kbGlu
+ZSk7IGkrKykKPiArICAgIHsKPiArICAgICAgY3VycmVudF9jaGFyID0gY21kbGluZVtpXTsKPiAr
+Cj4gKyAgICAgIC8qCj4gKyAgICAgICAqIElmIHRoZSBwcmV2aW91cyBjaGFyYWN0ZXIgd2FzIGEg
+YmFja3NsYXNoLCBhcHBlbmQgdGhlIGN1cnJlbnQKPiArICAgICAgICogY2hhcmFjdGVyIHRvIHRo
+ZSB3b3JkIHZlcmJhdGltCj4gKyAgICAgICAqLwo+ICsgICAgICBpZiAocGFyc2VfZmxhZ3MgJiBQ
+QVJTRVJfSElUX0JBQ0tTTEFTSCkKPiArICAgICAgICB7Cj4gKyAgICAgICAgICBwYXJzZV9mbGFn
+cyBePSBQQVJTRVJfSElUX0JBQ0tTTEFTSDsKPiArICAgICAgICAgIGlmIChhcHBlbmRfY2hhcl90
+b193b3JkIChmYWxzZSkgPT0gZmFsc2UpCj4gKyAgICAgICAgICAgIGdvdG8gY2xlYW51cDsKPiAr
+ICAgICAgICAgIGNvbnRpbnVlOwo+ICsgICAgICAgIH0KPiArCj4gKyAgICAgIHN3aXRjaCAoY3Vy
+cmVudF9jaGFyKQo+ICsgICAgICAgIHsKPiArICAgICAgICBjYXNlICdcXCc6Cj4gKyAgICAgICAg
+ICAvKiBCYWNrc2xhc2hlcyBlc2NhcGUgYXJiaXRyYXJ5IGNoYXJhY3RlcnMuICovCj4gKyAgICAg
+ICAgICBwYXJzZV9mbGFncyBePSBQQVJTRVJfSElUX0JBQ0tTTEFTSDsKPiArICAgICAgICAgIGNv
+bnRpbnVlOwo+ICsKPiArICAgICAgICBjYXNlICdcJyc6Cj4gKyAgICAgICAgICAvKgo+ICsgICAg
+ICAgICAgICogU2luZ2xlIHF1b3RlcyBzdXBwcmVzcyB3b3JkIHNwbGl0dGluZyBhbmQgZG91Ymxl
+IHF1b3RpbmcgCj4gdW50aWwKPiArICAgICAgICAgICAqIHRoZSBuZXh0IHNpbmdsZSBxdW90ZSBp
+cyBlbmNvdW50ZXJlZC4KPiArICAgICAgICAgICAqLwo+ICsgICAgICAgICAgaWYgKHBhcnNlX2Zs
+YWdzICYgUEFSU0VSX0lOX0RPVUJMRV9RVU9URVMpCj4gKyAgICAgICAgICAgIHsKPiArICAgICAg
+ICAgICAgICBpZiAoYXBwZW5kX2NoYXJfdG9fd29yZCAoZmFsc2UpID09IGZhbHNlKQo+ICsgICAg
+ICAgICAgICAgICAgZ290byBjbGVhbnVwOwo+ICsgICAgICAgICAgICAgIGNvbnRpbnVlOwo+ICsg
+ICAgICAgICAgICB9Cj4gKwo+ICsgICAgICAgICAgcGFyc2VfZmxhZ3MgXj0gUEFSU0VSX0lOX1NJ
+TkdMRV9RVU9URVM7Cj4gKyAgICAgICAgICBjb250aW51ZTsKPiArCj4gKyAgICAgICAgY2FzZSAn
+Iic6Cj4gKyAgICAgICAgICAvKgo+ICsgICAgICAgICAgICogRG91YmxlIHF1b3RlcyBzdXBwcmVz
+cyB3b3JkIHNwbGl0dGluZyBhbmQgc2luZ2xlIHF1b3RpbmcgCj4gdW50aWwKPiArICAgICAgICAg
+ICAqIHRoZSBuZXh0IGRvdWJsZSBxdW90ZSBpcyBlbmNvdW50ZXJlZC4KPiArICAgICAgICAgICAq
+Lwo+ICsgICAgICAgICAgaWYgKHBhcnNlX2ZsYWdzICYgUEFSU0VSX0lOX1NJTkdMRV9RVU9URVMp
+Cj4gKyAgICAgICAgICAgIHsKPiArICAgICAgICAgICAgICBpZiAoYXBwZW5kX2NoYXJfdG9fd29y
+ZCAoZmFsc2UpID09IGZhbHNlKQo+ICsgICAgICAgICAgICAgICAgZ290byBjbGVhbnVwOwo+ICsg
+ICAgICAgICAgICAgIGNvbnRpbnVlOwo+ICsgICAgICAgICAgICB9Cj4gKwo+ICsgICAgICAgICAg
+cGFyc2VfZmxhZ3MgXj0gUEFSU0VSX0lOX0RPVUJMRV9RVU9URVM7Cj4gKyAgICAgICAgICBjb250
+aW51ZTsKPiArCj4gKyAgICAgICAgY2FzZSAnICc6Cj4gKyAgICAgICAgICAvKiBTcGFjZXMgc2Vw
+YXJhdGUgd29yZHMgaW4gdGhlIGNvbW1hbmQgbGluZSBmcm9tIGVhY2ggCj4gb3RoZXIuICovCj4g
+KyAgICAgICAgICBpZiAocGFyc2VfZmxhZ3MgJiBQQVJTRVJfSU5fU0lOR0xFX1FVT1RFUwo+ICsg
+ICAgICAgICAgICAgIHx8IHBhcnNlX2ZsYWdzICYgUEFSU0VSX0lOX0RPVUJMRV9RVU9URVMpCj4g
+KyAgICAgICAgICAgIHsKPiArICAgICAgICAgICAgICBpZiAoYXBwZW5kX2NoYXJfdG9fd29yZCAo
+ZmFsc2UpID09IGZhbHNlKQo+ICsgICAgICAgICAgICAgICAgZ290byBjbGVhbnVwOwo+ICsgICAg
+ICAgICAgICAgIGNvbnRpbnVlOwo+ICsgICAgICAgICAgICB9Cj4gKwo+ICsgICAgICAgICAgaWYg
+KGFwcGVuZF93b3JkX3RvX2xpc3QgKCkgPT0gZmFsc2UpCj4gKyAgICAgICAgICAgIGdvdG8gY2xl
+YW51cDsKPiArICAgICAgICAgIGNvbnRpbnVlOwo+ICsgICAgICAgIH0KPiArCj4gKyAgICAgIGlm
+IChhcHBlbmRfY2hhcl90b193b3JkIChmYWxzZSkgPT0gZmFsc2UpCj4gKyAgICAgICAgZ290byBj
+bGVhbnVwOwo+ICsgICAgfQo+ICsKPiArICBpZiAoYXBwZW5kX3dvcmRfdG9fbGlzdCAoKSA9PSBm
+YWxzZSkKPiArICAgIGdvdG8gY2xlYW51cDsKPiArCj4gKyAgcGFyYW1fa2V5cyA9IGdydWJfbWFs
+bG9jICh3b3JkX2xpc3RfbGVuICogc2l6ZW9mIChjaGFyICopKTsKPiArICBpZiAocGFyYW1fa2V5
+cyA9PSBOVUxMKQo+ICsgICAgZ290byBjbGVhbnVwOwo+ICsgIHBhcmFtX3ZhbHMgPSBncnViX21h
+bGxvYyAod29yZF9saXN0X2xlbiAqIHNpemVvZiAoY2hhciAqKSk7Cj4gKyAgaWYgKHBhcmFtX3Zh
+bHMgPT0gTlVMTCkKPiArICAgIGdvdG8gY2xlYW51cDsKPiArCj4gKyAgZm9yIChpID0gMDsgaSA8
+IHdvcmRfbGlzdF9sZW47IGkrKykKPiArICAgIHsKPiArICAgICAgY2hhciAqY3VycmVudF93b3Jk
+X2VxX3B0cjsKPiArCj4gKyAgICAgIGN1cnJlbnRfd29yZCA9IHdvcmRfbGlzdFtpXTsKPiArICAg
+ICAgY3VycmVudF93b3JkX2xlbiA9IGdydWJfc3RybGVuIChjdXJyZW50X3dvcmQpICsgMTsKPiAr
+ICAgICAgY3VycmVudF93b3JkX2VxX3B0ciA9IGdydWJfc3RyY2hyIChjdXJyZW50X3dvcmQsICc9
+Jyk7Cj4gKwo+ICsgICAgICBpZiAoY3VycmVudF93b3JkX2VxX3B0cikKPiArICAgICAgICB7Cj4g
+KyAgICAgICAgICBncnViX3NpemVfdCBlcV9pZHggPSAoZ3J1Yl9zaXplX3QpKGN1cnJlbnRfd29y
+ZF9lcV9wdHIgLQo+IGN1cnJlbnRfd29yZCk7Cj4gKyAgICAgICAgICBncnViX3NpemVfdCBwcmVf
+ZXFfbGVuID0gY3VycmVudF93b3JkX2xlbiAtCj4gKGN1cnJlbnRfd29yZF9sZW4gLSBlcV9pZHgp
+Owo+ICsgICAgICAgICAgZ3J1Yl9zaXplX3QgcG9zdF9lcV9sZW4gPSBjdXJyZW50X3dvcmRfbGVu
+IC0gKGVxX2lkeCk7Cj4gKwo+ICsgICAgICAgICAgaWYgKGNoZWNrX2tleV9pc19zYWZlIChjdXJy
+ZW50X3dvcmQsIHByZV9lcV9sZW4pKQo+ICsgICAgICAgICAgICB7Cj4gKyAgICAgICAgICAgICAg
+cGFyYW1fZGljdF9wb3MgPSBwYXJhbV9kaWN0X2xlbjsKPiArICAgICAgICAgICAgICBwYXJhbV9k
+aWN0X2xlbisrOwo+ICsgICAgICAgICAgICAgIHBhcmFtX2tleXNbcGFyYW1fZGljdF9wb3NdID0g
+Z3J1Yl9tYWxsb2MgKHByZV9lcV9sZW4gKyAKPiAxKTsKPiArICAgICAgICAgICAgICBpZiAocGFy
+YW1fa2V5cyA9PSBOVUxMKQo+ICsgICAgICAgICAgICAgICAgZ290byBjbGVhbnVwOwo+ICsgICAg
+ICAgICAgICAgIHBhcmFtX3ZhbHNbcGFyYW1fZGljdF9wb3NdID0gZ3J1Yl9tYWxsb2MgKHBvc3Rf
+ZXFfbGVuICsgCj4gMSk7Cj4gKyAgICAgICAgICAgICAgaWYgKHBhcmFtX3ZhbHMgPT0gTlVMTCkK
+PiArICAgICAgICAgICAgICAgIGdvdG8gY2xlYW51cDsKPiArCj4gKyAgICAgICAgICAgICAgZ3J1
+Yl9zdHJuY3B5IChwYXJhbV9rZXlzW3BhcmFtX2RpY3RfcG9zXSwgY3VycmVudF93b3JkLAo+ICsJ
+CQkgICAgcHJlX2VxX2xlbik7CgpncnViX3N0cm5jcHkgKHBhcmFtX2tleXNbcGFyYW1fZGljdF9w
+b3NdLCBjdXJyZW50X3dvcmQsCiAgICAgICAgICAgICAgIHByZV9lcV9sZW4pOwoKPiArICAgICAg
+ICAgICAgICBncnViX3N0cm5jcHkgKHBhcmFtX3ZhbHNbcGFyYW1fZGljdF9wb3NdLAo+ICsJCQkg
+ICAgY3VycmVudF93b3JkICsgcHJlX2VxX2xlbiArIDEsIHBvc3RfZXFfbGVuKTsKClNhbWUgYXMg
+YWJvdmUhCgo+ICsgICAgICAgICAgICAgIHBhcmFtX2tleXNbcGFyYW1fZGljdF9wb3NdW3ByZV9l
+cV9sZW5dID0gJ1wwJzsKPiArICAgICAgICAgICAgICBwYXJhbV92YWxzW3BhcmFtX2RpY3RfcG9z
+XVtwb3N0X2VxX2xlbl0gPSAnXDAnOwo+ICsgICAgICAgICAgICB9Cj4gKyAgICAgICAgfQo+ICsg
+ICAgICBlbHNlCj4gKyAgICAgICAgewo+ICsgICAgICAgICAgaWYgKGNoZWNrX2tleV9pc19zYWZl
+IChjdXJyZW50X3dvcmQsIGN1cnJlbnRfd29yZF9sZW4gLSAxKSkKPiArICAgICAgICAgICAgewo+
+ICsgICAgICAgICAgICAgIHBhcmFtX2RpY3RfcG9zID0gcGFyYW1fZGljdF9sZW47Cj4gKyAgICAg
+ICAgICAgICAgcGFyYW1fZGljdF9sZW4rKzsKPiArICAgICAgICAgICAgICBwYXJhbV9rZXlzW3Bh
+cmFtX2RpY3RfcG9zXSA9IGdydWJfbWFsbG9jIAo+IChjdXJyZW50X3dvcmRfbGVuKTsKPiArICAg
+ICAgICAgICAgICBpZiAocGFyYW1fa2V5cyA9PSBOVUxMKQo+ICsgICAgICAgICAgICAgICAgZ290
+byBjbGVhbnVwOwo+ICsgICAgICAgICAgICAgIHBhcmFtX3ZhbHNbcGFyYW1fZGljdF9wb3NdID0g
+Z3J1Yl9tYWxsb2MgKDIpOwo+ICsgICAgICAgICAgICAgIGlmIChwYXJhbV92YWxzID09IE5VTEwp
+Cj4gKyAgICAgICAgICAgICAgICBnb3RvIGNsZWFudXA7Cj4gKwo+ICsgICAgICAgICAgICAgIGdy
+dWJfc3RybmNweSAocGFyYW1fa2V5c1twYXJhbV9kaWN0X3Bvc10sIGN1cnJlbnRfd29yZCwKPiAr
+CQkJICAgIGN1cnJlbnRfd29yZF9sZW4pOwoKZ3J1Yl9zdHJuY3B5IChwYXJhbV9rZXlzW3BhcmFt
+X2RpY3RfcG9zXSwgY3VycmVudF93b3JkLAogICAgICAgICAgICAgICBjdXJyZW50X3dvcmRfbGVu
+KTsKCj4gKyAgICAgICAgICAgICAgZ3J1Yl9zdHJjcHkgKHBhcmFtX3ZhbHNbcGFyYW1fZGljdF9w
+b3NdLCAiMVwwIik7Cj4gKyAgICAgICAgICAgIH0KPiArICAgICAgICB9Cj4gKyAgICB9Cj4gKwo+
+ICsgIGZvciAoaSA9IDA7IGkgPCBwYXJhbV9kaWN0X2xlbjsgaSsrKQo+ICsgICAgewo+ICsgICAg
+ICAvKgo+ICsgICAgICAgKiBGaW5kIGtleXMgdGhhdCBzdGFydCB3aXRoICJ4ZW5fZ3J1Yl9lbnZf
+IiBhbmQgZXhwb3J0IHRoZW0KPiArICAgICAgICogYXMgZW52aXJvbm1lbnQgdmFyaWFibGVzLgo+
+ICsgICAgICAgKi8KPiArICAgICAgaWYgKGdydWJfc3RybGVuIChwYXJhbV9rZXlzW2ldKSA8IChz
+aXplb2YgKCJ4ZW5fZ3J1Yl9lbnZfIikgLSAKPiAxKSkKPiArICAgICAgICBjb250aW51ZTsKPiAr
+ICAgICAgaWYgKGdydWJfc3RybmNtcCAocGFyYW1fa2V5c1tpXSwKPiArCQkJInhlbl9ncnViX2Vu
+dl8iLAo+ICsJCQlzaXplb2YgKCJ4ZW5fZ3J1Yl9lbnZfIikgLSAxKSAhPSAwKQoKaWYgKGdydWJf
+c3RybmNtcCAocGFyYW1fa2V5c1tJXSwKICAgICAgICAgICAgICAgICAgICJ4ZW5fZ3J1Yl9lbnZf
+IiwKICAgICAgICAgICAgICAgICAgIHNpemVvZiAoInhlbl9ncnViX2Vudl8iKSAtIDEpICE9IDAp
+Cgo+ICsgICAgICAgIGNvbnRpbnVlOwo+ICsgICAgICBncnViX2Vudl9zZXQgKHBhcmFtX2tleXNb
+aV0sIHBhcmFtX3ZhbHNbaV0pOwo+ICsgICAgICBncnViX2Vudl9leHBvcnQgKHBhcmFtX2tleXNb
+aV0pOwo+ICsgICAgfQo+ICsKPiArIGNsZWFudXA6Cj4gKyAgZm9yIChpID0gMDsgaSA8IHdvcmRf
+bGlzdF9sZW47IGkrKykKPiArICAgIGdydWJfZnJlZSAod29yZF9saXN0W2ldKTsKPiArCj4gKyAg
+Zm9yIChpID0gMDsgaSA8IHBhcmFtX2RpY3RfbGVuOyBpKyspCj4gKyAgICB7Cj4gKyAgICAgIGdy
+dWJfZnJlZSAocGFyYW1fa2V5c1tpXSk7Cj4gKyAgICAgIGdydWJfZnJlZSAocGFyYW1fdmFsc1tp
+XSk7Cj4gKyAgICB9Cj4gKwo+ICsgIGdydWJfZnJlZSAocGFyYW1fa2V5cyk7Cj4gKyAgZ3J1Yl9m
+cmVlIChwYXJhbV92YWxzKTsKPiArICBncnViX2ZyZWUgKHdvcmRfbGlzdCk7CgppcyBub3QgZnJl
+ZWluZyAiY3VycmVudF93b3JkIiBpbnRlbnRpb25hbD8gb3IgbWlzc2VkIQoKVGhhbmsgeW91IQoK
+UmVnYXJkcywKQXZuaXNoIENob3VoYW4KCj4gK30KPiBkaWZmIC0tZ2l0IGEvaW5jbHVkZS9ncnVi
+L3hlbi5oIGIvaW5jbHVkZS9ncnViL3hlbi5oCj4gaW5kZXggOTFjYjdjZi4uN2Y5ZWZlZSAxMDA2
+NDQKPiAtLS0gYS9pbmNsdWRlL2dydWIveGVuLmgKPiArKysgYi9pbmNsdWRlL2dydWIveGVuLmgK
+PiBAQCAtODksNiArODksOCBAQCB2b2lkIGdydWJfY29uc29sZV9pbml0ICh2b2lkKTsKPiAgdm9p
+ZCBncnViX3hlbmRpc2tfZmluaSAodm9pZCk7Cj4gIHZvaWQgZ3J1Yl94ZW5kaXNrX2luaXQgKHZv
+aWQpOwo+IAo+ICt2b2lkIGdydWJfcGFyc2VfeGVuX2NtZGxpbmUgKHZvaWQpOwo+ICsKPiAgI2lm
+ZGVmIF9feDg2XzY0X18KPiAgdHlwZWRlZiBncnViX3VpbnQ2NF90IGdydWJfeGVuX21mbl90Owo+
+ICAjZWxzZQo+IC0tCj4gMi40OS4wCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcK
+aHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
