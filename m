@@ -4,71 +4,88 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 66681C61CE7
-	for <grub-devel@archiver.kernel.org>; Sat,  7 Jun 2025 00:00:44 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 8E0FEC61CE8
+	for <grub-devel@archiver.kernel.org>; Sun,  8 Jun 2025 07:22:05 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uNgys-0000aA-Ni; Fri, 06 Jun 2025 20:00:14 -0400
+	id 1uOALW-0006Ro-VF; Sun, 08 Jun 2025 03:21:34 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <shaun.reitan@ndchost.com>)
- id 1uNfjB-0002LV-CA
- for grub-devel@gnu.org; Fri, 06 Jun 2025 18:39:57 -0400
-Received: from jade.ndchost.com ([204.10.36.36])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <shaun.reitan@ndchost.com>)
- id 1uNfj7-0001TD-EB
- for grub-devel@gnu.org; Fri, 06 Jun 2025 18:39:57 -0400
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=ndchost.com
- ; s=default;
- h=Content-Type:MIME-Version:Reply-To:Message-Id:Date:Subject:To:
- From:Sender:Cc:Content-Transfer-Encoding:Content-ID:Content-Description:
- Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
- In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
- List-Post:List-Owner:List-Archive;
- bh=x/1SbWp/zPDpwXQV/MYDG1da7YvX4WLZ2xm7mYxPtMA=; b=OY4q9vLCaHTzj+Z7B9oWoejew/
- 6dYffj77WzfhsbWKcklMejr6H/TiCgpKfwHUazFWe2Wy2Sz2zWmPzklasifMx4aL5BLpKAJ0f4+Qn
- fNAYoeD0mugBU1s5aMoQAvm2mfYB0pR+cYsojP8nMI10XjRqIflE3hyssS+kATjbSa4VPXqL4xgBy
- lJvJwWcWVZWyWwa3Dg/ApWnFipDkKGlAQtkU2nRZnKPW7mGp5VDKyG3svj90IHWLQUuSYCs9YQg9m
- DKtXMb65pFbnBkK9RABpyaCvjS2jPGWOCKtgDcvs3GJI36YV2yXeDfe0ED1M4w914eLdluEiOGIMy
- EpGBv80g==;
-Received: from staff.ndchost.com ([204.10.36.76]:7375
- helo=[IPv6:::ffff:10.8.1.2])
- by jade.ndchost.com with esmtpsa (TLS1.2) tls
- TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.98.1)
- (envelope-from <shaun.reitan@ndchost.com>) id 1uNfiP-00000003Cn4-1g2O
- for grub-devel@gnu.org; Fri, 06 Jun 2025 15:39:07 -0700
-From: "Shaun Reitan" <shaun.reitan@ndchost.com>
+ (Exim 4.90_1) (envelope-from <khaliidcaliy@gmail.com>)
+ id 1uOALU-0006RL-SM
+ for grub-devel@gnu.org; Sun, 08 Jun 2025 03:21:32 -0400
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <khaliidcaliy@gmail.com>)
+ id 1uOALT-0002Ln-3A
+ for grub-devel@gnu.org; Sun, 08 Jun 2025 03:21:32 -0400
+Received: by mail-wm1-x335.google.com with SMTP id
+ 5b1f17b1804b1-45300c82c1cso2322465e9.3
+ for <grub-devel@gnu.org>; Sun, 08 Jun 2025 00:21:30 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1749367289; x=1749972089; darn=gnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+ :reply-to; bh=xgVVjPOE1Z9jw587ch/xTBrSOw1IPD/akohWY1joEts=;
+ b=Bga/s3kHAUmDx3lMPZoCSauPMeSimsT/4lLxJSKo77RxbW07pw4eFK3iafws+DihJD
+ Jj0ORZIP1KfqROkRxQbvXL7EvXb5FdfNarvQ2qL97Ljz1WMKAAlfrkQSfqFyOk3Vh9qf
+ CtRIgUiCcTPRqPj5aMjEUTFLQYcO+Cmvb/Wh8XVbXbKhcKZZQOKXPfWJmztd93hG2HoB
+ ZCp6TAqmaKKl8jUncmM6zavyPrLNCWSCAgFFdGdfkoX6s/NCBx86YxH63fxFD2SF7dUH
+ TOIgLs+CvmtQN4Xqz66i74QUg24t40WfrJRE1IlHAl+nPSj/l5PB42lvbeKUAopVrqzY
+ O/BA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1749367289; x=1749972089;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:to:from:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=xgVVjPOE1Z9jw587ch/xTBrSOw1IPD/akohWY1joEts=;
+ b=F5X7KwV09NvYBglSgBSvYfuDRCSRrlft3bW7RUquZAkcbO0fFdgRNqxXolk1+XWE/G
+ jxc5m53PgJowtjH28Ghvh5ypj4RalhWDVJd5uAvL7sHds+1swSagDJ/G/pOMSBL6qGd2
+ Gz7Tague1pond1hYNEWBPFp0TPFeHOAWx/dALGDlbIAfG5O/PqABE6laVwqRlFnnVdj4
+ aYi1+vKjLrDTZDblKq7aEmaBA3yPSfJO5tzhhrBEPwHukTtR8/x8L/eW/EXbdbLvC3Vy
+ MKJlCIUGthrZuF4qBDQWQQ0jzTtNNOM/4fmbmlrHCyZiDVjnuwKqjmxkcW6kIQgPt32W
+ Ztjg==
+X-Gm-Message-State: AOJu0YxS7Ue3jOEtvrzLhjnGDlOI+k5NQBmChaPOrXY0pKUrri9ghLn8
+ yY40fwAdM/h4EQ4P5XVDQzGVVlQEw/DFzEX8JL+iueNGbplNPTPaM8e7JUU11Q==
+X-Gm-Gg: ASbGncsik0sWemdrxFDIUh8Hec1Awb9hgAf0tWo6j+89M2pJtwprktNF0f9eDVzBMjw
+ 82sun+T2p2UvJbjaiVZ05wEyIJ4mzVzdDD1DrDHLA24ug6DAWY9B/z0+G6ucfhZLZPFYH0/Mggi
+ 60Q2E3e4VjP1Ef7+2KF2mt+8WuN7E+Nknr3OO+rYlyU1LNnuslVbtha4Ns1Om6VYx5f5XoCMh6T
+ 5wKXyNa2ZEPdXwE1knIhldOol865NWG2NVP/XlwXrBZCVUB2FdElGeu+hHaqrh5GOUMLl6+90L8
+ AdNjv9sjClpGFFykMwBAmBGZ5tcCTJqTG61fHO7HnwQQief7c5SrCyet9mJpKzUgZIgcPpWM659
+ C
+X-Google-Smtp-Source: AGHT+IELrAGR3suU0axhfZgsHtgG12zYAZD0IBhfBRr9D3fFcJqeCfj9eAxpJzd6FKUFEMY4ZTrMQQ==
+X-Received: by 2002:a05:600c:3e06:b0:43c:ea1a:720a with SMTP id
+ 5b1f17b1804b1-452013683c7mr83954105e9.1.1749367288601; 
+ Sun, 08 Jun 2025 00:21:28 -0700 (PDT)
+Received: from localhost.localdomain ([41.79.198.22])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-452730d1636sm73293565e9.38.2025.06.08.00.21.27
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 08 Jun 2025 00:21:28 -0700 (PDT)
+From: Khalid Ali <khaliidcaliy@gmail.com>
+X-Google-Original-From: Khalid Ali <khaliidcaliy@gmail.com
 To: grub-devel@gnu.org
-Subject: QEMU and Grub.
-Date: Fri, 06 Jun 2025 22:39:07 +0000
-Message-Id: <eme45c44a9-e1b9-432c-8a50-88237cc7aa9f@1f37d83a.com>
-User-Agent: eM_Client/10.3.1738.0
+Subject: Re: QEMU and Grub.
+Date: Sun,  8 Jun 2025 07:20:11 +0000
+Message-ID: <20250608072029.28745-1-khaliidcaliy@gmail.com>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <eme45c44a9&#45; e1b9&#45; 432c&#45; 8a50&#45;
+ 88237cc7aa9f@1f37d83a.com>
+References: <eme45c44a9&#45; e1b9&#45; 432c&#45; 8a50&#45;
+ 88237cc7aa9f@1f37d83a.com>
 MIME-Version: 1.0
-X-AntiAbuse: This header was added to track abuse,
- please include it with any abuse report
-X-AntiAbuse: Primary Hostname - jade.ndchost.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - ndchost.com
-X-Get-Message-Sender-Via: jade.ndchost.com: authenticated_id:
- shaun.reitan@ndchost.com
-X-Authenticated-Sender: jade.ndchost.com: shaun.reitan@ndchost.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-Received-SPF: pass client-ip=204.10.36.36;
- envelope-from=shaun.reitan@ndchost.com; helo=jade.ndchost.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::335;
+ envelope-from=khaliidcaliy@gmail.com; helo=mail-wm1-x335.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
- RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Fri, 06 Jun 2025 20:00:07 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -81,110 +98,45 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============2912775507340430337=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============2912775507340430337==
-Content-Type: multipart/alternative;
- boundary="------=_MB1A22EB8C-608B-4AA8-83B2-F0977BEA263A"
-
---------=_MB1A22EB8C-608B-4AA8-83B2-F0977BEA263A
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-
-I've asked this question in the past and just havn't been able to get an=20
-answer with a solution, or if I can even do what I want to do so I'm=20
-going to throw it out here again.
-
-I have a QEMU/KVM environment with flat disk images, no partitioning, no=20
-MBR, just a ext filesystem. These instances are not all the same and are=20
-running different OS's (RHEL, Ubuntu, etc). I'm wanting to boot these=20
-instances using grub, it's configs, and modules from the disk just the=20
-way it would if grub was installed onto the disk. So far I've been=20
-building grub images using grub-mkimage -O i386-pc -o grub.img biosdisk=20
-ext2 normal -p '(hd0)/boot/grub' and using the -kernel option with QEMU.=20
-  This does work but not always. There are some situations where i'm=20
-seeing errors like this.
-
-unaligned pointer 0x684355af
-Aborted. Press any key to exit.
-
-The reason I want to load grub, it's modules, and config from the disk=20
-is that distributions like redhat have decided to create modules like=20
-blscfg that are not part of grubs core and I need my grub image to load=20
-those from the disk so that the instance boots correctly.
-
-Can I do what I'm wanting to do? If so, how?  I don't want to have to=20
-build a bunch of grub versions to match each OS.
-
---
-Shaun Reitan
-
-
-
---------=_MB1A22EB8C-608B-4AA8-83B2-F0977BEA263A
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-<html><head>
-
-<style id=3D"css_styles">=20
-blockquote.cite { margin-left: 5px; margin-right: 0px; padding-left: 10px;=
- padding-right:0px; border-left: 1px solid #cccccc }
-blockquote.cite2 {margin-left: 5px; margin-right: 0px; padding-left: 10px;=
- padding-right:0px; border-left: 1px solid #cccccc; margin-top: 3px; padding=
--top: 0px; }
-a img { border: 0px; }
-li[style=3D'text-align: center;'], li[style=3D'text-align: center; '], li[s=
-tyle=3D'text-align: right;'], li[style=3D'text-align: right; '] {  list-sty=
-le-position: inside;}
-body { font-family: 'Segoe UI'; font-size: 12pt; }
-.quote { margin-left: 1em; margin-right: 1em; border-left: 5px #ebebeb soli=
-d; padding-left: 0.3em; }
-a.em-mention[href] { text-decoration: none; color: inherit; border-radius:=
- 3px; padding-left: 2px; padding-right: 2px; background-color: #e2e2e2; }
-._em_placeholder {color: gray; border-bottom: 1px dotted lightblue;} ._em_p=
-laceholder:before{color:gray; content: '{{ ';} ._em_placeholder:after{color=
-:gray; content: ' }}';}
-
- </style>
-</head>
-<body>I've asked this question in the past and just havn't been able to get =
-an answer with a solution, or if I can even do what I want to do so I'm go=
-ing to throw it out here again.<div><br /></div><div>I have a QEMU/KVM envi=
-ronment with flat disk images, no partitioning, no MBR, just a ext filesyst=
-em. These instances are not all the same and are running different OS's (RH=
-EL, Ubuntu, etc). I'm wanting to boot these instances using grub, it's conf=
-igs, and modules from the disk just the way it would if grub was installed=
- onto the disk. So far I've been building grub images using grub-mkimage -O=
- i386-pc -o grub.img biosdisk ext2 normal -p '(hd0)/boot/grub' and using the =
--kernel option with QEMU.=C2=A0 This does work but not always. There are s=
-ome situations where i'm seeing errors like this.<br /><br />unaligned poin=
-ter 0x684355af
-</div><div>Aborted. Press any key to exit.
-</div><div><br /></div><div>The reason I want to load grub, it's modules, a=
-nd config from the disk is that distributions like redhat have decided to c=
-reate modules like blscfg that are not part of grubs core and I need my gru=
-b image to load those from the disk so that the instance boots correctly.</=
-div><div><br /></div><div>Can I do what I'm wanting to do? If so, how?=C2=
-=A0 I don't want to have to build a bunch of grub versions to match each OS=
-.</div><div><br /></div><div>--</div><div>Shaun Reitan</div><div><br /></di=
-v><div><br /></div><div><div><br /></div></div></body></html>
---------=_MB1A22EB8C-608B-4AA8-83B2-F0977BEA263A--
-
-
-
---===============2912775507340430337==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============2912775507340430337==--
-
-
+PiBJJ3ZlIGFza2VkIHRoaXMgcXVlc3Rpb24gaW4gdGhlIHBhc3QgYW5kIGp1c3QgaGF2bid0IGJl
+ZW4gYWJsZSB0byBnZXQgYW4gYW5zd2VyIHdpdGggYSBzb2x1dGlvbiwgb3IgaWYgSSBjYW4gZXZl
+biBkbyB3aGF0IEkgd2FudCB0byBkbyBzbyBJJ20gZ29pbmcgdG8gdGhyb3cgaXQgb3V0IGhlcmUg
+YWdhaW4uCj4KPiBJIGhhdmUgYSBRRU1VL0tWTSBlbnZpcm9ubWVudCB3aXRoIGZsYXQgZGlzayBp
+bWFnZXMsIG5vIHBhcnRpdGlvbmluZywgbm8gTUJSLCBqdXN0IGEgZXh0IGZpbGVzeXN0ZW0uIFRo
+ZXNlIGluc3RhbmNlcyBhcmUgbm90IGFsbCB0aGUgc2FtZSBhbmQgYXJlIHJ1bm5pbmcgZGlmZmVy
+ZW50IE9TJ3MgKFJIRUwsIFVidW50dSwgZXQ+IGMpLiBJJ20gd2FudGluZyB0byBib290IHRoZXNl
+IGluc3RhbmNlcyB1c2luZyBncnViLCBpdCdzIGNvbmZpZ3MsIGFuZCBtb2R1bGVzIGZyb20gdGhl
+IGRpc2sganVzdCB0aGUgd2F5IGl0IHdvdWxkIGlmIGdydWIgd2FzIGluc3RhbGxlZCBvbnRvIHRo
+ZSBkaXNrLiBTbyBmYXIgSSd2ZSBiZWVuIGJ1aWxkaW5nIGdydWIgaW1hZz4gZXMgdXNpbmcgZ3J1
+Yi1ta2ltYWdlIC1PIGkzODYtcGMgLW8gZ3J1Yi5pbWcgYmlvc2Rpc2sgZXh0MiBub3JtYWwgLXAg
+JyhoZDApL2Jvb3QvZ3J1YicgYW5kIHVzaW5nIHRoZSAta2VybmVsIG9wdGlvbiB3aXRoIFFFTVUu
+ICBUaGlzIGRvZXMgd29yayBidXQgbm90IGFsd2F5cy4gVGhlcmUgYXJlIHNvbWUgc2l0dWF0aW9u
+cyB3PiBoZXJlIGknbSBzZWVpbmcgZXJyb3JzIGxpa2UgdGhpcy4KPgo+IHVuYWxpZ25lZCBwb2lu
+dGVyIDB4Njg0MzU1YWYKPiBBYm9ydGVkLiBQcmVzcyBhbnkga2V5IHRvIGV4aXQuCj4KPiBUaGUg
+cmVhc29uIEkgd2FudCB0byBsb2FkIGdydWIsIGl0J3MgbW9kdWxlcywgYW5kIGNvbmZpZyBmcm9t
+IHRoZSBkaXNrIGlzIHRoYXQgZGlzdHJpYnV0aW9ucyBsaWtlIHJlZGhhdCBoYXZlIGRlY2lkZWQg
+dG8gY3JlYXRlIG1vZHVsZXMgbGlrZSBibHNjZmcgdGhhdCBhcmUgbm90IHBhcnQgb2YgZ3J1YnMg
+Y29yZSBhbmQgSSA+IG5lZWQgbXkgZ3J1YiBpbWFnZSB0byBsb2FkIHRob3NlIGZyb20gdGhlIGRp
+c2sgc28gdGhhdCB0aGUgaW5zdGFuY2UgYm9vdHMgY29ycmVjdGx5Lgo+Cj4gQ2FuIEkgZG8gd2hh
+dCBJJ20gd2FudGluZyB0byBkbz8gSWYgc28sIGhvdz8gIEkgZG9uJ3Qgd2FudCB0byBoYXZlIHRv
+IGJ1aWxkIGEgYnVuY2ggb2YgZ3J1YiB2ZXJzaW9ucyB0byBtYXRjaCBlYWNoIE9TLgo+Cj4gLS0K
+PiBTaGF1biBSZWl0YW4KCkkgdGhpbmsgd2hhdCBpIHVuZGVyc3Rvb2QgZnJvbSB5b3UgaXMgdHdv
+IHBvaW50czoKCiogWW91IGFyZSB0cnlpbmcgdG8gbWFrZSBncnViIGJvb3QgeW91ciB2aXJ0dWFs
+IG1hY2hpbmVzLiAKRmlyc3QgeW91IG11c3QgdW5kZXJzdGFuZCBncnViIGlzIGp1c3QgYSBib290
+bG9hZGVyIGl0IGhhcyBub3RoaW5nIHRvIGRvIHdpdGggVk1zLiBWaXJ0dWFsIG1hY2hpbmVzIGFy
+ZSBtYW5hZ2VkIGJ5IHRoZSBrZXJuZWwsIHFlbXUgYWxzbyBpcyBqdXN0IGhlbHBlci4KCiogWW91
+IGFyZSB0cnlpbmcgdG8gbG9hZCBleHRlcm5hbCBHcnViIG1vZHVsZSB0aGF0IGlzbid0IGNvbXBp
+bGVkIHdpdGggdGhlIG9uZSBib290aW5nLgpJZiB0aGF0IGlzIHRoZSBjYXNlIHRoZW4gdGhpcyBp
+cyB1bmZvcnR1bmV0bHkgbm90IHBvc3NpYmxlIGFzIGkga25vdywgZXZlbiBpZiBpdCBkb2VzIG5v
+dCBzdGFibGUgKHlvdSBhbHJlYWR5IHNhdyBtaXNhbGlnbWVudCBpc3N1ZSkuIFRoZSBiZXN0IHdh
+eSBpcyB0byBjb21waWxlIG1vZHVsZXMgd2l0aCBhdCBsZWFzdCBncnViIHNvdXJjZSBjb21waWxl
+ZC4gClRob3NlIGRpc3RyaWJ1dGlvbnMgbWF5YmUgaGF2ZSB0aGVyZSBvd24gZm9yayBhbmQgZG8g
+dGhlIHNhbWUsIHdoaWNoIGlzIGNvbXBpbGluZyB3aXRoIGl0IGFuZCBzaGlwIEdydWIgd2l0aCB0
+aGVyZSBtb2R1bGVzLgoKS2hhbGlkIEFsaQoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUu
+b3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
