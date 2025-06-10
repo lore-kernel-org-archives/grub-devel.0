@@ -4,77 +4,77 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 5DC5DC5B552
-	for <grub-devel@archiver.kernel.org>; Tue, 10 Jun 2025 01:28:32 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2AE07C5B552
+	for <grub-devel@archiver.kernel.org>; Tue, 10 Jun 2025 02:44:05 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uOnmW-0005lp-UD; Mon, 09 Jun 2025 21:28:04 -0400
+	id 1uOoxX-0008Rb-FV; Mon, 09 Jun 2025 22:43:31 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1uOnmV-0005lQ-6F
- for grub-devel@gnu.org; Mon, 09 Jun 2025 21:28:03 -0400
-Received: from mail-ej1-x62b.google.com ([2a00:1450:4864:20::62b])
+ id 1uOoxV-0008RB-8k
+ for grub-devel@gnu.org; Mon, 09 Jun 2025 22:43:29 -0400
+Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1uOnmS-0000rH-MM
- for grub-devel@gnu.org; Mon, 09 Jun 2025 21:28:02 -0400
-Received: by mail-ej1-x62b.google.com with SMTP id
- a640c23a62f3a-ade76b8356cso95562566b.2
- for <grub-devel@gnu.org>; Mon, 09 Jun 2025 18:27:59 -0700 (PDT)
+ id 1uOoxT-0000Ci-57
+ for grub-devel@gnu.org; Mon, 09 Jun 2025 22:43:29 -0400
+Received: by mail-ej1-x630.google.com with SMTP id
+ a640c23a62f3a-adb2bb25105so788868466b.0
+ for <grub-devel@gnu.org>; Mon, 09 Jun 2025 19:43:26 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1749518878; x=1750123678; darn=gnu.org;
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:from:to:cc:subject:date
- :message-id:reply-to;
- bh=1ts1pDsxsIK14XDk6QO2Ygnb7RDcMHPNVUTaDX5J5+c=;
- b=X12pwZXzs/EFbdvj5TBSNDv9hElPtFNkWSVtPVwrPuvoUPvoyRNC/6S5PiaQIHeDtk
- CcDGUrA5NNh1zDRvwPJtbDtxDuSR2+Si+gy0FC3mlU9JzbV5MgfVqyGB/LQ1fcOdzwnb
- Py4CXPbqKdlmF4qixmB9Jj5VtQEB8GOyoT4dbpUrWZSm8XwbDR53j/N1ebYGbKEAd/N9
- 6e99P2NQ6hVf+lA2jh8fYJF8wtkXwbGB2oBr2Pc68ctqT6WMkFID+EXwsJzdFvw8r7Nn
- 2o42BSylSa1+EeoWFDJhtYhYiWND5WZAHQUKHECev/N0wqaVWkG/nrHWVxbEvxw7Qxi4
- uhKg==
+ d=gmail.com; s=20230601; t=1749523405; x=1750128205; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=u8/58Er8Hoy4gznvjbb8DQQIKA/DXvMc9fDxz94ZUm0=;
+ b=dMXtd9QoaJ+DYGM8z3idGWiXJ8X4PJx4eMOYAlXjZPdEF4p1VL7YuQnXYNRFBtZCqh
+ 1DJV3o8KtfT7I8M9zXYq7uxdXFvylIFBpgBCyOgTcm38SBZ4pSvWhWluf/AlZP9njGNZ
+ 7Lq/ALcaWKvg1NY7XFAeP1yTevy/0URnqGGYGKlJChOZhM0APpqaass989ulLZSc02Tj
+ LImtsiazhsqx2wTd2OoRTGDVwwPutiCMMocMuO8PcuHRYsclUO8H8vf1EkdAk6Tw3VlB
+ V50Mybgz8HgYfMuwIxrir/WBFovHYD79bQOIZFwbna/mxY48FiUR9EZ7f8rOk49YQc6d
+ sxGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1749518878; x=1750123678;
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=1ts1pDsxsIK14XDk6QO2Ygnb7RDcMHPNVUTaDX5J5+c=;
- b=ir2OLdjVU0TcJuRdX7KVhfD5FmQPuxcG/iWaOw9jbJzF7qd7JtMHXAd78A1bKjYJ0x
- GjLYG2llgalWWaTsNSjDsb8spD6KnVK/ESDE9uUbTdBum3BrX1sglPFjI7qxFR8oQ0qk
- 7CNB5h1qe47EZ7sFv6WbfRY6zalNr9htl5nJuoWRl/baIVf1H3oBJQlqIMN815mjkOFl
- J1FX8ZmWCojTGR1iANDWNI9K1V4+uuD3KwTFDIIVAa1P+PP/iDA29yHvvtB704rZg0iO
- dLKaGGi+NmGwXs5vJe44xlpLBtG8MAlIiVuuCxhvKnjzkQFg8vulKjR5lI+I+leCQVHN
- dpBA==
-X-Gm-Message-State: AOJu0YwBskREVRZyZAVB+kDQhOr9VXr1c8lOa3LAEpTXP/YAZJjr4ca4
- dP0K/1PglpfK3S6o2tt//SqoskQiWHCWGTaJWCWfvqbjyIa1E/t3Pxh1DZhKCyL0LtuROzd/vAb
- 1+qYJzjo7uatCJrtnk1gIEb8m7pPSUpzWB0/r
-X-Gm-Gg: ASbGncsVKi2zoSwpONNWxThhLXxyawa0fYkDcX/z+2ykeZd/9fywz4Dp5nJjqttFGh6
- s8BhcpQ5tbQKV20EQI0haezE4/1KMa8YKMTYk50qpwFounSoVqdnV+Pxk+3LLh4PE0qmyr8YEfU
- 7SCTEf+IeYPtXyBc7uAExAfq3w9e5/GqeLOhJ5swDVccS1Ew==
-X-Google-Smtp-Source: AGHT+IFwKl/RS4MfdqrkzXBHMoW3o5Q+R5UDezFPq8VVL9L8p7byV2zkrm3lZRr5iOQiO0V8BKGauj6LnoWEpjRAnGk=
-X-Received: by 2002:a17:907:944b:b0:ad8:ac7e:eead with SMTP id
- a640c23a62f3a-ade1a9c81f0mr1320074466b.39.1749518877428; Mon, 09 Jun 2025
- 18:27:57 -0700 (PDT)
+ d=1e100.net; s=20230601; t=1749523405; x=1750128205;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=u8/58Er8Hoy4gznvjbb8DQQIKA/DXvMc9fDxz94ZUm0=;
+ b=ejbdpqAZLzLaHSpthO6ebhQTMEfXi/nca3UxY8rtHJXa9/Cn6r8gOXU3AvIjQL7ayJ
+ btlm7mR0qkCym6JR7eES55SbiOJ8zzmt7eJ55qGGdiH6SkCgidTNd6rqx2V6hU4uqQus
+ zCP/zYF345sWO0boAAjbA9550/zp7jxwVqy8qabbuA8kbavW6Z4B7Q9X5wVaTdcWWU/a
+ 3rOzaAxikbcvyD0lSbMsAmiBiCektnDitD/aAi01fFheeQNMzfw1DCmWOrFiTbUUAclW
+ k4Vt3FcEMikVBX7psJhSeLK09Ahqbx8zaMHQQQPKN2ySy1JFZbvNMQE0siVvsc/5KH73
+ 1vYg==
+X-Gm-Message-State: AOJu0YxxPnNi2pHCD7buPY95mwMUZ4Zb8ilL0dVq/W7kF0TzrKT81P97
+ yqovEkS01Ivz/fV6Es1RVVl54WIrTtH/WAOkpD5nF3yZIYsSDGyYxtjEyqZj58ZcwyGms/BZHhX
+ wyoKxlpMmX/qu5d7rarmPkFfwIiERcJ6HKfTF
+X-Gm-Gg: ASbGnctfn9kLdPnq7rhWR8CD4RtmRohhkBxnQ8+x2nLhcp7BkR3pxXWYJB5679OK3Mw
+ xhlvv613JYtY49heKynhMMPi5w9NvxgmroeVRH82OmwgBCa/lUy1rx/IFzcypNbN3JiP9m5s91l
+ nRDIVOc2DhfkDTM5QGWbI0mVP2txj7WVgvAr6ePcM39FGd/A==
+X-Google-Smtp-Source: AGHT+IEteltqLT/s/5kRRJGZh1pK4Z+Hdfdge32/hqpzQNpShmYlNOFJe5pBpRWz2WizeVQhKNYUI34PiFAfbeH7ABE=
+X-Received: by 2002:a17:907:7b96:b0:ad8:8efe:3205 with SMTP id
+ a640c23a62f3a-ade1abc5a39mr1374043066b.55.1749523404435; Mon, 09 Jun 2025
+ 19:43:24 -0700 (PDT)
 MIME-Version: 1.0
-References: <20250609172354.2158176-1-lsandova@redhat.com>
-In-Reply-To: <20250609172354.2158176-1-lsandova@redhat.com>
+References: <20250609192047.2323257-1-lsandova@redhat.com>
+In-Reply-To: <20250609192047.2323257-1-lsandova@redhat.com>
 From: Andrew Hamilton <adhamilt@gmail.com>
-Date: Mon, 9 Jun 2025 20:27:46 -0500
-X-Gm-Features: AX0GCFsz6XlP4Wr6RV1KdpBRfUrG9D2cDSniQJriS7dIeNT9DFU9663B5H6xpWQ
-Message-ID: <CA+04=DZWMgUyqU=YwBJaYggrqGP9hyb2bhpYV22jrL6=Mrnfmw@mail.gmail.com>
-Subject: Re: [PATCH] Skip tests if required tools are not available
+Date: Mon, 9 Jun 2025 21:43:13 -0500
+X-Gm-Features: AX0GCFt81IDBDrCfMIS7L1-8ubaxLZCVTCp2h04zQXLtW76Q_fbPk62PAk_g99w
+Message-ID: <CA+04=Da8+r5jfWE8S3uu1s+zUnUzfYyjVLNpTouiUigjs5ijtg@mail.gmail.com>
+Subject: Re: [PATCH] Create a Containerfile with required grub packages for
+ development
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Leo Sandoval <lsandova@redhat.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::62b;
- envelope-from=adhamilt@gmail.com; helo=mail-ej1-x62b.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::630;
+ envelope-from=adhamilt@gmail.com; helo=mail-ej1-x630.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -89,253 +89,303 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============0315696660387080051=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-SGVsbG8sCgo+IFRoZXJlIGlzIG5vIHJlYXNvbiB0byBmYWlsIGEgdGVzdCBpZiB0aGUgcmVxdWly
-ZWQgdGVzdGluZyB0b29sIGlzIG5vdAo+IHByZXNlbnQgb24gdGhlIHN5c3RlbSwgc28gc2tpcCB0
-aGUgdGVzdCBpbnN0ZWFkIG9mIGZhaWxpbmcgaXQuCj4KPgo+IFNpZ25lZC1vZmYtYnk6IExlbyBT
-YW5kb3ZhbCA8bHNhbmRvdmFAcmVkaGF0LmNvbT4KCgpUaGlzIG1ha2VzIHNlbnNlIHRvIG1lLgoK
-UmV2aWV3ZWQtYnk6IEFuZHJldyBIYW1pbHRvbiA8YWRoYW1pbHRAZ21haWwuY29tPgoKVGhhbmtz
-LApBbmRyZXcKCgpPbiBNb24sIEp1biA5LCAyMDI1IGF0IDEyOjI24oCvUE0gTGVvIFNhbmRvdmFs
-IHZpYSBHcnViLWRldmVsCjxncnViLWRldmVsQGdudS5vcmc+IHdyb3RlOgo+Cj4gVGhlcmUgaXMg
-bm8gcmVhc29uIHRvIGZhaWwgYSB0ZXN0IGlmIHRoZSByZXF1aXJlZCB0ZXN0aW5nIHRvb2wgaXMg
-bm90Cj4gcHJlc2VudCBvbiB0aGUgc3lzdGVtLCBzbyBza2lwIHRoZSB0ZXN0IGluc3RlYWQgb2Yg
-ZmFpbGluZyBpdC4KPgo+IFNpZ25lZC1vZmYtYnk6IExlbyBTYW5kb3ZhbCA8bHNhbmRvdmFAcmVk
-aGF0LmNvbT4KPiAtLS0KPiAgdGVzdHMvYnRyZnNfdGVzdC5pbiAgICAgICAgICAgICAgfCAyICst
-Cj4gIHRlc3RzL2NwaW9fdGVzdC5pbiAgICAgICAgICAgICAgIHwgMiArLQo+ICB0ZXN0cy9lcm9m
-c190ZXN0LmluICAgICAgICAgICAgICB8IDIgKy0KPiAgdGVzdHMvZXhmYXRfdGVzdC5pbiAgICAg
-ICAgICAgICAgfCAyICstCj4gIHRlc3RzL2V4dDIzNF90ZXN0LmluICAgICAgICAgICAgIHwgNiAr
-KystLS0KPiAgdGVzdHMvZjJmc190ZXN0LmluICAgICAgICAgICAgICAgfCAyICstCj4gIHRlc3Rz
-L2ZhdF90ZXN0LmluICAgICAgICAgICAgICAgIHwgMiArLQo+ICB0ZXN0cy9ncnViX2NtZF9jcnlw
-dG9tb3VudC5pbiAgICB8IDQgKystLQo+ICB0ZXN0cy9nemNvbXByZXNzX3Rlc3QuaW4gICAgICAg
-ICB8IDIgKy0KPiAgdGVzdHMvaGZzX3Rlc3QuaW4gICAgICAgICAgICAgICAgfCAyICstCj4gIHRl
-c3RzL2hmc3BsdXNfdGVzdC5pbiAgICAgICAgICAgIHwgMiArLQo+ICB0ZXN0cy9pc285NjYwX3Rl
-c3QuaW4gICAgICAgICAgICB8IDIgKy0KPiAgdGVzdHMvamZzX3Rlc3QuaW4gICAgICAgICAgICAg
-ICAgfCAyICstCj4gIHRlc3RzL2x1a3MxX3Rlc3QuaW4gICAgICAgICAgICAgIHwgNCArKy0tCj4g
-IHRlc3RzL2x1a3MyX3Rlc3QuaW4gICAgICAgICAgICAgIHwgNCArKy0tCj4gIHRlc3RzL2x6b2Nv
-bXByZXNzX3Rlc3QuaW4gICAgICAgIHwgMiArLQo+ICB0ZXN0cy9taW5peGZzX3Rlc3QuaW4gICAg
-ICAgICAgICB8IDIgKy0KPiAgdGVzdHMvbmlsZnMyX3Rlc3QuaW4gICAgICAgICAgICAgfCAyICst
-Cj4gIHRlc3RzL250ZnNfdGVzdC5pbiAgICAgICAgICAgICAgIHwgNCArKy0tCj4gIHRlc3RzL3Bh
-cnRtYXBfdGVzdC5pbiAgICAgICAgICAgIHwgMiArLQo+ICB0ZXN0cy9yZWlzZXJmc190ZXN0Lmlu
-ICAgICAgICAgICB8IDIgKy0KPiAgdGVzdHMvcm9tZnNfdGVzdC5pbiAgICAgICAgICAgICAgfCAy
-ICstCj4gIHRlc3RzL3NxdWFzaGZzX3Rlc3QuaW4gICAgICAgICAgIHwgMiArLQo+ICB0ZXN0cy90
-YXJfdGVzdC5pbiAgICAgICAgICAgICAgICB8IDIgKy0KPiAgdGVzdHMvdHBtMl9rZXlfcHJvdGVj
-dG9yX3Rlc3QuaW4gfCA0ICsrLS0KPiAgdGVzdHMvdWRmX3Rlc3QuaW4gICAgICAgICAgICAgICAg
-fCAyICstCj4gIHRlc3RzL3hmc190ZXN0LmluICAgICAgICAgICAgICAgIHwgMiArLQo+ICB0ZXN0
-cy94emNvbXByZXNzX3Rlc3QuaW4gICAgICAgICB8IDIgKy0KPiAgdGVzdHMvemZzX3Rlc3QuaW4g
-ICAgICAgICAgICAgICAgfCAyICstCj4gIDI5IGZpbGVzIGNoYW5nZWQsIDM2IGluc2VydGlvbnMo
-KyksIDM2IGRlbGV0aW9ucygtKQo+Cj4gZGlmZiAtLWdpdCBhL3Rlc3RzL2J0cmZzX3Rlc3QuaW4g
-Yi90ZXN0cy9idHJmc190ZXN0LmluCj4gaW5kZXggMGQwOThjOWEyNy4uYTA3ZDJlNWQxOCAxMDA2
-NDQKPiAtLS0gYS90ZXN0cy9idHJmc190ZXN0LmluCj4gKysrIGIvdGVzdHMvYnRyZnNfdGVzdC5p
-bgo+IEBAIC0xMiw3ICsxMiw3IEBAIGZpCj4KPiAgaWYgISB3aGljaCBta2ZzLmJ0cmZzID4vZGV2
-L251bGwgMj4mMTsgdGhlbgo+ICAgICBlY2hvICJta2ZzLmJ0cmZzIG5vdCBpbnN0YWxsZWQ7IGNh
-bm5vdCB0ZXN0IGJ0cmZzLiIKPiAtICAgZXhpdCA5OQo+ICsgICBleGl0IDc3Cj4gIGZpCj4KPiAg
-IkBidWlsZGRpckAvZ3J1Yi1mcy10ZXN0ZXIiIGJ0cmZzCj4gZGlmZiAtLWdpdCBhL3Rlc3RzL2Nw
-aW9fdGVzdC5pbiBiL3Rlc3RzL2NwaW9fdGVzdC5pbgo+IGluZGV4IGUyZTY2OGNmNmIuLjU3NDJj
-ZjE3YjkgMTAwNjQ0Cj4gLS0tIGEvdGVzdHMvY3Bpb190ZXN0LmluCj4gKysrIGIvdGVzdHMvY3Bp
-b190ZXN0LmluCj4gQEAgLTQsNyArNCw3IEBAIHNldCAtZQo+Cj4gIGlmICEgd2hpY2ggY3BpbyA+
-L2Rldi9udWxsIDI+JjE7IHRoZW4KPiAgICAgZWNobyAiY3BpbyBub3QgaW5zdGFsbGVkOyBjYW5u
-b3QgdGVzdCBjcGlvLiIKPiAtICAgZXhpdCA5OQo+ICsgICBleGl0IDc3Cj4gIGZpCj4KPiAgIkBi
-dWlsZGRpckAvZ3J1Yi1mcy10ZXN0ZXIiIGNwaW9fYmluCj4gZGlmZiAtLWdpdCBhL3Rlc3RzL2Vy
-b2ZzX3Rlc3QuaW4gYi90ZXN0cy9lcm9mc190ZXN0LmluCj4gaW5kZXggNTExMTE2MjdhYy4uNDM2
-NDY4ZGFjNiAxMDA2NDQKPiAtLS0gYS90ZXN0cy9lcm9mc190ZXN0LmluCj4gKysrIGIvdGVzdHMv
-ZXJvZnNfdGVzdC5pbgo+IEBAIC0xMiw3ICsxMiw3IEBAIGZpCj4KPiAgaWYgISB3aGljaCBta2Zz
-LmVyb2ZzID4vZGV2L251bGwgMj4mMTsgdGhlbgo+ICAgICBlY2hvICJta2ZzLmVyb2ZzIG5vdCBp
-bnN0YWxsZWQ7IGNhbm5vdCB0ZXN0IGVyb2ZzLiIKPiAtICAgZXhpdCA5OQo+ICsgICBleGl0IDc3
-Cj4gIGZpCj4KPiAgIkBidWlsZGRpckAvZ3J1Yi1mcy10ZXN0ZXIiIGVyb2ZzX2NvbXBhY3QKPiBk
-aWZmIC0tZ2l0IGEvdGVzdHMvZXhmYXRfdGVzdC5pbiBiL3Rlc3RzL2V4ZmF0X3Rlc3QuaW4KPiBp
-bmRleCA3OTM5ZjI1ZDI3Li43YWNkZTE5NzdlIDEwMDY0NAo+IC0tLSBhL3Rlc3RzL2V4ZmF0X3Rl
-c3QuaW4KPiArKysgYi90ZXN0cy9leGZhdF90ZXN0LmluCj4gQEAgLTEyLDcgKzEyLDcgQEAgZmkK
-Pgo+ICBpZiAhIHdoaWNoIG1rZnMuZXhmYXQgPi9kZXYvbnVsbCAyPiYxOyB0aGVuCj4gICAgIGVj
-aG8gIm1rZnMuZXhmYXQgbm90IGluc3RhbGxlZDsgY2Fubm90IHRlc3QgZXhGQVQuIgo+IC0gICBl
-eGl0IDk5Cj4gKyAgIGV4aXQgNzcKPiAgZmkKPgo+ICAiQGJ1aWxkZGlyQC9ncnViLWZzLXRlc3Rl
-ciIgZXhmYXQKPiBkaWZmIC0tZ2l0IGEvdGVzdHMvZXh0MjM0X3Rlc3QuaW4gYi90ZXN0cy9leHQy
-MzRfdGVzdC5pbgo+IGluZGV4IDRkZjY5NjcxMGQuLmM5YThjMTA1NmEgMTAwNjQ0Cj4gLS0tIGEv
-dGVzdHMvZXh0MjM0X3Rlc3QuaW4KPiArKysgYi90ZXN0cy9leHQyMzRfdGVzdC5pbgo+IEBAIC0x
-MiwxNyArMTIsMTcgQEAgZmkKPgo+ICBpZiAhIHdoaWNoIG1rZnMuZXh0MiA+L2Rldi9udWxsIDI+
-JjE7IHRoZW4KPiAgICAgZWNobyAibWtmcy5leHQyIG5vdCBpbnN0YWxsZWQ7IGNhbm5vdCB0ZXN0
-IGV4dDIuIgo+IC0gICBleGl0IDk5Cj4gKyAgIGV4aXQgNzcKPiAgZmkKPgo+ICBpZiAhIHdoaWNo
-IG1rZnMuZXh0MyA+L2Rldi9udWxsIDI+JjE7IHRoZW4KPiAgICAgZWNobyAibWtmcy5leHQzIG5v
-dCBpbnN0YWxsZWQ7IGNhbm5vdCB0ZXN0IGV4dDMuIgo+IC0gICBleGl0IDk5Cj4gKyAgIGV4aXQg
-NzcKPiAgZmkKPgo+ICBpZiAhIHdoaWNoIG1rZnMuZXh0NCA+L2Rldi9udWxsIDI+JjE7IHRoZW4K
-PiAgICAgZWNobyAibWtmcy5leHQ0IG5vdCBpbnN0YWxsZWQ7IGNhbm5vdCB0ZXN0IGV4dDQuIgo+
-IC0gICBleGl0IDk5Cj4gKyAgIGV4aXQgNzcKPiAgZmkKPgo+ICAiQGJ1aWxkZGlyQC9ncnViLWZz
-LXRlc3RlciIgZXh0Ml9vbGQKPiBkaWZmIC0tZ2l0IGEvdGVzdHMvZjJmc190ZXN0LmluIGIvdGVz
-dHMvZjJmc190ZXN0LmluCj4gaW5kZXggODVmOGNjOGJjMy4uYTAyMGEwZjk2ZCAxMDA2NDQKPiAt
-LS0gYS90ZXN0cy9mMmZzX3Rlc3QuaW4KPiArKysgYi90ZXN0cy9mMmZzX3Rlc3QuaW4KPiBAQCAt
-MTIsNyArMTIsNyBAQCBmaQo+Cj4gIGlmICEgd2hpY2ggbWtmcy5mMmZzID4vZGV2L251bGwgMj4m
-MTsgdGhlbgo+ICAgZWNobyAibWtmcy5mMmZzIG5vdCBpbnN0YWxsZWQ7IGNhbm5vdCB0ZXN0IGYy
-ZnMuIgo+IC0gZXhpdCA5OQo+ICsgZXhpdCA3Nwo+ICBmaQo+Cj4KPiBkaWZmIC0tZ2l0IGEvdGVz
-dHMvZmF0X3Rlc3QuaW4gYi90ZXN0cy9mYXRfdGVzdC5pbgo+IGluZGV4IDhhMmIzN2M1YzYuLjc3
-ZTNmMTZjNjcgMTAwNjQ0Cj4gLS0tIGEvdGVzdHMvZmF0X3Rlc3QuaW4KPiArKysgYi90ZXN0cy9m
-YXRfdGVzdC5pbgo+IEBAIC0xMiw3ICsxMiw3IEBAIGZpCj4KPiAgaWYgISB3aGljaCBta2ZzLnZm
-YXQgPi9kZXYvbnVsbCAyPiYxOyB0aGVuCj4gICAgIGVjaG8gIm1rZnMudmZhdCBub3QgaW5zdGFs
-bGVkOyBjYW5ub3QgdGVzdCBGQVQuIgo+IC0gICBleGl0IDk5Cj4gKyAgIGV4aXQgNzcKPiAgZmkK
-Pgo+ICAiQGJ1aWxkZGlyQC9ncnViLWZzLXRlc3RlciIgdmZhdDE2YQo+IGRpZmYgLS1naXQgYS90
-ZXN0cy9ncnViX2NtZF9jcnlwdG9tb3VudC5pbiBiL3Rlc3RzL2dydWJfY21kX2NyeXB0b21vdW50
-LmluCj4gaW5kZXggZWFhMTg3ZWZhZC4uMjVkN2Q4YzM2OCAxMDA2NDQKPiAtLS0gYS90ZXN0cy9n
-cnViX2NtZF9jcnlwdG9tb3VudC5pbgo+ICsrKyBiL3Rlc3RzL2dydWJfY21kX2NyeXB0b21vdW50
-LmluCj4gQEAgLTI3LDEyICsyNywxMiBAQCBmaQo+Cj4gIGlmICEgd2hpY2ggY3J5cHRzZXR1cCA+
-L2Rldi9udWxsIDI+JjE7IHRoZW4KPiAgICAgZWNobyAiY3J5cHRzZXR1cCBub3QgaW5zdGFsbGVk
-OyBjYW5ub3QgdGVzdCBjcnlwdG9tb3VudC4iCj4gLSAgIGV4aXQgOTkKPiArICAgZXhpdCA3Nwo+
-ICBmaQo+Cj4gIGlmICEgd2hpY2ggbWtmcy52ZmF0ID4vZGV2L251bGwgMj4mMTsgdGhlbgo+ICAg
-ICBlY2hvICJta2ZzLnZmYXQgbm90IGluc3RhbGxlZDsgY2Fubm90IHRlc3QgY3J5cHRvbW91bnQu
-Igo+IC0gICBleGl0IDk5Cj4gKyAgIGV4aXQgNzcKPiAgZmkKPgo+ICBDT01NT05fT1BUUz0nJHtW
-OistLWRlYnVnPSRWfSAtLWNzLW9wdHM9Ii0tcGJrZGYtZm9yY2UtaXRlcmF0aW9ucyAxMDAwIicK
-PiBkaWZmIC0tZ2l0IGEvdGVzdHMvZ3pjb21wcmVzc190ZXN0LmluIGIvdGVzdHMvZ3pjb21wcmVz
-c190ZXN0LmluCj4gaW5kZXggOGU3ZTZhNjMzNS4uZDdhNTk0YmIyYyAxMDA2NDQKPiAtLS0gYS90
-ZXN0cy9nemNvbXByZXNzX3Rlc3QuaW4KPiArKysgYi90ZXN0cy9nemNvbXByZXNzX3Rlc3QuaW4K
-PiBAQCAtMjEsNyArMjEsNyBAQCBncnVic2hlbGw9QGJ1aWxkZGlyQC9ncnViLXNoZWxsCj4KPiAg
-aWYgISB3aGljaCBnemlwID4vZGV2L251bGwgMj4mMTsgdGhlbgo+ICAgICBlY2hvICJnemlwIG5v
-dCBpbnN0YWxsZWQ7IGNhbm5vdCB0ZXN0IGd6aXAgY29tcHJlc3Npb24uIgo+IC0gICBleGl0IDk5
-Cj4gKyAgIGV4aXQgNzcKPiAgZmkKPgo+ICB2PSQoZWNobyBoZWxsbyB8ICIke2dydWJzaGVsbH0i
-IC0tbWtyZXNjdWUtYXJnPS0tY29tcHJlc3M9Z3opCj4gZGlmZiAtLWdpdCBhL3Rlc3RzL2hmc190
-ZXN0LmluIGIvdGVzdHMvaGZzX3Rlc3QuaW4KPiBpbmRleCA5NjBmMWNiZDBmLi5jOTE2YjliYWM5
-IDEwMDY0NAo+IC0tLSBhL3Rlc3RzL2hmc190ZXN0LmluCj4gKysrIGIvdGVzdHMvaGZzX3Rlc3Qu
-aW4KPiBAQCAtMTIsNyArMTIsNyBAQCBmaQo+Cj4gIGlmICEgd2hpY2ggbWtmcy5oZnMgPi9kZXYv
-bnVsbCAyPiYxOyB0aGVuCj4gICAgIGVjaG8gIm1rZnMuaGZzIG5vdCBpbnN0YWxsZWQ7IGNhbm5v
-dCB0ZXN0IEhGUy4iCj4gLSAgIGV4aXQgOTkKPiArICAgZXhpdCA3Nwo+ICBmaQo+Cj4gIGlmICEg
-Z3JlcCAtcSBtYWNfcm9tYW4gL3Byb2MvbW9kdWxlcyAmJiAhIG1vZHByb2JlIG1hY19yb21hbjsg
-dGhlbgo+IGRpZmYgLS1naXQgYS90ZXN0cy9oZnNwbHVzX3Rlc3QuaW4gYi90ZXN0cy9oZnNwbHVz
-X3Rlc3QuaW4KPiBpbmRleCBmNzI3Y2YwZTJlLi5jYjM2YTM2NjFjIDEwMDY0NAo+IC0tLSBhL3Rl
-c3RzL2hmc3BsdXNfdGVzdC5pbgo+ICsrKyBiL3Rlc3RzL2hmc3BsdXNfdGVzdC5pbgo+IEBAIC0x
-Miw3ICsxMiw3IEBAIGZpCj4KPiAgaWYgISB3aGljaCBta2ZzLmhmc3BsdXMgPi9kZXYvbnVsbCAy
-PiYxOyB0aGVuCj4gICAgIGVjaG8gIm1rZnMuaGZzcGx1cyBub3QgaW5zdGFsbGVkOyBjYW5ub3Qg
-dGVzdCBoZnNwbHVzLiIKPiAtICAgZXhpdCA5OQo+ICsgICBleGl0IDc3Cj4gIGZpCj4KPiAgIkBi
-dWlsZGRpckAvZ3J1Yi1mcy10ZXN0ZXIiIGhmc3BsdXMKPiBkaWZmIC0tZ2l0IGEvdGVzdHMvaXNv
-OTY2MF90ZXN0LmluIGIvdGVzdHMvaXNvOTY2MF90ZXN0LmluCj4gaW5kZXggYTFmNzUyYWRmYS4u
-NzkzNjY0Yzg3NCAxMDA2NDQKPiAtLS0gYS90ZXN0cy9pc285NjYwX3Rlc3QuaW4KPiArKysgYi90
-ZXN0cy9pc285NjYwX3Rlc3QuaW4KPiBAQCAtNCw3ICs0LDcgQEAgc2V0IC1lCj4KPiAgaWYgISB3
-aGljaCB4b3JyaXNvID4vZGV2L251bGwgMj4mMTsgdGhlbgo+ICAgICBlY2hvICJ4b3JyaXNvIG5v
-dCBpbnN0YWxsZWQ7IGNhbm5vdCB0ZXN0IGlzbzk2NjAuIgo+IC0gICBleGl0IDk5Cj4gKyAgIGV4
-aXQgNzcKPiAgZmkKPgo+ICAiQGJ1aWxkZGlyQC9ncnViLWZzLXRlc3RlciIgam9saWV0Cj4gZGlm
-ZiAtLWdpdCBhL3Rlc3RzL2pmc190ZXN0LmluIGIvdGVzdHMvamZzX3Rlc3QuaW4KPiBpbmRleCBk
-MTM3ODBlMjMwLi44NmY5ZWJlYWEwIDEwMDY0NAo+IC0tLSBhL3Rlc3RzL2pmc190ZXN0LmluCj4g
-KysrIGIvdGVzdHMvamZzX3Rlc3QuaW4KPiBAQCAtMTIsNyArMTIsNyBAQCBmaQo+Cj4gIGlmICEg
-d2hpY2ggbWtmcy5qZnMgPi9kZXYvbnVsbCAyPiYxOyB0aGVuCj4gICAgIGVjaG8gIm1rZnMuamZz
-IG5vdCBpbnN0YWxsZWQ7IGNhbm5vdCB0ZXN0IEpGUy4iCj4gLSAgIGV4aXQgOTkKPiArICAgZXhp
-dCA3Nwo+ICBmaQo+Cj4gICJAYnVpbGRkaXJAL2dydWItZnMtdGVzdGVyIiBqZnMKPiBkaWZmIC0t
-Z2l0IGEvdGVzdHMvbHVrczFfdGVzdC5pbiBiL3Rlc3RzL2x1a3MxX3Rlc3QuaW4KPiBpbmRleCBj
-ZDI4ZmQ3MTQ5Li4wYmZiNTNjOThjIDEwMDY0NAo+IC0tLSBhL3Rlc3RzL2x1a3MxX3Rlc3QuaW4K
-PiArKysgYi90ZXN0cy9sdWtzMV90ZXN0LmluCj4gQEAgLTEyLDEyICsxMiwxMiBAQCBmaQo+Cj4g
-IGlmICEgd2hpY2ggbWtmcy5leHQyID4vZGV2L251bGwgMj4mMTsgdGhlbgo+ICAgICBlY2hvICJt
-a2ZzLmV4dDIgbm90IGluc3RhbGxlZDsgY2Fubm90IHRlc3QgbHVrcy4iCj4gLSAgIGV4aXQgOTkK
-PiArICAgZXhpdCA3Nwo+ICBmaQo+Cj4gIGlmICEgd2hpY2ggY3J5cHRzZXR1cCA+L2Rldi9udWxs
-IDI+JjE7IHRoZW4KPiAgICAgZWNobyAiY3J5cHRzZXR1cCBub3QgaW5zdGFsbGVkOyBjYW5ub3Qg
-dGVzdCBsdWtzLiIKPiAtICAgZXhpdCA5OQo+ICsgICBleGl0IDc3Cj4gIGZpCj4KPiAgIkBidWls
-ZGRpckAvZ3J1Yi1mcy10ZXN0ZXIiIGx1a3MxCj4gZGlmZiAtLWdpdCBhL3Rlc3RzL2x1a3MyX3Rl
-c3QuaW4gYi90ZXN0cy9sdWtzMl90ZXN0LmluCj4gaW5kZXggNmEyNmJhNjI2Ni4uNDlkYjQ3Mzgw
-ZSAxMDA2NDQKPiAtLS0gYS90ZXN0cy9sdWtzMl90ZXN0LmluCj4gKysrIGIvdGVzdHMvbHVrczJf
-dGVzdC5pbgo+IEBAIC0xMiwxMiArMTIsMTIgQEAgZmkKPgo+ICBpZiAhIHdoaWNoIG1rZnMuZXh0
-MiA+L2Rldi9udWxsIDI+JjE7IHRoZW4KPiAgICAgZWNobyAibWtmcy5leHQyIG5vdCBpbnN0YWxs
-ZWQ7IGNhbm5vdCB0ZXN0IGx1a3MyLiIKPiAtICAgZXhpdCA5OQo+ICsgICBleGl0IDc3Cj4gIGZp
-Cj4KPiAgaWYgISB3aGljaCBjcnlwdHNldHVwID4vZGV2L251bGwgMj4mMTsgdGhlbgo+ICAgICBl
-Y2hvICJjcnlwdHNldHVwIG5vdCBpbnN0YWxsZWQ7IGNhbm5vdCB0ZXN0IGx1a3MyLiIKPiAtICAg
-ZXhpdCA5OQo+ICsgICBleGl0IDc3Cj4gIGZpCj4KPiAgIkBidWlsZGRpckAvZ3J1Yi1mcy10ZXN0
-ZXIiIGx1a3MyCj4gZGlmZiAtLWdpdCBhL3Rlc3RzL2x6b2NvbXByZXNzX3Rlc3QuaW4gYi90ZXN0
-cy9sem9jb21wcmVzc190ZXN0LmluCj4gaW5kZXggOTE1Zjc0YmQ5Zi4uNDJlMjcwZGYwMiAxMDA2
-NDQKPiAtLS0gYS90ZXN0cy9sem9jb21wcmVzc190ZXN0LmluCj4gKysrIGIvdGVzdHMvbHpvY29t
-cHJlc3NfdGVzdC5pbgo+IEBAIC0yMSw3ICsyMSw3IEBAIGdydWJzaGVsbD1AYnVpbGRkaXJAL2dy
-dWItc2hlbGwKPgo+ICBpZiAhIHdoaWNoIGx6b3AgPi9kZXYvbnVsbCAyPiYxOyB0aGVuCj4gICAg
-IGVjaG8gImx6b3Agbm90IGluc3RhbGxlZDsgY2Fubm90IHRlc3QgbHpvIGNvbXByZXNzaW9uLiIK
-PiAtICAgZXhpdCA5OQo+ICsgICBleGl0IDc3Cj4gIGZpCj4KPiAgdj0kKGVjaG8gaGVsbG8gfCAi
-JHtncnVic2hlbGx9IiAtLW1rcmVzY3VlLWFyZz0tLWNvbXByZXNzPWx6bykKPiBkaWZmIC0tZ2l0
-IGEvdGVzdHMvbWluaXhmc190ZXN0LmluIGIvdGVzdHMvbWluaXhmc190ZXN0LmluCj4gaW5kZXgg
-YzYyZjU2YzhiNC4uNzg1NzdmZWM4YyAxMDA2NDQKPiAtLS0gYS90ZXN0cy9taW5peGZzX3Rlc3Qu
-aW4KPiArKysgYi90ZXN0cy9taW5peGZzX3Rlc3QuaW4KPiBAQCAtMTIsNyArMTIsNyBAQCBmaQo+
-Cj4gIGlmICEgd2hpY2ggbWtmcy5taW5peCA+L2Rldi9udWxsIDI+JjE7IHRoZW4KPiAgICAgZWNo
-byAibWtmcy5taW5peCBub3QgaW5zdGFsbGVkOyBjYW5ub3QgdGVzdCBtaW5peGZzLiIKPiAtICAg
-ZXhpdCA5OQo+ICsgICBleGl0IDc3Cj4gIGZpCj4KPiAgaWYgISBta2ZzLm1pbml4IC1oIHwgZ3Jl
-cCAtLSAtdiA+IC9kZXYvbnVsbDsgdGhlbgo+IGRpZmYgLS1naXQgYS90ZXN0cy9uaWxmczJfdGVz
-dC5pbiBiL3Rlc3RzL25pbGZzMl90ZXN0LmluCj4gaW5kZXggOGNjOTM3NTRjZC4uNzE5OTcyZjUz
-ZiAxMDA2NDQKPiAtLS0gYS90ZXN0cy9uaWxmczJfdGVzdC5pbgo+ICsrKyBiL3Rlc3RzL25pbGZz
-Ml90ZXN0LmluCj4gQEAgLTEyLDcgKzEyLDcgQEAgZmkKPgo+ICBpZiAhIHdoaWNoIG1rZnMubmls
-ZnMyID4vZGV2L251bGwgMj4mMTsgdGhlbgo+ICAgICBlY2hvICJta2ZzLm5pbGZzMiBub3QgaW5z
-dGFsbGVkOyBjYW5ub3QgdGVzdCBuaWxmczIuIgo+IC0gICBleGl0IDk5Cj4gKyAgIGV4aXQgNzcK
-PiAgZmkKPgo+ICAiQGJ1aWxkZGlyQC9ncnViLWZzLXRlc3RlciIgbmlsZnMyCj4gZGlmZiAtLWdp
-dCBhL3Rlc3RzL250ZnNfdGVzdC5pbiBiL3Rlc3RzL250ZnNfdGVzdC5pbgo+IGluZGV4IGMyYjA4
-ZDI3ZjguLmRhNzNjNTlmOWUgMTAwNjQ0Cj4gLS0tIGEvdGVzdHMvbnRmc190ZXN0LmluCj4gKysr
-IGIvdGVzdHMvbnRmc190ZXN0LmluCj4gQEAgLTEyLDEyICsxMiwxMiBAQCBmaQo+Cj4gIGlmICEg
-d2hpY2ggbWtmcy5udGZzID4vZGV2L251bGwgMj4mMTsgdGhlbgo+ICAgICBlY2hvICJta2ZzLm50
-ZnMgbm90IGluc3RhbGxlZDsgY2Fubm90IHRlc3QgbnRmcy4iCj4gLSAgIGV4aXQgOTkKPiArICAg
-ZXhpdCA3Nwo+ICBmaQo+Cj4gIGlmICEgd2hpY2ggc2V0ZmF0dHIgPi9kZXYvbnVsbCAyPiYxOyB0
-aGVuCj4gICAgIGVjaG8gInNldGZhdHRyIG5vdCBpbnN0YWxsZWQ7IGNhbm5vdCB0ZXN0IG50ZnMu
-Igo+IC0gICBleGl0IDk5Cj4gKyAgIGV4aXQgNzcKPiAgZmkKPgo+ICAiQGJ1aWxkZGlyQC9ncnVi
-LWZzLXRlc3RlciIgbnRmcwo+IGRpZmYgLS1naXQgYS90ZXN0cy9wYXJ0bWFwX3Rlc3QuaW4gYi90
-ZXN0cy9wYXJ0bWFwX3Rlc3QuaW4KPiBpbmRleCA0MTM4ZTg4ZmU5Li45ODEwY2MxYWNjIDEwMDY0
-NAo+IC0tLSBhL3Rlc3RzL3BhcnRtYXBfdGVzdC5pbgo+ICsrKyBiL3Rlc3RzL3BhcnRtYXBfdGVz
-dC5pbgo+IEBAIC0xMDAsNyArMTAwLDcgQEAgZXNhYwo+Cj4gIGlmICEgd2hpY2ggJHtwYXJ0ZWR9
-ID4vZGV2L251bGwgMj4mMTsgdGhlbgo+ICAgICBlY2hvICIke3BhcnRlZH0gbm90IGluc3RhbGxl
-ZDsgY2Fubm90IHRlc3QgcGFydG1hcCIKPiAtICAgZXhpdCA5OQo+ICsgICBleGl0IDc3Cj4gIGZp
-Cj4KPiAgaW1nZmlsZT0iYG1rdGVtcCAiJHtUTVBESVI6LS90bXB9L3RtcC5YWFhYWFhYWFhYImAi
-IHx8IGV4aXQgOTkKPiBkaWZmIC0tZ2l0IGEvdGVzdHMvcmVpc2VyZnNfdGVzdC5pbiBiL3Rlc3Rz
-L3JlaXNlcmZzX3Rlc3QuaW4KPiBpbmRleCAzNzIyNmMwMWI3Li4zNmUzNGMzMDUwIDEwMDY0NAo+
-IC0tLSBhL3Rlc3RzL3JlaXNlcmZzX3Rlc3QuaW4KPiArKysgYi90ZXN0cy9yZWlzZXJmc190ZXN0
-LmluCj4gQEAgLTEyLDcgKzEyLDcgQEAgZmkKPgo+ICBpZiAhIHdoaWNoIG1rZnMucmVpc2VyZnMg
-Pi9kZXYvbnVsbCAyPiYxOyB0aGVuCj4gICAgIGVjaG8gIm1rZnMucmVpc2VyZnMgbm90IGluc3Rh
-bGxlZDsgY2Fubm90IHRlc3QgcmVpc2VyZnMuIgo+IC0gICBleGl0IDk5Cj4gKyAgIGV4aXQgNzcK
-PiAgZmkKPgo+ICAiQGJ1aWxkZGlyQC9ncnViLWZzLXRlc3RlciIgcmVpc2VyZnMKPiBkaWZmIC0t
-Z2l0IGEvdGVzdHMvcm9tZnNfdGVzdC5pbiBiL3Rlc3RzL3JvbWZzX3Rlc3QuaW4KPiBpbmRleCBm
-OTY4ZTliN2RiLi45OGJiNTBjMzI0IDEwMDY0NAo+IC0tLSBhL3Rlc3RzL3JvbWZzX3Rlc3QuaW4K
-PiArKysgYi90ZXN0cy9yb21mc190ZXN0LmluCj4gQEAgLTQsNyArNCw3IEBAIHNldCAtZQo+Cj4g
-IGlmICEgd2hpY2ggZ2Vucm9tZnMgPi9kZXYvbnVsbCAyPiYxOyB0aGVuCj4gICAgIGVjaG8gImdl
-bnJvbWZzIG5vdCBpbnN0YWxsZWQ7IGNhbm5vdCB0ZXN0IHJvbWZzLiIKPiAtICAgZXhpdCA5OQo+
-ICsgICBleGl0IDc3Cj4gIGZpCj4KPiAgIkBidWlsZGRpckAvZ3J1Yi1mcy10ZXN0ZXIiIHJvbWZz
-Cj4gZGlmZiAtLWdpdCBhL3Rlc3RzL3NxdWFzaGZzX3Rlc3QuaW4gYi90ZXN0cy9zcXVhc2hmc190
-ZXN0LmluCj4gaW5kZXggMTVlNzAyMThmMi4uMmYwNDRmOTVkOSAxMDA2NDQKPiAtLS0gYS90ZXN0
-cy9zcXVhc2hmc190ZXN0LmluCj4gKysrIGIvdGVzdHMvc3F1YXNoZnNfdGVzdC5pbgo+IEBAIC00
-LDcgKzQsNyBAQCBzZXQgLWUKPgo+ICBpZiAhIHdoaWNoIG1rc3F1YXNoZnMgPi9kZXYvbnVsbCAy
-PiYxOyB0aGVuCj4gICAgIGVjaG8gIm1rc3F1YXNoZnMgbm90IGluc3RhbGxlZDsgY2Fubm90IHRl
-c3Qgc3F1YXNoZnMuIgo+IC0gICBleGl0IDk5Cj4gKyAgIGV4aXQgNzcKPiAgZmkKPgo+ICAiQGJ1
-aWxkZGlyQC9ncnViLWZzLXRlc3RlciIgc3F1YXNoNF9nemlwCj4gZGlmZiAtLWdpdCBhL3Rlc3Rz
-L3Rhcl90ZXN0LmluIGIvdGVzdHMvdGFyX3Rlc3QuaW4KPiBpbmRleCA5Nzk0NGIyNDMzLi42ZTJm
-MmRlOGI3IDEwMDY0NAo+IC0tLSBhL3Rlc3RzL3Rhcl90ZXN0LmluCj4gKysrIGIvdGVzdHMvdGFy
-X3Rlc3QuaW4KPiBAQCAtNCw3ICs0LDcgQEAgc2V0IC1lCj4KPiAgaWYgISB3aGljaCB0YXIgPi9k
-ZXYvbnVsbCAyPiYxOyB0aGVuCj4gICAgIGVjaG8gInRhciBub3QgaW5zdGFsbGVkOyBjYW5ub3Qg
-dGVzdCB0YXIuIgo+IC0gICBleGl0IDk5Cj4gKyAgIGV4aXQgNzcKPiAgZmkKPgo+ICAiQGJ1aWxk
-ZGlyQC9ncnViLWZzLXRlc3RlciIgdGFyZnMKPiBkaWZmIC0tZ2l0IGEvdGVzdHMvdHBtMl9rZXlf
-cHJvdGVjdG9yX3Rlc3QuaW4gYi90ZXN0cy90cG0yX2tleV9wcm90ZWN0b3JfdGVzdC5pbgo+IGlu
-ZGV4IGZhZTI3ZjllNDQuLjNkZjUxZmM3MGUgMTAwNjQ0Cj4gLS0tIGEvdGVzdHMvdHBtMl9rZXlf
-cHJvdGVjdG9yX3Rlc3QuaW4KPiArKysgYi90ZXN0cy90cG0yX2tleV9wcm90ZWN0b3JfdGVzdC5p
-bgo+IEBAIC00MSw3ICs0MSw3IEBAIGZpCj4KPiAgaWYgISBjb21tYW5kIC12IGNyeXB0c2V0dXAg
-Pi9kZXYvbnVsbCAyPiYxOyB0aGVuCj4gICAgIGVjaG8gImNyeXB0c2V0dXAgbm90IGluc3RhbGxl
-ZDsgY2Fubm90IHRlc3QgdHBtMi4iCj4gLSAgIGV4aXQgOTkKPiArICAgZXhpdCA3Nwo+ICBmaQo+
-Cj4gIGlmICEgZ3JlcCAtcSB0cG1fdnRwbV9wcm94eSAvcHJvYy9tb2R1bGVzICYmICEgbW9kcHJv
-YmUgdHBtX3Z0cG1fcHJveHk7IHRoZW4KPiBAQCAtNTEsNyArNTEsNyBAQCBmaQo+Cj4gIGlmICEg
-Y29tbWFuZCAtdiBzd3RwbSA+L2Rldi9udWxsIDI+JjE7IHRoZW4KPiAgICAgZWNobyAic3d0cG0g
-bm90IGluc3RhbGxlZDsgY2Fubm90IHRlc3QgdHBtMi4iCj4gLSAgIGV4aXQgOTkKPiArICAgZXhp
-dCA3Nwo+ICBmaQo+Cj4gIGlmICEgY29tbWFuZCAtdiB0cG0yX3N0YXJ0dXAgPi9kZXYvbnVsbCAy
-PiYxOyB0aGVuCj4gZGlmZiAtLWdpdCBhL3Rlc3RzL3VkZl90ZXN0LmluIGIvdGVzdHMvdWRmX3Rl
-c3QuaW4KPiBpbmRleCAzMDJiMjhhYjI2Li44OTY4ZmIxMDMzIDEwMDY0NAo+IC0tLSBhL3Rlc3Rz
-L3VkZl90ZXN0LmluCj4gKysrIGIvdGVzdHMvdWRmX3Rlc3QuaW4KPiBAQCAtMTIsNyArMTIsNyBA
-QCBmaQo+Cj4gIGlmICEgd2hpY2ggbWt1ZGZmcyA+L2Rldi9udWxsIDI+JjE7IHRoZW4KPiAgICAg
-ZWNobyAibWt1ZGZmcyBub3QgaW5zdGFsbGVkOyBjYW5ub3QgdGVzdCBVREYuIgo+IC0gICBleGl0
-IDk5Cj4gKyAgIGV4aXQgNzcKPiAgZmkKPgo+ICAiQGJ1aWxkZGlyQC9ncnViLWZzLXRlc3RlciIg
-dWRmCj4gZGlmZiAtLWdpdCBhL3Rlc3RzL3hmc190ZXN0LmluIGIvdGVzdHMveGZzX3Rlc3QuaW4K
-PiBpbmRleCA1ZTAyOWMxODI3Li44YTY0OGFhNGE3IDEwMDY0NAo+IC0tLSBhL3Rlc3RzL3hmc190
-ZXN0LmluCj4gKysrIGIvdGVzdHMveGZzX3Rlc3QuaW4KPiBAQCAtMTIsNyArMTIsNyBAQCBmaQo+
-Cj4gIGlmICEgd2hpY2ggbWtmcy54ZnMgPi9kZXYvbnVsbCAyPiYxOyB0aGVuCj4gICAgIGVjaG8g
-Im1rZnMueGZzIG5vdCBpbnN0YWxsZWQ7IGNhbm5vdCB0ZXN0IHhmcy4iCj4gLSAgIGV4aXQgOTkK
-PiArICAgZXhpdCA3Nwo+ICBmaQo+Cj4KPiBkaWZmIC0tZ2l0IGEvdGVzdHMveHpjb21wcmVzc190
-ZXN0LmluIGIvdGVzdHMveHpjb21wcmVzc190ZXN0LmluCj4gaW5kZXggNmVmNzNlNDFlOC4uY2Zj
-NmNjYmE2NiAxMDA2NDQKPiAtLS0gYS90ZXN0cy94emNvbXByZXNzX3Rlc3QuaW4KPiArKysgYi90
-ZXN0cy94emNvbXByZXNzX3Rlc3QuaW4KPiBAQCAtMjEsNyArMjEsNyBAQCBncnVic2hlbGw9QGJ1
-aWxkZGlyQC9ncnViLXNoZWxsCj4KPiAgaWYgISB3aGljaCB4eiA+L2Rldi9udWxsIDI+JjE7IHRo
-ZW4KPiAgICAgZWNobyAieHogbm90IGluc3RhbGxlZDsgY2Fubm90IHRlc3QgeHogY29tcHJlc3Np
-b24uIgo+IC0gICBleGl0IDk5Cj4gKyAgIGV4aXQgNzcKPiAgZmkKPgo+ICB2PSQoZWNobyBoZWxs
-byB8ICIke2dydWJzaGVsbH0iIC0tbWtyZXNjdWUtYXJnPS0tY29tcHJlc3M9eHopCj4gZGlmZiAt
-LWdpdCBhL3Rlc3RzL3pmc190ZXN0LmluIGIvdGVzdHMvemZzX3Rlc3QuaW4KPiBpbmRleCAwZDBh
-NTdmN2QwLi5jOGJiNzkzN2ZlIDEwMDY0NAo+IC0tLSBhL3Rlc3RzL3pmc190ZXN0LmluCj4gKysr
-IGIvdGVzdHMvemZzX3Rlc3QuaW4KPiBAQCAtMTIsNyArMTIsNyBAQCBmaQo+Cj4gIGlmICEgd2hp
-Y2ggenBvb2wgPi9kZXYvbnVsbCAyPiYxOyB0aGVuCj4gICAgIGVjaG8gInpwb29sIG5vdCBpbnN0
-YWxsZWQ7IGNhbm5vdCB0ZXN0IHpmcy4iCj4gLSAgIGV4aXQgOTkKPiArICAgZXhpdCA3Nwo+ICBm
-aQo+Cj4gICJAYnVpbGRkaXJAL2dydWItZnMtdGVzdGVyIiB6ZnMKPiAtLQo+IDIuNDguMQo+Cj4K
-PiBfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwo+IEdydWIt
-ZGV2ZWwgbWFpbGluZyBsaXN0Cj4gR3J1Yi1kZXZlbEBnbnUub3JnCj4gaHR0cHM6Ly9saXN0cy5n
-bnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAoKX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1k
-ZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWIt
-ZGV2ZWwK
+--===============0315696660387080051==
+Content-Type: multipart/alternative; boundary="0000000000000c36d006372ea909"
+
+--0000000000000c36d006372ea909
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+> Containers bring the ability to have ready-to-use environments and in
+> this case a complete Fedora container file is described containing
+> all required packages for building and testing grub2.
+
+
+> Once users manually build it, they can run the container jump into a
+> setup ready for development. On the other hand, if users
+> prefer to use bare metal instead of a containerized environment, it is
+> still useful to have a file explicitly indicating the required packages.
+
+
+This is a good idea, seems helpful to people who distribute / package GRUB
+or want to help contribute.
+
+I tested it out quickly and it worked for me.
+
+Reviewed-by: Andrew Hamilton <adhamilt@gmail.com>
+
+Thanks,
+Andrew
+
+
+On Mon, Jun 9, 2025 at 2:22=E2=80=AFPM Leo Sandoval via Grub-devel <
+grub-devel@gnu.org> wrote:
+
+> Containers bring the ability to have ready-to-use environments and in
+> this case a complete Fedora container file is described containing
+> all required packages for building and testing grub2.
+>
+> Once users manually build it, they can run the container jump into a
+> setup ready for development. On the other hand, if users
+> prefer to use bare metal instead of a containerized environment, it is
+> still useful to have a file explicitly indicating the required packages.
+> ---
+>  container/Containerfile | 54 +++++++++++++++++++++++++++++++++++++++++
+>  container/README        | 14 +++++++++++
+>  2 files changed, 68 insertions(+)
+>  create mode 100644 container/Containerfile
+>  create mode 100644 container/README
+>
+> diff --git a/container/Containerfile b/container/Containerfile
+> new file mode 100644
+> index 0000000000..dd066a2ce1
+> --- /dev/null
+> +++ b/container/Containerfile
+> @@ -0,0 +1,54 @@
+> +FROM registry.fedoraproject.org/fedora
+> +
+> +# Install required packages
+> +RUN dnf update -y && \
+> +    dnf install -y \
+> +        attr \
+> +        autoconf \
+> +        automake \
+> +        autopoint \
+> +        bison \
+> +        btrfs-progs \
+> +        cpio \
+> +        cryptsetup \
+> +        dosfstools \
+> +        e2fsprogs \
+> +        edk2-ovmf \
+> +        edk2-ovmf-ia32 \
+> +        erofs-utils \
+> +        exfatprogs \
+> +        f2fs-tools \
+> +        flex \
+> +        gawk \
+> +        gettext \
+> +        genromfs \
+> +        git \
+> +        hfsplus-tools \
+> +        jfsutils \
+> +        libtool \
+> +        lzop \
+> +        make \
+> +        mtools \
+> +        nilfs-utils \
+> +        ntfsprogs \
+> +        parted \
+> +        patch \
+> +        pkg-config \
+> +        python3 \
+> +        qemu-system-x86 \
+> +        squashfs-tools \
+> +        swtpm-tools \
+> +        tpm2-tools \
+> +        udftools \
+> +        unifont \
+> +        unifont-fonts \
+> +        which \
+> +        words \
+> +        xfsprogs \
+> +        xorriso \
+> +        zfs-fuse
+> +
+> +# clone tip of grub repository
+> +RUN git clone --depth 1 https://https.git.savannah.gnu.org/git/grub.git
+> /grub
+> +
+> +WORKDIR /grub
+> \ No newline at end of file
+> diff --git a/container/README b/container/README
+> new file mode 100644
+> index 0000000000..788992abb9
+> --- /dev/null
+> +++ b/container/README
+> @@ -0,0 +1,14 @@
+> +install `podman` on your favorite distro then build it with
+> +
+> +$ podman build --tag grub .
+> +
+> +once built, you can run/launch it
+> +
+> +$ podman run -it grub
+> +
+> +and execute the standard build/test commands inside it
+> +
+> +# ./bootstrap
+> +# ./configure
+> +# ./make
+> +# ./make check
+> \ No newline at end of file
+> --
+> 2.48.1
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--0000000000000c36d006372ea909
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><blockquote class=3D"gmail_quote" style=3D"margin:0px =
+0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">Cont=
+ainers bring the ability to have ready-to-use environments and in<br>this c=
+ase a complete Fedora container file is described containing<br>all require=
+d packages for building and testing grub2.</blockquote><blockquote class=3D=
+"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(2=
+04,204,204);padding-left:1ex"><br></blockquote><blockquote class=3D"gmail_q=
+uote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,2=
+04);padding-left:1ex">Once users manually build it, they can run the contai=
+ner jump into a<br>setup ready for development. On the other hand, if users=
+<br>prefer to use bare metal instead of a containerized environment, it is<=
+br>still useful to have a file explicitly indicating the required packages.=
+</blockquote><br>This is a good idea, seems helpful to people who distribut=
+e / package GRUB or want to help contribute.<br><br>I tested it out quickly=
+ and it worked for me.<br><br>Reviewed-by: Andrew Hamilton &lt;<a href=3D"m=
+ailto:adhamilt@gmail.com">adhamilt@gmail.com</a>&gt;<br><br>Thanks,<br>Andr=
+ew</div><br><br><div class=3D"gmail_quote gmail_quote_container"><div dir=
+=3D"ltr" class=3D"gmail_attr">On Mon, Jun 9, 2025 at 2:22=E2=80=AFPM Leo Sa=
+ndoval via Grub-devel &lt;<a href=3D"mailto:grub-devel@gnu.org">grub-devel@=
+gnu.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"=
+margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-lef=
+t:1ex">Containers bring the ability to have ready-to-use environments and i=
+n<br>
+this case a complete Fedora container file is described containing<br>
+all required packages for building and testing grub2.<br>
+<br>
+Once users manually build it, they can run the container jump into a<br>
+setup ready for development. On the other hand, if users<br>
+prefer to use bare metal instead of a containerized environment, it is<br>
+still useful to have a file explicitly indicating the required packages.<br=
+>
+---<br>
+=C2=A0container/Containerfile | 54 ++++++++++++++++++++++++++++++++++++++++=
++<br>
+=C2=A0container/README=C2=A0 =C2=A0 =C2=A0 =C2=A0 | 14 +++++++++++<br>
+=C2=A02 files changed, 68 insertions(+)<br>
+=C2=A0create mode 100644 container/Containerfile<br>
+=C2=A0create mode 100644 container/README<br>
+<br>
+diff --git a/container/Containerfile b/container/Containerfile<br>
+new file mode 100644<br>
+index 0000000000..dd066a2ce1<br>
+--- /dev/null<br>
++++ b/container/Containerfile<br>
+@@ -0,0 +1,54 @@<br>
++FROM <a href=3D"http://registry.fedoraproject.org/fedora" rel=3D"noreferre=
+r" target=3D"_blank">registry.fedoraproject.org/fedora</a><br>
++<br>
++# Install required packages<br>
++RUN dnf update -y &amp;&amp; \<br>
++=C2=A0 =C2=A0 dnf install -y \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 attr \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 autoconf \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 automake \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 autopoint \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 bison \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 btrfs-progs \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 cpio \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 cryptsetup \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 dosfstools \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 e2fsprogs \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 edk2-ovmf \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 edk2-ovmf-ia32 \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 erofs-utils \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 exfatprogs \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 f2fs-tools \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 flex \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 gawk \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 gettext \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 genromfs \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 git \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 hfsplus-tools \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 jfsutils \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 libtool \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 lzop \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 make \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 mtools \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 nilfs-utils \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 ntfsprogs \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 parted \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 patch \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 pkg-config \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 python3 \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 qemu-system-x86 \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 squashfs-tools \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 swtpm-tools \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 tpm2-tools \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 udftools \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 unifont \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 unifont-fonts \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 which \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 words \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 xfsprogs \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 xorriso \<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 zfs-fuse<br>
++<br>
++# clone tip of grub repository<br>
++RUN git clone --depth 1 <a href=3D"https://https.git.savannah.gnu.org/git/=
+grub.git" rel=3D"noreferrer" target=3D"_blank">https://https.git.savannah.g=
+nu.org/git/grub.git</a> /grub<br>
++<br>
++WORKDIR /grub<br>
+\ No newline at end of file<br>
+diff --git a/container/README b/container/README<br>
+new file mode 100644<br>
+index 0000000000..788992abb9<br>
+--- /dev/null<br>
++++ b/container/README<br>
+@@ -0,0 +1,14 @@<br>
++install `podman` on your favorite distro then build it with<br>
++<br>
++$ podman build --tag grub .<br>
++<br>
++once built, you can run/launch it<br>
++<br>
++$ podman run -it grub<br>
++<br>
++and execute the standard build/test commands inside it<br>
++<br>
++# ./bootstrap<br>
++# ./configure<br>
++# ./make<br>
++# ./make check<br>
+\ No newline at end of file<br>
+-- <br>
+2.48.1<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div>
+
+--0000000000000c36d006372ea909--
+
+
+--===============0315696660387080051==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============0315696660387080051==--
+
