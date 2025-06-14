@@ -4,75 +4,83 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 55713C71135
-	for <grub-devel@archiver.kernel.org>; Sat, 14 Jun 2025 09:39:15 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id C6E5BC7114A
+	for <grub-devel@archiver.kernel.org>; Sat, 14 Jun 2025 17:29:01 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uQNLi-0006ra-Ny; Sat, 14 Jun 2025 05:38:54 -0400
+	id 1uQUg8-0008KU-6W; Sat, 14 Jun 2025 13:28:28 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uQNLh-0006rR-Oj
- for grub-devel@gnu.org; Sat, 14 Jun 2025 05:38:53 -0400
-Received: from mail-lj1-x234.google.com ([2a00:1450:4864:20::234])
+ (Exim 4.90_1) (envelope-from <collin.funk1@gmail.com>)
+ id 1uQUg7-0008KH-1M
+ for grub-devel@gnu.org; Sat, 14 Jun 2025 13:28:27 -0400
+Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uQNLf-0006AC-Ki
- for grub-devel@gnu.org; Sat, 14 Jun 2025 05:38:53 -0400
-Received: by mail-lj1-x234.google.com with SMTP id
- 38308e7fff4ca-32b43cce9efso10639021fa.3
- for <grub-devel@gnu.org>; Sat, 14 Jun 2025 02:38:50 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <collin.funk1@gmail.com>)
+ id 1uQUg4-0003XS-9E
+ for grub-devel@gnu.org; Sat, 14 Jun 2025 13:28:26 -0400
+Received: by mail-pl1-x633.google.com with SMTP id
+ d9443c01a7336-236470b2dceso27614555ad.0
+ for <grub-devel@gnu.org>; Sat, 14 Jun 2025 10:28:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1749893928; x=1750498728; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=1zCtYx3grrX17HVV+/XaZys5oQrd3LFYg+FLkhGpNps=;
- b=jT5XrKudP8SAcJtIFzl+NIpE2hASe9b5dEFRFlzRIPtX/i3AVyvPpsNENc7MsKwpbR
- 6MfovEUNm2bjDT97umUisKVTBuMpT/TYNlaDacidaC/u7ErfJ8aYOaffHKySLJuxv5Jl
- NbcWVH44N1IQ19sDMH0Ywdwt2eja8r1WfWPBP4n2oBdmSNHAz6Q7Y9Iq6JSaz6kV0oMM
- 7KEteciS/lDAVRFkyvyVano6Gc0hHVe0rOxSP4rX03O1M4ixo2x9tqlbG2q/FP1B3RHh
- Fqs+eV17wmlnNjbWmhj4pqQPKDJVPPwA+G6RR4ptFXZZeMcgBk/Bl/XDesXHH2qfm/JM
- kvBg==
+ d=gmail.com; s=20230601; t=1749922102; x=1750526902; darn=gnu.org;
+ h=mime-version:user-agent:message-id:date:references:in-reply-to
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=CZpwk2MIbCvSsR6eGbsQi1FW4wxxh9/nZ4h7jHUiFC0=;
+ b=QDFLjiSrEDUs5rnSY3aXUmjulKOwk+pA8829v80xRBODlgtcOfuwOSde22sXRTguft
+ zv7gSk8kpCKjp0jywgBKXOvKsA5ZZYC7DFu1CEOCF5Q7KqRPr2XGmPDAKxU7bO7gUzm2
+ 1oeQWtH8aZRDMS03qVdlI6upaZaOgXp43LkrR9rqTShNunaHUVjoKt3BVmkqZNicC19e
+ 02fCVnu1e9JOx6DHQMBEgQqOTXMRvXsjnZdyckbLsKGENawiKDl23R7JxXgyZJb+svFD
+ nRbdFD6d2ur/Cyh6ezv+HEzRq+1IatZ4tZNR/V0dyKb5cl8zvZpDMouEd33ND4HSJeGR
+ 9BPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1749893928; x=1750498728;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=1zCtYx3grrX17HVV+/XaZys5oQrd3LFYg+FLkhGpNps=;
- b=KbXslMWerCBXQq+g6YZLoSb3GYBzdyUHmllWEM6hNCKbgF/aHQbmdrObrscmrvWPJ0
- bqZCI1Lw+klTHtip8CjyzZXmMMuXTK5XRvJ77kVX4YpFK7uiulj9irYFZHodI0F1+8xY
- EHkfuQgcOzC0+OMn/XNgna/t+UL2u0biWVy/509+di69u4ZWJJR0XSPo9RyBHUtnky59
- Lebb33pfH6YdMh2bNY2UcN6RAPgFrxmyf3EK591vteUqbKV7ZchD9qYiLqBcyAXLNFfI
- 3HSuiVg3WPfnZTBS1CD8NywYC+JNJ0MoRgiCbS4PkqVo/s0/9wHJIcm3EtZaDf3+TIiN
- wkIA==
-X-Gm-Message-State: AOJu0Yx1OTpr0wc+ob7kGCA/x2Fbl+UWWCNbh0nNPZO+P2xKMfRHb6I5
- PcxQz7MHPcaoHhAGSIHx9G4W5uwkn1s/MJyGeqFg/HMjhc/yvvSL7opTtqM6Dg1JMJ3ksnR4t3n
- nuMbB7lg6VmjUqw3FGT9R4NjgIyXBEUhH78k4
-X-Gm-Gg: ASbGncsr/3/mSfbgvVbfNoFMKKZUqyxEODOtr2amZ/HiOpsbXYOOILhRms6ffbS0yPY
- FOrTCYiWBbO2TqqrcwFYV7pWa4wjsR24hLY5OhimBgYg2weW8qIUMutHS4jo/0ag7i2o4w1N+SV
- YDo10+5GdHIwvk3dWNmN96Rk/CsCuGKAqXyOCZ33JwzAGfV6CHQ7uoB8Q=
-X-Google-Smtp-Source: AGHT+IGB1eKbUW1BjD8ohPrV3HZR7cReymfRzEE4x23Is113NhGyb/5O/RwUzfZmFe6ZR2VexI8Ugqme/AUMrzLsfdw=
-X-Received: by 2002:a2e:a70f:0:b0:32a:8c95:d841 with SMTP id
- 38308e7fff4ca-32b4a301585mr3247311fa.14.1749893928022; Sat, 14 Jun 2025
- 02:38:48 -0700 (PDT)
+ d=1e100.net; s=20230601; t=1749922102; x=1750526902;
+ h=mime-version:user-agent:message-id:date:references:in-reply-to
+ :subject:cc:to:from:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=CZpwk2MIbCvSsR6eGbsQi1FW4wxxh9/nZ4h7jHUiFC0=;
+ b=XBLEV6bkHQR/0PnhHiScxJjXrcfm4yS1CXMMqansNncNU2bTlKZ1RsBTiFv0649Nvx
+ WNWvOB7MfUHSwqCBDV7daqfeaOWKBK5Qk6qBGmjazZVl7DT7pE15C4I7UXz6WC14sF9m
+ 54hP7EIqFOEBWyoD1tCYNpc+J766/hAM+ziqAF+q7KQc5nAhHaV3D5BuC2kR4duAfgld
+ Sl1imyQvH6S5fA5jFslLdMUADYdlRdViuaD8VKkASGHoJApSvkskie3SoHDSeZvJMgB8
+ Y2wC3syugnLOE6Ab4nzKWzOZJkbzZas9Ygd0A/5+R6qA2si5KWahI/EEvw/UhjsclP5J
+ PwPg==
+X-Gm-Message-State: AOJu0Yw/yJTleU1xrTqBQB1e9p505rly47BOcd4no00XS43wcAjyp5k6
+ dEpoGJ/VkAD+d+xtks7nlAh6fOx0dj+r17JHIUfCA2zYd2prUWgaNpVzpZhnkQ==
+X-Gm-Gg: ASbGnct+zMByUSgRtuSJvFWX2/moAw9zRXHZqOrSYYjM0ghlZfV48VYlLVHdUrStuZ2
+ KyMvUG9xROhKkDlBnIlgtB4aLXDzYLaXkIs/7aLN5UOwV6+g7Sws9Y1T4XsNkHFJ2WIwqGcjHn2
+ LDNlgby64yRzdZvfnY211UskghvdFu29C4qCa5Ad3f8bFqdHILF6zcPOkeaw1jf11UsJ/9IhTLg
+ nbUai6zZHtfNLYZnvd+gjZHDgTsze5DhveDoBDvuqEwkyaZFnqG2a9+ME+8cZvdBmONdjLdHJAX
+ 47aSD44KD+9gef2pIqVOT+CPj+yKFXDK9cBftzjNXw==
+X-Google-Smtp-Source: AGHT+IHwfILWYhLeDfEbqPQEGoOE6QvMtCJrih856s2b5yFs0RDok0D3QarP8Tb1lSJdgkK6PQPP8Q==
+X-Received: by 2002:a17:902:ce07:b0:234:9375:e081 with SMTP id
+ d9443c01a7336-2366b3c3d7amr50896595ad.42.1749922102413; 
+ Sat, 14 Jun 2025 10:28:22 -0700 (PDT)
+Received: from fedora ([2601:646:8081:3770::f55])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2365d88bf0esm32648225ad.31.2025.06.14.10.28.21
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 14 Jun 2025 10:28:22 -0700 (PDT)
+From: Collin Funk <collin.funk1@gmail.com>
+To: Alec Brown via Grub-devel <grub-devel@gnu.org>
+Cc: Alec Brown <alec.r.brown@oracle.com>,  daniel.kiper@oracle.com
+Subject: Re: [PATCH 0/2] Fix resource leaks in gnulib
+In-Reply-To: <20250610151945.2533808-1-alec.r.brown@oracle.com>
+References: <20250610151945.2533808-1-alec.r.brown@oracle.com>
+Date: Sat, 14 Jun 2025 10:28:21 -0700
+Message-ID: <87y0tui66i.fsf@gmail.com>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 MIME-Version: 1.0
-References: <20250609192047.2323257-1-lsandova@redhat.com>
-In-Reply-To: <20250609192047.2323257-1-lsandova@redhat.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Sat, 14 Jun 2025 12:38:38 +0300
-X-Gm-Features: AX0GCFstFX4Jj-e4gBbAtXyKvbEIHONFfNfXof1FWdRMde0YrEXhcjSnkFGheoo
-Message-ID: <CAEaD8JNaUY88QfbQM2E8ozzn2fjpfBmDBY--tko5j6jTFia5HA@mail.gmail.com>
-Subject: Re: [PATCH] Create a Containerfile with required grub packages for
- development
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Leo Sandoval <lsandova@redhat.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::234;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x234.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
+ envelope-from=collin.funk1@gmail.com; helo=mail-pl1-x633.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -87,275 +95,21 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============5903902535532279328=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============5903902535532279328==
-Content-Type: multipart/alternative; boundary="000000000000f979a2063784edab"
-
---000000000000f979a2063784edab
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-I'm unsure about favouring one distro over the other on this.
-Another thing: it misses arm and riscv efis in its package list
-
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Le lun. 9 juin 2025, 22:22, Leo Sandoval via Grub-devel <grub-devel@gnu.org=
->
-a =C3=A9crit :
-
-> Containers bring the ability to have ready-to-use environments and in
-> this case a complete Fedora container file is described containing
-> all required packages for building and testing grub2.
->
-> Once users manually build it, they can run the container jump into a
-> setup ready for development. On the other hand, if users
-> prefer to use bare metal instead of a containerized environment, it is
-> still useful to have a file explicitly indicating the required packages.
-> ---
->  container/Containerfile | 54 +++++++++++++++++++++++++++++++++++++++++
->  container/README        | 14 +++++++++++
->  2 files changed, 68 insertions(+)
->  create mode 100644 container/Containerfile
->  create mode 100644 container/README
->
-> diff --git a/container/Containerfile b/container/Containerfile
-> new file mode 100644
-> index 0000000000..dd066a2ce1
-> --- /dev/null
-> +++ b/container/Containerfile
-> @@ -0,0 +1,54 @@
-> +FROM registry.fedoraproject.org/fedora
-> +
-> +# Install required packages
-> +RUN dnf update -y && \
-> +    dnf install -y \
-> +        attr \
-> +        autoconf \
-> +        automake \
-> +        autopoint \
-> +        bison \
-> +        btrfs-progs \
-> +        cpio \
-> +        cryptsetup \
-> +        dosfstools \
-> +        e2fsprogs \
-> +        edk2-ovmf \
-> +        edk2-ovmf-ia32 \
-> +        erofs-utils \
-> +        exfatprogs \
-> +        f2fs-tools \
-> +        flex \
-> +        gawk \
-> +        gettext \
-> +        genromfs \
-> +        git \
-> +        hfsplus-tools \
-> +        jfsutils \
-> +        libtool \
-> +        lzop \
-> +        make \
-> +        mtools \
-> +        nilfs-utils \
-> +        ntfsprogs \
-> +        parted \
-> +        patch \
-> +        pkg-config \
-> +        python3 \
-> +        qemu-system-x86 \
-> +        squashfs-tools \
-> +        swtpm-tools \
-> +        tpm2-tools \
-> +        udftools \
-> +        unifont \
-> +        unifont-fonts \
-> +        which \
-> +        words \
-> +        xfsprogs \
-> +        xorriso \
-> +        zfs-fuse
-> +
-> +# clone tip of grub repository
-> +RUN git clone --depth 1 https://https.git.savannah.gnu.org/git/grub.git
-> /grub
-> +
-> +WORKDIR /grub
-> \ No newline at end of file
-> diff --git a/container/README b/container/README
-> new file mode 100644
-> index 0000000000..788992abb9
-> --- /dev/null
-> +++ b/container/README
-> @@ -0,0 +1,14 @@
-> +install `podman` on your favorite distro then build it with
-> +
-> +$ podman build --tag grub .
-> +
-> +once built, you can run/launch it
-> +
-> +$ podman run -it grub
-> +
-> +and execute the standard build/test commands inside it
-> +
-> +# ./bootstrap
-> +# ./configure
-> +# ./make
-> +# ./make check
-> \ No newline at end of file
-> --
-> 2.48.1
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---000000000000f979a2063784edab
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div><div>I&#39;m unsure about favouring one distro over =
-the other on this.=C2=A0</div><div dir=3D"auto">Another thing: it misses ar=
-m and riscv efis in its package list</div><div><br></div><div data-smartmai=
-l=3D"gmail_signature">Regards<br>Vladimir &#39;phcoder&#39; Serbinenko<br><=
-/div><br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" =
-class=3D"gmail_attr">Le lun. 9 juin 2025, 22:22, Leo Sandoval via Grub-deve=
-l &lt;<a href=3D"mailto:grub-devel@gnu.org">grub-devel@gnu.org</a>&gt; a =
-=C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margi=
-n:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Containers bring =
-the ability to have ready-to-use environments and in<br>
-this case a complete Fedora container file is described containing<br>
-all required packages for building and testing grub2.<br>
-<br>
-Once users manually build it, they can run the container jump into a<br>
-setup ready for development. On the other hand, if users<br>
-prefer to use bare metal instead of a containerized environment, it is<br>
-still useful to have a file explicitly indicating the required packages.<br=
->
----<br>
-=C2=A0container/Containerfile | 54 ++++++++++++++++++++++++++++++++++++++++=
-+<br>
-=C2=A0container/README=C2=A0 =C2=A0 =C2=A0 =C2=A0 | 14 +++++++++++<br>
-=C2=A02 files changed, 68 insertions(+)<br>
-=C2=A0create mode 100644 container/Containerfile<br>
-=C2=A0create mode 100644 container/README<br>
-<br>
-diff --git a/container/Containerfile b/container/Containerfile<br>
-new file mode 100644<br>
-index 0000000000..dd066a2ce1<br>
---- /dev/null<br>
-+++ b/container/Containerfile<br>
-@@ -0,0 +1,54 @@<br>
-+FROM <a href=3D"http://registry.fedoraproject.org/fedora" rel=3D"noreferre=
-r noreferrer" target=3D"_blank">registry.fedoraproject.org/fedora</a><br>
-+<br>
-+# Install required packages<br>
-+RUN dnf update -y &amp;&amp; \<br>
-+=C2=A0 =C2=A0 dnf install -y \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 attr \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 autoconf \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 automake \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 autopoint \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 bison \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 btrfs-progs \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 cpio \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 cryptsetup \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 dosfstools \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 e2fsprogs \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 edk2-ovmf \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 edk2-ovmf-ia32 \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 erofs-utils \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 exfatprogs \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 f2fs-tools \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 flex \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 gawk \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 gettext \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 genromfs \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 git \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 hfsplus-tools \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 jfsutils \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 libtool \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 lzop \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 make \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 mtools \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 nilfs-utils \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 ntfsprogs \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 parted \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 patch \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 pkg-config \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 python3 \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 qemu-system-x86 \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 squashfs-tools \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 swtpm-tools \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 tpm2-tools \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 udftools \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 unifont \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 unifont-fonts \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 which \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 words \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 xfsprogs \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 xorriso \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 zfs-fuse<br>
-+<br>
-+# clone tip of grub repository<br>
-+RUN git clone --depth 1 <a href=3D"https://https.git.savannah.gnu.org/git/=
-grub.git" rel=3D"noreferrer noreferrer" target=3D"_blank">https://https.git=
-.savannah.gnu.org/git/grub.git</a> /grub<br>
-+<br>
-+WORKDIR /grub<br>
-\ No newline at end of file<br>
-diff --git a/container/README b/container/README<br>
-new file mode 100644<br>
-index 0000000000..788992abb9<br>
---- /dev/null<br>
-+++ b/container/README<br>
-@@ -0,0 +1,14 @@<br>
-+install `podman` on your favorite distro then build it with<br>
-+<br>
-+$ podman build --tag grub .<br>
-+<br>
-+once built, you can run/launch it<br>
-+<br>
-+$ podman run -it grub<br>
-+<br>
-+and execute the standard build/test commands inside it<br>
-+<br>
-+# ./bootstrap<br>
-+# ./configure<br>
-+# ./make<br>
-+# ./make check<br>
-\ No newline at end of file<br>
--- <br>
-2.48.1<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div></div></div>
-
---000000000000f979a2063784edab--
-
-
---===============5903902535532279328==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============5903902535532279328==--
-
+SGkgQWxlYywKCkFsZWMgQnJvd24gdmlhIEdydWItZGV2ZWwgPGdydWItZGV2ZWxAZ251Lm9yZz4g
+d3JpdGVzOgoKPiBDb3Zlcml0eSBmb3VuZCBhIGNvdXBsZSByZXNvdXJjZSBsZWFrcyBpbiBnbnVs
+aWIgY29kZSB0aGF0IHRoZSBHUlVCIGlzIHVzaW5nLgo+IFRoZXNlIGZpeGVzIGhhdmUgYmVlbiBt
+YWRlIGluIHRoZSBsYXRlc3QgdmVyc2lvbiBvZiBnbnVsaWIgYW5kIEkndmUgYmFja3BvcnRlZAo+
+IHRoZXNlIGNoYW5nZXMgdG8gbWFpbnRhaW4gY29uc2lzdGVuY3kuCgpUaGFua3MgZm9yIGZpeGlu
+ZyB0aGVzZSBpbiBHbnVsaWIuCgpUaGVyZSB3YXMgYSBsZWZ0IHNoaWZ0IG92ZXJmbG93IGNvcGll
+ZCBmcm9tIEJpbnV0aWxzIHRoYXQgd2FzIGZpeGVkCnRoZXJlIHllYXJzIGFnby4gSSBzZW50IGEg
+cGF0Y2ggYSB3aGlsZSBhZ28gdGhhdCBnb3QgbG9zdCBpbiB0aGUgbm9pc2UKWzFdLiBGaWd1cmVk
+IHlvdSBtYXkgd2FudCB0byByZXZpZXcgaXQgc2luY2UgaXQgaXMgc2ltcGxlLgoKQ29sbGluCgpb
+MV0gaHR0cHM6Ly9saXN0cy5ub25nbnUub3JnL2FyY2hpdmUvaHRtbC9ncnViLWRldmVsLzIwMjUt
+MDUvbXNnMDAwMjcuaHRtbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBz
+Oi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
