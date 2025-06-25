@@ -4,74 +4,74 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 16961C77B7C
-	for <grub-devel@archiver.kernel.org>; Wed, 25 Jun 2025 06:43:44 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id DFCF8C77B7C
+	for <grub-devel@archiver.kernel.org>; Wed, 25 Jun 2025 06:44:34 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uUJqS-0007Sm-8C; Wed, 25 Jun 2025 02:42:56 -0400
+	id 1uUJqQ-0007SA-GZ; Wed, 25 Jun 2025 02:42:54 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <frediano.ziglio@cloud.com>)
- id 1uUJqI-0007Q2-Ka
- for grub-devel@gnu.org; Wed, 25 Jun 2025 02:42:46 -0400
-Received: from mail-ej1-x62c.google.com ([2a00:1450:4864:20::62c])
+ id 1uUJqM-0007Qa-53
+ for grub-devel@gnu.org; Wed, 25 Jun 2025 02:42:51 -0400
+Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <frediano.ziglio@cloud.com>)
- id 1uUJqC-0007OG-BN
- for grub-devel@gnu.org; Wed, 25 Jun 2025 02:42:43 -0400
-Received: by mail-ej1-x62c.google.com with SMTP id
- a640c23a62f3a-addda47ebeaso252974366b.1
- for <grub-devel@gnu.org>; Tue, 24 Jun 2025 23:42:39 -0700 (PDT)
+ id 1uUJqD-0007Q4-EN
+ for grub-devel@gnu.org; Wed, 25 Jun 2025 02:42:49 -0400
+Received: by mail-ej1-x630.google.com with SMTP id
+ a640c23a62f3a-ad93ff9f714so225775066b.2
+ for <grub-devel@gnu.org>; Tue, 24 Jun 2025 23:42:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=cloud.com; s=cloud; t=1750833757; x=1751438557; darn=gnu.org;
+ d=cloud.com; s=cloud; t=1750833759; x=1751438559; darn=gnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=8ecNChOttPRLWrNWfywmKYneOMKsmBl8VoV8K7q88bo=;
- b=FwLAJ3a9o1f25acUs812Vr2yTAhTu84PLblMYHIdQbjRfxdfwrTwWrsU/er2L4o8Ju
- GYWKaVlswz5B0fX4NeU4SlDEStpjcC0gVUqUdGxYG3e3GYBwQyMVrAolv+Yn2GNASeiq
- lqNpQbj/D9c1Z3TlGJ6wbR4aWOJAP5of9wyGo=
+ bh=uW/8Rsodcgl8nOU62gpEQGUEK695sPLdoXe0VN/kR/8=;
+ b=YLa2J58pFTSe+FoMi9YbLdwGq3QUj6WdRxZUEGIVZUUmXquyE4lSJqNoiRxYJsNL1f
+ lraUNk1mqr/O6/b/850v2+9ObQYoKreIyKlktOqAjZVfgvKlhpRu7XDZmT6dn930pil8
+ PU5ZGxLMboWSU44Nf54MRkWa1sYJgF52io3As=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1750833757; x=1751438557;
+ d=1e100.net; s=20230601; t=1750833759; x=1751438559;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
- bh=8ecNChOttPRLWrNWfywmKYneOMKsmBl8VoV8K7q88bo=;
- b=tIzIKtilo0gBBH6BSF7qHVZhqkVnjKGvwF5yZOziGs+hrsSKnTarHJ7FSmiNneTJfh
- 5u4kL56be3KQugleCnEhyIk2Tzq2CLuLwfelbTPRFEfppZ8gS+Nsd3Yox+Gh4LhuV7lR
- bYCCpk1z4FwSIPjEc/3ph4YAtjzPdzU70qWvCcLje87KKTd2ZdGljev7NcVMWjsQMMB8
- x6CqB5tPZplUCdn+h2eNZS9wwZld84ZNpKdXFtuB2vuk1dmgvJSfGRcRkXdRusNuPFw7
- b4zo2h6vCPj2okLYomQlxo14blGqVmct+D7wkeLsptQIqeSTfhhnSiH1DUFqc2BIcHoW
- XYTQ==
-X-Gm-Message-State: AOJu0YxmIfbo1HF6c8CrKxW9MRIUGZO7JIc3RzeAnHXFNRjm+eDdP0Su
- LX8RZLAXF9rV4tcZ87D++7rqHkU41YdJchTlnbeoVYeQYrk5nFd0D1d8IqwmMsRVplNtmRr6e41
- aZZBf4A55eg==
-X-Gm-Gg: ASbGncs2KkPXUxIy1Yn1RNuXQlaGTYddjTZbC4mgpJBsDshgea+obqC8toXyRJwIuUo
- Dq1f5XY2WftmsjwbHMYAXRuOCXu3s9Mzc4CmYOnrwrL1MyT/hAuwjHzDI5i9t7bjqgwh4Q4XB+2
- WIt6nLeivalhkTCYN49T4p8WT1T8URE21WxGikcDZlm/Gs67GHeBHgNDCaCfcVnUlx3m6JHZhok
- Gu7jGdr9zt4t8yf66wN3G/roA25DDOkQqB664UqnLZSGbfHdLfgJm2X4nxuVx8MmoHQzpQEvjkK
- u/DbLSNrrWA8q3XhKcGZYacDiEe5tynDaMjRyIWJVgAEFw1DIT6aVYqEmEBHuptBj76b/pduQRO
- w8v5+U/pEI5CYOnGvKZoJKoPO9qCmUE4usd0R
-X-Google-Smtp-Source: AGHT+IGNJ0+DwF/hHNbwo4Zopn/Irpk7G3Y+1sDyoOccN9yRhszb27XoLy2SQvNJVOqW5RSMbE3zGQ==
-X-Received: by 2002:a17:907:d26:b0:ae0:a6cb:c10f with SMTP id
- a640c23a62f3a-ae0bea653d6mr213187266b.56.1750833756570; 
- Tue, 24 Jun 2025 23:42:36 -0700 (PDT)
+ bh=uW/8Rsodcgl8nOU62gpEQGUEK695sPLdoXe0VN/kR/8=;
+ b=N/taLQb0Yg0k7WuqtRlJqjodQpzCQFUg2JXua4JRATM90ey9QfXW+e3CJ7Rg/XGXbw
+ IEs9fLi8GG4Vn4aaR3I2ISwpHofQWVwg8fdAHJ6C5q46BmPi5qUrOzvAlyFE8sLkz6Pj
+ Ry9D/oJEP1v60HinE0YuHOfxSXfPBITHzPoSEnr3yZNqiB08hiW57uRVxIHa4XEmmGHQ
+ vpnGMAf9Qm7M9ehqhAQ3vv9d6DA/Se4xGCQQSPGfvO3I7aclBXHuUimkTs6DZFqIsnZM
+ Xv6Rgbs873a29aCm7n+/rnmhEU4YPmYM8nKVkirXn1FoZHUlX/ux/aRHc0OC0Zn+HnqN
+ esjQ==
+X-Gm-Message-State: AOJu0YyvY0fCzm681/Wyz/FwNlL2s9gaYFQko1m9MvVFsdvsDnniyNrd
+ xXQksYeR2+89o+CknoJJtmo3BkAY3n4pH8tQdZQVc9gFAKeLLs4+kRKRQ+bW5K+KPQfR39p9lEt
+ 9+h+07L4AwA==
+X-Gm-Gg: ASbGnct2s0Tei8UU/24EQX2vyWzT2zrODAh0CTRFQoEq7MGSTpScQB4bWNEIXH8YhXU
+ lxb0zkLDaw/zLStYnrmTWALoQOKhRFr2gXsAJhWS7gwybVzAHXDKpZpIDCmTkKH8I02BnHllTBC
+ t1FuKvhxGMIe+s3ACGa3Byt4iHTbOp3iRMe3FRJl7ylYvRObVXZQiFF9xC5pbP3Xm0fUJ1ynDEq
+ vMsOwBsie2cbW21IW0MKTzN/MvGWkwU7cYHtSLfjcr6KQxqML2/Fv2QVFZFWsdOO8+9LH6Y0bSn
+ h190FuKtIyfumdg3Y9pYvUOZEZmZSopXqICGOJBvuelgIIXJhrdSvjVcSQ7DxnW9i99qn4zdlhk
+ BNzBsKAHtIeiXPXnQXTUWsTt7FA==
+X-Google-Smtp-Source: AGHT+IF5C+O9NXBLqZRKWgWX8MLa/9z43i1ZXqTon02kCGs8zRKcJy44ZwhSjZxm9NL3KbnXsLyWvg==
+X-Received: by 2002:a17:906:7956:b0:ae0:b239:7fcc with SMTP id
+ a640c23a62f3a-ae0bea8113amr192363366b.58.1750833758946; 
+ Tue, 24 Jun 2025 23:42:38 -0700 (PDT)
 Received: from fziglio-xenia-fedora.eng.citrite.net ([185.25.67.249])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-ae0a1f704ecsm302430666b.97.2025.06.24.23.42.36
+ a640c23a62f3a-ae0a1f704ecsm302430666b.97.2025.06.24.23.42.38
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 24 Jun 2025 23:42:36 -0700 (PDT)
+ Tue, 24 Jun 2025 23:42:38 -0700 (PDT)
 To: grub-devel@gnu.org
-Subject: [PATCH v3 2/6] include/grub/charset.h: Update documentation
-Date: Wed, 25 Jun 2025 07:42:23 +0100
-Message-ID: <20250625064229.17960-2-frediano.ziglio@cloud.com>
+Subject: [PATCH v3 6/6] loader/efi/linux: Correctly terminate LoadOptions field
+Date: Wed, 25 Jun 2025 07:42:27 +0100
+Message-ID: <20250625064229.17960-6-frediano.ziglio@cloud.com>
 X-Mailer: git-send-email 2.49.0
 In-Reply-To: <20250625064229.17960-1-frediano.ziglio@cloud.com>
 References: <20250625064229.17960-1-frediano.ziglio@cloud.com>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::62c;
- envelope-from=frediano.ziglio@cloud.com; helo=mail-ej1-x62c.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::630;
+ envelope-from=frediano.ziglio@cloud.com; helo=mail-ej1-x630.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -99,25 +99,24 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-KGdydWJfc2l6ZV90KSAtMSBpcyBuZXZlciByZXR1cm5lZCwgdGhlIGZ1bmN0aW9uIGFsd2F5cyBy
-ZXR1cm4KYSBub3QgbmVnYXRpdmUgdmFsdWVzLiBUaGlzIGlzIGltcG9ydGFudCBmb3Igb3ZlcmZs
-b3dzIGNvbnNpZGVyYXRpb25zLgoKU2lnbmVkLW9mZi1ieTogRnJlZGlhbm8gWmlnbGlvIDxmcmVk
-aWFuby56aWdsaW9AY2xvdWQuY29tPgotLS0KIGluY2x1ZGUvZ3J1Yi9jaGFyc2V0LmggfCAzICsr
-LQogMSBmaWxlIGNoYW5nZWQsIDIgaW5zZXJ0aW9ucygrKSwgMSBkZWxldGlvbigtKQoKZGlmZiAt
-LWdpdCBhL2luY2x1ZGUvZ3J1Yi9jaGFyc2V0LmggYi9pbmNsdWRlL2dydWIvY2hhcnNldC5oCmlu
-ZGV4IDMxYTNiNTJkZC4uZGY3OWFhZTUzIDEwMDY0NAotLS0gYS9pbmNsdWRlL2dydWIvY2hhcnNl
-dC5oCisrKyBiL2luY2x1ZGUvZ3J1Yi9jaGFyc2V0LmgKQEAgLTExNyw3ICsxMTcsOCBAQCBncnVi
-X3V0ZjhfcHJvY2VzcyAoZ3J1Yl91aW50OF90IGMsIGdydWJfdWludDMyX3QgKmNvZGUsIGludCAq
-Y291bnQpCiAvKiBDb252ZXJ0IGEgKHBvc3NpYmx5IG51bGwtdGVybWluYXRlZCkgVVRGLTggc3Ry
-aW5nIG9mIGF0IG1vc3QgU1JDU0laRQogICAgYnl0ZXMgKGlmIFNSQ1NJWkUgaXMgLTEsIGl0IGlz
-IGlnbm9yZWQpIGluIGxlbmd0aCB0byBhIFVURi0xNiBzdHJpbmcuCiAgICBSZXR1cm4gdGhlIG51
-bWJlciBvZiBjaGFyYWN0ZXJzIGNvbnZlcnRlZC4gREVTVCBtdXN0IGJlIGFibGUgdG8gaG9sZAot
-ICAgYXQgbGVhc3QgREVTVFNJWkUgY2hhcmFjdGVycy4gSWYgYW4gaW52YWxpZCBzZXF1ZW5jZSBp
-cyBmb3VuZCwgcmV0dXJuIC0xLgorICAgYXQgbGVhc3QgREVTVFNJWkUgY2hhcmFjdGVycy4gSWYg
-YW4gaW52YWxpZCBzZXF1ZW5jZSBpcyBmb3VuZCwgaXQgaXMKKyAgIHJlcGxhY2VkIGJ5IGEgcXVl
-c3Rpb24gbWFyayAoJz8nKS4KICAgIElmIFNSQ0VORCBpcyBub3QgTlVMTCwgdGhlbiAqU1JDRU5E
-IGlzIHNldCB0byB0aGUgbmV4dCBieXRlIGFmdGVyIHRoZQogICAgbGFzdCBieXRlIHVzZWQgaW4g
-U1JDLiAgKi8KIHN0YXRpYyBpbmxpbmUgZ3J1Yl9zaXplX3QKLS0gCjIuNDkuMAoKCl9fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGlu
-ZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9s
-aXN0aW5mby9ncnViLWRldmVsCg==
+SWYgYSBzaW1wbGUgc3RyaW5nIGZvciBhcmd1bWVudHMgYXJlIHBhc3NlZCBpdCBzaG91bGQgYmUg
+TlVMCnRlcm1pbmF0ZWQuIFRoaXMgaXMgdHJ1ZSBmb3Igb3RoZXIgY29kZSBidXQgbm90IGZvciAi
+bGludXgiCmNvbW1hbmQuCgpTaWduZWQtb2ZmLWJ5OiBGcmVkaWFubyBaaWdsaW8gPGZyZWRpYW5v
+LnppZ2xpb0BjbG91ZC5jb20+Ci0tLQpDaGFuZ2VzIHNpbmNlIHYxCi0gcmVtb3ZlIHVzZWxlc3Mg
+YXNzaWdubWVudC4KCkNoYW5nZXMgc2luY2UgdjIKLSBzcGxpdCBjaGFuZ2VzOwotIGNvcnJlY3Qg
+c3BhY2luZy4KLS0tCiBncnViLWNvcmUvbG9hZGVyL2VmaS9saW51eC5jIHwgMiArKwogMSBmaWxl
+IGNoYW5nZWQsIDIgaW5zZXJ0aW9ucygrKQoKZGlmZiAtLWdpdCBhL2dydWItY29yZS9sb2FkZXIv
+ZWZpL2xpbnV4LmMgYi9ncnViLWNvcmUvbG9hZGVyL2VmaS9saW51eC5jCmluZGV4IDlkZjQ5MTUw
+ZS4uZTUzNTkzNDA4IDEwMDY0NAotLS0gYS9ncnViLWNvcmUvbG9hZGVyL2VmaS9saW51eC5jCisr
+KyBiL2dydWItY29yZS9sb2FkZXIvZWZpL2xpbnV4LmMKQEAgLTIzMSw2ICsyMzEsOCBAQCBncnVi
+X2FyY2hfZWZpX2xpbnV4X2Jvb3RfaW1hZ2UgKGdydWJfYWRkcl90IGFkZHIsIGdydWJfc2l6ZV90
+IHNpemUsIGNoYXIgKmFyZ3MpCiAKICAgbGVuID0gZ3J1Yl91dGY4X3RvX3V0ZjE2IChsb2FkZWRf
+aW1hZ2UtPmxvYWRfb3B0aW9ucywgbGVuLAogCQkJICAgIChncnViX3VpbnQ4X3QgKikgYXJncywg
+KGdydWJfc2l6ZV90KSAtMSwgTlVMTCk7CisgIC8qIE5VTCB0ZXJtaW5hdGUgKi8KKyAgKChncnVi
+X2VmaV9jaGFyMTZfdCAqKSBsb2FkZWRfaW1hZ2UtPmxvYWRfb3B0aW9ucylbbGVuKytdID0gMDsK
+ICAgbG9hZGVkX2ltYWdlLT5sb2FkX29wdGlvbnNfc2l6ZSA9IGxlbiAqIHNpemVvZiAoZ3J1Yl9l
+ZmlfY2hhcjE2X3QpOwogCiAgIGdydWJfZHByaW50ZiAoImxpbnV4IiwgInN0YXJ0aW5nIGltYWdl
+ICVwXG4iLCBpbWFnZV9oYW5kbGUpOwotLSAKMi40OS4wCgoKX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1k
+ZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWIt
+ZGV2ZWwK
