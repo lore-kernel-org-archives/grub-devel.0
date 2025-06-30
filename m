@@ -4,86 +4,89 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 00D50C83038
-	for <grub-devel@archiver.kernel.org>; Mon, 30 Jun 2025 19:46:40 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id C0340C83030
+	for <grub-devel@archiver.kernel.org>; Mon, 30 Jun 2025 20:17:16 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uWKS2-00083A-3Z; Mon, 30 Jun 2025 15:46:02 -0400
+	id 1uWKve-0002vM-2G; Mon, 30 Jun 2025 16:16:38 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1uWKRu-00082e-W5
- for grub-devel@gnu.org; Mon, 30 Jun 2025 15:46:00 -0400
-Received: from mail-qk1-x72c.google.com ([2607:f8b0:4864:20::72c])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1uWKRr-0005ry-PR
- for grub-devel@gnu.org; Mon, 30 Jun 2025 15:45:54 -0400
-Received: by mail-qk1-x72c.google.com with SMTP id
- af79cd13be357-7d3efcb9bd6so480075085a.1
- for <grub-devel@gnu.org>; Mon, 30 Jun 2025 12:45:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20230601.gappssmtp.com; s=20230601; t=1751312749;
- x=1751917549; darn=gnu.org; 
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to;
- bh=xU6Kq8u4iVsQnIukx1BRCpQwoZ0zp0H5Z/cmbYsNSV0=;
- b=TILu3Ed/AlCAstctcNCCeHYM9XuCCu7DcKg39xpe+52oPJn87+UZif4ZjQUxIgRZO9
- P3gbLtcmIbSzEyB4isCptdg6nRVm3EsPI0NIjK+SsJ9KcRimCQixSafZZx3DtpIcgAm9
- oGAhD7nLSg1EUd397pG1c+FnKoJevQ8hyUEcAIeiTew3KAuOyxXSHihfXmt1/hBj8Rjd
- Oh5vZI9cuNjKqIiIu3/q0F4dPZl1GVdCT5+V7XzPsK39s8uE6pBxcWVeMhzpwJjINcwx
- b0eeYhRgccb23Bp5lsNkrJ+rItgT/C9vLQhr1FBU1oRwvr26izdxIXMhaZn1cvLhOzg9
- uKTA==
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1uWKvV-0002sN-Gs
+ for grub-devel@gnu.org; Mon, 30 Jun 2025 16:16:31 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1uWKvR-0001c1-45
+ for grub-devel@gnu.org; Mon, 30 Jun 2025 16:16:28 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1751314583;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=pWSEpErlslyR/I6JT6aWqN0YSY0BNflZC9+qi+h37Q8=;
+ b=EdNR056PuhmNuCBu5sTV+/M9+KcQnDf5DTlcWXpIKydFK/Fo0rtmFDhqaugK5KnI0E2eHT
+ 1qjvpY+HcgFEAzFXc7f6Cgx10FLPwzIxWbSWOP+6oTic2U5U+Xr/B/4xgRY6qX8vNv8paS
+ mRh2MOhqLU2Ya/QYMxWj3Q5rNBKMdT8=
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
+ [209.85.219.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-656-E-ogjm6wMheOyoILMSrVZQ-1; Mon, 30 Jun 2025 16:16:12 -0400
+X-MC-Unique: E-ogjm6wMheOyoILMSrVZQ-1
+X-Mimecast-MFC-AGG-ID: E-ogjm6wMheOyoILMSrVZQ_1751314572
+Received: by mail-qv1-f72.google.com with SMTP id
+ 6a1803df08f44-6facf4cf5e1so49447526d6.2
+ for <grub-devel@gnu.org>; Mon, 30 Jun 2025 13:16:12 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1751312749; x=1751917549;
- h=content-transfer-encoding:mime-version:reply-to:references
- :in-reply-to:message-id:subject:cc:to:from:date:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to;
- bh=xU6Kq8u4iVsQnIukx1BRCpQwoZ0zp0H5Z/cmbYsNSV0=;
- b=fXWqCNPFCXvkI5WUhmDoik2G9fGhrZId71KqLNjNWJNZhi3tpt1phaWxiExJsMKLKl
- xHwzEIOHua/JbAJ2jP3rXaH8+noTNpwpozssWZbccPkceyMWyhGbcWPbylkNaXqY+Fas
- d4Hfy2x2r38oX0ot8sJ6W0vqbp5pXffYZSQa0tTDDSCbYCI+BNHqkmph9BF2fvyHreqh
- Q1HqrHg9b9EznQ7KqmxQ9MNjZAn22mcIU1Oc8T5+5xj1wNY0Rlos1y1LgYFvC8E8OuFS
- w2SYX7jwr7VWXixsDfI9+wIlOfiLO7QBDgeNgSpLTSSI9lRCa3jzENLYDSYgZptvJcLa
- kagQ==
-X-Gm-Message-State: AOJu0YwwOoTaGfqxDmrghaP2oyl6pym02uw2ydFBAMgWUSVHd6G8UlKm
- cZtfP8emDSaC8KdDvqOslX9yOejQQSxI5czwLH7vGXM4VhqgN32USYUph5fjx+0AAVytYHnKYAg
- KfxI=
-X-Gm-Gg: ASbGncuvRsNjYVkAHMkfGWa9jsLSlBM/Ve7Wv6loA01fgQ+Qji1gtGL6bLIywehBuEW
- b2VTi8ApOEWcLK0WSC3MaoLx9e4okjxpRxoMdFdOh9BrxvdQBwidrzAxDelvU+1x6xmlLN/xTXL
- UzlB4AWZ01PZRQcQy4EgLzUCQd9ks4W5gEB/vrY0+Lxi0L3mwO6QrxJP5vfHC+xZLhtFy1DGuEo
- w2eUDGYcWJ314ESamqadGzvn4fgitxw7+Atf8LgNyCH0HgNl873HYBlkDj6AAuE7DHklO0RG+Fw
- Tqoz6AgJqQqe4w0dedz7P71eE3385SPA3NhpCO3FvSZEQ0mYjHLr8X1IJ5KVs6ffzCwP/LNqZPq
- hpvtCDQ==
-X-Google-Smtp-Source: AGHT+IHA47fvARu4doWPg9TmTUi5V+uXhSOmt2Q0RALYcQJA6SRoAFm2aTfZmZaolgLjqgFUKft+jg==
-X-Received: by 2002:a05:620a:4714:b0:7d4:151d:aebb with SMTP id
- af79cd13be357-7d443920ec1mr2092249985a.1.1751312748930; 
- Mon, 30 Jun 2025 12:45:48 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([199.58.83.12])
- by smtp.gmail.com with ESMTPSA id
- af79cd13be357-7d443201735sm652268085a.57.2025.06.30.12.45.47
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Jun 2025 12:45:48 -0700 (PDT)
-Date: Mon, 30 Jun 2025 14:45:33 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Leo Sandoval via Grub-devel <grub-devel@gnu.org>
-Cc: Leo Sandoval <lsandova@redhat.com>, Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCH v2] Create Containerfiles with required grub packages
- for development
-Message-ID: <20250630144533.33167057@crass-HP-ZBook-15-G2>
-In-Reply-To: <20250621000343.2843347-1-lsandova@redhat.com>
-References: <20250621000343.2843347-1-lsandova@redhat.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.41; x86_64-pc-linux-gnu)
+ d=1e100.net; s=20230601; t=1751314572; x=1751919372;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=pWSEpErlslyR/I6JT6aWqN0YSY0BNflZC9+qi+h37Q8=;
+ b=TEp/7RK5XhEwgakyrng8sSla+NuvWFRALqLO6p1+VFXG4L6rr5+vtnfGLXSkdz82+k
+ 6GxVGB+I+1EfRFbFUxXoxKGg/oT8aXaB+UAqx/3ta9NL8gm/zdGBKeV9w7tYWp1Fsg2N
+ xom6e9HcIjO7tXZ2lyphsXeLyMpGzsGokkcW6Bf5JXG3gkTkYjPwFEZQLwZ3nGV1FHqX
+ NfHQLCCKgl5Vlyuls1XPrfac0vSMbhymgEBj4PW4zDH0cVVYNtyITl7t3zO5BB3GDNTZ
+ IqLwjfmhYlbUlykmSvYZVAk9krgK7OCJfOR3Aj/cgfn0DGkSr10ozvKAXKFzhNC7sq9U
+ Mf3Q==
+X-Gm-Message-State: AOJu0YwjLqSlZzFAmqO4aSCIrI8XBGEtmUn2vtCtlH8/IcEqpLmDnjFA
+ fHUa2T35xfqHde4Z/HZM69ur3O9KH60yBiwGn3OrRkR58An9AsPjx2awTLHaHgxve6MecqyQKUG
+ 7zOIvKRxS0VGjJC2CaimhQWuxt9tf3i0oPCPldn2njrCkt0txnDsV4HeghgFo0A66SRay85CyvH
+ XnXslOEauP39depPPUzAFCYcu9g6bOtMuA3WI=
+X-Gm-Gg: ASbGncuzZXjCI+/EWxYKT8UNyDaue70NsEW1zP+7OR59VDqhbU1m4/mVirtXfVyv8Kn
+ RFd2E30R6bhMwIscV3U9JuCmGkq/4B1QO8gxRyPBR6dpoC5gvd0tiJvEfvA2QsTbHATRxuxCpCK
+ 0cwTae17YGEn0hjV/xi12jNJTngfwFhHS/xg==
+X-Received: by 2002:ad4:5c4b:0:b0:6fd:6e94:9dee with SMTP id
+ 6a1803df08f44-7001441b967mr158436246d6.41.1751314571525; 
+ Mon, 30 Jun 2025 13:16:11 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IEtmdj2D+O9Srdza04k/u+Sa8jB1047C0Xig330AXQ74aHU4LpCK0rYWZQSBHDvZ03UUK7rCpPYZp13/Fyif8k=
+X-Received: by 2002:ad4:5c4b:0:b0:6fd:6e94:9dee with SMTP id
+ 6a1803df08f44-7001441b967mr158435806d6.41.1751314570838; Mon, 30 Jun 2025
+ 13:16:10 -0700 (PDT)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72c;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72c.google.com
+References: <20250621000343.2843347-1-lsandova@redhat.com>
+ <20250630144533.33167057@crass-HP-ZBook-15-G2>
+In-Reply-To: <20250630144533.33167057@crass-HP-ZBook-15-G2>
+Date: Mon, 30 Jun 2025 14:15:59 -0600
+X-Gm-Features: Ac12FXyGBZG9gHxY7nKgE-6pUJebNVzOtHOamNsuUcOhqek-ELezpQ57Nvv0aIQ
+Message-ID: <CACF7NTgwSgJVuZHh5gX-PWbPXoq=6fSAWLwvTw8FU_zp8S8ztQ@mail.gmail.com>
+Subject: Re: [PATCH v2] Create Containerfiles with required grub packages for
+ development
+To: development@efficientek.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: oW_zJkH74ZdeCt9WMtMzHhVODo469pLe5wziLE48Lso_1751314572
+X-Mimecast-Originator: redhat.com
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=lsandova@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H5=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.237,
+ RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -97,176 +100,836 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Leo Sandoval via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Cc: Leo Sandoval <lsandova@redhat.com>,
+ Leo Sandoval via Grub-devel <grub-devel@gnu.org>,
+ Daniel Kiper <dkiper@net-space.pl>
+Content-Type: multipart/mixed; boundary="===============3602260193645291921=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gRnJpLCAyMCBKdW4gMjAyNSAxODowMzo0MSAtMDYwMApMZW8gU2FuZG92YWwgdmlhIEdydWIt
-ZGV2ZWwgPGdydWItZGV2ZWxAZ251Lm9yZz4gd3JvdGU6Cgo+IENvbnRhaW5lcnMgYnJpbmcgdGhl
-IGFiaWxpdHkgdG8gaGF2ZSByZWFkeS10by11c2UgZW52aXJvbm1lbnRzIGFuZCBpbgo+IHRoaXMg
-Y2FzZSBjb21wbGV0ZSBGZWRvcmEgYW5kIERlYmlhbiBjb250YWluZXIgZmlsZXMgYXJlIGRlc2Ny
-aWJlZAo+IGNvbnRhaW5pbmcgYWxsIHJlcXVpcmVkIHBhY2thZ2VzIGZvciBidWlsZGluZyBhbmQg
-dGVzdGluZyBncnViMi4KPiAKPiBPbmNlIHVzZXJzIG1hbnVhbGx5IGJ1aWxkIGl0LCB0aGV5IGNh
-biBydW4gdGhlIGRlc2lyZWQgY29udGFpbmVyLCBqdW1wCj4gaW50byBhIHNldHVwIHJlYWR5IGZv
-ciBkZXZlbG9wbWVudC4gT24gdGhlIG90aGVyIGhhbmQsIGlmIHVzZXJzCj4gcHJlZmVyIHRvIHVz
-ZSBiYXJlIG1ldGFsIGluc3RlYWQgb2YgYSBjb250YWluZXJpemVkIGVudmlyb25tZW50LCBpdCBp
-cwo+IHN0aWxsIHVzZWZ1bCB0byBoYXZlIGEgZmlsZSBleHBsaWNpdGx5IGluZGljYXRpbmcgdGhl
-IHJlcXVpcmVkIHBhY2thZ2VzLgoKQXMgbm90ZWQgdGhlcmUgYWxyZWFkeSBpcyBhIGxpc3Qgb2Yg
-cGFja2FnZXMgaW4gdGhlIElOU1RBTEwgZmlsZS4gSW4KY29udHJhc3QgdG8gRGFuaWVsLCBJIGFj
-dHVhbGx5IHByZWZlciBjb2RlIGFzIGRvY3VtZW50YXRpb24sIGFuZCBoYXZlCnRoZSBJTlNUQUxM
-IHBvaW50IHRvIGhlcmUuIE9yIHBlcmhhcHMgdGhlIGNvbnRhaW5lciBmaWxlIGNhbiBiZQptb2Rp
-ZmllZCB0byBleHRyYWN0IHRoZSBsaXN0IG9mIHBhY2thZ2VzIGZyb20gdGhlIElOU1RBTEwgZmls
-ZSAod2hpY2gsCkkgaW1hZ2luZSwgd291bGQgcmVxdWlyZSBhIG1vcmUgbWFjaGluZSByZWFkYWJs
-ZSBmb3JtYXQgb2YgdGhlIHBhY2thZ2UKbGlzdCkuCgo+IAo+IFNpZ25lZC1vZmYtYnk6IExlbyBT
-YW5kb3ZhbCA8bHNhbmRvdmFAcmVkaGF0LmNvbT4KPiAtLS0KPiBTb21lIGZhY3RzIG9ic2VydmVk
-IHdoaWxlIGNyZWF0aW5nIGFuZCB0ZXN0aW5nIHRoZXNlIGNvbnRhaW5lczoKPiAKPiBOT1RFOiBh
-bGwgdGhlIGJlbG93IHJlc3VsdHMgYXJlIGJhc2VkIG9uCj4gCj4gICAgIHJvb3RAYTYxM2QyZDMy
-ZWZhOi9ncnViIyBnaXQgbG9nIC0tb25lbGluZQo+ICAgICBkYjUwNmIzIChncmFmdGVkLCBIRUFE
-IC0+IG1hc3Rlciwgb3JpZ2luL21hc3Rlciwgb3JpZ2luL0hFQUQpIGdudWxpYi9yZWdleGVjOiBG
-aXggcmVzb3VyY2UgbGVhawo+IAo+ICogY29tcGlsYXRpb24gdGltZQo+IAo+IERvbmUgb24gbXkg
-bW9zdGx5IGlkbGUtbGFwdG9wICgyMCBpNy0xMjgwMEggY29yZXMpIHNvIHRoaXMgaXMgbm90IHJl
-YWxseSBhbiBpc29sYXRlZCBzeXN0ZW0sIGFzIGFueSBvdGhlciBiZW5jaG1hcmssCj4gZG8gbm90
-IHRydXN0IHRvbyBtdWNoIG9uIHRoZXNlIG51bWJlcnMKPiAKPiBEZWJpYW46Cj4gICAgIHJvb3RA
-YTYxM2QyZDMyZWZhOi9ncnViIyB0aW1lIG1ha2UgJj4vZGV2L251bGwKPiAKPiAgICAgcmVhbAkx
-bTE1LjQ4NnMKPiAgICAgdXNlcgkwbTUxLjg2OXMKPiAgICAgc3lzCSAgICAgICAgMG0yMy4zMzhz
-Cj4gCj4gRmVkb3JhOgo+ICAgICBbcm9vdEA0ZWFiYjI5ZjBlZjIgZ3J1Yl0jIHRpbWUgbWFrZSAm
-Pi9kZXYvbnVsbAo+IAo+ICAgICByZWFsCTFtMTguNjc5cwo+ICAgICB1c2VyCTBtNTEuMzUycwo+
-ICAgICBzeXMJICAgICAgICAwbTI3LjQxN3MKPiAKPiAKPiAqIGltYWdlIHNpemVzOgo+IAo+ICAg
-ICAkIHBvZG1hbiBpbWFnZXMgfCBncmVwICdcLWdydWInCj4gICAgIGxvY2FsaG9zdC9kZWJpYW4t
-Z3J1YiAgICAgICAgICAgICAgICAgICAgICBsYXRlc3QgICAgICBlNzg5YzFmOGRhMjYgIEFib3V0
-IGEgbWludXRlIGFnbyAgMi4zNCBHQgo+ICAgICBsb2NhbGhvc3QvZmVkb3JhLWdydWIgICAgICAg
-ICAgICAgICAgICAgICAgbGF0ZXN0ICAgICAgYjJkZDhlZjk2Yjg1ICAxNSBtaW51dGVzIGFnbyAg
-ICAgIDIuMDQgR0IKPiAKPiBzbyBkZWJpYW4gaXMgYSAnYml0JyBoZWF2aWVyIHRoYW4gZmVkb3Jh
-Lgo+IAo+ICogY29tcGlsYXRpb24gaXNzdWUKPiAKPiBEdWUgdG8gYSBtb3JlIHJlY2VudCBnY2Mg
-dmVyc2lvbiBvbiBGZWRvcmEgY29tcGFyZWQgdG8gRGViaWFuLCBjb21waWxhdGlvbiBmYWlsZWQg
-b24gdGhlIEZlZG9yYSBjb250YWluZXIKPiB3aXRoIHRoZSBmb2xsb3dpbmcgZXJyb3IgKGFscmVh
-ZHkgcmVwb3J0ZWQgYnV0IG5vdCB5ZXQgYXQgdXBzdHJlYW0pCj4gCj4gICAgIGxpYi9nbnVsaWIv
-YmFzZTY0LmM6NjU6MzogZXJyb3I6IGluaXRpYWxpemVyLXN0cmluZyBmb3IgYXJyYXkgb2Yg4oCY
-Y2hhcuKAmSB0cnVuY2F0ZXMgTlVMIHRlcm1pbmF0b3IgYnV0IGRlc3RpbmF0aW9uIGxhY2tzIOKA
-mG5vbnN0cmluZ+KAmSBhdHRyaWJ1dGUgKDY1IGNoYXJzIGludG8gNjQgYXZhaWxhYmxlKSBbLVdl
-cnJvcj11bnRlcm1pbmF0ZWQtc3RyaW5nLWluaXRpYWxpemF0aW9uXQo+ICAgICAgICA2NSB8ICAg
-IkFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXowMTIz
-NDU2Nzg5Ky8iOwo+ICAgICB8ICAgXn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+
-fn5+fn5+fn5+fn5+fn5+fn4KPiAKPiB3aGVyZWFzIG5vdCBvYnNlcnZlZCBpbiBEZWJpYW4uIFRv
-IGZpeCB0aGUgYWJvdmUsIG9uZSBjYW4gaW5zdGFsbCBiNCBhbmQgcGF0Y2ggdGhlIHJlcG8KPiAK
-PiAgICAgW3Jvb3RANGVhYmIyOWYwZWYyIGdydWJdIyBiNCBzaGF6YW0gaHR0cHM6Ly9sb3JlLmtl
-cm5lbC5vcmcvZ3J1Yi1kZXZlbC8yMDI1MDYxODAxNTgyNi4yNzAyMzQtMi1hZGhhbWlsdEBnbWFp
-bC5jb20vCj4gICAgIEdyYWJiaW5nIHRocmVhZCBmcm9tIGxvcmUua2VybmVsLm9yZy9hbGwvMjAy
-NTA2MTgwMTU4MjYuMjcwMjM0LTItYWRoYW1pbHRAZ21haWwuY29tL3QubWJveC5nego+ICAgICBD
-aGVja2luZyBmb3IgbmV3ZXIgcmV2aXNpb25zCj4gICAgIEdyYWJiaW5nIHNlYXJjaCByZXN1bHRz
-IGZyb20gbG9yZS5rZXJuZWwub3JnCj4gICAgIEFuYWx5emluZyA2IG1lc3NhZ2VzIGluIHRoZSB0
-aHJlYWQKPiAgICAgQW5hbHl6aW5nIDMgY29kZS1yZXZpZXcgbWVzc2FnZXMKPiAgICAgQ2hlY2tp
-bmcgYXR0ZXN0YXRpb24gb24gYWxsIG1lc3NhZ2VzLCBtYXkgdGFrZSBhIG1vbWVudC4uLgo+ICAg
-ICAtLS0KPiAgICAgICDinJcgW1BBVENIIHYyIDEvMl0gZ251bGliOiBBZGQgcGF0Y2ggdG8gYWxs
-b3cgR1JVQiB3L0dDQy0xNSBjb21waWxlCj4gICAgICAgICArIFJldmlld2VkLWJ5OiBTdWRoYWth
-ciBLdXBwdXNhbXkgPHN1ZGhha2FyQGxpbnV4LmlibS5jb20+ICjinJcgREtJTS9pYm0uY29tKQo+
-ICAgICAgIOKclyBbUEFUQ0ggdjIgMi8yXSB1dGlsL2dydWItcHJvdGVjdDogQ29ycmVjdCB1bmlu
-aXQgJ2VycicgVmFyaWFibGUKPiAgICAgICAgICsgUmV2aWV3ZWQtYnk6IFN1ZGhha2FyIEt1cHB1
-c2FteSA8c3VkaGFrYXJAbGludXguaWJtLmNvbT4gKOKclyBES0lNL2libS5jb20pCj4gICAgICAg
-LS0tCj4gICAgICAg4pyXIEJBRFNJRzogREtJTS9nbWFpbC5jb20KPiAgICAgLS0tCj4gICAgIFRv
-dGFsIHBhdGNoZXM6IDIKPiAgICAgLS0tCj4gICAgIEFwcGx5aW5nOiBnbnVsaWI6IEFkZCBwYXRj
-aCB0byBhbGxvdyBHUlVCIHcvR0NDLTE1IGNvbXBpbGUKPiAgICAgQXBwbHlpbmc6IHV0aWwvZ3J1
-Yi1wcm90ZWN0OiBDb3JyZWN0IHVuaW5pdCAnZXJyJyBWYXJpYWJsZQo+IAo+IAo+ICogbWFrZSBj
-aGVjayByZXN1bHRzCj4gCj4gRGViaWFuOgo+ICAgICA9PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Cj4gICAg
-IFRlc3RzdWl0ZSBzdW1tYXJ5IGZvciBHUlVCIDIuMTMKPiAgICAgPT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PQo+ICAgICAjIFRPVEFMOiA4OAo+ICAgICAjIFBBU1M6ICA2NAo+ICAgICAjIFNLSVA6ICAzCj4g
-ICAgICMgWEZBSUw6IDAKPiAgICAgIyBGQUlMOiAgMgo+ICAgICAjIFhQQVNTOiAwCj4gICAgICMg
-RVJST1I6IDE5CgpUaGlzIGluZGljYXRlcyB0aGF0IHlvdSdyZSBub3QgcHJvcGVybHkgcnVubmlu
-ZyB0aGUgdGVzdHMuIFRoZXJlIHNob3VsZApiZSBubyBlcnJvcnMsIElJUkMuIExvb2sgYXQgdGhl
-IAoKPiAKPiBGZWRvcmE6Cj4gICAgID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KPiAgICAgVGVzdHN1aXRl
-IHN1bW1hcnkgZm9yIEdSVUIgMi4xMwo+ICAgICA9PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Cj4gICAgICMg
-VE9UQUw6IDg4Cj4gICAgICMgUEFTUzogIDYzCj4gICAgICMgU0tJUDogIDMKPiAgICAgIyBYRkFJ
-TDogMAo+ICAgICAjIEZBSUw6ICAzCj4gICAgICMgWFBBU1M6IDAKPiAgICAgIyBFUlJPUjogMTkK
-PiAKPiBJbiBnZW5lcmFsLCB0aGUgc2FtZSByZXN1bHRzIGluIGJvdGggZGlzdHJvcy4KPiAtLS0K
-PiAgY29udGFpbmVyL0NvbnRhaW5lcmZpbGUuZGViaWFuIHwgNTYgKysrKysrKysrKysrKysrKysr
-KysrKysrKysrKysrKysrKysrKysrKysKPiAgY29udGFpbmVyL0NvbnRhaW5lcmZpbGUuZmVkb3Jh
-IHwgNTcgKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrCj4gIGNvbnRh
-aW5lci9SRUFETUUgICAgICAgICAgICAgICB8IDIyICsrKysrKysrKysrKysrKysKPiAgMyBmaWxl
-cyBjaGFuZ2VkLCAxMzUgaW5zZXJ0aW9ucygrKQo+ICBjcmVhdGUgbW9kZSAxMDA2NDQgY29udGFp
-bmVyL0NvbnRhaW5lcmZpbGUuZGViaWFuCj4gIGNyZWF0ZSBtb2RlIDEwMDY0NCBjb250YWluZXIv
-Q29udGFpbmVyZmlsZS5mZWRvcmEKPiAgY3JlYXRlIG1vZGUgMTAwNjQ0IGNvbnRhaW5lci9SRUFE
-TUUKPiAKPiBkaWZmIC0tZ2l0IGEvY29udGFpbmVyL0NvbnRhaW5lcmZpbGUuZGViaWFuIGIvY29u
-dGFpbmVyL0NvbnRhaW5lcmZpbGUuZGViaWFuCj4gbmV3IGZpbGUgbW9kZSAxMDA2NDQKPiBpbmRl
-eCAwMDAwMDAwMDAwLi44OTA2YjI5MjFlCj4gLS0tIC9kZXYvbnVsbAo+ICsrKyBiL2NvbnRhaW5l
-ci9Db250YWluZXJmaWxlLmRlYmlhbgo+IEBAIC0wLDAgKzEsNTYgQEAKPiArRlJPTSBkZWJpYW4K
-PiArCj4gKyMgSW5zdGFsbCByZXF1aXJlZCBwYWNrYWdlcyBmb3IgY29uZmlndXJhdGlvbiAmIGNv
-bXBpbGF0aW9uICYgY2hlY2sKPiArUlVOIGFwdCB1cGRhdGUgLXkgICYmIFwKPiArICAgIGFwdCBp
-bnN0YWxsIC15IFwKPiArICAgICAgICBhdHRyIFwKPiArICAgICAgICBhdXRvY29uZiBcCj4gKyAg
-ICAgICAgYXV0b21ha2UgXAo+ICsgICAgICAgIGF1dG9wb2ludCBcCj4gKyAgICAgICAgYmlzb24g
-XAo+ICsgICAgICAgIGJ0cmZzLXByb2dzIFwKPiArICAgICAgICBjcGlvIFwKPiArICAgICAgICBj
-cnlwdHNldHVwIFwKPiArICAgICAgICBkb3Nmc3Rvb2xzIFwKPiArICAgICAgICBlMmZzcHJvZ3Mg
-XAo+ICsgICAgICAgIGVyb2ZzLXV0aWxzIFwKPiArICAgICAgICBleGZhdHByb2dzIFwKPiArICAg
-ICAgICBmMmZzLXRvb2xzIFwKPiArICAgICAgICBmbGV4IFwKPiArICAgICAgICBnYXdrIFwKPiAr
-ICAgICAgICBnZW5yb21mcyBcCj4gKyAgICAgICAgZ2V0dGV4dCBcCj4gKyAgICAgICAgZ2l0IFwK
-PiArICAgICAgICBoZnNwbHVzIFwKPiArICAgICAgICBqZnN1dGlscyBcCj4gKyAgICAgICAgbGli
-dG9vbCBcCj4gKyAgICAgICAgbHpvcCBcCj4gKyAgICAgICAgbWFrZSBcCj4gKyAgICAgICAgbXRv
-b2xzIFwKPiArICAgICAgICBuaWxmcy10b29scyBcCj4gKyAgICAgICAgbnRmcy0zZyBcCj4gKyAg
-ICAgICAgb3ZtZiBcCj4gKyAgICAgICAgb3ZtZi1pYTMyIFwKPiArICAgICAgICBwYXJ0ZWQgXAo+
-ICsgICAgICAgIHBhdGNoIFwKPiArICAgICAgICBwa2ctY29uZmlnIFwKPiArICAgICAgICBweXRo
-b24zIFwKPiArICAgICAgICBxZW11LWVmaS1hYXJjaDY0IFwKPiArICAgICAgICBxZW11LWVmaS1h
-cm0gXAo+ICsgICAgICAgIHFlbXUtc3lzdGVtIFwKPiArICAgICAgICBzcXVhc2hmcy10b29scyBc
-Cj4gKyAgICAgICAgc3d0cG0tdG9vbHMgXAo+ICsgICAgICAgIHRwbTItdG9vbHMgXAo+ICsgICAg
-ICAgIHVkZnRvb2xzIFwKPiArICAgICAgICB1bmlmb250IFwKPiArICAgICAgICB3YW1lcmljYW4g
-XAo+ICsgICAgICAgIHdoaWNoIFwKPiArICAgICAgICB4Zm9udHMtdW5pZm9udCBcCj4gKyAgICAg
-ICAgeGZzcHJvZ3MgXAo+ICsgICAgICAgIHhvcnJpc28gXAo+ICsgICAgICAgIHpmcy1mdXNlCj4g
-Kwo+ICsjIGNsb25lIHRpcCBvZiBncnViIHJlcG9zaXRvcnkKPiArUlVOIGdpdCBjbG9uZSAtLWRl
-cHRoIDEgaHR0cHM6Ly9odHRwcy5naXQuc2F2YW5uYWguZ251Lm9yZy9naXQvZ3J1Yi5naXQgL2dy
-dWIKPiArCj4gK1dPUktESVIgL2dydWIKPiBkaWZmIC0tZ2l0IGEvY29udGFpbmVyL0NvbnRhaW5l
-cmZpbGUuZmVkb3JhIGIvY29udGFpbmVyL0NvbnRhaW5lcmZpbGUuZmVkb3JhCj4gbmV3IGZpbGUg
-bW9kZSAxMDA2NDQKPiBpbmRleCAwMDAwMDAwMDAwLi5lNWIzM2JmZDcxCj4gLS0tIC9kZXYvbnVs
-bAo+ICsrKyBiL2NvbnRhaW5lci9Db250YWluZXJmaWxlLmZlZG9yYQo+IEBAIC0wLDAgKzEsNTcg
-QEAKPiArRlJPTSByZWdpc3RyeS5mZWRvcmFwcm9qZWN0Lm9yZy9mZWRvcmEKPiArCj4gKyMgSW5z
-dGFsbCByZXF1aXJlZCBwYWNrYWdlcyBmb3IgY29uZmlndXJhdGlvbiAmIGNvbXBpbGF0aW9uICYg
-Y2hlY2sKPiArUlVOIGRuZiB1cGRhdGUgLXkgJiYgXAo+ICsgICAgZG5mIGluc3RhbGwgLXkgXAo+
-ICsgICAgICAgIGF0dHIgXAo+ICsgICAgICAgIGF1dG9jb25mIFwKPiArICAgICAgICBhdXRvbWFr
-ZSBcCj4gKyAgICAgICAgYXV0b3BvaW50IFwKPiArICAgICAgICBiaXNvbiBcCj4gKyAgICAgICAg
-YnRyZnMtcHJvZ3MgXAo+ICsgICAgICAgIGNwaW8gXAo+ICsgICAgICAgIGNyeXB0c2V0dXAgXAo+
-ICsgICAgICAgIGRvc2ZzdG9vbHMgXAo+ICsgICAgICAgIGUyZnNwcm9ncyBcCj4gKyAgICAgICAg
-ZWRrMi1vdm1mIFwKPiArICAgICAgICBlZGsyLW92bWYtaWEzMiBcCj4gKyAgICAgICAgZXJvZnMt
-dXRpbHMgXAo+ICsgICAgICAgIGV4ZmF0cHJvZ3MgXAo+ICsgICAgICAgIGYyZnMtdG9vbHMgXAo+
-ICsgICAgICAgIGZsZXggXAo+ICsgICAgICAgIGdhd2sgXAo+ICsgICAgICAgIGdlbnJvbWZzIFwK
-PiArICAgICAgICBnZXR0ZXh0IFwKPiArICAgICAgICBnaXQgXAo+ICsgICAgICAgIGhmc3BsdXMt
-dG9vbHMgXAo+ICsgICAgICAgIGpmc3V0aWxzIFwKPiArICAgICAgICBsaWJ0b29sIFwKPiArICAg
-ICAgICBsem9wIFwKPiArICAgICAgICBtYWtlIFwKPiArICAgICAgICBtdG9vbHMgXAo+ICsgICAg
-ICAgIG5pbGZzLXV0aWxzIFwKPiArICAgICAgICBudGZzcHJvZ3MgXAo+ICsgICAgICAgIHBhcnRl
-ZCBcCj4gKyAgICAgICAgcGF0Y2ggXAo+ICsgICAgICAgIHBrZy1jb25maWcgXAo+ICsgICAgICAg
-IHB5dGhvbjMgXAo+ICsgICAgICAgIHFlbXUtc3lzdGVtLWFybSBcCj4gKyAgICAgICAgcWVtdS1z
-eXN0ZW0tYWFyY2g2NCBcCj4gKyAgICAgICAgcWVtdS1zeXN0ZW0tcmlzY3YgXAo+ICsgICAgICAg
-IHFlbXUtc3lzdGVtLXg4NiBcCj4gKyAgICAgICAgc3F1YXNoZnMtdG9vbHMgXAo+ICsgICAgICAg
-IHN3dHBtLXRvb2xzIFwKPiArICAgICAgICB0cG0yLXRvb2xzIFwKPiArICAgICAgICB1ZGZ0b29s
-cyBcCj4gKyAgICAgICAgdW5pZm9udCBcCj4gKyAgICAgICAgdW5pZm9udC1mb250cyBcCj4gKyAg
-ICAgICAgd2hpY2ggXAo+ICsgICAgICAgIHdvcmRzIFwKPiArICAgICAgICB4ZnNwcm9ncyBcCj4g
-KyAgICAgICAgeG9ycmlzbyBcCj4gKyAgICAgICAgemZzLWZ1c2UKPiArCj4gKyMgY2xvbmUgdGlw
-IG9mIGdydWIgcmVwb3NpdG9yeQo+ICtSVU4gZ2l0IGNsb25lIC0tZGVwdGggMSBodHRwczovL2h0
-dHBzLmdpdC5zYXZhbm5haC5nbnUub3JnL2dpdC9ncnViLmdpdCAvZ3J1Ygo+ICsKPiArV09SS0RJ
-UiAvZ3J1Ygo+IGRpZmYgLS1naXQgYS9jb250YWluZXIvUkVBRE1FIGIvY29udGFpbmVyL1JFQURN
-RQo+IG5ldyBmaWxlIG1vZGUgMTAwNjQ0Cj4gaW5kZXggMDAwMDAwMDAwMC4uYmU1ZTk4OGI5ZAo+
-IC0tLSAvZGV2L251bGwKPiArKysgYi9jb250YWluZXIvUkVBRE1FCj4gQEAgLTAsMCArMSwyMiBA
-QAo+ICtpbnN0YWxsIGBwb2RtYW5gIG9uIHlvdXIgZmF2b3JpdGUgZGlzdHJvIHRoZW4gYnVpbGQg
-aXQgd2l0aAo+ICsKPiArJCBwb2RtYW4gYnVpbGQgLXQgZmVkb3JhLWdydWIgLWYgQ29udGFpbmVy
-ZmlsZS5mZWRvcmEgLgo+ICsKPiArb3IgaW4gY2FzZSB5b3UgcHJlZmVyIERlYmlhbgo+ICsKPiAr
-JCBwb2RtYW4gYnVpbGQgLXQgZGViaWFuLWdydWIgLWYgQ29udGFpbmVyZmlsZS5kZWJpYW4gLgo+
-ICsKPiArb25jZSBidWlsdCwgeW91IGNhbiBydW4vbGF1bmNoIGFueSBvZiB0aGUgYWJvdmUKPiAr
-Cj4gKyQgcG9kbWFuIHJ1biAtaXQgZmVkb3JhLWdydWIKPiArCj4gK29yCj4gKwo+ICskIHBvZG1h
-biBydW4gLWl0IGRlYmlhbi1ncnViCj4gKwo+ICthbmQgZXhlY3V0ZSB0aGUgc3RhbmRhcmQgYnVp
-bGQvdGVzdCBjb21tYW5kcyBpbnNpZGUgaXQsIGUuZwo+ICsKCkFuIGlzc3VlIEkgc3VzcGVjdCB1
-bnJlbGF0ZWQgdG8gdGhlIGVycm9ycyBpcyB0aGF0IHlvdSd2ZSBub3QgaW5jbHVkZWQKc3RlcCAj
-MiBub3IgIzkgb2YgdGhlIHNlY3Rpb24gIkJ1aWxkaW5nIHRoZSBHUlVCIiBpbiB0aGUgSU5TVEFM
-TCBmaWxlLgpBbHNvIGl0IHNob3VsZCBiZSBub3RlZCB0aGF0IHRoaXMgZG9lcyBub3QgdGVzdCBu
-b24tbmF0aXZlCmFyY2hpdGVjdHVyZXMuCgo+ICsjIC4vYm9vdHN0cmFwCj4gKyMgLi9jb25maWd1
-cmUKPiArIyAuL21ha2UKPiArIyAuL21ha2UgY2hlY2sKCldvdWxkIHRoaXMgc2VyaWVzIG9mIGNv
-bW1hbmRzIGxlYXZlIHJlc2lkdWFsIGZpbGVzIHRoYXQgY2FuIGJlIHNlZW4KdXBvbiBhIHNlY29u
-ZCBpbnZvY2F0aW9uIG9mIHRoZSBjb250YWluZXI/IEkgaGF2ZSBzb21lIGJ1aWxkL3Rlc3QKc2Ny
-aXB0cyB0aGF0IHdvdWxkIHByb2JhYmx5IGJlIGdvb2QgZm9yIHRoaXMgc2NyaXB0IHRvIGxldmVy
-YWdlLgoKR2xlbm4KCj4gXCBObyBuZXdsaW5lIGF0IGVuZCBvZiBmaWxlCj4gCj4gCj4gX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KPiBHcnViLWRldmVsIG1h
-aWxpbmcgbGlzdAo+IEdydWItZGV2ZWxAZ251Lm9yZwo+IGh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251
-Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+--===============3602260193645291921==
+Content-Type: multipart/alternative; boundary="000000000000e297160638cfb295"
+
+--000000000000e297160638cfb295
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Mon, Jun 30, 2025 at 1:45=E2=80=AFPM Glenn Washburn <development@efficie=
+ntek.com>
+wrote:
+
+> On Fri, 20 Jun 2025 18:03:41 -0600
+> Leo Sandoval via Grub-devel <grub-devel@gnu.org> wrote:
+>
+> > Containers bring the ability to have ready-to-use environments and in
+> > this case complete Fedora and Debian container files are described
+> > containing all required packages for building and testing grub2.
+> >
+> > Once users manually build it, they can run the desired container, jump
+> > into a setup ready for development. On the other hand, if users
+> > prefer to use bare metal instead of a containerized environment, it is
+> > still useful to have a file explicitly indicating the required packages=
+.
+>
+> As noted there already is a list of packages in the INSTALL file. In
+> contrast to Daniel, I actually prefer code as documentation, and have
+> the INSTALL point to here. Or perhaps the container file can be
+> modified to extract the list of packages from the INSTALL file (which,
+> I imagine, would require a more machine readable format of the package
+> list).
+>
+
+I will try following dkiper's suggestion but I am not 100% convience.
+
+>
+> >
+> > Signed-off-by: Leo Sandoval <lsandova@redhat.com>
+> > ---
+> > Some facts observed while creating and testing these containes:
+> >
+> > NOTE: all the below results are based on
+> >
+> >     root@a613d2d32efa:/grub# git log --oneline
+> >     db506b3 (grafted, HEAD -> master, origin/master, origin/HEAD)
+> gnulib/regexec: Fix resource leak
+> >
+> > * compilation time
+> >
+> > Done on my mostly idle-laptop (20 i7-12800H cores) so this is not reall=
+y
+> an isolated system, as any other benchmark,
+> > do not trust too much on these numbers
+> >
+> > Debian:
+> >     root@a613d2d32efa:/grub# time make &>/dev/null
+> >
+> >     real      1m15.486s
+> >     user      0m51.869s
+> >     sys               0m23.338s
+> >
+> > Fedora:
+> >     [root@4eabb29f0ef2 grub]# time make &>/dev/null
+> >
+> >     real      1m18.679s
+> >     user      0m51.352s
+> >     sys               0m27.417s
+> >
+> >
+> > * image sizes:
+> >
+> >     $ podman images | grep '\-grub'
+> >     localhost/debian-grub                      latest      e789c1f8da26
+> About a minute ago  2.34 GB
+> >     localhost/fedora-grub                      latest      b2dd8ef96b85
+> 15 minutes ago      2.04 GB
+> >
+> > so debian is a 'bit' heavier than fedora.
+> >
+> > * compilation issue
+> >
+> > Due to a more recent gcc version on Fedora compared to Debian,
+> compilation failed on the Fedora container
+> > with the following error (already reported but not yet at upstream)
+> >
+> >     lib/gnulib/base64.c:65:3: error: initializer-string for array of
+> =E2=80=98char=E2=80=99 truncates NUL terminator but destination lacks =E2=
+=80=98nonstring=E2=80=99 attribute
+> (65 chars into 64 available) [-Werror=3Dunterminated-string-initializatio=
+n]
+> >        65 |
+>  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+> >     |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+> >
+> > whereas not observed in Debian. To fix the above, one can install b4 an=
+d
+> patch the repo
+> >
+> >     [root@4eabb29f0ef2 grub]# b4 shazam
+> https://lore.kernel.org/grub-devel/20250618015826.270234-2-adhamilt@gmail=
+.com/
+> >     Grabbing thread from
+> lore.kernel.org/all/20250618015826.270234-2-adhamilt@gmail.com/t.mbox.gz
+> >     Checking for newer revisions
+> >     Grabbing search results from lore.kernel.org
+> >     Analyzing 6 messages in the thread
+> >     Analyzing 3 code-review messages
+> >     Checking attestation on all messages, may take a moment...
+> >     ---
+> >       =E2=9C=97 [PATCH v2 1/2] gnulib: Add patch to allow GRUB w/GCC-15=
+ compile
+> >         + Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com> (=E2=
+=9C=97
+> DKIM/ibm.com)
+> >       =E2=9C=97 [PATCH v2 2/2] util/grub-protect: Correct uninit 'err' =
+Variable
+> >         + Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com> (=E2=
+=9C=97
+> DKIM/ibm.com)
+> >       ---
+> >       =E2=9C=97 BADSIG: DKIM/gmail.com
+> >     ---
+> >     Total patches: 2
+> >     ---
+> >     Applying: gnulib: Add patch to allow GRUB w/GCC-15 compile
+> >     Applying: util/grub-protect: Correct uninit 'err' Variable
+> >
+> >
+> > * make check results
+> >
+> > Debian:
+> >
+>  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D
+> >     Testsuite summary for GRUB 2.13
+> >
+>  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D
+> >     # TOTAL: 88
+> >     # PASS:  64
+> >     # SKIP:  3
+> >     # XFAIL: 0
+> >     # FAIL:  2
+> >     # XPASS: 0
+> >     # ERROR: 19
+>
+> This indicates that you're not properly running the tests. There should
+> be no errors, IIRC. Look at the
+
+
+That's what I expected also but that is not the case when running inside
+these containers.
+
+
+>
+>
+> >
+> > Fedora:
+> >
+>  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D
+> >     Testsuite summary for GRUB 2.13
+> >
+>  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D
+> >     # TOTAL: 88
+> >     # PASS:  63
+> >     # SKIP:  3
+> >     # XFAIL: 0
+> >     # FAIL:  3
+> >     # XPASS: 0
+> >     # ERROR: 19
+> >
+> > In general, the same results in both distros.
+> > ---
+> >  container/Containerfile.debian | 56
+> +++++++++++++++++++++++++++++++++++++++++
+> >  container/Containerfile.fedora | 57
+> ++++++++++++++++++++++++++++++++++++++++++
+> >  container/README               | 22 ++++++++++++++++
+> >  3 files changed, 135 insertions(+)
+> >  create mode 100644 container/Containerfile.debian
+> >  create mode 100644 container/Containerfile.fedora
+> >  create mode 100644 container/README
+> >
+> > diff --git a/container/Containerfile.debian
+> b/container/Containerfile.debian
+> > new file mode 100644
+> > index 0000000000..8906b2921e
+> > --- /dev/null
+> > +++ b/container/Containerfile.debian
+> > @@ -0,0 +1,56 @@
+> > +FROM debian
+> > +
+> > +# Install required packages for configuration & compilation & check
+> > +RUN apt update -y  && \
+> > +    apt install -y \
+> > +        attr \
+> > +        autoconf \
+> > +        automake \
+> > +        autopoint \
+> > +        bison \
+> > +        btrfs-progs \
+> > +        cpio \
+> > +        cryptsetup \
+> > +        dosfstools \
+> > +        e2fsprogs \
+> > +        erofs-utils \
+> > +        exfatprogs \
+> > +        f2fs-tools \
+> > +        flex \
+> > +        gawk \
+> > +        genromfs \
+> > +        gettext \
+> > +        git \
+> > +        hfsplus \
+> > +        jfsutils \
+> > +        libtool \
+> > +        lzop \
+> > +        make \
+> > +        mtools \
+> > +        nilfs-tools \
+> > +        ntfs-3g \
+> > +        ovmf \
+> > +        ovmf-ia32 \
+> > +        parted \
+> > +        patch \
+> > +        pkg-config \
+> > +        python3 \
+> > +        qemu-efi-aarch64 \
+> > +        qemu-efi-arm \
+> > +        qemu-system \
+> > +        squashfs-tools \
+> > +        swtpm-tools \
+> > +        tpm2-tools \
+> > +        udftools \
+> > +        unifont \
+> > +        wamerican \
+> > +        which \
+> > +        xfonts-unifont \
+> > +        xfsprogs \
+> > +        xorriso \
+> > +        zfs-fuse
+> > +
+> > +# clone tip of grub repository
+> > +RUN git clone --depth 1 https://https.git.savannah.gnu.org/git/grub.gi=
+t
+> /grub
+> > +
+> > +WORKDIR /grub
+> > diff --git a/container/Containerfile.fedora
+> b/container/Containerfile.fedora
+> > new file mode 100644
+> > index 0000000000..e5b33bfd71
+> > --- /dev/null
+> > +++ b/container/Containerfile.fedora
+> > @@ -0,0 +1,57 @@
+> > +FROM registry.fedoraproject.org/fedora
+> > +
+> > +# Install required packages for configuration & compilation & check
+> > +RUN dnf update -y && \
+> > +    dnf install -y \
+> > +        attr \
+> > +        autoconf \
+> > +        automake \
+> > +        autopoint \
+> > +        bison \
+> > +        btrfs-progs \
+> > +        cpio \
+> > +        cryptsetup \
+> > +        dosfstools \
+> > +        e2fsprogs \
+> > +        edk2-ovmf \
+> > +        edk2-ovmf-ia32 \
+> > +        erofs-utils \
+> > +        exfatprogs \
+> > +        f2fs-tools \
+> > +        flex \
+> > +        gawk \
+> > +        genromfs \
+> > +        gettext \
+> > +        git \
+> > +        hfsplus-tools \
+> > +        jfsutils \
+> > +        libtool \
+> > +        lzop \
+> > +        make \
+> > +        mtools \
+> > +        nilfs-utils \
+> > +        ntfsprogs \
+> > +        parted \
+> > +        patch \
+> > +        pkg-config \
+> > +        python3 \
+> > +        qemu-system-arm \
+> > +        qemu-system-aarch64 \
+> > +        qemu-system-riscv \
+> > +        qemu-system-x86 \
+> > +        squashfs-tools \
+> > +        swtpm-tools \
+> > +        tpm2-tools \
+> > +        udftools \
+> > +        unifont \
+> > +        unifont-fonts \
+> > +        which \
+> > +        words \
+> > +        xfsprogs \
+> > +        xorriso \
+> > +        zfs-fuse
+> > +
+> > +# clone tip of grub repository
+> > +RUN git clone --depth 1 https://https.git.savannah.gnu.org/git/grub.gi=
+t
+> /grub
+> > +
+> > +WORKDIR /grub
+> > diff --git a/container/README b/container/README
+> > new file mode 100644
+> > index 0000000000..be5e988b9d
+> > --- /dev/null
+> > +++ b/container/README
+> > @@ -0,0 +1,22 @@
+> > +install `podman` on your favorite distro then build it with
+> > +
+> > +$ podman build -t fedora-grub -f Containerfile.fedora .
+> > +
+> > +or in case you prefer Debian
+> > +
+> > +$ podman build -t debian-grub -f Containerfile.debian .
+> > +
+> > +once built, you can run/launch any of the above
+> > +
+> > +$ podman run -it fedora-grub
+> > +
+> > +or
+> > +
+> > +$ podman run -it debian-grub
+> > +
+> > +and execute the standard build/test commands inside it, e.g
+> > +
+>
+> An issue I suspect unrelated to the errors is that you've not included
+> step #2 nor #9 of the section "Building the GRUB" in the INSTALL file.
+>
+
+for step #2, grub code is based on a shallow clone so  the ./bootstrap
+applies in this case.
+
+for step #9, this is related to documentation,  and I can include on the
+commit description
+
+
+> Also it should be noted that this does not test non-native
+> architectures.
+>
+
+good point.
+
+
+>
+> > +# ./bootstrap
+> > +# ./configure
+> > +# ./make
+> > +# ./make check
+>
+> Would this series of commands leave residual files that can be seen
+> upon a second invocation of the container? I have some build/test
+> scripts that would probably be good for this script to leverage.
+>
+
+yes, build artifacts, I believe most of the stuff described on the
+.gitignore
+
+The image just contains the set of required packages and a shallow clone of
+grub, so any command executed inside the container that results on new
+files will be lost after exiting the environment, as any standard container=
+.
+
+
+> Glenn
+>
+> > \ No newline at end of file
+> >
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+
+--000000000000e297160638cfb295
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
+mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Mon, Jun 30,=
+ 2025 at 1:45=E2=80=AFPM Glenn Washburn &lt;<a href=3D"mailto:development@e=
+fficientek.com">development@efficientek.com</a>&gt; wrote:<br></div><blockq=
+uote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1p=
+x solid rgb(204,204,204);padding-left:1ex">On Fri, 20 Jun 2025 18:03:41 -06=
+00<br>
+Leo Sandoval via Grub-devel &lt;<a href=3D"mailto:grub-devel@gnu.org" targe=
+t=3D"_blank">grub-devel@gnu.org</a>&gt; wrote:<br>
+<br>
+&gt; Containers bring the ability to have ready-to-use environments and in<=
+br>
+&gt; this case complete Fedora and Debian container files are described<br>
+&gt; containing all required packages for building and testing grub2.<br>
+&gt; <br>
+&gt; Once users manually build it, they can run the desired container, jump=
+<br>
+&gt; into a setup ready for development. On the other hand, if users<br>
+&gt; prefer to use bare metal instead of a containerized environment, it is=
+<br>
+&gt; still useful to have a file explicitly indicating the required package=
+s.<br>
+<br>
+As noted there already is a list of packages in the INSTALL file. In<br>
+contrast to Daniel, I actually prefer code as documentation, and have<br>
+the INSTALL point to here. Or perhaps the container file can be<br>
+modified to extract the list of packages from the INSTALL file (which,<br>
+I imagine, would require a more machine readable format of the package<br>
+list).<br></blockquote><div><br></div><div>I will try following dkiper&#39;=
+s suggestion but I am not 100% convience.=C2=A0</div><blockquote class=3D"g=
+mail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204=
+,204,204);padding-left:1ex">
+<br>
+&gt; <br>
+&gt; Signed-off-by: Leo Sandoval &lt;<a href=3D"mailto:lsandova@redhat.com"=
+ target=3D"_blank">lsandova@redhat.com</a>&gt;<br>
+&gt; ---<br>
+&gt; Some facts observed while creating and testing these containes:<br>
+&gt; <br>
+&gt; NOTE: all the below results are based on<br>
+&gt; <br>
+&gt;=C2=A0 =C2=A0 =C2=A0root@a613d2d32efa:/grub# git log --oneline<br>
+&gt;=C2=A0 =C2=A0 =C2=A0db506b3 (grafted, HEAD -&gt; master, origin/master,=
+ origin/HEAD) gnulib/regexec: Fix resource leak<br>
+&gt; <br>
+&gt; * compilation time<br>
+&gt; <br>
+&gt; Done on my mostly idle-laptop (20 i7-12800H cores) so this is not real=
+ly an isolated system, as any other benchmark,<br>
+&gt; do not trust too much on these numbers<br>
+&gt; <br>
+&gt; Debian:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0root@a613d2d32efa:/grub# time make &amp;&gt;/dev/nu=
+ll<br>
+&gt; <br>
+&gt;=C2=A0 =C2=A0 =C2=A0real=C2=A0 =C2=A0 =C2=A0 1m15.486s<br>
+&gt;=C2=A0 =C2=A0 =C2=A0user=C2=A0 =C2=A0 =C2=A0 0m51.869s<br>
+&gt;=C2=A0 =C2=A0 =C2=A0sys=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A00m23.338s<br>
+&gt; <br>
+&gt; Fedora:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0[root@4eabb29f0ef2 grub]# time make &amp;&gt;/dev/n=
+ull<br>
+&gt; <br>
+&gt;=C2=A0 =C2=A0 =C2=A0real=C2=A0 =C2=A0 =C2=A0 1m18.679s<br>
+&gt;=C2=A0 =C2=A0 =C2=A0user=C2=A0 =C2=A0 =C2=A0 0m51.352s<br>
+&gt;=C2=A0 =C2=A0 =C2=A0sys=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A00m27.417s<br>
+&gt; <br>
+&gt; <br>
+&gt; * image sizes:<br>
+&gt; <br>
+&gt;=C2=A0 =C2=A0 =C2=A0$ podman images | grep &#39;\-grub&#39;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0localhost/debian-grub=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 latest=C2=A0 =C2=A0 =C2=A0=
+ e789c1f8da26=C2=A0 About a minute ago=C2=A0 2.34 GB<br>
+&gt;=C2=A0 =C2=A0 =C2=A0localhost/fedora-grub=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 latest=C2=A0 =C2=A0 =C2=A0=
+ b2dd8ef96b85=C2=A0 15 minutes ago=C2=A0 =C2=A0 =C2=A0 2.04 GB<br>
+&gt; <br>
+&gt; so debian is a &#39;bit&#39; heavier than fedora.<br>
+&gt; <br>
+&gt; * compilation issue<br>
+&gt; <br>
+&gt; Due to a more recent gcc version on Fedora compared to Debian, compila=
+tion failed on the Fedora container<br>
+&gt; with the following error (already reported but not yet at upstream)<br=
+>
+&gt; <br>
+&gt;=C2=A0 =C2=A0 =C2=A0lib/gnulib/base64.c:65:3: error: initializer-string=
+ for array of =E2=80=98char=E2=80=99 truncates NUL terminator but destinati=
+on lacks =E2=80=98nonstring=E2=80=99 attribute (65 chars into 64 available)=
+ [-Werror=3Dunterminated-string-initialization]<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 65 |=C2=A0 =C2=A0&quot;ABCDEFGHIJKLMNOPQRST=
+UVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/&quot;;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=A0^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~=
+~~~~~~~~~~~~~~~~<br>
+&gt; <br>
+&gt; whereas not observed in Debian. To fix the above, one can install b4 a=
+nd patch the repo<br>
+&gt; <br>
+&gt;=C2=A0 =C2=A0 =C2=A0[root@4eabb29f0ef2 grub]# b4 shazam <a href=3D"http=
+s://lore.kernel.org/grub-devel/20250618015826.270234-2-adhamilt@gmail.com/"=
+ rel=3D"noreferrer" target=3D"_blank">https://lore.kernel.org/grub-devel/20=
+250618015826.270234-2-adhamilt@gmail.com/</a><br>
+&gt;=C2=A0 =C2=A0 =C2=A0Grabbing thread from <a href=3D"http://lore.kernel.=
+org/all/20250618015826.270234-2-adhamilt@gmail.com/t.mbox.gz" rel=3D"norefe=
+rrer" target=3D"_blank">lore.kernel.org/all/20250618015826.270234-2-adhamil=
+t@gmail.com/t.mbox.gz</a><br>
+&gt;=C2=A0 =C2=A0 =C2=A0Checking for newer revisions<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Grabbing search results from <a href=3D"http://lore=
+.kernel.org" rel=3D"noreferrer" target=3D"_blank">lore.kernel.org</a><br>
+&gt;=C2=A0 =C2=A0 =C2=A0Analyzing 6 messages in the thread<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Analyzing 3 code-review messages<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Checking attestation on all messages, may take a mo=
+ment...<br>
+&gt;=C2=A0 =C2=A0 =C2=A0---<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=E2=9C=97 [PATCH v2 1/2] gnulib: Add patch t=
+o allow GRUB w/GCC-15 compile<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0+ Reviewed-by: Sudhakar Kuppusamy &lt=
+;<a href=3D"mailto:sudhakar@linux.ibm.com" target=3D"_blank">sudhakar@linux=
+.ibm.com</a>&gt; (=E2=9C=97 DKIM/<a href=3D"http://ibm.com" rel=3D"noreferr=
+er" target=3D"_blank">ibm.com</a>)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=E2=9C=97 [PATCH v2 2/2] util/grub-protect: =
+Correct uninit &#39;err&#39; Variable<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0+ Reviewed-by: Sudhakar Kuppusamy &lt=
+;<a href=3D"mailto:sudhakar@linux.ibm.com" target=3D"_blank">sudhakar@linux=
+.ibm.com</a>&gt; (=E2=9C=97 DKIM/<a href=3D"http://ibm.com" rel=3D"noreferr=
+er" target=3D"_blank">ibm.com</a>)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0---<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0=E2=9C=97 BADSIG: DKIM/<a href=3D"http://gma=
+il.com" rel=3D"noreferrer" target=3D"_blank">gmail.com</a><br>
+&gt;=C2=A0 =C2=A0 =C2=A0---<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Total patches: 2<br>
+&gt;=C2=A0 =C2=A0 =C2=A0---<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Applying: gnulib: Add patch to allow GRUB w/GCC-15 =
+compile<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Applying: util/grub-protect: Correct uninit &#39;er=
+r&#39; Variable<br>
+&gt; <br>
+&gt; <br>
+&gt; * make check results<br>
+&gt; <br>
+&gt; Debian:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Testsuite summary for GRUB 2.13<br>
+&gt;=C2=A0 =C2=A0 =C2=A0=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D<br>
+&gt;=C2=A0 =C2=A0 =C2=A0# TOTAL: 88<br>
+&gt;=C2=A0 =C2=A0 =C2=A0# PASS:=C2=A0 64<br>
+&gt;=C2=A0 =C2=A0 =C2=A0# SKIP:=C2=A0 3<br>
+&gt;=C2=A0 =C2=A0 =C2=A0# XFAIL: 0<br>
+&gt;=C2=A0 =C2=A0 =C2=A0# FAIL:=C2=A0 2<br>
+&gt;=C2=A0 =C2=A0 =C2=A0# XPASS: 0<br>
+&gt;=C2=A0 =C2=A0 =C2=A0# ERROR: 19<br>
+<br>
+This indicates that you&#39;re not properly running the tests. There should=
+<br>
+be no errors, IIRC. Look at the</blockquote><div><br></div><div>That&#39;s =
+what I expected also but that is not the case when running inside these con=
+tainers.=C2=A0</div><div>=C2=A0</div><blockquote class=3D"gmail_quote" styl=
+e=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);paddin=
+g-left:1ex"> <br>
+<br>
+&gt; <br>
+&gt; Fedora:<br>
+&gt;=C2=A0 =C2=A0 =C2=A0=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D<br>
+&gt;=C2=A0 =C2=A0 =C2=A0Testsuite summary for GRUB 2.13<br>
+&gt;=C2=A0 =C2=A0 =C2=A0=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D<br>
+&gt;=C2=A0 =C2=A0 =C2=A0# TOTAL: 88<br>
+&gt;=C2=A0 =C2=A0 =C2=A0# PASS:=C2=A0 63<br>
+&gt;=C2=A0 =C2=A0 =C2=A0# SKIP:=C2=A0 3<br>
+&gt;=C2=A0 =C2=A0 =C2=A0# XFAIL: 0<br>
+&gt;=C2=A0 =C2=A0 =C2=A0# FAIL:=C2=A0 3<br>
+&gt;=C2=A0 =C2=A0 =C2=A0# XPASS: 0<br>
+&gt;=C2=A0 =C2=A0 =C2=A0# ERROR: 19<br>
+&gt; <br>
+&gt; In general, the same results in both distros.<br>
+&gt; ---<br>
+&gt;=C2=A0 container/Containerfile.debian | 56 ++++++++++++++++++++++++++++=
++++++++++++++<br>
+&gt;=C2=A0 container/Containerfile.fedora | 57 ++++++++++++++++++++++++++++=
+++++++++++++++<br>
+&gt;=C2=A0 container/README=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0| 22 ++++++++++++++++<br>
+&gt;=C2=A0 3 files changed, 135 insertions(+)<br>
+&gt;=C2=A0 create mode 100644 container/Containerfile.debian<br>
+&gt;=C2=A0 create mode 100644 container/Containerfile.fedora<br>
+&gt;=C2=A0 create mode 100644 container/README<br>
+&gt; <br>
+&gt; diff --git a/container/Containerfile.debian b/container/Containerfile.=
+debian<br>
+&gt; new file mode 100644<br>
+&gt; index 0000000000..8906b2921e<br>
+&gt; --- /dev/null<br>
+&gt; +++ b/container/Containerfile.debian<br>
+&gt; @@ -0,0 +1,56 @@<br>
+&gt; +FROM debian<br>
+&gt; +<br>
+&gt; +# Install required packages for configuration &amp; compilation &amp;=
+ check<br>
+&gt; +RUN apt update -y=C2=A0 &amp;&amp; \<br>
+&gt; +=C2=A0 =C2=A0 apt install -y \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 attr \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 autoconf \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 automake \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 autopoint \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 bison \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 btrfs-progs \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 cpio \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 cryptsetup \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 dosfstools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 e2fsprogs \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 erofs-utils \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 exfatprogs \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 f2fs-tools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 flex \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 gawk \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 genromfs \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 gettext \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 git \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 hfsplus \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 jfsutils \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 libtool \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 lzop \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 make \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 mtools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 nilfs-tools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 ntfs-3g \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 ovmf \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 ovmf-ia32 \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 parted \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 patch \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 pkg-config \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 python3 \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 qemu-efi-aarch64 \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 qemu-efi-arm \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 qemu-system \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 squashfs-tools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 swtpm-tools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 tpm2-tools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 udftools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 unifont \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 wamerican \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 which \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 xfonts-unifont \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 xfsprogs \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 xorriso \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 zfs-fuse<br>
+&gt; +<br>
+&gt; +# clone tip of grub repository<br>
+&gt; +RUN git clone --depth 1 <a href=3D"https://https.git.savannah.gnu.org=
+/git/grub.git" rel=3D"noreferrer" target=3D"_blank">https://https.git.savan=
+nah.gnu.org/git/grub.git</a> /grub<br>
+&gt; +<br>
+&gt; +WORKDIR /grub<br>
+&gt; diff --git a/container/Containerfile.fedora b/container/Containerfile.=
+fedora<br>
+&gt; new file mode 100644<br>
+&gt; index 0000000000..e5b33bfd71<br>
+&gt; --- /dev/null<br>
+&gt; +++ b/container/Containerfile.fedora<br>
+&gt; @@ -0,0 +1,57 @@<br>
+&gt; +FROM <a href=3D"http://registry.fedoraproject.org/fedora" rel=3D"nore=
+ferrer" target=3D"_blank">registry.fedoraproject.org/fedora</a><br>
+&gt; +<br>
+&gt; +# Install required packages for configuration &amp; compilation &amp;=
+ check<br>
+&gt; +RUN dnf update -y &amp;&amp; \<br>
+&gt; +=C2=A0 =C2=A0 dnf install -y \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 attr \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 autoconf \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 automake \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 autopoint \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 bison \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 btrfs-progs \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 cpio \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 cryptsetup \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 dosfstools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 e2fsprogs \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 edk2-ovmf \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 edk2-ovmf-ia32 \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 erofs-utils \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 exfatprogs \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 f2fs-tools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 flex \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 gawk \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 genromfs \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 gettext \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 git \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 hfsplus-tools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 jfsutils \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 libtool \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 lzop \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 make \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 mtools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 nilfs-utils \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 ntfsprogs \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 parted \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 patch \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 pkg-config \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 python3 \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 qemu-system-arm \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 qemu-system-aarch64 \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 qemu-system-riscv \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 qemu-system-x86 \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 squashfs-tools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 swtpm-tools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 tpm2-tools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 udftools \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 unifont \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 unifont-fonts \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 which \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 words \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 xfsprogs \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 xorriso \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 zfs-fuse<br>
+&gt; +<br>
+&gt; +# clone tip of grub repository<br>
+&gt; +RUN git clone --depth 1 <a href=3D"https://https.git.savannah.gnu.org=
+/git/grub.git" rel=3D"noreferrer" target=3D"_blank">https://https.git.savan=
+nah.gnu.org/git/grub.git</a> /grub<br>
+&gt; +<br>
+&gt; +WORKDIR /grub<br>
+&gt; diff --git a/container/README b/container/README<br>
+&gt; new file mode 100644<br>
+&gt; index 0000000000..be5e988b9d<br>
+&gt; --- /dev/null<br>
+&gt; +++ b/container/README<br>
+&gt; @@ -0,0 +1,22 @@<br>
+&gt; +install `podman` on your favorite distro then build it with<br>
+&gt; +<br>
+&gt; +$ podman build -t fedora-grub -f Containerfile.fedora .<br>
+&gt; +<br>
+&gt; +or in case you prefer Debian<br>
+&gt; +<br>
+&gt; +$ podman build -t debian-grub -f Containerfile.debian .<br>
+&gt; +<br>
+&gt; +once built, you can run/launch any of the above<br>
+&gt; +<br>
+&gt; +$ podman run -it fedora-grub<br>
+&gt; +<br>
+&gt; +or<br>
+&gt; +<br>
+&gt; +$ podman run -it debian-grub<br>
+&gt; +<br>
+&gt; +and execute the standard build/test commands inside it, e.g<br>
+&gt; +<br>
+<br>
+An issue I suspect unrelated to the errors is that you&#39;ve not included<=
+br>
+step #2 nor #9 of the section &quot;Building the GRUB&quot; in the INSTALL =
+file.<br></blockquote><div><br></div><div>for step #2, grub code is based o=
+n a shallow clone so=C2=A0 the ./bootstrap applies in this case.</div><div>=
+<br></div><div>for step #9, this is related to documentation,=C2=A0 and I c=
+an include on the commit description</div><div>=C2=A0</div><blockquote clas=
+s=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid r=
+gb(204,204,204);padding-left:1ex">
+Also it should be noted that this does not test non-native<br>
+architectures.<br></blockquote><div><br></div><div>good point.=C2=A0</div><=
+div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0=
+px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">
+<br>
+&gt; +# ./bootstrap<br>
+&gt; +# ./configure<br>
+&gt; +# ./make<br>
+&gt; +# ./make check<br>
+<br>
+Would this series of commands leave residual files that can be seen<br>
+upon a second invocation of the container? I have some build/test<br>
+scripts that would probably be good for this script to leverage.<br></block=
+quote><div><br></div><div>yes, build artifacts, I believe most of the stuff=
+ described on the .gitignore=C2=A0</div><div><br></div><div>The image just =
+contains the set of required packages and a shallow clone of grub, so any c=
+ommand executed inside the container that results on new files will be lost=
+ after exiting the environment, as any standard container.</div><div><br></=
+div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;bor=
+der-left:1px solid rgb(204,204,204);padding-left:1ex">
+<br>
+Glenn<br>
+<br>
+&gt; \ No newline at end of file<br>
+&gt; <br>
+&gt; <br>
+&gt; _______________________________________________<br>
+&gt; Grub-devel mailing list<br>
+&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu=
+.org</a><br>
+&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"n=
+oreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-de=
+vel</a><br>
+<br>
+</blockquote></div></div>
+
+--000000000000e297160638cfb295--
+
+
+
+--===============3602260193645291921==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============3602260193645291921==--
+
+
