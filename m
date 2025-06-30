@@ -4,53 +4,76 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 03051C8302D
-	for <grub-devel@archiver.kernel.org>; Mon, 30 Jun 2025 14:27:29 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id B3865C8302B
+	for <grub-devel@archiver.kernel.org>; Mon, 30 Jun 2025 14:35:49 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uWFTI-0001Zv-6Z; Mon, 30 Jun 2025 10:27:00 -0400
+	id 1uWFap-00034d-1x; Mon, 30 Jun 2025 10:34:47 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1uWFTB-0001Yd-Hv
- for grub-devel@gnu.org; Mon, 30 Jun 2025 10:26:53 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1uWFT6-0000fn-00
- for grub-devel@gnu.org; Mon, 30 Jun 2025 10:26:53 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:44892 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1024319AblF3O0n (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 30 Jun 2025 16:26:43 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Mon, 30 Jun 2025 16:26:42 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Sudhakar <sudhakar@linux.ibm.com>
-Cc: grub-devel@gnu.org, dja@axtens.net, jan.setjeeilers@oracle.com,
- julian.klode@canonical.com, mate.kukri@canonical.com,
- pjones@redhat.com, nayna@linux.ibm.com, ssrish@linux.ibm.com,
- msuchanek@suse.com, mlewando@redhat.com, glin@suse.com,
- stefanb@linux.ibm.com, avnish@linux.ibm.com
-Subject: Re: [PATCH v3 14/25] appended signatures: verification tests
-Message-ID: <20250630142642.cvcg6ddjmpjbmgaf@tomti.i.net-space.pl>
-References: <20250610155100.440044-1-sudhakar@linux.ibm.com>
- <20250610155100.440044-15-sudhakar@linux.ibm.com>
+ (Exim 4.90_1) (envelope-from <atod101101@gmail.com>)
+ id 1uWEfU-0005Xz-VU
+ for grub-devel@gnu.org; Mon, 30 Jun 2025 09:35:33 -0400
+Received: from mail-pg1-x534.google.com ([2607:f8b0:4864:20::534])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <atod101101@gmail.com>)
+ id 1uWEfS-0000rV-8Z
+ for grub-devel@gnu.org; Mon, 30 Jun 2025 09:35:32 -0400
+Received: by mail-pg1-x534.google.com with SMTP id
+ 41be03b00d2f7-7fd35b301bdso2607067a12.2
+ for <grub-devel@gnu.org>; Mon, 30 Jun 2025 06:35:29 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1751290528; x=1751895328; darn=gnu.org;
+ h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=FXnW2drnkK7zyuTlHF+s6rWs2FQ6EcBv4cim0lS+4kk=;
+ b=TCuTQUxgfIBRbZHtyK4hrAjdlUZDOTPl0+5+5OMb1INKpRboW8T8Dcomt5f0gZBmYc
+ TWyDFtn1mEFLp6sbY404frowg0Uwk5DR5qyO9cCA4uwfKhVHuKNTKlvVm+PG1fHkjxJ9
+ 9wMUNwlSx2N0iJuwTVWRU+j+PO3TJYkj+oSDMhH1Yo0wsTrIsfDdsqzbggG94nC+75q9
+ yyWGebZV5zPcrS0ocpfcjEC7YAENmoMp9mMfCevK27F9SYAig8CICFqXGcSfmnKARUM/
+ miMLDVaEYd7iEsAYb+TEoQ7a+dPoL3u5yLS8F7LuSEOT8d4dusylYjGQEj673lE9Uw65
+ bcSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1751290528; x=1751895328;
+ h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=FXnW2drnkK7zyuTlHF+s6rWs2FQ6EcBv4cim0lS+4kk=;
+ b=TNBsqGxr8F0362u1PyNrk8ol2Oagz4XmfWiTmWLr1vKh5C6sHCHZjQHBVQzYeFUe+8
+ BfC/bs9aB91jUN4voLLaiRjeQDnOAYOPX3Qravsz8+B1U2cNgcP2+dwUybLNbbaxv3wX
+ BYXfBxDbhpEMQzHYPDu08tlBGugeU/Og8YD1cTq4nsB6eADT+FCOWMxXo+4M/j6yei7G
+ EkfIEdOSS9t9vlels4lkkOq41d7e8WZY4ry9ivaOk/n6DEHbsQSE/qDBP5ybOQVDKlOn
+ 3yeeNnZdTKSkB71Qwdx3uUSBbX47DbRS0MLfJqQSI3pIXfz5DluMv6Q6OkpE0m4E+wgH
+ sveg==
+X-Gm-Message-State: AOJu0YxAM6dVeW8yhmnvieHCGHgrcb3iHAt7pAr9+5ycLxupV01u6aeg
+ zQUD73UmwXrSVXQh1OFXJNJB5dvYuUEr/x/ZVMaExN0GMxdxZ04Fbd2R9tAEo+jWu7N429LPxoZ
+ cQAHvMe5Ajgv+0GjXtgumjGNozOj4HwCDjr92UZo=
+X-Gm-Gg: ASbGncvIjZ66Y9QVKfeiJRdIOmycwitoRz1NonpRH9Y5eWgVyxL3fy/43kAaOPnowr1
+ p/9YFGPpBXz+i/D6zgdanb9G3hz3yGBVzR3P0k/4tzymI4av5vRFBz+Ftjbu2cCa23Ndy7RpOVT
+ LXjBCioAHZxdyTxk1KC1Sy8rgVYJt63AIbGP6d3TufIw==
+X-Google-Smtp-Source: AGHT+IEzMbWrOe1WO8pgFq9RlNlQhM9+v95rqyjmxvGXAWivna59dAemu02Hja8+RmbTb3SUpALlTusfTm/WAkAwC8k=
+X-Received: by 2002:a17:90b:224c:b0:311:f99e:7f4a with SMTP id
+ 98e67ed59e1d1-318c926451dmr15871175a91.26.1751290527955; Mon, 30 Jun 2025
+ 06:35:27 -0700 (PDT)
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20250610155100.440044-15-sudhakar@linux.ibm.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -16
-X-Spam_score: -1.7
+From: Nick <atod101101@gmail.com>
+Date: Mon, 30 Jun 2025 09:35:16 -0400
+X-Gm-Features: Ac12FXyw2POXx0_B2-qmphS0hiRhUuhQYWWicMTtkARVFYVvFBOsTHnsYRgy1yM
+Message-ID: <CAG9BPSUCb5L5bLXT=u4QQGUEPtC47fa6xtVKP+5s7ssD+1GsvA@mail.gmail.com>
+Subject: Enabling hardware flow control for serial console?
+To: grub-devel@gnu.org
+Received-SPF: pass client-ip=2607:f8b0:4864:20::534;
+ envelope-from=atod101101@gmail.com; helo=mail-pg1-x534.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
 X-Spam_bar: -
-X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9,
- RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.237, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Mon, 30 Jun 2025 10:34:43 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,81 +86,74 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============0298117947841632469=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVHVlLCBKdW4gMTAsIDIwMjUgYXQgMDk6MjA6NDhQTSArMDUzMCwgU3VkaGFrYXIgd3JvdGU6
-Cj4gRnJvbTogRGFuaWVsIEF4dGVucyA8ZGphQGF4dGVucy5uZXQ+Cj4KPiBUaGVzZSB0ZXN0cyBh
-cmUgcnVuIHRocm91Z2ggYWxsX2Z1bmN0aW9uYWxfdGVzdCBhbmQgdGVzdCBhIHJhbmdlCj4gb2Yg
-Y29tbWFuZHMgYW5kIGJlaGF2aW91cnMuCj4KPiBTaWduZWQtb2ZmLWJ5OiBEYW5pZWwgQXh0ZW5z
-IDxkamFAYXh0ZW5zLm5ldD4KPiBTaWduZWQtb2ZmLWJ5OiBTdWRoYWthciBLdXBwdXNhbXkgPHN1
-ZGhha2FyQGxpbnV4LmlibS5jb20+Cj4gUmV2aWV3ZWQtYnk6IFN0ZWZhbiBCZXJnZXIgPHN0ZWZh
-bmJAbGludXguaWJtLmNvbT4KPiBSZXZpZXdlZC1ieTogQXZuaXNoIENob3VoYW4gPGF2bmlzaEBs
-aW51eC5pYm0uY29tPgoKUmV2aWV3ZWQtYnk6IERhbmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9y
-YWNsZS5jb20+CgpUaG91Z2ggb25lIG5pdCBiZWxvdy4uLgoKPiAtLS0KPiAgZ3J1Yi1jb3JlL01h
-a2VmaWxlLmNvcmUuZGVmICAgICAgICAgICAgICAgfCAgIDYgKwo+ICBncnViLWNvcmUvdGVzdHMv
-YXBwZW5kZWRfc2lnbmF0dXJlX3Rlc3QuYyB8IDI1MCArKysrKysKPiAgZ3J1Yi1jb3JlL3Rlc3Rz
-L2FwcGVuZGVkX3NpZ25hdHVyZXMuaCAgICAgfCA5NzUgKysrKysrKysrKysrKysrKysrKysrKwo+
-ICBncnViLWNvcmUvdGVzdHMvbGliL2Z1bmN0aW9uYWxfdGVzdC5jICAgICB8ICAgMSArCj4gIDQg
-ZmlsZXMgY2hhbmdlZCwgMTIzMiBpbnNlcnRpb25zKCspCj4gIGNyZWF0ZSBtb2RlIDEwMDY0NCBn
-cnViLWNvcmUvdGVzdHMvYXBwZW5kZWRfc2lnbmF0dXJlX3Rlc3QuYwo+ICBjcmVhdGUgbW9kZSAx
-MDA2NDQgZ3J1Yi1jb3JlL3Rlc3RzL2FwcGVuZGVkX3NpZ25hdHVyZXMuaAo+Cj4gZGlmZiAtLWdp
-dCBhL2dydWItY29yZS9NYWtlZmlsZS5jb3JlLmRlZiBiL2dydWItY29yZS9NYWtlZmlsZS5jb3Jl
-LmRlZgo+IGluZGV4IDIzMmU5N2EzNy4uY2ExMWIzMzc5IDEwMDY0NAo+IC0tLSBhL2dydWItY29y
-ZS9NYWtlZmlsZS5jb3JlLmRlZgo+ICsrKyBiL2dydWItY29yZS9NYWtlZmlsZS5jb3JlLmRlZgo+
-IEBAIC0yMTk0LDYgKzIxOTQsMTIgQEAgbW9kdWxlID0gewo+ICAgIGNvbW1vbiA9IHRlc3RzL3Nl
-dGptcF90ZXN0LmM7Cj4gIH07Cj4KPiArbW9kdWxlID0gewo+ICsgIG5hbWUgPSBhcHBlbmRlZF9z
-aWduYXR1cmVfdGVzdDsKPiArICBjb21tb24gPSB0ZXN0cy9hcHBlbmRlZF9zaWduYXR1cmVfdGVz
-dC5jOwo+ICsgIGNvbW1vbiA9IHRlc3RzL2FwcGVuZGVkX3NpZ25hdHVyZXMuaDsKPiArfTsKPiAr
-Cj4gIG1vZHVsZSA9IHsKPiAgICBuYW1lID0gc2lnbmF0dXJlX3Rlc3Q7Cj4gICAgY29tbW9uID0g
-dGVzdHMvc2lnbmF0dXJlX3Rlc3QuYzsKPiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL3Rlc3RzL2Fw
-cGVuZGVkX3NpZ25hdHVyZV90ZXN0LmMgYi9ncnViLWNvcmUvdGVzdHMvYXBwZW5kZWRfc2lnbmF0
-dXJlX3Rlc3QuYwo+IG5ldyBmaWxlIG1vZGUgMTAwNjQ0Cj4gaW5kZXggMDAwMDAwMDAwLi5kNDM3
-NTFiZWUKPiAtLS0gL2Rldi9udWxsCj4gKysrIGIvZ3J1Yi1jb3JlL3Rlc3RzL2FwcGVuZGVkX3Np
-Z25hdHVyZV90ZXN0LmMKPiBAQCAtMCwwICsxLDI1MCBAQAo+ICsvKgo+ICsgKiAgR1JVQiAgLS0g
-IEdSYW5kIFVuaWZpZWQgQm9vdGxvYWRlcgo+ICsgKiAgQ29weXJpZ2h0IChDKSAyMDIwLCAyMDIy
-IEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgSW5jLgo+ICsgKiAgQ29weXJpZ2h0IChDKSAyMDIw
-LCAyMDIyLCAyMDI1IElCTSBDb3Jwb3JhdGlvbgo+ICsgKgo+ICsgKiAgR1JVQiBpcyBmcmVlIHNv
-ZnR3YXJlOiB5b3UgY2FuIHJlZGlzdHJpYnV0ZSBpdCBhbmQvb3IgbW9kaWZ5Cj4gKyAqICBpdCB1
-bmRlciB0aGUgdGVybXMgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGFzIHB1Ymxp
-c2hlZCBieQo+ICsgKiAgdGhlIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgZWl0aGVyIHZlcnNp
-b24gMyBvZiB0aGUgTGljZW5zZSwgb3IKPiArICogIChhdCB5b3VyIG9wdGlvbikgYW55IGxhdGVy
-IHZlcnNpb24uCj4gKyAqCj4gKyAqICBHUlVCIGlzIGRpc3RyaWJ1dGVkIGluIHRoZSBob3BlIHRo
-YXQgaXQgd2lsbCBiZSB1c2VmdWwsCj4gKyAqICBidXQgV0lUSE9VVCBBTlkgV0FSUkFOVFk7IHdp
-dGhvdXQgZXZlbiB0aGUgaW1wbGllZCB3YXJyYW50eSBvZgo+ICsgKiAgTUVSQ0hBTlRBQklMSVRZ
-IG9yIEZJVE5FU1MgRk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFLiAgU2VlIHRoZQo+ICsgKiAgR05V
-IEdlbmVyYWwgUHVibGljIExpY2Vuc2UgZm9yIG1vcmUgZGV0YWlscy4KPiArICoKPiArICogIFlv
-dSBzaG91bGQgaGF2ZSByZWNlaXZlZCBhIGNvcHkgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBM
-aWNlbnNlCj4gKyAqICBhbG9uZyB3aXRoIEdSVUIuICBJZiBub3QsIHNlZSA8aHR0cDovL3d3dy5n
-bnUub3JnL2xpY2Vuc2VzLz4uCj4gKyAqLwo+ICsKPiArI2luY2x1ZGUgPGdydWIvdGltZS5oPgo+
-ICsjaW5jbHVkZSA8Z3J1Yi9taXNjLmg+Cj4gKyNpbmNsdWRlIDxncnViL2RsLmg+Cj4gKyNpbmNs
-dWRlIDxncnViL2NvbW1hbmQuaD4KPiArI2luY2x1ZGUgPGdydWIvZW52Lmg+Cj4gKyNpbmNsdWRl
-IDxncnViL3Rlc3QuaD4KPiArI2luY2x1ZGUgPGdydWIvbW0uaD4KPiArI2luY2x1ZGUgPGdydWIv
-cHJvY2ZzLmg+Cj4gKyNpbmNsdWRlIDxncnViL2ZpbGUuaD4KPiArCj4gKyNpbmNsdWRlICJhcHBl
-bmRlZF9zaWduYXR1cmVzLmgiCj4gKwo+ICtHUlVCX01PRF9MSUNFTlNFICgiR1BMdjMrIik7Cj4g
-Kwo+ICsjZGVmaW5lIFBST0NfRklMRShpZGVudGlmaWVyLCBmaWxlX25hbWUpICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgXAo+ICsgIHN0YXRpYyBjaGFyICpnZXRfIyNpZGVudGlm
-aWVyIChncnViX3NpemVfdCAqc3opICAgICAgICAgICAgICAgICAgICAgICAgICAgXAo+ICsgIHsg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgXAo+ICsgICAgY2hhciAqcmV0OyAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXAo+ICsgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgXAo+ICsgICAgKnN6ID0gaWRlbnRpZmllciMjX2xlbjsgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXAo+ICsgICAgcmV0ID0gZ3J1Yl9tYWxsb2Mg
-KCpzeik7ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXAo+
-ICsgICAgaWYgKHJldCkgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgXAoKaWYgKHJldCAhPSBOVUxMKQoKPiArICAgICAgZ3J1Yl9t
-ZW1jcHkgKHJldCwgaWRlbnRpZmllciwgKnN6KTsgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgIFwKPiArICAgIHJldHVybiByZXQ7ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFwKPiArICB9ICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFwK
-PiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgIFwKPiArICBzdGF0aWMgc3RydWN0IGdydWJfcHJvY2ZzX2Vu
-dHJ5IGlkZW50aWZpZXIjI19lbnRyeSA9IHsgLm5hbWUgPSBmaWxlX25hbWUsIFwKPiArICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLmdldF9j
-b250ZW50cyA9IGdldF8jI2lkZW50aWZpZXIgfTsKCkRhbmllbAoKX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1
-Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dy
-dWItZGV2ZWwK
+--===============0298117947841632469==
+Content-Type: multipart/alternative; boundary="000000000000d142170638ca19ea"
+
+--000000000000d142170638ca19ea
+Content-Type: text/plain; charset="UTF-8"
+
+How is this accomplished, if it's even possible?
+
+
+I see the following, however I don't think any flow control gets enabled:
+
+GRUB_CMDLINE_LINUX_DEFAULT="nofb nomodeset console=ttyS0,115200"
+GRUB_TERMINAL="serial"
+GRUB_SERIAL_COMMAND="serial --speed=115200 --unit=0 --word=8
+--parity=no --stop=1"
+
+--000000000000d142170638ca19ea
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><pre style=3D"margin-top:0px;margin-bottom:0px;border:0px;=
+font-size-adjust:inherit;font-kerning:inherit;font-variant-alternates:inher=
+it;font-variant-ligatures:inherit;font-variant-numeric:inherit;font-variant=
+-east-asian:inherit;font-feature-settings:inherit;vertical-align:baseline;b=
+ox-sizing:inherit;width:auto;max-height:600px;overflow:auto;color:rgb(12,13=
+,14)">How is this accomplished, if it&#39;s even possible?</pre><pre style=
+=3D"margin-top:0px;margin-bottom:0px;border:0px;font-size-adjust:inherit;fo=
+nt-kerning:inherit;font-variant-alternates:inherit;font-variant-ligatures:i=
+nherit;font-variant-numeric:inherit;font-variant-east-asian:inherit;font-fe=
+ature-settings:inherit;vertical-align:baseline;box-sizing:inherit;width:aut=
+o;max-height:600px;overflow:auto;color:rgb(12,13,14)"><br></pre><pre style=
+=3D"margin-top:0px;margin-bottom:0px;border:0px;font-size-adjust:inherit;fo=
+nt-kerning:inherit;font-variant-alternates:inherit;font-variant-ligatures:i=
+nherit;font-variant-numeric:inherit;font-variant-east-asian:inherit;font-fe=
+ature-settings:inherit;vertical-align:baseline;box-sizing:inherit;width:aut=
+o;max-height:600px;overflow:auto;color:rgb(12,13,14)">I see the following, =
+however I don&#39;t think any flow control gets enabled:</pre><pre style=3D=
+"margin-top:0px;margin-bottom:0px;border:0px;font-size-adjust:inherit;font-=
+kerning:inherit;font-variant-alternates:inherit;font-variant-ligatures:inhe=
+rit;font-variant-numeric:inherit;font-variant-east-asian:inherit;font-featu=
+re-settings:inherit;vertical-align:baseline;box-sizing:inherit;width:auto;m=
+ax-height:600px;overflow:auto;color:rgb(12,13,14)"><code style=3D"margin:0p=
+x;padding:0px;border:0px;font-style:inherit;font-variant-caps:inherit;line-=
+height:inherit;font-size-adjust:inherit;font-kerning:inherit;font-variant-a=
+lternates:inherit;font-variant-ligatures:inherit;font-variant-numeric:inher=
+it;font-variant-east-asian:inherit;font-feature-settings:inherit;vertical-a=
+lign:baseline;box-sizing:inherit;white-space:inherit;border-radius:0px">GRU=
+B_CMDLINE_LINUX_DEFAULT=3D&quot;nofb nomodeset console=3DttyS0,115200&quot;
+GRUB_TERMINAL=3D&quot;serial&quot;
+GRUB_SERIAL_COMMAND=3D&quot;serial --speed=3D115200 --unit=3D0 --word=3D8 -=
+-parity=3Dno --stop=3D1&quot;</code></pre></div>
+
+--000000000000d142170638ca19ea--
+
+
+--===============0298117947841632469==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============0298117947841632469==--
+
