@@ -4,101 +4,100 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id C91A9C83F03
-	for <grub-devel@archiver.kernel.org>; Fri,  4 Jul 2025 15:25:21 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 8B4F5C8303D
+	for <grub-devel@archiver.kernel.org>; Fri,  4 Jul 2025 15:31:35 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uXiHi-00080Y-Dn; Fri, 04 Jul 2025 11:25:06 -0400
+	id 1uXiNm-000160-TL; Fri, 04 Jul 2025 11:31:22 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
- id 1uXiHf-0007yt-Og
- for grub-devel@gnu.org; Fri, 04 Jul 2025 11:25:03 -0400
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+ id 1uXiNl-00015m-34
+ for grub-devel@gnu.org; Fri, 04 Jul 2025 11:31:21 -0400
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
- id 1uXiHd-0001gz-1V
- for grub-devel@gnu.org; Fri, 04 Jul 2025 11:25:03 -0400
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 564F8p0X030047;
- Fri, 4 Jul 2025 15:24:58 GMT
+ id 1uXiNj-0003kG-1H
+ for grub-devel@gnu.org; Fri, 04 Jul 2025 11:31:20 -0400
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 5646clmB021006;
+ Fri, 4 Jul 2025 15:31:17 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
  :content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=pp1; bh=xNvgVgfMyKAd8n3N5VReeFAUWqal6m
- gdJYb1bnLp4DI=; b=sXwfR78OYCbQdXvDUEmJEqf2PooNz+pwUeNUW4JlWdeWb/
- t6mgJ087+bEn7jrBRGHivC6aPHIGdqz8/jbHGDlvh/Jh8j0tJGXyNbVRh3sQqcoA
- Gteh3X5AmUnkpO6ckl5Lz0pwVTbzDfMaIpc1Hpbc90Phx3nFUkkDO2sthAgi0Kul
- 8gSxrcHAmNlizTbnn88OShcT/dT0RyeRt6ZvR+zZeY6IJQNGS74xXMjW+bLVJ4ij
- HlUfg2kTPUrRyWhCBVbUtHfxeVExCjai30tZAO9VqXvJFc8uWO7/B3bIQk5AQW+T
- h1VBlXDIL5PHye5Uth3jC3f9zc6015QMAuE1cpJg==
-Received: from ppma22.wdc07v.mail.ibm.com
- (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 47j7ws2k6w-1
+ :references:subject:to; s=pp1; bh=YomT2tKfLa8jOg/Cu9OvGAhaVLZ50g
+ /GpsS+D4TDVk0=; b=X6CxHLJz8hAICyW08kDPlYuMpWtgqK+ygIN7T+cMh5whC2
+ DKUpjBm3YoP1YiMouTSyPvB/F3aM4Dcl+sIdc+lniCcyuHMMzXJxSGTNwh5g+RTF
+ 70w1+1IQzrhUxNLKhAdUWjx7zPlwgCpANFL1aFBBciHqSJvF6NlZADW+pPzhml34
+ 10PWIlmOAi8F6cHXsgOD20kSlbhkblnkE+AUpvJCvPXG2S6HIPhr0mmTQifJB/PE
+ /SuAxRfzqVmLdctX1WI02QXnU93rawQlZNBde5EvvpjWcvpfa8euxyTCMCDFGzsr
+ KS+UcLYITTgVoH1WNarPTUeDOhKDjsdShQ+Zyt3g==
+Received: from ppma23.wdc07v.mail.ibm.com
+ (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 47j6u29w7c-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 04 Jul 2025 15:24:58 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma22.wdc07v.mail.ibm.com (8.18.1.2/8.18.1.2) with ESMTP id 564EXWjA032148;
- Fri, 4 Jul 2025 15:24:57 GMT
-Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
- by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 47ju412jjt-1
+ Fri, 04 Jul 2025 15:31:16 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+ by ppma23.wdc07v.mail.ibm.com (8.18.1.2/8.18.1.2) with ESMTP id 564F01RI012043;
+ Fri, 4 Jul 2025 15:31:16 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+ by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 47jv7nad9r-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 04 Jul 2025 15:24:57 +0000
+ Fri, 04 Jul 2025 15:31:16 +0000
 Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com
  [10.20.54.101])
- by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 564FOsXH56361320
+ by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 564FVEZ029360426
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 4 Jul 2025 15:24:54 GMT
+ Fri, 4 Jul 2025 15:31:14 GMT
 Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 9540A2004E;
- Fri,  4 Jul 2025 15:24:54 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 11DCB2004E;
+ Fri,  4 Jul 2025 15:31:14 +0000 (GMT)
 Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id E840A20040;
- Fri,  4 Jul 2025 15:24:53 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 908852004B;
+ Fri,  4 Jul 2025 15:31:13 +0000 (GMT)
 Received: from smtpclient.apple (unknown [9.124.214.106])
  by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
- Fri,  4 Jul 2025 15:24:53 +0000 (GMT)
+ Fri,  4 Jul 2025 15:31:13 +0000 (GMT)
 From: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
-Message-Id: <E01950CC-B81B-4954-AF36-2ACBFCBCE04C@linux.ibm.com>
+Message-Id: <8FF34E9B-3452-40A7-9127-8DA78B4E17E6@linux.ibm.com>
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.600.51.1.1\))
-Subject: Re: [PATCH] arm64/xen: Use bool instead of int
-Date: Fri, 4 Jul 2025 20:54:42 +0530
-In-Reply-To: <CACHz=ZivQAv6+wZVcAsXAZ8HNxLk+hH0X9-_kNo+SiEUviuNgw@mail.gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-To: Frediano Ziglio <frediano.ziglio@cloud.com>
-References: <20250704140516.352156-1-frediano.ziglio@cloud.com>
- <0D405704-A52D-41D7-B33A-1CC12FC078F7@linux.ibm.com>
- <CACHz=ZivQAv6+wZVcAsXAZ8HNxLk+hH0X9-_kNo+SiEUviuNgw@mail.gmail.com>
+Subject: Re: [PATCH] arm64/xen: Delete correctly all modules loaded by
+ xen_module
+Date: Fri, 4 Jul 2025 21:01:01 +0530
+In-Reply-To: <20250704083912.10665-1-frediano.ziglio@cloud.com>
+Cc: Frediano Ziglio <frediano.ziglio@cloud.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <20250704083912.10665-1-frediano.ziglio@cloud.com>
 X-Mailer: Apple Mail (2.3826.600.51.1.1)
 X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=E/PNpbdl c=1 sm=1 tr=0 ts=6867f24a cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=Wb1JkmetP80A:10 a=I779YDaTAAAA:8 a=VnNF1IyMAAAA:8 a=mDV3o1hIAAAA:8
- a=5020TpcIS0lU3vvQQL4A:9 a=QEXdDO2ut3YA:10
- a=LSjSEjx7JilWiDzVtTsA:9 a=hnpVuIZdIXBb384h:21 a=_W_S_7VecoQA:10
+X-Proofpoint-ORIG-GUID: EbZ8l50I53M8dmt0pSTvoztBKpnEgSf1
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUwNzA0MDExNiBTYWx0ZWRfX0MPUzDdV/WrN
+ ZSqFjzQ2FTjK9HGS+/zBqF/ly2y4nfeNkzX6A7wEUgtReg/Z3fw0H5z7aZ2DfiiAKpcnNhPDe02
+ Exki2iEgQoU6B+QmOx3XN0ND3btPJoGA73EJ6vNaox0zuYV/YqHcrkk9fub/9PiUQ7+JjjZNYky
+ f/3gO4a0aVfPeGiiEBUAb5q+BIW4YbwtkmkWro8IYwCPT+cv0S654U6CecRzvHzNGqVOr4ve4Ky
+ pbaYKAYK9xU3Ixvy1SUb6bTT/936Arb+7zV6Tnyk+H0yVolooffiYNiridSywrC3u98va7liVLT
+ cj3U2m/Gb+GPbr8QSFPqRmbR57gygNi1PqLrPDZPx3uGGB5CmXmtRi8TSbEyOedSXU5d4GJ4mSw
+ L6G3v060sw8R9rj0eI/3Ny3sfyRtCoZFQINMCLC1j72UWtT5DtGGSqfl2yv6i2eoySi+K7WD
+X-Proofpoint-GUID: EbZ8l50I53M8dmt0pSTvoztBKpnEgSf1
+X-Authority-Analysis: v=2.4 cv=GrRC+l1C c=1 sm=1 tr=0 ts=6867f3c4 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=Wb1JkmetP80A:10 a=mDV3o1hIAAAA:8 a=I779YDaTAAAA:8 a=VnNF1IyMAAAA:8
+ a=P6-87DX8U6EjlAXqJS0A:9 a=QEXdDO2ut3YA:10
+ a=c8pfsBj3tjp151LKjYIA:9 a=EbPWAljMzYd4hdrj:21 a=_W_S_7VecoQA:10
  a=lqcHg5cX4UMA:10
-X-Proofpoint-GUID: ZLR4K4EetlTD08pXpwFBnP-Ji2j9w_d1
-X-Proofpoint-ORIG-GUID: ZLR4K4EetlTD08pXpwFBnP-Ji2j9w_d1
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUwNzA0MDExNiBTYWx0ZWRfXwzja4+10vbx3
- 32WEZE3AoRWqQCDjstEtorH/Z8vQx+djXaep++kp3RWwjNCfYQsmmJDrdrDtiDgGbgLv9y1GNfc
- hQXZKI9e6lxvCa1z7cen5xzKI+dk7OSCHLsOquCuJ7N60g0QyGpQXoRHxsakTFoqOeJako0VOLA
- O9RBGawrse4qVT8DoYYqRWFOARA3tNnNo+j2F9ozo+mTtOZnx9DjM5+26oTCRPT0Xi3X2HhgYIB
- JesSWSYCJVQH7bVSezZAw0LQfr0cSSSWSBNrLUjahYKZomzBO0v1RjYXfK45NRPX1S+McbaxXpr
- BZhUb6SD8GtFYqgccXRuiSgVeNtXjQUEWYTk9NorRlK0r82l2kOVjz8zml0rrbKojuzD5wVjDTd
- SB7ec1bOGhUwop+kVNkHQ9m1/EZwdpveF0wYkpAzAfhVX1Ajo/5SNuXsNCb2Ie2GeqVtY9BZ
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1099,Hydra:6.1.7,FMLib:17.12.80.40
  definitions=2025-07-04_06,2025-07-04_01,2025-03-28_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0
- bulkscore=0 priorityscore=1501 phishscore=0 suspectscore=0 mlxlogscore=999
- lowpriorityscore=0 mlxscore=0 clxscore=1015 adultscore=0 impostorscore=0
- classifier=spam authscore=0 authtc=n/a authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.19.0-2505280000
+ clxscore=1015
+ priorityscore=1501 adultscore=0 mlxlogscore=999 mlxscore=0 impostorscore=0
+ phishscore=0 spamscore=0 suspectscore=0 bulkscore=0 malwarescore=0
+ lowpriorityscore=0 classifier=spam authscore=0 authtc=n/a authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.19.0-2505280000
  definitions=main-2507040116
-Received-SPF: pass client-ip=148.163.156.1;
- envelope-from=sudhakar@linux.ibm.com; helo=mx0a-001b2d01.pphosted.com
+Received-SPF: pass client-ip=148.163.158.5;
+ envelope-from=sudhakar@linux.ibm.com; helo=mx0b-001b2d01.pphosted.com
 X-Spam_score_int: -24
 X-Spam_score: -2.5
 X-Spam_bar: --
@@ -120,144 +119,70 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============8683453273747637494=="
+Content-Type: multipart/mixed; boundary="===============7592302066375147890=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
 
---===============8683453273747637494==
+--===============7592302066375147890==
 Content-Type: multipart/alternative;
-	boundary="Apple-Mail=_E1E531BD-F33A-469A-8C53-75D060FC306B"
+	boundary="Apple-Mail=_956FF822-D173-4CCC-94AB-5B2A30F336E0"
 
 
---Apple-Mail=_E1E531BD-F33A-469A-8C53-75D060FC306B
+--Apple-Mail=_956FF822-D173-4CCC-94AB-5B2A30F336E0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain;
 	charset=utf-8
 
 
 
-> On 4 Jul 2025, at 8:48=E2=80=AFPM, Frediano Ziglio =
-<frediano.ziglio@cloud.com> wrote:
->=20
-> On Fri, Jul 4, 2025 at 4:13=E2=80=AFPM Sudhakar Kuppusamy
-> <sudhakar@linux.ibm.com> wrote:
->>=20
->>=20
->>=20
->>> On 4 Jul 2025, at 7:35=E2=80=AFPM, Frediano Ziglio via Grub-devel =
+> On 4 Jul 2025, at 2:09=E2=80=AFPM, Frediano Ziglio via Grub-devel =
 <grub-devel@gnu.org> wrote:
->>>=20
->>> More readable, could consume less space.
->>>=20
->>> Signed-off-by: Frediano Ziglio <frediano.ziglio@cloud.com>
->>> ---
->>> grub-core/loader/arm64/xen_boot.c | 14 +++++++-------
->>> 1 file changed, 7 insertions(+), 7 deletions(-)
->>>=20
->>> diff --git a/grub-core/loader/arm64/xen_boot.c =
-b/grub-core/loader/arm64/xen_boot.c
->>> index 731f1913a..8db1d9db0 100644
->>> --- a/grub-core/loader/arm64/xen_boot.c
->>> +++ b/grub-core/loader/arm64/xen_boot.c
->>> @@ -67,7 +67,7 @@ struct xen_boot_binary
->>> {
->>>  struct xen_boot_binary *next;
->>>  struct xen_boot_binary **prev;
->>> -  int is_hypervisor;
->>> +  bool is_hypervisor;
->>=20
->>=20
->> Something is off with indention here
->>>=20
->>>  grub_addr_t start;
->>>  grub_size_t size;
->>> @@ -79,7 +79,7 @@ struct xen_boot_binary
->>>=20
->>> static grub_dl_t my_mod;
->>>=20
->>> -static int loaded;
->>> +static bool loaded;
->> Something is off with indention here
->>>=20
->>> static struct xen_boot_binary *xen_hypervisor;
->>> static struct xen_boot_binary *module_head;
->>> @@ -306,7 +306,7 @@ all_binaries_unload (void)
->>> static grub_err_t
->>> xen_unload (void)
->>> {
->>> -  loaded =3D 0;
->>> +  loaded =3D false;
->>=20
->> Something is off with indention here
->>=20
->>>  all_binaries_unload ();
->>>  grub_fdt_unload ();
->>>  grub_dl_unref (my_mod);
->>> @@ -410,7 +410,7 @@ grub_cmd_xen_module (grub_command_t cmd =
-__attribute__((unused)),
->>>  if (!module)
->>>    return grub_errno;
->>>=20
->>> -  module->is_hypervisor =3D 0;
->>> +  module->is_hypervisor =3D false;
->>>  module->align =3D 4096;
->>>=20
->>>  grub_dprintf ("xen_loader", "Init module and node info\n");
->>> @@ -466,7 +466,7 @@ grub_cmd_xen_hypervisor (grub_command_t cmd =
-__attribute__ ((unused)),
->>>  if (!xen_hypervisor)
->>>    return grub_errno;
->>>=20
->>> -  xen_hypervisor->is_hypervisor =3D 1;
->>> +  xen_hypervisor->is_hypervisor =3D true;
->> Same here.
->>>  xen_hypervisor->align
->>>    =3D (grub_size_t) =
-lh.pe_image_header.optional_header.section_alignment;
->>>=20
->>> @@ -474,7 +474,7 @@ grub_cmd_xen_hypervisor (grub_command_t cmd =
-__attribute__ ((unused)),
->>>  if (grub_errno =3D=3D GRUB_ERR_NONE)
->>>    {
->>>      grub_loader_set (xen_boot, xen_unload, 0);
->>> -      loaded =3D 1;
->>> +      loaded =3D true;
->> Same here.
->>>    }
->>>=20
->>> fail:
->>> @@ -482,7 +482,7 @@ fail:
->>>    grub_file_close (file);
->>>  if (grub_errno !=3D GRUB_ERR_NONE)
->>>    {
->>> -      loaded =3D 0;
->>> +      loaded =3D false;
->>=20
->> same here
->>=20
->> Thanks,
->> Sudhakar
->>>      all_binaries_unload ();
->>>      grub_dl_unref (my_mod);
->>>    }
 >=20
-> None on my side. Are you sure it's not a question of your fonts?
-
-Thanks Frediano. It seems issue with fonts.
-
+> We need to use FOR_LIST_ELEMENTS_SAFE instead of FOR_LIST_ELEMENTS
+> as single_binary_unload, called during the loop, is changing
+> the list using grub_list_remove.
+> Given the environment probably the old code simply deleted only the
+> first module on the list not freeing all the others.
+>=20
+> Signed-off-by: Frediano Ziglio <frediano.ziglio@cloud.com>
+> ---
 
 Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com =
 <mailto:sudhakar@linux.ibm.com>>
 
+> grub-core/loader/arm64/xen_boot.c | 4 ++--
+> 1 file changed, 2 insertions(+), 2 deletions(-)
 >=20
-> Frediano
+> diff --git a/grub-core/loader/arm64/xen_boot.c =
+b/grub-core/loader/arm64/xen_boot.c
+> index 26e1472c9..731f1913a 100644
+> --- a/grub-core/loader/arm64/xen_boot.c
+> +++ b/grub-core/loader/arm64/xen_boot.c
+> @@ -290,9 +290,9 @@ single_binary_unload (struct xen_boot_binary =
+*binary)
+> static void
+> all_binaries_unload (void)
+> {
+> -  struct xen_boot_binary *binary;
+> +  struct xen_boot_binary *binary, *next_binary;
+>=20
+> -  FOR_LIST_ELEMENTS (binary, module_head)
+> +  FOR_LIST_ELEMENTS_SAFE (binary, next_binary, module_head)
+>   {
+>     single_binary_unload (binary);
+>   }
+> --=20
+> 2.43.0
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
-
-
-
---Apple-Mail=_E1E531BD-F33A-469A-8C53-75D060FC306B
+--Apple-Mail=_956FF822-D173-4CCC-94AB-5B2A30F336E0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/html;
 	charset=utf-8
@@ -266,78 +191,45 @@ Content-Type: text/html;
 charset=3Dutf-8"></head><body style=3D"overflow-wrap: break-word; =
 -webkit-nbsp-mode: space; line-break: after-white-space;"><br =
 id=3D"lineBreakAtBeginningOfMessage"><div><br><blockquote =
-type=3D"cite"><div>On 4 Jul 2025, at 8:48=E2=80=AFPM, Frediano Ziglio =
-&lt;frediano.ziglio@cloud.com&gt; wrote:</div><br =
-class=3D"Apple-interchange-newline"><div><div>On Fri, Jul 4, 2025 at =
-4:13=E2=80=AFPM Sudhakar Kuppusamy<br>&lt;sudhakar@linux.ibm.com&gt; =
-wrote:<br><blockquote type=3D"cite"><br><br><br><blockquote =
-type=3D"cite">On 4 Jul 2025, at 7:35=E2=80=AFPM, Frediano Ziglio via =
-Grub-devel &lt;grub-devel@gnu.org&gt; wrote:<br><br>More readable, could =
-consume less space.<br><br>Signed-off-by: Frediano Ziglio =
-&lt;frediano.ziglio@cloud.com&gt;<br>---<br>grub-core/loader/arm64/xen_boo=
-t.c | 14 +++++++-------<br>1 file changed, 7 insertions(+), 7 =
-deletions(-)<br><br>diff --git a/grub-core/loader/arm64/xen_boot.c =
-b/grub-core/loader/arm64/xen_boot.c<br>index 731f1913a..8db1d9db0 =
+type=3D"cite"><div>On 4 Jul 2025, at 2:09=E2=80=AFPM, Frediano Ziglio =
+via Grub-devel &lt;grub-devel@gnu.org&gt; wrote:</div><br =
+class=3D"Apple-interchange-newline"><div><div>We need to use =
+FOR_LIST_ELEMENTS_SAFE instead of FOR_LIST_ELEMENTS<br>as =
+single_binary_unload, called during the loop, is changing<br>the list =
+using grub_list_remove.<br>Given the environment probably the old code =
+simply deleted only the<br>first module on the list not freeing all the =
+others.<br><br>Signed-off-by: Frediano Ziglio =
+&lt;frediano.ziglio@cloud.com&gt;<br>---<br></div></div></blockquote><div>=
+<br></div><div><span style=3D"font-family: Menlo-Regular; font-size: =
+12px;">Reviewed-by: Sudhakar Kuppusamy &lt;</span><a =
+href=3D"mailto:sudhakar@linux.ibm.com" style=3D"font-family: =
+Menlo-Regular; font-size: 12px;">sudhakar@linux.ibm.com</a><span =
+style=3D"font-family: Menlo-Regular; font-size: =
+12px;">&gt;</span></div><br><blockquote type=3D"cite"><div><div> =
+grub-core/loader/arm64/xen_boot.c | 4 ++--<br> 1 file changed, 2 =
+insertions(+), 2 deletions(-)<br><br>diff --git =
+a/grub-core/loader/arm64/xen_boot.c =
+b/grub-core/loader/arm64/xen_boot.c<br>index 26e1472c9..731f1913a =
 100644<br>--- a/grub-core/loader/arm64/xen_boot.c<br>+++ =
-b/grub-core/loader/arm64/xen_boot.c<br>@@ -67,7 +67,7 @@ struct =
-xen_boot_binary<br>{<br> &nbsp;struct xen_boot_binary *next;<br> =
-&nbsp;struct xen_boot_binary **prev;<br>- &nbsp;int is_hypervisor;<br>+ =
-&nbsp;bool is_hypervisor;<br></blockquote><br><br>Something is off with =
-indention here<br><blockquote type=3D"cite"><br> &nbsp;grub_addr_t =
-start;<br> &nbsp;grub_size_t size;<br>@@ -79,7 +79,7 @@ struct =
-xen_boot_binary<br><br>static grub_dl_t my_mod;<br><br>-static int =
-loaded;<br>+static bool loaded;<br></blockquote>Something is off with =
-indention here<br><blockquote type=3D"cite"><br>static struct =
-xen_boot_binary *xen_hypervisor;<br>static struct xen_boot_binary =
-*module_head;<br>@@ -306,7 +306,7 @@ all_binaries_unload =
-(void)<br>static grub_err_t<br>xen_unload (void)<br>{<br>- &nbsp;loaded =
-=3D 0;<br>+ &nbsp;loaded =3D false;<br></blockquote><br>Something is off =
-with indention here<br><br><blockquote type=3D"cite"> =
-&nbsp;all_binaries_unload ();<br> &nbsp;grub_fdt_unload ();<br> =
-&nbsp;grub_dl_unref (my_mod);<br>@@ -410,7 +410,7 @@ grub_cmd_xen_module =
-(grub_command_t cmd __attribute__((unused)),<br> &nbsp;if (!module)<br> =
-&nbsp;&nbsp;&nbsp;return grub_errno;<br><br>- =
-&nbsp;module-&gt;is_hypervisor =3D 0;<br>+ =
-&nbsp;module-&gt;is_hypervisor =3D false;<br> &nbsp;module-&gt;align =3D =
-4096;<br><br> &nbsp;grub_dprintf ("xen_loader", "Init module and node =
-info\n");<br>@@ -466,7 +466,7 @@ grub_cmd_xen_hypervisor (grub_command_t =
-cmd __attribute__ ((unused)),<br> &nbsp;if (!xen_hypervisor)<br> =
-&nbsp;&nbsp;&nbsp;return grub_errno;<br><br>- =
-&nbsp;xen_hypervisor-&gt;is_hypervisor =3D 1;<br>+ =
-&nbsp;xen_hypervisor-&gt;is_hypervisor =3D true;<br></blockquote>Same =
-here.<br><blockquote type=3D"cite"> &nbsp;xen_hypervisor-&gt;align<br> =
-&nbsp;&nbsp;&nbsp;=3D (grub_size_t) =
-lh.pe_image_header.optional_header.section_alignment;<br><br>@@ -474,7 =
-+474,7 @@ grub_cmd_xen_hypervisor (grub_command_t cmd __attribute__ =
-((unused)),<br> &nbsp;if (grub_errno =3D=3D GRUB_ERR_NONE)<br> =
-&nbsp;&nbsp;&nbsp;{<br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;grub_loader_set =
-(xen_boot, xen_unload, 0);<br>- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;loaded =3D =
-1;<br>+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;loaded =3D =
-true;<br></blockquote>Same here.<br><blockquote type=3D"cite"> =
-&nbsp;&nbsp;&nbsp;}<br><br>fail:<br>@@ -482,7 +482,7 @@ fail:<br> =
-&nbsp;&nbsp;&nbsp;grub_file_close (file);<br> &nbsp;if (grub_errno !=3D =
-GRUB_ERR_NONE)<br> &nbsp;&nbsp;&nbsp;{<br>- =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;loaded =3D 0;<br>+ =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;loaded =3D false;<br></blockquote><br>same =
-here<br><br>Thanks,<br>Sudhakar<br><blockquote type=3D"cite"> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;all_binaries_unload ();<br> =
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;grub_dl_unref (my_mod);<br> =
-&nbsp;&nbsp;&nbsp;}<br></blockquote></blockquote><br>None on my side. =
-Are you sure it's not a question of your =
-fonts?<br></div></div></blockquote><div><br></div><div>Thanks Frediano. =
-It seems issue with =
-fonts.</div><div><br></div><div><br></div><div>Reviewed-by: Sudhakar =
-Kuppusamy &lt;<a =
-href=3D"mailto:sudhakar@linux.ibm.com">sudhakar@linux.ibm.com</a>&gt;</div=
-><div><br></div><blockquote =
-type=3D"cite"><div><div><br>Frediano<br></div></div></blockquote><br></div=
-><div><br></div><div><br></div><br></body></html>=
+b/grub-core/loader/arm64/xen_boot.c<br>@@ -290,9 +290,9 @@ =
+single_binary_unload (struct xen_boot_binary *binary)<br> static =
+void<br> all_binaries_unload (void)<br> {<br>- &nbsp;struct =
+xen_boot_binary *binary;<br>+ &nbsp;struct xen_boot_binary *binary, =
+*next_binary;<br><br>- &nbsp;FOR_LIST_ELEMENTS (binary, =
+module_head)<br>+ &nbsp;FOR_LIST_ELEMENTS_SAFE (binary, next_binary, =
+module_head)<br> &nbsp;&nbsp;{<br> =
+&nbsp;&nbsp;&nbsp;&nbsp;single_binary_unload (binary);<br> =
+&nbsp;&nbsp;}<br>-- =
+<br>2.43.0<br><br><br>_______________________________________________<br>G=
+rub-devel mailing =
+list<br>Grub-devel@gnu.org<br>https://lists.gnu.org/mailman/listinfo/grub-=
+devel<br></div></div></blockquote></div><br></body></html>=
 
---Apple-Mail=_E1E531BD-F33A-469A-8C53-75D060FC306B--
+--Apple-Mail=_956FF822-D173-4CCC-94AB-5B2A30F336E0--
 
 
 
---===============8683453273747637494==
+--===============7592302066375147890==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -347,6 +239,6 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============8683453273747637494==--
+--===============7592302066375147890==--
 
 
