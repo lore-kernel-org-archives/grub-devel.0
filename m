@@ -2,76 +2,76 @@ Return-Path: <grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org>
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 81BB9C8303D
-	for <grub-devel@archiver.kernel.org>; Fri,  4 Jul 2025 19:16:04 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id B0D00C83F07
+	for <grub-devel@archiver.kernel.org>; Mon,  7 Jul 2025 15:25:28 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uXlsT-0006lD-IJ; Fri, 04 Jul 2025 15:15:18 -0400
+	id 1uYniS-0002Aw-HX; Mon, 07 Jul 2025 11:25:15 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uXlsH-0006dK-HN
- for grub-devel@gnu.org; Fri, 04 Jul 2025 15:15:06 -0400
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uYnFU-0008Ct-Bt
+ for grub-devel@gnu.org; Mon, 07 Jul 2025 10:55:19 -0400
+Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uXlsB-0007jl-Ko
- for grub-devel@gnu.org; Fri, 04 Jul 2025 15:15:05 -0400
-Received: by mail-wr1-x42d.google.com with SMTP id
- ffacd0b85a97d-3a575a988f9so743322f8f.0
- for <grub-devel@gnu.org>; Fri, 04 Jul 2025 12:14:56 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uYnFN-0007Xt-Tz
+ for grub-devel@gnu.org; Mon, 07 Jul 2025 10:55:16 -0400
+Received: by mail-wr1-x434.google.com with SMTP id
+ ffacd0b85a97d-3a52874d593so2702308f8f.0
+ for <grub-devel@gnu.org>; Mon, 07 Jul 2025 07:55:08 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1751656495; x=1752261295; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1751900105; x=1752504905; darn=gnu.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
  bh=FYz+5zsNOHTH8+qzesFw5wxce5TaD1T8+ReesbtbMRc=;
- b=JroSgU+DNkmDPmARzcT89lPBhKrSa4Nru24xCA999qrSZAXw169xHYN+o/wuRdSQAV
- Do3xuzJBEjEoQ7X+wWXl0uuN4ag8k71fAxxD4KOoaayYQB7YGEOkP+BRE/xVtAdDEnlo
- 7psOCVzBiK1N66knWBMqJY0aBF9MD1VQL0FAb9AHmcmlV+L2tyjDQ2LM19vRQw7UvP3E
- OUtQNgOaCyDRNNUzLAAvQDgqc54WXnJX6ylKlRgWhgGHFGMQHlkBQe5v0CTRCvf+MvM5
- rQLI0NeF4J9lPN4FcFhdYQ2mM87iv9zu/tEI7CNkapmZu9paCppeIhDn3Ar85oudHyoI
- 9pKA==
+ b=SiQvfsJ4vMNoXqWoHDg110dQOeIjuzNWeXlrcIECQcuGUXMgN8R+/a0OepFoscf2BJ
+ /7DQnL6zhEkc3Tz7pbyEI+/NXMstFzTgmAnSyHgDcpbVmI1rgJa6CQtgYMP/O/IFag0d
+ yOwwz5OpwvtZ/E9/sgWKeJJPk1oqsDDjmRWQ9DFdrMgSR+/couF7f9Fb59xO6SOphLBd
+ AnVX8XA0LOFuZF12quyI4pal0NKejCjsBzGeMdHYLQEH0nUp4Mo6Xd0C5ZxewPSkmEq3
+ V7z2vw6Kf1MCWwRtgilMRaNgWyhaCGIxW8RP74s2mcHj6OOOGa7UPueTzpUVM0qc6Yfy
+ FSiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1751656495; x=1752261295;
+ d=1e100.net; s=20230601; t=1751900105; x=1752504905;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to;
  bh=FYz+5zsNOHTH8+qzesFw5wxce5TaD1T8+ReesbtbMRc=;
- b=mVf/ieu83LurXgY9j5MWpfRLnoCvzTegIdv+5xLY4stCboT0VU0JoC1LqDBO7MoMEx
- rCAc3HnKa6N+Qvhq06Y3lwXI2uGzqzJZ2nzcxXDQvyo+19R3aNVFFydGMoCgIxyUhsKr
- 0wz8oajYiiTyMv9HgljFxL3cMUEYcRcn3s+atD7D5XNMsVpDcw4z5BnQCAznlDQgRwMV
- YZTWZNz2LycaJqkCblZc9aT5sCgOmUB5jNeQuO+liw5kQCC/ouNXolRuQWY30PBdnKe5
- h0WtS8dBeBAGog5U0eUJf1zXrlocUxLiM3nUBcEaupehpkOuPAVCz82t1EICoY7sCLFM
- gDeA==
-X-Gm-Message-State: AOJu0YwP1aj0iZYRCQqHAmPTgE7jI3uZJGQAgmpOhxsBIfSzNkcBW3tG
- ys6TP+yd0ggSb3BNOVmS/THzqmyIMFqmbHoi3w3YwTBUA4k9fAVvs3HR9YrPOAls
-X-Gm-Gg: ASbGncuUMgNKBoDtQRaqKmqltp4SxAasp9w6ISKdb6csp/AQLRcg5ngdO8FVtM6fZoG
- 0CUkKGe7/HXQJDlY9m7wp1pkFoixJa9JRU8HEmmjd09lCc0cuqjiA56TbxceuQtTlpqAOH8+nsz
- Y4jbSX/BQmRgE1/JN20FAG7XVwwljt1n2gFpkz+mqLdU9ylsncxBQtPCFLu/PMq5fbmNjflLSUz
- /RGLUTNsMgUOVyCD1VaMMrlhwtaJd4knNZERj032PkrFRxoLAhsEZ5PHnFTWu9g4i6NKhuS96PO
- gMXem8ISPj/a3pkSu+jPLfriSQNsEFy7DcuMMkk6gkR92mxP8ne9rLa9m/pQu1m8k4PoABRqfJG
- xz6Eeks/sXMu56VVWLx5Gbo2rv4+S
-X-Google-Smtp-Source: AGHT+IGUyO/cnlw77ATkZR8zJTpeKy/LzK/AwCpef5+BGe74pCHczVxJI35JUUTmd919InNcT2LvCw==
-X-Received: by 2002:adf:e182:0:b0:3a5:1c71:432a with SMTP id
- ffacd0b85a97d-3b4964c1277mr3419765f8f.14.1751656488791; 
- Fri, 04 Jul 2025 12:14:48 -0700 (PDT)
-Received: from localhost (92-184-119-43.mobile.fr.orangecustomers.net.
- [92.184.119.43]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-3b4708d0aebsm3219995f8f.37.2025.07.04.12.14.32
+ b=tSS1TPi6cPVJ5nh5cFkJtUrKSibZZMbqezBMF0aVDbAe8tsDHxqO/kB2sKKg44DGgy
+ cyHudjOvLeTRAKwW2ztlYA9qP5TIXQZOaUfIn60kQfhYyYmXJAS2zi0v4tRioUp7X3Kc
+ pg2i/jKdzqWQlzWMh74gC/WNxwUrgUe0Bq7giZ3sMyudoAGPMEWhTGfHVlx8SQdpJGXn
+ Ivh3khT7xe5Z7/3+hCpH8/k5Rkh/3t2PpiQbz9fe/Q35xgXD8GJeNvrmnyLzBcgC1gAm
+ Ax0SpeAonKh/cRilB+0RY7MgHOJmFCoJzmjHvV076ynSJnb1wJjHV4OslwP4rW4vad0S
+ Gj4w==
+X-Gm-Message-State: AOJu0YxJGdwaOLx/55vTtaGxM9qs4BTLhHqLaufhWiuHzIsbOhEc9WEL
+ RgZm5SOCNIxvm0kZhjbrXFDvFWMGon3hR0+Za+YzU9gZgAw13V2/1rGNNzoqUYu9
+X-Gm-Gg: ASbGncuAAEVaasnYqZm8eMGm/d1ppnB0dq7ue+7+oYpTTeUsAf/Fcn0DYxzuUZMSbeR
+ v32Zx9GOnRuMaAx9G5DZ00Y8HIiqMqR7KSyGYsr8tTR/Ul1tHQmykZgLPeR0Ok8czdglYz8iqW2
+ OVH6pQowiAhS/jtvkF3dauL2g6AxkblRcTldD4QeYuuBAvd5R5tGrT8r6n0VcwRhcq5ZPhIltoL
+ HboN750VtEd5BqyvbGrJgtbO8HLFci/YIxPUainatHG6LOADEu06GMDwMMNEKbFDs8fdpeIKVQ3
+ m8pLlp2ElnD+ne7dvPj5gG/JHj6Jz/RnbtfkuN1D9Uw1+kMGNS5/SnLX1a/Z/xUeWF11u6MjFrH
+ kTek9avUhDum29FcTa89m6vN7BA==
+X-Google-Smtp-Source: AGHT+IFb2cPphJCZHwetUU5cFgJxeN9NJ0hSz4CJeX2M6A0lqrC5kcQrgL05NlF5lJomvqoHOqwR4w==
+X-Received: by 2002:a5d:584c:0:b0:3a4:e68e:d33c with SMTP id
+ ffacd0b85a97d-3b49661da3fmr10130802f8f.47.1751900099220; 
+ Mon, 07 Jul 2025 07:54:59 -0700 (PDT)
+Received: from localhost (92-184-98-90.mobile.fr.orangecustomers.net.
+ [92.184.98.90]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-3b47030ba14sm10314171f8f.6.2025.07.07.07.53.27
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Jul 2025 12:14:46 -0700 (PDT)
+ Mon, 07 Jul 2025 07:54:57 -0700 (PDT)
 From: Vladimir Serbinenko <phcoder@gmail.com>
 To: grub-devel@gnu.org
 Cc: Vladimir Serbinenko <phcoder@gmail.com>
 Subject: [PATCH v14 01/15] Import libgcrypt 1.11
-Date: Fri,  4 Jul 2025 19:12:21 +0000
-Message-ID: <20250704191334.128598-5-phcoder@gmail.com>
+Date: Mon,  7 Jul 2025 14:52:07 +0000
+Message-ID: <20250707145318.97596-2-phcoder@gmail.com>
 X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20250704191334.128598-2-phcoder@gmail.com>
-References: <20250704191334.128598-2-phcoder@gmail.com>
+In-Reply-To: <20250707145318.97596-1-phcoder@gmail.com>
+References: <20250707145318.97596-1-phcoder@gmail.com>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::42d;
- envelope-from=phcoder@gmail.com; helo=mail-wr1-x42d.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::434;
+ envelope-from=phcoder@gmail.com; helo=mail-wr1-x434.google.com
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -84,11 +84,11 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============3452152290367578498=="
+Content-Type: multipart/mixed; boundary="===============0904169692037628969=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============3452152290367578498==
+--===============0904169692037628969==
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -270326,7 +270326,7 @@ r *os, size_t os_n);
 
 
 
---===============3452152290367578498==
+--===============0904169692037628969==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -270336,4 +270336,4 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============3452152290367578498==--
+--===============0904169692037628969==--
