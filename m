@@ -4,50 +4,110 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id B23DCC83F38
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id AF3D7C83F1A
 	for <grub-devel@archiver.kernel.org>; Thu, 17 Jul 2025 17:22:05 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1ucSIf-0007DV-6v; Thu, 17 Jul 2025 13:21:44 -0400
+	id 1ucSHv-0006xd-Q3; Thu, 17 Jul 2025 13:20:55 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ucPhZ-0008HW-JC
- for grub-devel@gnu.org; Thu, 17 Jul 2025 10:35:23 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1ucPhU-0005Ry-IM
- for grub-devel@gnu.org; Thu, 17 Jul 2025 10:35:11 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:34650 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2269510AblGQOfE (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 17 Jul 2025 16:35:04 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 17 Jul 2025 16:35:02 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+ (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
+ id 1ucPg9-0007rc-Jg
+ for grub-devel@gnu.org; Thu, 17 Jul 2025 10:33:46 -0400
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
+ id 1ucPg5-0005AV-BH
+ for grub-devel@gnu.org; Thu, 17 Jul 2025 10:33:44 -0400
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 56HCWHaF009460;
+ Thu, 17 Jul 2025 14:33:37 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-type:date:from:in-reply-to:message-id:mime-version
+ :references:subject:to; s=pp1; bh=Whh63d9XWgDp3a4BoftTYTXuU7HVfE
+ o1s6A28Tlch7s=; b=JHqXRXQedyI+74Y301Qtr0jNnTAxf1YqmpyYo2sn8k+eNd
+ FwEtKjwrss4p6RM+OHSZRqEQvo0Cucf/Xh3c7u1JFjpt1F6N4O3zvcb04oKna6L/
+ FMv0P4ciT9dk+V/BdE4aY5GZW/JUbncXXDScddB/NNg5cijsRGfC9mDeag5DvOQ6
+ BWXkytduOJIgJrFe3X6SpCAa9KaMmqaHzJOcTTHH6xR9/BQwWE/LHP4CIoqvCZ2F
+ QRzzcpFo1nzzC1mRNINbj9tRB1MxJdxL7HuUa5qjcGOc5so32JgYi0Q4NBXHCMxW
+ KXnlHAfaOStygeXTkugq1fm0lwfTpi6RJTK0otzw==
+Received: from ppma12.dal12v.mail.ibm.com
+ (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 47ue4ube4x-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Thu, 17 Jul 2025 14:33:37 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma12.dal12v.mail.ibm.com (8.18.1.2/8.18.1.2) with ESMTP id 56HCA1E1031922;
+ Thu, 17 Jul 2025 14:33:36 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+ by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 47v21ucvp5-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Thu, 17 Jul 2025 14:33:35 +0000
+Received: from smtpav01.fra02v.mail.ibm.com (smtpav01.fra02v.mail.ibm.com
+ [10.20.54.100])
+ by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 56HEXW7x49217878
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Thu, 17 Jul 2025 14:33:32 GMT
+Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 1E11B20040;
+ Thu, 17 Jul 2025 14:33:32 +0000 (GMT)
+Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 66F202004D;
+ Thu, 17 Jul 2025 14:33:29 +0000 (GMT)
+Received: from smtpclient.apple (unknown [9.124.219.199])
+ by smtpav01.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+ Thu, 17 Jul 2025 14:33:29 +0000 (GMT)
+From: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+Message-Id: <BCD49D44-48DF-463E-A3E5-FADC68777777@linux.ibm.com>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.600.51.1.1\))
+Subject: Re: [PATCH v5 13/21] appended signatures: Documentation
+Date: Thu, 17 Jul 2025 20:03:17 +0530
+In-Reply-To: <20250716110611.2aqhoqbahz5avdia@tomti.i.net-space.pl>
 Cc: grub-devel@gnu.org, dja@axtens.net, jan.setjeeilers@oracle.com,
  julian.klode@canonical.com, mate.kukri@canonical.com,
  pjones@redhat.com, msuchanek@suse.com, mlewando@redhat.com,
  stefanb@linux.ibm.com, avnish@linux.ibm.com, nayna@linux.ibm.com,
  ssrish@linux.ibm.com
-Subject: Re: [PATCH v5 16/21] appendedsig: Create db and dbx lists
-Message-ID: <20250717143502.vsdae2xw64bfhxfz@tomti.i.net-space.pl>
+To: Daniel Kiper <dkiper@net-space.pl>
 References: <20250714173513.68324-1-sudhakar@linux.ibm.com>
- <20250714173513.68324-17-sudhakar@linux.ibm.com>
-MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20250714173513.68324-17-sudhakar@linux.ibm.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
+ <20250714173513.68324-14-sudhakar@linux.ibm.com>
+ <20250716110611.2aqhoqbahz5avdia@tomti.i.net-space.pl>
+X-Mailer: Apple Mail (2.3826.600.51.1.1)
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=baBrUPPB c=1 sm=1 tr=0 ts=687909c1 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=Wb1JkmetP80A:10 a=JuTF4qcAAAAA:8 a=VnNF1IyMAAAA:8 a=FuI4j-Ue4yoSatSrAJgA:9
+ a=QEXdDO2ut3YA:10 a=vNjDyzCvDDF4bOKAcggA:9
+ a=ngQ3yKAwOva-Gumv:21 a=_W_S_7VecoQA:10 a=WlT8qwTXB_Kj6um4hl3b:22
+X-Proofpoint-GUID: 6GPnVvncaCnVsh7WZy9BufY7JCyVLdCb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUwNzE3MDEyNiBTYWx0ZWRfX+lZL9br3uHAi
+ rqTFJzXX8sK/1+Ci3RhegMaCv+mZXC4/+HqE5st51gA7eIYwHAU4vkE6KZSrXoLluuOVmdbfdwE
+ w8/aXX6lQFxjtT9ohA72nwL8L0Gqu9z7vj2R/AD8TTr8bLrJiojr1Aefi8UhaknfGI9AJlRyx5q
+ kwWT//IFlUszs2tTnmQJz+KBz+dyFM+t8GkD9mIscCxhnl4ysvoVQjJNzgwyaDNOCI3qGTM3zyc
+ ZFWBdqAdXGpSCCw5G7nUIRKBuwKQW0PkxicUcwunfpPR50mcWu4nviOiP7GQtljl9Ai1L0SgCjQ
+ 6F2PNs63xzLLFNI/hmEefYvwb05g/SREvvckq5aM6sHhCV+BKHDM8k3IigW9rINxChieBrQJutf
+ ic/RCh7LS7Nygu9DSLbRLB/6kZWwWLZRtkxn123vOybOAer6nSAosbnomeBTt9zvxxe+d4Kl
+X-Proofpoint-ORIG-GUID: 6GPnVvncaCnVsh7WZy9BufY7JCyVLdCb
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1099,Hydra:6.1.9,FMLib:17.12.80.40
+ definitions=2025-07-17_01,2025-07-17_02,2025-03-28_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 mlxlogscore=999
+ suspectscore=0 adultscore=0 impostorscore=0 phishscore=0
+ lowpriorityscore=0 priorityscore=1501 clxscore=1015 mlxscore=0
+ malwarescore=0 spamscore=0 classifier=spam authscore=0 authtc=n/a authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.19.0-2505280000
+ definitions=main-2507170126
+Received-SPF: pass client-ip=148.163.158.5;
+ envelope-from=sudhakar@linux.ibm.com; helo=mx0b-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
+X-Spam_bar: --
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
  RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -63,250 +123,1051 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============4278415708614248674=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBKdWwgMTQsIDIwMjUgYXQgMTE6MDU6MDhQTSArMDUzMCwgU3VkaGFrYXIgS3VwcHVz
-YW15IHdyb3RlOgo+IElmIHNlY3VyZSBib290IGlzIGVuYWJsZWQgd2l0aCBhIHN0YXRpYyBrZXks
-IHRoZSB0cnVzdGVkIGNlcnRpZmljYXRlcyB3aWxsIGJlIGV4dHJhY3RlZAo+IGZyb20gdGhlIEdS
-VUIgRUxGIE5PVEUgYW5kIGFkZGluZyBpbiB0aGUgZGIgbGlzdC4gVGhlIGRiIGxpc3QgaXMgdXNl
-ZCBieSBHUlVCCgpzL2FuZCBhZGRpbmcgaW4gdGhlL2FuZCBhZGRlZCB0byBkYi8KCj4gZm9yIGtl
-cm5lbCB2ZXJpZmljYXRpb24uCgpBSVVJIHRoaXMgaXMgaW50cm9kdWNlZCBieSBzdWJzZXF1ZW50
-IHBhdGNoLiBTbywgaXQgc2hvdWxkIGJlIG1lbnRpb25lZCBoZXJlLi4uCgo+IElmIHNlY3VyZSBi
-b290IGlzIGVuYWJsZWQgd2l0aCBhIGR5bmFtaWMga2V5LCB0aGUgdHJ1c3RlZCBjZXJ0aWZpY2F0
-ZXMgYW5kCj4gY2VydGlmaWNhdGUvYmluYXJ5IGhhc2ggd2lsbCBiZSBleHRyYWN0ZWQgZnJvbSB0
-aGUgUEtTIGFuZCBhZGRpbmcgaW4gdGhlIGRiIGxpc3QuCgpzL2FuZCBhZGRpbmcgaW4gdGhlL2Fu
-ZCBhZGRlZCB0byBkYi8KCj4gVGhlIGRpc3RydXN0ZWQgY2VydGlmaWNhdGVzLCBjZXJ0aWZpY2F0
-ZS9iaW5hcnkgaGFzaCBmcm9tIHRoZSBQS1MgYW5kIGFkZGluZyBpbgo+IHRoZSBkYnggbGlzdC4g
-Qm90aCBkYnggYW5kIGRiIGxpc3QgYXJlIHVzZWQgYnkgR1JVQiBmb3Iga2VybmVsIHZlcmlmaWNh
-dGlvbi4KCnMvYW5kIGFkZGluZyBpbiB0aGUvYW5kIGFkZGVkIHRvIGRieC8KCj4KPiBOb3RlOi0K
-Pgo+IElmIHRoZSBjZXJ0aWZpY2F0ZSBvciB0aGUgY2VydGlmaWNhdGUgaGFzaCBleGlzdHMgaW4g
-dGhlIGRieCBsaXN0LCB0aGVuCj4gcmVqZWN0IHRoZSBjZXJ0aWZpY2F0ZS9jZXJ0aWZpY2F0ZSBo
-YXNoIGJlZm9yZSBhZGRpbmcgaXQgaW4gdGhlIGRiIGxpc3QuCgouLi4gdGhlbiBkbyBub3QgYWRk
-IGNlcnRpZmljYXRlIHRvIHRoZSBkYiBsaXN0LgoKPiBTaWduZWQtb2ZmLWJ5OiBTdWRoYWthciBL
-dXBwdXNhbXkgPHN1ZGhha2FyQGxpbnV4LmlibS5jb20+Cj4gUmV2aWV3ZWQtYnk6IFN0ZWZhbiBC
-ZXJnZXIgPHN0ZWZhbmJAbGludXguaWJtLmNvbT4KPiBSZXZpZXdlZC1ieTogQXZuaXNoIENob3Vo
-YW4gPGF2bmlzaEBsaW51eC5pYm0uY29tPgo+IC0tLQo+ICBncnViLWNvcmUvY29tbWFuZHMvYXBw
-ZW5kZWRzaWcvYXBwZW5kZWRzaWcuYyB8IDU1OCArKysrKysrKysrKysrKysrKy0tCj4gIGluY2x1
-ZGUvZ3J1Yi9jcnlwdG8uaCAgICAgICAgICAgICAgICAgICAgICAgIHwgICAxICsKPiAgaW5jbHVk
-ZS9ncnViL2VmaS9wa3MuaCAgICAgICAgICAgICAgICAgICAgICAgfCAxMTIgKysrKwo+ICAzIGZp
-bGVzIGNoYW5nZWQsIDYyOSBpbnNlcnRpb25zKCspLCA0MiBkZWxldGlvbnMoLSkKPiAgY3JlYXRl
-IG1vZGUgMTAwNjQ0IGluY2x1ZGUvZ3J1Yi9lZmkvcGtzLmgKPgo+IGRpZmYgLS1naXQgYS9ncnVi
-LWNvcmUvY29tbWFuZHMvYXBwZW5kZWRzaWcvYXBwZW5kZWRzaWcuYyBiL2dydWItY29yZS9jb21t
-YW5kcy9hcHBlbmRlZHNpZy9hcHBlbmRlZHNpZy5jCj4gaW5kZXggZDExNDk2OTViLi5hNGI3ODZk
-MGMgMTAwNjQ0Cj4gLS0tIGEvZ3J1Yi1jb3JlL2NvbW1hbmRzL2FwcGVuZGVkc2lnL2FwcGVuZGVk
-c2lnLmMKPiArKysgYi9ncnViLWNvcmUvY29tbWFuZHMvYXBwZW5kZWRzaWcvYXBwZW5kZWRzaWcu
-Ywo+IEBAIC0zMywxMyArMzMsMTYgQEAKPiAgI2luY2x1ZGUgPGxpYnRhc24xLmg+Cj4gICNpbmNs
-dWRlIDxncnViL2Vudi5oPgo+ICAjaW5jbHVkZSA8Z3J1Yi9sb2NrZG93bi5oPgo+IC0KPiArI2lu
-Y2x1ZGUgPGdydWIvZWZpL3Brcy5oPgo+ICsjaW5jbHVkZSA8Z3J1Yi9wb3dlcnBjL2llZWUxMjc1
-L3BsYXRmb3JtX2tleXN0b3JlLmg+Cj4gICNpbmNsdWRlICJhcHBlbmRlZHNpZy5oIgo+Cj4gIEdS
-VUJfTU9EX0xJQ0VOU0UgKCJHUEx2MysiKTsKPgo+ICAvKiBQdWJsaWMga2V5IHR5cGUuICovCj4g
-LSNkZWZpbmUgR1JVQl9QS0VZX0lEX1BLQ1M3IDIKPiArI2RlZmluZSBHUlVCX1BLRVlfSURfUEtD
-UzcgIDIKPiArLyogR1VJRCBzaXplLiAqLwo+ICsjZGVmaW5lIEdSVUJfR1VJRF9TSVpFICAgICAg
-KHNpemVvZiAoZ3J1Yl9wYWNrZWRfZ3VpZF90KSkKCklmIHlvdSByZWFsbHkgbmVlZCB0aGF0IHRo
-ZW4gYWRkIGl0IHRvIGluY2x1ZGUvZ3J1Yi90eXBlcy5oIGFmdGVyCmdydWJfcGFja2VkX2d1aWRf
-dCBkZWZpbml0aW9uLiBBbmQgaXQgc2hvdWxkIGJlIHJlbmFtZWQgdG8KR1JVQl9QQUNLRURfR1VJ
-RF9TSVpFLiBBbmQgZm9yIGNvbXBsZXRlbmVzcyBHUlVCX0dVSURfU0laRSBzaG91bGQgYmUKZGVm
-aW5lZCBhZnRlciBncnViX2d1aWRfdCBkZWZpbml0aW9uLgoKPiAgLyogQXBwZW5kZWQgc2lnbmF0
-dXJlIG1hZ2ljIHN0cmluZy4gKi8KPiAgc3RhdGljIGNvbnN0IGNoYXIgbWFnaWNbXSA9ICJ+TW9k
-dWxlIHNpZ25hdHVyZSBhcHBlbmRlZH5cbiI7Cj4gQEAgLTY3LDggKzcwLDMwIEBAIHN0cnVjdCBn
-cnViX2FwcGVuZGVkX3NpZ25hdHVyZQo+ICAgIHN0cnVjdCBwa2NzN19zaWduZWREYXRhIHBrY3M3
-OyAgICAgICAgLyogUGFyc2VkIFBLQ1MjNyBkYXRhLiAqLwo+ICB9Owo+Cj4gLS8qIFRydXN0ZWQg
-Y2VydGlmaWNhdGVzIGZvciB2ZXJpZnlpbmcgYXBwZW5kZWQgc2lnbmF0dXJlcy4gKi8KPiAtc3Ry
-dWN0IHg1MDlfY2VydGlmaWNhdGUgKmRiOwo+ICsvKiBUaGlzIHJlcHJlc2VudHMgYSBkYi9kYngg
-bGlzdC4gKi8KPiArc3RydWN0IGdydWJfZGF0YWJhc2UKPiArewo+ICsgIHN0cnVjdCB4NTA5X2Nl
-cnRpZmljYXRlICpjZXJ0czsgLyogQ2VydGlmaWNhdGVzLiAqLwo+ICsgIGdydWJfc2l6ZV90IGNl
-cnRfZW50cmllczsgICAgICAgLyogTnVtYmVyIG9mIGNlcnRpZmljYXRlcy4gKi8KPiArICBncnVi
-X3VpbnQ4X3QgKipzaWduYXR1cmVzOyAgICAgIC8qIENlcnRpZmljYXRlL2JpbmFyeSBoYXNoZXMu
-ICovCj4gKyAgZ3J1Yl9zaXplX3QgKnNpZ25hdHVyZV9zaXplOyAgICAvKiBTaXplIG9mIGNlcnRp
-ZmljYXRlL2JpbmFyeSBoYXNoZXMuICovCj4gKyAgZ3J1Yl9zaXplX3Qgc2lnbmF0dXJlX2VudHJp
-ZXM7ICAvKiBOdW1iZXIgb2YgY2VydGlmaWNhdGUvYmluYXJ5IGhhc2hlcy4gKi8KPiArfTsKPiAr
-Cj4gKy8qIFRoZSBkYiBsaXN0ICovCj4gK3N0cnVjdCBncnViX2RhdGFiYXNlIGRiID0gey5jZXJ0
-cyA9IE5VTEwsIC5jZXJ0X2VudHJpZXMgPSAwLCAuc2lnbmF0dXJlcyA9IE5VTEwsCj4gKyAgICAg
-ICAgICAgICAgICAgICAgICAgICAgIC5zaWduYXR1cmVfc2l6ZSA9IE5VTEwsIC5zaWduYXR1cmVf
-ZW50cmllcyA9IDB9Owo+ICsKPiArLyogVGhlIGRieCBsaXN0ICovCj4gK3N0cnVjdCBncnViX2Rh
-dGFiYXNlIGRieCA9IHsuY2VydHMgPSBOVUxMLCAuY2VydF9lbnRyaWVzID0gMCwgLnNpZ25hdHVy
-ZXMgPSBOVUxMLAo+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgLnNpZ25hdHVyZV9zaXpl
-ID0gTlVMTCwgLnNpZ25hdHVyZV9lbnRyaWVzID0gMH07Cj4gKwo+ICsvKiBGcmVlIGRiIGxpc3Qg
-bWVtb3J5ICovCj4gK3N0YXRpYyB2b2lkCj4gK2ZyZWVfZGJfbGlzdCAodm9pZCk7Cj4gKy8qIEZy
-ZWUgZGJ4IGxpc3QgbWVtb3J5ICovCj4gK3N0YXRpYyB2b2lkCj4gK2ZyZWVfZGJ4X2xpc3QgKHZv
-aWQpOwo+Cj4gIHN0YXRpYyBlbnVtCj4gIHsKPiBAQCAtNzcsNiArMTAyLDIwMSBAQCBzdGF0aWMg
-ZW51bQo+ICAgIENIRUNLX1NJR1NfRk9SQ0VEID0gMgo+ICB9IGNoZWNrX3NpZ3MgPSBDSEVDS19T
-SUdTX05POwo+Cj4gKy8qCj4gKyAqIEdVSUQgY2FuIGJlIHVzZWQgdG8gZGV0ZXJtaW5lIHRoZSBo
-YXNoaW5nIGZ1bmN0aW9uIGFuZAo+ICsgKiBnZW5lcmF0ZSB0aGUgaGFzaCB1c2luZyBkZXRlcm1p
-bmVkIGhhc2hpbmcgZnVuY3Rpb24uCj4gKyAqLwo+ICtzdGF0aWMgZ3J1Yl9lcnJfdAo+ICtnZXRf
-aGFzaCAoY29uc3QgZ3J1Yl9wYWNrZWRfZ3VpZF90ICpndWlkLCBjb25zdCBncnViX3VpbnQ4X3Qg
-KmRhdGEsIGNvbnN0IGdydWJfc2l6ZV90IGRhdGFfc2l6ZSwKPiArICAgICAgICAgIGdydWJfdWlu
-dDhfdCAqaGFzaCwgZ3J1Yl9zaXplX3QgKmhhc2hfc2l6ZSkKPiArewo+ICsgIGdjcnlfbWRfc3Bl
-Y190ICpoYXNoX2Z1bmMgPSBOVUxMOwo+ICsKPiArICBpZiAoZ3VpZCA9PSBOVUxMKQo+ICsgICAg
-cmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX09VVF9PRl9SQU5HRSwgIkdVSUQgaXMgZW1wdHku
-Iik7CgpzL0dVSUQgaXMgZW1wdHkuL0dVSUQgaXMgbm90IGF2YWlsYWJsZS8KCj4gKyAgaWYgKGdy
-dWJfbWVtY21wIChndWlkLCAmR1JVQl9QS1NfQ0VSVF9TSEEyNTZfR1VJRCwgR1JVQl9HVUlEX1NJ
-WkUpID09IDAgfHwKPiArICAgICAgZ3J1Yl9tZW1jbXAgKGd1aWQsICZHUlVCX1BLU19DRVJUX1g1
-MDlfU0hBMjU2X0dVSUQsIEdSVUJfR1VJRF9TSVpFKSA9PSAwKQo+ICsgICAgaGFzaF9mdW5jID0g
-Jl9nY3J5X2RpZ2VzdF9zcGVjX3NoYTI1NjsKPiArICBlbHNlIGlmIChncnViX21lbWNtcCAoZ3Vp
-ZCwgJkdSVUJfUEtTX0NFUlRfU0hBMzg0X0dVSUQsIEdSVUJfR1VJRF9TSVpFKSA9PSAwIHx8Cj4g
-KyAgICAgICAgICAgZ3J1Yl9tZW1jbXAgKGd1aWQsICZHUlVCX1BLU19DRVJUX1g1MDlfU0hBMzg0
-X0dVSUQsIEdSVUJfR1VJRF9TSVpFKSA9PSAwKQo+ICsgICAgaGFzaF9mdW5jID0gJl9nY3J5X2Rp
-Z2VzdF9zcGVjX3NoYTM4NDsKPiArICBlbHNlIGlmIChncnViX21lbWNtcCAoZ3VpZCwgJkdSVUJf
-UEtTX0NFUlRfU0hBNTEyX0dVSUQsIEdSVUJfR1VJRF9TSVpFKSA9PSAwIHx8Cj4gKyAgICAgICAg
-ICAgZ3J1Yl9tZW1jbXAgKGd1aWQsICZHUlVCX1BLU19DRVJUX1g1MDlfU0hBNTEyX0dVSUQsIEdS
-VUJfR1VJRF9TSVpFKSA9PSAwKQo+ICsgICAgaGFzaF9mdW5jID0gJl9nY3J5X2RpZ2VzdF9zcGVj
-X3NoYTUxMjsKPiArICBlbHNlCj4gKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfT1VU
-X09GX1JBTkdFLCAidW5zdXBwb3J0ZWQgR1VJRCBmb3IgaGFzaC4iKTsKCnMvIGZvci8vCgo+ICsg
-IGdydWJfbWVtc2V0IChoYXNoLCAwLCBHUlVCX01BWF9IQVNIX1NJWkUpOwo+ICsgIGdydWJfY3J5
-cHRvX2hhc2ggKGhhc2hfZnVuYywgaGFzaCwgZGF0YSwgZGF0YV9zaXplKTsKPiArICAqaGFzaF9z
-aXplID0gIGhhc2hfZnVuYy0+bWRsZW47Cj4gKwo+ICsgIHJldHVybiBHUlVCX0VSUl9OT05FOwo+
-ICt9Cj4gKwo+ICsvKiBBZGQgdGhlIGNlcnRpZmljYXRlL2JpbmFyeSBoYXNoIGludG8gdGhlIGRi
-L2RieCBsaXN0LiAqLwo+ICtzdGF0aWMgZ3J1Yl9lcnJfdAo+ICthZGRfaGFzaCAoY29uc3QgZ3J1
-Yl91aW50OF90ICoqZGF0YSwgY29uc3QgZ3J1Yl9zaXplX3QgZGF0YV9zaXplLAo+ICsgICAgICAg
-ICAgZ3J1Yl91aW50OF90ICoqKnNpZ25hdHVyZV9saXN0LCBncnViX3NpemVfdCAqKnNpZ25hdHVy
-ZV9zaXplX2xpc3QsCj4gKyAgICAgICAgICBncnViX3NpemVfdCAqc2lnbmF0dXJlX2xpc3RfZW50
-cmllcykKPiArewo+ICsgIGdydWJfdWludDhfdCAqKnNpZ25hdHVyZXMgPSAqc2lnbmF0dXJlX2xp
-c3Q7Cj4gKyAgZ3J1Yl9zaXplX3QgKnNpZ25hdHVyZV9zaXplID0gKnNpZ25hdHVyZV9zaXplX2xp
-c3Q7Cj4gKyAgZ3J1Yl9zaXplX3Qgc2lnbmF0dXJlX2VudHJpZXMgPSAqc2lnbmF0dXJlX2xpc3Rf
-ZW50cmllczsKPiArCj4gKyAgaWYgKCpkYXRhID09IE5VTEwgfHwgZGF0YV9zaXplID09IDApCj4g
-KyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfT1VUX09GX1JBTkdFLCAiY2VydGlmaWNh
-dGUvYmluYXJ5LWhhc2ggZGF0YSBvciBzaXplIGlzIGVtcHR5LiIpOwo+ICsKPiArICBzaWduYXR1
-cmVzID0gZ3J1Yl9yZWFsbG9jIChzaWduYXR1cmVzLCBzaXplb2YgKGdydWJfdWludDhfdCAqKSAq
-IChzaWduYXR1cmVfZW50cmllcyArIDEpKTsKPiArICBzaWduYXR1cmVfc2l6ZSA9IGdydWJfcmVh
-bGxvYyAoc2lnbmF0dXJlX3NpemUsCj4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-IHNpemVvZiAoZ3J1Yl9zaXplX3QpICogKHNpZ25hdHVyZV9lbnRyaWVzICsgMSkpOwo+ICsKPiAr
-ICBpZiAoc2lnbmF0dXJlcyA9PSBOVUxMIHx8IHNpZ25hdHVyZV9zaXplID09IE5VTEwpCj4gKyAg
-ICB7Cj4gKyAgICAgIC8qCj4gKyAgICAgICAqIEFsbG9jYXRlZCBtZW1vcnkgd2lsbCBiZSBmcmVl
-ZCBieQo+ICsgICAgICAgKiBmcmVlX2RiX2xpc3QvZnJlZV9kYnhfbGlzdC4KPiArICAgICAgICov
-Cj4gKyAgICAgIGlmIChzaWduYXR1cmVzICE9IE5VTEwpCj4gKyAgICAgICAgewo+ICsgICAgICAg
-ICAgKnNpZ25hdHVyZV9saXN0ID0gc2lnbmF0dXJlczsKPiArICAgICAgICAgICpzaWduYXR1cmVf
-bGlzdF9lbnRyaWVzID0gc2lnbmF0dXJlX2VudHJpZXMgKyAxOwo+ICsgICAgICAgIH0KPiArCj4g
-KyAgICAgIGlmIChzaWduYXR1cmVfc2l6ZSAhPSBOVUxMKQo+ICsgICAgICAgICpzaWduYXR1cmVf
-c2l6ZV9saXN0ID0gc2lnbmF0dXJlX3NpemU7Cj4gKwo+ICsgICAgICByZXR1cm4gZ3J1Yl9lcnJv
-ciAoR1JVQl9FUlJfT1VUX09GX01FTU9SWSwgIm91dCBvZiBtZW1vcnkuIik7Cj4gKyAgICB9Cj4g
-Kwo+ICsgIHNpZ25hdHVyZXNbc2lnbmF0dXJlX2VudHJpZXNdID0gKGdydWJfdWludDhfdCAqKSAq
-ZGF0YTsKPiArICBzaWduYXR1cmVfc2l6ZVtzaWduYXR1cmVfZW50cmllc10gPSBkYXRhX3NpemU7
-Cj4gKyAgc2lnbmF0dXJlX2VudHJpZXMrKzsKPiArICAqZGF0YSA9IE5VTEw7Cj4gKwo+ICsgICpz
-aWduYXR1cmVfbGlzdCA9IHNpZ25hdHVyZXM7Cj4gKyAgKnNpZ25hdHVyZV9zaXplX2xpc3QgPSBz
-aWduYXR1cmVfc2l6ZTsKPiArICAqc2lnbmF0dXJlX2xpc3RfZW50cmllcyA9IHNpZ25hdHVyZV9l
-bnRyaWVzOwo+ICsKPiArICByZXR1cm4gR1JVQl9FUlJfTk9ORTsKPiArfQo+ICsKPiArc3RhdGlj
-IGJvb2wKPiAraXNfeDUwOSAoY29uc3QgZ3J1Yl9wYWNrZWRfZ3VpZF90ICpndWlkKQo+ICt7Cj4g
-KyAgaWYgKGdydWJfbWVtY21wIChndWlkLCAmR1JVQl9QS1NfQ0VSVF9YNTA5X0dVSUQsIEdSVUJf
-R1VJRF9TSVpFKSA9PSAwKQo+ICsgICAgcmV0dXJuIHRydWU7Cj4gKwo+ICsgIHJldHVybiBmYWxz
-ZTsKPiArfQo+ICsKPiArc3RhdGljIGJvb2wKPiAraXNfY2VydF9tYXRjaCAoY29uc3Qgc3RydWN0
-IHg1MDlfY2VydGlmaWNhdGUgKmRpc3RydXN0ZWRfY2VydCwKPiArICAgICAgICAgICAgICAgY29u
-c3Qgc3RydWN0IHg1MDlfY2VydGlmaWNhdGUgKmRiX2NlcnQpCj4gK3sKPiArICBpZiAoZ3J1Yl9t
-ZW1jbXAgKGRpc3RydXN0ZWRfY2VydC0+c3ViamVjdCwgZGJfY2VydC0+c3ViamVjdCwgZGJfY2Vy
-dC0+c3ViamVjdF9sZW4pID09IDAKPiArICAgICAgJiYgZ3J1Yl9tZW1jbXAgKGRpc3RydXN0ZWRf
-Y2VydC0+c2VyaWFsLCBkYl9jZXJ0LT5zZXJpYWwsIGRiX2NlcnQtPnNlcmlhbF9sZW4pID09IDAK
-PiArICAgICAgJiYgZ3J1Yl9tZW1jbXAgKGRpc3RydXN0ZWRfY2VydC0+bXBpc1swXSwgZGJfY2Vy
-dC0+bXBpc1swXSwgc2l6ZW9mIChkYl9jZXJ0LT5tcGlzWzBdKSkgPT0gMAo+ICsgICAgICAmJiBn
-cnViX21lbWNtcCAoZGlzdHJ1c3RlZF9jZXJ0LT5tcGlzWzFdLCBkYl9jZXJ0LT5tcGlzWzFdLCBz
-aXplb2YgKGRiX2NlcnQtPm1waXNbMV0pKSA9PSAwKQo+ICsgICAgcmV0dXJuIHRydWU7Cj4gKwo+
-ICsgIHJldHVybiBmYWxzZTsKPiArfQo+ICsKPiArCj4gKy8qIENoZWNrIHRoZSBjZXJ0aWZpY2F0
-ZSBwcmVzZW5jZSBpbiB0aGUgcGxhdGZvcm0ga2V5c3RvcmUgZGJ4IGxpc3QuICovCj4gK3N0YXRp
-YyBncnViX2Vycl90Cj4gK2lzX2RieF9jZXJ0IChjb25zdCBzdHJ1Y3QgeDUwOV9jZXJ0aWZpY2F0
-ZSAqZGJfY2VydCkKPiArewo+ICsgIGdydWJfZXJyX3QgcmM7Cj4gKyAgZ3J1Yl9zaXplX3QgaTsK
-PiArICBzdHJ1Y3QgeDUwOV9jZXJ0aWZpY2F0ZSAqZGlzdHJ1c3RlZF9jZXJ0Owo+ICsKPiArICBm
-b3IgKGkgPSAwOyBpIDwgZ3J1Yl9wa3Nfa2V5c3RvcmUuZGJ4X2VudHJpZXM7IGkrKykKPiArICAg
-IHsKPiArICAgICAgaWYgKGdydWJfcGtzX2tleXN0b3JlLmRieFtpXS5kYXRhID09IE5VTEwpCj4g
-KyAgICAgICAgY29udGludWU7Cj4gKwo+ICsgICAgICBpZiAoaXNfeDUwOSAoJmdydWJfcGtzX2tl
-eXN0b3JlLmRieFtpXS5ndWlkKSA9PSB0cnVlKQo+ICsgICAgICAgIHsKPiArICAgICAgICAgIGRp
-c3RydXN0ZWRfY2VydCA9IGdydWJfemFsbG9jIChzaXplb2YgKHN0cnVjdCB4NTA5X2NlcnRpZmlj
-YXRlKSk7Cj4gKyAgICAgICAgICBpZiAoZGlzdHJ1c3RlZF9jZXJ0ID09IE5VTEwpCj4gKyAgICAg
-ICAgICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9PVVRfT0ZfTUVNT1JZLCAib3V0IG9m
-IG1lbW9yeS4iKTsKPiArCj4gKyAgICAgICAgICByYyA9IHBhcnNlX3g1MDlfY2VydGlmaWNhdGUg
-KGdydWJfcGtzX2tleXN0b3JlLmRieFtpXS5kYXRhLAo+ICsgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICBncnViX3Brc19rZXlzdG9yZS5kYnhbaV0uZGF0YV9zaXplLCBkaXN0
-cnVzdGVkX2NlcnQpOwo+ICsgICAgICAgICAgaWYgKHJjICE9IEdSVUJfRVJSX05PTkUpCj4gKyAg
-ICAgICAgICAgIHsKPiArICAgICAgICAgICAgICBncnViX2ZyZWUgKGRpc3RydXN0ZWRfY2VydCk7
-Cj4gKyAgICAgICAgICAgICAgY29udGludWU7Cj4gKyAgICAgICAgICAgIH0KPiArCj4gKyAgICAg
-ICAgICBpZiAoaXNfY2VydF9tYXRjaCAoZGlzdHJ1c3RlZF9jZXJ0LCBkYl9jZXJ0KSA9PSB0cnVl
-KQo+ICsgICAgICAgICAgICB7Cj4gKyAgICAgICAgICAgICAgZ3J1Yl9wcmludGYgKCJXYXJuaW5n
-OiBhIHRydXN0ZWQgY2VydGlmaWNhdGUgQ049JyVzJyBpcyBpZ25vcmVkICIKPiArICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgImJlY2F1c2UgaXQgaXMgb24gdGhlIGRieCBsaXN0LlxuIiwgZGJf
-Y2VydC0+c3ViamVjdCk7Cj4gKyAgICAgICAgICAgICAgZ3J1Yl9mcmVlIChncnViX3Brc19rZXlz
-dG9yZS5kYnhbaV0uZGF0YSk7Cj4gKyAgICAgICAgICAgICAgZ3J1Yl9tZW1zZXQgKCZncnViX3Br
-c19rZXlzdG9yZS5kYnhbaV0sIDAsIHNpemVvZiAoZ3J1Yl9wa3Nfc2RfdCkpOwo+ICsgICAgICAg
-ICAgICAgIGNlcnRpZmljYXRlX3JlbGVhc2UgKGRpc3RydXN0ZWRfY2VydCk7Cj4gKyAgICAgICAg
-ICAgICAgZ3J1Yl9mcmVlIChkaXN0cnVzdGVkX2NlcnQpOwo+ICsgICAgICAgICAgICAgIHJldHVy
-biBHUlVCX0VSUl9BQ0NFU1NfREVOSUVEOwo+ICsgICAgICAgICAgICB9Cj4gKwo+ICsgICAgICAg
-ICAgY2VydGlmaWNhdGVfcmVsZWFzZSAoZGlzdHJ1c3RlZF9jZXJ0KTsKPiArICAgICAgICAgIGdy
-dWJfZnJlZSAoZGlzdHJ1c3RlZF9jZXJ0KTsKPiArICAgICAgICB9Cj4gKyAgICB9Cj4gKwo+ICsg
-IHJldHVybiBHUlVCX0VSUl9OT05FOwo+ICt9Cj4gKwo+ICsvKiBBZGQgdGhlIGNlcnRpZmljYXRl
-IGludG8gdGhlIGRiL2RieCBsaXN0ICovCj4gK3N0YXRpYyBncnViX2Vycl90Cj4gK2FkZF9jZXJ0
-aWZpY2F0ZSAoY29uc3QgZ3J1Yl91aW50OF90ICpkYXRhLCBjb25zdCBncnViX3NpemVfdCBkYXRh
-X3NpemUsCj4gKyAgICAgICAgICAgICAgICAgc3RydWN0IGdydWJfZGF0YWJhc2UgKmRhdGFiYXNl
-LCBjb25zdCBib29sIGlzX2RiKQo+ICt7Cj4gKyAgc3RydWN0IHg1MDlfY2VydGlmaWNhdGUgKmNl
-cnQ7Cj4gKyAgZ3J1Yl9lcnJfdCByYzsKPiArICBncnViX3NpemVfdCBjZXJ0X2VudHJpZXMgPSBk
-YXRhYmFzZS0+Y2VydF9lbnRyaWVzOwo+ICsKPiArICBpZiAoZGF0YSA9PSBOVUxMIHx8IGRhdGFf
-c2l6ZSA9PSAwKQo+ICsgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX09VVF9PRl9SQU5H
-RSwgImNlcnRpZmljYXRlIGRhdGEgb3Igc2l6ZSBpcyBlbXB0eS4iKTsKPiArCj4gKyAgY2VydCA9
-IGdydWJfemFsbG9jIChzaXplb2YgKHN0cnVjdCB4NTA5X2NlcnRpZmljYXRlKSk7Cj4gKyAgaWYg
-KGNlcnQgPT0gTlVMTCkKPiArICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9PVVRfT0Zf
-TUVNT1JZLCAib3V0IG9mIG1lbW9yeS4iKTsKPiArCj4gKyAgcmMgPSBwYXJzZV94NTA5X2NlcnRp
-ZmljYXRlIChkYXRhLCBkYXRhX3NpemUsIGNlcnQpOwo+ICsgIGlmIChyYyAhPSBHUlVCX0VSUl9O
-T05FKQo+ICsgICAgewo+ICsgICAgICBncnViX2RwcmludGYgKCJhcHBlbmRlZHNpZyIsICJza2lw
-cGVkICVzIGNlcnRpZmljYXRlICglZClcbiIsCj4gKyAgICAgICAgICAgICAgICAgICAgKGlzX2Ri
-ID09IHRydWUgPyAidHJ1c3RlZCI6ImRpc3RydXN0ZWQiKSwgKGludCkgcmMpOwo+ICsgICAgICBn
-cnViX2ZyZWUgKGNlcnQpOwo+ICsgICAgICByZXR1cm4gcmM7Cj4gKyAgICB9Cj4gKwo+ICsgIGlm
-IChpc19kYiA9PSB0cnVlKQo+ICsgICAgewo+ICsgICAgICByYyA9IGlzX2RieF9jZXJ0IChjZXJ0
-KTsKPiArICAgICAgaWYgKHJjICE9IEdSVUJfRVJSX05PTkUpCj4gKyAgICAgICAgewo+ICsgICAg
-ICAgICAgY2VydGlmaWNhdGVfcmVsZWFzZSAoY2VydCk7Cj4gKyAgICAgICAgICBncnViX2ZyZWUg
-KGNlcnQpOwo+ICsgICAgICAgICAgcmV0dXJuIHJjOwo+ICsgICAgICAgIH0KPiArICAgIH0KPiAr
-Cj4gKyAgZ3J1Yl9kcHJpbnRmICgiYXBwZW5kZWRzaWciLCAiYWRkIGEgJXMgY2VydGlmaWNhdGUg
-Q049JyVzJ1xuIiwKPiArICAgICAgICAgICAgICAgIChpc19kYiA9PSB0cnVlID8gInRydXN0ZWQi
-OiJkaXN0cnVzdGVkIiksIGNlcnQtPnN1YmplY3QpOwoKTWlzc2luZyBzcGFjZXMgYXJvdW5kICI6
-Ii4uLiBPciBiZXR0ZXIKICAoaXNfZGIgPT0gdHJ1ZSkgPyAidHJ1c3RlZCIgOiAiZGlzdHJ1c3Rl
-ZCIKCj4gKwo+ICsgIGNlcnRfZW50cmllcysrOwo+ICsgIGNlcnQtPm5leHQgPSBkYXRhYmFzZS0+
-Y2VydHM7Cj4gKyAgZGF0YWJhc2UtPmNlcnRzID0gY2VydDsKPiArICBkYXRhYmFzZS0+Y2VydF9l
-bnRyaWVzID0gY2VydF9lbnRyaWVzOwo+ICsKPiArICByZXR1cm4gcmM7Cj4gK30KClsuLi5dCgo+
-ICsvKiBBZGQgdGhlIFguNTA5IGNlcnRpZmljYXRlcy9iaW5hcnkgaGFzaCB0byB0aGUgZGIgbGlz
-dC4gKi8KCkZyb20gd2hlcmU/IFBLUz8gUGxlYXNlIGJlIHByZWNpc2U/Cgo+ICtzdGF0aWMgZ3J1
-Yl9lcnJfdAo+ICtjcmVhdGVfZGJfbGlzdCAodm9pZCkKPiArewo+ICsgIGdydWJfZXJyX3QgcmM7
-Cj4gKyAgZ3J1Yl9zaXplX3QgaTsKPiArCj4gKyAgZm9yIChpID0gMDsgaSA8IGdydWJfcGtzX2tl
-eXN0b3JlLmRiX2VudHJpZXM7IGkrKykKPiArICAgIHsKPiArICAgICAgaWYgKGlzX2hhc2ggKCZn
-cnViX3Brc19rZXlzdG9yZS5kYltpXS5ndWlkKSA9PSB0cnVlKQo+ICsgICAgICAgIHsKPiArICAg
-ICAgICAgIHJjID0gYWRkX2RiX2JpbmFyeV9oYXNoICgoY29uc3QgZ3J1Yl91aW50OF90ICoqKSAm
-Z3J1Yl9wa3Nfa2V5c3RvcmUuZGJbaV0uZGF0YSwKPiArICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICBncnViX3Brc19rZXlzdG9yZS5kYltpXS5kYXRhX3NpemUpOwo+ICsgICAgICAg
-ICAgaWYgKHJjID09IEdSVUJfRVJSX09VVF9PRl9NRU1PUlkpCj4gKyAgICAgICAgICAgIHJldHVy
-biByYzsKPiArICAgICAgICB9Cj4gKyAgICAgIGVsc2UgaWYgKGlzX3g1MDkgKCZncnViX3Brc19r
-ZXlzdG9yZS5kYltpXS5ndWlkKSA9PSB0cnVlKQo+ICsgICAgICAgIHsKPiArICAgICAgICAgIGlm
-IChpc19kYnhfY2VydF9oYXNoIChncnViX3Brc19rZXlzdG9yZS5kYltpXS5kYXRhLAo+ICsgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgIGdydWJfcGtzX2tleXN0b3JlLmRiW2ldLmRhdGFf
-c2l6ZSkgPT0gdHJ1ZSkKPiArICAgICAgICAgICAgY29udGludWU7Cj4gKwo+ICsgICAgICAgICAg
-cmMgPSBhZGRfY2VydGlmaWNhdGUgKGdydWJfcGtzX2tleXN0b3JlLmRiW2ldLmRhdGEsCj4gKyAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZ3J1Yl9wa3Nfa2V5c3RvcmUuZGJbaV0uZGF0
-YV9zaXplLCAmZGIsIHRydWUpOwo+ICsgICAgICAgICAgaWYgKHJjID09IEdSVUJfRVJSX09VVF9P
-Rl9NRU1PUlkpCj4gKyAgICAgICAgICAgIHJldHVybiByYzsKPiArICAgICAgICB9Cj4gKyAgICAg
-IGVsc2UKPiArICAgICAgICBncnViX2RwcmludGYgKCJhcHBlbmRlZHNpZyIsICJ1bnN1cHBvcnRl
-ZCBzaWduYXR1cmUgZGF0YSB0eXBlIGFuZCAiCj4gKyAgICAgICAgICAgICAgICAgICAgICAic2tp
-cHBlZCAoJSIgUFJJdUdSVUJfU0laRSAiKVxuIiwgaSArIDEpOwo+ICsgICAgfQo+ICsKPiArICBy
-ZXR1cm4gR1JVQl9FUlJfTk9ORTsKPiArfQo+ICsKPiArLyogQWRkIHRoZSBjZXJ0aWZpY2F0ZXMg
-YW5kIGNlcnRpZmljYXRlL2JpbmFyeSBoYXNoIHRvIHRoZSBkYnggbGlzdC4gKi8KCkRpdHRvLi4u
-Cgo+ICtzdGF0aWMgZ3J1Yl9lcnJfdAo+ICtjcmVhdGVfZGJ4X2xpc3QgKHZvaWQpCj4gK3sKPiAr
-ICBncnViX2Vycl90IHJjOwo+ICsgIGdydWJfc2l6ZV90IGk7Cj4gKwo+ICsgIGZvciAoaSA9IDA7
-IGkgPCBncnViX3Brc19rZXlzdG9yZS5kYnhfZW50cmllczsgaSsrKQo+ICsgICAgewo+ICsgICAg
-ICBpZiAoZ3J1Yl9wa3Nfa2V5c3RvcmUuZGJ4W2ldLmRhdGEgIT0gTlVMTCB8fAo+ICsgICAgICAg
-ICAgZ3J1Yl9wa3Nfa2V5c3RvcmUuZGJ4W2ldLmRhdGFfc2l6ZSA+IDApCj4gKyAgICAgICAgewo+
-ICsgICAgICAgICAgaWYgKGlzX3g1MDkgKCZncnViX3Brc19rZXlzdG9yZS5kYnhbaV0uZ3VpZCkg
-PT0gdHJ1ZSkKPiArICAgICAgICAgICAgewo+ICsgICAgICAgICAgICAgIHJjID0gYWRkX2NlcnRp
-ZmljYXRlIChncnViX3Brc19rZXlzdG9yZS5kYnhbaV0uZGF0YSwKPiArICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgZ3J1Yl9wa3Nfa2V5c3RvcmUuZGJ4W2ldLmRhdGFfc2l6ZSwg
-JmRieCwgZmFsc2UpOwo+ICsgICAgICAgICAgICAgIGlmIChyYyA9PSBHUlVCX0VSUl9PVVRfT0Zf
-TUVNT1JZKQo+ICsgICAgICAgICAgICAgICAgcmV0dXJuIHJjOwo+ICsgICAgICAgICAgICB9Cj4g
-KyAgICAgICAgICBlbHNlIGlmIChpc19oYXNoICgmZ3J1Yl9wa3Nfa2V5c3RvcmUuZGJ4W2ldLmd1
-aWQpID09IHRydWUpCj4gKyAgICAgICAgICAgIHsKPiArICAgICAgICAgICAgICByYyA9IGFkZF9o
-YXNoICgoY29uc3QgZ3J1Yl91aW50OF90ICoqKSAmZ3J1Yl9wa3Nfa2V5c3RvcmUuZGJ4W2ldLmRh
-dGEsCj4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZ3J1Yl9wa3Nfa2V5c3RvcmUuZGJ4
-W2ldLmRhdGFfc2l6ZSwKPiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAmZGJ4LnNpZ25h
-dHVyZXMsICZkYnguc2lnbmF0dXJlX3NpemUsCj4gKyAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgJmRieC5zaWduYXR1cmVfZW50cmllcyk7Cj4gKyAgICAgICAgICAgICAgaWYgKHJjICE9IEdS
-VUJfRVJSX05PTkUpCj4gKyAgICAgICAgICAgICAgICByZXR1cm4gcmM7Cj4gKyAgICAgICAgICAg
-IH0KPiArICAgICAgICAgIGVsc2UKPiArICAgICAgICAgICAgZ3J1Yl9kcHJpbnRmICgiYXBwZW5k
-ZWRzaWciLCAidW5zdXBwb3J0ZWQgc2lnbmF0dXJlIGRhdGEgdHlwZSBhbmQgIgo+ICsgICAgICAg
-ICAgICAgICAgICAgICAgICAgICJza2lwcGVkICglIiBQUkl1R1JVQl9TSVpFICIpXG4iLCBpICsg
-MSk7Cj4gKyAgICAgICAgfQo+ICsgICAgfQo+ICsKPiArICByZXR1cm4gR1JVQl9FUlJfTk9ORTsK
-PiArfQoKRGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9s
-aXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+
+--===============4278415708614248674==
+Content-Type: multipart/alternative;
+	boundary="Apple-Mail=_CC230926-9E85-4717-90E1-26280B2ADF1B"
+
+
+--Apple-Mail=_CC230926-9E85-4717-90E1-26280B2ADF1B
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=utf-8
+
+
+
+> On 16 Jul 2025, at 4:36=E2=80=AFPM, Daniel Kiper <dkiper@net-space.pl> =
+wrote:
+>=20
+> On Mon, Jul 14, 2025 at 11:05:05PM +0530, Sudhakar Kuppusamy wrote:
+>> From: Daniel Axtens <dja@axtens.net>
+>>=20
+>> This explains how appended signatures can be used to form part of
+>> a secure boot chain, and documents the commands and variables
+>> introduced.
+>>=20
+>> Signed-off-by: Daniel Axtens <dja@axtens.net>
+>> Signed-off-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+>> Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
+>> Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+>> ---
+>> docs/grub.texi | 189 =
++++++++++++++++++++++++++++++++++++++++++++------
+>> 1 file changed, 168 insertions(+), 21 deletions(-)
+>>=20
+>> diff --git a/docs/grub.texi b/docs/grub.texi
+>> index d594e29bd..494e2eada 100644
+>> --- a/docs/grub.texi
+>> +++ b/docs/grub.texi
+>> @@ -3281,6 +3281,7 @@ These variables have special meaning to GRUB.
+>>=20
+>> @menu
+>> * biosnum::
+>> +* check_appended_signatures::
+>> * check_signatures::
+>> * chosen::
+>> * cmdpath::
+>> @@ -3343,12 +3344,16 @@ this.
+>> For an alternative approach which also changes BIOS drive mappings =
+for the
+>> chain-loaded system, @pxref{drivemap}.
+>>=20
+>> +@node check_appended_signatures
+>> +@subsection check_appended_signatures
+>> +This variable controls whether GRUB enforces appended signature =
+validation on
+>> +loaded vmlinux file. @xref{Using appended signatures}.
+>>=20
+>> @node check_signatures
+>> @subsection check_signatures
+>>=20
+>> -This variable controls whether GRUB enforces digital signature
+>> -validation on loaded files. @xref{Using digital signatures}.
+>> +This variable controls whether GRUB enforces GPG-style digital =
+signature
+>> +validation on loaded files. @xref{Using GPG-style digital =
+signatures}.
+>>=20
+>> @node chosen
+>> @subsection chosen
+>> @@ -6414,6 +6419,10 @@ you forget a command, you can run the command =
+@command{help}
+>> @menu
+>> * [::                           Check file types and compare values
+>> * acpi::                        Load ACPI tables
+>> +* append_add_db_cert::          Add an X.509 certificate to the db =
+list
+>> +* append_list_db::              List trusted certificates from the =
+db list
+>> +* append_rm_dbx_cert::          Remove a certificate from the db =
+list
+>> +* append_verify::               Verify appended digital signature =
+using db list
+>> * authenticate::                Check whether user is in user list
+>> * background_color::            Set background color for active =
+terminal
+>> * background_image::            Load background image for active =
+terminal
+>> @@ -6535,6 +6544,68 @@ Note: The command is not allowed when lockdown =
+is enforced (@pxref{Lockdown}).
+>>       unsigned code.
+>> @end deffn
+>>=20
+>> +@node append_add_db_cert
+>> +@subsection append_add_db_cert
+>> +
+>> +@deffn Command append_add_db_cert X509_certificate
+>> +Read a DER-formatted X.509 certificate from the file =
+@var{X509_certificate}
+>> +and add it to GRUB's internal db list of trusted X.509 certificates. =
+These
+>> +certificates are used to validate appended signatures when the =
+environment
+>> +variable @code{check_appended_signatures} is set to @code{enforce}.
+>> +
+>> +Note that if @code{check_appended_signatures} is set to =
+@code{enforce}
+>> +when @command{append_add_db_cert} is executed, then =
+@var{X509_certificate}
+>> +must itself bear an appended signature. (It is not sufficient that
+>> +@var{X509_certificate} be signed by a trusted certificate according =
+to the
+>> +X.509 rules: GRUB does not include support for validating signatures =
+within X.509
+>> +certificates themselves.)
+>> +
+>> +See @xref{Using appended signatures} for more information.
+>> +@end deffn
+>> +
+>> +@node append_list_db
+>> +@subsection append_list_db
+>> +
+>> +@deffn Command append_list_db
+>> +List all X.509 certificates trusted by GRUB for validating appended =
+signatures.
+>> +The output is a numbered list of certificates, showing the =
+certificate's serial
+>> +number and Common Name.
+>> +
+>> +The certificate number can be used as an argument to
+>> +@command{append_rm_dbx_cert} (@pxref{append_rm_dbx_cert}).
+>> +
+>> +See @xref{Using appended signatures} for more information.
+>> +@end deffn
+>> +
+>> +@node append_rm_dbx_cert
+>> +@subsection append_rm_dbx_cert
+>> +
+>> +@deffn Command append_rm_dbx_cert cert_number
+>> +Remove the X.509 certificate numbered @var{cert_number} from GRUB's =
+keyring of
+>> +db for verifying appended signatures.
+>> +
+>> +@var{cert_number} is the certificate number as listed by
+>> +@command{append_list_db} (@pxref{append_list_db}).
+>> +
+>> +These certificates are used to validate appended signatures when =
+environment
+>> +variable @code{check_appended_signatures} is set to @code{enforce}
+>> +(@pxref{check_appended_signatures}), and by @command{append_verify}
+>> +(@pxref{append_verify}). See @xref{Using appended signatures} for =
+more
+>> +information.
+>> +@end deffn
+>> +
+>> +@node append_verify
+>> +@subsection append_verify
+>> +
+>> +@deffn Command append_verify file
+>=20
+> I suggest to use "<>" to mark arguments which gets a value, e.g.: =
+append_verify <file>
+> Please fix this in whole documentation=E2=80=A6
+Will do it.
+>=20
+>> +Verifies an appended signature on @var{file} against the trusted =
+X.509 certificates
+>=20
+> s/file/<file>
+Will do it.
+>=20
+>> +known to GRUB (See @pxref{append_list_db}, =
+@pxref{append_add_db_cert}, and
+>> +@pxref{append_rm_dbx_cert}).
+>> +Exit code @code{$?} is set to 0 if the signature validates
+>> +successfully.  If validation fails, it is set to a non-zero value.
+>> +
+>> +See @xref{Using appended signatures}, for more information.
+>> +@end deffn
+>>=20
+>> @node authenticate
+>> @subsection authenticate
+>> @@ -6854,7 +6925,7 @@ These keys are used to validate signatures when =
+environment variable
+>> @code{check_signatures} is set to @code{enforce}
+>> (@pxref{check_signatures}), and by some invocations of
+>> @command{verify_detached} (@pxref{verify_detached}).  @xref{Using
+>> -digital signatures}, for more information.
+>> +GPG-style digital signatures}, for more information.
+>> @end deffn
+>>=20
+>> @node drivemap
+>> @@ -7250,7 +7321,6 @@ without any options, the @command{keystatus} =
+command returns true if and
+>> only if checking key modifier status is supported.
+>> @end deffn
+>>=20
+>> -
+>> @node list_env
+>> @subsection list_env
+>>=20
+>> @@ -7270,7 +7340,7 @@ The output is in GPG's v4 key fingerprint =
+format (i.e., the output of
+>> @code{gpg --fingerprint}).  The least significant four bytes (last
+>> eight hexadecimal digits) can be used as an argument to
+>> @command{distrust} (@pxref{distrust}).
+>> -@xref{Using digital signatures}, for more information about uses for
+>> +@xref{Using GPG-style digital signatures}, for more information =
+about uses for
+>> these keys.
+>> @end deffn
+>>=20
+>> @@ -7305,8 +7375,11 @@ When used with care, @option{--skip-sig} and =
+the whitelist enable an
+>> administrator to configure a system to boot only signed
+>> configurations, but to allow the user to select from among multiple
+>> configurations, and to enable ``one-shot'' boot attempts and
+>> -``savedefault'' behavior.  @xref{Using digital signatures}, for more
+>> +``savedefault'' behavior.  @xref{Using GPG-style digital =
+signatures}, for more
+>> information.
+>> +Extra care should be taken when combining this command with appended =
+signatures
+>> +(@pxref{Using appended signatures}), as this file is not validated =
+by an
+>> +appended signature and could set =
+@code{check_appended_signatures=3Dno}.
+>> @end deffn
+>>=20
+>>=20
+>> @@ -7677,7 +7750,7 @@ read.  It is possible to modify a digitally =
+signed environment block
+>> file from within GRUB using this command, such that its signature =
+will
+>> no longer be valid on subsequent boots.  Care should be taken in such
+>> advanced configurations to avoid rendering the system
+>> -unbootable. @xref{Using digital signatures}, for more information.
+>> +unbootable. @xref{Using GPG-style digital signatures}, for more =
+information.
+>=20
+> I suggest to move all GPG documentation changes to separate patch.
+Will do it.
+>=20
+>> @end deffn
+>>=20
+>>=20
+>> @@ -8167,11 +8240,10 @@ signatures when environment variable =
+@code{check_signatures} is set to
+>> must itself be properly signed.  The @option{--skip-sig} option can =
+be
+>> used to disable signature-checking when reading @var{pubkey_file}
+>> itself. It is expected that @option{--skip-sig} is useful for testing
+>> -and manual booting. @xref{Using digital signatures}, for more
+>> +and manual booting. @xref{Using GPG-style digital signatures}, for =
+more
+>=20
+> Ditto and below...
+>=20
+>> information.
+>> @end deffn
+>>=20
+>> -
+>=20
+> This and similar cleanups can be a part of GPG change set but they =
+have
+> to be mentioned in the commit message.
+Will do it.
+>=20
+>> @node unset
+>> @subsection unset
+>>=20
+>> @@ -8190,7 +8262,6 @@ only on PC BIOS platforms.
+>> @end deffn
+>> @end ignore
+>>=20
+>> -
+>=20
+> Ditto...
+>=20
+>> @node verify_detached
+>> @subsection verify_detached
+>>=20
+>> @@ -8208,7 +8279,7 @@ tried.
+>>=20
+>> Exit code @code{$?} is set to 0 if the signature validates
+>> successfully.  If validation fails, it is set to a non-zero value.
+>> -@xref{Using digital signatures}, for more information.
+>> +@xref{Using GPG-style digital signatures}, for more information.
+>> @end deffn
+>>=20
+>> @node videoinfo
+>> @@ -8668,14 +8739,15 @@ environment variables and commands are listed =
+in the same order.
+>> @chapter Security
+>>=20
+>> @menu
+>> -* Authentication and authorisation:: Users and access control
+>> -* Using digital signatures::         Booting digitally signed code
+>> -* UEFI secure boot and shim::        Booting digitally signed PE =
+files
+>> -* Secure Boot Advanced Targeting::   Embedded information for =
+generation number based revocation
+>> -* Measured Boot::                    Measuring boot components
+>> -* Lockdown::                         Lockdown when booting on a =
+secure setup
+>> -* TPM2 key protector::               Managing disk key with TPM2 key =
+protector
+>> -* Signing GRUB itself::              Ensuring the integrity of the =
+GRUB core image
+>> +* Authentication and authorisation::   Users and access control
+>> +* Using GPG-style digital signatures:: Booting digitally signed code
+>> +* Using appended signatures::          An alternative approach to =
+booting digitally signed code
+>> +* UEFI secure boot and shim::          Booting digitally signed PE =
+files
+>> +* Secure Boot Advanced Targeting::     Embedded information for =
+generation number based revocation
+>> +* Measured Boot::                      Measuring boot components
+>> +* Lockdown::                           Lockdown when booting on a =
+secure setup
+>> +* TPM2 key protector::                 Managing disk key with TPM2 =
+key protector
+>> +* Signing GRUB itself::                Ensuring the integrity of the =
+GRUB core image
+>> @end menu
+>>=20
+>> @node Authentication and authorisation
+>> @@ -8751,8 +8823,8 @@ generating configuration files with =
+authentication.  You can use
+>> adding @kbd{set superusers=3D} and @kbd{password} or =
+@kbd{password_pbkdf2}
+>> commands.
+>>=20
+>> -@node Using digital signatures
+>> -@section Using digital signatures in GRUB
+>> +@node Using GPG-style digital signatures
+>> +@section Using GPG-style digital signatures in GRUB
+>>=20
+>> GRUB's @file{core.img} can optionally provide enforcement that all =
+files
+>> subsequently read from disk are covered by a valid digital signature.
+>> @@ -8835,6 +8907,81 @@ or BIOS) configuration to cause the machine to =
+boot from a different
+>> (attacker-controlled) device.  GRUB is at best only one link in a
+>> secure boot chain.
+>>=20
+>> +@node Using appended signatures
+>> +@section Using appended signatures in GRUB
+>> +
+>> +GRUB supports verifying Linux-style 'appended signatures' for secure =
+boot.
+>> +Appended signatures are PKCS#7 messages containing a signature over =
+the
+>> +contents of a file, plus some metadata, appended to the end of a =
+file. A file
+>> +with an appended signature ends with the magic string:
+>> +
+>> +@example
+>> +~Module signature appended~\n
+>> +@end example
+>> +
+>> +where @code{\n} represents the line feed character, @code{0x0a}.
+>> +
+>> +To enable appended signature verification, load the appendedsig =
+module and an
+>> +x509 certificate for verification. Building the appendedsig module =
+into the
+>> +core grub image is recommended.
+>=20
+> s/grub/GRUB/=E2=80=A6
+Will do it.
+>=20
+>> +Certificates can be managed at boot time using the =
+@pxref{append_add_db_cert},
+>> +@pxref{append_rm_dbx_cert} and @pxref{append_list_db} commands.
+>> +Certificates can also be built in to the core image using the =
+@code{--x509}
+>> +parameter to @command{grub-install} or @command{grub-mkimage}.
+>> +A file can be explicitly verified using the @pxref{append_verify} =
+command.
+>> +
+>> +Only signatures made with the SHA-256 or SHA-512 hash algorithm are =
+supported,
+>> +and only RSA signatures are supported.
+>> +
+>> +A file can be signed with the @command{sign-file} utility supplied =
+with the
+>> +Linux kernel source. For example, if you have @code{signing.key} as =
+the private
+>> +key and @code{certificate.der} as the x509 certificate containing =
+the public key:
+>> +
+>> +@example
+>> +sign-file SHA256 signing.key certificate.der vmlinux vmlinux.signed
+>> +@end example
+>> +
+>> +Enforcement of signature verification is controlled by the
+>> +@code{check_appended_signatures} variable. Verification will only =
+take place
+>> +when files are loaded if the variable is set to @code{enforce}. If a
+>> +certificate is built into the grub core image with the @code{--x509} =
+parameter,
+>> +the variable will be automatically set to @code{enforce} when the =
+appendedsig
+>> +module is loaded.
+>> +
+>> +Unlike GPG-style signatures, not all files loaded by GRUB are =
+required to be
+>> +signed. Once verification is turned on, the following file types =
+must carry
+>> +appended signatures:
+>> +
+>> +@enumerate
+>> +@item Linux, Multiboot, BSD, XNU and Plan9 kernels
+>> +@item Grub modules, except those built in to the core image
+>=20
+> s/Grub/GRUB/=E2=80=A6
+Will do it.
+>=20
+>> +@item Any new certificate files to be trusted
+>> +@end enumerate
+>> +
+>> +ACPI tables and Device Tree images will not be checked for appended =
+signatures
+>> +but must be verified by another mechanism such as GPG-style =
+signatures before
+>> +they will be loaded.
+>> +
+>> +No attempt is made to validate any other file type. In particular,
+>> +chain-loaded binaries are not verified - if your platform supports
+>> +chain-loading and this cannot be disabled, consider an alternative =
+secure
+>> +boot mechanism.
+>> +
+>> +As with GPG-style appended signatures, signature checking does =
+@strong{not}
+>> +stop an attacker with console access from dropping manually to the =
+GRUB
+>> +console and executing:
+>> +
+>> +@example
+>> +set check_appended_signatures=3Dno
+>> +@end example
+>> +
+>> +Refer to the section on password-protecting GRUB =
+(@pxref{Authentication
+>> +and authorisation}) for more information on preventing this.
+>> +
+>> +Additionally, special care must be taken around the =
+@command{loadenv} command,
+>> +which can be used to turn off @code{check_appended_signature}.
+>> +
+>> @node UEFI secure boot and shim
+>> @section UEFI secure boot and shim support
+>=20
+> May I ask you to put all documentation patches in one group at the end
+> of the patch set? Same applies to tests patches. I think they should =
+land
+> before documentation patches=E2=80=A6
+Will do it.
+
+Thank you Daniel.
+
+Thanks,
+Sudhakar
+>=20
+> Daniel
+
+
+--Apple-Mail=_CC230926-9E85-4717-90E1-26280B2ADF1B
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html;
+	charset=utf-8
+
+<html><head><meta http-equiv=3D"content-type" content=3D"text/html; =
+charset=3Dutf-8"></head><body style=3D"overflow-wrap: break-word; =
+-webkit-nbsp-mode: space; line-break: after-white-space;"><br =
+id=3D"lineBreakAtBeginningOfMessage"><div><br><blockquote =
+type=3D"cite"><div>On 16 Jul 2025, at 4:36=E2=80=AFPM, Daniel Kiper =
+&lt;dkiper@net-space.pl&gt; wrote:</div><br =
+class=3D"Apple-interchange-newline"><div><meta charset=3D"UTF-8"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Menlo-Regular; =
+font-size: 13px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none; float: none; display: inline !important;">On Mon, Jul 14, 2025 at =
+11:05:05PM +0530, Sudhakar Kuppusamy wrote:</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Menlo-Regular; =
+font-size: 13px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><blockquote type=3D"cite" style=3D"font-family: Menlo-Regular; =
+font-size: 13px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; orphans: auto; text-align: =
+start; text-indent: 0px; text-transform: none; white-space: normal; =
+widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;">From: Daniel Axtens =
+&lt;dja@axtens.net&gt;<br><br>This explains how appended signatures can =
+be used to form part of<br>a secure boot chain, and documents the =
+commands and variables<br>introduced.<br><br>Signed-off-by: Daniel =
+Axtens &lt;dja@axtens.net&gt;<br>Signed-off-by: Sudhakar Kuppusamy =
+&lt;sudhakar@linux.ibm.com&gt;<br>Reviewed-by: Stefan Berger =
+&lt;stefanb@linux.ibm.com&gt;<br>Reviewed-by: Avnish Chouhan =
+&lt;avnish@linux.ibm.com&gt;<br>---<br>docs/grub.texi | 189 =
++++++++++++++++++++++++++++++++++++++++++++------<br>1 file changed, 168 =
+insertions(+), 21 deletions(-)<br><br>diff --git a/docs/grub.texi =
+b/docs/grub.texi<br>index d594e29bd..494e2eada 100644<br>--- =
+a/docs/grub.texi<br>+++ b/docs/grub.texi<br>@@ -3281,6 +3281,7 @@ These =
+variables have special meaning to GRUB.<br><br>@menu<br>* =
+biosnum::<br>+* check_appended_signatures::<br>* check_signatures::<br>* =
+chosen::<br>* cmdpath::<br>@@ -3343,12 +3344,16 @@ this.<br>For an =
+alternative approach which also changes BIOS drive mappings for =
+the<br>chain-loaded system, @pxref{drivemap}.<br><br>+@node =
+check_appended_signatures<br>+@subsection =
+check_appended_signatures<br>+This variable controls whether GRUB =
+enforces appended signature validation on<br>+loaded vmlinux file. =
+@xref{Using appended signatures}.<br><br>@node =
+check_signatures<br>@subsection check_signatures<br><br>-This variable =
+controls whether GRUB enforces digital signature<br>-validation on =
+loaded files. @xref{Using digital signatures}.<br>+This variable =
+controls whether GRUB enforces GPG-style digital =
+signature<br>+validation on loaded files. @xref{Using GPG-style digital =
+signatures}.<br><br>@node chosen<br>@subsection chosen<br>@@ -6414,6 =
++6419,10 @@ you forget a command, you can run the command =
+@command{help}<br>@menu<br>* [:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;Check file types and compare values<br>* acpi:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Load =
+ACPI tables<br>+* append_add_db_cert:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Add an X.509 =
+certificate to the db list<br>+* append_list_db:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;List trusted certificates from the db list<br>+* =
+append_rm_dbx_cert:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Remove a =
+certificate from the db list<br>+* append_verify:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;Verify appended digital signature using db list<br>* =
+authenticate:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;Check whether user is in user list<br>* =
+background_color:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Set =
+background color for active terminal<br>* background_image:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Load =
+background image for active terminal<br>@@ -6535,6 +6544,68 @@ Note: The =
+command is not allowed when lockdown is enforced =
+(@pxref{Lockdown}).<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unsigned =
+code.<br>@end deffn<br><br>+@node append_add_db_cert<br>+@subsection =
+append_add_db_cert<br>+<br>+@deffn Command append_add_db_cert =
+X509_certificate<br>+Read a DER-formatted X.509 certificate from the =
+file @var{X509_certificate}<br>+and add it to GRUB's internal db list of =
+trusted X.509 certificates. These<br>+certificates are used to validate =
+appended signatures when the environment<br>+variable =
+@code{check_appended_signatures} is set to @code{enforce}.<br>+<br>+Note =
+that if @code{check_appended_signatures} is set to =
+@code{enforce}<br>+when @command{append_add_db_cert} is executed, then =
+@var{X509_certificate}<br>+must itself bear an appended signature. (It =
+is not sufficient that<br>+@var{X509_certificate} be signed by a trusted =
+certificate according to the<br>+X.509 rules: GRUB does not include =
+support for validating signatures within X.509<br>+certificates =
+themselves.)<br>+<br>+See @xref{Using appended signatures} for more =
+information.<br>+@end deffn<br>+<br>+@node =
+append_list_db<br>+@subsection append_list_db<br>+<br>+@deffn Command =
+append_list_db<br>+List all X.509 certificates trusted by GRUB for =
+validating appended signatures.<br>+The output is a numbered list of =
+certificates, showing the certificate's serial<br>+number and Common =
+Name.<br>+<br>+The certificate number can be used as an argument =
+to<br>+@command{append_rm_dbx_cert} =
+(@pxref{append_rm_dbx_cert}).<br>+<br>+See @xref{Using appended =
+signatures} for more information.<br>+@end deffn<br>+<br>+@node =
+append_rm_dbx_cert<br>+@subsection append_rm_dbx_cert<br>+<br>+@deffn =
+Command append_rm_dbx_cert cert_number<br>+Remove the X.509 certificate =
+numbered @var{cert_number} from GRUB's keyring of<br>+db for verifying =
+appended signatures.<br>+<br>+@var{cert_number} is the certificate =
+number as listed by<br>+@command{append_list_db} =
+(@pxref{append_list_db}).<br>+<br>+These certificates are used to =
+validate appended signatures when environment<br>+variable =
+@code{check_appended_signatures} is set to =
+@code{enforce}<br>+(@pxref{check_appended_signatures}), and by =
+@command{append_verify}<br>+(@pxref{append_verify}). See @xref{Using =
+appended signatures} for more<br>+information.<br>+@end =
+deffn<br>+<br>+@node append_verify<br>+@subsection =
+append_verify<br>+<br>+@deffn Command append_verify =
+file<br></blockquote><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><span style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none; float: none; display: inline !important;">I =
+suggest to use "&lt;&gt;" to mark arguments which gets a value, e.g.: =
+append_verify &lt;file&gt;</span><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><span style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none; float: none; display: inline !important;">Please =
+fix this in whole documentation=E2=80=A6</span></div></blockquote>Will =
+do it.<br><blockquote type=3D"cite"><div><br style=3D"caret-color: =
+rgb(0, 0, 0); font-family: Menlo-Regular; font-size: 13px; font-style: =
+normal; font-variant-caps: normal; font-weight: 400; letter-spacing: =
+normal; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><blockquote type=3D"cite" style=3D"font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; orphans: auto; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;">+Verifies an appended signature on @var{file} =
+against the trusted X.509 certificates<br></blockquote><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Menlo-Regular; =
+font-size: 13px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><span style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none; float: none; display: inline =
+!important;">s/file/&lt;file&gt;</span><br style=3D"caret-color: rgb(0, =
+0, 0); font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"></div></blockquote>Will do it.<br><blockquote =
+type=3D"cite"><div><br style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><blockquote type=3D"cite" style=3D"font-family: Menlo-Regular; =
+font-size: 13px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; orphans: auto; text-align: =
+start; text-indent: 0px; text-transform: none; white-space: normal; =
+widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;">+known to GRUB (See @pxref{append_list_db}, =
+@pxref{append_add_db_cert}, =
+and<br>+@pxref{append_rm_dbx_cert}).<br>+Exit code @code{$?} is set to 0 =
+if the signature validates<br>+successfully. &nbsp;If validation fails, =
+it is set to a non-zero value.<br>+<br>+See @xref{Using appended =
+signatures}, for more information.<br>+@end deffn<br><br>@node =
+authenticate<br>@subsection authenticate<br>@@ -6854,7 +6925,7 @@ These =
+keys are used to validate signatures when environment =
+variable<br>@code{check_signatures} is set to =
+@code{enforce}<br>(@pxref{check_signatures}), and by some invocations =
+of<br>@command{verify_detached} (@pxref{verify_detached}). =
+&nbsp;@xref{Using<br>-digital signatures}, for more =
+information.<br>+GPG-style digital signatures}, for more =
+information.<br>@end deffn<br><br>@node drivemap<br>@@ -7250,7 +7321,6 =
+@@ without any options, the @command{keystatus} command returns true if =
+and<br>only if checking key modifier status is supported.<br>@end =
+deffn<br><br>-<br>@node list_env<br>@subsection list_env<br><br>@@ =
+-7270,7 +7340,7 @@ The output is in GPG's v4 key fingerprint format =
+(i.e., the output of<br>@code{gpg --fingerprint}). &nbsp;The least =
+significant four bytes (last<br>eight hexadecimal digits) can be used as =
+an argument to<br>@command{distrust} (@pxref{distrust}).<br>-@xref{Using =
+digital signatures}, for more information about uses for<br>+@xref{Using =
+GPG-style digital signatures}, for more information about uses =
+for<br>these keys.<br>@end deffn<br><br>@@ -7305,8 +7375,11 @@ When used =
+with care, @option{--skip-sig} and the whitelist enable =
+an<br>administrator to configure a system to boot only =
+signed<br>configurations, but to allow the user to select from among =
+multiple<br>configurations, and to enable ``one-shot'' boot attempts =
+and<br>-``savedefault'' behavior. &nbsp;@xref{Using digital signatures}, =
+for more<br>+``savedefault'' behavior. &nbsp;@xref{Using GPG-style =
+digital signatures}, for more<br>information.<br>+Extra care should be =
+taken when combining this command with appended =
+signatures<br>+(@pxref{Using appended signatures}), as this file is not =
+validated by an<br>+appended signature and could set =
+@code{check_appended_signatures=3Dno}.<br>@end deffn<br><br><br>@@ =
+-7677,7 +7750,7 @@ read. &nbsp;It is possible to modify a digitally =
+signed environment block<br>file from within GRUB using this command, =
+such that its signature will<br>no longer be valid on subsequent boots. =
+&nbsp;Care should be taken in such<br>advanced configurations to avoid =
+rendering the system<br>-unbootable. @xref{Using digital signatures}, =
+for more information.<br>+unbootable. @xref{Using GPG-style digital =
+signatures}, for more information.<br></blockquote><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Menlo-Regular; =
+font-size: 13px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><span style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none; float: none; display: inline !important;">I suggest to move all =
+GPG documentation changes to separate patch.</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Menlo-Regular; =
+font-size: 13px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"></div></blockquote>Will do it.<br><blockquote =
+type=3D"cite"><div><br style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><blockquote type=3D"cite" style=3D"font-family: Menlo-Regular; =
+font-size: 13px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; orphans: auto; text-align: =
+start; text-indent: 0px; text-transform: none; white-space: normal; =
+widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;">@end deffn<br><br><br>@@ -8167,11 +8240,10 @@ =
+signatures when environment variable @code{check_signatures} is set =
+to<br>must itself be properly signed. &nbsp;The @option{--skip-sig} =
+option can be<br>used to disable signature-checking when reading =
+@var{pubkey_file}<br>itself. It is expected that @option{--skip-sig} is =
+useful for testing<br>-and manual booting. @xref{Using digital =
+signatures}, for more<br>+and manual booting. @xref{Using GPG-style =
+digital signatures}, for more<br></blockquote><br style=3D"caret-color: =
+rgb(0, 0, 0); font-family: Menlo-Regular; font-size: 13px; font-style: =
+normal; font-variant-caps: normal; font-weight: 400; letter-spacing: =
+normal; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><span style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none; float: none; display: inline !important;">Ditto =
+and below...</span><br style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><br style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><blockquote type=3D"cite" style=3D"font-family: Menlo-Regular; =
+font-size: 13px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; orphans: auto; text-align: =
+start; text-indent: 0px; text-transform: none; white-space: normal; =
+widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;">information.<br>@end =
+deffn<br><br>-<br></blockquote><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><span style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none; float: none; display: inline !important;">This =
+and similar cleanups can be a part of GPG change set but they =
+have</span><br style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><span style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none; float: none; display: inline !important;">to be mentioned in the =
+commit message.</span><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"></div></blockquote>Will do it.<br><blockquote =
+type=3D"cite"><div><br style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><blockquote type=3D"cite" style=3D"font-family: Menlo-Regular; =
+font-size: 13px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; orphans: auto; text-align: =
+start; text-indent: 0px; text-transform: none; white-space: normal; =
+widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;">@node unset<br>@subsection unset<br><br>@@ =
+-8190,7 +8262,6 @@ only on PC BIOS platforms.<br>@end deffn<br>@end =
+ignore<br><br>-<br></blockquote><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><span style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none; float: none; display: inline =
+!important;">Ditto...</span><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><blockquote type=3D"cite" style=3D"font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; orphans: auto; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;">@node verify_detached<br>@subsection =
+verify_detached<br><br>@@ -8208,7 +8279,7 @@ tried.<br><br>Exit code =
+@code{$?} is set to 0 if the signature validates<br>successfully. =
+&nbsp;If validation fails, it is set to a non-zero =
+value.<br>-@xref{Using digital signatures}, for more =
+information.<br>+@xref{Using GPG-style digital signatures}, for more =
+information.<br>@end deffn<br><br>@node videoinfo<br>@@ -8668,14 =
++8739,15 @@ environment variables and commands are listed in the same =
+order.<br>@chapter Security<br><br>@menu<br>-* Authentication and =
+authorisation:: Users and access control<br>-* Using digital =
+signatures:: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Booting =
+digitally signed code<br>-* UEFI secure boot and shim:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Booting digitally signed PE =
+files<br>-* Secure Boot Advanced Targeting:: &nbsp;&nbsp;Embedded =
+information for generation number based revocation<br>-* Measured Boot:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Measuring boot components<br>-* =
+Lockdown:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lock=
+down when booting on a secure setup<br>-* TPM2 key protector:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;Managing disk key with TPM2 key protector<br>-* Signing GRUB =
+itself:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;Ensuring the integrity of the GRUB core image<br>+* Authentication =
+and authorisation:: &nbsp;&nbsp;Users and access control<br>+* Using =
+GPG-style digital signatures:: Booting digitally signed code<br>+* Using =
+appended signatures:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;An alternative =
+approach to booting digitally signed code<br>+* UEFI secure boot and =
+shim:: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Booting =
+digitally signed PE files<br>+* Secure Boot Advanced Targeting:: =
+&nbsp;&nbsp;&nbsp;&nbsp;Embedded information for generation number based =
+revocation<br>+* Measured Boot:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Measuring boot =
+components<br>+* Lockdown:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;Lockdown when booting on a secure setup<br>+* TPM2 key =
+protector:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;Managing disk key with TPM2 key protector<br>+* =
+Signing GRUB itself:: =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;Ensuring the integrity of the GRUB core image<br>@end =
+menu<br><br>@node Authentication and authorisation<br>@@ -8751,8 +8823,8 =
+@@ generating configuration files with authentication. &nbsp;You can =
+use<br>adding @kbd{set superusers=3D} and @kbd{password} or =
+@kbd{password_pbkdf2}<br>commands.<br><br>-@node Using digital =
+signatures<br>-@section Using digital signatures in GRUB<br>+@node Using =
+GPG-style digital signatures<br>+@section Using GPG-style digital =
+signatures in GRUB<br><br>GRUB's @file{core.img} can optionally provide =
+enforcement that all files<br>subsequently read from disk are covered by =
+a valid digital signature.<br>@@ -8835,6 +8907,81 @@ or BIOS) =
+configuration to cause the machine to boot from a =
+different<br>(attacker-controlled) device. &nbsp;GRUB is at best only =
+one link in a<br>secure boot chain.<br><br>+@node Using appended =
+signatures<br>+@section Using appended signatures in GRUB<br>+<br>+GRUB =
+supports verifying Linux-style 'appended signatures' for secure =
+boot.<br>+Appended signatures are PKCS#7 messages containing a signature =
+over the<br>+contents of a file, plus some metadata, appended to the end =
+of a file. A file<br>+with an appended signature ends with the magic =
+string:<br>+<br>+@example<br>+~Module signature appended~\n<br>+@end =
+example<br>+<br>+where @code{\n} represents the line feed character, =
+@code{0x0a}.<br>+<br>+To enable appended signature verification, load =
+the appendedsig module and an<br>+x509 certificate for verification. =
+Building the appendedsig module into the<br>+core grub image is =
+recommended.<br></blockquote><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><span style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none; float: none; display: inline =
+!important;">s/grub/GRUB/=E2=80=A6</span></div></blockquote>Will do =
+it.<br><blockquote type=3D"cite"><div><br style=3D"caret-color: rgb(0, =
+0, 0); font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><blockquote type=3D"cite" style=3D"font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; orphans: auto; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;">+Certificates can be managed at boot time using =
+the @pxref{append_add_db_cert},<br>+@pxref{append_rm_dbx_cert} and =
+@pxref{append_list_db} commands.<br>+Certificates can also be built in =
+to the core image using the @code{--x509}<br>+parameter to =
+@command{grub-install} or @command{grub-mkimage}.<br>+A file can be =
+explicitly verified using the @pxref{append_verify} =
+command.<br>+<br>+Only signatures made with the SHA-256 or SHA-512 hash =
+algorithm are supported,<br>+and only RSA signatures are =
+supported.<br>+<br>+A file can be signed with the @command{sign-file} =
+utility supplied with the<br>+Linux kernel source. For example, if you =
+have @code{signing.key} as the private<br>+key and =
+@code{certificate.der} as the x509 certificate containing the public =
+key:<br>+<br>+@example<br>+sign-file SHA256 signing.key certificate.der =
+vmlinux vmlinux.signed<br>+@end example<br>+<br>+Enforcement of =
+signature verification is controlled by =
+the<br>+@code{check_appended_signatures} variable. Verification will =
+only take place<br>+when files are loaded if the variable is set to =
+@code{enforce}. If a<br>+certificate is built into the grub core image =
+with the @code{--x509} parameter,<br>+the variable will be automatically =
+set to @code{enforce} when the appendedsig<br>+module is =
+loaded.<br>+<br>+Unlike GPG-style signatures, not all files loaded by =
+GRUB are required to be<br>+signed. Once verification is turned on, the =
+following file types must carry<br>+appended =
+signatures:<br>+<br>+@enumerate<br>+@item Linux, Multiboot, BSD, XNU and =
+Plan9 kernels<br>+@item Grub modules, except those built in to the core =
+image<br></blockquote><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><span style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none; float: none; display: inline =
+!important;">s/Grub/GRUB/=E2=80=A6</span></div></blockquote>Will do =
+it.<br><blockquote type=3D"cite"><div><br style=3D"caret-color: rgb(0, =
+0, 0); font-family: Menlo-Regular; font-size: 13px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><blockquote type=3D"cite" style=3D"font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; orphans: auto; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;">+@item Any new certificate files to be =
+trusted<br>+@end enumerate<br>+<br>+ACPI tables and Device Tree images =
+will not be checked for appended signatures<br>+but must be verified by =
+another mechanism such as GPG-style signatures before<br>+they will be =
+loaded.<br>+<br>+No attempt is made to validate any other file type. In =
+particular,<br>+chain-loaded binaries are not verified - if your =
+platform supports<br>+chain-loading and this cannot be disabled, =
+consider an alternative secure<br>+boot mechanism.<br>+<br>+As with =
+GPG-style appended signatures, signature checking does =
+@strong{not}<br>+stop an attacker with console access from dropping =
+manually to the GRUB<br>+console and =
+executing:<br>+<br>+@example<br>+set =
+check_appended_signatures=3Dno<br>+@end example<br>+<br>+Refer to the =
+section on password-protecting GRUB (@pxref{Authentication<br>+and =
+authorisation}) for more information on preventing =
+this.<br>+<br>+Additionally, special care must be taken around the =
+@command{loadenv} command,<br>+which can be used to turn off =
+@code{check_appended_signature}.<br>+<br>@node UEFI secure boot and =
+shim<br>@section UEFI secure boot and shim support<br></blockquote><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Menlo-Regular; =
+font-size: 13px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><span style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none; float: none; display: inline !important;">May I ask you to put all =
+documentation patches in one group at the end</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Menlo-Regular; =
+font-size: 13px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><span style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none; float: none; display: inline !important;">of the patch set? Same =
+applies to tests patches. I think they should land</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Menlo-Regular; =
+font-size: 13px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><span style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none; float: none; display: inline !important;">before documentation =
+patches=E2=80=A6</span></div></blockquote>Will do =
+it.</div><div><br></div><div>Thank you =
+Daniel.</div><div><br></div><div>Thanks,</div><div>Sudhakar<br><blockquote=
+ type=3D"cite"><div><br style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><span style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Menlo-Regular; font-size: 13px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none; float: none; display: inline =
+!important;">Daniel</span></div></blockquote></div><br></body></html>=
+
+--Apple-Mail=_CC230926-9E85-4717-90E1-26280B2ADF1B--
+
+
+
+--===============4278415708614248674==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============4278415708614248674==--
+
+
