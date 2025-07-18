@@ -4,74 +4,74 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 0868FC83F34
-	for <grub-devel@archiver.kernel.org>; Fri, 18 Jul 2025 22:48:08 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 85B37C83F34
+	for <grub-devel@archiver.kernel.org>; Sat, 19 Jul 2025 00:48:09 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uctrp-0006tF-Ph; Fri, 18 Jul 2025 18:47:49 -0400
+	id 1ucvjX-000644-0j; Fri, 18 Jul 2025 20:47:24 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <luca.boccassi@gmail.com>)
- id 1uctrV-0005zD-LP
- for grub-devel@gnu.org; Fri, 18 Jul 2025 18:47:29 -0400
-Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
+ id 1uctTB-00081y-8f
+ for grub-devel@gnu.org; Fri, 18 Jul 2025 18:22:21 -0400
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <luca.boccassi@gmail.com>)
- id 1uctrT-0007F9-Sz
- for grub-devel@gnu.org; Fri, 18 Jul 2025 18:47:29 -0400
-Received: by mail-wr1-x42a.google.com with SMTP id
- ffacd0b85a97d-3a6cdc27438so1880405f8f.2
- for <grub-devel@gnu.org>; Fri, 18 Jul 2025 15:47:27 -0700 (PDT)
+ id 1uctT9-0008PJ-Ah
+ for grub-devel@gnu.org; Fri, 18 Jul 2025 18:22:20 -0400
+Received: by mail-wr1-x435.google.com with SMTP id
+ ffacd0b85a97d-3a4ef2c2ef3so1845956f8f.2
+ for <grub-devel@gnu.org>; Fri, 18 Jul 2025 15:22:18 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1752878845; x=1753483645; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1752877337; x=1753482137; darn=gnu.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:to
  :from:from:to:cc:subject:date:message-id:reply-to;
- bh=9oizdB4H1Ee+DboVS/yqgas4xEhXaElycR2seCHDMsM=;
- b=Dt1bj6d6GZMyX+wVR/yhn6bXPuKe0wu+DxXb92qzk1VOgI03fYf9lnuw5A8j1gDjeu
- mjzwmdhXVp92q5TB49hQl0ATkYems/jp9hhvFp8kAxiC0apgKLlc5w9wU9V79szffmAI
- UMqiiiYiLckmmP3eTVxbM96AIruihG9A3yNqAvBnCnIgSwNXreVplAjl4MFaVQbkoBWd
- lZyWcj3Pg+tcFX9gk6C4mRk0yykFR3/TCyhBhwZbPsIcbsbcyQ9+5LMqIuIOCzVQGmrN
- zW8stzOC+frWXNyZA9th700s5BY/039eUEoJlwb1VVUcccXllq5no1efJaUOyw9+lycw
- AtQA==
+ bh=VZXXKCK0qSyW8wjIhlO4xXyNy6+whYCczOb4JXaZIuA=;
+ b=L32g/72iICm/8nwuclfNHkdhv523Ho3j45k57M+GKS7UXw9/nY2bcjzEazGWiyxLFC
+ J/IbZkvO5Pe92nb2wBI5RQ7zYQJOSuBvlqgB3OvJo4cvPXnPTuDXvCZZ7ZidTo0ma0Jh
+ NfTi1LX5CNn9gvugGScSKIJSKZnWFLVpr5nAq6RAOgEQJgpYobqnIFyyoapCkI7q0lbE
+ Dh3rT6bfdZQAVEOtdmMU8PzIDRUbpKIdyOKKbZddPTxUgSnAO1tXshh3PBOGkjh7bDKo
+ P4S/LwsfZ3vPVLlJYmhcKtR0CqEeU5KQomi+fDa+0JYqqLCR29uNita9qM5tjy0Lr589
+ fQRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1752878845; x=1753483645;
+ d=1e100.net; s=20230601; t=1752877337; x=1753482137;
  h=content-transfer-encoding:mime-version:message-id:date:subject:to
  :from:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=9oizdB4H1Ee+DboVS/yqgas4xEhXaElycR2seCHDMsM=;
- b=TiSB041pbBYfcFRc/lsw4lqWep1DO7mdWADgUHPg50s1z/oQcBgHZYW5OMJNy6XgeW
- /V1xG0qS2UFBA9JUwzZSNrR0ODcWk+ZCRJHWBxUJdNd2s3QNHuMHcQo1jbYrJaRkKC7v
- GGRUTZOaldscH1WrE4V0n0yZs3mLp/Pbg42ErLlnjgapTh+2M6XXig0HBTthRaVKfEOd
- tBDP20E/N86kI5dsYng81denTPU828hYJCqaG37Zb4TvpCo7NGOQezX1fg3r9Jr3CReC
- eASEOR+DaO71FObQUWOmwyoBvUEitLn51LFqf5clrCzkMcHZ80QU90W0el9kVmJF5e6z
- Z2uw==
-X-Gm-Message-State: AOJu0YyVZFaTcxc4wsbJvu0xS13Uz+dfE95YtxtGMdRKslu25EJ4gBxq
- t1utvBpMS9Id6feKC+PRvVQrEswqoXF+Mq132fKw7Qwmmzs7JO+MSeg7ReNZuQ==
-X-Gm-Gg: ASbGncs14hqC31OmsUX+2R0TBXbU5yVD01zrMaqHsozbo2XGiv5CJpLUX3SA5xBxAER
- CNm+EmrnWurivLTcaPgmoC43/m4iHrJxw6rDzwhJM58TUQNUAi36UnByaZt6kj99ngieyJMec1E
- 8kutBsteQtjSh4wlvpDWpOlbXmQmoTGr2JRZELHY7pq/Q4h87/YWfuKCXO6ldEdkRgWZJG43Ib4
- h0By0QdP33j9g/3gH0EDEOynRrPv9ANL5soH1y/TH8kfTCsBgpx5NrO4JPINHOsb1ZArmdLCq9H
- uVawH4EMkxp7ui+nFTw+Ralea5VIrIlEuL+1fqrcRweP//TIvDTs8TmKLcodomcb8aerjrtjuNR
- Ba+DrUc8m8PB6Bs1RZAWzS50mVU8qIQ8TR3ZK1nI=
-X-Google-Smtp-Source: AGHT+IHTM5f1LY156F/YclAlSKUfK6k1o+xD31ePAQ/31a62zibixfMT7RGRw1WtnuEBTv+IHAzWsw==
-X-Received: by 2002:a05:6000:1883:b0:3b4:5a9d:8323 with SMTP id
- ffacd0b85a97d-3b60e4c90ecmr9672023f8f.7.1752878845319; 
- Fri, 18 Jul 2025 15:47:25 -0700 (PDT)
+ bh=VZXXKCK0qSyW8wjIhlO4xXyNy6+whYCczOb4JXaZIuA=;
+ b=p/Mx6QnPqTZsDUk2kj+Tqq9cP/aIilqwQX0zfAvMBHGDRVKSFSZbbyWSeXCm7pC0OG
+ 8Lb6G0D2Yn3pzqM0O8DOc35av9RQKQTEwj8heyeyBGSWhHbYpEvg0ftdv5ocVAOm/dRa
+ RCqbiCuqjN91zj8XEsww3PuihJqIhqkQ+ZMrnvMESnTZj/WwFA8jJHfkum7Mj7Bo5J2e
+ wLTeyE/SK8gtKROzms/fwYQSY0dKyK3nb6/nvNGEOVP45bFTt793PfU+qpP+9eFRuZs8
+ C74kA3HoFSfGz/Len42BG7PdIj3TxiuZFgfoB/X90Q0zf5llFRAgxm/6tPuewF9bLBuI
+ YWKQ==
+X-Gm-Message-State: AOJu0Yz0yuXetSPsegPuoQMuIHhtLeAH2N3tlsCMYTLhMzr7lZ6ewnxm
+ IQ/n/KdbS0eg7584JxyUqzdFDo0OObSGzjolq32i47Q9lQt69wRgdk4hFi1B/A==
+X-Gm-Gg: ASbGncsVb3kgL+yhAzOwSZcW/xPLjt/oZvb7vneIl7m0nQiSPKrfn1I+3hxuJvQabjg
+ T+HRVT9IS3sOHBnZsM9Sf/Ah1VyI0tBhgZzAN0fqW1klVTAX1I8op7lTJeYFUtRb0w/i5QgW1yP
+ CNoRnFeUz8iryJXGDagqQdlHBfIO1jM6XHzh4FrP+xJUC6QImln2YBTx8jf59AAXhsfBeOCZj8o
+ Dk9bNks4Y1By3qG90vOtLF583Wyk7Slt6L6hMS4aGOFsIfXAHTQhWwJgEU7bRkD8BWTAC+zhRPC
+ O/EHy24t9qfglh43nsO/i0sEhBIa7cb/VZGA5BA6Mwtygko2KOqOEmhiHO2c+GbcljOYtOhG3Us
+ Reso6IAJdumMVIVIzxnN0c7BdGxv1
+X-Google-Smtp-Source: AGHT+IGE8SVDwsS/AVwJaKhjINNm1XaZOgJshBqOuWi2ZEwLHUE8ugFV1+tFGAJlQZdSrnEjtYpFJg==
+X-Received: by 2002:a05:6000:3ce:b0:3b6:d6d:dd2 with SMTP id
+ ffacd0b85a97d-3b60e4cb532mr8952481f8f.25.1752877336672; 
+ Fri, 18 Jul 2025 15:22:16 -0700 (PDT)
 Received: from localhost ([2a01:4b00:d036:ae00:4b63:25c4:4405:40f0])
  by smtp.gmail.com with UTF8SMTPSA id
- ffacd0b85a97d-3b61ca2ba0asm3025131f8f.21.2025.07.18.15.47.24
+ ffacd0b85a97d-3b61ca5d018sm2976849f8f.90.2025.07.18.15.22.15
  for <grub-devel@gnu.org>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Jul 2025 15:47:24 -0700 (PDT)
+ Fri, 18 Jul 2025 15:22:16 -0700 (PDT)
 From: luca.boccassi@gmail.com
 To: grub-devel@gnu.org
 Subject: [PATCH] bli: set LoaderTpm2ActivePcrBanks runtime variable
-Date: Fri, 18 Jul 2025 23:46:52 +0100
-Message-ID: <20250718224716.1305006-1-luca.boccassi@gmail.com>
+Date: Fri, 18 Jul 2025 23:20:10 +0100
+Message-ID: <20250718222155.1301948-1-luca.boccassi@gmail.com>
 X-Mailer: git-send-email 2.47.2
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::42a;
- envelope-from=luca.boccassi@gmail.com; helo=mail-wr1-x42a.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::435;
+ envelope-from=luca.boccassi@gmail.com; helo=mail-wr1-x435.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -80,6 +80,7 @@ X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Fri, 18 Jul 2025 20:47:19 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -122,7 +123,7 @@ KysrKysrKysrKysrKysKIGdydWItY29yZS9jb21tYW5kcy9lZmkvdHBtLmMgfCAzMiArKysrKysr
 KysrKysrKysrKysrKysrKysrKysrKysrKwogaW5jbHVkZS9ncnViL3RwbS5oICAgICAgICAgICB8
 ICAxICsKIDMgZmlsZXMgY2hhbmdlZCwgNTYgaW5zZXJ0aW9ucygrKQoKZGlmZiAtLWdpdCBhL2dy
 dWItY29yZS9jb21tYW5kcy9ibGkuYyBiL2dydWItY29yZS9jb21tYW5kcy9ibGkuYwppbmRleCAy
-OThjNWY3MGEuLjM4ZjUyZjg3YSAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2NvbW1hbmRzL2JsaS5j
+OThjNWY3MGEuLjdmNWM0OGQ5YyAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2NvbW1hbmRzL2JsaS5j
 CisrKyBiL2dydWItY29yZS9jb21tYW5kcy9ibGkuYwpAQCAtMjgsNiArMjgsNyBAQAogI2luY2x1
 ZGUgPGdydWIvbWlzYy5oPgogI2luY2x1ZGUgPGdydWIvbW0uaD4KICNpbmNsdWRlIDxncnViL3Bh
 cnRpdGlvbi5oPgorI2luY2x1ZGUgPGdydWIvdHBtLmg+CiAjaW5jbHVkZSA8Z3J1Yi90eXBlcy5o
