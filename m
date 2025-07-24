@@ -4,38 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id A0205C83F26
-	for <grub-devel@archiver.kernel.org>; Thu, 24 Jul 2025 16:51:01 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id ECCD9C87FC5
+	for <grub-devel@archiver.kernel.org>; Thu, 24 Jul 2025 16:56:13 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uez9H-00076s-5U; Thu, 24 Jul 2025 12:50:27 -0400
+	id 1uezEU-0002YS-Ea; Thu, 24 Jul 2025 12:55:50 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1uez6U-0001Ld-Sx
- for grub-devel@gnu.org; Thu, 24 Jul 2025 12:47:36 -0400
+ id 1uezE6-0002Bh-VB
+ for grub-devel@gnu.org; Thu, 24 Jul 2025 12:55:27 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1uez6T-00006q-5a
- for grub-devel@gnu.org; Thu, 24 Jul 2025 12:47:34 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:49522 "EHLO
+ id 1uezE5-0003Cu-DW
+ for grub-devel@gnu.org; Thu, 24 Jul 2025 12:55:26 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:49560 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2271002AblGXQr0 (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 24 Jul 2025 18:47:26 +0200
+ id S2271198AblGXQzW (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 24 Jul 2025 18:55:22 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 24 Jul 2025 18:47:24 +0200
+Date: Thu, 24 Jul 2025 18:55:21 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Frediano Ziglio <frediano.ziglio@cloud.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v4] loader/efi/linux: Return correct size from LoadFile
-Message-ID: <20250724164724.lyto662o67raybuf@tomti.i.net-space.pl>
-References: <20250716080611.7476-1-frediano.ziglio@cloud.com>
+To: km@mkukri.xyz
+Cc: grub-devel@gnu.org, Doug Goldstein <cardoe@cardoe.com>
+Subject: Re: [PATCH] zfs: fix LINUX_ROOT_DEVICE when grub-probe fails
+Message-ID: <20250724165521.rtqhvyjdmk5fh7xh@tomti.i.net-space.pl>
+References: <20250723154004.249769-1-km@mkukri.xyz>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20250716080611.7476-1-frediano.ziglio@cloud.com>
+In-Reply-To: <20250723154004.249769-1-km@mkukri.xyz>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -63,18 +63,18 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gV2VkLCBKdWwgMTYsIDIwMjUgYXQgMDk6MDY6MDlBTSArMDEwMCwgRnJlZGlhbm8gWmlnbGlv
-IHZpYSBHcnViLWRldmVsIHdyb3RlOgo+IEZyb20gVUVGSSBzcGVjaWZpY2F0aW9ucyAyLjEwLCBz
-ZWN0aW9uIDEzLjIuMiwKPiAiRUZJX0xPQURfRklMRTJfUFJPVE9DT0wuTG9hZEZpbGUiIChzZWUK
-PiBodHRwczovL3VlZmkub3JnL3NwZWNzL1VFRkkvMi4xMC8xM19Qcm90b2NvbHNfTWVkaWFfQWNj
-ZXNzLmh0bWwpLAo+IGZvciBCdWZmZXJTaXplOgo+Cj4gICAgIE9uIGlucHV0IHRoZSBzaXplIG9m
-IEJ1ZmZlciBpbiBieXRlcy4gT24gb3V0cHV0IHdpdGggYSByZXR1cm4gY29kZQo+ICAgICBvZiBF
-RklfU1VDQ0VTUywgdGhlIGFtb3VudCBvZiBkYXRhIHRyYW5zZmVycmVkIHRvIEJ1ZmZlci4gT24g
-b3V0cHV0Cj4gICAgIHdpdGggYSByZXR1cm4gY29kZSBvZiBFRklfQlVGRkVSX1RPT19TTUFMTCwg
-dGhlIHNpemUgb2YgQnVmZmVyCj4gICAgIHJlcXVpcmVkIHRvIHJldHJpZXZlIHRoZSByZXF1ZXN0
-ZWQgZmlsZS4KPgo+IHNvIHNldCAqYnVmZmVyX3NpemUgY29ycmVjdGx5Lgo+Cj4gU2lnbmVkLW9m
-Zi1ieTogRnJlZGlhbm8gWmlnbGlvIDxmcmVkaWFuby56aWdsaW9AY2xvdWQuY29tPgoKUmV2aWV3
-ZWQtYnk6IERhbmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwg
-bWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFp
-bG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+T24gV2VkLCBKdWwgMjMsIDIwMjUgYXQgMDQ6NDA6MDRQTSArMDEwMCwga21AbWt1a3JpLnh5eiB3
+cm90ZToKPiBGcm9tOiBEb3VnIEdvbGRzdGVpbiA8Y2FyZG9lQGNhcmRvZS5jb20+Cj4KPiBXaGVu
+IGdydWItcHJvYmUgZmFpbHMsIHRoZSBjdXJyZW50IGNvZGUgaXMgdG8ganVzdCBzdHVmZiBhbiBl
+bXB0eSByZXN1bHQKPiBpbiB3aGljaCBjYXVzZXMgdGhlIHVzZXIgdG8gbm90IGtub3dpbmdseSBo
+YXZlIGEgc3lzdGVtIHRoYXQgbm8gbG9uZ2VyCj4gYm9vdHMuIGdydWItcHJvYmUgY2FuIGZhaWwg
+YmVjYXVzZSB0aGUgWkZTIHBvb2wgdGhhdCBjb250YWlucyB0aGUgcm9vdAo+IGZpbGVzeXN0ZW0g
+bWlnaHQgaGF2ZSBmZWF0dXJlcyB0aGF0IGdydWIgZG9lcyBub3QgeWV0IHN1cHBvcnQgd2hpY2gg
+aXMgYQo+IGNvbW1vbiBjb25maWd1cmF0aW9uIGZvciBwZW9wbGUgd2l0aCBhIHJwb29sIGFuZCBh
+IGJwb29sLiBUaGlzIGJlaGF2aW9yCj4gdXNlcyB0aGUgemRiIHV0aWxpdHkgdG8gZHVtcCB0aGUg
+c2FtZSB2YWx1ZSBhcyB0aGUgZmlsZXN5c3RlbSBsYWJlbAo+IHdvdWxkIHByaW50Lgo+Cj4gU2ln
+bmVkLW9mZi1ieTogRG91ZyBHb2xkc3RlaW4gPGNhcmRvZUBjYXJkb2UuY29tPgoKUmV2aWV3ZWQt
+Ynk6IERhbmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFp
+bGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1h
+bi9saXN0aW5mby9ncnViLWRldmVsCg==
