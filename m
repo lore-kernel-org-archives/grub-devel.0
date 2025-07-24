@@ -4,63 +4,47 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 3D718C83F1A
-	for <grub-devel@archiver.kernel.org>; Thu, 24 Jul 2025 13:04:13 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id A0205C83F26
+	for <grub-devel@archiver.kernel.org>; Thu, 24 Jul 2025 16:51:01 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uevbd-0002Sh-13; Thu, 24 Jul 2025 09:03:29 -0400
+	id 1uez9H-00076s-5U; Thu, 24 Jul 2025 12:50:27 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <km@mkukri.xyz>) id 1uevba-0002QM-Na
- for grub-devel@gnu.org; Thu, 24 Jul 2025 09:03:26 -0400
-Received: from ns010.servermx.com ([51.195.116.226])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <km@mkukri.xyz>) id 1uevbU-000242-64
- for grub-devel@gnu.org; Thu, 24 Jul 2025 09:03:25 -0400
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=servermx.com; s=servermx; h=Content-Transfer-Encoding:MIME-Version:
- References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:
- Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
- Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
- List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=pimC/1ELfluw+AzVINtJkJObXt3G8ITfpo8HnT8PF1E=; b=pKL+LDV5hwrnKrx3H4VD7vUNCv
- XFPHbmgCj4FGGM8TgYtjZZO7V/Mt0POj8KfQKpxw4mW9WYxckfFOTDvs2f7NvmLuPbcDlCX/fPHPo
- ISOqTPEQBbfQw18Lht/9EJeoFjQbYHsbGJKZSkeK/wvqiknbyMjPg+hHwjv57B2CLrVs=;
-Received: by exim4;
-	Thu, 24 Jul 2025 15:03:18 +0200
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=servermx.com; s=servermx; h=Content-Transfer-Encoding:MIME-Version:
- References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:
- Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
- Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
- List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=pimC/1ELfluw+AzVINtJkJObXt3G8ITfpo8HnT8PF1E=; b=pKL+LDV5hwrnKrx3H4VD7vUNCv
- XFPHbmgCj4FGGM8TgYtjZZO7V/Mt0POj8KfQKpxw4mW9WYxckfFOTDvs2f7NvmLuPbcDlCX/fPHPo
- ISOqTPEQBbfQw18Lht/9EJeoFjQbYHsbGJKZSkeK/wvqiknbyMjPg+hHwjv57B2CLrVs=;
-Received: by exim4;
-	Thu, 24 Jul 2025 15:03:17 +0200
-From: km@mkukri.xyz
-To: grub-devel@gnu.org
-Cc: Mate Kukri <mate.kukri@canonical.com>
-Subject: [PATCH v2 2/2] configure.ac: Generate tar-ustar tarball instead of
- tar-v7
-Date: Thu, 24 Jul 2025 14:03:05 +0100
-Message-Id: <20250724130305.1086519-2-km@mkukri.xyz>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20250724130305.1086519-1-km@mkukri.xyz>
-References: <20250724130305.1086519-1-km@mkukri.xyz>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1uez6U-0001Ld-Sx
+ for grub-devel@gnu.org; Thu, 24 Jul 2025 12:47:36 -0400
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1uez6T-00006q-5a
+ for grub-devel@gnu.org; Thu, 24 Jul 2025 12:47:34 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:49522 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2271002AblGXQr0 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 24 Jul 2025 18:47:26 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 24 Jul 2025 18:47:24 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Frediano Ziglio <frediano.ziglio@cloud.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v4] loader/efi/linux: Return correct size from LoadFile
+Message-ID: <20250724164724.lyto662o67raybuf@tomti.i.net-space.pl>
+References: <20250716080611.7476-1-frediano.ziglio@cloud.com>
 MIME-Version: 1.0
-Feedback-ID: outgoingmessage:mkukri.xyz:ns11.servermx.com:servermx.com
-Received-SPF: pass client-ip=51.195.116.226; envelope-from=km@mkukri.xyz;
- helo=ns010.servermx.com
-X-Spam_score_int: -13
-X-Spam_score: -1.4
+Content-Disposition: inline
+In-Reply-To: <20250716080611.7476-1-frediano.ziglio@cloud.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, FROM_SUSPICIOUS_NTLD=0.5,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
  RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -79,18 +63,18 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-RnJvbTogTWF0ZSBLdWtyaSA8bWF0ZS5rdWtyaUBjYW5vbmljYWwuY29tPgoKU29tZSBvZiBvdXIg
-cGF0aHMgYXJlIHRvbyBsb25nIGZvciB0YXItdjcgYXQgdGhpcyBwb2ludCwgYnV0IHRhci11c3Rh
-cgppcyBzdXBwb3J0ZWQgYnkgZXNzZW50aWFsbHkgZXZlcnl0aGluZywgc28gbGV0J3MgdXNlIHRo
-YXQuCgpTaWduZWQtb2ZmLWJ5OiBNYXRlIEt1a3JpIDxtYXRlLmt1a3JpQGNhbm9uaWNhbC5jb20+
-Ci0tLQogY29uZmlndXJlLmFjIHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCsp
-LCAxIGRlbGV0aW9uKC0pCgpkaWZmIC0tZ2l0IGEvY29uZmlndXJlLmFjIGIvY29uZmlndXJlLmFj
-CmluZGV4IDgzZTNkZGY5MC4uMTAzNjYzOGE5IDEwMDY0NAotLS0gYS9jb25maWd1cmUuYWMKKysr
-IGIvY29uZmlndXJlLmFjCkBAIC01Myw3ICs1Myw3IEBAIHNhdmVfcHJvZ3JhbV9wcmVmaXg9IiR7
-cHJvZ3JhbV9wcmVmaXh9IgogQUNfQ0FOT05JQ0FMX1RBUkdFVAogcHJvZ3JhbV9wcmVmaXg9IiR7
-c2F2ZV9wcm9ncmFtX3ByZWZpeH0iCiAKLUFNX0lOSVRfQVVUT01BS0UoWzEuMTFdKQorQU1fSU5J
-VF9BVVRPTUFLRShbMS4xMSB0YXItdXN0YXJdKQogQUNfUFJFUkVRKDIuNjQpCiBBQ19DT05GSUdf
-U1JDRElSKFtpbmNsdWRlL2dydWIvZGwuaF0pCiBBQ19DT05GSUdfSEVBREVSUyhbY29uZmlnLXV0
-aWwuaF0pCi0tIAoyLjM5LjUKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0
-cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+T24gV2VkLCBKdWwgMTYsIDIwMjUgYXQgMDk6MDY6MDlBTSArMDEwMCwgRnJlZGlhbm8gWmlnbGlv
+IHZpYSBHcnViLWRldmVsIHdyb3RlOgo+IEZyb20gVUVGSSBzcGVjaWZpY2F0aW9ucyAyLjEwLCBz
+ZWN0aW9uIDEzLjIuMiwKPiAiRUZJX0xPQURfRklMRTJfUFJPVE9DT0wuTG9hZEZpbGUiIChzZWUK
+PiBodHRwczovL3VlZmkub3JnL3NwZWNzL1VFRkkvMi4xMC8xM19Qcm90b2NvbHNfTWVkaWFfQWNj
+ZXNzLmh0bWwpLAo+IGZvciBCdWZmZXJTaXplOgo+Cj4gICAgIE9uIGlucHV0IHRoZSBzaXplIG9m
+IEJ1ZmZlciBpbiBieXRlcy4gT24gb3V0cHV0IHdpdGggYSByZXR1cm4gY29kZQo+ICAgICBvZiBF
+RklfU1VDQ0VTUywgdGhlIGFtb3VudCBvZiBkYXRhIHRyYW5zZmVycmVkIHRvIEJ1ZmZlci4gT24g
+b3V0cHV0Cj4gICAgIHdpdGggYSByZXR1cm4gY29kZSBvZiBFRklfQlVGRkVSX1RPT19TTUFMTCwg
+dGhlIHNpemUgb2YgQnVmZmVyCj4gICAgIHJlcXVpcmVkIHRvIHJldHJpZXZlIHRoZSByZXF1ZXN0
+ZWQgZmlsZS4KPgo+IHNvIHNldCAqYnVmZmVyX3NpemUgY29ycmVjdGx5Lgo+Cj4gU2lnbmVkLW9m
+Zi1ieTogRnJlZGlhbm8gWmlnbGlvIDxmcmVkaWFuby56aWdsaW9AY2xvdWQuY29tPgoKUmV2aWV3
+ZWQtYnk6IERhbmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwg
+bWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFp
+bG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
