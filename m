@@ -4,63 +4,90 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 5762CC87FCA
-	for <grub-devel@archiver.kernel.org>; Thu, 31 Jul 2025 14:32:29 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 668FDC87FCC
+	for <grub-devel@archiver.kernel.org>; Thu, 31 Jul 2025 16:33:52 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uhUK6-0007BR-DA; Thu, 31 Jul 2025 10:32:00 -0400
+	id 1uhWDm-0003EN-Ti; Thu, 31 Jul 2025 12:33:35 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mtgrubdev@hamtam.de>)
- id 1uhPyg-0002gK-OT
- for grub-devel@gnu.org; Thu, 31 Jul 2025 05:53:34 -0400
-Received: from mail.hamtam.de ([2a01:4f9:2a:1ca3:545:12a8:12d5:45f])
+ (Exim 4.90_1) (envelope-from <mate.kukri@canonical.com>)
+ id 1uhV7c-00089X-39
+ for grub-devel@gnu.org; Thu, 31 Jul 2025 11:23:08 -0400
+Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mtgrubdev@hamtam.de>)
- id 1uhPye-000105-Fo
- for grub-devel@gnu.org; Thu, 31 Jul 2025 05:53:34 -0400
-Received: from mail.hamtamvm.de (localhost [127.0.0.1])
- by mail.hamtam.de (Postfix) with ESMTP id 4bt4CN4mw0zgYB3
- for <grub-devel@gnu.org>; Thu, 31 Jul 2025 11:53:20 +0200 (CEST)
-Authentication-Results: mail.hamtamvm.de (amavis); dkim=pass
- reason="pass (just generated, assumed good)" header.d=hamtam.de
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hamtam.de; h=
- content-transfer-encoding:content-type:message-id:subject:to
- :from:date:mime-version; s=dkim; t=1753955600; x=1756547601; bh=
- +Rd0nbSq36sIJrWWDG6YrNGtOhjIVSKVZH7i3APWsvw=; b=aUNFdOFaRS1AoNIA
- pgjedzVlci0JX/hOcZCE2faolS9c5XxZS2B7KSacKHjqRQi0INIf3sWxZvWaAoLf
- FUgVcMMrco5v0LF80KdYEoo4wZ5JvdEFpgUDSKlL+xl62jvgapdovv3XHVlJsp60
- HQj9mAS1KFXUV1Jh/hm+8XmlymYkgHFLRC4R2UtCxkNpz4M3aCBOY50W2LhirVgp
- CDi3UDeLcbfMjKYIVqWuzUxQHkU1V6GJg7NwgmW+zoHyA04RSzFdQEG6Al+K28U0
- m6h9WmNDZu1EVbcKRd/C5pUHzQojmzN4mvdKSkKnp4FEeXYrUNg0jmkMG265JIuF
- hDmm0g==
-X-Virus-Scanned: Debian amavis at mail.hamtamvm.de
-Received: from mail.hamtam.de ([127.0.0.1])
- by mail.hamtamvm.de (mail.hamtamvm.de [127.0.0.1]) (amavis, port 10026)
- with ESMTP id 3iV_KG5OvadO for <grub-devel@gnu.org>;
- Thu, 31 Jul 2025 11:53:20 +0200 (CEST)
-Received: from www.hamtam.de (mail.hamtam.de
- [IPv6:2a01:4f9:2a:1ca3:545:12a8:12d5:45f])
- by mail.hamtam.de (Postfix) with ESMTPSA id 4bt4CM66crzgYB2
- for <grub-devel@gnu.org>; Thu, 31 Jul 2025 11:53:19 +0200 (CEST)
+ (Exim 4.90_1) (envelope-from <mate.kukri@canonical.com>)
+ id 1uhV7Z-0001eM-M8
+ for grub-devel@gnu.org; Thu, 31 Jul 2025 11:23:07 -0400
+Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com
+ [209.85.208.71])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 89D123F686
+ for <grub-devel@gnu.org>; Thu, 31 Jul 2025 15:22:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20210705; t=1753975378;
+ bh=SViPrpXts34mHLboGrjKlF6YbzwLBhtZKt1K8MSvCSw=;
+ h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+ To:Content-Type;
+ b=Ad0ZvgwdiXdbZD6mw97LzR+o5gg8OZ+exqcLyw/fZ3Or3DKQAXkBruAnWseCY+MD+
+ E7zpFItmOPRFE0b5yMgGKg6I7VTMCsn+EifuungangxRD5OSWXNHBc2S7RWbqaVR66
+ NDdCl3p2BUKfNtCNGEFC9ysk64bW9ji2B2h2wr0hbl8wvUrn9pRio4R/6It5vMHf0p
+ Kz0klqzbWghpPVEKej1hEjEL2zmR4rAJyO/sfsXkOnB+/wZI/i5/maA4DuzyxJrN46
+ /UqVCJyvZB+nNsbOLk48ZXcIg1dW0t7GgjPahVuAyzNmH0hTuLWfx41z6N+VmdVWDD
+ r3bYtgq7/fl8g==
+Received: by mail-ed1-f71.google.com with SMTP id
+ 4fb4d7f45d1cf-6155b4544bfso1179164a12.3
+ for <grub-devel@gnu.org>; Thu, 31 Jul 2025 08:22:58 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1753975378; x=1754580178;
+ h=content-transfer-encoding:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=SViPrpXts34mHLboGrjKlF6YbzwLBhtZKt1K8MSvCSw=;
+ b=Nw6weUBwYQZVP/aFJ3LxR1ORYT1FjWulpcVPnGyYFVxNNpqwig7LJxlMw7QnEyFsqp
+ i9wodKZ4H07YcuCqb0abWJyGdkDP+IwXUAh6o9TUQwGorN2AB3Eq8ARFF6pbIfkXgE7D
+ HvTK1oYYZhL9PEZElHqWxCSiFXoRZbMK0t0yHRjjt6ItAU85HJg8bixfQA7+6IPMQfAQ
+ F5KWQMVkR9c6gG/7qWyZ8yDroq3gzjLWnJZe1VMGnlL4WNoqVaXIBt+kxiv74hJnczRo
+ 55b85RAQXUutqEuzXf3/rkaagGbem4a0gcLfSY/dYGNbeQdWhFZF754kHmyJhcCrKuCs
+ kL/g==
+X-Gm-Message-State: AOJu0YyqZFkqmR6wY5/aDBQ54SOozXpW9iUa+8r1FLMpeF2Tzr0RtS3u
+ 1fIc2X6Rg0OCnr5yHf5hXBw0SvpIotHLMvZ1XJROW4+IBSKmQK0F5Ywd9M6vDmqmFu2pjJEQ8x1
+ xGX6bDnNXP7sZzYZY7on+Mcd9WMCV7x6TQGtubAtf6QOnkYsE7hIh1LbRczxuwjr6d2ebhT3lnr
+ 9mRs2hSm/iOsIMbItYAPn38zxnTjTbh7ynZlXdAvWiUbNObJb6fp4=
+X-Gm-Gg: ASbGncu2bhidb81O0vsNnOytNA8Q19jeagEJ6o8qn61jOfqA9dySUPqS1g0qiwG8hfK
+ 4sIwJ1cKEJIorFcIcxpxZfMqfXaVH360w6cl7AasQ+qb7DyKXlvNQ06xHmJu/d+/M4SptUza7/t
+ Qizzb3GpWdWuZKG3itLZsD5uPDlthJ
+X-Received: by 2002:a17:907:3ea9:b0:af2:42e8:ad9f with SMTP id
+ a640c23a62f3a-af8fd9787f2mr909161666b.39.1753975377706; 
+ Thu, 31 Jul 2025 08:22:57 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHEYEZlpOFHCDbX8FnY3tBtU69k4TuShrqly/8FGpV1qMnzmcPzpS3jGOum+o0HwuXARo7PWtMvziayK+8+KkI=
+X-Received: by 2002:a17:907:3ea9:b0:af2:42e8:ad9f with SMTP id
+ a640c23a62f3a-af8fd9787f2mr909158366b.39.1753975377228; Thu, 31 Jul 2025
+ 08:22:57 -0700 (PDT)
 MIME-Version: 1.0
-Date: Thu, 31 Jul 2025 11:53:19 +0200
-From: Martin Thomas <mtgrubdev@hamtam.de>
-To: grub-devel@gnu.org
-Subject: Status of [RFC] Add xHCI support
-Message-ID: <b24eb5f19d0b36d2594d146117166bb5@hamtam.de>
-X-Sender: mtgrubdev@hamtam.de
-Received-SPF: pass client-ip=2a01:4f9:2a:1ca3:545:12a8:12d5:45f;
- envelope-from=mtgrubdev@hamtam.de; helo=mail.hamtam.de
-X-Spam_score_int: -16
-X-Spam_score: -1.7
-X-Spam_bar: -
-X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
- DKIM_SIGNED=0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+References: <b24eb5f19d0b36d2594d146117166bb5@hamtam.de>
+In-Reply-To: <b24eb5f19d0b36d2594d146117166bb5@hamtam.de>
+From: Mate Kukri <mate.kukri@canonical.com>
+Date: Thu, 31 Jul 2025 16:22:45 +0100
+X-Gm-Features: Ac12FXyRhIJ6V0RR0lUWAAzou0xdKVpz7D_E1ZDkwCvvMZxFzVhx6HxZmBjggCk
+Message-ID: <CAAfJHtpn7vy7hfqxChNVj--NuE6jjr6EJP=kz1sQ_zV6_AazgA@mail.gmail.com>
+Subject: Re: Status of [RFC] Add xHCI support
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=185.125.188.123;
+ envelope-from=mate.kukri@canonical.com;
+ helo=smtp-relay-internal-1.canonical.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001,
+ RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Thu, 31 Jul 2025 10:24:10 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,17 +100,24 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-SGVsbG8gZGVhciBHcnViIGRldmVsb3BlcnMsCgpNeSBjb2xsZWFndWUgV2FsZGVtYXIgY3JlYXRl
-ZCBhbiBSRkMgdG8gZ2V0IFhIQ0kgc3VwcG9ydCBpbnRvIHRoZSAKdXBzdHJlYW0gR3J1YjoKaHR0
-cHM6Ly9saXN0cy5nbnUub3JnL2FyY2hpdmUvaHRtbC9ncnViLWRldmVsLzIwMjUtMDUvbXNnMDAx
-MDIuaHRtbAoKSXQgd291bGQgYmUgbmljZSBpZiB3ZSBjb3VsZCBnZXQgYSByZXNwb25zZSB0byB0
-aGlzIFJGQy4KV2UgYXJlIGhhcHB5IHRvIG1ha2UgYW55IG5lY2Vzc2FyeSBhZGp1c3RtZW50cywg
-c28gd2UgYXJlIHZlcnkgCmludGVyZXN0ZWQgaW4gcmVjZWl2aW5nIGEgcmVzcG9uc2UuCgpCZXN0
-IHJlZ2FyZHMKCk1hcnRpbgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRw
-czovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+SGksCgpUaGVyZSB3YXMgYW4gZXhpc3RpbmcgWEhDSSBwYXRjaCBzZXQgcG9zdGVkIHRvIHRoZSBt
+YWlsaW5nIGxpc3Qgc29tZQp5ZWFycyBhZ28sIGlzIHRoaXMgYmFzZWQgb24gdGhhdD8KCk9uIFRo
+dSwgSnVsIDMxLCAyMDI1IGF0IDM6MzPigK9QTSBNYXJ0aW4gVGhvbWFzIDxtdGdydWJkZXZAaGFt
+dGFtLmRlPiB3cm90ZToKPgo+IEhlbGxvIGRlYXIgR3J1YiBkZXZlbG9wZXJzLAo+Cj4gTXkgY29s
+bGVhZ3VlIFdhbGRlbWFyIGNyZWF0ZWQgYW4gUkZDIHRvIGdldCBYSENJIHN1cHBvcnQgaW50byB0
+aGUKPiB1cHN0cmVhbSBHcnViOgo+IGh0dHBzOi8vbGlzdHMuZ251Lm9yZy9hcmNoaXZlL2h0bWwv
+Z3J1Yi1kZXZlbC8yMDI1LTA1L21zZzAwMTAyLmh0bWwKPgo+IEl0IHdvdWxkIGJlIG5pY2UgaWYg
+d2UgY291bGQgZ2V0IGEgcmVzcG9uc2UgdG8gdGhpcyBSRkMuCj4gV2UgYXJlIGhhcHB5IHRvIG1h
+a2UgYW55IG5lY2Vzc2FyeSBhZGp1c3RtZW50cywgc28gd2UgYXJlIHZlcnkKPiBpbnRlcmVzdGVk
+IGluIHJlY2VpdmluZyBhIHJlc3BvbnNlLgo+Cj4gQmVzdCByZWdhcmRzCj4KPiBNYXJ0aW4KPgo+
+Cj4gX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KPiBHcnVi
+LWRldmVsIG1haWxpbmcgbGlzdAo+IEdydWItZGV2ZWxAZ251Lm9yZwo+IGh0dHBzOi8vbGlzdHMu
+Z251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwKCl9fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWIt
+ZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnVi
+LWRldmVsCg==
