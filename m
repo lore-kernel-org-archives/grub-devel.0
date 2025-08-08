@@ -4,80 +4,82 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 7DACAC87FD1
-	for <grub-devel@archiver.kernel.org>; Wed,  6 Aug 2025 07:19:20 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 670BCC87FD3
+	for <grub-devel@archiver.kernel.org>; Fri,  8 Aug 2025 03:33:51 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1ujYOl-0001Ii-6m; Wed, 06 Aug 2025 03:17:19 -0400
+	id 1ukDrC-0005qp-CB; Thu, 07 Aug 2025 23:33:26 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1ujYOT-00015e-BR
- for grub-devel@gnu.org; Wed, 06 Aug 2025 03:17:03 -0400
-Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
+ (Exim 4.90_1) (envelope-from <arraybolt3@gmail.com>)
+ id 1ukDrA-0005li-Ds
+ for grub-devel@gnu.org; Thu, 07 Aug 2025 23:33:24 -0400
+Received: from mail-io1-xd31.google.com ([2607:f8b0:4864:20::d31])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <glin@suse.com>) id 1ujYOQ-0001bp-DL
- for grub-devel@gnu.org; Wed, 06 Aug 2025 03:17:00 -0400
-Received: by mail-wr1-x42c.google.com with SMTP id
- ffacd0b85a97d-3b785a69454so3240069f8f.2
- for <grub-devel@gnu.org>; Wed, 06 Aug 2025 00:16:57 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <arraybolt3@gmail.com>)
+ id 1ukDr8-0002oI-1H
+ for grub-devel@gnu.org; Thu, 07 Aug 2025 23:33:23 -0400
+Received: by mail-io1-xd31.google.com with SMTP id
+ ca18e2360f4ac-875c1f8793aso5723639f.2
+ for <grub-devel@gnu.org>; Thu, 07 Aug 2025 20:33:21 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=suse.com; s=google; t=1754464615; x=1755069415; darn=gnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=5iRrg6xjq5Qjo/b2s8Z0dA+fjQ3sz1aqImisrb79hF0=;
- b=Us8cG7DlaLG/2OUoBQLRQro5M8LZCGO/oS43zUhR4Mi06D6N2yl+kETmCjeBH6M9LW
- 9fWeKVKxTlp9iUDp9hS1qd3Rmv10lreXS6LT7blBGiShjj9prYo1MOrLtOJe/poCU73T
- vP+9xhD41kdG6flVTuw0dEKs1pf8uH4K9bZUxmBc9mFiMPqLZeupqrvJuvAoYfEt4+In
- Q7T0GUqRTAUEbBF7Pg9k9rhF/Pyt341p+i+srX1e+xFT4SRvya+nYgnZLW/10mg6P8Dh
- /MtMomprC0NUXrVENwGTZBfDwvgoS77fpihbFVr2RCBz8MYlOW/Dp5xL1+mioesUJtW9
- jFXQ==
+ d=gmail.com; s=20230601; t=1754624000; x=1755228800; darn=gnu.org;
+ h=mime-version:references:in-reply-to:message-id:subject:to:from:date
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=wuqdC+wZSlfbOIzaKM+JGjSTsgrg7y1Xmtc+a4LsI24=;
+ b=elPO+s+Pfa+JFbIYVquPO3koqT+GOmKfjLcCx6iH6khkNYLncCZ4rcdiuCladU9+4P
+ 1rxcTHPw8WfYdXQrHdVGkpp00QSLeVLd+gJOwZcYi/Z1dwuHLM73vgAiKOCnTTihq1bJ
+ iMVHh3ndDa1LEUH9qPI/MReulyDzl304bXR/CyqrIfbsTfNSUEOJg89MFunmT8MK2Grc
+ o2eMn2LmZ+GJuC6JULLTDlzsDxGBUFSoBbUwWAP9S1NgIGosDFiCfw7615oBCn8T6pb4
+ 3dTXFRRsW1LQkLMne5hmCVA+KTVCTqR151lw22lHzj28+CqhZJ1jzBG0Eu7r1mM9jifA
+ DknQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1754464615; x=1755069415;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=5iRrg6xjq5Qjo/b2s8Z0dA+fjQ3sz1aqImisrb79hF0=;
- b=CKtFpZVo9rE7ULjVWb/lA+RBxL4YUQb1d3Jm1YXbUy/O0CyJ3jpc+PK2CPuLdPfjCY
- PGCZayrGl7pabWYCSk4PNUVLwtrBJGo/AdmmQ577F0oNeWwpgU1TBUgKgpHItQrToTbv
- Cjn+99PYqsbOvdBtRd68CsKDbzzgr+kKVr4Mo3+gXymVgzNL7ocz1aqY/zjTi5NXi2BA
- zuWaPhF0W6AEqG5ktTMobo0FaiJ8mPF3//Dfww+Rjm9D7MCiQ9UJPElM0DIngtCYbzbL
- mmIM/EgotyHyWITpOS85OWEo6ALw+ti3vXlJRTg6xuhFPDxDWeBV8o6MkqOdgo2a7miB
- O0cg==
-X-Gm-Message-State: AOJu0Yya/t8OBfHq5Cv0CzxzHL49eNGD9B8Muy9owinnfYD3ECD1qkh9
- FIqNseHKWVTypH1MzwtakqxuznXjYIzZyqQbjAuO8J3A9WULaD7cix4YJaogWk8IAk/mzFUuX2D
- FhRNK
-X-Gm-Gg: ASbGncvJuIjSd7kc7PgyM8EQQouL5XlhlCsC6E2EgY/b1Hkex6LfWA94VfO9mjxw9xe
- Xcr5dpjt0MmX+DZ+pj54iWpOoryWpbMoadu5qqBAn5YwIex5OmraNtPHcBa12yk9VHsl8Wlqwei
- 0DwCyxDIzR9Qjxj+f+RUz75AgOgL1RUgw9g7BKw96YwZVia67ZyqRdEJFpi4c8nPWswpsTGXdN2
- D8ylpZlMUUcmIrszwMN2vjE4UBMJbhuZ5m9o3yXd/yBCwYJjzWidP+rU2o+4eWvId9gefQ0pees
- eZVfo6cmWKTDRmlKwejz8V5svdTestekX+m/gFNsq9wYrttf8Vz6yrBP2gtOETkbetGOlWwZ2ZB
- 06pGtwJDf7QpRJkuJPe9hY6m7JKS8Yp1/+HIlzIWPW5vLLeWfJw==
-X-Google-Smtp-Source: AGHT+IHa/AxgfWokOXzMoLifZ8q8UviZtBURA27tT5gN/8OwDki3waRj/GZZIX4Hl9zyoQ1g+3FQEA==
-X-Received: by 2002:a5d:5846:0:b0:3b7:930a:bb0d with SMTP id
- ffacd0b85a97d-3b8f48e929bmr955592f8f.20.1754464614734; 
- Wed, 06 Aug 2025 00:16:54 -0700 (PDT)
-Received: from localhost (111-240-130-25.dynamic-ip.hinet.net.
- [111.240.130.25]) by smtp.gmail.com with UTF8SMTPSA id
- d9443c01a7336-2422ba1e09csm123552965ad.16.2025.08.06.00.16.53
+ d=1e100.net; s=20230601; t=1754624000; x=1755228800;
+ h=mime-version:references:in-reply-to:message-id:subject:to:from:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=wuqdC+wZSlfbOIzaKM+JGjSTsgrg7y1Xmtc+a4LsI24=;
+ b=LZB/QTJvZp0Ut1LhA7QKaysy7AhznRdDLr5KNFuybWpnTTwYgMSjhm7NJ98sZf/LF5
+ BP3gquD5NDyXt8pR0r6Wc+hphWHJzDLXp/Rp/6n365/xUtOpcfqUD1YD7ABsCEVJYvZ6
+ bUKA/l20yvWi6lXuBMPz/HiueLNEZpvgIXGP9hbyKRZHLbd83EjMf4LzTngWfGBjjdGh
+ /+e89fFXA+zaShOUhEveCGNwReOzhGpArDkn67qNz0f82uTnltyhCBQO8i1fp9BxHFAl
+ RgD2sLlGwwmXmrsu6u+XEBVWACkRhzq57x45bLirapEvhmw/UjCgcVcIBDMLKIY2kuXl
+ 4mVg==
+X-Gm-Message-State: AOJu0YxkDZ/SN+kCdA5wrVAQ31DHV161DAbfUUnuXfr+ne5KLhd7ZBiV
+ aO9Q8JDZ+b81dUPgBJHJcW3vMlzAdS4kX2LER8up95bbLki9wKNKQn6elkU1Bg==
+X-Gm-Gg: ASbGncttqoLemYfPOnxhY1CbppHQeT24HupP8pXJy0CpKZ6qvs1ZEfVmJDgv2o6daLY
+ TLrK1YYU7a3i5U/RqKwvUYMyZ/r0vhmBQmdPMt/dldO8zNixH0Oo4hWrl9Ro3+iBeiI9CUo+2EZ
+ iBYpe4+EQtcmkYdgk1+e3KNGDi5rFSwZSJuSH6BBwzVYo2L3hat3skXXIBruGbG/trL88LD+z0e
+ 0Og3xa8Kfw04nECETTjxNqa/malZxQyKcDY4YtF61MfEHMTrGMhxMZLkZ6zmid5UixjrTYBE8kN
+ 0WGKCwAaSlhWTVvcaJW3VCl1asTdAjUHoRohOVIBK3x61dYsh8uuFvmO3fO5kC0LKxeYAT8kj00
+ bCE2rBSTDaE255WcIa1ZpingUHNQT3WxNSrhKR14=
+X-Google-Smtp-Source: AGHT+IGx2bYcdOer58Y4Fx1XNGXtROMnGzgqbpHQBJQ9YhkL60Qv6zZ3FYmYhwbapvnXbuovn/bsCw==
+X-Received: by 2002:a05:6e02:190d:b0:3e4:8c0:5a49 with SMTP id
+ e9e14a558f8ab-3e533174002mr9089295ab.6.1754623999797; 
+ Thu, 07 Aug 2025 20:33:19 -0700 (PDT)
+Received: from kf-m2g5 ([2607:fb91:1183:972:b5b0:f8fc:81d2:9bb])
+ by smtp.gmail.com with ESMTPSA id
+ 8926c6da1cb9f-50ae9bdc54asm216371173.52.2025.08.07.20.33.18
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 06 Aug 2025 00:16:54 -0700 (PDT)
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH v2 7/9] disk/luks2: Add Argon2 support
-Date: Wed,  6 Aug 2025 15:16:28 +0800
-Message-ID: <20250806071630.23984-8-glin@suse.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20250806071630.23984-1-glin@suse.com>
-References: <20250806071630.23984-1-glin@suse.com>
+ Thu, 07 Aug 2025 20:33:19 -0700 (PDT)
+Date: Thu, 7 Aug 2025 22:33:12 -0500
+From: Aaron Rainbolt <arraybolt3@gmail.com>
+To: grub-devel@gnu.org, xen-devel@lists.xenproject.org
+Subject: Re: [PATCH v4 2/2] kern/xen: Add Xen command line parsing
+Message-ID: <20250807223312.100a8ab4@kf-m2g5>
+In-Reply-To: <20250804235009.30e39bd9@kf-m2g5>
+References: <20250804234816.3d14f53f@kf-m2g5> <20250804234911.3cc3997c@kf-m2g5>
+ <20250804235009.30e39bd9@kf-m2g5>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.41; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::42c;
- envelope-from=glin@suse.com; helo=mail-wr1-x42c.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+Received-SPF: pass client-ip=2607:f8b0:4864:20::d31;
+ envelope-from=arraybolt3@gmail.com; helo=mail-io1-xd31.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
  RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
@@ -92,73 +94,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Gary Lin via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Gary Lin <glin@suse.com>, Daniel Kiper <daniel.kiper@oracle.com>,
- Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
- Glenn Washburn <development@efficientek.com>, Michael Chang <mchang@suse.com>,
- Waldemar Brodkorb <wbx@openadk.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============4779397860251741188=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-TGV2ZXJhZ2UgdGhlIG5ldyBncnViX2NyeXB0b19hcmdvbjIoKSBmdW5jdGlvbiB0byBhZGQgc3Vw
-cG9ydCBmb3IgdGhlCkFyZ29uMmkgYW5kIEFyZ29uMmlkIEtERnMgaW4gTFVLUzIKClNpZ25lZC1v
-ZmYtYnk6IEdhcnkgTGluIDxnbGluQHN1c2UuY29tPgpUZXN0ZWQtQnk6IFdhbGRlbWFyIEJyb2Rr
-b3JiIDx3YnhAb3BlbmFkay5vcmc+Ci0tLQogZ3J1Yi1jb3JlL2Rpc2svbHVrczIuYyB8IDM4ICsr
-KysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrLS0tCiAxIGZpbGUgY2hhbmdlZCwgMzUg
-aW5zZXJ0aW9ucygrKSwgMyBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9ncnViLWNvcmUvZGlz
-ay9sdWtzMi5jIGIvZ3J1Yi1jb3JlL2Rpc2svbHVrczIuYwppbmRleCBiMTdjZDIxMTUuLjFmYTY4
-YzNhMyAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2Rpc2svbHVrczIuYworKysgYi9ncnViLWNvcmUv
-ZGlzay9sdWtzMi5jCkBAIC0zOSw2ICszOSw3IEBAIEdSVUJfTU9EX0xJQ0VOU0UgKCJHUEx2Mysi
-KTsKIGVudW0gZ3J1Yl9sdWtzMl9rZGZfdHlwZQogewogICBMVUtTMl9LREZfVFlQRV9BUkdPTjJJ
-LAorICBMVUtTMl9LREZfVFlQRV9BUkdPTjJJRCwKICAgTFVLUzJfS0RGX1RZUEVfUEJLREYyCiB9
-OwogdHlwZWRlZiBlbnVtIGdydWJfbHVrczJfa2RmX3R5cGUgZ3J1Yl9sdWtzMl9rZGZfdHlwZV90
-OwpAQCAtMTU5LDcgKzE2MCw3IEBAIGx1a3MyX3BhcnNlX2tleXNsb3QgKGdydWJfbHVrczJfa2V5
-c2xvdF90ICpvdXQsIGNvbnN0IGdydWJfanNvbl90ICprZXlzbG90KQogICAgICAgZ3J1Yl9qc29u
-X2dldHN0cmluZyAoJnR5cGUsICZrZGYsICJ0eXBlIikgfHwKICAgICAgIGdydWJfanNvbl9nZXRz
-dHJpbmcgKCZvdXQtPmtkZi5zYWx0LCAma2RmLCAic2FsdCIpKQogICAgIHJldHVybiBncnViX2Vy
-cm9yIChHUlVCX0VSUl9CQURfQVJHVU1FTlQsICJNaXNzaW5nIG9yIGludmFsaWQgS0RGIik7Ci0g
-IGVsc2UgaWYgKCFncnViX3N0cmNtcCAodHlwZSwgImFyZ29uMmkiKSB8fCAhZ3J1Yl9zdHJjbXAg
-KHR5cGUsICJhcmdvbjJpZCIpKQorICBlbHNlIGlmICghZ3J1Yl9zdHJjbXAgKHR5cGUsICJhcmdv
-bjJpIikpCiAgICAgewogICAgICAgb3V0LT5rZGYudHlwZSA9IExVS1MyX0tERl9UWVBFX0FSR09O
-Mkk7CiAgICAgICBpZiAoZ3J1Yl9qc29uX2dldGludDY0ICgmb3V0LT5rZGYudS5hcmdvbjJpLnRp
-bWUsICZrZGYsICJ0aW1lIikgfHwKQEAgLTE2Nyw2ICsxNjgsMTQgQEAgbHVrczJfcGFyc2Vfa2V5
-c2xvdCAoZ3J1Yl9sdWtzMl9rZXlzbG90X3QgKm91dCwgY29uc3QgZ3J1Yl9qc29uX3QgKmtleXNs
-b3QpCiAJICBncnViX2pzb25fZ2V0aW50NjQgKCZvdXQtPmtkZi51LmFyZ29uMmkuY3B1cywgJmtk
-ZiwgImNwdXMiKSkKIAlyZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX0FSR1VNRU5ULCAi
-TWlzc2luZyBBcmdvbjJpIHBhcmFtZXRlcnMiKTsKICAgICB9CisgIGVsc2UgaWYgKCFncnViX3N0
-cmNtcCAodHlwZSwgImFyZ29uMmlkIikpCisgICAgeworICAgICAgb3V0LT5rZGYudHlwZSA9IExV
-S1MyX0tERl9UWVBFX0FSR09OMklEOworICAgICAgaWYgKGdydWJfanNvbl9nZXRpbnQ2NCAoJm91
-dC0+a2RmLnUuYXJnb24yaS50aW1lLCAma2RmLCAidGltZSIpIHx8CisJICBncnViX2pzb25fZ2V0
-aW50NjQgKCZvdXQtPmtkZi51LmFyZ29uMmkubWVtb3J5LCAma2RmLCAibWVtb3J5IikgfHwKKwkg
-IGdydWJfanNvbl9nZXRpbnQ2NCAoJm91dC0+a2RmLnUuYXJnb24yaS5jcHVzLCAma2RmLCAiY3B1
-cyIpKQorCXJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfQVJHVU1FTlQsICJNaXNzaW5n
-IEFyZ29uMmlkIHBhcmFtZXRlcnMiKTsKKyAgICB9CiAgIGVsc2UgaWYgKCFncnViX3N0cmNtcCAo
-dHlwZSwgInBia2RmMiIpKQogICAgIHsKICAgICAgIG91dC0+a2RmLnR5cGUgPSBMVUtTMl9LREZf
-VFlQRV9QQktERjI7CkBAIC00NDQsNiArNDUzLDggQEAgbHVrczJfZGVjcnlwdF9rZXkgKGdydWJf
-dWludDhfdCAqb3V0X2tleSwKICAgZ3J1Yl91aW50OF90IHNhbHRbR1JVQl9DUllQVE9ESVNLX01B
-WF9LRVlMRU5dOwogICBncnViX3VpbnQ4X3QgKnNwbGl0X2tleSA9IE5VTEw7CiAgIGlkeF90IHNh
-bHRsZW4gPSBzaXplb2YgKHNhbHQpOworICBpbnQgc3ViYWxnbzsKKyAgdW5zaWduZWQgbG9uZyBw
-YXJhbVs0XTsKICAgY2hhciBjaXBoZXJbMzJdLCAqcDsKICAgY29uc3QgZ2NyeV9tZF9zcGVjX3Qg
-Kmhhc2g7CiAgIGdjcnlfZXJyX2NvZGVfdCBnY3J5X3JldDsKQEAgLTQ2MCw4ICs0NzEsMjkgQEAg
-bHVrczJfZGVjcnlwdF9rZXkgKGdydWJfdWludDhfdCAqb3V0X2tleSwKICAgc3dpdGNoIChrLT5r
-ZGYudHlwZSkKICAgICB7CiAgICAgICBjYXNlIExVS1MyX0tERl9UWVBFX0FSR09OMkk6Ci0JcmV0
-ID0gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX0FSR1VNRU5ULCAiQXJnb24yIG5vdCBzdXBwb3J0
-ZWQiKTsKLQlnb3RvIGVycjsKKyAgICAgIGNhc2UgTFVLUzJfS0RGX1RZUEVfQVJHT04ySUQ6CisJ
-aWYgKGstPmtkZi50eXBlID09IExVS1MyX0tERl9UWVBFX0FSR09OMkkpCisJICBzdWJhbGdvID0g
-R1JVQl9HQ1JZX0tERl9BUkdPTjJJOworCWVsc2UKKwkgIHN1YmFsZ28gPSBHUlVCX0dDUllfS0RG
-X0FSR09OMklEOworCisJcGFyYW1bMF0gPSBrLT5hcmVhLmtleV9zaXplOworCXBhcmFtWzFdID0g
-ay0+a2RmLnUuYXJnb24yaS50aW1lOworCXBhcmFtWzJdID0gay0+a2RmLnUuYXJnb24yaS5tZW1v
-cnk7CisJcGFyYW1bM10gPSBrLT5rZGYudS5hcmdvbjJpLmNwdXM7CisKKwlnY3J5X3JldCA9IGdy
-dWJfY3J5cHRvX2FyZ29uMiAoc3ViYWxnbywgcGFyYW0sIDQsCisJCQkJICAgICAgIHBhc3NwaHJh
-c2UsIHBhc3NwaHJhc2VsZW4sCisJCQkJICAgICAgIHNhbHQsIHNhbHRsZW4sCisJCQkJICAgICAg
-IE5VTEwsIDAsIE5VTEwsIDAsCisJCQkJICAgICAgIGstPmFyZWEua2V5X3NpemUsIGFyZWFfa2V5
-KTsKKwlpZiAoZ2NyeV9yZXQpCisJICB7CisJICAgIHJldCA9IGdydWJfY3J5cHRvX2djcnlfZXJy
-b3IgKGdjcnlfcmV0KTsKKwkgICAgZ290byBlcnI7CisJICB9CisKKwlicmVhazsKICAgICAgIGNh
-c2UgTFVLUzJfS0RGX1RZUEVfUEJLREYyOgogCWhhc2ggPSBncnViX2NyeXB0b19sb29rdXBfbWRf
-YnlfbmFtZSAoay0+a2RmLnUucGJrZGYyLmhhc2gpOwogCWlmICghaGFzaCkKLS0gCjIuNDMuMAoK
-Cl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2
-ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcv
-bWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+--===============4779397860251741188==
+Content-Type: multipart/signed; boundary="Sig_/nNdR5oRnuudB/zN3nJu_MvE";
+ protocol="application/pgp-signature"; micalg=pgp-sha512
+
+--Sig_/nNdR5oRnuudB/zN3nJu_MvE
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+
+On Mon, 4 Aug 2025 23:50:09 -0500
+Aaron Rainbolt <arraybolt3@gmail.com> wrote:
+
+> Xen traditionally allows customizing guest behavior by passing
+> arguments to the VM kernel via the kernel command line. This is no
+> longer possible when using GRUB with Xen, as the kernel command line
+> is decided by the GRUB configuration file within the guest, not data
+> passed to the guest by Xen.
+>=20
+> To work around this limitation, enable GRUB to parse a command line
+> passed to it by Xen, and expose data from the command line to the GRUB
+> configuration as environment variables. These variables can be used in
+> the GRUB configuration for any desired purpose, such as extending the
+> kernel command line passed to the guest. The command line format is
+> inspired by the Linux kernel's command line format.
+>=20
+> To reduce the risk of misuse, abuse, or accidents in production, the
+> command line will only be parsed if it consists entirely of 7-bit
+> ASCII characters, only alphabetical characters and underscores are
+> permitted in variable names, and all variable names must start with
+> the string "xen_grub_env_". This also allows room for expanding the
+> command line arguments accepted by GRUB in the future, should other
+> arguments end up becoming desirable in the future.
+
+Darn. I sent this patch as a reply to the previous patch in the stack,
+not as a reply to the cover letter. That's probably not the right way
+to do things.
+
+I should just set up git-send-email and stop trying to make Claws Mail
+barely work for this kind of thing... Will resend the patch soon-ish,
+this time formatted right (unless that would just cause needless noise).
+
+--Sig_/nNdR5oRnuudB/zN3nJu_MvE
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEudh48PFXwyPDa0wGpwkWDXPHkQkFAmiVb/gACgkQpwkWDXPH
+kQlsZg//UyTi6GewosMb9Q1V+INPSVwkzf47vrMgEwysTXq1JOLOqjYwe1352Y5D
+IYhNxdDpt7vt7k4iRbKIu4iuMrgOmSn8jqzXa88n/tATCU3dz4bXNGr5O/yxl6BA
+V5//5ek54GrEBihvd/FFVVPcs6XNw64mStWYR/ZUDmh4ZRlKFpZl+pqoixOaVyN5
+4PLJ09OOx4OXhg9t9O4kMGT0G3ce9f6IG9TvQpFxRniYk1acsf7R/PJatcwzgaON
+oWyNgL14DRgzqm3V8PmsxgHcmaLhd3SPBmYv0xHndFwgp0tBC+8h0qm6EkqLs+n8
+tUpj+Kx+aMi4sCcGLR5cwsJi79h40D15DIgtBFOvwKbPOCxdGLW2pNZi7bIXpqf2
+DKKgXeq1VuCI/sIBvLSQNMlL12YfoGSOUaRCZTmIL9M0V5lGw/AkMRjZXVX9ku6g
+6zezZSMCxIfVeUYjJzAKxSM7/udWxqoF639YNIge3cxXoMEXA4fD56Ltw2c0GyqR
+Kz8US5vn729QiSuu6TcbsEQYILCr8gxcnuPY0+RApB4VOUx3bugH1J3OSxwgqkAm
+Mz7u1ickmQX+EnNmuMkEIw5Exez4InCl7wtbvR60QTKErbsxaQFR3mNcxI/KwM4V
+CGkjnUk6LW+K3CVW1q/mEyN5ABRIntF+QG5FCy7eoJlAfl1BF0Y=
+=/B9Z
+-----END PGP SIGNATURE-----
+
+--Sig_/nNdR5oRnuudB/zN3nJu_MvE--
+
+
+--===============4779397860251741188==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============4779397860251741188==--
+
