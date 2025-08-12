@@ -4,78 +4,78 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 3A7B6CA0EC4
-	for <grub-devel@archiver.kernel.org>; Tue, 12 Aug 2025 22:38:15 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1AF44CA0EDC
+	for <grub-devel@archiver.kernel.org>; Tue, 12 Aug 2025 23:56:50 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1ulxcT-0005fh-FX; Tue, 12 Aug 2025 18:37:25 -0400
+	id 1ulyqC-0001Sc-8W; Tue, 12 Aug 2025 19:55:40 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <arraybolt3@gmail.com>)
- id 1ulxcR-0005fX-QI
- for grub-devel@gnu.org; Tue, 12 Aug 2025 18:37:23 -0400
-Received: from mail-il1-x135.google.com ([2607:f8b0:4864:20::135])
+ id 1ulyq8-0001RO-3b
+ for grub-devel@gnu.org; Tue, 12 Aug 2025 19:55:37 -0400
+Received: from mail-io1-xd29.google.com ([2607:f8b0:4864:20::d29])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <arraybolt3@gmail.com>)
- id 1ulxcJ-00006i-Un
- for grub-devel@gnu.org; Tue, 12 Aug 2025 18:37:23 -0400
-Received: by mail-il1-x135.google.com with SMTP id
- e9e14a558f8ab-3e53743ad23so1570825ab.3
- for <grub-devel@gnu.org>; Tue, 12 Aug 2025 15:37:12 -0700 (PDT)
+ id 1ulyq2-0001Bp-SM
+ for grub-devel@gnu.org; Tue, 12 Aug 2025 19:55:35 -0400
+Received: by mail-io1-xd29.google.com with SMTP id
+ ca18e2360f4ac-883fbc64c0dso6624339f.2
+ for <grub-devel@gnu.org>; Tue, 12 Aug 2025 16:55:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1755038229; x=1755643029; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1755042926; x=1755647726; darn=gnu.org;
  h=mime-version:references:in-reply-to:message-id:subject:cc:to:from
  :date:from:to:cc:subject:date:message-id:reply-to;
- bh=GoTEsa2CfZtx9YTHmIEx0LmiUzgSTJjgy7JsOjrh6TQ=;
- b=eEClpkZR40TC8gmUOWra+hEs/jRF8d26WnWGDFaNqkkJWFQ5t3hRtizQrsfmFvuj49
- fKXI0KK2JHBo/zSSPYVEfpBYF7bfboHhfL3FSMv6ixUzdMJcTO1x1+2n0B7pyiSazvHs
- kgips5ifGzyvQ/vL+46wW0uN4qFxMHsFifcYSQXHfKrVayO2/xkqXOEPHBDbeOd+nzBw
- UL4CTsKKEythZ7bs6Ga5QIaMPA+Ajwk7InNcEG6SklL68/8Zc5j809v1BgVCDMSUWuri
- THaBwy22R/c1KwXiJ26OEd7giUzAhnQDy9SqH/lKbuZt3NJoOzWU3DP2Xg44ZaCDl9aY
- Mx8w==
+ bh=YXURDCpMiOO+jor7T/WeBisWPvciEyiRAMek2W20Uw8=;
+ b=UrMrc+Xy4v0AjiTKi4XIq52g/xyZ5rJFvcUMY7uwx4y7ttYPBSmAVcUjGAAE+HtkfW
+ 1BNuRokIWjOj+CrhFYlh+SwggUlC7J7660H+VF8u7jZGnXRpTh6suQOdUghQpz1o0Oni
+ kIfA7J4g34rWXbX019MdlpSpy+lwv6lUwLXky22yNgv9Rj+snPlunCXCDJZ/IRYkSNz/
+ kQJvqQUppQhJ1abSp48itrdzdi+1WaCkF694Ov5BpP2dhZmDmiFTMWqt4mj3eXt7RkyV
+ y+6gsNZ3BJk+8NJvTRWKDkrhIx6bfA5q+iZswlYs3JZBaC7XtOpNCL/mHpzxSOskC8MZ
+ 08IA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1755038229; x=1755643029;
+ d=1e100.net; s=20230601; t=1755042926; x=1755647726;
  h=mime-version:references:in-reply-to:message-id:subject:cc:to:from
  :date:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=GoTEsa2CfZtx9YTHmIEx0LmiUzgSTJjgy7JsOjrh6TQ=;
- b=vV95LcJKLFa9zdlpVr/Y82OZ9Cs1epFWh0dEoOZeYBUJPH6ETSlReXarfUKNkwFU2t
- twqKuB0qmhbH99QYmyoaeK655f3Ukxt1YUSaQ4tF9RL1CapcILIGsrLb2CFIjnV3PPtn
- xxSEm/3EOcIMEnkjJ+wzRjTeCKltq+UYWTVQcBAkDiW+7RyGioHMMTaViGek2j5XpR7z
- //xh9dXkHVwAbrRvfaj5xZ0cJhr/dcIL4lsaI1pBUhlpbfFkPGdFHh/4fakd8fu5gkkL
- amws2W8rvoCC3x4QKjl9Xc39stW9trl2KpCshyUNjzsVCR+sTsRB1p2j57OLiRsD9D1g
- z7IA==
-X-Gm-Message-State: AOJu0Yy4jaySfHXjwCtEzKZqKoi9U8euqwwzOXLlUK8Ep1S2sI2aiH4Z
- oVsTOpCcclDPdEoz+5P5y0CLXUlp0iHXukYS/gwHlF3JVmEFfZ/OSN6N
-X-Gm-Gg: ASbGncuV8lFLQx2vNzvyayGjN7Bv24vJMZxRBS8H/jUKeRSW9F/kQEVYsRaBvfJfiRv
- iEg4m5q7ToUcnft92slDNoOBiatr7YUkGJhqP7rIviBnJrVgMifnhm7OxiZA8J+BjCL4haeLbtj
- Tehxaq2i+V1YpJWES1VKnxI4qNQItHdOtTx6gnNaDg+R73DqMj5taJd65i712mP9HWvu18LV3wJ
- Z+VN5sfvxi7gErwtahANIFv3C6YtGumwIR0t20sB5GemiAGbaFFeRguehTh9qthTE0bfHKKZUkw
- OOCj7lonmGIXTzGOQI0caiw0Q5yZ/1vBxoVny/+iv6ADi2J5ZoOB/CYJdZD7aJxOLSO09KkbGdF
- bA+e05rsk4G6hm+OPxh6pczkcLmtGLg==
-X-Google-Smtp-Source: AGHT+IEbdi9eoBk5GmUZKZL3L8Z2NzSZ4S8CGJ5fmYB9WsXRHGzbQBjNlY4m8emcRYLncoBvMed96Q==
-X-Received: by 2002:a05:6e02:18c8:b0:3e5:5e88:72aa with SMTP id
- e9e14a558f8ab-3e5674a5784mr4635165ab.5.1755038228596; 
- Tue, 12 Aug 2025 15:37:08 -0700 (PDT)
+ bh=YXURDCpMiOO+jor7T/WeBisWPvciEyiRAMek2W20Uw8=;
+ b=rPYCYyFjBKpZ2o9NzkJHXcSkMSsLIPm3NM3yIy98/zmI71LRs59bGSdjMNmwG3BA68
+ 2RFwMh2eDu/QH50DMIDA/yFoHI8KRKWUfu5esvRf1/0zZpEtEtIvSu+8IEv+jHY/DXY3
+ iWcnNGv+nY+WLfIaJNLPX45DmvIxkTF03KLvefw9Lr956uUf4yi/16hsov3dKkohsjOb
+ qtC3OBEXkursbxzAExwMQx9Vkva7oaz8u0xE035ukdeBNYs6jvdj/zbco8TDzeN/BKzi
+ S6CGUQ3bam9GWDBWEDN3TzBehsl9chs/3gyAMwXZPwjufp2MXJcxOB0iqgiugrUMJMmC
+ sewg==
+X-Gm-Message-State: AOJu0YzcPcbY0/MqBFk0T0cxntIjge6sLO48FwOdrTEXvmmbgGYl+lUu
+ ftKB20Z5S33WWfTOdxh9RAI/xpmy2mvw9ymB4jo+7MJ9K7TOMMdI5blO
+X-Gm-Gg: ASbGncsjmbUf4SKmamAd69+NuC7ltmYbCAoyXbTbyRltlY3vJzX1pb3oRqxYoDKgPwu
+ BL3Td62K1swbnZt16VCpDyQIQQhonTkmZkp0lAxiYCmoph5q+W+/IBsgxD5z5WECq+ti+mRU3Ja
+ Ez7LWmXmPq/c7DQpn/35jrW/zhYHmZFR9sygKcW3KSlKKVpmupkpunwLtGZyOMf2ViI07jdvqxE
+ jnQo6dvEgzjJQcQVripicUF8I7iY8/cvGAc+U7bDeyB/1wfY8jFSK+n2Z+wumCvEvtl3KiQo3T2
+ 6OZFWEGu7TDiF97GT1aBQKeg+sU5dSIzuizHlH1LdVmSiNKb17TRCmHVR503nNmZnZvvzvhY/xz
+ GV7WZ29LhebSErJuvYaYddv/9r5kPDA==
+X-Google-Smtp-Source: AGHT+IFTY7zloIvcrQ/Kthe+snTYunJfEuq7LJtQLmEy/vTgkn9X3Qq3t7rfcdzhTjrQrs0z+pSCfQ==
+X-Received: by 2002:a05:6e02:3a04:b0:3dd:ce1c:f1bc with SMTP id
+ e9e14a558f8ab-3e5674d6cefmr5492885ab.7.1755042925408; 
+ Tue, 12 Aug 2025 16:55:25 -0700 (PDT)
 Received: from kf-m2g5 ([2607:fb91:1183:972:c716:b21c:e9a1:44a4])
  by smtp.gmail.com with ESMTPSA id
- 8926c6da1cb9f-50ae9c88892sm3214579173.86.2025.08.12.15.37.07
+ 8926c6da1cb9f-50ae9bcf596sm3523959173.60.2025.08.12.16.55.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 12 Aug 2025 15:37:08 -0700 (PDT)
-Date: Tue, 12 Aug 2025 17:36:58 -0500
+ Tue, 12 Aug 2025 16:55:24 -0700 (PDT)
+Date: Tue, 12 Aug 2025 18:55:15 -0500
 From: Aaron Rainbolt <arraybolt3@gmail.com>
-To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH v4 1/2] include/xen: Rename MAX_GUEST_CMDLINE to
- GRUB_XEN_MAX_GUEST_CMDLINE
-Message-ID: <20250812173658.4a3f4849@kf-m2g5>
-In-Reply-To: <CAEaD8JPYNYShRKiN2_teyu_PEbYP+pW61H3wKrsmCtxvH31U=A@mail.gmail.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, xen-devel@lists.xenproject.org
+Subject: Re: [PATCH v4 2/2] kern/xen: Add Xen command line parsing
+Message-ID: <20250812185515.436a33da@kf-m2g5>
+In-Reply-To: <20250812170211.q7ezlveygfsdkz34@tomti.i.net-space.pl>
 References: <20250804234816.3d14f53f@kf-m2g5> <20250804234911.3cc3997c@kf-m2g5>
- <CAEaD8JPYNYShRKiN2_teyu_PEbYP+pW61H3wKrsmCtxvH31U=A@mail.gmail.com>
+ <20250804235009.30e39bd9@kf-m2g5>
+ <20250812170211.q7ezlveygfsdkz34@tomti.i.net-space.pl>
 X-Mailer: Claws Mail 4.3.1 (GTK 3.24.41; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::135;
- envelope-from=arraybolt3@gmail.com; helo=mail-il1-x135.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::d29;
+ envelope-from=arraybolt3@gmail.com; helo=mail-io1-xd29.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -97,348 +97,819 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============4951045290712788186=="
+Content-Type: multipart/mixed; boundary="===============1149447730198316597=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============4951045290712788186==
-Content-Type: multipart/signed; boundary="Sig_/1lxNzkPAP03diNimiSMZqWL";
+--===============1149447730198316597==
+Content-Type: multipart/signed; boundary="Sig_/O1TCkgKcxfVydyGr9aCjczS";
  protocol="application/pgp-signature"; micalg=pgp-sha512
 
---Sig_/1lxNzkPAP03diNimiSMZqWL
-Content-Type: text/plain; charset=UTF-8
+--Sig_/O1TCkgKcxfVydyGr9aCjczS
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, 12 Aug 2025 16:00:05 +0300
-"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> wrote:
+On Tue, 12 Aug 2025 19:02:11 +0200
+Daniel Kiper <dkiper@net-space.pl> wrote:
 
-> I believe this file is copied from xen as-is.
-
-It does appear so, yes. It looks like it's a copy of
-xen/xen/include/public/xen.h.
-
-> That's why it's under xen/ and not grub/. Did you encounter actual
-> conflicts?
-
-I did not, but Daniel requested I rename the define since it was too
-generic previously.
-
-> What does a new version of xen.h from xen says?
-
-It's pretty similar, with most but not all of the changes being
-comment-only. A unified diff between the version in the tip of GRUB's
-master branch and the version in the tip of Xen's stable-4.20 branch is
-provided below. [1]
-
---
-Aaron
-
-> Regards
-> Vladimir 'phcoder' Serbinenko
->=20
-> Le mar. 5 ao=C3=BBt 2025, 07:49, Aaron Rainbolt <arraybolt3@gmail.com> a
-> =C3=A9crit :
->=20
-> > The xen.h header was using an overly generic name to refer to the
-> > maximum length of the command line passed from Xen to a guest.
-> > Rename it to avoid confusion or conflicts in the future.
+> On Mon, Aug 04, 2025 at 11:50:09PM -0500, Aaron Rainbolt wrote:
+> > Xen traditionally allows customizing guest behavior by passing
+> > arguments to the VM kernel via the kernel command line. This is no
+> > longer possible when using GRUB with Xen, as the kernel command
+> > line is decided by the GRUB configuration file within the guest,
+> > not data passed to the guest by Xen.
+> >
+> > To work around this limitation, enable GRUB to parse a command line
+> > passed to it by Xen, and expose data from the command line to the
+> > GRUB configuration as environment variables. These variables can be
+> > used in the GRUB configuration for any desired purpose, such as
+> > extending the kernel command line passed to the guest. The command
+> > line format is inspired by the Linux kernel's command line format.
+> >
+> > To reduce the risk of misuse, abuse, or accidents in production, the
+> > command line will only be parsed if it consists entirely of 7-bit
+> > ASCII characters, only alphabetical characters and underscores are
+> > permitted in variable names, and all variable names must start with
+> > the string "xen_grub_env_". This also allows room for expanding the
+> > command line arguments accepted by GRUB in the future, should other
+> > arguments end up becoming desirable in the future.
 > >
 > > Signed-off-by: Aaron Rainbolt <arraybolt3@gmail.com>
 > > ---
-> >  include/xen/xen.h | 4 ++--
-> >  1 file changed, 2 insertions(+), 2 deletions(-)
+> >  docs/grub.texi                |  51 +++++
+> >  grub-core/Makefile.core.def   |   2 +
+> >  grub-core/kern/i386/xen/pvh.c |  23 +++
+> >  grub-core/kern/xen/cmdline.c  | 376
+> > ++++++++++++++++++++++++++++++++++ grub-core/kern/xen/init.c     |
+> >  2 + include/grub/xen.h            |   2 +
+> >  6 files changed, 456 insertions(+)
+> >  create mode 100644 grub-core/kern/xen/cmdline.c
 > >
-> > diff --git a/include/xen/xen.h b/include/xen/xen.h
-> > index 692f97a..fdf0fc4 100644
-> > --- a/include/xen/xen.h
-> > +++ b/include/xen/xen.h
-> > @@ -823,8 +823,8 @@ struct start_info {
-> >                                  /* (PFN of pre-loaded module if
-> >  */
-> >                                  /*  SIF_MOD_START_PFN set in
-> > flags). */
-> >      unsigned long mod_len;      /* Size (bytes) of pre-loaded
-> > module. */
-> > -#define MAX_GUEST_CMDLINE 1024
-> > -    int8_t cmd_line[MAX_GUEST_CMDLINE];
-> > +#define GRUB_XEN_MAX_GUEST_CMDLINE 1024
-> > +    int8_t cmd_line[GRUB_XEN_MAX_GUEST_CMDLINE];
-> >      /* The pfn range here covers both page table and p->m table
-> > frames. */
-> >      unsigned long first_p2m_pfn;/* 1st pfn forming initial P->M
-> > table. */
-> >      unsigned long nr_p2m_frames;/* # of pfns forming initial P->M
-> > table. */
-> > --
-> > 2.50.1
+> > diff --git a/docs/grub.texi b/docs/grub.texi
+> > index 34b3484..b58cf98 100644
+> > --- a/docs/grub.texi
+> > +++ b/docs/grub.texi
+> > @@ -3271,6 +3271,7 @@ GRUB.  Others may be used freely in GRUB
+> > configuration files. @menu
+> >  * Special environment variables::
+> >  * Environment block::
+> > +* Passing environment variables through Xen::
+> >  @end menu
 > >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> > =20
+> >
+> > @@ -3871,6 +3872,56 @@ using BIOS or EFI functions (no ATA, USB or
+> > IEEE1275). @command{grub-mkconfig} uses this facility to implement
+> >  @samp{GRUB_SAVEDEFAULT} (@pxref{Simple configuration}).
+> >
+> > +@node Passing environment variables through Xen
+> > +@section Passing environment variables through Xen
+> > +
+> > +If you are using a GRUB image as the kernel for a PV or PVH Xen
+> > virtual +machine, you can pass environment variables from Xen's
+> > dom0 to the VM through +the Xen-provided kernel command line. When
+> > combined with a properly configured +guest, this can be used to
+> > customize the guest's behavior on bootup via the +VM's Xen
+> > configuration file. +
+> > +GRUB will parse the kernel command line passed to it by Xen during
+> > bootup. +The command line will be split into space-delimited words.
+> > Single and +double quotes may be used to quote words or portions of
+> > words that contain +spaces. Single quotes will be considered part
+> > of a word if inside double +quotes, and vice versa. Arbitrary
+> > characters may be backslash-escaped to make +them a literal
+> > component of a word rather than being parsed as quotes or word
+> > +separators. The command line must consist entirely of printable
+> > 7-bit ASCII +characters and spaces. If a non-printing ASCII
+> > character is found anywhere in +the command line, the entire
+> > command line will be ignored by GRUB. + +Each word should be a
+> > variable assignment in the format ``variable'' or
+> > +``variable=3Dvalue''. Variable names must contain only the
+> > characters A-Z, a-z, +and underscore (``_''). Variable names must
+> > begin with the string +``xen_grub_env_''. Variable values can
+> > contain arbitrary printable 7-bit +ASCII characters and space. If
+> > any variable contains an illegal name, that +variable will be
+> > ignored. + +If a variable name and value are both specified, the
+> > variable will be set to +the specified value. If only a variable
+> > name is specified, the variable's +value will be set to ``1''.
+> > +
+> > +The following is a simple example of how to use this functionality
+> > to append +arbitrary variables to a guest's kernel command line:
+> > +
+> > +@example
+> > +# In the Xen configuration file for the guest
+> > +name =3D "linux_vm"
+> > +type =3D "pvh"
+> > +kernel =3D "/path/to/grub-i386-xen_pvh.bin"
+> > +extra =3D "xen_grub_env_linux_append=3D'loglevel=3D3'"
+> > +memory =3D 1024
+> > +disk =3D [ "file:/srv/vms/linux_vm.img,sda,w" ]
+> > +
+> > +# In the guest's GRUB configuration file
+> > +menuentry "Linux VM with dom0-specified kernel parameters" @{
+> > +    search --set=3Droot --label linux_vm --hint hd0,msdos1
+> > +    linux /boot/vmlinuz root=3DLABEL=3Dlinux_vm
+> > $@{xen_grub_env_linux_append@}
+> > +    initrd /boot/initrd.img
+> > +@}
+> > +@end example
+> > +
+> >  @node Modules
+> >  @chapter Modules
+> >
+> > diff --git a/grub-core/Makefile.core.def
+> > b/grub-core/Makefile.core.def index b3f7119..df0f266 100644
+> > --- a/grub-core/Makefile.core.def
+> > +++ b/grub-core/Makefile.core.def
+> > @@ -248,6 +248,7 @@ kernel =3D {
+> >    xen =3D term/xen/console.c;
+> >    xen =3D disk/xen/xendisk.c;
+> >    xen =3D commands/boot.c;
+> > +  xen =3D kern/xen/cmdline.c;
+> >
+> >    i386_xen_pvh =3D commands/boot.c;
+> >    i386_xen_pvh =3D disk/xen/xendisk.c;
+> > @@ -255,6 +256,7 @@ kernel =3D {
+> >    i386_xen_pvh =3D kern/i386/xen/tsc.c;
+> >    i386_xen_pvh =3D kern/i386/xen/pvh.c;
+> >    i386_xen_pvh =3D kern/xen/init.c;
+> > +  i386_xen_pvh =3D kern/xen/cmdline.c;
+> >    i386_xen_pvh =3D term/xen/console.c;
+> >
+> >    ia64_efi =3D kern/ia64/efi/startup.S;
+> > diff --git a/grub-core/kern/i386/xen/pvh.c
+> > b/grub-core/kern/i386/xen/pvh.c index 91fbca8..a8988d2 100644
+> > --- a/grub-core/kern/i386/xen/pvh.c
+> > +++ b/grub-core/kern/i386/xen/pvh.c
+> > @@ -321,6 +321,8 @@ void
+> >  grub_xen_setup_pvh (void)
+> >  {
+> >    grub_addr_t par;
+> > +  const char *xen_cmdline;
+> > +  int i;
+> >
+> >    grub_xen_cpuid_base ();
+> >    grub_xen_setup_hypercall_page ();
+> > @@ -352,6 +354,27 @@ grub_xen_setup_pvh (void)
+> >    grub_xen_mm_init_regions ();
+> >
+> >    grub_rsdp_addr =3D pvh_start_info->rsdp_paddr;
+> > +
+> > +  xen_cmdline =3D (const char *) pvh_start_info->cmdline_paddr;
+> > +  for (i =3D 0; i < GRUB_XEN_MAX_GUEST_CMDLINE; i++)
+> > +    {
+> > +      if (xen_cmdline[i] =3D=3D '\0') =20
+>=20
+> This code still does not make a lot of sense for me. You have NUL
+> check in grub_parse_xen_cmdline(). So, you duplicate the check here...
+>=20
+> I would just fire grub_strncpy() here and forget...
 
-[1] The diff mentioned above:
+I guess it depends on how you view grub_xen_start_page_addr->cmd_line's
+semantics. In my mind, cmd_line is a NUL-terminated string, always. If
+you boot in PV mode, Xen ensures it's a NUL-terminated string, so it's
+reasonable for code in GRUB to assume it will be one. If you boot in
+PVH mode, it starts out initialized to all zeros which is technically a
+NUL-terminated string, and the code that exists here ensures that if we
+copy the kernel command line to cmd_line, it will still be a
+NUL-terminated string. If we use a "bare" grub_strncpy() here, then if
+someone passes a kernel command line larger than
+GRUB_XEN_MAX_GUEST_CMDLINE - 1, cmd_line will end up not being
+NUL-terminated anymore, and any code added to GRUB in the future that
+assumes it is a NUL-terminated string may buffer overflow.
 
---- grub/include/xen/xen.h      2025-08-12 17:33:48.086097055 -0500
-+++ xen/xen/include/public/xen.h        2025-08-12 17:11:01.399108823 -0500
-@@ -1,26 +1,9 @@
-+/* SPDX-License-Identifier: MIT */
- /*************************************************************************=
-*****
-  * xen.h
-  *
-  * Guest OS interface to Xen.
-  *
-- * Permission is hereby granted, free of charge, to any person obtaining a=
- copy
-- * of this software and associated documentation files (the "Software"), to
-- * deal in the Software without restriction, including without limitation =
-the
-- * rights to use, copy, modify, merge, publish, distribute, sublicense, an=
-d/or
-- * sell copies of the Software, and to permit persons to whom the Software=
- is
-- * furnished to do so, subject to the following conditions:
-- *
-- * The above copyright notice and this permission notice shall be included=
- in
-- * all copies or substantial portions of the Software.
-- *
-- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS=
- OR
-- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL=
- THE
-- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-- * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-- * DEALINGS IN THE SOFTWARE.
-- *
-  * Copyright (c) 2004, K A Fraser
-  */
-=20
-@@ -33,6 +16,10 @@
- #include "arch-x86/xen.h"
- #elif defined(__arm__) || defined (__aarch64__)
- #include "arch-arm.h"
-+#elif defined(__powerpc64__)
-+#include "arch-ppc.h"
-+#elif defined(__riscv)
-+#include "arch-riscv.h"
- #else
- #error "Unsupported architecture"
- #endif
-@@ -53,6 +40,15 @@
- DEFINE_XEN_GUEST_HANDLE(xen_pfn_t);
- DEFINE_XEN_GUEST_HANDLE(xen_ulong_t);
-=20
-+/* Define a variable length array (depends on compiler). */
-+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >=3D 199901L
-+#define XEN_FLEX_ARRAY_DIM
-+#elif defined(__GNUC__)
-+#define XEN_FLEX_ARRAY_DIM  0
-+#else
-+#define XEN_FLEX_ARRAY_DIM  1 /* variable size */
-+#endif
-+
- /* Turn a plain number into a C unsigned (long (long)) constant. */
- #define __xen_mk_uint(x)  x ## U
- #define __xen_mk_ulong(x) x ## UL
-@@ -118,9 +114,10 @@
- #define __HYPERVISOR_domctl               36
- #define __HYPERVISOR_kexec_op             37
- #define __HYPERVISOR_tmem_op              38
--#define __HYPERVISOR_xc_reserved_op       39 /* reserved for XenClient */
-+#define __HYPERVISOR_argo_op              39
- #define __HYPERVISOR_xenpmu_op            40
- #define __HYPERVISOR_dm_op                41
-+#define __HYPERVISOR_hypfs_op             42
-=20
- /* Architecture-specific hypercall definitions. */
- #define __HYPERVISOR_arch_0               48
-@@ -177,8 +174,8 @@
- #define VIRQ_XENOPROF   7  /* V. XenOprofile interrupt: new sample availab=
-le */
- #define VIRQ_CON_RING   8  /* G. (DOM0) Bytes received on console         =
-   */
- #define VIRQ_PCPU_STATE 9  /* G. (DOM0) PCPU state changed                =
-   */
--#define VIRQ_MEM_EVENT  10 /* G. (DOM0) A memory event has occured        =
-   */
--#define VIRQ_XC_RESERVED 11 /* G. Reserved for XenClient                  =
-   */
-+#define VIRQ_MEM_EVENT  10 /* G. (DOM0) A memory event has occurred       =
-   */
-+#define VIRQ_ARGO       11 /* G. Argo interdomain message notification    =
-   */
- #define VIRQ_ENOMEM     12 /* G. (DOM0) Low on heap memory       */
- #define VIRQ_XENPMU     13 /* V.  PMC interrupt                           =
-   */
-=20
-@@ -268,6 +265,10 @@
-  * As MMU_NORMAL_PT_UPDATE above, but A/D bits currently in the PTE are OR=
-ed
-  * with those in @val.
-  *
-+ * ptr[1:0] =3D=3D MMU_PT_UPDATE_NO_TRANSLATE:
-+ * As MMU_NORMAL_PT_UPDATE above, but @val is not translated though FD
-+ * page tables.
-+ *
-  * @val is usually the machine frame number along with some attributes.
-  * The attributes by default follow the architecture defined bits. Meaning=
- that
-  * if this is a X86_64 machine and four page table layout is used, the lay=
-out
-@@ -334,9 +335,11 @@
-  *
-  * PAT (bit 7 on) --> PWT (bit 3 on) and clear bit 7.
-  */
--#define MMU_NORMAL_PT_UPDATE      0 /* checked '*ptr =3D val'. ptr is MA. =
-     */
--#define MMU_MACHPHYS_UPDATE       1 /* ptr =3D MA of frame to modify entry=
- for */
--#define MMU_PT_UPDATE_PRESERVE_AD 2 /* atomically: *ptr =3D val | (*ptr&(A=
-|D)) */
-+#define MMU_NORMAL_PT_UPDATE       0 /* checked '*ptr =3D val'. ptr is MA.=
-      */
-+#define MMU_MACHPHYS_UPDATE        1 /* ptr =3D MA of frame to modify entr=
-y for */
-+#define MMU_PT_UPDATE_PRESERVE_AD  2 /* atomically: *ptr =3D val | (*ptr&(=
-A|D)) */
-+#define MMU_PT_UPDATE_NO_TRANSLATE 3 /* checked '*ptr =3D val'. ptr is MA.=
-      */
-+                                     /* val never translated.             =
-    */
-=20
- /*
-  * MMU EXTENDED OPERATIONS
-@@ -480,7 +483,28 @@
- /* ` } */
-=20
- /*
-- * Commands to HYPERVISOR_console_io().
-+ * ` int
-+ * ` HYPERVISOR_console_io(unsigned int cmd,
-+ * `                       unsigned int count,
-+ * `                       char buffer[]);
-+ *
-+ * @cmd: Command (see below)
-+ * @count: Size of the buffer to read/write
-+ * @buffer: Pointer in the guest memory
-+ *
-+ * List of commands:
-+ *
-+ *  * CONSOLEIO_write: Write the buffer to Xen console.
-+ *      For the hardware domain, all the characters in the buffer will
-+ *      be written. Characters will be printed directly to the console.
-+ *      For all the other domains, only the printable characters will be
-+ *      written. Characters may be buffered until a newline (i.e '\n') is
-+ *      found.
-+ *      @return 0 on success, otherwise return an error code.
-+ *  * CONSOLEIO_read: Attempts to read up to @count characters from Xen
-+ *      console. The maximum buffer size (i.e. @count) supported is 2GB.
-+ *      @return the number of characters read on success, otherwise return
-+ *      an error code.
-  */
- #define CONSOLEIO_write         0
- #define CONSOLEIO_read          1
-@@ -578,6 +602,9 @@
- /* Idle domain. */
- #define DOMID_IDLE           xen_mk_uint(0x7FFF)
-=20
-+/* Mask for valid domain id values */
-+#define DOMID_MASK           xen_mk_uint(0x7FFF)
-+
- #ifndef __ASSEMBLY__
-=20
- typedef uint16_t domid_t;
-@@ -596,7 +623,7 @@
- /*
-  * ` enum neg_errnoval
-  * ` HYPERVISOR_multicall(multicall_entry_t call_list[],
-- * `                      uint32_t nr_calls);
-+ * `                      unsigned long nr_calls);
-  *
-  * NB. The fields are logically the natural register size for this
-  * architecture. In cases where xen_ulong_t is larger than this then
-@@ -686,7 +713,7 @@
- #endif /* XEN_HAVE_PV_UPCALL_MASK */
-     xen_ulong_t evtchn_pending_sel;
-     struct arch_vcpu_info arch;
--    struct vcpu_time_info time;
-+    vcpu_time_info_t time;
- }; /* 64 bytes (x86) */
- #ifndef __XEN__
- typedef struct vcpu_info vcpu_info_t;
-@@ -739,12 +766,17 @@
-     xen_ulong_t evtchn_mask[sizeof(xen_ulong_t) * 8];
-=20
-     /*
--     * Wallclock time: updated only by control software. Guests should base
--     * their gettimeofday() syscall on this wallclock-base value.
-+     * Wallclock time: updated by control software or RTC emulation.
-+     * Guests should base their gettimeofday() syscall on this
-+     * wallclock-base value.
-+     * The values of wc_sec and wc_nsec are offsets from the Unix epoch
-+     * adjusted by the domain's 'time offset' (in seconds) as set either
-+     * by XEN_DOMCTL_settimeoffset, or adjusted via a guest write to the
-+     * emulated RTC.
-      */
-     uint32_t wc_version;      /* Version counter: see vcpu_time_info_t. */
--    uint32_t wc_sec;          /* Secs  00:00:00 UTC, Jan 1, 1970.  */
--    uint32_t wc_nsec;         /* Nsecs 00:00:00 UTC, Jan 1, 1970.  */
-+    uint32_t wc_sec;
-+    uint32_t wc_nsec;
- #if !defined(__i386__)
-     uint32_t wc_sec_hi;
- # define xen_wc_sec_hi wc_sec_hi
-@@ -916,6 +948,11 @@
-             uint32_t gbl_caps;
-             /* Mode attributes (offset 0x0, VESA command 0x4f01). */
-             uint16_t mode_attrs;
-+            uint16_t pad;
-+#endif
-+#if __XEN_INTERFACE_VERSION__ >=3D 0x00040d00
-+            /* high 32 bits of lfb_base */
-+            uint32_t ext_lfb_base;
- #endif
-         } vesa_lfb;
-     } u;
-@@ -981,6 +1018,7 @@
-     XEN_GUEST_HANDLE_64(uint8) bitmap;
-     uint32_t nr_bits;
- };
-+typedef struct xenctl_bitmap xenctl_bitmap_t;
- #endif
-=20
- #endif /* defined(__XEN__) || defined(__XEN_TOOLS__) */
+One could argue "let's keep the NUL check here and remove it from
+grub_parse_xen_cmdline()", but that doesn't work either because we only
+get to control the contents of cmd_line if we boot in PVH mode. If
+instead we boot in PV mode, cmd_line is initialized by Xen itself. GRUB
+receives a pre-populated and ready-to-use start_info struct directly
+from the hypervisor in this scenario. Xen is supposed to ensure that
+start_info is always NUL-terminated, but if there's ever a bug in Xen
+that breaks that assumption, that could result in bad things happening,
+the same as if we didn't do the NUL check in grub_xen_setup_pvh(). Now
+of course there's nothing we can do about Xen possibly being buggy (if
+it gives us a GRUB_XEN_MAX_GUEST_CMDLINE-long buffer with no NUL
+terminator, too bad), but we can at least make sure that we're ready
+for that eventuality. That's why I like having both NUL checks - we're
+ready for if Xen does things wrong, and any future code that isn't
+ready for that eventuality will still work if things go wrong, at least
+in PVH mode.
 
---Sig_/1lxNzkPAP03diNimiSMZqWL
+(Arguably any new code that depends on cmd_line *should* check it for a
+NUL terminator. But I don't want to assume that all new code *will* do
+so.)
+
+> > +        {
+> > +          grub_strncpy ((char *)
+> > grub_xen_start_page_addr->cmd_line,
+> > +			(char *) pvh_start_info->cmdline_paddr,
+> > +			GRUB_XEN_MAX_GUEST_CMDLINE);
+> > +
+> > +          if
+> > (grub_xen_start_page_addr->cmd_line[GRUB_XEN_MAX_GUEST_CMDLINE - 1]
+> > !=3D '\0') =20
+>=20
+> If you convince me this code is still needed then I am afraid that
+> this is not what you meant here...
+
+grub_strncpy doesn't just NUL-terminate the command line, it also fills
+the entire remainder of the buffer with NUL characters. Therefore if
+grub_strncpy NUL-terminated the copied string, the last character of
+the buffer will always be NUL. This is a redundant check since the code
+above goes to great lengths to avoid ever putting anything
+non-NUL-terminated into the buffer, but I was under the impression you
+wanted the check added just in case. I'm happy to remove it if it's not
+desirable.
+
+> > +            {
+> > +              grub_error (GRUB_ERR_BUG,
+> > +			  "Xen command line is not
+> > NUL-terminated");
+> > +              grub_print_error ();
+> > +              grub_exit (); =20
+>=20
+> grub_fatal() and you are done...
+
+Will change.
+
+> > +            }
+> > +
+> > +          break;
+> > +        }
+> > +    }
+> >  }
+> >
+> >  grub_err_t
+> > diff --git a/grub-core/kern/xen/cmdline.c
+> > b/grub-core/kern/xen/cmdline.c new file mode 100644
+> > index 0000000..46a9998
+> > --- /dev/null
+> > +++ b/grub-core/kern/xen/cmdline.c
+> > @@ -0,0 +1,376 @@
+> > +/*
+> > + *  GRUB  --  GRand Unified Bootloader
+> > + *  Copyright (C) 2025  Free Software Foundation, Inc.
+> > + *
+> > + *  GRUB is free software: you can redistribute it and/or modify
+> > + *  it under the terms of the GNU General Public License as
+> > published by
+> > + *  the Free Software Foundation, either version 3 of the License,
+> > or
+> > + *  (at your option) any later version.
+> > + *
+> > + *  GRUB is distributed in the hope that it will be useful,
+> > + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> > + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> > + *  GNU General Public License for more details.
+> > + *
+> > + *  You should have received a copy of the GNU General Public
+> > License
+> > + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> > + */
+> > +
+> > +#include <grub/env.h>
+> > +#include <grub/misc.h>
+> > +#include <grub/mm.h>
+> > +#include <grub/xen.h>
+> > +
+> > +enum splitter_state
+> > +{
+> > +  SPLITTER_HIT_BACKSLASH =3D 0x1,
+> > +  SPLITTER_IN_SINGLE_QUOTES =3D 0x2,
+> > +  SPLITTER_IN_DOUBLE_QUOTES =3D 0x4,
+> > +};
+> > +typedef enum splitter_state splitter_state_t;
+> > +
+> > +/*
+> > + * The initial size of the current_word buffer. The buffer may be
+> > resized as
+> > + * needed.
+> > + */
+> > +#define PARSER_BASE_WORD_SIZE 32
+> > +
+> > +struct parser_state
+> > +{
+> > +  grub_size_t word_list_len; =20
+>=20
+> s/word_list_len/words_count/
+>=20
+> And I would put it behind word_list...
+
+Will change.
+
+> > +  char **word_list; =20
+>=20
+> s/word_list/words/
+
+Will change.
+
+> > +  grub_size_t current_word_len;
+> > +  grub_size_t current_word_pos;
+> > +  char *current_word;
+> > +};
+> > +typedef struct parser_state parser_state_t;
+> > +
+> > +static bool =20
+>=20
+> s/bool/grub_err_t/
+
+Will change.
+
+> > +append_char_to_word (parser_state_t *s, char c, bool allow_null)
+> > +{
+> > +  /*
+> > +   * We ban any chars that are not in the ASCII printable range. If
+> > +   * allow_null =3D=3D true, we make an exception for NUL. (This is
+> > needed so that
+> > +   * append_word_to_list can add a NUL terminator to the word).
+> > +   */
+> > +  if (grub_isprint (c) =3D=3D false && allow_null =3D=3D false) =20
+>=20
+> grub_isprint() et consortes return int instead of bool. So, it should
+> be "!grub_isprint(c)" here...
+
+Argh, right, because I can't assume that false =3D=3D 0 and true =3D=3D
+non-zero. Will fix.
+
+> > +    return false;
+> > +  else if (allow_null =3D=3D true && c !=3D '\0')
+> > +    return false;
+> > +
+> > +  if (s->current_word_pos =3D=3D s->current_word_len)
+> > +    {
+> > +      s->current_word =3D grub_realloc (s->current_word,
+> > s->current_word_len *=3D 2);
+> > +      if (s->current_word =3D=3D NULL)
+> > +        {
+> > +          s->current_word_len /=3D 2;
+> > +          return false;
+> > +        }
+> > +    }
+> > +
+> > +  s->current_word[s->current_word_pos++] =3D c;
+> > +  return true;
+> > +}
+> > +
+> > +static bool =20
+>=20
+> s/bool/grub_err_t/
+
+Will change.
+
+> > +append_word_to_list (parser_state_t *s)
+> > +{
+> > +  /* No-op on empty words. */
+> > +  if (s->current_word_pos =3D=3D 0)
+> > +    return true;
+> > +
+> > +  if (append_char_to_word (s, '\0', true) =3D=3D false)
+> > +    {
+> > +      grub_error (GRUB_ERR_BUG,
+> > +		  "couldn't append NUL terminator to word during
+> > Xen cmdline parsing");
+> > +      grub_print_error ();
+> > +      grub_exit (); =20
+>=20
+> grub_fatal()
+
+Will change.
+
+> > +    }
+> > +
+> > +  s->current_word_len =3D grub_strlen (s->current_word) + 1;
+> > +  s->current_word =3D grub_realloc (s->current_word,
+> > s->current_word_len);
+> > +  if (s->current_word =3D=3D NULL)
+> > +    return false; =20
+>=20
+> return grub_errno;
+
+Will change.
+
+> > +  s->word_list =3D grub_realloc (s->word_list, ++s->word_list_len *
+> > sizeof (char *));
+> > +  if (s->word_list =3D=3D NULL)
+> > +    return false; =20
+>=20
+> return grub_errno;
+>=20
+> ...
+>=20
+> I think many (related) functions in this code returning bool should
+> really return grub_err_t...
+
+That makes sense to me, will change where appropriate.
+
+> > +  s->word_list[s->word_list_len - 1] =3D s->current_word;
+> > +
+> > +  s->current_word_len =3D PARSER_BASE_WORD_SIZE;
+> > +  s->current_word_pos =3D 0;
+> > +  s->current_word =3D grub_malloc (s->current_word_len);
+> > +  if (s->current_word =3D=3D NULL)
+> > +    return false;
+> > +
+> > +  return true;
+> > +}
+> > +
+> > +static bool =20
+>=20
+> But this bool makes sense...
+
+OK.
+
+> > +is_key_safe (char *key, grub_size_t len)
+> > +{
+> > +  grub_size_t i;
+> > +
+> > +  for (i =3D 0; i < len; i++)
+> > +    {
+> > +      if (! (grub_isalpha (key[i]) || key[i] =3D=3D '_')) =20
+>=20
+> Please drop space after "!"...
+
+Will change.
+
+> > +        return false;
+> > +    } =20
+>=20
+> You can drop curly braces from here...
+
+Will change.
+
+(I initially kept this written the way it was though because the GNU
+coding standards seemed to indicate I should keep the braces. "When
+you have an if-else statement nested in another if statement, always
+put braces around the if-else." [1] This isn't a nested if, but it's an
+if within a for which is very similar.)
+
+Is there any recommended coding style documentation I should be looking
+at other than the GNU coding standards and the GRUB coding style
+guidelines? It seems I'm making an awful lot of style mistakes and
+would like to avoid that going forward.
+
+> > +
+> > +  return true;
+> > +}
+> > +
+> > +void
+> > +grub_parse_xen_cmdline (void)
+> > +{
+> > +  parser_state_t *s =3D NULL; =20
+>=20
+> parser_state_t ps =3D {0};
+>=20
+> ... and you do not need grub_malloc(s) and stuff any longer below...
+>=20
+> And I would put it next to splitter_state...
+
+Will change.
+
+> > +  const char *cmdline =3D (const char *)
+> > grub_xen_start_page_addr->cmd_line;
+> > +  grub_size_t cmdline_len;
+> > +  bool cmdline_valid =3D false;
+> > +  char **param_keys =3D NULL;
+> > +  char **param_vals =3D NULL;
+> > +  grub_size_t param_dict_len =3D 0;
+> > +  grub_size_t param_dict_pos =3D 0;
+> > +  splitter_state_t splitter_state =3D 0; =20
+>=20
+> You nicely define an enum and then assign plain number. Sigh...
+> I think you should define SPLITTER_NORMAL or something similar
+> as well...
+>
+> And s/splitter_state/ss/...
+
+Will implement both changes.
+
+> > +  char current_char =3D '\0';
+> > +  grub_size_t i =3D 0;
+> > +
+> > +  s =3D grub_malloc (sizeof (parser_state_t));
+> > +  if (s =3D=3D NULL)
+> > +    goto cleanup_final;
+> > +
+> > +  /*
+> > +   * The following algorithm is used to parse the Xen command line:
+> > +   *
+> > +   * - The command line is split into space-separated words.
+> > +   *   - Single and double quotes may be used to suppress the
+> > splitting
+> > +   *     behavior of spaces.
+> > +   *   - Double quotes are appended to the current word verbatim
+> > if they
+> > +   *     appear within a single-quoted string portion, and vice
+> > versa.
+> > +   *   - Backslashes may be used to cause the next character to be
+> > +   *     appended to the current word verbatim. This is only
+> > useful when
+> > +   *     used to escape quotes, spaces, and backslashes, but for
+> > simplicity
+> > +   *     we allow backslash-escaping anything.
+> > +   * - After splitting the command line into words, each word is
+> > checked to
+> > +   *   see if it contains an equals sign.
+> > +   *   - If it does, it is split on the equals sign into a
+> > key-value pair. The
+> > +   *     key is then treated as an variable name, and the value is
+> > treated as
+> > +   *     the variable's value.
+> > +   *   - If it does not, the entire word is treated as a variable
+> > name. The
+> > +   *     variable's value is implicitly considered to be `1`.
+> > +   * - All variables detected on the command line are checked to
+> > see if their
+> > +   *   names begin with the string `xen_grub_env_`. Variables that
+> > do not pass
+> > +   *   this check are discarded, variables that do pass this check
+> > are
+> > +   *   exported so they are available to the GRUB configuration.
+> > +   */
+> > +
+> > +  s->current_word_len =3D PARSER_BASE_WORD_SIZE;
+> > +  s->current_word =3D grub_malloc (s->current_word_len);
+> > +  if (s->current_word =3D=3D NULL)
+> > +    goto cleanup_main;
+> > +
+> > +  for (i =3D 0; i < GRUB_XEN_MAX_GUEST_CMDLINE; i++)
+> > +    {
+> > +      if (cmdline[i] =3D=3D '\0')
+> > +        {
+> > +          cmdline_valid =3D true;
+> > +          break;
+> > +        }
+> > +    }
+> > +
+> > +  if (cmdline_valid =3D=3D false)
+> > +    {
+> > +      grub_error (GRUB_ERR_BAD_ARGUMENT,
+> > +		  "command line from Xen is not NUL-terminated");
+> > +      grub_print_error (); =20
+>=20
+> grub_fatal()?
+
+That would probably be a bad idea here. We use (or, at least, will use)
+grub_fatal() in grub_xen_setup_pvh() because if grub_strncpy() doesn't
+NUL-terminate the string it copies, it indicates a bug in GRUB (either
+in grub_strncpy, or more likely in the nearby NUL-checking code). On
+the other hand, cmdline_valid may equal false if we boot in PV mode and
+Xen incorrectly hands us a non-NUL-terminated string. That's bad and
+prevents us from parsing the command line safely, but I'd argue it
+shouldn't entirely block boot. (Then again, maybe if it does block
+boot, that will make this kind of theoretical Xen bug be much more
+noticeable and help it get fixed quicker. If you'd prefer that we bail
+out entirely here, I'm happy to change it.)
+
+> > +      goto cleanup_main;
+> > +    }
+> > +
+> > +  cmdline_len =3D grub_strlen (cmdline);
+> > +  for (i =3D 0; i < cmdline_len; i++)
+> > +    {
+> > +      current_char =3D cmdline[i];
+> > +
+> > +      /*
+> > +       * If the previous character was a backslash, append the
+> > current
+> > +       * character to the word verbatim
+> > +       */
+> > +      if (splitter_state & SPLITTER_HIT_BACKSLASH)
+> > +        {
+> > +          splitter_state &=3D ~SPLITTER_HIT_BACKSLASH;
+> > +          if (append_char_to_word (s, current_char, false) =3D=3D
+> > false)
+> > +            goto cleanup_main;
+> > +          continue;
+> > +        }
+> > +
+> > +      switch (current_char)
+> > +        {
+> > +        case '\\':
+> > +          /* Backslashes escape arbitrary characters. */
+> > +          splitter_state |=3D SPLITTER_HIT_BACKSLASH;
+> > +          continue;
+> > +
+> > +        case '\'':
+> > +          /*
+> > +           * Single quotes suppress word splitting and double
+> > quoting until
+> > +           * the next single quote is encountered.
+> > +           */
+> > +          if (splitter_state & SPLITTER_IN_DOUBLE_QUOTES)
+> > +            {
+> > +              if (append_char_to_word (s, current_char, false) =3D=3D
+> > false)
+> > +                goto cleanup_main;
+> > +              continue;
+> > +            }
+> > +
+> > +          splitter_state ^=3D SPLITTER_IN_SINGLE_QUOTES;
+> > +          continue;
+> > +
+> > +        case '"':
+> > +          /*
+> > +           * Double quotes suppress word splitting and single
+> > quoting until
+> > +           * the next double quote is encountered.
+> > +           */
+> > +          if (splitter_state & SPLITTER_IN_SINGLE_QUOTES)
+> > +            {
+> > +              if (append_char_to_word (s, current_char, false) =3D=3D
+> > false)
+> > +                goto cleanup_main;
+> > +              continue;
+> > +            }
+> > +
+> > +          splitter_state ^=3D SPLITTER_IN_DOUBLE_QUOTES;
+> > +          continue;
+> > +
+> > +        case ' ':
+> > +          /* Spaces separate words in the command line from each
+> > other. */
+> > +          if (splitter_state & SPLITTER_IN_SINGLE_QUOTES ||
+> > +              splitter_state & SPLITTER_IN_DOUBLE_QUOTES)
+> > +            {
+> > +              if (append_char_to_word (s, current_char, false) =3D=3D
+> > false)
+> > +                goto cleanup_main;
+> > +              continue;
+> > +            }
+> > +
+> > +          if (append_word_to_list (s) =3D=3D false)
+> > +            goto cleanup_main; =20
+>=20
+> I think this is not fully correct. You should not run
+> append_word_to_list() until the closing quote. So, here you should
+> have "else" for the first "if", i.e., "if (splitter_state & ..." and
+> call append_word_to_list() for closing \" and \' above.
+
+What closing quote? If we're in quotes, the `if (splitter_state &...`
+block will run. That block runs `continue`, restarting the loop before
+we get to the `append_word_to_list (s)` call. If we hit a closing
+quote, either the `case '\''` or the `case '"'` block will be
+triggered, changing the splitter's state so that it knows it's no
+longer within a quote block, and then the next space (or the end of the
+string) will cause `append_word_to_list()` to be called, adding the
+quoted word to the list. Even if this `continue` changes to a `break`
+like suggested below, the logic and control flow will remain the same.
+
+Calling `append_word_to_list()` for closing quotes would break the
+splitter. I'm trying to implement splitting behavior similar to Bash or
+GRUB's configuration language, both of which parse
+`xen_grub_env_var=3D"abc def"ghi` into the variable `xen_grub_env_var`
+with the value `abc defghi`. If we split on closing quotes too, the
+input above will be parsed into two words, `xen_grub_env_var=3Dabc def`
+and an extra word `ghi`, resulting in the environment variable
+`xen_grub_env_var` being set to `abc def` and the `ghi` being lost
+entirely. One could argue that this is reasonable behavior, but it
+isn't consistent with the other splitting behavior in GRUB.
+
+> > +          continue;
+> > +        }
+> > +
+> > +      if (append_char_to_word (s, current_char, false) =3D=3D false)
+> > +        goto cleanup_main; =20
+>=20
+> This should be part of "default:" for the switch above... Even if it
+> works now...
+>=20
+> Then many "continue" should be converted to more natural "break"...
+
+Good point, will change.
+
+> > +    }
+> > +
+> > +  if (append_word_to_list (s) =3D=3D false)
+> > +    goto cleanup_main;
+> > +
+> > +  param_keys =3D grub_malloc (s->word_list_len * sizeof (char *));
+> > +  if (param_keys =3D=3D NULL)
+> > +    goto cleanup_main;
+> > +  param_vals =3D grub_malloc (s->word_list_len * sizeof (char *));
+> > +  if (param_vals =3D=3D NULL)
+> > +    goto cleanup_main;
+> > +
+> > +  for (i =3D 0; i < s->word_list_len; i++)
+> > +    {
+> > +      char *current_word_eq_ptr; =20
+>=20
+> s/current_word_eq_ptr/eq_pos/
+
+Will change.
+
+> > +      s->current_word =3D s->word_list[i];
+> > +      s->current_word_len =3D grub_strlen (s->current_word) + 1;
+> > +      current_word_eq_ptr =3D grub_strchr (s->current_word, '=3D');
+> > +
+> > +      if (current_word_eq_ptr !=3D NULL)
+> > +        {
+> > +          /*
+> > +           * Both pre_eq_len and post_eq_len represent substring
+> > lengths
+> > +           * without a NUL terminator.
+> > +           */
+> > +          grub_size_t pre_eq_len =3D (grub_size_t)
+> > (current_word_eq_ptr - s->current_word);
+> > +          /*
+> > +           * s->current_word_len includes the NUL terminator, so
+> > we subtract
+> > +           * one to get rid of the terminator, and one more to get
+> > rid of the
+> > +           * equals sign.
+> > +           */
+> > +          grub_size_t post_eq_len =3D (s->current_word_len - 2) -
+> > pre_eq_len; +
+> > +          if (is_key_safe (s->current_word, pre_eq_len) =3D=3D true)
+> > +            {
+> > +              param_dict_pos =3D param_dict_len++;
+> > +              param_keys[param_dict_pos] =3D grub_malloc (pre_eq_len
+> > + 1);
+> > +              if (param_keys =3D=3D NULL)
+> > +                goto cleanup_main;
+> > +              param_vals[param_dict_pos] =3D grub_malloc
+> > (post_eq_len + 1);
+> > +              if (param_vals =3D=3D NULL)
+> > +                goto cleanup_main;
+> > +
+> > +              grub_strncpy (param_keys[param_dict_pos],
+> > s->current_word, pre_eq_len);
+> > +              grub_strncpy (param_vals[param_dict_pos],
+> > +			    s->current_word + pre_eq_len + 1,
+> > post_eq_len);
+> > +              param_keys[param_dict_pos][pre_eq_len] =3D '\0';
+> > +              param_vals[param_dict_pos][post_eq_len] =3D '\0';
+> > +            }
+> > +        }
+> > +      else =20
+>=20
+> else if (is_key_safe (s->current_word, s->current_word_len - 1) =3D=3D
+> true)
+>=20
+> ... and you can drop an extra indention...
+
+Will change.
+
+> > +        {
+> > +          if (is_key_safe (s->current_word, s->current_word_len -
+> > 1) =3D=3D true)
+> > +            {
+> > +              param_dict_pos =3D param_dict_len++;
+> > +              param_keys[param_dict_pos] =3D grub_malloc
+> > (s->current_word_len);
+> > +              if (param_keys =3D=3D NULL)
+> > +                goto cleanup_main;
+> > +              param_vals[param_dict_pos] =3D grub_malloc (2);
+> > +              if (param_vals =3D=3D NULL)
+> > +                goto cleanup_main;
+> > +
+> > +              grub_strncpy (param_keys[param_dict_pos],
+> > s->current_word,
+> > +			    s->current_word_len);
+> > +              if (param_keys[param_dict_pos][s->current_word_len -
+> > 1] !=3D '\0' )
+> > +                {
+> > +                  grub_error (GRUB_ERR_BUG,
+> > +			      "NUL terminator missing from key
+> > during Xen cmdline parsing");
+> > +                  grub_print_error ();
+> > +                  grub_exit (); =20
+>=20
+> grub_fatal()
+
+Will change.
+
+> > +                }
+> > +              grub_strcpy (param_vals[param_dict_pos], "1");
+> > +            }
+> > +        }
+> > +    } =20
+>=20
+> Daniel
+
+
+--Sig_/O1TCkgKcxfVydyGr9aCjczS
 Content-Type: application/pgp-signature
 Content-Description: OpenPGP digital signature
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEudh48PFXwyPDa0wGpwkWDXPHkQkFAmibwgoACgkQpwkWDXPH
-kQm28g//ZYTVEE2onuNc0n7IFri921DYiu1KvDp95V1ozPrRWYtqSEZA8eEt9pF+
-U75OrLeDfzndBDnrLksA8Jxri6BkA2a9Me9CHmQqDLZPI/ZZ0b0xD5Hr1J1H3aJZ
-9XPmB063xAS2qLlqqCNOLg7V6JlLTBpSNi0JBt3sRyLMIOAwUO1xOnj3kgW3HLfk
-wvEwtI8pQ3IlfeBdZOrsMvg6zk41IHB7VPGRZ5BpeLqpMjbXH5ID6QragRRAHJzS
-x94Hkk1ctEh48ntFVPjx1ZIMqIhKX1vS0BV/QC0J0y7c/APZrLMFv0vwnRF9ILw5
-l77ixlmKEcfqd/EtXOi8Oxqv3j32TdXlL5c6Lq7Y+o1Sa0KBSiPE9RaUv9ApQfGT
-noYMUwl14LbzY3K9eWs9atIIlkDqJodNQkEbNH9oqn5HqDOcrjXg0lLvmmILc17Z
-NvAXIqTN5dTVDvqQHddgiQVSYMOCywff3AdcJmKmFKG2dtDq38duY8uUOvGtfo1P
-k+XaXgP+8HB4iD1MrceEkKNugQ06N0AQRiqqnjiV2CpTKOtdc+P3pdYscEQiV5pG
-sR5VNiyXYZ1pIwM/r43eMiP8knk9dAXcI3sHGPD1EwgHRj4iO0dJtNYFIZumG1A9
-BgkrDvapsWapNeaQZz7lw+HuwMqeayLFbZKmO9uAtyjgs4kaO+8=
-=PLOr
+iQIzBAEBCgAdFiEEudh48PFXwyPDa0wGpwkWDXPHkQkFAmib1GMACgkQpwkWDXPH
+kQm29g//S7vy2qb4XH01+ToWOK32ryRz1AKBbNtS3e3s5ONZ9XaGApCv1MrN1Z8h
+xW2VBZmWqzcKa9aHnR6rWdUtmVFU07dY4EtnOjXMr6ndO4qKidmJkqKTDLGII3t3
+vFv9nP+aJD6o9GPlnWgiPCs/CwoTj76ERGRE2x2R3+YfB/gvCXOgcmZgKQBHWcuU
+c0zOpPifGTXXeqAtGLVzMxsnIURspSPJAqCakQjYu6pANL7+u2xjM3winUnCdo8O
+HtxGD+D9fEAf8yWBVAxaeqjGupKScaBcz1KGUCLZ4XSCXuQnYEYF3kjPAFqB0usX
+IoGxq+r+LbXOpOr+8Hw/w3n+boEejr9CDUxwNEMW/JdukmP6cdjJ2cmOjsdGRNNQ
+HKe138GDTRVBZMlAytSZNQrBJdIPSc8eKlrl9vYKCl5FZRwiLtcpM9swz6dBe+JO
+cH0pOBB0qxZZjjyruC3PcXlVxJ+bY7vrsCMq+is18Ll0ODbknIXFrAlIM3mvgB9C
+amwqLneFn2080Sh9H+0jPKfwxRz/ZR5+7fq8v4R9uwZGa/x8oYenM8rPpB7pFHwh
+80TWpKgU/6HFpmrmZTziDaNZPhwGA6tpRHR4BWTX59XM/YNF6Lx+BI8CMDwRfqny
+py3wkRUDryQ4wwDHNgn69x6JCEzWY1SmhJtaUSVWykmx4OeIQgk=
+=YLr2
 -----END PGP SIGNATURE-----
 
---Sig_/1lxNzkPAP03diNimiSMZqWL--
+--Sig_/O1TCkgKcxfVydyGr9aCjczS--
 
 
---===============4951045290712788186==
+--===============1149447730198316597==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -448,5 +919,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============4951045290712788186==--
+--===============1149447730198316597==--
 
