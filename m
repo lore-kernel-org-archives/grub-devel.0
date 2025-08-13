@@ -4,86 +4,50 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1AF44CA0EDC
-	for <grub-devel@archiver.kernel.org>; Tue, 12 Aug 2025 23:56:50 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 3CDA9CA0EE0
+	for <grub-devel@archiver.kernel.org>; Wed, 13 Aug 2025 14:28:23 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1ulyqC-0001Sc-8W; Tue, 12 Aug 2025 19:55:40 -0400
+	id 1umCRp-0000zQ-AT; Wed, 13 Aug 2025 10:27:25 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <arraybolt3@gmail.com>)
- id 1ulyq8-0001RO-3b
- for grub-devel@gnu.org; Tue, 12 Aug 2025 19:55:37 -0400
-Received: from mail-io1-xd29.google.com ([2607:f8b0:4864:20::d29])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <arraybolt3@gmail.com>)
- id 1ulyq2-0001Bp-SM
- for grub-devel@gnu.org; Tue, 12 Aug 2025 19:55:35 -0400
-Received: by mail-io1-xd29.google.com with SMTP id
- ca18e2360f4ac-883fbc64c0dso6624339f.2
- for <grub-devel@gnu.org>; Tue, 12 Aug 2025 16:55:27 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1755042926; x=1755647726; darn=gnu.org;
- h=mime-version:references:in-reply-to:message-id:subject:cc:to:from
- :date:from:to:cc:subject:date:message-id:reply-to;
- bh=YXURDCpMiOO+jor7T/WeBisWPvciEyiRAMek2W20Uw8=;
- b=UrMrc+Xy4v0AjiTKi4XIq52g/xyZ5rJFvcUMY7uwx4y7ttYPBSmAVcUjGAAE+HtkfW
- 1BNuRokIWjOj+CrhFYlh+SwggUlC7J7660H+VF8u7jZGnXRpTh6suQOdUghQpz1o0Oni
- kIfA7J4g34rWXbX019MdlpSpy+lwv6lUwLXky22yNgv9Rj+snPlunCXCDJZ/IRYkSNz/
- kQJvqQUppQhJ1abSp48itrdzdi+1WaCkF694Ov5BpP2dhZmDmiFTMWqt4mj3eXt7RkyV
- y+6gsNZ3BJk+8NJvTRWKDkrhIx6bfA5q+iZswlYs3JZBaC7XtOpNCL/mHpzxSOskC8MZ
- 08IA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1755042926; x=1755647726;
- h=mime-version:references:in-reply-to:message-id:subject:cc:to:from
- :date:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=YXURDCpMiOO+jor7T/WeBisWPvciEyiRAMek2W20Uw8=;
- b=rPYCYyFjBKpZ2o9NzkJHXcSkMSsLIPm3NM3yIy98/zmI71LRs59bGSdjMNmwG3BA68
- 2RFwMh2eDu/QH50DMIDA/yFoHI8KRKWUfu5esvRf1/0zZpEtEtIvSu+8IEv+jHY/DXY3
- iWcnNGv+nY+WLfIaJNLPX45DmvIxkTF03KLvefw9Lr956uUf4yi/16hsov3dKkohsjOb
- qtC3OBEXkursbxzAExwMQx9Vkva7oaz8u0xE035ukdeBNYs6jvdj/zbco8TDzeN/BKzi
- S6CGUQ3bam9GWDBWEDN3TzBehsl9chs/3gyAMwXZPwjufp2MXJcxOB0iqgiugrUMJMmC
- sewg==
-X-Gm-Message-State: AOJu0YzcPcbY0/MqBFk0T0cxntIjge6sLO48FwOdrTEXvmmbgGYl+lUu
- ftKB20Z5S33WWfTOdxh9RAI/xpmy2mvw9ymB4jo+7MJ9K7TOMMdI5blO
-X-Gm-Gg: ASbGncsjmbUf4SKmamAd69+NuC7ltmYbCAoyXbTbyRltlY3vJzX1pb3oRqxYoDKgPwu
- BL3Td62K1swbnZt16VCpDyQIQQhonTkmZkp0lAxiYCmoph5q+W+/IBsgxD5z5WECq+ti+mRU3Ja
- Ez7LWmXmPq/c7DQpn/35jrW/zhYHmZFR9sygKcW3KSlKKVpmupkpunwLtGZyOMf2ViI07jdvqxE
- jnQo6dvEgzjJQcQVripicUF8I7iY8/cvGAc+U7bDeyB/1wfY8jFSK+n2Z+wumCvEvtl3KiQo3T2
- 6OZFWEGu7TDiF97GT1aBQKeg+sU5dSIzuizHlH1LdVmSiNKb17TRCmHVR503nNmZnZvvzvhY/xz
- GV7WZ29LhebSErJuvYaYddv/9r5kPDA==
-X-Google-Smtp-Source: AGHT+IFTY7zloIvcrQ/Kthe+snTYunJfEuq7LJtQLmEy/vTgkn9X3Qq3t7rfcdzhTjrQrs0z+pSCfQ==
-X-Received: by 2002:a05:6e02:3a04:b0:3dd:ce1c:f1bc with SMTP id
- e9e14a558f8ab-3e5674d6cefmr5492885ab.7.1755042925408; 
- Tue, 12 Aug 2025 16:55:25 -0700 (PDT)
-Received: from kf-m2g5 ([2607:fb91:1183:972:c716:b21c:e9a1:44a4])
- by smtp.gmail.com with ESMTPSA id
- 8926c6da1cb9f-50ae9bcf596sm3523959173.60.2025.08.12.16.55.23
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 12 Aug 2025 16:55:24 -0700 (PDT)
-Date: Tue, 12 Aug 2025 18:55:15 -0500
-From: Aaron Rainbolt <arraybolt3@gmail.com>
-To: Daniel Kiper <dkiper@net-space.pl>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1umCRo-0000zF-9N
+ for grub-devel@gnu.org; Wed, 13 Aug 2025 10:27:24 -0400
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1umCRi-0005sy-Vo
+ for grub-devel@gnu.org; Wed, 13 Aug 2025 10:27:24 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:46210 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2272809AblHMO1O (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 13 Aug 2025 16:27:14 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 13 Aug 2025 16:27:11 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Aaron Rainbolt <arraybolt3@gmail.com>
 Cc: grub-devel@gnu.org, xen-devel@lists.xenproject.org
 Subject: Re: [PATCH v4 2/2] kern/xen: Add Xen command line parsing
-Message-ID: <20250812185515.436a33da@kf-m2g5>
-In-Reply-To: <20250812170211.q7ezlveygfsdkz34@tomti.i.net-space.pl>
+Message-ID: <20250813142711.l4jxlgjk426ansab@tomti.i.net-space.pl>
 References: <20250804234816.3d14f53f@kf-m2g5> <20250804234911.3cc3997c@kf-m2g5>
  <20250804235009.30e39bd9@kf-m2g5>
  <20250812170211.q7ezlveygfsdkz34@tomti.i.net-space.pl>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.41; x86_64-pc-linux-gnu)
+ <20250812185515.436a33da@kf-m2g5>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::d29;
- envelope-from=arraybolt3@gmail.com; helo=mail-io1-xd29.google.com
-X-Spam_score_int: -17
-X-Spam_score: -1.8
+Content-Disposition: inline
+In-Reply-To: <20250812185515.436a33da@kf-m2g5>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
+ RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -97,827 +61,231 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============1149447730198316597=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============1149447730198316597==
-Content-Type: multipart/signed; boundary="Sig_/O1TCkgKcxfVydyGr9aCjczS";
- protocol="application/pgp-signature"; micalg=pgp-sha512
-
---Sig_/O1TCkgKcxfVydyGr9aCjczS
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
-
-On Tue, 12 Aug 2025 19:02:11 +0200
-Daniel Kiper <dkiper@net-space.pl> wrote:
-
-> On Mon, Aug 04, 2025 at 11:50:09PM -0500, Aaron Rainbolt wrote:
-> > Xen traditionally allows customizing guest behavior by passing
-> > arguments to the VM kernel via the kernel command line. This is no
-> > longer possible when using GRUB with Xen, as the kernel command
-> > line is decided by the GRUB configuration file within the guest,
-> > not data passed to the guest by Xen.
-> >
-> > To work around this limitation, enable GRUB to parse a command line
-> > passed to it by Xen, and expose data from the command line to the
-> > GRUB configuration as environment variables. These variables can be
-> > used in the GRUB configuration for any desired purpose, such as
-> > extending the kernel command line passed to the guest. The command
-> > line format is inspired by the Linux kernel's command line format.
-> >
-> > To reduce the risk of misuse, abuse, or accidents in production, the
-> > command line will only be parsed if it consists entirely of 7-bit
-> > ASCII characters, only alphabetical characters and underscores are
-> > permitted in variable names, and all variable names must start with
-> > the string "xen_grub_env_". This also allows room for expanding the
-> > command line arguments accepted by GRUB in the future, should other
-> > arguments end up becoming desirable in the future.
-> >
-> > Signed-off-by: Aaron Rainbolt <arraybolt3@gmail.com>
-> > ---
-> >  docs/grub.texi                |  51 +++++
-> >  grub-core/Makefile.core.def   |   2 +
-> >  grub-core/kern/i386/xen/pvh.c |  23 +++
-> >  grub-core/kern/xen/cmdline.c  | 376
-> > ++++++++++++++++++++++++++++++++++ grub-core/kern/xen/init.c     |
-> >  2 + include/grub/xen.h            |   2 +
-> >  6 files changed, 456 insertions(+)
-> >  create mode 100644 grub-core/kern/xen/cmdline.c
-> >
-> > diff --git a/docs/grub.texi b/docs/grub.texi
-> > index 34b3484..b58cf98 100644
-> > --- a/docs/grub.texi
-> > +++ b/docs/grub.texi
-> > @@ -3271,6 +3271,7 @@ GRUB.  Others may be used freely in GRUB
-> > configuration files. @menu
-> >  * Special environment variables::
-> >  * Environment block::
-> > +* Passing environment variables through Xen::
-> >  @end menu
-> >
-> >
-> > @@ -3871,6 +3872,56 @@ using BIOS or EFI functions (no ATA, USB or
-> > IEEE1275). @command{grub-mkconfig} uses this facility to implement
-> >  @samp{GRUB_SAVEDEFAULT} (@pxref{Simple configuration}).
-> >
-> > +@node Passing environment variables through Xen
-> > +@section Passing environment variables through Xen
-> > +
-> > +If you are using a GRUB image as the kernel for a PV or PVH Xen
-> > virtual +machine, you can pass environment variables from Xen's
-> > dom0 to the VM through +the Xen-provided kernel command line. When
-> > combined with a properly configured +guest, this can be used to
-> > customize the guest's behavior on bootup via the +VM's Xen
-> > configuration file. +
-> > +GRUB will parse the kernel command line passed to it by Xen during
-> > bootup. +The command line will be split into space-delimited words.
-> > Single and +double quotes may be used to quote words or portions of
-> > words that contain +spaces. Single quotes will be considered part
-> > of a word if inside double +quotes, and vice versa. Arbitrary
-> > characters may be backslash-escaped to make +them a literal
-> > component of a word rather than being parsed as quotes or word
-> > +separators. The command line must consist entirely of printable
-> > 7-bit ASCII +characters and spaces. If a non-printing ASCII
-> > character is found anywhere in +the command line, the entire
-> > command line will be ignored by GRUB. + +Each word should be a
-> > variable assignment in the format ``variable'' or
-> > +``variable=3Dvalue''. Variable names must contain only the
-> > characters A-Z, a-z, +and underscore (``_''). Variable names must
-> > begin with the string +``xen_grub_env_''. Variable values can
-> > contain arbitrary printable 7-bit +ASCII characters and space. If
-> > any variable contains an illegal name, that +variable will be
-> > ignored. + +If a variable name and value are both specified, the
-> > variable will be set to +the specified value. If only a variable
-> > name is specified, the variable's +value will be set to ``1''.
-> > +
-> > +The following is a simple example of how to use this functionality
-> > to append +arbitrary variables to a guest's kernel command line:
-> > +
-> > +@example
-> > +# In the Xen configuration file for the guest
-> > +name =3D "linux_vm"
-> > +type =3D "pvh"
-> > +kernel =3D "/path/to/grub-i386-xen_pvh.bin"
-> > +extra =3D "xen_grub_env_linux_append=3D'loglevel=3D3'"
-> > +memory =3D 1024
-> > +disk =3D [ "file:/srv/vms/linux_vm.img,sda,w" ]
-> > +
-> > +# In the guest's GRUB configuration file
-> > +menuentry "Linux VM with dom0-specified kernel parameters" @{
-> > +    search --set=3Droot --label linux_vm --hint hd0,msdos1
-> > +    linux /boot/vmlinuz root=3DLABEL=3Dlinux_vm
-> > $@{xen_grub_env_linux_append@}
-> > +    initrd /boot/initrd.img
-> > +@}
-> > +@end example
-> > +
-> >  @node Modules
-> >  @chapter Modules
-> >
-> > diff --git a/grub-core/Makefile.core.def
-> > b/grub-core/Makefile.core.def index b3f7119..df0f266 100644
-> > --- a/grub-core/Makefile.core.def
-> > +++ b/grub-core/Makefile.core.def
-> > @@ -248,6 +248,7 @@ kernel =3D {
-> >    xen =3D term/xen/console.c;
-> >    xen =3D disk/xen/xendisk.c;
-> >    xen =3D commands/boot.c;
-> > +  xen =3D kern/xen/cmdline.c;
-> >
-> >    i386_xen_pvh =3D commands/boot.c;
-> >    i386_xen_pvh =3D disk/xen/xendisk.c;
-> > @@ -255,6 +256,7 @@ kernel =3D {
-> >    i386_xen_pvh =3D kern/i386/xen/tsc.c;
-> >    i386_xen_pvh =3D kern/i386/xen/pvh.c;
-> >    i386_xen_pvh =3D kern/xen/init.c;
-> > +  i386_xen_pvh =3D kern/xen/cmdline.c;
-> >    i386_xen_pvh =3D term/xen/console.c;
-> >
-> >    ia64_efi =3D kern/ia64/efi/startup.S;
-> > diff --git a/grub-core/kern/i386/xen/pvh.c
-> > b/grub-core/kern/i386/xen/pvh.c index 91fbca8..a8988d2 100644
-> > --- a/grub-core/kern/i386/xen/pvh.c
-> > +++ b/grub-core/kern/i386/xen/pvh.c
-> > @@ -321,6 +321,8 @@ void
-> >  grub_xen_setup_pvh (void)
-> >  {
-> >    grub_addr_t par;
-> > +  const char *xen_cmdline;
-> > +  int i;
-> >
-> >    grub_xen_cpuid_base ();
-> >    grub_xen_setup_hypercall_page ();
-> > @@ -352,6 +354,27 @@ grub_xen_setup_pvh (void)
-> >    grub_xen_mm_init_regions ();
-> >
-> >    grub_rsdp_addr =3D pvh_start_info->rsdp_paddr;
-> > +
-> > +  xen_cmdline =3D (const char *) pvh_start_info->cmdline_paddr;
-> > +  for (i =3D 0; i < GRUB_XEN_MAX_GUEST_CMDLINE; i++)
-> > +    {
-> > +      if (xen_cmdline[i] =3D=3D '\0') =20
->=20
-> This code still does not make a lot of sense for me. You have NUL
-> check in grub_parse_xen_cmdline(). So, you duplicate the check here...
->=20
-> I would just fire grub_strncpy() here and forget...
-
-I guess it depends on how you view grub_xen_start_page_addr->cmd_line's
-semantics. In my mind, cmd_line is a NUL-terminated string, always. If
-you boot in PV mode, Xen ensures it's a NUL-terminated string, so it's
-reasonable for code in GRUB to assume it will be one. If you boot in
-PVH mode, it starts out initialized to all zeros which is technically a
-NUL-terminated string, and the code that exists here ensures that if we
-copy the kernel command line to cmd_line, it will still be a
-NUL-terminated string. If we use a "bare" grub_strncpy() here, then if
-someone passes a kernel command line larger than
-GRUB_XEN_MAX_GUEST_CMDLINE - 1, cmd_line will end up not being
-NUL-terminated anymore, and any code added to GRUB in the future that
-assumes it is a NUL-terminated string may buffer overflow.
-
-One could argue "let's keep the NUL check here and remove it from
-grub_parse_xen_cmdline()", but that doesn't work either because we only
-get to control the contents of cmd_line if we boot in PVH mode. If
-instead we boot in PV mode, cmd_line is initialized by Xen itself. GRUB
-receives a pre-populated and ready-to-use start_info struct directly
-from the hypervisor in this scenario. Xen is supposed to ensure that
-start_info is always NUL-terminated, but if there's ever a bug in Xen
-that breaks that assumption, that could result in bad things happening,
-the same as if we didn't do the NUL check in grub_xen_setup_pvh(). Now
-of course there's nothing we can do about Xen possibly being buggy (if
-it gives us a GRUB_XEN_MAX_GUEST_CMDLINE-long buffer with no NUL
-terminator, too bad), but we can at least make sure that we're ready
-for that eventuality. That's why I like having both NUL checks - we're
-ready for if Xen does things wrong, and any future code that isn't
-ready for that eventuality will still work if things go wrong, at least
-in PVH mode.
-
-(Arguably any new code that depends on cmd_line *should* check it for a
-NUL terminator. But I don't want to assume that all new code *will* do
-so.)
-
-> > +        {
-> > +          grub_strncpy ((char *)
-> > grub_xen_start_page_addr->cmd_line,
-> > +			(char *) pvh_start_info->cmdline_paddr,
-> > +			GRUB_XEN_MAX_GUEST_CMDLINE);
-> > +
-> > +          if
-> > (grub_xen_start_page_addr->cmd_line[GRUB_XEN_MAX_GUEST_CMDLINE - 1]
-> > !=3D '\0') =20
->=20
-> If you convince me this code is still needed then I am afraid that
-> this is not what you meant here...
-
-grub_strncpy doesn't just NUL-terminate the command line, it also fills
-the entire remainder of the buffer with NUL characters. Therefore if
-grub_strncpy NUL-terminated the copied string, the last character of
-the buffer will always be NUL. This is a redundant check since the code
-above goes to great lengths to avoid ever putting anything
-non-NUL-terminated into the buffer, but I was under the impression you
-wanted the check added just in case. I'm happy to remove it if it's not
-desirable.
-
-> > +            {
-> > +              grub_error (GRUB_ERR_BUG,
-> > +			  "Xen command line is not
-> > NUL-terminated");
-> > +              grub_print_error ();
-> > +              grub_exit (); =20
->=20
-> grub_fatal() and you are done...
-
-Will change.
-
-> > +            }
-> > +
-> > +          break;
-> > +        }
-> > +    }
-> >  }
-> >
-> >  grub_err_t
-> > diff --git a/grub-core/kern/xen/cmdline.c
-> > b/grub-core/kern/xen/cmdline.c new file mode 100644
-> > index 0000000..46a9998
-> > --- /dev/null
-> > +++ b/grub-core/kern/xen/cmdline.c
-> > @@ -0,0 +1,376 @@
-> > +/*
-> > + *  GRUB  --  GRand Unified Bootloader
-> > + *  Copyright (C) 2025  Free Software Foundation, Inc.
-> > + *
-> > + *  GRUB is free software: you can redistribute it and/or modify
-> > + *  it under the terms of the GNU General Public License as
-> > published by
-> > + *  the Free Software Foundation, either version 3 of the License,
-> > or
-> > + *  (at your option) any later version.
-> > + *
-> > + *  GRUB is distributed in the hope that it will be useful,
-> > + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> > + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> > + *  GNU General Public License for more details.
-> > + *
-> > + *  You should have received a copy of the GNU General Public
-> > License
-> > + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> > + */
-> > +
-> > +#include <grub/env.h>
-> > +#include <grub/misc.h>
-> > +#include <grub/mm.h>
-> > +#include <grub/xen.h>
-> > +
-> > +enum splitter_state
-> > +{
-> > +  SPLITTER_HIT_BACKSLASH =3D 0x1,
-> > +  SPLITTER_IN_SINGLE_QUOTES =3D 0x2,
-> > +  SPLITTER_IN_DOUBLE_QUOTES =3D 0x4,
-> > +};
-> > +typedef enum splitter_state splitter_state_t;
-> > +
-> > +/*
-> > + * The initial size of the current_word buffer. The buffer may be
-> > resized as
-> > + * needed.
-> > + */
-> > +#define PARSER_BASE_WORD_SIZE 32
-> > +
-> > +struct parser_state
-> > +{
-> > +  grub_size_t word_list_len; =20
->=20
-> s/word_list_len/words_count/
->=20
-> And I would put it behind word_list...
-
-Will change.
-
-> > +  char **word_list; =20
->=20
-> s/word_list/words/
-
-Will change.
-
-> > +  grub_size_t current_word_len;
-> > +  grub_size_t current_word_pos;
-> > +  char *current_word;
-> > +};
-> > +typedef struct parser_state parser_state_t;
-> > +
-> > +static bool =20
->=20
-> s/bool/grub_err_t/
-
-Will change.
-
-> > +append_char_to_word (parser_state_t *s, char c, bool allow_null)
-> > +{
-> > +  /*
-> > +   * We ban any chars that are not in the ASCII printable range. If
-> > +   * allow_null =3D=3D true, we make an exception for NUL. (This is
-> > needed so that
-> > +   * append_word_to_list can add a NUL terminator to the word).
-> > +   */
-> > +  if (grub_isprint (c) =3D=3D false && allow_null =3D=3D false) =20
->=20
-> grub_isprint() et consortes return int instead of bool. So, it should
-> be "!grub_isprint(c)" here...
-
-Argh, right, because I can't assume that false =3D=3D 0 and true =3D=3D
-non-zero. Will fix.
-
-> > +    return false;
-> > +  else if (allow_null =3D=3D true && c !=3D '\0')
-> > +    return false;
-> > +
-> > +  if (s->current_word_pos =3D=3D s->current_word_len)
-> > +    {
-> > +      s->current_word =3D grub_realloc (s->current_word,
-> > s->current_word_len *=3D 2);
-> > +      if (s->current_word =3D=3D NULL)
-> > +        {
-> > +          s->current_word_len /=3D 2;
-> > +          return false;
-> > +        }
-> > +    }
-> > +
-> > +  s->current_word[s->current_word_pos++] =3D c;
-> > +  return true;
-> > +}
-> > +
-> > +static bool =20
->=20
-> s/bool/grub_err_t/
-
-Will change.
-
-> > +append_word_to_list (parser_state_t *s)
-> > +{
-> > +  /* No-op on empty words. */
-> > +  if (s->current_word_pos =3D=3D 0)
-> > +    return true;
-> > +
-> > +  if (append_char_to_word (s, '\0', true) =3D=3D false)
-> > +    {
-> > +      grub_error (GRUB_ERR_BUG,
-> > +		  "couldn't append NUL terminator to word during
-> > Xen cmdline parsing");
-> > +      grub_print_error ();
-> > +      grub_exit (); =20
->=20
-> grub_fatal()
-
-Will change.
-
-> > +    }
-> > +
-> > +  s->current_word_len =3D grub_strlen (s->current_word) + 1;
-> > +  s->current_word =3D grub_realloc (s->current_word,
-> > s->current_word_len);
-> > +  if (s->current_word =3D=3D NULL)
-> > +    return false; =20
->=20
-> return grub_errno;
-
-Will change.
-
-> > +  s->word_list =3D grub_realloc (s->word_list, ++s->word_list_len *
-> > sizeof (char *));
-> > +  if (s->word_list =3D=3D NULL)
-> > +    return false; =20
->=20
-> return grub_errno;
->=20
-> ...
->=20
-> I think many (related) functions in this code returning bool should
-> really return grub_err_t...
-
-That makes sense to me, will change where appropriate.
-
-> > +  s->word_list[s->word_list_len - 1] =3D s->current_word;
-> > +
-> > +  s->current_word_len =3D PARSER_BASE_WORD_SIZE;
-> > +  s->current_word_pos =3D 0;
-> > +  s->current_word =3D grub_malloc (s->current_word_len);
-> > +  if (s->current_word =3D=3D NULL)
-> > +    return false;
-> > +
-> > +  return true;
-> > +}
-> > +
-> > +static bool =20
->=20
-> But this bool makes sense...
-
-OK.
-
-> > +is_key_safe (char *key, grub_size_t len)
-> > +{
-> > +  grub_size_t i;
-> > +
-> > +  for (i =3D 0; i < len; i++)
-> > +    {
-> > +      if (! (grub_isalpha (key[i]) || key[i] =3D=3D '_')) =20
->=20
-> Please drop space after "!"...
-
-Will change.
-
-> > +        return false;
-> > +    } =20
->=20
-> You can drop curly braces from here...
-
-Will change.
-
-(I initially kept this written the way it was though because the GNU
-coding standards seemed to indicate I should keep the braces. "When
-you have an if-else statement nested in another if statement, always
-put braces around the if-else." [1] This isn't a nested if, but it's an
-if within a for which is very similar.)
-
-Is there any recommended coding style documentation I should be looking
-at other than the GNU coding standards and the GRUB coding style
-guidelines? It seems I'm making an awful lot of style mistakes and
-would like to avoid that going forward.
-
-> > +
-> > +  return true;
-> > +}
-> > +
-> > +void
-> > +grub_parse_xen_cmdline (void)
-> > +{
-> > +  parser_state_t *s =3D NULL; =20
->=20
-> parser_state_t ps =3D {0};
->=20
-> ... and you do not need grub_malloc(s) and stuff any longer below...
->=20
-> And I would put it next to splitter_state...
-
-Will change.
-
-> > +  const char *cmdline =3D (const char *)
-> > grub_xen_start_page_addr->cmd_line;
-> > +  grub_size_t cmdline_len;
-> > +  bool cmdline_valid =3D false;
-> > +  char **param_keys =3D NULL;
-> > +  char **param_vals =3D NULL;
-> > +  grub_size_t param_dict_len =3D 0;
-> > +  grub_size_t param_dict_pos =3D 0;
-> > +  splitter_state_t splitter_state =3D 0; =20
->=20
-> You nicely define an enum and then assign plain number. Sigh...
-> I think you should define SPLITTER_NORMAL or something similar
-> as well...
->
-> And s/splitter_state/ss/...
-
-Will implement both changes.
-
-> > +  char current_char =3D '\0';
-> > +  grub_size_t i =3D 0;
-> > +
-> > +  s =3D grub_malloc (sizeof (parser_state_t));
-> > +  if (s =3D=3D NULL)
-> > +    goto cleanup_final;
-> > +
-> > +  /*
-> > +   * The following algorithm is used to parse the Xen command line:
-> > +   *
-> > +   * - The command line is split into space-separated words.
-> > +   *   - Single and double quotes may be used to suppress the
-> > splitting
-> > +   *     behavior of spaces.
-> > +   *   - Double quotes are appended to the current word verbatim
-> > if they
-> > +   *     appear within a single-quoted string portion, and vice
-> > versa.
-> > +   *   - Backslashes may be used to cause the next character to be
-> > +   *     appended to the current word verbatim. This is only
-> > useful when
-> > +   *     used to escape quotes, spaces, and backslashes, but for
-> > simplicity
-> > +   *     we allow backslash-escaping anything.
-> > +   * - After splitting the command line into words, each word is
-> > checked to
-> > +   *   see if it contains an equals sign.
-> > +   *   - If it does, it is split on the equals sign into a
-> > key-value pair. The
-> > +   *     key is then treated as an variable name, and the value is
-> > treated as
-> > +   *     the variable's value.
-> > +   *   - If it does not, the entire word is treated as a variable
-> > name. The
-> > +   *     variable's value is implicitly considered to be `1`.
-> > +   * - All variables detected on the command line are checked to
-> > see if their
-> > +   *   names begin with the string `xen_grub_env_`. Variables that
-> > do not pass
-> > +   *   this check are discarded, variables that do pass this check
-> > are
-> > +   *   exported so they are available to the GRUB configuration.
-> > +   */
-> > +
-> > +  s->current_word_len =3D PARSER_BASE_WORD_SIZE;
-> > +  s->current_word =3D grub_malloc (s->current_word_len);
-> > +  if (s->current_word =3D=3D NULL)
-> > +    goto cleanup_main;
-> > +
-> > +  for (i =3D 0; i < GRUB_XEN_MAX_GUEST_CMDLINE; i++)
-> > +    {
-> > +      if (cmdline[i] =3D=3D '\0')
-> > +        {
-> > +          cmdline_valid =3D true;
-> > +          break;
-> > +        }
-> > +    }
-> > +
-> > +  if (cmdline_valid =3D=3D false)
-> > +    {
-> > +      grub_error (GRUB_ERR_BAD_ARGUMENT,
-> > +		  "command line from Xen is not NUL-terminated");
-> > +      grub_print_error (); =20
->=20
-> grub_fatal()?
-
-That would probably be a bad idea here. We use (or, at least, will use)
-grub_fatal() in grub_xen_setup_pvh() because if grub_strncpy() doesn't
-NUL-terminate the string it copies, it indicates a bug in GRUB (either
-in grub_strncpy, or more likely in the nearby NUL-checking code). On
-the other hand, cmdline_valid may equal false if we boot in PV mode and
-Xen incorrectly hands us a non-NUL-terminated string. That's bad and
-prevents us from parsing the command line safely, but I'd argue it
-shouldn't entirely block boot. (Then again, maybe if it does block
-boot, that will make this kind of theoretical Xen bug be much more
-noticeable and help it get fixed quicker. If you'd prefer that we bail
-out entirely here, I'm happy to change it.)
-
-> > +      goto cleanup_main;
-> > +    }
-> > +
-> > +  cmdline_len =3D grub_strlen (cmdline);
-> > +  for (i =3D 0; i < cmdline_len; i++)
-> > +    {
-> > +      current_char =3D cmdline[i];
-> > +
-> > +      /*
-> > +       * If the previous character was a backslash, append the
-> > current
-> > +       * character to the word verbatim
-> > +       */
-> > +      if (splitter_state & SPLITTER_HIT_BACKSLASH)
-> > +        {
-> > +          splitter_state &=3D ~SPLITTER_HIT_BACKSLASH;
-> > +          if (append_char_to_word (s, current_char, false) =3D=3D
-> > false)
-> > +            goto cleanup_main;
-> > +          continue;
-> > +        }
-> > +
-> > +      switch (current_char)
-> > +        {
-> > +        case '\\':
-> > +          /* Backslashes escape arbitrary characters. */
-> > +          splitter_state |=3D SPLITTER_HIT_BACKSLASH;
-> > +          continue;
-> > +
-> > +        case '\'':
-> > +          /*
-> > +           * Single quotes suppress word splitting and double
-> > quoting until
-> > +           * the next single quote is encountered.
-> > +           */
-> > +          if (splitter_state & SPLITTER_IN_DOUBLE_QUOTES)
-> > +            {
-> > +              if (append_char_to_word (s, current_char, false) =3D=3D
-> > false)
-> > +                goto cleanup_main;
-> > +              continue;
-> > +            }
-> > +
-> > +          splitter_state ^=3D SPLITTER_IN_SINGLE_QUOTES;
-> > +          continue;
-> > +
-> > +        case '"':
-> > +          /*
-> > +           * Double quotes suppress word splitting and single
-> > quoting until
-> > +           * the next double quote is encountered.
-> > +           */
-> > +          if (splitter_state & SPLITTER_IN_SINGLE_QUOTES)
-> > +            {
-> > +              if (append_char_to_word (s, current_char, false) =3D=3D
-> > false)
-> > +                goto cleanup_main;
-> > +              continue;
-> > +            }
-> > +
-> > +          splitter_state ^=3D SPLITTER_IN_DOUBLE_QUOTES;
-> > +          continue;
-> > +
-> > +        case ' ':
-> > +          /* Spaces separate words in the command line from each
-> > other. */
-> > +          if (splitter_state & SPLITTER_IN_SINGLE_QUOTES ||
-> > +              splitter_state & SPLITTER_IN_DOUBLE_QUOTES)
-> > +            {
-> > +              if (append_char_to_word (s, current_char, false) =3D=3D
-> > false)
-> > +                goto cleanup_main;
-> > +              continue;
-> > +            }
-> > +
-> > +          if (append_word_to_list (s) =3D=3D false)
-> > +            goto cleanup_main; =20
->=20
-> I think this is not fully correct. You should not run
-> append_word_to_list() until the closing quote. So, here you should
-> have "else" for the first "if", i.e., "if (splitter_state & ..." and
-> call append_word_to_list() for closing \" and \' above.
-
-What closing quote? If we're in quotes, the `if (splitter_state &...`
-block will run. That block runs `continue`, restarting the loop before
-we get to the `append_word_to_list (s)` call. If we hit a closing
-quote, either the `case '\''` or the `case '"'` block will be
-triggered, changing the splitter's state so that it knows it's no
-longer within a quote block, and then the next space (or the end of the
-string) will cause `append_word_to_list()` to be called, adding the
-quoted word to the list. Even if this `continue` changes to a `break`
-like suggested below, the logic and control flow will remain the same.
-
-Calling `append_word_to_list()` for closing quotes would break the
-splitter. I'm trying to implement splitting behavior similar to Bash or
-GRUB's configuration language, both of which parse
-`xen_grub_env_var=3D"abc def"ghi` into the variable `xen_grub_env_var`
-with the value `abc defghi`. If we split on closing quotes too, the
-input above will be parsed into two words, `xen_grub_env_var=3Dabc def`
-and an extra word `ghi`, resulting in the environment variable
-`xen_grub_env_var` being set to `abc def` and the `ghi` being lost
-entirely. One could argue that this is reasonable behavior, but it
-isn't consistent with the other splitting behavior in GRUB.
-
-> > +          continue;
-> > +        }
-> > +
-> > +      if (append_char_to_word (s, current_char, false) =3D=3D false)
-> > +        goto cleanup_main; =20
->=20
-> This should be part of "default:" for the switch above... Even if it
-> works now...
->=20
-> Then many "continue" should be converted to more natural "break"...
-
-Good point, will change.
-
-> > +    }
-> > +
-> > +  if (append_word_to_list (s) =3D=3D false)
-> > +    goto cleanup_main;
-> > +
-> > +  param_keys =3D grub_malloc (s->word_list_len * sizeof (char *));
-> > +  if (param_keys =3D=3D NULL)
-> > +    goto cleanup_main;
-> > +  param_vals =3D grub_malloc (s->word_list_len * sizeof (char *));
-> > +  if (param_vals =3D=3D NULL)
-> > +    goto cleanup_main;
-> > +
-> > +  for (i =3D 0; i < s->word_list_len; i++)
-> > +    {
-> > +      char *current_word_eq_ptr; =20
->=20
-> s/current_word_eq_ptr/eq_pos/
-
-Will change.
-
-> > +      s->current_word =3D s->word_list[i];
-> > +      s->current_word_len =3D grub_strlen (s->current_word) + 1;
-> > +      current_word_eq_ptr =3D grub_strchr (s->current_word, '=3D');
-> > +
-> > +      if (current_word_eq_ptr !=3D NULL)
-> > +        {
-> > +          /*
-> > +           * Both pre_eq_len and post_eq_len represent substring
-> > lengths
-> > +           * without a NUL terminator.
-> > +           */
-> > +          grub_size_t pre_eq_len =3D (grub_size_t)
-> > (current_word_eq_ptr - s->current_word);
-> > +          /*
-> > +           * s->current_word_len includes the NUL terminator, so
-> > we subtract
-> > +           * one to get rid of the terminator, and one more to get
-> > rid of the
-> > +           * equals sign.
-> > +           */
-> > +          grub_size_t post_eq_len =3D (s->current_word_len - 2) -
-> > pre_eq_len; +
-> > +          if (is_key_safe (s->current_word, pre_eq_len) =3D=3D true)
-> > +            {
-> > +              param_dict_pos =3D param_dict_len++;
-> > +              param_keys[param_dict_pos] =3D grub_malloc (pre_eq_len
-> > + 1);
-> > +              if (param_keys =3D=3D NULL)
-> > +                goto cleanup_main;
-> > +              param_vals[param_dict_pos] =3D grub_malloc
-> > (post_eq_len + 1);
-> > +              if (param_vals =3D=3D NULL)
-> > +                goto cleanup_main;
-> > +
-> > +              grub_strncpy (param_keys[param_dict_pos],
-> > s->current_word, pre_eq_len);
-> > +              grub_strncpy (param_vals[param_dict_pos],
-> > +			    s->current_word + pre_eq_len + 1,
-> > post_eq_len);
-> > +              param_keys[param_dict_pos][pre_eq_len] =3D '\0';
-> > +              param_vals[param_dict_pos][post_eq_len] =3D '\0';
-> > +            }
-> > +        }
-> > +      else =20
->=20
-> else if (is_key_safe (s->current_word, s->current_word_len - 1) =3D=3D
-> true)
->=20
-> ... and you can drop an extra indention...
-
-Will change.
-
-> > +        {
-> > +          if (is_key_safe (s->current_word, s->current_word_len -
-> > 1) =3D=3D true)
-> > +            {
-> > +              param_dict_pos =3D param_dict_len++;
-> > +              param_keys[param_dict_pos] =3D grub_malloc
-> > (s->current_word_len);
-> > +              if (param_keys =3D=3D NULL)
-> > +                goto cleanup_main;
-> > +              param_vals[param_dict_pos] =3D grub_malloc (2);
-> > +              if (param_vals =3D=3D NULL)
-> > +                goto cleanup_main;
-> > +
-> > +              grub_strncpy (param_keys[param_dict_pos],
-> > s->current_word,
-> > +			    s->current_word_len);
-> > +              if (param_keys[param_dict_pos][s->current_word_len -
-> > 1] !=3D '\0' )
-> > +                {
-> > +                  grub_error (GRUB_ERR_BUG,
-> > +			      "NUL terminator missing from key
-> > during Xen cmdline parsing");
-> > +                  grub_print_error ();
-> > +                  grub_exit (); =20
->=20
-> grub_fatal()
-
-Will change.
-
-> > +                }
-> > +              grub_strcpy (param_vals[param_dict_pos], "1");
-> > +            }
-> > +        }
-> > +    } =20
->=20
-> Daniel
-
-
---Sig_/O1TCkgKcxfVydyGr9aCjczS
-Content-Type: application/pgp-signature
-Content-Description: OpenPGP digital signature
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCgAdFiEEudh48PFXwyPDa0wGpwkWDXPHkQkFAmib1GMACgkQpwkWDXPH
-kQm29g//S7vy2qb4XH01+ToWOK32ryRz1AKBbNtS3e3s5ONZ9XaGApCv1MrN1Z8h
-xW2VBZmWqzcKa9aHnR6rWdUtmVFU07dY4EtnOjXMr6ndO4qKidmJkqKTDLGII3t3
-vFv9nP+aJD6o9GPlnWgiPCs/CwoTj76ERGRE2x2R3+YfB/gvCXOgcmZgKQBHWcuU
-c0zOpPifGTXXeqAtGLVzMxsnIURspSPJAqCakQjYu6pANL7+u2xjM3winUnCdo8O
-HtxGD+D9fEAf8yWBVAxaeqjGupKScaBcz1KGUCLZ4XSCXuQnYEYF3kjPAFqB0usX
-IoGxq+r+LbXOpOr+8Hw/w3n+boEejr9CDUxwNEMW/JdukmP6cdjJ2cmOjsdGRNNQ
-HKe138GDTRVBZMlAytSZNQrBJdIPSc8eKlrl9vYKCl5FZRwiLtcpM9swz6dBe+JO
-cH0pOBB0qxZZjjyruC3PcXlVxJ+bY7vrsCMq+is18Ll0ODbknIXFrAlIM3mvgB9C
-amwqLneFn2080Sh9H+0jPKfwxRz/ZR5+7fq8v4R9uwZGa/x8oYenM8rPpB7pFHwh
-80TWpKgU/6HFpmrmZTziDaNZPhwGA6tpRHR4BWTX59XM/YNF6Lx+BI8CMDwRfqny
-py3wkRUDryQ4wwDHNgn69x6JCEzWY1SmhJtaUSVWykmx4OeIQgk=
-=YLr2
------END PGP SIGNATURE-----
-
---Sig_/O1TCkgKcxfVydyGr9aCjczS--
-
-
---===============1149447730198316597==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============1149447730198316597==--
-
+T24gVHVlLCBBdWcgMTIsIDIwMjUgYXQgMDY6NTU6MTVQTSAtMDUwMCwgQWFyb24gUmFpbmJvbHQg
+d3JvdGU6Cj4gT24gVHVlLCAxMiBBdWcgMjAyNSAxOTowMjoxMSArMDIwMCBEYW5pZWwgS2lwZXIg
+PGRraXBlckBuZXQtc3BhY2UucGw+IHdyb3RlOgo+ID4gT24gTW9uLCBBdWcgMDQsIDIwMjUgYXQg
+MTE6NTA6MDlQTSAtMDUwMCwgQWFyb24gUmFpbmJvbHQgd3JvdGU6Cj4gPiA+IFhlbiB0cmFkaXRp
+b25hbGx5IGFsbG93cyBjdXN0b21pemluZyBndWVzdCBiZWhhdmlvciBieSBwYXNzaW5nCj4gPiA+
+IGFyZ3VtZW50cyB0byB0aGUgVk0ga2VybmVsIHZpYSB0aGUga2VybmVsIGNvbW1hbmQgbGluZS4g
+VGhpcyBpcyBubwo+ID4gPiBsb25nZXIgcG9zc2libGUgd2hlbiB1c2luZyBHUlVCIHdpdGggWGVu
+LCBhcyB0aGUga2VybmVsIGNvbW1hbmQKPiA+ID4gbGluZSBpcyBkZWNpZGVkIGJ5IHRoZSBHUlVC
+IGNvbmZpZ3VyYXRpb24gZmlsZSB3aXRoaW4gdGhlIGd1ZXN0LAo+ID4gPiBub3QgZGF0YSBwYXNz
+ZWQgdG8gdGhlIGd1ZXN0IGJ5IFhlbi4KPiA+ID4KPiA+ID4gVG8gd29yayBhcm91bmQgdGhpcyBs
+aW1pdGF0aW9uLCBlbmFibGUgR1JVQiB0byBwYXJzZSBhIGNvbW1hbmQgbGluZQo+ID4gPiBwYXNz
+ZWQgdG8gaXQgYnkgWGVuLCBhbmQgZXhwb3NlIGRhdGEgZnJvbSB0aGUgY29tbWFuZCBsaW5lIHRv
+IHRoZQo+ID4gPiBHUlVCIGNvbmZpZ3VyYXRpb24gYXMgZW52aXJvbm1lbnQgdmFyaWFibGVzLiBU
+aGVzZSB2YXJpYWJsZXMgY2FuIGJlCj4gPiA+IHVzZWQgaW4gdGhlIEdSVUIgY29uZmlndXJhdGlv
+biBmb3IgYW55IGRlc2lyZWQgcHVycG9zZSwgc3VjaCBhcwo+ID4gPiBleHRlbmRpbmcgdGhlIGtl
+cm5lbCBjb21tYW5kIGxpbmUgcGFzc2VkIHRvIHRoZSBndWVzdC4gVGhlIGNvbW1hbmQKPiA+ID4g
+bGluZSBmb3JtYXQgaXMgaW5zcGlyZWQgYnkgdGhlIExpbnV4IGtlcm5lbCdzIGNvbW1hbmQgbGlu
+ZSBmb3JtYXQuCj4gPiA+Cj4gPiA+IFRvIHJlZHVjZSB0aGUgcmlzayBvZiBtaXN1c2UsIGFidXNl
+LCBvciBhY2NpZGVudHMgaW4gcHJvZHVjdGlvbiwgdGhlCj4gPiA+IGNvbW1hbmQgbGluZSB3aWxs
+IG9ubHkgYmUgcGFyc2VkIGlmIGl0IGNvbnNpc3RzIGVudGlyZWx5IG9mIDctYml0Cj4gPiA+IEFT
+Q0lJIGNoYXJhY3RlcnMsIG9ubHkgYWxwaGFiZXRpY2FsIGNoYXJhY3RlcnMgYW5kIHVuZGVyc2Nv
+cmVzIGFyZQo+ID4gPiBwZXJtaXR0ZWQgaW4gdmFyaWFibGUgbmFtZXMsIGFuZCBhbGwgdmFyaWFi
+bGUgbmFtZXMgbXVzdCBzdGFydCB3aXRoCj4gPiA+IHRoZSBzdHJpbmcgInhlbl9ncnViX2Vudl8i
+LiBUaGlzIGFsc28gYWxsb3dzIHJvb20gZm9yIGV4cGFuZGluZyB0aGUKPiA+ID4gY29tbWFuZCBs
+aW5lIGFyZ3VtZW50cyBhY2NlcHRlZCBieSBHUlVCIGluIHRoZSBmdXR1cmUsIHNob3VsZCBvdGhl
+cgo+ID4gPiBhcmd1bWVudHMgZW5kIHVwIGJlY29taW5nIGRlc2lyYWJsZSBpbiB0aGUgZnV0dXJl
+Lgo+ID4gPgo+ID4gPiBTaWduZWQtb2ZmLWJ5OiBBYXJvbiBSYWluYm9sdCA8YXJyYXlib2x0M0Bn
+bWFpbC5jb20+CgpbLi4uXQoKPiA+ID4gZGlmZiAtLWdpdCBhL2dydWItY29yZS9rZXJuL2kzODYv
+eGVuL3B2aC5jIGIvZ3J1Yi1jb3JlL2tlcm4vaTM4Ni94ZW4vcHZoLmMgaW5kZXggOTFmYmNhOC4u
+YTg5ODhkMiAxMDA2NDQKPiA+ID4gLS0tIGEvZ3J1Yi1jb3JlL2tlcm4vaTM4Ni94ZW4vcHZoLmMK
+PiA+ID4gKysrIGIvZ3J1Yi1jb3JlL2tlcm4vaTM4Ni94ZW4vcHZoLmMKPiA+ID4gQEAgLTMyMSw2
+ICszMjEsOCBAQCB2b2lkCj4gPiA+ICBncnViX3hlbl9zZXR1cF9wdmggKHZvaWQpCj4gPiA+ICB7
+Cj4gPiA+ICAgIGdydWJfYWRkcl90IHBhcjsKPiA+ID4gKyAgY29uc3QgY2hhciAqeGVuX2NtZGxp
+bmU7Cj4gPiA+ICsgIGludCBpOwo+ID4gPgo+ID4gPiAgICBncnViX3hlbl9jcHVpZF9iYXNlICgp
+Owo+ID4gPiAgICBncnViX3hlbl9zZXR1cF9oeXBlcmNhbGxfcGFnZSAoKTsKPiA+ID4gQEAgLTM1
+Miw2ICszNTQsMjcgQEAgZ3J1Yl94ZW5fc2V0dXBfcHZoICh2b2lkKQo+ID4gPiAgICBncnViX3hl
+bl9tbV9pbml0X3JlZ2lvbnMgKCk7Cj4gPiA+Cj4gPiA+ICAgIGdydWJfcnNkcF9hZGRyID0gcHZo
+X3N0YXJ0X2luZm8tPnJzZHBfcGFkZHI7Cj4gPiA+ICsKPiA+ID4gKyAgeGVuX2NtZGxpbmUgPSAo
+Y29uc3QgY2hhciAqKSBwdmhfc3RhcnRfaW5mby0+Y21kbGluZV9wYWRkcjsKPiA+ID4gKyAgZm9y
+IChpID0gMDsgaSA8IEdSVUJfWEVOX01BWF9HVUVTVF9DTURMSU5FOyBpKyspCj4gPiA+ICsgICAg
+ewo+ID4gPiArICAgICAgaWYgKHhlbl9jbWRsaW5lW2ldID09ICdcMCcpCj4gPgo+ID4gVGhpcyBj
+b2RlIHN0aWxsIGRvZXMgbm90IG1ha2UgYSBsb3Qgb2Ygc2Vuc2UgZm9yIG1lLiBZb3UgaGF2ZSBO
+VUwKPiA+IGNoZWNrIGluIGdydWJfcGFyc2VfeGVuX2NtZGxpbmUoKS4gU28sIHlvdSBkdXBsaWNh
+dGUgdGhlIGNoZWNrIGhlcmUuLi4KPiA+Cj4gPiBJIHdvdWxkIGp1c3QgZmlyZSBncnViX3N0cm5j
+cHkoKSBoZXJlIGFuZCBmb3JnZXQuLi4KPgo+IEkgZ3Vlc3MgaXQgZGVwZW5kcyBvbiBob3cgeW91
+IHZpZXcgZ3J1Yl94ZW5fc3RhcnRfcGFnZV9hZGRyLT5jbWRfbGluZSdzCj4gc2VtYW50aWNzLiBJ
+biBteSBtaW5kLCBjbWRfbGluZSBpcyBhIE5VTC10ZXJtaW5hdGVkIHN0cmluZywgYWx3YXlzLiBJ
+Zgo+IHlvdSBib290IGluIFBWIG1vZGUsIFhlbiBlbnN1cmVzIGl0J3MgYSBOVUwtdGVybWluYXRl
+ZCBzdHJpbmcsIHNvIGl0J3MKPiByZWFzb25hYmxlIGZvciBjb2RlIGluIEdSVUIgdG8gYXNzdW1l
+IGl0IHdpbGwgYmUgb25lLiBJZiB5b3UgYm9vdCBpbgo+IFBWSCBtb2RlLCBpdCBzdGFydHMgb3V0
+IGluaXRpYWxpemVkIHRvIGFsbCB6ZXJvcyB3aGljaCBpcyB0ZWNobmljYWxseSBhCj4gTlVMLXRl
+cm1pbmF0ZWQgc3RyaW5nLCBhbmQgdGhlIGNvZGUgdGhhdCBleGlzdHMgaGVyZSBlbnN1cmVzIHRo
+YXQgaWYgd2UKPiBjb3B5IHRoZSBrZXJuZWwgY29tbWFuZCBsaW5lIHRvIGNtZF9saW5lLCBpdCB3
+aWxsIHN0aWxsIGJlIGEKPiBOVUwtdGVybWluYXRlZCBzdHJpbmcuIElmIHdlIHVzZSBhICJiYXJl
+IiBncnViX3N0cm5jcHkoKSBoZXJlLCB0aGVuIGlmCj4gc29tZW9uZSBwYXNzZXMgYSBrZXJuZWwg
+Y29tbWFuZCBsaW5lIGxhcmdlciB0aGFuCj4gR1JVQl9YRU5fTUFYX0dVRVNUX0NNRExJTkUgLSAx
+LCBjbWRfbGluZSB3aWxsIGVuZCB1cCBub3QgYmVpbmcKPiBOVUwtdGVybWluYXRlZCBhbnltb3Jl
+LCBhbmQgYW55IGNvZGUgYWRkZWQgdG8gR1JVQiBpbiB0aGUgZnV0dXJlIHRoYXQKPiBhc3N1bWVz
+IGl0IGlzIGEgTlVMLXRlcm1pbmF0ZWQgc3RyaW5nIG1heSBidWZmZXIgb3ZlcmZsb3cuCj4KPiBP
+bmUgY291bGQgYXJndWUgImxldCdzIGtlZXAgdGhlIE5VTCBjaGVjayBoZXJlIGFuZCByZW1vdmUg
+aXQgZnJvbQo+IGdydWJfcGFyc2VfeGVuX2NtZGxpbmUoKSIsIGJ1dCB0aGF0IGRvZXNuJ3Qgd29y
+ayBlaXRoZXIgYmVjYXVzZSB3ZSBvbmx5Cj4gZ2V0IHRvIGNvbnRyb2wgdGhlIGNvbnRlbnRzIG9m
+IGNtZF9saW5lIGlmIHdlIGJvb3QgaW4gUFZIIG1vZGUuIElmCj4gaW5zdGVhZCB3ZSBib290IGlu
+IFBWIG1vZGUsIGNtZF9saW5lIGlzIGluaXRpYWxpemVkIGJ5IFhlbiBpdHNlbGYuIEdSVUIKPiBy
+ZWNlaXZlcyBhIHByZS1wb3B1bGF0ZWQgYW5kIHJlYWR5LXRvLXVzZSBzdGFydF9pbmZvIHN0cnVj
+dCBkaXJlY3RseQo+IGZyb20gdGhlIGh5cGVydmlzb3IgaW4gdGhpcyBzY2VuYXJpby4gWGVuIGlz
+IHN1cHBvc2VkIHRvIGVuc3VyZSB0aGF0Cj4gc3RhcnRfaW5mbyBpcyBhbHdheXMgTlVMLXRlcm1p
+bmF0ZWQsIGJ1dCBpZiB0aGVyZSdzIGV2ZXIgYSBidWcgaW4gWGVuCj4gdGhhdCBicmVha3MgdGhh
+dCBhc3N1bXB0aW9uLCB0aGF0IGNvdWxkIHJlc3VsdCBpbiBiYWQgdGhpbmdzIGhhcHBlbmluZywK
+PiB0aGUgc2FtZSBhcyBpZiB3ZSBkaWRuJ3QgZG8gdGhlIE5VTCBjaGVjayBpbiBncnViX3hlbl9z
+ZXR1cF9wdmgoKS4gTm93Cj4gb2YgY291cnNlIHRoZXJlJ3Mgbm90aGluZyB3ZSBjYW4gZG8gYWJv
+dXQgWGVuIHBvc3NpYmx5IGJlaW5nIGJ1Z2d5IChpZgo+IGl0IGdpdmVzIHVzIGEgR1JVQl9YRU5f
+TUFYX0dVRVNUX0NNRExJTkUtbG9uZyBidWZmZXIgd2l0aCBubyBOVUwKPiB0ZXJtaW5hdG9yLCB0
+b28gYmFkKSwgYnV0IHdlIGNhbiBhdCBsZWFzdCBtYWtlIHN1cmUgdGhhdCB3ZSdyZSByZWFkeQo+
+IGZvciB0aGF0IGV2ZW50dWFsaXR5LiBUaGF0J3Mgd2h5IEkgbGlrZSBoYXZpbmcgYm90aCBOVUwg
+Y2hlY2tzIC0gd2UncmUKPiByZWFkeSBmb3IgaWYgWGVuIGRvZXMgdGhpbmdzIHdyb25nLCBhbmQg
+YW55IGZ1dHVyZSBjb2RlIHRoYXQgaXNuJ3QKPiByZWFkeSBmb3IgdGhhdCBldmVudHVhbGl0eSB3
+aWxsIHN0aWxsIHdvcmsgaWYgdGhpbmdzIGdvIHdyb25nLCBhdCBsZWFzdAo+IGluIFBWSCBtb2Rl
+LgoKT0ssIGl0IGxvb2tzIGxpa2UgdGhpcyBleHBsYW5hdGlvbiwgaW4gc2hvcnRlbmVkIGZvcm0s
+IHNob3VsZCBsYW5kCmFyb3VuZCB0aGlzIGNvZGUuLi4gT3Igbm90Li4uIFBsZWFzZSBsb29rIGJl
+bG93Li4uCgo+IChBcmd1YWJseSBhbnkgbmV3IGNvZGUgdGhhdCBkZXBlbmRzIG9uIGNtZF9saW5l
+ICpzaG91bGQqIGNoZWNrIGl0IGZvciBhCj4gTlVMIHRlcm1pbmF0b3IuIEJ1dCBJIGRvbid0IHdh
+bnQgdG8gYXNzdW1lIHRoYXQgYWxsIG5ldyBjb2RlICp3aWxsKiBkbwo+IHNvLikKPgo+ID4gPiAr
+ICAgICAgICB7Cj4gPiA+ICsgICAgICAgICAgZ3J1Yl9zdHJuY3B5ICgoY2hhciAqKQo+ID4gPiBn
+cnViX3hlbl9zdGFydF9wYWdlX2FkZHItPmNtZF9saW5lLAo+ID4gPiArCQkJKGNoYXIgKikgcHZo
+X3N0YXJ0X2luZm8tPmNtZGxpbmVfcGFkZHIsCj4gPiA+ICsJCQlHUlVCX1hFTl9NQVhfR1VFU1Rf
+Q01ETElORSk7Cj4gPiA+ICsKPiA+ID4gKyAgICAgICAgICBpZgo+ID4gPiAoZ3J1Yl94ZW5fc3Rh
+cnRfcGFnZV9hZGRyLT5jbWRfbGluZVtHUlVCX1hFTl9NQVhfR1VFU1RfQ01ETElORSAtIDFdCj4g
+PiA+ICE9ICdcMCcpCj4gPgo+ID4gSWYgeW91IGNvbnZpbmNlIG1lIHRoaXMgY29kZSBpcyBzdGls
+bCBuZWVkZWQgdGhlbiBJIGFtIGFmcmFpZCB0aGF0Cj4gPiB0aGlzIGlzIG5vdCB3aGF0IHlvdSBt
+ZWFudCBoZXJlLi4uCj4KPiBncnViX3N0cm5jcHkgZG9lc24ndCBqdXN0IE5VTC10ZXJtaW5hdGUg
+dGhlIGNvbW1hbmQgbGluZSwgaXQgYWxzbyBmaWxscwo+IHRoZSBlbnRpcmUgcmVtYWluZGVyIG9m
+IHRoZSBidWZmZXIgd2l0aCBOVUwgY2hhcmFjdGVycy4gVGhlcmVmb3JlIGlmCgpJIGFtIGFmcmFp
+ZCB3ZSBhcmUgbG9va2luZyBhdCBkaWZmZXJlbnQgZ3J1Yl9zdHJuY3B5KCkgZnVuY3Rpb25zLi4u
+Cgo+IGdydWJfc3RybmNweSBOVUwtdGVybWluYXRlZCB0aGUgY29waWVkIHN0cmluZywgdGhlIGxh
+c3QgY2hhcmFjdGVyIG9mCj4gdGhlIGJ1ZmZlciB3aWxsIGFsd2F5cyBiZSBOVUwuIFRoaXMgaXMg
+YSByZWR1bmRhbnQgY2hlY2sgc2luY2UgdGhlIGNvZGUKPiBhYm92ZSBnb2VzIHRvIGdyZWF0IGxl
+bmd0aHMgdG8gYXZvaWQgZXZlciBwdXR0aW5nIGFueXRoaW5nCj4gbm9uLU5VTC10ZXJtaW5hdGVk
+IGludG8gdGhlIGJ1ZmZlciwgYnV0IEkgd2FzIHVuZGVyIHRoZSBpbXByZXNzaW9uIHlvdQo+IHdh
+bnRlZCB0aGUgY2hlY2sgYWRkZWQganVzdCBpbiBjYXNlLiBJJ20gaGFwcHkgdG8gcmVtb3ZlIGl0
+IGlmIGl0J3Mgbm90Cj4gZGVzaXJhYmxlLgoKSSB0aGluayB3ZSBtaXN1bmRlcnN0b29kIGVhY2gg
+b3RoZXIuIFRoaXMgY29kZSBpcyByZWR1bmRhbnQgbm93Li4uCgpbLi4uXQoKPiA+ID4gK2lzX2tl
+eV9zYWZlIChjaGFyICprZXksIGdydWJfc2l6ZV90IGxlbikKPiA+ID4gK3sKPiA+ID4gKyAgZ3J1
+Yl9zaXplX3QgaTsKPiA+ID4gKwo+ID4gPiArICBmb3IgKGkgPSAwOyBpIDwgbGVuOyBpKyspCj4g
+PiA+ICsgICAgewo+ID4gPiArICAgICAgaWYgKCEgKGdydWJfaXNhbHBoYSAoa2V5W2ldKSB8fCBr
+ZXlbaV0gPT0gJ18nKSkKPiA+Cj4gPiBQbGVhc2UgZHJvcCBzcGFjZSBhZnRlciAiISIuLi4KPgo+
+IFdpbGwgY2hhbmdlLgo+Cj4gPiA+ICsgICAgICAgIHJldHVybiBmYWxzZTsKPiA+ID4gKyAgICB9
+Cj4gPgo+ID4gWW91IGNhbiBkcm9wIGN1cmx5IGJyYWNlcyBmcm9tIGhlcmUuLi4KPgo+IFdpbGwg
+Y2hhbmdlLgo+Cj4gKEkgaW5pdGlhbGx5IGtlcHQgdGhpcyB3cml0dGVuIHRoZSB3YXkgaXQgd2Fz
+IHRob3VnaCBiZWNhdXNlIHRoZSBHTlUKPiBjb2Rpbmcgc3RhbmRhcmRzIHNlZW1lZCB0byBpbmRp
+Y2F0ZSBJIHNob3VsZCBrZWVwIHRoZSBicmFjZXMuICJXaGVuCj4geW91IGhhdmUgYW4gaWYtZWxz
+ZSBzdGF0ZW1lbnQgbmVzdGVkIGluIGFub3RoZXIgaWYgc3RhdGVtZW50LCBhbHdheXMKPiBwdXQg
+YnJhY2VzIGFyb3VuZCB0aGUgaWYtZWxzZS4iIFsxXSBUaGlzIGlzbid0IGEgbmVzdGVkIGlmLCBi
+dXQgaXQncyBhbgo+IGlmIHdpdGhpbiBhIGZvciB3aGljaCBpcyB2ZXJ5IHNpbWlsYXIuKQo+Cj4g
+SXMgdGhlcmUgYW55IHJlY29tbWVuZGVkIGNvZGluZyBzdHlsZSBkb2N1bWVudGF0aW9uIEkgc2hv
+dWxkIGJlIGxvb2tpbmcKPiBhdCBvdGhlciB0aGFuIHRoZSBHTlUgY29kaW5nIHN0YW5kYXJkcyBh
+bmQgdGhlIEdSVUIgY29kaW5nIHN0eWxlCj4gZ3VpZGVsaW5lcz8gSXQgc2VlbXMgSSdtIG1ha2lu
+ZyBhbiBhd2Z1bCBsb3Qgb2Ygc3R5bGUgbWlzdGFrZXMgYW5kCj4gd291bGQgbGlrZSB0byBhdm9p
+ZCB0aGF0IGdvaW5nIGZvcndhcmQuCgpZZXMsIGl0IGlzIGJ1dCBzYWRseSBpdCBpcyBub3QgZnVs
+bHkvcHJvcGVybHkvLi4gZG9jdW1lbnRlZCBbMV0uLi4KClsuLi5dCgo+ID4gPiArICBmb3IgKGkg
+PSAwOyBpIDwgR1JVQl9YRU5fTUFYX0dVRVNUX0NNRExJTkU7IGkrKykKPiA+ID4gKyAgICB7Cj4g
+PiA+ICsgICAgICBpZiAoY21kbGluZVtpXSA9PSAnXDAnKQo+ID4gPiArICAgICAgICB7Cj4gPiA+
+ICsgICAgICAgICAgY21kbGluZV92YWxpZCA9IHRydWU7Cj4gPiA+ICsgICAgICAgICAgYnJlYWs7
+Cj4gPiA+ICsgICAgICAgIH0KPiA+ID4gKyAgICB9Cj4gPiA+ICsKPiA+ID4gKyAgaWYgKGNtZGxp
+bmVfdmFsaWQgPT0gZmFsc2UpCj4gPiA+ICsgICAgewo+ID4gPiArICAgICAgZ3J1Yl9lcnJvciAo
+R1JVQl9FUlJfQkFEX0FSR1VNRU5ULAo+ID4gPiArCQkgICJjb21tYW5kIGxpbmUgZnJvbSBYZW4g
+aXMgbm90IE5VTC10ZXJtaW5hdGVkIik7Cj4gPiA+ICsgICAgICBncnViX3ByaW50X2Vycm9yICgp
+Owo+ID4KPiA+IGdydWJfZmF0YWwoKT8KPgo+IFRoYXQgd291bGQgcHJvYmFibHkgYmUgYSBiYWQg
+aWRlYSBoZXJlLiBXZSB1c2UgKG9yLCBhdCBsZWFzdCwgd2lsbCB1c2UpCj4gZ3J1Yl9mYXRhbCgp
+IGluIGdydWJfeGVuX3NldHVwX3B2aCgpIGJlY2F1c2UgaWYgZ3J1Yl9zdHJuY3B5KCkgZG9lc24n
+dAo+IE5VTC10ZXJtaW5hdGUgdGhlIHN0cmluZyBpdCBjb3BpZXMsIGl0IGluZGljYXRlcyBhIGJ1
+ZyBpbiBHUlVCIChlaXRoZXIKPiBpbiBncnViX3N0cm5jcHksIG9yIG1vcmUgbGlrZWx5IGluIHRo
+ZSBuZWFyYnkgTlVMLWNoZWNraW5nIGNvZGUpLiBPbgo+IHRoZSBvdGhlciBoYW5kLCBjbWRsaW5l
+X3ZhbGlkIG1heSBlcXVhbCBmYWxzZSBpZiB3ZSBib290IGluIFBWIG1vZGUgYW5kCj4gWGVuIGlu
+Y29ycmVjdGx5IGhhbmRzIHVzIGEgbm9uLU5VTC10ZXJtaW5hdGVkIHN0cmluZy4gVGhhdCdzIGJh
+ZCBhbmQKPiBwcmV2ZW50cyB1cyBmcm9tIHBhcnNpbmcgdGhlIGNvbW1hbmQgbGluZSBzYWZlbHks
+IGJ1dCBJJ2QgYXJndWUgaXQKPiBzaG91bGRuJ3QgZW50aXJlbHkgYmxvY2sgYm9vdC4gKFRoZW4g
+YWdhaW4sIG1heWJlIGlmIGl0IGRvZXMgYmxvY2sKPiBib290LCB0aGF0IHdpbGwgbWFrZSB0aGlz
+IGtpbmQgb2YgdGhlb3JldGljYWwgWGVuIGJ1ZyBiZSBtdWNoIG1vcmUKPiBub3RpY2VhYmxlIGFu
+ZCBoZWxwIGl0IGdldCBmaXhlZCBxdWlja2VyLiBJZiB5b3UnZCBwcmVmZXIgdGhhdCB3ZSBiYWls
+Cj4gb3V0IGVudGlyZWx5IGhlcmUsIEknbSBoYXBweSB0byBjaGFuZ2UgaXQuKQoKQXMgSSBzYWlk
+IGVhcmxpZXIsIEkgd291bGQgc2ltcGx5IGNhbGwgZ3J1Yl9zdHJuY3B5KCkgaW4gZ3J1Yl94ZW5f
+c2V0dXBfcHZoKCkKd2l0aG91dCBhZGRpdGlvbmFsIE5VTC1jaGVjayB0aGVyZSBhbmQgZmFpbCBp
+ZiBub24tTlVMLXRlcm1pbmF0ZWQgc3RyaW5nCmlzIGRldGVjdGVkIGhlcmUuLi4KCj4gPiA+ICsg
+ICAgICBnb3RvIGNsZWFudXBfbWFpbjsKPiA+ID4gKyAgICB9Cj4gPiA+ICsKPiA+ID4gKyAgY21k
+bGluZV9sZW4gPSBncnViX3N0cmxlbiAoY21kbGluZSk7Cj4gPiA+ICsgIGZvciAoaSA9IDA7IGkg
+PCBjbWRsaW5lX2xlbjsgaSsrKQo+ID4gPiArICAgIHsKPiA+ID4gKyAgICAgIGN1cnJlbnRfY2hh
+ciA9IGNtZGxpbmVbaV07Cj4gPiA+ICsKPiA+ID4gKyAgICAgIC8qCj4gPiA+ICsgICAgICAgKiBJ
+ZiB0aGUgcHJldmlvdXMgY2hhcmFjdGVyIHdhcyBhIGJhY2tzbGFzaCwgYXBwZW5kIHRoZSBjdXJy
+ZW50Cj4gPiA+ICsgICAgICAgKiBjaGFyYWN0ZXIgdG8gdGhlIHdvcmQgdmVyYmF0aW0KPiA+ID4g
+KyAgICAgICAqLwo+ID4gPiArICAgICAgaWYgKHNwbGl0dGVyX3N0YXRlICYgU1BMSVRURVJfSElU
+X0JBQ0tTTEFTSCkKPiA+ID4gKyAgICAgICAgewo+ID4gPiArICAgICAgICAgIHNwbGl0dGVyX3N0
+YXRlICY9IH5TUExJVFRFUl9ISVRfQkFDS1NMQVNIOwo+ID4gPiArICAgICAgICAgIGlmIChhcHBl
+bmRfY2hhcl90b193b3JkIChzLCBjdXJyZW50X2NoYXIsIGZhbHNlKSA9PSBmYWxzZSkKPiA+ID4g
+KyAgICAgICAgICAgIGdvdG8gY2xlYW51cF9tYWluOwo+ID4gPiArICAgICAgICAgIGNvbnRpbnVl
+Owo+ID4gPiArICAgICAgICB9Cj4gPiA+ICsKPiA+ID4gKyAgICAgIHN3aXRjaCAoY3VycmVudF9j
+aGFyKQo+ID4gPiArICAgICAgICB7Cj4gPiA+ICsgICAgICAgIGNhc2UgJ1xcJzoKPiA+ID4gKyAg
+ICAgICAgICAvKiBCYWNrc2xhc2hlcyBlc2NhcGUgYXJiaXRyYXJ5IGNoYXJhY3RlcnMuICovCj4g
+PiA+ICsgICAgICAgICAgc3BsaXR0ZXJfc3RhdGUgfD0gU1BMSVRURVJfSElUX0JBQ0tTTEFTSDsK
+PiA+ID4gKyAgICAgICAgICBjb250aW51ZTsKPiA+ID4gKwo+ID4gPiArICAgICAgICBjYXNlICdc
+Jyc6Cj4gPiA+ICsgICAgICAgICAgLyoKPiA+ID4gKyAgICAgICAgICAgKiBTaW5nbGUgcXVvdGVz
+IHN1cHByZXNzIHdvcmQgc3BsaXR0aW5nIGFuZCBkb3VibGUgcXVvdGluZyB1bnRpbAo+ID4gPiAr
+ICAgICAgICAgICAqIHRoZSBuZXh0IHNpbmdsZSBxdW90ZSBpcyBlbmNvdW50ZXJlZC4KPiA+ID4g
+KyAgICAgICAgICAgKi8KPiA+ID4gKyAgICAgICAgICBpZiAoc3BsaXR0ZXJfc3RhdGUgJiBTUExJ
+VFRFUl9JTl9ET1VCTEVfUVVPVEVTKQo+ID4gPiArICAgICAgICAgICAgewo+ID4gPiArICAgICAg
+ICAgICAgICBpZiAoYXBwZW5kX2NoYXJfdG9fd29yZCAocywgY3VycmVudF9jaGFyLCBmYWxzZSkg
+PT0gZmFsc2UpCj4gPiA+ICsgICAgICAgICAgICAgICAgZ290byBjbGVhbnVwX21haW47Cj4gPiA+
+ICsgICAgICAgICAgICAgIGNvbnRpbnVlOwo+ID4gPiArICAgICAgICAgICAgfQo+ID4gPiArCj4g
+PiA+ICsgICAgICAgICAgc3BsaXR0ZXJfc3RhdGUgXj0gU1BMSVRURVJfSU5fU0lOR0xFX1FVT1RF
+UzsKPiA+ID4gKyAgICAgICAgICBjb250aW51ZTsKPiA+ID4gKwo+ID4gPiArICAgICAgICBjYXNl
+ICciJzoKPiA+ID4gKyAgICAgICAgICAvKgo+ID4gPiArICAgICAgICAgICAqIERvdWJsZSBxdW90
+ZXMgc3VwcHJlc3Mgd29yZCBzcGxpdHRpbmcgYW5kIHNpbmdsZSBxdW90aW5nIHVudGlsCj4gPiA+
+ICsgICAgICAgICAgICogdGhlIG5leHQgZG91YmxlIHF1b3RlIGlzIGVuY291bnRlcmVkLgo+ID4g
+PiArICAgICAgICAgICAqLwo+ID4gPiArICAgICAgICAgIGlmIChzcGxpdHRlcl9zdGF0ZSAmIFNQ
+TElUVEVSX0lOX1NJTkdMRV9RVU9URVMpCj4gPiA+ICsgICAgICAgICAgICB7Cj4gPiA+ICsgICAg
+ICAgICAgICAgIGlmIChhcHBlbmRfY2hhcl90b193b3JkIChzLCBjdXJyZW50X2NoYXIsIGZhbHNl
+KSA9PSBmYWxzZSkKPiA+ID4gKyAgICAgICAgICAgICAgICBnb3RvIGNsZWFudXBfbWFpbjsKPiA+
+ID4gKyAgICAgICAgICAgICAgY29udGludWU7Cj4gPiA+ICsgICAgICAgICAgICB9Cj4gPiA+ICsK
+PiA+ID4gKyAgICAgICAgICBzcGxpdHRlcl9zdGF0ZSBePSBTUExJVFRFUl9JTl9ET1VCTEVfUVVP
+VEVTOwo+ID4gPiArICAgICAgICAgIGNvbnRpbnVlOwo+ID4gPiArCj4gPiA+ICsgICAgICAgIGNh
+c2UgJyAnOgo+ID4gPiArICAgICAgICAgIC8qIFNwYWNlcyBzZXBhcmF0ZSB3b3JkcyBpbiB0aGUg
+Y29tbWFuZCBsaW5lIGZyb20gZWFjaCBvdGhlci4gKi8KPiA+ID4gKyAgICAgICAgICBpZiAoc3Bs
+aXR0ZXJfc3RhdGUgJiBTUExJVFRFUl9JTl9TSU5HTEVfUVVPVEVTIHx8Cj4gPiA+ICsgICAgICAg
+ICAgICAgIHNwbGl0dGVyX3N0YXRlICYgU1BMSVRURVJfSU5fRE9VQkxFX1FVT1RFUykKPiA+ID4g
+KyAgICAgICAgICAgIHsKPiA+ID4gKyAgICAgICAgICAgICAgaWYgKGFwcGVuZF9jaGFyX3RvX3dv
+cmQgKHMsIGN1cnJlbnRfY2hhciwgZmFsc2UpID09IGZhbHNlKQo+ID4gPiArICAgICAgICAgICAg
+ICAgIGdvdG8gY2xlYW51cF9tYWluOwo+ID4gPiArICAgICAgICAgICAgICBjb250aW51ZTsKPiA+
+ID4gKyAgICAgICAgICAgIH0KPiA+ID4gKwo+ID4gPiArICAgICAgICAgIGlmIChhcHBlbmRfd29y
+ZF90b19saXN0IChzKSA9PSBmYWxzZSkKPiA+ID4gKyAgICAgICAgICAgIGdvdG8gY2xlYW51cF9t
+YWluOwo+ID4KPiA+IEkgdGhpbmsgdGhpcyBpcyBub3QgZnVsbHkgY29ycmVjdC4gWW91IHNob3Vs
+ZCBub3QgcnVuCj4gPiBhcHBlbmRfd29yZF90b19saXN0KCkgdW50aWwgdGhlIGNsb3NpbmcgcXVv
+dGUuIFNvLCBoZXJlIHlvdSBzaG91bGQKPiA+IGhhdmUgImVsc2UiIGZvciB0aGUgZmlyc3QgImlm
+IiwgaS5lLiwgImlmIChzcGxpdHRlcl9zdGF0ZSAmIC4uLiIgYW5kCj4gPiBjYWxsIGFwcGVuZF93
+b3JkX3RvX2xpc3QoKSBmb3IgY2xvc2luZyBcIiBhbmQgXCcgYWJvdmUuCj4KPiBXaGF0IGNsb3Np
+bmcgcXVvdGU/IElmIHdlJ3JlIGluIHF1b3RlcywgdGhlIGBpZiAoc3BsaXR0ZXJfc3RhdGUgJi4u
+LmAKPiBibG9jayB3aWxsIHJ1bi4gVGhhdCBibG9jayBydW5zIGBjb250aW51ZWAsIHJlc3RhcnRp
+bmcgdGhlIGxvb3AgYmVmb3JlCj4gd2UgZ2V0IHRvIHRoZSBgYXBwZW5kX3dvcmRfdG9fbGlzdCAo
+cylgIGNhbGwuIElmIHdlIGhpdCBhIGNsb3NpbmcKPiBxdW90ZSwgZWl0aGVyIHRoZSBgY2FzZSAn
+XCcnYCBvciB0aGUgYGNhc2UgJyInYCBibG9jayB3aWxsIGJlCj4gdHJpZ2dlcmVkLCBjaGFuZ2lu
+ZyB0aGUgc3BsaXR0ZXIncyBzdGF0ZSBzbyB0aGF0IGl0IGtub3dzIGl0J3Mgbm8KPiBsb25nZXIg
+d2l0aGluIGEgcXVvdGUgYmxvY2ssIGFuZCB0aGVuIHRoZSBuZXh0IHNwYWNlIChvciB0aGUgZW5k
+IG9mIHRoZQo+IHN0cmluZykgd2lsbCBjYXVzZSBgYXBwZW5kX3dvcmRfdG9fbGlzdCgpYCB0byBi
+ZSBjYWxsZWQsIGFkZGluZyB0aGUKPiBxdW90ZWQgd29yZCB0byB0aGUgbGlzdC4gRXZlbiBpZiB0
+aGlzIGBjb250aW51ZWAgY2hhbmdlcyB0byBhIGBicmVha2AKPiBsaWtlIHN1Z2dlc3RlZCBiZWxv
+dywgdGhlIGxvZ2ljIGFuZCBjb250cm9sIGZsb3cgd2lsbCByZW1haW4gdGhlIHNhbWUuCj4KPiBD
+YWxsaW5nIGBhcHBlbmRfd29yZF90b19saXN0KClgIGZvciBjbG9zaW5nIHF1b3RlcyB3b3VsZCBi
+cmVhayB0aGUKPiBzcGxpdHRlci4gSSdtIHRyeWluZyB0byBpbXBsZW1lbnQgc3BsaXR0aW5nIGJl
+aGF2aW9yIHNpbWlsYXIgdG8gQmFzaCBvcgo+IEdSVUIncyBjb25maWd1cmF0aW9uIGxhbmd1YWdl
+LCBib3RoIG9mIHdoaWNoIHBhcnNlCj4gYHhlbl9ncnViX2Vudl92YXI9ImFiYyBkZWYiZ2hpYCBp
+bnRvIHRoZSB2YXJpYWJsZSBgeGVuX2dydWJfZW52X3ZhcmAKPiB3aXRoIHRoZSB2YWx1ZSBgYWJj
+IGRlZmdoaWAuIElmIHdlIHNwbGl0IG9uIGNsb3NpbmcgcXVvdGVzIHRvbywgdGhlCj4gaW5wdXQg
+YWJvdmUgd2lsbCBiZSBwYXJzZWQgaW50byB0d28gd29yZHMsIGB4ZW5fZ3J1Yl9lbnZfdmFyPWFi
+YyBkZWZgCj4gYW5kIGFuIGV4dHJhIHdvcmQgYGdoaWAsIHJlc3VsdGluZyBpbiB0aGUgZW52aXJv
+bm1lbnQgdmFyaWFibGUKPiBgeGVuX2dydWJfZW52X3ZhcmAgYmVpbmcgc2V0IHRvIGBhYmMgZGVm
+YCBhbmQgdGhlIGBnaGlgIGJlaW5nIGxvc3QKPiBlbnRpcmVseS4gT25lIGNvdWxkIGFyZ3VlIHRo
+YXQgdGhpcyBpcyByZWFzb25hYmxlIGJlaGF2aW9yLCBidXQgaXQKPiBpc24ndCBjb25zaXN0ZW50
+IHdpdGggdGhlIG90aGVyIHNwbGl0dGluZyBiZWhhdmlvciBpbiBHUlVCLgoKT0ssIG1ha2VzIHNl
+bnNlIGZvciBtZS4uLiBNYXliZSB5b3Ugc2hvdWxkIG1lbnRpb24gc29tZXdoZXJlIGluIHRoZSBj
+b2RlCmN1cnJlbnQgc3BsaXR0ZXIgYmVoYXZpb3IuLi4KCkRhbmllbAoKWzFdIGh0dHBzOi8vd3d3
+LmdudS5vcmcvc29mdHdhcmUvZ3J1Yi9tYW51YWwvZ3J1Yi1kZXYvZ3J1Yi1kZXYuaHRtbCNDb2Rp
+bmctc3R5bGUKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+CkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3Rz
+LmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
