@@ -4,38 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2E577CA0EEB
-	for <grub-devel@archiver.kernel.org>; Thu, 21 Aug 2025 13:40:01 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 7A908CA0EF8
+	for <grub-devel@archiver.kernel.org>; Thu, 21 Aug 2025 13:48:53 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1up5Vw-0007t5-Ow; Thu, 21 Aug 2025 09:39:36 -0400
+	id 1up5eY-0002kx-4C; Thu, 21 Aug 2025 09:48:30 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1up5Vu-0007sJ-56
- for grub-devel@gnu.org; Thu, 21 Aug 2025 09:39:34 -0400
+ id 1up5eV-0002fv-RX
+ for grub-devel@gnu.org; Thu, 21 Aug 2025 09:48:27 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1up5Vl-0000Ic-5Q
- for grub-devel@gnu.org; Thu, 21 Aug 2025 09:39:33 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:43436 "EHLO
+ id 1up5eR-0001J3-NE
+ for grub-devel@gnu.org; Thu, 21 Aug 2025 09:48:27 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:43502 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2273207AblHUNjR (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 21 Aug 2025 15:39:17 +0200
+ id S1948803AblHUNsT (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 21 Aug 2025 15:48:19 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 21 Aug 2025 15:39:16 +0200
+Date: Thu, 21 Aug 2025 15:48:18 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: km@mkukri.xyz
-Cc: grub-devel@gnu.org, Mate Kukri <mate.kukri@canonical.com>
-Subject: Re: [PATCH] util/bash-completion.d/Makefile.am: s/mkrescure/mkrescue/g
-Message-ID: <20250821133916.x27qgaxkpp7kebcw@tomti.i.net-space.pl>
-References: <20250819131310.1256994-1-km@mkukri.xyz>
+To: Kancy Joe <kancy2333@outlook.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] efi/console: treat scan_code 0x0102 (suspend) as enter.
+Message-ID: <20250821134818.zubknge5aremwtcg@tomti.i.net-space.pl>
+References: <SEZPR04MB6156E5141CDE6F90EDE12622A330A@SEZPR04MB6156.apcprd04.prod.outlook.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20250819131310.1256994-1-km@mkukri.xyz>
+In-Reply-To: <SEZPR04MB6156E5141CDE6F90EDE12622A330A@SEZPR04MB6156.apcprd04.prod.outlook.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -63,11 +63,17 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVHVlLCBBdWcgMTksIDIwMjUgYXQgMDI6MTM6MTBQTSArMDEwMCwga21AbWt1a3JpLnh5eiB3
-cm90ZToKPiBGcm9tOiBNYXRlIEt1a3JpIDxtYXRlLmt1a3JpQGNhbm9uaWNhbC5jb20+Cj4KPiBU
-aGlzIGlzIGEgdHlwbyB0aGF0IHdhcyBzdG9wcGluZyB0aGlzIGJhc2gtY29tcGxldGlvbiBmcm9t
-IGJlaW5nCj4gaW5zdGFsbGVkLgo+Cj4gU2lnbmVkLW9mZi1ieTogTWF0ZSBLdWtyaSA8bWF0ZS5r
-dWtyaUBjYW5vbmljYWwuY29tPgoKUmV2aWV3ZWQtYnk6IERhbmllbCBLaXBlciA8ZGFuaWVsLmtp
-cGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9y
-ZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+T24gVHVlLCBBdWcgMTksIDIwMjUgYXQgMTE6MTI6MDNQTSArMDgwMCwgS2FuY3kgSm9lIHdyb3Rl
+Ogo+IFNvbWUgUXVhbGNvbW0tYmFzZWQgVUVGSSBwbGF0Zm9ybXMgb25seSBwcm92aWRlCj4gdm9s
+dW1lIHVwLCB2b2x1bWUgZG93biwgYW5kIHBvd2VyIGtleXMuIFRoZSB2b2x1bWUga2V5cyBhcmUg
+YWxyZWFkeSBtYXBwZWQgdG8KPiBTQ0FOX1VQIGFuZCBTQ0FOX0RPV04sIHdoaWxlIHRoZSBwb3dl
+ciBrZXkgaXMgbWFwcGVkIHRvIFNDQU5fU1VTUEVORCAoc2Nhbl9jb2RlIDB4MDEwMikuCj4KPiBP
+biBzdWNoIGRldmljZXMsIHRoZSBwb3dlciBrZXkgaXMgY29tbW9ubHkgdXNlZCBhcyB0aGUgIkVu
+dGVyIiAoY29uZmlybSkgYnV0dG9uLAo+IHNpbmNlIG5vIGRlZGljYXRlZCBFbnRlciBrZXkgZXhp
+c3RzLiBUaGlzIHBhdGNoIHRyZWF0cyBzY2FuX2NvZGUgMHgwMTAyCj4gYXMgRW50ZXIgdG8gaW1w
+cm92ZSB1c2FiaWxpdHkgb24gdGhlc2UgcGxhdGZvcm1zLgo+Cj4gU2lnbmVkLW9mZi1ieTogS2Fu
+Y3kgSm9lIDxrYW5jeTIzMzNAb3V0bG9vay5jb20+CgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVy
+IDxkYW5pZWwua2lwZXJAb3JhY2xlLmNvbT4KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1k
+ZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWIt
+ZGV2ZWwK
