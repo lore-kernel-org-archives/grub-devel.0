@@ -4,53 +4,80 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 4543BCA0EF8
-	for <grub-devel@archiver.kernel.org>; Thu, 21 Aug 2025 15:23:44 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 59ED8CA0EEB
+	for <grub-devel@archiver.kernel.org>; Thu, 21 Aug 2025 15:40:31 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1up78Q-0008TK-IZ; Thu, 21 Aug 2025 11:23:26 -0400
+	id 1up7OW-0006Kp-GQ; Thu, 21 Aug 2025 11:40:04 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1up78L-0008Rr-HL
- for grub-devel@gnu.org; Thu, 21 Aug 2025 11:23:21 -0400
-Received: from dibed.net-space.pl ([84.10.22.86])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1up78I-0004gN-Os
- for grub-devel@gnu.org; Thu, 21 Aug 2025 11:23:21 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:43932 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2273805AblHUPXP (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 21 Aug 2025 17:23:15 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 21 Aug 2025 17:23:12 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
-Cc: grub-devel@gnu.org, dja@axtens.net, jan.setjeeilers@oracle.com,
- julian.klode@canonical.com, mate.kukri@canonical.com,
- pjones@redhat.com, msuchanek@suse.com, mlewando@redhat.com,
- stefanb@linux.ibm.com, avnish@linux.ibm.com, nayna@linux.ibm.com,
- ssrish@linux.ibm.com, sridharm@linux.ibm.com
-Subject: Re: [PATCH v8 10/20] appended signatures: Support verifying appended
- signatures
-Message-ID: <20250821152312.6utp3bp6b3zbrl4y@tomti.i.net-space.pl>
-References: <20250821075513.82881-1-sudhakar@linux.ibm.com>
- <20250821075513.82881-11-sudhakar@linux.ibm.com>
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1up7OU-0006KW-PC
+ for grub-devel@gnu.org; Thu, 21 Aug 2025 11:40:02 -0400
+Received: from mail-lf1-x12e.google.com ([2a00:1450:4864:20::12e])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1up7OS-0006fW-Lm
+ for grub-devel@gnu.org; Thu, 21 Aug 2025 11:40:02 -0400
+Received: by mail-lf1-x12e.google.com with SMTP id
+ 2adb3069b0e04-55ce509127bso997175e87.0
+ for <grub-devel@gnu.org>; Thu, 21 Aug 2025 08:39:59 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1755790798; x=1756395598; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=0I3f1yq+1xATrmPVPdI2sbUxGFQsu94QK0fxDKQQ4N4=;
+ b=L8gp/1lWXer7O23R7AibsI61W9jekiLI0BV0kwUKrcaBo0HjdVEso954Z+bB7VUnCg
+ WYUAJwOR4Y/rSLsJQ9i4H99PV+Jb/ymF0J3O6EOjs/vRkgwIlL+KYo1IQ71I0RxTzFyo
+ ZV407iaNVF5CWXZCu+jE1sbxs/I6E/CruOa8tlNSDAGRugGMph7aLivYHaOVjsjoxAbd
+ r2qZyNOxyJtQMWRGdSojUcEoSF+IX8CNQPWpxpXEtuIefNcE2iWnRn/HQF2gGXoy8ipx
+ Aqu6Afg+R26pMgamYSR7CoGP9KEYq2scQ+ARxYJdMEyqmGQDT7svodq5/hbHscSjb8ZP
+ M6Vg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1755790798; x=1756395598;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=0I3f1yq+1xATrmPVPdI2sbUxGFQsu94QK0fxDKQQ4N4=;
+ b=m02naS94Id49t/RZeKl54lC5b5HXQczk/qmqGI11jK0Kz6zWkqhO473h4vt0ccHqPV
+ ZnLSi7p4hMUKEPd5ZWptQyRB7MEVKAW4Rjj3oKPn/3j7LWsBrULxecbdz7LPZ3KEWmg0
+ d3Z+4QJskbkrmCAAILQG+O0CLy+wmusRfkBwUtM2zaCIiQhUrsJ4hOG5H2iQDQaDuzVY
+ wldi5uj84gY7A5Ni1Fe+GbZzb94ARzsebh9+Vu0RW5gDeqB3f03c3AwGnhIgWfz7mNcn
+ y6jaouWCAc4OUmYpkXq2aRcLvEW7MVAHPhKnvkNXamZGUPH+97tvbwwwIoV0MX0FIb7/
+ B+RQ==
+X-Gm-Message-State: AOJu0YzORWBOR9TP/xBXnd/CRnwA2oqW0ThQLvjkZxyHLuGoMtusD7/A
+ JTboNfInwaeyRWwGllFCuEUnEcVft/N5Dc/0PLzJNCWkzNVMx65EnZN05/CuAR9zw9dRjCzUc+0
+ XP9sIEHEwix2XTvh8FiHJMlihGvawSfnU9urUvpg=
+X-Gm-Gg: ASbGncvr+8vqVp00ZfXLQ0KgtsvWYrIaAlS7OGmKTUT1zf+hNbaSX26EFVnRcZSbX3q
+ kvPzpCFF5OelsA/K50gr+p26UwOfvL8Wa5HAr/uLJcNC8Zpia4beC6gD0nH0Hi2c2K0o6A/l2vA
+ RDLoZ7DI48ZNkeqKuMqUEfttLMjUTuwh30ftkRrB9JaIkCDkGPES3yBiFJ/JhkT6IwDCeBPIETp
+ 6LTzLk=
+X-Google-Smtp-Source: AGHT+IFxImpIsH0JC57WjETnXDYIRn2J46/iPAfS3YvTMSNkO5YK5pI91j5NcYpWHAAiQ7b+SjH6/wEmsMLASoiYH7I=
+X-Received: by 2002:a05:6512:651a:b0:553:35e6:393b with SMTP id
+ 2adb3069b0e04-55e0d5518afmr734532e87.45.1755790797430; Thu, 21 Aug 2025
+ 08:39:57 -0700 (PDT)
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20250821075513.82881-11-sudhakar@linux.ibm.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
- RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <20250806071630.23984-1-glin@suse.com>
+ <20250806071630.23984-3-glin@suse.com>
+In-Reply-To: <20250806071630.23984-3-glin@suse.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Thu, 21 Aug 2025 18:39:46 +0300
+X-Gm-Features: Ac12FXxngij9jO3ZJyXzIOC8cV5wFnAEUpI4VC0YSpktSeKNQTsuNwx9JYpRtdo
+Message-ID: <CAEaD8JN7mObSYm4MAtNf+oSuAp42y5aRH+yTPT6Ux=Dqw8fVzg@mail.gmail.com>
+Subject: Re: [PATCH v2 2/9] crypto: Update crypto.h for libgcrypt KDF functions
+To: Gary Lin <glin@suse.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <daniel.kiper@oracle.com>, 
+ Glenn Washburn <development@efficientek.com>, Michael Chang <mchang@suse.com>, 
+ Waldemar Brodkorb <wbx@openadk.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::12e;
+ envelope-from=phcoder@gmail.com; helo=mail-lf1-x12e.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -64,249 +91,259 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============5992547528739371772=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVGh1LCBBdWcgMjEsIDIwMjUgYXQgMDE6MjU6MDNQTSArMDUzMCwgU3VkaGFrYXIgS3VwcHVz
-YW15IHdyb3RlOgo+IEJ1aWxkaW5nIG9uIHRoZSBwYXJzZXJzIGFuZCB0aGUgYWJpbGl0eSB0byBl
-bWJlZCBYLjUwOSBjZXJ0aWZpY2F0ZXMsIGFzCj4gd2VsbCBhcyB0aGUgZXhpc3RpbmcgZ2NyeXB0
-IGZ1bmN0aW9uYWxpdHksIGFkZCBhIG1vZHVsZSBmb3IgdmVyaWZ5aW5nCj4gYXBwZW5kZWQgc2ln
-bmF0dXJlcy4KPgo+IFRoaXMgaW5jbHVkZXMgYSB2ZXJpZmllciB0aGF0IHJlcXVpcmVzIHRoYXQg
-TGludXgga2VybmVscyBhbmQKPiBHUlVCIG1vZHVsZXMgaGF2ZSBhcHBlbmRlZCBzaWduYXR1cmVz
-LCBhbmQgY29tbWFuZHMgdG8gbWFuYWdlIHRoZQo+IGxpc3Qgb2YgdHJ1c3RlZCBjZXJ0aWZpY2F0
-ZXMgZm9yIHZlcmlmaWNhdGlvbi4KClRoaXMgc3VnZ2VzdHMgdGhhdCB0aGlzIHBhdGNoIHNob3Vs
-ZCBiZSBzcGxpdCBpbnRvIHR3byBzZXBhcmF0ZSBvbmVzLgoKPiBWZXJpZmljYXRpb24gbXVzdCBi
-ZSBlbmFibGVkIGJ5IHNldHRpbmcgY2hlY2tfYXBwZW5kZWRfc2lnbmF0dXJlcy4gSWYKPiBzZWN1
-cmUgYm9vdCBpcyBlbmFibGVkIHdpdGggZW5mb3JjZWQgbW9kZSB3aGVuIHRoZSBtb2R1bGUgaXMg
-bG9hZGVkLAo+IHZlcmlmaWNhdGlvbiB3aWxsIGJlIGVuYWJsZWQgYW5kIGxvY2tlZCBhdXRvbWF0
-aWNhbGx5LiBJZiB2ZXJpZmljYXRpb24KPiBpcyBlbmFibGVkLCBleHRyYWN0IHRydXN0ZWQga2V5
-cyBmcm9tIHRoZSBHUlVCIEVMRiBOb3RlIGFuZCBzdG9yZSB0aGVtIGluIHRoZSBkYi4KPgo+IEFz
-IHdpdGggdGhlIFBHUCB2ZXJpZmllciwgaXQgaXMgbm90IGEgY29tcGxldGUgc2VjdXJlLWJvb3Qg
-c29sdXRpb246Cj4gb3RoZXIgbWVjaGFuaXNtcywgc3VjaCBhcyBhIHBhc3N3b3JkIG9yIGxvY2tk
-b3duLCBtdXN0IGJlIHVzZWQgdG8gZW5zdXJlCj4gdGhhdCBhIHVzZXIgY2Fubm90IGRyb3AgdG8g
-dGhlIEdSVUIgc2hlbGwgYW5kIGRpc2FibGUgdmVyaWZpY2F0aW9uLgo+Cj4gSW50cm9kdWNpbmcg
-dGhlIGZvbGxvd2luZyBHUlVCIGNvbW1hbmRzIHRvIGFjY2VzcyBkYi4KPgo+ICAxLiBhcHBlbmRf
-bGlzdF9kYjoKPiAgICAgICBTaG93IHRoZSBsaXN0IG9mIHRydXN0ZWQgY2VydGlmaWNhdGVzIGZy
-b20gdGhlIGRiIGxpc3QKPiAgMi4gYXBwZW5kX2FkZF9kYl9jZXJ0Ogo+ICAgICAgIEFkZCB0aGUg
-dHJ1c3RlZCBjZXJ0aWZpY2F0ZSB0byB0aGUgZGIgbGlzdAo+ICAzLiBhcHBlbmRfcm1fZGJ4X2Nl
-cnQ6Cj4gICAgICAgUmVtb3ZlIHRoZSBkaXN0cnVzdGVkIGNlcnRpZmljYXRlIGZyb20gdGhlIGRi
-IGxpc3QKPiAgNC4gYXBwZW5kX3ZlcmlmeToKPiAgICAgICBWZXJpZnkgdGhlIHNpZ25lZCBmaWxl
-IHVzaW5nIGRiIGxpc3QKPgo+IFNpZ25lZC1vZmYtYnk6IERhbmllbCBBeHRlbnMgPGRqYUBheHRl
-bnMubmV0Pgo+IFNpZ25lZC1vZmYtYnk6IFN1ZGhha2FyIEt1cHB1c2FteSA8c3VkaGFrYXJAbGlu
-dXguaWJtLmNvbT4KPiBSZXZpZXdlZC1ieTogU3RlZmFuIEJlcmdlciA8c3RlZmFuYkBsaW51eC5p
-Ym0uY29tPgo+IFJldmlld2VkLWJ5OiBBdm5pc2ggQ2hvdWhhbiA8YXZuaXNoQGxpbnV4LmlibS5j
-b20+Cj4gLS0tCj4gIGdydWItY29yZS9NYWtlZmlsZS5jb3JlLmRlZiAgICAgICAgICAgICAgICAg
-IHwgIDE1ICsKPiAgZ3J1Yi1jb3JlL2NvbW1hbmRzL2FwcGVuZGVkc2lnL2FwcGVuZGVkc2lnLmMg
-fCA3OTMgKysrKysrKysrKysrKysrKysrKwo+ICBpbmNsdWRlL2dydWIvZXJyLmggICAgICAgICAg
-ICAgICAgICAgICAgICAgICB8ICAgMyArLQo+ICBpbmNsdWRlL2dydWIvZmlsZS5oICAgICAgICAg
-ICAgICAgICAgICAgICAgICB8ICAgMiArCj4gIDQgZmlsZXMgY2hhbmdlZCwgODEyIGluc2VydGlv
-bnMoKyksIDEgZGVsZXRpb24oLSkKPiAgY3JlYXRlIG1vZGUgMTAwNjQ0IGdydWItY29yZS9jb21t
-YW5kcy9hcHBlbmRlZHNpZy9hcHBlbmRlZHNpZy5jCj4KPiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3Jl
-L01ha2VmaWxlLmNvcmUuZGVmIGIvZ3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVmCj4gaW5kZXgg
-YjcyZjMyMmIxLi5kOTE2OTRkZTAgMTAwNjQ0Cj4gLS0tIGEvZ3J1Yi1jb3JlL01ha2VmaWxlLmNv
-cmUuZGVmCj4gKysrIGIvZ3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVmCj4gQEAgLTk4MCw2ICs5
-ODAsMjEgQEAgbW9kdWxlID0gewo+ICAgIGNwcGZsYWdzID0gJyQoQ1BQRkxBR1NfR0NSWSknOwo+
-ICB9Owo+Cj4gK21vZHVsZSA9IHsKPiArICBuYW1lID0gYXBwZW5kZWRzaWc7Cj4gKyAgY29tbW9u
-ID0gY29tbWFuZHMvYXBwZW5kZWRzaWcvYXBwZW5kZWRzaWcuYzsKPiArICBjb21tb24gPSBjb21t
-YW5kcy9hcHBlbmRlZHNpZy94NTA5LmM7Cj4gKyAgY29tbW9uID0gY29tbWFuZHMvYXBwZW5kZWRz
-aWcvcGtjczcuYzsKPiArICBjb21tb24gPSBjb21tYW5kcy9hcHBlbmRlZHNpZy9hc24xdXRpbC5j
-Owo+ICsgIGNvbW1vbiA9IGNvbW1hbmRzL2FwcGVuZGVkc2lnL2dudXRsc19hc24xX3RhYi5jOwo+
-ICsgIGNvbW1vbiA9IGNvbW1hbmRzL2FwcGVuZGVkc2lnL3BraXhfYXNuMV90YWIuYzsKPiArICBl
-bmFibGUgPSBlbXU7Cj4gKyAgZW5hYmxlID0gcG93ZXJwY19pZWVlMTI3NTsKPiArICBjZmxhZ3Mg
-PSAnJChDRkxBR1NfR0NSWSkgLVduby1yZWR1bmRhbnQtZGVjbHMnOwo+ICsgIGNwcGZsYWdzID0g
-JyQoQ1BQRkxBR1NfR0NSWSkgLUkkKHNyY2RpcikvbGliL2xpYnRhc24xLWdydWInOwo+ICsgIGRl
-cGVuZHMgPSBjcnlwdG8sIGdjcnlfcnNhLCBnY3J5X3NoYTI1NiwgZ2NyeV9zaGE1MTIsIG1waSwg
-YXNuMTsKPiArfTsKPiArCj4gIG1vZHVsZSA9IHsKPiAgICBuYW1lID0gaGRwYXJtOwo+ICAgIGNv
-bW1vbiA9IGNvbW1hbmRzL2hkcGFybS5jOwo+IGRpZmYgLS1naXQgYS9ncnViLWNvcmUvY29tbWFu
-ZHMvYXBwZW5kZWRzaWcvYXBwZW5kZWRzaWcuYyBiL2dydWItY29yZS9jb21tYW5kcy9hcHBlbmRl
-ZHNpZy9hcHBlbmRlZHNpZy5jCj4gbmV3IGZpbGUgbW9kZSAxMDA2NDQKPiBpbmRleCAwMDAwMDAw
-MDAuLjJkZGJiM2ExNQo+IC0tLSAvZGV2L251bGwKPiArKysgYi9ncnViLWNvcmUvY29tbWFuZHMv
-YXBwZW5kZWRzaWcvYXBwZW5kZWRzaWcuYwo+IEBAIC0wLDAgKzEsNzkzIEBACj4gKy8qCj4gKyAq
-ICBHUlVCICAtLSAgR1JhbmQgVW5pZmllZCBCb290bG9hZGVyCj4gKyAqICBDb3B5cmlnaHQgKEMp
-IDIwMjAsIDIwMjEsIDIwMjIgRnJlZSBTb2Z0d2FyZSBGb3VuZGF0aW9uLCBJbmMuCj4gKyAqICBD
-b3B5cmlnaHQgKEMpIDIwMjAsIDIwMjEsIDIwMjIsIDIwMjUgSUJNIENvcnBvcmF0aW9uCj4gKyAq
-Cj4gKyAqICBHUlVCIGlzIGZyZWUgc29mdHdhcmU6IHlvdSBjYW4gcmVkaXN0cmlidXRlIGl0IGFu
-ZC9vciBtb2RpZnkKPiArICogIGl0IHVuZGVyIHRoZSB0ZXJtcyBvZiB0aGUgR05VIEdlbmVyYWwg
-UHVibGljIExpY2Vuc2UgYXMgcHVibGlzaGVkIGJ5Cj4gKyAqICB0aGUgRnJlZSBTb2Z0d2FyZSBG
-b3VuZGF0aW9uLCBlaXRoZXIgdmVyc2lvbiAzIG9mIHRoZSBMaWNlbnNlLCBvcgo+ICsgKiAgKGF0
-IHlvdXIgb3B0aW9uKSBhbnkgbGF0ZXIgdmVyc2lvbi4KPiArICoKPiArICogIEdSVUIgaXMgZGlz
-dHJpYnV0ZWQgaW4gdGhlIGhvcGUgdGhhdCBpdCB3aWxsIGJlIHVzZWZ1bCwKPiArICogIGJ1dCBX
-SVRIT1VUIEFOWSBXQVJSQU5UWTsgd2l0aG91dCBldmVuIHRoZSBpbXBsaWVkIHdhcnJhbnR5IG9m
-Cj4gKyAqICBNRVJDSEFOVEFCSUxJVFkgb3IgRklUTkVTUyBGT1IgQSBQQVJUSUNVTEFSIFBVUlBP
-U0UuICBTZWUgdGhlCj4gKyAqICBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBmb3IgbW9yZSBk
-ZXRhaWxzLgo+ICsgKgo+ICsgKiAgWW91IHNob3VsZCBoYXZlIHJlY2VpdmVkIGEgY29weSBvZiB0
-aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UKPiArICogIGFsb25nIHdpdGggR1JVQi4gIElm
-IG5vdCwgc2VlIDxodHRwOi8vd3d3LmdudS5vcmcvbGljZW5zZXMvPi4KPiArICovCj4gKwo+ICsj
-aW5jbHVkZSA8Z3J1Yi90eXBlcy5oPgo+ICsjaW5jbHVkZSA8Z3J1Yi9taXNjLmg+Cj4gKyNpbmNs
-dWRlIDxncnViL21tLmg+Cj4gKyNpbmNsdWRlIDxncnViL2Vyci5oPgo+ICsjaW5jbHVkZSA8Z3J1
-Yi9kbC5oPgo+ICsjaW5jbHVkZSA8Z3J1Yi9maWxlLmg+Cj4gKyNpbmNsdWRlIDxncnViL2NvbW1h
-bmQuaD4KPiArI2luY2x1ZGUgPGdydWIvY3J5cHRvLmg+Cj4gKyNpbmNsdWRlIDxncnViL2kxOG4u
-aD4KPiArI2luY2x1ZGUgPGdydWIvZ2NyeXB0L2djcnlwdC5oPgo+ICsjaW5jbHVkZSA8Z3J1Yi9r
-ZXJuZWwuaD4KPiArI2luY2x1ZGUgPGdydWIvZXh0Y21kLmg+Cj4gKyNpbmNsdWRlIDxncnViL3Zl
-cmlmeS5oPgo+ICsjaW5jbHVkZSA8bGlidGFzbjEuaD4KPiArI2luY2x1ZGUgPGdydWIvZW52Lmg+
-Cj4gKyNpbmNsdWRlIDxncnViL2xvY2tkb3duLmg+Cj4gKwo+ICsjaW5jbHVkZSAiYXBwZW5kZWRz
-aWcuaCIKPiArCj4gK0dSVUJfTU9EX0xJQ0VOU0UgKCJHUEx2MysiKTsKPiArCj4gKy8qIFB1Ymxp
-YyBrZXkgdHlwZS4gKi8KPiArI2RlZmluZSBHUlVCX1BLRVlfSURfUEtDUzcgMgo+ICsKPiArLyog
-QXBwZW5kZWQgc2lnbmF0dXJlIG1hZ2ljIHN0cmluZy4gKi8KPiArc3RhdGljIGNvbnN0IGNoYXIg
-bWFnaWNbXSA9ICJ+TW9kdWxlIHNpZ25hdHVyZSBhcHBlbmRlZH5cbiI7CgpUaGlzIGNvdWxkIGJl
-IGEgY29uc3RhbnQuLi4gVHdvIHVzZWZ1bCBjb25zdGFudHMuLi4KCiNkZWZpbmUgU0lHX01BR0lD
-CSJ+TW9kdWxlIHNpZ25hdHVyZSBhcHBlbmRlZH5cbiIKI2RlZmluZSBTSUdfTUFHSUNfU0laRQko
-KHNpemVvZihTSUdfTUFHSUMpIC0gMSkKCj4gKy8qCj4gKyAqIFRoaXMgc3RydWN0dXJlIGlzIGV4
-dHJhY3RlZCBmcm9tIHNjcmlwdHMvc2lnbi1maWxlLmMgaW4gdGhlIGxpbnV4IGtlcm5lbAo+ICsg
-KiBzb3VyY2UuIEl0IHdhcyBsaWNlbnNlZCBhcyBMR1BMdjIuMSssIHdoaWNoIGlzIEdQTHYzKyBj
-b21wYXRpYmxlLgo+ICsgKi8KPiArc3RydWN0IG1vZHVsZV9zaWduYXR1cmUKPiArewo+ICsgIGdy
-dWJfdWludDhfdCBhbGdvOyAgICAgICAvKiBQdWJsaWMta2V5IGNyeXB0byBhbGdvcml0aG0gWzBd
-LiAqLwo+ICsgIGdydWJfdWludDhfdCBoYXNoOyAgICAgICAvKiBEaWdlc3QgYWxnb3JpdGhtIFsw
-XS4gKi8KPiArICBncnViX3VpbnQ4X3QgaWRfdHlwZTsgICAgLyogS2V5IGlkZW50aWZpZXIgdHlw
-ZSBbR1JVQl9QS0VZX0lEX1BLQ1M3XS4gKi8KPiArICBncnViX3VpbnQ4X3Qgc2lnbmVyX2xlbjsg
-LyogTGVuZ3RoIG9mIHNpZ25lcidzIG5hbWUgWzBdLiAqLwo+ICsgIGdydWJfdWludDhfdCBrZXlf
-aWRfbGVuOyAvKiBMZW5ndGggb2Yga2V5IGlkZW50aWZpZXIgWzBdLiAqLwo+ICsgIGdydWJfdWlu
-dDhfdCBfX3BhZFszXTsKPiArICBncnViX3VpbnQzMl90IHNpZ19sZW47ICAgLyogTGVuZ3RoIG9m
-IHNpZ25hdHVyZSBkYXRhLiAqLwo+ICt9IEdSVUJfUEFDS0VEOwo+ICsKPiArLyogVGhpcyByZXBy
-ZXNlbnRzIGFuIGVudGlyZSwgcGFyc2VkLCBhcHBlbmRlZCBzaWduYXR1cmUuICovCj4gK3N0cnVj
-dCBncnViX2FwcGVuZGVkX3NpZ25hdHVyZQo+ICt7Cj4gKyAgZ3J1Yl9zaXplX3Qgc2lnbmF0dXJl
-X2xlbjsgICAgICAgICAgICAvKiBMZW5ndGggb2YgUEtDUyM3IGRhdGEgKyBtZXRhZGF0YSArIG1h
-Z2ljLiAqLwo+ICsgIHN0cnVjdCBtb2R1bGVfc2lnbmF0dXJlIHNpZ19tZXRhZGF0YTsgLyogTW9k
-dWxlIHNpZ25hdHVyZSBtZXRhZGF0YS4gKi8KPiArICBzdHJ1Y3QgcGtjczdfc2lnbmVkRGF0YSBw
-a2NzNzsgICAgICAgIC8qIFBhcnNlZCBQS0NTIzcgZGF0YS4gKi8KPiArfTsKPiArCj4gKy8qIFRo
-aXMgcmVwcmVzZW50cyBhIHRydXN0ZWQgY2VydGlmaWNhdGVzLiAqLwo+ICtzdHJ1Y3QgZ3J1Yl9k
-YXRhYmFzZQo+ICt7Cj4gKyAgc3RydWN0IHg1MDlfY2VydGlmaWNhdGUgKmNlcnRzOyAvKiBDZXJ0
-aWZpY2F0ZXMuICovCj4gKyAgZ3J1Yl91aW50MzJfdCBjZXJ0X2VudHJpZXM7ICAgICAvKiBOdW1i
-ZXIgb2YgY2VydGlmaWNhdGVzLiAqLwo+ICt9Owo+ICsKPiArLyogVGhlIGRiIGxpc3QgaXMgdXNl
-ZCB0byB2YWxpZGF0ZSBhcHBlbmRlZCBzaWduYXR1cmVzLiAqLwo+ICtzdHJ1Y3QgZ3J1Yl9kYXRh
-YmFzZSBkYiA9IHsuY2VydHMgPSBOVUxMLCAuY2VydF9lbnRyaWVzID0gMH07Cj4gKwo+ICsvKiBB
-cHBlbmRlZCBzaWduYXR1cmUgc2l6ZS4gKi8KPiArc3RhdGljIGdydWJfc2l6ZV90IGFwcGVuZF9z
-aWdfbGVuID0gMDsKPiArCj4gKy8qCj4gKyAqIFNpZ25hdHVyZSB2ZXJpZmljYXRpb24gZmxhZyAo
-Y2hlY2tfc2lncykuCj4gKyAqIGNoZWNrX3NpZ3M6IGZhbHNlCj4gKyAqICAtIE5vIHNpZ25hdHVy
-ZSB2ZXJpZmljYXRpb24uIFRoaXMgaXMgdGhlIGRlZmF1bHQuCj4gKyAqIGNoZWNrX3NpZ3M6IHRy
-dWUKPiArICogIC0gRW5mb3JjZSBzaWduYXR1cmUgdmVyaWZpY2F0aW9uLCBhbmQgaWYgc2lnbmF0
-dXJlIHZlcmlmaWNhdGlvbiBmYWlscywKPiArICogICAgcG9zdCB0aGUgZXJyb3JzIGFuZCBzdG9w
-IHRoZSBib290Lgo+ICsgKi8KPiArc3RhdGljIGJvb2wgY2hlY2tfc2lncyA9IGZhbHNlOwo+ICsK
-PiArc3RhdGljIHZvaWQKPiArcmVnaXN0ZXJfYXBwZW5kZWRfc2lnbmF0dXJlc19jbWQgKHZvaWQp
-Owo+ICtzdGF0aWMgdm9pZAo+ICt1bnJlZ2lzdGVyX2FwcGVuZGVkX3NpZ25hdHVyZXNfY21kICh2
-b2lkKTsKPiArc3RhdGljIHZvaWQKPiArZnJlZV9kYl9saXN0ICh2b2lkKTsKPiArc3RhdGljIHZv
-aWQKPiArYnVpbGRfc3RhdGljX2RiX2xpc3QgKHZvaWQpOwo+ICsKPiArc3RhdGljIGNvbnN0IGNo
-YXIgKgo+ICtncnViX2Vudl9yZWFkX3NlYyAoc3RydWN0IGdydWJfZW52X3ZhciAqdmFyIF9fYXR0
-cmlidXRlX18gKCh1bnVzZWQpKSwKPiArICAgICAgICAgICAgICAgICAgIGNvbnN0IGNoYXIgKnZh
-bCBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSkpCj4gK3sKPiArICBpZiAoY2hlY2tfc2lncyA9PSB0
-cnVlKQo+ICsgICAgcmV0dXJuICJlbmZvcmNlIjsKPiArCj4gKyAgcmV0dXJuICJubyI7Cj4gK30K
-PiArCj4gK3N0YXRpYyBjaGFyICoKPiArZ3J1Yl9lbnZfd3JpdGVfc2VjIChzdHJ1Y3QgZ3J1Yl9l
-bnZfdmFyICp2YXIgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLCBjb25zdCBjaGFyICp2YWwpCj4g
-K3sKPiArICBjaGFyICpyZXQ7Cj4gKwo+ICsgIC8qCj4gKyAgICogRG8gbm90IGFsbG93IHRoZSB2
-YWx1ZSB0byBiZSBjaGFuZ2VkIElmIHNpZ25hdHVyZSB2ZXJpZmljYXRpb24gaXMKPiArICAgKiAo
-Y2hlY2tfc2lncyBpcyBzZXQgdG8gZW5mb3JjZSkgZW5hYmxlZCBhbmQgR1JVQiBpcyBsb2NrZWQg
-ZG93bi4KPiArICAgKi8KPiArICBpZiAoY2hlY2tfc2lncyA9PSB0cnVlICYmIGdydWJfaXNfbG9j
-a2Rvd24gKCkgPT0gR1JVQl9MT0NLRE9XTl9FTkFCTEVEKQo+ICsgICAgewo+ICsgICAgICByZXQg
-PSBncnViX3N0cmR1cCAoImVuZm9yY2UiKTsKPiArICAgICAgaWYgKHJldCA9PSBOVUxMKQo+ICsg
-ICAgICAgIGdydWJfZXJyb3IgKEdSVUJfRVJSX09VVF9PRl9NRU1PUlksICJjb3VsZCBub3QgZHVw
-bGljYXRlIGEgc3RyaW5nIGVuZm9yY2UiKTsKPiArCj4gKyAgICAgIHJldHVybiByZXQ7Cj4gKyAg
-ICB9Cj4gKwo+ICsgIGlmICgoKnZhbCA9PSAnMScpIHx8ICgqdmFsID09ICdlJykpCj4gKyAgICBj
-aGVja19zaWdzID0gdHJ1ZTsKPiArICBlbHNlIGlmICgoKnZhbCA9PSAnMCcpIHx8ICgqdmFsID09
-ICduJykpCj4gKyAgICBjaGVja19zaWdzID0gZmFsc2U7Cj4gKwo+ICsgIHJldCA9IGdydWJfc3Ry
-ZHVwIChncnViX2Vudl9yZWFkX3NlYyAoTlVMTCwgTlVMTCkpOwo+ICsgIGlmIChyZXQgPT0gTlVM
-TCkKPiArICAgIGdydWJfZXJyb3IgKEdSVUJfRVJSX09VVF9PRl9NRU1PUlksICJjb3VsZCBub3Qg
-ZHVwbGljYXRlIGEgc3RyaW5nICVzIiwKPiArICAgICAgICAgICAgICAgIGdydWJfZW52X3JlYWRf
-c2VjIChOVUxMLCBOVUxMKSk7Cj4gKwo+ICsgIHJldHVybiByZXQ7Cj4gK30KPiArCj4gK3N0YXRp
-YyBib29sCj4gK2lzX2NlcnRfbWF0Y2ggKGNvbnN0IHN0cnVjdCB4NTA5X2NlcnRpZmljYXRlICpk
-aXN0cnVzdGVkX2NlcnQsCj4gKyAgICAgICAgICAgICAgIGNvbnN0IHN0cnVjdCB4NTA5X2NlcnRp
-ZmljYXRlICpkYl9jZXJ0KQo+ICt7Cj4gKyAgaWYgKGdydWJfbWVtY21wIChkaXN0cnVzdGVkX2Nl
-cnQtPnN1YmplY3QsIGRiX2NlcnQtPnN1YmplY3QsIGRiX2NlcnQtPnN1YmplY3RfbGVuKSA9PSAw
-Cj4gKyAgICAgICYmIGdydWJfbWVtY21wIChkaXN0cnVzdGVkX2NlcnQtPmlzc3VlciwgZGJfY2Vy
-dC0+aXNzdWVyLCBkYl9jZXJ0LT5pc3N1ZXJfbGVuKSA9PSAwCj4gKyAgICAgICYmIGdydWJfbWVt
-Y21wIChkaXN0cnVzdGVkX2NlcnQtPnNlcmlhbCwgZGJfY2VydC0+c2VyaWFsLCBkYl9jZXJ0LT5z
-ZXJpYWxfbGVuKSA9PSAwCj4gKyAgICAgICYmIGdydWJfbWVtY21wIChkaXN0cnVzdGVkX2NlcnQt
-Pm1waXNbMF0sIGRiX2NlcnQtPm1waXNbMF0sIHNpemVvZiAoZGJfY2VydC0+bXBpc1swXSkpID09
-IDAKPiArICAgICAgJiYgZ3J1Yl9tZW1jbXAgKGRpc3RydXN0ZWRfY2VydC0+bXBpc1sxXSwgZGJf
-Y2VydC0+bXBpc1sxXSwgc2l6ZW9mIChkYl9jZXJ0LT5tcGlzWzFdKSkgPT0gMCkKPiArICAgIHJl
-dHVybiB0cnVlOwo+ICsKPiArICByZXR1cm4gZmFsc2U7Cj4gK30KPiArCj4gK3N0YXRpYyBncnVi
-X2Vycl90Cj4gK2ZpbGVfcmVhZF93aG9sZSAoZ3J1Yl9maWxlX3QgZmlsZSwgZ3J1Yl91aW50OF90
-ICoqYnVmLCBncnViX3NpemVfdCAqbGVuKQo+ICt7Cj4gKyAgZ3J1Yl9vZmZfdCBmdWxsX2ZpbGVf
-c2l6ZTsKPiArICBncnViX3NpemVfdCBmaWxlX3NpemUsIHRvdGFsX3JlYWRfc2l6ZSA9IDA7Cj4g
-KyAgZ3J1Yl9zc2l6ZV90IHJlYWRfc2l6ZTsKPiArCj4gKyAgZnVsbF9maWxlX3NpemUgPSBncnVi
-X2ZpbGVfc2l6ZSAoZmlsZSk7Cj4gKyAgaWYgKGZ1bGxfZmlsZV9zaXplID09IEdSVUJfRklMRV9T
-SVpFX1VOS05PV04pCj4gKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX0FSR1VN
-RU5ULAo+ICsgICAgICAgICAgICAgICAgICAgICAgICJjYW5ub3QgcmVhZCBhIGZpbGUgb2YgdW5r
-bm93biBzaXplIGludG8gYSBidWZmZXIiKTsKPiArCj4gKyAgaWYgKGZ1bGxfZmlsZV9zaXplID4g
-R1JVQl9TSVpFX01BWCkKPiArICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9PVVRfT0Zf
-UkFOR0UsCj4gKyAgICAgICAgICAgICAgICAgICAgICAgImZpbGUgaXMgdG9vIGxhcmdlIHRvIHJl
-YWQ6ICUiIFBSSXVHUlVCX1VJTlQ2NF9UICIgYnl0ZXMiLAoKcy9QUkl1R1JVQl9VSU5UNjRfVC9Q
-Ukl1R1JVQl9PRkZTRVQvCgo+ICsgICAgICAgICAgICAgICAgICAgICAgIGZ1bGxfZmlsZV9zaXpl
-KTsKPiArCj4gKyAgZmlsZV9zaXplID0gKGdydWJfc2l6ZV90KSBmdWxsX2ZpbGVfc2l6ZTsKPiAr
-ICAqYnVmID0gZ3J1Yl9tYWxsb2MgKGZpbGVfc2l6ZSk7Cj4gKyAgaWYgKCpidWYgPT0gTlVMTCkK
-PiArICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9PVVRfT0ZfTUVNT1JZLAo+ICsgICAg
-ICAgICAgICAgICAgICAgICAgICJjb3VsZCBub3QgYWxsb2NhdGUgZmlsZSBkYXRhIGJ1ZmZlciBz
-aXplICUiIFBSSXVHUlVCX1NJWkUsCj4gKyAgICAgICAgICAgICAgICAgICAgICAgZmlsZV9zaXpl
-KTsKPiArCj4gKyAgd2hpbGUgKHRvdGFsX3JlYWRfc2l6ZSA8IGZpbGVfc2l6ZSkKPiArICAgIHsK
-PiArICAgICAgcmVhZF9zaXplID0gZ3J1Yl9maWxlX3JlYWQgKGZpbGUsICpidWYgKyB0b3RhbF9y
-ZWFkX3NpemUsIGZpbGVfc2l6ZSAtIHRvdGFsX3JlYWRfc2l6ZSk7Cj4gKyAgICAgIGlmIChyZWFk
-X3NpemUgPCAwKQo+ICsgICAgICAgIHsKPiArICAgICAgICAgIGdydWJfZnJlZSAoKmJ1Zik7Cj4g
-KyAgICAgICAgICByZXR1cm4gZ3J1Yl9lcnJubzsKPiArICAgICAgICB9Cj4gKyAgICAgIGVsc2Ug
-aWYgKHJlYWRfc2l6ZSA9PSAwKQo+ICsgICAgICAgIHsKPiArICAgICAgICAgIGdydWJfZnJlZSAo
-KmJ1Zik7Cj4gKyAgICAgICAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfSU8sCj4gKyAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgImNvdWxkIG5vdCByZWFkIGZ1bGwgZmlsZSBzaXpl
-ICIKPiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAiKCUiIFBSSXVHUlVCX1NJWkUgIiks
-IG9ubHkgJSIgUFJJdUdSVUJfU0laRSAiIGJ5dGVzIHJlYWQiLAo+ICsgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgIGZpbGVfc2l6ZSwgdG90YWxfcmVhZF9zaXplKTsKPiArICAgICAgICB9Cj4g
-Kwo+ICsgICAgICB0b3RhbF9yZWFkX3NpemUgKz0gcmVhZF9zaXplOwo+ICsgICAgfQo+ICsKPiAr
-ICAqbGVuID0gZmlsZV9zaXplOwo+ICsKPiArICByZXR1cm4gR1JVQl9FUlJfTk9ORTsKPiArfQo+
-ICsKPiArc3RhdGljIGdydWJfZXJyX3QKPiArZXh0cmFjdF9hcHBlbmRlZF9zaWduYXR1cmUgKGNv
-bnN0IGdydWJfdWludDhfdCAqYnVmLCBncnViX3NpemVfdCBidWZzaXplLAo+ICsgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgc3RydWN0IGdydWJfYXBwZW5kZWRfc2lnbmF0dXJlICpzaWcpCj4g
-K3sKPiArICBncnViX3NpemVfdCBwa2NzN19zaXplOwo+ICsgIGdydWJfc2l6ZV90IHJlbWFpbmlu
-Z19sZW47Cj4gKyAgY29uc3QgZ3J1Yl91aW50OF90ICphcHBzaWdkYXRhID0gYnVmICsgYnVmc2l6
-ZSAtIGdydWJfc3RybGVuIChtYWdpYyk7CgpzL2dydWJfc3RybGVuIChtYWdpYykvc2l6ZW9mICht
-YWdpYykgLSAxLwoKPiArCj4gKyAgaWYgKGJ1ZnNpemUgPCBncnViX3N0cmxlbiAobWFnaWMpKQoK
-cy9ncnViX3N0cmxlbiAobWFnaWMpL3NpemVvZiAobWFnaWMpIC0gMS8KClBsZWFzZSBiZSBtb3Jl
-IGNvbnNpc3RlbnQuLi4KCj4gKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX1NJ
-R05BVFVSRSwgImZpbGUgdG9vIHNob3J0IGZvciBzaWduYXR1cmUgbWFnaWMiKTsKPiArCj4gKyAg
-aWYgKGdydWJfc3RybmNtcCAoKGNvbnN0IGNoYXIgKikgYXBwc2lnZGF0YSwgbWFnaWMsIHNpemVv
-ZiAobWFnaWMpIC0gMSkpCj4gKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX1NJ
-R05BVFVSRSwgIm1pc3Npbmcgb3IgaW52YWxpZCBzaWduYXR1cmUgbWFnaWMiKTsKPiArCj4gKyAg
-cmVtYWluaW5nX2xlbiA9IGJ1ZnNpemUgLSBncnViX3N0cmxlbiAobWFnaWMpOwoKRGl0dG8uLi4K
-Ck9yIGV2ZW4gZGVmaW5lIGEgY29uc3RhbnQsIGFzIGFib3ZlLCBhbmQgdXNlIGl0IGV2ZXJ5d2hl
-cmUuLi4KCj4gKyAgaWYgKHJlbWFpbmluZ19sZW4gPCBzaXplb2YgKHN0cnVjdCBtb2R1bGVfc2ln
-bmF0dXJlKSkKPiArICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfU0lHTkFUVVJF
-LCAiZmlsZSB0b28gc2hvcnQgZm9yIHNpZ25hdHVyZSBtZXRhZGF0YSIpOwo+ICsKPiArICBhcHBz
-aWdkYXRhIC09IHNpemVvZiAoc3RydWN0IG1vZHVsZV9zaWduYXR1cmUpOwo+ICsgIC8qIEV4dHJh
-Y3QgdGhlIG1ldGFkYXRhLiAqLwo+ICsgIGdydWJfbWVtY3B5ICgmKHNpZy0+c2lnX21ldGFkYXRh
-KSwgYXBwc2lnZGF0YSwgc2l6ZW9mIChzdHJ1Y3QgbW9kdWxlX3NpZ25hdHVyZSkpOwo+ICsgIHJl
-bWFpbmluZ19sZW4gLT0gc2l6ZW9mIChzdHJ1Y3QgbW9kdWxlX3NpZ25hdHVyZSk7Cj4gKwo+ICsg
-IGlmIChzaWctPnNpZ19tZXRhZGF0YS5pZF90eXBlICE9IEdSVUJfUEtFWV9JRF9QS0NTNykKPiAr
-ICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfU0lHTkFUVVJFLCAid3Jvbmcgc2ln
-bmF0dXJlIHR5cGUiKTsKPiArCj4gKyAgcGtjczdfc2l6ZSA9IGdydWJfYmVfdG9fY3B1MzIgKHNp
-Zy0+c2lnX21ldGFkYXRhLnNpZ19sZW4pOwo+ICsKPiArICBpZiAocGtjczdfc2l6ZSA+IHJlbWFp
-bmluZ19sZW4pCj4gKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX1NJR05BVFVS
-RSwgImZpbGUgdG9vIHNob3J0IGZvciBQS0NTIzcgbWVzc2FnZSIpOwo+ICsKPiArICBncnViX2Rw
-cmludGYgKCJhcHBlbmRlZHNpZyIsICJzaWcgbGVuICUiIFBSSXVHUlVCX1NJWkUgIlxuIiwgcGtj
-czdfc2l6ZSk7Cj4gKwo+ICsgIHNpZy0+c2lnbmF0dXJlX2xlbiA9IGdydWJfc3RybGVuIChtYWdp
-YykgKyBzaXplb2YgKHN0cnVjdCBtb2R1bGVfc2lnbmF0dXJlKSArIHBrY3M3X3NpemU7CgpEaXR0
-by4uLgoKPiArICAvKiBSZXdpbmQgcG9pbnRlciBhbmQgcGFyc2UgcGtjczcgZGF0YS4gKi8KPiAr
-ICBhcHBzaWdkYXRhIC09IHBrY3M3X3NpemU7Cj4gKwo+ICsgIHJldHVybiBwYXJzZV9wa2NzN19z
-aWduZWREYXRhIChhcHBzaWdkYXRhLCBwa2NzN19zaXplLCAmc2lnLT5wa2NzNyk7Cj4gK30KPiAr
-Cj4gKy8qCj4gKyAqIEdpdmVuIGEgaGFzaCB2YWx1ZSAnaHZhbCcsIG9mIGhhc2ggc3BlY2lmaWNh
-dGlvbiAnaGFzaCcsIHByZXBhcmUKPiArICogdGhlIFMtZXhwcmVzc2lvbnMgKHNleHApIGFuZCBw
-ZXJmb3JtIHRoZSBzaWduYXR1cmUgdmVyaWZpY2F0aW9uLgo+ICsgKi8KPiArc3RhdGljIGdydWJf
-ZXJyX3QKPiArdmVyaWZ5X3NpZ25hdHVyZSAoY29uc3QgZ2NyeV9tcGlfdCAqcGttcGksIGNvbnN0
-IGdjcnlfbXBpX3QgaG1waSwKPiArICAgICAgICAgICAgICAgICAgY29uc3QgZ2NyeV9tZF9zcGVj
-X3QgKmhhc2gsIGNvbnN0IGdydWJfdWludDhfdCAqaHZhbCkKPiArewo+ICsgIGdjcnlfc2V4cF90
-IGhzZXhwLCBwdWJrZXksIHNpZzsKPiArICBncnViX3NpemVfdCBlcnJvZjsKPiArCj4gKyAgaWYg
-KF9nY3J5X3NleHBfYnVpbGQoJmhzZXhwLCAmZXJyb2YsICIoZGF0YSAoZmxhZ3MgJXMpIChoYXNo
-ICVzICViKSkiLCAicGtjczEiLAo+ICsgICAgICAgICAgICAgICAgICAgICAgIGhhc2gtPm5hbWUs
-IGhhc2gtPm1kbGVuLCBodmFsKSAhPSBHUEdfRVJSX05PX0VSUk9SKQoKTWlzc2luZyBzcGFjZSBh
-ZnRlciAiX2djcnlfc2V4cF9idWlsZCIgaGVyZSBhbmQgYmVsb3cuLi4KCj4gKyAgICByZXR1cm4g
-R1JVQl9FUlJfQkFEX1NJR05BVFVSRTsKPiArCj4gKyAgaWYgKF9nY3J5X3NleHBfYnVpbGQoJnB1
-YmtleSwgJmVycm9mLCAiKHB1YmxpYy1rZXkgKGRzYSAobiAlTSkgKGUgJU0pKSkiLAo+ICsgICAg
-ICAgICAgICAgICAgICAgICAgIHBrbXBpWzBdLCBwa21waVsxXSkgIT0gR1BHX0VSUl9OT19FUlJP
-UikKPiArICAgIHJldHVybiBHUlVCX0VSUl9CQURfU0lHTkFUVVJFOwo+ICsKPiArICBpZiAoX2dj
-cnlfc2V4cF9idWlsZCgmc2lnLCAmZXJyb2YsICIoc2lnLXZhbCAocnNhIChzICVNKSkpIiwgaG1w
-aSkgIT0gR1BHX0VSUl9OT19FUlJPUikKPiArICAgIHJldHVybiBHUlVCX0VSUl9CQURfU0lHTkFU
-VVJFOwo+ICsKPiArICBfZ2NyeV9zZXhwX2R1bXAoc2lnKTsKPiArICBfZ2NyeV9zZXhwX2R1bXAo
-aHNleHApOwo+ICsgIF9nY3J5X3NleHBfZHVtcChwdWJrZXkpOwo+ICsKPiArICBpZiAoZ3J1Yl9j
-cnlwdG9fcGtfcnNhLT52ZXJpZnkgKHNpZywgaHNleHAsIHB1YmtleSkgIT0gR1BHX0VSUl9OT19F
-UlJPUikKPiArICAgIHJldHVybiBHUlVCX0VSUl9CQURfU0lHTkFUVVJFOwo+ICsKPiArICByZXR1
-cm4gR1JVQl9FUlJfTk9ORTsKPiArfQoKRGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVs
-QGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZl
-bAo=
+--===============5992547528739371772==
+Content-Type: multipart/alternative; boundary="000000000000c7e521063ce1e6be"
+
+--000000000000c7e521063ce1e6be
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Looks good. Reviewed-by: Vladimir Serbinenko <phcoder@gmail.com>
+
+Regards
+
+Le mer. 6 ao=C3=BBt 2025, 10:16, Gary Lin <glin@suse.com> a =C3=A9crit :
+
+> Add the following items to crypto.h
+> - more GPG error types
+> - _gcry_digest_spec_blake2b_512 for Argon2
+> - KDF algorithm IDs for Argon2
+> - prototypes of '_gcry_kdf_*' functions
+>
+> Signed-off-by: Gary Lin <glin@suse.com>
+> ---
+>  include/grub/crypto.h | 40 ++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 40 insertions(+)
+>
+> diff --git a/include/grub/crypto.h b/include/grub/crypto.h
+> index b0d7add1d..d323f00ce 100644
+> --- a/include/grub/crypto.h
+> +++ b/include/grub/crypto.h
+> @@ -34,6 +34,7 @@ typedef enum
+>      GPG_ERR_BAD_MPI,
+>      GPG_ERR_BAD_SECKEY,
+>      GPG_ERR_BAD_SIGNATURE,
+> +    GPG_ERR_CANCELED,
+>      GPG_ERR_CIPHER_ALGO,
+>      GPG_ERR_CONFLICT,
+>      GPG_ERR_DECRYPT_FAILED,
+> @@ -48,6 +49,7 @@ typedef enum
+>      GPG_ERR_INV_OP,
+>      GPG_ERR_INV_SEXP,
+>      GPG_ERR_INV_VALUE,
+> +    GPG_ERR_MAC_ALGO,
+>      GPG_ERR_MISSING_VALUE,
+>      GPG_ERR_NO_ENCRYPTION_SCHEME,
+>      GPG_ERR_NO_OBJ,
+> @@ -59,7 +61,9 @@ typedef enum
+>      GPG_ERR_PUBKEY_ALGO,
+>      GPG_ERR_SELFTEST_FAILED,
+>      GPG_ERR_TOO_SHORT,
+> +    GPG_ERR_UNKNOWN_ALGORITHM,
+>      GPG_ERR_UNSUPPORTED,
+> +    GPG_ERR_UNSUPPORTED_ALGORITHM,
+>      GPG_ERR_WEAK_KEY,
+>      GPG_ERR_WRONG_KEY_USAGE,
+>      GPG_ERR_WRONG_PUBKEY_ALGO,
+> @@ -512,6 +516,7 @@ extern gcry_md_spec_t _gcry_digest_spec_sha1;
+>  extern gcry_md_spec_t _gcry_digest_spec_sha256;
+>  extern gcry_md_spec_t _gcry_digest_spec_sha512;
+>  extern gcry_md_spec_t _gcry_digest_spec_crc32;
+> +extern gcry_md_spec_t _gcry_digest_spec_blake2b_512;
+>  extern gcry_cipher_spec_t _gcry_cipher_spec_aes;
+>  #define GRUB_MD_MD5 ((const gcry_md_spec_t *) &_gcry_digest_spec_md5)
+>  #define GRUB_MD_SHA1 ((const gcry_md_spec_t *) &_gcry_digest_spec_sha1)
+> @@ -520,6 +525,41 @@ extern gcry_cipher_spec_t _gcry_cipher_spec_aes;
+>  #define GRUB_MD_CRC32 ((const gcry_md_spec_t *) &_gcry_digest_spec_crc32=
+)
+>  #define GRUB_CIPHER_AES ((const gcry_cipher_spec_t *)
+> &_gcry_cipher_spec_aes)
+>
+> +/* Algorithm IDs for the KDFs.  */
+> +enum grub_gcry_kdf_algos
+> +  {
+> +    GRUB_GCRY_KDF_NONE =3D 0,
+> +    GRUB_GCRY_KDF_ARGON2 =3D 64,
+> +  };
+> +
+> +enum grub_gcry_kdf_subalgo_argon2
+> +  {
+> +    GRUB_GCRY_KDF_ARGON2D  =3D 0,
+> +    GRUB_GCRY_KDF_ARGON2I  =3D 1,
+> +    GRUB_GCRY_KDF_ARGON2ID =3D 2
+> +  };
+> +
+> +typedef struct gcry_kdf_handle *gcry_kdf_hd_t;
+> +struct gcry_kdf_handle;
+> +struct gcry_kdf_thread_ops;
+> +
+> +gpg_err_code_t
+> +_gcry_kdf_open (gcry_kdf_hd_t *hd, int algo, int subalgo,
+> +                const unsigned long *param, unsigned int paramlen,
+> +                const void *input, grub_size_t inputlen,
+> +                const void *salt, grub_size_t saltlen,
+> +                const void *key, grub_size_t keylen,
+> +                const void *ad, grub_size_t adlen);
+> +
+> +gpg_err_code_t
+> +_gcry_kdf_compute (gcry_kdf_hd_t h, const struct gcry_kdf_thread_ops
+> *ops);
+> +
+> +gpg_err_code_t
+> +_gcry_kdf_final (gcry_kdf_hd_t h, grub_size_t resultlen, void *result);
+> +
+> +void
+> +_gcry_kdf_close (gcry_kdf_hd_t h);
+> +
+>  /* Implement PKCS#5 PBKDF2 as per RFC 2898.  The PRF to use is HMAC
+> variant
+>     of digest supplied by MD.  Inputs are the password P of length PLEN,
+>     the salt S of length SLEN, the iteration counter C (> 0), and the
+> --
+> 2.43.0
+>
+>
+
+--000000000000c7e521063ce1e6be
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div dir=3D"auto"><div>Looks good. Reviewed-by: Vladimir =
+Serbinenko &lt;<a href=3D"mailto:phcoder@gmail.com" target=3D"_blank" rel=
+=3D"noreferrer">phcoder@gmail.com</a>&gt;</div><div><br></div><div data-sma=
+rtmail=3D"gmail_signature">Regards</div></div><br><div class=3D"gmail_quote=
+"><div dir=3D"ltr" class=3D"gmail_attr">Le mer. 6 ao=C3=BBt 2025, 10:16, Ga=
+ry Lin &lt;<a href=3D"mailto:glin@suse.com" target=3D"_blank" rel=3D"norefe=
+rrer">glin@suse.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=
+=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
+ing-left:1ex">Add the following items to crypto.h<br>
+- more GPG error types<br>
+- _gcry_digest_spec_blake2b_512 for Argon2<br>
+- KDF algorithm IDs for Argon2<br>
+- prototypes of &#39;_gcry_kdf_*&#39; functions<br>
+<br>
+Signed-off-by: Gary Lin &lt;<a href=3D"mailto:glin@suse.com" rel=3D"norefer=
+rer noreferrer" target=3D"_blank">glin@suse.com</a>&gt;<br>
+---<br>
+=C2=A0include/grub/crypto.h | 40 ++++++++++++++++++++++++++++++++++++++++<b=
+r>
+=C2=A01 file changed, 40 insertions(+)<br>
+<br>
+diff --git a/include/grub/crypto.h b/include/grub/crypto.h<br>
+index b0d7add1d..d323f00ce 100644<br>
+--- a/include/grub/crypto.h<br>
++++ b/include/grub/crypto.h<br>
+@@ -34,6 +34,7 @@ typedef enum<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_BAD_MPI,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_BAD_SECKEY,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_BAD_SIGNATURE,<br>
++=C2=A0 =C2=A0 GPG_ERR_CANCELED,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_CIPHER_ALGO,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_CONFLICT,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_DECRYPT_FAILED,<br>
+@@ -48,6 +49,7 @@ typedef enum<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_INV_OP,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_INV_SEXP,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_INV_VALUE,<br>
++=C2=A0 =C2=A0 GPG_ERR_MAC_ALGO,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_MISSING_VALUE,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_NO_ENCRYPTION_SCHEME,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_NO_OBJ,<br>
+@@ -59,7 +61,9 @@ typedef enum<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_PUBKEY_ALGO,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_SELFTEST_FAILED,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_TOO_SHORT,<br>
++=C2=A0 =C2=A0 GPG_ERR_UNKNOWN_ALGORITHM,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_UNSUPPORTED,<br>
++=C2=A0 =C2=A0 GPG_ERR_UNSUPPORTED_ALGORITHM,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_WEAK_KEY,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_WRONG_KEY_USAGE,<br>
+=C2=A0 =C2=A0 =C2=A0GPG_ERR_WRONG_PUBKEY_ALGO,<br>
+@@ -512,6 +516,7 @@ extern gcry_md_spec_t _gcry_digest_spec_sha1;<br>
+=C2=A0extern gcry_md_spec_t _gcry_digest_spec_sha256;<br>
+=C2=A0extern gcry_md_spec_t _gcry_digest_spec_sha512;<br>
+=C2=A0extern gcry_md_spec_t _gcry_digest_spec_crc32;<br>
++extern gcry_md_spec_t _gcry_digest_spec_blake2b_512;<br>
+=C2=A0extern gcry_cipher_spec_t _gcry_cipher_spec_aes;<br>
+=C2=A0#define GRUB_MD_MD5 ((const gcry_md_spec_t *) &amp;_gcry_digest_spec_=
+md5)<br>
+=C2=A0#define GRUB_MD_SHA1 ((const gcry_md_spec_t *) &amp;_gcry_digest_spec=
+_sha1)<br>
+@@ -520,6 +525,41 @@ extern gcry_cipher_spec_t _gcry_cipher_spec_aes;<br>
+=C2=A0#define GRUB_MD_CRC32 ((const gcry_md_spec_t *) &amp;_gcry_digest_spe=
+c_crc32)<br>
+=C2=A0#define GRUB_CIPHER_AES ((const gcry_cipher_spec_t *) &amp;_gcry_ciph=
+er_spec_aes)<br>
+<br>
++/* Algorithm IDs for the KDFs.=C2=A0 */<br>
++enum grub_gcry_kdf_algos<br>
++=C2=A0 {<br>
++=C2=A0 =C2=A0 GRUB_GCRY_KDF_NONE =3D 0,<br>
++=C2=A0 =C2=A0 GRUB_GCRY_KDF_ARGON2 =3D 64,<br>
++=C2=A0 };<br>
++<br>
++enum grub_gcry_kdf_subalgo_argon2<br>
++=C2=A0 {<br>
++=C2=A0 =C2=A0 GRUB_GCRY_KDF_ARGON2D=C2=A0 =3D 0,<br>
++=C2=A0 =C2=A0 GRUB_GCRY_KDF_ARGON2I=C2=A0 =3D 1,<br>
++=C2=A0 =C2=A0 GRUB_GCRY_KDF_ARGON2ID =3D 2<br>
++=C2=A0 };<br>
++<br>
++typedef struct gcry_kdf_handle *gcry_kdf_hd_t;<br>
++struct gcry_kdf_handle;<br>
++struct gcry_kdf_thread_ops;<br>
++<br>
++gpg_err_code_t<br>
++_gcry_kdf_open (gcry_kdf_hd_t *hd, int algo, int subalgo,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 const unsigned lon=
+g *param, unsigned int paramlen,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 const void *input,=
+ grub_size_t inputlen,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 const void *salt, =
+grub_size_t saltlen,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 const void *key, g=
+rub_size_t keylen,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 const void *ad, gr=
+ub_size_t adlen);<br>
++<br>
++gpg_err_code_t<br>
++_gcry_kdf_compute (gcry_kdf_hd_t h, const struct gcry_kdf_thread_ops *ops)=
+;<br>
++<br>
++gpg_err_code_t<br>
++_gcry_kdf_final (gcry_kdf_hd_t h, grub_size_t resultlen, void *result);<br=
+>
++<br>
++void<br>
++_gcry_kdf_close (gcry_kdf_hd_t h);<br>
++<br>
+=C2=A0/* Implement PKCS#5 PBKDF2 as per RFC 2898.=C2=A0 The PRF to use is H=
+MAC variant<br>
+=C2=A0 =C2=A0 of digest supplied by MD.=C2=A0 Inputs are the password P of =
+length PLEN,<br>
+=C2=A0 =C2=A0 the salt S of length SLEN, the iteration counter C (&gt; 0), =
+and the<br>
+-- <br>
+2.43.0<br>
+<br>
+</blockquote></div></div>
+
+--000000000000c7e521063ce1e6be--
+
+
+--===============5992547528739371772==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============5992547528739371772==--
+
