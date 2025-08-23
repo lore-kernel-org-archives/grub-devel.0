@@ -4,111 +4,75 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 64DBACA0EFA
-	for <grub-devel@archiver.kernel.org>; Sat, 23 Aug 2025 06:54:27 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id BDB2ACA0EE4
+	for <grub-devel@archiver.kernel.org>; Sat, 23 Aug 2025 09:15:28 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1upi8Z-0007oC-4d; Sat, 23 Aug 2025 02:54:03 -0400
+	id 1upkKj-00004q-1B; Sat, 23 Aug 2025 05:14:45 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
- id 1upi8V-0007o0-BZ
- for grub-devel@gnu.org; Sat, 23 Aug 2025 02:53:59 -0400
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
- id 1upi8S-0005Iw-I2
- for grub-devel@gnu.org; Sat, 23 Aug 2025 02:53:59 -0400
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 57N3pAkY029525;
- Sat, 23 Aug 2025 06:53:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=SGZZlL
- A/JYeqV0g8TKzVpEPtmcx6TN2ymp6IwDMOR3Y=; b=UHNS9a9B3gdFdpg99uN26r
- 9cg014NucsKZVumDnFAkC6ATDgASbqUAHrAnUok4nNy8V/FryR+gTox0tKXa0Arz
- dfSHQ+Ur4U35HSvuEDm6gocZnDxBYOVpwr68gF6Re0sqEhWgoGyWmmS0Wyt6jXGH
- X0kIKxiLx+UYoW+RJmkU7a2VmvS0K9p3KDxos2PGcw9tdG+IbIN8gVssfI9WSPxz
- 3X0ynhXE+ap2Mv2vZMQ/RZVm2K/NwRtUq6KFqsZKOhnZmb69kPYpN6R7B0BXRigh
- axJcUz73q7Ysgp/FcxyNQoNAIYZiQiVw9BxtkqiufbZ3iCDQfk6hBPkTb5YavMug
- ==
-Received: from ppma21.wdc07v.mail.ibm.com
- (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 48q32v0wag-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Sat, 23 Aug 2025 06:53:52 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma21.wdc07v.mail.ibm.com (8.18.1.2/8.18.1.2) with ESMTP id 57N1T8oM008755;
- Sat, 23 Aug 2025 06:53:52 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
- by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 48my42gpcs-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Sat, 23 Aug 2025 06:53:51 +0000
-Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com
- [10.20.54.104])
- by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 57N6rlkV47710558
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Sat, 23 Aug 2025 06:53:47 GMT
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id C4F9420043;
- Sat, 23 Aug 2025 06:53:47 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 89B2320040;
- Sat, 23 Aug 2025 06:53:29 +0000 (GMT)
-Received: from smtpclient.apple (unknown [9.39.20.173])
- by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTPS;
- Sat, 23 Aug 2025 06:53:29 +0000 (GMT)
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81\))
-Subject: Re: [PATCH v8 11/20] powerpc_ieee1275: Read the db and dbx secure
- boot variables
-From: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
-In-Reply-To: <20250822185357.6oottsabhb3usxzp@tomti.i.net-space.pl>
-Date: Sat, 23 Aug 2025 12:23:16 +0530
-Cc: grub-devel@gnu.org, dja@axtens.net, jan.setjeeilers@oracle.com,
- julian.klode@canonical.com, mate.kukri@canonical.com,
- pjones@redhat.com, msuchanek@suse.com, mlewando@redhat.com,
- stefanb@linux.ibm.com, avnish@linux.ibm.com, nayna@linux.ibm.com,
- ssrish@linux.ibm.com, sridharm@linux.ibm.com
-Message-Id: <7FA8C476-1DB1-4E3C-807A-D0D3C19D92D7@linux.ibm.com>
-References: <20250821075513.82881-1-sudhakar@linux.ibm.com>
- <20250821075513.82881-12-sudhakar@linux.ibm.com>
- <20250822185357.6oottsabhb3usxzp@tomti.i.net-space.pl>
-To: Daniel Kiper <dkiper@net-space.pl>
-X-Mailer: Apple Mail (2.3826.700.81)
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: mzqPp5q7k1WrACNFTTrTSu955OLlpbrn
-X-Proofpoint-GUID: mzqPp5q7k1WrACNFTTrTSu955OLlpbrn
-X-Authority-Analysis: v=2.4 cv=AfSxH2XG c=1 sm=1 tr=0 ts=68a96580 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=2OwXVqhp2XgA:10 a=mDV3o1hIAAAA:8 a=VnNF1IyMAAAA:8
- a=tiohT2FPB0Ni15Egq74A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUwODIzMDAwMCBTYWx0ZWRfXxH2ZuAL3FQcW
- Lc4oJyoVJ3Y6zfm/U+/B20mFr7qEWFSqK3ZUNqmwSzB4oXcnjShtqt0GobNk4I8l3FNVeRwbaNf
- PRSb0xS5FsqV81yQU3vetueFAXby7rt3jhxyRWDzmU3uLoPVTwktkGvMvanQpiBlsHUvFhRuB48
- cqMDX6kXvTbCYQTcCXek9jNZHczlMn9qruIXIAXIDXohmRNW6yrLt2PKOtGwURBECIXdGNGhUuc
- UfqKxoPBLkgKeU4iXvvxGu3nTUcveCdlF365SD3qktPvPdM4N9j3BHs3mkwsu4G0DomPZ9kXbu3
- 6+8t+TAGbJcN5UPXIkasnZyGTzY2C4Uj6y7s6o520O/PBX60lApkW5G0XXeT4ATWAi+Rr1kH/OT
- 2vzgVMDv
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1099,Hydra:6.1.9,FMLib:17.12.80.40
- definitions=2025-08-22_05,2025-08-20_03,2025-03-28_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 suspectscore=0 malwarescore=0 adultscore=0 spamscore=0
- priorityscore=1501 bulkscore=0 impostorscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.19.0-2507300000 definitions=main-2508230000
-Received-SPF: pass client-ip=148.163.158.5;
- envelope-from=sudhakar@linux.ibm.com; helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1upkKh-0008S0-2r
+ for grub-devel@gnu.org; Sat, 23 Aug 2025 05:14:43 -0400
+Received: from mail-lj1-x22f.google.com ([2a00:1450:4864:20::22f])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1upkKe-0006PM-S1
+ for grub-devel@gnu.org; Sat, 23 Aug 2025 05:14:42 -0400
+Received: by mail-lj1-x22f.google.com with SMTP id
+ 38308e7fff4ca-333f8d1ecffso21404421fa.0
+ for <grub-devel@gnu.org>; Sat, 23 Aug 2025 02:14:36 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1755940474; x=1756545274; darn=gnu.org;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=XWDYpwy8FVhVGca3/1BBahW8VLaQl4/NaE3LKgPonto=;
+ b=cqPAGOsNy7yvahCUa0vu8GuMptZIglTyQmgfXae4p1cT7yBOYkaS7vNEMSSwRuXcBw
+ Cpj+EDh+FbEGH81alj8oLPZRMWYlHGHNVnO7YccreIj7sbEF6iU3GkFs1a7qkv5lyzsG
+ HT1vIFB2Igu2bfE9UcuaGbjQgA67BQWE0QgE+gJqTpzQhSSWxLlH9TEG+K4Yt5VQHA1c
+ 9Fdyk2Fhz+oGJwPoGoKEjhgU4qpkK4Pf3r/2WgwVYrNzdtP2/uPN55qYRjQAY153gfKu
+ lZrIk7GHQ+jEhWd2wA/5hPLnq05ownUd4q5mMnQgbjC3wKAp12DTLWkWI4bTuaSJX6is
+ 6Dfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1755940474; x=1756545274;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=XWDYpwy8FVhVGca3/1BBahW8VLaQl4/NaE3LKgPonto=;
+ b=UJtEwgtL7joRNAOZfvI3gB7+ukPmhVkjrscqTKxBGWlnp1NMmqTmtxMsd6yIf+ORiB
+ qgOdpTVVw5NdcqstLYXagrCr0UcV88HC49JEcqsbdYL5mfoaBUL7rqSN11pPhezAHIGe
+ Rvr5YPMJ8smo1bEeKv4GZcm9k3AHDB80ufQ/rRSuatQUfDkERHmjbxmop4H7iGkFkZ5G
+ WEZZ7bMA3lyB06yG657TEZy4vFHPLjFqp+sV4PayTJ3IMBeUF+XmRPRUu7fbjK0qZ6SK
+ XYFCoMXQDaw4ERA6uUje9V16VjoZkMxBRIE6YJ+9e0T4Jj8rZ7HLdpRGhuh9vhIlE8yD
+ ol0g==
+X-Gm-Message-State: AOJu0YxtUAdMhh1hB3sSsOcWpp0Zv4AsYcre/OMMv1Lr4cI5viDq6gSZ
+ T3hBHWp1SV7eG2LKKMVeidNx+OINxm9a9fV3tSGx9bFis8yzzgKXS4rpg8frb7GoHYdxXQLkm6a
+ dCcV64ZS9HxjsAk4aZDUJA3rkFWyS6eB3qIOF
+X-Gm-Gg: ASbGncuplx0YGw4/ZmnBnAf85bcHr9duG3EQp18/mg8fJ3YMejaDGTzB8tIBYDK3F4U
+ yC3XrtW6Y6CR2Rk0Yn+S7IaxcXP9XQK6fiut+VjOUCAOP0o3vjGt9acxMp6USLGU6nxoRWwSYOR
+ WjinEnRXYCjW+OEcIbyJawhj+/ndneUX/VI11ieMDoroSwwmXcLDMPNo86QAiM+6+XKcPHrXqiY
+ YZ4/pA=
+X-Google-Smtp-Source: AGHT+IE+OirAIcYRJWwLoTmSruNOHTBy3D+KLr9Gr9Y8wQ/AvWUwSFMMzaZprnbLwfSdytyLnb+W1PHP6oDcm2vN2do=
+X-Received: by 2002:a05:651c:b0e:b0:30b:d17b:26aa with SMTP id
+ 38308e7fff4ca-33650e3a985mr13057111fa.2.1755940474177; Sat, 23 Aug 2025
+ 02:14:34 -0700 (PDT)
+MIME-Version: 1.0
+References: <20250823034317.1509-1-adhamilt@gmail.com>
+ <20250823034317.1509-2-adhamilt@gmail.com>
+In-Reply-To: <20250823034317.1509-2-adhamilt@gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Sat, 23 Aug 2025 12:14:22 +0300
+X-Gm-Features: Ac12FXywNXJ6RESCDHgxYBCiqTndv9QdBfCrr2aUpbl5EM6kNzCmmBJrkyhYd4E
+Message-ID: <CAEaD8JMzeWqFTQaJwZn8EnQbrg5nyW0SRacUzKsr3C1UYCbfDw@mail.gmail.com>
+Subject: Re: [PATCH 1/1] po: Update Translations to Build with Gettext 0.26
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::22f;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x22f.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -122,311 +86,196 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============6696927143641381511=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-VGhhbmsgeW91IERhbmllbCBmb3IgdGhlIHJldmlldy4KCj4gT24gMjMgQXVnIDIwMjUsIGF0IDEy
-OjIz4oCvQU0sIERhbmllbCBLaXBlciA8ZGtpcGVyQG5ldC1zcGFjZS5wbD4gd3JvdGU6Cj4gCj4g
-T24gVGh1LCBBdWcgMjEsIDIwMjUgYXQgMDE6MjU6MDRQTSArMDUzMCwgU3VkaGFrYXIgS3VwcHVz
-YW15IHdyb3RlOgo+PiBFbmhhbmNpbmcgdGhlIGluZnJhc3RydWN0dXJlIHRvIGVuYWJsZSB0aGUg
-UGxhdGZvcm0gS2V5c3RvcmUgKFBLUykgZmVhdHVyZSwKPj4gd2hpY2ggcHJvdmlkZXMgYWNjZXNz
-IHRvIHRoZSBTQl9WRVJTSU9OLCBkYiwgYW5kIGRieCBzZWN1cmUgYm9vdCB2YXJpYWJsZXMKPj4g
-ZnJvbSBQS1MuCj4+IAo+PiBJZiBQS1MgaXMgZW5hYmxlZCwgaXQgd2lsbCByZWFkIHNlY3VyZSBi
-b290IHZhcmlhYmxlcyBzdWNoIGFzIGRiIGFuZCBkYngKPj4gZnJvbSBQS1MgYW5kIGV4dHJhY3Qg
-RUZJIFNpZ25hdHVyZSBMaXN0IChFU0wpIGZyb20gaXQuIFRoZSBFU0xzIHdvdWxkIGJlCj4+IHNh
-dmVkIGluIHRoZSBQbGF0Zm9ybSBLZXlzdG9yZSBidWZmZXIsIGFuZCB0aGUgYXBwZW5kZWRzaWcg
-bW9kdWxlIHdvdWxkCj4+IHJlYWQgaXQgbGF0ZXIgdG8gZXh0cmFjdCB0aGUgY2VydGlmaWNhdGUn
-cyBkZXRhaWxzIGZyb20gRVNMLgo+PiAKPj4gSW4gdGhlIGZvbGxvd2luZyBzY2VuYXJpb3MsIHN0
-YXRpYyBrZXkgbWFuYWdlbWVudCBtb2RlIHdpbGwgYmUgYWN0aXZhdGVkOgo+PiAxLiBXaGVuIFNl
-Y3VyZSBCb290IGlzIGVuYWJsZWQgd2l0aCBzdGF0aWMga2V5IG1hbmFnZW1lbnQgbW9kZQo+PiAy
-LiBXaGVuIFNCX1ZFUlNJT04gaXMgdW5hdmFpbGFibGUgYnV0IFNlY3VyZSBCb290IGlzIGVuYWJs
-ZWQKPj4gMy4gV2hlbiBQS1Mgc3VwcG9ydCBpcyB1bmF2YWlsYWJsZSBidXQgU2VjdXJlIEJvb3Qg
-aXMgZW5hYmxlZAo+PiAKPj4gTm90ZTotCj4+IAo+PiBTQl9WRVJTSU9OOiBLZXkgTWFuYWdlbWVu
-dCBNb2RlCj4+IDEgLSBFbmFibGUgZHluYW1pYyBrZXkgbWFuYWdlbWVudCBtb2RlLiBSZWFkIHRo
-ZSBkYiBhbmQgZGJ4IHZhcmlhYmxlcyBmcm9tIFBLUywKPj4gICAgIGFuZCB1c2UgdGhlbSBmb3Ig
-c2lnbmF0dXJlIHZlcmlmaWNhdGlvbi4KPj4gMCAtIEVuYWJsZSBzdGF0aWMga2V5IG1hbmFnZW1l
-bnQgbW9kZS4gUmVhZCBrZXlzIGZyb20gdGhlIEdSVUIgRUxGIE5vdGUgYW5kCj4+ICAgICB1c2Ug
-aXQgZm9yIHNpZ25hdHVyZSB2ZXJpZmljYXRpb24uCj4+IAo+PiBTaWduZWQtb2ZmLWJ5OiBTdWRo
-YWthciBLdXBwdXNhbXkgPHN1ZGhha2FyQGxpbnV4LmlibS5jb20+Cj4+IC0tLQo+PiBncnViLWNv
-cmUvTWFrZWZpbGUuYW0gICAgICAgICAgICAgICAgICAgICAgICAgfCAgIDIgKwo+PiBncnViLWNv
-cmUvTWFrZWZpbGUuY29yZS5kZWYgICAgICAgICAgICAgICAgICAgfCAgIDIgKwo+PiBncnViLWNv
-cmUva2Vybi9pZWVlMTI3NS9pZWVlMTI3NS5jICAgICAgICAgICAgfCAgIDEgLQo+PiBncnViLWNv
-cmUva2Vybi9pZWVlMTI3NS9pbml0LmMgICAgICAgICAgICAgICAgfCAgMTQgKy0KPj4gZ3J1Yi1j
-b3JlL2tlcm4vcG93ZXJwYy9pZWVlMTI3NS9pZWVlMTI3NS5jICAgIHwgMTM5ICsrKysrKysKPj4g
-Li4uL2tlcm4vcG93ZXJwYy9pZWVlMTI3NS9wbGF0Zm9ybV9rZXlzdG9yZS5jIHwgMzQxICsrKysr
-KysrKysrKysrKysrKwo+PiBpbmNsdWRlL2dydWIvaWVlZTEyNzUvaWVlZTEyNzUuaCAgICAgICAg
-ICAgICAgfCAgIDMgKwo+PiBpbmNsdWRlL2dydWIvcG93ZXJwYy9pZWVlMTI3NS9pZWVlMTI3NS5o
-ICAgICAgfCAgMjAgKwo+PiAuLi4vZ3J1Yi9wb3dlcnBjL2llZWUxMjc1L3BsYXRmb3JtX2tleXN0
-b3JlLmggfCAxNDIgKysrKysrKysKPj4gOSBmaWxlcyBjaGFuZ2VkLCA2NjIgaW5zZXJ0aW9ucygr
-KSwgMiBkZWxldGlvbnMoLSkKPj4gY3JlYXRlIG1vZGUgMTAwNjQ0IGdydWItY29yZS9rZXJuL3Bv
-d2VycGMvaWVlZTEyNzUvaWVlZTEyNzUuYwo+PiBjcmVhdGUgbW9kZSAxMDA2NDQgZ3J1Yi1jb3Jl
-L2tlcm4vcG93ZXJwYy9pZWVlMTI3NS9wbGF0Zm9ybV9rZXlzdG9yZS5jCj4+IGNyZWF0ZSBtb2Rl
-IDEwMDY0NCBpbmNsdWRlL2dydWIvcG93ZXJwYy9pZWVlMTI3NS9wbGF0Zm9ybV9rZXlzdG9yZS5o
-Cj4+IAo+PiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL01ha2VmaWxlLmFtIGIvZ3J1Yi1jb3JlL01h
-a2VmaWxlLmFtCj4+IGluZGV4IGU1MGRiODEwNi4uY2Q2YmI3YzMyIDEwMDY0NAo+PiAtLS0gYS9n
-cnViLWNvcmUvTWFrZWZpbGUuYW0KPj4gKysrIGIvZ3J1Yi1jb3JlL01ha2VmaWxlLmFtCj4+IEBA
-IC0yNDEsMTEgKzI0MSwxMyBAQCBLRVJORUxfSEVBREVSX0ZJTEVTICs9ICQodG9wX2J1aWxkZGly
-KS9pbmNsdWRlL2dydWIvbWFjaGluZS9rZXJuZWwuaAo+PiBlbmRpZgo+PiAKPj4gaWYgQ09ORF9w
-b3dlcnBjX2llZWUxMjc1Cj4+ICtLRVJORUxfSEVBREVSX0ZJTEVTICs9ICQodG9wX3NyY2Rpcikv
-aW5jbHVkZS9ncnViL3Bvd2VycGMvaWVlZTEyNzUvaWVlZTEyNzUuaAo+PiBLRVJORUxfSEVBREVS
-X0ZJTEVTICs9ICQodG9wX3NyY2RpcikvaW5jbHVkZS9ncnViL2llZWUxMjc1L2llZWUxMjc1LmgK
-Pj4gS0VSTkVMX0hFQURFUl9GSUxFUyArPSAkKHRvcF9zcmNkaXIpL2luY2x1ZGUvZ3J1Yi9pZWVl
-MTI3NS9hbGxvYy5oCj4+IEtFUk5FTF9IRUFERVJfRklMRVMgKz0gJCh0b3Bfc3JjZGlyKS9pbmNs
-dWRlL2dydWIvdGVybWluZm8uaAo+PiBLRVJORUxfSEVBREVSX0ZJTEVTICs9ICQodG9wX3NyY2Rp
-cikvaW5jbHVkZS9ncnViL2V4dGNtZC5oCj4+IEtFUk5FTF9IRUFERVJfRklMRVMgKz0gJCh0b3Bf
-c3JjZGlyKS9pbmNsdWRlL2dydWIvbGliL2FyZy5oCj4+ICtLRVJORUxfSEVBREVSX0ZJTEVTICs9
-ICQodG9wX3NyY2RpcikvaW5jbHVkZS9ncnViL3Bvd2VycGMvaWVlZTEyNzUvcGxhdGZvcm1fa2V5
-c3RvcmUuaAo+IAo+IEkgYW0gbm90IGVudGlyZWx5IHN1cmUgd2h5IHlvdSBjYW5ub3QgcHV0IHRo
-ZXNlIHR3byBjaGFuZ2VzIG5leHQgdG8gZWFjaAo+IG90aGVy4oCmClN1cmUsIHdpbGwgcHV0IHRo
-ZXNlIHR3byBjaGFuZ2VzIG5leHQgdG8gZWFjaCBvdGhlci4KPiAKPj4gZW5kaWYKPj4gCj4+IGlm
-IENPTkRfc3BhcmM2NF9pZWVlMTI3NQo+PiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL01ha2VmaWxl
-LmNvcmUuZGVmIGIvZ3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVmCj4+IGluZGV4IGQ5MTY5NGRl
-MC4uMDVjY2JmMjY0IDEwMDY0NAo+PiAtLS0gYS9ncnViLWNvcmUvTWFrZWZpbGUuY29yZS5kZWYK
-Pj4gKysrIGIvZ3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVmCj4+IEBAIC0zMjgsMTAgKzMyOCwx
-MiBAQCBrZXJuZWwgPSB7Cj4+ICAgZXh0cmFfZGlzdCA9IHZpZGVvL3NpczMxNV9pbml0LmM7Cj4+
-ICAgbWlwc19sb29uZ3NvbiA9IGNvbW1hbmRzL2tleWxheW91dHMuYzsKPj4gCj4+ICsgIHBvd2Vy
-cGNfaWVlZTEyNzUgPSBrZXJuL3Bvd2VycGMvaWVlZTEyNzUvaWVlZTEyNzUuYzsKPj4gICBwb3dl
-cnBjX2llZWUxMjc1ID0ga2Vybi9wb3dlcnBjL2NhY2hlLlM7Cj4+ICAgcG93ZXJwY19pZWVlMTI3
-NSA9IGtlcm4vcG93ZXJwYy9kbC5jOwo+PiAgIHBvd2VycGNfaWVlZTEyNzUgPSBrZXJuL3Bvd2Vy
-cGMvY29tcGlsZXItcnQuUzsKPj4gICBwb3dlcnBjX2llZWUxMjc1ID0ga2Vybi9sb2NrZG93bi5j
-Owo+PiArICBwb3dlcnBjX2llZWUxMjc1ID0ga2Vybi9wb3dlcnBjL2llZWUxMjc1L3BsYXRmb3Jt
-X2tleXN0b3JlLmM7Cj4gCj4gRGl0dG/igKYKV2lsbCBkby4KPiAKPj4gICBzcGFyYzY0X2llZWUx
-Mjc1ID0ga2Vybi9zcGFyYzY0L2NhY2hlLlM7Cj4+ICAgc3BhcmM2NF9pZWVlMTI3NSA9IGtlcm4v
-c3BhcmM2NC9kbC5jOwo+PiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2tlcm4vaWVlZTEyNzUvaWVl
-ZTEyNzUuYyBiL2dydWItY29yZS9rZXJuL2llZWUxMjc1L2llZWUxMjc1LmMKPj4gaW5kZXggMzZj
-YTJkYmZjLi5hZmEzN2E5ZjAgMTAwNjQ0Cj4+IC0tLSBhL2dydWItY29yZS9rZXJuL2llZWUxMjc1
-L2llZWUxMjc1LmMKPj4gKysrIGIvZ3J1Yi1jb3JlL2tlcm4vaWVlZTEyNzUvaWVlZTEyNzUuYwo+
-PiBAQCAtMjMsNyArMjMsNiBAQAo+PiAKPj4gI2RlZmluZSBJRUVFMTI3NV9QSEFORExFX0lOVkFM
-SUQgICgoZ3J1Yl9pZWVlMTI3NV9jZWxsX3QpIC0xKQo+PiAjZGVmaW5lIElFRUUxMjc1X0lIQU5E
-TEVfSU5WQUxJRCAgKChncnViX2llZWUxMjc1X2NlbGxfdCkgMCkKPj4gLSNkZWZpbmUgSUVFRTEy
-NzVfQ0VMTF9JTlZBTElEICAgICAoKGdydWJfaWVlZTEyNzVfY2VsbF90KSAtMSkKPj4gCj4+IAo+
-PiAKPj4gZGlmZiAtLWdpdCBhL2dydWItY29yZS9rZXJuL2llZWUxMjc1L2luaXQuYyBiL2dydWIt
-Y29yZS9rZXJuL2llZWUxMjc1L2luaXQuYwo+PiBpbmRleCA4OTMwM2YzM2UuLjQ2YmZhYTlhOCAx
-MDA2NDQKPj4gLS0tIGEvZ3J1Yi1jb3JlL2tlcm4vaWVlZTEyNzUvaW5pdC5jCj4+ICsrKyBiL2dy
-dWItY29yZS9rZXJuL2llZWUxMjc1L2luaXQuYwo+PiBAQCAtNTEsNiArNTEsOCBAQAo+PiAjZW5k
-aWYKPj4gI2lmIGRlZmluZWQoX19wb3dlcnBjX18pCj4+ICNpbmNsdWRlIDxncnViL2xvY2tkb3du
-Lmg+Cj4+ICsjaW5jbHVkZSA8Z3J1Yi9wb3dlcnBjL2llZWUxMjc1L2llZWUxMjc1Lmg+Cj4+ICsj
-aW5jbHVkZSA8Z3J1Yi9wb3dlcnBjL2llZWUxMjc1L3BsYXRmb3JtX2tleXN0b3JlLmg+Cj4+ICNl
-bmRpZgo+PiAKPj4gI2lmZGVmIF9fcG93ZXJwY19fCj4+IEBAIC0xMDA3LDYgKzEwMDksNyBAQCBn
-cnViX3BhcnNlX2NtZGxpbmUgKHZvaWQpCj4+IHN0YXRpYyB2b2lkCj4+IGdydWJfaWVlZTEyNzVf
-Z2V0X3NlY3VyZV9ib290ICh2b2lkKQo+PiB7Cj4+ICsgIGdydWJfZXJyX3QgZXJyOwo+PiAgIGdy
-dWJfaWVlZTEyNzVfcGhhbmRsZV90IHJvb3Q7Cj4+ICAgZ3J1Yl91aW50MzJfdCBzYl9tb2RlID0g
-R1JVQl9TQl9ESVNBQkxFRDsKPj4gICBpbnQgcmM7Cj4+IEBAIC0xMDM4LDcgKzEwNDEsMTYgQEAg
-Z3J1Yl9pZWVlMTI3NV9nZXRfc2VjdXJlX2Jvb3QgKHZvaWQpCj4+ICAgICogTm93LCBvbmx5IHN1
-cHBvcnQgZGlzYWJsZWQgYW5kIGVuZm9yY2VkLgo+PiAgICAqLwo+PiAgIGlmIChzYl9tb2RlID09
-IEdSVUJfU0JfRU5GT1JDRUQpCj4+IC0gICAgZ3J1Yl9sb2NrZG93biAoKTsKPj4gKyAgICB7Cj4+
-ICsgICAgICBncnViX2RwcmludGYgKCJpZWVlMTI3NSIsICJTZWN1cmUgQm9vdCBFbmFibGVkXG4i
-KTsKPj4gKyAgICAgIGdydWJfbG9ja2Rvd24gKCk7Cj4+ICsgICAgfQo+PiArICBlbHNlCj4+ICsg
-ICAgZ3J1Yl9kcHJpbnRmICgiaWVlZTEyNzUiLCAiU2VjdXJlIEJvb3QgRGlzYWJsZWRcbiIpOwo+
-IAo+IFNvcnJ5LCB0aGlzIGNoYW5nZSBkb2VzIG5vdCBiZWxvbmcgdG8gdGhpcyBwYXRjaC4KU3Vy
-ZSwgd2lsbCBkbyBpdC4KPiAKPj4gKyAgZXJyID0gZ3J1Yl9wa3Nfa2V5c3RvcmVfaW5pdCAoKTsK
-Pj4gKyAgaWYgKGVyciAhPSBHUlVCX0VSUl9OT05FKQo+PiArICAgIGdydWJfZXJyb3IgKGVyciwg
-ImluaXRpYWxpemF0aW9uIG9mIHRoZSBQbGF0Zm9ybSBLZXlTdG9yZSBmYWlsZWRcbiIpOwo+IAo+
-IE9ubHkgdGhpcyBvbmUuLi4KPiAKPj4gfQo+PiAjZW5kaWYgLyogX19wb3dlcnBjX18gKi8KPiAK
-PiBbLi4uXQo+IAo+PiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2tlcm4vcG93ZXJwYy9pZWVlMTI3
-NS9wbGF0Zm9ybV9rZXlzdG9yZS5jIGIvZ3J1Yi1jb3JlL2tlcm4vcG93ZXJwYy9pZWVlMTI3NS9w
-bGF0Zm9ybV9rZXlzdG9yZS5jCj4+IG5ldyBmaWxlIG1vZGUgMTAwNjQ0Cj4+IGluZGV4IDAwMDAw
-MDAwMC4uYWFmOTA1MDBmCj4+IC0tLSAvZGV2L251bGwKPj4gKysrIGIvZ3J1Yi1jb3JlL2tlcm4v
-cG93ZXJwYy9pZWVlMTI3NS9wbGF0Zm9ybV9rZXlzdG9yZS5jCj4+IEBAIC0wLDAgKzEsMzQxIEBA
-Cj4+ICsvKgo+PiArICogIEdSVUIgIC0tICBHUmFuZCBVbmlmaWVkIEJvb3Rsb2FkZXIKPj4gKyAq
-ICBDb3B5cmlnaHQgKEMpIDIwMjQgIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgSW5jLgo+PiAr
-ICogIENvcHlyaWdodCAoQykgMjAyMiwgMjAyMywgMjAyNCwgMjAyNSBJQk0gQ29ycG9yYXRpb24K
-Pj4gKyAqCj4+ICsgKiAgR1JVQiBpcyBmcmVlIHNvZnR3YXJlOiB5b3UgY2FuIHJlZGlzdHJpYnV0
-ZSBpdCBhbmQvb3IgbW9kaWZ5Cj4+ICsgKiAgaXQgdW5kZXIgdGhlIHRlcm1zIG9mIHRoZSBHTlUg
-R2VuZXJhbCBQdWJsaWMgTGljZW5zZSBhcyBwdWJsaXNoZWQgYnkKPj4gKyAqICB0aGUgRnJlZSBT
-b2Z0d2FyZSBGb3VuZGF0aW9uLCBlaXRoZXIgdmVyc2lvbiAzIG9mIHRoZSBMaWNlbnNlLCBvcgo+
-PiArICogIChhdCB5b3VyIG9wdGlvbikgYW55IGxhdGVyIHZlcnNpb24uCj4+ICsgKgo+PiArICog
-IEdSVUIgaXMgZGlzdHJpYnV0ZWQgaW4gdGhlIGhvcGUgdGhhdCBpdCB3aWxsIGJlIHVzZWZ1bCwK
-Pj4gKyAqICBidXQgV0lUSE9VVCBBTlkgV0FSUkFOVFk7IHdpdGhvdXQgZXZlbiB0aGUgaW1wbGll
-ZCB3YXJyYW50eSBvZgo+PiArICogIE1FUkNIQU5UQUJJTElUWSBvciBGSVRORVNTIEZPUiBBIFBB
-UlRJQ1VMQVIgUFVSUE9TRS4gIFNlZSB0aGUKPj4gKyAqICBHTlUgR2VuZXJhbCBQdWJsaWMgTGlj
-ZW5zZSBmb3IgbW9yZSBkZXRhaWxzLgo+PiArICoKPj4gKyAqICBZb3Ugc2hvdWxkIGhhdmUgcmVj
-ZWl2ZWQgYSBjb3B5IG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZQo+PiArICogIGFs
-b25nIHdpdGggR1JVQi4gIElmIG5vdCwgc2VlIDxodHRwOi8vd3d3LmdudS5vcmcvbGljZW5zZXMv
-Pi4KPj4gKyAqLwo+PiArCj4+ICsjaW5jbHVkZSA8Z3J1Yi9tbS5oPgo+PiArI2luY2x1ZGUgPGdy
-dWIvdHlwZXMuaD4KPj4gKyNpbmNsdWRlIDxncnViL21pc2MuaD4KPj4gKyNpbmNsdWRlIDxncnVi
-L2xvY2tkb3duLmg+Cj4+ICsjaW5jbHVkZSA8Z3J1Yi9pZWVlMTI3NS9pZWVlMTI3NS5oPgo+PiAr
-I2luY2x1ZGUgPGdydWIvcG93ZXJwYy9pZWVlMTI3NS9pZWVlMTI3NS5oPgo+PiArI2luY2x1ZGUg
-PGdydWIvcG93ZXJwYy9pZWVlMTI3NS9wbGF0Zm9ybV9rZXlzdG9yZS5oPgo+PiArCj4+ICsjaWYg
-X19HTlVDX18gPj0gOQo+PiArI3ByYWdtYSBHQ0MgZGlhZ25vc3RpYyBpZ25vcmVkICItV2FkZHJl
-c3Mtb2YtcGFja2VkLW1lbWJlciIKPj4gKyNlbmRpZgo+PiArCj4+ICsvKiBQS1MgY29uc3VtZXIg
-dHlwZSBmb3IgZmlybXdhcmUuICovCj4+ICsjZGVmaW5lIFBLU19DT05TVU1FUl9GVyAgICAgICgo
-Z3J1Yl91aW50OF90KSAxKQo+PiArCj4+ICsvKiBUaGUgbWF4aW11bSBvYmplY3Qgc2l6ZSBpbnRl
-cmZhY2UgbmFtZSBmb3IgYSBQS1Mgb2JqZWN0LiAqLwo+PiArI2RlZmluZSBQS1NfTUFYX09CSl9T
-SVpFICAgICAoKGdydWJfdWludDhfdCAqKSAicGtzLW1heC1vYmplY3Qtc2l6ZSIpCj4+ICsKPj4g
-Ky8qIFBLUyByZWFkIG9iamVjdCBsYWJsZSBmb3Igc2VjdXJlIGJvb3QgdmVyc2lvbi4gKi8KPj4g
-KyNkZWZpbmUgU0JfVkVSU0lPTl9LRVlfTkFNRSAgKChncnViX3VpbnQ4X3QgKikgIlNCX1ZFUlNJ
-T04iKQo+PiArI2RlZmluZSBTQl9WRVJTSU9OX0tFWV9MRU4gICAoKGdydWJfc2l6ZV90KSAxMCkK
-Pj4gKwo+PiArLyogUEtTIHJlYWQgc2VjdXJlIGJvb3QgdmFyaWFibGUgcmVxdWVzdCB0eXBlIGZv
-ciBkYiBhbmQgZGJ4LiAqLwo+PiArI2RlZmluZSBEQiAgICAgICAgICAgICAgICAgICAoKGdydWJf
-dWludDhfdCkgMSkKPj4gKyNkZWZpbmUgREJYICAgICAgICAgICAgICAgICAgKChncnViX3VpbnQ4
-X3QpIDIpCj4+ICsKPj4gK3N0YXRpYyBncnViX3NpemVfdCBwa3NfbWF4X29iamVjdF9zaXplOwo+
-PiArLyoKPj4gKyAqIEZsYWcgdG8gaW5kaWNhdGUgdGhlIGtleSBtYW5hZ2VtZW50Lgo+PiArICog
-VHJ1ZTogRHluYW1pYyBrZXkgbWFuYWdlbWVudCAodXNlIFBsYXRmb3JtIEtleVNvdHJlKS4KPj4g
-KyAqIEZhbHNlOiBTdGF0aWMga2V5IG1hbmFnZW1lbnQgKHVzZSBidWlsdC1pbiBLZXlzKS4KPj4g
-KyAqLwo+PiArYm9vbCBncnViX3Brc191c2Vfa2V5c3RvcmUgPSBmYWxzZTsKPj4gKy8qCj4+ICsg
-KiBGbGFnIHRvIGluZGljYXRlIHRoZSBhdmFpbGFiaWxpdHkgb2YgUFNLIHN1cHBvcnQuCj4+ICsg
-KiBUcnVlOiBQS1Mgc3VwcG9ydCBhdmFpbGFibGUuCj4+ICsgKiBGYWxzZTogTm8gUEtTIHN1cHBv
-cnQuCj4+ICsgKi8KPj4gK2Jvb2wgZ3J1Yl9wa3NfaXNfc3VwcG9ydF9wa3MgPSBmYWxzZTsKPiAK
-PiBXaHkgY291bGQgbm90IHdlIHVzZSBncnViX3Brc191c2Vfa2V5c3RvcmUgb25seSBpbnN0ZWFk
-IG9mIGJvdGgKPiBncnViX3Brc191c2Vfa2V5c3RvcmUgYW5kIGdydWJfcGtzX2lzX3N1cHBvcnRf
-cGtzPyBJZiB5b3UgY29udmluY2UgbWUKPiB0aGF0IGJvdGggYXJlIG5lZWRlZCB0aGVuIHMvZ3J1
-Yl9wa3NfaXNfc3VwcG9ydF9wa3MvZ3J1Yl9wa3Nfc3VwcG9ydGVkL+KApgoKT2suIEkgd2lsbCBi
-ZSBzdHJpY3Qgd2l0aCBvbmUgdmFyaWFibGUsIGkuZS4sIGdydWJfcGtzX2tleXN0b3JlLAphbmQg
-d2lsbCBhZGQgdGhlIHZhcmlhYmxlcyB1c2Vfa2V5c3RvcmUgYW5kIHBrc19zdXBwb3J0ZWQgdG8g
-dGhlIG1lbWJlciBvZiBncnViX3Brc19rZXlzdG9yZS4KCj4gCj4+ICsvKiBQbGF0Zm9ybSBLZXlT
-dG9yZSBkYiBhbmQgZGJ4LiAqLwo+PiArZ3J1Yl9wa3NfdCBncnViX3Brc19rZXlzdG9yZSA9IHsg
-LmRiID0gTlVMTCwgLmRieCA9IE5VTEwsIC5kYl9lbnRyaWVzID0gMCwgLmRieF9lbnRyaWVzID0g
-MCB9Owo+PiArCj4+ICsvKgo+PiArICogSW1wb3J0IHRoZSBHbG9iYWxseSBVbmlxdWUgSWRlbnRp
-ZmllciAoR1VJRCksIEVGSSBTaWduYXR1cmUgRGF0YWJhc2UgKEVTRCksCj4+ICsgKiBhbmQgaXRz
-IHNpemUgaW50byB0aGUgUEtTIFNpZ25hdHVyZSBEYXRhYmFzZSAoU0QpIChpLmUgcGtzX3NkIGJ1
-ZmZlcikgYW5kIHBrc19zZCBlbnRyaWVzCj4+ICsgKiBmcm9tIHRoZSBFRkkgU2lnbmF0dXJlIExp
-c3QgKEVTTCkuCj4+ICsgKi8KPj4gK3N0YXRpYyBncnViX2Vycl90Cj4+ICtlc2RfZnJvbV9lc2wg
-KGNvbnN0IGdydWJfdWludDhfdCAqZXNsX2RhdGEsIGdydWJfc2l6ZV90IGVzbF9zaXplLAo+IAo+
-IHMvZXNkX2Zyb21fZXNsL19fZXNsX3RvX2VzZC8KU3VyZSwgd2lsbCBkbyBpdC4KPiAKPj4gKyAg
-ICAgICAgICAgICAgY29uc3QgZ3J1Yl9zaXplX3Qgc2lnbmF0dXJlX3NpemUsIGNvbnN0IGdydWJf
-cGFja2VkX2d1aWRfdCAqZ3VpZCwKPj4gKyAgICAgICAgICAgICAgZ3J1Yl9wa3Nfc2RfdCAqKnBr
-c19zZCwgZ3J1Yl91aW50MzJfdCAqcGtzX3NkX2VudHJpZXMpCj4+ICt7Cj4+ICsgIGdydWJfZXNk
-X3QgKmVzZDsKPj4gKyAgZ3J1Yl9wa3Nfc2RfdCAqc2lnbmF0dXJlID0gKnBrc19zZDsKPj4gKyAg
-Z3J1Yl91aW50MzJfdCBlbnRyaWVzID0gKnBrc19zZF9lbnRyaWVzOwo+PiArICBncnViX3NpemVf
-dCBkYXRhX3NpemUsIG9mZnNldCA9IDA7Cj4+ICsKPj4gKyAgLyogUmVhZHMgdGhlIEVTRCBmcm9t
-IEVTTC4gKi8KPj4gKyAgd2hpbGUgKGVzbF9zaXplID4gMCkKPj4gKyAgICB7Cj4+ICsgICAgICBl
-c2QgPSAoZ3J1Yl9lc2RfdCAqKSAoZXNsX2RhdGEgKyBvZmZzZXQpOwo+PiArICAgICAgZGF0YV9z
-aXplID0gc2lnbmF0dXJlX3NpemUgLSBzaXplb2YgKGdydWJfZXNkX3QpOwo+PiArCj4+ICsgICAg
-ICBzaWduYXR1cmUgPSBncnViX3JlYWxsb2MgKHNpZ25hdHVyZSwgKGVudHJpZXMgKyAxKSAqIHNp
-emVvZiAoZ3J1Yl9wa3Nfc2RfdCkpOwo+PiArICAgICAgaWYgKHNpZ25hdHVyZSA9PSBOVUxMKQo+
-PiArICAgICAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfT1VUX09GX01FTU9SWSwgIm91
-dCBvZiBtZW1vcnkiKTsKPj4gKwo+PiArICAgICAgc2lnbmF0dXJlW2VudHJpZXNdLmRhdGEgPSBn
-cnViX21hbGxvYyAoZGF0YV9zaXplICogc2l6ZW9mIChncnViX3VpbnQ4X3QpKTsKPj4gKyAgICAg
-IGlmIChzaWduYXR1cmVbZW50cmllc10uZGF0YSA9PSBOVUxMKQo+PiArICAgICAgICB7Cj4+ICsg
-ICAgICAgICAgLyoKPj4gKyAgICAgICAgICAgKiBBbGxvY2F0ZWQgbWVtb3J5IHdpbGwgYmUgZnJl
-ZWQgYnkKPj4gKyAgICAgICAgICAgKiBncnViX2ZyZWVfcGxhdGZvcm1fa2V5c3RvcmUuCj4+ICsg
-ICAgICAgICAgICovCj4+ICsgICAgICAgICAgKnBrc19zZCA9IHNpZ25hdHVyZTsKPj4gKyAgICAg
-ICAgICAqcGtzX3NkX2VudHJpZXMgPSBlbnRyaWVzICsgMTsKPj4gKyAgICAgICAgICByZXR1cm4g
-Z3J1Yl9lcnJvciAoR1JVQl9FUlJfT1VUX09GX01FTU9SWSwgIm91dCBvZiBtZW1vcnkiKTsKPj4g
-KyAgICAgICAgfQo+PiArCj4+ICsgICAgICBncnViX21lbWNweSAoc2lnbmF0dXJlW2VudHJpZXNd
-LmRhdGEsIGVzZC0+c2lnbmF0dXJlX2RhdGEsIGRhdGFfc2l6ZSk7Cj4+ICsgICAgICBzaWduYXR1
-cmVbZW50cmllc10uZGF0YV9zaXplID0gZGF0YV9zaXplOwo+PiArICAgICAgc2lnbmF0dXJlW2Vu
-dHJpZXNdLmd1aWQgPSAqZ3VpZDsKPj4gKyAgICAgIGVudHJpZXMrKzsKPj4gKyAgICAgIGVzbF9z
-aXplIC09IHNpZ25hdHVyZV9zaXplOwo+PiArICAgICAgb2Zmc2V0ICs9IHNpZ25hdHVyZV9zaXpl
-Owo+PiArICAgIH0KPj4gKwo+PiArICAqcGtzX3NkID0gc2lnbmF0dXJlOwo+PiArICAqcGtzX3Nk
-X2VudHJpZXMgPSBlbnRyaWVzOwo+PiArCj4+ICsgIHJldHVybiBHUlVCX0VSUl9OT05FOwo+PiAr
-fQo+PiArCj4+ICsvKiBFeHRyYWN0IHRoZSBFU0QgYWZ0ZXIgcmVtb3ZpbmcgdGhlIEVTTCBoZWFk
-ZXIgZnJvbSBFU0wuICovCj4+ICtzdGF0aWMgZ3J1Yl9lcnJfdAo+PiArZXNsX3RvX2VzZCAoY29u
-c3QgZ3J1Yl91aW50OF90ICplc2xfZGF0YSwgZ3J1Yl9zaXplX3QgKm5leHRfZXNsLAo+PiArICAg
-ICAgICAgICAgZ3J1Yl9wa3Nfc2RfdCAqKnBrc19zZCwgZ3J1Yl91aW50MzJfdCAqcGtzX3NkX2Vu
-dHJpZXMpCj4+ICt7Cj4+ICsgIGdydWJfcGFja2VkX2d1aWRfdCBndWlkOwo+PiArICBncnViX2Vz
-bF90ICplc2w7Cj4+ICsgIGdydWJfc2l6ZV90IG9mZnNldCwgZXNsX3NpemUsCj4+ICsgICAgICAg
-ICAgICAgIHNpZ25hdHVyZV9zaXplLCBzaWduYXR1cmVfaGVhZGVyX3NpemU7Cj4gCj4gWW91IGRv
-IG5vdCBuZWVkIHRvIHdyYXAgdGhpcyBsaW5lLiBJIGFtIE9LIHdpdGggbGluZXMgKGEgYml0KSBs
-b25nZXIKPiB0aGFuIDgwIGNoYXJhY3RlcnPigKYKU3VyZSwgd2lsbCBkbyBpdC4KPiAKPj4gKyAg
-LyogQ29udmVydCB0aGUgRVNMIGRhdGEgaW50byB0aGUgRVNMLiAqLwo+PiArICBlc2wgPSAoZ3J1
-Yl9lc2xfdCAqKSBlc2xfZGF0YTsKPj4gKyAgaWYgKCpuZXh0X2VzbCA8IHNpemVvZiAoZ3J1Yl9l
-c2xfdCkgfHwgZXNsID09IE5VTEwpCj4+ICsgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJS
-X0JVRywgImludmFsaWQgRVNMIik7Cj4+ICsKPj4gKyAgZXNsX3NpemUgPSBncnViX2xlX3RvX2Nw
-dTMyIChlc2wtPnNpZ25hdHVyZV9saXN0X3NpemUpOwo+PiArICBzaWduYXR1cmVfaGVhZGVyX3Np
-emUgPSBncnViX2xlX3RvX2NwdTMyIChlc2wtPnNpZ25hdHVyZV9oZWFkZXJfc2l6ZSk7Cj4+ICsg
-IHNpZ25hdHVyZV9zaXplID0gZ3J1Yl9sZV90b19jcHUzMiAoZXNsLT5zaWduYXR1cmVfc2l6ZSk7
-Cj4+ICsgIGdydWJfbWVtY3B5ICgmZ3VpZCwgJmVzbC0+c2lnbmF0dXJlX3R5cGUsIHNpemVvZiAo
-Z3J1Yl9wYWNrZWRfZ3VpZF90KSk7Cj4+ICsKPj4gKyAgaWYgKGVzbF9zaXplIDwgc2l6ZW9mIChn
-cnViX2VzbF90KSB8fCBlc2xfc2l6ZSA+ICpuZXh0X2VzbCkKPj4gKyAgICByZXR1cm4gZ3J1Yl9l
-cnJvciAoR1JVQl9FUlJfQlVHLCAiaW52YWxpZCBFU0wgc2l6ZSAoJXUpXG4iLCBlc2xfc2l6ZSk7
-Cj4+ICsKPj4gKyAgKm5leHRfZXNsID0gZXNsX3NpemU7Cj4+ICsgIG9mZnNldCA9IHNpemVvZiAo
-Z3J1Yl9lc2xfdCkgKyBzaWduYXR1cmVfaGVhZGVyX3NpemU7Cj4+ICsgIGVzbF9zaXplID0gZXNs
-X3NpemUgLSBvZmZzZXQ7Cj4+ICsKPj4gKyAgcmV0dXJuIGVzZF9mcm9tX2VzbCAoZXNsX2RhdGEg
-KyBvZmZzZXQsIGVzbF9zaXplLCBzaWduYXR1cmVfc2l6ZSwgJmd1aWQsCj4+ICsgICAgICAgICAg
-ICAgICAgICAgICAgIHBrc19zZCwgcGtzX3NkX2VudHJpZXMpOwo+PiArfQo+PiArCj4+ICsvKgo+
-PiArICogSW1wb3J0IHRoZSBFRkkgU2lnbmF0dXJlIERhdGFiYXNlIChFU0QpIGFuZCB0aGUgbnVt
-YmVyIG9mIEVTRCBmcm9tIHRoZSBFU0wKPj4gKyAqIGludG8gdGhlIHBrc19zZCBidWZmZXIgYW5k
-IHBrc19zZCBlbnRyaWVzLgo+PiArICovCj4+ICtzdGF0aWMgZ3J1Yl9lcnJfdAo+PiArcGtzX3Nk
-X2Zyb21fZXNsIChjb25zdCBncnViX3VpbnQ4X3QgKmVzbF9kYXRhLCBncnViX3NpemVfdCBlc2xf
-c2l6ZSwKPj4gKyAgICAgICAgICAgICAgICAgZ3J1Yl9wa3Nfc2RfdCAqKnBrc19zZCwgZ3J1Yl91
-aW50MzJfdCAqcGtzX3NkX2VudHJpZXMpCj4+ICt7Cj4+ICsgIGdydWJfZXJyX3QgcmM7Cj4+ICsg
-IGdydWJfc2l6ZV90IG5leHRfZXNsID0gZXNsX3NpemU7Cj4+ICsKPj4gKyAgZG8KPj4gKyAgICB7
-Cj4+ICsgICAgICByYyA9IGVzbF90b19lc2QgKGVzbF9kYXRhLCAmbmV4dF9lc2wsIHBrc19zZCwg
-cGtzX3NkX2VudHJpZXMpOwo+PiArICAgICAgaWYgKHJjICE9IEdSVUJfRVJSX05PTkUpCj4+ICsg
-ICAgICAgIGJyZWFrOwo+PiArCj4+ICsgICAgICBlc2xfZGF0YSArPSBuZXh0X2VzbDsKPj4gKyAg
-ICAgIGVzbF9zaXplIC09IG5leHRfZXNsOwo+PiArICAgICAgbmV4dF9lc2wgPSBlc2xfc2l6ZTsK
-Pj4gKyAgICB9Cj4+ICsgIHdoaWxlIChlc2xfc2l6ZSA+IDApOwo+PiArCj4+ICsgIHJldHVybiBy
-YzsKPj4gK30KPj4gKwo+PiArLyoKPj4gKyAqIFJlYWQgdGhlIHNlY3VyZSBib290IHZlcnNpb24g
-ZnJvbSBQS1MgYXMgYW4gb2JqZWN0Lgo+PiArICogQ2FsbGVyIG11c3QgZnJlZSByZXN1bHQuCj4+
-ICsgKi8KPj4gK3N0YXRpYyBncnViX2Vycl90Cj4+ICtyZWFkX3NidmVyc2lvbl9mcm9tX3BrcyAo
-Z3J1Yl91aW50OF90ICoqb3V0LCBncnViX3VpbnQzMl90ICpvdXRsZW4sIGdydWJfdWludDMyX3Qg
-KnBvbGljeSkKPj4gK3sKPj4gKyAgZ3J1Yl9pbnQzMl90IHJjOwo+PiArCj4+ICsgICpvdXQgPSBn
-cnViX21hbGxvYyAocGtzX21heF9vYmplY3Rfc2l6ZSk7Cj4+ICsgIGlmICgqb3V0ID09IE5VTEwp
-Cj4+ICsgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX09VVF9PRl9NRU1PUlksICJvdXQg
-b2YgbWVtb3J5Iik7Cj4+ICsKPj4gKyAgcmMgPSBncnViX2llZWUxMjc1X3Brc19yZWFkX29iamVj
-dCAoUEtTX0NPTlNVTUVSX0ZXLCBTQl9WRVJTSU9OX0tFWV9OQU1FLAo+PiArICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICBTQl9WRVJTSU9OX0tFWV9MRU4sIHBrc19tYXhfb2Jq
-ZWN0X3NpemUsICpvdXQsCj4+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-IG91dGxlbiwgcG9saWN5KTsKPj4gKyAgaWYgKHJjIDwgMCkKPj4gKyAgICByZXR1cm4gZ3J1Yl9l
-cnJvciAoR1JVQl9FUlJfUkVBRF9FUlJPUiwgIlNCIHZlcnNpb24gcmVhZCBmYWlsZWQgKCVkKVxu
-IiwgcmMpOwo+PiArCj4+ICsgIHJldHVybiBHUlVCX0VSUl9OT05FOwo+PiArfQo+PiArCj4+ICsv
-Kgo+PiArICogUmVhZHMgdGhlIHNlY3VyZSBib290IHZhcmlhYmxlIGZyb20gUEtTLgo+PiArICog
-Q2FsbGVyIG11c3QgZnJlZSByZXN1bHQuCj4+ICsgKi8KPj4gK3N0YXRpYyBncnViX2Vycl90Cj4+
-ICtyZWFkX3NidmFyX2Zyb21fcGtzIChjb25zdCBncnViX3VpbnQ4X3Qgc2J2YXJmbGFncywgY29u
-c3QgZ3J1Yl91aW50OF90IHNidmFydHlwZSwKPj4gKyAgICAgICAgICAgICAgICAgICAgIGdydWJf
-dWludDhfdCAqKm91dCwgZ3J1Yl9zaXplX3QgKm91dGxlbikKPj4gK3sKPj4gKyAgZ3J1Yl9pbnQz
-Ml90IHJjOwo+PiArCj4+ICsgICpvdXQgPSBncnViX21hbGxvYyAocGtzX21heF9vYmplY3Rfc2l6
-ZSk7Cj4+ICsgIGlmICgqb3V0ID09IE5VTEwpCj4+ICsgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdS
-VUJfRVJSX09VVF9PRl9NRU1PUlksICJvdXQgb2YgbWVtb3J5Iik7Cj4+ICsKPj4gKyAgcmMgPSBn
-cnViX2llZWUxMjc1X3Brc19yZWFkX3NidmFyIChzYnZhcmZsYWdzLCBzYnZhcnR5cGUsIHBrc19t
-YXhfb2JqZWN0X3NpemUsICpvdXQsIG91dGxlbik7Cj4+ICsgIGlmIChyYyA9PSBJRUVFMTI3NV9D
-RUxMX05PVF9GT1VORCkKPj4gKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfVU5LTk9X
-Tl9DT01NQU5ELCAic2VjdXJlIGJvb3QgdmFyaWFibGUgJXMgbm90IGZvdW5kICglZCkiLAo+PiAr
-ICAgICAgICAgICAgICAgICAgICAgICAoc2J2YXJ0eXBlID09IERCID8gImRiIiA6ICJkYngiKSwg
-cmMpOwo+PiArICBlbHNlIGlmIChyYyA8IDApCj4+ICsgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdS
-VUJfRVJSX1JFQURfRVJST1IsICJzZWN1cmUgYm9vdCB2YXJpYWJsZSAlcyByZWFkaW5nICglZCki
-LAo+PiArICAgICAgICAgICAgICAgICAgICAgICAoc2J2YXJ0eXBlID09IERCID8gImRiIiA6ICJk
-YngiKSwgcmMpOwo+PiArCj4+ICsgIHJldHVybiBHUlVCX0VSUl9OT05FOwo+PiArfQo+PiArCj4+
-ICsvKiBUZXN0IHRoZSBhdmFpbGFiaWxpdHkgb2YgUEtTIHN1cHBvcnQuICovCj4+ICtzdGF0aWMg
-Z3J1Yl9lcnJfdAo+PiAraXNfc3VwcG9ydF9wa3MgKHZvaWQpCj4gCj4gcy9pc19zdXBwb3J0X3Br
-cy9pc19wa3NfcHJlc2VudC8KU3VyZSwgd2lsbCBkbyBpdC4KPiAKPj4gK3sKPj4gKyAgZ3J1Yl9p
-bnQzMl90IHJjOwo+PiArICBncnViX2llZWUxMjc1X2NlbGxfdCBtaXNzaW5nID0gMDsKPj4gKwo+
-PiArICByYyA9IGdydWJfaWVlZTEyNzVfdGVzdCAoUEtTX01BWF9PQkpfU0laRSwgJm1pc3Npbmcp
-Owo+PiArICBpZiAocmMgPCAwIHx8IG1pc3NpbmcgPT0gSUVFRTEyNzVfQ0VMTF9JTlZBTElEKQo+
-PiArICAgIHJldHVybiAgZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX0ZJUk1XQVJFLCAiZmlybXdh
-cmUgZG9lc24ndCBoYXZlIFBLUyBzdXBwb3J0XG4iKTsKPj4gKyAgZWxzZQo+PiArICAgIHsKPj4g
-KyAgICAgIHJjID0gZ3J1Yl9pZWVlMTI3NV9wa3NfbWF4X29iamVjdF9zaXplICgmcGtzX21heF9v
-YmplY3Rfc2l6ZSk7Cj4+ICsgICAgICBpZiAocmMgPCAwKQo+PiArICAgICAgICByZXR1cm4gIGdy
-dWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9OVU1CRVIsICJQS1Mgc3VwcG9ydCBpcyB0aGVyZSBidXQg
-aXQgaGFzIHplcm8gb2JqZWN0c1xuIik7Cj4+ICsgICAgfQo+PiArCj4+ICsgIHJldHVybiBHUlVC
-X0VSUl9OT05FOwo+PiArfQo+PiArCj4+ICsvKgo+PiArICogUmV0cmlldmUgdGhlIHNlY3VyZSBi
-b290IHZhcmlhYmxlIGZyb20gUEtTLCB1bnBhY2tzIGl0LCByZWFkIHRoZSBFU0QKPj4gKyAqIGZy
-b20gRVNMLCBhbmQgc3RvcmUgdGhlIGluZm9ybWF0aW9uIGluIHRoZSBwa3Nfc2QgYnVmZmVyLgo+
-PiArICovCj4+ICtzdGF0aWMgZ3J1Yl9lcnJfdAo+PiArcmVhZF9zZWN1cmVfYm9vdF92YXJpYWJs
-ZXMgKGNvbnN0IGdydWJfdWludDhfdCBzYnZhcmZsYWdzLCBjb25zdCBncnViX3VpbnQ4X3Qgc2J2
-YXJ0eXBlLAo+PiArICAgICAgICAgICAgICAgICAgICAgICAgICAgIGdydWJfcGtzX3NkX3QgKipw
-a3Nfc2QsIGdydWJfdWludDMyX3QgKnBrc19zZF9lbnRyaWVzKQo+PiArewo+PiArICBncnViX2Vy
-cl90IHJjOwo+PiArICBncnViX3VpbnQ4X3QgKmVzbF9kYXRhID0gTlVMTDsKPj4gKyAgZ3J1Yl9z
-aXplX3QgZXNsX2RhdGFfc2l6ZSA9IDA7Cj4+ICsKPj4gKyAgcmMgPSByZWFkX3NidmFyX2Zyb21f
-cGtzIChzYnZhcmZsYWdzLCBzYnZhcnR5cGUsICZlc2xfZGF0YSwgJmVzbF9kYXRhX3NpemUpOwo+
-PiArICBpZiAocmMgPT0gR1JVQl9FUlJfTk9ORSAmJiBlc2xfZGF0YV9zaXplICE9IDApCj4+ICsg
-ICAgcmMgPSBwa3Nfc2RfZnJvbV9lc2wgKChjb25zdCBncnViX3VpbnQ4X3QgKikgZXNsX2RhdGEs
-IGVzbF9kYXRhX3NpemUsCj4+ICsgICAgICAgICAgICAgICAgICAgICAgICAgIHBrc19zZCwgcGtz
-X3NkX2VudHJpZXMpOwo+PiArICBncnViX2ZyZWUgKGVzbF9kYXRhKTsKPj4gKwo+PiArICByZXR1
-cm4gcmM7Cj4+ICt9Cj4+ICsKPj4gKy8qCj4+ICsgKiBSZWFkcyBzZWN1cmUgYm9vdCB2ZXJzaW9u
-IChTQl9WRVJTSU9OKSBhbmQgaXQgc3VwcG9ydHMgZm9sbG93aW5nLgo+PiArICogU0JfVkVSU0lP
-TjoKPj4gKyAqIDEgLSBFbmFibGUgZHluYW1pYyBrZXkgbWFuYWdlbWVudCBtb2RlLiBSZWFkIHRo
-ZSBkYiBhbmQgZGJ4IHZhcmlhYmxlcyBmcm9tIFBLUywKPj4gKyAgICAgICBhbmQgdXNlIHRoZW0g
-Zm9yIHNpZ25hdHVyZSB2ZXJpZmljYXRpb24uCj4+ICsgKiAwIC0gRW5hYmxlIHN0YXRpYyBrZXkg
-bWFuYWdlbWVudCBtb2RlLiBSZWFkIGtleXMgZnJvbSB0aGUgR1JVQiBFTEYgTm90ZSBhbmQKPj4g
-KyAqICAgICB1c2UgaXQgZm9yIHNpZ25hdHVyZSB2ZXJpZmljYXRpb24uCj4+ICsgKi8KPj4gK3N0
-YXRpYyB2b2lkCj4+ICtnZXRfc2VjdXJlX2Jvb3RfdmVyc2lvbiAodm9pZCkKPiAKPiBzL2dldF9z
-ZWN1cmVfYm9vdF92ZXJzaW9uL2lzX3Brc19wcmVzZW50Lwo+IAo+IEFuZCBpdCBzZWVtcyB0byBt
-ZSB0aGUgZ2V0X3NlY3VyZV9ib290X3ZlcnNpb24oKSBzaG91bGQgYmUgbWVyZ2VkIHdpdGgKPiB0
-aGlzIGZ1bmN0aW9uLgpTdXJlLCB3aWxsIGRvIGl0LgoKClRoYW5rcywKU3VkaGFrYXIKPiAKPj4g
-K3sKPj4gKyAgZ3J1Yl9lcnJfdCByYzsKPj4gKyAgZ3J1Yl91aW50OF90ICpkYXRhID0gTlVMTDsK
-Pj4gKyAgZ3J1Yl91aW50MzJfdCBsZW4gPSAwLCBwb2xpY3kgPSAwOwo+PiArCj4+ICsgIHJjID0g
-cmVhZF9zYnZlcnNpb25fZnJvbV9wa3MgKCZkYXRhLCAmbGVuLCAmcG9saWN5KTsKPj4gKyAgaWYg
-KHJjID09IEdSVUJfRVJSX05PTkUgJiYgKGxlbiAhPSAxIHx8ICgqZGF0YSA+PSAyKSkpCj4+ICsg
-ICAgZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX05VTUJFUiwgImZvdW5kIHVuZXhwZWN0ZWQgU0Ig
-dmVyc2lvbiAoJWQpXG4iLCAqZGF0YSk7Cj4+ICsKPj4gKyAgaWYgKHJjICE9IEdSVUJfRVJSX05P
-TkUpCj4+ICsgICAgZ3J1Yl9kcHJpbnRmICgiaWVlZTEyNzUiLCAic3dpdGNoIHRvIHN0YXRpYyBr
-ZXlcbiIpOwo+PiArICBlbHNlIGlmICgqZGF0YSkKPj4gKyAgICBncnViX3Brc191c2Vfa2V5c3Rv
-cmUgPSB0cnVlOwo+PiArCj4+ICsgIGdydWJfZnJlZSAoZGF0YSk7Cj4+ICt9Cj4gCj4gRGFuaWVs
-CgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWIt
-ZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5v
-cmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+--===============6696927143641381511==
+Content-Type: multipart/alternative; boundary="00000000000035cd38063d04c081"
+
+--00000000000035cd38063d04c081
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Looks good. Reviewed-by: Vladimir Serbinenko phcoder@gmail.com
+
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Le sam. 23 ao=C3=BBt 2025, 06:44, Andrew Hamilton <adhamilt@gmail.com> a =
+=C3=A9crit :
+
+> Gettext 0.26 validates format strings. In some cases before
+> the GRUB build process was converting newlines sequences (\n)
+> to (\<translated character>) which is invalid. Update the impacted
+> language SED script files to ensure newlines use the correct escape
+> sequence.
+>
+> This avoids build errors such as:
+> de@hebrew.po:8192: 'msgstr' is not a valid Shell printf format string,
+> unlike 'msgid'. Reason: This escape sequence is invalid.
+>
+> Fixes: https://savannah.gnu.org/bugs/?67353
+>
+> Signed-off-by: Andrew Hamilton <adhamilt@gmail.com>
+> ---
+>  po/arabic.sed   | 2 ++
+>  po/cyrillic.sed | 2 ++
+>  po/greek.sed    | 2 ++
+>  po/hebrew.sed   | 2 ++
+>  4 files changed, 8 insertions(+)
+>
+> diff --git a/po/arabic.sed b/po/arabic.sed
+> index 3fbee7248..50bede0f8 100644
+> --- a/po/arabic.sed
+> +++ b/po/arabic.sed
+> @@ -81,3 +81,5 @@ s,%\([0-9]*\)=D8=B2=D9=88,%\1zu,g
+>  s,%\([0-9]*\)=D9=83=D8=B3,%\1x,g
+>  s,%\([0-9]*\)=D9=84=D9=83=D8=B3,%\1lx,g
+>  s,%\([0-9]*\)=D9=84=D9=84=D9=83=D8=B3,%\1llx,g
+> +
+> +s,\\=D9=86,\\n,g
+> diff --git a/po/cyrillic.sed b/po/cyrillic.sed
+> index 472f09529..d3db38838 100644
+> --- a/po/cyrillic.sed
+> +++ b/po/cyrillic.sed
+> @@ -104,3 +104,5 @@ s,%\([0-9]*\)=D0=B7=D1=83,%\1zu,g
+>  s,%\([0-9]*\)=D1=AF,%\1x,g
+>  s,%\([0-9]*\)=D0=BB=D1=AF,%\1lx,g
+>  s,%\([0-9]*\)=D0=BB=D0=BB=D1=AF,%\1llx,g
+> +
+> +s,\\=D0=BD,\\n,g
+> diff --git a/po/greek.sed b/po/greek.sed
+> index 0e81625fb..1ace5fcd2 100644
+> --- a/po/greek.sed
+> +++ b/po/greek.sed
+> @@ -106,3 +106,5 @@ s,%\([0-9]*\)=CE=B6=CF=85,%\1zu,g
+>  s,%\([0-9]*\)=CE=BE,%\1x,g
+>  s,%\([0-9]*\)=CE=BB=CE=BE,%\1lx,g
+>  s,%\([0-9]*\)=CE=BB=CE=BB=CE=BE,%\1llx,g
+> +
+> +s,\\=CE=BD,\\n,g
+> diff --git a/po/hebrew.sed b/po/hebrew.sed
+> index 33174bbdc..ce59e576e 100644
+> --- a/po/hebrew.sed
+> +++ b/po/hebrew.sed
+> @@ -89,3 +89,5 @@ s,%\([0-9]*\)=D7=96=D7=95=D6=BC,%\1zu,g
+>  s,%\([0-9]*\)=D7=9B=D6=BC=D7=A1,%\1x,g
+>  s,%\([0-9]*\)=D7=9C=D7=9B=D6=BC=D7=A1,%\1lx,g
+>  s,%\([0-9]*\)=D7=9C=D7=9C=D7=9B=D6=BC=D7=A1,%\1llx,g
+> +
+> +s,\\=D7=A0,\\n,g
+> --
+> 2.39.5
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--00000000000035cd38063d04c081
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div>Looks good. Reviewed-by: Vladimir Serbinenko <a href=
+=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</a></div><div><br></div><di=
+v data-smartmail=3D"gmail_signature">Regards<br>Vladimir &#39;phcoder&#39; =
+Serbinenko<br></div></div><br><div class=3D"gmail_quote gmail_quote_contain=
+er"><div dir=3D"ltr" class=3D"gmail_attr">Le sam. 23 ao=C3=BBt 2025, 06:44,=
+ Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmail.com">adhamilt@gmail.c=
+om</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" s=
+tyle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Gett=
+ext 0.26 validates format strings. In some cases before<br>
+the GRUB build process was converting newlines sequences (\n)<br>
+to (\&lt;translated character&gt;) which is invalid. Update the impacted<br=
+>
+language SED script files to ensure newlines use the correct escape<br>
+sequence.<br>
+<br>
+This avoids build errors such as:<br>
+de@hebrew.po:8192: &#39;msgstr&#39; is not a valid Shell printf format stri=
+ng,<br>
+unlike &#39;msgid&#39;. Reason: This escape sequence is invalid.<br>
+<br>
+Fixes: <a href=3D"https://savannah.gnu.org/bugs/?67353" rel=3D"noreferrer n=
+oreferrer" target=3D"_blank">https://savannah.gnu.org/bugs/?67353</a><br>
+<br>
+Signed-off-by: Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmail.com" ta=
+rget=3D"_blank" rel=3D"noreferrer">adhamilt@gmail.com</a>&gt;<br>
+---<br>
+=C2=A0po/arabic.sed=C2=A0 =C2=A0| 2 ++<br>
+=C2=A0po/cyrillic.sed | 2 ++<br>
+=C2=A0po/greek.sed=C2=A0 =C2=A0 | 2 ++<br>
+=C2=A0po/hebrew.sed=C2=A0 =C2=A0| 2 ++<br>
+=C2=A04 files changed, 8 insertions(+)<br>
+<br>
+diff --git a/po/arabic.sed b/po/arabic.sed<br>
+index 3fbee7248..50bede0f8 100644<br>
+--- a/po/arabic.sed<br>
++++ b/po/arabic.sed<br>
+@@ -81,3 +81,5 @@ s,%\([0-9]*\)=D8=B2=D9=88,%\1zu,g<br>
+=C2=A0s,%\([0-9]*\)=D9=83=D8=B3,%\1x,g<br>
+=C2=A0s,%\([0-9]*\)=D9=84=D9=83=D8=B3,%\1lx,g<br>
+=C2=A0s,%\([0-9]*\)=D9=84=D9=84=D9=83=D8=B3,%\1llx,g<br>
++<br>
++s,\\=D9=86,\\n,g<br>
+diff --git a/po/cyrillic.sed b/po/cyrillic.sed<br>
+index 472f09529..d3db38838 100644<br>
+--- a/po/cyrillic.sed<br>
++++ b/po/cyrillic.sed<br>
+@@ -104,3 +104,5 @@ s,%\([0-9]*\)=D0=B7=D1=83,%\1zu,g<br>
+=C2=A0s,%\([0-9]*\)=D1=AF,%\1x,g<br>
+=C2=A0s,%\([0-9]*\)=D0=BB=D1=AF,%\1lx,g<br>
+=C2=A0s,%\([0-9]*\)=D0=BB=D0=BB=D1=AF,%\1llx,g<br>
++<br>
++s,\\=D0=BD,\\n,g<br>
+diff --git a/po/greek.sed b/po/greek.sed<br>
+index 0e81625fb..1ace5fcd2 100644<br>
+--- a/po/greek.sed<br>
++++ b/po/greek.sed<br>
+@@ -106,3 +106,5 @@ s,%\([0-9]*\)=CE=B6=CF=85,%\1zu,g<br>
+=C2=A0s,%\([0-9]*\)=CE=BE,%\1x,g<br>
+=C2=A0s,%\([0-9]*\)=CE=BB=CE=BE,%\1lx,g<br>
+=C2=A0s,%\([0-9]*\)=CE=BB=CE=BB=CE=BE,%\1llx,g<br>
++<br>
++s,\\=CE=BD,\\n,g<br>
+diff --git a/po/hebrew.sed b/po/hebrew.sed<br>
+index 33174bbdc..ce59e576e 100644<br>
+--- a/po/hebrew.sed<br>
++++ b/po/hebrew.sed<br>
+@@ -89,3 +89,5 @@ s,%\([0-9]*\)=D7=96=D7=95=D6=BC,%\1zu,g<br>
+=C2=A0s,%\([0-9]*\)=D7=9B=D6=BC=D7=A1,%\1x,g<br>
+=C2=A0s,%\([0-9]*\)=D7=9C=D7=9B=D6=BC=D7=A1,%\1lx,g<br>
+=C2=A0s,%\([0-9]*\)=D7=9C=D7=9C=D7=9B=D6=BC=D7=A1,%\1llx,g<br>
++<br>
++s,\\=D7=A0,\\n,g<br>
+-- <br>
+2.39.5<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
+
+--00000000000035cd38063d04c081--
+
+
+--===============6696927143641381511==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============6696927143641381511==--
+
