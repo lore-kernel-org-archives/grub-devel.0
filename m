@@ -4,86 +4,80 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 49682CA0EE4
-	for <grub-devel@archiver.kernel.org>; Sat, 23 Aug 2025 21:23:29 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 0592ACA0EFA
+	for <grub-devel@archiver.kernel.org>; Sat, 23 Aug 2025 22:02:35 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1upvhI-0005P3-UY; Sat, 23 Aug 2025 17:22:48 -0400
+	id 1upwJM-0003pk-CL; Sat, 23 Aug 2025 18:02:08 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1upvhH-0005Ou-Tg
- for grub-devel@gnu.org; Sat, 23 Aug 2025 17:22:47 -0400
-Received: from mail-il1-x12a.google.com ([2607:f8b0:4864:20::12a])
+ id 1upwJK-0003pA-7J
+ for grub-devel@gnu.org; Sat, 23 Aug 2025 18:02:06 -0400
+Received: from mail-ej1-x62b.google.com ([2a00:1450:4864:20::62b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1upvhG-0001V9-Bg
- for grub-devel@gnu.org; Sat, 23 Aug 2025 17:22:47 -0400
-Received: by mail-il1-x12a.google.com with SMTP id
- e9e14a558f8ab-3eaff77982eso7444485ab.1
- for <grub-devel@gnu.org>; Sat, 23 Aug 2025 14:22:46 -0700 (PDT)
+ id 1upwJI-0007IU-2Q
+ for grub-devel@gnu.org; Sat, 23 Aug 2025 18:02:05 -0400
+Received: by mail-ej1-x62b.google.com with SMTP id
+ a640c23a62f3a-afcb7abfc5cso511062266b.3
+ for <grub-devel@gnu.org>; Sat, 23 Aug 2025 15:02:03 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1755984165; x=1756588965; darn=gnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=Z/volbLTVtYT21TQvQEaTQFK7rXnYYJiiL3vlDYDLzw=;
- b=Z2ItOo8x4D7XJFkVimxP7G5oUqg17y3JFBVOJPZz8R/f6e8G8FHhY5EPbmTB3UyRqj
- diOilR3cwVkX/xZkKJ0nhzzRuaYl3+z5HMLggcnOdFLD8vU1w0iw7RMT0lWD2skrwXuB
- 8oifQcZp5TjtRzAcXWE3u8/O2qkGr0l7/1DH/slE1eouXkjbPnKUk1jGYyInmXzxLoad
- TupeTK0FXkAuD/DjPFglNUdsd+WGxaEoqAI/MtudIKCFOBEOrR8ODRbcap9cQh4HxLDV
- 9AasgznTOBQSY7RqVZnW+h4CWrF42b+cTi5lHPxEsrkwXCQv9z/WfMLHQYpHDFefNYQ/
- yBIQ==
+ d=gmail.com; s=20230601; t=1755986522; x=1756591322; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=zCWBJe8CgYGNjH8ee8bWkwg5FVm8U3BpyjdhKdbQ2jc=;
+ b=lwt/qT5wX6cYEMPnomvHBGDBqQpQktUxQFM5Vef8UJg1bLDQvEChSTM+yeFR3PdrEW
+ 3hC1cxZqJKQEMjnC5m1pohik5uDSh1qvHvSJpJX1/yEi1Gn/kTuWV6PwnEQ+kyURERmH
+ T5Wq6qDGIW23pCBjojLU4wW8NIEF6r7rnSdGsiztRU6n7wt98BqcULEMDXv+cJ4bmpqa
+ c+c2xo0Wwu4zokV6mMEWb9S5fg2GypfbPq3DfCCdVcONqfPle0LfrA5WFc3H6/zt94SN
+ /AiwhxJF++5zy5Ef2H2tnvfEn9ifjZHDyqt+cX2dFVYu1oIt1v6HzB/rP/lfOzU0hT7L
+ tGyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1755984165; x=1756588965;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to;
- bh=Z/volbLTVtYT21TQvQEaTQFK7rXnYYJiiL3vlDYDLzw=;
- b=nxVnHL5cKyYjEi8NkmFax1xZoeY3XhwBMjDHDYdqZZQ5TRq+k0O1mNjKZhuHGrShN2
- e0xFUl+3xwSM57BDHTaZEZVXiebmNPDi8KI0P8aZccAF6CJ1Xl83bWByUpb6osqyDAVJ
- QmQxveBqQxqs/hFght6G3VZS4Mbu12Lw0ablhxO1CGrKRcHf9giMGXXSIYuo66FGdHBy
- 0VRUwEZK4btqiAln13hHIwoxmJdWDnkZnWE4U8zoI+w9HQv+HYdanuBk2nhTSt94+Esa
- ZU5y/3L7gqTwIzOtpPiAWy2hINtni59+I0duZFZ+Mu/AtTYrVS/kMHqlP2GhZcRXTV88
- q3yQ==
-X-Gm-Message-State: AOJu0YziRIyr/mDxro0ET/JjJFFMhrHBGyQfOuAH8TQL1hzCrSxANIsH
- fyKfltG7pbsoTRFzbwBs7eCVuz2g/YDHERhV4hGa0DRnJ/byCYBdZc8bdwoMdJUl
-X-Gm-Gg: ASbGnctqEXVZ8UzW+mGNxLX1hjvGsVPP9hYNr/wVw7zhnm003GEvWTgt0vT2lmcpWBx
- UFcObhpqva60v9Qu5h8H54+QWGdOgHRybCvin6KhgInCOYhesksGQwTXk9aUUgUkrUMwAlYFtkt
- 0Nys51qEj8btVS8zKLcLkqV8co6YoNfvyCzdR1o5W2lMZ8w45PTCSX930UVV5MwRpaI+rDARjnr
- kwtbGPJO8XthGc8YaIopycIvLeqSLHLIeqHiL+g/Sf7oxsk6qdXDoXS5fTZi4XTrLGaL60LplE9
- zhCYfIslUjJTugCa1F6mPiw/RImovpa/RGdY7rNAJxgEN7anOrAzr33v6ETL1i77tYlrRuET5p3
- U/HMbu5PmARvbYVhwDz6aj2RbcojXpSLQ1083H6JTmRBmkjfWILBJ5yCMCGBam+oMyhFF1EfqTc
- tLyZBF75cgs8AbOog=
-X-Google-Smtp-Source: AGHT+IF0AQ6BxOp5r1VtbuQMrSZ8eIPITjWVZvU3+Fw88a4X5VwfTe1t6ZsCRKd4j2AybAf7Q5NU7g==
-X-Received: by 2002:a05:6e02:1d99:b0:3e5:7dc6:f4b3 with SMTP id
- e9e14a558f8ab-3e91fc221b0mr113947785ab.2.1755984164723; 
- Sat, 23 Aug 2025 14:22:44 -0700 (PDT)
-Received: from e039302dk.home.local (204-144-198-4.cgn.imoncommunications.net.
- [204.144.198.4]) by smtp.gmail.com with ESMTPSA id
- e9e14a558f8ab-3ea4c191f23sm22791835ab.16.2025.08.23.14.22.43
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 23 Aug 2025 14:22:44 -0700 (PDT)
-From: Andrew Hamilton <adhamilt@gmail.com>
-To: grub-devel@gnu.org
-Cc: daniel.kiper@oracle.com, ghetman@gmail.com,
- Andrew Hamilton <adhamilt@gmail.com>
-Subject: [PATCH 1/1] bootstrap: Ensure shallow GNULIB clone Works on Newer GIT
-Date: Sat, 23 Aug 2025 16:22:21 -0500
-Message-ID: <20250823212221.61966-2-adhamilt@gmail.com>
-X-Mailer: git-send-email 2.47.2
-In-Reply-To: <20250823212221.61966-1-adhamilt@gmail.com>
-References: <20250823212221.61966-1-adhamilt@gmail.com>
+ d=1e100.net; s=20230601; t=1755986522; x=1756591322;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=zCWBJe8CgYGNjH8ee8bWkwg5FVm8U3BpyjdhKdbQ2jc=;
+ b=OnW+IJv66fIIuGMISi8zoX1NZmSvwkkF1iNahKlbNDuM5NkYE91R9wRseoqqjndh5H
+ WnE4rIcH1oJsddVPMiHyhOplk9jGxMUiebG2TcDmh8R2uBxQcbLyW7CvvEsBL0FMBEzu
+ 1rmP6Y7lMhRc4tlD30r2RBkswoh1LrI/fKEbXiF5MHgDWOSekFALQbo46JiH1E6TTG0u
+ wVwREi++RJ0ej36PQZX4J0JRmg6ZQ8OjKb6APPxBzqiavEyAz2Ke7fV4hg4nPpNAeS/2
+ kohjlJ8lrYu9o+Vst+/K55WLfLIhewtr3mJsbJqZoJ3hldL1J5YpT+yXWeQ0dbOu7LtG
+ OU2w==
+X-Gm-Message-State: AOJu0YxytxSJvkU6WelXXfUlddNHqeFXrGYfIk/01LmMrb+IJ/6MI+R0
+ b2zaU5jbVi7PDVQZVYnVAghrBQvOdO2gD4ArLTChKzI8y3hpJwE+Xvnwrs2wMXfeCGKpW3Ar7HG
+ slaBlHptZjf8Capju4mCJ0aa5o3qdFDK1jdbj
+X-Gm-Gg: ASbGnctmWIgBzOlBdcG0UhTbda5Hio/dFkGC/p6ZALO+zv7eHPBBYdi5U2Kad+OREPl
+ Wlk0G/tLjVr+oePxP8PjpfketrJr/E/B//lyQeUaQjiCn0IMLExoysPDQno4kUvwsJ2YEzEuB6D
+ epeIiEnCSdprs+FqUqDMQiFKvDFa6UOZHmj2QQNH4ogRC4xq91BaMwgOhthOpSD6dTI4rT21ujK
+ jTsqxY=
+X-Google-Smtp-Source: AGHT+IFJyT8IanoavN/MtV80JL30gcoKoLBGHGzz+orEZzPMtoVAR1+erAejohgiV41KnYRZ9gthja7Ftm3YUQ/4p9Q=
+X-Received: by 2002:a17:907:94cf:b0:ae1:c79f:2b2e with SMTP id
+ a640c23a62f3a-afe295ce820mr712127266b.40.1755986521836; Sat, 23 Aug 2025
+ 15:02:01 -0700 (PDT)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::12a;
- envelope-from=adhamilt@gmail.com; helo=mail-il1-x12a.google.com
+References: <20250823212221.61966-1-adhamilt@gmail.com>
+ <20250823212221.61966-2-adhamilt@gmail.com>
+ <87o6s5k90q.fsf@gmail.com>
+In-Reply-To: <87o6s5k90q.fsf@gmail.com>
+From: Andrew Hamilton <adhamilt@gmail.com>
+Date: Sat, 23 Aug 2025 17:01:49 -0500
+X-Gm-Features: Ac12FXwln3TZxXlKqk9W4OVLL3_FjtDBvStZYnGBfO6I-AN5mbksuP1Gx9Ktidg
+Message-ID: <CA+04=DaFCpYNHn0RGLOSHhUTXa2AfBqAhNSJ=TkvctcSRwrZPw@mail.gmail.com>
+Subject: Re: [PATCH 1/1] bootstrap: Ensure shallow GNULIB clone Works on Newer
+ GIT
+To: Collin Funk <collin.funk1@gmail.com>
+Cc: grub-devel@gnu.org, daniel.kiper@oracle.com, ghetman@gmail.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::62b;
+ envelope-from=adhamilt@gmail.com; helo=mail-ej1-x62b.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -98,38 +92,243 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============0899602568050224581=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-VXBkYXRlIHRoZSBib290c3RyYXAgc2NyaXB0IHRvIGJlIGNvbXBhdGlibGUgd2l0aCBuZXdlciB2
-ZXJzaW9ucwpvZiBHSVQgdGhhdCBjaGFuZ2VkIHRoZSBnaXQgY2xvbmUgLWggb3V0cHV0IGZyb20g
-Y29udGFpbmluZzoKIi0tZGVwdGgiCnRvOgoiLS1bbm8tXWRlcHRoIgpVc2UgYSByZWd1bGFyIGV4
-cHJlc3Npb24gdGhhdCB3aWxsIHN1cHBvcnQgZWl0aGVyLgpJbiB0aGUgZnV0dXJlLCB3aGVuIEdO
-VUxJQiB2ZXJzaW9uIGlzIGJ1bXBlZCwgdGhpcyBib290c3RyYXAKY2hhbmdlIGNhbiBiZSByZXBs
-YWNlZCBieSB0aGUgbGF0ZXN0IEdOVUxJQiBib290c3RyYXAgc2NyaXB0CmFzIGl0IGFwcGVhcnMg
-R05VTElCIGJvb3RzdHJhcCBub3cgYXNzdW1lcyBHSVQgc3VwcG9ydHMgdGhlCmRlcHRoIG9wdGlv
-bi4gVGhpcyBjaGFuZ2UgYXZvaWRzIGEgZnVsbCBjbG9uZSBvbiBHTlVMSUIsIHNhdmluZwpzb21l
-dGhpbmcgbGlrZSA1MCBNQi4KCkZpeGVzOiBodHRwczovL3NhdmFubmFoLmdudS5vcmcvYnVncy8/
-NjYzNTcKClNpZ25lZC1vZmYtYnk6IEFuZHJldyBIYW1pbHRvbiA8YWRoYW1pbHRAZ21haWwuY29t
-PgotLS0KIGJvb3RzdHJhcCB8IDQgKystLQogMSBmaWxlIGNoYW5nZWQsIDIgaW5zZXJ0aW9ucygr
-KSwgMiBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9ib290c3RyYXAgYi9ib290c3RyYXAKaW5k
-ZXggZGMyMjM4ZjRhLi5iZThkMzU4MmUgMTAwNzU1Ci0tLSBhL2Jvb3RzdHJhcAorKysgYi9ib290
-c3RyYXAKQEAgLTc2MiwxMSArNzYyLDExIEBAIGlmICR1c2VfZ251bGliOyB0aGVuCiAKICAgICAg
-IHNoYWxsb3c9CiAgICAgICBpZiB0ZXN0IC16ICIkR05VTElCX1JFVklTSU9OIjsgdGhlbgotICAg
-ICAgICBnaXQgY2xvbmUgLWggMj4mMSB8IGdyZXAgLS0gLS1kZXB0aCA+IC9kZXYvbnVsbCAmJiBz
-aGFsbG93PSctLWRlcHRoIDInCisgICAgICAgIGdpdCBjbG9uZSAtaCAyPiYxIHwgZ3JlcCAtRSAt
-LSAnLS0oXFtuby1cXSk/ZGVwdGgnID4gL2Rldi9udWxsICYmIHNoYWxsb3c9Jy0tZGVwdGggMicK
-ICAgICAgICAgZ2l0IGNsb25lICRzaGFsbG93ICR7R05VTElCX1VSTDotJGRlZmF1bHRfZ251bGli
-X3VybH0gIiRnbnVsaWJfcGF0aCIgXAogICAgICAgICAgIHx8IGNsZWFudXBfZ251bGliCiAgICAg
-ICBlbHNlCi0gICAgICAgIGdpdCBmZXRjaCAtaCAyPiYxIHwgZ3JlcCAtLSAtLWRlcHRoID4gL2Rl
-di9udWxsICYmIHNoYWxsb3c9Jy0tZGVwdGggMicKKyAgICAgICAgZ2l0IGZldGNoIC1oIDI+JjEg
-fCBncmVwIC1FIC0tICctLShcW25vLVxdKT9kZXB0aCcgPiAvZGV2L251bGwgJiYgc2hhbGxvdz0n
-LS1kZXB0aCAyJwogICAgICAgICBta2RpciAtcCAiJGdudWxpYl9wYXRoIgogICAgICAgICAjIE9u
-bHkgd2FudCBhIHNoYWxsb3cgY2hlY2tvdXQgb2YgJEdOVUxJQl9SRVZJU0lPTiwgYnV0IGdpdCBk
-b2VzIG5vdAogICAgICAgICAjIHN1cHBvcnQgY2xvbmluZyBieSBjb21taXQgaGFzaC4gU28gYXR0
-ZW1wdCBhIHNoYWxsb3cgZmV0Y2ggYnkgY29tbWl0Ci0tIAoyLjQ3LjIKCgpfX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlz
-dApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGlu
-Zm8vZ3J1Yi1kZXZlbAo=
+--===============0899602568050224581==
+Content-Type: multipart/alternative; boundary="000000000000dd5383063d0f78b5"
+
+--000000000000dd5383063d0f78b5
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Thank you for the input, I considered updating the bootstrap script from
+GNULIB to latest but decided it may be considered a higher risk change for
+the upcoming 2.14 release.  Maybe I should investigate this further.
+
+Do you happen to know if there is any dependency between the newer
+bootstrap script and the latest GNULIB version? If not, I can give it a
+shot to pull in the latest bootstrap script if Daniel thinks that is still
+within scope for 2.14.
+
+Thanks,
+Andrew
+
+On Sat, Aug 23, 2025 at 4:44=E2=80=AFPM Collin Funk <collin.funk1@gmail.com=
+> wrote:
+
+> Andrew Hamilton <adhamilt@gmail.com> writes:
+>
+> > Update the bootstrap script to be compatible with newer versions
+> > of GIT that changed the git clone -h output from containing:
+> > "--depth"
+> > to:
+> > "--[no-]depth"
+> > Use a regular expression that will support either.
+> > In the future, when GNULIB version is bumped, this bootstrap
+> > change can be replaced by the latest GNULIB bootstrap script
+> > as it appears GNULIB bootstrap now assumes GIT supports the
+> > depth option. This change avoids a full clone on GNULIB, saving
+> > something like 50 MB.
+> >
+> > Fixes: https://savannah.gnu.org/bugs/?66357
+> >
+> > Signed-off-by: Andrew Hamilton <adhamilt@gmail.com>
+> > ---
+> >  bootstrap | 4 ++--
+> >  1 file changed, 2 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/bootstrap b/bootstrap
+> > index dc2238f4a..be8d3582e 100755
+> > --- a/bootstrap
+> > +++ b/bootstrap
+> > @@ -762,11 +762,11 @@ if $use_gnulib; then
+> >
+> >        shallow=3D
+> >        if test -z "$GNULIB_REVISION"; then
+> > -        git clone -h 2>&1 | grep -- --depth > /dev/null &&
+> shallow=3D'--depth 2'
+> > +        git clone -h 2>&1 | grep -E -- '--(\[no-\])?depth' > /dev/null
+> && shallow=3D'--depth 2'
+> >          git clone $shallow ${GNULIB_URL:-$default_gnulib_url}
+> "$gnulib_path" \
+> >            || cleanup_gnulib
+> >        else
+> > -        git fetch -h 2>&1 | grep -- --depth > /dev/null &&
+> shallow=3D'--depth 2'
+> > +        git fetch -h 2>&1 | grep -E -- '--(\[no-\])?depth' > /dev/null
+> && shallow=3D'--depth 2'
+> >          mkdir -p "$gnulib_path"
+> >          # Only want a shallow checkout of $GNULIB_REVISION, but git
+> does not
+> >          # support cloning by commit hash. So attempt a shallow fetch b=
+y
+> commit
+>
+> Hi, thank for you the patch. But I think it is better to just update the
+> file from Gnulib. The version used by Grub is old and missing many
+> improvements/fixes:
+>
+>     $ grep '^scriptversion=3D' bootstrap
+>     scriptversion=3D2022-01-26.05; # UTC
+>
+> Here is the updated version:
+>
+>     $ cp $GNULIB_SRCDIR/build-aux/bootstrap .
+>     $ grep '^scriptversion=3D' bootstrap
+>     scriptversion=3D2025-06-10.02; # UTC
+>
+> The issue this patch addresses is fixed in Gnulib with this commit:
+>
+>     commit e319c0feea5088fe7774f44919756a54e963d1ac
+>     Author:     Bruno Haible <bruno@clisp.org>
+>     AuthorDate: Sun Feb 16 13:43:40 2025 +0100
+>     Commit:     Bruno Haible <bruno@clisp.org>
+>     CommitDate: Sun Feb 16 13:45:35 2025 +0100
+>
+>         bootstrap: Fix recognition of --depth option with recent git
+> releases.
+>
+>         Reported by Benno Schulenberg <bensberg@telfort.nl> in
+>         <
+> https://lists.gnu.org/archive/html/bug-gnulib/2025-02/msg00106.html>.
+>
+>         * top/bootstrap-funclib.sh (prepare_GNULIB_SRCDIR): Assume that
+>         'git clone' and 'git fetch' support the --depth option.
+>         * build-aux/bootstrap: Regenerated.
+>
+> Thanks,
+> Collin
+>
+
+--000000000000dd5383063d0f78b5
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Thank you for the input, I considered updating the bootstr=
+ap script from GNULIB to latest but decided it may be considered a higher r=
+isk change for the upcoming 2.14 release.=C2=A0 Maybe I should investigate =
+this further.<div><br></div><div>Do you happen to know if there is any depe=
+ndency between the newer bootstrap script and the latest GNULIB version? If=
+ not, I can give it a shot to pull in the latest bootstrap script if Daniel=
+ thinks that is still within scope for 2.14.<div><br></div><div>Thanks,</di=
+v><div>Andrew</div></div></div><br><div class=3D"gmail_quote gmail_quote_co=
+ntainer"><div dir=3D"ltr" class=3D"gmail_attr">On Sat, Aug 23, 2025 at 4:44=
+=E2=80=AFPM Collin Funk &lt;<a href=3D"mailto:collin.funk1@gmail.com">colli=
+n.funk1@gmail.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote"=
+ style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);p=
+adding-left:1ex">Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmail.com" =
+target=3D"_blank">adhamilt@gmail.com</a>&gt; writes:<br>
+<br>
+&gt; Update the bootstrap script to be compatible with newer versions<br>
+&gt; of GIT that changed the git clone -h output from containing:<br>
+&gt; &quot;--depth&quot;<br>
+&gt; to:<br>
+&gt; &quot;--[no-]depth&quot;<br>
+&gt; Use a regular expression that will support either.<br>
+&gt; In the future, when GNULIB version is bumped, this bootstrap<br>
+&gt; change can be replaced by the latest GNULIB bootstrap script<br>
+&gt; as it appears GNULIB bootstrap now assumes GIT supports the<br>
+&gt; depth option. This change avoids a full clone on GNULIB, saving<br>
+&gt; something like 50 MB.<br>
+&gt;<br>
+&gt; Fixes: <a href=3D"https://savannah.gnu.org/bugs/?66357" rel=3D"norefer=
+rer" target=3D"_blank">https://savannah.gnu.org/bugs/?66357</a><br>
+&gt;<br>
+&gt; Signed-off-by: Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmail.co=
+m" target=3D"_blank">adhamilt@gmail.com</a>&gt;<br>
+&gt; ---<br>
+&gt;=C2=A0 bootstrap | 4 ++--<br>
+&gt;=C2=A0 1 file changed, 2 insertions(+), 2 deletions(-)<br>
+&gt;<br>
+&gt; diff --git a/bootstrap b/bootstrap<br>
+&gt; index dc2238f4a..be8d3582e 100755<br>
+&gt; --- a/bootstrap<br>
+&gt; +++ b/bootstrap<br>
+&gt; @@ -762,11 +762,11 @@ if $use_gnulib; then<br>
+&gt;=C2=A0 <br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 shallow=3D<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 if test -z &quot;$GNULIB_REVISION&quot;; th=
+en<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 git clone -h 2&gt;&amp;1 | grep -- --dept=
+h &gt; /dev/null &amp;&amp; shallow=3D&#39;--depth 2&#39;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 git clone -h 2&gt;&amp;1 | grep -E -- &#3=
+9;--(\[no-\])?depth&#39; &gt; /dev/null &amp;&amp; shallow=3D&#39;--depth 2=
+&#39;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 git clone $shallow ${GNULIB_URL:-$de=
+fault_gnulib_url} &quot;$gnulib_path&quot; \<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 || cleanup_gnulib<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 git fetch -h 2&gt;&amp;1 | grep -- --dept=
+h &gt; /dev/null &amp;&amp; shallow=3D&#39;--depth 2&#39;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 git fetch -h 2&gt;&amp;1 | grep -E -- &#3=
+9;--(\[no-\])?depth&#39; &gt; /dev/null &amp;&amp; shallow=3D&#39;--depth 2=
+&#39;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 mkdir -p &quot;$gnulib_path&quot;<br=
+>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 # Only want a shallow checkout of $G=
+NULIB_REVISION, but git does not<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 # support cloning by commit hash. So=
+ attempt a shallow fetch by commit<br>
+<br>
+Hi, thank for you the patch. But I think it is better to just update the<br=
+>
+file from Gnulib. The version used by Grub is old and missing many<br>
+improvements/fixes:<br>
+<br>
+=C2=A0 =C2=A0 $ grep &#39;^scriptversion=3D&#39; bootstrap<br>
+=C2=A0 =C2=A0 scriptversion=3D2022-01-26.05; # UTC<br>
+<br>
+Here is the updated version:<br>
+<br>
+=C2=A0 =C2=A0 $ cp $GNULIB_SRCDIR/build-aux/bootstrap .<br>
+=C2=A0 =C2=A0 $ grep &#39;^scriptversion=3D&#39; bootstrap<br>
+=C2=A0 =C2=A0 scriptversion=3D2025-06-10.02; # UTC<br>
+<br>
+The issue this patch addresses is fixed in Gnulib with this commit:<br>
+<br>
+=C2=A0 =C2=A0 commit e319c0feea5088fe7774f44919756a54e963d1ac<br>
+=C2=A0 =C2=A0 Author:=C2=A0 =C2=A0 =C2=A0Bruno Haible &lt;<a href=3D"mailto=
+:bruno@clisp.org" target=3D"_blank">bruno@clisp.org</a>&gt;<br>
+=C2=A0 =C2=A0 AuthorDate: Sun Feb 16 13:43:40 2025 +0100<br>
+=C2=A0 =C2=A0 Commit:=C2=A0 =C2=A0 =C2=A0Bruno Haible &lt;<a href=3D"mailto=
+:bruno@clisp.org" target=3D"_blank">bruno@clisp.org</a>&gt;<br>
+=C2=A0 =C2=A0 CommitDate: Sun Feb 16 13:45:35 2025 +0100<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 bootstrap: Fix recognition of --depth option wi=
+th recent git releases.<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 Reported by Benno Schulenberg &lt;<a href=3D"ma=
+ilto:bensberg@telfort.nl" target=3D"_blank">bensberg@telfort.nl</a>&gt; in<=
+br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;<a href=3D"https://lists.gnu.org/archive/ht=
+ml/bug-gnulib/2025-02/msg00106.html" rel=3D"noreferrer" target=3D"_blank">h=
+ttps://lists.gnu.org/archive/html/bug-gnulib/2025-02/msg00106.html</a>&gt;.=
+<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 * top/bootstrap-funclib.sh (prepare_GNULIB_SRCD=
+IR): Assume that<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 &#39;git clone&#39; and &#39;git fetch&#39; sup=
+port the --depth option.<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 * build-aux/bootstrap: Regenerated.<br>
+<br>
+Thanks,<br>
+Collin<br>
+</blockquote></div>
+
+--000000000000dd5383063d0f78b5--
+
+
+--===============0899602568050224581==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============0899602568050224581==--
+
