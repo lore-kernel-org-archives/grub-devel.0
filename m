@@ -4,78 +4,110 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 83CDBCA0EED
-	for <grub-devel@archiver.kernel.org>; Mon, 25 Aug 2025 05:25:33 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 7A333CA0FE1
+	for <grub-devel@archiver.kernel.org>; Mon, 25 Aug 2025 11:15:40 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uqPhK-0000yK-2n; Mon, 25 Aug 2025 01:24:50 -0400
+	id 1uqVAK-0007JL-72; Mon, 25 Aug 2025 07:15:08 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uqPhF-0000wr-OT
- for grub-devel@gnu.org; Mon, 25 Aug 2025 01:24:45 -0400
-Received: from mail-lf1-x12d.google.com ([2a00:1450:4864:20::12d])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1uqPh5-0006Ck-Qu
- for grub-devel@gnu.org; Mon, 25 Aug 2025 01:24:45 -0400
-Received: by mail-lf1-x12d.google.com with SMTP id
- 2adb3069b0e04-55f474af957so263407e87.1
- for <grub-devel@gnu.org>; Sun, 24 Aug 2025 22:24:33 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1756099471; x=1756704271; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=oV0pLmBiJTJEfqMyaUa1J1WjhQJZRQpMoEtgXlrKLLo=;
- b=fnhLCMpO28yJlgWKL/min0/Xmy1z1hMcNbsGA5dMKkBpNXBMEAP7fj71abFoi+XP9J
- S1WJHg50dT0vYclojqe/LmRzQbWozATHOyGPWqpsM5YRHRcTfGPbVljv+NKYYGglrAnu
- gXyT+eilBaYcBRJp7GrphLA/SMmlRpIf+MeMYc7JHZ0OSRFbMG31i3ROXWQr1jcJ2O2A
- oNmI4qA9kYNtH25Df55r2dC0uT5omvq3EokUJW15vpmDTg47XOGR3IfRGLm8PJRH7AEr
- zwIQ9w1OH3PgluOzehcJG/RHHSfuDZ1Xk3yDSnVJZxuX5eyqeGaCnUGkHSB5b7lvQEWT
- mBpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1756099471; x=1756704271;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=oV0pLmBiJTJEfqMyaUa1J1WjhQJZRQpMoEtgXlrKLLo=;
- b=tXvHrPgb8m2m8u3iFUNXF6mBz96sI9ARIZ8L7YCGwTlwEsylCMl+blWegZSHmudjK/
- C62/eAKz90ZBc5GQ6jvXf7YNh4ADM3HcTVEyLM1jisszNnNWt+HfkDD2Vu1J+h8rpwWm
- 4iWWPAojSj6yKsyoErbv+KdkME7WTZr/5Uyd944Nlf+SI36mSgFIVt4/16QHplPDLE0f
- R+zHdrz/YX0EQdxdNkDTvxzqVgir98tFlAro3aeyaoGQ3GguNIMS45LvH+AevSZD/AiM
- tSkzUuWRzW7nQdSn0xSATPCa6Bd6ox0ZhXuX3Ipq1fleMauLsHcp7W505aCp1uTxpNFR
- q7zQ==
-X-Gm-Message-State: AOJu0YztPXkzv2Fe8b6xu6IGqpZgFb5HhNRkx1jtLSflBd+dJTmUrMBl
- VHwOelDgS4upFE8OCysLzBQ/CvKeuqLP/kfmALZvnw9268u+EnWOsDGcuiL9W2ojLuohntU1Rog
- T7J4NwB09dVAQ6IRDSpqqz2oAAZKLzuqdpvCRWxA=
-X-Gm-Gg: ASbGnctgF36jugqjrstwTZF5zLINo566+i1/88xCYsxJCZaPw3C9ALDNfVgVw6MywEW
- CZMP+TcbhSLviAwF0knWcloHe8/2tc7NGaEt6CtxYjzicSl6hcUT1YO8XG7xUTePnKjyFgJ462O
- b0Ta3Nusq6pdX0+j1bGIJozF1zmky8Dtqg3sft3vawn650JaQhVMmiMgUJE1rPTqyuAOPrdKrXX
- Od4lyc=
-X-Google-Smtp-Source: AGHT+IE3Md0XmlY9zHq/jYyZyzDWF89YilawAmPxZ795IpEVKHBfS14FP9hsDgHz70O5BhrnldCNsfOtOiuJ1fEvodc=
-X-Received: by 2002:a05:651c:f17:b0:334:905:e466 with SMTP id
- 38308e7fff4ca-33650e380fdmr20458551fa.8.1756099471024; Sun, 24 Aug 2025
- 22:24:31 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
+ id 1uqVAI-0007Ih-Bd
+ for grub-devel@gnu.org; Mon, 25 Aug 2025 07:15:06 -0400
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
+ id 1uqVAE-0003ON-1Q
+ for grub-devel@gnu.org; Mon, 25 Aug 2025 07:15:05 -0400
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 57PAW87l008022;
+ Mon, 25 Aug 2025 11:14:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-transfer-encoding:date:from:in-reply-to:message-id
+ :mime-version:references:subject:to; s=pp1; bh=PiE/gnwh9ZTuDVWAH
+ EEpGaL2mEa6dUD0sCl3VIa6hA8=; b=Hz54B79BflpxDlYJWDVjm7SurSJT73hE+
+ t7qKsrYGQkZRNP0IYQERn6pc8RoNfh0NIrhjVmTELVWbcLdnbivPWyo19DY1ONT5
+ CGL7K1fWv87EvcSfZMduBBFeHUCb8SBDFdG798HxC3bnwwDhJXbfqGlI9lURQafG
+ J1CHHPeTVEPJ4LMjoBgYxZ2VwEbnN7quN37d0Um18ZEkL/LNGeiPnzh6J/tutjDY
+ cYrGcnFuG0bZjNWXjs0wu6bel31xVTuCu2cn5/f4IvCTsL8U8x7omWyNyKIkpZZ7
+ 1qUi4ZXVermpVp9WcsPXlBp+z3Z/g3BonCkHtxlBMbv1teue7eKYQ==
+Received: from ppma12.dal12v.mail.ibm.com
+ (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 48q42hrk4t-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Mon, 25 Aug 2025 11:14:53 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma12.dal12v.mail.ibm.com (8.18.1.2/8.18.1.2) with ESMTP id 57P94Vae007813;
+ Mon, 25 Aug 2025 11:14:52 GMT
+Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
+ by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 48qqyu5pp0-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Mon, 25 Aug 2025 11:14:52 +0000
+Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com
+ [10.20.54.102])
+ by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 57PBEnv150200878
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Mon, 25 Aug 2025 11:14:49 GMT
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 19BB120040;
+ Mon, 25 Aug 2025 11:14:49 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 11B202004B;
+ Mon, 25 Aug 2025 11:14:46 +0000 (GMT)
+Received: from localhost.localdomain (unknown [9.39.23.29])
+ by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
+ Mon, 25 Aug 2025 11:14:45 +0000 (GMT)
+From: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+To: grub-devel@gnu.org
+Cc: dja@axtens.net, jan.setjeeilers@oracle.com, julian.klode@canonical.com,
+ mate.kukri@canonical.com, pjones@redhat.com, msuchanek@suse.com,
+ mlewando@redhat.com, stefanb@linux.ibm.com, avnish@linux.ibm.com,
+ nayna@linux.ibm.com, ssrish@linux.ibm.com,
+ Sudhakar Kuppusamy <sudhakar@linux.ibm.com>, sridharm@linux.ibm.com,
+ "Alastair D'Silva" <alastair@d-silva.org>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH v9 03/21] pgp: Rename OBJ_TYPE_PUBKEY to OBJ_TYPE_GPG_PUBKEY
+Date: Mon, 25 Aug 2025 16:38:25 +0530
+Message-Id: <20250825110843.82675-4-sudhakar@linux.ibm.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <20250825110843.82675-1-sudhakar@linux.ibm.com>
+References: <20250825110843.82675-1-sudhakar@linux.ibm.com>
 MIME-Version: 1.0
-References: <20250825023814.128441-1-adhamilt@gmail.com>
- <20250825023814.128441-2-adhamilt@gmail.com>
-In-Reply-To: <20250825023814.128441-2-adhamilt@gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 25 Aug 2025 08:24:20 +0300
-X-Gm-Features: Ac12FXwLzI1VztISASnL8cPd4Zj2zQLPNjY17xoYp31ewylYd_A_WF7uetUHM5s
-Message-ID: <CAEaD8JMAx3MunHX=vNWTsGmi7mkFjVsU7+5g+-bC5jCY6tArTQ@mail.gmail.com>
-Subject: Re: [PATCH 1/3] tests: Split ZFS ZSTD Test Into New File
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
- Andrew Hamilton <adhamilt@gmail.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::12d;
- envelope-from=phcoder@gmail.com; helo=mail-lf1-x12d.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUwODIzMDAxMCBTYWx0ZWRfXzXdBP23ATi+H
+ /6NHA4pLbLHfljNvIiYVkHTySI0YHFNkwwEnq0aP3u2uEc/cIZ66tANDu6SvU2B3jO0b/tK3de8
+ tI6mPwNB2fk+qCLB0J8j/KHY720qI1aNFxgYwQMKvaq+argT3TpWp2UL23DRqZBP0qUm3sf5dUl
+ u+IdVsOxb0D4ZBmSxyrIIaQuKra8GFb1PhTumV/fPVSrxxxgRA9dsMRosffi6rTdoHHf6hGNdPd
+ KTZ5RfC6+WP8OuFdeC6rk5XxVQWkNjAa6Vs4dyLJrfM9RHl3I+cGeB6vsm9K3SH4BPRj75pO5Cb
+ AQUvaSWrTaXXq2iJeEaGHawQJuHzpvx1RFXgWQ+gAMFZpqLgdagC7U4WSesIfv1Njjl7uW4IuM3
+ 2wIDLepp
+X-Proofpoint-ORIG-GUID: 2MZ3SbU9wqoCB3ZeaaHOh8pHDS6XYxAu
+X-Proofpoint-GUID: 2MZ3SbU9wqoCB3ZeaaHOh8pHDS6XYxAu
+X-Authority-Analysis: v=2.4 cv=evffzppX c=1 sm=1 tr=0 ts=68ac45ad cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=2OwXVqhp2XgA:10 a=kA6JbDqgAAAA:8 a=JuTF4qcAAAAA:8 a=VnNF1IyMAAAA:8
+ a=yPCof4ZbAAAA:8 a=4yKQ64OuiHRrCvq12KsA:9 a=bBOWYmWi5BjVhS_kLNXU:22
+ a=WlT8qwTXB_Kj6um4hl3b:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1099,Hydra:6.1.9,FMLib:17.12.80.40
+ definitions=2025-08-25_05,2025-08-20_03,2025-03-28_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 malwarescore=0 spamscore=0 bulkscore=0
+ impostorscore=0 clxscore=1015 priorityscore=1501 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.19.0-2507300000 definitions=main-2508230010
+Received-SPF: pass client-ip=148.163.158.5;
+ envelope-from=sudhakar@linux.ibm.com; helo=mx0b-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -89,365 +121,147 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============0122927432559162551=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============0122927432559162551==
-Content-Type: multipart/alternative; boundary="000000000000292813063d29c524"
-
---000000000000292813063d29c524
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-This patch contains unrelated changes to .gitignore
-
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Le lun. 25 ao=C3=BBt 2025, 05:39, Andrew Hamilton <adhamilt@gmail.com> a =
-=C3=A9crit :
-
-> Split ZFS ZSTD test into its own test script. Add a check
-> to the new test script to see if the zfs utility installed
-> on the host supports "zstd" compression before running the
-> test and skip the test if not. It seems at least some zfs-fuse
-> binaries do not support zstd compression and the current test
-> will fail in that case. Splitting into a new file will avoid
-> masking other test failures due to missing zstd support.
->
-> Signed-off-by: Andrew Hamilton <adhamilt@gmail.com>
-> ---
->  .gitignore             |  7 +++++++
->  Makefile.util.def      |  6 ++++++
->  tests/zfs_test.in      |  1 -
->  tests/zfs_zstd_test.in | 30 ++++++++++++++++++++++++++++++
->  4 files changed, 43 insertions(+), 1 deletion(-)
->  create mode 100644 tests/zfs_zstd_test.in
->
-> diff --git a/.gitignore b/.gitignore
-> index 524f2e6d0..478202378 100644
-> --- a/.gitignore
-> +++ b/.gitignore
-> @@ -62,6 +62,7 @@ widthspec.bin
->  /00_header
->  /10_*
->  /20_linux_xen
-> +/25_bli
->  /30_os-prober
->  /30_uefi-firmware
->  /40_custom
-> @@ -74,6 +75,7 @@ widthspec.bin
->  /aclocal.m4
->  /ahci_test
->  /ascii.h
-> +/asn1_test
->  /autom4te.cache/
->  /btrfs_test
->  /build-aux/
-> @@ -180,11 +182,13 @@ widthspec.bin
->  /grub-script-check.exe
->  /grub-set-default
->  /grub-shell
-> +/grub-shell-luks-tester
->  /grub-shell-tester
->  /grub-sparc64-setup
->  /grub-sparc64-setup.exe
->  /grub-syslinux2cfg
->  /grub-syslinux2cfg.exe
-> +/grub_cmd_cryptomount
->  /grub_cmd_date
->  /grub_cmd_echo
->  /grub_cmd_regexp
-> @@ -266,6 +270,7 @@ widthspec.bin
->  /pseries_test
->  /reiserfs_test
->  /romfs_test
-> +/serial_test
->  /squashfs_test
->  /stamp-h
->  /stamp-h.in
-> @@ -276,6 +281,7 @@ widthspec.bin
->  /test_unset
->  /tests/syslinux/ubuntu10.04_grub.cfg
->  /texinfo.tex
-> +/tpm2_key_protector_test
->  /udf_test
->  /uhci_test
->  /util/bash-completion.d/grub
-> @@ -283,3 +289,4 @@ widthspec.bin
->  /xfs_test
->  /xzcompress_test
->  /zfs_test
-> +/zfs_zstd_test
-> diff --git a/Makefile.util.def b/Makefile.util.def
-> index 038253b37..703e8c08d 100644
-> --- a/Makefile.util.def
-> +++ b/Makefile.util.def
-> @@ -911,6 +911,12 @@ script =3D {
->    common =3D tests/zfs_test.in;
->  };
->
-> +script =3D {
-> +  testcase =3D native;
-> +  name =3D zfs_zstd_test;
-> +  common =3D tests/zfs_zstd_test.in;
-> +};
-> +
->  script =3D {
->    testcase =3D native;
->    name =3D cpio_test;
-> diff --git a/tests/zfs_test.in b/tests/zfs_test.in
-> index 0d0a57f7d..58cc25b22 100644
-> --- a/tests/zfs_test.in
-> +++ b/tests/zfs_test.in
-> @@ -19,7 +19,6 @@ fi
->  "@builddir@/grub-fs-tester" zfs_lzjb
->  "@builddir@/grub-fs-tester" zfs_gzip
->  "@builddir@/grub-fs-tester" zfs_zle
-> -"@builddir@/grub-fs-tester" zfs_zstd
->  "@builddir@/grub-fs-tester" zfs_raidz3
->  "@builddir@/grub-fs-tester" zfs_raidz2
->  "@builddir@/grub-fs-tester" zfs_raidz
-> diff --git a/tests/zfs_zstd_test.in b/tests/zfs_zstd_test.in
-> new file mode 100644
-> index 000000000..1b8a20212
-> --- /dev/null
-> +++ b/tests/zfs_zstd_test.in
-> @@ -0,0 +1,30 @@
-> +#!@BUILD_SHEBANG@
-> +
-> +set -e
-> +
-> +if [ "x$EUID" =3D "x" ] ; then
-> +  EUID=3D`id -u`
-> +fi
-> +
-> +if [ "$EUID" !=3D 0 ] ; then
-> +   exit 99
-> +fi
-> +
-> +if ! which zpool >/dev/null 2>&1; then
-> +   echo "zpool not installed; cannot test zfs."
-> +   exit 99
-> +fi
-> +
-> +if ! which zfs >/dev/null 2>&1; then
-> +   echo "zfs not installed; cannot test zfs."
-> +   exit 99
-> +fi
-> +
-> +# If OpenZFS is not installed (only zfs-fuse for example) then
-> +# skip ZSTD compression testing.
-> +if ! zfs get 2>&1 | grep -F "compression" | grep -F "zstd"; then
-> +   echo "zfs zstd compression not supported; cannot test zfs zstd."
-> +   exit 77
-> +fi
-> +
-> +"@builddir@/grub-fs-tester" zfs_zstd
-> --
-> 2.39.5
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---000000000000292813063d29c524
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div>This patch contains unrelated changes to .gitignore<=
-/div><div><br></div><div data-smartmail=3D"gmail_signature">Regards<br>Vlad=
-imir &#39;phcoder&#39; Serbinenko<br></div></div><br><div class=3D"gmail_qu=
-ote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">Le lun. 25=
- ao=C3=BBt 2025, 05:39, Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmai=
-l.com">adhamilt@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote =
-class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid=
-;padding-left:1ex">Split ZFS ZSTD test into its own test script. Add a chec=
-k<br>
-to the new test script to see if the zfs utility installed<br>
-on the host supports &quot;zstd&quot; compression before running the<br>
-test and skip the test if not. It seems at least some zfs-fuse<br>
-binaries do not support zstd compression and the current test<br>
-will fail in that case. Splitting into a new file will avoid<br>
-masking other test failures due to missing zstd support.<br>
-<br>
-Signed-off-by: Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmail.com" ta=
-rget=3D"_blank" rel=3D"noreferrer">adhamilt@gmail.com</a>&gt;<br>
----<br>
-=C2=A0.gitignore=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 7 +=
-++++++<br>
-=C2=A0Makefile.util.def=C2=A0 =C2=A0 =C2=A0 |=C2=A0 6 ++++++<br>
-=C2=A0tests/<a href=3D"http://zfs_test.in" rel=3D"noreferrer noreferrer" ta=
-rget=3D"_blank">zfs_test.in</a>=C2=A0 =C2=A0 =C2=A0 |=C2=A0 1 -<br>
-=C2=A0tests/<a href=3D"http://zfs_zstd_test.in" rel=3D"noreferrer noreferre=
-r" target=3D"_blank">zfs_zstd_test.in</a> | 30 ++++++++++++++++++++++++++++=
-++<br>
-=C2=A04 files changed, 43 insertions(+), 1 deletion(-)<br>
-=C2=A0create mode 100644 tests/<a href=3D"http://zfs_zstd_test.in" rel=3D"n=
-oreferrer noreferrer" target=3D"_blank">zfs_zstd_test.in</a><br>
-<br>
-diff --git a/.gitignore b/.gitignore<br>
-index 524f2e6d0..478202378 100644<br>
---- a/.gitignore<br>
-+++ b/.gitignore<br>
-@@ -62,6 +62,7 @@ widthspec.bin<br>
-=C2=A0/00_header<br>
-=C2=A0/10_*<br>
-=C2=A0/20_linux_xen<br>
-+/25_bli<br>
-=C2=A0/30_os-prober<br>
-=C2=A0/30_uefi-firmware<br>
-=C2=A0/40_custom<br>
-@@ -74,6 +75,7 @@ widthspec.bin<br>
-=C2=A0/aclocal.m4<br>
-=C2=A0/ahci_test<br>
-=C2=A0/ascii.h<br>
-+/asn1_test<br>
-=C2=A0/autom4te.cache/<br>
-=C2=A0/btrfs_test<br>
-=C2=A0/build-aux/<br>
-@@ -180,11 +182,13 @@ widthspec.bin<br>
-=C2=A0/grub-script-check.exe<br>
-=C2=A0/grub-set-default<br>
-=C2=A0/grub-shell<br>
-+/grub-shell-luks-tester<br>
-=C2=A0/grub-shell-tester<br>
-=C2=A0/grub-sparc64-setup<br>
-=C2=A0/grub-sparc64-setup.exe<br>
-=C2=A0/grub-syslinux2cfg<br>
-=C2=A0/grub-syslinux2cfg.exe<br>
-+/grub_cmd_cryptomount<br>
-=C2=A0/grub_cmd_date<br>
-=C2=A0/grub_cmd_echo<br>
-=C2=A0/grub_cmd_regexp<br>
-@@ -266,6 +270,7 @@ widthspec.bin<br>
-=C2=A0/pseries_test<br>
-=C2=A0/reiserfs_test<br>
-=C2=A0/romfs_test<br>
-+/serial_test<br>
-=C2=A0/squashfs_test<br>
-=C2=A0/stamp-h<br>
-=C2=A0/<a href=3D"http://stamp-h.in" rel=3D"noreferrer noreferrer" target=
-=3D"_blank">stamp-h.in</a><br>
-@@ -276,6 +281,7 @@ widthspec.bin<br>
-=C2=A0/test_unset<br>
-=C2=A0/tests/syslinux/ubuntu10.04_grub.cfg<br>
-=C2=A0/texinfo.tex<br>
-+/tpm2_key_protector_test<br>
-=C2=A0/udf_test<br>
-=C2=A0/uhci_test<br>
-=C2=A0/util/bash-completion.d/grub<br>
-@@ -283,3 +289,4 @@ widthspec.bin<br>
-=C2=A0/xfs_test<br>
-=C2=A0/xzcompress_test<br>
-=C2=A0/zfs_test<br>
-+/zfs_zstd_test<br>
-diff --git a/Makefile.util.def b/Makefile.util.def<br>
-index 038253b37..703e8c08d 100644<br>
---- a/Makefile.util.def<br>
-+++ b/Makefile.util.def<br>
-@@ -911,6 +911,12 @@ script =3D {<br>
-=C2=A0 =C2=A0common =3D tests/<a href=3D"http://zfs_test.in" rel=3D"norefer=
-rer noreferrer" target=3D"_blank">zfs_test.in</a>;<br>
-=C2=A0};<br>
-<br>
-+script =3D {<br>
-+=C2=A0 testcase =3D native;<br>
-+=C2=A0 name =3D zfs_zstd_test;<br>
-+=C2=A0 common =3D tests/<a href=3D"http://zfs_zstd_test.in" rel=3D"norefer=
-rer noreferrer" target=3D"_blank">zfs_zstd_test.in</a>;<br>
-+};<br>
-+<br>
-=C2=A0script =3D {<br>
-=C2=A0 =C2=A0testcase =3D native;<br>
-=C2=A0 =C2=A0name =3D cpio_test;<br>
-diff --git a/tests/<a href=3D"http://zfs_test.in" rel=3D"noreferrer norefer=
-rer" target=3D"_blank">zfs_test.in</a> b/tests/<a href=3D"http://zfs_test.i=
-n" rel=3D"noreferrer noreferrer" target=3D"_blank">zfs_test.in</a><br>
-index 0d0a57f7d..58cc25b22 100644<br>
---- a/tests/<a href=3D"http://zfs_test.in" rel=3D"noreferrer noreferrer" ta=
-rget=3D"_blank">zfs_test.in</a><br>
-+++ b/tests/<a href=3D"http://zfs_test.in" rel=3D"noreferrer noreferrer" ta=
-rget=3D"_blank">zfs_test.in</a><br>
-@@ -19,7 +19,6 @@ fi<br>
-=C2=A0&quot;@builddir@/grub-fs-tester&quot; zfs_lzjb<br>
-=C2=A0&quot;@builddir@/grub-fs-tester&quot; zfs_gzip<br>
-=C2=A0&quot;@builddir@/grub-fs-tester&quot; zfs_zle<br>
--&quot;@builddir@/grub-fs-tester&quot; zfs_zstd<br>
-=C2=A0&quot;@builddir@/grub-fs-tester&quot; zfs_raidz3<br>
-=C2=A0&quot;@builddir@/grub-fs-tester&quot; zfs_raidz2<br>
-=C2=A0&quot;@builddir@/grub-fs-tester&quot; zfs_raidz<br>
-diff --git a/tests/<a href=3D"http://zfs_zstd_test.in" rel=3D"noreferrer no=
-referrer" target=3D"_blank">zfs_zstd_test.in</a> b/tests/<a href=3D"http://=
-zfs_zstd_test.in" rel=3D"noreferrer noreferrer" target=3D"_blank">zfs_zstd_=
-test.in</a><br>
-new file mode 100644<br>
-index 000000000..1b8a20212<br>
---- /dev/null<br>
-+++ b/tests/<a href=3D"http://zfs_zstd_test.in" rel=3D"noreferrer noreferre=
-r" target=3D"_blank">zfs_zstd_test.in</a><br>
-@@ -0,0 +1,30 @@<br>
-+#!@BUILD_SHEBANG@<br>
-+<br>
-+set -e<br>
-+<br>
-+if [ &quot;x$EUID&quot; =3D &quot;x&quot; ] ; then<br>
-+=C2=A0 EUID=3D`id -u`<br>
-+fi<br>
-+<br>
-+if [ &quot;$EUID&quot; !=3D 0 ] ; then<br>
-+=C2=A0 =C2=A0exit 99<br>
-+fi<br>
-+<br>
-+if ! which zpool &gt;/dev/null 2&gt;&amp;1; then<br>
-+=C2=A0 =C2=A0echo &quot;zpool not installed; cannot test zfs.&quot;<br>
-+=C2=A0 =C2=A0exit 99<br>
-+fi<br>
-+<br>
-+if ! which zfs &gt;/dev/null 2&gt;&amp;1; then<br>
-+=C2=A0 =C2=A0echo &quot;zfs not installed; cannot test zfs.&quot;<br>
-+=C2=A0 =C2=A0exit 99<br>
-+fi<br>
-+<br>
-+# If OpenZFS is not installed (only zfs-fuse for example) then<br>
-+# skip ZSTD compression testing.<br>
-+if ! zfs get 2&gt;&amp;1 | grep -F &quot;compression&quot; | grep -F &quot=
-;zstd&quot;; then<br>
-+=C2=A0 =C2=A0echo &quot;zfs zstd compression not supported; cannot test zf=
-s zstd.&quot;<br>
-+=C2=A0 =C2=A0exit 77<br>
-+fi<br>
-+<br>
-+&quot;@builddir@/grub-fs-tester&quot; zfs_zstd<br>
--- <br>
-2.39.5<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
-
---000000000000292813063d29c524--
-
-
---===============0122927432559162551==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============0122927432559162551==--
-
+UHJpb3IgdG8gdGhlIGFkZGl0aW9uIG9mIHRoZSBYLjUwOSBwdWJsaWMga2V5IHN1cHBvcnQgZm9y
+IGFwcGVuZGVkCnNpZ25hdHVyZSwgY3VycmVudCBQR1Agc2lnbmF0dXJlIHJlbGllZCBvbiB0aGUg
+R1BHIHB1YmxpYyBrZXkuIENoYW5naW5nCnRoZSBlbnVtIG5hbWUgZnJvbSAiT0JKX1RZUEVfUFVC
+S0VZIiB0byAiT0JKX1RZUEVfR1BHX1BVQktFWSIgdG8KZGlmZmVyZW50aWF0ZSBiZXR3ZWVuIHg1
+MDkgY2VydGlmaWNhdGUgYmFzZWQgYXBwZW5kZWQgc2lnbmF0dXJlIGFuZApHUEcgY2VydGlmaWNh
+dGUgYmFzZWQgUEdQIHNpZ25hdHVyZS4KClNpZ25lZC1vZmYtYnk6IEFsYXN0YWlyIEQnU2lsdmEg
+PGFsYXN0YWlyQGQtc2lsdmEub3JnPgpTaWduZWQtb2ZmLWJ5OiBEYW5pZWwgQXh0ZW5zIDxkamFA
+YXh0ZW5zLm5ldD4KU2lnbmVkLW9mZi1ieTogU3VkaGFrYXIgS3VwcHVzYW15IDxzdWRoYWthckBs
+aW51eC5pYm0uY29tPgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3Jh
+Y2xlLmNvbT4KLS0tCiBkb2NzL2dydWIudGV4aSAgICAgICAgICAgfCAzNCArKysrKysrKysrKysr
+KysrKy0tLS0tLS0tLS0tLS0tLS0tCiBncnViLWNvcmUvY29tbWFuZHMvcGdwLmMgfCAgMiArLQog
+aW5jbHVkZS9ncnViL2tlcm5lbC5oICAgIHwgIDIgKy0KIHV0aWwvZ3J1Yi1ta2ltYWdlLmMgICAg
+ICB8ICAyICstCiB1dGlsL21raW1hZ2UuYyAgICAgICAgICAgfCAgMiArLQogNSBmaWxlcyBjaGFu
+Z2VkLCAyMSBpbnNlcnRpb25zKCspLCAyMSBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9kb2Nz
+L2dydWIudGV4aSBiL2RvY3MvZ3J1Yi50ZXhpCmluZGV4IDM0YjM0ODRkYy4uYmRiYzNiODJlIDEw
+MDY0NAotLS0gYS9kb2NzL2dydWIudGV4aQorKysgYi9kb2NzL2dydWIudGV4aQpAQCAtMzM0Nyw4
+ICszMzQ3LDggQEAgY2hhaW4tbG9hZGVkIHN5c3RlbSwgQHB4cmVme2RyaXZlbWFwfS4KIEBub2Rl
+IGNoZWNrX3NpZ25hdHVyZXMKIEBzdWJzZWN0aW9uIGNoZWNrX3NpZ25hdHVyZXMKIAotVGhpcyB2
+YXJpYWJsZSBjb250cm9scyB3aGV0aGVyIEdSVUIgZW5mb3JjZXMgZGlnaXRhbCBzaWduYXR1cmUK
+LXZhbGlkYXRpb24gb24gbG9hZGVkIGZpbGVzLiBAeHJlZntVc2luZyBkaWdpdGFsIHNpZ25hdHVy
+ZXN9LgorVGhpcyB2YXJpYWJsZSBjb250cm9scyB3aGV0aGVyIEdSVUIgZW5mb3JjZXMgR1BHLXN0
+eWxlIGRpZ2l0YWwgc2lnbmF0dXJlCit2YWxpZGF0aW9uIG9uIGxvYWRlZCBmaWxlcy4gQHhyZWZ7
+VXNpbmcgR1BHLXN0eWxlIGRpZ2l0YWwgc2lnbmF0dXJlc30uCiAKIEBub2RlIGNob3NlbgogQHN1
+YnNlY3Rpb24gY2hvc2VuCkBAIC02ODU0LDcgKzY4NTQsNyBAQCBUaGVzZSBrZXlzIGFyZSB1c2Vk
+IHRvIHZhbGlkYXRlIHNpZ25hdHVyZXMgd2hlbiBlbnZpcm9ubWVudCB2YXJpYWJsZQogQGNvZGV7
+Y2hlY2tfc2lnbmF0dXJlc30gaXMgc2V0IHRvIEBjb2Rle2VuZm9yY2V9CiAoQHB4cmVme2NoZWNr
+X3NpZ25hdHVyZXN9KSwgYW5kIGJ5IHNvbWUgaW52b2NhdGlvbnMgb2YKIEBjb21tYW5ke3Zlcmlm
+eV9kZXRhY2hlZH0gKEBweHJlZnt2ZXJpZnlfZGV0YWNoZWR9KS4gIEB4cmVme1VzaW5nCi1kaWdp
+dGFsIHNpZ25hdHVyZXN9LCBmb3IgbW9yZSBpbmZvcm1hdGlvbi4KK0dQRy1zdHlsZSBkaWdpdGFs
+IHNpZ25hdHVyZXN9LCBmb3IgbW9yZSBpbmZvcm1hdGlvbi4KIEBlbmQgZGVmZm4KIAogQG5vZGUg
+ZHJpdmVtYXAKQEAgLTcyNzAsNyArNzI3MCw3IEBAIFRoZSBvdXRwdXQgaXMgaW4gR1BHJ3MgdjQg
+a2V5IGZpbmdlcnByaW50IGZvcm1hdCAoaS5lLiwgdGhlIG91dHB1dCBvZgogQGNvZGV7Z3BnIC0t
+ZmluZ2VycHJpbnR9KS4gIFRoZSBsZWFzdCBzaWduaWZpY2FudCBmb3VyIGJ5dGVzIChsYXN0CiBl
+aWdodCBoZXhhZGVjaW1hbCBkaWdpdHMpIGNhbiBiZSB1c2VkIGFzIGFuIGFyZ3VtZW50IHRvCiBA
+Y29tbWFuZHtkaXN0cnVzdH0gKEBweHJlZntkaXN0cnVzdH0pLgotQHhyZWZ7VXNpbmcgZGlnaXRh
+bCBzaWduYXR1cmVzfSwgZm9yIG1vcmUgaW5mb3JtYXRpb24gYWJvdXQgdXNlcyBmb3IKK0B4cmVm
+e1VzaW5nIEdQRy1zdHlsZSBkaWdpdGFsIHNpZ25hdHVyZXN9LCBmb3IgbW9yZSBpbmZvcm1hdGlv
+biBhYm91dCB1c2VzIGZvcgogdGhlc2Uga2V5cy4KIEBlbmQgZGVmZm4KIApAQCAtNzMwNSw3ICs3
+MzA1LDcgQEAgV2hlbiB1c2VkIHdpdGggY2FyZSwgQG9wdGlvbnstLXNraXAtc2lnfSBhbmQgdGhl
+IHdoaXRlbGlzdCBlbmFibGUgYW4KIGFkbWluaXN0cmF0b3IgdG8gY29uZmlndXJlIGEgc3lzdGVt
+IHRvIGJvb3Qgb25seSBzaWduZWQKIGNvbmZpZ3VyYXRpb25zLCBidXQgdG8gYWxsb3cgdGhlIHVz
+ZXIgdG8gc2VsZWN0IGZyb20gYW1vbmcgbXVsdGlwbGUKIGNvbmZpZ3VyYXRpb25zLCBhbmQgdG8g
+ZW5hYmxlIGBgb25lLXNob3QnJyBib290IGF0dGVtcHRzIGFuZAotYGBzYXZlZGVmYXVsdCcnIGJl
+aGF2aW9yLiAgQHhyZWZ7VXNpbmcgZGlnaXRhbCBzaWduYXR1cmVzfSwgZm9yIG1vcmUKK2Bgc2F2
+ZWRlZmF1bHQnJyBiZWhhdmlvci4gIEB4cmVme1VzaW5nIEdQRy1zdHlsZSBkaWdpdGFsIHNpZ25h
+dHVyZXN9LCBmb3IgbW9yZQogaW5mb3JtYXRpb24uCiBAZW5kIGRlZmZuCiAKQEAgLTc2NzcsNyAr
+NzY3Nyw3IEBAIHJlYWQuICBJdCBpcyBwb3NzaWJsZSB0byBtb2RpZnkgYSBkaWdpdGFsbHkgc2ln
+bmVkIGVudmlyb25tZW50IGJsb2NrCiBmaWxlIGZyb20gd2l0aGluIEdSVUIgdXNpbmcgdGhpcyBj
+b21tYW5kLCBzdWNoIHRoYXQgaXRzIHNpZ25hdHVyZSB3aWxsCiBubyBsb25nZXIgYmUgdmFsaWQg
+b24gc3Vic2VxdWVudCBib290cy4gIENhcmUgc2hvdWxkIGJlIHRha2VuIGluIHN1Y2gKIGFkdmFu
+Y2VkIGNvbmZpZ3VyYXRpb25zIHRvIGF2b2lkIHJlbmRlcmluZyB0aGUgc3lzdGVtCi11bmJvb3Rh
+YmxlLiBAeHJlZntVc2luZyBkaWdpdGFsIHNpZ25hdHVyZXN9LCBmb3IgbW9yZSBpbmZvcm1hdGlv
+bi4KK3VuYm9vdGFibGUuIEB4cmVme1VzaW5nIEdQRy1zdHlsZSBkaWdpdGFsIHNpZ25hdHVyZXN9
+LCBmb3IgbW9yZSBpbmZvcm1hdGlvbi4KIEBlbmQgZGVmZm4KIAogCkBAIC04MTY3LDcgKzgxNjcs
+NyBAQCBzaWduYXR1cmVzIHdoZW4gZW52aXJvbm1lbnQgdmFyaWFibGUgQGNvZGV7Y2hlY2tfc2ln
+bmF0dXJlc30gaXMgc2V0IHRvCiBtdXN0IGl0c2VsZiBiZSBwcm9wZXJseSBzaWduZWQuICBUaGUg
+QG9wdGlvbnstLXNraXAtc2lnfSBvcHRpb24gY2FuIGJlCiB1c2VkIHRvIGRpc2FibGUgc2lnbmF0
+dXJlLWNoZWNraW5nIHdoZW4gcmVhZGluZyBAdmFye3B1YmtleV9maWxlfQogaXRzZWxmLiBJdCBp
+cyBleHBlY3RlZCB0aGF0IEBvcHRpb257LS1za2lwLXNpZ30gaXMgdXNlZnVsIGZvciB0ZXN0aW5n
+Ci1hbmQgbWFudWFsIGJvb3RpbmcuIEB4cmVme1VzaW5nIGRpZ2l0YWwgc2lnbmF0dXJlc30sIGZv
+ciBtb3JlCithbmQgbWFudWFsIGJvb3RpbmcuIEB4cmVme1VzaW5nIEdQRy1zdHlsZSBkaWdpdGFs
+IHNpZ25hdHVyZXN9LCBmb3IgbW9yZQogaW5mb3JtYXRpb24uCiBAZW5kIGRlZmZuCiAKQEAgLTgy
+MDgsNyArODIwOCw3IEBAIHRyaWVkLgogCiBFeGl0IGNvZGUgQGNvZGV7JD99IGlzIHNldCB0byAw
+IGlmIHRoZSBzaWduYXR1cmUgdmFsaWRhdGVzCiBzdWNjZXNzZnVsbHkuICBJZiB2YWxpZGF0aW9u
+IGZhaWxzLCBpdCBpcyBzZXQgdG8gYSBub24temVybyB2YWx1ZS4KLUB4cmVme1VzaW5nIGRpZ2l0
+YWwgc2lnbmF0dXJlc30sIGZvciBtb3JlIGluZm9ybWF0aW9uLgorQHhyZWZ7VXNpbmcgR1BHLXN0
+eWxlIGRpZ2l0YWwgc2lnbmF0dXJlc30sIGZvciBtb3JlIGluZm9ybWF0aW9uLgogQGVuZCBkZWZm
+bgogCiBAbm9kZSB2aWRlb2luZm8KQEAgLTg2NjgsMTMgKzg2NjgsMTMgQEAgZW52aXJvbm1lbnQg
+dmFyaWFibGVzIGFuZCBjb21tYW5kcyBhcmUgbGlzdGVkIGluIHRoZSBzYW1lIG9yZGVyLgogQGNo
+YXB0ZXIgU2VjdXJpdHkKIAogQG1lbnUKLSogQXV0aGVudGljYXRpb24gYW5kIGF1dGhvcmlzYXRp
+b246OiBVc2VycyBhbmQgYWNjZXNzIGNvbnRyb2wKLSogVXNpbmcgZGlnaXRhbCBzaWduYXR1cmVz
+OjogICAgICAgICBCb290aW5nIGRpZ2l0YWxseSBzaWduZWQgY29kZQotKiBVRUZJIHNlY3VyZSBi
+b290IGFuZCBzaGltOjogICAgICAgIEJvb3RpbmcgZGlnaXRhbGx5IHNpZ25lZCBQRSBmaWxlcwot
+KiBTZWN1cmUgQm9vdCBBZHZhbmNlZCBUYXJnZXRpbmc6OiAgIEVtYmVkZGVkIGluZm9ybWF0aW9u
+IGZvciBnZW5lcmF0aW9uIG51bWJlciBiYXNlZCByZXZvY2F0aW9uCi0qIE1lYXN1cmVkIEJvb3Q6
+OiAgICAgICAgICAgICAgICAgICAgTWVhc3VyaW5nIGJvb3QgY29tcG9uZW50cwotKiBMb2NrZG93
+bjo6ICAgICAgICAgICAgICAgICAgICAgICAgIExvY2tkb3duIHdoZW4gYm9vdGluZyBvbiBhIHNl
+Y3VyZSBzZXR1cAotKiBUUE0yIGtleSBwcm90ZWN0b3I6OiAgICAgICAgICAgICAgIE1hbmFnaW5n
+IGRpc2sga2V5IHdpdGggVFBNMiBrZXkgcHJvdGVjdG9yCisqIEF1dGhlbnRpY2F0aW9uIGFuZCBh
+dXRob3Jpc2F0aW9uOjogICBVc2VycyBhbmQgYWNjZXNzIGNvbnRyb2wKKyogVXNpbmcgR1BHLXN0
+eWxlIGRpZ2l0YWwgc2lnbmF0dXJlczo6IEJvb3RpbmcgZGlnaXRhbGx5IHNpZ25lZCBjb2RlCisq
+IFVFRkkgc2VjdXJlIGJvb3QgYW5kIHNoaW06OiAgICAgICAgICBCb290aW5nIGRpZ2l0YWxseSBz
+aWduZWQgUEUgZmlsZXMKKyogU2VjdXJlIEJvb3QgQWR2YW5jZWQgVGFyZ2V0aW5nOjogICAgIEVt
+YmVkZGVkIGluZm9ybWF0aW9uIGZvciBnZW5lcmF0aW9uIG51bWJlciBiYXNlZCByZXZvY2F0aW9u
+CisqIE1lYXN1cmVkIEJvb3Q6OiAgICAgICAgICAgICAgICAgICAgICBNZWFzdXJpbmcgYm9vdCBj
+b21wb25lbnRzCisqIExvY2tkb3duOjogICAgICAgICAgICAgICAgICAgICAgICAgICBMb2NrZG93
+biB3aGVuIGJvb3Rpbmcgb24gYSBzZWN1cmUgc2V0dXAKKyogVFBNMiBrZXkgcHJvdGVjdG9yOjog
+ICAgICAgICAgICAgICAgIE1hbmFnaW5nIGRpc2sga2V5IHdpdGggVFBNMiBrZXkgcHJvdGVjdG9y
+CiBAZW5kIG1lbnUKIAogQG5vZGUgQXV0aGVudGljYXRpb24gYW5kIGF1dGhvcmlzYXRpb24KQEAg
+LTg3NTAsOCArODc1MCw4IEBAIGdlbmVyYXRpbmcgY29uZmlndXJhdGlvbiBmaWxlcyB3aXRoIGF1
+dGhlbnRpY2F0aW9uLiAgWW91IGNhbiB1c2UKIGFkZGluZyBAa2Jke3NldCBzdXBlcnVzZXJzPX0g
+YW5kIEBrYmR7cGFzc3dvcmR9IG9yIEBrYmR7cGFzc3dvcmRfcGJrZGYyfQogY29tbWFuZHMuCiAK
+LUBub2RlIFVzaW5nIGRpZ2l0YWwgc2lnbmF0dXJlcwotQHNlY3Rpb24gVXNpbmcgZGlnaXRhbCBz
+aWduYXR1cmVzIGluIEdSVUIKK0Bub2RlIFVzaW5nIEdQRy1zdHlsZSBkaWdpdGFsIHNpZ25hdHVy
+ZXMKK0BzZWN0aW9uIFVzaW5nIEdQRy1zdHlsZSBkaWdpdGFsIHNpZ25hdHVyZXMgaW4gR1JVQgog
+CiBHUlVCJ3MgQGZpbGV7Y29yZS5pbWd9IGNhbiBvcHRpb25hbGx5IHByb3ZpZGUgZW5mb3JjZW1l
+bnQgdGhhdCBhbGwgZmlsZXMKIHN1YnNlcXVlbnRseSByZWFkIGZyb20gZGlzayBhcmUgY292ZXJl
+ZCBieSBhIHZhbGlkIGRpZ2l0YWwgc2lnbmF0dXJlLgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2Nv
+bW1hbmRzL3BncC5jIGIvZ3J1Yi1jb3JlL2NvbW1hbmRzL3BncC5jCmluZGV4IDI1MWVkMWIwNi4u
+YTI1NDlmOWZkIDEwMDY0NAotLS0gYS9ncnViLWNvcmUvY29tbWFuZHMvcGdwLmMKKysrIGIvZ3J1
+Yi1jb3JlL2NvbW1hbmRzL3BncC5jCkBAIC05MjAsNyArOTIwLDcgQEAgR1JVQl9NT0RfSU5JVChw
+Z3ApCiAgICAgZ3J1Yl9tZW1zZXQgKCZwc2V1ZG9fZmlsZSwgMCwgc2l6ZW9mIChwc2V1ZG9fZmls
+ZSkpOwogCiAgICAgLyogTm90IGFuIEVMRiBtb2R1bGUsIHNraXAuICAqLwotICAgIGlmIChoZWFk
+ZXItPnR5cGUgIT0gT0JKX1RZUEVfUFVCS0VZKQorICAgIGlmIChoZWFkZXItPnR5cGUgIT0gT0JK
+X1RZUEVfR1BHX1BVQktFWSkKICAgICAgIGNvbnRpbnVlOwogCiAgICAgcHNldWRvX2ZpbGUuZnMg
+PSAmcHNldWRvX2ZzOwpkaWZmIC0tZ2l0IGEvaW5jbHVkZS9ncnViL2tlcm5lbC5oIGIvaW5jbHVk
+ZS9ncnViL2tlcm5lbC5oCmluZGV4IDYxMjFjMWU2Ni4uODg1Mjg5ZjVkIDEwMDY0NAotLS0gYS9p
+bmNsdWRlL2dydWIva2VybmVsLmgKKysrIGIvaW5jbHVkZS9ncnViL2tlcm5lbC5oCkBAIC0yOCw3
+ICsyOCw3IEBAIGVudW0KICAgT0JKX1RZUEVfTUVNRElTSywKICAgT0JKX1RZUEVfQ09ORklHLAog
+ICBPQkpfVFlQRV9QUkVGSVgsCi0gIE9CSl9UWVBFX1BVQktFWSwKKyAgT0JKX1RZUEVfR1BHX1BV
+QktFWSwKICAgT0JKX1RZUEVfRFRCLAogICBPQkpfVFlQRV9ESVNBQkxFX1NISU1fTE9DSywKICAg
+T0JKX1RZUEVfRElTQUJMRV9DTEkKZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi1ta2ltYWdlLmMgYi91
+dGlsL2dydWItbWtpbWFnZS5jCmluZGV4IDkyMmRlMDIxZi4uMDAwZDA1ODIyIDEwMDY0NAotLS0g
+YS91dGlsL2dydWItbWtpbWFnZS5jCisrKyBiL3V0aWwvZ3J1Yi1ta2ltYWdlLmMKQEAgLTc1LDcg
+Kzc1LDcgQEAgc3RhdGljIHN0cnVjdCBhcmdwX29wdGlvbiBvcHRpb25zW10gPSB7CiAgICAvKiBU
+UkFOU0xBVE9SUzogImVtYmVkIiBpcyBhIHZlcmIgKGNvbW1hbmQgZGVzY3JpcHRpb24pLiAgIiov
+CiAgIHsiY29uZmlnIiwgICAnYycsIE5fKCJGSUxFIiksIDAsIE5fKCJlbWJlZCBGSUxFIGFzIGFu
+IGVhcmx5IGNvbmZpZyIpLCAwfSwKICAgIC8qIFRSQU5TTEFUT1JTOiAiZW1iZWQiIGlzIGEgdmVy
+YiAoY29tbWFuZCBkZXNjcmlwdGlvbikuICAiKi8KLSAgeyJwdWJrZXkiLCAgICdrJywgTl8oIkZJ
+TEUiKSwgMCwgTl8oImVtYmVkIEZJTEUgYXMgcHVibGljIGtleSBmb3Igc2lnbmF0dXJlIGNoZWNr
+aW5nIiksIDB9LAorICB7InB1YmtleSIsICAgJ2snLCBOXygiRklMRSIpLCAwLCBOXygiZW1iZWQg
+RklMRSBhcyBwdWJsaWMga2V5IGZvciBQR1Agc2lnbmF0dXJlIGNoZWNraW5nIiksIDB9LAogICAv
+KiBUUkFOU0xBVE9SUzogTk9URSBpcyBhIG5hbWUgb2Ygc2VnbWVudC4gICovCiAgIHsibm90ZSIs
+ICAgJ24nLCAwLCAwLCBOXygiYWRkIE5PVEUgc2VnbWVudCBmb3IgQ0hSUCBJRUVFMTI3NSIpLCAw
+fSwKICAgeyJvdXRwdXQiLCAgJ28nLCBOXygiRklMRSIpLCAwLCBOXygib3V0cHV0IGEgZ2VuZXJh
+dGVkIGltYWdlIHRvIEZJTEUgW2RlZmF1bHQ9c3Rkb3V0XSIpLCAwfSwKZGlmZiAtLWdpdCBhL3V0
+aWwvbWtpbWFnZS5jIGIvdXRpbC9ta2ltYWdlLmMKaW5kZXggOTYxOGIzN2NmLi42MWM0ZTc4ZTIg
+MTAwNjQ0Ci0tLSBhL3V0aWwvbWtpbWFnZS5jCisrKyBiL3V0aWwvbWtpbWFnZS5jCkBAIC0xMDU2
+LDcgKzEwNTYsNyBAQCBncnViX2luc3RhbGxfZ2VuZXJhdGVfaW1hZ2UgKGNvbnN0IGNoYXIgKmRp
+ciwgY29uc3QgY2hhciAqcHJlZml4LAogCWN1cnMgPSBncnViX3V0aWxfZ2V0X2ltYWdlX3NpemUg
+KHB1YmtleV9wYXRoc1tpXSk7CiAKIAloZWFkZXIgPSAoc3RydWN0IGdydWJfbW9kdWxlX2hlYWRl
+ciAqKSAoa2VybmVsX2ltZyArIG9mZnNldCk7Ci0JaGVhZGVyLT50eXBlID0gZ3J1Yl9ob3N0X3Rv
+X3RhcmdldDMyIChPQkpfVFlQRV9QVUJLRVkpOworCWhlYWRlci0+dHlwZSA9IGdydWJfaG9zdF90
+b190YXJnZXQzMiAoT0JKX1RZUEVfR1BHX1BVQktFWSk7CiAJaGVhZGVyLT5zaXplID0gZ3J1Yl9o
+b3N0X3RvX3RhcmdldDMyIChjdXJzICsgc2l6ZW9mICgqaGVhZGVyKSk7CiAJb2Zmc2V0ICs9IHNp
+emVvZiAoKmhlYWRlcik7CiAKLS0gCjIuMzkuNSAoQXBwbGUgR2l0LTE1NCkKCgpfX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcg
+bGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlz
+dGluZm8vZ3J1Yi1kZXZlbAo=
