@@ -4,80 +4,82 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id B2083CA0EFA
-	for <grub-devel@archiver.kernel.org>; Tue, 26 Aug 2025 15:29:16 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id CA482CA0FE7
+	for <grub-devel@archiver.kernel.org>; Tue, 26 Aug 2025 15:37:02 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uqvbJ-000432-8z; Tue, 26 Aug 2025 11:28:47 -0400
+	id 1uqviR-0006pN-3h; Tue, 26 Aug 2025 11:36:07 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1uqvbD-00041t-BF
- for grub-devel@gnu.org; Tue, 26 Aug 2025 11:28:40 -0400
-Received: from mail-ej1-x636.google.com ([2a00:1450:4864:20::636])
+ id 1uqviD-0006bL-7J
+ for grub-devel@gnu.org; Tue, 26 Aug 2025 11:35:54 -0400
+Received: from mail-ej1-x62e.google.com ([2a00:1450:4864:20::62e])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1uqvb5-0007UZ-K4
- for grub-devel@gnu.org; Tue, 26 Aug 2025 11:28:38 -0400
-Received: by mail-ej1-x636.google.com with SMTP id
- a640c23a62f3a-afcb7a0550cso1002783266b.2
- for <grub-devel@gnu.org>; Tue, 26 Aug 2025 08:28:25 -0700 (PDT)
+ id 1uqvi1-00013V-1d
+ for grub-devel@gnu.org; Tue, 26 Aug 2025 11:35:48 -0400
+Received: by mail-ej1-x62e.google.com with SMTP id
+ a640c23a62f3a-afcb7a3b3a9so853182366b.2
+ for <grub-devel@gnu.org>; Tue, 26 Aug 2025 08:35:36 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1756222101; x=1756826901; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=JpHy20NZVnKhP1AeWTHnhXIYzEpS8C6A7orCNzcebjw=;
- b=FK23+Sc3na3uNO0kNXUhTlX3b5VvzmRq/h5rY/+96a6x26k8jHjLEWFnNTWMuG0h2l
- F1miOidhvS+Z7YiLsx7xq2/+lFlsRUS7wOG3r+kMtCz492ja+MmoI1QHwpQpOAL+cvsr
- BrP1M70RXIreyekiyPP/JdK0CIDBHMmb70GAkD2m8oCj2mauIyAh8sgik2EPOcv8fyv1
- gnl0TWGPNTeiK6J4EcsBYrr1c6Erx0V0x18P7iQVT+LWlj4pHBXRI2/MVfbM+fZooaFx
- rpAll8oJFYeFYZgtBM8G2nCXzn7FxTcIeABrrxVDdCmeznfPD26Pf27IC+Osg3hYOwr4
- JOJQ==
+ d=gmail.com; s=20230601; t=1756222534; x=1756827334; darn=gnu.org;
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=1B/yO13rbUE2eWm+yjh4tt7dPMIE8YkwOOtXx7hl6oM=;
+ b=hDLsBousnfoc53TWsgX0rZBVAEyR9RHlkDTwc4eQq/EM1TrDL8axnZHJ5NxsU6poBg
+ YSCplNbmNxQBmePGoceEaNYgJomv01kBO3LfbV9cMh779sVtFjyuPfcCIiG53pQnePpy
+ Kx2Q1ArzzoJ4Ob2gU+u1BAerTnbFSQ/+V0JN/pmgGZoOEEXvuTm9cX7NSFXlTErDba9W
+ Xejq9G3/uPkFa/bl1BnJQemVGaoVZ2hyr9Ouc+ZgSScv2fVzz1V50bvt36+WJpHroHH1
+ 2cesRJArlbyiSqxbvOmx62ekthpjzEAj65PNk6eO2KdKGPsIRROjS19/29I6b9iQ4Kex
+ Wq2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1756222101; x=1756826901;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=JpHy20NZVnKhP1AeWTHnhXIYzEpS8C6A7orCNzcebjw=;
- b=sn8FTuYUWj/sRPMUrCGE+2PhHdbk0vj5s6toJJZ4DVxG90pGHulbl9zM7lVnWxVy2l
- is8Se1HY1XwYQwmDJnOGT1f+a/GtX7ln2O5/eEUgsr/aouNm/q77AwAS/ujWE6xgXnVm
- Fa8j03Wig6W7Fx2tTC43aIwyaxpE+it3dgN0mM7fp7+bCk7MW4l9Bog+Nq5z3mL5D4db
- /luS13aGw/6qnF3dK7NpwnsbmNiVMcR1x5BkLwCvHymTCQg0mutEM1Njvk354d9qoGYz
- bsM+wUstuEdJvJ33mqKg7Ns+J8/qZGLZkZ60iPExDqW41Y6YMwyW4SJO6UUVBwQr3ijC
- TZUQ==
-X-Gm-Message-State: AOJu0YyHHwTTZk7erEeXJSXZ4GbCoDoa5M8BBjG0d1DwsbaCUePCblSf
- rdGAI9PjOiTOPbpbqGplt0syPNc2DJ7/GHvTg7ne9yO86frQWJEDNul4jmsrrrWv+DxxI+t6yMS
- mOUeO90Z1NT3ckEgl4oX+j2cp4EWs9WKboe8+
-X-Gm-Gg: ASbGncufdI8oE7rqh+6puXbpr9UyaDB8A4pg3OMjBkxT0tcSlJ4LthKftTtsRVroBoE
- cyZaSndRFP90qJk0kcWukX9FU43SOe2tbNh1aZpJsIYgKS26sfLmnoU+4qifYrJ44AXJyGXtXrr
- fuydJuj0KPWB+Xk4QXnde1/BOClMdcG85dDBoVxaNtCZssqpxCJZhlnbo1rXujBnOByY9taJr6V
- 7uDQUHRzB9ypxtaug==
-X-Google-Smtp-Source: AGHT+IFvOE1cgYsR5n5U5NiUwL0gdF1+lKfQ4lnoX3zXpYqQ42j74ktrbroYxy0xsBkVjnCNZ1XpkURbMX5YDk9/IyU=
-X-Received: by 2002:a17:907:86a3:b0:afe:8b53:449c with SMTP id
- a640c23a62f3a-afe8b535789mr595552266b.34.1756222101158; Tue, 26 Aug 2025
- 08:28:21 -0700 (PDT)
+ d=1e100.net; s=20230601; t=1756222534; x=1756827334;
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=1B/yO13rbUE2eWm+yjh4tt7dPMIE8YkwOOtXx7hl6oM=;
+ b=Md1AmvKMvcVlrcM1SG1LpfhCmVxfV3CI7se1aZGuKW96B1tz0d3pvTUc6nH/St/uuk
+ Ag+F8f83tw0A0BP2szSdz+l0fY4+6R8Tjw6uVlpC1iWgChFr7FueHmXOjhpyGLj/cdFR
+ FlhN9NUXyNhoiabl5ug5DIWsKTvFZ/rQ9xD0njyLN5j/4L1kJIWN9rxsYsBUSJfvcXWT
+ IeQax878mThyXAW2HXpb3a8i3tS5pauVRFFBQRXr+sAoQyVAYojHS5joUPuNmq/hMSLT
+ 7HvLuU7Qkog5hWd1ldKNP8dkvaakmeT1OlYAw1mrWPANs49SEQdjzj8NExplcUG6xLWE
+ y+lQ==
+X-Gm-Message-State: AOJu0YxZsKZ7U//vbcEZmq25vYfuB/9zEWG64hQs6OhwednIcfnvi5/K
+ lXinebp+kdB07IMoo542Qmy0/rqdv7jZZAf5cj1atTgkMlCrMcm+FB7XBW3wpoCHRLTG+KMPJ9r
+ /9XegJOSzidul922c3HUJs7WcgFg7jRQ=
+X-Gm-Gg: ASbGncucUzWtSVarlXJhgIKTRKtY93Fz7XGxGiVSFYforXS7HuxO2Y9yVG/SovzORSa
+ cAc81QJJdibnt0xnrZC9XB28pJYNHRhklmnfLTBEbH2ebaf1NF0LnGeYU4VR9P+7t1nSX1A8IVQ
+ Z61tz2BseEHpyyOyNECFcQHQQRcgEt2fkCGEQZ+c4Yf/ie576Aihpf5EVB2cBQSJUvDPVKqLta+
+ fUhvK4=
+X-Google-Smtp-Source: AGHT+IFqLFvbAcYAy0K0ju3JlXBwnoIzVArUSC96pfHfQyFk4ZuXg8cZ+ROMAaJgZNGSPBbxyg3Cw2HkvqWrx+WOzCc=
+X-Received: by 2002:a17:907:9408:b0:ae0:c976:cc84 with SMTP id
+ a640c23a62f3a-afe28f5264bmr1516278566b.24.1756222533771; Tue, 26 Aug 2025
+ 08:35:33 -0700 (PDT)
 MIME-Version: 1.0
 References: <20250826031738.86977-1-adhamilt@gmail.com>
- <20250826031738.86977-2-adhamilt@gmail.com>
- <aK3NXSnGNzsbY0PG@tomti.i.net-space.pl>
-In-Reply-To: <aK3NXSnGNzsbY0PG@tomti.i.net-space.pl>
+ <20250826031738.86977-3-adhamilt@gmail.com>
+ <aK3R1638IEh07kVk@tomti.i.net-space.pl>
+In-Reply-To: <aK3R1638IEh07kVk@tomti.i.net-space.pl>
 From: Andrew Hamilton <adhamilt@gmail.com>
-Date: Tue, 26 Aug 2025 10:28:08 -0500
-X-Gm-Features: Ac12FXyWSMPzV9PAPkGH6jTRicJ_Ir8wxjcid3ID50lTcP7ULMTXGXoFDYwP-34
-Message-ID: <CA+04=DaXfXQc3wWN1oxrHqZ_oCH_ZPh+QtYWivuwofH5S20rAw@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] datetime: Support dates outside of 1901..2038 range
+Date: Tue, 26 Aug 2025 10:35:22 -0500
+X-Gm-Features: Ac12FXzD2dTtCKVlyyvon8wPU8CMeg5pJ99A6l1ckiIhzXmC27u9g8fQ3sW8Mxc
+Message-ID: <CA+04=DaU_MT1SVv7q_+SRjHg0qpaSap8d8r609NeG86CuYxh0w@mail.gmail.com>
+Subject: Re: [PATCH v4 2/2] date_unit_test: test dates outside of 32-bit unix
+ range
 To: Daniel Kiper <daniel.kiper@oracle.com>
 Cc: grub-devel@gnu.org, masayuki.moriyama@miraclelinux.com, 
  andrea.biardi@viavisolutions.com, phcoder@gmail.com
-Received-SPF: pass client-ip=2a00:1450:4864:20::636;
- envelope-from=adhamilt@gmail.com; helo=mail-ej1-x636.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::62e;
+ envelope-from=adhamilt@gmail.com; helo=mail-ej1-x62e.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -92,542 +94,108 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============4209367889758609628=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============4209367889758609628==
-Content-Type: multipart/alternative; boundary="0000000000007c81eb063d46523e"
-
---0000000000007c81eb063d46523e
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-I will make the requested changes tonight in a v5.
-
-Just so I understand, is there some coding standard for preferring ternary
-operators and comparing bools to true?
-
-Thanks,
-Andrew
-
-On Tue, Aug 26, 2025 at 10:06=E2=80=AFAM Daniel Kiper <daniel.kiper@oracle.=
-com>
-wrote:
-
-> On Mon, Aug 25, 2025 at 10:17:37PM -0500, Andrew Hamilton wrote:
-> > Support dates outside of 1901..2038.
-> >
-> > Fixes: https://savannah.gnu.org/bugs/?63894
-> > Fixes: https://savannah.gnu.org/bugs/?66301
-> >
-> > Signed-off-by: Vladimir Serbinenko <phcoder@gmail.com>
-> > Signed-off-by: Andrew Hamilton <adhamilt@gmail.com>
-> > ---
-> >  grub-core/lib/datetime.c | 64 ++++++++++++++++++++++++++++++++--------
-> >  include/grub/datetime.h  | 27 ++++++++++++-----
-> >  2 files changed, 71 insertions(+), 20 deletions(-)
-> >
-> > diff --git a/grub-core/lib/datetime.c b/grub-core/lib/datetime.c
-> > index 8f0922fb0..a0f84d989 100644
-> > --- a/grub-core/lib/datetime.c
-> > +++ b/grub-core/lib/datetime.c
-> > @@ -64,7 +64,10 @@ grub_get_weekday_name (struct grub_datetime *datetim=
-e)
-> >  #define SECPERDAY (24*SECPERHOUR)
-> >  #define DAYSPERYEAR 365
-> >  #define DAYSPER4YEARS (4*DAYSPERYEAR+1)
-> > -
-> > +/* 24 leap years in 100 years */
-> > +#define DAYSPER100YEARS (100 * DAYSPERYEAR + 24)
-> > +/* 97 leap years in 400 years */
-> > +#define DAYSPER400YEARS (400 * DAYSPERYEAR + 97)
-> >
-> >  void
-> >  grub_unixtime2datetime (grub_int64_t nix, struct grub_datetime
-> *datetime)
-> > @@ -76,10 +79,12 @@ grub_unixtime2datetime (grub_int64_t nix, struct
-> grub_datetime *datetime)
-> >    /* Convenience: let's have 3 consecutive non-bissextile years
-> >       at the beginning of the counting date. So count from 1901. */
-> >    int days_epoch;
-> > -  /* Number of days since 1st Januar, 1901.  */
-> > +  /* Number of days since 1st January, 1 (proleptic). */
-> >    unsigned days;
-> >    /* Seconds into current day.  */
-> >    unsigned secs_in_day;
-> > +  /* Tracks whether this is a leap year. */
-> > +  bool is_bisextile;
-> >
-> >    /* Transform C divisions and modulos to mathematical ones */
-> >    if (nix < 0)
-> > @@ -92,27 +97,62 @@ grub_unixtime2datetime (grub_int64_t nix, struct
-> grub_datetime *datetime)
-> >      days_epoch =3D grub_divmod64 (nix, SECPERDAY, NULL);
-> >
-> >    secs_in_day =3D nix - days_epoch * SECPERDAY;
-> > -  days =3D days_epoch + 69 * DAYSPERYEAR + 17;
-> > +  /*
-> > +   * 1970 is Unix Epoch. Adjust to a year 1 epoch:
-> > +   *  Leap year logic:
-> > +   *   - Years evenly divisible by 400 are leap years
-> > +   *   - Otherwise, if divisible by 100 are not leap years
-> > +   *   - Otherwise, if divisible by 4 are leap years
-> > +   *  There are four 400-year periods (1600 years worth of days with
-> leap days)
-> > +   *  There are three 100-year periods worth of leap days (3*24)
-> > +   *  There are 369 years in addition to the four 400 year periods
-> > +   *  There are 17 leap days in 69 years (beyond the three 100 year
-> periods)
-> > +   */
-> > +  days =3D days_epoch + 369 * DAYSPERYEAR + 17 + 24 * 3 + 4 *
-> DAYSPER400YEARS;
-> > +
-> > +  datetime->year =3D 1 + 400 * (days / DAYSPER400YEARS);
-> > +  days %=3D DAYSPER400YEARS;
-> >
-> > -  datetime->year =3D 1901 + 4 * (days / DAYSPER4YEARS);
-> > +  /*
-> > +   * On 31st December of bissextile (leap) years 365 days from the
-> beginning
-> > +   * of the year elapsed but year isn't finished yet - every 400 years
-> > +   * 396 is 4 years less than 400 year leap cycle
-> > +   * 96 is 1 day less than number of leap days in 400 years
-> > +   */
-> > +  if (days / DAYSPER100YEARS =3D=3D 4)
-> > +    {
-> > +      datetime->year +=3D 396;
-> > +      days -=3D 396 * DAYSPERYEAR + 96;
-> > +    }
-> > +  else
-> > +    {
-> > +      datetime->year +=3D 100 * (days / DAYSPER100YEARS);
-> > +      days %=3D DAYSPER100YEARS;
-> > +    }
-> > +
-> > +  datetime->year +=3D 4 * (days / DAYSPER4YEARS);
-> >    days %=3D DAYSPER4YEARS;
-> > -  /* On 31st December of bissextile years 365 days from the beginning
-> > -     of the year elapsed but year isn't finished yet */
-> > +  /*
-> > +   * On 31st December of bissextile (leap) years 365 days from the
-> beginning
-> > +   * of the year elapsed but year isn't finished yet - every 4 years
-> > +   */
-> >    if (days / DAYSPERYEAR =3D=3D 4)
-> >      {
-> >        datetime->year +=3D 3;
-> > -      days -=3D 3*DAYSPERYEAR;
-> > +      days -=3D 3 * DAYSPERYEAR;
-> >      }
-> >    else
-> >      {
-> >        datetime->year +=3D days / DAYSPERYEAR;
-> >        days %=3D DAYSPERYEAR;
-> >      }
-> > -  for (i =3D 0; i < 12
-> > -      && days >=3D (i=3D=3D1 && datetime->year % 4 =3D=3D 0
-> > -                   ? 29 : months[i]); i++)
-> > -    days -=3D (i=3D=3D1 && datetime->year % 4 =3D=3D 0
-> > -                         ? 29 : months[i]);
-> > +
-> > +  is_bisextile =3D datetime->year % 4 =3D=3D 0
-> > +                 && (datetime->year % 100 !=3D 0 || datetime->year % 4=
-00
-> =3D=3D 0);
->
-> Even if it works it is not fully correct...
->
-> is_bisextile =3D (datetime->year % 4 =3D=3D 0 &&
->                 (datetime->year % 100 !=3D 0 || datetime->year % 400 =3D=
-=3D 0))
-> ? true : false;
->
-> > +  for (i =3D 0;
-> > +       i < 12 && days >=3D ((i =3D=3D 1 && is_bisextile =3D=3D true) ?=
- 29 :
-> months[i]);
-> > +       i++)
-> > +    days -=3D ((i =3D=3D 1 && is_bisextile =3D=3D true) ? 29 : months[=
-i]);
-> >    datetime->month =3D i + 1;
-> >    datetime->day =3D 1 + days;
-> >    datetime->hour =3D (secs_in_day / SECPERHOUR);
-> > diff --git a/include/grub/datetime.h b/include/grub/datetime.h
-> > index bcec636f0..ff847e847 100644
-> > --- a/include/grub/datetime.h
-> > +++ b/include/grub/datetime.h
-> > @@ -54,8 +54,9 @@ void grub_unixtime2datetime (grub_int64_t nix,
-> >  static inline int
-> >  grub_datetime2unixtime (const struct grub_datetime *datetime,
-> grub_int64_t *nix)
-> >  {
-> > -  grub_int32_t ret;
-> > +  grub_int64_t ret;
-> >    int y4, ay;
-> > +  bool is_bisextile;
-> >    const grub_uint16_t monthssum[12]
-> >      =3D { 0,
-> >       31,
-> > @@ -75,15 +76,11 @@ grub_datetime2unixtime (const struct grub_datetime
-> *datetime, grub_int64_t *nix)
-> >    const int SECPERHOUR =3D 60 * SECPERMIN;
-> >    const int SECPERDAY =3D 24 * SECPERHOUR;
-> >    const int SECPERYEAR =3D 365 * SECPERDAY;
-> > -  const int SECPER4YEARS =3D 4 * SECPERYEAR + SECPERDAY;
-> > +  const grub_int64_t SECPER4YEARS =3D 4 * SECPERYEAR + SECPERDAY;
-> >
-> > -  if (datetime->year > 2038 || datetime->year < 1901)
-> > -    return 0;
-> >    if (datetime->month > 12 || datetime->month < 1)
-> >      return 0;
-> >
-> > -  /* In the period of validity of unixtime all years divisible by 4
-> > -     are bissextile*/
-> >    /* Convenience: let's have 3 consecutive non-bissextile years
-> >       at the beginning of the epoch. So count from 1973 instead of 1970
-> */
-> >    ret =3D 3 * SECPERYEAR + SECPERDAY;
-> > @@ -94,13 +91,27 @@ grub_datetime2unixtime (const struct grub_datetime
-> *datetime, grub_int64_t *nix)
-> >    ret +=3D y4 * SECPER4YEARS;
-> >    ret +=3D ay * SECPERYEAR;
-> >
-> > +  /*
-> > +   * Correct above calculation (which assumes every 4 years is a leap
-> year)
-> > +   * to remove those "false leap years" that are divisible by 100 but
-> not 400.
-> > +   * Since this logic starts with seconds since 1973, 15 is used
-> because:
-> > +   *  - (1973 - 1) / 100 =3D 19 (floor due to integer math)
-> > +   *  - (1973 - 1) / 400 =3D 4 (floor due to integer math)
-> > +   *  - 19 - 4 - 15 =3D 0 (we want to start with no "false leap years"=
- at
-> time
-> > +   *     zero of 1973)
-> > +   */
-> > +  ret -=3D ((datetime->year - 1) / 100 - (datetime->year - 1) / 400 - =
-15)
-> > +         * SECPERDAY;
-> > +
-> >    ret +=3D monthssum[datetime->month - 1] * SECPERDAY;
-> > -  if (ay =3D=3D 3 && datetime->month >=3D 3)
-> > +  is_bisextile =3D ay =3D=3D 3
-> > +                 && (datetime->year % 100 !=3D 0 || datetime->year % 4=
-00
-> =3D=3D 0);
->
-> Again...
->
-> is_bisextile =3D (ay =3D=3D 3 && (datetime->year % 100 !=3D 0 || datetime=
-->year %
-> 400 =3D=3D 0)) ? true : false;
->
-> > +  if (is_bisextile && datetime->month >=3D 3)
->
-> is_bisextile =3D=3D true && ...
->
-> >      ret +=3D SECPERDAY;
-> >
-> >    ret +=3D (datetime->day - 1) * SECPERDAY;
-> >    if ((datetime->day > months[datetime->month - 1]
-> > -       && (!ay || datetime->month !=3D 2 || datetime->day !=3D 29))
-> > +       && !(is_bisextile && datetime->month =3D=3D 2 && datetime->day =
-=3D=3D
-> 29))
->
-> is_bisextile =3D=3D true && ...
->
-> ... and I would drop "is_" from variable name...
->
-> Daniel
->
-
---0000000000007c81eb063d46523e
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">I will make the requested changes tonight in a v5.</div><=
-div dir=3D"auto"><br></div><div dir=3D"auto">Just so I understand, is there=
- some coding standard for preferring ternary operators and comparing bools =
-to true?</div><div dir=3D"auto"><br></div><div dir=3D"auto">Thanks,</div><d=
-iv dir=3D"auto">Andrew</div><div><br><div class=3D"gmail_quote gmail_quote_=
-container"><div dir=3D"ltr" class=3D"gmail_attr">On Tue, Aug 26, 2025 at 10=
-:06=E2=80=AFAM Daniel Kiper &lt;<a href=3D"mailto:daniel.kiper@oracle.com">=
-daniel.kiper@oracle.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_=
-quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1=
-ex">On Mon, Aug 25, 2025 at 10:17:37PM -0500, Andrew Hamilton wrote:<br>
-&gt; Support dates outside of 1901..2038.<br>
-&gt;<br>
-&gt; Fixes: <a href=3D"https://savannah.gnu.org/bugs/?63894" rel=3D"norefer=
-rer" target=3D"_blank">https://savannah.gnu.org/bugs/?63894</a><br>
-&gt; Fixes: <a href=3D"https://savannah.gnu.org/bugs/?66301" rel=3D"norefer=
-rer" target=3D"_blank">https://savannah.gnu.org/bugs/?66301</a><br>
-&gt;<br>
-&gt; Signed-off-by: Vladimir Serbinenko &lt;<a href=3D"mailto:phcoder@gmail=
-.com" target=3D"_blank">phcoder@gmail.com</a>&gt;<br>
-&gt; Signed-off-by: Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmail.co=
-m" target=3D"_blank">adhamilt@gmail.com</a>&gt;<br>
-&gt; ---<br>
-&gt;=C2=A0 grub-core/lib/datetime.c | 64 ++++++++++++++++++++++++++++++++--=
-------<br>
-&gt;=C2=A0 include/grub/datetime.h=C2=A0 | 27 ++++++++++++-----<br>
-&gt;=C2=A0 2 files changed, 71 insertions(+), 20 deletions(-)<br>
-&gt;<br>
-&gt; diff --git a/grub-core/lib/datetime.c b/grub-core/lib/datetime.c<br>
-&gt; index 8f0922fb0..a0f84d989 100644<br>
-&gt; --- a/grub-core/lib/datetime.c<br>
-&gt; +++ b/grub-core/lib/datetime.c<br>
-&gt; @@ -64,7 +64,10 @@ grub_get_weekday_name (struct grub_datetime *dateti=
-me)<br>
-&gt;=C2=A0 #define SECPERDAY (24*SECPERHOUR)<br>
-&gt;=C2=A0 #define DAYSPERYEAR 365<br>
-&gt;=C2=A0 #define DAYSPER4YEARS (4*DAYSPERYEAR+1)<br>
-&gt; -<br>
-&gt; +/* 24 leap years in 100 years */<br>
-&gt; +#define DAYSPER100YEARS (100 * DAYSPERYEAR + 24)<br>
-&gt; +/* 97 leap years in 400 years */<br>
-&gt; +#define DAYSPER400YEARS (400 * DAYSPERYEAR + 97)<br>
-&gt;<br>
-&gt;=C2=A0 void<br>
-&gt;=C2=A0 grub_unixtime2datetime (grub_int64_t nix, struct grub_datetime *=
-datetime)<br>
-&gt; @@ -76,10 +79,12 @@ grub_unixtime2datetime (grub_int64_t nix, struct g=
-rub_datetime *datetime)<br>
-&gt;=C2=A0 =C2=A0 /* Convenience: let&#39;s have 3 consecutive non-bissexti=
-le years<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0at the beginning of the counting date. So co=
-unt from 1901. */<br>
-&gt;=C2=A0 =C2=A0 int days_epoch;<br>
-&gt; -=C2=A0 /* Number of days since 1st Januar, 1901.=C2=A0 */<br>
-&gt; +=C2=A0 /* Number of days since 1st January, 1 (proleptic). */<br>
-&gt;=C2=A0 =C2=A0 unsigned days;<br>
-&gt;=C2=A0 =C2=A0 /* Seconds into current day.=C2=A0 */<br>
-&gt;=C2=A0 =C2=A0 unsigned secs_in_day;<br>
-&gt; +=C2=A0 /* Tracks whether this is a leap year. */<br>
-&gt; +=C2=A0 bool is_bisextile;<br>
-&gt;<br>
-&gt;=C2=A0 =C2=A0 /* Transform C divisions and modulos to mathematical ones=
- */<br>
-&gt;=C2=A0 =C2=A0 if (nix &lt; 0)<br>
-&gt; @@ -92,27 +97,62 @@ grub_unixtime2datetime (grub_int64_t nix, struct g=
-rub_datetime *datetime)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 days_epoch =3D grub_divmod64 (nix, SECPERDAY, NULL=
-);<br>
-&gt;<br>
-&gt;=C2=A0 =C2=A0 secs_in_day =3D nix - days_epoch * SECPERDAY;<br>
-&gt; -=C2=A0 days =3D days_epoch + 69 * DAYSPERYEAR + 17;<br>
-&gt; +=C2=A0 /*<br>
-&gt; +=C2=A0 =C2=A0* 1970 is Unix Epoch. Adjust to a year 1 epoch:<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 Leap year logic:<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A0- Years evenly divisible by 400 are leap y=
-ears<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A0- Otherwise, if divisible by 100 are not l=
-eap years<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A0- Otherwise, if divisible by 4 are leap ye=
-ars<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 There are four 400-year periods (1600 years wort=
-h of days with leap days)<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 There are three 100-year periods worth of leap d=
-ays (3*24)<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 There are 369 years in addition to the four 400 =
-year periods<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 There are 17 leap days in 69 years (beyond the t=
-hree 100 year periods)<br>
-&gt; +=C2=A0 =C2=A0*/<br>
-&gt; +=C2=A0 days =3D days_epoch + 369 * DAYSPERYEAR + 17 + 24 * 3 + 4 * DA=
-YSPER400YEARS;<br>
-&gt; +<br>
-&gt; +=C2=A0 datetime-&gt;year =3D 1 + 400 * (days / DAYSPER400YEARS);<br>
-&gt; +=C2=A0 days %=3D DAYSPER400YEARS;<br>
-&gt;<br>
-&gt; -=C2=A0 datetime-&gt;year =3D 1901 + 4 * (days / DAYSPER4YEARS);<br>
-&gt; +=C2=A0 /*<br>
-&gt; +=C2=A0 =C2=A0* On 31st December of bissextile (leap) years 365 days f=
-rom the beginning<br>
-&gt; +=C2=A0 =C2=A0* of the year elapsed but year isn&#39;t finished yet - =
-every 400 years<br>
-&gt; +=C2=A0 =C2=A0* 396 is 4 years less than 400 year leap cycle<br>
-&gt; +=C2=A0 =C2=A0* 96 is 1 day less than number of leap days in 400 years=
-<br>
-&gt; +=C2=A0 =C2=A0*/<br>
-&gt; +=C2=A0 if (days / DAYSPER100YEARS =3D=3D 4)<br>
-&gt; +=C2=A0 =C2=A0 {<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 datetime-&gt;year +=3D 396;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 days -=3D 396 * DAYSPERYEAR + 96;<br>
-&gt; +=C2=A0 =C2=A0 }<br>
-&gt; +=C2=A0 else<br>
-&gt; +=C2=A0 =C2=A0 {<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 datetime-&gt;year +=3D 100 * (days / DAYSPER100Y=
-EARS);<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 days %=3D DAYSPER100YEARS;<br>
-&gt; +=C2=A0 =C2=A0 }<br>
-&gt; +<br>
-&gt; +=C2=A0 datetime-&gt;year +=3D 4 * (days / DAYSPER4YEARS);<br>
-&gt;=C2=A0 =C2=A0 days %=3D DAYSPER4YEARS;<br>
-&gt; -=C2=A0 /* On 31st December of bissextile years 365 days from the begi=
-nning<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0of the year elapsed but year isn&#39;t finished y=
-et */<br>
-&gt; +=C2=A0 /*<br>
-&gt; +=C2=A0 =C2=A0* On 31st December of bissextile (leap) years 365 days f=
-rom the beginning<br>
-&gt; +=C2=A0 =C2=A0* of the year elapsed but year isn&#39;t finished yet - =
-every 4 years<br>
-&gt; +=C2=A0 =C2=A0*/<br>
-&gt;=C2=A0 =C2=A0 if (days / DAYSPERYEAR =3D=3D 4)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 {<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 datetime-&gt;year +=3D 3;<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 days -=3D 3*DAYSPERYEAR;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 days -=3D 3 * DAYSPERYEAR;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 }<br>
-&gt;=C2=A0 =C2=A0 else<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 {<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 datetime-&gt;year +=3D days / DAYSPERYEAR;<=
-br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 days %=3D DAYSPERYEAR;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 }<br>
-&gt; -=C2=A0 for (i =3D 0; i &lt; 12<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 &amp;&amp; days &gt;=3D (i=3D=3D1 &amp;&amp; dat=
-etime-&gt;year % 4 =3D=3D 0<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
-? 29 : months[i]); i++)<br>
-&gt; -=C2=A0 =C2=A0 days -=3D (i=3D=3D1 &amp;&amp; datetime-&gt;year % 4 =
-=3D=3D 0<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0? 29 : months[i]);<br>
-&gt; +<br>
-&gt; +=C2=A0 is_bisextile =3D datetime-&gt;year % 4 =3D=3D 0<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;&a=
-mp; (datetime-&gt;year % 100 !=3D 0 || datetime-&gt;year % 400 =3D=3D 0);<b=
-r>
-<br>
-Even if it works it is not fully correct...<br>
-<br>
-is_bisextile =3D (datetime-&gt;year % 4 =3D=3D 0 &amp;&amp;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (datetime-&gt;year =
-% 100 !=3D 0 || datetime-&gt;year % 400 =3D=3D 0)) ? true : false;<br>
-<br>
-&gt; +=C2=A0 for (i =3D 0;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0i &lt; 12 &amp;&amp; days &gt;=3D ((i =3D=
-=3D 1 &amp;&amp; is_bisextile =3D=3D true) ? 29 : months[i]);<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0i++)<br>
-&gt; +=C2=A0 =C2=A0 days -=3D ((i =3D=3D 1 &amp;&amp; is_bisextile =3D=3D t=
-rue) ? 29 : months[i]);<br>
-&gt;=C2=A0 =C2=A0 datetime-&gt;month =3D i + 1;<br>
-&gt;=C2=A0 =C2=A0 datetime-&gt;day =3D 1 + days;<br>
-&gt;=C2=A0 =C2=A0 datetime-&gt;hour =3D (secs_in_day / SECPERHOUR);<br>
-&gt; diff --git a/include/grub/datetime.h b/include/grub/datetime.h<br>
-&gt; index bcec636f0..ff847e847 100644<br>
-&gt; --- a/include/grub/datetime.h<br>
-&gt; +++ b/include/grub/datetime.h<br>
-&gt; @@ -54,8 +54,9 @@ void grub_unixtime2datetime (grub_int64_t nix,<br>
-&gt;=C2=A0 static inline int<br>
-&gt;=C2=A0 grub_datetime2unixtime (const struct grub_datetime *datetime, gr=
-ub_int64_t *nix)<br>
-&gt;=C2=A0 {<br>
-&gt; -=C2=A0 grub_int32_t ret;<br>
-&gt; +=C2=A0 grub_int64_t ret;<br>
-&gt;=C2=A0 =C2=A0 int y4, ay;<br>
-&gt; +=C2=A0 bool is_bisextile;<br>
-&gt;=C2=A0 =C2=A0 const grub_uint16_t monthssum[12]<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =3D { 0,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A031,<br>
-&gt; @@ -75,15 +76,11 @@ grub_datetime2unixtime (const struct grub_datetime=
- *datetime, grub_int64_t *nix)<br>
-&gt;=C2=A0 =C2=A0 const int SECPERHOUR =3D 60 * SECPERMIN;<br>
-&gt;=C2=A0 =C2=A0 const int SECPERDAY =3D 24 * SECPERHOUR;<br>
-&gt;=C2=A0 =C2=A0 const int SECPERYEAR =3D 365 * SECPERDAY;<br>
-&gt; -=C2=A0 const int SECPER4YEARS =3D 4 * SECPERYEAR + SECPERDAY;<br>
-&gt; +=C2=A0 const grub_int64_t SECPER4YEARS =3D 4 * SECPERYEAR + SECPERDAY=
-;<br>
-&gt;<br>
-&gt; -=C2=A0 if (datetime-&gt;year &gt; 2038 || datetime-&gt;year &lt; 1901=
-)<br>
-&gt; -=C2=A0 =C2=A0 return 0;<br>
-&gt;=C2=A0 =C2=A0 if (datetime-&gt;month &gt; 12 || datetime-&gt;month &lt;=
- 1)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 return 0;<br>
-&gt;<br>
-&gt; -=C2=A0 /* In the period of validity of unixtime all years divisible b=
-y 4<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0are bissextile*/<br>
-&gt;=C2=A0 =C2=A0 /* Convenience: let&#39;s have 3 consecutive non-bissexti=
-le years<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0at the beginning of the epoch. So count from=
- 1973 instead of 1970 */<br>
-&gt;=C2=A0 =C2=A0 ret =3D 3 * SECPERYEAR + SECPERDAY;<br>
-&gt; @@ -94,13 +91,27 @@ grub_datetime2unixtime (const struct grub_datetime=
- *datetime, grub_int64_t *nix)<br>
-&gt;=C2=A0 =C2=A0 ret +=3D y4 * SECPER4YEARS;<br>
-&gt;=C2=A0 =C2=A0 ret +=3D ay * SECPERYEAR;<br>
-&gt;<br>
-&gt; +=C2=A0 /*<br>
-&gt; +=C2=A0 =C2=A0* Correct above calculation (which assumes every 4 years=
- is a leap year)<br>
-&gt; +=C2=A0 =C2=A0* to remove those &quot;false leap years&quot; that are =
-divisible by 100 but not 400.<br>
-&gt; +=C2=A0 =C2=A0* Since this logic starts with seconds since 1973, 15 is=
- used because:<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 - (1973 - 1) / 100 =3D 19 (floor due to integer =
-math)<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 - (1973 - 1) / 400 =3D 4 (floor due to integer m=
-ath)<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 - 19 - 4 - 15 =3D 0 (we want to start with no &q=
-uot;false leap years&quot; at time<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A0 =C2=A0zero of 1973)<br>
-&gt; +=C2=A0 =C2=A0*/<br>
-&gt; +=C2=A0 ret -=3D ((datetime-&gt;year - 1) / 100 - (datetime-&gt;year -=
- 1) / 400 - 15)<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* SECPERDAY;<br>
-&gt; +<br>
-&gt;=C2=A0 =C2=A0 ret +=3D monthssum[datetime-&gt;month - 1] * SECPERDAY;<b=
-r>
-&gt; -=C2=A0 if (ay =3D=3D 3 &amp;&amp; datetime-&gt;month &gt;=3D 3)<br>
-&gt; +=C2=A0 is_bisextile =3D ay =3D=3D 3<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;&a=
-mp; (datetime-&gt;year % 100 !=3D 0 || datetime-&gt;year % 400 =3D=3D 0);<b=
-r>
-<br>
-Again...<br>
-<br>
-is_bisextile =3D (ay =3D=3D 3 &amp;&amp; (datetime-&gt;year % 100 !=3D 0 ||=
- datetime-&gt;year % 400 =3D=3D 0)) ? true : false;<br>
-<br>
-&gt; +=C2=A0 if (is_bisextile &amp;&amp; datetime-&gt;month &gt;=3D 3)<br>
-<br>
-is_bisextile =3D=3D true &amp;&amp; ...<br>
-<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 ret +=3D SECPERDAY;<br>
-&gt;<br>
-&gt;=C2=A0 =C2=A0 ret +=3D (datetime-&gt;day - 1) * SECPERDAY;<br>
-&gt;=C2=A0 =C2=A0 if ((datetime-&gt;day &gt; months[datetime-&gt;month - 1]=
-<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;&amp; (!ay || datetime-&gt;month !=3D=
- 2 || datetime-&gt;day !=3D 29))<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;&amp; !(is_bisextile &amp;&amp; datet=
-ime-&gt;month =3D=3D 2 &amp;&amp; datetime-&gt;day =3D=3D 29))<br>
-<br>
-is_bisextile =3D=3D true &amp;&amp; ...<br>
-<br>
-... and I would drop &quot;is_&quot; from variable name...<br>
-<br>
-Daniel<br>
-</blockquote></div></div>
-
---0000000000007c81eb063d46523e--
-
-
---===============4209367889758609628==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============4209367889758609628==--
-
+PiAgPiAgZGF0ZV90ZXN0X2l0ZXIgKHZvaWQpCj4gID4gIHsKPiAgPiAtICBncnViX2ludDMyX3Qg
+dGVzdHNbXSA9IHsgLTEsIDAsICsxLCAtMjEzMzE1NjI1NSwgR1JVQl9JTlQzMl9NSU4sCj4gID4g
+KyAgZ3J1Yl9pbnQzMl90IHRlc3RzW10gPSB7IC0xLCAwLCArMSwgOTc4MjI0NTUyLCAtMjEzMzE1
+NjI1NSwgLTIxMTAwOTQzMjEsIEdSVUJfSU5UMzJfTUlOLAo+ICA+ICAgICAgICAgICAgICAgICAg
+ICAgICAgICBHUlVCX0lOVDMyX01BWCB9Owo+Cj4gIEkgdGhpbmsgInRlc3RzIiBhcnJheSB1cGRh
+dGUgYmVncyBmb3IgYSBjb21tZW50IGhlcmUgYW5kIGEgYmx1cmIgaW4gdGhlCj4gIGNvbW1pdCBt
+ZXNzYWdlLgpXaWxsIGRvLCBJJ2xsIG1ha2UgdGhhdCB1cGRhdGUgaW4gYSB2NS4KCgo+ICA+ICsg
+IGlmIChzaXplb2YgKHRpbWVfdCkgPiA0KQo+ICA+ICsgICAgewo+ICA+ICsgICAgICBmb3IgKGkg
+PSAwOyBpIDwgQVJSQVlfU0laRSAodGVzdHM2NCk7IGkrKykKPiAgPiArICAgICAgICBkYXRlX3Rl
+c3QgKHRlc3RzNjRbaV0pOwo+ICA+ICsgICAgICBmb3IgKGkgPSAwOyBpIDwgMTAwMDAwMDA7IGkr
+KykKPiAgPiArICAgICAgICB7Cj4gID4gKyAgICAgICAgICAvKiBSYW5nZXMgZnJvbSAwMDY0IHRv
+IDY4NjkuICovCj4KPiAgVGhpcyAiUmFuZ2VzIiBpcyBzdGlsbCBub3QgZXhwbGFpbmVkLgo+Cj4g
+ID4gKyAgICAgICAgICBncnViX2ludDY0X3QgeCA9IHJhbmQgKCkgKyAocmFuZCAoKSAlIDEwMCAt
+IDI4KSAqIChncnViX3VpbnQ2NF90KSBHUlVCX0lOVDMyX01BWDsKPgo+ICBXaGVyZSAxMDAgYW5k
+IDI4IGNvbWUgZnJvbT8KQFZsYWRpbWlyIFNlcmJpbmVua28gIC0gZG8geW91IGhhcHBlbiB0byBy
+ZW1lbWJlciBhbnkgYmFja2dyb3VuZCBvbgp0aGUgeWVhciB0ZXN0IHJhbmdlIGZvciB0aGlzIGFu
+ZCB0aGUgdXNlIG9mIDEwMCAvIDI4IGluIHRoZQpjYWxjdWxhdGlvbj8gSSB0cmllZCB0byBmaWd1
+cmUgaXQgb3V0IGxhc3QgbmlnaHQgYW5kIHRoZSBiZXN0IEkgY291bGQKY29tZSB1cCB3aXRoIHdh
+cyBpdCB3YXMgYSBiaWcgcmFuZ2UgdGhhdCBjb3ZlcnMgcHJldHR5IG11Y2ggYW55CmNvbmNlaXZh
+YmxlIHZhbGlkIGRhdGUgLSBlc3BlY2lhbGx5IHNpbmNlIHRoZSBHcmVnb3JpYW4gY2FsZW5kYXIK
+cmVhbGx5IHN0YXJ0cyBpbiB0aGUgMTUwMHMuCgpJZiBub3QsIEknbGwgdGFrZSBhbm90aGVyIGNy
+YWNrIGF0IHVuZGVyc3RhbmRpbmcgdGhpcyB0b25pZ2h0IGFuZCBhZGQKc29tZSBjb21tZW50YXJ5
+IGZvciBpdCBpbiB2NS4KClRoYW5rcywKQW5kcmV3CgpPbiBUdWUsIEF1ZyAyNiwgMjAyNSBhdCAx
+MDoyNeKAr0FNIERhbmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+IHdyb3RlOgo+
+Cj4gT24gTW9uLCBBdWcgMjUsIDIwMjUgYXQgMTA6MTc6MzhQTSAtMDUwMCwgQW5kcmV3IEhhbWls
+dG9uIHdyb3RlOgo+ID4gQWRkIHRlc3RzIG91dHNpZGUgdGhlIGRhdGUgcmFuZ2UgcG9zc2libGUg
+d2l0aCAzMi1iaXQgdGltZQo+ID4gY2FsY3VsYXRpb24uCj4gPgo+ID4gU2lnbmVkLW9mZi1ieTog
+VmxhZGltaXIgU2VyYmluZW5rbyA8cGhjb2RlckBnbWFpbC5jb20+Cj4gPiBTaWduZWQtb2ZmLWJ5
+OiBBbmRyZXcgSGFtaWx0b24gPGFkaGFtaWx0QGdtYWlsLmNvbT4KPiA+IC0tLQo+ID4gIHRlc3Rz
+L2RhdGVfdW5pdF90ZXN0LmMgfCA0NCArKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKyst
+LS0tLS0tLS0KPiA+ICAxIGZpbGUgY2hhbmdlZCwgMzUgaW5zZXJ0aW9ucygrKSwgOSBkZWxldGlv
+bnMoLSkKPiA+Cj4gPiBkaWZmIC0tZ2l0IGEvdGVzdHMvZGF0ZV91bml0X3Rlc3QuYyBiL3Rlc3Rz
+L2RhdGVfdW5pdF90ZXN0LmMKPiA+IGluZGV4IDk5Nzc0ZjE5OS4uYWVjM2RjM2U0IDEwMDY0NAo+
+ID4gLS0tIGEvdGVzdHMvZGF0ZV91bml0X3Rlc3QuYwo+ID4gKysrIGIvdGVzdHMvZGF0ZV91bml0
+X3Rlc3QuYwo+ID4gQEAgLTI1LDEyICsyNSwxMyBAQAo+ID4gICNpbmNsdWRlIDxncnViL3Rlc3Qu
+aD4KPiA+Cj4gPiAgc3RhdGljIHZvaWQKPiA+IC1kYXRlX3Rlc3QgKGdydWJfaW50MzJfdCB2KQo+
+ID4gK2RhdGVfdGVzdCAoZ3J1Yl9pbnQ2NF90IHYpCj4gPiAgewo+ID4gICAgc3RydWN0IGdydWJf
+ZGF0ZXRpbWUgZHQ7Cj4gPiAgICB0aW1lX3QgdCA9IHY7Cj4gPiAgICBzdHJ1Y3QgdG0gKmc7Cj4g
+PiAgICBpbnQgdzsKPiA+ICsgIGdydWJfaW50NjRfdCBiYWNrID0gMDsKPiA+Cj4gPiAgICBnID0g
+Z210aW1lICgmdCk7Cj4gPgo+ID4gQEAgLTM4LDI4ICszOSw0MSBAQCBkYXRlX3Rlc3QgKGdydWJf
+aW50MzJfdCB2KQo+ID4KPiA+ICAgIHcgPSBncnViX2dldF93ZWVrZGF5ICgmZHQpOwo+ID4KPiA+
+IC0gIGdydWJfdGVzdF9hc3NlcnQgKGctPnRtX3NlYyA9PSBkdC5zZWNvbmQsICJ0aW1lICVkIGJh
+ZCBzZWNvbmQ6ICVkIHZzICVkIiwgdiwKPiA+ICsgIGdydWJfZGF0ZXRpbWUydW5peHRpbWUgKCZk
+dCwgJmJhY2spOwo+ID4gKwo+ID4gKyAgZ3J1Yl90ZXN0X2Fzc2VydCAoZy0+dG1fc2VjID09IGR0
+LnNlY29uZCwgInRpbWUgJWxsZCBiYWQgc2Vjb25kOiAlZCB2cyAlZCIsIChsb25nIGxvbmcpIHYs
+Cj4gPiAgICAgICAgICAgICAgICAgICBnLT50bV9zZWMsIGR0LnNlY29uZCk7Cj4gPiAtICBncnVi
+X3Rlc3RfYXNzZXJ0IChnLT50bV9taW4gPT0gZHQubWludXRlLCAidGltZSAlZCBiYWQgbWludXRl
+OiAlZCB2cyAlZCIsIHYsCj4gPiArICBncnViX3Rlc3RfYXNzZXJ0IChnLT50bV9taW4gPT0gZHQu
+bWludXRlLCAidGltZSAlbGxkIGJhZCBtaW51dGU6ICVkIHZzICVkIiwgKGxvbmcgbG9uZykgdiwK
+PiA+ICAgICAgICAgICAgICAgICAgIGctPnRtX21pbiwgZHQubWludXRlKTsKPiA+IC0gIGdydWJf
+dGVzdF9hc3NlcnQgKGctPnRtX2hvdXIgPT0gZHQuaG91ciwgInRpbWUgJWQgYmFkIGhvdXI6ICVk
+IHZzICVkIiwgdiwKPiA+ICsgIGdydWJfdGVzdF9hc3NlcnQgKGctPnRtX2hvdXIgPT0gZHQuaG91
+ciwgInRpbWUgJWxsZCBiYWQgaG91cjogJWQgdnMgJWQiLCAobG9uZyBsb25nKSB2LAo+ID4gICAg
+ICAgICAgICAgICAgICAgZy0+dG1faG91ciwgZHQuaG91cik7Cj4gPiAtICBncnViX3Rlc3RfYXNz
+ZXJ0IChnLT50bV9tZGF5ID09IGR0LmRheSwgInRpbWUgJWQgYmFkIGRheTogJWQgdnMgJWQiLCB2
+LAo+ID4gKyAgZ3J1Yl90ZXN0X2Fzc2VydCAoZy0+dG1fbWRheSA9PSBkdC5kYXksICJ0aW1lICVs
+bGQgYmFkIGRheTogJWQgdnMgJWQiLCAobG9uZyBsb25nKSB2LAo+ID4gICAgICAgICAgICAgICAg
+ICAgZy0+dG1fbWRheSwgZHQuZGF5KTsKPiA+IC0gIGdydWJfdGVzdF9hc3NlcnQgKGctPnRtX21v
+biArIDEgPT0gZHQubW9udGgsICJ0aW1lICVkIGJhZCBtb250aDogJWQgdnMgJWQiLCB2LAo+ID4g
+KyAgZ3J1Yl90ZXN0X2Fzc2VydCAoZy0+dG1fbW9uICsgMSA9PSBkdC5tb250aCwgInRpbWUgJWxs
+ZCBiYWQgbW9udGg6ICVkIHZzICVkIiwobG9uZyBsb25nKSB2LAo+ID4gICAgICAgICAgICAgICAg
+ICAgZy0+dG1fbW9uICsgMSwgZHQubW9udGgpOwo+ID4gICAgZ3J1Yl90ZXN0X2Fzc2VydCAoZy0+
+dG1feWVhciArIDE5MDAgPT0gZHQueWVhciwKPiA+IC0gICAgICAgICAgICAgICAgICJ0aW1lICVk
+IGJhZCB5ZWFyOiAlZCB2cyAlZCIsIHYsCj4gPiArICAgICAgICAgICAgICAgICAgICJ0aW1lICVs
+bGQgYmFkIHllYXI6ICVkIHZzICVkIiwgKGxvbmcgbG9uZykgdiwKPiA+ICAgICAgICAgICAgICAg
+ICAgIGctPnRtX3llYXIgKyAxOTAwLCBkdC55ZWFyKTsKPiA+IC0gIGdydWJfdGVzdF9hc3NlcnQg
+KGctPnRtX3dkYXkgPT0gdywgInRpbWUgJWQgYmFkIHdlZWsgZGF5OiAlZCB2cyAlZCIsIHYsCj4g
+PiArICBncnViX3Rlc3RfYXNzZXJ0IChnLT50bV93ZGF5ID09IHcsICJ0aW1lICVsbGQgYmFkIHdl
+ZWsgZGF5OiAlZCB2cyAlZCIsIChsb25nIGxvbmcpIHYsCj4gPiAgICAgICAgICAgICAgICAgICBn
+LT50bV93ZGF5LCB3KTsKPiA+ICsgIGdydWJfdGVzdF9hc3NlcnQgKGJhY2sgPT0gdiwgInRpbWUg
+JWxsZCBiYWQgYmFjayB0cmFuc2Zvcm06ICVsbGQiLCAobG9uZyBsb25nKSB2LAo+ID4gKyAgICAg
+ICAgICAgICAgICAgICAobG9uZyBsb25nKSBiYWNrKTsKPiA+ICB9Cj4gPgo+ID4gIHN0YXRpYyB2
+b2lkCj4gPiAgZGF0ZV90ZXN0X2l0ZXIgKHZvaWQpCj4gPiAgewo+ID4gLSAgZ3J1Yl9pbnQzMl90
+IHRlc3RzW10gPSB7IC0xLCAwLCArMSwgLTIxMzMxNTYyNTUsIEdSVUJfSU5UMzJfTUlOLAo+ID4g
+KyAgZ3J1Yl9pbnQzMl90IHRlc3RzW10gPSB7IC0xLCAwLCArMSwgOTc4MjI0NTUyLCAtMjEzMzE1
+NjI1NSwgLTIxMTAwOTQzMjEsIEdSVUJfSU5UMzJfTUlOLAo+ID4gICAgICAgICAgICAgICAgICAg
+ICAgICAgIEdSVUJfSU5UMzJfTUFYIH07Cj4KPiBJIHRoaW5rICJ0ZXN0cyIgYXJyYXkgdXBkYXRl
+IGJlZ3MgZm9yIGEgY29tbWVudCBoZXJlIGFuZCBhIGJsdXJiIGluIHRoZQo+IGNvbW1pdCBtZXNz
+YWdlLgo+Cj4gPiArICAvKgo+ID4gKyAgICogVGVzdCBzZXZlcmFsIGtub3duIFVOSVggdGltZXN0
+YW1wcyBvdXRzaWRlIDMyLWJpdCB0aW1lOgo+ID4gKyAgICogICAxLiA1Nzc0OTY1MjAwOiAgMjE1
+Mi0xMi0zMSAyMTowMDowMCAgLSBMZWFwIHllYXIKPiA+ICsgICAqICAgMi4gNDEwODcwMDcyNTog
+IDIxMDAtMDMtMTQgMDk6NDU6MjUgIC0gTm90IGEgbGVhcCB5ZWFyCj4gPiArICAgKiAgIDMuIC01
+MDI5MTc5NzkyOiAxODEwLTA4LTE5IDIxOjM2OjQ4ICAtIE5vdCBhIGxlYXAgeWVhcgo+ID4gKyAg
+ICovCj4gPiArICBncnViX2ludDY0X3QgdGVzdHM2NFtdID0geyAoZ3J1Yl9pbnQ2NF90KSA1Nzc0
+OTY1MjAwLAo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgKGdydWJfaW50NjRfdCkg
+NDEwODcwMDcyNSwKPiA+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgIChncnViX2ludDY0
+X3QpIC01MDI5MTc5NzkyIH07Cj4gPiAgICB1bnNpZ25lZCBpOwo+ID4KPiA+ICAgIGZvciAoaSA9
+IDA7IGkgPCBBUlJBWV9TSVpFICh0ZXN0cyk7IGkrKykKPiA+IEBAIC03MSw2ICs4NSwxOCBAQCBk
+YXRlX3Rlc3RfaXRlciAodm9pZCkKPiA+ICAgICAgICBkYXRlX3Rlc3QgKHgpOwo+ID4gICAgICAg
+IGRhdGVfdGVzdCAoLXgpOwo+ID4gICAgICB9Cj4gPiArCj4gPiArICBpZiAoc2l6ZW9mICh0aW1l
+X3QpID4gNCkKPiA+ICsgICAgewo+ID4gKyAgICAgIGZvciAoaSA9IDA7IGkgPCBBUlJBWV9TSVpF
+ICh0ZXN0czY0KTsgaSsrKQo+ID4gKyAgICAgICAgZGF0ZV90ZXN0ICh0ZXN0czY0W2ldKTsKPiA+
+ICsgICAgICBmb3IgKGkgPSAwOyBpIDwgMTAwMDAwMDA7IGkrKykKPiA+ICsgICAgICAgIHsKPiA+
+ICsgICAgICAgICAgLyogUmFuZ2VzIGZyb20gMDA2NCB0byA2ODY5LiAqLwo+Cj4gVGhpcyAiUmFu
+Z2VzIiBpcyBzdGlsbCBub3QgZXhwbGFpbmVkLgo+Cj4gPiArICAgICAgICAgIGdydWJfaW50NjRf
+dCB4ID0gcmFuZCAoKSArIChyYW5kICgpICUgMTAwIC0gMjgpICogKGdydWJfdWludDY0X3QpIEdS
+VUJfSU5UMzJfTUFYOwo+Cj4gV2hlcmUgMTAwIGFuZCAyOCBjb21lIGZyb20/Cj4KPiBEYW5pZWwK
+Cl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2
+ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcv
+bWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
