@@ -4,195 +4,81 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 73D3DCA0EFA
-	for <grub-devel@archiver.kernel.org>; Tue, 26 Aug 2025 15:27:22 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id B2083CA0EFA
+	for <grub-devel@archiver.kernel.org>; Tue, 26 Aug 2025 15:29:16 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uqvYm-0002mH-Cg; Tue, 26 Aug 2025 11:26:09 -0400
+	id 1uqvbJ-000432-8z; Tue, 26 Aug 2025 11:28:47 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1uqvYV-0002eJ-5Q
- for grub-devel@gnu.org; Tue, 26 Aug 2025 11:25:55 -0400
-Received: from mx0b-00069f02.pphosted.com ([205.220.177.32])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1uqvYH-0006y5-HQ
- for grub-devel@gnu.org; Tue, 26 Aug 2025 11:25:48 -0400
-Received: from pps.filterd (m0333520.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 57QFC4Hh010484;
- Tue, 26 Aug 2025 15:25:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
- :content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=corp-2025-04-25; bh=A7oS3O5FgIPBZ4NTZf
- QG08huwwWW8wVjjZpr4fsoEI8=; b=btrIPrSAh5fT/EAk516jiROMqeYb18RBry
- eUbAAQRAsmJbsSO6K0W0YwPJpjk+4JAq+wELZEdB/FkxUs94ySBIiT98GB2YWqPT
- NYs8s8AvOUVEqx1jhetHeDYQ3HYUUSk6Fix/rO0rFN9khrpRUwtQ2NmpUkI6+tVO
- cigLAYLul/SCHapEpIbxz4mbzCp+g85BbjvVgwN8QDCWMtMiLf1PQmLUSrROhJ3g
- Bmr634ebBC+x+LQV7goxgVe2Zk+PhjmbZwAixYZdmuvSTT+9RBgALfplQLis3cR5
- pzp0tDoqhBQ4gwZFMdaXtDl7YLgvCLaILYXTfkkaRNmUmolBVhCg==
-Received: from iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta03.appoci.oracle.com [130.35.103.27])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 48q5pt4sp3-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 26 Aug 2025 15:25:21 +0000 (GMT)
-Received: from pps.filterd
- (iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.2/8.18.1.2)
- with ESMTP id 57QFG8iX012230; Tue, 26 Aug 2025 15:25:21 GMT
-Received: from nam12-mw2-obe.outbound.protection.outlook.com
- (mail-mw2nam12on2059.outbound.protection.outlook.com [40.107.244.59])
- by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
- 48q439ndp5-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 26 Aug 2025 15:25:21 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TRnyhTdttYUw7MUyLDdUFoswEDUAALBvHvkRJA9Zue/eNicf/RFzcXN138tRjBivqA/BZgRsDBkMpZ2QuHPfEr83wX+AS0i9VOAzK5wtGNF++gJxyhDlp5v9k8A+OTXDFSe0eDTJXAqvURV0vnPtam7YO/nHxEfWI22qsm4DXFTuvmEq2HuUo+mOrt4eOiprobtCVO0V1phdVuoHB9dHCwZn4Arwicq/pYhlju+VuTdiJT3cUGe7LAf0rsNBTtyHqM3xhlIpOHlbm7Qk3A/q0cyl1JnaIE5PSERtle4HJhfdjRMsBXYjZUEmEoATteS7KCHaUyTFnM67sYIwOTdteg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=A7oS3O5FgIPBZ4NTZfQG08huwwWW8wVjjZpr4fsoEI8=;
- b=FldJ56lfDg3+p+OTMDyh4j6gf1YqhDS4FcB2dea09vHcUrd6N6TYQSgpzoGriEFZuE/tETgi/vtvfjKdDJTPxAVBTJiAT3nCCs2b5zOzRKeJmOBkhIN1jvPKktFuJYg2CIdKx1rRi48ftNVV+EhTsdZs75mXqbM48c+k4236xoAaHxvcFYeIP/9vY12376piURpSD14tobsbtKVrMvkiRMtVV2ostIKlA8nAmVmsOp65JMj3qMfFzdQKIOVEnXK0GrB0q7rQMfXELcjLj10C7qGmGT9LhZqR/PMwsWij+DGYUgCKysYAMBUPuEeDR5Mj/Du0rUhmaHOrPYmolQij8Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
+ (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
+ id 1uqvbD-00041t-BF
+ for grub-devel@gnu.org; Tue, 26 Aug 2025 11:28:40 -0400
+Received: from mail-ej1-x636.google.com ([2a00:1450:4864:20::636])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
+ id 1uqvb5-0007UZ-K4
+ for grub-devel@gnu.org; Tue, 26 Aug 2025 11:28:38 -0400
+Received: by mail-ej1-x636.google.com with SMTP id
+ a640c23a62f3a-afcb7a0550cso1002783266b.2
+ for <grub-devel@gnu.org>; Tue, 26 Aug 2025 08:28:25 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=A7oS3O5FgIPBZ4NTZfQG08huwwWW8wVjjZpr4fsoEI8=;
- b=yDCAZeytT+e1G1Eee16Vl7wMXP+vl2j9AhfcsiSSvIFarLgt70iE2HEG9bjI5KRllp5OiRMFeh5H9yna3wsCSbOsJjdrbFO0pY516xXgBDIYQ7SkI7aStm/hGkPBNWvk4oDemoKxesBHCrPlilqLMxGLjulb+m80EhnV30xp6kA=
-Received: from DM6PR10MB4124.namprd10.prod.outlook.com (2603:10b6:5:218::18)
- by CH2PR10MB4264.namprd10.prod.outlook.com (2603:10b6:610:aa::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9073.13; Tue, 26 Aug
- 2025 15:25:17 +0000
-Received: from DM6PR10MB4124.namprd10.prod.outlook.com
- ([fe80::b254:4bfb:b53:233b]) by DM6PR10MB4124.namprd10.prod.outlook.com
- ([fe80::b254:4bfb:b53:233b%4]) with mapi id 15.20.9031.023; Tue, 26 Aug 2025
- 15:25:17 +0000
-Date: Tue, 26 Aug 2025 17:25:11 +0200
-To: Andrew Hamilton <adhamilt@gmail.com>
-Subject: Re: [PATCH v4 2/2] date_unit_test: test dates outside of 32-bit unix
- range
-Message-ID: <aK3R1638IEh07kVk@tomti.i.net-space.pl>
-References: <20250826031738.86977-1-adhamilt@gmail.com>
- <20250826031738.86977-3-adhamilt@gmail.com>
-Content-Disposition: inline
-In-Reply-To: <20250826031738.86977-3-adhamilt@gmail.com>
-X-ClientProxiedBy: WA2P291CA0042.POLP291.PROD.OUTLOOK.COM
- (2603:10a6:1d0:1f::14) To DM6PR10MB4124.namprd10.prod.outlook.com
- (2603:10b6:5:218::18)
+ d=gmail.com; s=20230601; t=1756222101; x=1756826901; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=JpHy20NZVnKhP1AeWTHnhXIYzEpS8C6A7orCNzcebjw=;
+ b=FK23+Sc3na3uNO0kNXUhTlX3b5VvzmRq/h5rY/+96a6x26k8jHjLEWFnNTWMuG0h2l
+ F1miOidhvS+Z7YiLsx7xq2/+lFlsRUS7wOG3r+kMtCz492ja+MmoI1QHwpQpOAL+cvsr
+ BrP1M70RXIreyekiyPP/JdK0CIDBHMmb70GAkD2m8oCj2mauIyAh8sgik2EPOcv8fyv1
+ gnl0TWGPNTeiK6J4EcsBYrr1c6Erx0V0x18P7iQVT+LWlj4pHBXRI2/MVfbM+fZooaFx
+ rpAll8oJFYeFYZgtBM8G2nCXzn7FxTcIeABrrxVDdCmeznfPD26Pf27IC+Osg3hYOwr4
+ JOJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1756222101; x=1756826901;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=JpHy20NZVnKhP1AeWTHnhXIYzEpS8C6A7orCNzcebjw=;
+ b=sn8FTuYUWj/sRPMUrCGE+2PhHdbk0vj5s6toJJZ4DVxG90pGHulbl9zM7lVnWxVy2l
+ is8Se1HY1XwYQwmDJnOGT1f+a/GtX7ln2O5/eEUgsr/aouNm/q77AwAS/ujWE6xgXnVm
+ Fa8j03Wig6W7Fx2tTC43aIwyaxpE+it3dgN0mM7fp7+bCk7MW4l9Bog+Nq5z3mL5D4db
+ /luS13aGw/6qnF3dK7NpwnsbmNiVMcR1x5BkLwCvHymTCQg0mutEM1Njvk354d9qoGYz
+ bsM+wUstuEdJvJ33mqKg7Ns+J8/qZGLZkZ60iPExDqW41Y6YMwyW4SJO6UUVBwQr3ijC
+ TZUQ==
+X-Gm-Message-State: AOJu0YyHHwTTZk7erEeXJSXZ4GbCoDoa5M8BBjG0d1DwsbaCUePCblSf
+ rdGAI9PjOiTOPbpbqGplt0syPNc2DJ7/GHvTg7ne9yO86frQWJEDNul4jmsrrrWv+DxxI+t6yMS
+ mOUeO90Z1NT3ckEgl4oX+j2cp4EWs9WKboe8+
+X-Gm-Gg: ASbGncufdI8oE7rqh+6puXbpr9UyaDB8A4pg3OMjBkxT0tcSlJ4LthKftTtsRVroBoE
+ cyZaSndRFP90qJk0kcWukX9FU43SOe2tbNh1aZpJsIYgKS26sfLmnoU+4qifYrJ44AXJyGXtXrr
+ fuydJuj0KPWB+Xk4QXnde1/BOClMdcG85dDBoVxaNtCZssqpxCJZhlnbo1rXujBnOByY9taJr6V
+ 7uDQUHRzB9ypxtaug==
+X-Google-Smtp-Source: AGHT+IFvOE1cgYsR5n5U5NiUwL0gdF1+lKfQ4lnoX3zXpYqQ42j74ktrbroYxy0xsBkVjnCNZ1XpkURbMX5YDk9/IyU=
+X-Received: by 2002:a17:907:86a3:b0:afe:8b53:449c with SMTP id
+ a640c23a62f3a-afe8b535789mr595552266b.34.1756222101158; Tue, 26 Aug 2025
+ 08:28:21 -0700 (PDT)
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM6PR10MB4124:EE_|CH2PR10MB4264:EE_
-X-MS-Office365-Filtering-Correlation-Id: 100810c1-70bc-4011-d887-08dde4b4c2e3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|366016|7053199007;
-X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?7lGpdB3uMVd7Pv9Cb9dZF0uByRr1n0HmEWRp878fqM1XYbyjZvggYHYnME/4?=
- =?us-ascii?Q?cadGYwOZM6Dw0/1eS1QBgcWC06WPee2/C08s03CQ+Ptw7Tn8J4lDuM42Sb8f?=
- =?us-ascii?Q?jj6gxzinZO+8sBqLWrODfnbjYzHl08v9enUDdFIv/udSPL3dfzlX5IKHVBZH?=
- =?us-ascii?Q?ngjJ01u5IzBAaClmDeUqvIL2gDSZa/gJc8jp0jEyUCAJALrpDSeRStMMMxnF?=
- =?us-ascii?Q?negn4wthtazU/AYT1hoCLnKehEYjI84s1tSZCeylCkAUaLIwh8u7yV0ixUvM?=
- =?us-ascii?Q?GqV9ZDB4OBkOdx0A/LxCdm29icK7MWSZGHIjPC8uXLRrWH2qj20xiHRiXJ92?=
- =?us-ascii?Q?Grqytq5TXmWx8G7OI5XuR8SEwnW4DDPmFowxOc4+HOi9nzBSsl8pD3QIGIEF?=
- =?us-ascii?Q?aY89JLVPG16ATxy03T+ven7QWjcjuYK5IeuIDwsoadrn1STIO0ZMO//VYyOF?=
- =?us-ascii?Q?BAbKxNIjnJoLaVR4kLvDiovDZTl7+5b/VuupzBajhUCt9OFyl8Cl7Xzfm+3C?=
- =?us-ascii?Q?FoHHjSVY3Ui2dxtbxAsvyXAL/fiTARKDSE2oozME7K+QL1WeqOGrjIAW1nZe?=
- =?us-ascii?Q?nuQvGiWBrZKI+ryq/yiZ2WNJgI3/zlzUVO+wCYfzK0s22L3KdNKetrKuKdZs?=
- =?us-ascii?Q?Ghtr3x0jJzYqNdbty1mgD663nbtpJdrQWWJyrtQ9SSVtAOYc+dmoKSuJtzWd?=
- =?us-ascii?Q?NXPhKGoHGv9S1x2kfusz8dvK5IEqAvb0i2vGicIU57Zpy5jkA9zpAu8Lw8v7?=
- =?us-ascii?Q?5OkPUXNiS9PEGhs4zXf6sViOeQGDI3xNve7VdrDT876U9qkWXU5JTlAjDieW?=
- =?us-ascii?Q?xQxYFLYYiL+guJrgN1LkFU3IWHptWGHZ85J7kdFvGP/MD4pDijG4m3eNoPk8?=
- =?us-ascii?Q?P5hZomWM5Z2hSQ0QNqqgc9RBnFjYqV3I5NdfAiXomik4MIX4fpCSZ8GadRmr?=
- =?us-ascii?Q?b+lAtJeWrE1SfLKJgJXcA/PGeY/YNzCyL4dJo3zn3ZY5pqygqkv2H1xO8oEz?=
- =?us-ascii?Q?OVuyf5VoHlEZB3D0Bc5duy73olO5iPONfldE+BszFjPcT7FTBEmUumGEgLEn?=
- =?us-ascii?Q?g3c5DMQfGUingjc2V3M0UVn3b4Wf3z8N2uQgCAjbd/uzmbZt90svxgWOEFRt?=
- =?us-ascii?Q?jFJMYrUQJHd+9uhUeHYgDwaElrZPvs8ay0fYN5OULG2ncLxAGKWCfL+RjWuq?=
- =?us-ascii?Q?uEXT07eBk6bw8bNGfw38sRiSedL+sWBP7N80PHAo37cy/A2gJ6eGTqT4sD+/?=
- =?us-ascii?Q?gGwXUUYJ6VZ7zixzw8m/kuW6g+zBVe0kQh3+NDM60zWtcXfrUkpmKgQZZvLW?=
- =?us-ascii?Q?8H3tI+mgKGr801ZFogbZE/NwUKPLjvMyUsTu9iDS44QT8nQKx/o+7j+vGjt0?=
- =?us-ascii?Q?0LFxP3I3i2xWshM5ZoVLvi9yMJYtBkVoQw3Aip0jvUCny4E6wHPf7c2mFcKO?=
- =?us-ascii?Q?ankboCeC9ls=3D?=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DM6PR10MB4124.namprd10.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(366016)(7053199007); DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?y0m6I2/hrGfwr488uHNazVF/1TpmOLr46aiv3sYubFaOjCdU+zzsiPhbZ6oP?=
- =?us-ascii?Q?u5BX4O8z6NPRNc7yvhWbXvfMCJaoLa3EohqRZHrIlW5tiwrSkbQIiwZV9q9i?=
- =?us-ascii?Q?j4gLW4x0+Pvat3526zvbRC+I1xAU+ZXL414Enk2rLXCMAMsiEcApjNjWmyGi?=
- =?us-ascii?Q?VgAXpOuJa93GOP3hTNZCdlxAYJvx/cGHsLBrxlVo3IIZqdVyW83kiVQ4cM5r?=
- =?us-ascii?Q?iILT8UoX6ue8QwEGPZwxkqhS3U9vf1INNBr6NZ586GyT5Bh3ki0N7F4MX0c7?=
- =?us-ascii?Q?rFqkMpsEUHPE0AEXFH1g5bs3JR8SWexUM9CrJ9wIVQ2THF0QoGtjtrW1Uzbq?=
- =?us-ascii?Q?ySkbyAmvR8og3NrnsgnsGDARNt8vzvknprXYYQm7nKnYxrPdAw3tfbjUoRl1?=
- =?us-ascii?Q?xfD+MmR/vElb6hTfyoRwPewGHAq1D3UAoCR8r288bdYELX1+P95PcRrxcNsq?=
- =?us-ascii?Q?u8vyAXo8G3qaRzMEOfrIjwQq6RATWt8NpXnn4H6UBOa0cMETT05uFByvn8E4?=
- =?us-ascii?Q?s3xwZAevS3VJP2CqNH+ODFkaglYdh6faWwz9IPNtNu2b29Jv8HF5+RhohcfQ?=
- =?us-ascii?Q?9t2hY6ek4B4U9i/0bGtiLbXQaWBwxDdYrnngtZN66YO4D6mK0LcbRh4aKFnB?=
- =?us-ascii?Q?XUSCuXzePgSyOPXzPW/juJMUGiw3Sdg0XqtEy7dlVOwSTpK8bp73pdixk+1/?=
- =?us-ascii?Q?S/FkntTDYsO+F2L9QauqdJaN32rufWuZMCAeiek+5aDUtUUGUhNpZenW5tpj?=
- =?us-ascii?Q?NXBir0HyZTbzgIVKhXI+aM+EYSWpFJAXFaiyzV2HNY8nGF2fhfTcanXNa5pI?=
- =?us-ascii?Q?vLYx3VkXfZkCrQgUcognOSNA5fb2QMwTKK+wm2sMcUVBGJbqR+YGAjyj7wTw?=
- =?us-ascii?Q?W4GlXszhAgig8nSgp8hErILy3gT+CWh8LoJHfXvT8DHNo+UUwavokBSzgWPs?=
- =?us-ascii?Q?9EK375wTVnSV8xt7GR82bQSjCwA+AGuYGo71qrI4DiLJGKzoJSRtygcPGl8c?=
- =?us-ascii?Q?pHw/7NQJZ/I+q+kTdNr3NTj8uUhuP+oX92hXoU/L4N37EMrqtfIX+gFIr14c?=
- =?us-ascii?Q?RG91yccwIe5vuHFPVKy5eXb+boT9NpcMWK5+vEbhxPOBZqmtl69attOXYbx2?=
- =?us-ascii?Q?hs4aDlQh3r/+hGF1d++soUW2b/16wMAN51XOvLO2M3SlXX8RseH6+3O71bqn?=
- =?us-ascii?Q?vFjWsGyYq0T4XRnTDQt8boo1aO46ZeVjrPxUKk7Dp6wjw/0wCCKyDL+0Nd9c?=
- =?us-ascii?Q?sgfkL3aN13X2+lnhqHn/t9cTwfd1eaJ2a/VFYTKFyCd8UiCrglUC9uhp8b53?=
- =?us-ascii?Q?TnpS1JcssNWAucmMkhsJbcrJQ0IGhhjBD+VBY4h6KETDe3LDI5PISEJVTX/H?=
- =?us-ascii?Q?BbdRzwKeMj3kAqtnSbsi+rHZTdBK2gjs5aZ+iYbugCQcvefRlwLxZSsbUC07?=
- =?us-ascii?Q?gnGU9oR0hjF9uw+ytegj371npXqaGx/FhqL6l4X6Ygt8/fFoWYq4lHwTM1N8?=
- =?us-ascii?Q?g1hrPAGNiWaeIEAS5jBhEMbmZVSR2OlxJFAiN+9KwTM00Ad+0gAbFoIrhUIY?=
- =?us-ascii?Q?CeoROMsAL6OUFI59rarTSlSPX3ttzclZ20JhGKw+?=
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: WbUeU8WE6nCkbBGyiAI8O6qUe/fWGTXqbKF3QeAot+a8xFVlwaY4ks6az3k3zDcOcOIs01uuXb7ahhln0pDyyjrYGLABDppkS0u2H3Pc54fqR2qTSVatD0wNw2gRCRUy+WtHDdKlx8g8ZmDzfC0I9whItGXyihHEovkCvUeygVxyJhAwtmxhBmavjSq+In+gWoLpSSjR1xJA2rlU3ZOPLoMyujR5krV0TmgvjRYemIY8OK1mxaLEH73eKjhmj6cmIQznFErp7TK7zexXGdeKYDq5eXsPOxALbPy7UMoAse1cZ8pzeN6ZRQMh0vyCgkNI7U5RvKttmUBMxjSXssDl//wqaMvgqIaDW7YrPU7l46jglOXaaEac7cnkLS2eBSF96QufA7tsWKLRNNKnjTia/QRtg8X9EKEnmn/8znIyC1vepSuKaiiJlv9v7izN81a9x20RHRTF/3/JIRuhwbYiG2kTT8wIl+lgVY01if/RrbwVE6qFS+dvy7E3rKzuz9bffdoztIv/UiYvG5LmuscZAJDOKt/5NiVfBafCyyO8e4JsVJYW+WA4y23kU3Qu6WjqWhOKNbQztGvgo5Tdn/Ez4MNOOVRdyJg5tA8YE6I3rAw=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 100810c1-70bc-4011-d887-08dde4b4c2e3
-X-MS-Exchange-CrossTenant-AuthSource: DM6PR10MB4124.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Aug 2025 15:25:17.2492 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HUbgt9HpqRu4+Qdli6qSS5RgsBidEWGgh2g2Jv6QfrNvjZBRmOafhjsILnfgoPankkNlqMwD6SwS3fm045/gaA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR10MB4264
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1099,Hydra:6.1.9,FMLib:17.12.80.40
- definitions=2025-08-26_02,2025-08-26_01,2025-03-28_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
- malwarescore=0 bulkscore=0
- adultscore=0 mlxlogscore=999 spamscore=0 phishscore=0 suspectscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2508110000
- definitions=main-2508260135
-X-Proofpoint-ORIG-GUID: 7tpBPHQkX85QlKdwvwA2Tx7p2ZuT-dC3
-X-Proofpoint-GUID: 7tpBPHQkX85QlKdwvwA2Tx7p2ZuT-dC3
-X-Authority-Analysis: v=2.4 cv=EcXIQOmC c=1 sm=1 tr=0 ts=68add1e1 b=1 cx=c_pps
- a=qoll8+KPOyaMroiJ2sR5sw==:117
- a=qoll8+KPOyaMroiJ2sR5sw==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=wKuvFiaSGQ0qltdbU6+NXLB8nM8=:19
- a=Ol13hO9ccFRV9qXi2t6ftBPywas=:19 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=2OwXVqhp2XgA:10 a=GoEa3M9JfhUA:10 a=pGLkceISAAAA:8 a=osDMEZQV0ej2Qu8LUagA:9
- a=CjuIK1q_8ugA:10 cc=ntf awl=host:12069
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUwODIzMDAzMCBTYWx0ZWRfX0OO8NLK/FX/W
- lock480kH617Ov0T6fomQkBxubZCNVqpis6pcuq06iUaXgOmJs1ZhQS6+psKAM2BPb7uVwRv9N+
- nYjLQWwT4zKetoB/FIxjYiV7hDgYSi5LQZCT1+YnevUy0eUZq/nEON92ClKxgZs/GkGgZ4NfVG2
- ln6syMh/tR5M/n/rOVxtHcQZQckYgThcb7Nr/97az14r1RTeeyLkf0L8AppFzMm9fTMhIG+Hug/
- EmqyE6WMmC96xb8bQfIiiOTfT3e6VF6VCTAYLW9rCzpoX8K9gUjbVVmeX0NOP/vzrCz+9l/3u3N
- 7C0N2OXeV20f6i+skY5Vf6ZB2MpD7MD1HKASMOIvs4FFN82c+xv45D5CQlX52Hun4rW8YqBbM78
- 3oBSH52haqLyA7sfUhHXngmAvWAn1Q==
-Received-SPF: pass client-ip=205.220.177.32;
- envelope-from=daniel.kiper@oracle.com; helo=mx0b-00069f02.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+References: <20250826031738.86977-1-adhamilt@gmail.com>
+ <20250826031738.86977-2-adhamilt@gmail.com>
+ <aK3NXSnGNzsbY0PG@tomti.i.net-space.pl>
+In-Reply-To: <aK3NXSnGNzsbY0PG@tomti.i.net-space.pl>
+From: Andrew Hamilton <adhamilt@gmail.com>
+Date: Tue, 26 Aug 2025 10:28:08 -0500
+X-Gm-Features: Ac12FXyWSMPzV9PAPkGH6jTRicJ_Ir8wxjcid3ID50lTcP7ULMTXGXoFDYwP-34
+Message-ID: <CA+04=DaXfXQc3wWN1oxrHqZ_oCH_ZPh+QtYWivuwofH5S20rAw@mail.gmail.com>
+Subject: Re: [PATCH v4 1/2] datetime: Support dates outside of 1901..2038 range
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org, masayuki.moriyama@miraclelinux.com, 
+ andrea.biardi@viavisolutions.com, phcoder@gmail.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::636;
+ envelope-from=adhamilt@gmail.com; helo=mail-ej1-x636.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -205,84 +91,543 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Daniel Kiper via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org,
- masayuki.moriyama@miraclelinux.com, andrea.biardi@viavisolutions.com,
- phcoder@gmail.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============4209367889758609628=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBBdWcgMjUsIDIwMjUgYXQgMTA6MTc6MzhQTSAtMDUwMCwgQW5kcmV3IEhhbWlsdG9u
-IHdyb3RlOgo+IEFkZCB0ZXN0cyBvdXRzaWRlIHRoZSBkYXRlIHJhbmdlIHBvc3NpYmxlIHdpdGgg
-MzItYml0IHRpbWUKPiBjYWxjdWxhdGlvbi4KPgo+IFNpZ25lZC1vZmYtYnk6IFZsYWRpbWlyIFNl
-cmJpbmVua28gPHBoY29kZXJAZ21haWwuY29tPgo+IFNpZ25lZC1vZmYtYnk6IEFuZHJldyBIYW1p
-bHRvbiA8YWRoYW1pbHRAZ21haWwuY29tPgo+IC0tLQo+ICB0ZXN0cy9kYXRlX3VuaXRfdGVzdC5j
-IHwgNDQgKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrLS0tLS0tLS0tCj4gIDEgZmls
-ZSBjaGFuZ2VkLCAzNSBpbnNlcnRpb25zKCspLCA5IGRlbGV0aW9ucygtKQo+Cj4gZGlmZiAtLWdp
-dCBhL3Rlc3RzL2RhdGVfdW5pdF90ZXN0LmMgYi90ZXN0cy9kYXRlX3VuaXRfdGVzdC5jCj4gaW5k
-ZXggOTk3NzRmMTk5Li5hZWMzZGMzZTQgMTAwNjQ0Cj4gLS0tIGEvdGVzdHMvZGF0ZV91bml0X3Rl
-c3QuYwo+ICsrKyBiL3Rlc3RzL2RhdGVfdW5pdF90ZXN0LmMKPiBAQCAtMjUsMTIgKzI1LDEzIEBA
-Cj4gICNpbmNsdWRlIDxncnViL3Rlc3QuaD4KPgo+ICBzdGF0aWMgdm9pZAo+IC1kYXRlX3Rlc3Qg
-KGdydWJfaW50MzJfdCB2KQo+ICtkYXRlX3Rlc3QgKGdydWJfaW50NjRfdCB2KQo+ICB7Cj4gICAg
-c3RydWN0IGdydWJfZGF0ZXRpbWUgZHQ7Cj4gICAgdGltZV90IHQgPSB2Owo+ICAgIHN0cnVjdCB0
-bSAqZzsKPiAgICBpbnQgdzsKPiArICBncnViX2ludDY0X3QgYmFjayA9IDA7Cj4KPiAgICBnID0g
-Z210aW1lICgmdCk7Cj4KPiBAQCAtMzgsMjggKzM5LDQxIEBAIGRhdGVfdGVzdCAoZ3J1Yl9pbnQz
-Ml90IHYpCj4KPiAgICB3ID0gZ3J1Yl9nZXRfd2Vla2RheSAoJmR0KTsKPgo+IC0gIGdydWJfdGVz
-dF9hc3NlcnQgKGctPnRtX3NlYyA9PSBkdC5zZWNvbmQsICJ0aW1lICVkIGJhZCBzZWNvbmQ6ICVk
-IHZzICVkIiwgdiwKPiArICBncnViX2RhdGV0aW1lMnVuaXh0aW1lICgmZHQsICZiYWNrKTsKPiAr
-Cj4gKyAgZ3J1Yl90ZXN0X2Fzc2VydCAoZy0+dG1fc2VjID09IGR0LnNlY29uZCwgInRpbWUgJWxs
-ZCBiYWQgc2Vjb25kOiAlZCB2cyAlZCIsIChsb25nIGxvbmcpIHYsCj4gIAkJICAgIGctPnRtX3Nl
-YywgZHQuc2Vjb25kKTsKPiAtICBncnViX3Rlc3RfYXNzZXJ0IChnLT50bV9taW4gPT0gZHQubWlu
-dXRlLCAidGltZSAlZCBiYWQgbWludXRlOiAlZCB2cyAlZCIsIHYsCj4gKyAgZ3J1Yl90ZXN0X2Fz
-c2VydCAoZy0+dG1fbWluID09IGR0Lm1pbnV0ZSwgInRpbWUgJWxsZCBiYWQgbWludXRlOiAlZCB2
-cyAlZCIsIChsb25nIGxvbmcpIHYsCj4gIAkJICAgIGctPnRtX21pbiwgZHQubWludXRlKTsKPiAt
-ICBncnViX3Rlc3RfYXNzZXJ0IChnLT50bV9ob3VyID09IGR0LmhvdXIsICJ0aW1lICVkIGJhZCBo
-b3VyOiAlZCB2cyAlZCIsIHYsCj4gKyAgZ3J1Yl90ZXN0X2Fzc2VydCAoZy0+dG1faG91ciA9PSBk
-dC5ob3VyLCAidGltZSAlbGxkIGJhZCBob3VyOiAlZCB2cyAlZCIsIChsb25nIGxvbmcpIHYsCj4g
-IAkJICAgIGctPnRtX2hvdXIsIGR0LmhvdXIpOwo+IC0gIGdydWJfdGVzdF9hc3NlcnQgKGctPnRt
-X21kYXkgPT0gZHQuZGF5LCAidGltZSAlZCBiYWQgZGF5OiAlZCB2cyAlZCIsIHYsCj4gKyAgZ3J1
-Yl90ZXN0X2Fzc2VydCAoZy0+dG1fbWRheSA9PSBkdC5kYXksICJ0aW1lICVsbGQgYmFkIGRheTog
-JWQgdnMgJWQiLCAobG9uZyBsb25nKSB2LAo+ICAJCSAgICBnLT50bV9tZGF5LCBkdC5kYXkpOwo+
-IC0gIGdydWJfdGVzdF9hc3NlcnQgKGctPnRtX21vbiArIDEgPT0gZHQubW9udGgsICJ0aW1lICVk
-IGJhZCBtb250aDogJWQgdnMgJWQiLCB2LAo+ICsgIGdydWJfdGVzdF9hc3NlcnQgKGctPnRtX21v
-biArIDEgPT0gZHQubW9udGgsICJ0aW1lICVsbGQgYmFkIG1vbnRoOiAlZCB2cyAlZCIsKGxvbmcg
-bG9uZykgdiwKPiAgCQkgICAgZy0+dG1fbW9uICsgMSwgZHQubW9udGgpOwo+ICAgIGdydWJfdGVz
-dF9hc3NlcnQgKGctPnRtX3llYXIgKyAxOTAwID09IGR0LnllYXIsCj4gLQkJICAgICJ0aW1lICVk
-IGJhZCB5ZWFyOiAlZCB2cyAlZCIsIHYsCj4gKyAgICAgICAgICAgICAgICAgICAidGltZSAlbGxk
-IGJhZCB5ZWFyOiAlZCB2cyAlZCIsIChsb25nIGxvbmcpIHYsCj4gIAkJICAgIGctPnRtX3llYXIg
-KyAxOTAwLCBkdC55ZWFyKTsKPiAtICBncnViX3Rlc3RfYXNzZXJ0IChnLT50bV93ZGF5ID09IHcs
-ICJ0aW1lICVkIGJhZCB3ZWVrIGRheTogJWQgdnMgJWQiLCB2LAo+ICsgIGdydWJfdGVzdF9hc3Nl
-cnQgKGctPnRtX3dkYXkgPT0gdywgInRpbWUgJWxsZCBiYWQgd2VlayBkYXk6ICVkIHZzICVkIiwg
-KGxvbmcgbG9uZykgdiwKPiAgCQkgICAgZy0+dG1fd2RheSwgdyk7Cj4gKyAgZ3J1Yl90ZXN0X2Fz
-c2VydCAoYmFjayA9PSB2LCAidGltZSAlbGxkIGJhZCBiYWNrIHRyYW5zZm9ybTogJWxsZCIsIChs
-b25nIGxvbmcpIHYsCj4gKyAgICAgICAgICAgICAgICAgICAobG9uZyBsb25nKSBiYWNrKTsKPiAg
-fQo+Cj4gIHN0YXRpYyB2b2lkCj4gIGRhdGVfdGVzdF9pdGVyICh2b2lkKQo+ICB7Cj4gLSAgZ3J1
-Yl9pbnQzMl90IHRlc3RzW10gPSB7IC0xLCAwLCArMSwgLTIxMzMxNTYyNTUsIEdSVUJfSU5UMzJf
-TUlOLAo+ICsgIGdydWJfaW50MzJfdCB0ZXN0c1tdID0geyAtMSwgMCwgKzEsIDk3ODIyNDU1Miwg
-LTIxMzMxNTYyNTUsIC0yMTEwMDk0MzIxLCBHUlVCX0lOVDMyX01JTiwKPiAgCQkJICAgR1JVQl9J
-TlQzMl9NQVggfTsKCkkgdGhpbmsgInRlc3RzIiBhcnJheSB1cGRhdGUgYmVncyBmb3IgYSBjb21t
-ZW50IGhlcmUgYW5kIGEgYmx1cmIgaW4gdGhlCmNvbW1pdCBtZXNzYWdlLgoKPiArICAvKgo+ICsg
-ICAqIFRlc3Qgc2V2ZXJhbCBrbm93biBVTklYIHRpbWVzdGFtcHMgb3V0c2lkZSAzMi1iaXQgdGlt
-ZToKPiArICAgKiAgIDEuIDU3NzQ5NjUyMDA6ICAyMTUyLTEyLTMxIDIxOjAwOjAwICAtIExlYXAg
-eWVhcgo+ICsgICAqICAgMi4gNDEwODcwMDcyNTogIDIxMDAtMDMtMTQgMDk6NDU6MjUgIC0gTm90
-IGEgbGVhcCB5ZWFyCj4gKyAgICogICAzLiAtNTAyOTE3OTc5MjogMTgxMC0wOC0xOSAyMTozNjo0
-OCAgLSBOb3QgYSBsZWFwIHllYXIKPiArICAgKi8KPiArICBncnViX2ludDY0X3QgdGVzdHM2NFtd
-ID0geyAoZ3J1Yl9pbnQ2NF90KSA1Nzc0OTY1MjAwLAo+ICsgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgIChncnViX2ludDY0X3QpIDQxMDg3MDA3MjUsCj4gKyAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgKGdydWJfaW50NjRfdCkgLTUwMjkxNzk3OTIgfTsKPiAgICB1bnNpZ25lZCBpOwo+
-Cj4gICAgZm9yIChpID0gMDsgaSA8IEFSUkFZX1NJWkUgKHRlc3RzKTsgaSsrKQo+IEBAIC03MSw2
-ICs4NSwxOCBAQCBkYXRlX3Rlc3RfaXRlciAodm9pZCkKPiAgICAgICAgZGF0ZV90ZXN0ICh4KTsK
-PiAgICAgICAgZGF0ZV90ZXN0ICgteCk7Cj4gICAgICB9Cj4gKwo+ICsgIGlmIChzaXplb2YgKHRp
-bWVfdCkgPiA0KQo+ICsgICAgewo+ICsgICAgICBmb3IgKGkgPSAwOyBpIDwgQVJSQVlfU0laRSAo
-dGVzdHM2NCk7IGkrKykKPiArICAgICAgICBkYXRlX3Rlc3QgKHRlc3RzNjRbaV0pOwo+ICsgICAg
-ICBmb3IgKGkgPSAwOyBpIDwgMTAwMDAwMDA7IGkrKykKPiArICAgICAgICB7Cj4gKyAgICAgICAg
-ICAvKiBSYW5nZXMgZnJvbSAwMDY0IHRvIDY4NjkuICovCgpUaGlzICJSYW5nZXMiIGlzIHN0aWxs
-IG5vdCBleHBsYWluZWQuCgo+ICsgICAgICAgICAgZ3J1Yl9pbnQ2NF90IHggPSByYW5kICgpICsg
-KHJhbmQgKCkgJSAxMDAgLSAyOCkgKiAoZ3J1Yl91aW50NjRfdCkgR1JVQl9JTlQzMl9NQVg7CgpX
-aGVyZSAxMDAgYW5kIDI4IGNvbWUgZnJvbT8KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1k
-ZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWIt
-ZGV2ZWwK
+--===============4209367889758609628==
+Content-Type: multipart/alternative; boundary="0000000000007c81eb063d46523e"
+
+--0000000000007c81eb063d46523e
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+I will make the requested changes tonight in a v5.
+
+Just so I understand, is there some coding standard for preferring ternary
+operators and comparing bools to true?
+
+Thanks,
+Andrew
+
+On Tue, Aug 26, 2025 at 10:06=E2=80=AFAM Daniel Kiper <daniel.kiper@oracle.=
+com>
+wrote:
+
+> On Mon, Aug 25, 2025 at 10:17:37PM -0500, Andrew Hamilton wrote:
+> > Support dates outside of 1901..2038.
+> >
+> > Fixes: https://savannah.gnu.org/bugs/?63894
+> > Fixes: https://savannah.gnu.org/bugs/?66301
+> >
+> > Signed-off-by: Vladimir Serbinenko <phcoder@gmail.com>
+> > Signed-off-by: Andrew Hamilton <adhamilt@gmail.com>
+> > ---
+> >  grub-core/lib/datetime.c | 64 ++++++++++++++++++++++++++++++++--------
+> >  include/grub/datetime.h  | 27 ++++++++++++-----
+> >  2 files changed, 71 insertions(+), 20 deletions(-)
+> >
+> > diff --git a/grub-core/lib/datetime.c b/grub-core/lib/datetime.c
+> > index 8f0922fb0..a0f84d989 100644
+> > --- a/grub-core/lib/datetime.c
+> > +++ b/grub-core/lib/datetime.c
+> > @@ -64,7 +64,10 @@ grub_get_weekday_name (struct grub_datetime *datetim=
+e)
+> >  #define SECPERDAY (24*SECPERHOUR)
+> >  #define DAYSPERYEAR 365
+> >  #define DAYSPER4YEARS (4*DAYSPERYEAR+1)
+> > -
+> > +/* 24 leap years in 100 years */
+> > +#define DAYSPER100YEARS (100 * DAYSPERYEAR + 24)
+> > +/* 97 leap years in 400 years */
+> > +#define DAYSPER400YEARS (400 * DAYSPERYEAR + 97)
+> >
+> >  void
+> >  grub_unixtime2datetime (grub_int64_t nix, struct grub_datetime
+> *datetime)
+> > @@ -76,10 +79,12 @@ grub_unixtime2datetime (grub_int64_t nix, struct
+> grub_datetime *datetime)
+> >    /* Convenience: let's have 3 consecutive non-bissextile years
+> >       at the beginning of the counting date. So count from 1901. */
+> >    int days_epoch;
+> > -  /* Number of days since 1st Januar, 1901.  */
+> > +  /* Number of days since 1st January, 1 (proleptic). */
+> >    unsigned days;
+> >    /* Seconds into current day.  */
+> >    unsigned secs_in_day;
+> > +  /* Tracks whether this is a leap year. */
+> > +  bool is_bisextile;
+> >
+> >    /* Transform C divisions and modulos to mathematical ones */
+> >    if (nix < 0)
+> > @@ -92,27 +97,62 @@ grub_unixtime2datetime (grub_int64_t nix, struct
+> grub_datetime *datetime)
+> >      days_epoch =3D grub_divmod64 (nix, SECPERDAY, NULL);
+> >
+> >    secs_in_day =3D nix - days_epoch * SECPERDAY;
+> > -  days =3D days_epoch + 69 * DAYSPERYEAR + 17;
+> > +  /*
+> > +   * 1970 is Unix Epoch. Adjust to a year 1 epoch:
+> > +   *  Leap year logic:
+> > +   *   - Years evenly divisible by 400 are leap years
+> > +   *   - Otherwise, if divisible by 100 are not leap years
+> > +   *   - Otherwise, if divisible by 4 are leap years
+> > +   *  There are four 400-year periods (1600 years worth of days with
+> leap days)
+> > +   *  There are three 100-year periods worth of leap days (3*24)
+> > +   *  There are 369 years in addition to the four 400 year periods
+> > +   *  There are 17 leap days in 69 years (beyond the three 100 year
+> periods)
+> > +   */
+> > +  days =3D days_epoch + 369 * DAYSPERYEAR + 17 + 24 * 3 + 4 *
+> DAYSPER400YEARS;
+> > +
+> > +  datetime->year =3D 1 + 400 * (days / DAYSPER400YEARS);
+> > +  days %=3D DAYSPER400YEARS;
+> >
+> > -  datetime->year =3D 1901 + 4 * (days / DAYSPER4YEARS);
+> > +  /*
+> > +   * On 31st December of bissextile (leap) years 365 days from the
+> beginning
+> > +   * of the year elapsed but year isn't finished yet - every 400 years
+> > +   * 396 is 4 years less than 400 year leap cycle
+> > +   * 96 is 1 day less than number of leap days in 400 years
+> > +   */
+> > +  if (days / DAYSPER100YEARS =3D=3D 4)
+> > +    {
+> > +      datetime->year +=3D 396;
+> > +      days -=3D 396 * DAYSPERYEAR + 96;
+> > +    }
+> > +  else
+> > +    {
+> > +      datetime->year +=3D 100 * (days / DAYSPER100YEARS);
+> > +      days %=3D DAYSPER100YEARS;
+> > +    }
+> > +
+> > +  datetime->year +=3D 4 * (days / DAYSPER4YEARS);
+> >    days %=3D DAYSPER4YEARS;
+> > -  /* On 31st December of bissextile years 365 days from the beginning
+> > -     of the year elapsed but year isn't finished yet */
+> > +  /*
+> > +   * On 31st December of bissextile (leap) years 365 days from the
+> beginning
+> > +   * of the year elapsed but year isn't finished yet - every 4 years
+> > +   */
+> >    if (days / DAYSPERYEAR =3D=3D 4)
+> >      {
+> >        datetime->year +=3D 3;
+> > -      days -=3D 3*DAYSPERYEAR;
+> > +      days -=3D 3 * DAYSPERYEAR;
+> >      }
+> >    else
+> >      {
+> >        datetime->year +=3D days / DAYSPERYEAR;
+> >        days %=3D DAYSPERYEAR;
+> >      }
+> > -  for (i =3D 0; i < 12
+> > -      && days >=3D (i=3D=3D1 && datetime->year % 4 =3D=3D 0
+> > -                   ? 29 : months[i]); i++)
+> > -    days -=3D (i=3D=3D1 && datetime->year % 4 =3D=3D 0
+> > -                         ? 29 : months[i]);
+> > +
+> > +  is_bisextile =3D datetime->year % 4 =3D=3D 0
+> > +                 && (datetime->year % 100 !=3D 0 || datetime->year % 4=
+00
+> =3D=3D 0);
+>
+> Even if it works it is not fully correct...
+>
+> is_bisextile =3D (datetime->year % 4 =3D=3D 0 &&
+>                 (datetime->year % 100 !=3D 0 || datetime->year % 400 =3D=
+=3D 0))
+> ? true : false;
+>
+> > +  for (i =3D 0;
+> > +       i < 12 && days >=3D ((i =3D=3D 1 && is_bisextile =3D=3D true) ?=
+ 29 :
+> months[i]);
+> > +       i++)
+> > +    days -=3D ((i =3D=3D 1 && is_bisextile =3D=3D true) ? 29 : months[=
+i]);
+> >    datetime->month =3D i + 1;
+> >    datetime->day =3D 1 + days;
+> >    datetime->hour =3D (secs_in_day / SECPERHOUR);
+> > diff --git a/include/grub/datetime.h b/include/grub/datetime.h
+> > index bcec636f0..ff847e847 100644
+> > --- a/include/grub/datetime.h
+> > +++ b/include/grub/datetime.h
+> > @@ -54,8 +54,9 @@ void grub_unixtime2datetime (grub_int64_t nix,
+> >  static inline int
+> >  grub_datetime2unixtime (const struct grub_datetime *datetime,
+> grub_int64_t *nix)
+> >  {
+> > -  grub_int32_t ret;
+> > +  grub_int64_t ret;
+> >    int y4, ay;
+> > +  bool is_bisextile;
+> >    const grub_uint16_t monthssum[12]
+> >      =3D { 0,
+> >       31,
+> > @@ -75,15 +76,11 @@ grub_datetime2unixtime (const struct grub_datetime
+> *datetime, grub_int64_t *nix)
+> >    const int SECPERHOUR =3D 60 * SECPERMIN;
+> >    const int SECPERDAY =3D 24 * SECPERHOUR;
+> >    const int SECPERYEAR =3D 365 * SECPERDAY;
+> > -  const int SECPER4YEARS =3D 4 * SECPERYEAR + SECPERDAY;
+> > +  const grub_int64_t SECPER4YEARS =3D 4 * SECPERYEAR + SECPERDAY;
+> >
+> > -  if (datetime->year > 2038 || datetime->year < 1901)
+> > -    return 0;
+> >    if (datetime->month > 12 || datetime->month < 1)
+> >      return 0;
+> >
+> > -  /* In the period of validity of unixtime all years divisible by 4
+> > -     are bissextile*/
+> >    /* Convenience: let's have 3 consecutive non-bissextile years
+> >       at the beginning of the epoch. So count from 1973 instead of 1970
+> */
+> >    ret =3D 3 * SECPERYEAR + SECPERDAY;
+> > @@ -94,13 +91,27 @@ grub_datetime2unixtime (const struct grub_datetime
+> *datetime, grub_int64_t *nix)
+> >    ret +=3D y4 * SECPER4YEARS;
+> >    ret +=3D ay * SECPERYEAR;
+> >
+> > +  /*
+> > +   * Correct above calculation (which assumes every 4 years is a leap
+> year)
+> > +   * to remove those "false leap years" that are divisible by 100 but
+> not 400.
+> > +   * Since this logic starts with seconds since 1973, 15 is used
+> because:
+> > +   *  - (1973 - 1) / 100 =3D 19 (floor due to integer math)
+> > +   *  - (1973 - 1) / 400 =3D 4 (floor due to integer math)
+> > +   *  - 19 - 4 - 15 =3D 0 (we want to start with no "false leap years"=
+ at
+> time
+> > +   *     zero of 1973)
+> > +   */
+> > +  ret -=3D ((datetime->year - 1) / 100 - (datetime->year - 1) / 400 - =
+15)
+> > +         * SECPERDAY;
+> > +
+> >    ret +=3D monthssum[datetime->month - 1] * SECPERDAY;
+> > -  if (ay =3D=3D 3 && datetime->month >=3D 3)
+> > +  is_bisextile =3D ay =3D=3D 3
+> > +                 && (datetime->year % 100 !=3D 0 || datetime->year % 4=
+00
+> =3D=3D 0);
+>
+> Again...
+>
+> is_bisextile =3D (ay =3D=3D 3 && (datetime->year % 100 !=3D 0 || datetime=
+->year %
+> 400 =3D=3D 0)) ? true : false;
+>
+> > +  if (is_bisextile && datetime->month >=3D 3)
+>
+> is_bisextile =3D=3D true && ...
+>
+> >      ret +=3D SECPERDAY;
+> >
+> >    ret +=3D (datetime->day - 1) * SECPERDAY;
+> >    if ((datetime->day > months[datetime->month - 1]
+> > -       && (!ay || datetime->month !=3D 2 || datetime->day !=3D 29))
+> > +       && !(is_bisextile && datetime->month =3D=3D 2 && datetime->day =
+=3D=3D
+> 29))
+>
+> is_bisextile =3D=3D true && ...
+>
+> ... and I would drop "is_" from variable name...
+>
+> Daniel
+>
+
+--0000000000007c81eb063d46523e
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">I will make the requested changes tonight in a v5.</div><=
+div dir=3D"auto"><br></div><div dir=3D"auto">Just so I understand, is there=
+ some coding standard for preferring ternary operators and comparing bools =
+to true?</div><div dir=3D"auto"><br></div><div dir=3D"auto">Thanks,</div><d=
+iv dir=3D"auto">Andrew</div><div><br><div class=3D"gmail_quote gmail_quote_=
+container"><div dir=3D"ltr" class=3D"gmail_attr">On Tue, Aug 26, 2025 at 10=
+:06=E2=80=AFAM Daniel Kiper &lt;<a href=3D"mailto:daniel.kiper@oracle.com">=
+daniel.kiper@oracle.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_=
+quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1=
+ex">On Mon, Aug 25, 2025 at 10:17:37PM -0500, Andrew Hamilton wrote:<br>
+&gt; Support dates outside of 1901..2038.<br>
+&gt;<br>
+&gt; Fixes: <a href=3D"https://savannah.gnu.org/bugs/?63894" rel=3D"norefer=
+rer" target=3D"_blank">https://savannah.gnu.org/bugs/?63894</a><br>
+&gt; Fixes: <a href=3D"https://savannah.gnu.org/bugs/?66301" rel=3D"norefer=
+rer" target=3D"_blank">https://savannah.gnu.org/bugs/?66301</a><br>
+&gt;<br>
+&gt; Signed-off-by: Vladimir Serbinenko &lt;<a href=3D"mailto:phcoder@gmail=
+.com" target=3D"_blank">phcoder@gmail.com</a>&gt;<br>
+&gt; Signed-off-by: Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmail.co=
+m" target=3D"_blank">adhamilt@gmail.com</a>&gt;<br>
+&gt; ---<br>
+&gt;=C2=A0 grub-core/lib/datetime.c | 64 ++++++++++++++++++++++++++++++++--=
+------<br>
+&gt;=C2=A0 include/grub/datetime.h=C2=A0 | 27 ++++++++++++-----<br>
+&gt;=C2=A0 2 files changed, 71 insertions(+), 20 deletions(-)<br>
+&gt;<br>
+&gt; diff --git a/grub-core/lib/datetime.c b/grub-core/lib/datetime.c<br>
+&gt; index 8f0922fb0..a0f84d989 100644<br>
+&gt; --- a/grub-core/lib/datetime.c<br>
+&gt; +++ b/grub-core/lib/datetime.c<br>
+&gt; @@ -64,7 +64,10 @@ grub_get_weekday_name (struct grub_datetime *dateti=
+me)<br>
+&gt;=C2=A0 #define SECPERDAY (24*SECPERHOUR)<br>
+&gt;=C2=A0 #define DAYSPERYEAR 365<br>
+&gt;=C2=A0 #define DAYSPER4YEARS (4*DAYSPERYEAR+1)<br>
+&gt; -<br>
+&gt; +/* 24 leap years in 100 years */<br>
+&gt; +#define DAYSPER100YEARS (100 * DAYSPERYEAR + 24)<br>
+&gt; +/* 97 leap years in 400 years */<br>
+&gt; +#define DAYSPER400YEARS (400 * DAYSPERYEAR + 97)<br>
+&gt;<br>
+&gt;=C2=A0 void<br>
+&gt;=C2=A0 grub_unixtime2datetime (grub_int64_t nix, struct grub_datetime *=
+datetime)<br>
+&gt; @@ -76,10 +79,12 @@ grub_unixtime2datetime (grub_int64_t nix, struct g=
+rub_datetime *datetime)<br>
+&gt;=C2=A0 =C2=A0 /* Convenience: let&#39;s have 3 consecutive non-bissexti=
+le years<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0at the beginning of the counting date. So co=
+unt from 1901. */<br>
+&gt;=C2=A0 =C2=A0 int days_epoch;<br>
+&gt; -=C2=A0 /* Number of days since 1st Januar, 1901.=C2=A0 */<br>
+&gt; +=C2=A0 /* Number of days since 1st January, 1 (proleptic). */<br>
+&gt;=C2=A0 =C2=A0 unsigned days;<br>
+&gt;=C2=A0 =C2=A0 /* Seconds into current day.=C2=A0 */<br>
+&gt;=C2=A0 =C2=A0 unsigned secs_in_day;<br>
+&gt; +=C2=A0 /* Tracks whether this is a leap year. */<br>
+&gt; +=C2=A0 bool is_bisextile;<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 /* Transform C divisions and modulos to mathematical ones=
+ */<br>
+&gt;=C2=A0 =C2=A0 if (nix &lt; 0)<br>
+&gt; @@ -92,27 +97,62 @@ grub_unixtime2datetime (grub_int64_t nix, struct g=
+rub_datetime *datetime)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 days_epoch =3D grub_divmod64 (nix, SECPERDAY, NULL=
+);<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 secs_in_day =3D nix - days_epoch * SECPERDAY;<br>
+&gt; -=C2=A0 days =3D days_epoch + 69 * DAYSPERYEAR + 17;<br>
+&gt; +=C2=A0 /*<br>
+&gt; +=C2=A0 =C2=A0* 1970 is Unix Epoch. Adjust to a year 1 epoch:<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 Leap year logic:<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A0- Years evenly divisible by 400 are leap y=
+ears<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A0- Otherwise, if divisible by 100 are not l=
+eap years<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A0- Otherwise, if divisible by 4 are leap ye=
+ars<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 There are four 400-year periods (1600 years wort=
+h of days with leap days)<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 There are three 100-year periods worth of leap d=
+ays (3*24)<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 There are 369 years in addition to the four 400 =
+year periods<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 There are 17 leap days in 69 years (beyond the t=
+hree 100 year periods)<br>
+&gt; +=C2=A0 =C2=A0*/<br>
+&gt; +=C2=A0 days =3D days_epoch + 369 * DAYSPERYEAR + 17 + 24 * 3 + 4 * DA=
+YSPER400YEARS;<br>
+&gt; +<br>
+&gt; +=C2=A0 datetime-&gt;year =3D 1 + 400 * (days / DAYSPER400YEARS);<br>
+&gt; +=C2=A0 days %=3D DAYSPER400YEARS;<br>
+&gt;<br>
+&gt; -=C2=A0 datetime-&gt;year =3D 1901 + 4 * (days / DAYSPER4YEARS);<br>
+&gt; +=C2=A0 /*<br>
+&gt; +=C2=A0 =C2=A0* On 31st December of bissextile (leap) years 365 days f=
+rom the beginning<br>
+&gt; +=C2=A0 =C2=A0* of the year elapsed but year isn&#39;t finished yet - =
+every 400 years<br>
+&gt; +=C2=A0 =C2=A0* 396 is 4 years less than 400 year leap cycle<br>
+&gt; +=C2=A0 =C2=A0* 96 is 1 day less than number of leap days in 400 years=
+<br>
+&gt; +=C2=A0 =C2=A0*/<br>
+&gt; +=C2=A0 if (days / DAYSPER100YEARS =3D=3D 4)<br>
+&gt; +=C2=A0 =C2=A0 {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 datetime-&gt;year +=3D 396;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 days -=3D 396 * DAYSPERYEAR + 96;<br>
+&gt; +=C2=A0 =C2=A0 }<br>
+&gt; +=C2=A0 else<br>
+&gt; +=C2=A0 =C2=A0 {<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 datetime-&gt;year +=3D 100 * (days / DAYSPER100Y=
+EARS);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 days %=3D DAYSPER100YEARS;<br>
+&gt; +=C2=A0 =C2=A0 }<br>
+&gt; +<br>
+&gt; +=C2=A0 datetime-&gt;year +=3D 4 * (days / DAYSPER4YEARS);<br>
+&gt;=C2=A0 =C2=A0 days %=3D DAYSPER4YEARS;<br>
+&gt; -=C2=A0 /* On 31st December of bissextile years 365 days from the begi=
+nning<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0of the year elapsed but year isn&#39;t finished y=
+et */<br>
+&gt; +=C2=A0 /*<br>
+&gt; +=C2=A0 =C2=A0* On 31st December of bissextile (leap) years 365 days f=
+rom the beginning<br>
+&gt; +=C2=A0 =C2=A0* of the year elapsed but year isn&#39;t finished yet - =
+every 4 years<br>
+&gt; +=C2=A0 =C2=A0*/<br>
+&gt;=C2=A0 =C2=A0 if (days / DAYSPERYEAR =3D=3D 4)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 {<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 datetime-&gt;year +=3D 3;<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 days -=3D 3*DAYSPERYEAR;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 days -=3D 3 * DAYSPERYEAR;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 }<br>
+&gt;=C2=A0 =C2=A0 else<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 {<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 datetime-&gt;year +=3D days / DAYSPERYEAR;<=
+br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 days %=3D DAYSPERYEAR;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 }<br>
+&gt; -=C2=A0 for (i =3D 0; i &lt; 12<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 &amp;&amp; days &gt;=3D (i=3D=3D1 &amp;&amp; dat=
+etime-&gt;year % 4 =3D=3D 0<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+? 29 : months[i]); i++)<br>
+&gt; -=C2=A0 =C2=A0 days -=3D (i=3D=3D1 &amp;&amp; datetime-&gt;year % 4 =
+=3D=3D 0<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0? 29 : months[i]);<br>
+&gt; +<br>
+&gt; +=C2=A0 is_bisextile =3D datetime-&gt;year % 4 =3D=3D 0<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;&a=
+mp; (datetime-&gt;year % 100 !=3D 0 || datetime-&gt;year % 400 =3D=3D 0);<b=
+r>
+<br>
+Even if it works it is not fully correct...<br>
+<br>
+is_bisextile =3D (datetime-&gt;year % 4 =3D=3D 0 &amp;&amp;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (datetime-&gt;year =
+% 100 !=3D 0 || datetime-&gt;year % 400 =3D=3D 0)) ? true : false;<br>
+<br>
+&gt; +=C2=A0 for (i =3D 0;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0i &lt; 12 &amp;&amp; days &gt;=3D ((i =3D=
+=3D 1 &amp;&amp; is_bisextile =3D=3D true) ? 29 : months[i]);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0i++)<br>
+&gt; +=C2=A0 =C2=A0 days -=3D ((i =3D=3D 1 &amp;&amp; is_bisextile =3D=3D t=
+rue) ? 29 : months[i]);<br>
+&gt;=C2=A0 =C2=A0 datetime-&gt;month =3D i + 1;<br>
+&gt;=C2=A0 =C2=A0 datetime-&gt;day =3D 1 + days;<br>
+&gt;=C2=A0 =C2=A0 datetime-&gt;hour =3D (secs_in_day / SECPERHOUR);<br>
+&gt; diff --git a/include/grub/datetime.h b/include/grub/datetime.h<br>
+&gt; index bcec636f0..ff847e847 100644<br>
+&gt; --- a/include/grub/datetime.h<br>
+&gt; +++ b/include/grub/datetime.h<br>
+&gt; @@ -54,8 +54,9 @@ void grub_unixtime2datetime (grub_int64_t nix,<br>
+&gt;=C2=A0 static inline int<br>
+&gt;=C2=A0 grub_datetime2unixtime (const struct grub_datetime *datetime, gr=
+ub_int64_t *nix)<br>
+&gt;=C2=A0 {<br>
+&gt; -=C2=A0 grub_int32_t ret;<br>
+&gt; +=C2=A0 grub_int64_t ret;<br>
+&gt;=C2=A0 =C2=A0 int y4, ay;<br>
+&gt; +=C2=A0 bool is_bisextile;<br>
+&gt;=C2=A0 =C2=A0 const grub_uint16_t monthssum[12]<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =3D { 0,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A031,<br>
+&gt; @@ -75,15 +76,11 @@ grub_datetime2unixtime (const struct grub_datetime=
+ *datetime, grub_int64_t *nix)<br>
+&gt;=C2=A0 =C2=A0 const int SECPERHOUR =3D 60 * SECPERMIN;<br>
+&gt;=C2=A0 =C2=A0 const int SECPERDAY =3D 24 * SECPERHOUR;<br>
+&gt;=C2=A0 =C2=A0 const int SECPERYEAR =3D 365 * SECPERDAY;<br>
+&gt; -=C2=A0 const int SECPER4YEARS =3D 4 * SECPERYEAR + SECPERDAY;<br>
+&gt; +=C2=A0 const grub_int64_t SECPER4YEARS =3D 4 * SECPERYEAR + SECPERDAY=
+;<br>
+&gt;<br>
+&gt; -=C2=A0 if (datetime-&gt;year &gt; 2038 || datetime-&gt;year &lt; 1901=
+)<br>
+&gt; -=C2=A0 =C2=A0 return 0;<br>
+&gt;=C2=A0 =C2=A0 if (datetime-&gt;month &gt; 12 || datetime-&gt;month &lt;=
+ 1)<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 return 0;<br>
+&gt;<br>
+&gt; -=C2=A0 /* In the period of validity of unixtime all years divisible b=
+y 4<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0are bissextile*/<br>
+&gt;=C2=A0 =C2=A0 /* Convenience: let&#39;s have 3 consecutive non-bissexti=
+le years<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0at the beginning of the epoch. So count from=
+ 1973 instead of 1970 */<br>
+&gt;=C2=A0 =C2=A0 ret =3D 3 * SECPERYEAR + SECPERDAY;<br>
+&gt; @@ -94,13 +91,27 @@ grub_datetime2unixtime (const struct grub_datetime=
+ *datetime, grub_int64_t *nix)<br>
+&gt;=C2=A0 =C2=A0 ret +=3D y4 * SECPER4YEARS;<br>
+&gt;=C2=A0 =C2=A0 ret +=3D ay * SECPERYEAR;<br>
+&gt;<br>
+&gt; +=C2=A0 /*<br>
+&gt; +=C2=A0 =C2=A0* Correct above calculation (which assumes every 4 years=
+ is a leap year)<br>
+&gt; +=C2=A0 =C2=A0* to remove those &quot;false leap years&quot; that are =
+divisible by 100 but not 400.<br>
+&gt; +=C2=A0 =C2=A0* Since this logic starts with seconds since 1973, 15 is=
+ used because:<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 - (1973 - 1) / 100 =3D 19 (floor due to integer =
+math)<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 - (1973 - 1) / 400 =3D 4 (floor due to integer m=
+ath)<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 - 19 - 4 - 15 =3D 0 (we want to start with no &q=
+uot;false leap years&quot; at time<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A0 =C2=A0zero of 1973)<br>
+&gt; +=C2=A0 =C2=A0*/<br>
+&gt; +=C2=A0 ret -=3D ((datetime-&gt;year - 1) / 100 - (datetime-&gt;year -=
+ 1) / 400 - 15)<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* SECPERDAY;<br>
+&gt; +<br>
+&gt;=C2=A0 =C2=A0 ret +=3D monthssum[datetime-&gt;month - 1] * SECPERDAY;<b=
+r>
+&gt; -=C2=A0 if (ay =3D=3D 3 &amp;&amp; datetime-&gt;month &gt;=3D 3)<br>
+&gt; +=C2=A0 is_bisextile =3D ay =3D=3D 3<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;&a=
+mp; (datetime-&gt;year % 100 !=3D 0 || datetime-&gt;year % 400 =3D=3D 0);<b=
+r>
+<br>
+Again...<br>
+<br>
+is_bisextile =3D (ay =3D=3D 3 &amp;&amp; (datetime-&gt;year % 100 !=3D 0 ||=
+ datetime-&gt;year % 400 =3D=3D 0)) ? true : false;<br>
+<br>
+&gt; +=C2=A0 if (is_bisextile &amp;&amp; datetime-&gt;month &gt;=3D 3)<br>
+<br>
+is_bisextile =3D=3D true &amp;&amp; ...<br>
+<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 ret +=3D SECPERDAY;<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 ret +=3D (datetime-&gt;day - 1) * SECPERDAY;<br>
+&gt;=C2=A0 =C2=A0 if ((datetime-&gt;day &gt; months[datetime-&gt;month - 1]=
+<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;&amp; (!ay || datetime-&gt;month !=3D=
+ 2 || datetime-&gt;day !=3D 29))<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;&amp; !(is_bisextile &amp;&amp; datet=
+ime-&gt;month =3D=3D 2 &amp;&amp; datetime-&gt;day =3D=3D 29))<br>
+<br>
+is_bisextile =3D=3D true &amp;&amp; ...<br>
+<br>
+... and I would drop &quot;is_&quot; from variable name...<br>
+<br>
+Daniel<br>
+</blockquote></div></div>
+
+--0000000000007c81eb063d46523e--
+
+
+--===============4209367889758609628==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============4209367889758609628==--
+
