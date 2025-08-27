@@ -4,82 +4,53 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 5081ECA0FED
-	for <grub-devel@archiver.kernel.org>; Wed, 27 Aug 2025 14:25:40 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id D0C9ACA0FED
+	for <grub-devel@archiver.kernel.org>; Wed, 27 Aug 2025 15:20:25 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1urH4y-00053C-Df; Wed, 27 Aug 2025 10:24:48 -0400
+	id 1urHqs-0005lj-IL; Wed, 27 Aug 2025 11:14:19 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1urH4w-00051T-0q
- for grub-devel@gnu.org; Wed, 27 Aug 2025 10:24:46 -0400
-Received: from mail-ej1-x631.google.com ([2a00:1450:4864:20::631])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1urH4r-0006fO-TI
- for grub-devel@gnu.org; Wed, 27 Aug 2025 10:24:45 -0400
-Received: by mail-ej1-x631.google.com with SMTP id
- a640c23a62f3a-afcb7ae6ed0so917379566b.3
- for <grub-devel@gnu.org>; Wed, 27 Aug 2025 07:24:41 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1756304679; x=1756909479; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=tgwcbmiKkHMLSPRlOwmKspfu+HppZue5LHQASzA2U04=;
- b=gFtl1X7XgH+E8kciNwq5JCcGxN1e5l7+TrXBPEPL8cN2YZu1OzVBi61YAzMp6320tD
- cN/pG4HrCY0umLTs4eT1lYnEsQ1Bsf6LE3lc4gPNkZfrhnjnmALavpcFWViTPSQbEY8F
- 6uvc0l6H6xsfRsE+owSQiJNL2b4dWjVCUkfAb8deb5515odiGaOGllsNqWG9O3iG+UUj
- P58tlQoUUrjlSNmi7drVnGRs26TZr5w0LxuEex6O5rIhIFyvSeiuU4TlyfO83ykvMQUM
- 0pQzwwRiJz8DoN/ayLTqOWMqks2/sacHRXUKZj2p8xb7OA4hRkhj4/pCw/qJY8jW6inm
- 9VCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1756304679; x=1756909479;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=tgwcbmiKkHMLSPRlOwmKspfu+HppZue5LHQASzA2U04=;
- b=Manl5UlZ5TK9vXnjfuqPtVsOLfRiUtKzNYrqZPSdDBdgdiQjVUHGJzTiBPiZsgaBXB
- BmyCDpwkWxGVM3agxdEnDQ+4cWw+xWhqwBFLgWklH97dt76kzKpXauLHdDSS63VfeJpC
- 8L72mtwOeywCaZVPlpmKY9ETXeQNcUchfy7O/4+jWr0gWSsc52mgQp+0tXGR4eKQqZ1/
- DmgnhSKdv4F0aQpi2F0ibW1ufLQjUJgYKuPAneIPBXXz/U6v5y4EgpIN6KVUvJEy3LjL
- dXv6ALTRE1JN2K6FcaR966Y1yBVJ/JKIpaEfcBz6Bqfr4jfWmrxHvYBk0Tnd9YKm/r5y
- yciw==
-X-Gm-Message-State: AOJu0YziIdH6GMlIiCVkcI1rxk5F9OUnJ+NakcgjCA2Mb/EWo7UMC4Bo
- XSjNE9sea3LYAPqIZq0fDt9+1ZU4LO3ZC2jcEgcqTfB72HJxSWcNGE7/anJoyEQXIBjDDOg3PL1
- 5ZBeWC4UgFtwIH/DXFRagf83Cs785y3V8w5T4
-X-Gm-Gg: ASbGncujnO8GehpSSomLPFLqgZRtKefxLq2X9k5PehIKSAdgMBQ11qdfSGl2oBLQ5GL
- wF2iLFMmw8MhWS3QQ6KA9Rb36wj8i5bDotQyUfYAz9Q00MHwPOMAp9XCBfojYebbd1cCE70/94y
- E45NRgc9GFqsAoLwFhvsjXE6ko1GXcI110bI8ys7k5Pd3oxtjVkVKG7SpVDpZRXWWVH8D1pADJl
- 6ixy2I=
-X-Google-Smtp-Source: AGHT+IEpfG6anuAhXM/F4hG+b7XjV9nV5btGB+e+BglZJX5sGQ1d1vaeFXbgCqdfndbqsoxRUnyXEqC/Ge7m/E1B6WA=
-X-Received: by 2002:a17:906:e0c9:b0:afe:8d39:41e4 with SMTP id
- a640c23a62f3a-afe8d3945d2mr674541966b.21.1756304679262; Wed, 27 Aug 2025
- 07:24:39 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1urHqj-0005Ls-4k
+ for grub-devel@gnu.org; Wed, 27 Aug 2025 11:14:10 -0400
+Received: from dibed.net-space.pl ([84.10.22.86])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1urHqc-0006rg-F4
+ for grub-devel@gnu.org; Wed, 27 Aug 2025 11:14:08 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:55270 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S175893AblH0PN5 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 27 Aug 2025 17:13:57 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 27 Aug 2025 17:13:56 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+Cc: grub-devel@gnu.org, dja@axtens.net, jan.setjeeilers@oracle.com,
+ julian.klode@canonical.com, mate.kukri@canonical.com,
+ pjones@redhat.com, msuchanek@suse.com, mlewando@redhat.com,
+ stefanb@linux.ibm.com, avnish@linux.ibm.com, nayna@linux.ibm.com,
+ ssrish@linux.ibm.com, sridharm@linux.ibm.com
+Subject: Re: [PATCH v9 10/21] appended signatures: Support verifying appended
+ signatures
+Message-ID: <20250827151356.fnxiby74yyq6pner@tomti.i.net-space.pl>
+References: <20250825110843.82675-1-sudhakar@linux.ibm.com>
+ <20250825110843.82675-11-sudhakar@linux.ibm.com>
 MIME-Version: 1.0
-References: <20250827021110.39065-1-adhamilt@gmail.com>
- <20250827021110.39065-3-adhamilt@gmail.com>
- <aK8NabDnZjqX4KRg@tomti.i.net-space.pl>
-In-Reply-To: <aK8NabDnZjqX4KRg@tomti.i.net-space.pl>
-From: Andrew Hamilton <adhamilt@gmail.com>
-Date: Wed, 27 Aug 2025 09:24:26 -0500
-X-Gm-Features: Ac12FXzaC5--oBQ7HIETcozYgpLd5TjZIbPbtMNZ5ttYEqoySQUZVwsyIRH1iZc
-Message-ID: <CA+04=Da4tPwk2MwdKzd+PYycA4V_rOYh9p7eowC4w8=9pb3Zgw@mail.gmail.com>
-Subject: Re: [PATCH v5 2/2] date_unit_test: test dates outside of 32-bit unix
- range
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org, masayuki.moriyama@miraclelinux.com, 
- andrea.biardi@viavisolutions.com, phcoder@gmail.com
-Received-SPF: pass client-ip=2a00:1450:4864:20::631;
- envelope-from=adhamilt@gmail.com; helo=mail-ej1-x631.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Disposition: inline
+In-Reply-To: <20250825110843.82675-11-sudhakar@linux.ibm.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
+ RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -93,309 +64,125 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============8985516701978357881=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============8985516701978357881==
-Content-Type: multipart/alternative; boundary="000000000000865f29063d598c38"
-
---000000000000865f29063d598c38
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Will do, I=E2=80=99ll send out a v6 this evening, thank you!
-
-Andrew
-
-
-On Wed, Aug 27, 2025 at 8:51=E2=80=AFAM Daniel Kiper <daniel.kiper@oracle.c=
-om>
-wrote:
-
-> On Tue, Aug 26, 2025 at 09:11:10PM -0500, Andrew Hamilton wrote:
-> > Add tests outside the date range possible with 32-bit time
-> > calculation. Also add a few more nominal date/time test values
-> > to the 32-bit "tests" array. Add min / max tests for years 0001
-> > and 9999.
-> >
-> > Signed-off-by: Vladimir Serbinenko <phcoder@gmail.com>
-> > Signed-off-by: Andrew Hamilton <adhamilt@gmail.com>
-> > ---
-> >  tests/date_unit_test.c | 75 +++++++++++++++++++++++++++++++++++++-----
-> >  1 file changed, 66 insertions(+), 9 deletions(-)
-> >
-> > diff --git a/tests/date_unit_test.c b/tests/date_unit_test.c
-> > index 99774f199..d3bf5a712 100644
-> > --- a/tests/date_unit_test.c
-> > +++ b/tests/date_unit_test.c
-> > @@ -25,12 +25,13 @@
-> >  #include <grub/test.h>
-> >
-> >  static void
-> > -date_test (grub_int32_t v)
-> > +date_test (grub_int64_t v)
-> >  {
-> >    struct grub_datetime dt;
-> >    time_t t =3D v;
-> >    struct tm *g;
-> >    int w;
-> > +  grub_int64_t back =3D 0;
-> >
-> >    g =3D gmtime (&t);
-> >
-> > @@ -38,28 +39,56 @@ date_test (grub_int32_t v)
-> >
-> >    w =3D grub_get_weekday (&dt);
-> >
-> > -  grub_test_assert (g->tm_sec =3D=3D dt.second, "time %d bad second: %=
-d vs
-> %d", v,
-> > +  grub_datetime2unixtime (&dt, &back);
-> > +
-> > +  grub_test_assert (g->tm_sec =3D=3D dt.second, "time %lld bad second:=
- %d
-> vs %d", (long long) v,
-> >                   g->tm_sec, dt.second);
-> > -  grub_test_assert (g->tm_min =3D=3D dt.minute, "time %d bad minute: %=
-d vs
-> %d", v,
-> > +  grub_test_assert (g->tm_min =3D=3D dt.minute, "time %lld bad minute:=
- %d
-> vs %d", (long long) v,
-> >                   g->tm_min, dt.minute);
-> > -  grub_test_assert (g->tm_hour =3D=3D dt.hour, "time %d bad hour: %d v=
-s
-> %d", v,
-> > +  grub_test_assert (g->tm_hour =3D=3D dt.hour, "time %lld bad hour: %d=
- vs
-> %d", (long long) v,
-> >                   g->tm_hour, dt.hour);
-> > -  grub_test_assert (g->tm_mday =3D=3D dt.day, "time %d bad day: %d vs =
-%d",
-> v,
-> > +  grub_test_assert (g->tm_mday =3D=3D dt.day, "time %lld bad day: %d v=
-s
-> %d", (long long) v,
-> >                   g->tm_mday, dt.day);
-> > -  grub_test_assert (g->tm_mon + 1 =3D=3D dt.month, "time %d bad month:=
- %d
-> vs %d", v,
-> > +  grub_test_assert (g->tm_mon + 1 =3D=3D dt.month, "time %lld bad mont=
-h: %d
-> vs %d",(long long) v,
-> >                   g->tm_mon + 1, dt.month);
-> >    grub_test_assert (g->tm_year + 1900 =3D=3D dt.year,
-> > -                 "time %d bad year: %d vs %d", v,
-> > +                   "time %lld bad year: %d vs %d", (long long) v,
-> >                   g->tm_year + 1900, dt.year);
-> > -  grub_test_assert (g->tm_wday =3D=3D w, "time %d bad week day: %d vs =
-%d",
-> v,
-> > +  grub_test_assert (g->tm_wday =3D=3D w, "time %lld bad week day: %d v=
-s
-> %d", (long long) v,
-> >                   g->tm_wday, w);
-> > +  grub_test_assert (back =3D=3D v, "time %lld bad back transform: %lld=
-",
-> (long long) v,
-> > +                   (long long) back);
-> >  }
-> >
-> >  static void
-> >  date_test_iter (void)
-> >  {
-> > -  grub_int32_t tests[] =3D { -1, 0, +1, -2133156255, GRUB_INT32_MIN,
-> > +  /*
-> > +   * Test several interesting UNIX timestamps in 32-bit time:
-> > +   *   1.             -1: 1969-12-31 23:59:59 - Just before EPOCH
-> > +   *   2.              0: 1970-01-01 00:00:00 - EPOCH
-> > +   *   3.             +1: 1970-01-01 00:00:01 - Just after EPOCH
-> > +   *   4.      978224552: 2000-12-31 01:02:32 - Leap year, prior to Fe=
-b
->
-> s/prior/after/?
->
-> > +   *   5.    -2133156255: 1902-05-28 16:35:45 - Nominal value
-> > +   *   6.    -2110094321: 1903-02-19 14:41:19 - Nominal value
-> > +   *   7. GRUB_INT32_MIN: 1901-12-13 20:45:52 - 32-bit Min value
-> > +   *   8. GRUB_INT32_MAX: 2038-01-19 03:14:07 - 32-bit Max value
-> > +   */
-> > +  grub_int32_t tests[] =3D { -1, 0, +1, 978224552, -2133156255,
-> -2110094321, GRUB_INT32_MIN,
-> >                          GRUB_INT32_MAX };
->
-> Otherwise LGTM...
->
-> When you fix the issue above you can add my RB...
->
-> Daniel
->
-
---000000000000865f29063d598c38
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div><div><div dir=3D"auto" style=3D"color:rgb(0,0,0);font-family:&#39;-app=
-le-system&#39;,sans-serif;font-size:16px;font-style:normal;font-weight:400;=
-letter-spacing:normal;text-indent:0px;text-transform:none;white-space:norma=
-l;word-spacing:0px;text-decoration:none">Will do, I=E2=80=99ll send out a v=
-6 this evening, thank you!</div><div dir=3D"auto" style=3D"color:rgb(0,0,0)=
-;font-family:&#39;-apple-system&#39;,sans-serif;font-size:16px;font-style:n=
-ormal;font-weight:400;letter-spacing:normal;text-indent:0px;text-transform:=
-none;white-space:normal;word-spacing:0px;text-decoration:none"><br></div><d=
-iv dir=3D"auto" style=3D"color:rgb(0,0,0);font-family:&#39;-apple-system&#3=
-9;,sans-serif;font-size:16px;font-style:normal;font-weight:400;letter-spaci=
-ng:normal;text-indent:0px;text-transform:none;white-space:normal;word-spaci=
-ng:0px;text-decoration:none">Andrew</div></div><br></div><div><br><div clas=
-s=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_att=
-r">On Wed, Aug 27, 2025 at 8:51=E2=80=AFAM Daniel Kiper &lt;<a href=3D"mail=
-to:daniel.kiper@oracle.com">daniel.kiper@oracle.com</a>&gt; wrote:<br></div=
-><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1=
-px #ccc solid;padding-left:1ex">On Tue, Aug 26, 2025 at 09:11:10PM -0500, A=
-ndrew Hamilton wrote:<br>
-&gt; Add tests outside the date range possible with 32-bit time<br>
-&gt; calculation. Also add a few more nominal date/time test values<br>
-&gt; to the 32-bit &quot;tests&quot; array. Add min / max tests for years 0=
-001<br>
-&gt; and 9999.<br>
-&gt;<br>
-&gt; Signed-off-by: Vladimir Serbinenko &lt;<a href=3D"mailto:phcoder@gmail=
-.com" target=3D"_blank">phcoder@gmail.com</a>&gt;<br>
-&gt; Signed-off-by: Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmail.co=
-m" target=3D"_blank">adhamilt@gmail.com</a>&gt;<br>
-&gt; ---<br>
-&gt;=C2=A0 tests/date_unit_test.c | 75 ++++++++++++++++++++++++++++++++++++=
-+-----<br>
-&gt;=C2=A0 1 file changed, 66 insertions(+), 9 deletions(-)<br>
-&gt;<br>
-&gt; diff --git a/tests/date_unit_test.c b/tests/date_unit_test.c<br>
-&gt; index 99774f199..d3bf5a712 100644<br>
-&gt; --- a/tests/date_unit_test.c<br>
-&gt; +++ b/tests/date_unit_test.c<br>
-&gt; @@ -25,12 +25,13 @@<br>
-&gt;=C2=A0 #include &lt;grub/test.h&gt;<br>
-&gt;<br>
-&gt;=C2=A0 static void<br>
-&gt; -date_test (grub_int32_t v)<br>
-&gt; +date_test (grub_int64_t v)<br>
-&gt;=C2=A0 {<br>
-&gt;=C2=A0 =C2=A0 struct grub_datetime dt;<br>
-&gt;=C2=A0 =C2=A0 time_t t =3D v;<br>
-&gt;=C2=A0 =C2=A0 struct tm *g;<br>
-&gt;=C2=A0 =C2=A0 int w;<br>
-&gt; +=C2=A0 grub_int64_t back =3D 0;<br>
-&gt;<br>
-&gt;=C2=A0 =C2=A0 g =3D gmtime (&amp;t);<br>
-&gt;<br>
-&gt; @@ -38,28 +39,56 @@ date_test (grub_int32_t v)<br>
-&gt;<br>
-&gt;=C2=A0 =C2=A0 w =3D grub_get_weekday (&amp;dt);<br>
-&gt;<br>
-&gt; -=C2=A0 grub_test_assert (g-&gt;tm_sec =3D=3D dt.second, &quot;time %d=
- bad second: %d vs %d&quot;, v,<br>
-&gt; +=C2=A0 grub_datetime2unixtime (&amp;dt, &amp;back);<br>
-&gt; +<br>
-&gt; +=C2=A0 grub_test_assert (g-&gt;tm_sec =3D=3D dt.second, &quot;time %l=
-ld bad second: %d vs %d&quot;, (long long) v,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g-=
-&gt;tm_sec, dt.second);<br>
-&gt; -=C2=A0 grub_test_assert (g-&gt;tm_min =3D=3D dt.minute, &quot;time %d=
- bad minute: %d vs %d&quot;, v,<br>
-&gt; +=C2=A0 grub_test_assert (g-&gt;tm_min =3D=3D dt.minute, &quot;time %l=
-ld bad minute: %d vs %d&quot;, (long long) v,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g-=
-&gt;tm_min, dt.minute);<br>
-&gt; -=C2=A0 grub_test_assert (g-&gt;tm_hour =3D=3D dt.hour, &quot;time %d =
-bad hour: %d vs %d&quot;, v,<br>
-&gt; +=C2=A0 grub_test_assert (g-&gt;tm_hour =3D=3D dt.hour, &quot;time %ll=
-d bad hour: %d vs %d&quot;, (long long) v,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g-=
-&gt;tm_hour, dt.hour);<br>
-&gt; -=C2=A0 grub_test_assert (g-&gt;tm_mday =3D=3D dt.day, &quot;time %d b=
-ad day: %d vs %d&quot;, v,<br>
-&gt; +=C2=A0 grub_test_assert (g-&gt;tm_mday =3D=3D dt.day, &quot;time %lld=
- bad day: %d vs %d&quot;, (long long) v,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g-=
-&gt;tm_mday, dt.day);<br>
-&gt; -=C2=A0 grub_test_assert (g-&gt;tm_mon + 1 =3D=3D dt.month, &quot;time=
- %d bad month: %d vs %d&quot;, v,<br>
-&gt; +=C2=A0 grub_test_assert (g-&gt;tm_mon + 1 =3D=3D dt.month, &quot;time=
- %lld bad month: %d vs %d&quot;,(long long) v,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g-=
-&gt;tm_mon + 1, dt.month);<br>
-&gt;=C2=A0 =C2=A0 grub_test_assert (g-&gt;tm_year + 1900 =3D=3D dt.year,<br=
->
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;t=
-ime %d bad year: %d vs %d&quot;, v,<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
-&quot;time %lld bad year: %d vs %d&quot;, (long long) v,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g-=
-&gt;tm_year + 1900, dt.year);<br>
-&gt; -=C2=A0 grub_test_assert (g-&gt;tm_wday =3D=3D w, &quot;time %d bad we=
-ek day: %d vs %d&quot;, v,<br>
-&gt; +=C2=A0 grub_test_assert (g-&gt;tm_wday =3D=3D w, &quot;time %lld bad =
-week day: %d vs %d&quot;, (long long) v,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g-=
-&gt;tm_wday, w);<br>
-&gt; +=C2=A0 grub_test_assert (back =3D=3D v, &quot;time %lld bad back tran=
-sform: %lld&quot;, (long long) v,<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
-(long long) back);<br>
-&gt;=C2=A0 }<br>
-&gt;<br>
-&gt;=C2=A0 static void<br>
-&gt;=C2=A0 date_test_iter (void)<br>
-&gt;=C2=A0 {<br>
-&gt; -=C2=A0 grub_int32_t tests[] =3D { -1, 0, +1, -2133156255, GRUB_INT32_=
-MIN,<br>
-&gt; +=C2=A0 /*<br>
-&gt; +=C2=A0 =C2=A0* Test several interesting UNIX timestamps in 32-bit tim=
-e:<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A01.=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0-1: 1969-12-31 23:59:59 - Just before EPOCH<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A02.=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 0: 1970-01-01 00:00:00 - EPOCH<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A03.=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0+1: 1970-01-01 00:00:01 - Just after EPOCH<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A04.=C2=A0 =C2=A0 =C2=A0 978224552: 2000-12-=
-31 01:02:32 - Leap year, prior to Feb<br>
-<br>
-s/prior/after/?<br>
-<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A05.=C2=A0 =C2=A0 -2133156255: 1902-05-28 16=
-:35:45 - Nominal value<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A06.=C2=A0 =C2=A0 -2110094321: 1903-02-19 14=
-:41:19 - Nominal value<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A07. GRUB_INT32_MIN: 1901-12-13 20:45:52 - 3=
-2-bit Min value<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A08. GRUB_INT32_MAX: 2038-01-19 03:14:07 - 3=
-2-bit Max value<br>
-&gt; +=C2=A0 =C2=A0*/<br>
-&gt; +=C2=A0 grub_int32_t tests[] =3D { -1, 0, +1, 978224552, -2133156255, =
--2110094321, GRUB_INT32_MIN,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 GRUB_INT32_MAX };<br>
-<br>
-Otherwise LGTM...<br>
-<br>
-When you fix the issue above you can add my RB...<br>
-<br>
-Daniel<br>
-</blockquote></div></div>
-
---000000000000865f29063d598c38--
-
-
---===============8985516701978357881==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============8985516701978357881==--
-
+T24gTW9uLCBBdWcgMjUsIDIwMjUgYXQgMDQ6Mzg6MzJQTSArMDUzMCwgU3VkaGFrYXIgS3VwcHVz
+YW15IHdyb3RlOgo+IEJ1aWxkaW5nIG9uIHRoZSBwYXJzZXJzIGFuZCB0aGUgYWJpbGl0eSB0byBl
+bWJlZCBYLjUwOSBjZXJ0aWZpY2F0ZXMsIGFzCj4gd2VsbCBhcyB0aGUgZXhpc3RpbmcgZ2NyeXB0
+IGZ1bmN0aW9uYWxpdHksIGFkZCBhIG1vZHVsZSBmb3IgdmVyaWZ5aW5nCj4gYXBwZW5kZWQgc2ln
+bmF0dXJlcy4KPgo+IFRoaXMgaW5jbHVkZXMgYSBzaWduYXR1cmUgdmVyaWZpZXIgdGhhdCByZXF1
+aXJlcyB0aGF0IHRoZSBMaW51eCBrZXJuZWwgYW5kCj4gR1JVQiBtb2R1bGVzIGhhdmUgYXBwZW5k
+ZWQgc2lnbmF0dXJlcyBmb3IgdmVyaWZpY2F0aW9uLgo+Cj4gU2lnbmF0dXJlIHZlcmlmaWNhdGlv
+biBtdXN0IGJlIGVuYWJsZWQgYnkgc2V0dGluZyBjaGVja19hcHBlbmRlZF9zaWduYXR1cmVzLgo+
+IElmIHNlY3VyZSBib290IGlzIGVuYWJsZWQgd2l0aCBlbmZvcmNlZCBtb2RlIHdoZW4gdGhlIGFw
+cGVuZGVkc2lnCj4gbW9kdWxlIGlzIGxvYWRlZCwgc2lnbmF0dXJlIHZlcmlmaWNhdGlvbiB3aWxs
+IGJlIGVuYWJsZWQsIGFuZCB0cnVzdGVkCj4ga2V5cyB3aWxsIGJlIGV4dHJhY3RlZCBmcm9tIHRo
+ZSBHUlVCIEVMRiBOb3RlIGFuZCBzdG9yZWQgaW4gdGhlIGRiIGFuZAo+IGxvY2tlZCBhdXRvbWF0
+aWNhbGx5Lgo+Cj4gU2lnbmVkLW9mZi1ieTogRGFuaWVsIEF4dGVucyA8ZGphQGF4dGVucy5uZXQ+
+Cj4gU2lnbmVkLW9mZi1ieTogU3VkaGFrYXIgS3VwcHVzYW15IDxzdWRoYWthckBsaW51eC5pYm0u
+Y29tPgoKRXhjZXB0IHR3byBuaXRzIGJlbG93IFJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRh
+bmllbC5raXBlckBvcmFjbGUuY29tPi4uLgoKWy4uLl0KCj4gZGlmZiAtLWdpdCBhL2dydWItY29y
+ZS9jb21tYW5kcy9hcHBlbmRlZHNpZy9hcHBlbmRlZHNpZy5jIGIvZ3J1Yi1jb3JlL2NvbW1hbmRz
+L2FwcGVuZGVkc2lnL2FwcGVuZGVkc2lnLmMKPiBuZXcgZmlsZSBtb2RlIDEwMDY0NAo+IGluZGV4
+IDAwMDAwMDAwMC4uNWViN2I3NjhhCj4gLS0tIC9kZXYvbnVsbAo+ICsrKyBiL2dydWItY29yZS9j
+b21tYW5kcy9hcHBlbmRlZHNpZy9hcHBlbmRlZHNpZy5jCj4gQEAgLTAsMCArMSw1OTcgQEAKPiAr
+LyoKPiArICogIEdSVUIgIC0tICBHUmFuZCBVbmlmaWVkIEJvb3Rsb2FkZXIKPiArICogIENvcHly
+aWdodCAoQykgMjAyMCwgMjAyMSwgMjAyMiBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIEluYy4K
+PiArICogIENvcHlyaWdodCAoQykgMjAyMCwgMjAyMSwgMjAyMiwgMjAyNSBJQk0gQ29ycG9yYXRp
+b24KPiArICoKPiArICogIEdSVUIgaXMgZnJlZSBzb2Z0d2FyZTogeW91IGNhbiByZWRpc3RyaWJ1
+dGUgaXQgYW5kL29yIG1vZGlmeQo+ICsgKiAgaXQgdW5kZXIgdGhlIHRlcm1zIG9mIHRoZSBHTlUg
+R2VuZXJhbCBQdWJsaWMgTGljZW5zZSBhcyBwdWJsaXNoZWQgYnkKPiArICogIHRoZSBGcmVlIFNv
+ZnR3YXJlIEZvdW5kYXRpb24sIGVpdGhlciB2ZXJzaW9uIDMgb2YgdGhlIExpY2Vuc2UsIG9yCj4g
+KyAqICAoYXQgeW91ciBvcHRpb24pIGFueSBsYXRlciB2ZXJzaW9uLgo+ICsgKgo+ICsgKiAgR1JV
+QiBpcyBkaXN0cmlidXRlZCBpbiB0aGUgaG9wZSB0aGF0IGl0IHdpbGwgYmUgdXNlZnVsLAo+ICsg
+KiAgYnV0IFdJVEhPVVQgQU5ZIFdBUlJBTlRZOyB3aXRob3V0IGV2ZW4gdGhlIGltcGxpZWQgd2Fy
+cmFudHkgb2YKPiArICogIE1FUkNIQU5UQUJJTElUWSBvciBGSVRORVNTIEZPUiBBIFBBUlRJQ1VM
+QVIgUFVSUE9TRS4gIFNlZSB0aGUKPiArICogIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGZv
+ciBtb3JlIGRldGFpbHMuCj4gKyAqCj4gKyAqICBZb3Ugc2hvdWxkIGhhdmUgcmVjZWl2ZWQgYSBj
+b3B5IG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZQo+ICsgKiAgYWxvbmcgd2l0aCBH
+UlVCLiAgSWYgbm90LCBzZWUgPGh0dHA6Ly93d3cuZ251Lm9yZy9saWNlbnNlcy8+Lgo+ICsgKi8K
+PiArCj4gKyNpbmNsdWRlIDxncnViL3R5cGVzLmg+Cj4gKyNpbmNsdWRlIDxncnViL21pc2MuaD4K
+PiArI2luY2x1ZGUgPGdydWIvbW0uaD4KPiArI2luY2x1ZGUgPGdydWIvZXJyLmg+Cj4gKyNpbmNs
+dWRlIDxncnViL2RsLmg+Cj4gKyNpbmNsdWRlIDxncnViL2ZpbGUuaD4KPiArI2luY2x1ZGUgPGdy
+dWIvY29tbWFuZC5oPgo+ICsjaW5jbHVkZSA8Z3J1Yi9jcnlwdG8uaD4KPiArI2luY2x1ZGUgPGdy
+dWIvaTE4bi5oPgo+ICsjaW5jbHVkZSA8Z3J1Yi9nY3J5cHQvZ2NyeXB0Lmg+Cj4gKyNpbmNsdWRl
+IDxncnViL2tlcm5lbC5oPgo+ICsjaW5jbHVkZSA8Z3J1Yi9leHRjbWQuaD4KPiArI2luY2x1ZGUg
+PGdydWIvdmVyaWZ5Lmg+Cj4gKyNpbmNsdWRlIDxsaWJ0YXNuMS5oPgo+ICsjaW5jbHVkZSA8Z3J1
+Yi9lbnYuaD4KPiArI2luY2x1ZGUgPGdydWIvbG9ja2Rvd24uaD4KPiArCj4gKyNpbmNsdWRlICJh
+cHBlbmRlZHNpZy5oIgo+ICsKPiArR1JVQl9NT0RfTElDRU5TRSAoIkdQTHYzKyIpOwo+ICsKPiAr
+LyogTWF4IHNpemUgb2YgaGFzaCBkYXRhLiAqLwo+ICsjZGVmaW5lIE1BWF9IQVNIX1NJWkUgICAg
+ICA2NAo+ICsKPiArLyogUHVibGljIGtleSB0eXBlLiAqLwo+ICsjZGVmaW5lIFBLRVlfSURfUEtD
+UzcgICAgICAyCj4gKwo+ICsvKiBBcHBlbmRlZCBzaWduYXR1cmUgbWFnaWMgc3RyaW5nIGFuZCBz
+aXplLiAqLwo+ICsjZGVmaW5lIFNJR19NQUdJQyAgICAgICAgICAifk1vZHVsZSBzaWduYXR1cmUg
+YXBwZW5kZWR+XG4iCj4gKyNkZWZpbmUgU0lHX01BR0lDX1NJWkUgICAgICgoc2l6ZW9mKFNJR19N
+QUdJQykgLSAxKSkKPiArCj4gKy8qCj4gKyAqIFRoaXMgc3RydWN0dXJlIGlzIGV4dHJhY3RlZCBm
+cm9tIHNjcmlwdHMvc2lnbi1maWxlLmMgaW4gdGhlIGxpbnV4IGtlcm5lbAo+ICsgKiBzb3VyY2Uu
+IEl0IHdhcyBsaWNlbnNlZCBhcyBMR1BMdjIuMSssIHdoaWNoIGlzIEdQTHYzKyBjb21wYXRpYmxl
+Lgo+ICsgKi8KPiArc3RydWN0IG1vZHVsZV9zaWduYXR1cmUKPiArewo+ICsgIGdydWJfdWludDhf
+dCBhbGdvOyAgICAgICAvKiBQdWJsaWMta2V5IGNyeXB0byBhbGdvcml0aG0gWzBdLiAqLwo+ICsg
+IGdydWJfdWludDhfdCBoYXNoOyAgICAgICAvKiBEaWdlc3QgYWxnb3JpdGhtIFswXS4gKi8KPiAr
+ICBncnViX3VpbnQ4X3QgaWRfdHlwZTsgICAgLyogS2V5IGlkZW50aWZpZXIgdHlwZSBbR1JVQl9Q
+S0VZX0lEX1BLQ1M3XS4gKi8KPiArICBncnViX3VpbnQ4X3Qgc2lnbmVyX2xlbjsgLyogTGVuZ3Ro
+IG9mIHNpZ25lcidzIG5hbWUgWzBdLiAqLwo+ICsgIGdydWJfdWludDhfdCBrZXlfaWRfbGVuOyAv
+KiBMZW5ndGggb2Yga2V5IGlkZW50aWZpZXIgWzBdLiAqLwo+ICsgIGdydWJfdWludDhfdCBfX3Bh
+ZFszXTsKPiArICBncnViX3VpbnQzMl90IHNpZ19sZW47ICAgLyogTGVuZ3RoIG9mIHNpZ25hdHVy
+ZSBkYXRhLiAqLwo+ICt9IEdSVUJfUEFDS0VEOwo+ICsKPiArI2RlZmluZSBTSUdfTUVUQURBVEFf
+U0laRSAgKHNpemVvZiAoc3RydWN0IG1vZHVsZV9zaWduYXR1cmUpKQo+ICsjZGVmaW5lIEFQUEVO
+REVEX1NJR19TSVpFKHBrY3M3X2RhdGFfc2l6ZSkgXAo+ICsgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAocGtjczdfZGF0YV9zaXplICsgU0lHX01BR0lDX1NJWkUgKyBTSUdfTUVUQURBVEFfU0la
+RSkKPiArCj4gKy8qIFRoaXMgcmVwcmVzZW50cyBhbiBlbnRpcmUsIHBhcnNlZCwgYXBwZW5kZWQg
+c2lnbmF0dXJlLiAqLwo+ICtzdHJ1Y3QgZ3J1Yl9hcHBlbmRlZF9zaWduYXR1cmUKPiArewo+ICsg
+IGdydWJfc2l6ZV90IHNpZ25hdHVyZV9sZW47ICAgICAgICAgICAgLyogTGVuZ3RoIG9mIFBLQ1Mj
+NyBkYXRhICsgbWV0YWRhdGEgKyBtYWdpYy4gKi8KPiArICBzdHJ1Y3QgbW9kdWxlX3NpZ25hdHVy
+ZSBzaWdfbWV0YWRhdGE7IC8qIE1vZHVsZSBzaWduYXR1cmUgbWV0YWRhdGEuICovCj4gKyAgc3Ry
+dWN0IHBrY3M3X3NpZ25lZERhdGEgcGtjczc7ICAgICAgICAvKiBQYXJzZWQgUEtDUyM3IGRhdGEu
+ICovCj4gK307Cj4gKwo+ICsvKiBUaGlzIHJlcHJlc2VudHMgYSB0cnVzdGVkIGNlcnRpZmljYXRl
+cy4gKi8KPiArc3RydWN0IGdydWJfZGF0YWJhc2UKPiArewo+ICsgIHN0cnVjdCB4NTA5X2NlcnRp
+ZmljYXRlICpjZXJ0czsgLyogQ2VydGlmaWNhdGVzLiAqLwo+ICsgIGdydWJfdWludDMyX3QgY2Vy
+dF9lbnRyaWVzOyAgICAgLyogTnVtYmVyIG9mIGNlcnRpZmljYXRlcy4gKi8KPiArfTsKPiArCj4g
+Ky8qIFRoZSBkYiBsaXN0IGlzIHVzZWQgdG8gdmFsaWRhdGUgYXBwZW5kZWQgc2lnbmF0dXJlcy4g
+Ki8KPiArc3RydWN0IGdydWJfZGF0YWJhc2UgZGIgPSB7LmNlcnRzID0gTlVMTCwgLmNlcnRfZW50
+cmllcyA9IDB9Owo+ICsKPiArLyoKPiArICogU2lnbmF0dXJlIHZlcmlmaWNhdGlvbiBmbGFnIChj
+aGVja19zaWdzKS4KPiArICogY2hlY2tfc2lnczogZmFsc2UKPiArICogIC0gTm8gc2lnbmF0dXJl
+IHZlcmlmaWNhdGlvbi4gVGhpcyBpcyB0aGUgZGVmYXVsdC4KPiArICogY2hlY2tfc2lnczogdHJ1
+ZQo+ICsgKiAgLSBFbmZvcmNlIHNpZ25hdHVyZSB2ZXJpZmljYXRpb24sIGFuZCBpZiBzaWduYXR1
+cmUgdmVyaWZpY2F0aW9uIGZhaWxzLAo+ICsgKiAgICBwb3N0IHRoZSBlcnJvcnMgYW5kIHN0b3Ag
+dGhlIGJvb3QuCj4gKyAqLwo+ICtzdGF0aWMgYm9vbCBjaGVja19zaWdzID0gZmFsc2U7Cj4gKwo+
+ICtzdGF0aWMgZ3J1Yl9zc2l6ZV90Cj4gK3BzZXVkb19yZWFkIChzdHJ1Y3QgZ3J1Yl9maWxlICpm
+aWxlLCBjaGFyICpidWYsIGdydWJfc2l6ZV90IGxlbikKPiArewo+ICsgIGdydWJfbWVtY3B5IChi
+dWYsIChncnViX3VpbnQ4X3QgKikgZmlsZS0+ZGF0YSArIGZpbGUtPm9mZnNldCwgbGVuKTsKPiAr
+ICByZXR1cm4gbGVuOwo+ICt9Cj4gKwo+ICsvKiBGaWxlc3lzdGVtIGRlc2NyaXB0b3IuICovCj4g
+K3N0YXRpYyBzdHJ1Y3QgZ3J1Yl9mcyBwc2V1ZG9fZnMgPSB7Cj4gKyAgLm5hbWUgPSAicHNldWRv
+IiwKPiArICAuZnNfcmVhZCA9IHBzZXVkb19yZWFkCj4gK307Cj4gKwo+ICtzdGF0aWMgdm9pZAo+
+ICthZGRfY2VydF9maW5nZXJwcmludCAoY29uc3QgZ3J1Yl91aW50OF90ICpkYXRhLCBjb25zdCBn
+cnViX3NpemVfdCBkYXRhX3NpemUsCj4gKyAgICAgICAgICAgICAgICAgICAgICBzdHJ1Y3QgeDUw
+OV9jZXJ0aWZpY2F0ZSAqY29uc3QgY2VydCkKPiArewo+ICsgIGdjcnlfbWRfc3BlY190ICpoYXNo
+X2Z1bmMgPSBOVUxMOwo+ICsKPiArICAvKiBBZGQgU0hBMjU2IGhhc2ggb2YgY2VydGlmaWNhdGUu
+ICovCj4gKyAgaGFzaF9mdW5jID0gJl9nY3J5X2RpZ2VzdF9zcGVjX3NoYTI1NjsKPiArICBncnVi
+X21lbXNldCAoJmNlcnQtPmZpbmdlcnByaW50WzBdLCAwLCBNQVhfSEFTSF9TSVpFKTsKPiArICBn
+cnViX2NyeXB0b19oYXNoIChoYXNoX2Z1bmMsICZjZXJ0LT5maW5nZXJwcmludFswXSwgZGF0YSwg
+ZGF0YV9zaXplKTsKCmdydWJfY3J5cHRvX2hhc2ggKChnY3J5X21kX3NwZWNfdCAqKSAmX2djcnlf
+ZGlnZXN0X3NwZWNfc2hhMjU2LCAuLi4KCkFuZCB5b3UgY2FuIGRyb3AgaGFzaF9mdW5jIHZhaWFi
+bGUgdGhlbi4uLgoKPiArfQoKWy4uLl0KCj4gK3N0YXRpYyBjaGFyICoKPiArZ3J1Yl9lbnZfd3Jp
+dGVfc2VjIChzdHJ1Y3QgZ3J1Yl9lbnZfdmFyICp2YXIgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkp
+LCBjb25zdCBjaGFyICp2YWwpCj4gK3sKPiArICBjaGFyICpyZXQ7Cj4gKwo+ICsgIC8qCj4gKyAg
+ICogRG8gbm90IGFsbG93IHRoZSB2YWx1ZSB0byBiZSBjaGFuZ2VkIElmIHNpZ25hdHVyZSB2ZXJp
+ZmljYXRpb24gaXMKCnMvSWYvaWYvCgo+ICsgICAqIChjaGVja19zaWdzIGlzIHNldCB0byBlbmZv
+cmNlKSBlbmFibGVkIGFuZCBHUlVCIGlzIGxvY2tlZCBkb3duLgo+ICsgICAqLwo+ICsgIGlmIChj
+aGVja19zaWdzID09IHRydWUgJiYgZ3J1Yl9pc19sb2NrZG93biAoKSA9PSBHUlVCX0xPQ0tET1dO
+X0VOQUJMRUQpCj4gKyAgICB7Cj4gKyAgICAgIHJldCA9IGdydWJfc3RyZHVwICgiZW5mb3JjZSIp
+Owo+ICsgICAgICBpZiAocmV0ID09IE5VTEwpCj4gKyAgICAgICAgZ3J1Yl9lcnJvciAoR1JVQl9F
+UlJfT1VUX09GX01FTU9SWSwgImNvdWxkIG5vdCBkdXBsaWNhdGUgYSBzdHJpbmcgZW5mb3JjZSIp
+Owo+ICsKPiArICAgICAgcmV0dXJuIHJldDsKPiArICAgIH0KPiArCj4gKyAgaWYgKCgqdmFsID09
+ICcxJykgfHwgKCp2YWwgPT0gJ2UnKSkKPiArICAgIGNoZWNrX3NpZ3MgPSB0cnVlOwo+ICsgIGVs
+c2UgaWYgKCgqdmFsID09ICcwJykgfHwgKCp2YWwgPT0gJ24nKSkKPiArICAgIGNoZWNrX3NpZ3Mg
+PSBmYWxzZTsKPiArCj4gKyAgcmV0ID0gZ3J1Yl9zdHJkdXAgKGdydWJfZW52X3JlYWRfc2VjIChO
+VUxMLCBOVUxMKSk7Cj4gKyAgaWYgKHJldCA9PSBOVUxMKQo+ICsgICAgZ3J1Yl9lcnJvciAoR1JV
+Ql9FUlJfT1VUX09GX01FTU9SWSwgImNvdWxkIG5vdCBkdXBsaWNhdGUgYSBzdHJpbmcgJXMiLAo+
+ICsgICAgICAgICAgICAgICAgZ3J1Yl9lbnZfcmVhZF9zZWMgKE5VTEwsIE5VTEwpKTsKPiArCj4g
+KyAgcmV0dXJuIHJldDsKPiArfQoKRGFuaWVsCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdu
+dS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
