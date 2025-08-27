@@ -4,74 +4,75 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 32F33CA0EFF
-	for <grub-devel@archiver.kernel.org>; Wed, 27 Aug 2025 14:25:00 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 5081ECA0FED
+	for <grub-devel@archiver.kernel.org>; Wed, 27 Aug 2025 14:25:40 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1urH4m-0004Zv-5q; Wed, 27 Aug 2025 10:24:36 -0400
+	id 1urH4y-00053C-Df; Wed, 27 Aug 2025 10:24:48 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1urH4j-0004Uz-FG
- for grub-devel@gnu.org; Wed, 27 Aug 2025 10:24:33 -0400
-Received: from mail-ed1-x535.google.com ([2a00:1450:4864:20::535])
+ id 1urH4w-00051T-0q
+ for grub-devel@gnu.org; Wed, 27 Aug 2025 10:24:46 -0400
+Received: from mail-ej1-x631.google.com ([2a00:1450:4864:20::631])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1urH4g-0006dj-VN
- for grub-devel@gnu.org; Wed, 27 Aug 2025 10:24:33 -0400
-Received: by mail-ed1-x535.google.com with SMTP id
- 4fb4d7f45d1cf-61c68525abbso6520874a12.3
- for <grub-devel@gnu.org>; Wed, 27 Aug 2025 07:24:29 -0700 (PDT)
+ id 1urH4r-0006fO-TI
+ for grub-devel@gnu.org; Wed, 27 Aug 2025 10:24:45 -0400
+Received: by mail-ej1-x631.google.com with SMTP id
+ a640c23a62f3a-afcb7ae6ed0so917379566b.3
+ for <grub-devel@gnu.org>; Wed, 27 Aug 2025 07:24:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1756304667; x=1756909467; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1756304679; x=1756909479; darn=gnu.org;
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=5ZJZ3x7Bu54fIuaKM9x5/xRSwx7flS5lTg3ixGg6OOo=;
- b=DhTMvX0mD+DWJ6AjByR92U9FCj1hBltjfl+1XOTfrPGfmvzuwkn8zNFnabQmOIMKTF
- X55i60VHJMJK5on6H+pQ0Os2OLDGV8sQCAqjdG0/WJmaeyCJiHcCB/Tbh7URLzcxSBL7
- c9X/lv/20UGbUpfyz8qh71IqaHhbDlIHTRQDB2sosSE9Iw/qjF5MnhHm5G+60IC9uwKR
- qq1GvU+DZidA65rtbBAF5xnX9n30CoJUT+WaUHbpfFQqh+8VvoYmeKSY9hQW2NtUA0Oh
- Yvn2cWTSqNCGejdwEz+fVw7ZsEsIslTimeXbmcKERrKPz5wXzRDYXajGFbBbrF0uGdvo
- 9E8Q==
+ bh=tgwcbmiKkHMLSPRlOwmKspfu+HppZue5LHQASzA2U04=;
+ b=gFtl1X7XgH+E8kciNwq5JCcGxN1e5l7+TrXBPEPL8cN2YZu1OzVBi61YAzMp6320tD
+ cN/pG4HrCY0umLTs4eT1lYnEsQ1Bsf6LE3lc4gPNkZfrhnjnmALavpcFWViTPSQbEY8F
+ 6uvc0l6H6xsfRsE+owSQiJNL2b4dWjVCUkfAb8deb5515odiGaOGllsNqWG9O3iG+UUj
+ P58tlQoUUrjlSNmi7drVnGRs26TZr5w0LxuEex6O5rIhIFyvSeiuU4TlyfO83ykvMQUM
+ 0pQzwwRiJz8DoN/ayLTqOWMqks2/sacHRXUKZj2p8xb7OA4hRkhj4/pCw/qJY8jW6inm
+ 9VCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1756304667; x=1756909467;
+ d=1e100.net; s=20230601; t=1756304679; x=1756909479;
  h=cc:to:subject:message-id:date:from:in-reply-to:references
  :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=5ZJZ3x7Bu54fIuaKM9x5/xRSwx7flS5lTg3ixGg6OOo=;
- b=IS/j6ZiwpDtxnNSm6GQLhenRMs/X3WaSI2JwsOVg5tUzJ1bziQNwDbOF+RG0KeTUmG
- cimObRCmDWes/62W7smhv6rYnT5fXDDHrWz8pF4P0CfOXAGmhaqQsjAt2UDO157EH3jU
- 0Ij/mhzTRucmQ3BfQkI7rVx7+HVQwEOumvBDjWpuhzUH/umnGarr1arbb8lt1bD2OzmT
- roUuiWZ9kPbruQUl0S70dcPf/6MnP9UfBImFdjthmd+wTferX7BKggUKZEP5eoPjhp9A
- /+ItLu0G+yWsMt2Kdq6mzmaptNELBU9jwhncgNJEGNrG+GnMlhIM12CJjuWR+2iLHg/1
- 78WQ==
-X-Gm-Message-State: AOJu0Yxw4QKzJSj/5m+2zgU57bioLqZJipnq6BCHArQJy2tLwcI2Ur+t
- CC5Iwxhvww3XVdlFpSwBgGPisWFSJS+WD8N32tJ4em65qfI0+yOuvr3Btheo9hQiy3gpDTz6+O3
- Z6+ItF/YEN+56edILaO8V58qh79FWy0w=
-X-Gm-Gg: ASbGncsE4v7NA4tKPFBAlYZhOVugG1yvH2ByfYMgtVrPMGae8gR1ZzU8oD0CVxubLB3
- hO4IpecWnDM0ubhXel4E6dtqARnsBAz7A8hSkweM/6SGpp0x1HCEs0CWPS0/nFz3ds1FPZmesUF
- gYrRE8C/emRssqm3whzq5sH4hxCDgssIlcbAALhyMqopeh0X1wZ6toMJXwwXvf+3SqDbOTlepBM
- rjrhk8=
-X-Google-Smtp-Source: AGHT+IEgPVXKInRisg1vFo6Lte3df3ixM5CjlsV041/3XnbPZIYtHd7DA/gbyir6qeL5xxpdWrWKhhEbPG2J6+l5hHw=
-X-Received: by 2002:a17:907:720c:b0:ae3:bb0a:1cc6 with SMTP id
- a640c23a62f3a-afe294b471dmr1952321166b.16.1756304666388; Wed, 27 Aug 2025
- 07:24:26 -0700 (PDT)
+ bh=tgwcbmiKkHMLSPRlOwmKspfu+HppZue5LHQASzA2U04=;
+ b=Manl5UlZ5TK9vXnjfuqPtVsOLfRiUtKzNYrqZPSdDBdgdiQjVUHGJzTiBPiZsgaBXB
+ BmyCDpwkWxGVM3agxdEnDQ+4cWw+xWhqwBFLgWklH97dt76kzKpXauLHdDSS63VfeJpC
+ 8L72mtwOeywCaZVPlpmKY9ETXeQNcUchfy7O/4+jWr0gWSsc52mgQp+0tXGR4eKQqZ1/
+ DmgnhSKdv4F0aQpi2F0ibW1ufLQjUJgYKuPAneIPBXXz/U6v5y4EgpIN6KVUvJEy3LjL
+ dXv6ALTRE1JN2K6FcaR966Y1yBVJ/JKIpaEfcBz6Bqfr4jfWmrxHvYBk0Tnd9YKm/r5y
+ yciw==
+X-Gm-Message-State: AOJu0YziIdH6GMlIiCVkcI1rxk5F9OUnJ+NakcgjCA2Mb/EWo7UMC4Bo
+ XSjNE9sea3LYAPqIZq0fDt9+1ZU4LO3ZC2jcEgcqTfB72HJxSWcNGE7/anJoyEQXIBjDDOg3PL1
+ 5ZBeWC4UgFtwIH/DXFRagf83Cs785y3V8w5T4
+X-Gm-Gg: ASbGncujnO8GehpSSomLPFLqgZRtKefxLq2X9k5PehIKSAdgMBQ11qdfSGl2oBLQ5GL
+ wF2iLFMmw8MhWS3QQ6KA9Rb36wj8i5bDotQyUfYAz9Q00MHwPOMAp9XCBfojYebbd1cCE70/94y
+ E45NRgc9GFqsAoLwFhvsjXE6ko1GXcI110bI8ys7k5Pd3oxtjVkVKG7SpVDpZRXWWVH8D1pADJl
+ 6ixy2I=
+X-Google-Smtp-Source: AGHT+IEpfG6anuAhXM/F4hG+b7XjV9nV5btGB+e+BglZJX5sGQ1d1vaeFXbgCqdfndbqsoxRUnyXEqC/Ge7m/E1B6WA=
+X-Received: by 2002:a17:906:e0c9:b0:afe:8d39:41e4 with SMTP id
+ a640c23a62f3a-afe8d3945d2mr674541966b.21.1756304679262; Wed, 27 Aug 2025
+ 07:24:39 -0700 (PDT)
 MIME-Version: 1.0
 References: <20250827021110.39065-1-adhamilt@gmail.com>
- <20250827021110.39065-2-adhamilt@gmail.com>
- <aK8MGSNV04a5X1RK@tomti.i.net-space.pl>
-In-Reply-To: <aK8MGSNV04a5X1RK@tomti.i.net-space.pl>
+ <20250827021110.39065-3-adhamilt@gmail.com>
+ <aK8NabDnZjqX4KRg@tomti.i.net-space.pl>
+In-Reply-To: <aK8NabDnZjqX4KRg@tomti.i.net-space.pl>
 From: Andrew Hamilton <adhamilt@gmail.com>
-Date: Wed, 27 Aug 2025 09:24:13 -0500
-X-Gm-Features: Ac12FXw9izDc6EwN9t11GBZi-Ph2Osx7kmkehnfTDK7nGBYOB3sqnpaDyUsnMUM
-Message-ID: <CA+04=Da-uPktSYGJ0Q2a-3WPnkxJ0imywowoeJzrQP+JOD6OTA@mail.gmail.com>
-Subject: Re: [PATCH v5 1/2] datetime: Support dates outside of 1901..2038 range
+Date: Wed, 27 Aug 2025 09:24:26 -0500
+X-Gm-Features: Ac12FXzaC5--oBQ7HIETcozYgpLd5TjZIbPbtMNZ5ttYEqoySQUZVwsyIRH1iZc
+Message-ID: <CA+04=Da4tPwk2MwdKzd+PYycA4V_rOYh9p7eowC4w8=9pb3Zgw@mail.gmail.com>
+Subject: Re: [PATCH v5 2/2] date_unit_test: test dates outside of 32-bit unix
+ range
 To: Daniel Kiper <daniel.kiper@oracle.com>
 Cc: grub-devel@gnu.org, masayuki.moriyama@miraclelinux.com, 
  andrea.biardi@viavisolutions.com, phcoder@gmail.com
-Received-SPF: pass client-ip=2a00:1450:4864:20::535;
- envelope-from=adhamilt@gmail.com; helo=mail-ed1-x535.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::631;
+ envelope-from=adhamilt@gmail.com; helo=mail-ej1-x631.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -92,14 +93,14 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============5959506591484210471=="
+Content-Type: multipart/mixed; boundary="===============8985516701978357881=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============5959506591484210471==
-Content-Type: multipart/alternative; boundary="000000000000c1f02b063d598be8"
+--===============8985516701978357881==
+Content-Type: multipart/alternative; boundary="000000000000865f29063d598c38"
 
---000000000000c1f02b063d598be8
+--000000000000865f29063d598c38
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -107,201 +108,286 @@ Will do, I=E2=80=99ll send out a v6 this evening, thank you!
 
 Andrew
 
-On Wed, Aug 27, 2025 at 8:46=E2=80=AFAM Daniel Kiper <daniel.kiper@oracle.c=
+
+On Wed, Aug 27, 2025 at 8:51=E2=80=AFAM Daniel Kiper <daniel.kiper@oracle.c=
 om>
 wrote:
 
-> On Tue, Aug 26, 2025 at 09:11:09PM -0500, Andrew Hamilton wrote:
-> > Support dates outside of 1901..2038.
-> >
-> > Fixes: https://savannah.gnu.org/bugs/?63894
-> > Fixes: https://savannah.gnu.org/bugs/?66301
+> On Tue, Aug 26, 2025 at 09:11:10PM -0500, Andrew Hamilton wrote:
+> > Add tests outside the date range possible with 32-bit time
+> > calculation. Also add a few more nominal date/time test values
+> > to the 32-bit "tests" array. Add min / max tests for years 0001
+> > and 9999.
 > >
 > > Signed-off-by: Vladimir Serbinenko <phcoder@gmail.com>
 > > Signed-off-by: Andrew Hamilton <adhamilt@gmail.com>
 > > ---
-> >  grub-core/lib/datetime.c | 65 ++++++++++++++++++++++++++++++++--------
-> >  include/grub/datetime.h  | 28 ++++++++++++-----
-> >  2 files changed, 73 insertions(+), 20 deletions(-)
+> >  tests/date_unit_test.c | 75 +++++++++++++++++++++++++++++++++++++-----
+> >  1 file changed, 66 insertions(+), 9 deletions(-)
 > >
-> > diff --git a/grub-core/lib/datetime.c b/grub-core/lib/datetime.c
-> > index 8f0922fb0..eb9a8d9c9 100644
-> > --- a/grub-core/lib/datetime.c
-> > +++ b/grub-core/lib/datetime.c
-> > @@ -64,7 +64,10 @@ grub_get_weekday_name (struct grub_datetime *datetim=
-e)
-> >  #define SECPERDAY (24*SECPERHOUR)
-> >  #define DAYSPERYEAR 365
-> >  #define DAYSPER4YEARS (4*DAYSPERYEAR+1)
-> > -
-> > +/* 24 leap years in 100 years */
-> > +#define DAYSPER100YEARS (100 * DAYSPERYEAR + 24)
-> > +/* 97 leap years in 400 years */
-> > +#define DAYSPER400YEARS (400 * DAYSPERYEAR + 97)
+> > diff --git a/tests/date_unit_test.c b/tests/date_unit_test.c
+> > index 99774f199..d3bf5a712 100644
+> > --- a/tests/date_unit_test.c
+> > +++ b/tests/date_unit_test.c
+> > @@ -25,12 +25,13 @@
+> >  #include <grub/test.h>
 > >
-> >  void
-> >  grub_unixtime2datetime (grub_int64_t nix, struct grub_datetime
-> *datetime)
-> > @@ -76,10 +79,12 @@ grub_unixtime2datetime (grub_int64_t nix, struct
-> grub_datetime *datetime)
-> >    /* Convenience: let's have 3 consecutive non-bissextile years
-> >       at the beginning of the counting date. So count from 1901. */
-> >    int days_epoch;
-> > -  /* Number of days since 1st Januar, 1901.  */
-> > +  /* Number of days since 1st January, 1 (proleptic). */
-> >    unsigned days;
-> >    /* Seconds into current day.  */
-> >    unsigned secs_in_day;
-> > +  /* Tracks whether this is a leap year. */
-> > +  bool bisextile;
+> >  static void
+> > -date_test (grub_int32_t v)
+> > +date_test (grub_int64_t v)
+> >  {
+> >    struct grub_datetime dt;
+> >    time_t t =3D v;
+> >    struct tm *g;
+> >    int w;
+> > +  grub_int64_t back =3D 0;
 > >
-> >    /* Transform C divisions and modulos to mathematical ones */
-> >    if (nix < 0)
-> > @@ -92,27 +97,63 @@ grub_unixtime2datetime (grub_int64_t nix, struct
-> grub_datetime *datetime)
-> >      days_epoch =3D grub_divmod64 (nix, SECPERDAY, NULL);
+> >    g =3D gmtime (&t);
 > >
-> >    secs_in_day =3D nix - days_epoch * SECPERDAY;
-> > -  days =3D days_epoch + 69 * DAYSPERYEAR + 17;
+> > @@ -38,28 +39,56 @@ date_test (grub_int32_t v)
+> >
+> >    w =3D grub_get_weekday (&dt);
+> >
+> > -  grub_test_assert (g->tm_sec =3D=3D dt.second, "time %d bad second: %=
+d vs
+> %d", v,
+> > +  grub_datetime2unixtime (&dt, &back);
+> > +
+> > +  grub_test_assert (g->tm_sec =3D=3D dt.second, "time %lld bad second:=
+ %d
+> vs %d", (long long) v,
+> >                   g->tm_sec, dt.second);
+> > -  grub_test_assert (g->tm_min =3D=3D dt.minute, "time %d bad minute: %=
+d vs
+> %d", v,
+> > +  grub_test_assert (g->tm_min =3D=3D dt.minute, "time %lld bad minute:=
+ %d
+> vs %d", (long long) v,
+> >                   g->tm_min, dt.minute);
+> > -  grub_test_assert (g->tm_hour =3D=3D dt.hour, "time %d bad hour: %d v=
+s
+> %d", v,
+> > +  grub_test_assert (g->tm_hour =3D=3D dt.hour, "time %lld bad hour: %d=
+ vs
+> %d", (long long) v,
+> >                   g->tm_hour, dt.hour);
+> > -  grub_test_assert (g->tm_mday =3D=3D dt.day, "time %d bad day: %d vs =
+%d",
+> v,
+> > +  grub_test_assert (g->tm_mday =3D=3D dt.day, "time %lld bad day: %d v=
+s
+> %d", (long long) v,
+> >                   g->tm_mday, dt.day);
+> > -  grub_test_assert (g->tm_mon + 1 =3D=3D dt.month, "time %d bad month:=
+ %d
+> vs %d", v,
+> > +  grub_test_assert (g->tm_mon + 1 =3D=3D dt.month, "time %lld bad mont=
+h: %d
+> vs %d",(long long) v,
+> >                   g->tm_mon + 1, dt.month);
+> >    grub_test_assert (g->tm_year + 1900 =3D=3D dt.year,
+> > -                 "time %d bad year: %d vs %d", v,
+> > +                   "time %lld bad year: %d vs %d", (long long) v,
+> >                   g->tm_year + 1900, dt.year);
+> > -  grub_test_assert (g->tm_wday =3D=3D w, "time %d bad week day: %d vs =
+%d",
+> v,
+> > +  grub_test_assert (g->tm_wday =3D=3D w, "time %lld bad week day: %d v=
+s
+> %d", (long long) v,
+> >                   g->tm_wday, w);
+> > +  grub_test_assert (back =3D=3D v, "time %lld bad back transform: %lld=
+",
+> (long long) v,
+> > +                   (long long) back);
+> >  }
+> >
+> >  static void
+> >  date_test_iter (void)
+> >  {
+> > -  grub_int32_t tests[] =3D { -1, 0, +1, -2133156255, GRUB_INT32_MIN,
 > > +  /*
-> > +   * 1970 is Unix Epoch. Adjust to a year 1 epoch:
-> > +   *  Leap year logic:
-> > +   *   - Years evenly divisible by 400 are leap years
-> > +   *   - Otherwise, if divisible by 100 are not leap years
-> > +   *   - Otherwise, if divisible by 4 are leap years
-> > +   *  There are four 400-year periods (1600 years worth of days with
-> leap days)
-> > +   *  There are three 100-year periods worth of leap days (3*24)
+> > +   * Test several interesting UNIX timestamps in 32-bit time:
+> > +   *   1.             -1: 1969-12-31 23:59:59 - Just before EPOCH
+> > +   *   2.              0: 1970-01-01 00:00:00 - EPOCH
+> > +   *   3.             +1: 1970-01-01 00:00:01 - Just after EPOCH
+> > +   *   4.      978224552: 2000-12-31 01:02:32 - Leap year, prior to Fe=
+b
 >
-> Please move this line one line below...
+> s/prior/after/?
 >
-> > +   *  There are 369 years in addition to the four 400 year periods
-> > +   *  There are 17 leap days in 69 years (beyond the three 100 year
-> periods)
+> > +   *   5.    -2133156255: 1902-05-28 16:35:45 - Nominal value
+> > +   *   6.    -2110094321: 1903-02-19 14:41:19 - Nominal value
+> > +   *   7. GRUB_INT32_MIN: 1901-12-13 20:45:52 - 32-bit Min value
+> > +   *   8. GRUB_INT32_MAX: 2038-01-19 03:14:07 - 32-bit Max value
 > > +   */
-> > +  days =3D days_epoch + 369 * DAYSPERYEAR + 17 + 24 * 3 + 4 *
-> DAYSPER400YEARS;
+> > +  grub_int32_t tests[] =3D { -1, 0, +1, 978224552, -2133156255,
+> -2110094321, GRUB_INT32_MIN,
+> >                          GRUB_INT32_MAX };
 >
-> days =3D 4 * DAYSPER400YEARS + 369 * DAYSPERYEAR + 3 * 24 + 17 + days_epo=
-ch;
+> Otherwise LGTM...
 >
-> Then it is more readable...
->
-> If you fix all these minor issues you can add my RB...
+> When you fix the issue above you can add my RB...
 >
 > Daniel
 >
 
---000000000000c1f02b063d598be8
+--000000000000865f29063d598c38
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">Will do, I=E2=80=99ll send out a v6 this evening, thank y=
-ou!</div><div dir=3D"auto"><br></div><div dir=3D"auto">Andrew</div><div><br=
-><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D=
-"gmail_attr">On Wed, Aug 27, 2025 at 8:46=E2=80=AFAM Daniel Kiper &lt;<a hr=
-ef=3D"mailto:daniel.kiper@oracle.com">daniel.kiper@oracle.com</a>&gt; wrote=
-:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;bor=
-der-left:1px #ccc solid;padding-left:1ex">On Tue, Aug 26, 2025 at 09:11:09P=
-M -0500, Andrew Hamilton wrote:<br>
-&gt; Support dates outside of 1901..2038.<br>
-&gt;<br>
-&gt; Fixes: <a href=3D"https://savannah.gnu.org/bugs/?63894" rel=3D"norefer=
-rer" target=3D"_blank">https://savannah.gnu.org/bugs/?63894</a><br>
-&gt; Fixes: <a href=3D"https://savannah.gnu.org/bugs/?66301" rel=3D"norefer=
-rer" target=3D"_blank">https://savannah.gnu.org/bugs/?66301</a><br>
+<div><div><div dir=3D"auto" style=3D"color:rgb(0,0,0);font-family:&#39;-app=
+le-system&#39;,sans-serif;font-size:16px;font-style:normal;font-weight:400;=
+letter-spacing:normal;text-indent:0px;text-transform:none;white-space:norma=
+l;word-spacing:0px;text-decoration:none">Will do, I=E2=80=99ll send out a v=
+6 this evening, thank you!</div><div dir=3D"auto" style=3D"color:rgb(0,0,0)=
+;font-family:&#39;-apple-system&#39;,sans-serif;font-size:16px;font-style:n=
+ormal;font-weight:400;letter-spacing:normal;text-indent:0px;text-transform:=
+none;white-space:normal;word-spacing:0px;text-decoration:none"><br></div><d=
+iv dir=3D"auto" style=3D"color:rgb(0,0,0);font-family:&#39;-apple-system&#3=
+9;,sans-serif;font-size:16px;font-style:normal;font-weight:400;letter-spaci=
+ng:normal;text-indent:0px;text-transform:none;white-space:normal;word-spaci=
+ng:0px;text-decoration:none">Andrew</div></div><br></div><div><br><div clas=
+s=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_att=
+r">On Wed, Aug 27, 2025 at 8:51=E2=80=AFAM Daniel Kiper &lt;<a href=3D"mail=
+to:daniel.kiper@oracle.com">daniel.kiper@oracle.com</a>&gt; wrote:<br></div=
+><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1=
+px #ccc solid;padding-left:1ex">On Tue, Aug 26, 2025 at 09:11:10PM -0500, A=
+ndrew Hamilton wrote:<br>
+&gt; Add tests outside the date range possible with 32-bit time<br>
+&gt; calculation. Also add a few more nominal date/time test values<br>
+&gt; to the 32-bit &quot;tests&quot; array. Add min / max tests for years 0=
+001<br>
+&gt; and 9999.<br>
 &gt;<br>
 &gt; Signed-off-by: Vladimir Serbinenko &lt;<a href=3D"mailto:phcoder@gmail=
 .com" target=3D"_blank">phcoder@gmail.com</a>&gt;<br>
 &gt; Signed-off-by: Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmail.co=
 m" target=3D"_blank">adhamilt@gmail.com</a>&gt;<br>
 &gt; ---<br>
-&gt;=C2=A0 grub-core/lib/datetime.c | 65 ++++++++++++++++++++++++++++++++--=
-------<br>
-&gt;=C2=A0 include/grub/datetime.h=C2=A0 | 28 ++++++++++++-----<br>
-&gt;=C2=A0 2 files changed, 73 insertions(+), 20 deletions(-)<br>
+&gt;=C2=A0 tests/date_unit_test.c | 75 ++++++++++++++++++++++++++++++++++++=
++-----<br>
+&gt;=C2=A0 1 file changed, 66 insertions(+), 9 deletions(-)<br>
 &gt;<br>
-&gt; diff --git a/grub-core/lib/datetime.c b/grub-core/lib/datetime.c<br>
-&gt; index 8f0922fb0..eb9a8d9c9 100644<br>
-&gt; --- a/grub-core/lib/datetime.c<br>
-&gt; +++ b/grub-core/lib/datetime.c<br>
-&gt; @@ -64,7 +64,10 @@ grub_get_weekday_name (struct grub_datetime *dateti=
-me)<br>
-&gt;=C2=A0 #define SECPERDAY (24*SECPERHOUR)<br>
-&gt;=C2=A0 #define DAYSPERYEAR 365<br>
-&gt;=C2=A0 #define DAYSPER4YEARS (4*DAYSPERYEAR+1)<br>
-&gt; -<br>
-&gt; +/* 24 leap years in 100 years */<br>
-&gt; +#define DAYSPER100YEARS (100 * DAYSPERYEAR + 24)<br>
-&gt; +/* 97 leap years in 400 years */<br>
-&gt; +#define DAYSPER400YEARS (400 * DAYSPERYEAR + 97)<br>
+&gt; diff --git a/tests/date_unit_test.c b/tests/date_unit_test.c<br>
+&gt; index 99774f199..d3bf5a712 100644<br>
+&gt; --- a/tests/date_unit_test.c<br>
+&gt; +++ b/tests/date_unit_test.c<br>
+&gt; @@ -25,12 +25,13 @@<br>
+&gt;=C2=A0 #include &lt;grub/test.h&gt;<br>
 &gt;<br>
-&gt;=C2=A0 void<br>
-&gt;=C2=A0 grub_unixtime2datetime (grub_int64_t nix, struct grub_datetime *=
-datetime)<br>
-&gt; @@ -76,10 +79,12 @@ grub_unixtime2datetime (grub_int64_t nix, struct g=
-rub_datetime *datetime)<br>
-&gt;=C2=A0 =C2=A0 /* Convenience: let&#39;s have 3 consecutive non-bissexti=
-le years<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0at the beginning of the counting date. So co=
-unt from 1901. */<br>
-&gt;=C2=A0 =C2=A0 int days_epoch;<br>
-&gt; -=C2=A0 /* Number of days since 1st Januar, 1901.=C2=A0 */<br>
-&gt; +=C2=A0 /* Number of days since 1st January, 1 (proleptic). */<br>
-&gt;=C2=A0 =C2=A0 unsigned days;<br>
-&gt;=C2=A0 =C2=A0 /* Seconds into current day.=C2=A0 */<br>
-&gt;=C2=A0 =C2=A0 unsigned secs_in_day;<br>
-&gt; +=C2=A0 /* Tracks whether this is a leap year. */<br>
-&gt; +=C2=A0 bool bisextile;<br>
+&gt;=C2=A0 static void<br>
+&gt; -date_test (grub_int32_t v)<br>
+&gt; +date_test (grub_int64_t v)<br>
+&gt;=C2=A0 {<br>
+&gt;=C2=A0 =C2=A0 struct grub_datetime dt;<br>
+&gt;=C2=A0 =C2=A0 time_t t =3D v;<br>
+&gt;=C2=A0 =C2=A0 struct tm *g;<br>
+&gt;=C2=A0 =C2=A0 int w;<br>
+&gt; +=C2=A0 grub_int64_t back =3D 0;<br>
 &gt;<br>
-&gt;=C2=A0 =C2=A0 /* Transform C divisions and modulos to mathematical ones=
- */<br>
-&gt;=C2=A0 =C2=A0 if (nix &lt; 0)<br>
-&gt; @@ -92,27 +97,63 @@ grub_unixtime2datetime (grub_int64_t nix, struct g=
-rub_datetime *datetime)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 days_epoch =3D grub_divmod64 (nix, SECPERDAY, NULL=
-);<br>
+&gt;=C2=A0 =C2=A0 g =3D gmtime (&amp;t);<br>
 &gt;<br>
-&gt;=C2=A0 =C2=A0 secs_in_day =3D nix - days_epoch * SECPERDAY;<br>
-&gt; -=C2=A0 days =3D days_epoch + 69 * DAYSPERYEAR + 17;<br>
+&gt; @@ -38,28 +39,56 @@ date_test (grub_int32_t v)<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 w =3D grub_get_weekday (&amp;dt);<br>
+&gt;<br>
+&gt; -=C2=A0 grub_test_assert (g-&gt;tm_sec =3D=3D dt.second, &quot;time %d=
+ bad second: %d vs %d&quot;, v,<br>
+&gt; +=C2=A0 grub_datetime2unixtime (&amp;dt, &amp;back);<br>
+&gt; +<br>
+&gt; +=C2=A0 grub_test_assert (g-&gt;tm_sec =3D=3D dt.second, &quot;time %l=
+ld bad second: %d vs %d&quot;, (long long) v,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g-=
+&gt;tm_sec, dt.second);<br>
+&gt; -=C2=A0 grub_test_assert (g-&gt;tm_min =3D=3D dt.minute, &quot;time %d=
+ bad minute: %d vs %d&quot;, v,<br>
+&gt; +=C2=A0 grub_test_assert (g-&gt;tm_min =3D=3D dt.minute, &quot;time %l=
+ld bad minute: %d vs %d&quot;, (long long) v,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g-=
+&gt;tm_min, dt.minute);<br>
+&gt; -=C2=A0 grub_test_assert (g-&gt;tm_hour =3D=3D dt.hour, &quot;time %d =
+bad hour: %d vs %d&quot;, v,<br>
+&gt; +=C2=A0 grub_test_assert (g-&gt;tm_hour =3D=3D dt.hour, &quot;time %ll=
+d bad hour: %d vs %d&quot;, (long long) v,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g-=
+&gt;tm_hour, dt.hour);<br>
+&gt; -=C2=A0 grub_test_assert (g-&gt;tm_mday =3D=3D dt.day, &quot;time %d b=
+ad day: %d vs %d&quot;, v,<br>
+&gt; +=C2=A0 grub_test_assert (g-&gt;tm_mday =3D=3D dt.day, &quot;time %lld=
+ bad day: %d vs %d&quot;, (long long) v,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g-=
+&gt;tm_mday, dt.day);<br>
+&gt; -=C2=A0 grub_test_assert (g-&gt;tm_mon + 1 =3D=3D dt.month, &quot;time=
+ %d bad month: %d vs %d&quot;, v,<br>
+&gt; +=C2=A0 grub_test_assert (g-&gt;tm_mon + 1 =3D=3D dt.month, &quot;time=
+ %lld bad month: %d vs %d&quot;,(long long) v,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g-=
+&gt;tm_mon + 1, dt.month);<br>
+&gt;=C2=A0 =C2=A0 grub_test_assert (g-&gt;tm_year + 1900 =3D=3D dt.year,<br=
+>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;t=
+ime %d bad year: %d vs %d&quot;, v,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+&quot;time %lld bad year: %d vs %d&quot;, (long long) v,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g-=
+&gt;tm_year + 1900, dt.year);<br>
+&gt; -=C2=A0 grub_test_assert (g-&gt;tm_wday =3D=3D w, &quot;time %d bad we=
+ek day: %d vs %d&quot;, v,<br>
+&gt; +=C2=A0 grub_test_assert (g-&gt;tm_wday =3D=3D w, &quot;time %lld bad =
+week day: %d vs %d&quot;, (long long) v,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0g-=
+&gt;tm_wday, w);<br>
+&gt; +=C2=A0 grub_test_assert (back =3D=3D v, &quot;time %lld bad back tran=
+sform: %lld&quot;, (long long) v,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+(long long) back);<br>
+&gt;=C2=A0 }<br>
+&gt;<br>
+&gt;=C2=A0 static void<br>
+&gt;=C2=A0 date_test_iter (void)<br>
+&gt;=C2=A0 {<br>
+&gt; -=C2=A0 grub_int32_t tests[] =3D { -1, 0, +1, -2133156255, GRUB_INT32_=
+MIN,<br>
 &gt; +=C2=A0 /*<br>
-&gt; +=C2=A0 =C2=A0* 1970 is Unix Epoch. Adjust to a year 1 epoch:<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 Leap year logic:<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A0- Years evenly divisible by 400 are leap y=
-ears<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A0- Otherwise, if divisible by 100 are not l=
-eap years<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A0- Otherwise, if divisible by 4 are leap ye=
-ars<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 There are four 400-year periods (1600 years wort=
-h of days with leap days)<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 There are three 100-year periods worth of leap d=
-ays (3*24)<br>
+&gt; +=C2=A0 =C2=A0* Test several interesting UNIX timestamps in 32-bit tim=
+e:<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A01.=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0-1: 1969-12-31 23:59:59 - Just before EPOCH<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A02.=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 0: 1970-01-01 00:00:00 - EPOCH<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A03.=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0+1: 1970-01-01 00:00:01 - Just after EPOCH<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A04.=C2=A0 =C2=A0 =C2=A0 978224552: 2000-12-=
+31 01:02:32 - Leap year, prior to Feb<br>
 <br>
-Please move this line one line below...<br>
+s/prior/after/?<br>
 <br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 There are 369 years in addition to the four 400 =
-year periods<br>
-&gt; +=C2=A0 =C2=A0*=C2=A0 There are 17 leap days in 69 years (beyond the t=
-hree 100 year periods)<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A05.=C2=A0 =C2=A0 -2133156255: 1902-05-28 16=
+:35:45 - Nominal value<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A06.=C2=A0 =C2=A0 -2110094321: 1903-02-19 14=
+:41:19 - Nominal value<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A07. GRUB_INT32_MIN: 1901-12-13 20:45:52 - 3=
+2-bit Min value<br>
+&gt; +=C2=A0 =C2=A0*=C2=A0 =C2=A08. GRUB_INT32_MAX: 2038-01-19 03:14:07 - 3=
+2-bit Max value<br>
 &gt; +=C2=A0 =C2=A0*/<br>
-&gt; +=C2=A0 days =3D days_epoch + 369 * DAYSPERYEAR + 17 + 24 * 3 + 4 * DA=
-YSPER400YEARS;<br>
+&gt; +=C2=A0 grub_int32_t tests[] =3D { -1, 0, +1, 978224552, -2133156255, =
+-2110094321, GRUB_INT32_MIN,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 GRUB_INT32_MAX };<br>
 <br>
-days =3D 4 * DAYSPER400YEARS + 369 * DAYSPERYEAR + 3 * 24 + 17 + days_epoch=
-;<br>
+Otherwise LGTM...<br>
 <br>
-Then it is more readable...<br>
-<br>
-If you fix all these minor issues you can add my RB...<br>
+When you fix the issue above you can add my RB...<br>
 <br>
 Daniel<br>
 </blockquote></div></div>
 
---000000000000c1f02b063d598be8--
+--000000000000865f29063d598c38--
 
 
---===============5959506591484210471==
+--===============8985516701978357881==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -311,5 +397,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============5959506591484210471==--
+--===============8985516701978357881==--
 
