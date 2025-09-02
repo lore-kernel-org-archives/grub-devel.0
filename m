@@ -4,38 +4,38 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id A1A71CA0FFE
-	for <grub-devel@archiver.kernel.org>; Tue,  2 Sep 2025 14:36:59 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2EE4DCA0FFE
+	for <grub-devel@archiver.kernel.org>; Tue,  2 Sep 2025 14:37:05 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1utS7C-0005v5-C4; Tue, 02 Sep 2025 10:36:06 -0400
+	id 1utS7b-0006ZJ-FG; Tue, 02 Sep 2025 10:36:31 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1utS6e-0005iM-Br
- for grub-devel@gnu.org; Tue, 02 Sep 2025 10:35:34 -0400
+ id 1utS7a-0006Yp-Ic
+ for grub-devel@gnu.org; Tue, 02 Sep 2025 10:36:30 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1utS6b-0001lH-Hd
- for grub-devel@gnu.org; Tue, 02 Sep 2025 10:35:31 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:49470 "EHLO
+ id 1utS7U-0001lH-4L
+ for grub-devel@gnu.org; Tue, 02 Sep 2025 10:36:29 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:49476 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S78664AblIBOfV (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 2 Sep 2025 16:35:21 +0200
+ id S2274703AblIBOgW (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 2 Sep 2025 16:36:22 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 2 Sep 2025 16:35:19 +0200
+Date: Tue, 2 Sep 2025 16:36:21 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: =?iso-8859-1?Q?Ana=EBlle?= Cazuc <acazuc@acazuc.fr>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] util/grub-image: fix riscv32 relocation offset
-Message-ID: <20250902143519.dx5sr5myfzi3y6a4@tomti.i.net-space.pl>
-References: <20250902095051.2656269-1-acazuc@acazuc.fr>
+Subject: Re: [PATCH] b64dec: use grub_size_t for function definition
+Message-ID: <20250902143621.gl7fac4iv2cjkvmw@tomti.i.net-space.pl>
+References: <20250902102644.2735992-1-acazuc@acazuc.fr>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20250902095051.2656269-1-acazuc@acazuc.fr>
+In-Reply-To: <20250902102644.2735992-1-acazuc@acazuc.fr>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -63,14 +63,14 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVHVlLCBTZXAgMDIsIDIwMjUgYXQgMTE6NTA6NTFBTSArMDIwMCwgQW5hw6tsbGUgQ2F6dWMg
-d3JvdGU6Cj4gV2hlbiB1c2luZyBncnViLW1rcmVzY3VlIGZvciBhIHJpc2N2MzIgdGFyZ2V0LCBh
-biBpbnZhbGlkIGltcGxpY2l0Cj4gY2FzdCBvbiB0aGUgb2Zmc2V0IGNhbGN1bGF0aW9uIHByb2R1
-Y2VzIGFuIGVycm9yIGR1cmluZyB0aGUgcmVsb2NhdGlvbgo+IHByb2Nlc3M6IGdydWItbWtyZXNj
-dWU6IGVycm9yOiB0YXJnZXQgWFhYIG5vdCByZWFjaGFibGUgZnJvbSBwYz1mYy4KPgo+IFRoaXMg
-cGF0Y2ggYWRkcyBhbiBleHBsaWNpdCBpbnQ2NF90IGNhc3QgdG8gY29tcHV0ZSB0aGUgb2Zmc2V0
-IGFzIGEKPiA2NGJpdCBzdWJ0cmFjdGlvbi4KPgo+IFNpZ25lZC1vZmYtYnk6IEFuYcOrbGxlIENh
-enVjIDxhY2F6dWNAYWNhenVjLmZyPgoKUmV2aWV3ZWQtYnk6IERhbmllbCBLaXBlciA8ZGFuaWVs
-LmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251
-Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+T24gVHVlLCBTZXAgMDIsIDIwMjUgYXQgMTI6MjY6NDRQTSArMDIwMCwgQW5hw6tsbGUgQ2F6dWMg
+d3JvdGU6Cj4gT24gc29tZSB0YXJnZXRzLCBzaXplX3QgYW5kIGdydWJfc2l6ZV90IG1heSBub3Qg
+YmUgdGhlIHNhbWUgdHlwZQo+ICh1bnNpZ25lZCBsb25nIC8gdW5zaWduZWQgaW50KQo+IFRoaXMg
+YnJlYWtzIHRoZSBjb21waWxhdGlvbiBiZWNhdXNlIHRoZSBkZWZpbml0aW9uIG9mIGdwZ3J0X2I2
+NGRlY19wcm9jCj4gZGlmZmVycyBmcm9tIGl0cyBkZWNsYXJhdGlvbgo+IEZpeCBpdCBieSB1c2lu
+ZyBncnViX3NpemVfdCBpbiB0aGUgZGVmaW5pdGlvbiBwcm90b3R5cGUKPgo+IFNpZ25lZC1vZmYt
+Ynk6IEFuYcOrbGxlIENhenVjIDxhY2F6dWNAYWNhenVjLmZyPgoKUmV2aWV3ZWQtYnk6IERhbmll
+bCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0
+CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5m
+by9ncnViLWRldmVsCg==
