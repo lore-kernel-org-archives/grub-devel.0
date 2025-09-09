@@ -4,62 +4,62 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id A99A3CAC583
-	for <grub-devel@archiver.kernel.org>; Tue,  9 Sep 2025 11:49:11 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 0E4F9CAC587
+	for <grub-devel@archiver.kernel.org>; Tue,  9 Sep 2025 11:49:12 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uvwqP-00009b-Of; Tue, 09 Sep 2025 07:49:06 -0400
+	id 1uvwqQ-0000Gb-PA; Tue, 09 Sep 2025 07:49:06 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
- id 1uvwpZ-0007a1-4C
- for grub-devel@gnu.org; Tue, 09 Sep 2025 07:48:13 -0400
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ id 1uvwpM-0007OS-Ij
+ for grub-devel@gnu.org; Tue, 09 Sep 2025 07:48:02 -0400
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
- id 1uvwpQ-0000vD-Eu
- for grub-devel@gnu.org; Tue, 09 Sep 2025 07:48:11 -0400
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 5898YELL017175;
- Tue, 9 Sep 2025 11:47:57 GMT
+ id 1uvwp4-0000rC-4T
+ for grub-devel@gnu.org; Tue, 09 Sep 2025 07:48:00 -0400
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 58977BB6030854;
+ Tue, 9 Sep 2025 11:47:22 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
  :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=Hx2v54
- +ws3n1geqEaE4TjoO9wnd/SGA+gKW5JKeXzEs=; b=TWUmowjO8bb84SkHvMJ+y8
- jN8vUh212e3fuh6xFm6/80BAWXOhVc74Uq12rmV59HhZO8h3bnHWYvmVC7R2sVBB
- 3Huz0nHV4VzjKGIBE3S7NAwFKCAPyynn9t1l6Wk7ekTWJ53m46HuJ7rer+K6G5iZ
- TKVOSkUU/E2wOYukiARC6ukPur3fVG2yEPAO1JfwcftNjGLj3gvLHv4f/CGcmv9j
- Y7FCRl6U3gEYG1rD88rHeP7s8UjuImdPJiomm6sZC0xLlTNNzkgvZgehZPAlO8I8
- 2KBUu4Fjj/zQCf30DE0OpUKXlGugYJRFBCjDC9/8QrmSjBarSm5YRvWhsSWX4R/g
+ :message-id:mime-version:references:subject:to; s=pp1; bh=a/uYBk
+ KtOzRblGOONovbhe73t+UeG55dwdxBjsYA3+M=; b=ZIAdgt2iLmHcZNKmrZkJI5
+ kQO2T7i6DfawfklDmr1rJq8F6sXvZcke+gEP8R5chm5jwlqk21fwKRNxI9RnkdKH
+ fh+fS4nWmvpvel13q5yeRrWAQKELQc6wNk4dDnMOE8eJln/qnC2QKPuVvSxFIC/X
+ 4b7DDh/WJz1fTEy0c558pnK8W2z9rpmF08lxiZbzN9MLcAvs7To4oRB2WkHkEGTF
+ 2AgFvq6eS/LX4QsrLy5wznUEFzrAAWgj7FlyK9MgBTBW3xiG+WpuM8/mF8WzexmH
+ M2jEmIT/mqCuhb81V+P5S7+A5NEGFgD92IPrQkqX9fJaf8PbjsbNcMPQVMbH2Zcw
  ==
-Received: from ppma21.wdc07v.mail.ibm.com
- (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 490bcsq7jg-1
+Received: from ppma23.wdc07v.mail.ibm.com
+ (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 490xycvbnr-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 09 Sep 2025 11:47:56 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma21.wdc07v.mail.ibm.com (8.18.1.2/8.18.1.2) with ESMTP id 5899v8WA007982;
- Tue, 9 Sep 2025 11:47:56 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
- by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 49109pjx9v-1
+ Tue, 09 Sep 2025 11:47:21 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+ by ppma23.wdc07v.mail.ibm.com (8.18.1.2/8.18.1.2) with ESMTP id 589AkiO9010594;
+ Tue, 9 Sep 2025 11:47:20 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+ by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4910smtubg-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 09 Sep 2025 11:47:56 +0000
+ Tue, 09 Sep 2025 11:47:20 +0000
 Received: from smtpav01.fra02v.mail.ibm.com (smtpav01.fra02v.mail.ibm.com
  [10.20.54.100])
- by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 589BlqHG22938008
+ by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 589BlG8051249628
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 9 Sep 2025 11:47:52 GMT
+ Tue, 9 Sep 2025 11:47:16 GMT
 Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 48CF520043;
- Tue,  9 Sep 2025 11:47:52 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 3E4C320043;
+ Tue,  9 Sep 2025 11:47:16 +0000 (GMT)
 Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 7E99720040;
- Tue,  9 Sep 2025 11:47:47 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 3AC0020040;
+ Tue,  9 Sep 2025 11:47:11 +0000 (GMT)
 Received: from localhost.localdomain (unknown [9.39.16.56])
  by smtpav01.fra02v.mail.ibm.com (Postfix) with ESMTP;
- Tue,  9 Sep 2025 11:47:47 +0000 (GMT)
+ Tue,  9 Sep 2025 11:47:10 +0000 (GMT)
 From: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
 To: grub-devel@gnu.org
 Cc: dja@axtens.net, jan.setjeeilers@oracle.com, julian.klode@canonical.com,
@@ -68,39 +68,39 @@ Cc: dja@axtens.net, jan.setjeeilers@oracle.com, julian.klode@canonical.com,
  nayna@linux.ibm.com, ssrish@linux.ibm.com,
  Sudhakar Kuppusamy <sudhakar@linux.ibm.com>, sridharm@linux.ibm.com,
  Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v10 15/22] appended signatures: GRUB commands to manage the
- certificates
-Date: Tue,  9 Sep 2025 17:15:23 +0530
-Message-Id: <20250909114530.36863-16-sudhakar@linux.ibm.com>
+Subject: [PATCH v10 10/22] appended signatures: Support verifying appended
+ signatures
+Date: Tue,  9 Sep 2025 17:15:18 +0530
+Message-Id: <20250909114530.36863-11-sudhakar@linux.ibm.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 In-Reply-To: <20250909114530.36863-1-sudhakar@linux.ibm.com>
 References: <20250909114530.36863-1-sudhakar@linux.ibm.com>
 MIME-Version: 1.0
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUwOTA2MDAxMCBTYWx0ZWRfX03bw5TTEdrh6
- RhqJEHDplgW0qslz/FfXcKLpdcVR3f5LGHAJIsSMwNx/cZ5jtUZQsezOnuiPWDlhItLUVU5g0o2
- QV3QXEscq24WjfLKezDq7Ua68LeaCUVSfWRJPYfk5MM4K5wR42qd6YcUtbWkijrvl8Kb2b/SQko
- GBMzISqQqJcYhSUonH0EphkFcihfajrtYX6WjR6l7RFCKzs22YQZahtR6di8nrxpk/JoJM8vykX
- pQOuj1Si/MYgY+gZ1S/rb3UlhgWBJDtKKIrD74tBOBdsXLLdcxIS5L/8IDiLZbTNTiZP6E32C5Z
- Ubff6d8vjuXiFB7YA+VdqpmNU4Tz0O3yL3fk6QeYsbOndBg2NS9YtLurf6ZHBSyQJu5Gfb+av+k
- GK7BzPxB
-X-Authority-Analysis: v=2.4 cv=SKNCVPvH c=1 sm=1 tr=0 ts=68c013ed cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=yJojWOMRYYMA:10 a=JuTF4qcAAAAA:8 a=VnNF1IyMAAAA:8
- a=yPCof4ZbAAAA:8 a=whMUrVYoL-Kk2JtUh_oA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=WlT8qwTXB_Kj6um4hl3b:22
-X-Proofpoint-GUID: o3pyLvBmgQv7aq3LkjRWWjY4Y2iV5a2C
-X-Proofpoint-ORIG-GUID: o3pyLvBmgQv7aq3LkjRWWjY4Y2iV5a2C
+X-Proofpoint-ORIG-GUID: VB51H1oPMq-RTYcXkOvqOelzhE94DbSm
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUwOTA2MDIzNSBTYWx0ZWRfX5LBbVw2O4IZN
+ bs4gJ5gZ/DVZCItJTyA1RbLIPTFj2Tme6o5iIXrHDt8xYEQei587ZInA0ceqrRVges2Rw4S6oTW
+ vOuhqiKbxqZNOYMQ8WO0MB8VvI/4s/FwfAAxK566/353GeTqickMUwMbIfRVeU4bOvrHF1PzIG/
+ vz8BWrxz0LcG3X/ZSwIU+9RG0KyCUgmflEjVajfuOInU36W1Tu4+NGJrF6/T6D3U6oj5qIQJrx7
+ fzoSn+iQMmV6Sqd4VC8q4VGjcrLs7L33grOe7rpfJmRxD3cqIeHi23TZKnYBARPFHMoq+4Pvb1B
+ h3GDLJqDkhZO3uaNgviHsJLs4+PnZMPW+tdfXIxsw7a3GfDPmVrMHaFjXGDouXmNRcWlKU5Dcit
+ ESyy6wYQ
+X-Proofpoint-GUID: VB51H1oPMq-RTYcXkOvqOelzhE94DbSm
+X-Authority-Analysis: v=2.4 cv=F59XdrhN c=1 sm=1 tr=0 ts=68c013c9 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=qf4gfuq51q0A:10 a=yJojWOMRYYMA:10 a=mDV3o1hIAAAA:8 a=JuTF4qcAAAAA:8
+ a=VnNF1IyMAAAA:8 a=yPCof4ZbAAAA:8 a=RY-FXc0reJtTllVORC4A:9 a=3ZKOabzyN94A:10
+ a=k40Crp0UdiQA:10 a=WlT8qwTXB_Kj6um4hl3b:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1117,Hydra:6.1.9,FMLib:17.12.80.40
  definitions=2025-09-09_01,2025-09-08_02,2025-03-28_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0 malwarescore=0
- adultscore=0 suspectscore=0 impostorscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.19.0-2507300000 definitions=main-2509060010
-Received-SPF: pass client-ip=148.163.158.5;
- envelope-from=sudhakar@linux.ibm.com; helo=mx0b-001b2d01.pphosted.com
+ priorityscore=1501 malwarescore=0 suspectscore=0 phishscore=0 clxscore=1015
+ impostorscore=0 bulkscore=0 adultscore=0 spamscore=0 classifier=typeunknown
+ authscore=0 authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.19.0-2507300000 definitions=main-2509060235
+Received-SPF: pass client-ip=148.163.156.1;
+ envelope-from=sudhakar@linux.ibm.com; helo=mx0a-001b2d01.pphosted.com
 X-Spam_score_int: -26
 X-Spam_score: -2.7
 X-Spam_bar: --
@@ -122,264 +122,697 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============1728484510437930950=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-SW50cm9kdWNpbmcgdGhlIGZvbGxvd2luZyBHUlVCIGNvbW1hbmRzIHRvIG1hbmFnZSB0aGUgY2Vy
-dGlmaWNhdGVzLgoKIDEuIGFwcGVuZF9saXN0X2RiOgogICAgICBTaG93IHRoZSBsaXN0IG9mIHRy
-dXN0ZWQgY2VydGlmaWNhdGVzIGZyb20gdGhlIGRiIGxpc3QKIDIuIGFwcGVuZF9hZGRfZGJfY2Vy
-dDoKICAgICAgQWRkIHRoZSB0cnVzdGVkIGNlcnRpZmljYXRlIHRvIHRoZSBkYiBsaXN0CiAzLiBh
-cHBlbmRfYWRkX2RieF9jZXJ0OgogICAgICBBZGQgdGhlIGRpc3RydXN0ZWQgY2VydGlmaWNhdGUg
-dG8gdGhlIGRieCBsaXN0CiA0LiBhcHBlbmRfdmVyaWZ5OgogICAgICBWZXJpZnkgdGhlIHNpZ25l
-ZCBmaWxlIHVzaW5nIGRiIGxpc3QKCk5vdGUgdGhhdCBpZiBzaWduYXR1cmUgdmVyaWZpY2F0aW9u
-IChjaGVja19hcHBlbmRlZF9zaWduYXR1cmUpIGlzIHNldCB0byBlbmZvcmNlLAp0aGUgYXBwZW5k
-X2FkZF9kYl9jZXJ0IGFuZCBhcHBlbmRfYWRkX2RieF9jZXJ0IGNvbW1hbmRzIG9ubHkgYWNjZXB0
-IHRoZQpmaWxlIOKAmFg1MDlfY2VydGlmaWNhdGXigJkgdGhhdCBpcyBzaWduZWQgd2l0aCBhbiBh
-cHBlbmRlZCBzaWduYXR1cmUuCgpTaWduZWQtb2ZmLWJ5OiBEYW5pZWwgQXh0ZW5zIDxkamFAYXh0
-ZW5zLm5ldD4KU2lnbmVkLW9mZi1ieTogU3VkaGFrYXIgS3VwcHVzYW15IDxzdWRoYWthckBsaW51
-eC5pYm0uY29tPgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3JhY2xl
-LmNvbT4KLS0tCiBncnViLWNvcmUvY29tbWFuZHMvYXBwZW5kZWRzaWcvYXBwZW5kZWRzaWcuYyB8
-IDMxOSArKysrKysrKysrKysrKysrKysrCiAxIGZpbGUgY2hhbmdlZCwgMzE5IGluc2VydGlvbnMo
-KykKCmRpZmYgLS1naXQgYS9ncnViLWNvcmUvY29tbWFuZHMvYXBwZW5kZWRzaWcvYXBwZW5kZWRz
-aWcuYyBiL2dydWItY29yZS9jb21tYW5kcy9hcHBlbmRlZHNpZy9hcHBlbmRlZHNpZy5jCmluZGV4
-IDI2OGU4MDc2My4uOThiOWU0MmRiIDEwMDY0NAotLS0gYS9ncnViLWNvcmUvY29tbWFuZHMvYXBw
-ZW5kZWRzaWcvYXBwZW5kZWRzaWcuYworKysgYi9ncnViLWNvcmUvY29tbWFuZHMvYXBwZW5kZWRz
-aWcvYXBwZW5kZWRzaWcuYwpAQCAtMTIyLDYgKzEyMiw5IEBAIHN0YXRpYyBib29sIGFwcGVuZF9r
-ZXlfbWdtdCA9IGZhbHNlOwogLyogUGxhdGZvcm0gS2V5U3RvcmUgZGIgYW5kIGRieC4gKi8KIHN0
-YXRpYyBncnViX3Brc190ICpwa3Nfa2V5c3RvcmU7CiAKKy8qIEFwcGVuZGVkIHNpZ25hdHVyZSBz
-aXplLiAqLworc3RhdGljIGdydWJfc2l6ZV90IGFwcGVuZF9zaWdfbGVuID0gMDsKKwogc3RhdGlj
-IGdydWJfc3NpemVfdAogcHNldWRvX3JlYWQgKHN0cnVjdCBncnViX2ZpbGUgKmZpbGUsIGNoYXIg
-KmJ1ZiwgZ3J1Yl9zaXplX3QgbGVuKQogewpAQCAtMTM1LDYgKzEzOCw2NCBAQCBzdGF0aWMgc3Ry
-dWN0IGdydWJfZnMgcHNldWRvX2ZzID0gewogICAuZnNfcmVhZCA9IHBzZXVkb19yZWFkCiB9Owog
-CisvKgorICogV2UgY2Fubm90IHVzZSBoZXhkdW1wKCkgdG8gZGlzcGxheSBoYXNoIGRhdGEgYmVj
-YXVzZSBpdCBpcyB0eXBpY2FsbHkKKyAqIGRpc3BsYXllZCBpbiBoZXhhZGVjaW1hbCBmb3JtYXQs
-IGFsb25nIHdpdGggYW4gQVNDSUkgcmVwcmVzZW50YXRpb24gb2YKKyAqIHRoZSBzYW1lIGRhdGEu
-CisgKiBFeGFtcGxlOiBzaGEyNTYgaGFzaCBkYXRhCisgKiAwMDAwMDAwMCAgNTIgYjUgOTAgNDkg
-NjQgZGUgMjIgZDcgIDRlIDVmIDRmIGI0IDFiIDUxIDljIDM0ICB8Ui4uSWQuIi5OX08uLlEuNHwK
-KyAqIDAwMDAwMDEwICBiMSA5NiAyMSA3YyA5MSA3OCBhNSAwZCAgMjAgOGMgZTkgNWMgMjIgNTQg
-NTMgZjcgIHwuLiF8LnguLiAuLlwiVFMufAorICoKKyAqIEFuIGFwcGVuZGVkIHNpZ25hdHVyZSBv
-bmx5IHJlcXVpcmVkIHRvIGRpc3BsYXkgdGhlIGhleGFkZWNpbWFsIG9mIHRoZSBoYXNoIGRhdGEK
-KyAqIGJ5IHNlcGFyYXRpbmcgZWFjaCBieXRlIHdpdGggIjoiLiBTbywgd2UgaW50cm9kdWNlZCBh
-IG5ldyBtZXRob2QgZHVtcF9kYXRhX3RvX2hleAorICogdG8gZGlzcGxheSBpdC4KKyAqIEV4YW1w
-bGU6IFNoYTI1NiBoYXNoIGRhdGEKKyAqICA1MjpiNTo5MDo0OTo2NDpkZToyMjpkNzo0ZTo1Zjo0
-ZjpiNDoxYjo1MTo5YzozNDoKKyAqICBiMTo5NjoyMTo3Yzo5MTo3ODphNTowZDoyMDo4YzplOTo1
-YzoyMjo1NDo1MzpmNworICovCitzdGF0aWMgdm9pZAoraGV4ZHVtcF9jb2xvbiAoY29uc3QgZ3J1
-Yl91aW50OF90ICpkYXRhLCBjb25zdCBncnViX3NpemVfdCBsZW5ndGgpCit7CisgIGdydWJfc2l6
-ZV90IGksIGNvdW50ID0gMDsKKworICBmb3IgKGkgPSAwOyBpIDwgbGVuZ3RoIC0gMTsgaSsrKQor
-ICAgIHsKKyAgICAgIGdydWJfcHJpbnRmICgiJTAyeDoiLCBkYXRhW2ldKTsKKyAgICAgIGNvdW50
-Kys7CisgICAgICBpZiAoY291bnQgPT0gMTYpCisgICAgICAgIHsKKyAgICAgICAgICBncnViX3By
-aW50ZiAoIlxuICAgICAgICAgIik7CisgICAgICAgICAgY291bnQgPSAwOworICAgICAgICB9Cisg
-ICAgfQorCisgIGdydWJfcHJpbnRmICgiJTAyeFxuIiwgZGF0YVtpXSk7Cit9CisKK3N0YXRpYyB2
-b2lkCitwcmludF9jZXJ0aWZpY2F0ZSAoY29uc3QgZ3J1Yl94NTA5X2NlcnRfdCAqY2VydCwgY29u
-c3QgZ3J1Yl91aW50MzJfdCBjZXJ0X251bSkKK3sKKyAgZ3J1Yl91aW50MzJfdCBpOworCisgIGdy
-dWJfcHJpbnRmICgiXG5DZXJ0aWZpY2F0ZTogJXVcbiIsIGNlcnRfbnVtKTsKKyAgZ3J1Yl9wcmlu
-dGYgKCIgICAgRGF0YTpcbiIpOworICBncnViX3ByaW50ZiAoIiAgICAgICAgVmVyc2lvbjogJXUg
-KDB4JXUpXG4iLCBjZXJ0LT52ZXJzaW9uICsgMSwgY2VydC0+dmVyc2lvbik7CisgIGdydWJfcHJp
-bnRmICgiICAgICAgICBTZXJpYWwgTnVtYmVyOlxuICAgICAgICAgICAgICIpOworCisgIGZvciAo
-aSA9IDA7IGkgPCBjZXJ0LT5zZXJpYWxfbGVuIC0gMTsgaSsrKQorICAgIGdydWJfcHJpbnRmICgi
-JTAyeDoiLCBjZXJ0LT5zZXJpYWxbaV0pOworCisgIGdydWJfcHJpbnRmICgiJTAyeFxuIiwgY2Vy
-dC0+c2VyaWFsW2NlcnQtPnNlcmlhbF9sZW4gLSAxXSk7CisgIGdydWJfcHJpbnRmICgiICAgICAg
-ICBJc3N1ZXI6ICVzXG4iLCBjZXJ0LT5pc3N1ZXIpOworICBncnViX3ByaW50ZiAoIiAgICAgICAg
-U3ViamVjdDogJXNcbiIsIGNlcnQtPnN1YmplY3QpOworICBncnViX3ByaW50ZiAoIiAgICAgICAg
-U3ViamVjdCBQdWJsaWMgS2V5IEluZm86XG4iKTsKKyAgZ3J1Yl9wcmludGYgKCIgICAgICAgICAg
-ICBQdWJsaWMgS2V5IEFsZ29yaXRobTogcnNhRW5jcnlwdGlvblxuIik7CisgIGdydWJfcHJpbnRm
-ICgiICAgICAgICAgICAgICAgIFJTQSBQdWJsaWMtS2V5OiAoJWQgYml0KVxuIiwgY2VydC0+bW9k
-dWx1c19zaXplKTsKKyAgZ3J1Yl9wcmludGYgKCIgICAgRmluZ2VycHJpbnQ6IHNoYTI1NlxuICAg
-ICAgICAgIik7CisgIGhleGR1bXBfY29sb24gKCZjZXJ0LT5maW5nZXJwcmludFtHUlVCX0ZJTkdF
-UlBSSU5UX1NIQTI1Nl1bMF0sCisgICAgICAgICAgICAgICAgIGdydWJfc3RybGVuICgoY2hhciAq
-KSBjZXJ0LT5maW5nZXJwcmludFtHUlVCX0ZJTkdFUlBSSU5UX1NIQTI1Nl0pKTsKK30KKwogLyoK
-ICAqIEdVSUQgY2FuIGJlIHVzZWQgdG8gZGV0ZXJtaW5lIHRoZSBoYXNoaW5nIGZ1bmN0aW9uIGFu
-ZAogICogZ2VuZXJhdGUgdGhlIGhhc2ggdXNpbmcgZGV0ZXJtaW5lZCBoYXNoaW5nIGZ1bmN0aW9u
-LgpAQCAtNDMwLDYgKzQ5MSw2MSBAQCBhZGRfY2VydGlmaWNhdGUgKGNvbnN0IGdydWJfdWludDhf
-dCAqZGF0YSwgY29uc3QgZ3J1Yl9zaXplX3QgZGF0YV9zaXplLAogICByZXR1cm4gcmM7CiB9CiAK
-K3N0YXRpYyB2b2lkCitfcmVtb3ZlX2NlcnRfZnJvbV9kYiAoY29uc3QgZ3J1Yl94NTA5X2NlcnRf
-dCAqY2VydCkKK3sKKyAgZ3J1Yl91aW50MzJfdCBpID0gMTsKKyAgZ3J1Yl94NTA5X2NlcnRfdCAq
-Y3Vycl9jZXJ0LCAqcHJldl9jZXJ0OworCisgIGZvciAoY3Vycl9jZXJ0ID0gcHJldl9jZXJ0ID0g
-ZGIuY2VydHM7IGN1cnJfY2VydCAhPSBOVUxMOyBjdXJyX2NlcnQgPSBjdXJyX2NlcnQtPm5leHQs
-IGkrKykKKyAgICB7CisgICAgICBpZiAoaXNfY2VydF9tYXRjaCAoY3Vycl9jZXJ0LCBjZXJ0KSA9
-PSB0cnVlKQorICAgICAgICB7CisgICAgICAgICAgaWYgKGkgPT0gMSkgLyogTWF0Y2ggd2l0aCBm
-aXJzdCBjZXJ0aWZpY2F0ZSBpbiB0aGUgZGIgbGlzdC4gKi8KKyAgICAgICAgICAgIGRiLmNlcnRz
-ID0gY3Vycl9jZXJ0LT5uZXh0OworICAgICAgICAgIGVsc2UKKyAgICAgICAgICAgIHByZXZfY2Vy
-dC0+bmV4dCA9IGN1cnJfY2VydC0+bmV4dDsKKworICAgICAgICAgIGdydWJfZHByaW50ZiAoImFw
-cGVuZGVkc2lnIiwKKyAgICAgICAgICAgICAgICAgICAgICAgICJyZW1vdmVkIGRpc3RydXN0ZWQg
-Y2VydGlmaWNhdGUgd2l0aCBDTjogJXMgZnJvbSB0aGUgZGIgbGlzdFxuIiwKKyAgICAgICAgICAg
-ICAgICAgICAgICAgIGN1cnJfY2VydC0+c3ViamVjdCk7CisgICAgICAgICAgY3Vycl9jZXJ0LT5u
-ZXh0ID0gTlVMTDsKKyAgICAgICAgICBncnViX3g1MDlfY2VydF9yZWxlYXNlIChjdXJyX2NlcnQp
-OworICAgICAgICAgIGdydWJfZnJlZSAoY3Vycl9jZXJ0KTsKKyAgICAgICAgICBicmVhazsKKyAg
-ICAgICAgfQorICAgICAgZWxzZQorICAgICAgICBwcmV2X2NlcnQgPSBjdXJyX2NlcnQ7CisgICAg
-fQorfQorCitzdGF0aWMgZ3J1Yl9lcnJfdAorcmVtb3ZlX2NlcnRfZnJvbV9kYiAoY29uc3QgZ3J1
-Yl91aW50OF90ICpkYXRhLCBjb25zdCBncnViX3NpemVfdCBkYXRhX3NpemUpCit7CisgIGdydWJf
-ZXJyX3QgcmM7CisgIGdydWJfeDUwOV9jZXJ0X3QgKmNlcnQ7CisKKyAgaWYgKGRhdGEgPT0gTlVM
-TCB8fCBkYXRhX3NpemUgPT0gMCkKKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfT1VU
-X09GX1JBTkdFLCAiY2VydGlmaWNhdGUgZGF0YSBvciBzaXplIGlzIG5vdCBhdmFpbGFibGUiKTsK
-KworICBjZXJ0ID0gZ3J1Yl96YWxsb2MgKHNpemVvZiAoZ3J1Yl94NTA5X2NlcnRfdCkpOworICBp
-ZiAoY2VydCA9PSBOVUxMKQorICAgIHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9PVVRfT0Zf
-TUVNT1JZLCAib3V0IG9mIG1lbW9yeSIpOworCisgIHJjID0gZ3J1Yl94NTA5X2NlcnRfcGFyc2Ug
-KGRhdGEsIGRhdGFfc2l6ZSwgY2VydCk7CisgIGlmIChyYyAhPSBHUlVCX0VSUl9OT05FKQorICAg
-IHsKKyAgICAgIGdydWJfZHByaW50ZiAoImFwcGVuZGVkc2lnIiwgImNhbm5vdCByZW1vdmUgYW4g
-aW52YWxpZCBjZXJ0aWZpY2F0ZSBmcm9tIHRoZSBkYiBsaXN0XG4iKTsKKyAgICAgIGdydWJfZnJl
-ZSAoY2VydCk7CisgICAgICByZXR1cm4gcmM7CisgICAgfQorCisgIC8qIFJlbW92ZSBjZXJ0aWZp
-Y2F0ZSBmcm9tIHRoZSBkYiBsaXN0LiAqLworICBfcmVtb3ZlX2NlcnRfZnJvbV9kYiAoY2VydCk7
-CisKKyAgcmV0dXJuIHJjOworfQorCiBzdGF0aWMgZ3J1Yl9lcnJfdAogZmlsZV9yZWFkX3dob2xl
-IChncnViX2ZpbGVfdCBmaWxlLCBncnViX3VpbnQ4X3QgKipidWYsIGdydWJfc2l6ZV90ICpsZW4p
-CiB7CkBAIC02NTAsNiArNzY2LDcgQEAgZ3J1Yl92ZXJpZnlfYXBwZW5kZWRfc2lnbmF0dXJlIChj
-b25zdCBncnViX3VpbnQ4X3QgKmJ1ZiwgZ3J1Yl9zaXplX3QgYnVmc2l6ZSkKICAgaWYgKGVyciAh
-PSBHUlVCX0VSUl9OT05FKQogICAgIHJldHVybiBlcnI7CiAKKyAgYXBwZW5kX3NpZ19sZW4gPSBz
-aWcuc2lnbmF0dXJlX2xlbjsKICAgZGF0YXNpemUgPSBidWZzaXplIC0gc2lnLnNpZ25hdHVyZV9s
-ZW47CiAKICAgLyoKQEAgLTcxNiw2ICs4MzMsMTkzIEBAIGdydWJfdmVyaWZ5X2FwcGVuZGVkX3Np
-Z25hdHVyZSAoY29uc3QgZ3J1Yl91aW50OF90ICpidWYsIGdydWJfc2l6ZV90IGJ1ZnNpemUpCiAg
-IHJldHVybiBlcnI7CiB9CiAKK3N0YXRpYyBncnViX2Vycl90CitncnViX2NtZF92ZXJpZnlfc2ln
-bmF0dXJlIChncnViX2NvbW1hbmRfdCBjbWQgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLCBpbnQg
-YXJnYywgY2hhciAqKmFyZ3MpCit7CisgIGdydWJfZmlsZV90IHNpZ25lZF9maWxlOworICBncnVi
-X2Vycl90IGVycjsKKyAgZ3J1Yl91aW50OF90ICpzaWduZWRfZGF0YSA9IE5VTEw7CisgIGdydWJf
-c2l6ZV90IHNpZ25lZF9kYXRhX3NpemUgPSAwOworCisgIGlmIChhcmdjICE9IDEpCisgICAgcmV0
-dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9BUkdVTUVOVCwKKyAgICAgICAgICAgICAgICAg
-ICAgICAgImEgc2lnbmVkIGZpbGUgaXMgZXhwZWN0ZWRcbkV4YW1wbGU6XG5cdGFwcGVuZF92ZXJp
-ZnkgPFNJR05FRCBGSUxFPlxuIik7CisKKyAgaWYgKCFncnViX3N0cmxlbiAoYXJnc1swXSkpCisg
-ICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9GSUxFTkFNRSwgIm1pc3Npbmcgc2ln
-bmVkIGZpbGUiKTsKKworICBncnViX2RwcmludGYgKCJhcHBlbmRlZHNpZyIsICJ2ZXJpZnlpbmcg
-JXNcbiIsIGFyZ3NbMF0pOworCisgIHNpZ25lZF9maWxlID0gZ3J1Yl9maWxlX29wZW4gKGFyZ3Nb
-MF0sIEdSVUJfRklMRV9UWVBFX1ZFUklGWV9TSUdOQVRVUkUpOworICBpZiAoc2lnbmVkX2ZpbGUg
-PT0gTlVMTCkKKyAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfRklMRV9OT1RfRk9VTkQs
-ICJjb3VsZCBub3Qgb3BlbiAlcyBmaWxlIiwgYXJnc1swXSk7CisKKyAgZXJyID0gZmlsZV9yZWFk
-X3dob2xlIChzaWduZWRfZmlsZSwgJnNpZ25lZF9kYXRhLCAmc2lnbmVkX2RhdGFfc2l6ZSk7Cisg
-IGlmIChlcnIgPT0gR1JVQl9FUlJfTk9ORSkKKyAgICBlcnIgPSBncnViX3ZlcmlmeV9hcHBlbmRl
-ZF9zaWduYXR1cmUgKHNpZ25lZF9kYXRhLCBzaWduZWRfZGF0YV9zaXplKTsKKworICBncnViX2Zp
-bGVfY2xvc2UgKHNpZ25lZF9maWxlKTsKKyAgZ3J1Yl9mcmVlIChzaWduZWRfZGF0YSk7CisKKyAg
-cmV0dXJuIGVycjsKK30KKworLyoKKyAqIENoZWNrcyB0aGUgdHJ1c3RlZCBjZXJ0aWZpY2F0ZSBh
-Z2FpbnN0IGRieCBsaXN0IGlmIGR5bmFtaWMga2V5IG1hbmFnZW1lbnQgaXMgZW5hYmxlZC4KKyAq
-IEFuZCBhZGQgaXQgdG8gdGhlIGRiIGxpc3QgaWYgaXQgaXMgbm90IGFscmVhZHkgcHJlc2VudC4K
-KyAqIE5vdGU6LSBXaGVuIHNpZ25hdHVyZSB2ZXJpZmljYXRpb24gaXMgZW5hYmxlZCwgdGhpcyBj
-b21tYW5kIG9ubHkgYWNjZXB0cyB0aGUKKyAqIHRydXN0ZWQgY2VydGlmaWNhdGUgdGhhdCBpcyBz
-aWduZWQgd2l0aCBhbiBhcHBlbmRlZCBzaWduYXR1cmUuCisgKiBUaGUgc2lnbmF0dXJlIGlzIHZl
-cmlmaWVkIGJ5IHRoZSBhcHBlbmRlZHNpZyBtb2R1bGUuIElmIHZlcmlmaWNhdGlvbiBzdWNjZWVk
-cywKKyAqIHRoZSBjZXJ0aWZpY2F0ZSBpcyBhZGRlZCB0byB0aGUgZGIgbGlzdC4gT3RoZXJ3aXNl
-LCBhbiBlcnJvciBpcyBwb3N0ZWQgYW5kCisgKiB0aGUgY2VydGlmaWNhdGUgaXMgbm90IGFkZGVk
-LgorICogV2hlbiBzaWduYXR1cmUgdmVyaWZpY2F0aW9uIGlzIGRpc2FibGVkLCBpdCBhY2NlcHRz
-IHRoZSB0cnVzdGVkIGNlcnRpZmljYXRlIHdpdGhvdXQKKyAqIGFuIGFwcGVuZGVkIHNpZ25hdHVy
-ZSBhbmQgYWRkIGl0IHRvIHRoZSBkYiBsaXN0LgorICoKKyAqIEFsc28sIG5vdGUgdGhhdCB0aGUg
-YWRkaW5nIG9mIHRoZSB0cnVzdGVkIGNlcnRpZmljYXRlIHVzaW5nIHRoaXMgY29tbWFuZCBkb2Vz
-CisgKiBub3QgcGVyc2lzdCBhY3Jvc3MgcmVib290cy4KKyAqLworc3RhdGljIGdydWJfZXJyX3QK
-K2dydWJfY21kX2RiX2NlcnQgKGdydWJfY29tbWFuZF90IGNtZCBfX2F0dHJpYnV0ZV9fICgodW51
-c2VkKSksIGludCBhcmdjLCBjaGFyICoqYXJncykKK3sKKyAgZ3J1Yl9lcnJfdCBlcnI7CisgIGdy
-dWJfZmlsZV90IGNlcnRfZmlsZTsKKyAgZ3J1Yl91aW50OF90ICpjZXJ0X2RhdGEgPSBOVUxMOwor
-ICBncnViX3NpemVfdCBjZXJ0X2RhdGFfc2l6ZSA9IDA7CisKKyAgaWYgKGFyZ2MgIT0gMSkKKyAg
-ICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX0FSR1VNRU5ULAorICAgICAgICAgICAg
-ICAgICAgICAgICAiYSB0cnVzdGVkIFguNTA5IGNlcnRpZmljYXRlIGZpbGUgaXMgZXhwZWN0ZWQg
-aW4gREVSIGZvcm1hdFxuIgorICAgICAgICAgICAgICAgICAgICAgICAiRXhhbXBsZTpcblx0YXBw
-ZW5kX2FkZF9kYl9jZXJ0IDxYNTA5X0NFUlRJRklDQVRFPlxuIik7CisKKyAgaWYgKCFncnViX3N0
-cmxlbiAoYXJnc1swXSkpCisgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9GSUxF
-TkFNRSwgIm1pc3NpbmcgdHJ1c3RlZCBYLjUwOSBjZXJ0aWZpY2F0ZSBmaWxlIik7CisKKyAgY2Vy
-dF9maWxlID0gZ3J1Yl9maWxlX29wZW4gKGFyZ3NbMF0sCisgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICBHUlVCX0ZJTEVfVFlQRV9DRVJUSUZJQ0FURV9UUlVTVCB8IEdSVUJfRklMRV9UWVBF
-X05PX0RFQ09NUFJFU1MpOworICBpZiAoY2VydF9maWxlID09IE5VTEwpCisgICAgcmV0dXJuIGdy
-dWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9GSUxFX1RZUEUsICJjb3VsZCBub3Qgb3BlbiAlcyBmaWxl
-IiwgYXJnc1swXSk7CisKKyAgZXJyID0gZmlsZV9yZWFkX3dob2xlIChjZXJ0X2ZpbGUsICZjZXJ0
-X2RhdGEsICZjZXJ0X2RhdGFfc2l6ZSk7CisgIGdydWJfZmlsZV9jbG9zZSAoY2VydF9maWxlKTsK
-KyAgaWYgKGVyciAhPSBHUlVCX0VSUl9OT05FKQorICAgIHJldHVybiBlcnI7CisKKyAgLyoKKyAg
-ICogSWYgc2lnbmF0dXJlIHZlcmlmaWNhdGlvbiBpcyBlbmFibGVkLAorICAgKiBvYnRhaW4gdGhl
-IGFjdHVhbCBjZXJ0aWZpY2F0ZSBzaXplIGJ5IHN1YnRyYWN0aW5nIHRoZSBhcHBlbmRlZAorICAg
-KiBzaWduYXR1cmUgc2l6ZSBmcm9tIHRoZSBjZXJ0aWZpY2F0ZSBzaXplIGJlY2F1c2UKKyAgICog
-dGhlIGNlcnRpZmljYXRlIGhhcyBhbiBhcHBlbmRlZCBzaWduYXR1cmUsIGFuZCB0aGlzIGFjdHVh
-bCBjZXJ0aWZpY2F0ZSBzaXplIGlzCisgICAqIHVzZWQgdG8gZ2V0IHRoZSBYLjUwOSBjZXJ0aWZp
-Y2F0ZS4KKyAgICovCisgIGlmIChjaGVja19zaWdzID09IHRydWUpCisgICAgY2VydF9kYXRhX3Np
-emUgLT0gYXBwZW5kX3NpZ19sZW47CisKKyAgZXJyID0gYWRkX2NlcnRpZmljYXRlIChjZXJ0X2Rh
-dGEsIGNlcnRfZGF0YV9zaXplLCAmZGIpOworICBncnViX2ZyZWUgKGNlcnRfZGF0YSk7CisgIGlm
-IChlcnIgIT0gR1JVQl9FUlJfTk9ORSkKKyAgICByZXR1cm4gZXJyOworCisgIHJldHVybiBHUlVC
-X0VSUl9OT05FOworfQorCisvKgorICogUmVtb3ZlIHRoZSBkaXN0cnVzdGVkIGNlcnRpZmljYXRl
-IGZyb20gdGhlIGRiIGxpc3QgaWYgaXQgaXMgYWxyZWFkeSBwcmVzZW50LgorICogQW5kIGFkZCBp
-dCB0byB0aGUgZGJ4IGxpc3QgaWYgbm90IHByZXNlbnQgd2hlbiBkeW5hbWljIGtleSBtYW5hZ2Vt
-ZW50IGlzCisgKiBlbmFibGVkLgorICogTm90ZTotIFdoZW4gc2lnbmF0dXJlIHZlcmlmaWNhdGlv
-biBpcyBlbmFibGVkLCB0aGlzIGNvbW1hbmQgb25seSBhY2NlcHRzIHRoZQorICogZGlzdHJ1c3Rl
-ZCBjZXJ0aWZpY2F0ZSB0aGF0IGlzIHNpZ25lZCB3aXRoIGFuIGFwcGVuZGVkIHNpZ25hdHVyZS4K
-KyAqIFRoZSBzaWduYXR1cmUgaXMgdmVyaWZpZWQgYnkgdGhlIGFwcGVuZGVkIHNpZyBtb2R1bGUu
-IElmIHZlcmlmaWNhdGlvbiBzdWNjZWVkcywKKyAqIHRoZSBjZXJ0aWZpY2F0ZSBpcyByZW1vdmVk
-IGZyb20gdGhlIGRiIGxpc3QuIE90aGVyd2lzZSwgYW4gZXJyb3IgaXMgcG9zdGVkIGFuZAorICog
-dGhlIGNlcnRpZmljYXRlIGlzIG5vdCByZW1vdmVkLgorICogV2hlbiBzaWduYXR1cmUgdmVyaWZp
-Y2F0aW9uIGlzIGRpc2FibGVkLCBpdCBhY2NlcHRzIHRoZSBkaXN0cnVzdGVkIGNlcnRpZmljYXRl
-CisgKiB3aXRob3V0IGFuIGFwcGVuZGVkIHNpZ25hdHVyZSBhbmQgcmVtb3ZlcyBpdCBmcm9tIHRo
-ZSBkYiBsaXN0LgorICoKKyAqIEFsc28sIG5vdGUgdGhhdCB0aGUgcmVtb3ZhbCBvZiB0aGUgZGlz
-dHJ1c3RlZCBjZXJ0aWZpY2F0ZSB1c2luZyB0aGlzIGNvbW1hbmQKKyAqIGRvZXMgbm90IHBlcnNp
-c3QgYWNyb3NzIHJlYm9vdHMuCisgKi8KK3N0YXRpYyBncnViX2Vycl90CitncnViX2NtZF9kYnhf
-Y2VydCAoZ3J1Yl9jb21tYW5kX3QgY21kIF9fYXR0cmlidXRlX18gKCh1bnVzZWQpKSwgaW50IGFy
-Z2MsIGNoYXIgKiphcmdzKQoreworICBncnViX2Vycl90IGVycjsKKyAgZ3J1Yl9maWxlX3QgY2Vy
-dF9maWxlOworICBncnViX3VpbnQ4X3QgKmNlcnRfZGF0YSA9IE5VTEw7CisgIGdydWJfc2l6ZV90
-IGNlcnRfZGF0YV9zaXplID0gMDsKKworICBpZiAoYXJnYyAhPSAxKQorICAgIHJldHVybiBncnVi
-X2Vycm9yIChHUlVCX0VSUl9CQURfQVJHVU1FTlQsCisgICAgICAgICAgICAgICAgICAgICAgICJh
-IGRpc3RydXN0ZWQgWC41MDkgY2VydGlmaWNhdGUgZmlsZSBpcyBleHBlY3RlZCBpbiBERVIgZm9y
-bWF0XG4iCisgICAgICAgICAgICAgICAgICAgICAgICJFeGFtcGxlOlxuXHRhcHBlbmRfYWRkX2Ri
-eF9jZXJ0IDxYNTA5X0NFUlRJRklDQVRFPlxuIik7CisKKyAgaWYgKCFncnViX3N0cmxlbiAoYXJn
-c1swXSkpCisgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9GSUxFTkFNRSwgIm1p
-c3NpbmcgZGlzdHJ1c3RlZCBYLjUwOSBjZXJ0aWZpY2F0ZSBmaWxlIik7CisKKyAgY2VydF9maWxl
-ID0gZ3J1Yl9maWxlX29wZW4gKGFyZ3NbMF0sCisgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICBHUlVCX0ZJTEVfVFlQRV9DRVJUSUZJQ0FURV9UUlVTVCB8IEdSVUJfRklMRV9UWVBFX05PX0RF
-Q09NUFJFU1MpOworICBpZiAoY2VydF9maWxlID09IE5VTEwpCisgICAgcmV0dXJuIGdydWJfZXJy
-b3IgKEdSVUJfRVJSX0JBRF9GSUxFX1RZUEUsICJjb3VsZCBub3Qgb3BlbiAlcyBmaWxlIiwgYXJn
-c1swXSk7CisKKyAgZXJyID0gZmlsZV9yZWFkX3dob2xlIChjZXJ0X2ZpbGUsICZjZXJ0X2RhdGEs
-ICZjZXJ0X2RhdGFfc2l6ZSk7CisgIGdydWJfZmlsZV9jbG9zZSAoY2VydF9maWxlKTsKKyAgaWYg
-KGVyciAhPSBHUlVCX0VSUl9OT05FKQorICAgIHJldHVybiBlcnI7CisKKyAgLyoKKyAgICogSWYg
-c2lnbmF0dXJlIHZlcmlmaWNhdGlvbiBpcyBlbmFibGVkLAorICAgKiBvYnRhaW4gdGhlIGFjdHVh
-bCBjZXJ0aWZpY2F0ZSBzaXplIGJ5IHN1YnRyYWN0aW5nIHRoZSBhcHBlbmRlZAorICAgKiBzaWdu
-YXR1cmUgc2l6ZSBmcm9tIHRoZSBjZXJ0aWZpY2F0ZSBzaXplIGJlY2F1c2UKKyAgICogdGhlIGNl
-cnRpZmljYXRlIGhhcyBhbiBhcHBlbmRlZCBzaWduYXR1cmUsIGFuZCB0aGlzIGFjdHVhbCBjZXJ0
-aWZpY2F0ZSBzaXplIGlzCisgICAqIHVzZWQgdG8gZ2V0IHRoZSBYLjUwOSBjZXJ0aWZpY2F0ZS4K
-KyAgICovCisgIGlmIChjaGVja19zaWdzID09IHRydWUpCisgICAgY2VydF9kYXRhX3NpemUgLT0g
-YXBwZW5kX3NpZ19sZW47CisKKyAgLyogUmVtb3ZlIGRpc3RydXN0ZWQgY2VydGlmaWNhdGUgZnJv
-bSB0aGUgZGIgbGlzdCBpZiBwcmVzZW50LiAqLworICBlcnIgPSByZW1vdmVfY2VydF9mcm9tX2Ri
-IChjZXJ0X2RhdGEsIGNlcnRfZGF0YV9zaXplKTsKKyAgaWYgKGVyciAhPSBHUlVCX0VSUl9OT05F
-KQorICAgIHsKKyAgICAgIGdydWJfZnJlZSAoY2VydF9kYXRhKTsKKyAgICAgIHJldHVybiBlcnI7
-CisgICAgfQorCisgIC8qIE9ubHkgYWRkIHRoZSBjZXJ0aWZpY2F0ZSB0byB0aGUgZGJ4IGxpc3Qg
-aWYgZHluYW1pYyBrZXkgbWFuYWdlbWVudCBpcyBlbmFibGVkLiAqLworICBpZiAoYXBwZW5kX2tl
-eV9tZ210ID09IHRydWUpCisgICAgeworICAgICAgZXJyID0gYWRkX2NlcnRpZmljYXRlIChjZXJ0
-X2RhdGEsIGNlcnRfZGF0YV9zaXplLCAmZGJ4KTsKKyAgICAgIGlmIChlcnIgIT0gR1JVQl9FUlJf
-Tk9ORSkKKyAgICAgICAgcmV0dXJuIGVycjsKKyAgICB9CisKKyAgZ3J1Yl9mcmVlIChjZXJ0X2Rh
-dGEpOworCisgIHJldHVybiBHUlVCX0VSUl9OT05FOworfQorCitzdGF0aWMgZ3J1Yl9lcnJfdAor
-Z3J1Yl9jbWRfbGlzdF9kYiAoZ3J1Yl9jb21tYW5kX3QgY21kIF9fYXR0cmlidXRlX18gKCh1bnVz
-ZWQpKSwgaW50IGFyZ2MgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLAorICAgICAgICAgICAgICAg
-ICAgY2hhciAqKmFyZ3MgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpKQoreworICBzdHJ1Y3QgeDUw
-OV9jZXJ0aWZpY2F0ZSAqY2VydDsKKyAgZ3J1Yl91aW50MzJfdCBpLCBjZXJ0X251bSA9IDE7CisK
-KyAgZm9yIChjZXJ0ID0gZGIuY2VydHM7IGNlcnQgIT0gTlVMTDsgY2VydCA9IGNlcnQtPm5leHQs
-IGNlcnRfbnVtKyspCisgICAgcHJpbnRfY2VydGlmaWNhdGUgKGNlcnQsIGNlcnRfbnVtKTsKKwor
-ICBpZiAoYXBwZW5kX2tleV9tZ210ID09IGZhbHNlKQorICAgIHJldHVybiBHUlVCX0VSUl9OT05F
-OworCisgIGZvciAoaSA9IDA7IGkgPCBkYi5oYXNoX2VudHJpZXM7IGkrKykKKyAgICB7CisgICAg
-ICBpZiAoZGIuaGFzaGVzW2ldICE9IE5VTEwpCisgICAgICAgIHsKKyAgICAgICAgICBncnViX3By
-aW50ZiAoIlxuQmluYXJ5IGhhc2g6ICV1XG4iLCBpICsgMSk7CisgICAgICAgICAgZ3J1Yl9wcmlu
-dGYgKCIgICAgSGFzaDogc2hhJSIgUFJJdUdSVUJfU0laRSAiXG4gICAgICAgICAiLCBkYi5oYXNo
-X3NpemVzW2ldICogOCk7CisgICAgICAgICAgaGV4ZHVtcF9jb2xvbiAoZGIuaGFzaGVzW2ldLCBk
-Yi5oYXNoX3NpemVzW2ldKTsKKyAgICAgICAgfQorICAgIH0KKworICByZXR1cm4gR1JVQl9FUlJf
-Tk9ORTsKK30KKwogLyogQWRkIHRoZSBYLjUwOSBjZXJ0aWZpY2F0ZXMvYmluYXJ5IGhhc2ggdG8g
-dGhlIGRiIGxpc3QgZnJvbSBQS1MuICovCiBzdGF0aWMgZ3J1Yl9lcnJfdAogbG9hZF9wa3MyZGIg
-KHZvaWQpCkBAIC0xMDI5LDYgKzEzMzMsOCBAQCBzdHJ1Y3QgZ3J1Yl9maWxlX3ZlcmlmaWVyIGdy
-dWJfYXBwZW5kZWRzaWdfdmVyaWZpZXIgPSB7CiAgIC53cml0ZSA9IGFwcGVuZGVkc2lnX3dyaXRl
-LAogfTsKIAorc3RhdGljIGdydWJfY29tbWFuZF90IGNtZF92ZXJpZnksIGNtZF9saXN0X2RiLCBj
-bWRfZGJ4X2NlcnQsIGNtZF9kYl9jZXJ0OworCiBHUlVCX01PRF9JTklUIChhcHBlbmRlZHNpZykK
-IHsKICAgZ3J1Yl9pbnQzMl90IHJjOwpAQCAtMTA5Nyw2ICsxNDAzLDE1IEBAIEdSVUJfTU9EX0lO
-SVQgKGFwcGVuZGVkc2lnKQogICAgICAgICAgICAgICAgICAgICBkYi5jZXJ0X2VudHJpZXMpOwog
-ICAgIH0KIAorICBjbWRfdmVyaWZ5ID0gZ3J1Yl9yZWdpc3Rlcl9jb21tYW5kICgiYXBwZW5kX3Zl
-cmlmeSIsIGdydWJfY21kX3ZlcmlmeV9zaWduYXR1cmUsIE5fKCI8U0lHTkVEX0ZJTEU+IiksCisg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIE5fKCJWZXJpZnkgU0lHTkVEX0ZJ
-TEUgYWdhaW5zdCB0aGUgdHJ1c3RlZCBYLjUwOSBjZXJ0aWZpY2F0ZXMgaW4gdGhlIGRiIGxpc3Qi
-KSk7CisgIGNtZF9saXN0X2RiID0gZ3J1Yl9yZWdpc3Rlcl9jb21tYW5kICgiYXBwZW5kX2xpc3Rf
-ZGIiLCBncnViX2NtZF9saXN0X2RiLCAwLAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgTl8oIlNob3cgdGhlIGxpc3Qgb2YgdHJ1c3RlZCBYLjUwOSBjZXJ0aWZpY2F0ZXMg
-ZnJvbSB0aGUgZGIgbGlzdCIpKTsKKyAgY21kX2RiX2NlcnQgPSBncnViX3JlZ2lzdGVyX2NvbW1h
-bmQgKCJhcHBlbmRfYWRkX2RiX2NlcnQiLCBncnViX2NtZF9kYl9jZXJ0LCBOXygiPFg1MDlfQ0VS
-VElGSUNBVEU+IiksCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBOXygi
-QWRkIHRydXN0ZWQgWDUwOV9DRVJUSUZJQ0FURSB0byB0aGUgZGIgbGlzdCIpKTsKKyAgY21kX2Ri
-eF9jZXJ0ID0gZ3J1Yl9yZWdpc3Rlcl9jb21tYW5kICgiYXBwZW5kX2FkZF9kYnhfY2VydCIsIGdy
-dWJfY21kX2RieF9jZXJ0LCBOXygiPFg1MDlfQ0VSVElGSUNBVEU+IiksCisgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgTl8oIkFkZCBkaXN0cnVzdGVkIFg1MDlfQ0VSVElG
-SUNBVEUgdG8gdGhlIGRieCBsaXN0IikpOworCiAgIGdydWJfdmVyaWZpZXJfcmVnaXN0ZXIgKCZn
-cnViX2FwcGVuZGVkc2lnX3ZlcmlmaWVyKTsKICAgZ3J1Yl9kbF9zZXRfcGVyc2lzdGVudCAobW9k
-KTsKIH0KQEAgLTExMTUsNCArMTQzMCw4IEBAIEdSVUJfTU9EX0ZJTkkgKGFwcGVuZGVkc2lnKQog
-ICBncnViX3JlZ2lzdGVyX3ZhcmlhYmxlX2hvb2sgKCJhcHBlbmRlZHNpZ19rZXlfbWdtdCIsIE5V
-TEwsIE5VTEwpOwogICBncnViX2Vudl91bnNldCAoImFwcGVuZGVkc2lnX2tleV9tZ210Iik7CiAg
-IGdydWJfdmVyaWZpZXJfdW5yZWdpc3RlciAoJmdydWJfYXBwZW5kZWRzaWdfdmVyaWZpZXIpOwor
-ICBncnViX3VucmVnaXN0ZXJfY29tbWFuZCAoY21kX3ZlcmlmeSk7CisgIGdydWJfdW5yZWdpc3Rl
-cl9jb21tYW5kIChjbWRfbGlzdF9kYik7CisgIGdydWJfdW5yZWdpc3Rlcl9jb21tYW5kIChjbWRf
-ZGJfY2VydCk7CisgIGdydWJfdW5yZWdpc3Rlcl9jb21tYW5kIChjbWRfZGJ4X2NlcnQpOwogfQot
-LSAKMi4zOS41IChBcHBsZSBHaXQtMTU0KQoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251
-Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+--===============1728484510437930950==
+Content-Type: text/plain; charset=y
+Content-Transfer-Encoding: 8bit
+
+Building on the parsers and the ability to embed X.509 certificates, as
+well as the existing gcrypt functionality, add a module for verifying
+appended signatures.
+
+This includes a signature verifier that requires that the Linux kernel and
+GRUB modules have appended signatures for verification.
+
+Signature verification must be enabled by setting check_appended_signatures.
+If secure boot is enabled with enforced mode when the appendedsig
+module is loaded, signature verification will be enabled, and trusted
+keys will be extracted from the GRUB ELF Note and stored in the db and
+locked automatically.
+
+Signed-off-by: Daniel Axtens <dja@axtens.net>
+Signed-off-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+ grub-core/Makefile.core.def                  |  15 +
+ grub-core/commands/appendedsig/appendedsig.c | 587 +++++++++++++++++++
+ include/grub/err.h                           |   3 +-
+ include/grub/file.h                          |   2 +
+ 4 files changed, 606 insertions(+), 1 deletion(-)
+ create mode 100644 grub-core/commands/appendedsig/appendedsig.c
+
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index b72f322b1..d91694de0 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -980,6 +980,21 @@ module = {
+   cppflags = '$(CPPFLAGS_GCRY)';
+ };
+ 
++module = {
++  name = appendedsig;
++  common = commands/appendedsig/appendedsig.c;
++  common = commands/appendedsig/x509.c;
++  common = commands/appendedsig/pkcs7.c;
++  common = commands/appendedsig/asn1util.c;
++  common = commands/appendedsig/gnutls_asn1_tab.c;
++  common = commands/appendedsig/pkix_asn1_tab.c;
++  enable = emu;
++  enable = powerpc_ieee1275;
++  cflags = '$(CFLAGS_GCRY) -Wno-redundant-decls';
++  cppflags = '$(CPPFLAGS_GCRY) -I$(srcdir)/lib/libtasn1-grub';
++  depends = crypto, gcry_rsa, gcry_sha256, gcry_sha512, mpi, asn1;
++};
++
+ module = {
+   name = hdparm;
+   common = commands/hdparm.c;
+diff --git a/grub-core/commands/appendedsig/appendedsig.c b/grub-core/commands/appendedsig/appendedsig.c
+new file mode 100644
+index 000000000..cffacb77f
+--- /dev/null
++++ b/grub-core/commands/appendedsig/appendedsig.c
+@@ -0,0 +1,587 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2020, 2021, 2022 Free Software Foundation, Inc.
++ *  Copyright (C) 2020, 2021, 2022, 2025 IBM Corporation
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/types.h>
++#include <grub/misc.h>
++#include <grub/mm.h>
++#include <grub/err.h>
++#include <grub/dl.h>
++#include <grub/file.h>
++#include <grub/command.h>
++#include <grub/crypto.h>
++#include <grub/i18n.h>
++#include <grub/gcrypt/gcrypt.h>
++#include <grub/kernel.h>
++#include <grub/extcmd.h>
++#include <grub/verify.h>
++#include <libtasn1.h>
++#include <grub/env.h>
++#include <grub/lockdown.h>
++
++#include "appendedsig.h"
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++/* Public key type. */
++#define PKEY_ID_PKCS7      2
++
++/* Appended signature magic string and size. */
++#define SIG_MAGIC          "~Module signature appended~\n"
++#define SIG_MAGIC_SIZE     ((sizeof(SIG_MAGIC) - 1))
++
++/*
++ * This structure is extracted from scripts/sign-file.c in the linux kernel
++ * source. It was licensed as LGPLv2.1+, which is GPLv3+ compatible.
++ */
++struct module_signature
++{
++  grub_uint8_t algo;       /* Public-key crypto algorithm [0]. */
++  grub_uint8_t hash;       /* Digest algorithm [0]. */
++  grub_uint8_t id_type;    /* Key identifier type [GRUB_PKEY_ID_PKCS7]. */
++  grub_uint8_t signer_len; /* Length of signer's name [0]. */
++  grub_uint8_t key_id_len; /* Length of key identifier [0]. */
++  grub_uint8_t __pad[3];
++  grub_uint32_t sig_len;   /* Length of signature data. */
++} GRUB_PACKED;
++
++#define SIG_METADATA_SIZE  (sizeof (struct module_signature))
++#define APPENDED_SIG_SIZE(pkcs7_data_size) \
++                           (pkcs7_data_size + SIG_MAGIC_SIZE + SIG_METADATA_SIZE)
++
++/* This represents an entire, parsed, appended signature. */
++struct appended_signature
++{
++  grub_size_t signature_len;            /* Length of PKCS#7 data + metadata + magic. */
++  struct module_signature sig_metadata; /* Module signature metadata. */
++  grub_pkcs7_data_t pkcs7;              /* Parsed PKCS#7 data. */
++};
++typedef struct appended_signature sb_appendedsig_t;
++
++/* This represents a trusted certificates. */
++struct sb_database
++{
++  grub_x509_cert_t *certs;    /* Certificates. */
++  grub_uint32_t cert_entries; /* Number of certificates. */
++};
++typedef struct sb_database sb_database_t;
++
++/* The db list is used to validate appended signatures. */
++static sb_database_t db = {.certs = NULL, .cert_entries = 0};
++
++/*
++ * Signature verification flag (check_sigs).
++ * check_sigs: false
++ *  - No signature verification. This is the default.
++ * check_sigs: true
++ *  - Enforce signature verification, and if signature verification fails,
++ *    post the errors and stop the boot.
++ */
++static bool check_sigs = false;
++
++static grub_ssize_t
++pseudo_read (struct grub_file *file, char *buf, grub_size_t len)
++{
++  grub_memcpy (buf, (grub_uint8_t *) file->data + file->offset, len);
++  return len;
++}
++
++/* Filesystem descriptor. */
++static struct grub_fs pseudo_fs = {
++  .name = "pseudo",
++  .fs_read = pseudo_read
++};
++
++static bool
++is_cert_match (const grub_x509_cert_t *cert1, const grub_x509_cert_t *cert2)
++{
++  if (grub_memcmp (cert1->subject, cert2->subject, cert2->subject_len) == 0
++      && grub_memcmp (cert1->issuer, cert2->issuer, cert2->issuer_len) == 0
++      && grub_memcmp (cert1->serial, cert2->serial, cert2->serial_len) == 0
++      && grub_memcmp (cert1->mpis[GRUB_RSA_PK_MODULUS], cert2->mpis[GRUB_RSA_PK_MODULUS],
++                      sizeof (cert2->mpis[GRUB_RSA_PK_MODULUS])) == 0
++      && grub_memcmp (cert1->mpis[GRUB_RSA_PK_EXPONENT], cert2->mpis[GRUB_RSA_PK_EXPONENT],
++                      sizeof (cert2->mpis[GRUB_RSA_PK_EXPONENT])) == 0
++      && grub_memcmp (cert1->fingerprint[GRUB_FINGERPRINT_SHA256],
++                      cert2->fingerprint[GRUB_FINGERPRINT_SHA256],
++                      grub_strlen ((char *) cert2->fingerprint[GRUB_FINGERPRINT_SHA256])) == 0)
++    return true;
++
++  return false;
++}
++
++/* Check the certificate presence in the db list. */
++static bool
++check_cert_presence (const grub_x509_cert_t *cert_in, const sb_database_t *sb_database)
++{
++  grub_x509_cert_t *cert;
++
++  for (cert = sb_database->certs; cert != NULL; cert = cert->next)
++    if (is_cert_match (cert, cert_in) == true)
++      return true;
++
++  return false;
++}
++
++/* Add the certificate into the db list */
++static grub_err_t
++add_certificate (const grub_uint8_t *data, const grub_size_t data_size,
++                 sb_database_t *sb_database)
++{
++  grub_err_t rc;
++  grub_x509_cert_t *cert;
++
++  if (data == NULL || data_size == 0)
++    return grub_error (GRUB_ERR_OUT_OF_RANGE, "certificate data or size is not available");
++
++  cert = grub_zalloc (sizeof (grub_x509_cert_t));
++  if (cert == NULL)
++    return grub_error (GRUB_ERR_OUT_OF_MEMORY, "out of memory");
++
++  rc = grub_x509_cert_parse (data, data_size, cert);
++  if (rc != GRUB_ERR_NONE)
++    {
++      grub_dprintf ("appendedsig", "cannot add a certificate CN='%s' to the db list\n",
++                    cert->subject);
++      grub_free (cert);
++      return rc;
++    }
++
++  if (check_cert_presence (cert, sb_database) == true)
++    {
++      grub_dprintf ("appendedsig",
++                    "cannot add a certificate CN='%s', as it is present in the db list",
++                    cert->subject);
++      grub_x509_cert_release (cert);
++      grub_free (cert);
++
++      return GRUB_ERR_EXISTS;
++    }
++
++  grub_dprintf ("appendedsig", "added a certificate CN='%s' to the db list\n",
++                cert->subject);
++
++  cert->next = sb_database->certs;
++  sb_database->certs = cert;
++  sb_database->cert_entries++;
++
++  return rc;
++}
++
++static grub_err_t
++file_read_whole (grub_file_t file, grub_uint8_t **buf, grub_size_t *len)
++{
++  grub_off_t full_file_size;
++  grub_size_t file_size, total_read_size = 0;
++  grub_ssize_t read_size;
++
++  full_file_size = grub_file_size (file);
++  if (full_file_size == GRUB_FILE_SIZE_UNKNOWN)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++                       "cannot read a file of unknown size into a buffer");
++
++  if (full_file_size > GRUB_SIZE_MAX)
++    return grub_error (GRUB_ERR_OUT_OF_RANGE,
++                       "file is too large to read: %" PRIuGRUB_OFFSET " bytes",
++                       full_file_size);
++
++  file_size = (grub_size_t) full_file_size;
++  *buf = grub_malloc (file_size);
++  if (*buf == NULL)
++    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++                       "could not allocate file data buffer size %" PRIuGRUB_SIZE,
++                       file_size);
++
++  while (total_read_size < file_size)
++    {
++      read_size = grub_file_read (file, *buf + total_read_size, file_size - total_read_size);
++      if (read_size < 0)
++        {
++          grub_free (*buf);
++          return grub_errno;
++        }
++      else if (read_size == 0)
++        {
++          grub_free (*buf);
++          return grub_error (GRUB_ERR_IO,
++                             "could not read full file size "
++                             "(%" PRIuGRUB_SIZE "), only %" PRIuGRUB_SIZE " bytes read",
++                             file_size, total_read_size);
++        }
++
++      total_read_size += read_size;
++    }
++
++  *len = file_size;
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++extract_appended_signature (const grub_uint8_t *buf, grub_size_t bufsize,
++                            sb_appendedsig_t *sig)
++{
++  grub_size_t appendedsig_pkcs7_size;
++  grub_size_t signed_data_size = bufsize;
++  const grub_uint8_t *signed_data = buf;
++
++  if (signed_data_size < SIG_MAGIC_SIZE)
++    return grub_error (GRUB_ERR_BAD_SIGNATURE, "file too short for signature magic");
++
++  /* Fast-forwarding pointer and get signature magic string. */
++  signed_data += signed_data_size - SIG_MAGIC_SIZE;
++  if (grub_strncmp ((const char *) signed_data, SIG_MAGIC, SIG_MAGIC_SIZE))
++    return grub_error (GRUB_ERR_BAD_SIGNATURE, "missing or invalid signature magic");
++
++  signed_data_size -= SIG_MAGIC_SIZE;
++  if (signed_data_size < SIG_METADATA_SIZE)
++    return grub_error (GRUB_ERR_BAD_SIGNATURE, "file too short for signature metadata");
++
++  /* Rewind pointer and extract signature metadata. */
++  signed_data -= SIG_METADATA_SIZE;
++  grub_memcpy (&(sig->sig_metadata), signed_data, SIG_METADATA_SIZE);
++
++  if (sig->sig_metadata.id_type != PKEY_ID_PKCS7)
++    return grub_error (GRUB_ERR_BAD_SIGNATURE, "wrong signature type");
++
++  appendedsig_pkcs7_size = grub_be_to_cpu32 (sig->sig_metadata.sig_len);
++
++  signed_data_size -= SIG_METADATA_SIZE;
++  if (appendedsig_pkcs7_size > signed_data_size)
++    return grub_error (GRUB_ERR_BAD_SIGNATURE, "file too short for PKCS#7 message");
++
++  grub_dprintf ("appendedsig", "sig len %" PRIuGRUB_SIZE "\n", appendedsig_pkcs7_size);
++
++  /* Appended signature size. */
++  sig->signature_len = APPENDED_SIG_SIZE (appendedsig_pkcs7_size);
++  /* Rewind pointer and parse appended pkcs7 data. */
++  signed_data -= appendedsig_pkcs7_size;
++
++  return grub_pkcs7_data_parse (signed_data, appendedsig_pkcs7_size, &sig->pkcs7);
++}
++
++/*
++ * Given a hash value 'hval', of hash specification 'hash', prepare
++ * the S-expressions (sexp) and perform the signature verification.
++ */
++static grub_err_t
++verify_signature (const gcry_mpi_t *pkmpi, const gcry_mpi_t hmpi,
++                  const gcry_md_spec_t *hash, const grub_uint8_t *hval)
++{
++  gcry_sexp_t hsexp, pubkey, sig;
++  grub_size_t errof;
++
++  if (_gcry_sexp_build (&hsexp, &errof, "(data (flags %s) (hash %s %b))", "pkcs1",
++                        hash->name, hash->mdlen, hval) != GPG_ERR_NO_ERROR)
++    return GRUB_ERR_BAD_SIGNATURE;
++
++  if (_gcry_sexp_build (&pubkey, &errof, "(public-key (dsa (n %M) (e %M)))",
++                        pkmpi[0], pkmpi[1]) != GPG_ERR_NO_ERROR)
++    return GRUB_ERR_BAD_SIGNATURE;
++
++  if (_gcry_sexp_build (&sig, &errof, "(sig-val (rsa (s %M)))", hmpi) != GPG_ERR_NO_ERROR)
++    return GRUB_ERR_BAD_SIGNATURE;
++
++  _gcry_sexp_dump (sig);
++  _gcry_sexp_dump (hsexp);
++  _gcry_sexp_dump (pubkey);
++
++  if (grub_crypto_pk_rsa->verify (sig, hsexp, pubkey) != GPG_ERR_NO_ERROR)
++    return GRUB_ERR_BAD_SIGNATURE;
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_verify_appended_signature (const grub_uint8_t *buf, grub_size_t bufsize)
++{
++  grub_err_t err;
++  grub_size_t datasize;
++  void *context;
++  grub_uint8_t *hash;
++  grub_x509_cert_t *pk;
++  sb_appendedsig_t sig;
++  grub_pkcs7_signer_t *si;
++  grub_uint32_t i;
++
++  if (!db.cert_entries)
++    return grub_error (GRUB_ERR_BAD_SIGNATURE, "no trusted keys to verify against");
++
++  err = extract_appended_signature (buf, bufsize, &sig);
++  if (err != GRUB_ERR_NONE)
++    return err;
++
++  datasize = bufsize - sig.signature_len;
++
++  /* Verify signature using trusted keys from db list. */
++  for (i = 0; i < sig.pkcs7.signer_count; i++)
++    {
++      /*
++       * This could be optimised in a couple of ways:
++       * - we could only compute hashes once per hash type.
++       * - we could track signer information and only verify where IDs match.
++       * For now we do the naive O(trusted keys * pkcs7 signers) approach.
++       */
++      si = &sig.pkcs7.signers[i];
++      context = grub_zalloc (si->hash->contextsize);
++      if (context == NULL)
++        return grub_errno;
++
++      si->hash->init (context, 0);
++      si->hash->write (context, buf, datasize);
++      si->hash->final (context);
++      hash = si->hash->read (context);
++
++      grub_dprintf ("appendedsig", "data size %" PRIuGRUB_SIZE ", signer %d hash %02x%02x%02x%02x...\n",
++                    datasize, i, hash[0], hash[1], hash[2], hash[3]);
++
++      for (pk = db.certs; pk != NULL; pk = pk->next)
++        {
++          err = verify_signature (pk->mpis, si->sig_mpi, si->hash, hash);
++          if (err == GRUB_ERR_NONE)
++            {
++              grub_dprintf ("appendedsig", "verify signer %d with key '%s' succeeded\n",
++                            i, pk->subject);
++              break;
++            }
++
++          grub_dprintf ("appendedsig", "verify signer %d with key '%s' failed\n",
++                        i, pk->subject);
++        }
++
++      grub_free (context);
++      if (err == GRUB_ERR_NONE)
++        break;
++    }
++
++  grub_pkcs7_data_release (&sig.pkcs7);
++
++  if (err != GRUB_ERR_NONE)
++    return grub_error (err, "failed to verify signature against a trusted key");
++
++  return err;
++}
++
++/*
++ * Extract the X.509 certificates from the ELF Note header,
++ * parse it, and add it to the db list.
++ */
++static void
++load_elf2db (void)
++{
++  grub_err_t err;
++  struct grub_module_header *header;
++  struct grub_file pseudo_file;
++  grub_uint8_t *cert_data = NULL;
++  grub_size_t cert_data_size = 0;
++
++  FOR_MODULES (header)
++    {
++      /* Not an X.509 certificate, skip. */
++      if (header->type != OBJ_TYPE_X509_PUBKEY)
++        continue;
++
++      grub_memset (&pseudo_file, 0, sizeof (pseudo_file));
++      pseudo_file.fs = &pseudo_fs;
++      pseudo_file.size = header->size - sizeof (struct grub_module_header);
++      pseudo_file.data = (char *) header + sizeof (struct grub_module_header);
++
++      grub_dprintf ("appendedsig", "found an X.509 certificate, size=%" PRIuGRUB_UINT64_T "\n",
++                    pseudo_file.size);
++
++      err = file_read_whole (&pseudo_file, &cert_data, &cert_data_size);
++      if (err == GRUB_ERR_OUT_OF_MEMORY)
++        return;
++      else if (err != GRUB_ERR_NONE)
++        continue;
++
++      err = add_certificate (cert_data, cert_data_size, &db);
++      grub_free (cert_data);
++      if (err == GRUB_ERR_OUT_OF_MEMORY)
++        return;
++    }
++}
++
++/* Free db list memory */
++static void
++free_db_list (void)
++{
++  grub_x509_cert_t *cert;
++
++  while (db.certs != NULL)
++    {
++      cert = db.certs;
++      db.certs = db.certs->next;
++      grub_x509_cert_release (cert);
++      grub_free (cert);
++    }
++
++  grub_memset (&db, 0, sizeof (sb_database_t));
++}
++
++static const char *
++grub_env_read_sec (struct grub_env_var *var __attribute__ ((unused)),
++                   const char *val __attribute__ ((unused)))
++{
++  if (check_sigs == true)
++    return "enforce";
++
++  return "no";
++}
++
++static char *
++grub_env_write_sec (struct grub_env_var *var __attribute__ ((unused)), const char *val)
++{
++  char *ret;
++
++  /*
++   * Do not allow the value to be changed if signature verification is
++   * (check_sigs is set to enforce) enabled and GRUB is locked down.
++   */
++  if (check_sigs == true && grub_is_lockdown () == GRUB_LOCKDOWN_ENABLED)
++    {
++      ret = grub_strdup ("enforce");
++      if (ret == NULL)
++        grub_error (GRUB_ERR_OUT_OF_MEMORY, "could not duplicate a string enforce");
++
++      return ret;
++    }
++
++  if ((*val == '1') || (*val == 'e'))
++    check_sigs = true;
++  else if ((*val == '0') || (*val == 'n'))
++    check_sigs = false;
++
++  ret = grub_strdup (grub_env_read_sec (NULL, NULL));
++  if (ret == NULL)
++    grub_error (GRUB_ERR_OUT_OF_MEMORY, "could not duplicate a string %s",
++                grub_env_read_sec (NULL, NULL));
++
++  return ret;
++}
++
++static grub_err_t
++appendedsig_init (grub_file_t io __attribute__ ((unused)), enum grub_file_type type,
++                  void **context __attribute__ ((unused)), enum grub_verify_flags *flags)
++{
++  if (check_sigs == false)
++    {
++      *flags = GRUB_VERIFY_FLAGS_SKIP_VERIFICATION;
++      return GRUB_ERR_NONE;
++    }
++
++  switch (type & GRUB_FILE_TYPE_MASK)
++    {
++      case GRUB_FILE_TYPE_CERTIFICATE_TRUST:
++        /*
++         * This is a certificate to add to trusted keychain.
++         *
++         * This needs to be verified or blocked. Ideally we'd write an x509
++         * verifier, but we lack the hubris required to take this on. Instead,
++         * require that it have an appended signature.
++         */
++      case GRUB_FILE_TYPE_LINUX_KERNEL:
++      case GRUB_FILE_TYPE_GRUB_MODULE:
++        /*
++         * Appended signatures are only defined for ELF binaries.
++         * Out of an abundance of caution, we only verify Linux kernels
++         * and GRUB modules at this point.
++         */
++        *flags = GRUB_VERIFY_FLAGS_SINGLE_CHUNK;
++        return GRUB_ERR_NONE;
++
++      case GRUB_FILE_TYPE_ACPI_TABLE:
++      case GRUB_FILE_TYPE_DEVICE_TREE_IMAGE:
++        /*
++         * It is possible to use appended signature verification without
++         * lockdown - like the PGP verifier. When combined with an embedded
++         * config file in a signed GRUB binary, this could still be a meaningful
++         * secure-boot chain - so long as it isn't subverted by something like a
++         * rouge ACPI table or DT image. Defer them explicitly.
++         */
++        *flags = GRUB_VERIFY_FLAGS_DEFER_AUTH;
++        return GRUB_ERR_NONE;
++
++      default:
++        *flags = GRUB_VERIFY_FLAGS_SKIP_VERIFICATION;
++        return GRUB_ERR_NONE;
++    }
++}
++
++static grub_err_t
++appendedsig_write (void *ctxt __attribute__ ((unused)), void *buf, grub_size_t size)
++{
++  return grub_verify_appended_signature (buf, size);
++}
++
++struct grub_file_verifier grub_appendedsig_verifier = {
++  .name = "appendedsig",
++  .init = appendedsig_init,
++  .write = appendedsig_write,
++};
++
++GRUB_MOD_INIT (appendedsig)
++{
++  grub_int32_t rc;
++
++  /*
++   * If secure boot is enabled with enforced mode and GRUB is locked down,
++   * enable signature verification.
++   */
++  if (grub_is_lockdown () == GRUB_LOCKDOWN_ENABLED)
++    check_sigs = true;
++
++  /*
++   * This is appended signature verification environment variable.
++   * It is automatically set to either "no" or "enforce" based on the
++   * ’ibm,secure-boot’ device tree property.
++   *
++   * "no": No signature verification. This is the default.
++   *
++   * "enforce": Enforce signature verification. When GRUB is locked down,
++   *            user cannot change the value by setting the check_appended_signatures
++   *            variable back to ‘no’
++   */
++  grub_register_variable_hook ("check_appended_signatures", grub_env_read_sec, grub_env_write_sec);
++  grub_env_export ("check_appended_signatures");
++
++  rc = grub_asn1_init ();
++  if (rc != ASN1_SUCCESS)
++    grub_fatal ("error initing ASN.1 data structures: %d: %s\n", rc, asn1_strerror (rc));
++
++  /* Extract trusted keys from ELF Note and store them in the db. */
++  load_elf2db ();
++  grub_dprintf ("appendedsig", "the db list now has %u static keys\n",
++                db.cert_entries);
++
++  grub_verifier_register (&grub_appendedsig_verifier);
++  grub_dl_set_persistent (mod);
++}
++
++GRUB_MOD_FINI (appendedsig)
++{
++  /*
++   * grub_dl_set_persistent should prevent this from actually running, but
++   * it does still run under emu.
++   */
++
++  free_db_list ();
++  grub_register_variable_hook ("check_appended_signatures", NULL, NULL);
++  grub_env_unset ("check_appended_signatures");
++  grub_verifier_unregister (&grub_appendedsig_verifier);
++}
+diff --git a/include/grub/err.h b/include/grub/err.h
+index 202fa8a7a..6ab905c93 100644
+--- a/include/grub/err.h
++++ b/include/grub/err.h
+@@ -75,7 +75,8 @@ typedef enum
+     GRUB_ERR_BAD_SIGNATURE,
+     GRUB_ERR_BAD_FIRMWARE,
+     GRUB_ERR_STILL_REFERENCED,
+-    GRUB_ERR_RECURSION_DEPTH
++    GRUB_ERR_RECURSION_DEPTH,
++    GRUB_ERR_EXISTS
+   }
+ grub_err_t;
+ 
+diff --git a/include/grub/file.h b/include/grub/file.h
+index a5bf3a792..d678de063 100644
+--- a/include/grub/file.h
++++ b/include/grub/file.h
+@@ -80,6 +80,8 @@ enum grub_file_type
+     GRUB_FILE_TYPE_PUBLIC_KEY,
+     /* File holding public key to add to trused keys.  */
+     GRUB_FILE_TYPE_PUBLIC_KEY_TRUST,
++    /* File holding x509 certificiate to add to trusted keys.  */
++    GRUB_FILE_TYPE_CERTIFICATE_TRUST,
+     /* File of which we intend to print a blocklist to the user.  */
+     GRUB_FILE_TYPE_PRINT_BLOCKLIST,
+     /* File we intend to use for test loading or testing speed.  */
+-- 
+2.39.5 (Apple Git-154)
+
+
+
+--===============1728484510437930950==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============1728484510437930950==--
