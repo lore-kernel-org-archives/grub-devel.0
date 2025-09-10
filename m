@@ -4,63 +4,92 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 7BFD3CAC583
-	for <grub-devel@archiver.kernel.org>; Wed, 10 Sep 2025 12:55:06 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 86B44CA101F
+	for <grub-devel@archiver.kernel.org>; Wed, 10 Sep 2025 12:57:53 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uwKL1-00073N-T8; Wed, 10 Sep 2025 08:54:15 -0400
+	id 1uwKOE-0000ms-GE; Wed, 10 Sep 2025 08:57:36 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <hector.cao@canonical.com>)
- id 1uwG8N-0003OY-Sw
- for grub-devel@gnu.org; Wed, 10 Sep 2025 04:25:01 -0400
-Received: from smtp-relay-canonical-0.canonical.com ([185.125.188.120])
+ id 1uwKO9-0000i2-F3
+ for grub-devel@gnu.org; Wed, 10 Sep 2025 08:57:29 -0400
+Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <hector.cao@canonical.com>)
- id 1uwG8C-0007Xn-Vm
- for grub-devel@gnu.org; Wed, 10 Sep 2025 04:24:54 -0400
-Received: from localhost.localdomain (2.general.hector.uk.vpn [10.172.192.135])
+ id 1uwKO1-0000t2-07
+ for grub-devel@gnu.org; Wed, 10 Sep 2025 08:57:28 -0400
+Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com
+ [209.85.208.71])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by smtp-relay-canonical-0.canonical.com (Postfix) with ESMTPSA id A804440D39
- for <grub-devel@gnu.org>; Wed, 10 Sep 2025 08:24:36 +0000 (UTC)
+ by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 78BD34196F
+ for <grub-devel@gnu.org>; Wed, 10 Sep 2025 12:57:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20210705; t=1757492676;
- bh=QURLz3Q90l7SA0BCrdBjAfZ2Iv5nr6PTw1OPi/HIog4=;
- h=From:To:Subject:Date:Message-ID:In-Reply-To:References:
- MIME-Version;
- b=v7GZy69dqtlsxUiU9fJpJwtM1536w368+SsEryKfvV2FqXP1Iirxqk0T6oCko9ZJC
- IkVuRWWGwTARxS7LolRfgjWeepszYH7v73cIBvwJnTssdcuYtss5FT7OEAxvx2bd0D
- vE4iM412LsrWobaix3+HnyHc28NUWrTqRQo/Jhvc3SS+Zdy7/XxSL8G/r/mPlwV54K
- /V/BXlb4o8nSDa3Iz+GObbnuXAO7EO7sRoNwalC09g6788w/H+ueyXpLRJu2E22v4I
- /TmmrEwDTgy2az4CsnTFIDmDyIHuor5BXiKIaunH37xlVE18ilfcXoBkffZ0uJKDbO
- kOMLfG5NcBk+A==
-From: Hector Cao <hector.cao@canonical.com>
-To: grub-devel@gnu.org
-Subject: [RFC PATCH 2/2] target/i386: add compatibility property for pdcm
- feature
-Date: Wed, 10 Sep 2025 10:24:32 +0200
-Message-ID: <20250910082432.14764-3-hector.cao@canonical.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20250910082432.14764-1-hector.cao@canonical.com>
+ s=20210705; t=1757509036;
+ bh=CyIL2x52IVpMr4rTQ3v95hJAK3v4BDTxvCDqnEa+ZIY=;
+ h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+ To:Content-Type;
+ b=N4/78514ASFY6wX8jeNevV0/ZTsA9vXjnIXh2h9l0lCYX1gR4ilNamF8wYqALC8Ui
+ oCKX8y+UiLQ74qEI1YAHUYwpxCENYsbkxE7aNr3s92AShKsLMk1ds9PwLucv/OtiPW
+ +Dt+qkHwE9h4OGzNuhdfGzoji0iV2wYct3nLeWscV5SYbqUoRgt9mnMvkhtr5b6C9a
+ WW54xwHhx3qRoNqnQeq9hNvxS2wawORHVFDOWIW9QpegEOo3qh3YH8szwArSytyyKH
+ x7ghBgvUbTNx0dIcayVod27ObZNCNBuabumRWmtnSRjw1gFZMW+mFLH2yIgR+Z8wCa
+ qr7Z0LYfmOsxg==
+Received: by mail-ed1-f71.google.com with SMTP id
+ 4fb4d7f45d1cf-62cb48e0f1eso1578467a12.0
+ for <grub-devel@gnu.org>; Wed, 10 Sep 2025 05:57:16 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1757509031; x=1758113831;
+ h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=CyIL2x52IVpMr4rTQ3v95hJAK3v4BDTxvCDqnEa+ZIY=;
+ b=stQkNvRFwT1qkVoiw616ws+6muozn6JasMUg0OKzhitq9znJiQCdpODkfxMTBQAGJP
+ uX4DGyX3uUW2cxs7H4XNupfHKIjPyXbwwsoypYkRDHLVhGwh4ClEo0zQwmXLgLVUUkdW
+ 2NG+06ERY97c0xLUrbcrllTnhD9TJHBet0J346VgW/CB+Y+rccBki/rOffLSYIsCtZFo
+ xNaBVyhL3SH770EmbkpwdjS288A3Hbck9k5UAuCA7QQd7r7nH/QSg1At5dfU4UTCob1s
+ A29hmM88suVnUt/IwOJlPDdB8LFgwsBK6/k/NeFjYBw5wNXSBGCnlXPlaBA0Sw+Zs4xH
+ Wsaw==
+X-Gm-Message-State: AOJu0Yx2QpD65hCkk/fwk7ELYd6e40jnnPh+ozZXQD/LvwDK/SiL2LoS
+ LBeGi9M+4IuEt1ZKmAsuidfeUyYx91GKsHVuB7ABA58rFQkWSho38a0kmya4KSccKeF6FsmFa5y
+ DKdfZh5H3wjtcw/gp/BlZWLMM2ZE7Eh8ZrFz9DdLUTy4Ebaw1WssOlPd8himfALVONZEqpd19eG
+ x3BXCaeaQRcCkt2lmtzoi3a5aq7vVSuingi8JCfTlLe8Xa5+//sSJap69g
+X-Gm-Gg: ASbGnctHXkNTDxNHoFBsGNMFOAgXo41dKZ3rCHSttniSNS250RreU3/XaxhPVjjTJmx
+ 3p0EiOcXE5bPCNkTmXh9RtauCiZtazl81ej+5Eu1tIUM/fE0rcils+lmE1r2RE5kGoyq23lk1+D
+ 73aS232/uDS+Eq8JrHKVcflhfiiKWBXs/l5qBLFvgdC7fkQoU3ALhY
+X-Received: by 2002:a05:6402:4310:b0:627:2ad9:ce28 with SMTP id
+ 4fb4d7f45d1cf-6272ad9d19bmr12461781a12.23.1757509030937; 
+ Wed, 10 Sep 2025 05:57:10 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHThFEqi6MeX2g8zZbS/JZM1F9RnNGIktzlgCTJOGNQI2ccRWiNZaCHSoCyE1sofNzLsGodrnypTlxiq1eZz9U=
+X-Received: by 2002:a05:6402:4310:b0:627:2ad9:ce28 with SMTP id
+ 4fb4d7f45d1cf-6272ad9d19bmr12461748a12.23.1757509030490; Wed, 10 Sep 2025
+ 05:57:10 -0700 (PDT)
+MIME-Version: 1.0
 References: <CABjvBV7wgfSv-OjGf_L2t9ranXfzTQTSBdRAFODpHH-nFcLFig@mail.gmail.com>
  <20250910082432.14764-1-hector.cao@canonical.com>
-MIME-Version: 1.0
-Received-SPF: pass client-ip=185.125.188.120;
+In-Reply-To: <20250910082432.14764-1-hector.cao@canonical.com>
+From: Hector Cao <hector.cao@canonical.com>
+Date: Wed, 10 Sep 2025 14:56:59 +0200
+X-Gm-Features: AS18NWAoT1gqh5MSAkuuS9j4IS06ROccGuvZHEDgAY-aVaU7oiow9jg1P9-UIoQ
+Message-ID: <CABjvBV7vs1pnjJBtK2sWKrFkbUQ+i5qQR-nwTj3keFq9daXzCA@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/2] Fix cross migration issue with missing features:
+ pdcm, arch-capabilities
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=185.125.188.123;
  envelope-from=hector.cao@canonical.com;
- helo=smtp-relay-canonical-0.canonical.com
+ helo=smtp-relay-internal-1.canonical.com
 X-Spam_score_int: -43
 X-Spam_score: -4.4
 X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_MED=-2.3,
+ RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ T_REMOTE_IMAGE=0.01 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Wed, 10 Sep 2025 08:54:13 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,93 +102,178 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============6453226913897060658=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-VGhlIHBkY20gZmVhdHVyZSBpcyBzdXBwb3NlZCB0byBiZSBkaXNhYmxlZCB3aGVuIFBNVSBpcyBu
-b3QKYXZhaWxhYmxlLiBVcCB1bnRpbCB2MTAuMSwgcGRjbSBmZWF0dXJlIGlzIGVuYWJsZWQgZXZl
-biB3aGVuIFBNVQppcyBvZmYuIFRoaXMgYmVoYXZpb3IgaGFzIGJlZW4gZml4ZWQgYnV0IHRoaXMg
-Y2hhbmdlIGJyZWFrcyB0aGUKbWlncmF0aW9uIG9mIFZNcyB0aGF0IGFyZSBydW4gd2l0aCBRRU1V
-IDwgMTAuMCBhbmQgZXhwZWN0IHRoZSBwZGNtCmZlYXR1cmUgdG8gYmUgZW5hYmxlZCBvbiB0aGUg
-ZGVzdGluYXRpb24gaG9zdC4KClRoaXMgY29tbWl0IHJlc3RvcmVzIHRoZSBsZWdhY3kgYmVoYXZp
-b3IgZm9yIG1hY2hpbmVzIHdpdGggdmVyc2lvbgpwcmlvciB0byAxMC4xIHRvIGFsbG93IHRoZSBt
-aWdyYXRpb24gZnJvbSBvbGRlciBRRU1VIHRvIFFFTVUgMTAuMS4KClNpZ25lZC1vZmYtYnk6IEhl
-Y3RvciBDYW8gPGhlY3Rvci5jYW9AY2Fub25pY2FsLmNvbT4KLS0tCiBody9jb3JlL21hY2hpbmUu
-YyAgICAgfCAgMSArCiBtaWdyYXRpb24vbWlncmF0aW9uLmggfCAxMSArKysrKysrKysrKwogbWln
-cmF0aW9uL29wdGlvbnMuYyAgIHwgIDMgKysrCiB0YXJnZXQvaTM4Ni9jcHUuYyAgICAgfCAxNyAr
-KysrKysrKysrKysrKy0tLQogNCBmaWxlcyBjaGFuZ2VkLCAyOSBpbnNlcnRpb25zKCspLCAzIGRl
-bGV0aW9ucygtKQoKZGlmZiAtLWdpdCBhL2h3L2NvcmUvbWFjaGluZS5jIGIvaHcvY29yZS9tYWNo
-aW5lLmMKaW5kZXggOGFkNWQ3OWNiMy4uNTM1MTg0YzIyMSAxMDA2NDQKLS0tIGEvaHcvY29yZS9t
-YWNoaW5lLmMKKysrIGIvaHcvY29yZS9tYWNoaW5lLmMKQEAgLTQ2LDYgKzQ2LDcgQEAgR2xvYmFs
-UHJvcGVydHkgaHdfY29tcGF0XzEwXzBbXSA9IHsKICAgICB7ICJyYW1mYiIsICJ1c2UtbGVnYWN5
-LXg4Ni1yb20iLCAidHJ1ZSJ9LAogICAgIHsgInZmaW8tcGNpLW5vaG90cGx1ZyIsICJ1c2UtbGVn
-YWN5LXg4Ni1yb20iLCAidHJ1ZSIgfSwKICAgICB7ICJtaWdyYXRpb24iLCAiYXJjaC1jYXAtYWx3
-YXlzLW9uIiwgInRydWUiIH0sCisgICAgeyAibWlncmF0aW9uIiwgInBkY20tb24tZXZlbi13aXRo
-b3V0LXBtdSIsICJ0cnVlIiB9LAogfTsKIGNvbnN0IHNpemVfdCBod19jb21wYXRfMTBfMF9sZW4g
-PSBHX05fRUxFTUVOVFMoaHdfY29tcGF0XzEwXzApOwogCmRpZmYgLS1naXQgYS9taWdyYXRpb24v
-bWlncmF0aW9uLmggYi9taWdyYXRpb24vbWlncmF0aW9uLmgKaW5kZXggNTEyNGZmMzYzNi4uN2Q1
-YjJhYTA0MiAxMDA2NDQKLS0tIGEvbWlncmF0aW9uL21pZ3JhdGlvbi5oCisrKyBiL21pZ3JhdGlv
-bi9taWdyYXRpb24uaApAQCAtNTIyLDYgKzUyMiwxNyBAQCBzdHJ1Y3QgTWlncmF0aW9uU3RhdGUg
-ewogICAgICAqIHRvIGEgaG9zdCB3aXRoIFFFTVUgMTAuMSB3aXRoIGVycm9yIDogbWlzc2luZyBm
-ZWF0dXJlIGFyY2gtY2FwYWJpbGl0aWVzCiAgICAgICovCiAgICAgYm9vbCBhcmNoX2NhcF9hbHdh
-eXNfb247CisKKyAgICAvKgorICAgICAqIFRoaXMgdmFyaWFibGUgYWxsb3dzIHRvIGtlZXAgdGhl
-IGJhY2t3YXJkIGNvbXBhdGliaWxpdHkgd2l0aCBRRU1VICg8MTAuMSkKKyAgICAgKiBvbiB0aGUg
-cGRjbSBmZWF0dXJlIGRldGVjdGlvbi4gVGhlIHBkY20gZmVhdHVyZSBzaG91bGQgYmUgZGlzYWJs
-ZWQgd2hlbgorICAgICAqIFBNVSBpcyBub3QgYXZhaWxhYmxlLiBQcmlvIHRvIDEwLjEsIHRoZXJl
-IGlzIGEgYnVnIGFuZCBwZGNtIGNhbiBzdGlsbCBiZQorICAgICAqIGVuYWJsZWQgZXZlbiBpZiBQ
-TVUgaXMgb2ZmLiBUaGlzIGJlaGF2aW9yIGhhcyBiZWVuIGZpeGVkIGJ5IHRoZSBjb21taXQKKyAg
-ICAgKiBlNjhlYzI5IChzaW5jZSAxMC4xKS4KKyAgICAgKiBUaGlzIG5ldyBiZWhhdmlvciBicmVh
-a3MgbWlncmF0aW9uIG9mIFZNcyB0aGF0IGV4cGVjdCwgd2l0aCB0aGUgUUVNVQorICAgICAqIChz
-aW5jZSAxMC4xKSwgcGRjbSB0byBiZSBkaXNhYmxlZC4KKyAgICAgKi8KKyAgICBib29sIHBkY21f
-b25fZXZlbl93aXRob3V0X3BtdTsKIH07CiAKIHZvaWQgbWlncmF0ZV9zZXRfc3RhdGUoTWlncmF0
-aW9uU3RhdHVzICpzdGF0ZSwgTWlncmF0aW9uU3RhdHVzIG9sZF9zdGF0ZSwKZGlmZiAtLWdpdCBh
-L21pZ3JhdGlvbi9vcHRpb25zLmMgYi9taWdyYXRpb24vb3B0aW9ucy5jCmluZGV4IDNhODBkYmE5
-YzUuLmEyYTk1ZGZjYzQgMTAwNjQ0Ci0tLSBhL21pZ3JhdGlvbi9vcHRpb25zLmMKKysrIGIvbWln
-cmF0aW9uL29wdGlvbnMuYwpAQCAtMjA2LDYgKzIwNiw5IEBAIGNvbnN0IFByb3BlcnR5IG1pZ3Jh
-dGlvbl9wcm9wZXJ0aWVzW10gPSB7CiAKICAgICBERUZJTkVfUFJPUF9CT09MKCJhcmNoLWNhcC1h
-bHdheXMtb24iLCBNaWdyYXRpb25TdGF0ZSwKICAgICAgICAgICAgICAgICAgICAgIGFyY2hfY2Fw
-X2Fsd2F5c19vbiwgZmFsc2UpLAorCisgICAgREVGSU5FX1BST1BfQk9PTCgicGRjbS1vbi1ldmVu
-LXdpdGhvdXQtcG11IiwgTWlncmF0aW9uU3RhdGUsCisgICAgICAgICAgICAgICAgICAgICBwZGNt
-X29uX2V2ZW5fd2l0aG91dF9wbXUsIGZhbHNlKSwKIH07CiBjb25zdCBzaXplX3QgbWlncmF0aW9u
-X3Byb3BlcnRpZXNfY291bnQgPSBBUlJBWV9TSVpFKG1pZ3JhdGlvbl9wcm9wZXJ0aWVzKTsKIApk
-aWZmIC0tZ2l0IGEvdGFyZ2V0L2kzODYvY3B1LmMgYi90YXJnZXQvaTM4Ni9jcHUuYwppbmRleCA2
-ZDg1MTQ5ZTZlLi4xZjBmMmM4ZGJmIDEwMDY0NAotLS0gYS90YXJnZXQvaTM4Ni9jcHUuYworKysg
-Yi90YXJnZXQvaTM4Ni9jcHUuYwpAQCAtNTEsNiArNTEsOCBAQAogI2luY2x1ZGUgImRpc2FzL2Nh
-cHN0b25lLmgiCiAjaW5jbHVkZSAiY3B1LWludGVybmFsLmgiCiAKKyNpbmNsdWRlICJtaWdyYXRp
-b24vbWlncmF0aW9uLmgiCisKIHN0YXRpYyB2b2lkIHg4Nl9jcHVfcmVhbGl6ZWZuKERldmljZVN0
-YXRlICpkZXYsIEVycm9yICoqZXJycCk7CiBzdGF0aWMgdm9pZCB4ODZfY3B1X2dldF9zdXBwb3J0
-ZWRfY3B1aWQodWludDMyX3QgZnVuYywgdWludDMyX3QgaW5kZXgsCiAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgdWludDMyX3QgKmVheCwgdWludDMyX3QgKmVieCwKQEAg
-LTc4MzksNiArNzg0MSw3IEBAIHZvaWQgY3B1X3g4Nl9jcHVpZChDUFVYODZTdGF0ZSAqZW52LCB1
-aW50MzJfdCBpbmRleCwgdWludDMyX3QgY291bnQsCiAgICAgdWludDMyX3Qgc2lnbmF0dXJlWzNd
-OwogICAgIFg4NkNQVVRvcG9JbmZvICp0b3BvX2luZm8gPSAmZW52LT50b3BvX2luZm87CiAgICAg
-dWludDMyX3QgdGhyZWFkc19wZXJfcGtnOworICAgIE1pZ3JhdGlvblN0YXRlICptcyA9IG1pZ3Jh
-dGVfZ2V0X2N1cnJlbnQoKTsKIAogICAgIHRocmVhZHNfcGVyX3BrZyA9IHg4Nl90aHJlYWRzX3Bl
-cl9wa2codG9wb19pbmZvKTsKIApAQCAtNzg5NCw2ICs3ODk3LDExIEBAIHZvaWQgY3B1X3g4Nl9j
-cHVpZChDUFVYODZTdGF0ZSAqZW52LCB1aW50MzJfdCBpbmRleCwgdWludDMyX3QgY291bnQsCiAg
-ICAgICAgICAgICAvKiBGaXh1cCBvdmVyZmxvdzogbWF4IHZhbHVlIGZvciBiaXRzIDIzLTE2IGlz
-IDI1NS4gKi8KICAgICAgICAgICAgICplYnggfD0gTUlOKG51bSwgMjU1KSA8PCAxNjsKICAgICAg
-ICAgfQorICAgICAgICBpZiAobXMtPnBkY21fb25fZXZlbl93aXRob3V0X3BtdSkgeworICAgICAg
-ICAgICAgaWYgKCFjcHUtPmVuYWJsZV9wbXUpIHsKKyAgICAgICAgICAgICAgICAqZWN4ICY9IH5D
-UFVJRF9FWFRfUERDTTsKKyAgICAgICAgICAgIH0KKyAgICAgICAgfQogICAgICAgICBicmVhazsK
-ICAgICBjYXNlIDI6IHsgLyogY2FjaGUgaW5mbzogbmVlZGVkIGZvciBQZW50aXVtIFBybyBjb21w
-YXRpYmlsaXR5ICovCiAgICAgICAgIGNvbnN0IENQVUNhY2hlcyAqY2FjaGVzOwpAQCAtODg5Miw2
-ICs4OTAwLDcgQEAgdm9pZCB4ODZfY3B1X2V4cGFuZF9mZWF0dXJlcyhYODZDUFUgKmNwdSwgRXJy
-b3IgKiplcnJwKQogICAgIEZlYXR1cmVXb3JkIHc7CiAgICAgaW50IGk7CiAgICAgR0xpc3QgKmw7
-CisgICAgTWlncmF0aW9uU3RhdGUgKm1zID0gbWlncmF0ZV9nZXRfY3VycmVudCgpOwogCiAgICAg
-Zm9yIChsID0gcGx1c19mZWF0dXJlczsgbDsgbCA9IGwtPm5leHQpIHsKICAgICAgICAgY29uc3Qg
-Y2hhciAqcHJvcCA9IGwtPmRhdGE7CkBAIC04OTQ0LDkgKzg5NTMsMTEgQEAgdm9pZCB4ODZfY3B1
-X2V4cGFuZF9mZWF0dXJlcyhYODZDUFUgKmNwdSwgRXJyb3IgKiplcnJwKQogICAgICAgICB9CiAg
-ICAgfQogCi0gICAgLyogUERDTSBpcyBmaXhlZDEgYml0IGZvciBURFggKi8KLSAgICBpZiAoIWNw
-dS0+ZW5hYmxlX3BtdSAmJiAhaXNfdGR4X3ZtKCkpIHsKLSAgICAgICAgZW52LT5mZWF0dXJlc1tG
-RUFUXzFfRUNYXSAmPSB+Q1BVSURfRVhUX1BEQ007CisgICAgaWYgKCFtcy0+cGRjbV9vbl9ldmVu
-X3dpdGhvdXRfcG11KSB7CisgICAgICAgIC8qIFBEQ00gaXMgZml4ZWQxIGJpdCBmb3IgVERYICov
-CisgICAgICAgIGlmICghY3B1LT5lbmFibGVfcG11ICYmICFpc190ZHhfdm0oKSkgeworICAgICAg
-ICAgICAgZW52LT5mZWF0dXJlc1tGRUFUXzFfRUNYXSAmPSB+Q1BVSURfRVhUX1BEQ007CisgICAg
-ICAgIH0KICAgICB9CiAKICAgICBmb3IgKGkgPSAwOyBpIDwgQVJSQVlfU0laRShmZWF0dXJlX2Rl
-cGVuZGVuY2llcyk7IGkrKykgewotLSAKMi40NS4yCgoKX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZl
-bEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2
-ZWwK
+--===============6453226913897060658==
+Content-Type: multipart/alternative; boundary="00000000000073be75063e71f547"
+
+--00000000000073be75063e71f547
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Sorry, you can ignore this submission,
+it is not supposed to be sent to the grub-devel mailing list.
+
+Kind regards
+
+On Wed, Sep 10, 2025 at 2:55=E2=80=AFPM Hector Cao <hector.cao@canonical.co=
+m> wrote:
+
+> Hello,
+>
+> Since it is a blocking issue for us, we went further and ended up with a
+> solution along [1]
+> that allows us to get out of this situation.
+>
+> The idea is to add compatibility properties to restore legacy behaviors
+> for machine types
+> with older versions of QEMU (<10.1). 2 compatiblity properties have been
+> added to address
+> respectively the 2 missing features, each one is done in a separate patch=
+.
+>
+> We know that 10.1 has been released and it's final, but working on a
+> solution towards 11.0
+> would allow everyone to settle on the fix and even consider backporting
+> where not yet released
+> like Ubuntu 25.10 for us.
+>
+> It is important to have upstream support going forward in this or any
+> other way
+> and therefore reach out with this RFC to ask you to think about it with u=
+s.
+>
+> [1]
+> https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/migration/c=
+ompatibility.rst
+>
+> Hector Cao (2):
+>   target/i386: add compatibility property for arch_capabilities
+>   target/i386: add compatibility property for pdcm feature
+>
+>  hw/core/machine.c     |  2 ++
+>  migration/migration.h | 23 +++++++++++++++++++++++
+>  migration/options.c   |  6 ++++++
+>  target/i386/cpu.c     | 17 ++++++++++++++---
+>  target/i386/kvm/kvm.c |  5 ++++-
+>  5 files changed, 49 insertions(+), 4 deletions(-)
+>
+> --
+> 2.45.2
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+
+--=20
+Hector CAO
+Software Engineer =E2=80=93 Server Team / Virtualization
+hector.cao@canonical.com
+https://launc <https://launchpad.net/~hectorcao>hpad.net/~hectorcao
+<https://launchpad.net/~hectorcao>
+
+<https://launchpad.net/~hectorcao>
+
+--00000000000073be75063e71f547
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Hello,</div><div><br></div>Sorry, you can ignore this=
+ submission,<div>it is not supposed to be sent to the grub-devel mailing li=
+st.</div><div><br></div><div>Kind=C2=A0regards</div></div><br><div class=3D=
+"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">O=
+n Wed, Sep 10, 2025 at 2:55=E2=80=AFPM Hector Cao &lt;<a href=3D"mailto:hec=
+tor.cao@canonical.com">hector.cao@canonical.com</a>&gt; wrote:<br></div><bl=
+ockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-lef=
+t:1px solid rgb(204,204,204);padding-left:1ex">Hello,<br>
+<br>
+Since it is a blocking issue for us, we went further and ended up with a so=
+lution along [1]<br>
+that allows us to get out of this situation.<br>
+<br>
+The idea is to add compatibility properties to restore legacy behaviors for=
+ machine types<br>
+with older versions of QEMU (&lt;10.1). 2 compatiblity properties have been=
+ added to address<br>
+respectively the 2 missing features, each one is done in a separate patch.<=
+br>
+<br>
+We know that 10.1 has been released and it&#39;s final, but working on a so=
+lution towards 11.0<br>
+would allow everyone to settle on the fix and even consider backporting whe=
+re not yet released<br>
+like Ubuntu 25.10 for us.<br>
+<br>
+It is important to have upstream support going forward in this or any other=
+ way<br>
+and therefore reach out with this RFC to ask you to think about it with us.=
+<br>
+<br>
+[1] <a href=3D"https://gitlab.com/qemu-project/qemu/-/blob/master/docs/deve=
+l/migration/compatibility.rst" rel=3D"noreferrer" target=3D"_blank">https:/=
+/gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/migration/compatibil=
+ity.rst</a><br>
+<br>
+Hector Cao (2):<br>
+=C2=A0 target/i386: add compatibility property for arch_capabilities<br>
+=C2=A0 target/i386: add compatibility property for pdcm feature<br>
+<br>
+=C2=A0hw/core/machine.c=C2=A0 =C2=A0 =C2=A0|=C2=A0 2 ++<br>
+=C2=A0migration/migration.h | 23 +++++++++++++++++++++++<br>
+=C2=A0migration/options.c=C2=A0 =C2=A0|=C2=A0 6 ++++++<br>
+=C2=A0target/i386/cpu.c=C2=A0 =C2=A0 =C2=A0| 17 ++++++++++++++---<br>
+=C2=A0target/i386/kvm/kvm.c |=C2=A0 5 ++++-<br>
+=C2=A05 files changed, 49 insertions(+), 4 deletions(-)<br>
+<br>
+-- <br>
+2.45.2<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div><div><br clear=3D"all"></div><div><br></div><span class=
+=3D"gmail_signature_prefix">-- </span><br><div dir=3D"ltr" class=3D"gmail_s=
+ignature"><div dir=3D"ltr"><div style=3D"text-align:left"></div><div style=
+=3D"text-align:left">Hector CAO<br></div><div style=3D"text-align:left">Sof=
+tware Engineer =E2=80=93 Server Team / Virtualization</div><div style=3D"te=
+xt-align:left"><a href=3D"mailto:hector.cao@canonical.com" target=3D"_blank=
+">hector.cao@canonical.com</a></div><div style=3D"text-align:left"><a href=
+=3D"https://launchpad.net/~hectorcao" target=3D"_blank">https://launc</a><a=
+ href=3D"https://launchpad.net/~hectorcao" target=3D"_blank">hpad.net/~hect=
+orcao</a></div><div style=3D"text-align:left">
+<p style=3D"line-height:100%;margin-bottom:0in"> =20
+<a href=3D"https://launchpad.net/~hectorcao" target=3D"_blank"><img width=
+=3D"96" height=3D"81" src=3D"https://ci3.googleusercontent.com/mail-sig/AIo=
+rK4z5yECcB4DOFqFQjPXjogBAVC5Vv1klgihEnAZXkqybF5lNxe9SeDqtm-9dmSwj3Sbw2kDL58=
+U"></a></p>
+
+</div></div></div>
+
+--00000000000073be75063e71f547--
+
+
+--===============6453226913897060658==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============6453226913897060658==--
+
