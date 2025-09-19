@@ -4,110 +4,84 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 804B2CAC5A8
-	for <grub-devel@archiver.kernel.org>; Thu, 18 Sep 2025 06:27:46 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id B9003CAC59A
+	for <grub-devel@archiver.kernel.org>; Fri, 19 Sep 2025 17:11:26 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1uz87G-0004cW-MD; Thu, 18 Sep 2025 02:27:38 -0400
+	id 1uzedD-0007mL-I6; Fri, 19 Sep 2025 13:10:47 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <avnish@linux.ibm.com>)
- id 1uz87F-0004cJ-P0
- for grub-devel@gnu.org; Thu, 18 Sep 2025 02:27:37 -0400
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1uzedA-0007lD-Oi
+ for grub-devel@gnu.org; Fri, 19 Sep 2025 13:10:44 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <avnish@linux.ibm.com>)
- id 1uz87C-000891-Ts
- for grub-devel@gnu.org; Thu, 18 Sep 2025 02:27:36 -0400
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 58I5kFAH011288;
- Thu, 18 Sep 2025 06:27:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=BvTim9
- MxziKRM9ztCdNs0SX67PeXWole3tqVwfslA4Q=; b=JjmYNTGvyrVAD/BFwMEaqK
- SN9aIYpItebqquPFxNoyMrDk1gONxCjnHZ1uv4MnvDHvyFLUAq2smz6ch/BGHxnQ
- arNAs4YRzzBZ5oaRdXKp/lTUf86oHxXIr/VuGFDO49HpgReWxeDrAgaetEfEayDR
- 8ujiE9+0UJZXcpeHK/yYdOmIzfzbdTkUe3sck072kJOk3slyzHeYgSfIaaJKSe/s
- X6O3lrcSllsxa2LgJnJpslieeQE+Co62S7xKj63reMbEjK8jKoIyaFFYnyHgCtKc
- /+PyVOfxx6GdVROW3V1GQC9MHV7fHbD1NsJC+qJqJDlIQ4eHviqR1z7an+p0Uhbg
- ==
-Received: from ppma22.wdc07v.mail.ibm.com
- (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 497g4ng067-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 18 Sep 2025 06:27:31 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
- by ppma22.wdc07v.mail.ibm.com (8.18.1.2/8.18.1.2) with ESMTP id 58I51LpE029498;
- Thu, 18 Sep 2025 06:27:31 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
- by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 495kb15ecx-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 18 Sep 2025 06:27:31 +0000
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com
- [10.241.53.100])
- by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 58I6RTMF23003674
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 18 Sep 2025 06:27:30 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id D5A6158065;
- Thu, 18 Sep 2025 06:27:29 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 4537D58059;
- Thu, 18 Sep 2025 06:27:29 +0000 (GMT)
-Received: from ltc.linux.ibm.com (unknown [9.5.196.140])
- by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Thu, 18 Sep 2025 06:27:29 +0000 (GMT)
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1uzed7-0007qq-0w
+ for grub-devel@gnu.org; Fri, 19 Sep 2025 13:10:43 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1758301832;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:mime-version:mime-version:content-type:content-type;
+ bh=RGhaXdSyZBq5oLqQtjhlskjXxU8xgeT5R6tyH3cPdp4=;
+ b=LtyUwFUpSuIK3NwppzVlfg3IxYa7ff83Of0tJqIuUOv4A08ePLIcyzknYZ3i+6QKlGAOVF
+ 5Xtj234TV/KwrhEmDIPF2CqeuPeg1rinw4j1fh/UT+L6ilsu9fSqb79oERHPZ/KxX0XByF
+ dOdk4G6YQ4BI882ajOsYNuYQdYq+oCs=
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
+ [209.85.219.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-443-v_E4UAEqPgqOW_85LfWJjw-1; Fri, 19 Sep 2025 13:10:30 -0400
+X-MC-Unique: v_E4UAEqPgqOW_85LfWJjw-1
+X-Mimecast-MFC-AGG-ID: v_E4UAEqPgqOW_85LfWJjw_1758301830
+Received: by mail-qv1-f71.google.com with SMTP id
+ 6a1803df08f44-78e30eaca8eso59663306d6.2
+ for <grub-devel@gnu.org>; Fri, 19 Sep 2025 10:10:30 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1758301830; x=1758906630;
+ h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=RGhaXdSyZBq5oLqQtjhlskjXxU8xgeT5R6tyH3cPdp4=;
+ b=OiCuGxeWIO4Xcn9FL6d5iH/q6XldmLDgDwm9CokT4Ib12f4PXfpCo3rC4wDMb25dHF
+ iOPtmaPgq2L2mCXrkWLI5VMlm8TJvuhktyDUGGXrQ5y2RpYKZChAN7g+Uz8Cy833dh+P
+ VXVPScJ83KZswovK7fpu5q1lEQXoYSx1lSwCjAEoFFRxMrelKEs8FGZvKEcxknfAd1kA
+ cU9lTTjjTD4jqbgvPTLXfBko+lb8UGbFAQOR0mB8pogWyucLeRzWaoj1pUg48yIY3MAg
+ D9CqC5fnz8cIoZ7PQgQh2VJtqYL2YTSczuG2SxA28k+W4UFmsor3hKTyk/4MXtWcWDqy
+ rhdw==
+X-Gm-Message-State: AOJu0Yz0CVghZL+PCiSc4xMQxmgLmKoGIEYg4vd62+QYBK6w0EH+q3nm
+ Z0hP6hkVD4zKX5mliA4Mq1qvpSphe8ys6fBtABHbHTLAUwcAoHUxAEo000wbgJn3DchipLtOeoY
+ U6gz9CwyOdRp8GBf7tPRkR8ob5XdAyNw0cVWeerxWab+kwHqFc4X67bTOgj9zZO428UIExc1NN9
+ RU9bwJlk/SqClR5yu7FygQuJC6w1ugJGfil8kOpQ==
+X-Gm-Gg: ASbGncvOs18sASKPZDcWg72f6XjS3JWpINlhx/WjVbXk3svK4w/dWPocNlZX7yQpeOu
+ AKMRCxCGuX6BWpyQc9qyg7DCw0PbZrio3+MKoydAeA6Z4mQkElVoyDlXAJyWEU/7rrmTdMY2nW8
+ Wwbtwwp4uTBDL5DTGW5R1ep9N6RxSI3kVJkSyL5ANu1l+QBzU69HM=
+X-Received: by 2002:ad4:5be4:0:b0:783:aeed:f597 with SMTP id
+ 6a1803df08f44-7991dfd758emr40765556d6.56.1758301829951; 
+ Fri, 19 Sep 2025 10:10:29 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHHqB/b9hYkKTxE5/C0vVZdGJyq+U6RUR7qq5MproMLJCUs9e8PRxynoj34Gi85SaWngf6IS1iy5EbRhVAdhf0=
+X-Received: by 2002:ad4:5be4:0:b0:783:aeed:f597 with SMTP id
+ 6a1803df08f44-7991dfd758emr40765216d6.56.1758301829439; Fri, 19 Sep 2025
+ 10:10:29 -0700 (PDT)
 MIME-Version: 1.0
-Date: Thu, 18 Sep 2025 11:57:29 +0530
-From: Avnish Chouhan <avnish@linux.ibm.com>
-To: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
-Cc: grub-devel@gnu.org, dja@axtens.net, jan.setjeeilers@oracle.com,
- julian.klode@canonical.com, mate.kukri@canonical.com,
- pjones@redhat.com, msuchanek@suse.com, mlewando@redhat.com,
- stefanb@linux.ibm.com, nayna@linux.ibm.com, ssrish@linux.ibm.com,
- sridharm@linux.ibm.com, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH v11 20/22] docs/grub: Document signing GRUB under UEFI
-In-Reply-To: <20250915110129.20898-21-sudhakar@linux.ibm.com>
-References: <20250915110129.20898-1-sudhakar@linux.ibm.com>
- <20250915110129.20898-21-sudhakar@linux.ibm.com>
-Message-ID: <daf8cf62d50bda26d9f093830b8e3758@linux.ibm.com>
-X-Sender: avnish@linux.ibm.com
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=MN5gmNZl c=1 sm=1 tr=0 ts=68cba653 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=yJojWOMRYYMA:10 a=JuTF4qcAAAAA:8 a=VnNF1IyMAAAA:8
- a=yPCof4ZbAAAA:8 a=T71Xw-UECeocL8Rl1AsA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=WlT8qwTXB_Kj6um4hl3b:22
-X-Proofpoint-GUID: Mq136M0_JrNxm9Vbp9IgPEAY4uYfewgr
-X-Proofpoint-ORIG-GUID: Mq136M0_JrNxm9Vbp9IgPEAY4uYfewgr
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUwOTE2MDIwNCBTYWx0ZWRfXwktw+oEzQkUX
- Qas/7hY8Gpef4uRM91xmc5YrWoKQ4MgrAn/byBdNXxjn/+8K9/8oMMiXXiGogxHps7I+EYr07Is
- 1mil89VGW1G6gxpVEAcBx7s1il0PKvoaEHYA9wb+UzmLX5+Cr16C4XloxQ5BGF2eyxcaOBvVQxN
- ctll8tQC1LuW1MPfpxnhtUjTummQoHeGkiLj/Sa0Mbir36jXZ/fBtc14jFVI7aYi4fROwxx2vo6
- TNxT226UIifQwgUR8+RUeN3lNfX2dg0qnCxx7pI0GX3FEJmfTeqNUEoaENVvSljDcgI+CjiB6wD
- 8XtGwm4Aav9MI9fuE0gP+BssV8HPyFbINWHbWblKpDCiLim5kOz+CzpvOEs2Yojh8RXUMQ2+SMT
- GfVhVLx/
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1117,Hydra:6.1.9,FMLib:17.12.80.40
- definitions=2025-09-17_01,2025-09-18_01,2025-03-28_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0 impostorscore=0
- malwarescore=0 adultscore=0 phishscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.19.0-2507300000 definitions=main-2509160204
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=avnish@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
-X-Spam_score_int: -26
-X-Spam_score: -2.7
+Date: Fri, 19 Sep 2025 11:10:18 -0600
+X-Gm-Features: AS18NWCo1yBqfDseBzuX4FakKs-bIRND-J4MNb7TksfB6Baggh41hGjU1JqAYak
+Message-ID: <CACF7NTjPq90Uh=rH2HruU2-Q9yrT6fukPPLa6yH=Jj_qnXPBEw@mail.gmail.com>
+Subject: make check: error on erofs_test
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: u4ek7PKxNwClGPakFXesXeJttBzr1YVOtk6Dv9rn2Qk_1758301830
+X-Mimecast-Originator: redhat.com
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=lsandova@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -21
+X-Spam_score: -2.2
 X-Spam_bar: --
-X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.105,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001,
+ RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -120,21 +94,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Leo Sandoval via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Cc: Leo Sandoval <lsandova@redhat.com>
+Content-Type: multipart/mixed; boundary="===============5394095135614443018=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gMjAyNS0wOS0xNSAxNjozMSwgU3VkaGFrYXIgS3VwcHVzYW15IHdyb3RlOgo+IEZyb206IERh
-bmllbCBBeHRlbnMgPGRqYUBheHRlbnMubmV0Pgo+IAo+IEJlZm9yZSBhZGRpbmcgaW5mb3JtYXRp
-b24gYWJvdXQgaG93IEdSVUIgaXMgc2lnbmVkIHdpdGggYW4gYXBwZW5kZWQKPiBzaWduYXR1cmUg
-c2NoZW1lLCBpdCdzIHdvcnRoIGFkZGluZyBzb21lIGluZm9ybWF0aW9uIGFib3V0IGhvdyBpdAo+
-IGNhbiBjdXJyZW50bHkgYmUgc2lnbmVkIGZvciBVRUZJLgo+IAo+IFNpZ25lZC1vZmYtYnk6IERh
-bmllbCBBeHRlbnMgPGRqYUBheHRlbnMubmV0Pgo+IFNpZ25lZC1vZmYtYnk6IFN1ZGhha2FyIEt1
-cHB1c2FteSA8c3VkaGFrYXJAbGludXguaWJtLmNvbT4KPiBSZXZpZXdlZC1ieTogU3RlZmFuIEJl
-cmdlciA8c3RlZmFuYkBsaW51eC5pYm0uY29tPgo+IFJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIg
-PGRhbmllbC5raXBlckBvcmFjbGUuY29tPgoKUmV2aWV3ZWQtYnk6wqBBdm5pc2jCoENob3VoYW7C
-oDxhdm5pc2hAbGludXguaWJtLmNvbT4KCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9y
-ZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+--===============5394095135614443018==
+Content-Type: multipart/alternative; boundary="000000000000f3b070063f2a8b67"
+
+--000000000000f3b070063f2a8b67
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+I trying to pass all (make) checks on a Fedora f42 VM but I observing this
+error (and several more that I will send separately) which is log on the
+erofs_test.log after running 'make check'
+
++ ./grub-fs-tester erofs_compact
+1024+0 records in
+1024+0 records out
+1048576 bytes (1.0 MB, 1.0 MiB) copied, 0.000699316 s, 1.5 GB/s
+mkfs.erofs -L "g;/=C3=A9=D1=82 =F0=AF=A6=9B=F0=9F=98=81" -Eforce-inode-comp=
+act
+/tmp/grub-fs-tester.20250919185302726457590.erofs_compact.CG4/erofs_compact=
+_512_4096_1_0.img
+/tmp/grub-fs-tester.20250919185302726457590.erofs_compact.CG4/master
+<E> erofs: invalid volume label
+Try 'mkfs.erofs --help' for more information.
+mkfs.erofs 1.8.10
+FAIL erofs_test (exit status: 1)
+
+
+
+which as error indicates, there is something wrong with the label. Label is
+not ASCII which is perhaps intended.
+
+Is this a known issue?
+
+--000000000000f3b070063f2a8b67
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">I trying to pass all (make) checks on a Fedora f42 VM but =
+I observing this error (and several more that I will send separately) which=
+ is log on the erofs_test.log after running &#39;make check&#39;<div><br></=
+div><blockquote style=3D"margin:0px 0px 0px 40px;border:none;padding:0px"><=
+div>+ ./grub-fs-tester erofs_compact</div><div>1024+0 records in</div><div>=
+1024+0 records out</div><div>1048576 bytes (1.0 MB, 1.0 MiB) copied, 0.0006=
+99316 s, 1.5 GB/s</div><div>mkfs.erofs -L &quot;g;/=C3=A9=D1=82 =F0=AF=A6=
+=9B=F0=9F=98=81&quot; -Eforce-inode-compact /tmp/grub-fs-tester.20250919185=
+302726457590.erofs_compact.CG4/erofs_compact_512_4096_1_0.img /tmp/grub-fs-=
+tester.20250919185302726457590.erofs_compact.CG4/master</div><div>&lt;E&gt;=
+ erofs: invalid volume label</div><div>Try &#39;mkfs.erofs --help&#39; for =
+more information.</div><div>mkfs.erofs 1.8.10</div><div>FAIL erofs_test (ex=
+it status: 1)</div></blockquote><div><br></div><div><br></div><div>which as=
+ error indicates, there is something wrong with the label. Label is not ASC=
+II which=C2=A0is perhaps intended.=C2=A0</div><div><br></div><div>Is this a=
+ known issue?=C2=A0</div></div>
+
+--000000000000f3b070063f2a8b67--
+
+
+
+--===============5394095135614443018==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============5394095135614443018==--
+
+
