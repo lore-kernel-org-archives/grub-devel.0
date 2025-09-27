@@ -4,72 +4,70 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 4A492CAC5B0
-	for <grub-devel@archiver.kernel.org>; Sat, 27 Sep 2025 14:29:04 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 9EEC8CAC5B8
+	for <grub-devel@archiver.kernel.org>; Sat, 27 Sep 2025 19:30:17 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1v2Vu3-0006QS-0M; Sat, 27 Sep 2025 10:28:01 -0400
+	id 1v2aby-0008BV-Ae; Sat, 27 Sep 2025 15:29:38 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1v2Vtz-0006Oa-Am
- for grub-devel@gnu.org; Sat, 27 Sep 2025 10:27:55 -0400
+ id 1v2abu-0008AC-8L
+ for grub-devel@gnu.org; Sat, 27 Sep 2025 15:29:34 -0400
 Received: from mail-ej1-x629.google.com ([2a00:1450:4864:20::629])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1v2Vtq-0000QA-JN
- for grub-devel@gnu.org; Sat, 27 Sep 2025 10:27:55 -0400
+ id 1v2abl-0004Wh-AN
+ for grub-devel@gnu.org; Sat, 27 Sep 2025 15:29:33 -0400
 Received: by mail-ej1-x629.google.com with SMTP id
- a640c23a62f3a-b2e66a300cbso612149466b.3
- for <grub-devel@gnu.org>; Sat, 27 Sep 2025 07:27:45 -0700 (PDT)
+ a640c23a62f3a-afcb7ae31caso487368266b.3
+ for <grub-devel@gnu.org>; Sat, 27 Sep 2025 12:29:19 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1758983261; x=1759588061; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=vGRMzESl3GSyfETUpXT8l3fND/WxvwC4DNvvv+15FdY=;
- b=ZyHAm4lLCptG8UTrHQyTp7z4KD5dlDrLyuQJN1Ng7Gv40vz0RwJIFc1IWn3Ub22baf
- +760XTNlmzo6GTMeoE+YrvD4z5IuKATP+FSb6zUD9/kuuU3ZZxPjn5r93VpNudOglo1Q
- Dv+jT3gZ/fZ0ByC7xjviZoRKr19q6MwM2GH3PyBP/VPcpcxvKceRYhyjwCcNFu8PsOvK
- AY8hxs0qSdF7HBq/wXAfxnJwdie8GUwRfysRgg4lhKzx1b0VFdTA7sqEFavXEQl5W+7v
- GhB2ULN1iONo/8Abd8GK0OfwJA0rf7iw3XEnaEegLtOEkazyU+69Cm1CxKRILvI95byH
- qpPg==
+ d=gmail.com; s=20230601; t=1759001355; x=1759606155; darn=gnu.org;
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=00xW/wJaOZyp0dBiXCf39UlLtMnBs7y7UpueYQNw4CM=;
+ b=OVt+AuVRYF3MGamHuBKkjlH7Wr6dzHrxcXQFG3wouLss2kebq0eppFEGwB9DP7IHxI
+ ZbEq3D9Hk2QD5UATS9sJm+KyhbBWsEG/9N80HBrhnyeN6wjSXkLUSq4jnt0wlCYGNXzc
+ N7Des/4H0rLZIZwC8krprP0Bw5RlFtx2s028ryQTYTcVkgzvWAgDVyhWb/jOrclTietg
+ BmAHq9yQ3G2appEpAllqifHgsbtWvI2UcfZON+vYxnJBpWrIhmu9bHaqvYPBJ8KXLbGN
+ W5m+LCDqXUsl5V6eQ612yHKe4VqFaCYKCFdiqHh+FzarNb9ZkMuJbXLtX6ueU3b1BLQA
+ ySTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1758983261; x=1759588061;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=vGRMzESl3GSyfETUpXT8l3fND/WxvwC4DNvvv+15FdY=;
- b=hEcqxcsHNG5te1IycUGDq9v17qWK/iM3xCi19lKF5Dvsnq8MwVX7LcINY/5vZ7wCBh
- 9WYIrVdgpyE82Qe0bePAtOI1ehGIKc7Azuln6YBiQ+PbQkm3G2DBQ8MI9SySReJKIiOT
- hJnaf2Jziz9oaLWY3GI6ECnMxgzv/RzRplAux3jvu5riLwjoaiR0R6z0oTY19RtzanSm
- GhjZe5JfZZqP2xUY9rlO+cx/uPjTIRuHgBApnja7XdgyKo27AqEEnnMyLQP34e/l5ngq
- p4PTvRy3vuX9eaWNadXOTJqSUBcBCV3poasgV6atS6MRPQXieJMXxDh7auI1OMKiWqaI
- YDUg==
-X-Gm-Message-State: AOJu0YxEVmNg/XxuWcPRdRlIZSVZa7PkqdcopwdBF43uTcXjpeSCm2om
- 0jKFrnksr1IMRq2wXdfoMFRtRUEfUtnNBfl4NYyoCMdpCfiHyRcqYjF9LhtvDEAmBquXOknIykT
- wP0bbeZuAn+Blyw9AxbvbO49rU3OXGY+Rn5pEuFY=
-X-Gm-Gg: ASbGnct+Mghk7GvXL859xWwbzsQIsGmNmyT9BIV0UxPuR3atSV0I31PDkv2PEP/ZNgu
- nBDBtHwK7KlzjEV/66tHxlBGB00Rv6paOv8glDG7uwwAP50sIyeYQ5HsxJ5R4JK3rwZi1XOAIU0
- 2OaZavS9dHCFkoibK3gQYtaR5HIDe2wIcod1ThuqJ5BL2Q/7NkvoAShfCK+8Bit1CR9+akR7rZF
- P1PcfpmiemLPggTVok04xMD/7f6Xo/LZyPg
-X-Google-Smtp-Source: AGHT+IFzjIgskQDGn2n6GqGDS3BbLQAc1pF4wFIAgO7jjxvR7dZi7lX3Ie2AA4X2V4QAfhmIXsabTkh0a4gIfJgIeUY=
-X-Received: by 2002:a17:907:c26:b0:b04:83af:b4ba with SMTP id
- a640c23a62f3a-b34be1065cdmr1096616966b.52.1758983260969; Sat, 27 Sep 2025
- 07:27:40 -0700 (PDT)
+ d=1e100.net; s=20230601; t=1759001355; x=1759606155;
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=00xW/wJaOZyp0dBiXCf39UlLtMnBs7y7UpueYQNw4CM=;
+ b=VkAXoshpFJyXcKvXDL6+rvCW9oR9QqSaOirV+d3bHyUHk44isyNyw6Na92y/zltzrD
+ w0URcnXC6U+Twq36vZw9GY0ClB3CTZu79Bl77fnfrjeMl4mCrjr28fU01vftTi1n/Fqs
+ nSLxpPM5XaU49a1kGnV19qMXT2XtH2w5UTBIN0Mjbf4Fabde22AsSerSPOWpxrVbDs18
+ I7irIFeQVlt+sTSPvIDZAk7D6wtFDjvMH5srVEnFvwMM7sIYDXMN6MgaQ+Qazf8qpDNS
+ xm/y8ywcf3qsASBC/3M34DKZFtlCjkRJ/gNutwsI4Qi3eshxTyG4vDYwNlMLfGoo4dpw
+ y7qQ==
+X-Gm-Message-State: AOJu0Yyjbpn7Yk1h90nZsr5D9sH1DDHF7o0k7tLR1LtQfiHZZ2SLomhB
+ xqcbL2LZjXOfSDs+oPssYAS4/CnhwOq8sUtB/WQNVUq0HN0RtOHZaz9O2qdKbyZRW1xFZo/p1M1
+ Lg0TfXWm2UbHEaWpmwCYII4OzbrbrzUFL8t1ySIo=
+X-Gm-Gg: ASbGnctFiKHfTA6jqM9nlzxzgWms+d3HVKGEDXr34iFkcGVhF7xfsusW0JHAfH1zoLq
+ Euk4wJbcnQ4sY/i6+vWPiRyafG9Tjdz+XnfCjSBJ+hDm8A1MPoFZsMmsIl0luinxVYVbbI4YJ6j
+ eI5VzW2i0PKlNnBZ6T0/gYmWIoOq+H6431z4UAAi9uRwib9LpGo1FKwI3uwqzyTsXZVWiNyaw6k
+ V+B4TN2Lf0OHWAoKQ==
+X-Google-Smtp-Source: AGHT+IEMBbu0lKRMtwqb8Zw0CrOK694fAPW8hPZhoEHbA0hZ/BO4VJiDKrkyFULZVqeZ8EGFEFf+tbV8NB7MrDuvbBI=
+X-Received: by 2002:a17:906:f58a:b0:b04:8062:53f7 with SMTP id
+ a640c23a62f3a-b34bc9720ccmr1243744366b.62.1759001354605; Sat, 27 Sep 2025
+ 12:29:14 -0700 (PDT)
 MIME-Version: 1.0
-References: <199836120a6.b1d3450915249.7581598761505860708@zohomail.com>
-In-Reply-To: <199836120a6.b1d3450915249.7581598761505860708@zohomail.com>
+References: <20250926230448.572629-1-lsandova@redhat.com>
+In-Reply-To: <20250926230448.572629-1-lsandova@redhat.com>
 From: Andrew Hamilton <adhamilt@gmail.com>
-Date: Sat, 27 Sep 2025 09:27:29 -0500
-X-Gm-Features: AS18NWBKGqCArqwwHL4IeFWVETCAYkiF7GP4TGmyjTvs3OSM5ASXln-_v83pS5k
-Message-ID: <CA+04=DanA8CLdcOLduyswY3G1BfGuJAbQtkTdOnotq6AueQwww@mail.gmail.com>
-Subject: Re: Bug: "insmod all_video" should be equivalent to "insmod efi_gop"
- on UEFI
+Date: Sat, 27 Sep 2025 14:29:03 -0500
+X-Gm-Features: AS18NWAiYrY3lyJ_lrl5stMSYhQokFSPSNZQqM9Edp1ku2XmBMNas8VLAA2G3OE
+Message-ID: <CA+04=DaX=55u8zu0uqvTNf5vBm+LJXMojvfYDAJ+09_+GOssfg@mail.gmail.com>
+Subject: Re: [PATCH] memtools: add lsmemregions command
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: bug-grub <bug-grub@gnu.org>, debian-kernel <debian-kernel@lists.debian.org>,
- Askar Safin <safinaskar@zohomail.com>, Ben Hutchings <benh@debian.org>,
- bluca <bluca@debian.org>, Cyril Brulebois <kibi@debian.org>
+Cc: Leo Sandoval <lsandova@redhat.com>
 Received-SPF: pass client-ip=2a00:1450:4864:20::629;
  envelope-from=adhamilt@gmail.com; helo=mail-ej1-x629.google.com
 X-Spam_score_int: -20
@@ -77,8 +75,8 @@ X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -92,304 +90,109 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============7594583855765261182=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============7594583855765261182==
-Content-Type: multipart/alternative; boundary="0000000000006fa1b3063fc93421"
-
---0000000000006fa1b3063fc93421
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Hello,
-
-
-
-On Fri, Sep 26, 2025 at 12:33=E2=80=AFAM Askar Safin via Grub-devel <
-grub-devel@gnu.org> wrote:
->
-> Hi, GRUB people.
->
-> (debian-kernel is in "To" for reasons explained below.)
->
-> Currently GRUB has a bug: on UEFI "insmod all_video" seems to enable
-wrong video driver and/or
-> multiple video drivers at once instead of enabling "efi_gop" and nothing
-else.
->
-> This causes video artifacts when we run GRUB inside of Qemu and chainload
-EFI shell.
-> EFI shell becomes unusable.
->
-> Also this sometimes affects Linux kernel: makes it unusable in early boot
-stages (more details below).
->
-> This problem is urgent for reasons explained below.
->
-> See full bug report, including full reproduction steps, here:
-https://gitlab.com/qemu-project/qemu/-/issues/2562 .
-> In this report Qemu people gave detailed answers why this bug happens.
-
-Thank you for the detailed reproduction steps / script in the Qemu report,
-that was very helpful to understand and recreate it.
-
-
->
-> Qemu people rejected my report. They said the problem is in GRUB and/or
-its configuration.
->
-> I reported this to GRUB: https://savannah.gnu.org/bugs/index.php?66200 ,
-> but I got no answer for a year.
-> Does anybody read bug tracker at all?
-
-I personally do check it and try to fix all the ones I have the time to and
-that align to the project priorities, in my personal time.. I think some of
-the people on the mailing list have been swamped with other priorities for
-the project.
-
-
->
-> So, I kindly ask GRUB people to make "insmod all_video" equivalent
-> to "insmod efi_gop" in UEFI mode. I. e. in UEFI mode no drivers should be
-> enabled except for efi_gop. (The same applies to use case, when we
-> build GRUB image using "grub-mkimage ... all_video".)
->
-> It is possible to workaround at configuration side, i. e. not to invoke
-> "insmod all_video" in grub.cfg in UEFI mode and not to pass "all_video"
-> to "grub-mkimage -O x86_64-efi ...".
->
-> I tested that this workaround indeed works.
->
-> But I still believe that this problem should be fixed at core GRUB side,
-i. e.
-> I think that calling "insmod all_video" should not cause problems on its
-own.
->
-> It seems that "insmod all_video" enables "video_bochs", which causes the
-problem.
-> (I tested that "insmod video_bochs; insmod efi_gop" is buggy and just
-"insmod efi_gop"
-> works. Bochs is output used by Qemu by default.)
->
-> So I ask GRUB devs: do you agree that this should be fixed in GRUB itself=
-?
-
-I wonder, is there any valid use case for the bochs driver to be built in
-efi configuration? I assume efi must provide that gop interface?
-
- That seems like a possibly simple fix=E2=80=A6 to remove bochs for efi so =
-it isn=E2=80=99t
-loaded by all video.
-
->
-> If not, then I will submit instead PR to Debian to fix the bug at
-configuration side.
-> (Debian is distro I use.)
->
-> Also: if I run current Debian sid inside of Qemu, then this bug affects
-not only EFI shell,
-> but also Linux kernel. When GRUB transitions to Linux, image is damaged
-at first
-> (i. e. Linux is unusable), but then image becomes normal when Linux
-switches to
-> native driver. This problem can be fixed by replacing "all_video" with
-"efi_gop", too.
->
-> Now let me explain why this is urgent. Debian tries to enable
-CONFIG_DRM_SIMPLEDRM=3Dy
-> for its kernels:
-https://salsa.debian.org/kernel-team/linux/-/merge_requests/1453 .
-> Unfortunately, Ben Hutchings (CC'd) says that Linux output is broken:
->
-https://salsa.debian.org/kernel-team/linux/-/merge_requests/1453#note_60533=
-4
-.
-> Assuming that he sees this in Qemu (in UEFI mode), this seems to be
-exactly that bug I'm speaking about.
->
-> So, this problem prevents Debian from enabling CONFIG_DRM_SIMPLEDRM=3Dy
-> (it is already enabled by Fedora).
->
-> Finally, here is patch: https://paste.debian.net/1398161/ ,
-> which fixes this bug at configuration side for Debian's GRUB.
-> It is not designed to be applied right now, I send it just to
-> allow Debian people to proceed right now without waiting
-> for GRUB people first.
->
-> --
-> Askar Safin
-> https://types.pl/@safinaskar
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
-Please let me know your thoughts.
-
-Thanks,
-Andrew
-
---0000000000006fa1b3063fc93421
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div>Hello,</div><div><br>
-<br>
-<br>
-On Fri, Sep 26, 2025 at 12:33=E2=80=AFAM Askar Safin via Grub-devel &lt;<a =
-href=3D"mailto:grub-devel@gnu.org" target=3D"_blank">grub-devel@gnu.org</a>=
-&gt; wrote:<br>
-&gt;<br>
-&gt; Hi, GRUB people.<br>
-&gt;<br>
-&gt; (debian-kernel is in &quot;To&quot; for reasons explained below.)<br>
-&gt;<br>
-&gt; Currently GRUB has a bug: on UEFI &quot;insmod all_video&quot; seems t=
-o enable wrong video driver and/or<br>
-&gt; multiple video drivers at once instead of enabling &quot;efi_gop&quot;=
- and nothing else.<br>
-&gt;<br>
-&gt; This causes video artifacts when we run GRUB inside of Qemu and chainl=
-oad EFI shell.<br>
-&gt; EFI shell becomes unusable.<br>
-&gt;<br>
-&gt; Also this sometimes affects Linux kernel: makes it unusable in early b=
-oot stages (more details below).<br>
-&gt;<br>
-&gt; This problem is urgent for reasons explained below.<br>
-&gt;<br>
-&gt; See full bug report, including full reproduction steps, here: <a href=
-=3D"https://gitlab.com/qemu-project/qemu/-/issues/2562" rel=3D"noreferrer" =
-target=3D"_blank">https://gitlab.com/qemu-project/qemu/-/issues/2562</a> .<=
-br>
-&gt; In this report Qemu people gave detailed answers why this bug happens.=
-<br>
-<br></div><div>
-Thank you for the detailed reproduction steps / script in the Qemu report, =
-that was very helpful to understand and recreate it.</div><div><br>
-<br>
-&gt;<br>
-&gt; Qemu people rejected my report. They said the problem is in GRUB and/o=
-r its configuration.<br>
-&gt;<br>
-&gt; I reported this to GRUB: <a href=3D"https://savannah.gnu.org/bugs/inde=
-x.php?66200" rel=3D"noreferrer" target=3D"_blank">https://savannah.gnu.org/=
-bugs/index.php?66200</a> ,<br>
-&gt; but I got no answer for a year.<br>
-&gt; Does anybody read bug tracker at all?<br>
-<br></div><div dir=3D"auto">
-I personally do check it and try to fix all the ones I have the time to and=
- that align to the project priorities, in my personal time.. I think some o=
-f the people on the mailing list have been swamped with other priorities fo=
-r the project.</div><div dir=3D"auto"><br>
-<br>
-&gt;<br>
-&gt; So, I kindly ask GRUB people to make &quot;insmod all_video&quot; equi=
-valent<br>
-&gt; to &quot;insmod efi_gop&quot; in UEFI mode. I. e. in UEFI mode no driv=
-ers should be<br>
-&gt; enabled except for efi_gop. (The same applies to use case, when we<br>
-&gt; build GRUB image using &quot;grub-mkimage ... all_video&quot;.)<br>
-&gt;<br>
-&gt; It is possible to workaround at configuration side, i. e. not to invok=
-e<br>
-&gt; &quot;insmod all_video&quot; in grub.cfg in UEFI mode and not to pass =
-&quot;all_video&quot;<br>
-&gt; to &quot;grub-mkimage -O x86_64-efi ...&quot;.<br>
-&gt;<br>
-&gt; I tested that this workaround indeed works.<br>
-&gt;<br>
-&gt; But I still believe that this problem should be fixed at core GRUB sid=
-e, i. e.<br>
-&gt; I think that calling &quot;insmod all_video&quot; should not cause pro=
-blems on its own.<br>
-&gt;<br>
-&gt; It seems that &quot;insmod all_video&quot; enables &quot;video_bochs&q=
-uot;, which causes the problem.<br>
-&gt; (I tested that &quot;insmod video_bochs; insmod efi_gop&quot; is buggy=
- and just &quot;insmod efi_gop&quot;<br>
-&gt; works. Bochs is output used by Qemu by default.)<br>
-&gt;<br>
-&gt; So I ask GRUB devs: do you agree that this should be fixed in GRUB its=
-elf?<br></div><div dir=3D"auto"><br></div><div dir=3D"auto">I wonder, is th=
-ere any valid use case for the bochs driver to be built in efi configuratio=
-n? I assume efi must provide that gop interface?</div><div dir=3D"auto"><br=
-></div><div dir=3D"auto">=C2=A0That seems like a possibly simple fix=E2=80=
-=A6 to remove bochs for efi so it isn=E2=80=99t loaded by all video.<br></d=
-iv><div>
-<br>
-&gt;<br>
-&gt; If not, then I will submit instead PR to Debian to fix the bug at conf=
-iguration side.<br>
-&gt; (Debian is distro I use.)<br>
-&gt;<br>
-&gt; Also: if I run current Debian sid inside of Qemu, then this bug affect=
-s not only EFI shell,<br>
-&gt; but also Linux kernel. When GRUB transitions to Linux, image is damage=
-d at first<br>
-&gt; (i. e. Linux is unusable), but then image becomes normal when Linux sw=
-itches to<br>
-&gt; native driver. This problem can be fixed by replacing &quot;all_video&=
-quot; with &quot;efi_gop&quot;, too.<br>
-&gt;<br>
-&gt; Now let me explain why this is urgent. Debian tries to enable CONFIG_D=
-RM_SIMPLEDRM=3Dy<br>
-&gt; for its kernels: <a href=3D"https://salsa.debian.org/kernel-team/linux=
-/-/merge_requests/1453" rel=3D"noreferrer" target=3D"_blank">https://salsa.=
-debian.org/kernel-team/linux/-/merge_requests/1453</a> .<br>
-&gt; Unfortunately, Ben Hutchings (CC&#39;d) says that Linux output is brok=
-en:<br>
-&gt; <a href=3D"https://salsa.debian.org/kernel-team/linux/-/merge_requests=
-/1453#note_605334" rel=3D"noreferrer" target=3D"_blank">https://salsa.debia=
-n.org/kernel-team/linux/-/merge_requests/1453#note_605334</a> .<br>
-&gt; Assuming that he sees this in Qemu (in UEFI mode), this seems to be ex=
-actly that bug I&#39;m speaking about.<br>
-&gt;<br>
-&gt; So, this problem prevents Debian from enabling CONFIG_DRM_SIMPLEDRM=3D=
-y<br>
-&gt; (it is already enabled by Fedora).<br>
-&gt;<br>
-&gt; Finally, here is patch: <a href=3D"https://paste.debian.net/1398161/" =
-rel=3D"noreferrer" target=3D"_blank">https://paste.debian.net/1398161/</a> =
-,<br>
-&gt; which fixes this bug at configuration side for Debian&#39;s GRUB.<br>
-&gt; It is not designed to be applied right now, I send it just to<br>
-&gt; allow Debian people to proceed right now without waiting<br>
-&gt; for GRUB people first.<br>
-&gt;<br>
-&gt; --<br>
-&gt; Askar Safin<br>
-&gt; <a href=3D"https://types.pl/@safinaskar" rel=3D"noreferrer" target=3D"=
-_blank">https://types.pl/@safinaskar</a><br>
-&gt;<br>
-&gt;<br>
-&gt; _______________________________________________<br>
-&gt; Grub-devel mailing list<br>
-&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu=
-.org</a><br>
-&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"n=
-oreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-de=
-vel</a><br>
-</div><div dir=3D"auto"><br></div><div dir=3D"auto">Please let me know your=
- thoughts.</div><div dir=3D"auto"><br></div><div dir=3D"auto">Thanks,</div>=
-<div dir=3D"auto">Andrew</div>
-
---0000000000006fa1b3063fc93421--
-
-
---===============7594583855765261182==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============7594583855765261182==--
-
+T24gRnJpLCBTZXAgMjYsIDIwMjUgYXQgNjowN+KAr1BNIExlbyBTYW5kb3ZhbCB2aWEgR3J1Yi1k
+ZXZlbAo8Z3J1Yi1kZXZlbEBnbnUub3JnPiB3cm90ZToKPgo+IFByaW50cyBtZW1vcnkgcmVnaW9u
+cyBnZW5lcmFsIGluZm9ybWF0aW9uIGluY2x1ZGluZyBzaXplLCBudW1iZXIgb2YKPiBibG9ja3Ms
+IHRvdGFsIGZyZWUgYW5kIHRvdGFsIGFsbG9jYXRlZCBtZW1vcnkgcGVyIHJlZ2lvbi4gVGhlIHJl
+YXNvbgo+IGJlaGluZCBpcyB0byBoYXZlIGEgdG9vbCB0aGF0IHNob3dzIGdlbmVyYWwgaW5mb3Jt
+YXRpb24gYWJvdXQgcmVnaW9ucwo+IGFuZCBob3cgZnJhZ21lbnRlZCB0aGUgbWVtb3J5IGlzIGF0
+IHNvbWUgcGFydGljdWxhciB0aW1lLgo+Cj4gQmVsb3cgaXMgYW4gZXhhbXBsZSBzaG93aW5nIGhv
+dyB0aGlzIHRvb2wgYmVmb3JlIGFuZCBhZnRlciBtZW1vcnkKPiBzdHJlc3MuCj4KPiAgICAgZ3J1
+Yj4gbHNtZW1yZWdpb25zCj4KPiAgICAgUmVnaW9uIDB4NzhmNmUwMDAgKHNpemUgMzM1NTQzNjgg
+YmxvY2tzIDEwNDg1NzQgZnJlZSAyNzMyNTQ3MiBhbGxvYyA2MjMyNzY4KQo+Cj4gICAgID4gc3Ry
+ZXNzX2JpZ19hbGxvY2F0aW9ucwo+ICAgICAuLi4KPgo+ICAgICBncnViPiBsc21lbXJlZ2lvbnMK
+Pgo+ICAgICBSZWdpb24gMHg3YWY4ZTAwMCAoc2l6ZSA0MDMyIGJsb2NrcyAxMjYgZnJlZSAyNzIw
+IGFsbG9jIDEzMTIpCj4gICAgIFJlZ2lvbiAweDgwYzAwMCAoc2l6ZSA4MTg1NiBibG9ja3MgMjU1
+OCBmcmVlIDgxODU2IGFsbG9jIDApCj4gICAgIFJlZ2lvbiAweDdkMTY1MDAwIChzaXplIDE2Nzg3
+MiBibG9ja3MgNTI0NiBmcmVlIDE2Nzg3MiBhbGxvYyAwKQo+ICAgICBSZWdpb24gMHg3ZDBiZjAw
+MCAoc2l6ZSA2NTUyOTYgYmxvY2tzIDIwNDc4IGZyZWUgNjU1Mjk2IGFsbG9jIDApCj4gICAgIFJl
+Z2lvbiAweDdlZTAwMDAwIChzaXplIDEzMzExMzYgYmxvY2tzIDQxNTk4IGZyZWUgMTMzMTEzNiBh
+bGxvYyAwKQo+ICAgICBSZWdpb24gMHgxMDAwMDAgKHNpemUgNzM4NTAyNCBibG9ja3MgMjMwNzgy
+IGZyZWUgNzM4NTAyNCBhbGxvYyAwKQo+ICAgICBSZWdpb24gMHg3YWY5NTAwMCAoc2l6ZSAyNTM4
+Mjg0OCBibG9ja3MgNzkzMjE0IGZyZWUgMjUzODI4NDggYWxsb2MgMCkKPiAgICAgUmVnaW9uIDB4
+MTc4MDAwMCAoc2l6ZSAyMDM4MzU3OTUyIGJsb2NrcyA2MzY5ODY4NiBmcmVlIDIwNzc1MTc1MzYg
+YWxsb2MgNTQ0NTU2OCkKPgo+IFNpZ25lZC1vZmYtYnk6IExlbyBTYW5kb3ZhbCA8bHNhbmRvdmFA
+cmVkaGF0LmNvbT4KPiAtLS0KPiAgZ3J1Yi1jb3JlL2NvbW1hbmRzL21lbXRvb2xzLmMgfCAxNyAr
+KysrKysrKysrKysrKystCj4gIGdydWItY29yZS9rZXJuL21tLmMgICAgICAgICAgIHwgMzcgKysr
+KysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysKPiAgaW5jbHVkZS9ncnViL21tLmggICAg
+ICAgICAgICAgfCAgMSArCj4gIDMgZmlsZXMgY2hhbmdlZCwgNTQgaW5zZXJ0aW9ucygrKSwgMSBk
+ZWxldGlvbigtKQo+Cj4gZGlmZiAtLWdpdCBhL2dydWItY29yZS9jb21tYW5kcy9tZW10b29scy5j
+IGIvZ3J1Yi1jb3JlL2NvbW1hbmRzL21lbXRvb2xzLmMKPiBpbmRleCBhZTBhOWJlYzM1Li4wODI5
+OTQ5ZGJjIDEwMDY0NAo+IC0tLSBhL2dydWItY29yZS9jb21tYW5kcy9tZW10b29scy5jCj4gKysr
+IGIvZ3J1Yi1jb3JlL2NvbW1hbmRzL21lbXRvb2xzLmMKPiBAQCAtNTMsNiArNTMsMTggQEAgZ3J1
+Yl9jbWRfbHNmcmVlbWVtIChncnViX2NvbW1hbmRfdCBjbWQgX19hdHRyaWJ1dGVfXyAoKHVudXNl
+ZCkpLAo+ICAgIHJldHVybiAwOwo+ICB9Cj4KPiArc3RhdGljIGdydWJfZXJyX3QKPiArZ3J1Yl9j
+bWRfbHNtZW1yZWdpb25zIChncnViX2NvbW1hbmRfdCBjbWQgX19hdHRyaWJ1dGVfXyAoKHVudXNl
+ZCkpLAo+ICsgICAgICAgICAgICAgICAgaW50IGFyZ2MgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkp
+LAo+ICsgICAgICAgICAgICAgICAgY2hhciAqKmFyZ3MgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkp
+KQo+ICsKPiArewo+ICsjaWZuZGVmIEdSVUJfTUFDSElORV9FTVUKPiArICBncnViX21tX2R1bXBf
+cmVnaW9ucyAoKTsKPiArI2VuZGlmCj4gKwo+ICsgIHJldHVybiAwOwo+ICt9Cj4KPiAgc3RhdGlj
+IGdydWJfZXJyX3QKPiAgZ3J1Yl9jbWRfc3RyZXNzX2JpZ19hbGxvY3MgKGdydWJfY29tbWFuZF90
+IGNtZCBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSksCj4gQEAgLTEzMiw3ICsxNDQsNyBAQCBncnVi
+X2NtZF9zdHJlc3NfYmlnX2FsbG9jcyAoZ3J1Yl9jb21tYW5kX3QgY21kIF9fYXR0cmlidXRlX18g
+KCh1bnVzZWQpKSwKPiAgICByZXR1cm4gR1JVQl9FUlJfTk9ORTsKPiAgfQo+Cj4gLXN0YXRpYyBn
+cnViX2NvbW1hbmRfdCBjbWRfbHNtZW0sIGNtZF9sc2ZyZWVtZW0sIGNtZF9zYmE7Cj4gK3N0YXRp
+YyBncnViX2NvbW1hbmRfdCBjbWRfbHNtZW0sIGNtZF9sc2ZyZWVtZW0sIGNtZF9sc21lbXJlZ2lv
+bnMsIGNtZF9zYmE7Cj4KPiAgR1JVQl9NT0RfSU5JVCAobWVtdG9vbHMpCj4gIHsKPiBAQCAtMTQw
+LDYgKzE1Miw4IEBAIEdSVUJfTU9EX0lOSVQgKG1lbXRvb2xzKQo+ICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAwLCBOXygiTGlzdCBmcmVlIGFuZCBhbGxvY2F0ZWQgbWVtb3J5
+IGJsb2Nrcy4iKSk7Cj4gICAgY21kX2xzZnJlZW1lbSA9IGdydWJfcmVnaXN0ZXJfY29tbWFuZCAo
+ImxzZnJlZW1lbSIsIGdydWJfY21kX2xzZnJlZW1lbSwKPiAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgIDAsIE5fKCJMaXN0IGZyZWUgbWVtb3J5IGJsb2Nrcy4iKSk7Cj4g
+KyAgY21kX2xzbWVtcmVnaW9ucyA9IGdydWJfcmVnaXN0ZXJfY29tbWFuZCAoImxzbWVtcmVnaW9u
+cyIsIGdydWJfY21kX2xzbWVtcmVnaW9ucywKPiArICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgIDAsIE5fKCJMaXN0IG1lbW9yeSByZWdpb25zLiIpKTsKPiAgICBjbWRfc2Jh
+ID0gZ3J1Yl9yZWdpc3Rlcl9jb21tYW5kICgic3RyZXNzX2JpZ19hbGxvY3MiLCBncnViX2NtZF9z
+dHJlc3NfYmlnX2FsbG9jcywKPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDAs
+IE5fKCJTdHJlc3MgdGVzdCBsYXJnZSBhbGxvY2F0aW9ucy4iKSk7Cj4gIH0KPiBAQCAtMTQ4LDUg
+KzE2Miw2IEBAIEdSVUJfTU9EX0ZJTkkgKG1lbXRvb2xzKQo+ICB7Cj4gICAgZ3J1Yl91bnJlZ2lz
+dGVyX2NvbW1hbmQgKGNtZF9sc21lbSk7Cj4gICAgZ3J1Yl91bnJlZ2lzdGVyX2NvbW1hbmQgKGNt
+ZF9sc2ZyZWVtZW0pOwo+ICsgIGdydWJfdW5yZWdpc3Rlcl9jb21tYW5kIChjbWRfbHNtZW1yZWdp
+b25zKTsKPiAgICBncnViX3VucmVnaXN0ZXJfY29tbWFuZCAoY21kX3NiYSk7Cj4gIH0KPiBkaWZm
+IC0tZ2l0IGEvZ3J1Yi1jb3JlL2tlcm4vbW0uYyBiL2dydWItY29yZS9rZXJuL21tLmMKPiBpbmRl
+eCAwMjdhMjVjZDFmLi44MTEyYWY1YTY5IDEwMDY0NAo+IC0tLSBhL2dydWItY29yZS9rZXJuL21t
+LmMKPiArKysgYi9ncnViLWNvcmUva2Vybi9tbS5jCj4gQEAgLTc4Niw2ICs3ODYsNDMgQEAgZ3J1
+Yl9tbV9kdW1wICh1bnNpZ25lZCBsaW5lbm8pCj4gICAgZ3J1Yl9wcmludGYgKCJcbiIpOwo+ICB9
+Cj4KPiArdm9pZAo+ICtncnViX21tX2R1bXBfcmVnaW9ucyAodm9pZCkKPiArewo+ICsgIGdydWJf
+bW1fcmVnaW9uX3QgcjsKPiArICBncnViX21tX2hlYWRlcl90IHA7Cj4gKyAgZ3J1Yl9zaXplX3Qg
+bnVtX2Jsb2Nrcywgc3VtX2ZyZWUsIHN1bV9hbGxvYzsKPiArCj4gKyAgZm9yIChyID0gZ3J1Yl9t
+bV9iYXNlOyByOyByID0gci0+bmV4dCkKPiArICAgIHsKPiArICAgICAgbnVtX2Jsb2NrcyA9IDA7
+Cj4gKyAgICAgIHN1bV9mcmVlID0gMDsKPiArICAgICAgc3VtX2FsbG9jID0gMDsKPiArCj4gKyAg
+ICAgIGZvciAocCA9IChncnViX21tX2hlYWRlcl90KSBBTElHTl9VUCAoKGdydWJfYWRkcl90KSAo
+ciArIDEpLAo+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgR1JV
+Ql9NTV9BTElHTik7Cj4gKyAgICAgICAgICAoZ3J1Yl9hZGRyX3QpIHAgPCAoZ3J1Yl9hZGRyX3Qp
+IChyKzEpICsgci0+c2l6ZTsKPiArICAgICAgICAgIHArKywgbnVtX2Jsb2NrcysrKQo+ICsgICAg
+ICAgewo+ICsgICAgICAgICBzd2l0Y2ggKHAtPm1hZ2ljKQo+ICsgICAgICAgICAgIHsKPiArICAg
+ICAgICAgICBjYXNlIEdSVUJfTU1fRlJFRV9NQUdJQzoKPiArICAgICAgICAgICAgIHN1bV9mcmVl
+ICs9IHAtPnNpemU7Cj4gKyAgICAgICAgICAgICBicmVhazsKPiArICAgICAgICAgICBjYXNlIEdS
+VUJfTU1fQUxMT0NfTUFHSUM6Cj4gKyAgICAgICAgICAgICBzdW1fYWxsb2MgKz0gcC0+c2l6ZTsK
+PiArICAgICAgICAgICAgIGJyZWFrOwo+ICsgICAgICAgICAgIH0KPiArICAgICAgIH0KPiArCj4g
+KyAgICAgIGdydWJfcHJpbnRmICgiUmVnaW9uICVwIChzaXplICUiIFBSSXVHUlVCX1NJWkUgIiBi
+bG9ja3MgJSIgUFJJdUdSVUJfU0laRSAiIGZyZWUgJSIgUFJJdUdSVUJfU0laRSAiIGFsbG9jICUi
+IFBSSXVHUlVCX1NJWkUgIilcblxuIiwKPiArICAgICAgICAgICAgICAgICAgciwgci0+c2l6ZSwg
+bnVtX2Jsb2Nrcywgc3VtX2ZyZWUgPDwgR1JVQl9NTV9BTElHTl9MT0cyLCBzdW1fYWxsb2MgPDwg
+R1JVQl9NTV9BTElHTl9MT0cyKTsKPiArCj4gKyAgICB9Cj4gKwo+ICsgIGdydWJfcHJpbnRmICgi
+XG4iKTsKPiArfQo+ICsKPiAgdm9pZCAqCj4gIGdydWJfZGVidWdfY2FsbG9jIChjb25zdCBjaGFy
+ICpmaWxlLCBpbnQgbGluZSwgZ3J1Yl9zaXplX3Qgbm1lbWIsIGdydWJfc2l6ZV90IHNpemUpCj4g
+IHsKPiBkaWZmIC0tZ2l0IGEvaW5jbHVkZS9ncnViL21tLmggYi9pbmNsdWRlL2dydWIvbW0uaAo+
+IGluZGV4IDUxZWMwYjhmOWIuLjA2OTU2NDg0YzYgMTAwNjQ0Cj4gLS0tIGEvaW5jbHVkZS9ncnVi
+L21tLmgKPiArKysgYi9pbmNsdWRlL2dydWIvbW0uaAo+IEBAIC0xMDAsNiArMTAwLDcgQEAgZXh0
+ZXJuIGludCBFWFBPUlRfVkFSKGdydWJfbW1fZGVidWcpOwo+Cj4gIHZvaWQgRVhQT1JUX0ZVTkMo
+Z3J1Yl9tbV9kdW1wX2ZyZWUpICh2b2lkKTsKPiAgdm9pZCBFWFBPUlRfRlVOQyhncnViX21tX2R1
+bXApICh1bnNpZ25lZCBsaW5lbm8pOwo+ICt2b2lkIEVYUE9SVF9GVU5DKGdydWJfbW1fZHVtcF9y
+ZWdpb25zKSAodm9pZCk7Cj4KPiAgI2RlZmluZSBncnViX2NhbGxvYyhubWVtYiwgc2l6ZSkgICAg
+ICAgXAo+ICAgIGdydWJfZGVidWdfY2FsbG9jIChHUlVCX0ZJTEUsIF9fTElORV9fLCBubWVtYiwg
+c2l6ZSkKPiAtLQo+IDIuNTAuMQo+Cj4KPiBfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fXwo+IEdydWItZGV2ZWwgbWFpbGluZyBsaXN0Cj4gR3J1Yi1kZXZlbEBn
+bnUub3JnCj4gaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZl
+bAoKTG9va3MgZ29vZCB0byBtZSwgaWYgdGhpcyBwYXRjaCBnZXRzIGFjY2VwdGVkIEkgY2FuIG1h
+a2UgYSBxdWljawp1cGRhdGUgdG8gYWRkIHNvbWUgZG9jdW1lbnRhdGlvbiBmb3IgdGhlIGNvbW1h
+bmQgaW4gdGhlIHVzZXIgbWFudWFsLgoKUmV2aWV3ZWQtYnk6IEFuZHJldyBIYW1pbHRvbiA8YWRo
+YW1pbHRAZ21haWwuY29tPgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBz
+Oi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
