@@ -4,65 +4,85 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id BD2A4CAC5B0
-	for <grub-devel@archiver.kernel.org>; Sat, 27 Sep 2025 22:32:06 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 5E38BCAC5B5
+	for <grub-devel@archiver.kernel.org>; Sun, 28 Sep 2025 14:31:24 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1v2dRZ-00048A-6U; Sat, 27 Sep 2025 18:31:05 -0400
+	id 1v2sQ6-0003tt-AP; Sun, 28 Sep 2025 10:30:35 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <safinaskar@zohomail.com>)
- id 1v2dR2-00047l-OZ; Sat, 27 Sep 2025 18:30:34 -0400
-Received: from sender4-pp-o94.zoho.com ([136.143.188.94])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <safinaskar@zohomail.com>)
- id 1v2dQl-0002EZ-W6; Sat, 27 Sep 2025 18:30:29 -0400
-ARC-Seal: i=1; a=rsa-sha256; t=1759012194; cv=none; 
- d=zohomail.com; s=zohoarc; 
- b=mrcKAQLxpiQNO8+eoIDzvjlz6Xns2dCthJ98coz3Ng3kMqsCynXHsDIXE97DyoX9JXOH3ZpI3+fx6LSqpfXYkmeUhA5pnby5up9w1ohTjzIbTSzCiI3QJiqbUnPOGxiHaBgQDA10SMdCNrewvqgZ2fH42b/EHf4WHlTrxs2Xbpw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1759012194;
- h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:References:Subject:Subject:To:To:Message-Id:Reply-To;
- bh=k/CcF9JEEzU4igUjyJQeuCHyVYk8O+tqhL2Yj6QyXlg=; 
- b=Hczc9GNR87TWrOkk64zD2bV4f+KxrQadKwrKeKQjceqs/oI54StOp5MuIGRkx0L4llFzXFlE9g2IsCjh3Da7S3Zr/Nlxy7lE1lKd9HHHrKcFU28nOVL56PeX5xCQwU3zwwF2W1NnSQjBRI/5yhBsvh0vZmtvPMylULpl9eiC1MI=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
- dkim=pass  header.i=zohomail.com;
- spf=pass  smtp.mailfrom=safinaskar@zohomail.com;
- dmarc=pass header.from=<safinaskar@zohomail.com>
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1759012194; 
- s=zm2022; d=zohomail.com; i=safinaskar@zohomail.com;
- h=Date:Date:From:From:To:To:Cc:Cc:Message-ID:In-Reply-To:References:Subject:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID:Message-Id:Reply-To;
- bh=k/CcF9JEEzU4igUjyJQeuCHyVYk8O+tqhL2Yj6QyXlg=;
- b=cbhMgvS1b/HIm40TU8AX/YDrGbukoPJHupKtKTn5Iixavm6QmNBb8jNe6wG3NqhT
- 0PPVK3qPmfOCdOtSUM8b2jSklrL7HYhgdC/SoA8KJwmYcSiQ8GxfTxe/3sg9o4T9JDO
- 678cu9smZ0dtOi96UVJlsSbp4Dm8Ye5/mxqnItTY=
-Received: from mail.zoho.com by mx.zohomail.com
- with SMTP id 1759012193415275.74692606696374;
- Sat, 27 Sep 2025 15:29:53 -0700 (PDT)
-Received: from  [212.73.77.104] by mail.zoho.com
- with HTTP;Sat, 27 Sep 2025 15:29:53 -0700 (PDT)
-Date: Sun, 28 Sep 2025 02:29:53 +0400
-To: "The development of GNU GRUB" <grub-devel@gnu.org>
-Message-ID: <1998d4c0471.10b3d5d0613483.8988218641525807302@zohomail.com>
-In-Reply-To: <CA+04=DanA8CLdcOLduyswY3G1BfGuJAbQtkTdOnotq6AueQwww@mail.gmail.com>
-References: <199836120a6.b1d3450915249.7581598761505860708@zohomail.com>
- <CA+04=DanA8CLdcOLduyswY3G1BfGuJAbQtkTdOnotq6AueQwww@mail.gmail.com>
-Subject: Re: Bug: "insmod all_video" should be equivalent to "insmod
- efi_gop" on UEFI
+ (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
+ id 1v2sQ3-0003kq-2C
+ for grub-devel@gnu.org; Sun, 28 Sep 2025 10:30:31 -0400
+Received: from mail-io1-xd29.google.com ([2607:f8b0:4864:20::d29])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
+ id 1v2sPu-00088n-TB
+ for grub-devel@gnu.org; Sun, 28 Sep 2025 10:30:29 -0400
+Received: by mail-io1-xd29.google.com with SMTP id
+ ca18e2360f4ac-8c3414ad279so127372539f.2
+ for <grub-devel@gnu.org>; Sun, 28 Sep 2025 07:30:18 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1759069812; x=1759674612; darn=gnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=/UE3T5Kn/KF25jXGrOnAyPqy02nwioXs8L9BahLx4HY=;
+ b=VFH3cSpWE1VwSmnh69Aw7R9KcYUQTpZI1EO66W1Z2ntyCiRrYC8e/LZS/6LKR6GXZW
+ VFQPXgMTsPmV+SxpmBYzB3QO04iUSArePePmIfk6hbppmR4mvkGGDGM444zy931NZg8B
+ D7Tj1H/aZw1bxE14moNYedWzEs9IED6zpE5vzpV9O2nqNtnIvnihUzD+XrN9q7F5gbsF
+ 5P8luGEmCtT3yLF1kMVzb7gVDLlN+EuxMWznJuSr90BxAKQr/IhR3TrIh1OG3UmTU27o
+ 5HLaL456GKoeR8dGml5sXYYDHiTJI1ZZPM1j9YEPV/vI228rwXrYknV0Aqvq21cyTDZB
+ qRCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1759069812; x=1759674612;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to;
+ bh=/UE3T5Kn/KF25jXGrOnAyPqy02nwioXs8L9BahLx4HY=;
+ b=BCKc6HNIGxstuId5lUt9wjXOlS0opo+zWtuUHWhm6Ad77tWg5+9jrrRazIkyztkats
+ Rt7+zxH946ukBVICOzSm5MebB+J6F9GCNVa+HV2Flp+KBNGm/lp3u49V8mmpVN8GRDrp
+ PTfEfTFl4I4o/v094/CxD65adF9GxRmYBAUYAwCxvurjYfV32t1htMKHGgHBGB6p3iRg
+ sA8a1UoIxTfBo9auWmb0Kc3yBVap2iqYb8usde2GhjC626j9kVHcHfwwf2VgXaOHWEYf
+ LqhDtOHy+WkGP2wKCmeL0tWDKa/IJIXJIpO8O/yLzIGtHGj55l8gq9OPKE1rU4WNQOGm
+ DV1g==
+X-Gm-Message-State: AOJu0YzIqg291bWeVpIetzNZeBWeze+4SZDr/a+F7fwWv8mLd/ev/7A3
+ 32xuENYeNXL88D94y0uw7p9YepOHm90u87WOOTFkBs60+Fg4M+BqjDBk+ZnQhGL3
+X-Gm-Gg: ASbGncvisACdjpJs5Y+kgKZXs76ixOF1EgZ4Pcp9BNM92XEni3cTHnNIG332PPr9u0R
+ NEwiBFWdt3dLLBgJad0YiUFVGWnQq3gFph8IBShAN/WobAKqegDEgi6fnEWwKPVLCFt5/r4uGth
+ abjhV7c2yggjTCzNA8fknq4qNiv/YCltLe7Vtmid783kxy11dBrFezSwGIdrz9Ewsid7TNN9YdS
+ mSINtfCeqeeVRRF7TXOvm7uHYgWO86rX/UpmACosyUeu+nrt1TkP/lxne7NIfMYR6Pm3e9yE8Uo
+ jgAGMgc8MqaM0ti/1k9nsR7A87mTlKx33NoiXzH3CyznkKzaGq4amANZdtI1YVY1lTxcwpwIVWS
+ N8Zj6w47MO5nBg/oZp73AhTNXBtXZhXAHxG8iyb1Lc35cid0cL5+h7B+7cjqHwIY7ELeiA0kYaA
+ V/zjOLqqsi+O3ztQ==
+X-Google-Smtp-Source: AGHT+IFDdK9Znc9/Bc9yGb83dr2kYInltA766BbPdK4xmemvHGL09Cfdq4ngYpCiMNDWJptSQmP1zg==
+X-Received: by 2002:a05:6602:3f8a:b0:887:6854:b073 with SMTP id
+ ca18e2360f4ac-9014f069415mr2265891939f.4.1759069812142; 
+ Sun, 28 Sep 2025 07:30:12 -0700 (PDT)
+Received: from aldkeid3.home.local (204-144-198-4.cgn.imoncommunications.net.
+ [204.144.198.4]) by smtp.gmail.com with ESMTPSA id
+ 8926c6da1cb9f-56a6b15044dsm3880897173.83.2025.09.28.07.30.10
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 28 Sep 2025 07:30:10 -0700 (PDT)
+From: Andrew Hamilton <adhamilt@gmail.com>
+To: grub-devel@gnu.org
+Cc: daniel.kiper@oracle.com, safinaskar@zohomail.com, benh@debian.org,
+ bluca@debian.org, kibi@debian.org, Andrew Hamilton <adhamilt@gmail.com>
+Subject: [PATCH 1/1] build: Disable building video_bochs for EFI x86 platforms
+Date: Sun, 28 Sep 2025 09:29:49 -0500
+Message-ID: <20250928142949.142548-2-adhamilt@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20250928142949.142548-1-adhamilt@gmail.com>
+References: <20250928142949.142548-1-adhamilt@gmail.com>
 MIME-Version: 1.0
-Importance: Medium
-User-Agent: Zoho Mail
-X-Mailer: Zoho Mail
-Feedback-ID: rr080112272bea45a33702d45a5bace7610000828a6756896a6b3347bd873bf0477fb028e5ddce72e7aa3a62:zu08011227067abc967404d67a776d17350000968e38a0f95d192ad12f0a27dfe5160c967807d0784a270d9e:rf0801122bc2683bf54264ac44965030c600001599452491321d363a09e25a8d72558ef4912d5ae6042ae95a03403187:ZohoMail
-Received-SPF: pass client-ip=136.143.188.94;
- envelope-from=safinaskar@zohomail.com; helo=sender4-pp-o94.zoho.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::d29;
+ envelope-from=adhamilt@gmail.com; helo=mail-io1-xd29.google.com
 X-Spam_score_int: -16
 X-Spam_score: -1.7
 X-Spam_bar: -
 X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
  DKIM_SIGNED=0.1, FREEMAIL_FROM=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -76,35 +96,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Askar Safin via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Askar Safin <safinaskar@zohomail.com>, bug-grub <bug-grub@gnu.org>,
- debian-kernel <debian-kernel@lists.debian.org>,
- Ben Hutchings <benh@debian.org>, bluca <bluca@debian.org>,
- Cyril Brulebois <kibi@debian.org>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-LS0tLSBPbiBTYXQsIDI3IFNlcCAyMDI1IDE4OjI3OjI5ICswNDAwIEFuZHJldyBIYW1pbHRvbiA8
-YWRoYW1pbHRAZ21haWwuY29tPiB3cm90ZSAtLS0KID4gSSB3b25kZXIsIGlzIHRoZXJlIGFueSB2
-YWxpZCB1c2UgY2FzZSBmb3IgdGhlIGJvY2hzIGRyaXZlciB0byBiZSBidWlsdCBpbiBlZmkgY29u
-ZmlndXJhdGlvbj8gSSBhc3N1bWUgZWZpIG11c3QgcHJvdmlkZSB0aGF0IGdvcCBpbnRlcmZhY2U/
-CiA+IAogPiAgVGhhdCBzZWVtcyBsaWtlIGEgcG9zc2libHkgc2ltcGxlIGZpeOKApiB0byByZW1v
-dmUgYm9jaHMgZm9yIGVmaSBzbyBpdCBpc27igJl0IGxvYWRlZCBieSBhbGwgdmlkZW8uCgpZZXMs
-IEkgdG90YWxseSBhZ3JlZS4KCkkgZG9uJ3Qgd2FudCB0byB3cml0ZSBzdWNoIHBhdGNoIG15c2Vs
-ZiwgYmVjYXVzZSBJJ20gbm90IGZhbWlsYXIgd2l0aCBHUlVCIGNvZGViYXNlLgoKQWxzbzogSSBk
-aWQgYmlzZWN0IGFuZCBJIGRpc2NvdmVyZWQsIHRoYXQgdGhpcyBidWcgYWxzbyBhZmZlY3RzIExp
-bnV4IGtlcm5lbApzdGFydGluZyBmcm9tIEdSVUIgY29tbWl0IGNmYmZhZTFhZWYwNjk0YjQxICgi
-ZWZpOiBVc2UgZ2VuZXJpYyBFRkkgbG9hZGVyIGZvciB4ODZfNjQgYW5kIGkzODYiKS4KClJlcHJv
-ZHVjdGlvbiBzdGVwcyBhcmUgc2FtZSwgeW91IGp1c3QgbmVlZCB0byBlbnN1cmUgdGhhdCB5b3Vy
-IEdSVUIgdmVyc2lvbgpoYXMgY2ZiZmFlMWFlZjA2OTRiNDEgYW5kIHJlcGxhY2UgImNoYWlubG9h
-ZGVyIC9ib290L3NoZWxseDY0LmVmaSIgd2l0aAoibGludXggdm1saW51eiIsIHdoZXJlICJ2bWxp
-bnV6IiBpcyBzb21lIExpbnV4IGtlcm5lbCB3aXRoIEVGSSBzdHViLgoKWW91IHdpbGwgc2VlIGFy
-dGlmYWN0cywgYW5kIExpbnV4IHdpbGwgYmUgdW5zYWJsZSB1bnRpbCBuYXRpdmUgTGludXggYm9j
-aHMgZHJpdmVyCndpbGwgYmUgbG9hZGVkLgoKVGhpcyBidWcgaXMgZml4ZWQgYnkgZHJvcHBpbmcg
-dmlkZW9fYm9jaHMsIHRvby4KCi0tIApBc2thciBTYWZpbgpodHRwczovL3R5cGVzLnBsL0BzYWZp
-bmFza2FyCgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18K
-R3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMu
-Z251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+RGlzYWJsZSBidWlsZGluZyB2aWRlb19ib2NocyBmb3IgRUZJIHg4NiBwbGF0Zm9ybXMuIEZvciBF
+RkkgcGxhdGZvcm1zCmVmaV9nb3Agb3IgZWZpX3VnYSBzaG91bGQgcHJvdmlkZSB0aGUgdmlkZW8g
+c3VwcG9ydC4gQ3VycmVudGx5LAppbiBFRkkgcGxhdGZvcm1zIHRoZXJlIGlzIGEgcmlzayB0aGF0
+IGJvdGggdGhlIGJvY2hzIGRldmljZXMgaXMKcHJlc2VudCBhbmQgdGhlIEVGSSB2aWRlbyBpbnRl
+cmZhY2UgLSB3aGljaCBjYW4gY2F1c2UgdW5leHBlY3RlZAp2aWRlbyBjb3JydXB0aW9uIHdoZW4g
+YSBtaXggb2YgdGhlIHR3byBpbnRlcmZhY2VzIGFyZSB1c2VkLiBUaGlzCmNhbiBoYXBwZW4gd2hl
+biBhbGxfdmlkZW8gaXMgbG9hZGVkIGZvciBzaW1wbGljaXR5IGluIGEgR1JVQiBjb25maWcuCgpG
+aXhlczogaHR0cHM6Ly9zYXZhbm5haC5nbnUub3JnL2J1Z3MvaW5kZXgucGhwPzY2MjAwCgpTaWdu
+ZWQtb2ZmLWJ5OiBBbmRyZXcgSGFtaWx0b24gPGFkaGFtaWx0QGdtYWlsLmNvbT4KLS0tCiBncnVi
+LWNvcmUvTWFrZWZpbGUuY29yZS5kZWYgfCA2ICsrKysrLQogMSBmaWxlIGNoYW5nZWQsIDUgaW5z
+ZXJ0aW9ucygrKSwgMSBkZWxldGlvbigtKQoKZGlmZiAtLWdpdCBhL2dydWItY29yZS9NYWtlZmls
+ZS5jb3JlLmRlZiBiL2dydWItY29yZS9NYWtlZmlsZS5jb3JlLmRlZgppbmRleCAwZmNmNjdmOWQu
+LjBjYWFlYzlkZCAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL01ha2VmaWxlLmNvcmUuZGVmCisrKyBi
+L2dydWItY29yZS9NYWtlZmlsZS5jb3JlLmRlZgpAQCAtMjE2OSw3ICsyMTY5LDExIEBAIG1vZHVs
+ZSA9IHsKIG1vZHVsZSA9IHsKICAgbmFtZSA9IHZpZGVvX2JvY2hzOwogICB4ODYgPSB2aWRlby9i
+b2Nocy5jOwotICBlbmFibGUgPSB4ODY7CisgIGVuYWJsZSA9IGkzODZfcGM7CisgIGVuYWJsZSA9
+IGkzODZfcWVtdTsKKyAgZW5hYmxlID0gaTM4Nl9jb3JlYm9vdDsKKyAgZW5hYmxlID0gaTM4Nl9t
+dWx0aWJvb3Q7CisgIGVuYWJsZSA9IGkzODZfaWVlZTEyNzU7CiB9OwogCiBtb2R1bGUgPSB7Ci0t
+IAoyLjQ3LjMKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+XwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0
+cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
