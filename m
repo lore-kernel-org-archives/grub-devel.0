@@ -4,60 +4,84 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id DEFA4CAC5B9
-	for <grub-devel@archiver.kernel.org>; Mon, 29 Sep 2025 20:00:24 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id C1849CAC5B0
+	for <grub-devel@archiver.kernel.org>; Tue, 30 Sep 2025 02:24:54 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1v3K2K-0003Rh-3j; Mon, 29 Sep 2025 15:59:52 -0400
+	id 1v3Q22-0006rC-Np; Mon, 29 Sep 2025 22:23:58 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <benh@debian.org>) id 1v3HyI-0000nX-Qt
- for grub-devel@gnu.org; Mon, 29 Sep 2025 13:47:35 -0400
-Received: from stravinsky.debian.org ([2001:41b8:202:deb::311:108])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <benh@debian.org>) id 1v3HyC-0001pu-OZ
- for grub-devel@gnu.org; Mon, 29 Sep 2025 13:47:34 -0400
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org; 
- s=smtpauto.stravinsky;
- h=X-Debian-User:MIME-Version:Content-Type:References:
- In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Reply-To:
- Content-Transfer-Encoding:Content-ID:Content-Description;
- bh=d5pt3yr0aFKoGaMEhHYbAAY8QJ4jDenAXx0LAn50OF4=; b=G3xBJLaCGVYNG1jDe+kNgz4c75
- COdect+k+6SoMxnpZdWf8319Vp2IelOM/o+mEPlxz0XCwh+5CGQYRKhdwUx3sge2kk4yKjGJC/sU6
- fJQzB3Gc8i7uxEjo+OW/WH06xwNez/Shb9MF+BThDrelYE6Woen4ta3+hqbi4SvCHNnDQfwvF0LwU
- 1wUroMYO7HvXnlLwAPUqYMKTxw6fzHw3ZZe9ojCSmv6rwd52s5JVuDNHagY19K38Trkc/M22Qh7L5
- 9X+WhiZcJyJgKngsnBmh2+QnR/yyUgeziigqAwEdnEeCixclYlc/iXhQNGi4X6Tare8n1wvYJ4XqW
- 66cBmkiw==;
-Received: from authenticated user by stravinsky.debian.org with esmtpsa
- (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
- (Exim 4.94.2) (envelope-from <benh@debian.org>)
- id 1v3Hy2-005uAy-2T; Mon, 29 Sep 2025 17:47:18 +0000
-Message-ID: <d1ed4189e27a42d6a206e7135811d366ad52b7fd.camel@debian.org>
-Subject: Re: [PATCH 0/1] Correct Video Corruption for EFI Plus Bochs
-From: Ben Hutchings <benh@debian.org>
-To: Askar Safin <safinaskar@zohomail.com>, The development of GNU GRUB
- <grub-devel@gnu.org>, Andrew Hamilton <adhamilt@gmail.com>
-Cc: "daniel.kiper" <daniel.kiper@oracle.com>, bluca <bluca@debian.org>, kibi
- <kibi@debian.org>
-Date: Mon, 29 Sep 2025 19:47:11 +0200
-In-Reply-To: <19993c7fe3e.11742c1c455552.7689013802903905281@zohomail.com>
-References: <20250928142949.142548-1-adhamilt@gmail.com>
- <19993c7fe3e.11742c1c455552.7689013802903905281@zohomail.com>
-Organization: Debian
-User-Agent: Evolution 3.56.2-2+b1 
+ (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
+ id 1v3Q20-0006qa-Kj
+ for grub-devel@gnu.org; Mon, 29 Sep 2025 22:23:56 -0400
+Received: from mail-io1-xd36.google.com ([2607:f8b0:4864:20::d36])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
+ id 1v3Q1t-00033G-3W
+ for grub-devel@gnu.org; Mon, 29 Sep 2025 22:23:56 -0400
+Received: by mail-io1-xd36.google.com with SMTP id
+ ca18e2360f4ac-912d4135379so133294039f.1
+ for <grub-devel@gnu.org>; Mon, 29 Sep 2025 19:23:48 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1759199025; x=1759803825; darn=gnu.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to;
+ bh=lsjOh3I7Jnx3Odq+k7dlV2k3Uq0m3Q4vZTb1sC5K/6U=;
+ b=RayP3mDmYWxLFSAIB+2TDVixkPoII+61vaP9NJs/sr+m3aqEkXcIXlkdcnifizWC/a
+ EtyEVioxicL9b2pJbp6wEzGbmnwrOsXdYQ3znyGJjNR8JaF7E2wYv2cO+71kQwuKp3W1
+ eAJmvIOildQ9iMDpN7QZulZNfqFP38EU/cV4Fw8AgreyGm4y5OcRWAPy9b4LFWL5iXS1
+ xKziJJOhP2CrlFOh+SPD0BaDwKVbbk5pUgfn1hCH5oAGAbezrPXrjjnePrFUz3KDLzuf
+ SAEOuuRyHbuNLXRmQsjoiUyEFdzW4cqMbHuxQIqIEIOb+9ue6IcMGEg9zLXb8fdMfa8I
+ GiqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1759199025; x=1759803825;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=lsjOh3I7Jnx3Odq+k7dlV2k3Uq0m3Q4vZTb1sC5K/6U=;
+ b=nFjOHTPvY91kJmOgN5ba9uOk2+61SBR5yuoZtWF0HGlOjLotguvCghFDBpYWYYNxkZ
+ uLUp7RUaGj/WTeDsJYyHFYevp2vforqmbbL2N/kJbOhd3Y7fxpgH88rUszAZShhue07v
+ 9CnagvtRC3Lb6QV9Wi4CAIMeCegBGHt4m0SWzo223hY7tiJnDUwlDt1n6etD/QxUQtdq
+ +cJK5zRRMYWW8QCpCX+dKc/+O07Vk8FlV3pkKQxBVENX+oixLHMqFz+1RDTLRoq4SU5W
+ vCqRlBpQ+L0x9m9oMyrx/pGNWILABACSkmzYKKgd3mLrpO+IzcZNhu3wwF/OXMqb55ua
+ 3brw==
+X-Gm-Message-State: AOJu0YxxrsobzJ+/aFaPIPXG3X5jZ0MnR5Ufd1DvcdK1rDNezjJdTuGT
+ pil547EjyY/jIj3L6oMaThZpUlL9Ji/UF/gxEPtMYtFtelHxhwUjclRORGJSU4QG
+X-Gm-Gg: ASbGncvJrtA1tkuuM89SrvYEp4PGks5nEcKXG4a77UQ0oHNjQhHPK8DCzT6bX+MQya3
+ ZRpBRDreBURrR8f/Rlwi50eToWE6++HvQMHfZONfgvH5iniQeNn8Bt7M7onkc5HX2k4g1/HWmYo
+ loFNM3LT6D3Yp/lB8Ze2QQYDm/C4isjTvtc4zb6C51oTCp6QIKju6RVeHeRoMOpXdFMVFNNQwls
+ q4WIuSPT/btI71d8yBuFgH9O6H5w6WoCZAGKrtcqzUfaRS3Xd7Dex4Gmvj8y7FPbhd/NnRjmOUU
+ 7PgY38XBk1mT8vtPxf8HE5haskMlmMe1mYzzMKCP41aEAX1eBIWG2AZl4YMamreOd5XtnQbJsx6
+ n344ZHevvqEttEvSwPnBurK9OTJ5OdmX7kAr4RuMa9G3zH7KINMy6VzBEGs2P2XraSDHk0DvAnY
+ zIglA6ZFehpxDmQA==
+X-Google-Smtp-Source: AGHT+IEC4RtwgEMIK+nvdXujTtUbPoR0LWakycOSGtv15yPo6UVRCokoSlyvDC/ZLCBkwaMhZx4usQ==
+X-Received: by 2002:a05:6e02:160e:b0:429:4c65:e8f7 with SMTP id
+ e9e14a558f8ab-4294c65ebb2mr125772915ab.24.1759199025194; 
+ Mon, 29 Sep 2025 19:23:45 -0700 (PDT)
+Received: from aldkeid3.home.local (204-144-198-4.cgn.imoncommunications.net.
+ [204.144.198.4]) by smtp.gmail.com with ESMTPSA id
+ 8926c6da1cb9f-56a65ff964esm5426300173.37.2025.09.29.19.23.43
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 29 Sep 2025 19:23:44 -0700 (PDT)
+From: Andrew Hamilton <adhamilt@gmail.com>
+To: grub-devel@gnu.org
+Cc: daniel.kiper@oracle.com, safinaskar@zohomail.com, benh@debian.org,
+ bluca@debian.org, kibi@debian.org, Andrew Hamilton <adhamilt@gmail.com>
+Subject: [PATCH v2 0/1] Correct Video Corruption for EFI Plus Bochs/Cirrus
+Date: Mon, 29 Sep 2025 21:23:39 -0500
+Message-ID: <20250930022340.146838-1-adhamilt@gmail.com>
+X-Mailer: git-send-email 2.47.3
 MIME-Version: 1.0
-X-Debian-User: benh
-Received-SPF: none client-ip=2001:41b8:202:deb::311:108;
- envelope-from=benh@debian.org; helo=stravinsky.debian.org
-X-Spam_score_int: -23
-X-Spam_score: -2.4
+Received-SPF: pass client-ip=2607:f8b0:4864:20::d36;
+ envelope-from=adhamilt@gmail.com; helo=mail-io1-xd36.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.4 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
- DKIM_SIGNED=0.1, RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_NONE=0.001,
- UNPARSEABLE_RELAY=0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Mon, 29 Sep 2025 15:59:46 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,81 +94,37 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============0419144601963971813=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-
---===============0419144601963971813==
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-Xxoxk8+aUylFpi4mtOib"
-
-
---=-Xxoxk8+aUylFpi4mtOib
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Mon, 2025-09-29 at 08:43 +0400, Askar Safin wrote:
->  ---- On Sun, 28 Sep 2025 18:29:48 +0400  Andrew Hamilton <adhamilt@gmail=
-.com> wrote ---=20
->  > Disable building video_bochs for EFI x86 platforms. For EFI platforms
->  > efi_gop or efi_uga should provide the video support. Currently,
->=20
-> Thank you! I tested your patch, and it indeed solves the issue.
-> But the problem still exists if I pass "-vga cirrus" to Qemu.
-> I. e. we need to disable video_cirrus, too.
->=20
-> So, please, disable ALL video drivers, except for efi_gop and efi_uga.
-
-I support this request.
-
-> And this should apply to all UEFI architectures, not only to x86.
-
-I'm not sure about this, though.  On x86 it seems safe to assume that
-the system firmware and discrete graphics cards have a UEFI graphics
-driver and support GOP.  On other platforms, UEFI may be implemented by
-U-Boot, where video support is optional.  So this could be a regression
-for them.
-
-Ben.
-
---=20
-Ben Hutchings - Debian developer, member of kernel, installer and LTS
-teams
-
---=-Xxoxk8+aUylFpi4mtOib
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEErCspvTSmr92z9o8157/I7JWGEQkFAmjaxh8ACgkQ57/I7JWG
-EQnrQxAAv5aTgeaK3ABH9beJx86nADO10QX0BWlGk94z6/VO6aqPnfcuD+K2Ns4h
-Y14xjCVkkWgOHu6FK0lGoRoisLwrVeZQ+Iw6jNFKAjt84MzuKL4JppQvI/hK75NO
-8RHhobmKXCDSxdm7zWxYkJOvHn/G9bDvGNPFtr3fzIW7mXwpZp2QvyYrNesu7UrD
-swmWZseSfko0mVhlCHoa/7JHm2NKOdOqaljv0+Aetn3+aYsEz/+Ltw3QlgyMHZp0
-VyyNayvUqPz/2zSuDe5DroUM42FLVpq1E2otw57w+p08o+qHAC4Tr0645pMzqsMI
-uSpgq9XPb5vD6REBtoo5+8Q87R7AMX9JWZb95YdeIo7h0s2Gz7C5+slSsDSzH4Nm
-naVNcgN3DgMRm4ZNuXo/HQorNnImbg5/sFCQdZeZ8KeBDnE82TDIkZwdD8WTy+xp
-sS37UARZEFegW4nHlBTqj9Oj0ZE4fNMN44g16x+nILLNRxMpiIt7nQW5qMfEWTg/
-dFETyI2LtWu6wMwAyGZ732cX2v+HQhtDWmCxcqXdMFkZrtl46SqNqxSsmqCqDygN
-8ryjNa8BIv7QN0q1ubhaQgl5eEz5FL7aW4SPx4MmbW7MEtscWRDCivv/WEwYXsWm
-T2Kql4KjLgZZRG6ULn4ZR3OVBhpne/dVPNYOK21L70Yux53uV88=
-=1x2E
------END PGP SIGNATURE-----
-
---=-Xxoxk8+aUylFpi4mtOib--
-
-
---===============0419144601963971813==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============0419144601963971813==--
-
+RGlzYWJsZSBidWlsZGluZyB2aWRlb19ib2NocyBhbmQgdmlkZW9fY2lycnVzIGZvciBFRkkgeDg2
+IHBsYXRmb3JtcyAoaTM4Nl9lZmkKYW5kIHg4Nl82NF9lZmkpLiBGb3IgeDg2IEVGSSBwbGF0Zm9y
+bXMgZWZpX2dvcCBvciBlZmlfdWdhIHNob3VsZCBwcm92aWRlIHRoZQp2aWRlbyBzdXBwb3J0LiBD
+dXJyZW50bHksIGluIEVGSSBwbGF0Zm9ybXMgdGhlcmUgaXMgYSByaXNrIHRoYXQgYm90aCB0aGUK
+bGVnYWN5IGRldmljZSBpcyBwcmVzZW50IGFuZCB0aGUgRUZJIHZpZGVvIGludGVyZmFjZSAtIHdo
+aWNoIGNhbiBjYXVzZQp1bmV4cGVjdGVkIHZpZGVvIGNvcnJ1cHRpb24gd2hlbiBhIG1peCBvZiB0
+aGUgdHdvIGludGVyZmFjZXMgYXJlIHVzZWQuIFRoaXMKY2FuIGhhcHBlbiB3aGVuIGFsbF92aWRl
+byBpcyBsb2FkZWQgZm9yIHNpbXBsaWNpdHkgaW4gYSBHUlVCIGNvbmZpZy4KClRoZXJlIGlzIHNv
+bWUgYWRkaXRpb25hbCBhbmFseXNpcyBmcm9tIHRoZSBRZW11IHRlYW0gaW4gdGhpcyB0aHJlYWQ6
+Cmh0dHBzOi8vZ2l0bGFiLmNvbS9xZW11LXByb2plY3QvcWVtdS8tL2lzc3Vlcy8yNTYyCgpUaGlz
+IGlzIGFuIGlzc3VlIG9uIHNvbWUgbWFqb3IgZGlzdHJvcyBzdWNoIGFzIERlYmlhbiBvbiBFRkkK
+d2hlbiBydW5uaW5nIHVuZGVyIFFlbXUgYW5kIHBvdGVudGlhbGx5IG90aGVyIHNjZW5hcmlvcy4K
+ClRoZXJlIGlzIHNvbWUgZGlzY3Vzc2lvbiBvbiB0aGUgRGViaWFuIHNpZGUgaW4gdGhpcyB0aHJl
+YWQ6Cmh0dHBzOi8vc2Fsc2EuZGViaWFuLm9yZy9rZXJuZWwtdGVhbS9saW51eC8tL21lcmdlX3Jl
+cXVlc3RzLzE0NTMKClRoaXMgcmVsYXRlcyB0byB0aGlzIGRpc2N1c3Npb24gZnJvbSBncnViLWRl
+dmVsIGFsc286Cmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9hcmNoaXZlL2h0bWwvZ3J1Yi1kZXZlbC8y
+MDI1LTA5L21zZzAwMjQ0Lmh0bWwKCkZvbGxvd2luZyB0aGlzIGNoYW5nZSwgZm9yIHg4Nl82NF9l
+ZmkgdGhlIGZvbGxvd2luZyBtb2R1bGVzIHdvdWxkCmJlIGxvYWRlZCBieSAiYWxsX3ZpZGVvIjog
+ImVmaV9nb3AiICJlZmlfdWdhIgoKTGluayB0byB2MSB0aHJlYWQ6Cmh0dHBzOi8vbGlzdHMuZ251
+Lm9yZy9hcmNoaXZlL2h0bWwvZ3J1Yi1kZXZlbC8yMDI1LTA5L21zZzAwMjU0Lmh0bWwKCkZpeGVz
+OiBodHRwczovL3NhdmFubmFoLmdudS5vcmcvYnVncy9pbmRleC5waHA/NjYyMDAKCkNoYW5nZXMg
+djEgPT4gdjI6CkFsc28gcmVtb3ZlIHZpZGVvX2NpcnJ1cyB3aGVuIGJ1aWxkaW5nIGZvciBpMzg2
+IEVGSSBvciB4ODYtNjQgRUZJCgpBbmRyZXcgSGFtaWx0b24gKDEpOgogIGJ1aWxkOiBEaXNhYmxl
+IGJ1aWxkaW5nIHZpZGVvX2JvY2hzL2NpcnJ1cyBmb3IgRUZJIHg4NiBwbGF0Zm9ybXMKCiBncnVi
+LWNvcmUvTWFrZWZpbGUuY29yZS5kZWYgfCAxMiArKysrKysrKysrLS0KIDEgZmlsZSBjaGFuZ2Vk
+LCAxMCBpbnNlcnRpb25zKCspLCAyIGRlbGV0aW9ucygtKQoKLS0gCjIuNDcuMwoKCl9fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGlu
+ZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9s
+aXN0aW5mby9ncnViLWRldmVsCg==
