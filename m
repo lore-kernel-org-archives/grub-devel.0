@@ -4,89 +4,109 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 245F7CCA471
-	for <grub-devel@archiver.kernel.org>; Fri,  3 Oct 2025 17:23:30 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 89DA6CAC5B0
+	for <grub-devel@archiver.kernel.org>; Fri,  3 Oct 2025 17:35:03 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1v4jRJ-00066D-Nt; Fri, 03 Oct 2025 13:19:30 -0400
+	id 1v4jfj-0001b1-SY; Fri, 03 Oct 2025 13:34:23 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1v4jNH-0001Pg-2o
- for grub-devel@gnu.org; Fri, 03 Oct 2025 13:15:23 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
+ id 1v4jfT-0001H5-Ib
+ for grub-devel@gnu.org; Fri, 03 Oct 2025 13:34:07 -0400
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1v4jN5-0000Mc-RU
- for grub-devel@gnu.org; Fri, 03 Oct 2025 13:15:17 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1759511691;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=l7fmQSfDBpusBqQ1KRWRCLPYOtAsYeVHjtobP1DtMug=;
- b=XyGAmMc9J++E6BoT+xFsYD06r+UnX92CPJ9VhHIeRN/m7NKmEEv+5W05ALy3rgS8KM+aT4
- eVmSmXDRenN77Up8Bc5X9gux/Iq1Kf4KcuYdbIQs9oLkxpVNQkMs4B56NLeZ0+kXY9/bJX
- IEAGzG8mRpLpGIPW8j3R+xGdKH5I9U0=
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
- [209.85.219.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-688-Kudpbb3nPS-Lsh4ia6tPPQ-1; Fri, 03 Oct 2025 13:14:49 -0400
-X-MC-Unique: Kudpbb3nPS-Lsh4ia6tPPQ-1
-X-Mimecast-MFC-AGG-ID: Kudpbb3nPS-Lsh4ia6tPPQ_1759511689
-Received: by mail-qv1-f69.google.com with SMTP id
- 6a1803df08f44-803339f345bso6929036d6.2
- for <grub-devel@gnu.org>; Fri, 03 Oct 2025 10:14:49 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1759511689; x=1760116489;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=l7fmQSfDBpusBqQ1KRWRCLPYOtAsYeVHjtobP1DtMug=;
- b=rJvq+K+22MmqSEG2PmEU5xdAkzF/CEZ0e5KVBU4ISmRmWC04onXsd09T/8tRElNupB
- n3Wg/19pS5Ot8HHVMlL75tOeqUapcDVSAlAhz0Dzx5+fcJljrHQYCmPGxeiwChyd5nXL
- wYe0f5VGhA57oka717Ocu9ww1/RPsBRCcScOy4IhhjiXdfULBdmlKMkeIBmzeKt46T/O
- vYjYbWUQYJLIsXoSGp9XOrfnWt5zkjkFr06wO3cEnbSvvap53yFUDbv9JSrnVO5UbKSQ
- B3J916N0ypAJsKBtpwSwiumLeeSnteKHXxFPdDkt7LnvHongJcG5MDNbTRans8FDFXz9
- K/Og==
-X-Gm-Message-State: AOJu0YxNdKdsPIPjv7IGeqnJ2PCFyU65oq9nkr/K0x70/QjpRv9eZAO3
- plDCjllOSFHpRt/il+lwNNanddcYYfEVoULIYiLSgvzvv90klao+cbznj3k2rQLHQVmSTOqWMgD
- TYiBuWQJ39/BaWsZXPjJdJ2JzsiCgtuVFLdIq2FS58El4lfCCIGnYGklt4acburtS3ULduD4WFI
- w5MJl+Vb757i9ZPR956sOlBOCunFY=
-X-Gm-Gg: ASbGncv8r1Pvwin5B/tZhnyzzZo5bzW5MmZjM0/G9vYJ0NW7DFNNxliIqvURZ7a/dUp
- CMDuar/fHuMPX9yLo2H0MWBSH2reEMGzP9pBAJH/VKaTXByFWnhjHTkMURCgA9/lYcieLbZIdm+
- vUuCTXkxjVdmLk/+CjGcl3nZJe+vAS9+gZtC3btLie/njOz7ZMvf2P9mC1
-X-Received: by 2002:ad4:5cc1:0:b0:784:d90f:b6d4 with SMTP id
- 6a1803df08f44-879dc799702mr48912386d6.15.1759511688712; 
- Fri, 03 Oct 2025 10:14:48 -0700 (PDT)
-X-Google-Smtp-Source: AGHT+IGGrIBxGs94WWW2OrL1hSnOCuJdyjJoMTma6QMuPywAcSwSki1X3QeGhYRYxM+xkvbSn9Czu7AjZOxbiaypLeg=
-X-Received: by 2002:ad4:5cc1:0:b0:784:d90f:b6d4 with SMTP id
- 6a1803df08f44-879dc799702mr48911996d6.15.1759511688288; Fri, 03 Oct 2025
- 10:14:48 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
+ id 1v4jfM-0003ea-Ml
+ for grub-devel@gnu.org; Fri, 03 Oct 2025 13:34:07 -0400
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 593E05YT021100;
+ Fri, 3 Oct 2025 17:33:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+ :content-transfer-encoding:date:from:in-reply-to:message-id
+ :mime-version:references:subject:to; s=pp1; bh=xdiT5TX0KNB0BUBBu
+ 6FX/3iS0gCrAo16atMDNYmfdaI=; b=FHCjmJRj8wM3XmgcGFa5elFoI4H5Nv8K4
+ GXh/MdjHEX0XubvRES4ExzYZ2KQFlzazG70WKdh5hEWyt0tZ6qElBfgglYhmIsc9
+ 8kuDTiQLAso/IQ6mFbE5f/6FZ9vdFbQi9tIa4Gj1R0MueAC+AQR4ODW/2Poz91mz
+ 5/5aHAGby5xBQ8n3mNNcoi1ESsJ0rPQGG0L66MeE1ZxRM71V+brVfdnJ0glGp+Z3
+ 3rQyt42nkAn0Wl2aXGlBviCd0b3gQLDaZ0GBlOM1NdU6o3QHTSj0T2QPLCTUGv9Y
+ 2bI6w5PHeSmTVBk9h8HONTCzDInd5RXR/8Igy1Qx3jvSsZOeKB6tw==
+Received: from ppma13.dal12v.mail.ibm.com
+ (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 49e6bj3kp7-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Fri, 03 Oct 2025 17:33:54 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma13.dal12v.mail.ibm.com (8.18.1.2/8.18.1.2) with ESMTP id 593FnSGJ001540;
+ Fri, 3 Oct 2025 17:33:53 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+ by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 49evfjktpn-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Fri, 03 Oct 2025 17:33:53 +0000
+Received: from smtpav06.fra02v.mail.ibm.com (smtpav06.fra02v.mail.ibm.com
+ [10.20.54.105])
+ by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 593HXnDT47776204
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Fri, 3 Oct 2025 17:33:49 GMT
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 99A0C20049;
+ Fri,  3 Oct 2025 17:33:49 +0000 (GMT)
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id EC0B520040;
+ Fri,  3 Oct 2025 17:33:46 +0000 (GMT)
+Received: from localhost.localdomain (unknown [9.124.213.155])
+ by smtpav06.fra02v.mail.ibm.com (Postfix) with ESMTP;
+ Fri,  3 Oct 2025 17:33:46 +0000 (GMT)
+From: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+To: grub-devel@gnu.org
+Cc: dja@axtens.net, jan.setjeeilers@oracle.com, julian.klode@canonical.com,
+ mate.kukri@canonical.com, pjones@redhat.com, msuchanek@suse.com,
+ mlewando@redhat.com, stefanb@linux.ibm.com, avnish@linux.ibm.com,
+ nayna@linux.ibm.com, ssrish@linux.ibm.com,
+ Sudhakar Kuppusamy <sudhakar@linux.ibm.com>, sridharm@linux.ibm.com,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH v17 09/20] powerpc_ieee1275: Enter lockdown based on /ibm,
+ secure-boot
+Date: Fri,  3 Oct 2025 23:00:55 +0530
+Message-ID: <20251003173108.8449-10-sudhakar@linux.ibm.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20251003173108.8449-1-sudhakar@linux.ibm.com>
+References: <20251003173108.8449-1-sudhakar@linux.ibm.com>
 MIME-Version: 1.0
-References: <mailman.55.1758988812.1664.grub-devel@gnu.org>
- <bf542c558113888b809d7985d038de62@linux.ibm.com>
-In-Reply-To: <bf542c558113888b809d7985d038de62@linux.ibm.com>
-Date: Fri, 3 Oct 2025 11:14:36 -0600
-X-Gm-Features: AS18NWC_WCQaqpBZDUOtFv_dUPCnluB24oKoll-3U80Yh-hEXB3jv-fMWPFT4uA
-Message-ID: <CACF7NThYJod0CiuLYvd+gfgPm=FJhrtcXySXbLy+Onb5cPSAyA@mail.gmail.com>
-Subject: Re: [PATCH] memtools: add lsmemregions command
-To: Avnish Chouhan <avnish@linux.ibm.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: MhpFEHrxRR0eJjjFijPiZ67E2edtJ3R0WzkJIKaqfKU_1759511689
-X-Mimecast-Originator: redhat.com
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=lsandova@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -24
-X-Spam_score: -2.5
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=Se/6t/Ru c=1 sm=1 tr=0 ts=68e00902 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=x6icFKpwvdMA:10 a=JuTF4qcAAAAA:8 a=VnNF1IyMAAAA:8 a=yPCof4ZbAAAA:8
+ a=BlRlUMKLR4rfvJ7WqM8A:9 a=WlT8qwTXB_Kj6um4hl3b:22 a=cPQSjfK2_nFv0Q5t_7PE:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUwOTI3MDAxMCBTYWx0ZWRfXwg/7csUK8dqq
+ uEcOzBIwElNyi4ji9tH1CWfalcuhnjybFG6ch6Jxr97NeuO7rusemxfZ/6006ZVStskZfOZezqx
+ gbiHgAaqaT/ssbqlpE90v3KUiDiugL3lgRizLVnKyaeoo+27fXJf+vQvWFBXNNAckILQ38q9ZDT
+ 3tXvmyXA5KnZ813fkzFapmimSV7DYG+S+mb7WtvzafFwYlPvHtMdiDikkVPDPugZsCQOAhCTGHP
+ kJDKvN/7t9ZkBuolX5dVqXS7Cj0gPFJLsAKUo23lgZG6bi8IlQy2He9jWM4SfOlYV22LjaAL288
+ u3s1TvbJZYqoZn1iPOwrZPf9N5EqZEWWEIiZNRsVmoTj0iZMWi65HfgtxP9DZzPw2wQqOuqWUj+
+ mRE6ABDFZpgItfSY+khTiVoeEVtrGA==
+X-Proofpoint-GUID: DrGrHo2vDd2-Vp76SvGwwwol0JDOq7H3
+X-Proofpoint-ORIG-GUID: DrGrHo2vDd2-Vp76SvGwwwol0JDOq7H3
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1117,Hydra:6.1.9,FMLib:17.12.80.40
+ definitions=2025-10-03_05,2025-10-02_03,2025-03-28_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 malwarescore=0 suspectscore=0 bulkscore=0 lowpriorityscore=0
+ clxscore=1015 phishscore=0 priorityscore=1501 adultscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.19.0-2509150000 definitions=main-2509270010
+Received-SPF: pass client-ip=148.163.158.5;
+ envelope-from=sudhakar@linux.ibm.com; helo=mx0b-001b2d01.pphosted.com
+X-Spam_score_int: -26
+X-Spam_score: -2.7
 X-Spam_bar: --
-X-Spam_report: (-2.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.467,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=0.001,
- RCVD_IN_MSPIKE_WL=0.001, RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001,
- RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001, T_SPF_HELO_TEMPERROR=0.01,
- T_SPF_TEMPERROR=0.01 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_VALIDITY_CERTIFIED_BLOCKED=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -99,502 +119,98 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Leo Sandoval via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Leo Sandoval <lsandova@redhat.com>, grub-devel@gnu.org,
- Daniel Kiper <daniel.kiper@oracle.com>
-Content-Type: multipart/mixed; boundary="===============3257138028191499769=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============3257138028191499769==
-Content-Type: multipart/alternative; boundary="00000000000028abc50640443d8f"
-
---00000000000028abc50640443d8f
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Thanks Avnish, I will resend the patch based on your changes and some more.
-
-On Tue, Sep 30, 2025 at 3:02=E2=80=AFAM Avnish Chouhan <avnish@linux.ibm.co=
-m> wrote:
-
-> On 2025-09-27 21:30, grub-devel-request@gnu.org wrote:
-> > Message: 1
-> > Date: Fri, 26 Sep 2025 17:04:48 -0600
-> > From: Leo Sandoval <lsandova@redhat.com>
-> > To: grub-devel@gnu.org
-> > Subject: [PATCH] memtools: add lsmemregions command
-> > Message-ID: <20250926230448.572629-1-lsandova@redhat.com>
-> > Content-Type: text/plain; charset=3D"US-ASCII"; x-default=3Dtrue
-> >
-> > Prints memory regions general information including size, number of
-> > blocks, total free and total allocated memory per region. The reason
-> > behind is to have a tool that shows general information about regions
-> > and how fragmented the memory is at some particular time.
-> >
-> > Below is an example showing how this tool before and after memory
-> > stress.
-> >
-> >     grub> lsmemregions
-> >
-> >     Region 0x78f6e000 (size 33554368 blocks 1048574 free 27325472 alloc
-> > 6232768)
-> >
-> >     > stress_big_allocations
-> >     ...
-> >
-> >     grub> lsmemregions
-> >
-> >     Region 0x7af8e000 (size 4032 blocks 126 free 2720 alloc 1312)
-> >     Region 0x80c000 (size 81856 blocks 2558 free 81856 alloc 0)
-> >     Region 0x7d165000 (size 167872 blocks 5246 free 167872 alloc 0)
-> >     Region 0x7d0bf000 (size 655296 blocks 20478 free 655296 alloc 0)
-> >     Region 0x7ee00000 (size 1331136 blocks 41598 free 1331136 alloc 0)
-> >     Region 0x100000 (size 7385024 blocks 230782 free 7385024 alloc 0)
-> >     Region 0x7af95000 (size 25382848 blocks 793214 free 25382848 alloc
-> > 0)
-> >     Region 0x1780000 (size 2038357952 blocks 63698686 free 2077517536
-> > alloc 5445568)
-> >
-> > Signed-off-by: Leo Sandoval <lsandova@redhat.com>
-> > ---
-> >  grub-core/commands/memtools.c | 17 +++++++++++++++-
-> >  grub-core/kern/mm.c           | 37 +++++++++++++++++++++++++++++++++++
-> >  include/grub/mm.h             |  1 +
-> >  3 files changed, 54 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/grub-core/commands/memtools.c
-> > b/grub-core/commands/memtools.c
-> > index ae0a9bec35..0829949dbc 100644
-> > --- a/grub-core/commands/memtools.c
-> > +++ b/grub-core/commands/memtools.c
-> > @@ -53,6 +53,18 @@ grub_cmd_lsfreemem (grub_command_t cmd
-> > __attribute__ ((unused)),
-> >    return 0;
-> >  }
-> >
-> > +static grub_err_t
-> > +grub_cmd_lsmemregions (grub_command_t cmd __attribute__ ((unused)),
-> > +              int argc __attribute__ ((unused)),
-> > +              char **args __attribute__ ((unused)))
-> > +
->
-> Hi Leo,
->
-> Indentation seems little off in above two lines. Could you please
-> recheck!
->
-> > +{
-> > +#ifndef GRUB_MACHINE_EMU
-> > +  grub_mm_dump_regions ();
-> > +#endif
-> > +
-> > +  return 0;
-> > +}
-> >
-> >  static grub_err_t
-> >  grub_cmd_stress_big_allocs (grub_command_t cmd __attribute__
-> > ((unused)),
-> > @@ -132,7 +144,7 @@ grub_cmd_stress_big_allocs (grub_command_t cmd
-> > __attribute__ ((unused)),
-> >    return GRUB_ERR_NONE;
-> >  }
-> >
-> > -static grub_command_t cmd_lsmem, cmd_lsfreemem, cmd_sba;
-> > +static grub_command_t cmd_lsmem, cmd_lsfreemem, cmd_lsmemregions,
-> > cmd_sba;
-> >
-> >  GRUB_MOD_INIT (memtools)
-> >  {
-> > @@ -140,6 +152,8 @@ GRUB_MOD_INIT (memtools)
-> >                                    0, N_("List free and allocated memor=
-y
-> blocks."));
-> >    cmd_lsfreemem =3D grub_register_command ("lsfreemem",
-> > grub_cmd_lsfreemem,
-> >                                        0, N_("List free memory
-> blocks."));
-> > +  cmd_lsmemregions =3D grub_register_command ("lsmemregions",
-> > grub_cmd_lsmemregions,
-> > +                                      0, N_("List memory regions."));
->
-> Could you please recheck the indentation here!
->
-> >    cmd_sba =3D grub_register_command ("stress_big_allocs",
-> > grub_cmd_stress_big_allocs,
-> >                                  0, N_("Stress test large
-> allocations."));
-> >  }
-> > @@ -148,5 +162,6 @@ GRUB_MOD_FINI (memtools)
-> >  {
-> >    grub_unregister_command (cmd_lsmem);
-> >    grub_unregister_command (cmd_lsfreemem);
-> > +  grub_unregister_command (cmd_lsmemregions);
-> >    grub_unregister_command (cmd_sba);
-> >  }
-> > diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-> > index 027a25cd1f..8112af5a69 100644
-> > --- a/grub-core/kern/mm.c
-> > +++ b/grub-core/kern/mm.c
-> > @@ -786,6 +786,43 @@ grub_mm_dump (unsigned lineno)
-> >    grub_printf ("\n");
-> >  }
-> >
-> > +void
-> > +grub_mm_dump_regions (void)
-> > +{
-> > +  grub_mm_region_t r;
-> > +  grub_mm_header_t p;
-> > +  grub_size_t num_blocks, sum_free, sum_alloc;
-> > +
-> > +  for (r =3D grub_mm_base; r; r =3D r->next)
-> > +    {
-> > +      num_blocks =3D 0;
-> > +      sum_free =3D 0;
-> > +      sum_alloc =3D 0;
-> > +
-> > +      for (p =3D (grub_mm_header_t) ALIGN_UP ((grub_addr_t) (r + 1),
-> > +                                         GRUB_MM_ALIGN);
-> > +        (grub_addr_t) p < (grub_addr_t) (r+1) + r->size;
-> > +        p++, num_blocks++)
->
-> This "for" looks a little messy, if we can made it a little better
-> visually would be great for code understanding. Something like this
-> below or any other way too would be great.
->
-> init_p =3D (grub_mm_header_t) ALIGN_UP ((grub_addr_t) (r +
-> 1),GRUB_MM_ALIGN);
->
-> for (p =3D init_p ; (grub_addr_t) p < (grub_addr_t) (r+1) + r->size; p++,
-> num_blocks++)
->
->
-> > +     {
-> > +       switch (p->magic)
-> > +         {
-> > +         case GRUB_MM_FREE_MAGIC:
-> > +           sum_free +=3D p->size;
-> > +           break;
-> > +         case GRUB_MM_ALLOC_MAGIC:
-> > +           sum_alloc +=3D p->size;
-> > +           break;
-> > +         }
-> > +     }
-> > +
-> > +      grub_printf ("Region %p (size %" PRIuGRUB_SIZE " blocks %"
-> > PRIuGRUB_SIZE " free %" PRIuGRUB_SIZE " alloc %" PRIuGRUB_SIZE
-> > ")\n\n",
-> > +                r, r->size, num_blocks, sum_free << GRUB_MM_ALIGN_LOG2=
-,
-> > sum_alloc << GRUB_MM_ALIGN_LOG2);
->
-> Please recheck the Indentation here.
->
-> Thank you!
->
-> Regards,
-> Avnish Chouhan
->
-> > +
-> > +    }
-> > +
-> > +  grub_printf ("\n");
-> > +}
-> > +
-> >  void *
-> >  grub_debug_calloc (const char *file, int line, grub_size_t nmemb,
-> > grub_size_t size)
-> >  {
-> > diff --git a/include/grub/mm.h b/include/grub/mm.h
-> > index 51ec0b8f9b..06956484c6 100644
-> > --- a/include/grub/mm.h
-> > +++ b/include/grub/mm.h
-> > @@ -100,6 +100,7 @@ extern int EXPORT_VAR(grub_mm_debug);
-> >
-> >  void EXPORT_FUNC(grub_mm_dump_free) (void);
-> >  void EXPORT_FUNC(grub_mm_dump) (unsigned lineno);
-> > +void EXPORT_FUNC(grub_mm_dump_regions) (void);
-> >
-> >  #define grub_calloc(nmemb, size)     \
-> >    grub_debug_calloc (GRUB_FILE, __LINE__, nmemb, size)
-> > --
-> > 2.50.1
->
->
-
---00000000000028abc50640443d8f
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Thanks Avnish, I will resend the patch based on your chang=
-es and some more.</div><br><div class=3D"gmail_quote gmail_quote_container"=
-><div dir=3D"ltr" class=3D"gmail_attr">On Tue, Sep 30, 2025 at 3:02=E2=80=
-=AFAM Avnish Chouhan &lt;<a href=3D"mailto:avnish@linux.ibm.com">avnish@lin=
-ux.ibm.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=
-=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding=
--left:1ex">On 2025-09-27 21:30, <a href=3D"mailto:grub-devel-request@gnu.or=
-g" target=3D"_blank">grub-devel-request@gnu.org</a> wrote:<br>
-&gt; Message: 1<br>
-&gt; Date: Fri, 26 Sep 2025 17:04:48 -0600<br>
-&gt; From: Leo Sandoval &lt;<a href=3D"mailto:lsandova@redhat.com" target=
-=3D"_blank">lsandova@redhat.com</a>&gt;<br>
-&gt; To: <a href=3D"mailto:grub-devel@gnu.org" target=3D"_blank">grub-devel=
-@gnu.org</a><br>
-&gt; Subject: [PATCH] memtools: add lsmemregions command<br>
-&gt; Message-ID: &lt;<a href=3D"mailto:20250926230448.572629-1-lsandova@red=
-hat.com" target=3D"_blank">20250926230448.572629-1-lsandova@redhat.com</a>&=
-gt;<br>
-&gt; Content-Type: text/plain; charset=3D&quot;US-ASCII&quot;; x-default=3D=
-true<br>
-&gt; <br>
-&gt; Prints memory regions general information including size, number of<br=
->
-&gt; blocks, total free and total allocated memory per region. The reason<b=
-r>
-&gt; behind is to have a tool that shows general information about regions<=
-br>
-&gt; and how fragmented the memory is at some particular time.<br>
-&gt; <br>
-&gt; Below is an example showing how this tool before and after memory<br>
-&gt; stress.<br>
-&gt; <br>
-&gt;=C2=A0 =C2=A0 =C2=A0grub&gt; lsmemregions<br>
-&gt; <br>
-&gt;=C2=A0 =C2=A0 =C2=A0Region 0x78f6e000 (size 33554368 blocks 1048574 fre=
-e 27325472 alloc <br>
-&gt; 6232768)<br>
-&gt; <br>
-&gt;=C2=A0 =C2=A0 =C2=A0&gt; stress_big_allocations<br>
-&gt;=C2=A0 =C2=A0 =C2=A0...<br>
-&gt; <br>
-&gt;=C2=A0 =C2=A0 =C2=A0grub&gt; lsmemregions<br>
-&gt; <br>
-&gt;=C2=A0 =C2=A0 =C2=A0Region 0x7af8e000 (size 4032 blocks 126 free 2720 a=
-lloc 1312)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0Region 0x80c000 (size 81856 blocks 2558 free 81856 =
-alloc 0)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0Region 0x7d165000 (size 167872 blocks 5246 free 167=
-872 alloc 0)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0Region 0x7d0bf000 (size 655296 blocks 20478 free 65=
-5296 alloc 0)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0Region 0x7ee00000 (size 1331136 blocks 41598 free 1=
-331136 alloc 0)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0Region 0x100000 (size 7385024 blocks 230782 free 73=
-85024 alloc 0)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0Region 0x7af95000 (size 25382848 blocks 793214 free=
- 25382848 alloc <br>
-&gt; 0)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0Region 0x1780000 (size 2038357952 blocks 63698686 f=
-ree 2077517536<br>
-&gt; alloc 5445568)<br>
-&gt; <br>
-&gt; Signed-off-by: Leo Sandoval &lt;<a href=3D"mailto:lsandova@redhat.com"=
- target=3D"_blank">lsandova@redhat.com</a>&gt;<br>
-&gt; ---<br>
-&gt;=C2=A0 grub-core/commands/memtools.c | 17 +++++++++++++++-<br>
-&gt;=C2=A0 grub-core/kern/mm.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0| 37=
- +++++++++++++++++++++++++++++++++++<br>
-&gt;=C2=A0 include/grub/mm.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0|=C2=A0 1 +<br>
-&gt;=C2=A0 3 files changed, 54 insertions(+), 1 deletion(-)<br>
-&gt; <br>
-&gt; diff --git a/grub-core/commands/memtools.c <br>
-&gt; b/grub-core/commands/memtools.c<br>
-&gt; index ae0a9bec35..0829949dbc 100644<br>
-&gt; --- a/grub-core/commands/memtools.c<br>
-&gt; +++ b/grub-core/commands/memtools.c<br>
-&gt; @@ -53,6 +53,18 @@ grub_cmd_lsfreemem (grub_command_t cmd<br>
-&gt; __attribute__ ((unused)),<br>
-&gt;=C2=A0 =C2=A0 return 0;<br>
-&gt;=C2=A0 }<br>
-&gt; <br>
-&gt; +static grub_err_t<br>
-&gt; +grub_cmd_lsmemregions (grub_command_t cmd __attribute__ ((unused)),<b=
-r>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 int argc __attribute=
-__ ((unused)),<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 char **args __attrib=
-ute__ ((unused)))<br>
-&gt; +<br>
-<br>
-Hi Leo,<br>
-<br>
-Indentation seems little off in above two lines. Could you please <br>
-recheck!<br>
-<br>
-&gt; +{<br>
-&gt; +#ifndef GRUB_MACHINE_EMU<br>
-&gt; +=C2=A0 grub_mm_dump_regions ();<br>
-&gt; +#endif<br>
-&gt; +<br>
-&gt; +=C2=A0 return 0;<br>
-&gt; +}<br>
-&gt; <br>
-&gt;=C2=A0 static grub_err_t<br>
-&gt;=C2=A0 grub_cmd_stress_big_allocs (grub_command_t cmd __attribute__ <br=
->
-&gt; ((unused)),<br>
-&gt; @@ -132,7 +144,7 @@ grub_cmd_stress_big_allocs (grub_command_t cmd<br>
-&gt; __attribute__ ((unused)),<br>
-&gt;=C2=A0 =C2=A0 return GRUB_ERR_NONE;<br>
-&gt;=C2=A0 }<br>
-&gt; <br>
-&gt; -static grub_command_t cmd_lsmem, cmd_lsfreemem, cmd_sba;<br>
-&gt; +static grub_command_t cmd_lsmem, cmd_lsfreemem, cmd_lsmemregions, <br=
->
-&gt; cmd_sba;<br>
-&gt; <br>
-&gt;=C2=A0 GRUB_MOD_INIT (memtools)<br>
-&gt;=C2=A0 {<br>
-&gt; @@ -140,6 +152,8 @@ GRUB_MOD_INIT (memtools)<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0, N_(&quot;List fr=
-ee and allocated memory blocks.&quot;));<br>
-&gt;=C2=A0 =C2=A0 cmd_lsfreemem =3D grub_register_command (&quot;lsfreemem&=
-quot;, <br>
-&gt; grub_cmd_lsfreemem,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0, N_=
-(&quot;List free memory blocks.&quot;));<br>
-&gt; +=C2=A0 cmd_lsmemregions =3D grub_register_command (&quot;lsmemregions=
-&quot;,<br>
-&gt; grub_cmd_lsmemregions,<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0, N_(&quot=
-;List memory regions.&quot;));<br>
-<br>
-Could you please recheck the indentation here!<br>
-<br>
-&gt;=C2=A0 =C2=A0 cmd_sba =3D grub_register_command (&quot;stress_big_alloc=
-s&quot;,<br>
-&gt; grub_cmd_stress_big_allocs,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0, N_(&quot;Stress test la=
-rge allocations.&quot;));<br>
-&gt;=C2=A0 }<br>
-&gt; @@ -148,5 +162,6 @@ GRUB_MOD_FINI (memtools)<br>
-&gt;=C2=A0 {<br>
-&gt;=C2=A0 =C2=A0 grub_unregister_command (cmd_lsmem);<br>
-&gt;=C2=A0 =C2=A0 grub_unregister_command (cmd_lsfreemem);<br>
-&gt; +=C2=A0 grub_unregister_command (cmd_lsmemregions);<br>
-&gt;=C2=A0 =C2=A0 grub_unregister_command (cmd_sba);<br>
-&gt;=C2=A0 }<br>
-&gt; diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c<br>
-&gt; index 027a25cd1f..8112af5a69 100644<br>
-&gt; --- a/grub-core/kern/mm.c<br>
-&gt; +++ b/grub-core/kern/mm.c<br>
-&gt; @@ -786,6 +786,43 @@ grub_mm_dump (unsigned lineno)<br>
-&gt;=C2=A0 =C2=A0 grub_printf (&quot;\n&quot;);<br>
-&gt;=C2=A0 }<br>
-&gt; <br>
-&gt; +void<br>
-&gt; +grub_mm_dump_regions (void)<br>
-&gt; +{<br>
-&gt; +=C2=A0 grub_mm_region_t r;<br>
-&gt; +=C2=A0 grub_mm_header_t p;<br>
-&gt; +=C2=A0 grub_size_t num_blocks, sum_free, sum_alloc;<br>
-&gt; +<br>
-&gt; +=C2=A0 for (r =3D grub_mm_base; r; r =3D r-&gt;next)<br>
-&gt; +=C2=A0 =C2=A0 {<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 num_blocks =3D 0;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 sum_free =3D 0;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 sum_alloc =3D 0;<br>
-&gt; +<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 for (p =3D (grub_mm_header_t) ALIGN_UP ((grub_ad=
-dr_t) (r + 1),<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0GRUB_MM_ALIGN);<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 (grub_addr_t) p &lt; (grub_addr_t) (r+1) =
-+ r-&gt;size;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 p++, num_blocks++)<br>
-<br>
-This &quot;for&quot; looks a little messy, if we can made it a little bette=
-r <br>
-visually would be great for code understanding. Something like this <br>
-below or any other way too would be great.<br>
-<br>
-init_p =3D (grub_mm_header_t) ALIGN_UP ((grub_addr_t) (r + <br>
-1),GRUB_MM_ALIGN);<br>
-<br>
-for (p =3D init_p ; (grub_addr_t) p &lt; (grub_addr_t) (r+1) + r-&gt;size; =
-p++, <br>
-num_blocks++)<br>
-<br>
-<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0{<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0switch (p-&gt;magic)<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case GRUB_MM_FREE_MAGIC:<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0sum_free +=3D p-&gt;size;<br=
->
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0break;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case GRUB_MM_ALLOC_MAGIC:<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0sum_alloc +=3D p-&gt;size;<b=
-r>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0break;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0}<br>
-&gt; +<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 grub_printf (&quot;Region %p (size %&quot; PRIuG=
-RUB_SIZE &quot; blocks %&quot;<br>
-&gt; PRIuGRUB_SIZE &quot; free %&quot; PRIuGRUB_SIZE &quot; alloc %&quot; P=
-RIuGRUB_SIZE<br>
-&gt; &quot;)\n\n&quot;,<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 r, r-&gt;size=
-, num_blocks, sum_free &lt;&lt; GRUB_MM_ALIGN_LOG2,<br>
-&gt; sum_alloc &lt;&lt; GRUB_MM_ALIGN_LOG2);<br>
-<br>
-Please recheck the Indentation here.<br>
-<br>
-Thank you!<br>
-<br>
-Regards,<br>
-Avnish Chouhan<br>
-<br>
-&gt; +<br>
-&gt; +=C2=A0 =C2=A0 }<br>
-&gt; +<br>
-&gt; +=C2=A0 grub_printf (&quot;\n&quot;);<br>
-&gt; +}<br>
-&gt; +<br>
-&gt;=C2=A0 void *<br>
-&gt;=C2=A0 grub_debug_calloc (const char *file, int line, grub_size_t nmemb=
-,<br>
-&gt; grub_size_t size)<br>
-&gt;=C2=A0 {<br>
-&gt; diff --git a/include/grub/mm.h b/include/grub/mm.h<br>
-&gt; index 51ec0b8f9b..06956484c6 100644<br>
-&gt; --- a/include/grub/mm.h<br>
-&gt; +++ b/include/grub/mm.h<br>
-&gt; @@ -100,6 +100,7 @@ extern int EXPORT_VAR(grub_mm_debug);<br>
-&gt; <br>
-&gt;=C2=A0 void EXPORT_FUNC(grub_mm_dump_free) (void);<br>
-&gt;=C2=A0 void EXPORT_FUNC(grub_mm_dump) (unsigned lineno);<br>
-&gt; +void EXPORT_FUNC(grub_mm_dump_regions) (void);<br>
-&gt; <br>
-&gt;=C2=A0 #define grub_calloc(nmemb, size)=C2=A0 =C2=A0 =C2=A0\<br>
-&gt;=C2=A0 =C2=A0 grub_debug_calloc (GRUB_FILE, __LINE__, nmemb, size)<br>
-&gt; --<br>
-&gt; 2.50.1<br>
-<br>
-</blockquote></div>
-
---00000000000028abc50640443d8f--
-
-
-
---===============3257138028191499769==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
+UmVhZCBzZWN1cmUgYm9vdCBtb2RlIGZyb20gJ2libSxzZWN1cmUtYm9vdCcgcHJvcGVydHkgYW5k
+IGlmIHRoZSBzZWN1cmUgYm9vdAptb2RlIGlzIHNldCB0byAyIChlbmZvcmNlKSwgZW50ZXIgbG9j
+a2Rvd24uIEVsc2UgaXQgaXMgY29uc2lkZXJlZCBhcyBkaXNhYmxlZC4KVGhlcmUgYXJlIHRocmVl
+IHNlY3VyZSBib290IG1vZGVzLiBUaGV5IGFyZQoKMCAtIGRpc2FibGVkCiAgICAgTm8gc2lnbmF0
+dXJlIHZlcmlmaWNhdGlvbiBpcyBwZXJmb3JtZWQuIFRoaXMgaXMgdGhlIGRlZmF1bHQuCjEgLSBh
+dWRpdAogICAgIFNpZ25hdHVyZSB2ZXJpZmljYXRpb24gaXMgcGVyZm9ybWVkIGFuZCBpZiBzaWdu
+YXR1cmUgdmVyaWZpY2F0aW9uIGZhaWxzLAogICAgIGRpc3BsYXkgdGhlIGVycm9ycyBhbmQgYWxs
+b3cgdGhlIGJvb3QgdG8gY29udGludWUuCjIgLSBlbmZvcmNlCiAgICAgTG9ja2Rvd24gdGhlIEdS
+VUIuIFNpZ25hdHVyZSB2ZXJpZmljYXRpb24gaXMgcGVyZm9ybWVkIGFuZCBpZiBzaWduYXR1cmUK
+ICAgICB2ZXJpZmljYXRpb24gZmFpbHMsIGRpc3BsYXkgdGhlIGVycm9ycyBhbmQgc3RvcCB0aGUg
+Ym9vdC4KCk5vdywgb25seSBzdXBwb3J0IGRpc2FibGVkIGFuZCBlbmZvcmNlLgoKU2lnbmVkLW9m
+Zi1ieTogRGFuaWVsIEF4dGVucyA8ZGphQGF4dGVucy5uZXQ+ClNpZ25lZC1vZmYtYnk6IFN1ZGhh
+a2FyIEt1cHB1c2FteSA8c3VkaGFrYXJAbGludXguaWJtLmNvbT4KUmV2aWV3ZWQtYnk6IFN0ZWZh
+biBCZXJnZXIgPHN0ZWZhbmJAbGludXguaWJtLmNvbT4KUmV2aWV3ZWQtYnk6IEF2bmlzaCBDaG91
+aGFuIDxhdm5pc2hAbGludXguaWJtLmNvbT4KUmV2aWV3ZWQtYnk6IERhbmllbCBLaXBlciA8ZGFu
+aWVsLmtpcGVyQG9yYWNsZS5jb20+Ci0tLQogZG9jcy9ncnViLnRleGkgICAgICAgICAgICAgICAg
+IHwgIDIgKy0KIGdydWItY29yZS9NYWtlZmlsZS5jb3JlLmRlZiAgICB8ICAxICsKIGdydWItY29y
+ZS9rZXJuL2llZWUxMjc1L2luaXQuYyB8IDU0ICsrKysrKysrKysrKysrKysrKysrKysrKysrKysr
+KysrKysKIGluY2x1ZGUvZ3J1Yi9sb2NrZG93bi5oICAgICAgICB8ICAzICstCiA0IGZpbGVzIGNo
+YW5nZWQsIDU4IGluc2VydGlvbnMoKyksIDIgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvZG9j
+cy9ncnViLnRleGkgYi9kb2NzL2dydWIudGV4aQppbmRleCAzNzI5N2ZjMmMuLjFjMzNiNDRlMiAx
+MDA2NDQKLS0tIGEvZG9jcy9ncnViLnRleGkKKysrIGIvZG9jcy9ncnViLnRleGkKQEAgLTkxNDQs
+NyArOTE0NCw3IEBAIHBsYXRmb3Jtcy4KIEBzZWN0aW9uIExvY2tkb3duIHdoZW4gYm9vdGluZyBv
+biBhIHNlY3VyZSBzZXR1cAogCiBUaGUgR1JVQiBjYW4gYmUgbG9ja2VkIGRvd24gd2hlbiBib290
+ZWQgb24gYSBzZWN1cmUgYm9vdCBlbnZpcm9ubWVudCwgZm9yIGV4YW1wbGUKLWlmIHRoZSBVRUZJ
+IHNlY3VyZSBib290IGlzIGVuYWJsZWQuIE9uIGEgbG9ja2VkIGRvd24gY29uZmlndXJhdGlvbiwg
+dGhlIEdSVUIgd2lsbAoraWYgVUVGSSBvciBQb3dlciBzZWN1cmUgYm9vdCBpcyBlbmFibGVkLiBP
+biBhIGxvY2tlZCBkb3duIGNvbmZpZ3VyYXRpb24sIHRoZSBHUlVCIHdpbGwKIGJlIHJlc3RyaWN0
+ZWQgYW5kIHNvbWUgb3BlcmF0aW9ucy9jb21tYW5kcyBjYW5ub3QgYmUgZXhlY3V0ZWQuIFRoaXMg
+YWxzbyBpbmNsdWRlcwogbGltaXRpbmcgd2hpY2ggZmlsZXN5c3RlbXMgYXJlIHN1cHBvcnRlZCB0
+byB0aG9zZSB0aG91Z2h0IHRvIGJlIG1vcmUgcm9idXN0IGFuZAogd2lkZWx5IHVzZWQgd2l0aGlu
+IEdSVUIuCmRpZmYgLS1naXQgYS9ncnViLWNvcmUvTWFrZWZpbGUuY29yZS5kZWYgYi9ncnViLWNv
+cmUvTWFrZWZpbGUuY29yZS5kZWYKaW5kZXggMGZjZjY3ZjlkLi44ZTM5Mjk3MTAgMTAwNjQ0Ci0t
+LSBhL2dydWItY29yZS9NYWtlZmlsZS5jb3JlLmRlZgorKysgYi9ncnViLWNvcmUvTWFrZWZpbGUu
+Y29yZS5kZWYKQEAgLTMzMyw2ICszMzMsNyBAQCBrZXJuZWwgPSB7CiAgIHBvd2VycGNfaWVlZTEy
+NzUgPSBrZXJuL3Bvd2VycGMvY2FjaGUuUzsKICAgcG93ZXJwY19pZWVlMTI3NSA9IGtlcm4vcG93
+ZXJwYy9kbC5jOwogICBwb3dlcnBjX2llZWUxMjc1ID0ga2Vybi9wb3dlcnBjL2NvbXBpbGVyLXJ0
+LlM7CisgIHBvd2VycGNfaWVlZTEyNzUgPSBrZXJuL2xvY2tkb3duLmM7CiAKICAgc3BhcmM2NF9p
+ZWVlMTI3NSA9IGtlcm4vc3BhcmM2NC9jYWNoZS5TOwogICBzcGFyYzY0X2llZWUxMjc1ID0ga2Vy
+bi9zcGFyYzY0L2RsLmM7CmRpZmYgLS1naXQgYS9ncnViLWNvcmUva2Vybi9pZWVlMTI3NS9pbml0
+LmMgYi9ncnViLWNvcmUva2Vybi9pZWVlMTI3NS9pbml0LmMKaW5kZXggYTU1ODZmODViLi4yODY1
+M2E1YTQgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9rZXJuL2llZWUxMjc1L2luaXQuYworKysgYi9n
+cnViLWNvcmUva2Vybi9pZWVlMTI3NS9pbml0LmMKQEAgLTQ5LDYgKzQ5LDE0IEBACiAjaWYgZGVm
+aW5lZChfX3Bvd2VycGNfXykgfHwgZGVmaW5lZChfX2kzODZfXykKICNpbmNsdWRlIDxncnViL2ll
+ZWUxMjc1L2FsbG9jLmg+CiAjZW5kaWYKKyNpZiBkZWZpbmVkKF9fcG93ZXJwY19fKQorI2luY2x1
+ZGUgPGdydWIvbG9ja2Rvd24uaD4KKyNlbmRpZgorCisjaWZkZWYgX19wb3dlcnBjX18KKyNkZWZp
+bmUgR1JVQl9TQl9ESVNBQkxFRCAgICAgICAgKChncnViX3VpbnQzMl90KSAwKQorI2RlZmluZSBH
+UlVCX1NCX0VORk9SQ0UgICAgICAgICAoKGdydWJfdWludDMyX3QpIDIpCisjZW5kaWYKIAogLyog
+VGhlIG1heGltdW0gaGVhcCBzaXplIHdlJ3JlIGdvaW5nIHRvIGNsYWltIGF0IGJvb3QuIE5vdCB1
+c2VkIGJ5IHNwYXJjLiAqLwogI2lmZGVmIF9faTM4Nl9fCkBAIC05OTQsNyArMTAwMiw0OSBAQCBn
+cnViX3BhcnNlX2NtZGxpbmUgKHZvaWQpCiAJfQogICAgIH0KIH0KKyNpZmRlZiBfX3Bvd2VycGNf
+Xworc3RhdGljIHZvaWQKK2dydWJfaWVlZTEyNzVfZ2V0X3NlY3VyZV9ib290ICh2b2lkKQorewor
+ICBncnViX2llZWUxMjc1X3BoYW5kbGVfdCByb290OworICBncnViX3VpbnQzMl90IHNiX21vZGUg
+PSBHUlVCX1NCX0RJU0FCTEVEOworICBncnViX2ludDMyX3QgcmM7CisKKyAgcmMgPSBncnViX2ll
+ZWUxMjc1X2ZpbmRkZXZpY2UgKCIvIiwgJnJvb3QpOworICBpZiAocmMgIT0gMCkKKyAgICB7Cisg
+ICAgICBncnViX2Vycm9yIChHUlVCX0VSUl9VTktOT1dOX0RFVklDRSwgImNvdWxkbid0IGZpbmQg
+LyBub2RlIik7CisgICAgICByZXR1cm47CisgICAgfQogCisgIHJjID0gZ3J1Yl9pZWVlMTI3NV9n
+ZXRfaW50ZWdlcl9wcm9wZXJ0eSAocm9vdCwgImlibSxzZWN1cmUtYm9vdCIsICZzYl9tb2RlLCBz
+aXplb2YgKHNiX21vZGUpLCAwKTsKKyAgaWYgKHJjICE9IDApCisgICAgeworICAgICAgZ3J1Yl9l
+cnJvciAoR1JVQl9FUlJfVU5LTk9XTl9ERVZJQ0UsICJjb3VsZG4ndCBleGFtaW5lIC9pYm0sc2Vj
+dXJlLWJvb3QgcHJvcGVydHkiKTsKKyAgICAgIHJldHVybjsKKyAgICB9CisgIC8qCisgICAqIFNl
+Y3VyZSBCb290IE1vZGU6CisgICAqIDAgLSBkaXNhYmxlZAorICAgKiAgICAgIE5vIHNpZ25hdHVy
+ZSB2ZXJpZmljYXRpb24gaXMgcGVyZm9ybWVkLiBUaGlzIGlzIHRoZSBkZWZhdWx0LgorICAgKiAx
+IC0gYXVkaXQKKyAgICogICAgICBTaWduYXR1cmUgdmVyaWZpY2F0aW9uIGlzIHBlcmZvcm1lZCBh
+bmQgaWYgc2lnbmF0dXJlIHZlcmlmaWNhdGlvbgorICAgKiAgICAgIGZhaWxzLCBkaXNwbGF5IHRo
+ZSBlcnJvcnMgYW5kIGFsbG93IHRoZSBib290IHRvIGNvbnRpbnVlLgorICAgKiAyIC0gZW5mb3Jj
+ZQorICAgKiAgICAgIExvY2tkb3duIHRoZSBHUlVCLiBTaWduYXR1cmUgdmVyaWZpY2F0aW9uIGlz
+IHBlcmZvcm1lZCBhbmQgSWYKKyAgICogICAgICBzaWduYXR1cmUgdmVyaWZpY2F0aW9uIGZhaWxz
+LCBkaXNwbGF5IHRoZSBlcnJvcnMgYW5kIHN0b3AgdGhlIGJvb3QuCisgICAqCisgICAqIE5vdywg
+b25seSBzdXBwb3J0IGRpc2FibGVkIGFuZCBlbmZvcmNlLgorICAgKi8KKyAgaWYgKHNiX21vZGUg
+PT0gR1JVQl9TQl9FTkZPUkNFKQorICAgIHsKKyAgICAgIGdydWJfZHByaW50ZiAoImllZWUxMjc1
+IiwgIlNlY3VyZSBCb290IEVuYWJsZWRcbiIpOworICAgICAgZ3J1Yl9sb2NrZG93biAoKTsKKyAg
+ICB9CisgIGVsc2UKKyAgICBncnViX2RwcmludGYgKCJpZWVlMTI3NSIsICJTZWN1cmUgQm9vdCBE
+aXNhYmxlZFxuIik7Cit9CisjZW5kaWYgLyogX19wb3dlcnBjX18gKi8KIGdydWJfYWRkcl90IGdy
+dWJfbW9kYmFzZTsKIAogdm9pZApAQCAtMTAyMCw2ICsxMDcwLDEwIEBAIGdydWJfbWFjaGluZV9p
+bml0ICh2b2lkKQogI2Vsc2UKICAgZ3J1Yl9pbnN0YWxsX2dldF90aW1lX21zIChncnViX3J0Y19n
+ZXRfdGltZV9tcyk7CiAjZW5kaWYKKworI2lmZGVmIF9fcG93ZXJwY19fCisgIGdydWJfaWVlZTEy
+NzVfZ2V0X3NlY3VyZV9ib290ICgpOworI2VuZGlmCiB9CiAKIHZvaWQKZGlmZiAtLWdpdCBhL2lu
+Y2x1ZGUvZ3J1Yi9sb2NrZG93bi5oIGIvaW5jbHVkZS9ncnViL2xvY2tkb3duLmgKaW5kZXggNDA1
+MzFmYTgyLi5lYmZlZTRiZjAgMTAwNjQ0Ci0tLSBhL2luY2x1ZGUvZ3J1Yi9sb2NrZG93bi5oCisr
+KyBiL2luY2x1ZGUvZ3J1Yi9sb2NrZG93bi5oCkBAIC0yNCw3ICsyNCw4IEBACiAjZGVmaW5lIEdS
+VUJfTE9DS0RPV05fRElTQUJMRUQgICAgICAgMAogI2RlZmluZSBHUlVCX0xPQ0tET1dOX0VOQUJM
+RUQgICAgICAgIDEKIAotI2lmZGVmIEdSVUJfTUFDSElORV9FRkkKKyNpZiBkZWZpbmVkKEdSVUJf
+TUFDSElORV9FRkkpIHx8IFwKKyAgICAoZGVmaW5lZChfX3Bvd2VycGNfXykgJiYgZGVmaW5lZChH
+UlVCX01BQ0hJTkVfSUVFRTEyNzUpKQogZXh0ZXJuIHZvaWQKIEVYUE9SVF9GVU5DIChncnViX2xv
+Y2tkb3duKSAodm9pZCk7CiBleHRlcm4gaW50Ci0tIAoyLjUwLjEgKEFwcGxlIEdpdC0xNTUpCgoK
 X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============3257138028191499769==--
-
-
