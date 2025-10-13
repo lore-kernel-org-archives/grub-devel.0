@@ -4,42 +4,40 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id E5BE7CCD183
-	for <grub-devel@archiver.kernel.org>; Mon, 13 Oct 2025 11:58:12 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 783ECCCA476
+	for <grub-devel@archiver.kernel.org>; Mon, 13 Oct 2025 12:14:23 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1v8Gly-0001SK-0t; Mon, 13 Oct 2025 07:31:26 -0400
+	id 1v8Gk4-0000p7-BM; Mon, 13 Oct 2025 07:29:28 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1v8Glw-0001S0-6L
- for grub-devel@gnu.org; Mon, 13 Oct 2025 07:31:24 -0400
+ id 1v8Gk2-0000os-B1
+ for grub-devel@gnu.org; Mon, 13 Oct 2025 07:29:26 -0400
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1v8Glh-0006S3-1V
- for grub-devel@gnu.org; Mon, 13 Oct 2025 07:31:23 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:56214 "EHLO
+ id 1v8Gjy-0006S3-BE
+ for grub-devel@gnu.org; Mon, 13 Oct 2025 07:29:25 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:56196 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2278569AblJMLbG (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 13 Oct 2025 13:31:06 +0200
+ id S2278569AblJML3O (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 13 Oct 2025 13:29:14 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 13 Oct 2025 13:31:05 +0200
+Date: Mon, 13 Oct 2025 13:29:13 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Neal Gompa <ngompa13@gmail.com>
-Cc: Michael Chang <mchang@suse.com>,
- The development of GNU GRUB <grub-devel@gnu.org>,
+To: Michael Chang <mchang@suse.com>
+Cc: grub-devel@gnu.org, Neal Gompa <ngompa13@gmail.com>,
  Marta Lewandowska <mlewando@redhat.com>
-Subject: Re: [PATCH v4 02/12] tests: add z modifier printf tests
-Message-ID: <20251013113105.p3cekargx4mtor2s@tomti.i.net-space.pl>
+Subject: Re: [PATCH v4 01/12] misc: add z length modifier support
+Message-ID: <20251013112913.ndymsmgtj4hg2hze@tomti.i.net-space.pl>
 References: <20251009071845.318828-1-mchang@suse.com>
- <20251009071845.318828-3-mchang@suse.com>
- <CAEg-Je-rAr2rXPfb0e3vjre=mptvuR5uMSpQZ+mEorXZX42QNg@mail.gmail.com>
+ <20251009071845.318828-2-mchang@suse.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <CAEg-Je-rAr2rXPfb0e3vjre=mptvuR5uMSpQZ+mEorXZX42QNg@mail.gmail.com>
+In-Reply-To: <20251009071845.318828-2-mchang@suse.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -67,15 +65,21 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gRnJpLCBPY3QgMTAsIDIwMjUgYXQgMDY6MDc6NTZQTSAtMDQwMCwgTmVhbCBHb21wYSB3cm90
-ZToKPiBPbiBUaHUsIE9jdCA5LCAyMDI1IGF0IDM6MTnigK9BTSBNaWNoYWVsIENoYW5nIDxtY2hh
-bmdAc3VzZS5jb20+IHdyb3RlOgo+ID4KPiA+IEFkZCB1bml0IHRlc3RzIGZvciAlemQsICV6dSBh
-bmQgJXp4IHRvIHZlcmlmeSBzaXplX3QgYW5kIHNzaXplX3QKPiA+IGZvcm1hdHRpbmcgbWF0Y2hl
-cyBzeXN0ZW0gc25wcmludGYuCj4gPgo+ID4gU2lnbmVkLW9mZi1ieTogTWljaGFlbCBDaGFuZyA8
-bWNoYW5nQHN1c2UuY29tPgo+ID4gLS0tCj4gPiAgdGVzdHMvcHJpbnRmX3VuaXRfdGVzdC5jIHwg
-MTAgKysrKysrKysrKwo+ID4gIDEgZmlsZSBjaGFuZ2VkLCAxMCBpbnNlcnRpb25zKCspCj4gPgo+
-Cj4gTG9va3MgZ29vZC4KPgo+IFJldmlld2VkLWJ5OiBOZWFsIEdvbXBhIDxuZ29tcGExM0BnbWFp
-bC5jb20+CgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3JhY2xlLmNv
-bT4KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlz
-dHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+T24gVGh1LCBPY3QgMDksIDIwMjUgYXQgMDM6MTg6MzRQTSArMDgwMCwgTWljaGFlbCBDaGFuZyB2
+aWEgR3J1Yi1kZXZlbCB3cm90ZToKPiBBZGQgc3VwcG9ydCBmb3IgdGhlICd6JyBsZW5ndGggbW9k
+aWZpZXIgaW4gdGhlIHByaW50ZiBjb2RlLiBUaGlzIGFsbG93cwo+IHByaW50aW5nIG9mIHNpemVf
+dCBhbmQgc3NpemVfdCB2YWx1ZXMgdXNpbmcgJXp1LCAlemQgYW5kIHJlbGF0ZWQKPiBmb3JtYXRz
+LiBUaGUgcGFyc2VyIG1hcHMgJ3onIHRvIHRoZSBjb3JyZWN0IGludGVnZXIgd2lkdGggYmFzZWQg
+b24KPiBzaXplb2YgKHNpemVfdCkuCj4KPiBTaWduZWQtb2ZmLWJ5OiBNaWNoYWVsIENoYW5nIDxt
+Y2hhbmdAc3VzZS5jb20+CgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJA
+b3JhY2xlLmNvbT4KCkJ1dC4uLgoKPiAtLS0KPiAgZ3J1Yi1jb3JlL2tlcm4vbWlzYy5jIHwgMjAg
+KysrKysrKysrKysrKysrKysrKysKPiAgMSBmaWxlIGNoYW5nZWQsIDIwIGluc2VydGlvbnMoKykK
+Pgo+IGRpZmYgLS1naXQgYS9ncnViLWNvcmUva2Vybi9taXNjLmMgYi9ncnViLWNvcmUva2Vybi9t
+aXNjLmMKPiBpbmRleCAyYjc5MjIzOTMuLmZmNjE0YWRkNSAxMDA2NDQKPiAtLS0gYS9ncnViLWNv
+cmUva2Vybi9taXNjLmMKPiArKysgYi9ncnViLWNvcmUva2Vybi9taXNjLmMKPiBAQCAtMjYsNiAr
+MjYsNyBAQAo+ICAjaW5jbHVkZSA8Z3J1Yi9pMThuLmg+Cj4gICNpbmNsdWRlIDxncnViL3R5cGVz
+Lmg+Cj4gICNpbmNsdWRlIDxncnViL2NoYXJzZXQuaD4KPiArI2luY2x1ZGUgPHN0ZGRlZi5oPgoK
+SXMgdGhpcyBjaGFuZ2UgcmVhbGx5IG5lZWRlZD8KCkRhbmllbAoKX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1
+Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dy
+dWItZGV2ZWwK
