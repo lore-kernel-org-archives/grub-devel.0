@@ -4,52 +4,54 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id B780DCCD184
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id E12C9CCD190
 	for <grub-devel@archiver.kernel.org>; Tue, 14 Oct 2025 20:20:08 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1v8lQ8-0004IS-JR; Tue, 14 Oct 2025 16:14:56 -0400
+	id 1v8lQG-0004Yb-8U; Tue, 14 Oct 2025 16:15:04 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <gunthorp@deltatee.com>)
- id 1v8lPy-00043a-SF
- for grub-devel@gnu.org; Tue, 14 Oct 2025 16:14:47 -0400
+ id 1v8lQ0-00044C-G2
+ for grub-devel@gnu.org; Tue, 14 Oct 2025 16:14:49 -0400
 Received: from ale.deltatee.com ([204.191.154.188])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <gunthorp@deltatee.com>)
- id 1v8lPp-0006Ms-QR
- for grub-devel@gnu.org; Tue, 14 Oct 2025 16:14:46 -0400
+ id 1v8lPo-0006MW-5W
+ for grub-devel@gnu.org; Tue, 14 Oct 2025 16:14:48 -0400
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=deltatee.com; s=20200525; h=Subject:MIME-Version:Message-ID:Date:Cc:To:From
- :references:content-disposition:in-reply-to;
- bh=ldDw2t8/+SxhZGz59mFxC2fYGbvMx2HmfMe7v0cFTDQ=; b=O5l53zoEqaEfbN+ZP++AkHHfXz
- UmcN4ULUFV2ZMHeFT7TI52o6zqtZ5Qq6sXtlpNAAQZ73NUkP0okXDvhveIevXweXuz58d0R/jvQDo
- u5BHXDmo0LypcPkoH5bbhjjLxyTThDmnYv5u/8IDZBKRhBDhrCeMRLDNsMlO72BHDrpazHup0cu1U
- gMgGqvOF3Vh91uNtyIVwh9wgVhw7uyvpD/bkQ4CcHLwtIReunqk3EHj6Elq4ipDTabrqj28xBu2G/
- N7UuVbzTwwR86P/HJe0hGn2Tz2TY/jDdXuAWG6aPlkf3g2AHSkVnERxUqj83tAbj7ybl1pdycaeOg
- hhY0EsrA==;
+ d=deltatee.com; s=20200525; h=Subject:MIME-Version:References:In-Reply-To:
+ Message-ID:Date:Cc:To:From:content-disposition;
+ bh=OowBuS9/GOuqcmqLCDfFLJVJ6bHXJBNi7urJFIAPUbw=; b=giR/9z9bOFKS8irt6L06CUZsd+
+ yjNZ22XjYFi0FFjZdKzab6BUi3U/P0ur3yzW9KH/5IsFGmqvItY5RkJEJqmaeLtlaTOtXiDgCAqPg
+ rWaFEeS2zyqYrw7Wxm6LYRSr6igjykZApqjP6LLV5BSmcj3nTRWqttEXfb5HYXY9SjLppADrDJkez
+ lSXK0lKaJhVYcW6lavV3XNE8AggMyCA/uNGJUo/H89oLNCL2HcGPAslQVymmB/ua5fr4zQHk62RZw
+ Oo9H153D9Rakn6Fc/D9Cet1Fm4qm43SXXUyItKk8h93UMXffw2Z51rcVgQjgY9c0HIdfozCNbDRoD
+ D+OvxvWA==;
 Received: from cgy1-donard.priv.deltatee.com ([172.16.1.31])
  by ale.deltatee.com with esmtps (TLS1.3) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.98.2)
- (envelope-from <gunthorp@deltatee.com>) id 1v8lPe-0000000Cd0Q-207o;
- Tue, 14 Oct 2025 14:14:31 -0600
+ (envelope-from <gunthorp@deltatee.com>) id 1v8lPe-0000000Cd0X-3EJw;
+ Tue, 14 Oct 2025 14:14:28 -0600
 Received: from gunthorp by cgy1-donard.priv.deltatee.com with local (Exim
  4.98.2) (envelope-from <gunthorp@deltatee.com>)
- id 1v8lPd-000000001NU-01Bc; Tue, 14 Oct 2025 14:14:25 -0600
+ id 1v8lPe-000000001Nf-2Nuv; Tue, 14 Oct 2025 14:14:26 -0600
 To: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
  Alex Burmashev <alexander.burmashev@oracle.com>,
  Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Date: Tue, 14 Oct 2025 14:14:17 -0600
-Message-ID: <20251014201421.5279-1-logang@deltatee.com>
+Date: Tue, 14 Oct 2025 14:14:20 -0600
+Message-ID: <20251014201421.5279-4-logang@deltatee.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20251014201421.5279-1-logang@deltatee.com>
+References: <20251014201421.5279-1-logang@deltatee.com>
 MIME-Version: 1.0
 X-SA-Exim-Connect-IP: 172.16.1.31
 X-SA-Exim-Rcpt-To: grub-devel@gnu.org, daniel.kiper@oracle.com,
  alexander.burmashev@oracle.com, phcoder@gmail.com,
  nagy.elemer.karoly@gmail.com, logang@deltatee.com
 X-SA-Exim-Mail-From: gunthorp@deltatee.com
-Subject: [PATCH 0/4] Add zstdio support for booting Trixie kernels in Xen
+Subject: [PATCH 3/4] tests/file_filter: Add zstd test file
 X-SA-Exim-Version: 4.2.1 (built Sun, 23 Feb 2025 07:57:16 +0000)
 X-SA-Exim-Scanned: Yes (on ale.deltatee.com)
 Received-SPF: pass client-ip=204.191.154.188;
@@ -82,39 +84,30 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-VGhpcyBpcyB2MiBvZiB0aGUgcGF0Y2ggY2xlYW5pbmcgdXAgYSBsb3Qgb2Ygc3R5bGUgaXNzdWVz
-IG5vdGVkIGJ5CkF2bmlzaC4gSSB0aGluayBJJ3ZlIGdvdCBhbGwgdGhlIHN0eWxlIGlzc3VlcyB0
-aGF0IHdlcmUgcmVxdWVzdGVkIGZpeGVkCnVwLgoKVGhhbmtzLAoKTG9nYW4KCi0tCgpDaGFuZ2Vz
-IGluIHYyOgogIC0gRml4ZWQgYSBidW5jaCBvZiBzdHlsZSBpc3N1ZXMgbm90ZWQgYnkgQXZuaXNo
-LgoKQ292ZXIgbGV0dGVyIGZyb20gdjE6CgpEZWJpYW4gaGFzIHN0YXJ0ZWQgY29tcHJlc3Npbmcg
-dGhlIGtlcm5lbCBpbWFnZXMgaW4gdGhlIFRyaXhpZSByZWxlYXNlLgpUaGlzIGJyZWFrcyBib290
-aW5nIHhlbiBrZXJuZWxzIHNlZWluZyBncnViIGhhcyBubyBzdXBwb3J0IHRvIGRlY29tcHJlc3MK
-dGhlIHpzdGQgaW1hZ2VzWzFdWzJdLgoKVG8gaW1wcm92ZSB0aGlzIHNpdHVhdGlvbiwgdGhpcyBw
-YXRjaCBzZXJpZXMgYWRkcyB6c3RkaW8gc3VwcG9ydCBpbgphIHdheSB0aGF0J3MgdmVyeSBzaW1p
-bGFyIHRvIHh6aW8uIFRoZSBmaXJzdCBwYXRjaCBhZGRzIHRoaXMgc3VwcG9ydC4KVGhlIHJlbWFp
-bmluZyBwYXRjaHMgZXhwYW5kIHRoZSBmaWxlX2ZpbHRlciB0ZXN0cyBzbyB0aGlzIGZ1bmN0aW9u
-YWxpdHkKaXMgY292ZXJlZC4KCi0tCgpbMV0gaHR0cHM6Ly9idWdzLmRlYmlhbi5vcmcvY2dpLWJp
-bi9idWdyZXBvcnQuY2dpP2J1Zz0xMTAyMDY2ClsyXSBodHRwczovL3d3dy5tYWlsLWFyY2hpdmUu
-Y29tL2dydWItZGV2ZWxAZ251Lm9yZy9tc2c0MTY2My5odG1sCgpMb2dhbiBHdW50aG9ycGUgKDQp
-OgogIGlvOiBJbXBsZW1lbnQgenN0ZGlvIGRlY29tcHJlc3Npb24KICB0ZXN0cy9maWxlX2ZpbHRl
-cjogUmVnZW5lcmF0ZSBncGcga2V5cwogIHRlc3RzL2ZpbGVfZmlsdGVyOiBBZGQgenN0ZCB0ZXN0
-IGZpbGUKICB0ZXN0cy9maWxlX2ZpbHRlcjogQWRkIHpzdGQgdGVzdHMKCiBNYWtlZmlsZS51dGls
-LmRlZiAgICAgICAgICAgICAgIHwgICAxICsKIGdydWItY29yZS9NYWtlZmlsZS5jb3JlLmRlZiAg
-ICAgfCAgIDcgKwogZ3J1Yi1jb3JlL2lvL3pzdGRpby5jICAgICAgICAgICB8IDIzNyArKysrKysr
-KysrKysrKysrKysrKysrKysrKysrKysrKwogaW5jbHVkZS9ncnViL2ZpbGUuaCAgICAgICAgICAg
-ICB8ICAgMyArLQogdGVzdHMvZmlsZV9maWx0ZXIvZmlsZS5nei5zaWcgICB8IEJpbiA5NiAtPiAz
-MTAgYnl0ZXMKIHRlc3RzL2ZpbGVfZmlsdGVyL2ZpbGUubHpvcC5zaWcgfCBCaW4gOTYgLT4gMzEw
-IGJ5dGVzCiB0ZXN0cy9maWxlX2ZpbHRlci9maWxlLnh6LnNpZyAgIHwgQmluIDk2IC0+IDMxMCBi
-eXRlcwogdGVzdHMvZmlsZV9maWx0ZXIvZmlsZS56c3RkICAgICB8IEJpbiAwIC0+IDI2IGJ5dGVz
-CiB0ZXN0cy9maWxlX2ZpbHRlci9maWxlLnpzdGQuc2lnIHwgQmluIDAgLT4gMzEwIGJ5dGVzCiB0
-ZXN0cy9maWxlX2ZpbHRlci9rZXlzICAgICAgICAgIHwgQmluIDk5NCAtPiAxMzA4IGJ5dGVzCiB0
-ZXN0cy9maWxlX2ZpbHRlci9rZXlzLnB1YiAgICAgIHwgQmluIDk5MCAtPiA2NTcgYnl0ZXMKIHRl
-c3RzL2ZpbGVfZmlsdGVyL3Rlc3QuY2ZnICAgICAgfCAgIDEgKwogdGVzdHMvZmlsZV9maWx0ZXJf
-dGVzdC5pbiAgICAgICB8ICAgNyArLQogMTMgZmlsZXMgY2hhbmdlZCwgMjUzIGluc2VydGlvbnMo
-KyksIDMgZGVsZXRpb25zKC0pCiBjcmVhdGUgbW9kZSAxMDA2NDQgZ3J1Yi1jb3JlL2lvL3pzdGRp
-by5jCiBjcmVhdGUgbW9kZSAxMDA2NDQgdGVzdHMvZmlsZV9maWx0ZXIvZmlsZS56c3RkCiBjcmVh
-dGUgbW9kZSAxMDA2NDQgdGVzdHMvZmlsZV9maWx0ZXIvZmlsZS56c3RkLnNpZwoKCmJhc2UtY29t
-bWl0OiA2YjVjNjcxZDM1YjFiODQ0NjhkYTFmZWYyYjliZDhlMDU2ODJmN2U2Ci0tCjIuNDcuMwoK
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+QWRkIGEgZmlsZS56c3RkIHNpbWlsYXIgdG8gdGhlIG90aGVyIGNvbXByZXNzaW9uIG1ldGhvZHMg
+YW5kIGdlbmVyYXRlCmEgZ3BnIHNpZ25hdHVyZSB3aXRoIGBncGcgLS1kZXRhY2gtc2lnbmAKClNp
+Z25lZC1vZmYtYnk6IExvZ2FuIEd1bnRob3JwZSA8bG9nYW5nQGRlbHRhdGVlLmNvbT4KLS0tCiB0
+ZXN0cy9maWxlX2ZpbHRlci9maWxlLnpzdGQgICAgIHwgQmluIDAgLT4gMjYgYnl0ZXMKIHRlc3Rz
+L2ZpbGVfZmlsdGVyL2ZpbGUuenN0ZC5zaWcgfCBCaW4gMCAtPiAzMTAgYnl0ZXMKIDIgZmlsZXMg
+Y2hhbmdlZCwgMCBpbnNlcnRpb25zKCspLCAwIGRlbGV0aW9ucygtKQogY3JlYXRlIG1vZGUgMTAw
+NjQ0IHRlc3RzL2ZpbGVfZmlsdGVyL2ZpbGUuenN0ZAogY3JlYXRlIG1vZGUgMTAwNjQ0IHRlc3Rz
+L2ZpbGVfZmlsdGVyL2ZpbGUuenN0ZC5zaWcKCmRpZmYgLS1naXQgYS90ZXN0cy9maWxlX2ZpbHRl
+ci9maWxlLnpzdGQgYi90ZXN0cy9maWxlX2ZpbHRlci9maWxlLnpzdGQKbmV3IGZpbGUgbW9kZSAx
+MDA2NDQKaW5kZXggMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMC4uNmVh
+MjRjY2Y4MzkwZjQ1NmE2M2YxNWUxZDBmNDczZDBhMGViYzc1ZQpHSVQgYmluYXJ5IHBhdGNoCmxp
+dGVyYWwgMjYKaGNtZFBjc3tmWklCOW5vXkJRKy17VXFfKnxJSkhRVFlnNTsyYl52IW4yYDJ5bQoK
+bGl0ZXJhbCAwCkhjbVY/ZDAwMDAxCgpkaWZmIC0tZ2l0IGEvdGVzdHMvZmlsZV9maWx0ZXIvZmls
+ZS56c3RkLnNpZyBiL3Rlc3RzL2ZpbGVfZmlsdGVyL2ZpbGUuenN0ZC5zaWcKbmV3IGZpbGUgbW9k
+ZSAxMDA2NDQKaW5kZXggMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMC4u
+YWIxMDFiYjZlODgzYTA5ZGQ0MWFiOGZlMzQ4Y2Y4YTljZTU4NDNjNwpHSVQgYmluYXJ5IHBhdGNo
+CmxpdGVyYWwgMzEwCnpjbVYtNjBtPVN9MFckO3UwU1cqZTc5ai10OWNfcUhhWkJFcVYoPWR0RXBO
+TElOYSpKVTAlKzNXcjJxO0U1RT9DUwp6eUFNZHs9ZiVTYTBEO3hSLUVYc3wkWm5WOEVLbThgQWNn
+NH5eOShFNHl+Xk56YUlOVFFZZyU8V2RXMmFxVihJajEKeklmYnJ2aUM1SF4+YEdnMjxAO0Zwbm89
+Sz9yNXUpNVRNfFIkRkBvdm4yNyZHOGZnLXBWUnZodX1vdnNhY088fXV7CnoyNWk2dXZnZHFBa0NU
+UiRkNEYzcGNjdXNqIyNyQjlBWFMmbWRuKXQtTVlTZD9tLUhJMjxeNUlzZmRsOzFpKXhVWAp6eEtk
+RnReI3xZV1hXMWhhbyQ5MEtNI0N4P2ljMlN2XlNpMzAmaDBtNDw9WEZ2aDsyfXZhaUd1fGg9e3JJ
+M3cqcFUKemk3S1AyVVZVQUNpMnVieE9xMl5vZzRraEglNSViSEt3OU1jd2gpU29iJk96I3VyNlVT
+MT5nMj44PGtFU1NSPFV3Ckk0QX16c05AREpveldATEwKCmxpdGVyYWwgMApIY21WP2QwMDAwMQoK
+LS0gCjIuNDcuMwoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xp
+c3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
