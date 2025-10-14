@@ -4,56 +4,58 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 4E971CCD18E
-	for <grub-devel@archiver.kernel.org>; Tue, 14 Oct 2025 20:17:37 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id F3164CCD184
+	for <grub-devel@archiver.kernel.org>; Tue, 14 Oct 2025 20:18:40 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1v8lR9-0005s4-FM; Tue, 14 Oct 2025 16:15:59 -0400
+	id 1v8lQD-0004Od-Nz; Tue, 14 Oct 2025 16:15:01 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <logang@deltatee.com>)
- id 1v8lR2-0005oX-RA
- for grub-devel@gnu.org; Tue, 14 Oct 2025 16:15:52 -0400
+ (Exim 4.90_1) (envelope-from <gunthorp@deltatee.com>)
+ id 1v8lQ0-00044B-G2
+ for grub-devel@gnu.org; Tue, 14 Oct 2025 16:14:49 -0400
 Received: from ale.deltatee.com ([204.191.154.188])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <logang@deltatee.com>)
- id 1v8lQv-0006d7-PC
- for grub-devel@gnu.org; Tue, 14 Oct 2025 16:15:52 -0400
+ (Exim 4.90_1) (envelope-from <gunthorp@deltatee.com>)
+ id 1v8lPo-0006MX-Ov
+ for grub-devel@gnu.org; Tue, 14 Oct 2025 16:14:48 -0400
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=deltatee.com; s=20200525; h=Subject:In-Reply-To:From:References:Cc:To:
- MIME-Version:Date:Message-ID:content-disposition;
- bh=53BZk/Wh19jfWCc6rT/17GfGhYnRZ0u15jYesNqXINI=; b=UcTWCmHHJeB8glpyiZa1TQ4Z1l
- oK/5uKPdneX5oKhirUEERYOw5cuejgCx05AFrvW29pPjFm554RSddC+cNwzqwPGBSx87BHoc9EWSQ
- /Tz+MdQ0I8apSgaBDwruvvn+SK0dyJm2P5hKL0ecgUKUF6Lx7iROq4xTFiubsASPj6V5lPo4YWm3z
- PD3nLeTU7vFL0WKRH38cKI0xoUuom82Cqvv9UjTpb/TaTgzaJTZqtCw8SAHfieNmnU5pNWAnVg6RH
- lX0s2sRONxqCylo5126AXSQn2aIsaeQIlqgsof7dfpGVa/GEIWuts5xAyoyN+2kJHd3MQQR2tbrjS
- SV7KsvNg==;
-Received: from guinness.priv.deltatee.com ([172.16.1.162])
- by ale.deltatee.com with esmtpsa (TLS1.3) tls
- TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (Exim 4.98.2)
- (envelope-from <logang@deltatee.com>) id 1v8lQh-0000000Cd1w-2ud7;
- Tue, 14 Oct 2025 14:15:32 -0600
-Message-ID: <31816c13-e7e4-48d2-af88-7e5fdfb85795@deltatee.com>
-Date: Tue, 14 Oct 2025 14:15:31 -0600
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
+ d=deltatee.com; s=20200525; h=Subject:MIME-Version:References:In-Reply-To:
+ Message-ID:Date:Cc:To:From:content-disposition;
+ bh=5h0oIAe7SmP7bB9TyCEq0bH+jEgjlMoZMFuFPiEzcEo=; b=OhwfwFpZoCNaWLR8iyzyIBsEEF
+ iCIUD+b3ME3SHbt9zuPkOBNHjRzyn9snRDo50LHZmtKpgFcXpwYWNycO4ot6FwxNIL6jKm+Xb5byo
+ MbPC2BSiZ0FIrLz8d+K2QywzyUgEmrJeCpfa6dNzd083JwvHccpxomxTVayNEvvR0xD4j4eRC6JKL
+ XUaM74o3ef+tIAkxHeVNsCPFDGkMyIzZ5BxZQPNs/UoC9xZp8PWwSiO57sjAX9/g3jQ927gNCADz8
+ rYKp2/pj3v2jcF95zw+/q5Q1OkyrzzWHQUH8lwR9NA7CY5PIsgnVJ8ukMwvrZlVvYuGCINgg4Uc6B
+ E1LDwukw==;
+Received: from cgy1-donard.priv.deltatee.com ([172.16.1.31])
+ by ale.deltatee.com with esmtps (TLS1.3) tls
+ TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.98.2)
+ (envelope-from <gunthorp@deltatee.com>) id 1v8lPe-0000000Cd0b-3lmB;
+ Tue, 14 Oct 2025 14:14:28 -0600
+Received: from gunthorp by cgy1-donard.priv.deltatee.com with local (Exim
+ 4.98.2) (envelope-from <gunthorp@deltatee.com>)
+ id 1v8lPe-000000001Nj-2v74; Tue, 14 Oct 2025 14:14:26 -0600
 To: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
  Alex Burmashev <alexander.burmashev@oracle.com>,
  Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-References: <20251014201421.5279-1-logang@deltatee.com>
-Content-Language: en-CA
+Date: Tue, 14 Oct 2025 14:14:21 -0600
+Message-ID: <20251014201421.5279-5-logang@deltatee.com>
+X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20251014201421.5279-1-logang@deltatee.com>
-X-SA-Exim-Connect-IP: 172.16.1.162
+References: <20251014201421.5279-1-logang@deltatee.com>
+MIME-Version: 1.0
+X-SA-Exim-Connect-IP: 172.16.1.31
 X-SA-Exim-Rcpt-To: grub-devel@gnu.org, daniel.kiper@oracle.com,
  alexander.burmashev@oracle.com, phcoder@gmail.com,
- nagy.elemer.karoly@gmail.com
-X-SA-Exim-Mail-From: logang@deltatee.com
-Subject: Re: [PATCH 0/4] Add zstdio support for booting Trixie kernels in Xen
+ nagy.elemer.karoly@gmail.com, logang@deltatee.com
+X-SA-Exim-Mail-From: gunthorp@deltatee.com
+Subject: [PATCH 4/4] tests/file_filter: Add zstd tests
 X-SA-Exim-Version: 4.2.1 (built Sun, 23 Feb 2025 07:57:16 +0000)
 X-SA-Exim-Scanned: Yes (on ale.deltatee.com)
-Received-SPF: pass client-ip=204.191.154.188; envelope-from=logang@deltatee.com;
- helo=ale.deltatee.com
+Received-SPF: pass client-ip=204.191.154.188;
+ envelope-from=gunthorp@deltatee.com; helo=ale.deltatee.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -76,14 +78,39 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 From: Logan Gunthorpe via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Logan Gunthorpe <logang@deltatee.com>,
- =?UTF-8?Q?Nagy_Elem=C3=A9r_K=C3=A1roly?= <nagy.elemer.karoly@gmail.com>
+ =?UTF-8?q?Nagy=20Elem=C3=A9r=20K=C3=A1roly?= <nagy.elemer.karoly@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-U29ycnksIEkgZm9yZ290IHRvIGFkZCB0aGUgdjIgZmxhZyBpbiB0aGUgUEFUQ0ggc3ViamVjdC4g
-SG9wZWZ1bGx5IGl0J3MKbm90IHRvbyBjb25mdXNpbmcuCgpMb2dhbgoKX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QK
-R3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZv
-L2dydWItZGV2ZWwK
+VGVzdCB6c3RkIGRlY29tcHJlc3Npb24gaW4gdGhlIHNhbWUgd2F5IHRoYXQgb3RoZXIgZGVjb21w
+cmVzc29ycyBhcmUKdGVzdGVkLgoKU2lnbmVkLW9mZi1ieTogTG9nYW4gR3VudGhvcnBlIDxsb2dh
+bmdAZGVsdGF0ZWUuY29tPgotLS0KIHRlc3RzL2ZpbGVfZmlsdGVyL3Rlc3QuY2ZnIHwgMSArCiB0
+ZXN0cy9maWxlX2ZpbHRlcl90ZXN0LmluICB8IDcgKysrKystLQogMiBmaWxlcyBjaGFuZ2VkLCA2
+IGluc2VydGlvbnMoKyksIDIgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvdGVzdHMvZmlsZV9m
+aWx0ZXIvdGVzdC5jZmcgYi90ZXN0cy9maWxlX2ZpbHRlci90ZXN0LmNmZwppbmRleCA0MzA4YWFj
+YTUyYmEuLmVjNGQxMGFiNGIyMyAxMDA2NDQKLS0tIGEvdGVzdHMvZmlsZV9maWx0ZXIvdGVzdC5j
+ZmcKKysrIGIvdGVzdHMvZmlsZV9maWx0ZXIvdGVzdC5jZmcKQEAgLTMsNCArMyw1IEBAIHNldCBj
+aGVja19zaWduYXR1cmVzPWVuZm9yY2UKIGNhdCAvZmlsZS5negogY2F0IC9maWxlLnh6CiBjYXQg
+L2ZpbGUubHpvcAorY2F0IC9maWxlLnpzdGQKIHNldCBjaGVja19zaWduYXR1cmVzPQpkaWZmIC0t
+Z2l0IGEvdGVzdHMvZmlsZV9maWx0ZXJfdGVzdC5pbiBiL3Rlc3RzL2ZpbGVfZmlsdGVyX3Rlc3Qu
+aW4KaW5kZXggZWQ2YWJjYjVhZjQzLi4xODMyNGYxYTA5MzMgMTAwNjQ0Ci0tLSBhL3Rlc3RzL2Zp
+bGVfZmlsdGVyX3Rlc3QuaW4KKysrIGIvdGVzdHMvZmlsZV9maWx0ZXJfdGVzdC5pbgpAQCAtMTks
+MTQgKzE5LDE1IEBAIGdydWJzaGVsbD1AYnVpbGRkaXJAL2dydWItc2hlbGwKIAogLiAiQGJ1aWxk
+ZGlyQC9ncnViLWNvcmUvbW9kaW5mby5zaCIKIAotZmlsdGVycz0iZ3ppbyB4emlvIGx6b3BpbyBw
+Z3AiCitmaWx0ZXJzPSJnemlvIHh6aW8gbHpvcGlvIHpzdGRpbyBwZ3AiCiBtb2R1bGVzPSJjYXQg
+bXBpIgogCiBmb3IgbW9kIGluICQoY3V0IC1kICcgJyAtZiAyICJAYnVpbGRkaXJAL2dydWItY29y
+ZS9jcnlwdG8ubHN0IiAgfCBzb3J0IC11KTsgZG8KICAgICBtb2R1bGVzPSIkbW9kdWxlcyAkbW9k
+IgogZG9uZQogCi1mb3IgZmlsZSBpbiBmaWxlLmd6IGZpbGUueHogZmlsZS5sem9wIGZpbGUuZ3ou
+c2lnIGZpbGUueHouc2lnIGZpbGUubHpvcC5zaWcga2V5cy5wdWI7IGRvCitmb3IgZmlsZSBpbiBm
+aWxlLmd6IGZpbGUueHogZmlsZS5sem9wIGZpbGUuenN0ZCBmaWxlLmd6LnNpZyBmaWxlLnh6LnNp
+ZyBcCisgICAgICAgICAgICBmaWxlLmx6b3Auc2lnIGZpbGUuenN0ZC5zaWcga2V5cy5wdWI7IGRv
+CiAgICAgZmlsZXM9IiRmaWxlcyAvJGZpbGU9QHNyY2RpckAvdGVzdHMvZmlsZV9maWx0ZXIvJGZp
+bGUiCiBkb25lCiAKQEAgLTM1LDYgKzM2LDggQEAgcmVzdWx0PSJIZWxsbywgdXNlciEKIAogSGVs
+bG8sIHVzZXIhCiAKK0hlbGxvLCB1c2VyIQorCiBIZWxsbywgdXNlciEiCiAKIG91dD0iJCgiJHtn
+cnVic2hlbGx9IiAtLW1vZHVsZXM9IiRtb2R1bGVzICRmaWx0ZXJzIiAtLWZpbGVzPSIkZmlsZXMi
+ICJAc3JjZGlyQC90ZXN0cy9maWxlX2ZpbHRlci90ZXN0LmNmZyIpIgotLSAKMi40Ny4zCgoKX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBt
+YWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWls
+bWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
