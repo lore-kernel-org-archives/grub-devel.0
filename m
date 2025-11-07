@@ -4,79 +4,88 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id D8DDFCCFA13
-	for <grub-devel@archiver.kernel.org>; Thu,  6 Nov 2025 21:04:06 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1EC3CCCFA05
+	for <grub-devel@archiver.kernel.org>; Fri,  7 Nov 2025 00:25:24 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1vH78u-0007UI-Gb; Thu, 06 Nov 2025 16:03:40 -0500
+	id 1vHAHq-0008E2-FM; Thu, 06 Nov 2025 19:25:07 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1vH78t-0007UA-AF
- for grub-devel@gnu.org; Thu, 06 Nov 2025 16:03:39 -0500
-Received: from mail-ed1-x532.google.com ([2a00:1450:4864:20::532])
+ id 1vHAHa-0008Cl-CM
+ for grub-devel@gnu.org; Thu, 06 Nov 2025 19:24:50 -0500
+Received: from mail-qt1-x830.google.com ([2607:f8b0:4864:20::830])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
- id 1vH78r-0007Gw-HW
- for grub-devel@gnu.org; Thu, 06 Nov 2025 16:03:39 -0500
-Received: by mail-ed1-x532.google.com with SMTP id
- 4fb4d7f45d1cf-640e9a53ff6so140079a12.0
- for <grub-devel@gnu.org>; Thu, 06 Nov 2025 13:03:37 -0800 (PST)
+ id 1vHAHY-00020H-NR
+ for grub-devel@gnu.org; Thu, 06 Nov 2025 19:24:50 -0500
+Received: by mail-qt1-x830.google.com with SMTP id
+ d75a77b69052e-4ed82ee9e57so3071241cf.0
+ for <grub-devel@gnu.org>; Thu, 06 Nov 2025 16:24:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1762463016; x=1763067816; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=LS6xLtluBJOZQ6bA1eSwiSdM/GT+s096CZJsXOEnKDY=;
- b=YqznXNGwWBsMyw1uauXDmpVJXBgSPDUcUuaZ9E93KOeyCkZxRXoC7lEso3mphhkGM8
- g9KpbXgTfJcVdfvpw7cyp8hdXHF8iKZRVtZpfeExr+sRJC5YniquU7vitVYQFwUfva2k
- dWupxsUW69WsqaqcP0hIpI7O3kI/lI/5V77tPtgCa1NP6fY7dqpl3N+9d3qBEojyojJZ
- 1R9+2Rd541p1Db7SNyFco9YH0ZtNC2yW3+4YB2vKDBadLSB3+hfF2RFpWo4kwL1JgNil
- FHrKNacOUnDXe299FHrz9ge8bLFcTU3IWLYwBDvfYUpASyFszRQ6bYPfvaY8nxEDbi4u
- lY5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1762463016; x=1763067816;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20230601; t=1762475087; x=1763079887; darn=gnu.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to;
- bh=LS6xLtluBJOZQ6bA1eSwiSdM/GT+s096CZJsXOEnKDY=;
- b=jkDv2XivelX9pBlJui/VfhEdl6VOzLev2TWKo4JFr5QFS7TJ0vqGyrP4JbrJKmm0VV
- b8Tqao928k1Shv/LWyfAGJoGd41Ty+R5sQOXLFIVdhv7KF0NlgDm8OWpaW3O0oJqHf2U
- ReXlPOJg3m3IRKyMYwy7ZelA5k8ncRfzN6s+/n33QY07Vs+rwSmv+0BKYv7+TejabLIi
- XXiBYdXixasNBkmgWkYr6+gmbPMgFDPXhQMhcWg+SiSvo3BS8uPilQUg+Y/4dxIz733x
- 0C8HE+5/DiHnVJOU4Ek3MFWHstrFz9SBjTVC9egGVehWPrDRPXM8J6sTCB5KsEJ8VJSp
- c6aA==
-X-Gm-Message-State: AOJu0Yw+LzmJByMMwOAlVgdNBWwvcZfEEzZYtoooowOEi3wql5ofHySY
- tv4IqmI+MD5cQTlTUnr0k186MMDm4YC0m5jPLIPVhk6elNzNrEYp5q+2twS7uzGD+NxLuJMuCI8
- ebAFCWWuma//O4r6NwqcjrntKDlokJsvPea6a
-X-Gm-Gg: ASbGncu3SIyR+tjmOpP0+n/sohCswa+4+VqaPMcl4WYw/Dn5/6PXZ5ocZh8Wc/95dWf
- p0MC4ZkD1d4IZFlqUI7Vsws2zz/Ufzv451HVc+4h5+RiDPMkwWS1G/qw8EHUOyDwcUlURZZx5eT
- aqw1DMP89ZToWpeTnmIfFacOMUf3uik59WkGiJW5L2kM02zfJs9gdwJK5TDlKqiZeZQaVeLZKyX
- i/ziWNFKIpEskNbH5xRikyx/AbLuna4AWwEVP/YoLu+hklcmuxnYRyYHsqS
-X-Google-Smtp-Source: AGHT+IGUTIBubu5O5iZW88dBXrJz2Q/tBAxwmmJcfFYEQLW8mmsv4miHB5icbwEWBN76ZE6bwwP2vb9lcG172el4Sis=
-X-Received: by 2002:a17:907:6eaa:b0:b6d:76a9:e7de with SMTP id
- a640c23a62f3a-b72c08dca22mr71512666b.8.1762463015557; Thu, 06 Nov 2025
- 13:03:35 -0800 (PST)
-MIME-Version: 1.0
-References: <20250907134041.2313-1-adhamilt@gmail.com>
- <20251106132119.4zpwqzfades662ee@tomti.i.net-space.pl>
- <20251106202913.cq5i4l6ft55qh7p3@tomti.i.net-space.pl>
-In-Reply-To: <20251106202913.cq5i4l6ft55qh7p3@tomti.i.net-space.pl>
+ bh=dXpFWcTULxAUfzDI2znEUBvq82Acb2GkCy+zPNJViXo=;
+ b=m0D9fiWrxwkEmJ5UKnoKyNCQnKNBIZ6cyihJccKuo30Lj4AOpInEL1SowzVEcBivit
+ YfK1QFfW/yzqrzvHG6FQe7iE/AnmsLmMUBS2uIgVGQXMGdPMVXAAqhDEWINnRyJ6v/Ml
+ uYGBG+IiW2zQFMvkpiG0HOYM5bXTtUZZkRvu7TXjcyC3s89xSqoNysdxrjXSeriUModA
+ 7Qc/kP+54j3EiSH5Cq10JmneffeRjtzDp7QkUn/cAAxJDRCDlcYkjO45XYCwI1C50T7E
+ YPVaRZbWz273Q/WYQragpFnfQUadzvAvw30htg8kt44ViAFdg9/2BKEOvrvLQG00hJUc
+ uGQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1762475087; x=1763079887;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to;
+ bh=dXpFWcTULxAUfzDI2znEUBvq82Acb2GkCy+zPNJViXo=;
+ b=pcP5fMSg2pu6jnHd1w5wHKjALgD37rRR8dUCvMt3vH9MAbjzCUfcajMaGpf2f9hxnX
+ oKWkbA+kwMMo4tMnfe6d8c34K3vdsq1ryYQQnIcE+18bYddRY35ONN4O50Y+huMdUahB
+ 9rXVdLnqAZra8fOtcoZ/UWEm1Btgz4Ld8aiO8Pdkb2dSquv275nXCQqtWbq5awvm0FvS
+ d3y8R8ab17urr74Sw7KyZG9uLBjYrcPTAtiAAWQxLdx+T840N6GlI05qd+pOWq6J7ibi
+ g/oj8mx9CwHDIdV8vVtZmEneLBGycBw3ChTiwc2isacbfmMpv2dSgEuhORMgz/7ze+2t
+ yRDw==
+X-Gm-Message-State: AOJu0Yz1tsZsfR9qkBWriP5KyrxE6Ll9Uf8t3weJ0wXUHE0jWiUV71pS
+ /Udo+DsQIKICX5/jGoGVBQz39ZfshoTktSQAfckPBydUy2jqd0DmqsJ2BQtw6ssK
+X-Gm-Gg: ASbGnct8SdLRbr+Na8e9Rt5AWm86KkS7nP26B1mjft/4YQQ/FlkYXwtyHzfV0AEo4Yb
+ TjwBjARXm5SO0VzJbcdM5QWHs71G5a6yQ/MGN2HTmBZliH5EsZeHRVXUL5lp44snOR4PD9TALiN
+ 43KA2kG5msdz4nzi3lfVZsHIlLMPc3XgS+I6WlThNjVksy/nGjDFnZgczC0wesUEHcEdZlE6Y0r
+ zKdFbbVqsn3c2uU5KUcZ9yxCV5uH0/FfuJ64UDhSCbcmGR2MRJjmZAA+5Z6gzZQpBvXRxh8t5YK
+ G5i20AJ41tKLThU7OGxCfAMSYbx+2S7Xb6Kw7MqsvtgvbelynUFnVXGZe+h5SGXrUeD1MaVrHtS
+ h/P24gD0z12kqkPYw2naMEGqcJpx7rKfcLK40M+8uOoJgUt48wOjloA1kBTRoMdwTym8F+6q8Bl
+ 8eZ1ZYBpSEL/7qEOvY1QwZi4qjPu/AYwFDrRLqmMDERmgqV7gvQ5702wX7
+X-Google-Smtp-Source: AGHT+IE6RZ7dBuKZP90cxjsPGUitzi52x01v/lRpU5D77KFFAH5H60uzPWKNcH18R8i9GturNGdnRw==
+X-Received: by 2002:ac8:7f06:0:b0:4ed:1af6:230e with SMTP id
+ d75a77b69052e-4ed94a70013mr17350581cf.56.1762475087258; 
+ Thu, 06 Nov 2025 16:24:47 -0800 (PST)
+Received: from hp-eb845-g8.home.local
+ (204-144-198-4.cgn.imoncommunications.net. [204.144.198.4])
+ by smtp.gmail.com with ESMTPSA id
+ d75a77b69052e-4ed8131b3eesm27972601cf.7.2025.11.06.16.24.45
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 06 Nov 2025 16:24:46 -0800 (PST)
 From: Andrew Hamilton <adhamilt@gmail.com>
-Date: Thu, 6 Nov 2025 15:03:24 -0600
-X-Gm-Features: AWmQ_bmS8A0BDDmvDNtbq7Lbox7QRc27b_KZzjPuuRmkFL6mFiaT2tcEikaNGec
-Message-ID: <CA+04=DaO4Muz2aTzg-it_DxDWGi-p722vxVhZfDPJuzmoeEkrg@mail.gmail.com>
-Subject: Re: [PATCH] docs: Add Security Hardening Suggestions
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-Received-SPF: pass client-ip=2a00:1450:4864:20::532;
- envelope-from=adhamilt@gmail.com; helo=mail-ed1-x532.google.com
+To: grub-devel@gnu.org
+Cc: daniel.kiper@oracle.com, safinaskar@zohomail.com, benh@debian.org,
+ bluca@debian.org, kibi@debian.org, Andrew Hamilton <adhamilt@gmail.com>
+Subject: [PATCH v2 1/1] util/grub.d/00_header.in: Disable loading all_video
+ for EFI
+Date: Thu,  6 Nov 2025 18:24:33 -0600
+Message-ID: <20251107002433.42648-2-adhamilt@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20251107002433.42648-1-adhamilt@gmail.com>
+References: <20251107002433.42648-1-adhamilt@gmail.com>
+MIME-Version: 1.0
+Received-SPF: pass client-ip=2607:f8b0:4864:20::830;
+ envelope-from=adhamilt@gmail.com; helo=mail-qt1-x830.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -91,194 +100,58 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============7861040973358660664=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============7861040973358660664==
-Content-Type: multipart/alternative; boundary="000000000000f8dd4c0642f365c6"
-
---000000000000f8dd4c0642f365c6
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Yes, will do!
-
-On Thu, Nov 6, 2025 at 2:29=E2=80=AFPM Daniel Kiper <dkiper@net-space.pl> w=
-rote:
-
-> On Thu, Nov 06, 2025 at 02:21:19PM +0100, Daniel Kiper wrote:
-> > On Sun, Sep 07, 2025 at 08:40:41AM -0500, Andrew Hamilton wrote:
-> > > Add some suggestions to the security section on maximizing the
-> > > security hardening of GRUB.
-> > >
-> > > Signed-off-by: Andrew Hamilton <adhamilt@gmail.com>
-> > > ---
-> > >  docs/grub.texi | 45 +++++++++++++++++++++++++++++++++++++++++++++
-> > >  1 file changed, 45 insertions(+)
-> > >
-> > > diff --git a/docs/grub.texi b/docs/grub.texi
-> > > index 34b3484dc..55170e589 100644
-> > > --- a/docs/grub.texi
-> > > +++ b/docs/grub.texi
-> > > @@ -8675,6 +8675,7 @@ environment variables and commands are listed i=
-n
-> the same order.
-> > >  * Measured Boot::                    Measuring boot components
-> > >  * Lockdown::                         Lockdown when booting on a
-> secure setup
-> > >  * TPM2 key protector::               Managing disk key with TPM2 key
-> protector
-> > > +* Hardening::                        Configuration and customization
-> to maximize security
-> > >  @end menu
-> > >
-> > >  @node Authentication and authorisation
-> > > @@ -9363,6 +9364,50 @@ which increases the risk of password leakage
-> during the process. Moreover, the
-> > >  superuser list must be well maintained, and the password used cannot
-> be
-> > >  synchronized with LUKS key rotation.
-> > >
-> > > +@node Hardening
-> > > +@section Hardening
-> > > +
-> > > +Security hardening involves additional / optional configuration and
-> > > +customization steps to GRUB to maximize security. The extent to whic=
-h
-> > > +hardening can be accomplished depends on the threats attempting to b=
-e
-> > > +mitigated for a given system / device, the device architecture, and
-> number
-> > > +of GRUB features required. The following is a listing of hardening
-> steps which
-> > > +may be considered:
-> > > +
-> > > +@itemize
-> > > +@item (EFI Only) Enable secure boot to enable lockdown mode. This
-> will limit
-> > > +the attack surface of GRUB by limiting the commands and file systems
-> > > +supported. (@pxref{Lockdown})
-> > > +@item (EFI Only) No-Execute capability of memory segments will be
-> configured
-> > > +by GRUB as indicated by the UEFI. This makes some classes of
-> vulnerabilities
-> > > +more difficult by providing support for marking memory as either
-> writable or
-> >
-> > s/difficult/difficult to exploit/
-> >
-> > I will fix this for you.
-> >
-> > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
->
-> Well, the patch does not apply on latest master. May I ask you to rebase
-> the patch on top of it?
->
-> Daniel
->
-
---000000000000f8dd4c0642f365c6
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">Yes, will do!</div><div><br><div class=3D"gmail_quote gma=
-il_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Thu, Nov 6, 20=
-25 at 2:29=E2=80=AFPM Daniel Kiper &lt;<a href=3D"mailto:dkiper@net-space.p=
-l">dkiper@net-space.pl</a>&gt; wrote:<br></div><blockquote class=3D"gmail_q=
-uote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1e=
-x">On Thu, Nov 06, 2025 at 02:21:19PM +0100, Daniel Kiper wrote:<br>
-&gt; On Sun, Sep 07, 2025 at 08:40:41AM -0500, Andrew Hamilton wrote:<br>
-&gt; &gt; Add some suggestions to the security section on maximizing the<br=
->
-&gt; &gt; security hardening of GRUB.<br>
-&gt; &gt;<br>
-&gt; &gt; Signed-off-by: Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gma=
-il.com" target=3D"_blank">adhamilt@gmail.com</a>&gt;<br>
-&gt; &gt; ---<br>
-&gt; &gt;=C2=A0 docs/grub.texi | 45 +++++++++++++++++++++++++++++++++++++++=
-++++++<br>
-&gt; &gt;=C2=A0 1 file changed, 45 insertions(+)<br>
-&gt; &gt;<br>
-&gt; &gt; diff --git a/docs/grub.texi b/docs/grub.texi<br>
-&gt; &gt; index 34b3484dc..55170e589 100644<br>
-&gt; &gt; --- a/docs/grub.texi<br>
-&gt; &gt; +++ b/docs/grub.texi<br>
-&gt; &gt; @@ -8675,6 +8675,7 @@ environment variables and commands are list=
-ed in the same order.<br>
-&gt; &gt;=C2=A0 * Measured Boot::=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 Measuring boot components<br>
-&gt; &gt;=C2=A0 * Lockdown::=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Lockdown when booting on a sec=
-ure setup<br>
-&gt; &gt;=C2=A0 * TPM2 key protector::=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0Managing disk key with TPM2 key protector<br>
-&gt; &gt; +* Hardening::=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 Configuration and customization to maxim=
-ize security<br>
-&gt; &gt;=C2=A0 @end menu<br>
-&gt; &gt;<br>
-&gt; &gt;=C2=A0 @node Authentication and authorisation<br>
-&gt; &gt; @@ -9363,6 +9364,50 @@ which increases the risk of password leaka=
-ge during the process. Moreover, the<br>
-&gt; &gt;=C2=A0 superuser list must be well maintained, and the password us=
-ed cannot be<br>
-&gt; &gt;=C2=A0 synchronized with LUKS key rotation.<br>
-&gt; &gt;<br>
-&gt; &gt; +@node Hardening<br>
-&gt; &gt; +@section Hardening<br>
-&gt; &gt; +<br>
-&gt; &gt; +Security hardening involves additional / optional configuration =
-and<br>
-&gt; &gt; +customization steps to GRUB to maximize security. The extent to =
-which<br>
-&gt; &gt; +hardening can be accomplished depends on the threats attempting =
-to be<br>
-&gt; &gt; +mitigated for a given system / device, the device architecture, =
-and number<br>
-&gt; &gt; +of GRUB features required. The following is a listing of hardeni=
-ng steps which<br>
-&gt; &gt; +may be considered:<br>
-&gt; &gt; +<br>
-&gt; &gt; +@itemize<br>
-&gt; &gt; +@item (EFI Only) Enable secure boot to enable lockdown mode. Thi=
-s will limit<br>
-&gt; &gt; +the attack surface of GRUB by limiting the commands and file sys=
-tems<br>
-&gt; &gt; +supported. (@pxref{Lockdown})<br>
-&gt; &gt; +@item (EFI Only) No-Execute capability of memory segments will b=
-e configured<br>
-&gt; &gt; +by GRUB as indicated by the UEFI. This makes some classes of vul=
-nerabilities<br>
-&gt; &gt; +more difficult by providing support for marking memory as either=
- writable or<br>
-&gt;<br>
-&gt; s/difficult/difficult to exploit/<br>
-&gt;<br>
-&gt; I will fix this for you.<br>
-&gt;<br>
-&gt; Reviewed-by: Daniel Kiper &lt;<a href=3D"mailto:daniel.kiper@oracle.co=
-m" target=3D"_blank">daniel.kiper@oracle.com</a>&gt;<br>
-<br>
-Well, the patch does not apply on latest master. May I ask you to rebase<br=
->
-the patch on top of it?<br>
-<br>
-Daniel<br>
-</blockquote></div></div>
-
---000000000000f8dd4c0642f365c6--
-
-
---===============7861040973358660664==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============7861040973358660664==--
-
+TG9hZGluZyBhbGxfdmlkZW8gZm9yIEVGSSBjYW4gY2F1c2UgdmlkZW8gaXNzdWVzIGluIHNvbWUg
+Y2FzZXMKc2luY2UgR1JVQiBCb2Nocy9DaXJydXMgZHJpdmVycyBtYXkgY29uZmxpY3Qgd2l0aCBu
+YXRpdmUgRUZJIGRyaXZlcnMuCkNoYW5nZSBkZWZhdWx0IGJlaGF2aW9yIGZvciBFRkkgdG8gb25s
+eSBsb2FkIEVGSSBzcGVjaWZpYyB2aWRlbwptb2R1bGVzLiBBbHNvIGluY2x1ZGUgYSBuZXcgZW52
+aXJvbm1lbnQgdmFyaWFibGUgdG8gcmVzdG9yZSB0aGUgb2xkCmJlaGF2aW9yIGlmIG5lZWRlZC4K
+CkZpeGVzOiBodHRwczovL3NhdmFubmFoLmdudS5vcmcvYnVncy9pbmRleC5waHA/NjYyMDAKClNp
+Z25lZC1vZmYtYnk6IEFuZHJldyBIYW1pbHRvbiA8YWRoYW1pbHRAZ21haWwuY29tPgotLS0KIGRv
+Y3MvZ3J1Yi50ZXhpICAgICAgICAgICB8ICA3ICsrKysrKysKIHV0aWwvZ3J1Yi1ta2NvbmZpZy5p
+biAgICB8ICAzICsrLQogdXRpbC9ncnViLmQvMDBfaGVhZGVyLmluIHwgMTYgKysrKysrKysrKysr
+KysrLQogMyBmaWxlcyBjaGFuZ2VkLCAyNCBpbnNlcnRpb25zKCspLCAyIGRlbGV0aW9ucygtKQoK
+ZGlmZiAtLWdpdCBhL2RvY3MvZ3J1Yi50ZXhpIGIvZG9jcy9ncnViLnRleGkKaW5kZXggNWIyM2Fl
+NDdiLi4xZWM1ZDM1NjYgMTAwNjQ0Ci0tLSBhL2RvY3MvZ3J1Yi50ZXhpCisrKyBiL2RvY3MvZ3J1
+Yi50ZXhpCkBAIC0xNjQyLDYgKzE2NDIsMTMgQEAgVGhpcyBvcHRpb24gaXMgdW5zZXQgYnkgZGVm
+YXVsdCwgYW5kIGlzIGRlcHJlY2F0ZWQgaW4gZmF2b3VyIG9mIHRoZSBsZXNzCiBjb25mdXNpbmcg
+QHNhbXB7R1JVQl9USU1FT1VUX1NUWUxFPWNvdW50ZG93bn0gb3IKIEBzYW1we0dSVUJfVElNRU9V
+VF9TVFlMRT1oaWRkZW59LgogCitAaXRlbSBHUlVCX0ZPUkNFX0VGSV9BTExfVklERU8KK1doZW4g
+c2V0IHRvIHRydWUsIHRoaXMgd2lsbCBhbGxvdyBncnViLW1rY29uZmlnIHRvIGdlbmVyYXRlIGEg
+R1JVQiBjb25maWcKK3RoYXQgc3VwcG9ydHMgbG9hZGluZyB0aGUgYWxsX3ZpZGVvIG1vZHVsZSBv
+biB0aGUgRUZJIHBsYXRmb3JtIGluc3RlYWQgb2YKK2p1c3QgdGhlIGVmaV9nb3AgYW5kIGVmaV91
+Z2EgbW9kdWxlcy4KKworVGhpcyBvcHRpb24gaXMgdW5zZXQgYnkgZGVmYXVsdC4KKwogQGVuZCB0
+YWJsZQogCiBGb3IgbW9yZSBkZXRhaWxlZCBjdXN0b21pc2F0aW9uIG9mIEBjb21tYW5ke2dydWIt
+bWtjb25maWd9J3Mgb3V0cHV0LCB5b3UgbWF5CmRpZmYgLS1naXQgYS91dGlsL2dydWItbWtjb25m
+aWcuaW4gYi91dGlsL2dydWItbWtjb25maWcuaW4KaW5kZXggMzJjNDgwZGFlLi40NTc4N2ExZDEg
+MTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi1ta2NvbmZpZy5pbgorKysgYi91dGlsL2dydWItbWtjb25m
+aWcuaW4KQEAgLTI1NSw3ICsyNTUsOCBAQCBleHBvcnQgR1JVQl9ERUZBVUxUIFwKICAgR1JVQl9F
+TkFCTEVfQ1JZUFRPRElTSyBcCiAgIEdSVUJfQkFEUkFNIFwKICAgR1JVQl9PU19QUk9CRVJfU0tJ
+UF9MSVNUIFwKLSAgR1JVQl9ESVNBQkxFX1NVQk1FTlUKKyAgR1JVQl9ESVNBQkxFX1NVQk1FTlUg
+XAorICBHUlVCX0ZPUkNFX0VGSV9BTExfVklERU8KIAogaWYgdGVzdCAieCR7Z3J1Yl9jZmd9IiAh
+PSAieCI7IHRoZW4KICAgcm0gLWYgIiR7Z3J1Yl9jZmd9Lm5ldyIKZGlmZiAtLWdpdCBhL3V0aWwv
+Z3J1Yi5kLzAwX2hlYWRlci5pbiBiL3V0aWwvZ3J1Yi5kLzAwX2hlYWRlci5pbgppbmRleCA5ZDM2
+ZmVkYTMuLjc3ODM0Y2ZhZiAxMDA2NDQKLS0tIGEvdXRpbC9ncnViLmQvMDBfaGVhZGVyLmluCisr
+KyBiL3V0aWwvZ3J1Yi5kLzAwX2hlYWRlci5pbgpAQCAtMTI0LDEwICsxMjQsMjQgQEAgaWYgWyAt
+biAiJHtHUlVCX1ZJREVPX0JBQ0tFTkR9IiBdOyB0aGVuCiAgIGluc21vZCAke0dSVUJfVklERU9f
+QkFDS0VORH0KIEVPRgogZWxzZQorIyBGb3IgRUZJLCB1c2UgRUZJIHZpZGVvIGRyaXZlcnMgb25s
+eSBieSBkZWZhdWx0IHRvIGF2b2lkIGNvbmZsaWN0IGJldHdlZW4KKyMgR1JVQiBCb2Nocy9DaXJy
+dXMgYW5kIG5hdGl2ZSBFRkkgZHJpdmVycy4gSWYgR1JVQl9GT1JDRV9FRklfQUxMX1ZJREVPIGlz
+CisjIHNldC90cnVlIHRoZW4gZGVmZXIgYmFjayB0byBhbGxfdmlkZW8gZXZlbiBmb3IgRUZJLgor
+aWYgWyAiJHtHUlVCX0ZPUkNFX0VGSV9BTExfVklERU99IiA9ICIxIiBdOyB0aGVuCisgICAgY2F0
+IDw8RU9GCisgIGlmIFsgeFwkZmVhdHVyZV9hbGxfdmlkZW9fbW9kdWxlID0geHkgXTsgdGhlbgor
+RU9GCitlbHNlICMgR1JVQl9GT1JDRV9FRklfQUxMX1ZJREVPIGlzIG5vdCBzZXQgdHJ1ZQorICAg
+IGNhdCA8PEVPRgorICBpZiBbIHhcJGdydWJfcGxhdGZvcm0gPSB4ZWZpIF07IHRoZW4KKyAgICBp
+bnNtb2QgZWZpX2dvcAorICAgIGluc21vZCBlZmlfdWdhCisgIGVsaWYgWyB4XCRmZWF0dXJlX2Fs
+bF92aWRlb19tb2R1bGUgPSB4eSBdOyB0aGVuCitFT0YKK2ZpICMgZW5kIEdSVUJfRk9SQ0VfRUZJ
+X0FMTF9WSURFTwogIyBJZiBhbGxfdmlkZW8ubW9kIGlzbid0IGF2YWlsYWJsZSBsb2FkIGFsbCBt
+b2R1bGVzIGF2YWlsYWJsZQogIyB3aXRoIHZlcnNpb25zIHByaW9yIHRvIGludHJvZHVjdGlvbiBv
+ZiBhbGxfdmlkZW8ubW9kCiBjYXQgPDxFT0YKLSAgaWYgWyB4XCRmZWF0dXJlX2FsbF92aWRlb19t
+b2R1bGUgPSB4eSBdOyB0aGVuCiAgICAgaW5zbW9kIGFsbF92aWRlbwogICBlbHNlCiAgICAgaW5z
+bW9kIGVmaV9nb3AKLS0gCjIuNDMuMAoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9y
+ZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
