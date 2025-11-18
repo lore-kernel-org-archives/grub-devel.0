@@ -4,184 +4,182 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 9B34ECEE347
-	for <grub-devel@archiver.kernel.org>; Tue, 18 Nov 2025 18:01:08 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 755A0CEE345
+	for <grub-devel@archiver.kernel.org>; Tue, 18 Nov 2025 18:01:13 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1vLQ0U-000324-0w; Tue, 18 Nov 2025 13:00:46 -0500
+	id 1vLQ0P-00030S-Ce; Tue, 18 Nov 2025 13:00:41 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1vLQ0S-00031W-7U
- for grub-devel@gnu.org; Tue, 18 Nov 2025 13:00:44 -0500
-Received: from mx0b-00069f02.pphosted.com ([205.220.177.32])
+ id 1vLQ0M-0002zm-Ay
+ for grub-devel@gnu.org; Tue, 18 Nov 2025 13:00:38 -0500
+Received: from mx0a-00069f02.pphosted.com ([205.220.165.32])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1vLQ0Q-0005Co-QX
- for grub-devel@gnu.org; Tue, 18 Nov 2025 13:00:43 -0500
-Received: from pps.filterd (m0246631.ppops.net [127.0.0.1])
- by mx0b-00069f02.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 5AIHNIAO029271;
- Tue, 18 Nov 2025 18:00:40 GMT
+ id 1vLQ0K-0005CF-9i
+ for grub-devel@gnu.org; Tue, 18 Nov 2025 13:00:38 -0500
+Received: from pps.filterd (m0246629.ppops.net [127.0.0.1])
+ by mx0b-00069f02.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 5AIHNMlO031229;
+ Tue, 18 Nov 2025 18:00:34 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
  :content-type:date:from:message-id:mime-version:subject:to; s=
- corp-2025-04-25; bh=4G1M32R2t18+Rwo8ePIP5pMDfcfv5uxu0QSc4xSZcGk=; b=
- ZBF/gBY8YuLpQV9LCh9vuVOHvvUdkv3XzMEhCc/ozwSl+tSSCqMzHNqi/PExAEvM
- j683lHa+ru/wKcA6j5msyD64F+Aq6ivF9bH2yaLZSVkKx/RdIpdFS2kiif+MvbuS
- /zQEpZ9A0qhd1K7EPeXKthuSIBT9M5rlPKG+iP9a4gBdtDpLhPsd/iyLP2Btvn4X
- glEHU0iQ0sQ+cfPVKntF/vAzxSbpWcAmvi7boHXNR0We7owywpclYaSx2jwZaDgM
- z5kh418uNZ08SLRh6LUhBlTJz7CeP4rliciLq2Lnzj513eutYtQIT+DjpSBAM15f
- lZrzTACaBilL/fG4cxXnMQ==
-Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com
- (iadpaimrmta01.appoci.oracle.com [130.35.100.223])
- by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4aej905dvf-1
+ corp-2025-04-25; bh=YTVnzC/aVFGerQ7dT8ZXrK4GmG/ccD8BhsREwWn+4cA=; b=
+ TONdLVBQplZxTShnxNk/pRYGHM6JqLvvww1pQlpcIuvFemhMDtRtN8DMRueSCPjy
+ 2bsZJxKlIAk25bQth4MMxlE/cxryxsVdY/cDcPAvFyN1KYGxOzAo7ogBYapJi69M
+ 52XsfqZNDC4skLeec8BUHKWuKTWGWbn/wQqXyF4/8sA9dJk6Mwawh1a4Ywfmjdu5
+ SwlbHtd4HR25HMkSs6L4sMGvB5L3Kc9bgs70MoiqdGR3vI7vmWOXi0ckE+pYXmfz
+ jZ4I4OvCcQzTuUtT+n9qtwkEiK6S63d0zb+7aI/Sj0mwNocJnS+OgheIam78swY2
+ PrgItkXCWYpCwAmVZKSsrA==
+Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com
+ (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
+ by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4aejbunab3-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 18 Nov 2025 18:00:40 +0000 (GMT)
+ Tue, 18 Nov 2025 18:00:33 +0000 (GMT)
 Received: from pps.filterd
- (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
- by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.2/8.18.1.2)
- with ESMTP id 5AIHLk8r035861; Tue, 18 Nov 2025 18:00:39 GMT
-Received: from sn4pr0501cu005.outbound.protection.outlook.com
- (mail-southcentralusazon11011053.outbound.protection.outlook.com
- [40.93.194.53])
- by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id
- 4aefykr6t0-1
+ (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+ by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.2/8.18.1.2)
+ with ESMTP id 5AIGj7JW004322; Tue, 18 Nov 2025 18:00:33 GMT
+Received: from bn1pr04cu002.outbound.protection.outlook.com
+ (mail-eastus2azon11010022.outbound.protection.outlook.com [52.101.56.22])
+ by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id
+ 4aefy9808k-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 18 Nov 2025 18:00:39 +0000
+ Tue, 18 Nov 2025 18:00:33 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KFCy9YDCi8q5ILqekuVlLuWESSv2Ef52REZM7hAlx28X6134E4I1dEm67yj0AITGZsftfAb2Zjq+qjEZDNzVByPMsgBBFEz7+EVHIiV8yrNUh/C2pPhxrS3a1qOB2SAmwVqf2KoNM2NzQgRofT0Wzlv6uEwGUi2U/gwoVyyW+ZV4OIui334aiAi2IcL2M/mh5vnf4xkukKEiSrG5WbhSNfGkk1l7+MLX4wzkCWQrO1rymjP2iX16VZFWnAQJjz9MHNt+mp7SfZrFBK0059uhmHJddQRZshmOmwTtH31h8Nl+xF43yunrPDHVOgQVX8ft7EqdHGMhMcsSkhLY9U4ahg==
+ b=fz8AHVwpouQwn8g3Vf3mBnnjknjGZ/fZ4QSD0pTtFRCdv846UD0bMmuEjOjAWBXxGanb4OIVFDEIMmDTdQdMYlEwcJ3kP2QMk6pmEbesc0ZSDTQRs6PcRGzN/IG9XV3LRMI49DFdgsJx8BmMBAs/17o9hQy6EoGmIKLouXIU38ujW3sZs4U28NN5FhYJLzNKcQTwp/JkLGm/NSg9KzpoAlBVTfkDOJ4TUNKKu0c7D1TqyugFcTbkc8qB/bc1FVzRzDa2rcfzVywAXpn0Trr6BgMr+bsJpwZcJxC9nDJ8uRqZqzyFB74pPDrWbk8eGlza3LDWG+N8Rll/ncQ+U4LTeg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4G1M32R2t18+Rwo8ePIP5pMDfcfv5uxu0QSc4xSZcGk=;
- b=eyH+WWnZEQ9jTCJAx+xa4kU1NiYf+mYZRo3zwMCiepvSncVHE8TuDYxp840ros8IF6EJzoOju5X7ZVqACu9KGtrn6HUuq04cdGvbqApW+Mq9bTiwGu4itxArRwsVKEbgHbAi3Fnzz2dWK22Ac7N2jEfjA/7wK/kyLuYuvDyKlotaP++H6Hh7kaXYmIc6gKG/iC0nHCHtb/U/2neaVoLRW9vHU44uZ5a3CWL89qw+6MfaCLosLiQ0hp7VQZwrme/Aazdz4lVFM9XkWwfwsZL4z1Esm9xdmAInEUfCjZKCaTivC1PZ7GNTqGEu3T7UFj2k5aEI21nCmonTiGlbQfhIHQ==
+ bh=YTVnzC/aVFGerQ7dT8ZXrK4GmG/ccD8BhsREwWn+4cA=;
+ b=Rv6/fNgL7VGjpEo19cV/diW2B7DLdirVDoEXVYAKyIc6a+v348o/U3hE8kkSA11dR68do4PXfUHZ5NyKMOS50IBO7EkQtw2vNBanlldm1VZg9f3I7TFnKJVdwzYpVDKWAHkssNwHPPmIOdqrQFSs9ImRPIABQuafK/6yM0dKaObOQxXrP8Z94PZPaazLqDJxu90+5jJrDf3FjAJ/OtNinC9T8wdmrYEiqcOTXqjj3x5Y277H07S8OlJK10hqNq4+wAAkbXOiJWbuulwlwiuvGby6QTZBOIp049DsshBIU54V5CRQ7EV0YezPGFJll/4ND7pADjQq+mHPxz54/NJ1sQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4G1M32R2t18+Rwo8ePIP5pMDfcfv5uxu0QSc4xSZcGk=;
- b=eT7+VlN+ANUXTRw8qgGJnAY7D3UuQdjvz+Qsp9cB9KeaaQs4AsCYBPGQywNx1WtglASgmCRm+apKhjtZ6uMwreF3nrTIsB/uL5lqLixYq2H4Txymvq8WnOq9GXsBOEkGVto+AN19utx7KXOy3ipldgzGipMtvjOoLyfrNeRwE2U=
+ bh=YTVnzC/aVFGerQ7dT8ZXrK4GmG/ccD8BhsREwWn+4cA=;
+ b=hUeitxM9EsLDLrO3AOuM8/+eU8rrR4xjTN4Pqnm5H0cce3F978HkenjyOGUQD+48FdX7bZnk1ROuxYTEGT5Z38HFh3NQB5Qp2pj6wlHx4YzfMXzV65FoBQJnkpfUzyfrzTp/O2045hLi1Fp3tzHlTD+ZsnmtFb5Pc3rxv8SPxDY=
 Received: from DM6PR10MB4124.namprd10.prod.outlook.com (2603:10b6:5:218::18)
  by BLAPR10MB4963.namprd10.prod.outlook.com (2603:10b6:208:326::23) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9320.21; Tue, 18 Nov
- 2025 18:00:36 +0000
+ 2025 18:00:29 +0000
 Received: from DM6PR10MB4124.namprd10.prod.outlook.com
  ([fe80::b254:4bfb:b53:233b]) by DM6PR10MB4124.namprd10.prod.outlook.com
  ([fe80::b254:4bfb:b53:233b%5]) with mapi id 15.20.9343.009; Tue, 18 Nov 2025
- 18:00:36 +0000
+ 18:00:29 +0000
 To: grub-devel@gnu.org, oss-security@lists.openwall.com
-Subject: [SECURITY PATCH 3/8] net/net: Unregister net_set_vlan command on
- unload
-Date: Tue, 18 Nov 2025 19:00:16 +0100
-Message-Id: <20251118180021.2890-4-daniel.kiper@oracle.com>
+Subject: [SECURITY PATCH 1/8] commands/test: Fix error in recursion depth
+ calculation
+Date: Tue, 18 Nov 2025 19:00:14 +0100
+Message-Id: <20251118180021.2890-2-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 2.11.0
-X-ClientProxiedBy: WA2P291CA0022.POLP291.PROD.OUTLOOK.COM
- (2603:10a6:1d0:1e::24) To DM6PR10MB4124.namprd10.prod.outlook.com
+X-ClientProxiedBy: BE1P281CA0031.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:b10:22::15) To DM6PR10MB4124.namprd10.prod.outlook.com
  (2603:10b6:5:218::18)
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: DM6PR10MB4124:EE_|BLAPR10MB4963:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0481a7ba-6154-4017-79d7-08de26cc607b
+X-MS-Office365-Filtering-Correlation-Id: 2196a8f4-d3f1-494c-c9a0-08de26cc5c1e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|1800799024;
-X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?wNjuQ8Zrb/Dg/0oBgyEEO7XjRgMHTSXxPXoL/jQhtOrtUMcwoVRdyTVVaEsX?=
- =?us-ascii?Q?R+XGV9PVd2h7DBUU+y5GpyZJYT2TKQ4+T4Nb7jSLWhsgLAmc8Bt6ihXH0KFg?=
- =?us-ascii?Q?UeW8z+0NDZVA7HG2LlVjo1Py/gEXD7bSF07bV0DhRKJDhlXGG/U62ZizVoeU?=
- =?us-ascii?Q?gCRi4XsgMbANOVegnXqpMhcbsBHCyVu/AS1Tcrp0ap2zy78NczRBrphxzS1M?=
- =?us-ascii?Q?gYkrfk+COoKzL6pVXAoHi0H6jA5XAtS0NEAV4JG+0sdp2MqZb8bgWHQxnD9K?=
- =?us-ascii?Q?IN2EWEikOE7tcFWiweweArqVwrqV0c0SZsJO9vlYZDBWHfowGMYobCqUIfdp?=
- =?us-ascii?Q?dsaRcmjXjYGIT/0KiI/I0zHwg97iw+zyyq4OhfWUFkNSKlyE4XYkmjb6z7y1?=
- =?us-ascii?Q?a9cmdtQIJHVffTgFh/O01XTu23uxZoKvuTwkyfwnSTmv47baJ1HPaHt7jG1I?=
- =?us-ascii?Q?UwsWJuJWglrhnM/4dZCcW+TTDr7AVIs4ruw1MgQtiYPkJmiUeOmAS02qInCv?=
- =?us-ascii?Q?R6I5VgFCCOgqv1z3npMa83rfmyttV6o6aAiYtz0FEL4L9g+y31dl2ITVrr+r?=
- =?us-ascii?Q?56Q+zJiUbMEytNPXt85O8qayJPHLu3Eoz2D/DipRVg8aXd7FD1BOPgkMDUwk?=
- =?us-ascii?Q?C0DdrrDz0xhTh2b9iVYpQTIyAsXykiuUVxi+jTQxDzczTHJGmdy/tHT1TteM?=
- =?us-ascii?Q?KkAaEGo9TTFUfG+BjEA69ikzW9H/zMsjN0UwejOiTh/CK/HQ8TY/Wm7hkNuA?=
- =?us-ascii?Q?gKLH5RWb6X8AMjz5etsSEzOeR4apE1DsVM+Yo8YAz4HcFjxeegKEp18o8RjE?=
- =?us-ascii?Q?BsLj4gJmrkgB1+zm+zfQUMSyjJkk0yPk7FnIKHxkKrvODT2GfOEhXD7i8x/3?=
- =?us-ascii?Q?vD76pF8evlWEAwBT5TwZCcXpUzKzFk9Afh9WHOcKOlf5prPOsM/R+wds6g/V?=
- =?us-ascii?Q?XbRH/aeYPVwYlH5dCPbz4KwRrXD0j7swy5QNSq/Ku+Xgf44IiS/e1Sd/huss?=
- =?us-ascii?Q?Ji5HHf+YfbrFEwbiyjvkUzDxecy803ZYFPhQYaE4vP7Na8jlqpV/eencvhLE?=
- =?us-ascii?Q?+eFJlMOGQ0kyN1DUnu6JMDWJwxPx2K+yNSnGvRF0JxYmhjrQuXAK425/gCqR?=
- =?us-ascii?Q?C0m/DK/5x5eBcy+slSUH618t482RlbMvdxrgb0EHl/JWTnbDuFCPq/fQu0s6?=
- =?us-ascii?Q?mU4qBfKD9pEx8KDtGj8Ie2eWHpLmpzdYLrBYQgrHK2XOwJjk5AaDvJCS0xAT?=
- =?us-ascii?Q?K1K3jbz+7wTJi+NTxU1+/gQrmXuDMyInohgsNVfkVbPrqVcfC9cMWFboucoy?=
- =?us-ascii?Q?hwTuCaFJy9nUPH3R3yG9SIYOg7+cVN8somfvg4N0TyJacrkaDzjIVQ6xYj8a?=
- =?us-ascii?Q?GoNT4apm/18EjxwGVvogmPmK8mmXSuZLfofBRVPcSByhQrzXvlPSNwZ57rSX?=
- =?us-ascii?Q?xdViCXUjHV9xvMQgQQ5LhGGA4Y6MBnKF?=
+X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?IvXyGmJ06Jl3D1nViLXr0k2i8X94FEpNwEFYiFkevF/mPIOSbx3G44CocUqO?=
+ =?us-ascii?Q?pVmY1YzD0ZsCTEV75qCdTJvHgDf6RtaEhpfQrfwB9Czsug6vHgrwuv1ggXi/?=
+ =?us-ascii?Q?Hu+f60CBa23r0rdy8yVZJnPY6QtgxxiiC06Xjpxc36JBk/MGwCAhj5T71BqQ?=
+ =?us-ascii?Q?dQTwe/tQgeKqdn5USA3RZku1oFUUWX5BsNUWUARc1Fy8+VgR/EV1ZLDXuHU8?=
+ =?us-ascii?Q?HQu/6DZ7JL60ICBkhZZ2ENka4Ftj2gk6wAbKeoEF6Ya4XO0gE0E6Rp1CvbOp?=
+ =?us-ascii?Q?VSFIUmb3tbyurGz6Df1LO5ju+yadi2GTfffW1+C+GgpUbz9Ll9qpHY7bwzHt?=
+ =?us-ascii?Q?wXrfRm/QU/1UwjHtkgrGHJPla411qy18LmxYeoLstjQEA6sd+Afuzeuve938?=
+ =?us-ascii?Q?15jHVF0hs9+E0FD5dLV9DRuudOP52t7pPiLr6h0eWRz1MRDjSQoasHvYSTNy?=
+ =?us-ascii?Q?r9P6hIqgUQkLfrFkqdFaQ1n+7fmwVDaKMTeyteEVTxVZ2Zyr4rUsfV7dVCkN?=
+ =?us-ascii?Q?9R1H6Bha4z3DvUBe8GGOz2YZc/lvpnr9Vkwszq1jZHdNSWUw7BI8IRzxTW3g?=
+ =?us-ascii?Q?XBuD1Ac7MllfpOhH2enlC37WoHqA+h/CU00Gkx9oX93i4DKFXFQCE2GTqYy6?=
+ =?us-ascii?Q?rA0+oCbo4b0y7IFnWftZf22setwf3xcj48006wCKRNMT0DCOJD3cHOFry2lP?=
+ =?us-ascii?Q?UijzXUBjY8FYGyEmBo5Z9ta7WcMc+4Fr7Y08YsXIIbR7xB5knlkA0+VdnPqO?=
+ =?us-ascii?Q?/gps1b88bDYD4QL2kPRgmuveYHhkxK6sIgjFjL4uXlNGayeZhBQE/ccoUM4q?=
+ =?us-ascii?Q?qe/B9dSD2ekLXTPamHIDlRss8+chjRwVfcU7uDAne4wsZ7coyPZ5QUVpjI6P?=
+ =?us-ascii?Q?ap/g4RK+ldDPQH40rGOD9B9ji5XR9pSowQ0oJzel5TbSlaUifDLZNiLcJMn0?=
+ =?us-ascii?Q?nCDJwO4NSEtUWqxJRi+QE2OFZgdyanQj6HeliGbHyRXFn5AtzsHZuhr35bBq?=
+ =?us-ascii?Q?KhekiBPbmJlLUlE3Li4+nGBhQy+w7PHEL3hvNfEJID3cx7d4068/++RGjbB/?=
+ =?us-ascii?Q?MOzrFLL+tibPof2R4JMbviwPUraDzc5yDjsJpC2DXEdpn4EgGqga4DrpStmX?=
+ =?us-ascii?Q?8A1KI1s5kgj+KzOX4cILvujBj66OhhsptsQFCqm0UpnK0rJr7uTz/9D/hEvw?=
+ =?us-ascii?Q?0WrxRwInzkDvJ9D0vYcnCjFc6sE/jnFZA/S0ewInbs7nD/cdOsfiliEUjKVD?=
+ =?us-ascii?Q?J2dSGva99tBPqISIN9vpouHMOdN1AdVmCKJiXeA7/AHGe7BzTZYqJBGu3zbx?=
+ =?us-ascii?Q?GkTMpqVvkiQNnfzEuzQ3cALnY2RUo5TzvfK/owUb3aiAC/ZDc3ZL6/Xe/upl?=
+ =?us-ascii?Q?N2Lc1xV7jonaoiL81EOUhhSe8jWQph1IoX8jkR/WUjjw5TQTLWKemaJ8eoAD?=
+ =?us-ascii?Q?UQcAW0pDrewzz0PanX4NiiGKwQR0Xord?=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DM6PR10MB4124.namprd10.prod.outlook.com; PTR:; CAT:NONE;
  SFS:(13230040)(376014)(366016)(1800799024); DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ma94TeH6r+b7lOHpLa8ii4MTyi0Ob5jXIftbU24ZN4fUZm1hl+iZBWo+yL+L?=
- =?us-ascii?Q?5GRNp0ZXiN/C6WAjNXgctyNjylt/cIyeewwnLrlxniv89gsp179bUGTwOJWN?=
- =?us-ascii?Q?OLTBa1hyF3q3dTC+Zkuz68dLSNqVp6Cj68n7dRVVJCfpdvMVin/qC3uzmc1c?=
- =?us-ascii?Q?0+aebzcZs3sAyHiM5OpbXR1MwpSyehJw3HfddYFmQP8C+BTWe/40d8vL8HZV?=
- =?us-ascii?Q?vlgET7RXAzb1H9O7FYkfJsX+/kAjju98EzcObwJcnVtajwXsAfzwSIR3uFr2?=
- =?us-ascii?Q?0BOuAoUf8QJiKXcyW/TCdAIxZppm3YATjTXjxDIg5sk2UqfweD9sRlCaLsjX?=
- =?us-ascii?Q?xeLDdYUt6zXC+8YnSYUiTpiVg3uR4kqyCwxYn4odpEyyIXgcXGRLafECWRwD?=
- =?us-ascii?Q?PfFHVjMBJVb1W8bZ/oIEzQgW0epLsIRNDxsWY4PAIIbc/TGtIok81Os8e3Jw?=
- =?us-ascii?Q?7FzRsQJTjeb809fZWDBRj5fZCNA8AcjmnVYkCmY2suukFDdknPZWG/S00fzp?=
- =?us-ascii?Q?Xn5vXtAECTak1KspjqMxNTRHURW2/qmFbtuRptD3X1smTgmEcaK2b/ARZro+?=
- =?us-ascii?Q?lTWJPdWC6f1fNmGFqLb6P/n5p6LA7hQa+Q/Wg0b4lELsA0bnvJxleN3QXo8I?=
- =?us-ascii?Q?GZLloRKOHoknLw4o5h4dXm0+/nH95s4YBgKcUixGqmAl53LbGHsw6FjCLbt1?=
- =?us-ascii?Q?IW57ErM1ajoFhT8QmskMK7EapODzrojwnffa+eJounYI+Pjr8NakAmBJygMw?=
- =?us-ascii?Q?1QKzST6SYL8DTA0VjxuN3LfL4w6cgpjAqQY7s0V3jpZrGJzbnccZ45I5tBLn?=
- =?us-ascii?Q?eUcPlImfduqW4SfwJMhmg2HQQVS5l9uSQfTIyYTocGHBqE52QQb3b9uPqvRr?=
- =?us-ascii?Q?TrF4TjiQM7RUMaUx2+pbFNe198CWRXDznkSNJdIldFHwSY2oeusw+Nsrr0gH?=
- =?us-ascii?Q?oDY26GDMMCWl/mgjmeQrxTHBGfqjFWGPJYd0Z1ijpufcEkrXceDxbsN0NmH9?=
- =?us-ascii?Q?Vw1ObVmxPxgV3C9LcxgiYedOLYZWkahzKSlsi7tAjbKdjDFPoU3NGXe3FdK+?=
- =?us-ascii?Q?17gJpUUz+gRLVfObDxV3v26KB+7dDwHj5ya3W3zeN1IPb/7GGg5AdI5VCYxU?=
- =?us-ascii?Q?LB5IhO4TQnu7NAgRkdfdKk0B/iKc0kq7JMakVa+K9Dfqr1KC5uGnsYzPaOxl?=
- =?us-ascii?Q?n6f/79J4DEmsaW2dug6e4urBKBZegnuSMv82FGjuJqpmcWunh+1sAhIAiSLW?=
- =?us-ascii?Q?WrR00Ve97snXZaBJ0Ktk3ro6qwmzM535m6sUqu8xExOJFJc+y2LXs2tENb3X?=
- =?us-ascii?Q?dNjITRV5QGV/izpj3sPUW6vesFX0LjgNUXa+9jcLQAaCe7TpPLy31La6P+QC?=
- =?us-ascii?Q?cmnYfkJSjWFrK4q8CrlO5rkVP14uRYTZiF0f+SBCNty1OZ1PmBuHVAjHOhFJ?=
- =?us-ascii?Q?XYFhbb1pH5cjjMGB144BJy0+yj3cAe+A5BBR6Du6J89efsuNFVnW5P05NgoO?=
- =?us-ascii?Q?jgtONPUNh4cjnOKM2Lb9pUAE5oGMCEB7qcvl2Wamp5tTpGj/u1PiX4j2f46q?=
- =?us-ascii?Q?stBH0r/t2hwW6pJQFV/1VnWMywaCQyJf0NMuyH09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?RwQQEsADRNDwvm7F0dgjiBxLwqSUthXGUXrDmbvmOBg4N6TBmaGKRz1LBL+4?=
+ =?us-ascii?Q?UPH/awCeGr/JI4nO9EafN/UknXUSP/0UxEk2HC8DogXyYJlVk3+e4m3xVNWu?=
+ =?us-ascii?Q?BjlB7ARHs6CTPBrjU3tIgVdGkXfi+NBL7jKvettPMXJrLqOMYbDPrc4LiYbK?=
+ =?us-ascii?Q?VA9Rjfaz9rg49bHkthnrmLCjX6H8mUAKQgQuNrGbusB2u1aOtXtcQNW7iiSG?=
+ =?us-ascii?Q?eadBm6nX7IHzR71Yk1BXsd7sDyJGagQPq1hDOUpEJ7EF8UTFUOBaH45jzy1+?=
+ =?us-ascii?Q?Z1RDh9vuOXSS8IK85Zd3Va/Vh/r9WT1cSojobcUFiI58VZCMiFs3L9ZvWHSv?=
+ =?us-ascii?Q?dhTyh4kUoGzrEO/pgxWatzzWOakxcBRyCrimyCBkR1W9RKFbwEaoADItOzkM?=
+ =?us-ascii?Q?C6Th9If2NZFF491+wom4IYBFWT0BKG3uQbbSH+lbQU3lkPcGKkBkbqidwZ+Y?=
+ =?us-ascii?Q?svKFlw7OEAExXbXSdmwOpTkoe5KdBO8aieMdayuvSDY9C6usRUiWUaOjvkVr?=
+ =?us-ascii?Q?FjDhk+SOhltEVrw8M/bjZ+PuTH50KJuFMnX7n0cSqFIwZsAqs2oxKVcMfpWQ?=
+ =?us-ascii?Q?SaMvEpDEVVOZ2g1cKKzyawF6NqLz+GtFBcO62wQ6wfTb8g9V1tA9Wx1Yx8QM?=
+ =?us-ascii?Q?bSQ31eJJKxBW+Nnnv473HGZZ1MdpXH++RKNHC8vSnwHJYSiJWZ4B15o4sIiS?=
+ =?us-ascii?Q?2iYwEbZvkSsMPZF6cmH+0Gpl4unYEZXbWigC1qF7vSrxGW98ETZzjzrbnBoC?=
+ =?us-ascii?Q?W6NRiSDAd5Vi7xsJUq/HbzfHGq/ATmwA3QsUrEvUseXIPm9T/0FIbrnGHCq7?=
+ =?us-ascii?Q?s8ZFKUnm67oAnMDiwc2QQXu+xL2+Lu57YYhmFvWjXpdOtcmS5KEVAFPD0NE9?=
+ =?us-ascii?Q?My8dqy0cqhQR6qIx5ytXjDn6RecUa5KSmwuqapiBQocHDHrVqsSYClrTI290?=
+ =?us-ascii?Q?HeBzRXIy48mudBYIdK47U7WeSmyfQbl05owIAEstlV2S493B0VV94gEGHzAW?=
+ =?us-ascii?Q?tOTMkEhjOaxocfBAAJeFQwe0J9kWnfZxOIQMUl8HRs/EavMlfZIC3kceXWR4?=
+ =?us-ascii?Q?v5bZnZYKb0pZtF/UWaXsgEssGhAp7aWcLBrH+6kF21yZkpj3yyf70BVQTfBt?=
+ =?us-ascii?Q?dRxymB1GEVO0dbd07mc9xdTyFFdi9fFJsj2ggBPsb6adhvlS1TJ0M0eUZmVO?=
+ =?us-ascii?Q?U0qHhfkiFZ/OMBRcaFaP+LOHPUk43TwjaJ+tip7P2H3/poxw7cUjC3wZR3SI?=
+ =?us-ascii?Q?2k/iIkUA93KaBUo1BlfxYvW8yt/vCgIPhlNjZ8A8oIJZMnjXxvFMsoDUn2w3?=
+ =?us-ascii?Q?DVy3IblTAy3XlOCC4ByM5+aM44MxMTPs4huYmNK46qxM6sXLskvjdVjDyTrz?=
+ =?us-ascii?Q?9aAwuuXcXdkGqeeYqaBsmdIGN6SQ2F7PbOu5dPw6Ei+IElfwlUUVlEAf+r9/?=
+ =?us-ascii?Q?tZEJATU46Tn/ow7Fp+sxfnNFYy5nfC0RNpNGzIAFbkMMSG45fxx6jNxkIAxr?=
+ =?us-ascii?Q?6cWi8oEDl9ZQX80kc46pqr5CBQZ5aRcBH3g9axpQa0cYNd81K62uK+s+SAgI?=
+ =?us-ascii?Q?5U8oE9Uykg3upOVQ59viIud15s9e1unFZRQNIqd+?=
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: uetU/YQ41Rtk9UGiGsC+ngCringq9ry5IQ+Og29YN0SqtMWupuk1GDUOhJEK+y85w77qJslMWM2lHN74RcG/PusI3dybGNrrm907grCDHCX2Rt7MfDsGP07OULwJrkaOwKexVTcME4Lo7LD1hmJl7LDurYFyfwc80B/cRm8zOciuGxUTeFHPHyPFIq/VO+ZONgRXap9YUGLJX7fj9QMdZs8I8R3Hduh6BFU4dATCT9RFMur9wkKbW81Q3LRR+sGxC8lhWfEc3K+LytgvelmnBzrbKnSZE2B2KRW0sUs2abrv8D5LrPHwCxcKwNiDbpUX96rZT+7Rg2Gfz1iod8sycxOXNiuUyo8CxFVnF//sVdYrr+mlXlx6FsleKvbAqEdFTPzElOkn5mQfOO73lJX9qI4r8DoP0Z1KtddpmwZOsuNwCqOA76EtlPUj2o0+H22Hy6B0QDoiE8utwGgoHUWnCSgcVZjyAyNYscrtVX7ZMWyiIi6t4K+12DgTASqpmvSQDgTCVvbmhyivlNrRKzk5oZN2oCtccHRhAFcEOWj0IGK42ka2YeXCAd8FO7rQQz+yBWE3cVJE0W5gXQnlN8Kn0LHM7YeUL5+kb8ao2f8aQnQ=
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: upqeQgqQw0+ScTvbZ29NkUbr341G7/UjS4Vy+5iYbFtUCWI+mRCcu8XFr60LkZwkBxpdQTpq0vkxD3ZVVPjc2GERBlFB3Y9XTJsColVNRA+Zxk7CooZ2LzGMcHgccnj3eGKL1Px68H034uDIhSVIOLIugNha5cm+QegL2b7rRWC0t92dKYQY0k6LrGMPR3GwlrPSAaIl8Rb9Zr8rEGFfqS3ha8NMEMuGK7q+aBJS2vEtlhd7+gMQvbADR9kQJXftYxZkvzxgPrcGIcDQVCWRGvR1b+1n1kOjS84suShSV4h983aRBeFIcSOpHqqLKSVSVe5UzeXC6Bfo/OtAO4HXMz0KZEkhRPdE9M5qjgQ2GTaRPW4Xmcqg4ECzzPiW0wD6j6wLJKxJEMMfdWTAZzePY7v/ngiqQr5q1hU8vNspa7QKmeyOPtiTGok6bNqv5Pjc8Hdc5OclkCjRbnNPgQhNa9iNvojO3MNF6X/5L2rGQIEDlwIQF9jMDnbQucmgZfzs/debe4XAS5ItuU5VQhmWPeTsMvbEQRPejeNSS5ICHkXOtII2uJxNGZAv0aFxXyLm77ONjZhf+LYC+tYA31hlu495qGGMJ8ZPBiPi6y0PfGg=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0481a7ba-6154-4017-79d7-08de26cc607b
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2196a8f4-d3f1-494c-c9a0-08de26cc5c1e
 X-MS-Exchange-CrossTenant-AuthSource: DM6PR10MB4124.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Nov 2025 18:00:36.8164 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Nov 2025 18:00:29.4835 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: adsErGTpUpqak3Rv0vTN39rKFJu4p2BDc5PC+rz+yTPXLf964c2+JrINodAfHmc4HVutwxGt2FvTxubiQ46E6g==
+X-MS-Exchange-CrossTenant-UserPrincipalName: i9RlCgol43n7//Gi+/N6tPUqfP8TQ6Hr/0aLbU3dVRwTiy/TDWhXZPHwrHKhrMlFHpoYmDBe5I+VD5vWlakSXw==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BLAPR10MB4963
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1121,Hydra:6.1.9,FMLib:17.12.100.49
  definitions=2025-11-18_02,2025-11-18_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
- spamscore=0 bulkscore=0
- mlxlogscore=999 phishscore=0 suspectscore=0 mlxscore=0 malwarescore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2510240000
- definitions=main-2511180145
-X-Authority-Analysis: v=2.4 cv=OMAqHCaB c=1 sm=1 tr=0 ts=691cb448 b=1 cx=c_pps
- a=zPCbziy225d3KhSqZt3L1A==:117
- a=zPCbziy225d3KhSqZt3L1A==:17
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+ mlxlogscore=999
+ suspectscore=0 malwarescore=0 mlxscore=0 bulkscore=0 phishscore=0
+ adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2510240000 definitions=main-2511180145
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUxMTE1MDAzMiBTYWx0ZWRfX6zNklja1FbBM
+ G92Gi3jCioMU+oqX0ztKBPGEAa22zz05JtcD7k1MicN7Ewn6v2rNZCwcY6EOnGY9RT0dlWl+Toq
+ Qr0N+FbJXt03fmn/s/Ng7F5A8L/ZmIhIjf74VtqljJuEqwI8l8M7qgybr12UrsHV0twRMZW1EaA
+ jkfFJb1DYk6VlD6SvRPLgUyIf5ddGvjtWjbwCmBrx6hpUpmSVxnpx0cvd0uZ0P1dJxpXylCMhV/
+ ExMkL4kjyb0kYNp9AFixkgYmliQQ3BesO4nTDGinFt1AuoqYTgruNzFrZHOlV0uIe6L3DHXfEKy
+ Pmii/Mi04pBD4mZn7uQ5wEPUw9uC9Ic0r+BWq7gYTfpqYsiYxdrYmLaqKpyxB7v2Y/A4iNPsmAH
+ 289KDiXD2uU8LwAde3hl0nMWaIchag==
+X-Proofpoint-GUID: XF4sGak2aBFnykXJg0YNcsZ3neOHTvnB
+X-Proofpoint-ORIG-GUID: XF4sGak2aBFnykXJg0YNcsZ3neOHTvnB
+X-Authority-Analysis: v=2.4 cv=Rdydyltv c=1 sm=1 tr=0 ts=691cb441 cx=c_pps
+ a=XiAAW1AwiKB2Y8Wsi+sD2Q==:117 a=XiAAW1AwiKB2Y8Wsi+sD2Q==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
  a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=6UeiqGixMTsA:10
  a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22 a=yPCof4ZbAAAA:8
- a=5IoSqqFNsn8KYFwmrX4A:9 cc=ntf awl=host:12098
-X-Proofpoint-ORIG-GUID: qoUX3iMblR3KIAUKA4ZKd6muR-u_VXqT
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUxMTE1MDAzMSBTYWx0ZWRfX14UQkWFjVqNH
- wxjxzNghyEoKCdhPzDY1YDwR5qw1rfP4TkiUi4eGL/D8KKKkMMWqBImZwltnneMOvOuL5LfwceS
- NW8N03H9Z6UaqS8CHSlqnOWcfbwtcCCac+GVva5rb/3rumt71yhZw3DmDCkaVb4QJmd+G27xU0J
- JE/Z18r7JZhJXmQFMUuc6nFUKiw6XD7FXfSEnXI59nHU6Lw1MgJwc5A4uJVRzmrjox8fXls1T5C
- mP6rcNJJ4blCslVtRiCDl6xrshgxOQ2IM8Zz/0mKnzsnNslh+q6ia1bvKtIJ8h79XKs7ZQu9NTL
- lAkV0WNvgwEhrU0g3xZFFgf6ya1dlci/BCXdalBbbUp57L+ty2ezgUIKG2I9BjUfVKJsFysny92
- Ds+SZ26POEMGKOPrcPLzd35ofgShOQxLeAjTcBCADHDCYkHr0KU=
-X-Proofpoint-GUID: qoUX3iMblR3KIAUKA4ZKd6muR-u_VXqT
-Received-SPF: pass client-ip=205.220.177.32;
- envelope-from=daniel.kiper@oracle.com; helo=mx0b-00069f02.pphosted.com
+ a=RbfTlN00OY-I1KUSm4UA:9 a=cPQSjfK2_nFv0Q5t_7PE:22
+Received-SPF: pass client-ip=205.220.165.32;
+ envelope-from=daniel.kiper@oracle.com; helo=mx0a-00069f02.pphosted.com
 X-Spam_score_int: -27
 X-Spam_score: -2.8
 X-Spam_bar: --
@@ -213,25 +211,24 @@ Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
 RnJvbTogVGhvbWFzIEZyYXVlbmRvcmZlciB8IE1pcmF5IFNvZnR3YXJlIDx0ZkBtaXJheS5kZT4K
-ClRoZSBjb21taXQgOTU0YzQ4YjljIChuZXQvbmV0OiBBZGQgbmV0X3NldF92bGFuIGNvbW1hbmQp
-IGFkZGVkIGNvbW1hbmQKbmV0X3NldF92bGFuIHRvIHRoZSBuZXQgbW9kdWxlLiBVbmZvcnR1bmF0
-ZWx5IHRoZSBjb21taXQgb25seSBhZGRlZCB0aGUKZ3J1Yl9yZWdpc3Rlcl9jb21tYW5kKCkgY2Fs
-bCBvbiBtb2R1bGUgbG9hZCBidXQgbWlzc2VkIHRoZQpncnViX3VucmVnaXN0ZXJfY29tbWFuZCgp
-IG9uIHVubG9hZC4gTGV0J3MgZml4IHRoaXMuCgpGaXhlczogQ1ZFLTIwMjUtNTQ3NzAKRml4ZXM6
-IDk1NGM0OGI5YyAobmV0L25ldDogQWRkIG5ldF9zZXRfdmxhbiBjb21tYW5kKQoKUmVwb3J0ZWQt
-Ynk6IFRob21hcyBGcmF1ZW5kb3JmZXIgfCBNaXJheSBTb2Z0d2FyZSA8dGZAbWlyYXkuZGU+ClNp
-Z25lZC1vZmYtYnk6IFRob21hcyBGcmF1ZW5kb3JmZXIgfCBNaXJheSBTb2Z0d2FyZSA8dGZAbWly
-YXkuZGU+ClJldmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFjbGUuY29t
-PgotLS0KIGdydWItY29yZS9uZXQvbmV0LmMgfCAxICsKIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2Vy
-dGlvbigrKQoKZGlmZiAtLWdpdCBhL2dydWItY29yZS9uZXQvbmV0LmMgYi9ncnViLWNvcmUvbmV0
-L25ldC5jCmluZGV4IDZlYTMzZDFjZC4uNmM5NGEzYjFlIDEwMDY0NAotLS0gYS9ncnViLWNvcmUv
-bmV0L25ldC5jCisrKyBiL2dydWItY29yZS9uZXQvbmV0LmMKQEAgLTIxNDYsNiArMjE0Niw3IEBA
-IEdSVUJfTU9EX0ZJTkkobmV0KQogICBncnViX3VucmVnaXN0ZXJfY29tbWFuZCAoY21kX2RlbGFk
-ZHIpOwogICBncnViX3VucmVnaXN0ZXJfY29tbWFuZCAoY21kX2FkZHJvdXRlKTsKICAgZ3J1Yl91
-bnJlZ2lzdGVyX2NvbW1hbmQgKGNtZF9kZWxyb3V0ZSk7CisgIGdydWJfdW5yZWdpc3Rlcl9jb21t
-YW5kIChjbWRfc2V0dmxhbik7CiAgIGdydWJfdW5yZWdpc3Rlcl9jb21tYW5kIChjbWRfbHNyb3V0
-ZXMpOwogICBncnViX3VucmVnaXN0ZXJfY29tbWFuZCAoY21kX2xzY2FyZHMpOwogICBncnViX3Vu
-cmVnaXN0ZXJfY29tbWFuZCAoY21kX2xzYWRkcik7Ci0tIAoyLjExLjAKCgpfX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlz
-dApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGlu
-Zm8vZ3J1Yi1kZXZlbAo=
+ClRoZSBjb21taXQgYzY4YjdkMjM2IChjb21tYW5kcy90ZXN0OiBTdGFjayBvdmVyZmxvdyBkdWUg
+dG8gdW5saW1pdGVkCnJlY3Vyc2lvbiBkZXB0aCkgYWRkZWQgcmVjdXJzaW9uIGRlcHRoIHRlc3Rz
+IHRvIHRoZSB0ZXN0IGNvbW1hbmQuIEJ1dCBpbgp0aGUgZXJyb3IgY2FzZSBpdCBkZWNyZW1lbnRz
+IHRoZSBwb2ludGVyIHRvIHRoZSBkZXB0aCB2YWx1ZSBpbnN0ZWFkIG9mCnRoZSB2YWx1ZSBpdHNl
+bGYuIEZpeCBpdC4KCkZpeGVzOiBjNjhiN2QyMzYgKGNvbW1hbmRzL3Rlc3Q6IFN0YWNrIG92ZXJm
+bG93IGR1ZSB0byB1bmxpbWl0ZWQgcmVjdXJzaW9uIGRlcHRoKQoKU2lnbmVkLW9mZi1ieTogVGhv
+bWFzIEZyYXVlbmRvcmZlciB8IE1pcmF5IFNvZnR3YXJlIDx0ZkBtaXJheS5kZT4KUmV2aWV3ZWQt
+Ynk6IERhbmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+Ci0tLQogZ3J1Yi1jb3Jl
+L2NvbW1hbmRzL3Rlc3QuYyB8IDIgKy0KIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwg
+MSBkZWxldGlvbigtKQoKZGlmZiAtLWdpdCBhL2dydWItY29yZS9jb21tYW5kcy90ZXN0LmMgYi9n
+cnViLWNvcmUvY29tbWFuZHMvdGVzdC5jCmluZGV4IGI1ODVjM2Q3MC4uZWU0N2FiMjY0IDEwMDY0
+NAotLS0gYS9ncnViLWNvcmUvY29tbWFuZHMvdGVzdC5jCisrKyBiL2dydWItY29yZS9jb21tYW5k
+cy90ZXN0LmMKQEAgLTQwMyw3ICs0MDMsNyBAQCB0ZXN0X3BhcnNlIChjaGFyICoqYXJncywgaW50
+ICphcmduLCBpbnQgYXJnYywgaW50ICpkZXB0aCkKIAkgIGlmICgrKygqZGVwdGgpID4gTUFYX1RF
+U1RfUkVDVVJTSU9OX0RFUFRIKQogCSAgICB7CiAJICAgICAgZ3J1Yl9lcnJvciAoR1JVQl9FUlJf
+T1VUX09GX1JBTkdFLCBOXygibWF4IHJlY3Vyc2lvbiBkZXB0aCBleGNlZWRlZCIpKTsKLQkgICAg
+ICBkZXB0aC0tOworCSAgICAgICgqZGVwdGgpLS07CiAJICAgICAgcmV0dXJuIGN0eC5vciB8fCBj
+dHguYW5kOwogCSAgICB9CiAKLS0gCjIuMTEuMAoKCl9fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxA
+Z251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVs
+Cg==
