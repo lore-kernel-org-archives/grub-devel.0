@@ -4,39 +4,39 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2423BCF8860
-	for <grub-devel@archiver.kernel.org>; Thu, 20 Nov 2025 15:17:38 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1FABECF8860
+	for <grub-devel@archiver.kernel.org>; Thu, 20 Nov 2025 15:23:47 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1vM6PU-00016Y-Dv; Thu, 20 Nov 2025 10:17:25 -0500
+	id 1vM6VF-0002b8-6a; Thu, 20 Nov 2025 10:23:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1vM6PP-00013q-4o
- for grub-devel@gnu.org; Thu, 20 Nov 2025 10:17:21 -0500
+ id 1vM6VD-0002aH-2L
+ for grub-devel@gnu.org; Thu, 20 Nov 2025 10:23:19 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1vM6PN-0006Jk-Mf
- for grub-devel@gnu.org; Thu, 20 Nov 2025 10:17:18 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:40572 "EHLO
+ id 1vM6VB-0007sQ-Nd
+ for grub-devel@gnu.org; Thu, 20 Nov 2025 10:23:18 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:40592 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S999078AblKTPRP (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 20 Nov 2025 16:17:15 +0100
+ id S999078AblKTPXP (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 20 Nov 2025 16:23:15 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 20 Nov 2025 16:17:13 +0100
+Date: Thu, 20 Nov 2025 16:23:14 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Michael Chang <mchang@suse.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v4] blsuki: Fix grub_errno leakage in
- blsuki_is_default_entry()
-Message-ID: <20251120151713.gfqfabciv7uewjcx@tomti.i.net-space.pl>
-References: <20251120062550.35922-1-mchang@suse.com>
+To: Avnish Chouhan <avnish@linux.ibm.com>
+Cc: grub-devel@gnu.org, daniel.kiper@oracle.com
+Subject: Re: [PATCH] normal/cmdline: fix hist_lines state loss and grub
+ calloc failure check
+Message-ID: <20251120152314.ol4rhnoqlbhmrgen@tomti.i.net-space.pl>
+References: <20251120081141.12904-1-avnish@linux.ibm.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20251120062550.35922-1-mchang@suse.com>
+In-Reply-To: <20251120081141.12904-1-avnish@linux.ibm.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -64,20 +64,21 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gVGh1LCBOb3YgMjAsIDIwMjUgYXQgMDI6MjU6NTBQTSArMDgwMCwgTWljaGFlbCBDaGFuZyB2
-aWEgR3J1Yi1kZXZlbCB3cm90ZToKPiBUaGUgZ3J1Yl9zdHJ0b2woKSBjYWxsIGluIGJsc3VraV9p
-c19kZWZhdWx0X2VudHJ5KCkgY2FuIHNldCBncnViX2Vycm5vCj4gdG8gZWl0aGVyIEdSVUJfRVJS
-X0JBRF9OVU1CRVIgb3IgR1JVQl9FUlJfT1VUX09GX1JBTkdFIGlmIHRoZSBpbnB1dAo+IHN0cmlu
-ZyBpcyBpbnZhbGlkIG9yIG91dCBvZiByYW5nZS4KPgo+IFRoaXMgZXJybm8gdmFsdWUgaXMgY3Vy
-cmVudGx5IGxlZnQgdW5jbGVhcmVkLCB3aGljaCBjYW4gbGVhZCB0bwo+IHVuZXhwZWN0ZWQgYmVo
-YXZpb3IgaW4gc3Vic2VxdWVudCBmdW5jdGlvbnMgdGhhdCByZWx5IG9uIGNoZWNraW5nCj4gY3Vy
-cmVudCBzdGF0ZSBvZiBncnViX2Vycm5vLgo+Cj4gQ2xlYXIgZ3J1Yl9lcnJubyB1bmNvbmRpdGlv
-bmFsbHkgd2hlbiBncnViX3N0cnRvbCgpIHJlcG9ydHMgZXJyb3Igc28KPiB0aGF0IHdlIGNhbiBw
-bHVnIHRoZSBsZWFrLgo+Cj4gU2lnbmVkLW9mZi1ieTogTWljaGFlbCBDaGFuZyA8bWNoYW5nQHN1
-c2UuY29tPgo+IFJldmlld2VkLWJ5OiBTdWRoYWthciBLdXBwdXNhbXkgPHN1ZGhha2FyQGxpbnV4
-LmlibS5jb20+Cj4gUmV2aWV3ZWQtYnk6IEF2bmlzaCBDaG91aGFuIDxhdm5pc2hAbGludXguaWJt
-LmNvbT4KPiBSZXZpZXdlZC1ieTogQWxlYyBCcm93biA8YWxlYy5yLmJyb3duQG9yYWNsZS5jb20+
-CgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3JhY2xlLmNvbT4KCkRh
-bmllbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1
-Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251
-Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+T24gVGh1LCBOb3YgMjAsIDIwMjUgYXQgMDE6NDE6NDFQTSArMDUzMCwgQXZuaXNoIENob3VoYW4g
+d3JvdGU6Cj4gQWRkaW5nIGEgZml4IGZvciBoaXN0X2xpbmVzIG1lbW9yeSBsZWFrIGFuZCBzdGF0
+ZSBsb3NzLiBJbgo+IGN1cnJlbnQgY29kZSwgd2Ugb3ZlcndyaXRlIGhpc3RfbGluZXMgYmVmb3Jl
+IGNoZWNraW5nIHRoZQo+IGFsbG9jYXRpb24gcmVzdWx0LiBJZiBncnViX2NhbGxvYyBmYWlscywg
+aGlzdF9saW5lcyBiZWNvbWVzIE5VTEwKPiBhbmQgd2UgbG9vc2UgdGhlIHJlZmVyZW5jZSB0byB0
+aGUgcHJldmlvdXNseSBhbGxvY2F0ZWQgaGlzdF9saW5lcy4KPiBXaXRoIHRoaXMgbmV3IGNoYW5n
+ZS4gT24gZmFpbHVyZSwgaGlzdF9saW5lcyByZW1haW5zIHBvaW50aW5nIHRvCj4gdGhlIG9sZCB2
+YWxpZCBtZW1vcnkuIE5vIGxlYWssIG5vIHN0YXRlIGNvcnJ1cHRpb24uCj4KPiBBbG9uZyB3aXRo
+IHRoaXMsIGFkZGluZyBhIGZhaWx1cmUgY2hlY2sgaW4gZ3J1Yl9jYWxsb2MoKS4gSWYKPiBncnVi
+X2NhbGxvYyBmYWlscywgKGUuZy4sIGR1ZSB0byBtZW1vcnkgYWxsb2NhdGlvbiBmYWlsdXJlKSwK
+PiBpdCByZXR1cm5zIE5VTEwuIFRoZW4sIHBhc3NpbmcgaGlzdF9saW5lcyAod2hpY2ggd291bGQg
+YmUgTlVMTCkKPiB0byBncnViX21lbW1vdmUoKSB3aWxsIHJlc3VsdCBpbiBhIG51bGwgcG9pbnRl
+ciBkZXJlZmVyZW5jZSwKPiBhbmQgY2FuIGNhdXNlIGFuIHVuZGVmaW5lZCBiZWhhdmlvci4KPgo+
+IFNpZ25lZC1vZmYtYnk6IEF2bmlzaCBDaG91aGFuIDxhdm5pc2hAbGludXguaWJtLmNvbT4KClJl
+dmlld2VkLWJ5OiBEYW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFjbGUuY29tPgoKRGFuaWVs
+CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRl
+dmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3Jn
+L21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
