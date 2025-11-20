@@ -4,97 +4,100 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id A5CC7CF857B
-	for <grub-devel@archiver.kernel.org>; Thu, 20 Nov 2025 10:09:38 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 70631CF8864
+	for <grub-devel@archiver.kernel.org>; Thu, 20 Nov 2025 15:13:23 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1vM1b4-0002fg-RT; Thu, 20 Nov 2025 05:09:03 -0500
+	id 1vM6LH-0007q1-In; Thu, 20 Nov 2025 10:13:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
- id 1vM1b2-0002fS-I6
- for grub-devel@gnu.org; Thu, 20 Nov 2025 05:09:00 -0500
+ (Exim 4.90_1) (envelope-from <avnish@linux.ibm.com>)
+ id 1vM6LC-0007nX-19
+ for grub-devel@gnu.org; Thu, 20 Nov 2025 10:12:58 -0500
 Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <sudhakar@linux.ibm.com>)
- id 1vM1b0-0005Hp-JA
- for grub-devel@gnu.org; Thu, 20 Nov 2025 05:09:00 -0500
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 5AJLl5o5007155;
- Thu, 20 Nov 2025 10:08:55 GMT
+ (Exim 4.90_1) (envelope-from <avnish@linux.ibm.com>)
+ id 1vM6L8-0005JM-4N
+ for grub-devel@gnu.org; Thu, 20 Nov 2025 10:12:57 -0500
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 5AKCNm8k002692;
+ Thu, 20 Nov 2025 15:12:42 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
  :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pp1; bh=DS6qfx
- Mlm6zine0Ph5TTlIP5z7yjCdIMre8FDEe5C9I=; b=Dx4SBxdQ4WpaG5jIudqs6d
- Q6qpZnpLXis6k1Myerxx5kwZsrd2H+9pD2+BX4O02z0h5toLMvKDZxmTgtjiRHe/
- YSEqjn2/sDUea0fgfzznpRA+wZUsbolCn8pwMqXGliewU1zaFnCTus4TdMiSMo8D
- v+9v3YaLheTpTAeZYmHzE+FGaj28hIjzKO5sgpYj5IOziI4/Td+10BDR8794QISv
- Sz9aQ1veiXDpy2/51bab7vROcZ0H5qFuW99/bPXsfoKv5q8RqZHgEoR3r1pQ7aF7
- 2/tOtioqqiP+zEiE2ZOWGm2BqD3+tYYwtoRowwN1EHCSUa7ZudWcODWsfzC3XcmQ
+ :message-id:mime-version:references:subject:to; s=pp1; bh=qVggPE
+ GRNYZED3oBhJXJ1ectETTZ0fUwzci2mExcdBo=; b=qWVTR/uvIrw7ktjT0NF3DF
+ IUbR6rC5rD7AtX/bQz+p0BZoX0SI3cSaJ9U7+GCk/9aHNjlMVsxP+8V6ftpXkJzZ
+ hM4R7+ulov2FPg91tzKk8WH6oq3mtkiByzsjY0A7b1MYGJ1LQCazRyAKY1LMUC0v
+ Az0wkDxdPYKedxcKK31Ds5zqBGqKqbk8GbNOCzigunDa74P1ZiH3Y6+JzxcHy8yB
+ zruTzDAYF5idIEAA63r4yQzfKg2HH5Ex4bV7uB3ebnGGSr3tuViBOVgKnNMTuoA3
+ 1yNUABCtZMjQQsZraxH5ZoTxKVOAE30P4ch1K1kP9Kjz9FE0YNHlEKWnWsFNRGCw
  ==
-Received: from ppma13.dal12v.mail.ibm.com
- (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4aejmsve96-1
+Received: from ppma11.dal12v.mail.ibm.com
+ (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4aejju5mar-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 20 Nov 2025 10:08:54 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
- by ppma13.dal12v.mail.ibm.com (8.18.1.2/8.18.1.2) with ESMTP id 5AK6QIOJ006959;
- Thu, 20 Nov 2025 10:08:54 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
- by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4af62jnjxs-1
+ Thu, 20 Nov 2025 15:12:42 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma11.dal12v.mail.ibm.com (8.18.1.2/8.18.1.2) with ESMTP id 5AKF6YZi017318;
+ Thu, 20 Nov 2025 15:12:41 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+ by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4af6j1xqax-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Thu, 20 Nov 2025 10:08:54 +0000
-Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com
- [10.20.54.103])
- by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 5AKA8oSF13304182
+ Thu, 20 Nov 2025 15:12:41 +0000
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com
+ [10.241.53.103])
+ by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 5AKFCdkL57213250
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 20 Nov 2025 10:08:50 GMT
-Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id EBE4520063;
- Thu, 20 Nov 2025 10:08:49 +0000 (GMT)
-Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 3E92E2005A;
- Thu, 20 Nov 2025 10:08:49 +0000 (GMT)
-Received: from smtpclient.apple (unknown [9.39.25.250])
- by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTPS;
- Thu, 20 Nov 2025 10:08:49 +0000 (GMT)
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.200.81.1.6\))
+ Thu, 20 Nov 2025 15:12:39 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 8C3CE5805E;
+ Thu, 20 Nov 2025 15:12:39 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 48E1758052;
+ Thu, 20 Nov 2025 15:12:39 +0000 (GMT)
+Received: from ltc.linux.ibm.com (unknown [9.5.196.140])
+ by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+ Thu, 20 Nov 2025 15:12:39 +0000 (GMT)
+MIME-Version: 1.0
+Date: Thu, 20 Nov 2025 20:42:38 +0530
+From: Avnish Chouhan <avnish@linux.ibm.com>
+To: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, daniel.kiper@oracle.com
 Subject: Re: [PATCH] normal/cmdline: fix hist_lines state loss and grub calloc
  failure check
-From: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
-In-Reply-To: <20251120081141.12904-1-avnish@linux.ibm.com>
-Date: Thu, 20 Nov 2025 15:38:37 +0530
-Cc: daniel.kiper@oracle.com, Avnish Chouhan <avnish@linux.ibm.com>
-Message-Id: <2D856DA1-BF43-4643-929C-92F9FA320552@linux.ibm.com>
+In-Reply-To: <2D856DA1-BF43-4643-929C-92F9FA320552@linux.ibm.com>
 References: <20251120081141.12904-1-avnish@linux.ibm.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.3864.200.81.1.6)
+ <2D856DA1-BF43-4643-929C-92F9FA320552@linux.ibm.com>
+Message-ID: <7f6b1faf67e2f74fef297c767cd499c5@linux.ibm.com>
+X-Sender: avnish@linux.ibm.com
 X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: UAjeV87K2WCIf3TwKXtS87_-B9kNnogN
-X-Authority-Analysis: v=2.4 cv=Rv3I7SmK c=1 sm=1 tr=0 ts=691ee8b7 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+X-Proofpoint-GUID: LEQqn_YwNKChkRweWMJ7gZ_XBta-nZlr
+X-Proofpoint-ORIG-GUID: LEQqn_YwNKChkRweWMJ7gZ_XBta-nZlr
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUxMTE1MDAzMiBTYWx0ZWRfX0SvKfmevDV1l
+ kApn0ACawxP5VnPTNQ+bCkBiIFXxpw+jybJQqAx+whUjRuddCanMB0mwOLiOz3OvJadpg9X7rYL
+ 9hkBovzMJm+0cstgN/c5r3B+/v0D2zHoYiVm/0UZ6aQdQRzQjBilNoaBNI5nb6kue7Avx36aJwe
+ A97bEgGbrRXx7sihMMcqn1fM/d0phKXOViR2efBLmekB1UV7AKeSVWqEw/hapFGtCYE3P7Khycp
+ aWb+Bf7r1w3o/lJfNmMCDDlQm9yvUOGL9MYjGIw69RYhl8DsgIJCcMuLp8NUfImgZKLIu3ePFdQ
+ Nx65fegzNaogIBqm8APsQKpuRkmswezpoBEB0i+zXhK3eD7VLPwAV2aZydJFVW/dA9UIycyVNal
+ 5M+zO3K6d+CMtd6KlpFDk7pQ7JaFVw==
+X-Authority-Analysis: v=2.4 cv=SvOdKfO0 c=1 sm=1 tr=0 ts=691f2fea cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
  a=IkcTkHD0fZMA:10 a=6UeiqGixMTsA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=mDV3o1hIAAAA:8 a=VnNF1IyMAAAA:8 a=nCo-mRnGiGDerBbYdD4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: UAjeV87K2WCIf3TwKXtS87_-B9kNnogN
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUxMTE1MDAzMiBTYWx0ZWRfX2XGIR4KNc3Yb
- eg7PZ0+nKJ9gGFTDXzBo9bN3k3FWrfsKMSWjnzhy/WQV5F6L2qr0DirFZswqGvtUgx9H/ZzVvjU
- 25BUqju7SAXhu5an38erwdWAeoIocJWP6Rur83Wn204xHTSge8hLgaC4rq2DeCTeGyPHMtiWkxE
- 84zj3vH5ez5QvA+x8ziMwCOzUvITV+EGRhcsafBfwcmSi7VX/74gTN6qjnwIVQnd1Zql5qS/dxa
- 0fgZAAelORiCE3OvJUPf1REQ6b9I+iaROU+7+vHVMUr5HXkk4wmyZ/jYgXej2wrrkIe1Ns/gUTt
- klAS6RVLGy4CXyRo7u36g164SjyBYEoO8qROtfL8Bs+5ywsB3/u5lJzxehTiJeLZ4H7EmlJOA1f
- aZ2+fwwltkSCXRFpVpvs1F+cwQ8GIg==
+ a=mDV3o1hIAAAA:8 a=VnNF1IyMAAAA:8 a=-NKQ5jqj6BW9JBsQxtsA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1121,Hydra:6.1.9,FMLib:17.12.100.49
- definitions=2025-11-20_03,2025-11-18_02,2025-10-01_01
+ definitions=2025-11-20_05,2025-11-20_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 suspectscore=0 clxscore=1015 phishscore=0 priorityscore=1501
- spamscore=0 lowpriorityscore=0 impostorscore=0 adultscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.19.0-2510240000 definitions=main-2511150032
-Received-SPF: pass client-ip=148.163.158.5;
- envelope-from=sudhakar@linux.ibm.com; helo=mx0b-001b2d01.pphosted.com
+ priorityscore=1501 lowpriorityscore=0 spamscore=0 clxscore=1015
+ suspectscore=0 phishscore=0 adultscore=0 bulkscore=0 impostorscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.19.0-2510240000
+ definitions=main-2511150032
+Received-SPF: pass client-ip=148.163.158.5; envelope-from=avnish@linux.ibm.com;
+ helo=mx0b-001b2d01.pphosted.com
 X-Spam_score_int: -26
 X-Spam_score: -2.7
 X-Spam_bar: --
@@ -116,43 +119,46 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-Cgo+IE9uIDIwIE5vdiAyMDI1LCBhdCAxOjQx4oCvUE0sIEF2bmlzaCBDaG91aGFuIDxhdm5pc2hA
-bGludXguaWJtLmNvbT4gd3JvdGU6Cj4gCj4gQWRkaW5nIGEgZml4IGZvciBoaXN0X2xpbmVzIG1l
-bW9yeSBsZWFrIGFuZCBzdGF0ZSBsb3NzLiBJbgo+IGN1cnJlbnQgY29kZSwgd2Ugb3ZlcndyaXRl
-IGhpc3RfbGluZXMgYmVmb3JlIGNoZWNraW5nIHRoZQo+IGFsbG9jYXRpb24gcmVzdWx0LiBJZiBn
-cnViX2NhbGxvYyBmYWlscywgaGlzdF9saW5lcyBiZWNvbWVzIE5VTEwKPiBhbmQgd2UgbG9vc2Ug
-dGhlIHJlZmVyZW5jZSB0byB0aGUgcHJldmlvdXNseSBhbGxvY2F0ZWQgaGlzdF9saW5lcy4KPiBX
-aXRoIHRoaXMgbmV3IGNoYW5nZS4gT24gZmFpbHVyZSwgaGlzdF9saW5lcyByZW1haW5zIHBvaW50
-aW5nIHRvCj4gdGhlIG9sZCB2YWxpZCBtZW1vcnkuIE5vIGxlYWssIG5vIHN0YXRlIGNvcnJ1cHRp
-b24uCj4gCj4gQWxvbmcgd2l0aCB0aGlzLCBhZGRpbmcgYSBmYWlsdXJlIGNoZWNrIGluIGdydWJf
-Y2FsbG9jKCkuIElmCj4gZ3J1Yl9jYWxsb2MgZmFpbHMsIChlLmcuLCBkdWUgdG8gbWVtb3J5IGFs
-bG9jYXRpb24gZmFpbHVyZSksCj4gaXQgcmV0dXJucyBOVUxMLiBUaGVuLCBwYXNzaW5nIGhpc3Rf
-bGluZXMgKHdoaWNoIHdvdWxkIGJlIE5VTEwpCj4gdG8gZ3J1Yl9tZW1tb3ZlKCkgd2lsbCByZXN1
-bHQgaW4gYSBudWxsIHBvaW50ZXIgZGVyZWZlcmVuY2UsCj4gYW5kIGNhbiBjYXVzZSBhbiB1bmRl
-ZmluZWQgYmVoYXZpb3IuCgpTb3JyeSwgQXZuaXNoLiBJIGRvbuKAmXQgdW5kZXJzdGFuZCB0aGUg
-YWJvdmUgY29tbWl0IG1lc3NhZ2UuIENvdWxkIHlvdSBwbGVhc2UgcmVwaHJhc2UgaXQuCgpUaGFu
-a3MsClN1ZGhha2FyCj4gCj4gU2lnbmVkLW9mZi1ieTogQXZuaXNoIENob3VoYW4gPGF2bmlzaEBs
-aW51eC5pYm0uY29tPgo+IC0tLQo+IGdydWItY29yZS9ub3JtYWwvY21kbGluZS5jIHwgNyArKysr
-KysrCj4gMSBmaWxlIGNoYW5nZWQsIDcgaW5zZXJ0aW9ucygrKQo+IAo+IGRpZmYgLS1naXQgYS9n
-cnViLWNvcmUvbm9ybWFsL2NtZGxpbmUuYyBiL2dydWItY29yZS9ub3JtYWwvY21kbGluZS5jCj4g
-aW5kZXggOWM2ZDlhZC4uMTRhNDBhNCAxMDA2NDQKPiAtLS0gYS9ncnViLWNvcmUvbm9ybWFsL2Nt
-ZGxpbmUuYwo+ICsrKyBiL2dydWItY29yZS9ub3JtYWwvY21kbGluZS5jCj4gQEAgLTQyLDcgKzQy
-LDE0IEBAIGdydWJfZXJyX3QKPiBncnViX3NldF9oaXN0b3J5IChpbnQgbmV3c2l6ZSkKPiB7Cj4g
-ICBncnViX3VpbnQzMl90ICoqb2xkX2hpc3RfbGluZXMgPSBoaXN0X2xpbmVzOwo+ICsKPiAgIGhp
-c3RfbGluZXMgPSBncnViX2NhbGxvYyAobmV3c2l6ZSwgc2l6ZW9mIChncnViX3VpbnQzMl90ICop
-KTsKPiArICBpZiAoaGlzdF9saW5lcyA9PSBOVUxMKQo+ICsgICAgewo+ICsgICAgICAvKiBXZSBu
-ZWVkIHRvIHJlc3RvcmUgaGlzdF9saW5lcyB0byBhdm9pZCBtZW1vcnkgbGVhayBhbmQgc3RhdGUg
-bG9zcyAqLwo+ICsgICAgICBoaXN0X2xpbmVzID0gb2xkX2hpc3RfbGluZXM7Cj4gKyAgICAgIHJl
-dHVybiBncnViX2Vycm5vOwo+ICsgICAgfQo+IAo+ICAgLyogQ29weSB0aGUgb2xkIGxpbmVzIGlu
-dG8gdGhlIG5ldyBidWZmZXIuICAqLwo+ICAgaWYgKG9sZF9oaXN0X2xpbmVzKQo+IC0tIAo+IDIu
-NDcuMQo+IAo+IAo+IF9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fCj4gR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKPiBHcnViLWRldmVsQGdudS5vcmcKPiBodHRw
-czovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCgoKX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5n
-IGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xp
-c3RpbmZvL2dydWItZGV2ZWwK
+T24gMjAyNS0xMS0yMCAxNTozOCwgU3VkaGFrYXIgS3VwcHVzYW15IHdyb3RlOgo+PiBPbiAyMCBO
+b3YgMjAyNSwgYXQgMTo0MeKAr1BNLCBBdm5pc2ggQ2hvdWhhbiA8YXZuaXNoQGxpbnV4LmlibS5j
+b20+IAo+PiB3cm90ZToKPj4gCj4+IEFkZGluZyBhIGZpeCBmb3IgaGlzdF9saW5lcyBtZW1vcnkg
+bGVhayBhbmQgc3RhdGUgbG9zcy4gSW4KPj4gY3VycmVudCBjb2RlLCB3ZSBvdmVyd3JpdGUgaGlz
+dF9saW5lcyBiZWZvcmUgY2hlY2tpbmcgdGhlCj4+IGFsbG9jYXRpb24gcmVzdWx0LiBJZiBncnVi
+X2NhbGxvYyBmYWlscywgaGlzdF9saW5lcyBiZWNvbWVzIE5VTEwKPj4gYW5kIHdlIGxvb3NlIHRo
+ZSByZWZlcmVuY2UgdG8gdGhlIHByZXZpb3VzbHkgYWxsb2NhdGVkIGhpc3RfbGluZXMuCj4+IFdp
+dGggdGhpcyBuZXcgY2hhbmdlLiBPbiBmYWlsdXJlLCBoaXN0X2xpbmVzIHJlbWFpbnMgcG9pbnRp
+bmcgdG8KPj4gdGhlIG9sZCB2YWxpZCBtZW1vcnkuIE5vIGxlYWssIG5vIHN0YXRlIGNvcnJ1cHRp
+b24uCj4+IAo+PiBBbG9uZyB3aXRoIHRoaXMsIGFkZGluZyBhIGZhaWx1cmUgY2hlY2sgaW4gZ3J1
+Yl9jYWxsb2MoKS4gSWYKPj4gZ3J1Yl9jYWxsb2MgZmFpbHMsIChlLmcuLCBkdWUgdG8gbWVtb3J5
+IGFsbG9jYXRpb24gZmFpbHVyZSksCj4+IGl0IHJldHVybnMgTlVMTC4gVGhlbiwgcGFzc2luZyBo
+aXN0X2xpbmVzICh3aGljaCB3b3VsZCBiZSBOVUxMKQo+PiB0byBncnViX21lbW1vdmUoKSB3aWxs
+IHJlc3VsdCBpbiBhIG51bGwgcG9pbnRlciBkZXJlZmVyZW5jZSwKPj4gYW5kIGNhbiBjYXVzZSBh
+biB1bmRlZmluZWQgYmVoYXZpb3IuCj4gCj4gU29ycnksIEF2bmlzaC4gSSBkb27igJl0IHVuZGVy
+c3RhbmQgdGhlIGFib3ZlIGNvbW1pdCBtZXNzYWdlLiBDb3VsZCB5b3UKPiBwbGVhc2UgcmVwaHJh
+c2UgaXQuCj4gCj4gVGhhbmtzLAo+IFN1ZGhha2FyCgpUaGlzIGNvbW1pdCBtZXNzYWdlIGNsZWFy
+bHkgZGVmaW5lcyB0aGUgcHJvYmxlbSBhbmQgdGhlIGludGVuZGVkIHB1cnBvc2UgCm9mIHRoaXMg
+cGF0Y2ghCgo+PiAKPj4gU2lnbmVkLW9mZi1ieTogQXZuaXNoIENob3VoYW4gPGF2bmlzaEBsaW51
+eC5pYm0uY29tPgo+PiAtLS0KPj4gZ3J1Yi1jb3JlL25vcm1hbC9jbWRsaW5lLmMgfCA3ICsrKysr
+KysKPj4gMSBmaWxlIGNoYW5nZWQsIDcgaW5zZXJ0aW9ucygrKQo+PiAKPj4gZGlmZiAtLWdpdCBh
+L2dydWItY29yZS9ub3JtYWwvY21kbGluZS5jIGIvZ3J1Yi1jb3JlL25vcm1hbC9jbWRsaW5lLmMK
+Pj4gaW5kZXggOWM2ZDlhZC4uMTRhNDBhNCAxMDA2NDQKPj4gLS0tIGEvZ3J1Yi1jb3JlL25vcm1h
+bC9jbWRsaW5lLmMKPj4gKysrIGIvZ3J1Yi1jb3JlL25vcm1hbC9jbWRsaW5lLmMKPj4gQEAgLTQy
+LDcgKzQyLDE0IEBAIGdydWJfZXJyX3QKPj4gZ3J1Yl9zZXRfaGlzdG9yeSAoaW50IG5ld3NpemUp
+Cj4+IHsKPj4gICBncnViX3VpbnQzMl90ICoqb2xkX2hpc3RfbGluZXMgPSBoaXN0X2xpbmVzOwo+
+PiArCj4+ICAgaGlzdF9saW5lcyA9IGdydWJfY2FsbG9jIChuZXdzaXplLCBzaXplb2YgKGdydWJf
+dWludDMyX3QgKikpOwo+PiArICBpZiAoaGlzdF9saW5lcyA9PSBOVUxMKQo+PiArICAgIHsKPj4g
+KyAgICAgIC8qIFdlIG5lZWQgdG8gcmVzdG9yZSBoaXN0X2xpbmVzIHRvIGF2b2lkIG1lbW9yeSBs
+ZWFrIGFuZCBzdGF0ZSAKPj4gbG9zcyAqLwo+PiArICAgICAgaGlzdF9saW5lcyA9IG9sZF9oaXN0
+X2xpbmVzOwo+PiArICAgICAgcmV0dXJuIGdydWJfZXJybm87Cj4+ICsgICAgfQo+PiAKPj4gICAv
+KiBDb3B5IHRoZSBvbGQgbGluZXMgaW50byB0aGUgbmV3IGJ1ZmZlci4gICovCj4+ICAgaWYgKG9s
+ZF9oaXN0X2xpbmVzKQo+PiAtLQo+PiAyLjQ3LjEKPj4gCj4+IAo+PiBfX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwo+PiBHcnViLWRldmVsIG1haWxpbmcgbGlz
+dAo+PiBHcnViLWRldmVsQGdudS5vcmcKPj4gaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4v
+bGlzdGluZm8vZ3J1Yi1kZXZlbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0
+dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
