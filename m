@@ -4,57 +4,58 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 16D93D10F4F
-	for <grub-devel@archiver.kernel.org>; Wed, 26 Nov 2025 14:14:51 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id ACD53D10F58
+	for <grub-devel@archiver.kernel.org>; Wed, 26 Nov 2025 14:15:13 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1vOGHm-0000gg-Jr; Wed, 26 Nov 2025 09:14:22 -0500
+	id 1vOGHm-0000gn-KE; Wed, 26 Nov 2025 09:14:22 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <integral@archlinux.org>)
- id 1vO7ai-0002Jx-P9
- for grub-devel@gnu.org; Tue, 25 Nov 2025 23:57:20 -0500
+ id 1vOBAU-0004cT-P1
+ for grub-devel@gnu.org; Wed, 26 Nov 2025 03:46:31 -0500
 Received: from mail.archlinux.org ([2a01:4f9:c010:3052::1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <integral@archlinux.org>)
- id 1vO7ag-0005Ax-Rx
- for grub-devel@gnu.org; Tue, 25 Nov 2025 23:57:20 -0500
+ id 1vOBAS-0003s0-Ht
+ for grub-devel@gnu.org; Wed, 26 Nov 2025 03:46:30 -0500
 From: George Hu <integral@archlinux.org>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=archlinux.org;
- s=dkim-rsa; t=1764133032;
+ s=dkim-rsa; t=1764146785;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding;
  bh=hF4wNUOUerkXdcMlXmqRJC4qpjqKJweJ9CefIei4v3s=;
- b=wOxErTQ0E6ibeWfcIejJspLIC+ZTlnj4i9gMVJIYD2rLK3P7oz8SGtv/+dGOzcSDU4khiM
- KxlMdbJj3qoaSFwnqYHiigtnTneJbPf1eaq05N/mWOjQ4RrAnrkccFVavI9wtEm2EqDvmf
- ZEip0JlFzFa+nzZLltvipmB2jZCiNU4izGB/c0zbtTPAXC7wsC1W73riObipYhz/Hzqobt
- e54oLqas9HJjL10a0+UST2ymsBJbERayK68nThbUwP9xmYuXbR4sMjpyLxzsfQlegyCI2p
- 1uEmNZnhtm4rWx7MmVLyC20ahn58PhT2sEU57fv1jzDtKbH51cYfWGh0DC9F2L1slnNrQT
- FVxpowJw/KsNuW6pdGbZhQPrPMl2J6aBukYbipNPBFFtnhU7rO9mN9ZuSsbYO5T0m5U0em
- 8rqGlYvpQadHQ/sxlmz7ERiUdoS+oPOyLHmyqC1M5GLH+ofvETPtNAKZLnlaBZG21oN3d8
- AGlLj4hMUvYTydu3DhH/y+N3jUJrR3ZQvizE3LK4avC/2yVCBfYDnvesR3NODVDGLWQyMR
- 3h58RaYschTtLJMWr2qpu390syYXt2hxznvAXEx2GFhvr6BPSkZYQ6kMHy8K49e59072Rl
- IHI3de4bxM3JLMsD+tvi+rO35JSQI/7EtDI8FGXmiVVeEgwpSEPc0=
+ b=DduqqF0IwDpJYy77PMjIyRA4qkDHnx2mXP2fZGLM3iiKiPw/a2EuOh98GRgNgqelKKXvPj
+ Tx8qF+zquQMjQy097u7Ty2FRgTUlsIfgwoH+VlGkWAaG7qF29d3CKX78jLceksihySdDNv
+ N5EENmzTsqDOxka/SMtqwQHqOIqMGC4iNmjfAvyPMN2IsvFjiHZc6aumKZnvX1DF0f5JP3
+ HSGolPbLrviMzFWGDZfJ7baG+tg0FZXdfHvmSzvD/GGh6bTJn2lwNXVWt0DfXXk07+A4/J
+ EHHj6zMlR8YjljsnDIHPMwxaHnaGjseql3rNuretOMQYNg6SXs3i2d5ffH8gS3etOsImCS
+ n9+wri5jqxY0n3yrsXCLINi29e8SaY0FgX3yv65XMXChRCahsPBYJOoPkVNG84GrATvRXP
+ t2jLABUj2enMPoacOeZsEQI6/Ex/KZlXH4GTsLmPQ5Plaw1/uXtJP7oSpMvHbNlASDQNsL
+ 3zSBG2IX4348mcJxF7uds+Zf7L00j/SsYISTqc9MlBqJxubvd5TqisLD4TFmSzY4fPEmy5
+ AotiIna/W/8mQsrrB8gGQ+tvae1Qk4COTzB+dnSzDAe0M1H4rx1CXNGFwxQsfLNlcdqG0u
+ Y9gjwptNHuwyt+2VSwR9U4gIRoUt0dMBFkTEVvz8/C4MLwO6ps+fY=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=archlinux.org;
- s=dkim-ed25519; t=1764133032;
+ s=dkim-ed25519; t=1764146785;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding;
  bh=hF4wNUOUerkXdcMlXmqRJC4qpjqKJweJ9CefIei4v3s=;
- b=Eh56iJNI15kCj2D5R0tj+1C5SaB2KNWs3FdzZIhXH3Nw7gesiwMmFGe3+C+iHqZaczoT5q
- mmNo9h4zwEQ2NFCg==
+ b=DZ8SxqyG/pXxtNT6WrT5JqmeRTyC1PObQxnH6j1tr43iD4OJiLCi3QGEHegfSBhMQ8E5ID
+ 2yh/X2Q3PWeDOKCw==
 Authentication-Results: mail.archlinux.org;
  auth=pass smtp.auth=integral smtp.mailfrom=integral@archlinux.org
-To: Daniel Kiper <daniel.kiper@oracle.com>,
+To: grub-devel@gnu.org
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
  Alex Burmashev <alexander.burmashev@oracle.com>,
- Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Cc: grub-devel@gnu.org,
-	George Hu <integral@archlinux.org>
-Subject: [PATCH] lib/x86_64/setjmp: Use 32-bit zero idiom for shorter encoding
-Date: Wed, 26 Nov 2025 12:55:57 +0800
-Message-ID: <20251126045557.126354-1-integral@archlinux.org>
+ Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
+ George Hu <integral@archlinux.org>
+Subject: [PATCH RESEND] lib/x86_64/setjmp: Use 32-bit zero idiom for shorter
+ encoding
+Date: Wed, 26 Nov 2025 16:45:46 +0800
+Message-ID: <20251126084545.163625-2-integral@archlinux.org>
 X-Mailer: git-send-email 2.52.0
 MIME-Version: 1.0
 Received-SPF: pass client-ip=2a01:4f9:c010:3052::1;
