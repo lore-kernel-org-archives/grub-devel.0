@@ -4,101 +4,79 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 11D13D59F6F
-	for <grub-devel@archiver.kernel.org>; Sat, 13 Dec 2025 06:22:37 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 33768D5B149
+	for <grub-devel@archiver.kernel.org>; Sat, 13 Dec 2025 10:02:55 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1vUJ14-0006fl-VX; Sat, 13 Dec 2025 01:22:06 -0500
+	id 1vUMSL-0001Cn-Ib; Sat, 13 Dec 2025 05:02:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
- id 1vUGPK-0001PU-On
- for grub-devel@gnu.org; Fri, 12 Dec 2025 22:34:58 -0500
-Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
- id 1vUGPI-0000Ye-3T
- for grub-devel@gnu.org; Fri, 12 Dec 2025 22:34:58 -0500
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 2D6233F520
- for <grub-devel@gnu.org>; Sat, 13 Dec 2025 03:34:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20251003; t=1765596892;
- bh=24gW0dlBK1boqfbs0XXQSEwSDx8BtLtOKCkfu5xAmVI=;
- h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
- b=IZ/J3eCm2jVFS/UQgW6d0bWz3T5uJ6Hj7ayXWx2poHhsYV857EIKnTjjeC58tsrkN
- LTtptstVsdwH2ReTeX17msuJ5Od6W7hCaMeoLR3L96HkFtw0k8Su+Bch5DhB1QU/JF
- sAVydvkxnbCunfw/k6HkZvB2feZNoe3nKkibaZD9H7sA63iN3LcfoP/wBB1kFEwRUB
- cBFP380KeF9qzWtC3jYTpkdxqsNR2pSjOuuVCRizYxANz1vbRSRVR7JeshMTqkpWL2
- xrTWagkwNDLl/ILxS8XqKtIHU52ZICRf1Lxfuuq0JfQeJt8qmniDhrwszqctzW2+hm
- bClx1KazGA/NLUF81CDF7saaZiMCJ3ren/CkxGurPWrAtPE8E7BDlYsfnTeglHWB9G
- ymnzrBG/7Ogpp/TYGoFEyWCoRNse1MGecBdw+D1CMm3x/HUDGXP2FQEN9nu0uXnh0e
- 2n5QBheGbysmo9Y5qXtRBcZh0e8V0E+kfB1jWsnjsseDy8Qi2pJQ+RiCvwpwRgWpQ8
- iL9unCRfZ+evLTir6uc6tkcP+JJzMYfwrHT22Irns0c+/QstTS316llPPyhJBgg7Vz
- 0gjJcxzCD1DxGhyaK4ka3WjAaYbslEvAa/aJpcMuYXrpCDNeheo3zw6B55Qbk1B72E
- cVCZAerN6DSssMECZE0oT6js=
-Received: by mail-wm1-f69.google.com with SMTP id
- 5b1f17b1804b1-477bf8c1413so10545445e9.1
- for <grub-devel@gnu.org>; Fri, 12 Dec 2025 19:34:52 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1vUMS7-0001BQ-Ul
+ for grub-devel@gnu.org; Sat, 13 Dec 2025 05:02:15 -0500
+Received: from mail-lf1-x134.google.com ([2a00:1450:4864:20::134])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1vUMS6-0006n1-1R
+ for grub-devel@gnu.org; Sat, 13 Dec 2025 05:02:15 -0500
+Received: by mail-lf1-x134.google.com with SMTP id
+ 2adb3069b0e04-594285c6509so2335663e87.0
+ for <grub-devel@gnu.org>; Sat, 13 Dec 2025 02:02:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1765620131; x=1766224931; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=I3loSuABEn0v3jjjvIn8Wu3s+2CQHp1HS1TJFeQDz1U=;
+ b=ahdcnsy3x5Hnsw0tc2LeipvM53K7LOppeOF5hPy8+j0cbT0LYyCKap+0DBMMdUnKBv
+ y43mzKU5HGJoi2f97uUTgTGZic+M/oNGH+qUZaIFowQkhBDZKMmHdYpPcnaTCFsM58XT
+ AtYJfRMSZzjtgx/3OIUktmwkGggGLkbX/4F+Be/QOSzJNXy2w8CcDoK/UBbCvcte/+Xw
+ njI8Y/OqroQrX2wx2HHyUj4LFEh8jWErr0cXGbP+nMmMVcWPfzQ0Lm1egJ7RDG21g397
+ Q8HflXWDojXiGBYTep8zlK1eztWb8TqBm3HqR7oScgc1wraubTkgcxjNgh65E5I1kHL/
+ r5BQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1765596891; x=1766201691;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=1e100.net; s=20230601; t=1765620131; x=1766224931;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to;
- bh=24gW0dlBK1boqfbs0XXQSEwSDx8BtLtOKCkfu5xAmVI=;
- b=sxWjWnnUXdAqUgdu2L24LT8C8Nou9RsoUMTcOJd7Gf4sx2YxfwYNL4jvKBDqD3ABHj
- IConPsTTPJvYwoiWo7xJxkG6CXJyreBtyiBjH9Ap59nxmQjxxAXsfdTHsG+ira7cnirG
- ChE9SMfZGjOqfBLpKUnOQINVYnFtk5DSsxFLKsfKL3XDgm0sOOC7ZgWQga2uZpSXEsnQ
- MWDkKhNZfqPDm9GuUY3hwqm3o+WOj6shVTlQEhPM5qTD0aW61N0jB+s6+U6LJF+b0VjA
- ES07riz8vpgHF5ubnkEXA04Fo5HIbvlN5jLQjmZR4qhwVjVoZL5Zdyxy6lextctStk1L
- E+nw==
-X-Gm-Message-State: AOJu0YwSbP0qRu8c9UwBZfn54/Yh9hv2Qzx9+Kr+pHypTW0EMMnrAmpf
- 1DhDsG1/mvjVzyEczVc16oX821Qn8vNnvQnMxME7h6Z2VVWxJ1LwiWWvQ1lDJj9sGjcemlLigSn
- VCYA028ImekA7L8LzEcex1B11k9cVqa9l5O+EPfXylOb6Lk9KfpT0Hf+THfq1ljXY3sxP
-X-Gm-Gg: AY/fxX6MoApRjFxXIB9A+isjj1UVbgEiAbb4j6+On0uUEMVVqewjLXmxmxa3UFxFnaq
- VCyiJgzk3VLpCAJDCYMQH1ZWGvTvCHwdm2pl+lw/oP2+HHExUv1JbqGmEajnrVnxkma9qxsdvzD
- KP0cwxJGjbhgu7Cz8kkBLsMjZ4BLXjiW/hx4KEqUmcjAEtdwNNHsIKnDcXXl0CGCsBFb/3oSe6V
- MDqaiiEbf3Pz7r9LvDqMEHGX9GBJjRaZmJ1uQHKxxMKMD6UtHgHXEkG41paM3BDRq2lHXH73UCM
- 5wD6GD9jxFELjja18Rb6ocbPw2Sdk4yJJhnVDxGN7Jftk9VtmMdsnJPyb/015ioXJBU/CxSOX70
- kjg9otRgRcHIbMTvoPoEun2FvMiUHPdmKQi2J2vls/HAemxSYBxLCjA0FkT8KPOULQtPMFnVNae
- aD
-X-Received: by 2002:a05:600c:46cb:b0:477:7a78:3016 with SMTP id
- 5b1f17b1804b1-47a8f8a7f0fmr42011115e9.8.1765596891638; 
- Fri, 12 Dec 2025 19:34:51 -0800 (PST)
-X-Google-Smtp-Source: AGHT+IH8LZECICTYiAt8W/0tjQJaR6BMiHRNB7nIJcOIezGPHpWsCo7jChNIdOS9QHQ0rHh6X/fE/w==
-X-Received: by 2002:a05:600c:46cb:b0:477:7a78:3016 with SMTP id
- 5b1f17b1804b1-47a8f8a7f0fmr42010985e9.8.1765596891302; 
- Fri, 12 Dec 2025 19:34:51 -0800 (PST)
-Received: from workstation5 (ip-005-147-080-091.um06.pools.vodafone-ip.de.
- [5.147.80.91]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-47a8f4f2e8esm63106465e9.9.2025.12.12.19.34.50
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 12 Dec 2025 19:34:50 -0800 (PST)
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH 1/1] commands/efi/lsefisystab: MEMORY_ATTRIBUTES_TABLE,
- TCG2_FINAL_EVENTS
-Date: Sat, 13 Dec 2025 04:33:52 +0100
-Message-ID: <20251213033352.190971-1-heinrich.schuchardt@canonical.com>
-X-Mailer: git-send-email 2.51.0
+ bh=I3loSuABEn0v3jjjvIn8Wu3s+2CQHp1HS1TJFeQDz1U=;
+ b=Pvg45AGssl25Mj7h4E9Gc0wBglrEP8T95PKOquRcrbwYqIo2/SAhJeT7L0s8XbEpPd
+ 0R+pI6pbKfx7H5vl57n8hYHqcqdrl1VNvSjjc5mDFQqHIx/kpTUzmNXTYABHGsTuEgzZ
+ m8E936Ct8lnMBDwGxwm7ATX14szqdBWE1WlSn4LXzdS0Nnh/6ieXNQqd0lB4madnj/Cw
+ 9fZIelC9Dew3zKZ3PyNtCSGk/BX1P+0whGrlpXPJ6ow88DlL7rYe1NJkFWbp/4fJP3xY
+ dfehsEra5SjmkLjrBzo+d/9gvli8DCfWpyC2rZMlxfpOX6+jHV2mHIQpQPFbxq4vFAVG
+ UneA==
+X-Gm-Message-State: AOJu0YwKsN2BlWCl+/9eXxThVHE3jgvGe5IEJTepo+COUbW1f2NErQkF
+ Va7TYsQxADSBII/S3zOCoog2ugH+nPhqYNWb46VtR0je/n9Q5O7Rnoqbnkk8UzNW3TZSeBXXf1t
+ uZaQ7pcvjdS5oCPUweZGvgamG84ZV4wiG7bKh
+X-Gm-Gg: AY/fxX408r/8+DQeicznGUM3j4hSCCxu1vSig5FR1eqRnUcYFjAOvUHkeHNStMcGdRh
+ 0fDk0Fc2uhx2/9pKsGzj0MAWFhzk+QQJjMPwZXKUwugOXFD9lgc7Xm6CiL/tqnx3fjnNeSleUgv
+ 3iOkEfN+dk5Iu4/KElN2kyotcbXPILKjWreQbCY1hOqmX9WWOJfZOzfUs02rOGVnTnVzJM2OJKl
+ B5XfM6Rl2Esijx/q7U9txKDesfiEhLrANbHyMMIuv8NL+EePJ/+uJA+s965rAe97u8ow3QD
+X-Google-Smtp-Source: AGHT+IH2tMhUWO/+9nn7abAF1z8+mMQ8Mvu2s+cbLk/XR3HPvE02M64ute0/excjuIi9v+zP1RQ2qiz3ACuXdUi+JvI=
+X-Received: by 2002:a05:6512:39ca:b0:598:eecb:c4f6 with SMTP id
+ 2adb3069b0e04-598faa793femr1446483e87.37.1765620130795; Sat, 13 Dec 2025
+ 02:02:10 -0800 (PST)
 MIME-Version: 1.0
-Received-SPF: pass client-ip=185.125.188.122;
- envelope-from=heinrich.schuchardt@canonical.com;
- helo=smtp-relay-internal-0.canonical.com
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001, SPF_HELO_NONE=0.001,
+References: <20251213033352.190971-1-heinrich.schuchardt@canonical.com>
+In-Reply-To: <20251213033352.190971-1-heinrich.schuchardt@canonical.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Sat, 13 Dec 2025 13:02:01 +0300
+X-Gm-Features: AQt7F2qxt_Z1TnmynTX6Pv8LS9G-smFmWAqyfNc5YFVS_TOl1FMA6hU4D-D2D8s
+Message-ID: <CAEaD8JMtW_JqS-CoHGABza1hAvUejAoKU4LCyH0fXW_4Ny8nwA@mail.gmail.com>
+Subject: Re: [PATCH 1/1] commands/efi/lsefisystab: MEMORY_ATTRIBUTES_TABLE,
+ TCG2_FINAL_EVENTS
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, 
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Received-SPF: pass client-ip=2a00:1450:4864:20::134;
+ envelope-from=phcoder@gmail.com; helo=mail-lf1-x134.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Sat, 13 Dec 2025 01:22:04 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,52 +88,195 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Heinrich Schuchardt via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- GRUB development <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============0493544348670550249=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-TGV0IHRoZSBsc2VmaXN5c3RhYiBjb21tYW5kIHJlY29nbml6ZSB0aGUgZm9sbG93aW5nIHRhYmxl
-IEdVSURzOgoKKiBFRklfTUVNT1JZX0FUVFJJQlVURVNfVEFCTEVfR1VJRAoqIEVGSV9UQ0cyX0ZJ
-TkFMX0VWRU5UU19UQUJMRV9HVUlECgpTaWduZWQtb2ZmLWJ5OiBIZWlucmljaCBTY2h1Y2hhcmR0
-IDxoZWlucmljaC5zY2h1Y2hhcmR0QGNhbm9uaWNhbC5jb20+Ci0tLQogZ3J1Yi1jb3JlL2NvbW1h
-bmRzL2VmaS9sc2VmaXN5c3RhYi5jIHwgIDIgKysKIGluY2x1ZGUvZ3J1Yi9lZmkvYXBpLmggICAg
-ICAgICAgICAgICB8IDEwICsrKysrKysrKysKIDIgZmlsZXMgY2hhbmdlZCwgMTIgaW5zZXJ0aW9u
-cygrKQoKZGlmZiAtLWdpdCBhL2dydWItY29yZS9jb21tYW5kcy9lZmkvbHNlZmlzeXN0YWIuYyBi
-L2dydWItY29yZS9jb21tYW5kcy9lZmkvbHNlZmlzeXN0YWIuYwppbmRleCBmZmIyNGZjM2IuLjAx
-NWQzNmZlMCAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2NvbW1hbmRzL2VmaS9sc2VmaXN5c3RhYi5j
-CisrKyBiL2dydWItY29yZS9jb21tYW5kcy9lZmkvbHNlZmlzeXN0YWIuYwpAQCAtNDcsNiArNDcs
-NyBAQCBzdGF0aWMgY29uc3Qgc3RydWN0IGd1aWRfbWFwcGluZyBndWlkX21hcHBpbmdzW10gPQog
-ICAgIHsgR1JVQl9FRklfSE9CX0xJU1RfR1VJRCwgIkhPQiBMSVNUIn0sCiAgICAgeyBHUlVCX0VG
-SV9JTUFHRV9TRUNVUklUWV9EQVRBQkFTRV9HVUlELCAiSU1BR0UgRVhFQ1VUSU9OIElORk9STUFU
-SU9OIn0sCiAgICAgeyBHUlVCX0VGSV9MWk1BX0NVU1RPTV9ERUNPTVBSRVNTX0dVSUQsICJMWk1B
-IENVU1RPTSBERUNPTVBSRVNTIn0sCisgICAgeyBHUlVCX0VGSV9NRU1PUllfQVRUUklCVVRFU19U
-QUJMRV9HVUlELCAiTUVNT1JZIEFUVFJJQlVURVMgVEFCTEUifSwKICAgICB7IEdSVUJfRUZJX01F
-TU9SWV9UWVBFX0lORk9STUFUSU9OX0dVSUQsICJNRU1PUlkgVFlQRSBJTkZPIn0sCiAgICAgeyBH
-UlVCX0VGSV9NUFNfVEFCTEVfR1VJRCwgIk1QUyJ9LAogICAgIHsgR1JVQl9FRklfUlRfUFJPUEVS
-VElFU19UQUJMRV9HVUlELCAiUlQgUFJPUEVSVElFUyJ9LApAQCAtNTQsNiArNTUsNyBAQCBzdGF0
-aWMgY29uc3Qgc3RydWN0IGd1aWRfbWFwcGluZyBndWlkX21hcHBpbmdzW10gPQogICAgIHsgR1JV
-Ql9FRklfU01CSU9TX1RBQkxFX0dVSUQsICJTTUJJT1MifSwKICAgICB7IEdSVUJfRUZJX1NNQklP
-UzNfVEFCTEVfR1VJRCwgIlNNQklPUzMifSwKICAgICB7IEdSVUJfRUZJX1NZU1RFTV9SRVNPVVJD
-RV9UQUJMRV9HVUlELCAiU1lTVEVNIFJFU09VUkNFIFRBQkxFIn0sCisgICAgeyBHUlVCX0VGSV9U
-Q0cyX0ZJTkFMX0VWRU5UU19UQUJMRV9HVUlELCAiVENHMiBGSU5BTCBFVkVOVFMgVEFCTEUifSwK
-ICAgICB7IEdSVUJfRUZJX1RJQU5PX0NVU1RPTV9ERUNPTVBSRVNTX0dVSUQsICJUSUFOTyBDVVNU
-T00gREVDT01QUkVTUyJ9LAogICAgIHsgR1JVQl9FRklfVFNDX0ZSRVFVRU5DWV9HVUlELCAiVFND
-IEZSRVFVRU5DWSJ9LAogICB9OwpkaWZmIC0tZ2l0IGEvaW5jbHVkZS9ncnViL2VmaS9hcGkuaCBi
-L2luY2x1ZGUvZ3J1Yi9lZmkvYXBpLmgKaW5kZXggOWFlOTA4NzI5Li5mN2U5YzQ2YTUgMTAwNjQ0
-Ci0tLSBhL2luY2x1ZGUvZ3J1Yi9lZmkvYXBpLmgKKysrIGIvaW5jbHVkZS9ncnViL2VmaS9hcGku
-aApAQCAtMzg5LDYgKzM4OSwxNiBAQAogICAgIHsgMHhhMSwgMHg5MiwgMHhiZiwgMHgxZCwgMHg1
-NywgMHhkMCwgMHhiMSwgMHg4OSB9IFwKICAgfQogCisjZGVmaW5lIEdSVUJfRUZJX01FTU9SWV9B
-VFRSSUJVVEVTX1RBQkxFX0dVSUQgXAorICB7IDB4ZGNmYTkxMWQsIDB4MjZlYiwgMHg0NjlmLCBc
-CisgICAgeyAweGEyLCAweDIwLCAweDM4LCAweGI3LCAweGRjLCAweDQ2LCAweDEyLCAweDIwIH0g
-XAorICB9CisKKyNkZWZpbmUgR1JVQl9FRklfVENHMl9GSU5BTF9FVkVOVFNfVEFCTEVfR1VJRCBc
-CisgIHsgMHgxZTJlZDA5NiwgMHgzMGUyLCAweDQyNTQsIFwKKyAgICB7IDB4YmQsIDB4ODksIDB4
-ODYsIDB4M2IsIDB4YmUsIDB4ZjgsIDB4MjMsIDB4MjUgfSBcCisgIH0KKwogc3RydWN0IGdydWJf
-ZWZpX3NhbF9zeXN0ZW1fdGFibGUKIHsKICAgZ3J1Yl91aW50MzJfdCBzaWduYXR1cmU7Ci0tIAoy
-LjUxLjAKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpH
-cnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5n
-bnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============0493544348670550249==
+Content-Type: multipart/alternative; boundary="000000000000b454890645d278db"
+
+--000000000000b454890645d278db
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Reviewed-By: Vladimir Serbinenko <phcoder@gmail.com>
+
+Regards
+Vladimir 'phcoder' Serbinenko
+
+Le sam. 13 d=C3=A9c. 2025, 09:22, Heinrich Schuchardt via Grub-devel <
+grub-devel@gnu.org> a =C3=A9crit :
+
+> Let the lsefisystab command recognize the following table GUIDs:
+>
+> * EFI_MEMORY_ATTRIBUTES_TABLE_GUID
+> * EFI_TCG2_FINAL_EVENTS_TABLE_GUID
+>
+> Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+> ---
+>  grub-core/commands/efi/lsefisystab.c |  2 ++
+>  include/grub/efi/api.h               | 10 ++++++++++
+>  2 files changed, 12 insertions(+)
+>
+> diff --git a/grub-core/commands/efi/lsefisystab.c
+> b/grub-core/commands/efi/lsefisystab.c
+> index ffb24fc3b..015d36fe0 100644
+> --- a/grub-core/commands/efi/lsefisystab.c
+> +++ b/grub-core/commands/efi/lsefisystab.c
+> @@ -47,6 +47,7 @@ static const struct guid_mapping guid_mappings[] =3D
+>      { GRUB_EFI_HOB_LIST_GUID, "HOB LIST"},
+>      { GRUB_EFI_IMAGE_SECURITY_DATABASE_GUID, "IMAGE EXECUTION
+> INFORMATION"},
+>      { GRUB_EFI_LZMA_CUSTOM_DECOMPRESS_GUID, "LZMA CUSTOM DECOMPRESS"},
+> +    { GRUB_EFI_MEMORY_ATTRIBUTES_TABLE_GUID, "MEMORY ATTRIBUTES TABLE"},
+>      { GRUB_EFI_MEMORY_TYPE_INFORMATION_GUID, "MEMORY TYPE INFO"},
+>      { GRUB_EFI_MPS_TABLE_GUID, "MPS"},
+>      { GRUB_EFI_RT_PROPERTIES_TABLE_GUID, "RT PROPERTIES"},
+> @@ -54,6 +55,7 @@ static const struct guid_mapping guid_mappings[] =3D
+>      { GRUB_EFI_SMBIOS_TABLE_GUID, "SMBIOS"},
+>      { GRUB_EFI_SMBIOS3_TABLE_GUID, "SMBIOS3"},
+>      { GRUB_EFI_SYSTEM_RESOURCE_TABLE_GUID, "SYSTEM RESOURCE TABLE"},
+> +    { GRUB_EFI_TCG2_FINAL_EVENTS_TABLE_GUID, "TCG2 FINAL EVENTS TABLE"},
+>      { GRUB_EFI_TIANO_CUSTOM_DECOMPRESS_GUID, "TIANO CUSTOM DECOMPRESS"},
+>      { GRUB_EFI_TSC_FREQUENCY_GUID, "TSC FREQUENCY"},
+>    };
+> diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+> index 9ae908729..f7e9c46a5 100644
+> --- a/include/grub/efi/api.h
+> +++ b/include/grub/efi/api.h
+> @@ -389,6 +389,16 @@
+>      { 0xa1, 0x92, 0xbf, 0x1d, 0x57, 0xd0, 0xb1, 0x89 } \
+>    }
+>
+> +#define GRUB_EFI_MEMORY_ATTRIBUTES_TABLE_GUID \
+> +  { 0xdcfa911d, 0x26eb, 0x469f, \
+> +    { 0xa2, 0x20, 0x38, 0xb7, 0xdc, 0x46, 0x12, 0x20 } \
+> +  }
+> +
+> +#define GRUB_EFI_TCG2_FINAL_EVENTS_TABLE_GUID \
+> +  { 0x1e2ed096, 0x30e2, 0x4254, \
+> +    { 0xbd, 0x89, 0x86, 0x3b, 0xbe, 0xf8, 0x23, 0x25 } \
+> +  }
+> +
+>  struct grub_efi_sal_system_table
+>  {
+>    grub_uint32_t signature;
+> --
+> 2.51.0
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--000000000000b454890645d278db
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div>Reviewed-By: Vladimir Serbinenko &lt;<a href=3D"mail=
+to:phcoder@gmail.com">phcoder@gmail.com</a>&gt;</div><div><br></div><div da=
+ta-smartmail=3D"gmail_signature">Regards<br>Vladimir &#39;phcoder&#39; Serb=
+inenko<br></div></div><br><div class=3D"gmail_quote gmail_quote_container">=
+<div dir=3D"ltr" class=3D"gmail_attr">Le sam. 13 d=C3=A9c. 2025, 09:22, Hei=
+nrich Schuchardt via Grub-devel &lt;<a href=3D"mailto:grub-devel@gnu.org">g=
+rub-devel@gnu.org</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D=
+"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding=
+-left:1ex">Let the lsefisystab command recognize the following table GUIDs:=
+<br>
+<br>
+* EFI_MEMORY_ATTRIBUTES_TABLE_GUID<br>
+* EFI_TCG2_FINAL_EVENTS_TABLE_GUID<br>
+<br>
+Signed-off-by: Heinrich Schuchardt &lt;<a href=3D"mailto:heinrich.schuchard=
+t@canonical.com" target=3D"_blank" rel=3D"noreferrer">heinrich.schuchardt@c=
+anonical.com</a>&gt;<br>
+---<br>
+=C2=A0grub-core/commands/efi/lsefisystab.c |=C2=A0 2 ++<br>
+=C2=A0include/grub/efi/api.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0| 10 ++++++++++<br>
+=C2=A02 files changed, 12 insertions(+)<br>
+<br>
+diff --git a/grub-core/commands/efi/lsefisystab.c b/grub-core/commands/efi/=
+lsefisystab.c<br>
+index ffb24fc3b..015d36fe0 100644<br>
+--- a/grub-core/commands/efi/lsefisystab.c<br>
++++ b/grub-core/commands/efi/lsefisystab.c<br>
+@@ -47,6 +47,7 @@ static const struct guid_mapping guid_mappings[] =3D<br>
+=C2=A0 =C2=A0 =C2=A0{ GRUB_EFI_HOB_LIST_GUID, &quot;HOB LIST&quot;},<br>
+=C2=A0 =C2=A0 =C2=A0{ GRUB_EFI_IMAGE_SECURITY_DATABASE_GUID, &quot;IMAGE EX=
+ECUTION INFORMATION&quot;},<br>
+=C2=A0 =C2=A0 =C2=A0{ GRUB_EFI_LZMA_CUSTOM_DECOMPRESS_GUID, &quot;LZMA CUST=
+OM DECOMPRESS&quot;},<br>
++=C2=A0 =C2=A0 { GRUB_EFI_MEMORY_ATTRIBUTES_TABLE_GUID, &quot;MEMORY ATTRIB=
+UTES TABLE&quot;},<br>
+=C2=A0 =C2=A0 =C2=A0{ GRUB_EFI_MEMORY_TYPE_INFORMATION_GUID, &quot;MEMORY T=
+YPE INFO&quot;},<br>
+=C2=A0 =C2=A0 =C2=A0{ GRUB_EFI_MPS_TABLE_GUID, &quot;MPS&quot;},<br>
+=C2=A0 =C2=A0 =C2=A0{ GRUB_EFI_RT_PROPERTIES_TABLE_GUID, &quot;RT PROPERTIE=
+S&quot;},<br>
+@@ -54,6 +55,7 @@ static const struct guid_mapping guid_mappings[] =3D<br>
+=C2=A0 =C2=A0 =C2=A0{ GRUB_EFI_SMBIOS_TABLE_GUID, &quot;SMBIOS&quot;},<br>
+=C2=A0 =C2=A0 =C2=A0{ GRUB_EFI_SMBIOS3_TABLE_GUID, &quot;SMBIOS3&quot;},<br=
+>
+=C2=A0 =C2=A0 =C2=A0{ GRUB_EFI_SYSTEM_RESOURCE_TABLE_GUID, &quot;SYSTEM RES=
+OURCE TABLE&quot;},<br>
++=C2=A0 =C2=A0 { GRUB_EFI_TCG2_FINAL_EVENTS_TABLE_GUID, &quot;TCG2 FINAL EV=
+ENTS TABLE&quot;},<br>
+=C2=A0 =C2=A0 =C2=A0{ GRUB_EFI_TIANO_CUSTOM_DECOMPRESS_GUID, &quot;TIANO CU=
+STOM DECOMPRESS&quot;},<br>
+=C2=A0 =C2=A0 =C2=A0{ GRUB_EFI_TSC_FREQUENCY_GUID, &quot;TSC FREQUENCY&quot=
+;},<br>
+=C2=A0 =C2=A0};<br>
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h<br>
+index 9ae908729..f7e9c46a5 100644<br>
+--- a/include/grub/efi/api.h<br>
++++ b/include/grub/efi/api.h<br>
+@@ -389,6 +389,16 @@<br>
+=C2=A0 =C2=A0 =C2=A0{ 0xa1, 0x92, 0xbf, 0x1d, 0x57, 0xd0, 0xb1, 0x89 } \<br=
+>
+=C2=A0 =C2=A0}<br>
+<br>
++#define GRUB_EFI_MEMORY_ATTRIBUTES_TABLE_GUID \<br>
++=C2=A0 { 0xdcfa911d, 0x26eb, 0x469f, \<br>
++=C2=A0 =C2=A0 { 0xa2, 0x20, 0x38, 0xb7, 0xdc, 0x46, 0x12, 0x20 } \<br>
++=C2=A0 }<br>
++<br>
++#define GRUB_EFI_TCG2_FINAL_EVENTS_TABLE_GUID \<br>
++=C2=A0 { 0x1e2ed096, 0x30e2, 0x4254, \<br>
++=C2=A0 =C2=A0 { 0xbd, 0x89, 0x86, 0x3b, 0xbe, 0xf8, 0x23, 0x25 } \<br>
++=C2=A0 }<br>
++<br>
+=C2=A0struct grub_efi_sal_system_table<br>
+=C2=A0{<br>
+=C2=A0 =C2=A0grub_uint32_t signature;<br>
+-- <br>
+2.51.0<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
+
+--000000000000b454890645d278db--
+
+
+--===============0493544348670550249==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============0493544348670550249==--
+
