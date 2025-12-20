@@ -4,38 +4,40 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id E8D07D78797
-	for <grub-devel@archiver.kernel.org>; Sat, 20 Dec 2025 14:12:07 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 20CBDE668AE
+	for <grub-devel@archiver.kernel.org>; Sat, 20 Dec 2025 14:19:14 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1vWxgV-00056H-3s; Sat, 20 Dec 2025 09:11:51 -0500
+	id 1vWxnJ-0006AO-VD; Sat, 20 Dec 2025 09:18:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1vWxgJ-00055t-Go
- for grub-devel@gnu.org; Sat, 20 Dec 2025 09:11:41 -0500
+ id 1vWxmw-00067t-0J
+ for grub-devel@gnu.org; Sat, 20 Dec 2025 09:18:42 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1vWxgI-00045g-B2
- for grub-devel@gnu.org; Sat, 20 Dec 2025 09:11:39 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:47838 "EHLO
+ id 1vWxmq-0007jr-Ab
+ for grub-devel@gnu.org; Sat, 20 Dec 2025 09:18:26 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:47866 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2283384AblLTOLh (ORCPT <rfc822;grub-devel@gnu.org>);
- Sat, 20 Dec 2025 15:11:37 +0100
+ id S2283384AblLTOSV (ORCPT <rfc822;grub-devel@gnu.org>);
+ Sat, 20 Dec 2025 15:18:21 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Sat, 20 Dec 2025 15:11:36 +0100
+Date: Sat, 20 Dec 2025 15:18:19 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Andreas =?iso-8859-1?B?Sy4gSPx0dGVs?= <dilfridge@gentoo.org>
-Cc: grub-devel@gnu.org, base-system@gentoo.org
-Subject: Re: [PATCH] grub-install: Allow recursive copying of theme dirs
-Message-ID: <20251220141136.ddcwyvt62rsay5jm@tomti.i.net-space.pl>
-References: <20251213200121.2409199-1-dilfridge@gentoo.org>
+To: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Khalid Ali <khaliidcaliy@gmail.com>
+Subject: Re: [RESEND PATCH] UEFI: Fix several memory leaks of UEFI handles
+Message-ID: <20251220141819.iq42thdqiidmqz3l@tomti.i.net-space.pl>
+References: <20251215165956.240152-1-khaliidcaliy@gmail.com>
+ <9F0B0DE9-AE81-4AB9-9AE6-D2058B35D323@linux.ibm.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20251213200121.2409199-1-dilfridge@gentoo.org>
+In-Reply-To: <9F0B0DE9-AE81-4AB9-9AE6-D2058B35D323@linux.ibm.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -63,15 +65,14 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gU2F0LCBEZWMgMTMsIDIwMjUgYXQgMDg6NTk6NThQTSArMDEwMCwgQW5kcmVhcyBLLiBIw7x0
-dGVsIHdyb3RlOgo+IGdydWItaW5zdGFsbCBhbGxvd3MgdG8gcGFzcyBhIHBhcmFtZXRlciB0byBp
-bnN0YWxsIGEgdGhlbWUgaW4gdGhlIGJvb3QgcGFydGl0aW9uLgo+IFRoaXMgd29ya3MgZmluZSBm
-b3IgdGhlIGRlZmF1bHQgc3RhcmZpZWxkIHRoZW1lLiBIb3dldmVyLCBpbiBnZW5lcmFsIHRoZW1l
-cyBjYW4KPiBjb250YWluIHN1YmRpcmVjdG9yaWVzLCBhcywgZS5nLiAiaWNvbnMiLCBhbmQgdGhl
-c2UgYXJlIG5vdCBjb3BpZWQgYnkgZ3J1Yi1pbnN0YWxsLgo+IEFzIGEgcmVzdWx0LCB0aGUgaWNv
-bnMgYXJlIG1pc3Npbmcgb24gdGhlIHNjcmVlbi4KPgo+IEZpeCB0aGlzIGJ5IHNpbXBsZSByZWN1
-cnNpdmUgY29weWluZy4KPgo+IFNpZ25lZC1vZmYtYnk6IEFuZHJlYXMgSy4gSMO8dHRlbCA8ZGls
-ZnJpZGdlQGdlbnRvby5vcmc+CgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lw
-ZXJAb3JhY2xlLmNvbT4KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3Jn
-Cmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+T24gRnJpLCBEZWMgMTksIDIwMjUgYXQgMTI6MzU6MzdQTSArMDUzMCwgU3VkaGFrYXIgS3VwcHVz
+YW15IHdyb3RlOgo+ID4gT24gMTUgRGVjIDIwMjUsIGF0IDEwOjI54oCvUE0sIEtoYWxpZCBBbGkg
+PGtoYWxpaWRjYWxpeUBnbWFpbC5jb20+IHdyb3RlOgo+ID4gRml4IHBvc3NpYmxlIGFuZCBhYnNv
+bHV0ZSBtZW1vcnkgbGVha3Mgb2YgImhhbmRsZXMiCj4gPiByZXR1cm5lZCBieSBncnViX2VmaV9s
+b2NhdGVfaGFuZGxlKCkgdXNpbmcgZ3J1Yl9tYWxsb2MoKS4KPiA+Cj4gPiBTaWduZWQtb2ZmLWJ5
+OiBLaGFsaWQgQWxpIDxraGFsaWlkY2FsaXlAZ21haWwuY29tPgo+Cj4gUmV2aWV3ZWQtYnk6IFN1
+ZGhha2FyIEt1cHB1c2FteSA8c3VkaGFrYXJAbGludXguaWJtLmNvbT4KClJldmlld2VkLWJ5OiBE
+YW5pZWwgS2lwZXIgPGRhbmllbC5raXBlckBvcmFjbGUuY29tPgoKRGFuaWVsCgpfX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcg
+bGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlz
+dGluZm8vZ3J1Yi1kZXZlbAo=
