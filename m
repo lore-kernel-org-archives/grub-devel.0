@@ -4,64 +4,64 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id BFEF8EEE265
-	for <grub-devel@archiver.kernel.org>; Fri,  2 Jan 2026 05:38:42 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 23268EEE265
+	for <grub-devel@archiver.kernel.org>; Fri,  2 Jan 2026 05:39:44 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1vbXrU-0007f8-MU; Fri, 02 Jan 2026 00:38:09 -0500
+	id 1vbXsn-00087C-Ji; Fri, 02 Jan 2026 00:39:29 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ssrish@linux.ibm.com>)
- id 1vbXrS-0007ea-14
- for grub-devel@gnu.org; Fri, 02 Jan 2026 00:38:06 -0500
+ id 1vbXse-00086F-My
+ for grub-devel@gnu.org; Fri, 02 Jan 2026 00:39:22 -0500
 Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <ssrish@linux.ibm.com>)
- id 1vbXrO-0006sV-8L
- for grub-devel@gnu.org; Fri, 02 Jan 2026 00:38:04 -0500
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 601JH7TV004810;
- Fri, 2 Jan 2026 05:37:58 GMT
+ id 1vbXsc-0007Bd-55
+ for grub-devel@gnu.org; Fri, 02 Jan 2026 00:39:20 -0500
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 6022U6JE014394;
+ Fri, 2 Jan 2026 05:39:15 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
  :content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=pp1; bh=HBBCYs
- UtNkwFG3kA2mZYM/55Eu67YYUsIdfuoHZuPv0=; b=qOMsDsMuadkeD7fXEwJ2Q3
- sZqeCgfzIBJXId2mywPPIkpkt+r0BgDmJAVm/gVvr0d9KRD9+A3oWrKEUmkd9xBy
- ftuFA9/FqxKa1LquCIsaojFOuym/e+kJcFK0BwSLsaQtr/fTbVrMkBuaDRwkdlkb
- DkWVcBhm+GcvMiTvNpcmNtCAFjRYNvGDkm0aYAKuLXe/EDdmAsvUq3KsWupVbyE+
- 2FcVzN71vY3mcpH3GrxomcxWHfuz4mBKnty/mcw2UFRzAak2zD7r6KMbpNWOhfNQ
- Na1B3O2/wVxqTZ3yS0Zdp7nAqOQ8Xbh0ruVcaJrI/42c4S69cRWj8zBiv9TxcP+A
+ UtNkwFG3kA2mZYM/55Eu67YYUsIdfuoHZuPv0=; b=JtP1hKagjxTY/eWCoCwMp5
+ 2cl3BDosgzwoYuYg5GE/riY82CmICkhLbr72KSleud/S7UdV/KwTx9NK+ShgmsAc
+ j9UQNmGtghHKZxQiHskkKtehWw2aGqPVK2jXrBAuGiNMuCf6AFd3mxQ3ye9sRIJG
+ lem82Zemh72e9f4fTpYxhJr+M48tyRVNuMM5IISqXFGf/RMwZMwmhHLvin3bTzfz
+ xTSeoHej/dWIkznipdWaij2Mr1+jab1E3eWVZHdR5HzySJjvcPfQj0ch2N6551FV
+ Ys1xY7Qj4I2Qik2OjWhruOGf0ZE1asq9qK/s9mI+f98EPpxHELtRmcJPc9xA8otg
  ==
-Received: from ppma12.dal12v.mail.ibm.com
- (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
- by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4ba76565fg-1
+Received: from ppma11.dal12v.mail.ibm.com
+ (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+ by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4ba74ue617-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 02 Jan 2026 05:37:57 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
- by ppma12.dal12v.mail.ibm.com (8.18.1.2/8.18.1.2) with ESMTP id 6024hp2A012856;
- Fri, 2 Jan 2026 05:37:56 GMT
+ Fri, 02 Jan 2026 05:39:15 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+ by ppma11.dal12v.mail.ibm.com (8.18.1.2/8.18.1.2) with ESMTP id 6021REFe003112;
+ Fri, 2 Jan 2026 05:39:14 GMT
 Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
- by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4basst5d5g-1
+ by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4bavg24yqs-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 02 Jan 2026 05:37:56 +0000
+ Fri, 02 Jan 2026 05:39:14 +0000
 Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com
  [10.241.53.100])
  by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 6025btRp30868192
+ 6025dDTa31982246
  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 2 Jan 2026 05:37:56 GMT
+ Fri, 2 Jan 2026 05:39:13 GMT
 Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id DD9C358057;
- Fri,  2 Jan 2026 05:37:55 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 3C2C358057;
+ Fri,  2 Jan 2026 05:39:13 +0000 (GMT)
 Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id DF1E558058;
- Fri,  2 Jan 2026 05:37:53 +0000 (GMT)
+ by IMSVA (Postfix) with ESMTP id 32FED58058;
+ Fri,  2 Jan 2026 05:39:11 +0000 (GMT)
 Received: from [9.39.29.39] (unknown [9.39.29.39])
  by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
- Fri,  2 Jan 2026 05:37:53 +0000 (GMT)
-Message-ID: <c6ae266a-cfe2-459b-a101-74544ff0a179@linux.ibm.com>
-Date: Fri, 2 Jan 2026 11:07:52 +0530
+ Fri,  2 Jan 2026 05:39:10 +0000 (GMT)
+Message-ID: <7a87975f-8a05-4bdc-be97-202c1ba4e2fe@linux.ibm.com>
+Date: Fri, 2 Jan 2026 11:09:10 +0530
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v2] tests: add functional tests for ecb/cbc helpers
@@ -75,30 +75,29 @@ Content-Language: en-US
 From: Srish Srinivasan <ssrish@linux.ibm.com>
 In-Reply-To: <20260101231440.02028d1a@crass-HP-ZBook-15-G2>
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYwMTAyMDA0NyBTYWx0ZWRfX7EIeXJ21xXw9
- lT+pQCe2XqzrbmAF5lKTFnhYSYficffkJMrtgWMARz69D1xoG+7yHQCaGocFB8wBQLxZhYHAjeD
- d7UaSxk2x6Vcm+R10yDKkMqV9uYh7Yx79LRPElT2WybLr8sy57f39Y9/q6kU9+07ggoJ4AqNmYH
- qtAYBVX106bkKHuxsLROrnCVH4Ec07yUylYV5wx1UfLnJxAXDNxxys07EBedZcAHoi1SGRlW0BH
- pVo9jb0PCCywI+jNdW+9tIB6OEjNVijIHfr7kvwliz8gGdBY8KEbXk5w86eliGVEEgmqTnoZ02C
- HZAKkr1d/XZ9TkbIyPdtv1zRSVOjOJa9GVwFIoayRw7e3QzrfBf4BvX6+Bqf1z3+d7JuYd41cNT
- DXyG3rj8YZ3mcAtq5wu3ZidJ0GMdklpoOlBy3A+bBIV+skNXNQfBG63zQi2TNG2jxbK2WtSgdEo
- Ru2S2fkz70Ac6WHBHNA==
-X-Proofpoint-GUID: Vn_1NcW1lrEGMP_pFfTY4Q1slXYGejLE
-X-Authority-Analysis: v=2.4 cv=B4+0EetM c=1 sm=1 tr=0 ts=695759b5 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+X-Proofpoint-ORIG-GUID: bNyQVaL9wqiA8jjCkACxVuuTey_pfhjc
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYwMTAyMDA0NyBTYWx0ZWRfX9jg5802vzZz+
+ iyGdPmKn5V3I6xFy72mV9mr/biofXkq5bQpUXabznidundNr5yx5THXUSCZgAyvRFPjIs8qGxeZ
+ 9YC/DE/L1ylg3VZ7p5mt1WM/9A2RmQjuK4MLi2HhwSIGejluMV+vaUxCEznQFVEY7Ztg/3lhk7O
+ +L26wbm+TyOWo5ndtstPGamN4UfmHJixF6/nNC+MJjSxB2VPlGR7MZzYlNQs3iOSVKyJBI1730/
+ M+Lg+1P2o/F3qLjbkc3SMq1qQ6DyUavxD19vb/IgYjnS89Fw+fAMxuOsoWMgrjFBiEf4c8SZ4r6
+ 6AlHMm1s9a2zv10yArBam/voMFcYpk8RQEMIoIxU2WHSuXBKdcRLQkVHKenf/WUv1gLIBH3urZz
+ Pzav58BFRBUPyOKmMLy1a24UKp+0NK+/NixRTtfRHN7bmAy8N86A+tYlgdjdZcY1AR38MW5dcMd
+ RaT98O5FMSlPchinXgA==
+X-Authority-Analysis: v=2.4 cv=AN8t5o3d c=1 sm=1 tr=0 ts=69575a03 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
  a=IkcTkHD0fZMA:10 a=vUbySO9Y5rIA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=mDV3o1hIAAAA:8 a=VnNF1IyMAAAA:8 a=mDawjr_wAAAA:8 a=53fs5Vcy9CV7zd0aLWgA:9
  a=QEXdDO2ut3YA:10 a=ReDwcL146FwA:10 a=PQcbNEmgcmiE31l78FTG:22
-X-Proofpoint-ORIG-GUID: Vn_1NcW1lrEGMP_pFfTY4Q1slXYGejLE
+X-Proofpoint-GUID: bNyQVaL9wqiA8jjCkACxVuuTey_pfhjc
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1121,Hydra:6.1.9,FMLib:17.12.100.49
  definitions=2026-01-01_07,2025-12-31_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 bulkscore=0 clxscore=1015
- malwarescore=0 impostorscore=0 spamscore=0 lowpriorityscore=0
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.19.0-2512120000
- definitions=main-2601020047
+ clxscore=1015 impostorscore=0 adultscore=0 suspectscore=0 malwarescore=0
+ bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.19.0-2512120000 definitions=main-2601020047
 Received-SPF: pass client-ip=148.163.156.1; envelope-from=ssrish@linux.ibm.com;
  helo=mx0a-001b2d01.pphosted.com
 X-Spam_score_int: -26
