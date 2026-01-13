@@ -4,76 +4,94 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 58256D2D0E9
-	for <grub-devel@archiver.kernel.org>; Tue, 13 Jan 2026 12:47:59 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 331B3D2F349
+	for <grub-devel@archiver.kernel.org>; Tue, 13 Jan 2026 17:31:11 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1vfdo9-0005Gi-JN; Tue, 13 Jan 2026 07:47:37 -0500
+	id 1vfiEE-00071u-7L; Tue, 13 Jan 2026 12:30:50 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1vfdo7-0005GT-Fc
- for grub-devel@gnu.org; Tue, 13 Jan 2026 07:47:35 -0500
-Received: from mail-lj1-x236.google.com ([2a00:1450:4864:20::236])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1vfdo3-0007Mz-TR
- for grub-devel@gnu.org; Tue, 13 Jan 2026 07:47:33 -0500
-Received: by mail-lj1-x236.google.com with SMTP id
- 38308e7fff4ca-382f4aa8dd1so58332301fa.3
- for <grub-devel@gnu.org>; Tue, 13 Jan 2026 04:47:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1768308449; x=1768913249; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=HNE0sAXUkBfuELb4yomQmCA9Z8wO7p5ChIokmg7VYBs=;
- b=F9gblTEtJ2rT+wMItUBOXvXS0nvhY5ZqC8hpwgKARztPpH+i9PmiRnGazBdu4dF8Kj
- Bqz2cpgiIhosC7et0VgtSn7BkXb36k2W5okOnJdhcUllvRSSOf34h3yLW/41Qy2TNLwb
- 9KQlyEvp0nLnJYZEwXQlJNSOabRv1hu6UGWuHbqSCwfH3y+J+h74Bb7o3QOsvVTo1hcb
- ndO93mrOVVlGPxXvLC8qu4g46/9tJUar3yquLVzsQgpRHXu5k2ISe8n1CvzH/6LaZPB5
- gFDv7SKxwAbqUOwaCx8XcJxzrkoG+4gloY9ZgLsDodHYxPZMox6c4wSy6wAifpBCAv/k
- CqKQ==
+ (Exim 4.90_1) (envelope-from <mitchell.augustin@canonical.com>)
+ id 1vfiDt-0006vr-5Q
+ for grub-devel@gnu.org; Tue, 13 Jan 2026 12:30:31 -0500
+Received: from smtp-relay-internal-1.canonical.com ([185.125.188.123])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mitchell.augustin@canonical.com>)
+ id 1vfiDq-0001qW-3c
+ for grub-devel@gnu.org; Tue, 13 Jan 2026 12:30:28 -0500
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com
+ [209.85.161.70])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id DB8583F29A
+ for <grub-devel@gnu.org>; Tue, 13 Jan 2026 17:30:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20251003; t=1768325422;
+ bh=plZr//3nmzv7vrfFO6hRfqJSABC12z/nR42oxGTnN/E=;
+ h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+ To:Cc:Content-Type;
+ b=httu+p552CVJ3oWJ1MALv407Ss41ShbvP/D2KVOPoWiZT0O4k8eWk+KPNjblyoOzY
+ O7cL02k+PhZcJhTsgGOijpFwnR3xSrX27JVNE4iRe0quuM/U8tctDw+AxT+4elEpRe
+ f5T+zPPq4P4OloNRpc4Pr2FyF8MCw+cdk3pL9Vq+T6X4oU5Eo3234UqRnoLuxnXBky
+ 7EMN8ISbgt7mmdwP4Zm1RXNPRG+/q3H6ZhtzbFzfYIrA5DCvCzT0zA1/YuzBgUzpR2
+ H57YwkY2Y1CnkYkXShFsP7eNpKTdTkNxxmfUAbKNUdgPLI8//Qmy/wTIhgyqJNRQir
+ KhbgICgzCvBMQfCMd/a2y6XCCjfkm4T2xqlsLIfiZX24aDgdMlb3PwfytOEhz49pRk
+ vSINuMror7qXTnrDcY+jUCMY5iSLsFMFYoy1dnM0FBN4ig6Pgp6SclcAVJCGmh9wv1
+ 3UDIJvRZmq8tK47R6GxbX9Ld91+caFaFh9V9BVmNcaylgkW+MNb26reeKO9PFXliFD
+ SFA3SO5T8sWj7R4iizFqM5vuRLDPHNbXSrk0ViRA4pdhV295oGHLPTuzLWO+04RtF4
+ ONx1S4uUpygfWPWhhTi1zWePkbKQ2BgFAjxkP0VCRcjC9mdfuYhwCp5GqACTg+2FEu
+ X1YXrVfjpgynZV/QtBNSuxBg=
+Received: by mail-oo1-f70.google.com with SMTP id
+ 006d021491bc7-65cfea2cedeso9891053eaf.0
+ for <grub-devel@gnu.org>; Tue, 13 Jan 2026 09:30:22 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1768308449; x=1768913249;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to;
- bh=HNE0sAXUkBfuELb4yomQmCA9Z8wO7p5ChIokmg7VYBs=;
- b=jddXn9RoGqorOMbkqJhn4Gp2V/e2A1qWBnVM//MZwRv6v6Yi8IpAlMR4Oqs6qNG7IW
- +vnTXu3evQAFI6BPwggnshqlScZT1xpSISHSoY21kok0Jc9NIPPfGqCoreBNr57TpMc1
- 4ReUEXz/hu3vKjoHI3dmw513CZmXpJxF52vy9Sn+bJ4+xN9HTf0r/xcHvAMwOdcvthds
- pl7YUPmTvjReK2ynvcYutnrzC6f+z7RZGo8UC9ROjftjfmC910KKHCvxWDE9+dtBY17a
- YexLasBPeDt7cetOIYla8B8dJma1F+PFzJJePDlBZy+fCpL3cxC8S5k0JrSvBOsefs95
- 4JKQ==
-X-Gm-Message-State: AOJu0Yz+g/5QjqzzC2KGqG2B+mliBr9JXs/mvIKjyvBv8lBUZW5siafl
- 72ztpS2ArvSPMFDTxzbtrZMwTG22IAAJHt0mGlc2XISntDZuWEpeyJTSOZ1/QUAZRaxkWDmcgBS
- MlDEQGmXQ8xnlNkouIDH0oAdCyEMc6oYP5g==
-X-Gm-Gg: AY/fxX5TCbYxNwi7172H0h/r4KbkmA1TAeujob519WH84SCV0IkJhKK6mzN2d4WCCPh
- +ncwqwhSSaqTQ89HttpDOsh9HSiJVo4yxTsyTng3uCPCDmJg1qh4LCiNuMT2InlbiH5S9LuGPNV
- tR3kPnJVsZtIdyEPkJVYvquImoeQ01O8fw+ishlJkD0BLNnZdrECFa02FTWxDdF81XT9kj0pyUF
- z9LthpzmAoRU6C94xyn93sjV9zh/CmUR8/UP279IJJoH+FOSuT9OaZqGjZkLm7QKZFbexONZQJI
- AkhHGpQ=
-X-Google-Smtp-Source: AGHT+IGewjovXJFs3Sq/UfZvmX+85rOyQMrvVMvkmJ/2+rS5wtrTuVq4IL5ECf6cVn0wcPpe2v2HuLVUsit2TcRXgCk=
-X-Received: by 2002:a05:651c:1604:b0:37a:2d23:9e78 with SMTP id
- 38308e7fff4ca-382ff689b4cmr68041561fa.11.1768308448557; Tue, 13 Jan 2026
- 04:47:28 -0800 (PST)
+ d=1e100.net; s=20230601; t=1768325422; x=1768930222;
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to;
+ bh=plZr//3nmzv7vrfFO6hRfqJSABC12z/nR42oxGTnN/E=;
+ b=QXacGLAGKRD+xyaNhOI2Ya6sgLmcRdOl9vX6DfnBofPQxLJnQXVseRxfE/19MuJi9m
+ bdmQU1qJ3ggE8aZvIhAA1PKyVMVyz1pkMYtzQpJqMof+eLseD/Nj+7XNgROUhDOm562Y
+ eQH0MmI4tU/EjK37lfDe8sFyLwpbD8a2tzVYFRaFt8a/ulWZxQntv18PhSImTlCAC9WM
+ oYYvx+iQgZW401rtiiY/Z9rOcVs4CuGTMlHBTmRRRxYcGspRsRg4J8GYMsW9q9JE8Jws
+ QaOnV3sgXqmevJ4Ab/tvlkA168gAEjESeWYvt1jqrts/Bo9k++lMluPkXY4X3p9wfgBL
+ npGQ==
+X-Gm-Message-State: AOJu0YxGEs974lAX7sXFbt2Itw82e7ugAarG9y54edu3/9yZwOSNQN9Y
+ q5ZJs+x7AbSzZdKRIXKPs+Me2Ktm8TJKwJn/dTsR47vYRaqWabDHtBZAU8+VLSux2Ek2qEwNlgQ
+ pUIJkLXcU8c01IiHjRXw6wMNCiLb/OXFCUo2RmiDodJL0FPhGsmqutzC4UFBm8/i1y8g+PIQUl5
+ P81YjUHVR9uMHMSGq3HgJavp2Kw4XMU5w0llFH1Md4UjY=
+X-Gm-Gg: AY/fxX6RC6tBLVmSKU98fP47d00GsQewlVjXDMDig4zTnC6mtchavMMkIklkPYwbUB3
+ VEq91QG6YDfkC+xySEaTsHzQMPO8YS5eUFyzxkZwDci4lNSo2pi48GEgNuAhtKYNVWiuDBUaGcP
+ EfpZNguty7CzJk3zM8kZRCudrp2aSdAeTVueCFobUf8GGTLzGM5Xdu/8dwg2v4yVTJbFxQViui8
+ BGpafd47VJAqS5ziAJEvPbEhmB3
+X-Received: by 2002:a05:6820:812:b0:65f:6d25:8e0e with SMTP id
+ 006d021491bc7-65f6d2593e3mr5848950eaf.34.1768325421709; 
+ Tue, 13 Jan 2026 09:30:21 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IHoSa+W4VXAcX5eqEo4rYiqBIamjhIJ6zRKin7iFlnYpvXw4GSqsydNWkZ446THIrpNhRxxaTzDvpahC1/8GwU=
+X-Received: by 2002:a05:6820:812:b0:65f:6d25:8e0e with SMTP id
+ 006d021491bc7-65f6d2593e3mr5848938eaf.34.1768325421331; Tue, 13 Jan 2026
+ 09:30:21 -0800 (PST)
 MIME-Version: 1.0
 References: <CAHTA-ub75ievKUUbVNOjsfRrf_+b-M0Bne+wEDT+CU25iL66Uw@mail.gmail.com>
-In-Reply-To: <CAHTA-ub75ievKUUbVNOjsfRrf_+b-M0Bne+wEDT+CU25iL66Uw@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 13 Jan 2026 15:47:16 +0300
-X-Gm-Features: AZwV_QhcsrrHg1STaTnWXQ64vWfFciq2br5MnjBoiWEI2vz2cziXpplBbW32bB0
-Message-ID: <CAEaD8JMoxkaj7mZYJzggqkqeVa4EAiSJ+sLEKND4OHzZBV_C0A@mail.gmail.com>
+ <CAEaD8JMoxkaj7mZYJzggqkqeVa4EAiSJ+sLEKND4OHzZBV_C0A@mail.gmail.com>
+In-Reply-To: <CAEaD8JMoxkaj7mZYJzggqkqeVa4EAiSJ+sLEKND4OHzZBV_C0A@mail.gmail.com>
+Date: Tue, 13 Jan 2026 11:30:10 -0600
+X-Gm-Features: AZwV_Qhq7wuh2I2-3pdStdMdBDQGhjCTSVYNNYDHpOJI3cD7npTjisOkbf3UkmE
+Message-ID: <CAHTA-uZgSa7vqCVj_3i5GN_cqCi=+7n0JASw_tCXHM965HyOsg@mail.gmail.com>
 Subject: Re: [RFC] Feature proposal: EFI variable check to enter grub menu
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Mitchell Augustin <mitchell.augustin@canonical.com>
-Received-SPF: pass client-ip=2a00:1450:4864:20::236;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x236.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Received-SPF: pass client-ip=185.125.188.123;
+ envelope-from=mitchell.augustin@canonical.com;
+ helo=smtp-relay-internal-1.canonical.com
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
+ RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -87,226 +105,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Mitchell Augustin via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============3116243202383365476=="
+Cc: Mitchell Augustin <mitchell.augustin@canonical.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>,
+ Scott Fudally <sfudally@nvidia.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============3116243202383365476==
-Content-Type: multipart/alternative; boundary="000000000000edfd7b0648446419"
-
---000000000000edfd7b0648446419
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-I don't see any need for the change in menu module. You can do the same by
-grub scripting. You just need a way to access EFI variables from grub shell
-and there is already a patch for it
-
-Regards
-
-Le mar. 13 janv. 2026, 00:02, Mitchell Augustin via Grub-devel <
-grub-devel@gnu.org> a =C3=A9crit :
-
-> Hi all!
->
-> We're interested in implementing a small feature that would drop into
-> the grub menu (same as when we press shift or f4) if some new EFI
-> variable is set by the firmware. The motivation here is to enable
-> firmware vendors to add menu entries that will set this new EFI
-> variable before booting into the device with GRUB, enabling another
-> method through which we can access the grub menu on systems where it
-> is hidden / skipped by default.
->
-> I have not previously done any upstream grub development, so I'm
-> interested in hearing whether this is something the grub team would
-> consider, or if there are any technical concerns.
->
-> My thought is that this could be implemented within normal/menu.c if
-> you'd be willing to add EFI-specific code there, perhaps along these
-> lines (just an example, haven't been able to test yet since no
-> firmware implements this feature):
->
-> diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c
-> index b946c834d..7f46d7514 100644
-> --- a/grub-core/normal/menu.c
-> +++ b/grub-core/normal/menu.c
-> @@ -33,6 +33,9 @@
->  #include <grub/gfxterm.h>
->  #include <grub/dl.h>
->  #include <grub/safemath.h>
-> +#ifdef GRUB_MACHINE_EFI
-> +#include <grub/efi/efi.h>
-> +#endif
->
->  /* Time to delay after displaying an error message about a
-> default/fallback
->     entry failing to boot.  */
-> @@ -615,6 +618,14 @@ run_menu (grub_menu_t menu, int nested, int
-> *auto_boot, int *notify_boot)
->        /* Enter interruptible sleep until Escape or a menu hotkey is
-> pressed,
->           or the timeout expires.  */
->        saved_time =3D grub_get_time_ms ();
-> +#ifdef GRUB_MACHINE_EFI
-> +      static grub_guid_t efi_variable_guid =3D
-> GRUB_EFI_GLOBAL_VARIABLE_GUID;
-> +      grub_size_t size =3D 0;
-> +      grub_efi_status_t status;
-> +      grub_uint8_t *enter_grub_menu =3D NULL;
-> +      status =3D grub_efi_get_variable ("EnterGrubMenu", &efi_variable_g=
-uid,
-> +                                  &size, (void **) &enter_grub_menu);
-> +#endif
->        while (1)
->   {
->     int key;
-> @@ -632,6 +643,14 @@ run_menu (grub_menu_t menu, int nested, int
-> *auto_boot, int *notify_boot)
->         break;
->       }
->
-> +#ifdef GRUB_MACHINE_EFI
-> +   if (enter_grub_menu)
-> +     {
-> +       timeout =3D -1;
-> +       break;
-> +     }
-> +#endif
-> +
->     if (timeout > 0 && has_second_elapsed (&saved_time))
->       {
->         timeout--;
-> --
-> 2.43.0
->
-> Thanks in advance for your comments,
-> --
-> Mitchell Augustin
-> Software Engineer - Ubuntu Partner Engineering
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---000000000000edfd7b0648446419
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div dir=3D"auto"><div>I don&#39;t see any need for the c=
-hange in menu module. You can do the same by grub scripting. You just need =
-a way to access EFI variables from grub shell and there is already a patch =
-for it</div><div><br></div><div data-smartmail=3D"gmail_signature">Regards<=
-/div></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_a=
-ttr">Le mar. 13 janv. 2026, 00:02, Mitchell Augustin via Grub-devel &lt;<a =
-href=3D"mailto:grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">gru=
-b-devel@gnu.org</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"g=
-mail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-l=
-eft:1ex">Hi all!<br>
-<br>
-We&#39;re interested in implementing a small feature that would drop into<b=
-r>
-the grub menu (same as when we press shift or f4) if some new EFI<br>
-variable is set by the firmware. The motivation here is to enable<br>
-firmware vendors to add menu entries that will set this new EFI<br>
-variable before booting into the device with GRUB, enabling another<br>
-method through which we can access the grub menu on systems where it<br>
-is hidden / skipped by default.<br>
-<br>
-I have not previously done any upstream grub development, so I&#39;m<br>
-interested in hearing whether this is something the grub team would<br>
-consider, or if there are any technical concerns.<br>
-<br>
-My thought is that this could be implemented within normal/menu.c if<br>
-you&#39;d be willing to add EFI-specific code there, perhaps along these<br=
->
-lines (just an example, haven&#39;t been able to test yet since no<br>
-firmware implements this feature):<br>
-<br>
-diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c<br>
-index b946c834d..7f46d7514 100644<br>
---- a/grub-core/normal/menu.c<br>
-+++ b/grub-core/normal/menu.c<br>
-@@ -33,6 +33,9 @@<br>
-=C2=A0#include &lt;grub/gfxterm.h&gt;<br>
-=C2=A0#include &lt;grub/dl.h&gt;<br>
-=C2=A0#include &lt;grub/safemath.h&gt;<br>
-+#ifdef GRUB_MACHINE_EFI<br>
-+#include &lt;grub/efi/efi.h&gt;<br>
-+#endif<br>
-<br>
-=C2=A0/* Time to delay after displaying an error message about a default/fa=
-llback<br>
-=C2=A0 =C2=A0 entry failing to boot.=C2=A0 */<br>
-@@ -615,6 +618,14 @@ run_menu (grub_menu_t menu, int nested, int<br>
-*auto_boot, int *notify_boot)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Enter interruptible sleep until Escape or a m=
-enu hotkey is pressed,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 or the timeout expires.=C2=A0 */<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0saved_time =3D grub_get_time_ms ();<br>
-+#ifdef GRUB_MACHINE_EFI<br>
-+=C2=A0 =C2=A0 =C2=A0 static grub_guid_t efi_variable_guid =3D GRUB_EFI_GLO=
-BAL_VARIABLE_GUID;<br>
-+=C2=A0 =C2=A0 =C2=A0 grub_size_t size =3D 0;<br>
-+=C2=A0 =C2=A0 =C2=A0 grub_efi_status_t status;<br>
-+=C2=A0 =C2=A0 =C2=A0 grub_uint8_t *enter_grub_menu =3D NULL;<br>
-+=C2=A0 =C2=A0 =C2=A0 status =3D grub_efi_get_variable (&quot;EnterGrubMenu=
-&quot;, &amp;efi_variable_guid,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &amp;size, (void **) &amp;ent=
-er_grub_menu);<br>
-+#endif<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0while (1)<br>
-=C2=A0 {<br>
-=C2=A0 =C2=A0 int key;<br>
-@@ -632,6 +643,14 @@ run_menu (grub_menu_t menu, int nested, int<br>
-*auto_boot, int *notify_boot)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 break;<br>
-=C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
-+#ifdef GRUB_MACHINE_EFI<br>
-+=C2=A0 =C2=A0if (enter_grub_menu)<br>
-+=C2=A0 =C2=A0 =C2=A0{<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0timeout =3D -1;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0break;<br>
-+=C2=A0 =C2=A0 =C2=A0}<br>
-+#endif<br>
-+<br>
-=C2=A0 =C2=A0 if (timeout &gt; 0 &amp;&amp; has_second_elapsed (&amp;saved_=
-time))<br>
-=C2=A0 =C2=A0 =C2=A0 {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 timeout--;<br>
--- <br>
-2.43.0<br>
-<br>
-Thanks in advance for your comments,<br>
--- <br>
-Mitchell Augustin<br>
-Software Engineer - Ubuntu Partner Engineering<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer noreferrer" target=
-=3D"_blank">Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman=
-/listinfo/grub-devel</a><br>
-</blockquote></div></div>
-
---000000000000edfd7b0648446419--
-
-
---===============3116243202383365476==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============3116243202383365476==--
-
+SGkgVmxhZGltaXIsCgpUaGFua3MgZm9yIHRoZSBxdWljayBmZWVkYmFjayEgV2UnbGwgdGFrZSBh
+IGxvb2sgYXQgdGhlIGdydWIgc2NyaXB0IG9wdGlvbiBoZXJlLgoKLU1pdGNoZWxsIEF1Z3VzdGlu
+CgotTWl0Y2hlbGwgQXVndXN0aW4KCk9uIFR1ZSwgSmFuIDEzLCAyMDI2IGF0IDY6NDfigK9BTSBW
+bGFkaW1pciAncGhjb2RlcicgU2VyYmluZW5rbwo8cGhjb2RlckBnbWFpbC5jb20+IHdyb3RlOgo+
+Cj4gSSBkb24ndCBzZWUgYW55IG5lZWQgZm9yIHRoZSBjaGFuZ2UgaW4gbWVudSBtb2R1bGUuIFlv
+dSBjYW4gZG8gdGhlIHNhbWUgYnkgZ3J1YiBzY3JpcHRpbmcuIFlvdSBqdXN0IG5lZWQgYSB3YXkg
+dG8gYWNjZXNzIEVGSSB2YXJpYWJsZXMgZnJvbSBncnViIHNoZWxsIGFuZCB0aGVyZSBpcyBhbHJl
+YWR5IGEgcGF0Y2ggZm9yIGl0Cj4KPiBSZWdhcmRzCj4KPiBMZSBtYXIuIDEzIGphbnYuIDIwMjYs
+IDAwOjAyLCBNaXRjaGVsbCBBdWd1c3RpbiB2aWEgR3J1Yi1kZXZlbCA8Z3J1Yi1kZXZlbEBnbnUu
+b3JnPiBhIMOpY3JpdCA6Cj4+Cj4+IEhpIGFsbCEKPj4KPj4gV2UncmUgaW50ZXJlc3RlZCBpbiBp
+bXBsZW1lbnRpbmcgYSBzbWFsbCBmZWF0dXJlIHRoYXQgd291bGQgZHJvcCBpbnRvCj4+IHRoZSBn
+cnViIG1lbnUgKHNhbWUgYXMgd2hlbiB3ZSBwcmVzcyBzaGlmdCBvciBmNCkgaWYgc29tZSBuZXcg
+RUZJCj4+IHZhcmlhYmxlIGlzIHNldCBieSB0aGUgZmlybXdhcmUuIFRoZSBtb3RpdmF0aW9uIGhl
+cmUgaXMgdG8gZW5hYmxlCj4+IGZpcm13YXJlIHZlbmRvcnMgdG8gYWRkIG1lbnUgZW50cmllcyB0
+aGF0IHdpbGwgc2V0IHRoaXMgbmV3IEVGSQo+PiB2YXJpYWJsZSBiZWZvcmUgYm9vdGluZyBpbnRv
+IHRoZSBkZXZpY2Ugd2l0aCBHUlVCLCBlbmFibGluZyBhbm90aGVyCj4+IG1ldGhvZCB0aHJvdWdo
+IHdoaWNoIHdlIGNhbiBhY2Nlc3MgdGhlIGdydWIgbWVudSBvbiBzeXN0ZW1zIHdoZXJlIGl0Cj4+
+IGlzIGhpZGRlbiAvIHNraXBwZWQgYnkgZGVmYXVsdC4KPj4KPj4gSSBoYXZlIG5vdCBwcmV2aW91
+c2x5IGRvbmUgYW55IHVwc3RyZWFtIGdydWIgZGV2ZWxvcG1lbnQsIHNvIEknbQo+PiBpbnRlcmVz
+dGVkIGluIGhlYXJpbmcgd2hldGhlciB0aGlzIGlzIHNvbWV0aGluZyB0aGUgZ3J1YiB0ZWFtIHdv
+dWxkCj4+IGNvbnNpZGVyLCBvciBpZiB0aGVyZSBhcmUgYW55IHRlY2huaWNhbCBjb25jZXJucy4K
+Pj4KPj4gTXkgdGhvdWdodCBpcyB0aGF0IHRoaXMgY291bGQgYmUgaW1wbGVtZW50ZWQgd2l0aGlu
+IG5vcm1hbC9tZW51LmMgaWYKPj4geW91J2QgYmUgd2lsbGluZyB0byBhZGQgRUZJLXNwZWNpZmlj
+IGNvZGUgdGhlcmUsIHBlcmhhcHMgYWxvbmcgdGhlc2UKPj4gbGluZXMgKGp1c3QgYW4gZXhhbXBs
+ZSwgaGF2ZW4ndCBiZWVuIGFibGUgdG8gdGVzdCB5ZXQgc2luY2Ugbm8KPj4gZmlybXdhcmUgaW1w
+bGVtZW50cyB0aGlzIGZlYXR1cmUpOgo+Pgo+PiBkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL25vcm1h
+bC9tZW51LmMgYi9ncnViLWNvcmUvbm9ybWFsL21lbnUuYwo+PiBpbmRleCBiOTQ2YzgzNGQuLjdm
+NDZkNzUxNCAxMDA2NDQKPj4gLS0tIGEvZ3J1Yi1jb3JlL25vcm1hbC9tZW51LmMKPj4gKysrIGIv
+Z3J1Yi1jb3JlL25vcm1hbC9tZW51LmMKPj4gQEAgLTMzLDYgKzMzLDkgQEAKPj4gICNpbmNsdWRl
+IDxncnViL2dmeHRlcm0uaD4KPj4gICNpbmNsdWRlIDxncnViL2RsLmg+Cj4+ICAjaW5jbHVkZSA8
+Z3J1Yi9zYWZlbWF0aC5oPgo+PiArI2lmZGVmIEdSVUJfTUFDSElORV9FRkkKPj4gKyNpbmNsdWRl
+IDxncnViL2VmaS9lZmkuaD4KPj4gKyNlbmRpZgo+Pgo+PiAgLyogVGltZSB0byBkZWxheSBhZnRl
+ciBkaXNwbGF5aW5nIGFuIGVycm9yIG1lc3NhZ2UgYWJvdXQgYSBkZWZhdWx0L2ZhbGxiYWNrCj4+
+ICAgICBlbnRyeSBmYWlsaW5nIHRvIGJvb3QuICAqLwo+PiBAQCAtNjE1LDYgKzYxOCwxNCBAQCBy
+dW5fbWVudSAoZ3J1Yl9tZW51X3QgbWVudSwgaW50IG5lc3RlZCwgaW50Cj4+ICphdXRvX2Jvb3Qs
+IGludCAqbm90aWZ5X2Jvb3QpCj4+ICAgICAgICAvKiBFbnRlciBpbnRlcnJ1cHRpYmxlIHNsZWVw
+IHVudGlsIEVzY2FwZSBvciBhIG1lbnUgaG90a2V5IGlzIHByZXNzZWQsCj4+ICAgICAgICAgICBv
+ciB0aGUgdGltZW91dCBleHBpcmVzLiAgKi8KPj4gICAgICAgIHNhdmVkX3RpbWUgPSBncnViX2dl
+dF90aW1lX21zICgpOwo+PiArI2lmZGVmIEdSVUJfTUFDSElORV9FRkkKPj4gKyAgICAgIHN0YXRp
+YyBncnViX2d1aWRfdCBlZmlfdmFyaWFibGVfZ3VpZCA9IEdSVUJfRUZJX0dMT0JBTF9WQVJJQUJM
+RV9HVUlEOwo+PiArICAgICAgZ3J1Yl9zaXplX3Qgc2l6ZSA9IDA7Cj4+ICsgICAgICBncnViX2Vm
+aV9zdGF0dXNfdCBzdGF0dXM7Cj4+ICsgICAgICBncnViX3VpbnQ4X3QgKmVudGVyX2dydWJfbWVu
+dSA9IE5VTEw7Cj4+ICsgICAgICBzdGF0dXMgPSBncnViX2VmaV9nZXRfdmFyaWFibGUgKCJFbnRl
+ckdydWJNZW51IiwgJmVmaV92YXJpYWJsZV9ndWlkLAo+PiArICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICZzaXplLCAodm9pZCAqKikgJmVudGVyX2dydWJfbWVudSk7Cj4+ICsjZW5k
+aWYKPj4gICAgICAgIHdoaWxlICgxKQo+PiAgIHsKPj4gICAgIGludCBrZXk7Cj4+IEBAIC02MzIs
+NiArNjQzLDE0IEBAIHJ1bl9tZW51IChncnViX21lbnVfdCBtZW51LCBpbnQgbmVzdGVkLCBpbnQK
+Pj4gKmF1dG9fYm9vdCwgaW50ICpub3RpZnlfYm9vdCkKPj4gICAgICAgICBicmVhazsKPj4gICAg
+ICAgfQo+Pgo+PiArI2lmZGVmIEdSVUJfTUFDSElORV9FRkkKPj4gKyAgIGlmIChlbnRlcl9ncnVi
+X21lbnUpCj4+ICsgICAgIHsKPj4gKyAgICAgICB0aW1lb3V0ID0gLTE7Cj4+ICsgICAgICAgYnJl
+YWs7Cj4+ICsgICAgIH0KPj4gKyNlbmRpZgo+PiArCj4+ICAgICBpZiAodGltZW91dCA+IDAgJiYg
+aGFzX3NlY29uZF9lbGFwc2VkICgmc2F2ZWRfdGltZSkpCj4+ICAgICAgIHsKPj4gICAgICAgICB0
+aW1lb3V0LS07Cj4+IC0tCj4+IDIuNDMuMAo+Pgo+PiBUaGFua3MgaW4gYWR2YW5jZSBmb3IgeW91
+ciBjb21tZW50cywKPj4gLS0KPj4gTWl0Y2hlbGwgQXVndXN0aW4KPj4gU29mdHdhcmUgRW5naW5l
+ZXIgLSBVYnVudHUgUGFydG5lciBFbmdpbmVlcmluZwo+Pgo+PiBfX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fXwo+PiBHcnViLWRldmVsIG1haWxpbmcgbGlzdAo+
+PiBHcnViLWRldmVsQGdudS5vcmcKPj4gaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlz
+dGluZm8vZ3J1Yi1kZXZlbAoKCgotLQpNaXRjaGVsbCBBdWd1c3RpbgpTb2Z0d2FyZSBFbmdpbmVl
+ciAtIFVidW50dSBQYXJ0bmVyIEVuZ2luZWVyaW5nCkVtYWlsOm1pdGNoZWxsLmF1Z3VzdGluQGNh
+bm9uaWNhbC5jb20KTG9jYXRpb246VW5pdGVkIFN0YXRlcyBvZiBBbWVyaWNhIChDZW50cmFsIFRp
+bWUpCgoKY2Fub25pY2FsLmNvbQp1YnVudHUuY29tCgpfX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVs
+QGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZl
+bAo=
