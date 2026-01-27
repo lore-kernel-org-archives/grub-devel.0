@@ -4,40 +4,40 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 58B46D340A1
-	for <grub-devel@archiver.kernel.org>; Tue, 27 Jan 2026 16:35:37 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id AD4F2D340AF
+	for <grub-devel@archiver.kernel.org>; Tue, 27 Jan 2026 16:37:08 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1vkm29-0005Zy-H9; Tue, 27 Jan 2026 11:35:17 -0500
+	id 1vkm3s-0006dN-EU; Tue, 27 Jan 2026 11:37:04 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1vkm26-0005Yx-AA
- for grub-devel@gnu.org; Tue, 27 Jan 2026 11:35:15 -0500
+ id 1vkm3o-0006cD-6e
+ for grub-devel@gnu.org; Tue, 27 Jan 2026 11:37:00 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1vkm21-00060z-W4
- for grub-devel@gnu.org; Tue, 27 Jan 2026 11:35:13 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:52916 "EHLO
+ id 1vkm3m-00060z-4h
+ for grub-devel@gnu.org; Tue, 27 Jan 2026 11:36:59 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:52926 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2230482AbmA0QfG (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 27 Jan 2026 17:35:06 +0100
+ id S2230482AbmA0Qg5 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 27 Jan 2026 17:36:57 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 27 Jan 2026 17:35:05 +0100
+Date: Tue, 27 Jan 2026 17:36:56 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Nicholas Vinson <nvinson234@gmail.com>
 Cc: grub-devel@gnu.org, floppym@gentoo.org
-Subject: Re: [PATCH 3/5] Revert "configure: Print a more helpful error if
- autoconf-archive is not installed"
-Message-ID: <20260127163505.wkoea2eyg222w767@tomti.i.net-space.pl>
+Subject: Re: [PATCH 4/5] Revert "configure: Check linker for --image-base
+ support"
+Message-ID: <20260127163656.3awbwqgicquyd5oj@tomti.i.net-space.pl>
 References: <cover.1769419912.git.nvinson234@gmail.com>
- <4b9f83fa4d4481517a0cdd724b6af91cbafaa5f9.1769419912.git.nvinson234@gmail.com>
+ <469e1d445de3f4ae4730288f015bd09e86f31aa0.1769419912.git.nvinson234@gmail.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <4b9f83fa4d4481517a0cdd724b6af91cbafaa5f9.1769419912.git.nvinson234@gmail.com>
+In-Reply-To: <469e1d445de3f4ae4730288f015bd09e86f31aa0.1769419912.git.nvinson234@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -65,10 +65,12 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gTW9uLCBKYW4gMjYsIDIwMjYgYXQgMDY6NTk6MzRBTSAtMDUwMCwgTmljaG9sYXMgVmluc29u
-IHdyb3RlOgo+IFRoaXMgcmV2ZXJ0cyBjb21taXQgYWMwNDJmM2Y1OGQzM2NlOWNkNWZmNjE3NTBm
-MDZkYTFhMWQ3YjBlYi4KPgo+IFNpZ25lZC1vZmYtYnk6IE5pY2hvbGFzIFZpbnNvbiA8bnZpbnNv
+T24gTW9uLCBKYW4gMjYsIDIwMjYgYXQgMDY6NTk6MzVBTSAtMDUwMCwgTmljaG9sYXMgVmluc29u
+IHdyb3RlOgo+IFRoaXMgcmV2ZXJ0cyBjb21taXQgMWE1NDE3ZjM5YTBjY2VmY2RkNTQ0MGYyYTY3
+Zjg0ZDJkMmUyNjk2MC4KPgo+IFNpZ25lZC1vZmYtYnk6IE5pY2hvbGFzIFZpbnNvbiA8bnZpbnNv
 bjIzNEBnbWFpbC5jb20+CgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJA
-b3JhY2xlLmNvbT4KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0
-dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+b3JhY2xlLmNvbT4KCi4uLiBhbmQgY29tbWl0IDNjOWMyYTYyOSAoSU5TVEFMTDogQWRkIG5vdGUg
+dGhhdCB0aGUgR05VIEF1dG9jb25mCkFyY2hpdmUgbWF5IGJlIG5lZWRlZCkgaGFzIHRvIGJlIHJl
+dmVydGVkIGFzIHdlbGwuLi4KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUu
+b3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
