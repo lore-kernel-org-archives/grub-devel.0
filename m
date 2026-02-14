@@ -4,90 +4,91 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 3773EEF99EC
-	for <grub-devel@archiver.kernel.org>; Sat, 14 Feb 2026 07:21:07 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1B112EF99EC
+	for <grub-devel@archiver.kernel.org>; Sat, 14 Feb 2026 07:21:41 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1vr9xJ-0001xR-Pw; Sat, 14 Feb 2026 02:20:41 -0500
+	id 1vr9y4-0002T1-A6; Sat, 14 Feb 2026 02:21:28 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1vr9xI-0001xD-AK
- for grub-devel@gnu.org; Sat, 14 Feb 2026 02:20:40 -0500
-Received: from mail-lj1-x22b.google.com ([2a00:1450:4864:20::22b])
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1vr9y2-0002SY-HJ
+ for grub-devel@gnu.org; Sat, 14 Feb 2026 02:21:26 -0500
+Received: from mail-lj1-x236.google.com ([2a00:1450:4864:20::236])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1vr9xG-0007me-Jf
- for grub-devel@gnu.org; Sat, 14 Feb 2026 02:20:40 -0500
-Received: by mail-lj1-x22b.google.com with SMTP id
- 38308e7fff4ca-38706f96202so9914671fa.3
- for <grub-devel@gnu.org>; Fri, 13 Feb 2026 23:20:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1771053636; cv=none;
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1vr9xz-0007pa-Hs
+ for grub-devel@gnu.org; Sat, 14 Feb 2026 02:21:25 -0500
+Received: by mail-lj1-x236.google.com with SMTP id
+ 38308e7fff4ca-38709eaf012so11891771fa.0
+ for <grub-devel@gnu.org>; Fri, 13 Feb 2026 23:21:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1771053681; cv=none;
  d=google.com; s=arc-20240605;
- b=f+Cdsg8Fl0qAo4cpAJUNl3LmelPd4lLxPvy8VPSzDMgQT59NBnz3V5YaXVbH2ujSLu
- 7Hin712ktY/Ony2/cicqwzLNHnf/T8IqeWf7U+HgZIzfjwmL++zNw37ssPQytvZYNX0Y
- wRiWv0jFk+CnKUmcBrD1FhAyO+sY75k07VYUzecvigxDuCvXBPRMdwvVPyfyAym5AtRB
- kHnxDJb2tMc/9QhuYGU6f5m3O8YtxUk+QmaJwUCICC3MekIzKy/kb0RX+j8a57Cdig/8
- NpFLVjoe+lYtn5g5wvsY0ydG6VlLLEDHkLPCgp6jM32wVhSbMNfn+jRGmetRZ6SDZWYH
- VbGA==
+ b=BjAFXjaw9xnbm7P2kO+k/u0cWkJnTxeNC1Id9dHjRAO0H/47gBCTKXiHtIGvcgtUtv
+ KqYMzfUmlz4in/cVoBrH6woRpkYTLBAeVx2cXfTQtqO4xqrZSp6Ubr7znEd00udFKGD9
+ wICIhn2LJwDbMwee3hfmGw6DBdkWXKXWuTLvKMTjocLgQZsSzgp1uuaMjsjWSjx60B96
+ JOINoesmzo4PDjsUhjOe75IeUN0p5yeokn31wDVw0nAvS5smQ7jMwkIHQ4S3ekByAs2E
+ brj254B7lmYgI7T4XkHCZBjruZlCSw/4rEdJQW1CP4ojcDn212ixo0srkMTEvbYms9hY
+ 1jpQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20240605; 
  h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :dkim-signature;
- bh=kjBrlIXt3dft1RAYWcU+XBiumeEiztm4j74l0/uknPs=;
+ bh=fyt4CsHoUQQnSXxoNeQbcrzXXM/vcXGEd3tZAhvW0QQ=;
  fh=pISVtopjlPdgx9oNLoJWnjmq3Pqm8YVUtkp9igxWJFA=;
- b=L3h4Mx65P+a3pHOFHgfFAoxGAlRJoxegl+lheu4E1LYr0pRlL3rn3wvtN7hP6bi30W
- hnBWBNeBbEUDB8JPVcppU1t5zifGOtAXpkJUVKN86pwpOKKXoJHhWfTKospZQTupsaUg
- OV2iGdoiUOy24nhkeXnMTRkRPO99IeAFix2NbeTu6INXlYPMAoXtVI8yUVHd7mRzplSQ
- uyeWN9mvdkvb6GnX+8fQ3AVwrO5f6I1VDscecxyY3SMh+NcTh/u7LARVTSiZ3jRa86+V
- D4y025KQHE6px+XW1DFRBBfQ/CLM1Pi/992RGd6c6pzkg7PtS7lQgVTgH6HXiPBQYuGX
- v98g==; darn=gnu.org
+ b=JkqyXK9PWyjl80qDoP2ke4HIHzuxFXwbi31FkUV4V6x28L+XiMpDBekTr7XIzX4bLk
+ CkFCUuzofZfgYog6Tnvd/M5qeA2YpLZwcz7pB7CrVT3W/RAb1iD46VE9zYNN3gIlU7Z4
+ 4lrxEI/NhDkXVpQI7WjQtE1Bk9+wf0YkE8Z4qd4Kvo4Lr+FMyrIi1Fz8jLMw4f0vL1Mt
+ Wlm+4TJxzFifdsb9Aba9jLMLJhx6nmzY7305hvME/RbzIniCBI4uOfq0AXLVu4/jitAP
+ zUwRViKnyfj7x4aHcrogANBeHL4dfqYCqOgOGZMVdFn+2xSBDiF3F1BnuA1TmjuSOhwP
+ xMhw==; darn=gnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1771053636; x=1771658436; darn=gnu.org;
+ d=gmail.com; s=20230601; t=1771053681; x=1771658481; darn=gnu.org;
  h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :from:to:cc:subject:date:message-id:reply-to;
- bh=kjBrlIXt3dft1RAYWcU+XBiumeEiztm4j74l0/uknPs=;
- b=aAcin4PQexo3702uzyVu5UTvgSHEjXqLWMM89DlFf14W9DC+6qUxB/8f03Go4jTvJ8
- 7wJDcyRECdoq9S23tcyRO3DYFxMUVJJJdIiF/KTgKmgfe18pVFWp8mD2MggAqxClpVnr
- r3nmcwYQHensAymMlJxiKHSWztez2zsQxFzEcGg1yTSYZXa7TmgwTZ+hunTTl7pH2iX8
- yig2uRbJ9OSGlLdrqoBz/sdHTIyVvZob6JsK5lx7aqokaaW5DoIDevIH3VohDoanV1T3
- dhKP/FtCSrKOQJ8pTQ0fwpdoGN+YMPQrobtoTir+EShzQ4/PSXIlc7q/PXYpfGKj0CXZ
- PkDQ==
+ bh=fyt4CsHoUQQnSXxoNeQbcrzXXM/vcXGEd3tZAhvW0QQ=;
+ b=L6yRD4GiF6GGP2As2y9jQdqyQ0UF8Plo0UlpNzlKif1QSTslSWSaPfaIj91jw9zbrr
+ SIflSSQ04h6XBu0jYEDtZEWUmTsde/asxeHBYkLlha35ORTdMpHF4iWU8BIhAInB6Akj
+ 9BwlgIW06VOZ8ecfAivUXf3tGBRErgQQoo3F/gx68OjHI+yNc9gnxCl9WVLIRB8vCOMw
+ ATDkY7UPj8xozpXCp76Hx0wg2si+Qki4YC2LpHcDKmKH947LHUY6EMDScTKJH6B4gNhC
+ Y2UZplB/kcg1peImSHObRIIDK0B8BtnmOj1wcrofewb2B9LfHtKz5dQCDZNhJjHkhh9h
+ rIaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1771053636; x=1771658436;
+ d=1e100.net; s=20230601; t=1771053681; x=1771658481;
  h=to:subject:message-id:date:from:in-reply-to:references:mime-version
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=kjBrlIXt3dft1RAYWcU+XBiumeEiztm4j74l0/uknPs=;
- b=d7widu7uzWKuVpQs1I4/JNcdYaybhzp8n1tA/+uhOVDnlmY39i+NL+g3cKO9UYLjPV
- E5Mdqq7oZ9G+7NbFyK+q+Oqctdo1ylaKm83+rlll28wIZVqVPf45PD1cU37qyLWaTM04
- ZXXT0uwlL7IG3Y81G4A5o0SZB93trGnv2fry2zh1GBoSQrzV0IWuBZ+2eiM0UYdSXFux
- 7j4IW/ZbXqOb4enwhzxoIz4re3ZjCpiSYn+m4DcVh/gbq991qi5xBfK+VGWmcMTjTD0U
- sIkX+RNszSMZsSf3T/Jdaz9FLafYmaqg3oKeFPRUHu1XPV+TWNFwEuXJhyP+ZSE53r0b
- /x1Q==
-X-Gm-Message-State: AOJu0Yyab26ytxV9gXUcgEcm9AfgJCY2/3HQRFRKAPuJrZG1wZpRCs6P
- axksvUAYqGYQLFYbTYIb7TDWB6rPtda+w+bojfqKi56Y4nKMgDbwSR5ywlRk6eEMF0WnEdDzpvS
- Bpo9/ZzQHYN4jetEFKV/soNAw5LSfHnC7BbJv
-X-Gm-Gg: AZuq6aLfUejTtyqgCf8fuqFjKzsvnEJhDtj+IqVU84StvZE6yrkY7Be6DaP2n3HHAXn
- FTULThqwiZkr4PSbjtgl58KXDG2Yr2UybWbdiW5nJMzoDcYQ0G7nm2XFYykblW3scKB9r8LTiDJ
- uTUN1r9hFsOaNbhoInbgag7zi8vPBDtMziXJJSrF5bxX4I3QKEw1FX5ntrSCLwciN0yhZmJPUbk
- J/u/tQvyCQJQj3ItMdlFVBT9p0k8rIvDJs0H8+9sY6+0UGeAVmi87qvuyTkdf14jhdwlIPSXJZi
- 9O4nsa2u
-X-Received: by 2002:a05:651c:110b:b0:388:f92:c8c2 with SMTP id
- 38308e7fff4ca-388106c1495mr11941441fa.45.1771053635485; Fri, 13 Feb 2026
- 23:20:35 -0800 (PST)
+ bh=fyt4CsHoUQQnSXxoNeQbcrzXXM/vcXGEd3tZAhvW0QQ=;
+ b=IkAjeohilbxkR8sN0tqcuGDnOXUp9+vgw0JTLMushNoIxT2r39XHSIdBjc3mvUcqSj
+ TYt6TbX/qqXDmVEw/cMr0Kg/TRTjr7/xdyhseJrK9ylvWIJs2qUWlvykHMQzCTdEpVct
+ vGClsDAdwA1I88cS4Zt+PnMiCf/ZGxTxlxxsdh3+K049x6p9PUPsc8tPhxXL4K1O9avD
+ 9BMYgcae8BcSoWc0ML/kIweMdaxG0LXZ0eY6L/ph3+HIftrOmenJOW2NSacii0hTD5TE
+ w+UwAquqbcOhNxvf23kWW1vXzS2JADWzg4KSeefpDwhfLdjPv8tJZ6BXA/9BuQm6X2mW
+ Loxw==
+X-Gm-Message-State: AOJu0YzT7IbSPqetTNmnZwdUCP0ZfEyOlIbbfCexfKwmgAvsDkKhFNtd
+ pkTpf+SyBXTOzj5TIMSy8XtOVvmQmbMDMPX+P1klsLEKztiMBNKBqBjFLgNQSF8xBxuYELO6qfz
+ fKJVOvHHmeli5R0JzKmMoFPIZRf1/eYcazNUT
+X-Gm-Gg: AZuq6aIrIkg39+zVfoCQcami3swSv+sqyGBVQrvFvh6yls2FfEqWVF1i7L20QIMomEo
+ IXiHoiZNaFsT1coRnFqBD6J9jgWCcd1E4EhS5xcjTCCg8xc36s7O3XGpywB16YSoeZqUP5FlwAd
+ k+tx+kCxjXEVRhFUdCL7ZPfyiI2a3yTfxOg25U0k0J5OTA9gEvDhfXofa9n134eaXMNc2BB/UNE
+ pFtERoGvB+do8K0m9D2nU1s7cCjgrDokGATqz996477TC46kJuyAjZJLZQTCZhNvSRn4MUAeXLB
+ dPl3IFZJ
+X-Received: by 2002:a05:651c:31cd:b0:383:1b75:b9bf with SMTP id
+ 38308e7fff4ca-388105640e2mr13084361fa.28.1771053681045; Fri, 13 Feb 2026
+ 23:21:21 -0800 (PST)
 MIME-Version: 1.0
 References: <cover.1771028573.git.nvinson234@gmail.com>
- <54819ca3d7dc0f5e76ea2ca5187fa431d2f8fbcf.1771028573.git.nvinson234@gmail.com>
-In-Reply-To: <54819ca3d7dc0f5e76ea2ca5187fa431d2f8fbcf.1771028573.git.nvinson234@gmail.com>
+ <e85cb1d01ad73140919894a7163edf02cb29137e.1771028573.git.nvinson234@gmail.com>
+In-Reply-To: <e85cb1d01ad73140919894a7163edf02cb29137e.1771028573.git.nvinson234@gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Sat, 14 Feb 2026 10:20:24 +0300
-X-Gm-Features: AZwV_QhSpU2-ZbOj4rFmoJhNMb8pwyiPLSU9z_tr-HYbtQfLPdy4VFgJijUa_nU
-Message-ID: <CAEaD8JMfj65F11tM4TfjM-RH_ZfrOQYQEBgneLpPqAqzELDNrw@mail.gmail.com>
-Subject: Re: [PATCH v3 1/9] i386/pc/int.h: conditionally apply regparm attr.
+Date: Sat, 14 Feb 2026 10:21:09 +0300
+X-Gm-Features: AZwV_QhRYg1uyi7FaWwbN4zvPny7D4vOr7Zb5It6fycoKngP2mZdlAW3kF6q4so
+Message-ID: <CAEaD8JPyUgb9+=MwFF_m4eoRx5K9kFCxtNPEbScT9773TjCHqg@mail.gmail.com>
+Subject: Re: [PATCH v3 4/9] Revert "configure: Print a more helpful error if
+ autoconf-archive is not installed"
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::22b;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x22b.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::236;
+ envelope-from=phcoder@gmail.com; helo=mail-lj1-x236.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -108,57 +109,51 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============2643844021058580592=="
+Content-Type: multipart/mixed; boundary="===============6480268309882721925=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============2643844021058580592==
-Content-Type: multipart/alternative; boundary="000000000000d243ce064ac38ed9"
+--===============6480268309882721925==
+Content-Type: multipart/alternative; boundary="00000000000089751b064ac391bf"
 
---000000000000d243ce064ac38ed9
+--00000000000089751b064ac391bf
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Entire function is undefined on non-i386 and even there should only be
-called on i386-pc. Please surround the entire function definition with
-right ifdef rather than just the attribute.
+Can you explain why?
 
 Regards
 Vladimir 'phcoder' Serbinenko
 
-Le sam. 14 f=C3=A9vr. 2026, 04:07, Nicholas Vinson <nvinson234@gmail.com> a
+Le sam. 14 f=C3=A9vr. 2026, 04:06, Nicholas Vinson <nvinson234@gmail.com> a
 =C3=A9crit :
 
-> Modern compilers are becoming more strict and are starting to warn when
-> certain attributs are ignored. The regparam attribute is such an
-> attribute.
->
-> Update the code so the regparam attribute is only appled when building
-> against i386 targets as that is the only scenario when it is not
-> ignored.
+> This reverts commit ac042f3f58d33ce9cd5ff61750f06da1a1d7b0eb.
 >
 > Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
 > ---
->  include/grub/i386/pc/int.h | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+>  configure.ac | 5 -----
+>  1 file changed, 5 deletions(-)
 >
-> diff --git a/include/grub/i386/pc/int.h b/include/grub/i386/pc/int.h
-> index a60104001..4b569ca25 100644
-> --- a/include/grub/i386/pc/int.h
-> +++ b/include/grub/i386/pc/int.h
-> @@ -24,7 +24,10 @@
->
->  void EXPORT_FUNC (grub_bios_interrupt) (grub_uint8_t intno,
->                                         struct grub_bios_int_registers
-> *regs)
-> -     __attribute__ ((regparm(3)));
-> +#if defined(__i386__) && !defined(__x86_64__)
-> +     __attribute__ ((regparm(3)))
-> +#endif
-> +;
->
->  #ifdef GRUB_MACHINE_PCBIOS
->  extern struct grub_i386_idt *EXPORT_VAR(grub_realidt);
+> diff --git a/configure.ac b/configure.ac
+> index 2827ae2c1..dfef2e278 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -1792,11 +1792,6 @@ LIBS=3D""
+>  # Defined in acinclude.m4.
+>  grub_ASM_USCORE
+>  grub_PROG_TARGET_CC
+> -
+> -# The error message produced by autoconf if autoconf-archive is not
+> installed is
+> -# quite misleading and not very helpful. So, try point people in the
+> right direction.
+> -m4_ifndef([AX_CHECK_LINK_FLAG], [m4_fatal([autoconf-archive is missing.
+> You must install it to generate the configure script.])])
+> -
+>  if test "x$TARGET_APPLE_LINKER" !=3D x1 ; then
+>  AX_CHECK_LINK_FLAG([-Wl,--image-base,0x400000],
+>      [TARGET_IMG_BASE_LDOPT=3D"-Wl,--image-base"],
 > --
 > 2.53.0
 >
@@ -169,52 +164,50 @@ Le sam. 14 f=C3=A9vr. 2026, 04:07, Nicholas Vinson <nvinson234@gmail.com> a
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---000000000000d243ce064ac38ed9
+--00000000000089751b064ac391bf
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto"><div>Entire function is undefined on non-i386 and even th=
-ere should only be called on i386-pc. Please surround the entire function d=
-efinition with right ifdef rather than just the attribute.</div><div><br></=
-div><div data-smartmail=3D"gmail_signature">Regards<br>Vladimir &#39;phcode=
-r&#39; Serbinenko<br></div></div><br><div class=3D"gmail_quote gmail_quote_=
-container"><div dir=3D"ltr" class=3D"gmail_attr">Le sam. 14 f=C3=A9vr. 2026=
-, 04:07, Nicholas Vinson &lt;<a href=3D"mailto:nvinson234@gmail.com">nvinso=
-n234@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gm=
-ail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-le=
-ft:1ex">Modern compilers are becoming more strict and are starting to warn =
-when<br>
-certain attributs are ignored. The regparam attribute is such an<br>
-attribute.<br>
-<br>
-Update the code so the regparam attribute is only appled when building<br>
-against i386 targets as that is the only scenario when it is not<br>
-ignored.<br>
+<div dir=3D"auto"><div>Can you explain why?</div><div><br></div><div data-s=
+martmail=3D"gmail_signature">Regards<br>Vladimir &#39;phcoder&#39; Serbinen=
+ko<br></div></div><br><div class=3D"gmail_quote gmail_quote_container"><div=
+ dir=3D"ltr" class=3D"gmail_attr">Le sam. 14 f=C3=A9vr. 2026, 04:06, Nichol=
+as Vinson &lt;<a href=3D"mailto:nvinson234@gmail.com">nvinson234@gmail.com<=
+/a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" styl=
+e=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">This re=
+verts commit ac042f3f58d33ce9cd5ff61750f06da1a1d7b0eb.<br>
 <br>
 Signed-off-by: Nicholas Vinson &lt;<a href=3D"mailto:nvinson234@gmail.com" =
 target=3D"_blank" rel=3D"noreferrer">nvinson234@gmail.com</a>&gt;<br>
 ---<br>
-=C2=A0include/grub/i386/pc/int.h | 5 ++++-<br>
-=C2=A01 file changed, 4 insertions(+), 1 deletion(-)<br>
+=C2=A0<a href=3D"http://configure.ac" rel=3D"noreferrer noreferrer" target=
+=3D"_blank">configure.ac</a> | 5 -----<br>
+=C2=A01 file changed, 5 deletions(-)<br>
 <br>
-diff --git a/include/grub/i386/pc/int.h b/include/grub/i386/pc/int.h<br>
-index a60104001..4b569ca25 100644<br>
---- a/include/grub/i386/pc/int.h<br>
-+++ b/include/grub/i386/pc/int.h<br>
-@@ -24,7 +24,10 @@<br>
+diff --git a/<a href=3D"http://configure.ac" rel=3D"noreferrer noreferrer" =
+target=3D"_blank">configure.ac</a> b/<a href=3D"http://configure.ac" rel=3D=
+"noreferrer noreferrer" target=3D"_blank">configure.ac</a><br>
+index 2827ae2c1..dfef2e278 100644<br>
+--- a/<a href=3D"http://configure.ac" rel=3D"noreferrer noreferrer" target=
+=3D"_blank">configure.ac</a><br>
++++ b/<a href=3D"http://configure.ac" rel=3D"noreferrer noreferrer" target=
+=3D"_blank">configure.ac</a><br>
+@@ -1792,11 +1792,6 @@ LIBS=3D&quot;&quot;<br>
+=C2=A0# Defined in acinclude.m4.<br>
+=C2=A0grub_ASM_USCORE<br>
+=C2=A0grub_PROG_TARGET_CC<br>
+-<br>
+-# The error message produced by autoconf if autoconf-archive is not instal=
+led is<br>
+-# quite misleading and not very helpful. So, try point people in the right=
+ direction.<br>
+-m4_ifndef([AX_CHECK_LINK_FLAG], [m4_fatal([autoconf-archive is missing. Yo=
+u must install it to generate the configure script.])])<br>
+-<br>
+=C2=A0if test &quot;x$TARGET_APPLE_LINKER&quot; !=3D x1 ; then<br>
+=C2=A0AX_CHECK_LINK_FLAG([-Wl,--image-base,0x400000],<br>
+=C2=A0 =C2=A0 =C2=A0[TARGET_IMG_BASE_LDOPT=3D&quot;-Wl,--image-base&quot;],=
 <br>
-=C2=A0void EXPORT_FUNC (grub_bios_interrupt) (grub_uint8_t intno,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct g=
-rub_bios_int_registers *regs)<br>
--=C2=A0 =C2=A0 =C2=A0__attribute__ ((regparm(3)));<br>
-+#if defined(__i386__) &amp;&amp; !defined(__x86_64__)<br>
-+=C2=A0 =C2=A0 =C2=A0__attribute__ ((regparm(3)))<br>
-+#endif<br>
-+;<br>
-<br>
-=C2=A0#ifdef GRUB_MACHINE_PCBIOS<br>
-=C2=A0extern struct grub_i386_idt *EXPORT_VAR(grub_realidt);<br>
 -- <br>
 2.53.0<br>
 <br>
@@ -228,10 +221,10 @@ rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
 rub-devel</a><br>
 </blockquote></div>
 
---000000000000d243ce064ac38ed9--
+--00000000000089751b064ac391bf--
 
 
---===============2643844021058580592==
+--===============6480268309882721925==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -241,5 +234,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============2643844021058580592==--
+--===============6480268309882721925==--
 
