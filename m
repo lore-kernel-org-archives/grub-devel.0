@@ -4,81 +4,82 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 186C2EF99EF
-	for <grub-devel@archiver.kernel.org>; Sat, 14 Feb 2026 01:07:50 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 3E557EF99EA
+	for <grub-devel@archiver.kernel.org>; Sat, 14 Feb 2026 01:09:04 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1vr46n-0007D2-Ii; Fri, 13 Feb 2026 20:06:05 -0500
+	id 1vr49c-0001ZE-5H; Fri, 13 Feb 2026 20:09:00 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <nvinson234@gmail.com>)
- id 1vr46j-0007CL-3W
- for grub-devel@gnu.org; Fri, 13 Feb 2026 20:06:01 -0500
-Received: from mail-qt1-x829.google.com ([2607:f8b0:4864:20::829])
+ id 1vr49O-0001YA-6J
+ for grub-devel@gnu.org; Fri, 13 Feb 2026 20:08:53 -0500
+Received: from mail-qv1-xf33.google.com ([2607:f8b0:4864:20::f33])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <nvinson234@gmail.com>)
- id 1vr46g-0004NZ-Vw
- for grub-devel@gnu.org; Fri, 13 Feb 2026 20:06:00 -0500
-Received: by mail-qt1-x829.google.com with SMTP id
- d75a77b69052e-5069df1de6fso12043271cf.3
- for <grub-devel@gnu.org>; Fri, 13 Feb 2026 17:05:58 -0800 (PST)
+ id 1vr49L-0005YZ-Ti
+ for grub-devel@gnu.org; Fri, 13 Feb 2026 20:08:45 -0500
+Received: by mail-qv1-xf33.google.com with SMTP id
+ 6a1803df08f44-895341058b1so19890066d6.3
+ for <grub-devel@gnu.org>; Fri, 13 Feb 2026 17:08:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1771031158; x=1771635958; darn=gnu.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to;
- bh=1HdTcrD1qjJ86po2RQw+sk7mHkmU7wapNm2Ez/6f/B8=;
- b=RIMC81FHh0GZBNZAiAVV+pxOS8bU6jPBlLzc8qX44Z6i98k6YbSfwiK0TPA45KsDJT
- DDcLbfOFMYfNy2HrVAd2TufPAFGlSPyexHgMPZp49KEcpL33iUYrsQhiS/OoOT6e6iAJ
- Vd5iETxUL0XBDJnAU5vfqCr6BLMffYeqcknz369S0bfrm/se+vtQj4WfUvjXbDh+m87m
- ZCJ9kK/UZwv9Pbqr936M1ZVANzlmOp9bh4jIxq1IysPLfclQ7ufxisCYJC6JxuSYgtZl
- UI3jTV2o0zjpPv1rxG/+8MUJ9W90czQdxKsgzyCfb+F3PzAHxCdcw/CXlj4mkOOlD6YT
- ZeUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1771031158; x=1771635958;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ d=gmail.com; s=20230601; t=1771031322; x=1771636122; darn=gnu.org;
+ h=content-transfer-encoding:in-reply-to:from:content-language
+ :references:to:subject:user-agent:mime-version:date:message-id:from
  :to:cc:subject:date:message-id:reply-to;
- bh=1HdTcrD1qjJ86po2RQw+sk7mHkmU7wapNm2Ez/6f/B8=;
- b=R5jy1PoFN9Wi9jTPow3Mc7MH1gkHJmhbFl75MT0JwtITwdhYNhjUytnFZ7yBxUlYoF
- mD8U8x3LkryCYffOj7Ur/3ijBmHrDl3OTBc49HTKFtXOUM1vSfWq2zr4doqVzwDaq0XQ
- +ioRIfVrzjSR2+QrUSEqalqgsLb/l1fizW2TY2Kjb4iQLHEQ+M/ecoMs7gHRTftomaO2
- vYuQI+aq0YvGktL70EGdB8hdUNSneGjvmmu0YKQYnsc7mH+9wHLTMDKqry90pQQWXgtJ
- Bnm8Lpac03ZeJXfyjJufuA8Az4OrLd27RWflBgW3aw8FsSxStM33ya8NDR4gzAB9jeXE
- WqFg==
-X-Gm-Message-State: AOJu0Yy/hvrHnMcoM/t04k1udc9tcyKEG0X3Sa5pITrRcsyWbyioG1X9
- 0vQNb+WpZ3gvEaJ4Yk3Mo2L6BLY6P2x0a1PJu1IPuEH0tTCSMON/eZHTKLNh/Q==
-X-Gm-Gg: AZuq6aKe1YKUpiwWIb4FcBLX/PoUMIadaXxvr6VNxil39HQL8DEOnRaMrZS51bNuI8L
- 2FL2bewXhGj8DMRSzHhGLZG6RZsCQ6jdylv3NAbRYrrYNESBxi540/ON9HZ8tkN6VBd/R+TkVZV
- MH/dtO38P+AH+Qo16QIBVb9C3NebpHWvdFL9aIvF7dUjkyQEYAqjABiUylsbaBlhe9gmbH1+uen
- hjfB59a8Igpi5afAI0L4d0ELoI651pJlCVxPMyr6m14+q9130uOdSDbMJ6TPI5TO6j3S6U1+xlM
- iO5rfbQHKDArXQiKm27GMXNziZexQKv/feBcv9KaiGmAFo0+TGS00ePcIN8SkEhTET7F3ZqHuBs
- 3gYBpeixM0QA2D0o1jxQujiBuduYH3YaO7bQpmEci8UoaygK9JnZPgAhbetKlKHz/p8J4RteoqK
- tgksbeQu9cOslaacHhuUiR7t/lFBGlZ98uU71ejKbPH0UZNw==
-X-Received: by 2002:ac8:5d94:0:b0:502:e1ed:c352 with SMTP id
- d75a77b69052e-506b4000553mr18787351cf.45.1771031157624; 
- Fri, 13 Feb 2026 17:05:57 -0800 (PST)
-Received: from localhost.localdomain ([2602:47:d950:ab00:9e6b:ff:fe52:2d0a])
- by smtp.googlemail.com with ESMTPSA id
- d75a77b69052e-506846bc9a2sm83074361cf.0.2026.02.13.17.05.56
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 13 Feb 2026 17:05:57 -0800 (PST)
-From: Nicholas Vinson <nvinson234@gmail.com>
-To: grub-devel@gnu.org,
-	dkiper@net-space.pl,
-	floppym@gentoo.org
-Cc: Nicholas Vinson <nvinson234@gmail.com>
-Subject: [PATCH v3 4/9] Revert "configure: Print a more helpful error if
- autoconf-archive is not installed"
-Date: Fri, 13 Feb 2026 20:05:04 -0500
-Message-ID: <e85cb1d01ad73140919894a7163edf02cb29137e.1771028573.git.nvinson234@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1771028573.git.nvinson234@gmail.com>
-References: <cover.1771028573.git.nvinson234@gmail.com>
+ bh=PnhaWySxY/vOlI9fEsFmoIgCchdfOUvwD6Ci+SFOX3Q=;
+ b=QHDnjNWgrd6ROniqWNkqAQUHIUGFWUyHWoLTxwbrX95m9FVEPvKOQrTTQ2YllX2xpK
+ 8EzYbqiN7vLE91NZui9WfaPHPwRMk96LHQzo56VR3wlvoR/R4Lgxs3JMLbYysX1tqG4H
+ 5itH6JGVJC12tdk4FXFZWLbeLXXjY/sc/yy3wOIEp7m7IP8UEAQwrMHp/X3SND5nSE2Q
+ 4INw29TmKtStkk3Z4KVDyjcAgbulKGfnOcPf3ysqrFMZp/IVIf19dQoM6LdiYp55gxck
+ NGkXJeYGrHIcMDR2u/6yOPmyh8hxO9BxARvcAEJIEt007/pRRb5tdeDZW/nmrYcEKwhz
+ sTOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1771031322; x=1771636122;
+ h=content-transfer-encoding:in-reply-to:from:content-language
+ :references:to:subject:user-agent:mime-version:date:message-id
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to;
+ bh=PnhaWySxY/vOlI9fEsFmoIgCchdfOUvwD6Ci+SFOX3Q=;
+ b=l5ybxaBPL8ngt9pQEjmCQ1BBTpbHKvWfAROhzCka5jY/ZwP0y6qTG0R2jdKFg/KSp5
+ zMkoWKovviEHNCnxRABmm1vmFd8Q4Fp93C26uTatScfMEUFzpI/LIMM20YG76tfsVvtU
+ qFdjkMngkHB9ivp7WizKeGbVP7j0pFzY66UU6WxyajsIROwoHdJ/OPjJV4CYY5286b+r
+ MzM80uJyJ1S8zPL4jvGepMeCII49Z3Zlzs7E/35kGHp7AueYfoaQtmVWosU/uJAXHvau
+ TtXT0gkHtm2X4Dn7oGppoMV80o3laDf+1bS9OatsHrwwnQTzuJpWCvXM12pi1qbi8uhh
+ +LrQ==
+X-Gm-Message-State: AOJu0Yz/KQwog7OkOuSrCmVltek09/kUDyxfZWATgGHYiX8mAaG9eXoT
+ hCoSXZZ7vd7pf1mbgqURZAULs6wHdHJNnjUf9GrqZ0C+EtsID21hw7a6cgE3AA==
+X-Gm-Gg: AZuq6aLSPH8EyBae+7QXyfulJ7B8gzS/8ZjA+7wHiF9nNeBRNA0oAeQx9N3CnQNcOLA
+ 0h0ojKYpz93tgXGEYO0uVNDhx/abmtEvvTf9kKOVSHZhv7KLiSx2AlRxJcOOWS4vrC+YOkYmyHf
+ tw/jNhAa16fNUGzAdMFtPBY7QFb7eIA13j/bUcImW8ykN8f7LGxHxBl5IH4fBUrtqduiZCpTiWm
+ Bxt1LP9vLWu43KXfnBB6eYKTQUjbl1sAlQdeq7P8EIBmKsaJe+RNdRSCrcQFuElio8qK5D5KV3G
+ adqUoQifkfQi5ul2EVkp1Exza4F35EiOId7nyn/YgvNKBA5fb45/w97joIavwFJ2XM3OOxljwDM
+ 0A9tVZsTqVsaN74cZq6sFGrjpaXzmMMIrvuQinLUC23Gz85OOxSkmQ7r+JW6HVw1TlVJtUdTEIC
+ r0XOQGtVAbXdgy6eqFHCzGNFuC/t9hpDp+TcJoFwdeCdUzeQisZkfNP68kmZTB3IiWTzg=
+X-Received: by 2002:a05:6214:ca2:b0:896:fc78:b832 with SMTP id
+ 6a1803df08f44-8974047ba61mr21543176d6.32.1771031322524; 
+ Fri, 13 Feb 2026 17:08:42 -0800 (PST)
+Received: from ?IPV6:2602:47:d950:ab00:c2c6:f2ce:bd4f:905b?
+ ([2602:47:d950:ab00:c2c6:f2ce:bd4f:905b])
+ by smtp.gmail.com with ESMTPSA id
+ 6a1803df08f44-8971cc90783sm74646116d6.12.2026.02.13.17.08.41
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 13 Feb 2026 17:08:42 -0800 (PST)
+Message-ID: <d34ecf20-8d85-40c2-896b-a8a68dc78ce7@gmail.com>
+Date: Fri, 13 Feb 2026 20:08:41 -0500
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2607:f8b0:4864:20::829;
- envelope-from=nvinson234@gmail.com; helo=mail-qt1-x829.google.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 9/9] conf/i386-cygwin-img.lds: Update to use
+ _grub_text_base symbol
+To: grub-devel@gnu.org, dkiper@net-space.pl, floppym@gentoo.org
+References: <cover.1771028573.git.nvinson234@gmail.com>
+ <054f370a15cfdb576ff6b4a191c6f8a895843336.1771028573.git.nvinson234@gmail.com>
+Content-Language: en-US
+From: Nicholas Vinson <nvinson234@gmail.com>
+In-Reply-To: <054f370a15cfdb576ff6b4a191c6f8a895843336.1771028573.git.nvinson234@gmail.com>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f33;
+ envelope-from=nvinson234@gmail.com; helo=mail-qv1-xf33.google.com
 X-Spam_score_int: -17
 X-Spam_score: -1.8
 X-Spam_bar: -
@@ -100,26 +101,42 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-VGhpcyByZXZlcnRzIGNvbW1pdCBhYzA0MmYzZjU4ZDMzY2U5Y2Q1ZmY2MTc1MGYwNmRhMWExZDdi
-MGViLgoKU2lnbmVkLW9mZi1ieTogTmljaG9sYXMgVmluc29uIDxudmluc29uMjM0QGdtYWlsLmNv
-bT4KLS0tCiBjb25maWd1cmUuYWMgfCA1IC0tLS0tCiAxIGZpbGUgY2hhbmdlZCwgNSBkZWxldGlv
-bnMoLSkKCmRpZmYgLS1naXQgYS9jb25maWd1cmUuYWMgYi9jb25maWd1cmUuYWMKaW5kZXggMjgy
-N2FlMmMxLi5kZmVmMmUyNzggMTAwNjQ0Ci0tLSBhL2NvbmZpZ3VyZS5hYworKysgYi9jb25maWd1
-cmUuYWMKQEAgLTE3OTIsMTEgKzE3OTIsNiBAQCBMSUJTPSIiCiAjIERlZmluZWQgaW4gYWNpbmNs
-dWRlLm00LgogZ3J1Yl9BU01fVVNDT1JFCiBncnViX1BST0dfVEFSR0VUX0NDCi0KLSMgVGhlIGVy
-cm9yIG1lc3NhZ2UgcHJvZHVjZWQgYnkgYXV0b2NvbmYgaWYgYXV0b2NvbmYtYXJjaGl2ZSBpcyBu
-b3QgaW5zdGFsbGVkIGlzCi0jIHF1aXRlIG1pc2xlYWRpbmcgYW5kIG5vdCB2ZXJ5IGhlbHBmdWwu
-IFNvLCB0cnkgcG9pbnQgcGVvcGxlIGluIHRoZSByaWdodCBkaXJlY3Rpb24uCi1tNF9pZm5kZWYo
-W0FYX0NIRUNLX0xJTktfRkxBR10sIFttNF9mYXRhbChbYXV0b2NvbmYtYXJjaGl2ZSBpcyBtaXNz
-aW5nLiBZb3UgbXVzdCBpbnN0YWxsIGl0IHRvIGdlbmVyYXRlIHRoZSBjb25maWd1cmUgc2NyaXB0
-Ll0pXSkKLQogaWYgdGVzdCAieCRUQVJHRVRfQVBQTEVfTElOS0VSIiAhPSB4MSA7IHRoZW4KIEFY
-X0NIRUNLX0xJTktfRkxBRyhbLVdsLC0taW1hZ2UtYmFzZSwweDQwMDAwMF0sCiAgICAgW1RBUkdF
-VF9JTUdfQkFTRV9MRE9QVD0iLVdsLC0taW1hZ2UtYmFzZSJdLAotLSAKMi41My4wCgoKX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBtYWls
-aW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWlsbWFu
-L2xpc3RpbmZvL2dydWItZGV2ZWwK
+VGhpcyBwYXRjaCBpcyBvcHRpb25hbCBhbmQgaWYgdGhlIGNoYW5nZXMgaXQgbWFrZXMgYXJlIG5v
+dCBkZXNpcmFibGUsIGl0IApjYW4gYmUgZHJvcHBlZCBmcm9tIHRoZSBzZXJpZXMgd2l0aG91dCBh
+ZmZlY3RpbmcgYW55IG9mIHRoZSBvdGhlcnMuIEkgCmluY2x1ZGVkIGl0IHNvIGkzODYtY3lnd2lu
+LWltZy5sZHMgYW5kIGkzODYtcGMta2VybmVsLmxkcyB3b3VsZCB1c2UgdGhlIApzYW1lIG1lY2hh
+bmlzbSBmb3Igc2V0dGluZyB0aGUgaW1hZ2UgYmFzZSBhZGRyZXNzLgoKUmVnYXJkcywKTmljaG9s
+YXMgVmluc29uCgpPbiAyLzEzLzI2IDIwOjA1LCBOaWNob2xhcyBWaW5zb24gd3JvdGU6Cj4gVGhp
+cyBwYXRjaCB1cGRhdGVzIGNvbmYvaTM4Ni1jeWd3aW4taW1nLmxkcyB0byB1c2UgdGhlIF9ncnVi
+X3RleHRfYmFzZQo+IHN5bWJvbCBqdXN0IGxpa2UgY29uZi9pMzg2LXBjLWtlcm5lbC5sZHMuIEl0
+IGFsc28gdXBkYXRlcyBjb25maWd1cmUuYWMKPiB0byBhY2NvdW50IGZvciB0aGlzIGNoYW5nZS4K
+PiAKPiBTaWduZWQtb2ZmLWJ5OiBOaWNob2xhcyBWaW5zb24gPG52aW5zb24yMzRAZ21haWwuY29t
+Pgo+IC0tLQo+ICAgY29uZi9pMzg2LWN5Z3dpbi1pbWcubGRzIHwgMSArCj4gICBjb25maWd1cmUu
+YWMgICAgICAgICAgICAgfCA0ICsrLS0KPiAgIDIgZmlsZXMgY2hhbmdlZCwgMyBpbnNlcnRpb25z
+KCspLCAyIGRlbGV0aW9ucygtKQo+IAo+IGRpZmYgLS1naXQgYS9jb25mL2kzODYtY3lnd2luLWlt
+Zy5sZHMgYi9jb25mL2kzODYtY3lnd2luLWltZy5sZHMKPiBpbmRleCA1NzhkYTkxYjAuLjI2OTM1
+Y2U5MiAxMDA2NDQKPiAtLS0gYS9jb25mL2kzODYtY3lnd2luLWltZy5sZHMKPiArKysgYi9jb25m
+L2kzODYtY3lnd2luLWltZy5sZHMKPiBAQCAtMiw2ICsyLDcgQEAKPiAgIAo+ICAgU0VDVElPTlMK
+PiAgIHsKPiArICAuID0gX2dydWJfaW1hZ2VfYmFzZTsKPiAgICAgLnRleHQgOgo+ICAgICB7Cj4g
+ICAgICAgc3RhcnQgPSAuIDsKPiBkaWZmIC0tZ2l0IGEvY29uZmlndXJlLmFjIGIvY29uZmlndXJl
+LmFjCj4gaW5kZXggOTQyMThlMDE0Li42MzY3YWZkZGMgMTAwNjQ0Cj4gLS0tIGEvY29uZmlndXJl
+LmFjCj4gKysrIGIvY29uZmlndXJlLmFjCj4gQEAgLTE0NTMsOCArMTQ1Myw4IEBAIGlmIHRlc3Qg
+eCRncnViX2N2X3RhcmdldF9jY19saW5rX2Zvcm1hdCA9IHgtYXJjaCxpMzg2IHx8IHRlc3QgeCRn
+cnViX2N2X3RhcmdldF9jCj4gICAgICBUQVJHRVRfSU1HX0NGTEFHUz0iLXN0YXRpYyIKPiAgICAg
+IFRBUkdFVF9JTUdfTERGTEFHUz0nLW5vc3RkbGliIC1zdGF0aWMgLVdsLC1wcmVsb2FkIC1XbCwt
+c2VnYWxpZ24sMjAnCj4gICAgICBUQVJHRVRfSU1HX0xERkxBR1NfQUM9Jy1ub3N0ZGxpYiAtc3Rh
+dGljIC1XbCwtcHJlbG9hZCAtV2wsLXNlZ2FsaWduLDIwJwo+IC0gICBUQVJHRVRfSU1HX0JBU0Vf
+TERPUFQ9Ii1XbCwtaW1hZ2VfYmFzZSIKPiAtICAgVEFSR0VUX0lNR19CQVNFX0xET1BUX0FSR19T
+RVA9IiwiCj4gKyAgIFRBUkdFVF9JTUdfQkFTRV9MRE9QVD0iLVdsLC0tZGVmc3ltLF9ncnViX3Rl
+eHRfYmFzZSIKPiArICAgVEFSR0VUX0lNR19CQVNFX0xET1BUX0FSR19TRVA9Ij0iCj4gICAgICBU
+QVJHRVRfTERGTEFHU19PTERNQUdJQz0iIgo+ICAgZWxpZiB0ZXN0IHgkZ3J1Yl9jdl90YXJnZXRf
+Y2NfbGlua19mb3JtYXQgPSB4LW1pMzg2cGUgfHwgdGVzdCB4JGdydWJfY3ZfdGFyZ2V0X2NjX2xp
+bmtfZm9ybWF0ID0geC1taTM4NnBlcCA7IHRoZW4KPiAgICAgVEFSR0VUX0FQUExFX0xJTktFUj0w
+CgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1k
+ZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9y
+Zy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
