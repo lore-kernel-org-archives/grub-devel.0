@@ -4,40 +4,40 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 7A735E81A44
-	for <grub-devel@archiver.kernel.org>; Mon, 16 Feb 2026 16:57:55 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id B0388E81A44
+	for <grub-devel@archiver.kernel.org>; Mon, 16 Feb 2026 16:58:50 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1vs1uc-0002x0-Cx; Mon, 16 Feb 2026 11:57:30 -0500
+	id 1vs1vd-0004yM-L6; Mon, 16 Feb 2026 11:58:34 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1vs1u5-0002Mu-Aq
- for grub-devel@gnu.org; Mon, 16 Feb 2026 11:57:00 -0500
+ id 1vs1vb-0004wI-89
+ for grub-devel@gnu.org; Mon, 16 Feb 2026 11:58:31 -0500
 Received: from dibed.net-space.pl ([84.10.22.86])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1vs1u4-0001YU-1B
- for grub-devel@gnu.org; Mon, 16 Feb 2026 11:56:57 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:35626 "EHLO
+ id 1vs1vZ-0001YU-Ne
+ for grub-devel@gnu.org; Mon, 16 Feb 2026 11:58:30 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:35628 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2278562AbmBPQ4x (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 16 Feb 2026 17:56:53 +0100
+ id S2278562AbmBPQ62 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 16 Feb 2026 17:58:28 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 16 Feb 2026 17:56:52 +0100
+Date: Mon, 16 Feb 2026 17:58:27 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Nicholas Vinson <nvinson234@gmail.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 2/3] util/probe.c: save strrchr() ret val to const data
- ptr.
-Message-ID: <20260216165652.jzvz72kbn722g4ao@tomti.i.net-space.pl>
+Subject: Re: [PATCH 3/3] util/resolve.c: Save str[r]chr() ret val to const
+ data ptr
+Message-ID: <20260216165827.qicb3mvl7wugywtf@tomti.i.net-space.pl>
 References: <cover.1771026876.git.nvinson234@gmail.com>
- <8402efc00344f90223b91b7a660e15c064de227c.1771026876.git.nvinson234@gmail.com>
+ <151558ba3abec32c3fc4efaad6fb85c27a8c7d6d.1771026876.git.nvinson234@gmail.com>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <8402efc00344f90223b91b7a660e15c064de227c.1771026876.git.nvinson234@gmail.com>
+In-Reply-To: <151558ba3abec32c3fc4efaad6fb85c27a8c7d6d.1771026876.git.nvinson234@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -65,14 +65,14 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-T24gRnJpLCBGZWIgMTMsIDIwMjYgYXQgMDc6MTg6NDRQTSAtMDUwMCwgTmljaG9sYXMgVmluc29u
+T24gRnJpLCBGZWIgMTMsIDIwMjYgYXQgMDc6MTg6NTBQTSAtMDUwMCwgTmljaG9sYXMgVmluc29u
 IHdyb3RlOgo+IFdpdGggZ2xpYmMtMi40MyBpbXBsZW1lbnRpbmcgdGhlIEMyMyBzdGFuZGFyZCwg
-c3RycmNocigpIG5vdyByZXR1cm5zCj4gJ2NvbnN0IGNoYXIgKicgd2hlbiBpdHMgZmlyc3QgYWdy
-dW1lbnQgaXMgJ2NvbnN0IGNoYXIgKicuCj4KPiBUaGUgZml4IGlzIHVwZGF0ZSBhbGwgcG9pbnRl
-cnMgcmVjZWl2aW5nIHN0cnJjaHIoKSdzIHJldHVybiB2YWx1ZSBzbwo+IHRoYXQgdGhleSBhcmUg
-bm93ICdjb25zdCBjaGFyIConIGluc3RlYWQgb2YgJ2NoYXIgKicuCj4KPiBTaWduZWQtb2ZmLWJ5
-OiBOaWNob2xhcyBWaW5zb24gPG52aW5zb24yMzRAZ21haWwuY29tPgoKUmV2aWV3ZWQtYnk6IERh
-bmllbCBLaXBlciA8ZGFuaWVsLmtpcGVyQG9yYWNsZS5jb20+CgpEYW5pZWwKCl9fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBs
-aXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0
-aW5mby9ncnViLWRldmVsCg==
+c3RycmNocigpIGFuZCBzdHJjaHIoKQo+IG5vdyByZXR1cm4gJ2NvbnN0IGNoYXIgKicgd2hlbiBp
+dHMgZmlyc3QgYWdydW1lbnQgaXMgJ2NvbnN0IGNoYXIgKicuCj4KPiBUaGUgZml4IGlzIHVwZGF0
+ZSBhbGwgcG9pbnRlcnMgcmVjZWl2aW5nIHN0cnJjaHIoKSBhbmQgc3RyY2hyKCkncyByZXR1cm4K
+PiB2YWx1ZXMgc28gdGhhdCB0aGV5IGFyZSBub3cgJ2NvbnN0IGNoYXIgKicgaW5zdGVhZCBvZiAn
+Y2hhciAqJy4KPgo+IFNpZ25lZC1vZmYtYnk6IE5pY2hvbGFzIFZpbnNvbiA8bnZpbnNvbjIzNEBn
+bWFpbC5jb20+CgpSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwua2lwZXJAb3JhY2xl
+LmNvbT4KCkRhbmllbAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX18KR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8v
+bGlzdHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
