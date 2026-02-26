@@ -4,97 +4,106 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 8749FFD8FC2
-	for <grub-devel@archiver.kernel.org>; Thu, 26 Feb 2026 14:53:33 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id F129DFD8FC0
+	for <grub-devel@archiver.kernel.org>; Thu, 26 Feb 2026 14:59:41 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1vvcjz-000621-57; Thu, 26 Feb 2026 09:53:23 -0500
+	id 1vvcpu-00075M-PY; Thu, 26 Feb 2026 09:59:30 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1vvcjy-00061t-Il
- for grub-devel@gnu.org; Thu, 26 Feb 2026 09:53:22 -0500
-Received: from mail-lf1-x132.google.com ([2a00:1450:4864:20::132])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1vvcjw-0007YP-PA
- for grub-devel@gnu.org; Thu, 26 Feb 2026 09:53:22 -0500
-Received: by mail-lf1-x132.google.com with SMTP id
- 2adb3069b0e04-59e614b3dbcso1104432e87.2
- for <grub-devel@gnu.org>; Thu, 26 Feb 2026 06:53:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1772117598; cv=none;
- d=google.com; s=arc-20240605;
- b=CIPqL7rd4527g3jBNH8a8bxs9/sEeBJaTVM3N0xLg3cpOEocbwh5VWx/HfAsWe+CPI
- 6LI9mgSk9bP4Jn9JFvGfjMMqKyLKPQOJwr/l3OcLeMo8m0Km3TW7peGVHg5UEE6f085o
- RyuTMPaBf6YNoTfHNH/AKZJIali5PbBh395na7SPxyjuIUbYyEMwS2qyzc8Uh2Ov/lcN
- DI4HjS55SklbgYGB++Ttdcn7GK8IPIUd4KmxDPVCWuCpykYfUwcEQotsoZDlzVNYGB9f
- MyUltTSWh2OjLqyrlc8Ti+/V6sBdnq9FihmUrnkMWHiHVS5Kj0CaYDM9A0HDHcpb5nTq
- Pb3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20240605; 
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :dkim-signature;
- bh=TQttM4Mif5y6NPNfAOP9GpqG2LSIX79rE4vLJ8ASt9M=;
- fh=pISVtopjlPdgx9oNLoJWnjmq3Pqm8YVUtkp9igxWJFA=;
- b=CWPomkmjEyEk+vcS2m5xJBsyb4ujFBytsWCBdRS4hZ24kk1B9R32+zgPQZv+nUY3yR
- mZA6oNsFB0TTLFTcXj5cVan1eNigH8k9VD67PkAlA3fMVRKCDnkziLfxr1tpzgsL4CTx
- blyHguUz7bnzxq3t47PqPNzuFhzZoYphxql0EBVYZzkpgpbgfrM4iOpLW7mGo4CY9P4b
- eMopr/Q7TAO/Ivn+1SGOQEdjMWdw/CQ03t+PORU5TQCHVHTjdw8osmdXSGXhpDMa8xor
- Nf+O8OVtX6NHqK8m84etchm7V+i/g5eLl8X8qcn2RIqTk+bIfpZnTUvw6HTzUQ+v7xBO
- 9S5Q==; darn=gnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1772117598; x=1772722398; darn=gnu.org;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :from:to:cc:subject:date:message-id:reply-to;
- bh=TQttM4Mif5y6NPNfAOP9GpqG2LSIX79rE4vLJ8ASt9M=;
- b=Jis9ztAjTIkOn2AZ5MtYvpG6fq7ImO4eF+HAIQs4CVRpE522IfnxT4Kq+3anUQIgNT
- mkJdT5+eonw0zIr9hPcR7AixRCKNw8Pt3AEHtly8e6+I8o15YOEbOSNNLHR/O3lQyPzn
- Gbdi+Lz80vWu9pEZpt586Ny7zN8TaiOrj1zIntbLo5ljH1SN6j+njmKPbADGRrcxQ9Zl
- XWoRafvR5vKMzcPC7YpunOxXZMjXWNek6atAZ/ZPxNebc8+1P9X8YFZIqfE24eCOrgKr
- eYedJJyEFFO00rt5yH2Gwc4/IeCM5h/utwEyOAjTSjWtrtKO8srdwwncFpdW45ODMp7G
- v4mw==
+ (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
+ id 1vvWms-0001bJ-16
+ for grub-devel@gnu.org; Thu, 26 Feb 2026 03:31:58 -0500
+Received: from smtp-relay-internal-0.canonical.com ([185.125.188.122])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <heinrich.schuchardt@canonical.com>)
+ id 1vvWmp-0003Wh-Tn
+ for grub-devel@gnu.org; Thu, 26 Feb 2026 03:31:57 -0500
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id D10073FB62
+ for <grub-devel@gnu.org>; Thu, 26 Feb 2026 08:31:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20251003; t=1772094712;
+ bh=xkrdgXhOvIrZHaSb4uqsEe18ykHUKALj5ZEpFQvQ72U=;
+ h=Message-ID:Date:MIME-Version:Subject:To:References:Cc:From:
+ In-Reply-To:Content-Type;
+ b=rRbRVgWtOxdVH7yxM/maI5zGrWiHth851VHiAjgCBceoU3oF1R/oaWdD9XVZDMq4f
+ 3AaFjHENeiPYIwG0UQVEMU7nHUlJ8BUMzreB081Lxr2mCGXbqxMHdEAVOigglKi8DC
+ B4JvEiorNEHT6EyHk+hScgG6Nm6FDlVQMNVIQuQpZihKSwLYrSIZ7LHOs8sYjrTarw
+ 4rV1lvdn6/DGEMmkRB2qpFku/h8hNB4MyUvjjgSx2DNRN5rn/K80HLNrNBdfrZ7M5O
+ lKqRW7pAU1sHFO2GrCAJagfbg6js42PksubcbEFiE6ZxDw0HGJXrWBihS/iFQkOzKr
+ VYseCf0w2sUjGlVTf99eQLSejV7MB4QoM9WMJjpTZxhIp7iMzcyLNsyj+HOQDju3k7
+ Jrlcoo6KDMdABusdUJs3aIAYq09tOB7Nf7pz+gYZnVUyRAKi3Athyo3/NMXGkbEka8
+ 9mFDmmz3oBberXL6wsTRpoNqNHiv9u5b6yKLrUZjsROH+JkjChl+wt9ktJZ3T7jt6j
+ xE7KPVaGBx3duBJhBwNcbO0tM5fyXbFbGLaRF9xRuBGHWroRM4MAvw1+gw9QS6K4k2
+ mopl7vull8gWs1vev3Dg8uScUb9ukpjqE3GAqkxq886ELg+bGGn0cqc3sz+AtXrzWb
+ zuzGrlDopWhMvCfK0ZoK6UWk=
+Received: by mail-wr1-f69.google.com with SMTP id
+ ffacd0b85a97d-4376ecafb7fso422571f8f.2
+ for <grub-devel@gnu.org>; Thu, 26 Feb 2026 00:31:52 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1772117598; x=1772722398;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+ d=1e100.net; s=20230601; t=1772094712; x=1772699512;
+ h=content-transfer-encoding:in-reply-to:from:cc:content-language
+ :references:to:subject:user-agent:mime-version:date:message-id
  :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
  :reply-to;
- bh=TQttM4Mif5y6NPNfAOP9GpqG2LSIX79rE4vLJ8ASt9M=;
- b=uIfkhfQY027vcM/YxJYDZ+r1lELUzR2JAcg2WmN7O+TrlOfz6XVb7Oz8HsNhPP+gnh
- ZnBlrzBsmyPT5ldwSX4AITVCkl/Y579ro5UmHnYR/ULhMguBTlkQazncOamhk4fWGIkY
- o4vShOBietRsJpNg5R44fCTum+qeqxc3nmY45vyckIRlpx0HmdPer8KhXCpQyVccTpWH
- 7J0oczXK+335oJ7RjWoKxHAF8bDyqdSW67KU7wCWN+hADWRDBQhpYwIx+9ve3/2p6h3B
- 6/3tqKAue2pNXvDlJR+lw8V3sbvizz3Je0wCBcOAoPgtLh2kRmd/SxIWTlRNCoWB1X5x
- o3nQ==
-X-Gm-Message-State: AOJu0YzC9lLh/bxWRhx0XxcZWphoSDW9gkQCXNII37nz2xhCC9sqVTh1
- gwKWuBpLoX67B+a4wcX1Xcn1RdfAaPktZqKupH7tgqVveW7YI3RapRZN0G0OZ1EGxSX3b9XGV57
- JtShRS1Y1L/q46Oq7Jd1B31HH/h9azdZOjp5E
-X-Gm-Gg: ATEYQzxoEtl6GS8Rx+6rTovSaWlwcP0l8NPkZxKm6d0SMJZQwbry7e8D2c1cxRr63AY
- sJDrFvKXu+5lqHGBvlCSgM3ZYd5meazx9cQGLYg1fjSUlm5/es7dkeh4ql96EFQrWApjUtvxHT7
- ATiq1mb6OjvwCEyLUE3h4NcRgn1o33aGH7ZArkCsinhQVBVKvCSxCt/5V9TZ1gikaDmBViVXxV7
- jfcLZhkxXDj0PU+NcJSD6zxF1XnDLwwaz9R9Scu54X8/ZBICebGGlzu0aW1GSllXwOZPwJT8Yqx
- SkwtYHfSkx+IiMtbOJdO5VNg+w==
-X-Received: by 2002:ac2:4f04:0:b0:5a1:eab:abb9 with SMTP id
- 2adb3069b0e04-5a10eabac04mr153677e87.22.1772117597955; Thu, 26 Feb 2026
- 06:53:17 -0800 (PST)
+ bh=xkrdgXhOvIrZHaSb4uqsEe18ykHUKALj5ZEpFQvQ72U=;
+ b=WPAqhYvOO+vn9McC+gXLqsKADvKpNw1ilWPvTekAFWhqYXtrZCHui0vlvZxV2e+BeO
+ OjqaO/x6xKEOi+X6t4Z10siaosKsajtLoApjkfMJdQ9Jg9ME3ch9IMr11S5c05HGEHWe
+ gPJPgZjjycrk8YI7CnKTSIf42xTMW5O9mIu3lQDWcRyTNGH06W1HLSmmh+CbJ5b2xOpv
+ IL/G26SUz9b8lmV7Xu7foUYSZGUUc8xlwu/eLbrmEKBRR8IBlhr7jdJgZ7rQqeLCWTyy
+ Q+8kIeK5ZCmscdaFAaTilJVl+jGpqWcneafFcJ1H4hI4q2foYFfCxmJnaeDkcT9BsTye
+ PR+A==
+X-Gm-Message-State: AOJu0YyFQB1aPnM6boxxZcXARpCcsCjLbKS/BitrocIrXvk7d3mhwxWJ
+ 8zPeKHt3QCLR/PFx2THBL6hSkH7AQuzuZbfodkpdQ2LU6P9C6G0cyKNO0PMCPE1obdt3IBbiooj
+ geDmytl70GrtNo4+f0ieznwEqNZezUgrQYZbEILwGGAHjz6SOabzkTAGO8tg4uA7TejHp
+X-Gm-Gg: ATEYQzw8Ck0/2o/LYFRndnfT7SQpqHH3J2oEMYfAciC/lhCUDll1AwDG+LsvSg7tX5w
+ pu4zzAhFOfw8Yiqt+CP6PEfuY3u/9MDy+A9Jk+72nsyR2MKSUa4MJx9GSg2fpFY+mlUSKeqFW+b
+ ps8nnTwvK6ea8VTp3L4hpSBfzI1yXNXU8B/rXSA/kUlOfr70cED61tudCQo0dRX943kp3/C8a7P
+ HgXc75Tc5cJkt6v1qRGnqVCsCVIOkgHmpPZBWDHQh/LeM9vApzVoxA1mo/Nt3zz8XZU39xWICvK
+ jWUSNCkKYbANzIa8fveZDz/fcBYoW8WHKfBNbfRCTwiDICpp/HW06B0+dY/2go8dL/j/hC1MVx9
+ 1L26xBzMqdymX6anikoXSRkx6Qd6ep9k1HvB2zyHRbDu6PdDH7TXP6BJf6eBmAsLsAdJwKrWhd3
+ L9BH8Hb0DTY8oI2BRr+hppOL5UvGuGwWbaYy25qpGcL9+A6yGew9g=
+X-Received: by 2002:a05:6000:2f85:b0:437:6b62:4540 with SMTP id
+ ffacd0b85a97d-43997ee34b9mr2569122f8f.19.1772094712399; 
+ Thu, 26 Feb 2026 00:31:52 -0800 (PST)
+X-Received: by 2002:a05:6000:2f85:b0:437:6b62:4540 with SMTP id
+ ffacd0b85a97d-43997ee34b9mr2569063f8f.19.1772094711921; 
+ Thu, 26 Feb 2026 00:31:51 -0800 (PST)
+Received: from [192.168.103.130]
+ (ip-005-147-080-091.um06.pools.vodafone-ip.de. [5.147.80.91])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-439927c3e01sm8528382f8f.11.2026.02.26.00.31.51
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 26 Feb 2026 00:31:51 -0800 (PST)
+Message-ID: <50417496-9e2a-431d-a9a9-f1b65b4e97d8@canonical.com>
+Date: Thu, 26 Feb 2026 09:31:50 +0100
 MIME-Version: 1.0
-References: <20260225130657.397722-1-miklelappo@gmail.com>
-In-Reply-To: <20260225130657.397722-1-miklelappo@gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Thu, 26 Feb 2026 17:53:08 +0300
-X-Gm-Features: AaiRm527UK6LRfGxsz_qP9eSoGNYXutSyV_NXAAOJRS-LNVE6i8MnGWz0coo7kg
-Message-ID: <CAEaD8JPQc3YqJghpksuMjpM47X0Tp==AXGTrm6LgEzQw1xdH=w@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH] loader/efi/fdt: Ensure FDT blob is 8-byte aligned
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Received-SPF: pass client-ip=2a00:1450:4864:20::132;
- envelope-from=phcoder@gmail.com; helo=mail-lf1-x132.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
-X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FORGED_GMAIL_RCVD=1,
- FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
+To: Mikle Lappo <miklelappo@gmail.com>
+References: <20260225130657.397722-1-miklelappo@gmail.com>
+ <CAEnBdDqaBMen8voCOcEKBiUtEV1KsKHVCiLUQ_rG6cUbaEtqcg@mail.gmail.com>
+Content-Language: en-US
+In-Reply-To: <CAEnBdDqaBMen8voCOcEKBiUtEV1KsKHVCiLUQ_rG6cUbaEtqcg@mail.gmail.com>
+Received-SPF: pass client-ip=185.125.188.122;
+ envelope-from=heinrich.schuchardt@canonical.com;
+ helo=smtp-relay-internal-0.canonical.com
+X-Spam_score_int: -28
+X-Spam_score: -2.9
+X-Spam_bar: --
+X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.734,
+ RCVD_IN_VALIDITY_SAFE_BLOCKED=0.78, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Thu, 26 Feb 2026 09:59:21 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -106,164 +115,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Heinrich Schuchardt via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============1922973451122265194=="
+Cc: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, grub-devel@gnu.org,
+ daniel.kiper@oracle.com
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============1922973451122265194==
-Content-Type: multipart/alternative; boundary="000000000000ed2bd8064bbb471a"
-
---000000000000ed2bd8064bbb471a
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Regards
-Vladimir 'phcoder' Serbinenko
-
-Le mer. 25 f=C3=A9vr. 2026, 16:48, <miklelappo@gmail.com> a =C3=A9crit :
-
-> From: Mikhail Lappo <miklelappo@gmail.com>
->
-> libfdt requires the FDT blob to be 8-byte aligned. The alignment is
-> validated in fdt_check_header(), and misaligned blobs may be rejected
-> or cause failures on architectures that enforce strict alignment.
->
-> Currently the blob is allocated with grub_malloc(), which does not
-> guarantee 8-byte alignment.
-
-Actually it does. But I agree that explicit alignment is better. Or did you
-experience malloc returning anything less than 16-byte aligned?
-Reviewed-By: Vladimir Serbinenko<phcoder@gmail.com>
-
-> Replace it with grub_memalign(8, size)
-> to ensure the required alignment.
->
-> Signed-off-by: Mikhail Lappo <miklelappo@gmail.com>
-> ---
->  grub-core/loader/efi/fdt.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
-> index e510b3491..f25d362d3 100644
-> --- a/grub-core/loader/efi/fdt.c
-> +++ b/grub-core/loader/efi/fdt.c
-> @@ -38,6 +38,7 @@ static void *fdt;
->  #define FDT_ADDR_SIZE_EXTRA ((2 * grub_fdt_prop_entry_size
-> (sizeof(grub_uint32_t))) + \
->                               sizeof (FDT_ADDR_CELLS_STRING) + \
->                               sizeof (FDT_SIZE_CELLS_STRING))
-> +#define FDT_BLOB_ALIGNMENT 8
->
->  static const struct grub_arg_option options_fdtdump[] =3D {
->    {"prop",     'p', 0, N_("Get property."), N_("prop"), ARG_TYPE_STRING}=
-,
-> @@ -145,7 +146,7 @@ grub_cmd_devicetree (grub_command_t cmd __attribute__
-> ((unused)),
->      goto out;
->
->    size =3D grub_file_size (dtb);
-> -  blob =3D grub_malloc (size);
-> +  blob =3D grub_memalign (FDT_BLOB_ALIGNMENT, size);
->    if (!blob)
->      goto out;
->
-> --
-> 2.44.0
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---000000000000ed2bd8064bbb471a
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div><div><br></div><div><br></div><div data-smartmail=3D=
-"gmail_signature">Regards<br>Vladimir &#39;phcoder&#39; Serbinenko<br></div=
-><br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" clas=
-s=3D"gmail_attr">Le mer. 25 f=C3=A9vr. 2026, 16:48,  &lt;<a href=3D"mailto:=
-miklelappo@gmail.com">miklelappo@gmail.com</a>&gt; a =C3=A9crit=C2=A0:<br><=
-/div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-le=
-ft:1px #ccc solid;padding-left:1ex">From: Mikhail Lappo &lt;<a href=3D"mail=
-to:miklelappo@gmail.com" target=3D"_blank" rel=3D"noreferrer">miklelappo@gm=
-ail.com</a>&gt;<br>
-<br>
-libfdt requires the FDT blob to be 8-byte aligned. The alignment is<br>
-validated in fdt_check_header(), and misaligned blobs may be rejected<br>
-or cause failures on architectures that enforce strict alignment.<br>
-<br>
-Currently the blob is allocated with grub_malloc(), which does not<br>
-guarantee 8-byte alignment. </blockquote></div></div><div dir=3D"auto">Actu=
-ally it does. But I agree that explicit alignment is better. Or did you exp=
-erience malloc returning anything less than 16-byte aligned?</div><div dir=
-=3D"auto">Reviewed-By: Vladimir Serbinenko&lt;<a href=3D"mailto:phcoder@gma=
-il.com">phcoder@gmail.com</a>&gt;</div><div dir=3D"auto"><div class=3D"gmai=
-l_quote gmail_quote_container"><blockquote class=3D"gmail_quote" style=3D"m=
-argin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Replace it wi=
-th grub_memalign(8, size)<br>
-to ensure the required alignment.<br>
-<br>
-Signed-off-by: Mikhail Lappo &lt;<a href=3D"mailto:miklelappo@gmail.com" ta=
-rget=3D"_blank" rel=3D"noreferrer">miklelappo@gmail.com</a>&gt;<br>
----<br>
-=C2=A0grub-core/loader/efi/fdt.c | 3 ++-<br>
-=C2=A01 file changed, 2 insertions(+), 1 deletion(-)<br>
-<br>
-diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c<br>
-index e510b3491..f25d362d3 100644<br>
---- a/grub-core/loader/efi/fdt.c<br>
-+++ b/grub-core/loader/efi/fdt.c<br>
-@@ -38,6 +38,7 @@ static void *fdt;<br>
-=C2=A0#define FDT_ADDR_SIZE_EXTRA ((2 * grub_fdt_prop_entry_size (sizeof(gr=
-ub_uint32_t))) + \<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 sizeof (FDT_ADDR_CELLS_STRING) + \<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 sizeof (FDT_SIZE_CELLS_STRING))<br>
-+#define FDT_BLOB_ALIGNMENT 8<br>
-<br>
-=C2=A0static const struct grub_arg_option options_fdtdump[] =3D {<br>
-=C2=A0 =C2=A0{&quot;prop&quot;,=C2=A0 =C2=A0 =C2=A0&#39;p&#39;, 0, N_(&quot=
-;Get property.&quot;), N_(&quot;prop&quot;), ARG_TYPE_STRING},<br>
-@@ -145,7 +146,7 @@ grub_cmd_devicetree (grub_command_t cmd __attribute__ (=
-(unused)),<br>
-=C2=A0 =C2=A0 =C2=A0goto out;<br>
-<br>
-=C2=A0 =C2=A0size =3D grub_file_size (dtb);<br>
--=C2=A0 blob =3D grub_malloc (size);<br>
-+=C2=A0 blob =3D grub_memalign (FDT_BLOB_ALIGNMENT, size);<br>
-=C2=A0 =C2=A0if (!blob)<br>
-=C2=A0 =C2=A0 =C2=A0goto out;<br>
-<br>
--- <br>
-2.44.0<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div></div></div>
-
---000000000000ed2bd8064bbb471a--
-
-
---===============1922973451122265194==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============1922973451122265194==--
-
+T24gMi8yNi8yNiAwOToxNCwgTWlrbGUgTGFwcG8gd3JvdGU6Cj4gQWRkIG1haW50YWluZXJzIGlu
+dG8gQ0MKPiAKPiBPbiBXZWQsIEZlYiAyNSwgMjAyNiBhdCAyOjA34oCvUE0gPG1pa2xlbGFwcG9A
+Z21haWwuY29tIAo+IDxtYWlsdG86bWlrbGVsYXBwb0BnbWFpbC5jb20+PiB3cm90ZToKPiAKPiAg
+ICAgRnJvbTogTWlraGFpbCBMYXBwbyA8bWlrbGVsYXBwb0BnbWFpbC5jb20gPG1haWx0bzptaWts
+ZWxhcHBvQGdtYWlsLmNvbT4+Cj4gCj4gICAgIGxpYmZkdCByZXF1aXJlcyB0aGUgRkRUIGJsb2Ig
+dG8gYmUgOC1ieXRlIGFsaWduZWQuIFRoZSBhbGlnbm1lbnQgaXMKPiAgICAgdmFsaWRhdGVkIGlu
+IGZkdF9jaGVja19oZWFkZXIoKSwgYW5kIG1pc2FsaWduZWQgYmxvYnMgbWF5IGJlIHJlamVjdGVk
+Cj4gICAgIG9yIGNhdXNlIGZhaWx1cmVzIG9uIGFyY2hpdGVjdHVyZXMgdGhhdCBlbmZvcmNlIHN0
+cmljdCBhbGlnbm1lbnQuCj4gCj4gICAgIEN1cnJlbnRseSB0aGUgYmxvYiBpcyBhbGxvY2F0ZWQg
+d2l0aCBncnViX21hbGxvYygpLCB3aGljaCBkb2VzIG5vdAo+ICAgICBndWFyYW50ZWUgOC1ieXRl
+IGFsaWdubWVudC4gUmVwbGFjZSBpdCB3aXRoIGdydWJfbWVtYWxpZ24oOCwgc2l6ZSkKPiAgICAg
+dG8gZW5zdXJlIHRoZSByZXF1aXJlZCBhbGlnbm1lbnQuCj4gCj4gICAgIFNpZ25lZC1vZmYtYnk6
+IE1pa2hhaWwgTGFwcG8gPG1pa2xlbGFwcG9AZ21haWwuY29tCj4gICAgIDxtYWlsdG86bWlrbGVs
+YXBwb0BnbWFpbC5jb20+Pgo+ICAgICAtLS0KPiAgICAgIMKgZ3J1Yi1jb3JlL2xvYWRlci9lZmkv
+ZmR0LmMgfCAzICsrLQo+ICAgICAgwqAxIGZpbGUgY2hhbmdlZCwgMiBpbnNlcnRpb25zKCspLCAx
+IGRlbGV0aW9uKC0pCj4gCj4gICAgIGRpZmYgLS1naXQgYS9ncnViLWNvcmUvbG9hZGVyL2VmaS9m
+ZHQuYyBiL2dydWItY29yZS9sb2FkZXIvZWZpL2ZkdC5jCj4gICAgIGluZGV4IGU1MTBiMzQ5MS4u
+ZjI1ZDM2MmQzIDEwMDY0NAo+ICAgICAtLS0gYS9ncnViLWNvcmUvbG9hZGVyL2VmaS9mZHQuYwo+
+ICAgICArKysgYi9ncnViLWNvcmUvbG9hZGVyL2VmaS9mZHQuYwo+ICAgICBAQCAtMzgsNiArMzgs
+NyBAQCBzdGF0aWMgdm9pZCAqZmR0Owo+ICAgICAgwqAjZGVmaW5lIEZEVF9BRERSX1NJWkVfRVhU
+UkEgKCgyICogZ3J1Yl9mZHRfcHJvcF9lbnRyeV9zaXplCj4gICAgIChzaXplb2YoZ3J1Yl91aW50
+MzJfdCkpKSArIFwKPiAgICAgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKg
+IMKgIMKgIHNpemVvZiAoRkRUX0FERFJfQ0VMTFNfU1RSSU5HKSArIFwKPiAgICAgIMKgIMKgIMKg
+IMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIMKgIHNpemVvZiAoRkRUX1NJWkVfQ0VM
+TFNfU1RSSU5HKSkKPiAgICAgKyNkZWZpbmUgRkRUX0JMT0JfQUxJR05NRU5UIDgKPiAKPiAgICAg
+IMKgc3RhdGljIGNvbnN0IHN0cnVjdCBncnViX2FyZ19vcHRpb24gb3B0aW9uc19mZHRkdW1wW10g
+PSB7Cj4gICAgICDCoCDCoHsicHJvcCIswqAgwqAgwqAncCcsIDAsIE5fKCJHZXQgcHJvcGVydHku
+IiksIE5fKCJwcm9wIiksCj4gICAgIEFSR19UWVBFX1NUUklOR30sCj4gICAgIEBAIC0xNDUsNyAr
+MTQ2LDcgQEAgZ3J1Yl9jbWRfZGV2aWNldHJlZSAoZ3J1Yl9jb21tYW5kX3QgY21kCj4gICAgIF9f
+YXR0cmlidXRlX18gKCh1bnVzZWQpKSwKPiAgICAgIMKgIMKgIMKgZ290byBvdXQ7Cj4gCj4gICAg
+ICDCoCDCoHNpemUgPSBncnViX2ZpbGVfc2l6ZSAoZHRiKTsKPiAgICAgLcKgIGJsb2IgPSBncnVi
+X21hbGxvYyAoc2l6ZSk7Cj4gICAgICvCoCBibG9iID0gZ3J1Yl9tZW1hbGlnbiAoRkRUX0JMT0Jf
+QUxJR05NRU5ULCBzaXplKTsKPiAgICAgIMKgIMKgaWYgKCFibG9iKQo+ICAgICAgwqAgwqAgwqBn
+b3RvIG91dDsKPiAKPiAgICAgLS0gCj4gICAgIDIuNDQuMAo+IAoKSXNuJ3QgI2RlZmluZSBHUlVC
+X01NX0FMSUdOX0xPRzIgc2V0dGluZyBhIG1pbmltdW0gYWxpZ25tZW50IG9mIDE2IGJ5dGVzIApv
+biAzMi1iaXQgYW5kIDMyIGJ5dGVzIG9uIDY0LWJpdCBzeXN0ZW1zPwoKUGxlYXNlLCBoYXZlIGEg
+bG9vayBhdCB0aGUgY29kZSBzdGFydGluZyBoZXJlOgoKZ3J1Yi1jb3JlL2tlcm4vbW0uYzo0Nzg6
+ICBhbGlnbiA9IChhbGlnbiA+PiBHUlVCX01NX0FMSUdOX0xPRzIpOwoKQmVzdCByZWdhcmRzCgpI
+ZWlucmljaAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18K
+R3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMu
+Z251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
