@@ -4,102 +4,107 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id D614C103FFAC
-	for <grub-devel@archiver.kernel.org>; Fri, 27 Feb 2026 22:22:20 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 100831048922
+	for <grub-devel@archiver.kernel.org>; Sat, 28 Feb 2026 01:27:26 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1vw6Bm-00068o-Qp; Fri, 27 Feb 2026 17:20:02 -0500
+	id 1vw96e-00058e-Cg; Fri, 27 Feb 2026 20:26:56 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1vw6Bh-00067D-QO
- for grub-devel@gnu.org; Fri, 27 Feb 2026 17:19:57 -0500
-Received: from mail-lj1-x22b.google.com ([2a00:1450:4864:20::22b])
+ (Exim 4.90_1) (envelope-from <ngompa13@gmail.com>)
+ id 1vw96c-00058R-Is
+ for grub-devel@gnu.org; Fri, 27 Feb 2026 20:26:54 -0500
+Received: from mail-ot1-x330.google.com ([2607:f8b0:4864:20::330])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1vw6Bg-0007oE-8X
- for grub-devel@gnu.org; Fri, 27 Feb 2026 17:19:57 -0500
-Received: by mail-lj1-x22b.google.com with SMTP id
- 38308e7fff4ca-389e2950f54so33880431fa.0
- for <grub-devel@gnu.org>; Fri, 27 Feb 2026 14:19:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1772230794; cv=none;
+ (Exim 4.90_1) (envelope-from <ngompa13@gmail.com>)
+ id 1vw96b-0006xS-2p
+ for grub-devel@gnu.org; Fri, 27 Feb 2026 20:26:54 -0500
+Received: by mail-ot1-x330.google.com with SMTP id
+ 46e09a7af769-7d18f80b5c2so956500a34.3
+ for <grub-devel@gnu.org>; Fri, 27 Feb 2026 17:26:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1772242012; cv=none;
  d=google.com; s=arc-20240605;
- b=NGuvwPDMbtRgzDg0LbJWyIdcwJiovkOUHVol+AOjikZbJgG6kgQJfiKGbYwEbnQRVK
- ASc0N4pPPaQKsslRB0DSgcrLVZVnOc9JTfT555pZgS1CaWLU+0hqXN+0uYjPV7Ojt4e8
- MDWy93mdVYqeMVyksk9Win/fJ9ZY9baAwQWgh/wZVZWylnI//2osxJi03tCE+qFS2Swi
- 7V8RJu+w5JduSovhk3iG0XZ07ToSxrmGqwaj3HsLa/bSKvLk9Ahik+1RkSsW5I61VLRd
- B2xaCDew2H/TPx7p/j5ryu/bcj6jIM659yEr0Q2wHBMmElGed7MigD6podEK58vtjHsa
- EAvg==
+ b=ba+vjeQ6ZjaWcnf1Z92CxBW6OQl6IExbRYz6yagVH9Ol5f/Lg4mKJ9AGfyYy7UjwC5
+ cTVhnfjTj7+0EjjSWuDY4SmuNAHpR2uzuBxaj+7w93uCAtpf+pEfU6I/SeFsjzhmBCv2
+ 2pGE7GFHZXG3oklmcZ4Cm+rHxPmfy50K0bjPDfnoAbtTvMHfL3/ibVlXqVe8xA4ENbiu
+ ZH6XPyLXWh00f3/03l/yhhXakMRABwjWaNMiLuoxjcIXJZSkgMC9bXtMMbaUq83tmTbr
+ lmfPUGXUSNXF10aeA7DZFNOYhzCsaJi7Wsawn705z5GamYfn9NU8nD9UiIZQyl3MfReR
+ 3+7g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20240605; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=QiuGZio/bQ/1Acj5yD8I2X3oTBxaEDukgXFVY1qnawo=;
- fh=WDF3eYv6odsYAPrgf2aAKN2shDfCfTtF34/ECwT002c=;
- b=hkMbS2hLhzgX0BMzzIjJOPz+TUTnYWCNiGE+i+L9tsFNZXr66c3Grl6E9nSR5z/HQ6
- /eKPPlLGVHOqq3FIT62T4Ah+fBVWt+fhFPoG7mL7SKLPb7+E4n4UBHGM/DzYppEQ3Fh6
- pchfilc39N/5SxS6XvtNcTOpCXaRdU3Fzx3TqsUXCk4abtRwrJSfv3M4VzjjaiHq9M5b
- muIwc8rjcWpVELFtuGFk3eZvadCaIuLtbFg9OAYHjYOKuZvz7a52NfW/fsvVzqs2SWNj
- 5euxvp9HGcVJSLhe+Pfw7QtYgCFEq+K5XLKo2Y7uzv76I5m3YB6CNuTBeAIau9T0Fygm
- EBjw==; darn=gnu.org
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=Y4cAOEhNkb1dHE2g3JrScI/SAPier0TcUx2RfTj6yj8=;
+ fh=lkB4tMgGxmN6on/RPbPFGWzRFuRFT5JBRGC9iaXbSw8=;
+ b=ffRhPu1VFWK6PfU/Ekk5JVm1lLkQJ4MqNzKLBsmCjzfPbQXJBA6q6fVHU3uyaYNRC5
+ jzAZATivQcUkYnBS3kxHRwThXd5rI/2D6DpEuvcFxNXizXErVcKMKPkUrCSTrB7MUAL1
+ VdPhiBd9t/FqacZqFONeJ5cdmYG+defzU5b2HBKpZkegT2twaYhSnjtvx79LNzm6Uc1f
+ W9bwCm4zV7viy6LVVO5vGgGRkAOitG1Q079NRpO/P4oEsbYqDmsomVokKY6UVEWg8Z7s
+ 39NTtYzPO3mutIHG37mGmItrHSvdMS4dwXrNl/+NaTLSOwjaYwUtLmcI2e9g9TwalbSW
+ DA9A==; darn=gnu.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1772230794; x=1772835594; darn=gnu.org;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=QiuGZio/bQ/1Acj5yD8I2X3oTBxaEDukgXFVY1qnawo=;
- b=UDjXCKK5pIvdr7G4IrKrrB9yo5M7rm4mMT80aAmHvXNHZtSVMmYYY/BphPC9LXYRbN
- O+hfU/8Y+wBY2lATMOWlxSt+/1PwYAKx2r+VpMFZKgbcJ4ZLH9TZ0fOxINBd8twtYrDf
- RGom1Z/3pHn72mOOos4WagOsxWTxZi+rqb2N43Egp4ELx2ksBbLUiaRNe4JJmKTE1Ghw
- WPhj3qLyoBkY1vQPE01ctRlKlsjn4DML6ASS2JWd6v8E27RvR99DigAzH6HeFREig9WO
- QS4AytzIVPPMmbDMAQB5uZ5jLjdtYOl685wKOMf+h167wUPw4eWCSpBnDPv6heIHOyk7
- 1B+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1772230794; x=1772835594;
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20230601; t=1772242012; x=1772846812; darn=gnu.org;
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:from:to:cc:subject:date
  :message-id:reply-to;
- bh=QiuGZio/bQ/1Acj5yD8I2X3oTBxaEDukgXFVY1qnawo=;
- b=ipEG5k3nGBbVp81apogNPabeSvtuh64BwuScHHEVaurB/tLalkDJ4ebA3ish67fHc1
- LinbUq4keqny2KHWiBSV8BGrkoCEKUN1LHphLR6gDafSios5jYiRmE2GG5GAxYlAqNub
- CRQX/x0zbU39MiDqxgMOyMCMXiWuj2IyQ0VpWutUf7HBPa7Bour2qFaZ+3sz62FvgJcq
- Nyk4ux+Hi5l0SVBqN5byfhT7cOBDTDsQBE9uKcWkLgx9gfFNqGveUL8QDO5an47q1suV
- u9PWAuQNMGeev5h7zP3R5vtD61TCKokE2F/Kk2fdcADyw9VC2xfp8g1/WdvIjo5QmlYg
- GFqg==
-X-Gm-Message-State: AOJu0Yxff61wI2dXC1DnxYKAydbcRIwdoFo5FpTe1Dxa4ctdLDN3ll6e
- 6AVIuEgmxYRKsylIjueiGNVnqLzmnJYajwmdwemN77V06gQh8+IULwvyrJrPS2HVH+ni6DkDSls
- ATA9Qpn/uy/dvnMJsrgnORH1/gsEwiwQ=
-X-Gm-Gg: ATEYQzzwELzXPb2SNUFQ8YnQaCKF+HxhwQdLV+3ilAAT5vWQ8rGN9ddUPn7DOjFn6UU
- jzRwwK0436vQc9CyDE8Ez00YYaPGhnQ9f41WI4x2RsmiPdtdzUVJdWXWaFjrzO2MJ7WzlHwfKk5
- GZE5MPNNr7+v5D5jg9s4syfZGoW1L15sO4ZXUlhhg8nCgBwD742HTB7avdcpu11UOcRxYLVGDUg
- jXv0oENM1PjxPPQjk5VaPb7OsVfSNi0mun51wlOp0419xaIITsqHRZ1vT2WfE4f0OXEvUgp78b+
- 9JePuTgThOryWPPVU3YYwUAL+g==
-X-Received: by 2002:a2e:a917:0:b0:387:6b1:ceb with SMTP id
- 38308e7fff4ca-389ff748889mr28370641fa.16.1772230793376; 
- Fri, 27 Feb 2026 14:19:53 -0800 (PST)
+ bh=Y4cAOEhNkb1dHE2g3JrScI/SAPier0TcUx2RfTj6yj8=;
+ b=IswlvpfXfs8sv9n9uIBhisqLZuc2iQCticXmVs/2BrsQYC5zydtwFmeUsAIVdi5gut
+ YL6ydvZt3+/qJvLizo1ZJfw90uZ0o+DlYSfRMafeKdTcOF4VkEupSnP5ecF0xyIhj9PG
+ HCxqppowe+nrcyyKVfPJR+qD1QNYBMXycPFDWLNuAbgZ+L6YxP/Ck9RPdJPnww3/JQpz
+ VgrlEbjukewsKqcDlcZDS3edttcTuqQIkWmFiHdeODWhQQs3oCBbP5fRpZvyT6RD6Swx
+ oK9Vd35v5aIOI8pgKF71+pMr0YHR4SRkwFRnFKX1yrTgVtJXhzx2C8/xibVY7u3PXzgn
+ wbYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1772242012; x=1772846812;
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to;
+ bh=Y4cAOEhNkb1dHE2g3JrScI/SAPier0TcUx2RfTj6yj8=;
+ b=HN52l10xJRIttkfUYnjMQPDR82eTKRfecPoAHMKAqI2qeQbaHYa79tc84dv8uECCvm
+ Ltvw8X4vy0Pak4P7hcP17UUg85IPT4gwLpamY19sU9wAWNVE7IXDT1MCSD1KOtBinzr3
+ aMexXb3UKr+o4hqzgRYYqDZblWXywdroPT7MFq9rJapOp4ZPR11Cn0iJVpfcXXqH6/Z+
+ gfyYVyG300Ol0Nk8I3r4IkE1B8DIfixW+Ya7wqmv9VdgIVe4P9wXAz1bsI396ViTqYjD
+ onGdwMP5F4/vMB+oZ+85m3hMeNzJXak3aRUvV+6Bgl67dAGK4TySRPbt2srjEE+5Bohv
+ ifiQ==
+X-Forwarded-Encrypted: i=1;
+ AJvYcCWafkrLRGUCagga6BXGrU0zIc3CrdeEpriqxxoUh0QeiFvMlpLd/TXPnhYubvcjHSByzp1oTYBBv6l9@gnu.org
+X-Gm-Message-State: AOJu0Yyv2r/dL0Iwset0CphQcmCQtc7ICXnjJv8O+4uMcjz725PvvarQ
+ lFW+FHzm/8G1X4fhtG/M0oajUkxwRbW0dn+6mMyjxXtxe5/rfdAlMo76OEMduowVWNjbiIvHKd2
+ wp35Sz7fUOmleo9XXqQWy5Yj6oqoCsVBHNrHg
+X-Gm-Gg: ATEYQzwJvUoxnhAA1jI1xOOKc2VtpQs7TDmNzx1chg/cESvP3CSdzHyVhxqF6bA8Wi4
+ y0VZ9SuElAOEwnhozuCI4JO6ce/gAKOyMBXWl8+Ob1QxD2jxqfEdfHQjiFF3LqHI2aew76TFlkr
+ iYRkBE+x6OZ9S8oeeYLhh04WV7IA185VDkCqs+tfyrRE4G4Ltsvgo8BBU55A+gEAFcTFOa/wX4O
+ NQe5E5ehXV2Y5VmXRpZjis1vAxuwrWw46j7UcHXiU86WC7T5NPHJ/MTC/pmxUYChsGhKgnCEvgh
+ 0bmFluJ92tszTabuKWw9jyBNIOFSGNemOpJ0YHXrwNruA8HwvMIAmXejSdpgrpO2C6RPZ5LN/KV
+ j4GoP1zRQwMXq7yVMTslbrB1vRoM=
+X-Received: by 2002:a05:6830:6b0a:b0:7cf:d0f3:4610 with SMTP id
+ 46e09a7af769-7d591bf39a6mr3666483a34.28.1772242011687; Fri, 27 Feb 2026
+ 17:26:51 -0800 (PST)
 MIME-Version: 1.0
-References: <20260227134143.72746-1-sudhakar@linux.ibm.com>
-In-Reply-To: <20260227134143.72746-1-sudhakar@linux.ibm.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Sat, 28 Feb 2026 01:19:43 +0300
-X-Gm-Features: AaiRm50Oi7vHdfvkZ24kz6KFa0pOZRh-MNehQs9d9plAjZEQWWhknNLAVcJ9Tus
-Message-ID: <CAEaD8JPrDY4aKZUNmmYEkMjT9no0RVXvDnaAEFC9-3-=GHqsJg@mail.gmail.com>
-Subject: Re: [PATCH] powerpc_ieee1275: Excluding the PKS for grub-emu on
- 32-bit PowerPC
-To: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
- Daniel Kiper <daniel.kiper@oracle.com>, sridharm@linux.ibm.com, 
- ssrish@linux.ibm.com, Marta Lewandowska <mlewando@redhat.com>, 
- Stefan Berger <stefanb@linux.ibm.com>, 
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Received-SPF: pass client-ip=2a00:1450:4864:20::22b;
- envelope-from=phcoder@gmail.com; helo=mail-lj1-x22b.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
+References: <CAEg-Je-f=LSXBnVJjBUKBHp+Zph5D0U9o-QYdROGG=EkTu_akw@mail.gmail.com>
+ <CACF7NTjTo=MJSe0hCGSHE65EL96VKQ99dq-4--o8UTop8i7OXA@mail.gmail.com>
+In-Reply-To: <CACF7NTjTo=MJSe0hCGSHE65EL96VKQ99dq-4--o8UTop8i7OXA@mail.gmail.com>
+From: Neal Gompa <ngompa13@gmail.com>
+Date: Fri, 27 Feb 2026 20:26:15 -0500
+X-Gm-Features: AaiRm511ntthsG_eWB0er_Z_DhzatKQO7QvlBbceDr3NvBXEJUyon97gPzJ9e8Y
+Message-ID: <CAEg-Je8ww9Nf3FhQg6SkXPK+nMaCrOYW0Lk6seYRBxgz3UFyuA@mail.gmail.com>
+Subject: Re: "efi" command support in blscfg?
+To: Leo Sandoval <lsandova@redhat.com>
+Cc: Alec Brown <alec.r.brown@oracle.com>,
+ Marta Lewandoska <mlewando@redhat.com>, 
+ The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2607:f8b0:4864:20::330;
+ envelope-from=ngompa13@gmail.com; helo=mail-ot1-x330.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
 X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FORGED_GMAIL_RCVD=1,
- FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -113,135 +118,29 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="===============3356985722464913310=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============3356985722464913310==
-Content-Type: multipart/alternative; boundary="000000000000e63b86064bd5a263"
-
---000000000000e63b86064bd5a263
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-The header is under powerpc/ieee1275. How does it get included in the first
-place? The problem is with it's including in emu, not its contents
-
-Regards
-
-Le ven. 27 f=C3=A9vr. 2026, 16:42, Sudhakar Kuppusamy <sudhakar@linux.ibm.c=
-om> a
-=C3=A9crit :
-
-> Configuring the build with --with-platform=3Demu fails on 32-bit PowerPC
-> with:
->
-> /usr/bin/ld: appendedsig.module: in function `grub_mod_init':
-> /home/glaubitz/grub/grub-core/commands/appendedsig/appendedsig.c:1615:(.t=
-ext+0x2ab4):
-> undefined reference to `grub_pks_get_keystore'
-> /usr/bin/ld: appendedsig.module: in function `create_dbs_from_pks':
-> /home/glaubitz/grub/grub-core/commands/appendedsig/appendedsig.c:1400:(.t=
-ext+0x2c3c):
-> undefined reference to `grub_pks_free_data'
-> collect2: error: ld returned 1 exit status
->
-> Fixing this by excluding the Platform Keystore (PKS) for grub-emu on
-> 32-bit PowerPC.
->
-> Reported-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-> Signed-off-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
-> ---
->  include/grub/powerpc/ieee1275/platform_keystore.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/include/grub/powerpc/ieee1275/platform_keystore.h
-> b/include/grub/powerpc/ieee1275/platform_keystore.h
-> index 931ada224..3bfb594a3 100644
-> --- a/include/grub/powerpc/ieee1275/platform_keystore.h
-> +++ b/include/grub/powerpc/ieee1275/platform_keystore.h
-> @@ -96,7 +96,7 @@ struct grub_pks
->  };
->  typedef struct grub_pks grub_pks_t;
->
-> -#if defined(__powerpc__)
-> +#if defined(__powerpc__) && !(GRUB_MACHINE_EMU)
->  /* Initialization of the Platform Keystore. */
->  extern void
->  grub_pks_keystore_init (void);
-> --
-> 2.50.1 (Apple Git-155)
->
->
-
---000000000000e63b86064bd5a263
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div dir=3D"auto"><div>The header is under powerpc/ieee12=
-75. How does it get included in the first place? The problem is with it&#39=
-;s including in emu, not its contents</div><div><br></div><div data-smartma=
-il=3D"gmail_signature">Regards</div></div><br><div class=3D"gmail_quote"><d=
-iv dir=3D"ltr" class=3D"gmail_attr">Le ven. 27 f=C3=A9vr. 2026, 16:42, Sudh=
-akar Kuppusamy &lt;<a href=3D"mailto:sudhakar@linux.ibm.com" target=3D"_bla=
-nk" rel=3D"noreferrer">sudhakar@linux.ibm.com</a>&gt; a =C3=A9crit=C2=A0:<b=
-r></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border=
--left:1px #ccc solid;padding-left:1ex">Configuring the build with --with-pl=
-atform=3Demu fails on 32-bit PowerPC with:<br>
-<br>
-/usr/bin/ld: appendedsig.module: in function `grub_mod_init&#39;:<br>
-/home/glaubitz/grub/grub-core/commands/appendedsig/appendedsig.c:1615:(.tex=
-t+0x2ab4): undefined reference to `grub_pks_get_keystore&#39;<br>
-/usr/bin/ld: appendedsig.module: in function `create_dbs_from_pks&#39;:<br>
-/home/glaubitz/grub/grub-core/commands/appendedsig/appendedsig.c:1400:(.tex=
-t+0x2c3c): undefined reference to `grub_pks_free_data&#39;<br>
-collect2: error: ld returned 1 exit status<br>
-<br>
-Fixing this by excluding the Platform Keystore (PKS) for grub-emu on 32-bit=
- PowerPC.<br>
-<br>
-Reported-by: John Paul Adrian Glaubitz &lt;<a href=3D"mailto:glaubitz@physi=
-k.fu-berlin.de" rel=3D"noreferrer noreferrer" target=3D"_blank">glaubitz@ph=
-ysik.fu-berlin.de</a>&gt;<br>
-Signed-off-by: Sudhakar Kuppusamy &lt;<a href=3D"mailto:sudhakar@linux.ibm.=
-com" rel=3D"noreferrer noreferrer" target=3D"_blank">sudhakar@linux.ibm.com=
-</a>&gt;<br>
----<br>
-=C2=A0include/grub/powerpc/ieee1275/platform_keystore.h | 2 +-<br>
-=C2=A01 file changed, 1 insertion(+), 1 deletion(-)<br>
-<br>
-diff --git a/include/grub/powerpc/ieee1275/platform_keystore.h b/include/gr=
-ub/powerpc/ieee1275/platform_keystore.h<br>
-index 931ada224..3bfb594a3 100644<br>
---- a/include/grub/powerpc/ieee1275/platform_keystore.h<br>
-+++ b/include/grub/powerpc/ieee1275/platform_keystore.h<br>
-@@ -96,7 +96,7 @@ struct grub_pks<br>
-=C2=A0};<br>
-=C2=A0typedef struct grub_pks grub_pks_t;<br>
-<br>
--#if defined(__powerpc__)<br>
-+#if defined(__powerpc__) &amp;&amp; !(GRUB_MACHINE_EMU)<br>
-=C2=A0/* Initialization of the Platform Keystore. */<br>
-=C2=A0extern void<br>
-=C2=A0grub_pks_keystore_init (void);<br>
--- <br>
-2.50.1 (Apple Git-155)<br>
-<br>
-</blockquote></div>
-<br><br></div>
-
---000000000000e63b86064bd5a263--
-
-
---===============3356985722464913310==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============3356985722464913310==--
-
+T24gRnJpLCBGZWIgMjcsIDIwMjYgYXQgMjo0NeKAr1BNIExlbyBTYW5kb3ZhbCA8bHNhbmRvdmFA
+cmVkaGF0LmNvbT4gd3JvdGU6Cj4KPiBIaSBOZWFsLAo+Cj4KPiBPbiBGcmksIEZlYiAyNywgMjAy
+NiBhdCA2OjAw4oCvQU0gTmVhbCBHb21wYSA8bmdvbXBhMTNAZ21haWwuY29tPiB3cm90ZToKPj4K
+Pj4gSGV5IGZvbGtzLAo+Pgo+PiBJIHdhcyB3b25kZXJpbmcgaWYgdGhlcmUgd2VyZSBwbGFucyB0
+byBpbXBsZW1lbnQgc3VwcG9ydCBmb3IgdGhlICJlZmkiCj4+IGNvbW1hbmQgaW4gdGhlIGJsc2Nm
+Zy9ibHN1a2kgbW9kdWxlPyBGb3Igc29tZSByZWFzb24gSSBoYWQgdGhvdWdodAo+PiB0aGlzIHdh
+cyBpbXBsZW1lbnRlZCB3aGVuIHRoZSBibHNjZmcgbW9kdWxlIHdhcyBleHRlbmRlZCB0byBzdXBw
+b3J0Cj4+IFVLSXMsIGJ1dCB1cG9uIHJlLXJldmlldywgaXQgaXNuJ3QgYWN0dWFsbHkgdGhlcmUu
+Cj4KPgo+IFRoZSBuYW1lIG9mIHRoZSBjb21tYW5kIGlzICd1a2knLCBjYW4geW91IGdpdmUgaXQg
+YSB0cnk/Cj4KPgo+IEp1c3QgbWFrZSBzdXJlIHRoYXQgdGhlIFVLSSBmaWxlKHMpIGlzIHByZXNl
+bnQgL2Jvb3QvZWZpL0VGSS9MaW51eCwgd2hpY2ggaXMgd2hhdCB1a2kgY21kIGxvb2tzIGJ5IGRl
+ZmF1bHQgYnV0IHlvdSBjYW4gc2V0IG90aGVyIHBhdGhzIHdpdGggdGhlIC0tcGF0aCBhcmcuCj4K
+CiJ1a2kiIGlzIG5vdCB0aGUgc2FtZSBhcyAiZWZpIjoKaHR0cHM6Ly91YXBpLWdyb3VwLm9yZy9z
+cGVjaWZpY2F0aW9ucy9zcGVjcy9ib290X2xvYWRlcl9zcGVjaWZpY2F0aW9uLyN0eXBlLTEtYm9v
+dC1sb2FkZXItZW50cnkta2V5cwoKVGhlICJ1a2kiIGNvbW1hbmQgaW1wbGllcyAiZWZpIiBmdW5j
+dGlvbmFsaXR5IHNwZWNpZmljYWxseSBmb3IgTGludXgKa2VybmVsIGltYWdlcy4gImVmaSIgaXMg
+dGhlIGdlbmVyYWxpemVkIHZlcnNpb24gb2YgdGhpcyBmb3IgYW55IEVGSQpleGVjdXRhYmxlLgoK
+Ci0tIArnnJ/lrp/jga/jgYTjgaTjgoLkuIDjgaTvvIEvIEFsd2F5cywgdGhlcmUncyBvbmx5IG9u
+ZSB0cnV0aCEKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+CkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3Rz
+LmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
