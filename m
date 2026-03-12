@@ -4,69 +4,103 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id EEFBB106ACD6
-	for <grub-devel@archiver.kernel.org>; Thu, 12 Mar 2026 19:15:52 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id ABA33106ACED
+	for <grub-devel@archiver.kernel.org>; Thu, 12 Mar 2026 20:54:19 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1w0lVI-0005yz-45; Thu, 12 Mar 2026 15:15:28 -0400
+	id 1w0n2X-0006zn-VK; Thu, 12 Mar 2026 16:53:53 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1w0lVE-0005xt-Eq
- for grub-devel@gnu.org; Thu, 12 Mar 2026 15:15:24 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1w0lV9-0001kZ-5z
- for grub-devel@gnu.org; Thu, 12 Mar 2026 15:15:23 -0400
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=fu-berlin.de; s=fub01; h=MIME-Version:Content-Transfer-Encoding:
- Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:From:
- Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
- Content-Transfer-Encoding:Content-ID:Content-Description:In-Reply-To:
- References; bh=6ZtDfz2wflp1APT4p5BJNSGL22Cbca0Z9qB4/8UzqzE=; t=1773342919;
- x=1773947719; b=nwFy3t61wMBP3QALkRYcig33nGw+jVidBo/rn8yTJAYoMQyZay2Egaj82jB04
- gFXI86dQgSp0jCOmtLEvMacmeQtLjVAAVgc95qCuYy4xeabBWpJKggQT5H9FAUi/2VyDIvxohwOXP
- Hy2Soc+FmlcZy/+L+QsOhrt257oy2evT9GDRzoY8QMRN9uFf5gRKEmMfhYBgzF1LD/wrp+xRfhYTn
- ZRsNfJZWSSriweZjNsAzLqfcHnFcRAgCMYeS9TASm55CehImnv2EH3HPNDBYsC3zSyjoyvfO92+5u
- kU4o2Lqw2RUNv5IIKnhD5+DlKAndHOB4JtwFOT9j+EL0mvyJLw==;
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.99) with esmtps (TLS1.3)
- tls TLS_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1w0lV2-000000040op-2Cww; Thu, 12 Mar 2026 20:15:12 +0100
-Received: from p5dc55f29.dip0.t-ipconnect.de ([93.197.95.41]
- helo=[192.168.178.61]) by inpost2.zedat.fu-berlin.de (Exim 4.99)
- with esmtpsa (TLS1.3) tls TLS_AES_256_GCM_SHA384
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1w0lV2-00000002Y41-1CQk; Thu, 12 Mar 2026 20:15:12 +0100
-Message-ID: <ba439178cce77e958bc2179612d4ef194d7c203a.camel@physik.fu-berlin.de>
-Subject: Re: [PATCH v2] appendedsig: Exclude PKS support for grub-emu
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: daniel.kiper@oracle.com, sridharm@linux.ibm.com, ssrish@linux.ibm.com, 
- mlewando@redhat.com, phcoder@gmail.com, Sudhakar Kuppusamy
- <sudhakar@linux.ibm.com>, 	stefanb@linux.ibm.com
-Date: Thu, 12 Mar 2026 20:15:11 +0100
-In-Reply-To: <b6a44c91f4fd2e3a618f7d2f38b7c78ed30111de.camel@physik.fu-berlin.de>
-References: <20260303151515.98524-1-sudhakar@linux.ibm.com>
- <b6a44c91f4fd2e3a618f7d2f38b7c78ed30111de.camel@physik.fu-berlin.de>
-User-Agent: Evolution 3.58.3 
+ (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
+ id 1w0n2W-0006zY-GR
+ for grub-devel@gnu.org; Thu, 12 Mar 2026 16:53:52 -0400
+Received: from mail-ed1-x534.google.com ([2a00:1450:4864:20::534])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <adhamilt@gmail.com>)
+ id 1w0n2U-00080F-0h
+ for grub-devel@gnu.org; Thu, 12 Mar 2026 16:53:52 -0400
+Received: by mail-ed1-x534.google.com with SMTP id
+ 4fb4d7f45d1cf-6615c461d3fso1026567a12.2
+ for <grub-devel@gnu.org>; Thu, 12 Mar 2026 13:53:49 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1773348828; cv=none;
+ d=google.com; s=arc-20240605;
+ b=hVZfhSlrfx5mBep/LyAU7OOOR4NfoqdgNGQYElBQPC7bqfSW+9rE3S4vE0/6tfvcMm
+ SAOcVKMsmwZ4RMbcDVGtvdAEws08zL5G6uUaGnx1L0QcXxTAi3qbhlcrA7+fpDRiNgIx
+ 9cLiyONF3+EmCvrMMthCcpEHF55qkJIk948JHbyBWyrF06lkp7VIeZVsxfuwUhJxE/ws
+ Uf3kUTpBCmA4gkY1wtxKxaO4whzk/DMhNpct57yuyUqoeS/y1iYhBC0mo6oCeXPSwdUI
+ KJvS45uUNJl5GWST2CaEcQBig0CjGmSfEg2ri6sVZz4jAVRUc3T3/j/SCnewCLX+BH/W
+ xAxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20240605; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=fWehWI9DC992qCuOqpY3PTh1i7urLLeuncv0ZooPZo8=;
+ fh=cFu7GnvNL1n6D1Di9J3Bu3T2dJUerFXw1xwZVhpyh40=;
+ b=U68vwdtJF8VmyYrdvr2ImZiGUFNVldh+GRpeQg6jcQ3gm11AfoU2uVW5CD84lxDnU7
+ u6d4GE3WgZ/ak1Hl9FROW5ApJTw/HU46Fwstt5YbFI2OEpkcFQICV2pdgI7c8zrz71dD
+ 4StEQL5g+g4RH45pe50wDrCl/DSk3PG6ffRoYZHTN/R2p13/UmTa7w8W3opqkuND/PYu
+ /Yb2F16DBkF+7ymWigkS3HAkuXPbeSzTcdXoVPK3aNQc/C0PLmImXm5bPp32OqQcDniW
+ eHt6N6CZl27yDdSDsS1QTYHhV1iGt0wtnAYMpJXmbDuI0DyIJEvFGnUhxxI3cH5VYaRJ
+ 1N1g==; darn=gnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20230601; t=1773348828; x=1773953628; darn=gnu.org;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=fWehWI9DC992qCuOqpY3PTh1i7urLLeuncv0ZooPZo8=;
+ b=m+i+eHr6nCJg+Uax4jpWaEvxY2ryTRoNhgPIYUkBfhB9LjyFZu4PgwJ/Qod0fVHIJF
+ tiWuuGuW8PyrmPFFqAtvPcOhfnpFn+FkxfzBS1tRZiViyw739nYnyKsU8HGFx3Eb4Mye
+ mh/G2tiTg+d5yaggBHErRMVcO6x0/S0JOCsKERN8mnMjUTRuygRzSdKd2pmzHroqxuVw
+ DEAA+ZTneL3bkZ4TCKB2Z/qbD4HWSt6SOjRyvO3oW2nvueZsbSNwkXR89U7Kk+ZGhpMi
+ fwsvwxw3ALRv8oG7Br6vElOrqz5G0OtDZCu0KYDEhR1WfNxvxFRRqZQ8LKvWnBbzIimN
+ 85Ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20230601; t=1773348828; x=1773953628;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=fWehWI9DC992qCuOqpY3PTh1i7urLLeuncv0ZooPZo8=;
+ b=c3miGjN7VU1/amhV3whyD73LDDMHo34OAFElDtkEtPDGXwkesHlEgiTuVsAjn9QNjm
+ GmAByKv5eKZkofW0swRbfWOJB80op8r6X9MgN2ySi4f9fAtOIKt4P63mbU+jma2m8kQp
+ E+IAkMmcduvojqzA4TtbZWGj18av+fG223PRyyyN0DKQrQZ6VwHcMHjrWYgxgewcqq+B
+ tbuC+TZotExT+eEJAa8C2a4TpCdvHT6kyKRd8w+hvhYsIezCJneYqGSGJoBO8ILbifzY
+ Z+PUxm9dpZvUrn8YbEbpM11PyDWZy+xoJv9Vjk0EMTpS91F1G/2dfyq6cmI32HMp5eSS
+ jDTg==
+X-Gm-Message-State: AOJu0YwTgYzFfPqvKfTZAuVPmQFwd2d1wFYKh9oJj/n0vgSlYTWFlTy5
+ 3Yv0OQSeW2e2+1dqLkRTAvPC8gHZcQs5h2trGQ3+5CEnX644aO0RHCY7caXlHa8mWA4pT61A+qh
+ VJI0JH5J5B13OZFapqMn3kRGYDCzNjHMktQ==
+X-Gm-Gg: ATEYQzzAJE02c+A+QXWI7easxqL9FvN/t7CJ9s6lNDyvV5DPtgz7x6d6tb9gvw82EWF
+ KHSF/KL9YsDAugLP7tk1VvE7qYjrnfJUJyV5YUuoJ8oBotgHwOcg96P2hNYR6v09H/UuNp2qS7z
+ Vmyqs1nYzZcHMOkYZ5/JHvqmjXINb8AQLjSXiG6xnxwHh6KGowFz/aRO5nbS2HPaMp8F5yrfGaN
+ 0jAtPCqeMZovpgiuhK4Cs9HQOQbNgJs+KMtYlxd3TDsy5Jowm+ETh7BO7xutA9bqXbNzg6rRHcf
+ isjkNfA=
+X-Received: by 2002:a17:907:98e:b0:b97:554:f12e with SMTP id
+ a640c23a62f3a-b97650c2f9bmr45976566b.14.1773348827677; Thu, 12 Mar 2026
+ 13:53:47 -0700 (PDT)
 MIME-Version: 1.0
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 93.197.95.41
-X-ZEDAT-Hint: PO
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-Spam_score_int: -25
-X-Spam_score: -2.6
+References: <20260312163042.2189685-1-lsandova@redhat.com>
+ <20260312163042.2189685-2-lsandova@redhat.com>
+ <CA+04=DZOG5B6uPRF=zPmMj3bQZXtWdpc1vjE3jKquJvFrB7ACA@mail.gmail.com>
+ <CACF7NTjk-AABw-Qt8D7HVSnR_aUjuybspUAUgbuQwTmUhYAGgQ@mail.gmail.com>
+In-Reply-To: <CACF7NTjk-AABw-Qt8D7HVSnR_aUjuybspUAUgbuQwTmUhYAGgQ@mail.gmail.com>
+From: Andrew Hamilton <adhamilt@gmail.com>
+Date: Thu, 12 Mar 2026 16:53:35 -0400
+X-Gm-Features: AaiRm53FXd0pdt1FbfNfipd7A-Qeu-wdmnM1tuoSDW2p6fqi43Ox9c9gCsi3uoM
+Message-ID: <CA+04=DYuLDtV_TKsLzryEjG+zVtNFybK_wGUHO3e4AOT5Qu-Cw@mail.gmail.com>
+Subject: Re: [PATCH 2/2] MAINTAINERS: update new GRUB git repository and
+ mailing list
+To: Leo Sandoval <lsandova@redhat.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Received-SPF: pass client-ip=2a00:1450:4864:20::534;
+ envelope-from=adhamilt@gmail.com; helo=mail-ed1-x534.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_MED=-2.3,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- RCVD_IN_VALIDITY_RPBL_BLOCKED=0.819, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.903,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -80,106 +114,384 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============2822844749101318573=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-SGksCgpPbiBXZWQsIDIwMjYtMDMtMDQgYXQgMDk6NDQgKzAxMDAsIEpvaG4gUGF1bCBBZHJpYW4g
-R2xhdWJpdHogd3JvdGU6Cj4gT24gVHVlLCAyMDI2LTAzLTAzIGF0IDIwOjQ1ICswNTMwLCBTdWRo
-YWthciBLdXBwdXNhbXkgd3JvdGU6Cj4gPiBDb25maWd1cmluZyB0aGUgYnVpbGQgd2l0aCAtLXdp
-dGgtcGxhdGZvcm09ZW11IGZhaWxzIG9uIDMyLWJpdCBQb3dlclBDIHdpdGg6Cj4gPiAKPiA+IC91
-c3IvYmluL2xkOiBhcHBlbmRlZHNpZy5tb2R1bGU6IGluIGZ1bmN0aW9uIGBncnViX21vZF9pbml0
-JzoKPiA+IC9ob21lL2dsYXViaXR6L2dydWIvZ3J1Yi1jb3JlL2NvbW1hbmRzL2FwcGVuZGVkc2ln
-L2FwcGVuZGVkc2lnLmM6MTYxNTooLnRleHQrMHgyYWI0KTogdW5kZWZpbmVkIHJlZmVyZW5jZSB0
-byBgZ3J1Yl9wa3NfZ2V0X2tleXN0b3JlJwo+ID4gL3Vzci9iaW4vbGQ6IGFwcGVuZGVkc2lnLm1v
-ZHVsZTogaW4gZnVuY3Rpb24gYGNyZWF0ZV9kYnNfZnJvbV9wa3MnOgo+ID4gL2hvbWUvZ2xhdWJp
-dHovZ3J1Yi9ncnViLWNvcmUvY29tbWFuZHMvYXBwZW5kZWRzaWcvYXBwZW5kZWRzaWcuYzoxNDAw
-OigudGV4dCsweDJjM2MpOiB1bmRlZmluZWQgcmVmZXJlbmNlIHRvIGBncnViX3Brc19mcmVlX2Rh
-dGEnCj4gPiBjb2xsZWN0MjogZXJyb3I6IGxkIHJldHVybmVkIDEgZXhpdCBzdGF0dXMKPiA+IAo+
-ID4gRml4aW5nIHRoaXMgYnkgZXhjbHVkaW5nIHRoZSBQbGF0Zm9ybSBLZXlzdG9yZSAoUEtTKSBm
-b3IgZ3J1Yi1lbXUuCj4gPiAKPiA+IFJlcG9ydGVkLWJ5OiBKb2huIFBhdWwgQWRyaWFuIEdsYXVi
-aXR6IDxnbGF1Yml0ekBwaHlzaWsuZnUtYmVybGluLmRlPgo+ID4gU2lnbmVkLW9mZi1ieTogU3Vk
-aGFrYXIgS3VwcHVzYW15IDxzdWRoYWthckBsaW51eC5pYm0uY29tPgo+ID4gLS0tCj4gPiB2MTog
-aHR0cHM6Ly9saXN0cy5nbnUub3JnL2FyY2hpdmUvaHRtbC9ncnViLWRldmVsLzIwMjYtMDIvbXNn
-MDAwOTQuaHRtbAo+ID4gVGhhbmsgeW91LCBKb2huIFBhdWwgQWRyaWFuIEdsYXViaXR6IGFuZCBW
-bGFkaW1pciAncGhjb2RlcicgU2VyYmluZW5rbywKPiA+IGZvciB5b3VyIGZlZWRiYWNrIG9uIHYx
-Lgo+ID4gCj4gPiB2MjogQXZvaWRlZCB0aGUgaW5jbHVzaW9uIG9mIHRoZSBwb3dlcnBjL2llZWUx
-Mjc1L3BsYXRmb3JtX2tleXN0b3JlLmggYW5kCj4gPiAgICAgUEtTIHN1cHBvcnQgaW4gZW11Lgo+
-ID4gLS0tCj4gPiAgZ3J1Yi1jb3JlL2NvbW1hbmRzL2FwcGVuZGVkc2lnL2FwcGVuZGVkc2lnLmMg
-ICAgICB8IDEyICsrKysrKysrKysrKwo+ID4gIGluY2x1ZGUvZ3J1Yi9wb3dlcnBjL2llZWUxMjc1
-L3BsYXRmb3JtX2tleXN0b3JlLmggfCAxMyAtLS0tLS0tLS0tLS0tCj4gPiAgMiBmaWxlcyBjaGFu
-Z2VkLCAxMiBpbnNlcnRpb25zKCspLCAxMyBkZWxldGlvbnMoLSkKPiA+IAo+ID4gZGlmZiAtLWdp
-dCBhL2dydWItY29yZS9jb21tYW5kcy9hcHBlbmRlZHNpZy9hcHBlbmRlZHNpZy5jIGIvZ3J1Yi1j
-b3JlL2NvbW1hbmRzL2FwcGVuZGVkc2lnL2FwcGVuZGVkc2lnLmMKPiA+IGluZGV4IDVjNTNmNjM0
-Yy4uNjVlYzEzNGMwIDEwMDY0NAo+ID4gLS0tIGEvZ3J1Yi1jb3JlL2NvbW1hbmRzL2FwcGVuZGVk
-c2lnL2FwcGVuZGVkc2lnLmMKPiA+ICsrKyBiL2dydWItY29yZS9jb21tYW5kcy9hcHBlbmRlZHNp
-Zy9hcHBlbmRlZHNpZy5jCj4gPiBAQCAtMzMsNyArMzMsOSBAQAo+ID4gICNpbmNsdWRlIDxsaWJ0
-YXNuMS5oPgo+ID4gICNpbmNsdWRlIDxncnViL2Vudi5oPgo+ID4gICNpbmNsdWRlIDxncnViL2xv
-Y2tkb3duLmg+Cj4gPiArI2lmICFkZWZpbmVkKEdSVUJfTUFDSElORV9FTVUpCj4gPiAgI2luY2x1
-ZGUgPGdydWIvcG93ZXJwYy9pZWVlMTI3NS9wbGF0Zm9ybV9rZXlzdG9yZS5oPgo+ID4gKyNlbmRp
-Zgo+ID4gICNpbmNsdWRlIDxncnViL2VmaS9wa3MuaD4KPiA+ICAKPiA+ICAjaW5jbHVkZSAiYXBw
-ZW5kZWRzaWcuaCIKPiA+IEBAIC0xMjMsOCArMTI1LDEwIEBAIHN0YXRpYyBib29sIGNoZWNrX3Np
-Z3MgPSBmYWxzZTsKPiA+ICAgKi8KPiA+ICBzdGF0aWMgYm9vbCBhcHBlbmRfa2V5X21nbXQgPSBm
-YWxzZTsKPiA+ICAKPiA+ICsjaWYgIWRlZmluZWQoR1JVQl9NQUNISU5FX0VNVSkKPiA+ICAvKiBQ
-bGF0Zm9ybSBLZXlTdG9yZSBkYiBhbmQgZGJ4LiAqLwo+ID4gIHN0YXRpYyBncnViX3Brc190ICpw
-a3Nfa2V5c3RvcmU7Cj4gPiArI2VuZGlmCj4gPiAgCj4gPiAgLyogQXBwZW5kZWQgc2lnbmF0dXJl
-IHNpemUuICovCj4gPiAgc3RhdGljIGdydWJfc2l6ZV90IGFwcGVuZF9zaWdfbGVuID0gMDsKPiA+
-IEBAIC0zNDQsNiArMzQ4LDcgQEAgYWRkX2hhc2ggKGdydWJfdWludDhfdCAqY29uc3QgZGF0YSwg
-Y29uc3QgZ3J1Yl9zaXplX3QgZGF0YV9zaXplLCBzYl9kYXRhYmFzZV90ICoKPiA+ICAgIHJldHVy
-biBHUlVCX0VSUl9OT05FOwo+ID4gIH0KPiA+ICAKPiA+ICsjaWYgIWRlZmluZWQoR1JVQl9NQUNI
-SU5FX0VNVSkKPiA+ICBzdGF0aWMgYm9vbAo+ID4gIGlzX2hhc2ggKGNvbnN0IGdydWJfcGFja2Vk
-X2d1aWRfdCAqZ3VpZCkKPiA+ICB7Cj4gPiBAQCAtMzcwLDYgKzM3NSw3IEBAIGlzX3g1MDkgKGNv
-bnN0IGdydWJfcGFja2VkX2d1aWRfdCAqZ3VpZCkKPiA+ICAKPiA+ICAgIHJldHVybiBmYWxzZTsK
-PiA+ICB9Cj4gPiArI2VuZGlmCj4gPiAgCj4gPiAgc3RhdGljIGJvb2wKPiA+ICBpc19jZXJ0X21h
-dGNoIChjb25zdCBncnViX3g1MDlfY2VydF90ICpjZXJ0MSwgY29uc3QgZ3J1Yl94NTA5X2NlcnRf
-dCAqY2VydDIpCj4gPiBAQCAtMTI2OSw2ICsxMjc1LDcgQEAgZ3J1Yl9jbWRfYWRkX2RieF9oYXNo
-IChncnViX2V4dGNtZF9jb250ZXh0X3QgY3R4dCwgaW50IGFyZ2MgX19hdHRyaWJ1dGVfXyAoKHVu
-dXMKPiA+ICAgIHJldHVybiByYzsKPiA+ICB9Cj4gPiAgCj4gPiArI2lmICFkZWZpbmVkKEdSVUJf
-TUFDSElORV9FTVUpCj4gPiAgLyogQWRkIHRoZSBYLjUwOSBjZXJ0aWZpY2F0ZXMvYmluYXJ5IGhh
-c2ggdG8gdGhlIGRiIGxpc3QgZnJvbSBQS1MuICovCj4gPiAgc3RhdGljIGdydWJfZXJyX3QKPiA+
-ICBsb2FkX3BrczJkYiAodm9pZCkKPiA+IEBAIC0xMzMwLDYgKzEzMzcsNyBAQCBsb2FkX3BrczJk
-YnggKHZvaWQpCj4gPiAgCj4gPiAgICByZXR1cm4gR1JVQl9FUlJfTk9ORTsKPiA+ICB9Cj4gPiAr
-I2VuZGlmCj4gPiAgCj4gPiAgLyoKPiA+ICAgKiBFeHRyYWN0IHRoZSBYLjUwOSBjZXJ0aWZpY2F0
-ZXMgZnJvbSB0aGUgRUxGIE5vdGUgaGVhZGVyLCBwYXJzZSBpdCwgYW5kIGFkZAo+ID4gQEAgLTEz
-NzgsNiArMTM4Niw3IEBAIGxvYWRfZWxmMmRiICh2b2lkKQo+ID4gIHN0YXRpYyB2b2lkCj4gPiAg
-Y3JlYXRlX2Ric19mcm9tX3BrcyAodm9pZCkKPiA+ICB7Cj4gPiArI2lmICFkZWZpbmVkKEdSVUJf
-TUFDSElORV9FTVUpCj4gPiAgICBncnViX2Vycl90IGVycjsKPiA+ICAKPiA+ICAgIGVyciA9IGxv
-YWRfcGtzMmRieCAoKTsKPiA+IEBAIC0xNDAyLDYgKzE0MTEsNyBAQCBjcmVhdGVfZGJzX2Zyb21f
-cGtzICh2b2lkKQo+ID4gICAgICAgICAgICAgICAgICAidGhlIGRieCBsaXN0IG5vdyBoYXMgJXUg
-a2V5c1xuIiwKPiA+ICAgICAgICAgICAgICAgICAgZGIuaGFzaF9lbnRyaWVzICsgZGIuY2VydF9l
-bnRyaWVzLAo+ID4gICAgICAgICAgICAgICAgICBkYnguaGFzaF9lbnRyaWVzICsgZGJ4LmNlcnRf
-ZW50cmllcyk7Cj4gPiArI2VuZGlmCj4gPiAgfQo+ID4gIAo+ID4gIC8qIEZyZWUgZGIgbGlzdCBt
-ZW1vcnkgKi8KPiA+IEBAIC0xNjExLDEwICsxNjIxLDEyIEBAIEdSVUJfTU9EX0lOSVQgKGFwcGVu
-ZGVkc2lnKQo+ID4gICAgaWYgKGdydWJfaXNfbG9ja2Rvd24gKCkgPT0gR1JVQl9MT0NLRE9XTl9F
-TkFCTEVEKQo+ID4gICAgICBjaGVja19zaWdzID0gdHJ1ZTsKPiA+ICAKPiA+ICsjaWYgIWRlZmlu
-ZWQoR1JVQl9NQUNISU5FX0VNVSkKPiA+ICAgIC8qIElmIFBLUyBrZXlzdG9yZSBpcyBhdmFpbGFi
-bGUsIHVzZSBkeW5hbWljIGtleSBtYW5hZ2VtZW50LiAqLwo+ID4gICAgcGtzX2tleXN0b3JlID0g
-Z3J1Yl9wa3NfZ2V0X2tleXN0b3JlICgpOwo+ID4gICAgaWYgKHBrc19rZXlzdG9yZSAhPSBOVUxM
-KQo+ID4gICAgICBhcHBlbmRfa2V5X21nbXQgPSB0cnVlOwo+ID4gKyNlbmRpZgo+ID4gIAo+ID4g
-ICAgLyoKPiA+ICAgICAqIFRoaXMgaXMgYXBwZW5kZWQgc2lnbmF0dXJlIHZlcmlmaWNhdGlvbiBl
-bnZpcm9ubWVudCB2YXJpYWJsZS4gSXQgaXMKPiA+IGRpZmYgLS1naXQgYS9pbmNsdWRlL2dydWIv
-cG93ZXJwYy9pZWVlMTI3NS9wbGF0Zm9ybV9rZXlzdG9yZS5oIGIvaW5jbHVkZS9ncnViL3Bvd2Vy
-cGMvaWVlZTEyNzUvcGxhdGZvcm1fa2V5c3RvcmUuaAo+ID4gaW5kZXggOTMxYWRhMjI0Li5lZGIz
-NDJhYWUgMTAwNjQ0Cj4gPiAtLS0gYS9pbmNsdWRlL2dydWIvcG93ZXJwYy9pZWVlMTI3NS9wbGF0
-Zm9ybV9rZXlzdG9yZS5oCj4gPiArKysgYi9pbmNsdWRlL2dydWIvcG93ZXJwYy9pZWVlMTI3NS9w
-bGF0Zm9ybV9rZXlzdG9yZS5oCj4gPiBAQCAtOTYsNyArOTYsNiBAQCBzdHJ1Y3QgZ3J1Yl9wa3MK
-PiA+ICB9Owo+ID4gIHR5cGVkZWYgc3RydWN0IGdydWJfcGtzIGdydWJfcGtzX3Q7Cj4gPiAgCj4g
-PiAtI2lmIGRlZmluZWQoX19wb3dlcnBjX18pCj4gPiAgLyogSW5pdGlhbGl6YXRpb24gb2YgdGhl
-IFBsYXRmb3JtIEtleXN0b3JlLiAqLwo+ID4gIGV4dGVybiB2b2lkCj4gPiAgZ3J1Yl9wa3Nfa2V5
-c3RvcmVfaW5pdCAodm9pZCk7Cj4gPiBAQCAtMTA4LDE2ICsxMDcsNCBAQCBFWFBPUlRfRlVOQyAo
-Z3J1Yl9wa3NfZ2V0X2tleXN0b3JlKSAodm9pZCk7Cj4gPiAgLyogRnJlZSBhbGxvY2F0ZWQgbWVt
-b3J5LiAqLwo+ID4gIGV4dGVybiB2b2lkCj4gPiAgRVhQT1JUX0ZVTkMgKGdydWJfcGtzX2ZyZWVf
-ZGF0YSkgKHZvaWQpOwo+ID4gLSNlbHNlCj4gPiAtc3RhdGljIGlubGluZSBncnViX3Brc190ICoK
-PiA+IC1ncnViX3Brc19nZXRfa2V5c3RvcmUgKHZvaWQpCj4gPiAtewo+ID4gLSAgcmV0dXJuIE5V
-TEw7Cj4gPiAtfQo+ID4gLQo+ID4gLXN0YXRpYyBpbmxpbmUgdm9pZAo+ID4gLWdydWJfcGtzX2Zy
-ZWVfZGF0YSAodm9pZCkKPiA+IC17Cj4gPiAtfQo+ID4gLSNlbmRpZiAvKiBfX3Bvd2VycGNfXyAq
-Lwo+ID4gICNlbmRpZgo+IAo+IFRoaXMgZml4ZXMgdGhlIGlzc3VlIGZvciBtZS4KPiAKPiBUZXN0
-ZWQtYnk6IEpvaG4gUGF1bCBBZHJpYW4gR2xhdWJpdHogPGdsYXViaXR6QHBoeXNpay5mdS1iZXJs
-aW4uZGU+CgpBbnkgY2hhbmNlIHdlIGNhbiBtb3ZlIGZvcndhcmQgd2l0aCB0aGlzIGZpeCBvciBh
-biBhbHRlcm5hdGl2ZSBvbmU/CgpUaGFua3MsCkFkcmlhbgoKLS0gCiAuJydgLiAgSm9obiBQYXVs
-IEFkcmlhbiBHbGF1Yml0ego6IDonIDogIERlYmlhbiBEZXZlbG9wZXIKYC4gYCcgICBQaHlzaWNp
-c3QKICBgLSAgICBHUEc6IDYyRkYgOEE3NSA4NEUwIDI5NTYgOTU0NiAgMDAwNiA3NDI2IDNCMzcg
-RjVCNSBGOTEzCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-XwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0
-cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============2822844749101318573==
+Content-Type: multipart/alternative; boundary="000000000000efc810064cd9f268"
+
+--000000000000efc810064cd9f268
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+For Buildroot it looks like they have a DEVELOPERS file in the root of the
+repo (
+https://github.com/buildroot/buildroot/blob/master/DEVELOPERS
+) and the following is associated with GRUB
+thomas.petazzoni@bootlin.com
+
+Yocto appears to have GRUB in the open embedded-core layer per:
+https://layers.openembedded.org/layerindex/branch/master/layer/openembedded=
+-core/
+The maintainer is listed as
+richard.purdie@linuxfoundation.org
+
+For distros it appears Redhat is covered.
+Debian might be
+mate.kukri@canonical.com
+ Per
+https://salsa.debian.org/grub-team/grub/-/commits/master?ref_type=3DHEADS
+
+I saw something from Gentoo on this topic earlier so they seem covered
+
+For Suse I found maybe
+mchang@suse.com from
+https://build.opensuse.org/projects/openSUSE:Factory/packages/grub2/files/0=
+001-00_header-Omit-loading-efi_uga-on-non-x86-EFI-platfo.patch?expand=3D1
+
+
+For Arch I found  eworm@archlinux.org
+ Per
+https://archlinux.org/packages/core/x86_64/grub/
+
+There are more variants I know but those are the biggest ones I could think
+of, but feel free to double check me.
+
+Thanks
+Andrew
+
+On Thu, Mar 12, 2026 at 2:00=E2=80=AFPM Leo Sandoval <lsandova@redhat.com> =
+wrote:
+
+>
+>
+> On Thu, Mar 12, 2026 at 11:21=E2=80=AFAM Andrew Hamilton <adhamilt@gmail.=
+com>
+> wrote:
+>
+>> Will this info be updated on the
+>> https://www.gnu.org/software/grub/
+>>  site?
+>>
+>
+> Yes, that is the plan. In fact, not just the above but also these
+>
+>
+> - ML https://www.gnu.org/software/grub/grub-mailinglist.html
+> - Bugs https://savannah.gnu.org/bugs/?group=3Dgrub/
+> - lore https://lore.kernel.org/grub-devel/
+>
+> These may take some time but volunteers are welcome to speed up the
+> process.
+>
+>
+>> Do you think this patch post will get the attention from all the key
+>> users of Grub (like distribution maintainers, Buildroot, Yocto, etc.) to
+>> start planning to update their build tools to point to a new place?
+>>
+>
+> I do not think so.
+>
+> What do you think is the best way to reach the outside distro/buildroot/Y=
+P
+> community?
+>
+> BTW, We will send an email soon with migration details as mentioned in th=
+e
+> commit description.
+>
+>
+>>
+>> Will some pointer be left in place from the current Git and mailing list
+>> to the new location, and archive of the current list for future referenc=
+e?
+>>
+>
+> Good points, I'm not sure of the best path but at least you pointed out
+> what is needed. Let me talk to the team about it.
+>
+>
+>>
+>> Thanks,
+>> Andrew
+>>
+>> On Thu, Mar 12, 2026 at 12:31=E2=80=AFPM Leo Sandoval via Grub-devel <
+>> grub-devel@gnu.org> wrote:
+>>
+>>> We are announcing the new place where the GRUB repository [1] will be
+>>> hosted
+>>> and its corresponding mailing list [2]. The repository at freedesktop
+>>> [1] would
+>>> become soon the upstream repository, so new contributions will need to
+>>> be done through merge-requests.
+>>>
+>>> The decision to migrate to a more modern repository system (freedesktop
+>>> is
+>>> indeed a gitlab instance) is clear and based on several proposed
+>>> options, freedesktop turned out to be the best option. More
+>>> information about this migration is comming soon.
+>>>
+>>> [1] https://gitlab.freedesktop.org/gnu-grub/grub/
+>>> [2]
+>>> https://lists.freedesktop.org/postorius/lists/grub-devel.lists.freedesk=
+top.org/
+>>>
+>>> Signed-off-by: Marta Lewandowska <mlewando@redhat.com>
+>>> Signed-off-by: Leo Sandoval <lsandova@redhat.com>
+>>> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+>>> ---
+>>>  MAINTAINERS | 10 ++++------
+>>>  1 file changed, 4 insertions(+), 6 deletions(-)
+>>>
+>>> diff --git a/MAINTAINERS b/MAINTAINERS
+>>> index eeef70f42f..2d7dcc2073 100644
+>>> --- a/MAINTAINERS
+>>> +++ b/MAINTAINERS
+>>> @@ -14,10 +14,9 @@ file to get more information how to properly report
+>>> this kind of bugs to
+>>>  the maintainers.
+>>>
+>>>  The GRUB development happens on the grub-devel mailing list [1]. The
+>>> latest
+>>> -GRUB source code is available at Savannah git repository [2].
+>>> -
+>>> -Users can ask for help on the help-grub mailing list [3].
+>>> +GRUB source code is available at freedesktop git repository [2].
+>>>
+>>> +Users can also ask for help on the same grub-devel mailing list [1].
+>>>
+>>>  List of past GRUB maintainers and people who strongly contributed to
+>>> the project
+>>>
+>>>  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D
+>>> @@ -32,6 +31,5 @@ strongly contributed to the project:
+>>>    - Yoshinori K. Okuji.
+>>>
+>>>
+>>> -[1] https://lists.gnu.org/mailman/listinfo/grub-devel
+>>> -[2]
+>>> https://git.savannah.gnu.org/gitweb/?p=3Dgrub.git&view=3Dview+git+repos=
+itory
+>>> -[3]
+>>> <https://git.savannah.gnu.org/gitweb/?p=3Dgrub.git&view=3Dview+git+repo=
+sitory-[3]>
+>>> https://lists.gnu.org/mailman/listinfo/help-grub
+>>> +[1]
+>>> https://lists.freedesktop.org/postorius/lists/grub-devel.lists.freedesk=
+top.org/
+>>> +[2] https://gitlab.freedesktop.org/gnu-grub/grub/
+>>> --
+>>> 2.52.0
+>>>
+>>>
+>>> _______________________________________________
+>>> Grub-devel mailing list
+>>> Grub-devel@gnu.org
+>>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>>
+>>
+
+--000000000000efc810064cd9f268
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><div><div dir=3D"auto">For Buildroot it looks like they have a DEVELOP=
+ERS file in the root of the repo ( <div style=3D"font-size:inherit"><a href=
+=3D"https://github.com/buildroot/buildroot/blob/master/DEVELOPERS" style=3D=
+"font-size:inherit" target=3D"_blank">https://github.com/buildroot/buildroo=
+t/blob/master/DEVELOPERS</a></div>) and the following is associated with GR=
+UB<br></div><div dir=3D"auto"><div style=3D"font-size:inherit"><a href=3D"m=
+ailto:thomas.petazzoni@bootlin.com" target=3D"_blank">thomas.petazzoni@boot=
+lin.com</a></div><br></div></div><div><div dir=3D"auto">Yocto appears to ha=
+ve GRUB in the open embedded-core layer per:=C2=A0<div style=3D"font-size:i=
+nherit"><a href=3D"https://layers.openembedded.org/layerindex/branch/master=
+/layer/openembedded-core/" style=3D"font-size:inherit" target=3D"_blank">ht=
+tps://layers.openembedded.org/layerindex/branch/master/layer/openembedded-c=
+ore/</a></div><div style=3D"font-size:inherit" dir=3D"auto">The maintainer =
+is listed as=C2=A0<div style=3D"font-size:inherit" dir=3D"auto"><a href=3D"=
+mailto:richard.purdie@linuxfoundation.org" style=3D"font-size:inherit" targ=
+et=3D"_blank">richard.purdie@linuxfoundation.org</a></div></div></div><div =
+dir=3D"auto"><br></div><div dir=3D"auto">For distros it appears Redhat is c=
+overed.=C2=A0<br></div><div dir=3D"auto">Debian might be <div style=3D"font=
+-size:inherit" dir=3D"auto"><a href=3D"mailto:mate.kukri@canonical.com" sty=
+le=3D"font-size:inherit" target=3D"_blank">mate.kukri@canonical.com</a></di=
+v>=C2=A0Per=C2=A0<div style=3D"font-size:inherit"><a href=3D"https://salsa.=
+debian.org/grub-team/grub/-/commits/master?ref_type=3DHEADS" style=3D"font-=
+size:inherit" target=3D"_blank">https://salsa.debian.org/grub-team/grub/-/c=
+ommits/master?ref_type=3DHEADS</a></div><br></div><div dir=3D"auto">I saw s=
+omething from Gentoo on this topic earlier so they seem covered</div></div>=
+</div><div><div><div dir=3D"auto"><br></div><div dir=3D"auto">For Suse I fo=
+und maybe=C2=A0<div style=3D"font-size:inherit" dir=3D"auto"><a href=3D"mai=
+lto:mchang@suse.com">mchang@suse.com</a> from=C2=A0<div style=3D"font-size:=
+inherit"><a href=3D"https://build.opensuse.org/projects/openSUSE:Factory/pa=
+ckages/grub2/files/0001-00_header-Omit-loading-efi_uga-on-non-x86-EFI-platf=
+o.patch?expand=3D1" style=3D"font-size:inherit">https://build.opensuse.org/=
+projects/openSUSE:Factory/packages/grub2/files/0001-00_header-Omit-loading-=
+efi_uga-on-non-x86-EFI-platfo.patch?expand=3D1</a></div><div style=3D"font-=
+size:inherit" dir=3D"auto"><br></div><div style=3D"font-size:inherit" dir=
+=3D"auto"><br></div></div>For Arch I found =C2=A0<span style=3D"font-size:i=
+nherit"><a href=3D"mailto:eworm@archlinux.org">eworm@archlinux.org</a></spa=
+n><br><span style=3D"font-size:inherit">=C2=A0Per=C2=A0</span><div style=3D=
+"font-size:inherit"><a href=3D"https://archlinux.org/packages/core/x86_64/g=
+rub/" style=3D"font-size:inherit">https://archlinux.org/packages/core/x86_6=
+4/grub/</a></div></div><div dir=3D"auto"><br></div><div dir=3D"auto">There =
+are more variants I know but those are the biggest ones I could think of, b=
+ut feel free to double check me.<br></div><div dir=3D"auto"><br></div><div =
+dir=3D"auto">Thanks<br></div><div dir=3D"auto">Andrew</div><div><br><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">On Thu, Mar 12, 2=
+026 at 2:00=E2=80=AFPM Leo Sandoval &lt;<a href=3D"mailto:lsandova@redhat.c=
+om" target=3D"_blank">lsandova@redhat.com</a>&gt; wrote:<br></div><blockquo=
+te class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left-widt=
+h:1px;border-left-style:solid;padding-left:1ex;border-left-color:rgb(204,20=
+4,204)"><div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail=
+_quote"><div dir=3D"ltr" class=3D"gmail_attr">On Thu, Mar 12, 2026 at 11:21=
+=E2=80=AFAM Andrew Hamilton &lt;<a href=3D"mailto:adhamilt@gmail.com" targe=
+t=3D"_blank">adhamilt@gmail.com</a>&gt; wrote:<br></div><blockquote class=
+=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left-width:1px;bo=
+rder-left-style:solid;padding-left:1ex;border-left-color:rgb(204,204,204)">=
+<div dir=3D"auto">Will this info be updated on the=C2=A0<div style=3D"font-=
+size:inherit"><a href=3D"https://www.gnu.org/software/grub/" style=3D"font-=
+size:inherit" target=3D"_blank">https://www.gnu.org/software/grub/</a></div=
+>=C2=A0site?</div></blockquote><div><br></div><div>Yes, that is the plan. I=
+n fact, not just the above but also these</div><div><br></div><div><br>- ML=
+ <a href=3D"https://www.gnu.org/software/grub/grub-mailinglist.html" target=
+=3D"_blank">https://www.gnu.org/software/grub/grub-mailinglist.html</a><br>=
+- Bugs <a href=3D"https://savannah.gnu.org/bugs/?group=3Dgrub/" target=3D"_=
+blank">https://savannah.gnu.org/bugs/?group=3Dgrub/</a><br>- lore <a href=
+=3D"https://lore.kernel.org/grub-devel/" target=3D"_blank">https://lore.ker=
+nel.org/grub-devel/</a><br></div><div><br></div><div>These may take some ti=
+me but volunteers are welcome to speed up the process.</div><div><br></div>=
+<blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-=
+left-width:1px;border-left-style:solid;padding-left:1ex;border-left-color:r=
+gb(204,204,204)"><div dir=3D"auto"><br></div><div dir=3D"auto">Do you think=
+ this patch post will get the attention from all the key users of Grub (lik=
+e distribution maintainers, Buildroot, Yocto, etc.) to start planning to up=
+date their build tools to point to a new place?</div></blockquote><div><br>=
+</div><div>I do not think so.=C2=A0</div><div><br></div><div>What do=C2=A0y=
+ou think is the best way to reach the outside distro/buildroot/YP community=
+?</div><div><br></div><div>BTW, We will send an email soon with migration d=
+etails as mentioned in the commit description.</div><div>=C2=A0</div><block=
+quote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left-w=
+idth:1px;border-left-style:solid;padding-left:1ex;border-left-color:rgb(204=
+,204,204)"><div dir=3D"auto"><br></div><div dir=3D"auto">Will some pointer =
+be left in place from the current Git and mailing list to the new location,=
+ and archive of the current list for future reference?</div></blockquote><d=
+iv><br></div><div>Good points, I&#39;m not sure of the best path but at lea=
+st you pointed out what is needed. Let me talk to the team about it.</div><=
+/div></div><div dir=3D"ltr"><div class=3D"gmail_quote"><div>=C2=A0</div><bl=
+ockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-lef=
+t-width:1px;border-left-style:solid;padding-left:1ex;border-left-color:rgb(=
+204,204,204)"><div dir=3D"auto"><br></div><div dir=3D"auto">Thanks,</div><d=
+iv dir=3D"auto">Andrew</div><div><br><div class=3D"gmail_quote"><div dir=3D=
+"ltr" class=3D"gmail_attr">On Thu, Mar 12, 2026 at 12:31=E2=80=AFPM Leo San=
+doval via Grub-devel &lt;<a href=3D"mailto:grub-devel@gnu.org" target=3D"_b=
+lank">grub-devel@gnu.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail=
+_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left-width:1px;border-left=
+-style:solid;padding-left:1ex;border-left-color:rgb(204,204,204)">We are an=
+nouncing the new place where the GRUB repository [1] will be hosted<br>
+and its corresponding mailing list [2]. The repository at freedesktop [1] w=
+ould<br>
+become soon the upstream repository, so new contributions will need to<br>
+be done through merge-requests.<br>
+<br>
+The decision to migrate to a more modern repository system (freedesktop is<=
+br>
+indeed a gitlab instance) is clear and based on several proposed<br>
+options, freedesktop turned out to be the best option. More<br>
+information about this migration is comming soon.<br>
+<br>
+[1] <a href=3D"https://gitlab.freedesktop.org/gnu-grub/grub/" rel=3D"norefe=
+rrer" target=3D"_blank">https://gitlab.freedesktop.org/gnu-grub/grub/</a><b=
+r>
+[2] <a href=3D"https://lists.freedesktop.org/postorius/lists/grub-devel.lis=
+ts.freedesktop.org/" rel=3D"noreferrer" target=3D"_blank">https://lists.fre=
+edesktop.org/postorius/lists/grub-devel.lists.freedesktop.org/</a><br>
+<br>
+Signed-off-by: Marta Lewandowska &lt;<a href=3D"mailto:mlewando@redhat.com"=
+ target=3D"_blank">mlewando@redhat.com</a>&gt;<br>
+Signed-off-by: Leo Sandoval &lt;<a href=3D"mailto:lsandova@redhat.com" targ=
+et=3D"_blank">lsandova@redhat.com</a>&gt;<br>
+Signed-off-by: Daniel Kiper &lt;<a href=3D"mailto:daniel.kiper@oracle.com" =
+target=3D"_blank">daniel.kiper@oracle.com</a>&gt;<br>
+---<br>
+=C2=A0MAINTAINERS | 10 ++++------<br>
+=C2=A01 file changed, 4 insertions(+), 6 deletions(-)<br>
+<br>
+diff --git a/MAINTAINERS b/MAINTAINERS<br>
+index eeef70f42f..2d7dcc2073 100644<br>
+--- a/MAINTAINERS<br>
++++ b/MAINTAINERS<br>
+@@ -14,10 +14,9 @@ file to get more information how to properly report this=
+ kind of bugs to<br>
+=C2=A0the maintainers.<br>
+<br>
+=C2=A0The GRUB development happens on the grub-devel mailing list [1]. The =
+latest<br>
+-GRUB source code is available at Savannah git repository [2].<br>
+-<br>
+-Users can ask for help on the help-grub mailing list [3].<br>
++GRUB source code is available at freedesktop git repository [2].<br>
+<br>
++Users can also ask for help on the same grub-devel mailing list [1].<br>
+<br>
+=C2=A0List of past GRUB maintainers and people who strongly contributed to =
+the project<br>
+=C2=A0=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D<br>
+@@ -32,6 +31,5 @@ strongly contributed to the project:<br>
+=C2=A0 =C2=A0- Yoshinori K. Okuji.<br>
+<br>
+<br>
+-[1] <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"n=
+oreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-de=
+vel</a><br>
+-[2] <a href=3D"https://git.savannah.gnu.org/gitweb/?p=3Dgrub.git&amp;view=
+=3Dview+git+repository-[3]" rel=3D"noreferrer" target=3D"_blank">https://gi=
+t.savannah.gnu.org/gitweb/?p=3Dgrub.git&amp;view=3Dview+git+repository<br>
+-[3]</a> <a href=3D"https://lists.gnu.org/mailman/listinfo/help-grub" rel=
+=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/he=
+lp-grub</a><br>
++[1] <a href=3D"https://lists.freedesktop.org/postorius/lists/grub-devel.li=
+sts.freedesktop.org/" rel=3D"noreferrer" target=3D"_blank">https://lists.fr=
+eedesktop.org/postorius/lists/grub-devel.lists.freedesktop.org/</a><br>
++[2] <a href=3D"https://gitlab.freedesktop.org/gnu-grub/grub/" rel=3D"noref=
+errer" target=3D"_blank">https://gitlab.freedesktop.org/gnu-grub/grub/</a><=
+br>
+-- <br>
+2.52.0<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div></div>
+</blockquote></div></div>
+</blockquote></div></div>
+</div>
+</div>
+
+--000000000000efc810064cd9f268--
+
+
+--===============2822844749101318573==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============2822844749101318573==--
+
