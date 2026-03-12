@@ -4,91 +4,69 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 2CD7A106ACDD
-	for <grub-devel@archiver.kernel.org>; Thu, 12 Mar 2026 19:12:58 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id EEFBB106ACD6
+	for <grub-devel@archiver.kernel.org>; Thu, 12 Mar 2026 19:15:52 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1w0lSV-0005CI-Nj; Thu, 12 Mar 2026 15:12:35 -0400
+	id 1w0lVI-0005yz-45; Thu, 12 Mar 2026 15:15:28 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1w0lST-0005BF-Gx
- for grub-devel@gnu.org; Thu, 12 Mar 2026 15:12:33 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1w0lVE-0005xt-Eq
+ for grub-devel@gnu.org; Thu, 12 Mar 2026 15:15:24 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1w0lSR-00011z-Fs
- for grub-devel@gnu.org; Thu, 12 Mar 2026 15:12:33 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1773342749;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=Fx/+3S49YHJcMSBeRV9oV1qRm28xj+Q4LN0yMfjcyiI=;
- b=VfWVFn9QnX0cS/Xqy0qB6NxmY6yMvV3rTSR9PzgnndlJNBctsUCJJFhh6hhvR2b2tliBCz
- 8QSSFoihamIuTQzX8D2udr4NeeT9pSyQ9xTWOn3E5vpql6hn+6FJE/4WsDdD2o7AqGsln+
- kSLYfOZfR9cuIVqLPDnE0dBpBpoVu/M=
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
- [209.85.219.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-631-MVVs6HfxNlaiPuorDeZCgA-1; Thu, 12 Mar 2026 15:12:28 -0400
-X-MC-Unique: MVVs6HfxNlaiPuorDeZCgA-1
-X-Mimecast-MFC-AGG-ID: MVVs6HfxNlaiPuorDeZCgA_1773342747
-Received: by mail-qv1-f69.google.com with SMTP id
- 6a1803df08f44-899e76aa555so114395286d6.2
- for <grub-devel@gnu.org>; Thu, 12 Mar 2026 12:12:27 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20230601; t=1773342747; x=1773947547;
- h=to:subject:message-id:date:from:in-reply-to:references:mime-version
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=Fx/+3S49YHJcMSBeRV9oV1qRm28xj+Q4LN0yMfjcyiI=;
- b=MCouk3oEjdP6DZqwXO85vOMyMnMU56ifBch+P+nRF/mDtPYxKNVz+CzMhKIayUMJBP
- VT3pizfL2genPBBFNVeSq4tTwyrBAgfbfoYjPCAXUi2xt55thmtUwgqbmG48EM6CKBhH
- W/YotGrP+v1QHdDHcF9Kp7NKb+9V0fw8aDxuDdhHtxv/yJ0Uc0Av4OLLsDq/uBcPyiUR
- cBTrjlU0V5a33e/PocUPXnFeOAUL5i7gDpy0sucwYzmekkgQgCONxR1iT+BAhfNBP/jr
- bpL7Q6LUjEfKFnRtA8Wna91kiJfuN5EFMJYzRiLx1lmlRvcbf0sCymo9GYQTV3RZqYVT
- BWQQ==
-X-Gm-Message-State: AOJu0YxMmj1u0s/k8RF+gyImfL7daWQED9RnYqBKpOEuZLfD4TvJj8Dw
- rY7caX+h+pXE2Wke96f1eKu4C09JpyPQcloW28udeEHTpZW8wR6AF0WdY6yAx3BvomC1gn/wiY/
- MORCgjJsrppHiDxy86tA+RhHa125Oo2w3hXLa5TZRC3YDlV7A9IOf0BdD1KLztd4PMJFcUA/NLz
- wC4NxEiiABVzFCAu9QsW/EXWRL6+HggBaVNTjl3Q==
-X-Gm-Gg: ATEYQzy6ffkablEnsybLVoHhVBkprFTj+ID4w+oWwfibqQX5C/TEUeq0WoAwk+kxJGi
- 576Naa304VsQl3V+CK8tKrICQVx4qw0tZ7n2k3BM7cRxvtUj6MGhLOuiQNFy22P0Cync3LfAcYi
- VdaT0hgZjBpdoBvVPH0kvc/MYVT7uhP3SIx3zWan0rQ/Kib0r7Saah5evKFxahlwT2CpB4RMwf9
- 1GtjA==
-X-Received: by 2002:a05:6214:cce:b0:89a:13a5:779c with SMTP id
- 6a1803df08f44-89a81d30e96mr15212686d6.21.1773342747209; 
- Thu, 12 Mar 2026 12:12:27 -0700 (PDT)
-X-Received: by 2002:a05:6214:cce:b0:89a:13a5:779c with SMTP id
- 6a1803df08f44-89a81d30e96mr15212136d6.21.1773342746559; Thu, 12 Mar 2026
- 12:12:26 -0700 (PDT)
-MIME-Version: 1.0
-References: <20260312163042.2189685-1-lsandova@redhat.com>
- <20260312163042.2189685-2-lsandova@redhat.com>
- <CAJ0EP41zRm45RD4Qa_NrEw98iWKrgYL4xZ4XjB_ksFHL4-Bpmw@mail.gmail.com>
-In-Reply-To: <CAJ0EP41zRm45RD4Qa_NrEw98iWKrgYL4xZ4XjB_ksFHL4-Bpmw@mail.gmail.com>
-Date: Thu, 12 Mar 2026 13:12:15 -0600
-X-Gm-Features: AaiRm53xU6poLITV94rgv5oMnxOutzVWOXKL-a78YfdKxdXB10F7ePoJrJgBt0w
-Message-ID: <CACF7NTjuutjC_rtwRLvbP0PO8m+podTuZ1_UxUevdbOwXXWvYQ@mail.gmail.com>
-Subject: Re: [PATCH 2/2] MAINTAINERS: update new GRUB git repository and
- mailing list
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1w0lV9-0001kZ-5z
+ for grub-devel@gnu.org; Thu, 12 Mar 2026 15:15:23 -0400
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=fu-berlin.de; s=fub01; h=MIME-Version:Content-Transfer-Encoding:
+ Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:From:
+ Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Content-ID:Content-Description:In-Reply-To:
+ References; bh=6ZtDfz2wflp1APT4p5BJNSGL22Cbca0Z9qB4/8UzqzE=; t=1773342919;
+ x=1773947719; b=nwFy3t61wMBP3QALkRYcig33nGw+jVidBo/rn8yTJAYoMQyZay2Egaj82jB04
+ gFXI86dQgSp0jCOmtLEvMacmeQtLjVAAVgc95qCuYy4xeabBWpJKggQT5H9FAUi/2VyDIvxohwOXP
+ Hy2Soc+FmlcZy/+L+QsOhrt257oy2evT9GDRzoY8QMRN9uFf5gRKEmMfhYBgzF1LD/wrp+xRfhYTn
+ ZRsNfJZWSSriweZjNsAzLqfcHnFcRAgCMYeS9TASm55CehImnv2EH3HPNDBYsC3zSyjoyvfO92+5u
+ kU4o2Lqw2RUNv5IIKnhD5+DlKAndHOB4JtwFOT9j+EL0mvyJLw==;
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.99) with esmtps (TLS1.3)
+ tls TLS_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1w0lV2-000000040op-2Cww; Thu, 12 Mar 2026 20:15:12 +0100
+Received: from p5dc55f29.dip0.t-ipconnect.de ([93.197.95.41]
+ helo=[192.168.178.61]) by inpost2.zedat.fu-berlin.de (Exim 4.99)
+ with esmtpsa (TLS1.3) tls TLS_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1w0lV2-00000002Y41-1CQk; Thu, 12 Mar 2026 20:15:12 +0100
+Message-ID: <ba439178cce77e958bc2179612d4ef194d7c203a.camel@physik.fu-berlin.de>
+Subject: Re: [PATCH v2] appendedsig: Exclude PKS support for grub-emu
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: DV5Khi4c9Nri1I4SDpBsfHBrPvOeu8ad_u7rYGs-u5s_1773342747
-X-Mimecast-Originator: redhat.com
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=lsandova@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -3
-X-Spam_score: -0.4
-X-Spam_bar: /
-X-Spam_report: (-0.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001,
- RCVD_IN_MSPIKE_WL=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.819,
- RCVD_IN_VALIDITY_SAFE_BLOCKED=0.903, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Cc: daniel.kiper@oracle.com, sridharm@linux.ibm.com, ssrish@linux.ibm.com, 
+ mlewando@redhat.com, phcoder@gmail.com, Sudhakar Kuppusamy
+ <sudhakar@linux.ibm.com>, 	stefanb@linux.ibm.com
+Date: Thu, 12 Mar 2026 20:15:11 +0100
+In-Reply-To: <b6a44c91f4fd2e3a618f7d2f38b7c78ed30111de.camel@physik.fu-berlin.de>
+References: <20260303151515.98524-1-sudhakar@linux.ibm.com>
+ <b6a44c91f4fd2e3a618f7d2f38b7c78ed30111de.camel@physik.fu-berlin.de>
+User-Agent: Evolution 3.58.3 
+MIME-Version: 1.0
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 93.197.95.41
+X-ZEDAT-Hint: PO
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-Spam_score_int: -25
+X-Spam_score: -2.6
+X-Spam_bar: --
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_MED=-2.3,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_VALIDITY_RPBL_BLOCKED=0.819, RCVD_IN_VALIDITY_SAFE_BLOCKED=0.903,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -101,129 +79,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Leo Sandoval via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Leo Sandoval <lsandova@redhat.com>
-Content-Type: multipart/mixed; boundary="===============8401632381725844556=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============8401632381725844556==
-Content-Type: multipart/alternative; boundary="00000000000079573c064cd88851"
-
---00000000000079573c064cd88851
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Thu, Mar 12, 2026 at 12:21=E2=80=AFPM Mike Gilbert <floppym@gentoo.org> =
-wrote:
-
-> On Thu, Mar 12, 2026 at 12:30=E2=80=AFPM Leo Sandoval via Grub-devel
-> <grub-devel@gnu.org> wrote:
-> >
-> > We are announcing the new place where the GRUB repository [1] will be
-> hosted
-> > and its corresponding mailing list [2]. The repository at freedesktop
-> [1] would
-> > become soon the upstream repository, so new contributions will need to
-> > be done through merge-requests.
-> >
-> > The decision to migrate to a more modern repository system (freedesktop
-> is
-> > indeed a gitlab instance) is clear and based on several proposed
-> > options, freedesktop turned out to be the best option. More
-> > information about this migration is comming soon.
->
-> This is certainly a welcome change!
->
-
-> However, I am curious who was involved in the decision and where it
-> was discussed?
->
-
-Daniel formed a keybase channel where we discussed the transition and at
-some point we focused on a more modern tracker and CI for the project. The
-discussion took place mostly this year, but I have been involved in the CI
-aspect since  last year (working closely with Glenn W.). The people who
-discussed the options include Canonical & RHEL GRUB maintainers, Daniel,
-Vladimir and Glenn Washburn. I am sure I'm missing a few others, but I've
-covered most.
-
-
-
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---00000000000079573c064cd88851
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
-mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Thu, Mar 12,=
- 2026 at 12:21=E2=80=AFPM Mike Gilbert &lt;<a href=3D"mailto:floppym@gentoo=
-.org">floppym@gentoo.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail=
-_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204=
-,204);padding-left:1ex">On Thu, Mar 12, 2026 at 12:30=E2=80=AFPM Leo Sandov=
-al via Grub-devel<br>
-&lt;<a href=3D"mailto:grub-devel@gnu.org" target=3D"_blank">grub-devel@gnu.=
-org</a>&gt; wrote:<br>
-&gt;<br>
-&gt; We are announcing the new place where the GRUB repository [1] will be =
-hosted<br>
-&gt; and its corresponding mailing list [2]. The repository at freedesktop =
-[1] would<br>
-&gt; become soon the upstream repository, so new contributions will need to=
-<br>
-&gt; be done through merge-requests.<br>
-&gt;<br>
-&gt; The decision to migrate to a more modern repository system (freedeskto=
-p is<br>
-&gt; indeed a gitlab instance) is clear and based on several proposed<br>
-&gt; options, freedesktop turned out to be the best option. More<br>
-&gt; information about this migration is comming soon.<br>
-<br>
-This is certainly a welcome change!<br></blockquote><blockquote class=3D"gm=
-ail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,=
-204,204);padding-left:1ex"><br>
-However, I am curious who was involved in the decision and where it<br>
-was discussed?<br></blockquote><div><br></div><div>Daniel formed a keybase =
-channel where we discussed the transition and at some point we focused on a=
- more modern tracker and CI for the project. The discussion took place most=
-ly this year, but I have been involved in the CI aspect since=C2=A0 last ye=
-ar (working closely with Glenn W.). The people who discussed the options in=
-clude Canonical &amp; RHEL GRUB maintainers, Daniel, Vladimir and Glenn Was=
-hburn. I am sure I&#39;m missing a few others, but I&#39;ve covered most.</=
-div><div><br></div><div>=C2=A0</div><blockquote class=3D"gmail_quote" style=
-=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding=
--left:1ex">
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div></div>
-
---00000000000079573c064cd88851--
-
-
-
---===============8401632381725844556==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
-bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
-
---===============8401632381725844556==--
-
-
+SGksCgpPbiBXZWQsIDIwMjYtMDMtMDQgYXQgMDk6NDQgKzAxMDAsIEpvaG4gUGF1bCBBZHJpYW4g
+R2xhdWJpdHogd3JvdGU6Cj4gT24gVHVlLCAyMDI2LTAzLTAzIGF0IDIwOjQ1ICswNTMwLCBTdWRo
+YWthciBLdXBwdXNhbXkgd3JvdGU6Cj4gPiBDb25maWd1cmluZyB0aGUgYnVpbGQgd2l0aCAtLXdp
+dGgtcGxhdGZvcm09ZW11IGZhaWxzIG9uIDMyLWJpdCBQb3dlclBDIHdpdGg6Cj4gPiAKPiA+IC91
+c3IvYmluL2xkOiBhcHBlbmRlZHNpZy5tb2R1bGU6IGluIGZ1bmN0aW9uIGBncnViX21vZF9pbml0
+JzoKPiA+IC9ob21lL2dsYXViaXR6L2dydWIvZ3J1Yi1jb3JlL2NvbW1hbmRzL2FwcGVuZGVkc2ln
+L2FwcGVuZGVkc2lnLmM6MTYxNTooLnRleHQrMHgyYWI0KTogdW5kZWZpbmVkIHJlZmVyZW5jZSB0
+byBgZ3J1Yl9wa3NfZ2V0X2tleXN0b3JlJwo+ID4gL3Vzci9iaW4vbGQ6IGFwcGVuZGVkc2lnLm1v
+ZHVsZTogaW4gZnVuY3Rpb24gYGNyZWF0ZV9kYnNfZnJvbV9wa3MnOgo+ID4gL2hvbWUvZ2xhdWJp
+dHovZ3J1Yi9ncnViLWNvcmUvY29tbWFuZHMvYXBwZW5kZWRzaWcvYXBwZW5kZWRzaWcuYzoxNDAw
+OigudGV4dCsweDJjM2MpOiB1bmRlZmluZWQgcmVmZXJlbmNlIHRvIGBncnViX3Brc19mcmVlX2Rh
+dGEnCj4gPiBjb2xsZWN0MjogZXJyb3I6IGxkIHJldHVybmVkIDEgZXhpdCBzdGF0dXMKPiA+IAo+
+ID4gRml4aW5nIHRoaXMgYnkgZXhjbHVkaW5nIHRoZSBQbGF0Zm9ybSBLZXlzdG9yZSAoUEtTKSBm
+b3IgZ3J1Yi1lbXUuCj4gPiAKPiA+IFJlcG9ydGVkLWJ5OiBKb2huIFBhdWwgQWRyaWFuIEdsYXVi
+aXR6IDxnbGF1Yml0ekBwaHlzaWsuZnUtYmVybGluLmRlPgo+ID4gU2lnbmVkLW9mZi1ieTogU3Vk
+aGFrYXIgS3VwcHVzYW15IDxzdWRoYWthckBsaW51eC5pYm0uY29tPgo+ID4gLS0tCj4gPiB2MTog
+aHR0cHM6Ly9saXN0cy5nbnUub3JnL2FyY2hpdmUvaHRtbC9ncnViLWRldmVsLzIwMjYtMDIvbXNn
+MDAwOTQuaHRtbAo+ID4gVGhhbmsgeW91LCBKb2huIFBhdWwgQWRyaWFuIEdsYXViaXR6IGFuZCBW
+bGFkaW1pciAncGhjb2RlcicgU2VyYmluZW5rbywKPiA+IGZvciB5b3VyIGZlZWRiYWNrIG9uIHYx
+Lgo+ID4gCj4gPiB2MjogQXZvaWRlZCB0aGUgaW5jbHVzaW9uIG9mIHRoZSBwb3dlcnBjL2llZWUx
+Mjc1L3BsYXRmb3JtX2tleXN0b3JlLmggYW5kCj4gPiAgICAgUEtTIHN1cHBvcnQgaW4gZW11Lgo+
+ID4gLS0tCj4gPiAgZ3J1Yi1jb3JlL2NvbW1hbmRzL2FwcGVuZGVkc2lnL2FwcGVuZGVkc2lnLmMg
+ICAgICB8IDEyICsrKysrKysrKysrKwo+ID4gIGluY2x1ZGUvZ3J1Yi9wb3dlcnBjL2llZWUxMjc1
+L3BsYXRmb3JtX2tleXN0b3JlLmggfCAxMyAtLS0tLS0tLS0tLS0tCj4gPiAgMiBmaWxlcyBjaGFu
+Z2VkLCAxMiBpbnNlcnRpb25zKCspLCAxMyBkZWxldGlvbnMoLSkKPiA+IAo+ID4gZGlmZiAtLWdp
+dCBhL2dydWItY29yZS9jb21tYW5kcy9hcHBlbmRlZHNpZy9hcHBlbmRlZHNpZy5jIGIvZ3J1Yi1j
+b3JlL2NvbW1hbmRzL2FwcGVuZGVkc2lnL2FwcGVuZGVkc2lnLmMKPiA+IGluZGV4IDVjNTNmNjM0
+Yy4uNjVlYzEzNGMwIDEwMDY0NAo+ID4gLS0tIGEvZ3J1Yi1jb3JlL2NvbW1hbmRzL2FwcGVuZGVk
+c2lnL2FwcGVuZGVkc2lnLmMKPiA+ICsrKyBiL2dydWItY29yZS9jb21tYW5kcy9hcHBlbmRlZHNp
+Zy9hcHBlbmRlZHNpZy5jCj4gPiBAQCAtMzMsNyArMzMsOSBAQAo+ID4gICNpbmNsdWRlIDxsaWJ0
+YXNuMS5oPgo+ID4gICNpbmNsdWRlIDxncnViL2Vudi5oPgo+ID4gICNpbmNsdWRlIDxncnViL2xv
+Y2tkb3duLmg+Cj4gPiArI2lmICFkZWZpbmVkKEdSVUJfTUFDSElORV9FTVUpCj4gPiAgI2luY2x1
+ZGUgPGdydWIvcG93ZXJwYy9pZWVlMTI3NS9wbGF0Zm9ybV9rZXlzdG9yZS5oPgo+ID4gKyNlbmRp
+Zgo+ID4gICNpbmNsdWRlIDxncnViL2VmaS9wa3MuaD4KPiA+ICAKPiA+ICAjaW5jbHVkZSAiYXBw
+ZW5kZWRzaWcuaCIKPiA+IEBAIC0xMjMsOCArMTI1LDEwIEBAIHN0YXRpYyBib29sIGNoZWNrX3Np
+Z3MgPSBmYWxzZTsKPiA+ICAgKi8KPiA+ICBzdGF0aWMgYm9vbCBhcHBlbmRfa2V5X21nbXQgPSBm
+YWxzZTsKPiA+ICAKPiA+ICsjaWYgIWRlZmluZWQoR1JVQl9NQUNISU5FX0VNVSkKPiA+ICAvKiBQ
+bGF0Zm9ybSBLZXlTdG9yZSBkYiBhbmQgZGJ4LiAqLwo+ID4gIHN0YXRpYyBncnViX3Brc190ICpw
+a3Nfa2V5c3RvcmU7Cj4gPiArI2VuZGlmCj4gPiAgCj4gPiAgLyogQXBwZW5kZWQgc2lnbmF0dXJl
+IHNpemUuICovCj4gPiAgc3RhdGljIGdydWJfc2l6ZV90IGFwcGVuZF9zaWdfbGVuID0gMDsKPiA+
+IEBAIC0zNDQsNiArMzQ4LDcgQEAgYWRkX2hhc2ggKGdydWJfdWludDhfdCAqY29uc3QgZGF0YSwg
+Y29uc3QgZ3J1Yl9zaXplX3QgZGF0YV9zaXplLCBzYl9kYXRhYmFzZV90ICoKPiA+ICAgIHJldHVy
+biBHUlVCX0VSUl9OT05FOwo+ID4gIH0KPiA+ICAKPiA+ICsjaWYgIWRlZmluZWQoR1JVQl9NQUNI
+SU5FX0VNVSkKPiA+ICBzdGF0aWMgYm9vbAo+ID4gIGlzX2hhc2ggKGNvbnN0IGdydWJfcGFja2Vk
+X2d1aWRfdCAqZ3VpZCkKPiA+ICB7Cj4gPiBAQCAtMzcwLDYgKzM3NSw3IEBAIGlzX3g1MDkgKGNv
+bnN0IGdydWJfcGFja2VkX2d1aWRfdCAqZ3VpZCkKPiA+ICAKPiA+ICAgIHJldHVybiBmYWxzZTsK
+PiA+ICB9Cj4gPiArI2VuZGlmCj4gPiAgCj4gPiAgc3RhdGljIGJvb2wKPiA+ICBpc19jZXJ0X21h
+dGNoIChjb25zdCBncnViX3g1MDlfY2VydF90ICpjZXJ0MSwgY29uc3QgZ3J1Yl94NTA5X2NlcnRf
+dCAqY2VydDIpCj4gPiBAQCAtMTI2OSw2ICsxMjc1LDcgQEAgZ3J1Yl9jbWRfYWRkX2RieF9oYXNo
+IChncnViX2V4dGNtZF9jb250ZXh0X3QgY3R4dCwgaW50IGFyZ2MgX19hdHRyaWJ1dGVfXyAoKHVu
+dXMKPiA+ICAgIHJldHVybiByYzsKPiA+ICB9Cj4gPiAgCj4gPiArI2lmICFkZWZpbmVkKEdSVUJf
+TUFDSElORV9FTVUpCj4gPiAgLyogQWRkIHRoZSBYLjUwOSBjZXJ0aWZpY2F0ZXMvYmluYXJ5IGhh
+c2ggdG8gdGhlIGRiIGxpc3QgZnJvbSBQS1MuICovCj4gPiAgc3RhdGljIGdydWJfZXJyX3QKPiA+
+ICBsb2FkX3BrczJkYiAodm9pZCkKPiA+IEBAIC0xMzMwLDYgKzEzMzcsNyBAQCBsb2FkX3BrczJk
+YnggKHZvaWQpCj4gPiAgCj4gPiAgICByZXR1cm4gR1JVQl9FUlJfTk9ORTsKPiA+ICB9Cj4gPiAr
+I2VuZGlmCj4gPiAgCj4gPiAgLyoKPiA+ICAgKiBFeHRyYWN0IHRoZSBYLjUwOSBjZXJ0aWZpY2F0
+ZXMgZnJvbSB0aGUgRUxGIE5vdGUgaGVhZGVyLCBwYXJzZSBpdCwgYW5kIGFkZAo+ID4gQEAgLTEz
+NzgsNiArMTM4Niw3IEBAIGxvYWRfZWxmMmRiICh2b2lkKQo+ID4gIHN0YXRpYyB2b2lkCj4gPiAg
+Y3JlYXRlX2Ric19mcm9tX3BrcyAodm9pZCkKPiA+ICB7Cj4gPiArI2lmICFkZWZpbmVkKEdSVUJf
+TUFDSElORV9FTVUpCj4gPiAgICBncnViX2Vycl90IGVycjsKPiA+ICAKPiA+ICAgIGVyciA9IGxv
+YWRfcGtzMmRieCAoKTsKPiA+IEBAIC0xNDAyLDYgKzE0MTEsNyBAQCBjcmVhdGVfZGJzX2Zyb21f
+cGtzICh2b2lkKQo+ID4gICAgICAgICAgICAgICAgICAidGhlIGRieCBsaXN0IG5vdyBoYXMgJXUg
+a2V5c1xuIiwKPiA+ICAgICAgICAgICAgICAgICAgZGIuaGFzaF9lbnRyaWVzICsgZGIuY2VydF9l
+bnRyaWVzLAo+ID4gICAgICAgICAgICAgICAgICBkYnguaGFzaF9lbnRyaWVzICsgZGJ4LmNlcnRf
+ZW50cmllcyk7Cj4gPiArI2VuZGlmCj4gPiAgfQo+ID4gIAo+ID4gIC8qIEZyZWUgZGIgbGlzdCBt
+ZW1vcnkgKi8KPiA+IEBAIC0xNjExLDEwICsxNjIxLDEyIEBAIEdSVUJfTU9EX0lOSVQgKGFwcGVu
+ZGVkc2lnKQo+ID4gICAgaWYgKGdydWJfaXNfbG9ja2Rvd24gKCkgPT0gR1JVQl9MT0NLRE9XTl9F
+TkFCTEVEKQo+ID4gICAgICBjaGVja19zaWdzID0gdHJ1ZTsKPiA+ICAKPiA+ICsjaWYgIWRlZmlu
+ZWQoR1JVQl9NQUNISU5FX0VNVSkKPiA+ICAgIC8qIElmIFBLUyBrZXlzdG9yZSBpcyBhdmFpbGFi
+bGUsIHVzZSBkeW5hbWljIGtleSBtYW5hZ2VtZW50LiAqLwo+ID4gICAgcGtzX2tleXN0b3JlID0g
+Z3J1Yl9wa3NfZ2V0X2tleXN0b3JlICgpOwo+ID4gICAgaWYgKHBrc19rZXlzdG9yZSAhPSBOVUxM
+KQo+ID4gICAgICBhcHBlbmRfa2V5X21nbXQgPSB0cnVlOwo+ID4gKyNlbmRpZgo+ID4gIAo+ID4g
+ICAgLyoKPiA+ICAgICAqIFRoaXMgaXMgYXBwZW5kZWQgc2lnbmF0dXJlIHZlcmlmaWNhdGlvbiBl
+bnZpcm9ubWVudCB2YXJpYWJsZS4gSXQgaXMKPiA+IGRpZmYgLS1naXQgYS9pbmNsdWRlL2dydWIv
+cG93ZXJwYy9pZWVlMTI3NS9wbGF0Zm9ybV9rZXlzdG9yZS5oIGIvaW5jbHVkZS9ncnViL3Bvd2Vy
+cGMvaWVlZTEyNzUvcGxhdGZvcm1fa2V5c3RvcmUuaAo+ID4gaW5kZXggOTMxYWRhMjI0Li5lZGIz
+NDJhYWUgMTAwNjQ0Cj4gPiAtLS0gYS9pbmNsdWRlL2dydWIvcG93ZXJwYy9pZWVlMTI3NS9wbGF0
+Zm9ybV9rZXlzdG9yZS5oCj4gPiArKysgYi9pbmNsdWRlL2dydWIvcG93ZXJwYy9pZWVlMTI3NS9w
+bGF0Zm9ybV9rZXlzdG9yZS5oCj4gPiBAQCAtOTYsNyArOTYsNiBAQCBzdHJ1Y3QgZ3J1Yl9wa3MK
+PiA+ICB9Owo+ID4gIHR5cGVkZWYgc3RydWN0IGdydWJfcGtzIGdydWJfcGtzX3Q7Cj4gPiAgCj4g
+PiAtI2lmIGRlZmluZWQoX19wb3dlcnBjX18pCj4gPiAgLyogSW5pdGlhbGl6YXRpb24gb2YgdGhl
+IFBsYXRmb3JtIEtleXN0b3JlLiAqLwo+ID4gIGV4dGVybiB2b2lkCj4gPiAgZ3J1Yl9wa3Nfa2V5
+c3RvcmVfaW5pdCAodm9pZCk7Cj4gPiBAQCAtMTA4LDE2ICsxMDcsNCBAQCBFWFBPUlRfRlVOQyAo
+Z3J1Yl9wa3NfZ2V0X2tleXN0b3JlKSAodm9pZCk7Cj4gPiAgLyogRnJlZSBhbGxvY2F0ZWQgbWVt
+b3J5LiAqLwo+ID4gIGV4dGVybiB2b2lkCj4gPiAgRVhQT1JUX0ZVTkMgKGdydWJfcGtzX2ZyZWVf
+ZGF0YSkgKHZvaWQpOwo+ID4gLSNlbHNlCj4gPiAtc3RhdGljIGlubGluZSBncnViX3Brc190ICoK
+PiA+IC1ncnViX3Brc19nZXRfa2V5c3RvcmUgKHZvaWQpCj4gPiAtewo+ID4gLSAgcmV0dXJuIE5V
+TEw7Cj4gPiAtfQo+ID4gLQo+ID4gLXN0YXRpYyBpbmxpbmUgdm9pZAo+ID4gLWdydWJfcGtzX2Zy
+ZWVfZGF0YSAodm9pZCkKPiA+IC17Cj4gPiAtfQo+ID4gLSNlbmRpZiAvKiBfX3Bvd2VycGNfXyAq
+Lwo+ID4gICNlbmRpZgo+IAo+IFRoaXMgZml4ZXMgdGhlIGlzc3VlIGZvciBtZS4KPiAKPiBUZXN0
+ZWQtYnk6IEpvaG4gUGF1bCBBZHJpYW4gR2xhdWJpdHogPGdsYXViaXR6QHBoeXNpay5mdS1iZXJs
+aW4uZGU+CgpBbnkgY2hhbmNlIHdlIGNhbiBtb3ZlIGZvcndhcmQgd2l0aCB0aGlzIGZpeCBvciBh
+biBhbHRlcm5hdGl2ZSBvbmU/CgpUaGFua3MsCkFkcmlhbgoKLS0gCiAuJydgLiAgSm9obiBQYXVs
+IEFkcmlhbiBHbGF1Yml0ego6IDonIDogIERlYmlhbiBEZXZlbG9wZXIKYC4gYCcgICBQaHlzaWNp
+c3QKICBgLSAgICBHUEc6IDYyRkYgOEE3NSA4NEUwIDI5NTYgOTU0NiAgMDAwNiA3NDI2IDNCMzcg
+RjVCNSBGOTEzCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+XwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0
+cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
