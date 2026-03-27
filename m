@@ -4,94 +4,83 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists.gnu.org (lists.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 48F541094489
-	for <grub-devel@archiver.kernel.org>; Sat, 21 Mar 2026 15:50:34 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 599AC10BA426
+	for <grub-devel@archiver.kernel.org>; Fri, 27 Mar 2026 05:30:17 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1w3yab-0005qP-1A; Sat, 21 Mar 2026 11:50:13 -0400
+	id 1w5zla-0008CI-QX; Fri, 27 Mar 2026 01:29:54 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
- id 1w3yKT-0000Pi-CR
- for grub-devel@gnu.org; Sat, 21 Mar 2026 11:33:33 -0400
-Received: from mail-qk1-x731.google.com ([2607:f8b0:4864:20::731])
+ (Exim 4.90_1) (envelope-from <arraybolt3@gmail.com>)
+ id 1w5zlY-0008Bl-Lp
+ for grub-devel@gnu.org; Fri, 27 Mar 2026 01:29:52 -0400
+Received: from mail-oi1-x22b.google.com ([2607:f8b0:4864:20::22b])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <tgamblin@baylibre.com>)
- id 1w3yKQ-0008KF-I2
- for grub-devel@gnu.org; Sat, 21 Mar 2026 11:33:33 -0400
-Received: by mail-qk1-x731.google.com with SMTP id
- af79cd13be357-8cd90401034so275296985a.0
- for <grub-devel@gnu.org>; Sat, 21 Mar 2026 08:33:25 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <arraybolt3@gmail.com>)
+ id 1w5zlX-00046A-1m
+ for grub-devel@gnu.org; Fri, 27 Mar 2026 01:29:52 -0400
+Received: by mail-oi1-x22b.google.com with SMTP id
+ 5614622812f47-466db7418b6so57411b6e.2
+ for <grub-devel@gnu.org>; Thu, 26 Mar 2026 22:29:50 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre-com.20230601.gappssmtp.com; s=20230601; t=1774107204; x=1774712004;
- darn=gnu.org; 
- h=content-transfer-encoding:in-reply-to:from:content-language
- :references:cc:to:subject:user-agent:mime-version:date:message-id
- :from:to:cc:subject:date:message-id:reply-to;
- bh=Z7kLb+KoxAfQsL0c0zQ4bdhWC9kBadYkEz5kOjOLR74=;
- b=IxpBSPrLhGbFCfZyM7aE3nBVPN8x5SZBzPgvCtxmHQTAy6tYzTn96khL2jH+BeZEuJ
- Q2YI6KCNH6qQEAAMgVrcGSmg++QzKzX+z8qkDy1YGnpvMjGEvBmDLeoevPa5ntzdiFHC
- jdESIu2YYCcX60L/OJ6g79wU3FbDjjk6Hm3tIQ4c1papmrmCOniX/42I8Flt/yTOt5er
- ATVgJweWHRxNS484IijM0TWkFcBenIELiN3KorZiaSITSWdnK+b+qsbeM53qGBXJEWE+
- M+yEGaN8CgaROun2K7jjbOoSPcK0stqieaw6b5VJuFjkgkqHrvyW7y1A5/Ztymf81zyi
- Vs9g==
+ d=gmail.com; s=20251104; t=1774589389; x=1775194189; darn=gnu.org;
+ h=mime-version:in-reply-to:message-id:subject:cc:to:from:date:from:to
+ :cc:subject:date:message-id:reply-to;
+ bh=5vydosDW8N8LQqG4o5gP02+/VNrYP/xRvvC8LBheAd4=;
+ b=eYldYm1n8FzDy1pzmGg68IVSVk+kAqGKpyrurog4wcsCEBaOh7ljVsVgNTZKZsNCJ6
+ xuRRtN0zfJDdSR+odMYJHlnTs7G1WqC9M+nyePZSzNkUhywqUIh6AQd1/0XJfZBM0O3C
+ 9H+a19497kgRXLwVoV/V3UekDTnp3EDZaVfEcsBA+A3h5F51nLwBVqZiAlQ7c7Z6dwMv
+ TDA1cT36/qBOjFBj4aSWT7kNCkPDOmKVANFj8vH1LeXLoWavLiShXEzkJzlqQhVqf4oz
+ bAH3j0AwKhz5niYnXVesi5VTzHLPU+Js4SyQbxP+XNMEDHGpAr44gHsLEPQXYpruNP4e
+ npcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20251104; t=1774107204; x=1774712004;
- h=content-transfer-encoding:in-reply-to:from:content-language
- :references:cc:to:subject:user-agent:mime-version:date:message-id
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to;
- bh=Z7kLb+KoxAfQsL0c0zQ4bdhWC9kBadYkEz5kOjOLR74=;
- b=dFPiXPLFqxwTJuIxbs7fN8xGjc6BEQVDNzGREdW2XBcYbNu4++w56hGo5h1vycBr5I
- m/fli8+68Q3z2TRSKZynb36p5LjRz0CnVp30XME/QAR+74F2YRjRbvXfeK+lNUYHGtyC
- Af1Vp0lg77WTlC4iZdJga7eTIQYU1/CqtTviSKpy0p+UJEXecdV3iglVZTgZPK5Eo5AT
- q4C/HqXabES89qaAyXb1l+f3IG4387GNKlMLw2ko77Orc9BSKtPF7K+93MZaaNdZ0lc8
- QlBiSchThCN1A3KprCdk1JsRLOfzA8Rkz9m/SMDoGAhwT/d/pAonFIjB+UeAGSHEyNll
- cB8A==
-X-Forwarded-Encrypted: i=1;
- AJvYcCXR7KFZTqVWcwDGc6h2K0Zv9lWvngYkdbH8UIawPLO7BdI3X8Xc1xdRmCgg8AdaRIj4Cn5PxjyfCz30@gnu.org
-X-Gm-Message-State: AOJu0YzGgd5srTDJzdhR6BRYnSX7V6hLpR4RD/iC1qLM+vHiD8ggAzaw
- qeufS8MBeCE/vQ8FN8V96YyPvfjCalcGIFUKbYsSB2ZxY0kce+o2cgYTyveMoWmU5q8=
-X-Gm-Gg: ATEYQzwqY7TOoIxTCKorF8M4WD/hnqud7I8tfiTf9adkMwz+qZXGEMgpyZKxIYT1mxC
- r4MZLEEpbztA0iu0thvNGVt+57RQJCd3IbF9eTCWtfxUF9JYot/yQcHFyYlh8ZDfAThynJiXpY9
- 2bVuNqiFiMbMSK2hNFZ2ayijSp1HVITac5avMOB5OQK0H7lsl+S7mdDwnpP4ILzBNAcr+rmACU5
- b3W5XJWKwIyJk5m44M1G8FAaCuZDd7jdqVhSYqpNOauQ5ruezSB4+9NvkywISV5IaUKGnCW8wlz
- Z4MtnEi4dfSV2ixvTY9pW2j30QleiCeplnlNMNVdUNC5dSPbbFSYj1d3atetBFev0/2P+MbyPiK
- EDJ4/rrPH5IWvGyj6/H0nj4bZydDb+ScS8Xo7v1y6rq1oW+vL/MUUxdgSi/nni2mnXlYEgYbbq0
- HgjmgPoBdUIAT4OC6GQij5quoeJr2v02nk88FrmZc1+2vKzI+SNVoQBq1hHqTH8GMtoxdGzkCNJ
- Bery36Lq0S5MRY=
-X-Received: by 2002:a05:620a:25cb:b0:8cd:933f:d909 with SMTP id
- af79cd13be357-8cfc7f861b8mr1003104785a.64.1774107204167; 
- Sat, 21 Mar 2026 08:33:24 -0700 (PDT)
-Received: from ?IPV6:2001:1970:3847:e000:1977:be2f:4a71:2892?
- ([2001:1970:3847:e000:1977:be2f:4a71:2892])
- by smtp.gmail.com with ESMTPSA id
- af79cd13be357-8cfc8f5d128sm401610285a.8.2026.03.21.08.33.23
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sat, 21 Mar 2026 08:33:23 -0700 (PDT)
-Message-ID: <50d8bc92-4219-41fa-b9f4-0697baca62d7@baylibre.com>
-Date: Sat, 21 Mar 2026 11:33:21 -0400
+ d=1e100.net; s=20251104; t=1774589389; x=1775194189;
+ h=mime-version:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=5vydosDW8N8LQqG4o5gP02+/VNrYP/xRvvC8LBheAd4=;
+ b=P3rCdXLYibaIStbKscw7DnC1jR5jJ73PBXB1Q6BWgF8qm2/ykwSsebPfM94Gjo01Ny
+ yzwvOaF72kBCvnj6vlD0IeQ2QnU2Yomx9Qp4qKuelvMVOqwYdWeJg8ZdbzC6CbUNv71T
+ kQxeCvjVJvaj885QF12cM9XoVdR7xQnuZpbauyCFubspysEJMUV5kiy3Qcg4wnBoMo9u
+ WTz8RyVIB11zOXpBeVOb07ti2ORA+DPi3dQ2oZS8Xz0eVxCP8yWs5jIXqfapM86E/7GI
+ Nd05q9hqiKA7S7GyM8/Rn+t+KHLZ5/SYWBQwGupOEaiYfcYu/g7RdmeHy4k+YkhM3Vg/
+ QA0g==
+X-Gm-Message-State: AOJu0Ywv9vmCeqnGpUQijrVnU8FQAtfGjHZRMadKGb6be2jfBLycF3lF
+ x7Qj9zXwzjsorZimC474CauZ59qD6MJsLvhY/jQ7bcb+eqFBegiVvL8N
+X-Gm-Gg: ATEYQzzQzLGe5uAXYNl5MFf5hMRMxlWQmEFNrL1lCzRCFzV/Ym1eqHWFuhaolZXfuEk
+ lLMhvLD9z+0XKZiPoCzqhHEBQR256BbG4NC+j+kTm9CjLSivgjbubcNj3L7Ye6xUFG5N8ePTAKH
+ ByrcqS84HEF0srfwuC8AlitSn//+7/UFeIScZHUBQgQTere5QWkmnR5TT01fOLBTvLbRPYSZBrZ
+ cdXCcgRHdBgtnU3WJUvL8rsIIwZj7gsf7c0ypT9Ywt2+l+W6oucrqf/8duYAYchE4ZzIRc7C7Du
+ RL8OLI2L2DFa4mTX++O19OkfjztKnMKOxbmzs/wBYKHqwSEo+jyeC6jTKzKzJ6ukl/FSdc89cPm
+ bW4Ln/2+vIMTw45dd8OgxoyviFGtx6m4ixpMFME8K20ME0kgjWXdbiLVnKL4w6UuzNQKTwJples
+ jfowUU1Gicn+VVFffNS1mlSCfFNAiJ+a9awerAyheU2QG59aT3CD4=
+X-Received: by 2002:a05:6808:220d:b0:467:2509:c1bd with SMTP id
+ 5614622812f47-46a8a4115d3mr377305b6e.2.1774589389358; 
+ Thu, 26 Mar 2026 22:29:49 -0700 (PDT)
+Received: from localhost ([172.58.57.168]) by smtp.gmail.com with ESMTPSA id
+ 5614622812f47-46a7099df08sm3010803b6e.15.2026.03.26.22.29.48
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 26 Mar 2026 22:29:49 -0700 (PDT)
+Date: Fri, 27 Mar 2026 01:29:44 -0400
+From: Aaron Rainbolt <arraybolt3@gmail.com>
+To: mlewando@redhat.com
+Cc: grub-devel@gnu.org
+Subject: Re: GRUB repository moved to freedesktop
+Message-ID: <20260327012759.21b09e38@gmail.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.51; x86_64-redhat-linux-gnu)
+In-Reply-To: CA+tGYp7ijT6xv_ufj1vcDfjATSnGu9Q9tM+B4SJg9+A1WQbqGg@mail.gmail.com
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Use medany instead of large model for RISCV
-To: Yao Zi <me@ziyao.cc>, The development of GNU GRUB <grub-devel@gnu.org>
-Cc: jason@montleon.com
-References: <20260320144415.411971-1-tgamblin@baylibre.com>
- <ab5VnutXW8ubjfdX@pie>
-Content-Language: en-US
-From: Trevor Gamblin <tgamblin@baylibre.com>
-In-Reply-To: <ab5VnutXW8ubjfdX@pie>
-Received-SPF: pass client-ip=2607:f8b0:4864:20::731;
- envelope-from=tgamblin@baylibre.com; helo=mail-qk1-x731.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
+Received-SPF: pass client-ip=2607:f8b0:4864:20::22b;
+ envelope-from=arraybolt3@gmail.com; helo=mail-oi1-x22b.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Sat, 21 Mar 2026 11:50:11 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,61 +93,59 @@ List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: multipart/mixed; boundary="===============4634158965927949137=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-Ck9uIDIwMjYtMDMtMjEgMDQ6MjMsIFlhbyBaaSB3cm90ZToKPiBPbiBGcmksIE1hciAyMCwgMjAy
-NiBhdCAxMDo0NDoxNUFNIC0wNDAwLCBUcmV2b3IgR2FtYmxpbiB3cm90ZToKPj4gRnJvbTogSmFz
-b24gTW9udGxlb24gPGphc29uQG1vbnRsZW9uLmNvbT4KPj4KPj4gVXBzdHJlYW0tU3RhdHVzOiBT
-dWJtaXR0ZWQgW2h0dHBzOi8vc2F2YW5uYWguZ251Lm9yZy9idWdzLz82NTkwOV0KPj4KPj4gU2ln
-bmVkLW9mZi1ieTogSmFzb24gTW9udGxlb24gPGphc29uQG1vbnRsZW9uLmNvbT4KPj4gU2lnbmVk
-LW9mZi1ieTogVHJldm9yIEdhbWJsaW4gPHRnYW1ibGluQGJheWxpYnJlLmNvbT4KPj4gLS0tCj4+
-IFdlIGhhdmUgcmVjZW50bHkgYWRkZWQgdGhpcyB0byB0aGUgb3BlbmVtYmVkZGVkLWNvcmUgbGF5
-ZXIgdG8gaGVscCB3aXRoIFJJU0MtVgo+PiBidWlsZHMgb24gY2VydGFpbiBwbGF0Zm9ybXMgKGUu
-Zy4gdGhlIFZpc2lvbkZpdmUgMikuIEkgaGF2ZSBsZWZ0IHRoZSBwYXRjaCBhcyBpdAo+PiBpcyB0
-aGVyZSwgaW5jbHVkaW5nIHRoZSBsaW5rIHRvIHRoZSBvcmlnaW5hbCBidWcgc3VibWlzc2lvbiBh
-bmQgdGhlIGF1dGhvcidzCj4+IGF0dHJpYnV0aW9uLiBKYXNvbiwgaWYgeW91IHdvdWxkIGxpa2Ug
-dG8gY2hhbmdlIHRoZSBhdHRyaWJ1dGlvbiBvciBhbnl0aGluZwo+PiBhYm91dCB0aGUgcGF0Y2gs
-IGxldCBtZSBrbm93IGFuZCBJIGNhbiByZS1zdWJtaXQuCj4gSG93ZXZlciBvbiByaXNjdjY0LCBt
-ZWRhbnkgbWVtb3J5IG1vZGVsIG9ubHkgYWxsb3dzIGFkZHJlc3NpbmcgaW4gKy0yR2lCCj4gcmFu
-Z2UsIHdoaWxlIGxhcmdlIG1lbW9yeSBtb2RlbCBjb3VsZCBpbmRleCB0aGUgd2hvbGUgNjQtYml0
-IGFkZHJlc3MKPiBzcGFjZS4gVGhpcyBwYXRjaCB3b3VsZCBicmVhayBjYXNlcyB0aGF0IGdydWIg
-Y29yZSBhbmQgZHluYW1pY2FsbHkKPiBsb2FkZWQgbW9kdWxlcyAoaS5lLiBFRkkgbWVtb3J5IGFs
-bG9jYXRlZCB3aXRoIHR5cGUgRUZJX0xPQURFUl9DT0RFKSBhcmUKPiBsb2NhdGVkIHRvbyBmYXIg
-YXdheSB0byBhZGRyZXNzIGVhY2ggb3RoZXIgd2l0aCBtZWRhbnkgY29kZSBtb2RlbC4KPgo+IFRo
-ZSBpc3N1ZSByZXBvcnRlZCBpbiB5b3VyIGxpbmsgaXMgcmVsYXRlZCB0byBoYW5kbGluZyBvZiBS
-X1JJU0NWX0FMSUdOCj4gcmVsb2NhdGlvbnMsIHdoaWNoIHNob3VsZG4ndCBoYXBwZW4gYW55bW9y
-ZSBpbiBHcnViIDIuMTQrIGFzIGNvbW1pdAo+IDhmZWY1MzNjZjY5NSAoImNvbmZpZ3VyZTogQWRk
-IC1tbm8tcmVsYXggb24gcmlzY3YqIikgaXMgYSBmaXggZm9yIGl0LgoKVGhhbmsgeW91IGZvciBj
-bGFyaWZ5aW5nLiBJJ3ZlIHN1Ym1pdHRlZCBhIHJldmVyc2lvbiBwYXRjaCBpbiBvZS1jb3JlIHNv
-IAp3ZSBkb24ndCBjYXJyeSB0aGlzIGFuZCBydW4gaW50byB0aGUgcHJvYmxlbSBsYXRlci4KClRy
-ZXZvcgoKPgo+IFRoYW5rcywKPiBZYW8gWmkKPgo+PiAgIGNvbmZpZ3VyZS5hYyB8IDYgKysrKy0t
-Cj4+ICAgMSBmaWxlIGNoYW5nZWQsIDQgaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkKPj4K
-Pj4gZGlmZiAtLWdpdCBhL2NvbmZpZ3VyZS5hYyBiL2NvbmZpZ3VyZS5hYwo+PiBpbmRleCBkMTlm
-YjYyNWQuLjJhMDcwYzU3NyAxMDA2NDQKPj4gLS0tIGEvY29uZmlndXJlLmFjCj4+ICsrKyBiL2Nv
-bmZpZ3VyZS5hYwo+PiBAQCAtMTY3NSw3ICsxNjc1LDcgQEAgZmldCj4+ICAgCj4+ICAgQ0ZMQUdT
-PSIkVEFSR0VUX0NGTEFHUyIKPj4gICAKPj4gLWlmIHRlc3QgIiR0YXJnZXRfY3B1IiA9IHg4Nl82
-NCB8fCB0ZXN0ICIkdGFyZ2V0X2NwdSIgPSBzcGFyYzY0IHx8IHRlc3QgIiR0YXJnZXRfY3B1IiA9
-IHJpc2N2NjQgOyB0aGVuCj4+ICtpZiB0ZXN0ICIkdGFyZ2V0X2NwdSIgPSB4ODZfNjQgfHwgdGVz
-dCAiJHRhcmdldF9jcHUiID0gc3BhcmM2NCA7IHRoZW4KPj4gICAgICMgVXNlIGxhcmdlIG1vZGVs
-IHRvIHN1cHBvcnQgNEcgbWVtb3J5Cj4+ICAgICBBQ19DQUNIRV9DSEVDSyhbd2hldGhlciBvcHRp
-b24gLW1jbW9kZWw9bGFyZ2Ugd29ya3NdLCBncnViX2N2X2NjX21jbW9kZWwsIFsKPj4gICAgICAg
-Q0ZMQUdTPSIkVEFSR0VUX0NGTEFHUyAtbWNtb2RlbD1sYXJnZSIKPj4gQEAgLTE2ODUsOSArMTY4
-NSwxMSBAQCBpZiB0ZXN0ICIkdGFyZ2V0X2NwdSIgPSB4ODZfNjQgfHwgdGVzdCAiJHRhcmdldF9j
-cHUiID0gc3BhcmM2NCB8fCB0ZXN0ICIkdGFyZ2V0Xwo+PiAgICAgXSkKPj4gICAgIGlmIHRlc3Qg
-IngkZ3J1Yl9jdl9jY19tY21vZGVsIiA9IHh5ZXM7IHRoZW4KPj4gICAgICAgVEFSR0VUX0NGTEFH
-Uz0iJFRBUkdFVF9DRkxBR1MgLW1jbW9kZWw9bGFyZ2UiCj4+IC0gIGVsaWYgdGVzdCAiJHRhcmdl
-dF9jcHUiID0gc3BhcmM2NCB8fCB0ZXN0ICIkdGFyZ2V0X2NwdSIgPSByaXNjdjY0OyB0aGVuCj4+
-ICsgIGVsaWYgdGVzdCAiJHRhcmdldF9jcHUiID0gc3BhcmM2NDsgdGhlbgo+PiAgICAgICBUQVJH
-RVRfQ0ZMQUdTPSIkVEFSR0VUX0NGTEFHUyAtbWNtb2RlbD1tZWRhbnkiCj4+ICAgICBmaQo+PiAr
-ZWxpZiB0ZXN0ICIkdGFyZ2V0X2NwdSIgPSByaXNjdjY0IDsgdGhlbgo+PiArICAgIFRBUkdFVF9D
-RkxBR1M9IiRUQVJHRVRfQ0ZMQUdTIC1tY21vZGVsPW1lZGFueSIKPj4gICBmaQo+PiAgIAo+PiAg
-ICMgU3RhY2sgc21hc2hpbmcgcHJvdGVjdG9yLgo+PiAtLSAKPj4gMi41My4wCj4+Cj4+Cj4+IF9f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCj4+IEdydWItZGV2
-ZWwgbWFpbGluZyBsaXN0Cj4+IEdydWItZGV2ZWxAZ251Lm9yZwo+PiBodHRwczovL2xpc3RzLmdu
-dS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCgpfX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRl
-dmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1k
-ZXZlbAo=
+--===============4634158965927949137==
+Content-Type: multipart/signed; boundary="Sig_/NupH98QilCvnoi6yk1ifwV_";
+ protocol="application/pgp-signature"; micalg=pgp-sha512
+
+--Sig_/NupH98QilCvnoi6yk1ifwV_
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+
+> Effective immediately, you can open MRs on gitlab instead of sending
+> patches here. We will continue to monitor this list for about a
+> month, but encourage all GRUB contributors to use the new workflow
+> instead.
+
+Has the bug tracker moved to Freedesktop's GitLab as well, or should
+mailing lists still be used for that? I assumed the bug tracker was the
+right place now because "work items" weren't disabled, so I just used
+the GitLab bugtracker a bit ago to file a bug/feature request that I
+intend on implementing [1]. I'm not sure if that's where I should have
+posted it though.
+
+--
+Aaron
+
+[1] https://gitlab.freedesktop.org/gnu-grub/grub/-/work_items/4
+
+--Sig_/NupH98QilCvnoi6yk1ifwV_
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQS8QsiCjFi4DcDBX+Q5rdye4jrrCAUCacYVyAAKCRA5rdye4jrr
+CF0GAP9amxSdgzw0p62vWoJptY54PK2V19sQYRuKXmJSl82hIwEA/smTXJ2wjawk
+4V6wbcI37PoA5l/kIy4+Zr8nQn+SrQc=
+=E3M7
+-----END PGP SIGNATURE-----
+
+--Sig_/NupH98QilCvnoi6yk1ifwV_--
+
+
+--===============4634158965927949137==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============4634158965927949137==--
+
