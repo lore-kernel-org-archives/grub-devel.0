@@ -1,75 +1,77 @@
 Return-Path: <grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org>
 X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 	aws-us-west-2-korg-lkml-1.web.codeaurora.org
-Received: from lists.gnu.org (lists1p.gnu.org [209.51.188.17])
+Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 76AE2F45A0D
-	for <grub-devel@archiver.kernel.org>; Fri, 10 Apr 2026 19:35:32 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 9E413F531CA
+	for <grub-devel@archiver.kernel.org>; Mon, 13 Apr 2026 19:57:49 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.90_1)
+	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1wBHdA-0006YR-0i; Fri, 10 Apr 2026 15:35:04 -0400
+	id 1wCNPV-00087g-Aq; Mon, 13 Apr 2026 15:57:29 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1wBHd8-0006YJ-LS
- for grub-devel@gnu.org; Fri, 10 Apr 2026 15:35:02 -0400
+ id 1wCNPT-00087F-70
+ for grub-devel@gnu.org; Mon, 13 Apr 2026 15:57:27 -0400
 Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1wBHd5-00078U-9B
- for grub-devel@gnu.org; Fri, 10 Apr 2026 15:35:02 -0400
+ id 1wCNPR-0004Lt-0s
+ for grub-devel@gnu.org; Mon, 13 Apr 2026 15:57:26 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1775849697;
+ s=mimecast20190719; t=1776110242;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type;
- bh=JAls1sUCw2jWn7n0oMeL8YD9l/NWrvIiSNkqRYssSho=;
- b=HO7JHmTHFuET4187T/tQMF6BhZ1xx6tpYACOhnYVaqAIEv7z/KpgShxqfT5k3vzzv3qThM
- mbXa97VKg/YyL/BDGHTojHjGKkeHDQAJqZ9OaxWZyp7i6BD8TTzmCTgoA1URv+C8FMCS6o
- MwqYdk47KF/0/uS/RlQtq/3DS9KU6sg=
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=9JWHcLxuNhVfdEEl5qOXdZASupijT7sTMS3s80T4VRQ=;
+ b=D4yAjgb73eK/av4CD4pe8uRnV4syEtN4Royq4PNs5EtyooIq9rQdOF8O7TM1xudLxC7vVz
+ qM8xr1dp9D6p96holAKrbjwwB1mkl8XjkUtJpHNPJIvN1G3R4I4KwM8/KipAAcEIRbWTTE
+ 1NxIi6QFhQsQ4Zya0eEyg/DX+k9zNE4=
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
+ [209.85.219.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-561-0hhd3slePAWyPQ1RzYj-8A-1; Fri, 10 Apr 2026 15:34:55 -0400
-X-MC-Unique: 0hhd3slePAWyPQ1RzYj-8A-1
-X-Mimecast-MFC-AGG-ID: 0hhd3slePAWyPQ1RzYj-8A_1775849695
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-8d397a12778so700907085a.3
- for <grub-devel@gnu.org>; Fri, 10 Apr 2026 12:34:55 -0700 (PDT)
+ us-mta-261-1Wr7S5miOs6IZkWzusEzHw-1; Mon, 13 Apr 2026 15:57:20 -0400
+X-MC-Unique: 1Wr7S5miOs6IZkWzusEzHw-1
+X-Mimecast-MFC-AGG-ID: 1Wr7S5miOs6IZkWzusEzHw_1776110239
+Received: by mail-qv1-f71.google.com with SMTP id
+ 6a1803df08f44-8aca3b7b536so42501196d6.3
+ for <grub-devel@gnu.org>; Mon, 13 Apr 2026 12:57:19 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20251104; t=1775849695; x=1776454495;
+ d=1e100.net; s=20251104; t=1776110239; x=1776715039;
  h=cc:to:subject:message-id:date:from:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=JAls1sUCw2jWn7n0oMeL8YD9l/NWrvIiSNkqRYssSho=;
- b=D91hmVjNpV/VfiG3zqOIS0UYMU/j3ZdiOv315bAI/OLtQDvIXZepytNgq1WWi/K5rE
- NDCHjzFFAlvRUtpuQc4T+FJ8elB13YutWRmP/zJyfvh6KZEMouNkaazIYqBgIJPcWrTR
- 80SS1fyfOqHXnm5j+2JNTB8REg+ge3HN8NfoYLV20U9cSIxud+WXE3oKY0/WHESAhhwq
- OThbM7jnXFBoK5j/rt62kFDOU987CEQdePXka9lhqPmYAeL07wgEunzDM+c9pUaeJdfu
- aMn5K3kCrsRjddb7HyzpVDm2+PDPoGytEehXbP0MHCgerFvAzmELKsMNYGtvWmBmqdTg
- RC9Q==
-X-Gm-Message-State: AOJu0YwFLEk/0gO3g+yrbPUiBMgLePLdgSAoE0xtZO9rQn9GVaPDHRvb
- 3zuYX6DxGXJf6fMaHqtdgCYBDqpEuqRdWGFJczgz8XSqo+SarV8+K4qcqm1JweENtL5Z2JBIhi9
- w+cnxRhAfY+nVIuT2/q0LFHY5DhRfw/KGTyn94UmRDoK/a46qxl2Ys3z5VqKmuMhdI/ZeLv05EZ
- oq+v64mz/CYM8Rx2zAM0z5Zo32Gn7hGQdsgwWVFA==
-X-Gm-Gg: AeBDiesxQM9v6BpVp7TnqNBzw27LEoLf0psCxKg5cHAvuBLQJ0auMThAD+/Y4dslZfV
- LvAGkzasqPw/5sJ6vTZPQ4biqir+0xhpFL4kT/OO39tRGtnyqa/dAFuiaZZbXiaXGpR8IlYtg5B
- Q3mg/oDDBc2SB+Is9+vKs1AAzEz7P15Eu7PN8wRByBdK/I3oRC4Dqt6o1neWk1sHMV9dUSXmFtY
- SVc3hcb
-X-Received: by 2002:a05:620a:298c:b0:8cd:b33a:7f94 with SMTP id
- af79cd13be357-8ddccb293ddmr658751385a.1.1775849694741; 
- Fri, 10 Apr 2026 12:34:54 -0700 (PDT)
-X-Received: by 2002:a05:620a:298c:b0:8cd:b33a:7f94 with SMTP id
- af79cd13be357-8ddccb293ddmr658746485a.1.1775849694119; Fri, 10 Apr 2026
- 12:34:54 -0700 (PDT)
+ bh=9JWHcLxuNhVfdEEl5qOXdZASupijT7sTMS3s80T4VRQ=;
+ b=ZPjIcBmNxNJ1P7fg6HSrurriD8w+NNnnHraHlBrH7bpAH18DVCqm0LOH5SGnxcRBAZ
+ uzE+2Bwy64vuZH+F90n/taRBMKNlxiY/E3Ctvvw5KKmLh/o47C4yd97BjNrApyH2orwS
+ ejeTF+gQqUa6XfP2nJ5pVEdqiGQEgflubebJ4gtfTP/sw2iHjjdIYC0VofGn3fZjGzoG
+ 8m3kjnbU/+Ca98Dw+YCRppeFHWmXKtDD4/4JChDm3iGXhvpj5MrpZWM421bH7KOQ2ZAf
+ JMLozIi2Rb96IOoLKMN+z2gF4V+LiLJikv7XqjuKdYYhdSX9C8wZddxDg5jIpKGWh8Ah
+ F4ew==
+X-Gm-Message-State: AOJu0YylGwWW/LGxpTRqRc1gyx4Z/ILt1RID//nEFp6sSnYlBtKsYyJp
+ 7kPzBEHsDb2+7I/m8OXnzxBm1BUVg1hI3ABFwA+9ZnT51mhJmMB7iTj/cHSr57iKv/pVEFkZBT5
+ RbiCTMv+4PgZWCr0yYj3f8LCkGsTtf0w55Hw81RtK3owdRFk2Ua4yXIK3LPDGWLPL1jT1PYcHo5
+ uVyRGJFjH+oMLOUsgVAedK5Ugj888=
+X-Gm-Gg: AeBDietkjLBewHjjT6EX3eKGsa7KZ8hzo6ssnEQlX7MCTLIBfKBNnrwpbfcGH/hiwxW
+ Yap6sGRkfTdY+rG09w2Ji7GwvczUSCWE/6Axfw4iQiq/JknTXyIJGm7U3z5mlVTg3u0YegpBBwb
+ X/AXmrtFttRotNy9aybokUDoxJMm9WDutEtpSuzMhlmpmThBTiIqwE2CF6AI30kFVRL9KKEMTeB
+ /sX6h+AP6wAvXMBtzCqLmOKUnfgNO2npX+VFxhSapo+/QhtvrOdiqG46bYQ232C9eActibT8Ode
+ L8UVPo4=
+X-Received: by 2002:a05:6214:e86:b0:8ac:b677:c3fc with SMTP id
+ 6a1803df08f44-8acb677caf0mr50221546d6.51.1776110238419; 
+ Mon, 13 Apr 2026 12:57:18 -0700 (PDT)
+X-Received: by 2002:a05:6214:e86:b0:8ac:b677:c3fc with SMTP id
+ 6a1803df08f44-8acb677caf0mr50220786d6.51.1776110237658; Mon, 13 Apr 2026
+ 12:57:17 -0700 (PDT)
 MIME-Version: 1.0
-Date: Fri, 10 Apr 2026 13:34:43 -0600
-X-Gm-Features: AQROBzAbw_OYUpRRa6ALRMyZLqXq7lbmUjnmHhOTwaUSuQw6ambCc1EHu_xxIPo
-Message-ID: <CACF7NThLdA_T1efkn==f1oaZBLAmzcN1pA--SmJzjTONzjOLQw@mail.gmail.com>
-Subject: MRs created from previous grub-devel@gnu.org contributions
-To: The development of GNU GRUB <grub-devel@gnu.org>
+Date: Mon, 13 Apr 2026 13:57:07 -0600
+X-Gm-Features: AQROBzBAjf0EFVKgZVwsM1w-xCeyIrdBnXkkEV9CMD_hA7Nc2hoJFkGDd6Cr4c0
+Message-ID: <CACF7NTgLgnbduT4_HgOOscZ1VaWKY52B=XR-XQSwPV1zEqxnMA@mail.gmail.com>
+Subject: GRUB MR status at freedesktop: Reviewed-by and Tested-by not yet on
+ merge commits
+To: grub-devel@lists.freedesktop.org
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: CnSu3ClduzjW8KNN7kk8n6fVhJ_wVbSENF40q7IbP28_1775849695
+X-Mimecast-MFC-PROC-ID: WVo2mdSIKeG1zBfgxSW94Eaue1OEFaJXVOitr-URVTQ_1776110239
 X-Mimecast-Originator: redhat.com
 Received-SPF: pass client-ip=170.10.129.124; envelope-from=lsandova@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
@@ -80,8 +82,8 @@ X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.54,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=0.001,
  RCVD_IN_MSPIKE_WL=0.001, RCVD_IN_VALIDITY_RPBL_BLOCKED=0.001,
- RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001, SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
- T_KAM_HTML_FONT_INVALID=0.01 autolearn=ham autolearn_force=no
+ RCVD_IN_VALIDITY_SAFE_BLOCKED=0.001, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -96,148 +98,57 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 From: Leo Sandoval via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Leo Sandoval <lsandova@redhat.com>, grub-devel@lists.freedesktop.org,
- Pavel Valena <pvalena@redhat.com>, Marta Lewandowska <mlewando@redhat.com>
-Content-Type: multipart/mixed; boundary="===============4978069441146068452=="
+Cc: Leo Sandoval <lsandova@redhat.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary="===============5415394382887813508=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============4978069441146068452==
-Content-Type: multipart/alternative; boundary="000000000000315eda064f203aaf"
+--===============5415394382887813508==
+Content-Type: multipart/alternative; boundary="000000000000cc3f82064f5ce37a"
 
---000000000000315eda064f203aaf
+--000000000000cc3f82064f5ce37a
 Content-Type: text/plain; charset="UTF-8"
 
-Hi team,
+As you may have noticed, several MRs have been merged but several others
+are still pending. MR merge rate has been delayed because we are still
+working to include Git commit trailers, such as `Reviewed-by:` and
+`Tested-by:`. Including this metadata in every merge commit is quite
+important as you know. BTW, The `Signed-off` is now part of the CI, so if
+it's missing, the MR's pipeline will fail soon.
 
-As you may have noticed, several MRs have been created in the new GRUB
-repository [1] based on previous grub-devel@gnu.org contributions. The
-intention is to bring that valuable work back into MRs and ideally merge as
-much as possible.
+Fortunately on fdo (freedesktop) there is a bot (marge-bot) that can help
+us include this data, but it is still not fully working as expected. You
+can see the latest status at [1].
 
-For those that your name is on the MR list [2], please review the MRs
-created on behalf of you, see if these are still relevant, either close
-them or if valid, there are two options to do further modifications:
-
-
-   -
-
-   Create suggestions: gitlab has this one button when commenting on
-   line(s) of code, and Pavel (he was the one that created all MRs) will
-   accept any such suggestions (and squash all those)
-   -
-
-   Create a new MR; if this is the path, indicate the reason on the ticket
-   and we can close it, and then open the new one
-
-
-If your name is on the list but you have not yet registered to Freedesktop,
-please check the instructions at [3].
-
-Lastly, Pavel led all this work, and Marta and I reviewed it. Of course, if
-you are the author, you have much more context than us, so I ask for your
-attention if that is the case.
-
+If you know of a better way to, please include your feedback at [1].
 
 Leo
 
-[1]
-https://gitlab.freedesktop.org/gnu-grub/grub/-/merge_requests/?sort=updated_desc&state=opened&first_page_size=100
+[1] https://gitlab.freedesktop.org/gnu-grub/grub/-/work_items/3
 
-[2] https://github.com/pvalena/grub-devel/blob/main/MRS_BY_AUTHOR.md
-
-[3]
-https://gitlab.freedesktop.org/gnu-grub/grub/-/raw/master/CONTRIBUTING?ref_type=heads
-
---000000000000315eda064f203aaf
+--000000000000cc3f82064f5ce37a
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><span id=3D"gmail-docs-internal-guid-1bf4dc81-7fff-8609-02=
-24-c9ffa04dc2f9"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;ma=
-rgin-bottom:0pt"><span style=3D"font-family:Arial,sans-serif;color:rgb(0,0,=
-0);background-color:transparent;font-variant-numeric:normal;font-variant-ea=
-st-asian:normal;font-variant-alternates:normal;vertical-align:baseline">Hi =
-team,</span></p><br><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt=
-;margin-bottom:0pt"><span style=3D"font-family:Arial,sans-serif;color:rgb(0=
-,0,0);background-color:transparent;font-variant-numeric:normal;font-variant=
--east-asian:normal;font-variant-alternates:normal;vertical-align:baseline">=
-As you may have noticed, several MRs have been created in the new GRUB repo=
-sitory [1] based on previous <a href=3D"mailto:grub-devel@gnu.org">grub-dev=
-el@gnu.org</a> contributions. The intention is to bring that valuable work =
-back into MRs and ideally merge as much as possible.</span></p><br><p dir=
-=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt"><span =
-style=3D"font-family:Arial,sans-serif;color:rgb(0,0,0);background-color:tra=
-nsparent;font-variant-numeric:normal;font-variant-east-asian:normal;font-va=
-riant-alternates:normal;vertical-align:baseline">For those that your name i=
-s on the MR list [2], please review the MRs created on behalf of you, see i=
-f these are still relevant, either close them or if valid, there are two op=
-tions to do further modifications:</span></p><br><ul style=3D"margin-top:0p=
-x;margin-bottom:0px"><li dir=3D"ltr" style=3D"list-style-type:disc;font-fam=
-ily:Arial,sans-serif;color:rgb(0,0,0);background-color:transparent;font-var=
-iant-numeric:normal;font-variant-east-asian:normal;font-variant-alternates:=
-normal;vertical-align:baseline;white-space:pre"><p dir=3D"ltr" style=3D"lin=
-e-height:1.38;margin-top:0pt;margin-bottom:0pt" role=3D"presentation"><span=
- style=3D"background-color:transparent;font-variant-numeric:normal;font-var=
-iant-east-asian:normal;font-variant-alternates:normal;vertical-align:baseli=
-ne">Create suggestions: gitlab has this one button when commenting on line(=
-s) of code, and Pavel (he was the one that created all MRs) will=C2=A0 acce=
-pt any such suggestions (and squash all those)</span></p></li><li dir=3D"lt=
-r" style=3D"list-style-type:disc;font-family:Arial,sans-serif;color:rgb(0,0=
-,0);background-color:transparent;font-variant-numeric:normal;font-variant-e=
-ast-asian:normal;font-variant-alternates:normal;vertical-align:baseline;whi=
-te-space:pre"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margi=
-n-bottom:0pt" role=3D"presentation"><span style=3D"background-color:transpa=
-rent;font-variant-numeric:normal;font-variant-east-asian:normal;font-varian=
-t-alternates:normal;vertical-align:baseline">Create a new MR; if this is th=
-e path, indicate the reason on the ticket and we can close it, and then ope=
-n the new one</span></p></li></ul><br><p dir=3D"ltr" style=3D"line-height:1=
-.38;margin-top:0pt;margin-bottom:0pt"><span style=3D"font-family:Arial,sans=
--serif;color:rgb(0,0,0);background-color:transparent;font-variant-numeric:n=
-ormal;font-variant-east-asian:normal;font-variant-alternates:normal;vertica=
-l-align:baseline">If your name is on the list but you have not yet register=
-ed to Freedesktop, please check the instructions at [3].</span></p><br><p d=
-ir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt"><spa=
-n style=3D"font-family:Arial,sans-serif;color:rgb(0,0,0);background-color:t=
-ransparent;font-variant-numeric:normal;font-variant-east-asian:normal;font-=
-variant-alternates:normal;vertical-align:baseline">Lastly, Pavel led all th=
-is work, and Marta and I reviewed it. Of course, if you are the author, you=
- have much more context than us, so I ask for your attention if that is the=
- case.</span></p><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;ma=
-rgin-bottom:0pt"><span style=3D"font-family:Arial,sans-serif;color:rgb(0,0,=
-0);background-color:transparent;font-variant-numeric:normal;font-variant-ea=
-st-asian:normal;font-variant-alternates:normal;vertical-align:baseline"><br=
-></span></p><p style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt">=
-<span style=3D"font-family:Arial,sans-serif;color:rgb(0,0,0);background-col=
-or:transparent;font-variant-numeric:normal;font-variant-east-asian:normal;f=
-ont-variant-alternates:normal;vertical-align:baseline">Leo</span></p><br><p=
- dir=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt"><s=
-pan style=3D"font-family:Arial,sans-serif;color:rgb(0,0,0);background-color=
-:transparent;font-variant-numeric:normal;font-variant-east-asian:normal;fon=
-t-variant-alternates:normal;vertical-align:baseline">[1] <a href=3D"https:/=
-/gitlab.freedesktop.org/gnu-grub/grub/-/merge_requests/?sort=3Dupdated_desc=
-&amp;state=3Dopened&amp;first_page_size=3D100">https://gitlab.freedesktop.o=
-rg/gnu-grub/grub/-/merge_requests/?sort=3Dupdated_desc&amp;state=3Dopened&a=
-mp;first_page_size=3D100</a></span></p><p dir=3D"ltr" style=3D"line-height:=
-1.38;margin-top:0pt;margin-bottom:0pt"><span style=3D"font-family:Arial,san=
-s-serif;color:rgb(0,0,0);background-color:transparent;font-variant-numeric:=
-normal;font-variant-east-asian:normal;font-variant-alternates:normal;vertic=
-al-align:baseline">[2] <a href=3D"https://github.com/pvalena/grub-devel/blo=
-b/main/MRS_BY_AUTHOR.md">https://github.com/pvalena/grub-devel/blob/main/MR=
-S_BY_AUTHOR.md</a></span></p><p dir=3D"ltr" style=3D"line-height:1.38;margi=
-n-top:0pt;margin-bottom:0pt"><span style=3D"font-family:Arial,sans-serif;co=
-lor:rgb(0,0,0);background-color:transparent;font-variant-numeric:normal;fon=
-t-variant-east-asian:normal;font-variant-alternates:normal;vertical-align:b=
-aseline">[3] <a href=3D"https://gitlab.freedesktop.org/gnu-grub/grub/-/raw/=
-master/CONTRIBUTING?ref_type=3Dheads">https://gitlab.freedesktop.org/gnu-gr=
-ub/grub/-/raw/master/CONTRIBUTING?ref_type=3Dheads</a></span></p></span><br=
- class=3D"gmail-Apple-interchange-newline"></div>
+<div dir=3D"ltr">As you may have noticed, several MRs have been merged but =
+several others are still pending. MR merge rate has been delayed because we=
+ are still working to include Git commit trailers, such as `Reviewed-by:` a=
+nd `Tested-by:`. Including this metadata in every merge commit is quite imp=
+ortant as you know.=C2=A0BTW, The `Signed-off` is now part of the CI, so if=
+ it&#39;s missing, the MR&#39;s pipeline will fail soon.<br><br>Fortunately=
+ on fdo (freedesktop) there is a bot (marge-bot) that can help us include t=
+his data, but it is still not fully working as expected. You can see the la=
+test status at [1].<br><br>If you know of a better way to, please include y=
+our feedback at [1].<div><br></div><div>Leo<br><br>[1] <a href=3D"https://g=
+itlab.freedesktop.org/gnu-grub/grub/-/work_items/3">https://gitlab.freedesk=
+top.org/gnu-grub/grub/-/work_items/3</a></div></div>
 
---000000000000315eda064f203aaf--
+--000000000000cc3f82064f5ce37a--
 
 
 
---===============4978069441146068452==
+--===============5415394382887813508==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -247,6 +158,6 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============4978069441146068452==--
+--===============5415394382887813508==--
 
 
