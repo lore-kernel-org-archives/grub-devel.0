@@ -4,111 +4,90 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 3BEE1CD37AC
-	for <grub-devel@archiver.kernel.org>; Wed, 13 May 2026 16:37:16 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 6F6A1CD4F25
+	for <grub-devel@archiver.kernel.org>; Thu, 14 May 2026 16:52:32 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1wNCZu-0008Vj-Bx; Wed, 13 May 2026 12:36:58 -0400
+	id 1wNZIE-00064m-7U; Thu, 14 May 2026 12:52:14 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Zhao.Jiaqing@amd.com>)
- id 1wNCBt-0005GX-AR
- for grub-devel@gnu.org; Wed, 13 May 2026 12:12:09 -0400
-Received: from mail-northcentralusazlp170130007.outbound.protection.outlook.com
- ([2a01:111:f403:c105::7] helo=CH4PR04CU002.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1wNZID-000640-3K
+ for grub-devel@gnu.org; Thu, 14 May 2026 12:52:13 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <Zhao.Jiaqing@amd.com>)
- id 1wNCBr-0002Fa-9b
- for grub-devel@gnu.org; Wed, 13 May 2026 12:12:09 -0400
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=k6wzMse3p0sf/MS22J7+hu5ZMGc1AwQhCpJ2Bh8iy2Xw/2UWtS9YpaBEgHfNdrvWMRA2pRa6dT8ELtj/4VlUaA908nQLZ6TFcXG3LUXMjge1QDNpVheL6muX3I+9dMIylXrFBFl5paCOeupZhFb8UgIi5FYimepsihwBFNw5N9d7jEgPVL794clh+FJIFUaoXKRnsH+Maup+5TiungN1cWsVqAa8/KMBIEea1YEDMo31n7WR5boNME4ULSBZlsx07sna7fERedEteU70sv/iZdjqN2eSeahsup7kU4n4sD8ggvXy2/+1q+aI4wjPKa8lotr42TkznZWAPoq8K7PLiA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pFYbDQlSeqkuDs9OECTdi5O/w7qSshrFwM7eKa1740s=;
- b=Xo64TZ1dFW266DhcVYEjSOV1KchPIrLcf43sza2jJb+m/MgA4ASxRduC1/cTzAoWHY84DtxKtluf7n5xey9oF1Jejmq6Wz6VBMuG/t8RX1oRzwuuRaxkVLsR9ui5fGo2FGiAuaobdb1K+4o59wMcMwWEJdJGVWjULfbdtWvozWy8868GDUhDpU5uMPuMIV8hnjzlxeSy6c8w5PloflNedSdN7AXTds0jnOumr0sMC8bS2kXZ7DjlZuwNnYhfmEddkcU6yaO77S91MLHNdJ/U4hNOuGz08RoX9Td/z1IFyGbSnvRjzLLOxJswTvefeunnpKUA73+aay+fPCAvkd4SvA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=gnu.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pFYbDQlSeqkuDs9OECTdi5O/w7qSshrFwM7eKa1740s=;
- b=5CdA2YBaDHvV8Ory+vtZDshjfWb5WrILma5Wn/zb4oNYhPeTTBG9z8IcPa8qwyZRwM9YAYd7JbyNSVFHUoOGxzOBHk3rMrGvgpVMmudyZktrPR+1dXsxlj00yUKHw6IWITEEZe9+EbTX+oCmlkaPEfwgLXq0xtcm9djJJ5FMvYs=
-Received: from CH2PR19CA0009.namprd19.prod.outlook.com (2603:10b6:610:4d::19)
- by DS0PR12MB6629.namprd12.prod.outlook.com (2603:10b6:8:d3::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9891.23; Wed, 13 May
- 2026 16:12:01 +0000
-Received: from CH1PEPF0000AD80.namprd04.prod.outlook.com
- (2603:10b6:610:4d:cafe::66) by CH2PR19CA0009.outlook.office365.com
- (2603:10b6:610:4d::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.20.9913.12 via Frontend Transport; Wed,
- 13 May 2026 16:12:01 +0000
-X-MS-Exchange-Authentication-Results: spf=pass (sender IP is 165.204.84.17)
- smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CH1PEPF0000AD80.mail.protection.outlook.com (10.167.244.90) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.25.13 via Frontend Transport; Wed, 13 May 2026 16:12:01 +0000
-Received: from zjiaqing-ubuntu-vm.amd.com (10.180.168.240) by
- satlexmb07.amd.com (10.181.42.216) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.41; Wed, 13 May 2026 11:11:57 -0500
-To: <grub-devel@gnu.org>
-Subject: [PATCH 2/2] relocator/x86: inherit firmware PML4 in preamble page
- table
-Date: Thu, 14 May 2026 00:11:35 +0800
-Message-ID: <20260513161135.4359-3-Zhao.Jiaqing@amd.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260513161135.4359-1-Zhao.Jiaqing@amd.com>
-References: <20260513161135.4359-1-Zhao.Jiaqing@amd.com>
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1wNZI8-0005mH-Sk
+ for grub-devel@gnu.org; Thu, 14 May 2026 12:52:12 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1778777526;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=bnxYMIUDFXJv1mxF5XnfCpyOG3T5+D4EbWDmMqmFNco=;
+ b=VZX4xA7OKdX87mJkLEdlVy2+0XSqDG5GiIQLlCYz/KRuEl8rlczVz0i22XJa+856obxnR4
+ 8d75X8ne89NWa9QCICm80oGN93j5xCdGiddAB5QE+613TdGBpM2FKLScHvuI66UyA1Hwch
+ 0iEtdAIzWhoKPbXlKauT7UcrvJfmxtA=
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
+ [209.85.219.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-324-UrokYN4dPIK4kz9n93SQ4w-1; Thu, 14 May 2026 12:52:04 -0400
+X-MC-Unique: UrokYN4dPIK4kz9n93SQ4w-1
+X-Mimecast-MFC-AGG-ID: UrokYN4dPIK4kz9n93SQ4w_1778777524
+Received: by mail-qv1-f71.google.com with SMTP id
+ 6a1803df08f44-8b49260e3d5so103215956d6.2
+ for <grub-devel@gnu.org>; Thu, 14 May 2026 09:52:04 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20251104; t=1778777524; x=1779382324;
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to;
+ bh=bnxYMIUDFXJv1mxF5XnfCpyOG3T5+D4EbWDmMqmFNco=;
+ b=nf7wmzM78ZAi22NfruTPRVMsIAXxCmKha4JZyvJrkvjHXEeRv3lzLkqXCPLtCXmLTM
+ Imk0QCxa55K9Qgo/mE6zeqjL5Rm/FwM5VQ4vG7RqPCtaYnim4/uGUnjvqDv8xNjHNCnq
+ F6Dt74oSMv17HMGrcOTj3AqrEmUP0TzTHb+OFvNOhcodyx0Q5mKKve0PTHsBlHQD8M8r
+ yoTc335bk60V+c8UTIbQgTo4FQphHugMhPXaEhmnE1/jgd1/hC+eGxxr7MEwiJgAXAeV
+ Rj5bDUIF3BPdKz+OEHTekoCO+0YjjpPY3NGF5say+0Q+wwLReET80CrQIcXu8ab+hgwQ
+ jNwA==
+X-Gm-Message-State: AOJu0YzEec1uR/QlxKOABWvEWgVnB3uiMA+KG3jCH59kUlE47yMUk17c
+ Qe3p64zFwZ9gOTBvYYtHA2XmyDqEOu9wz2uojmL2jus8ghbUHKexaGKINxUV1r5D2xxe7MuRS6y
+ ak5s3NpHSOrW/Y7/YJZH7x8yO+/O13TywlzzxuedUeu4uiuMQcgmk1pzpsiczhfZP1CAXKTQtkO
+ dlBFEA21FcZdsn616uLOHFDc9h+IcO5hTRN5xgIg==
+X-Gm-Gg: Acq92OEx9VBMUWUu2jo7bez91TiIYfjQzxM915XBC55EVNca50Bqax0rCMPbUUkNq9D
+ UT9HgSfieVp7ltyDU2m3HfZHKTutUtJECT2GAMXz4D3ZdftN0u+zNLkOlV0OZZYEnvnDkLn/Ypj
+ xCSdAoI4i5LQFyQY+HifBsuBYx/rhuvmUnQYChAjo68dksaVFyf82VJRciJCeW5ybd0HvLjS/PJ
+ dMB7Dh5sTwwgGeC+TrE4/eadc7wsg2zNstR8u9v+QDoL0i8kZ8+wwMxMj9P3/yClF7hsLHtVhdj
+ iwWMOA==
+X-Received: by 2002:a05:6214:6118:b0:8a5:104b:e38e with SMTP id
+ 6a1803df08f44-8ca0f6bcf38mr4492466d6.38.1778777523699; 
+ Thu, 14 May 2026 09:52:03 -0700 (PDT)
+X-Received: by 2002:a05:6214:6118:b0:8a5:104b:e38e with SMTP id
+ 6a1803df08f44-8ca0f6bcf38mr4491846d6.38.1778777522969; Thu, 14 May 2026
+ 09:52:02 -0700 (PDT)
 MIME-Version: 1.0
-X-Originating-IP: [10.180.168.240]
-X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH1PEPF0000AD80:EE_|DS0PR12MB6629:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2fcb6339-1e4b-4cd1-0fe9-08deb10a5d9c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|376014|1800799024|36860700016|56012099003|22082099003|18002099003|11063799003|3023799003;
-X-Microsoft-Antispam-Message-Info: Cq+zk35VwO5fnMku5mBwQE7ggB2EmM30SSG4GItpJaaaRswQwUCPg4J1d+yYw+LyI6UW58Kh7IOkOBvMabkD9+oq9cKCm2zqP9WcsjyXQss57p3oBOdJNSZ8lm+3guGITG5HwsCfIeJvrghFolB6LOpnqHY3N8OqHfkZIQnzuOPsAHFTJ4T0N00fNtjUGxi0Q87Px9/905+PFPg9slTPvXE59x1ey3bcogl3pAtdR5kBE0GvpURBtuufcQY9R7YQAM3UCuD2sSvj4ZywOQOMYyePk9QWjAobOrIV0EIRCircVfKvwcQZDpvCj0UTt0GtisB+XwwyeMRHOfb29O2PTykJaohCy3rOtaY29b0pRHv1nt14K73A++xYZle4I0Se7XIMN7Kn6xjPlnBTL74TzTejbHdHS5TIBU8tZpJUvKIpa2Dhh2eNFrXOJqwPhb2mud6dQbpM0MKBUBECytshaTJcaQQdU+YpeV7R+OabUIASPJTbuXCd1HS4dmPy6TfepSrImbeJXlPrg3yFvbx3ZnfiUupzW/SRFd+esQgYNv/vaTBEPJfgXd4jV9ppMmFfdFxbOftVoj5Qqw3mTv5fTHBvbRBmdyJzBWbUxK9L8wKfN2axPugUo7QCydEYa8x96rNs5ETTOpb0YzcbUMmZvBYXIu7gf9ZI9zVlQd3nw2XrvF2/oOgNqSaws6HBRju6Y13DmaGIX5NeHWtLD8Jhv3QxdRkgVTOMFeFyGp7+1j0=
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(376014)(1800799024)(36860700016)(56012099003)(22082099003)(18002099003)(11063799003)(3023799003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: zeLrDwrg6SnHYZmjXPf4LhtZoPYZyIG+jTq0LzdfQcif+UNQal/41i0vegHnuT+8qXlTVeji+Pe812Uw2pwjGh3hqgBtq2DG+BkUpcMbU4uT7SHWAiXVh+G1hNoKpw1dMIyUBV62ovSy+cbsvF51SOFXjQRqHPbpdPaTR/oGsFltJezwlRT0atOM66WJuWY1yD+JrCwOt7U/AF/qPt6VBX4gREMw+nL/vMCoEm0+q5Ybn3UabL771r7lDvzgWHZFmoAhZIlXBjNGqwVuUhfG7M7jI7EP6BmxUzk1oUOWEaToMPkSRp3luzfUJyeXb7KOLOZYH/78TD1ZgD7HtRvGQfNYgMRG/SpRm2u3bVxttGokdDceMu/woNx5B3Nwpcg9t/4cys5dP6+s5lPXGvYyd6U/afw02QqkNYBE7V9YXtqw15RcQ/MfcWg5kHo2GkkX
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 May 2026 16:12:01.0928 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2fcb6339-1e4b-4cd1-0fe9-08deb10a5d9c
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CH1PEPF0000AD80.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB6629
-Received-SPF: permerror client-ip=2a01:111:f403:c105::7;
- envelope-from=Zhao.Jiaqing@amd.com;
- helo=CH4PR04CU002.outbound.protection.outlook.com
+References: <20260513161135.4359-1-Zhao.Jiaqing@amd.com>
+In-Reply-To: <20260513161135.4359-1-Zhao.Jiaqing@amd.com>
+Date: Thu, 14 May 2026 10:51:52 -0600
+X-Gm-Features: AVHnY4J5R6hfzWlHpedSDIDFHDy-mV8WGdtN7TFr6QCMD_ei8pYyS5uu50TVReE
+Message-ID: <CACF7NTjPsu_xA0OfmQT0NqMdbjnMTT4u0AEWqn2Lw41Nb3rAzA@mail.gmail.com>
+Subject: Re: [PATCH 0/2] relocator/x86: fix multiboot2 Xen boot failure on
+ GRUB 2.14
+To: Jiaqing Zhao <Zhao.Jiaqing@amd.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: TitpHI4nVSyf28WjCrVT71btBwCxIq2kMgWYXKAp2qc_1778777524
+X-Mimecast-Originator: redhat.com
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=lsandova@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -24
 X-Spam_score: -2.5
 X-Spam_bar: --
 X-Spam_report: (-2.5 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.445,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H5=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Wed, 13 May 2026 12:36:50 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -120,48 +99,412 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Jiaqing Zhao via Grub-devel <grub-devel@gnu.org>
+From: Leo Sandoval via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Jiaqing Zhao <Zhao.Jiaqing@amd.com>, Leo Sandoval <lsandova@redhat.com>,
+Cc: Leo Sandoval <lsandova@redhat.com>, grub-devel@gnu.org,
  Marta Lewandowska <mlewando@redhat.com>,
  Alex Burmashev <alexander.burmashev@oracle.com>,
  Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============3456224657962107283=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-Q29tbWl0IDY4OThmY2Y3NGQxMyAoInJlbG9jYXRvcjogU3dpdGNoIHRvIG93biBwYWdlIHRhYmxl
-IHdoaWxlIG1vdmluZwpjaHVua3MiKSBtYWtlcyB0aGUgcmVsb2NhdG9yIHN3aXRjaCBDUjMgdG8g
-YSBHUlVCLW93bmVkIHBhZ2UgdGFibGUgdG8KcHJldmVudCBjaHVuayBtb3ZlcnMgY2xvYmJlcmlu
-ZyBmaXJtd2FyZS1vd25lZCBwYWdlIHRhYmxlLCB3aXRoCmlkZW50aWNhbCBtYXBwaW5nIGluIFsw
-LCBtYXhfcmFtX3NpemUpIHJhbmdlLgoKSG93ZXZlciwgZm9yIGxvYWRlZCBpbWFnZXMgdGhhdCB1
-c2UgRUZJIGJvb3Qgc2VydmljZXMgb3IgTU1JTyBtYXBwZWQKYWJvdmUgbWF4X3JhbV9zaXplLCB0
-aG9zZSBhZGRyZXNzZXMgYXJlIGFic2VudCBmcm9tIHRoZSBwcmVhbWJsZSBwYWdlCnRhYmxlLCBj
-YXVzaW5nICNQRiBvbiBhY2Nlc3MuIEZpeCBieSBjb3B5aW5nIHRoZSBmaXJtd2FyZSdzIFBNTDQg
-YW5kCm9ubHkgb3ZlcndyaXRpbmcgZW50cmllcyBmb3IgWzAsIG1heF9yYW1fc2l6ZSkuCgpBc3Np
-c3RlZC1ieTogZ2l0aHViLWNvcGlsb3Q6Y2xhdWRlLW9wdXMtNC43ClNpZ25lZC1vZmYtYnk6IEpp
-YXFpbmcgWmhhbyA8Wmhhby5KaWFxaW5nQGFtZC5jb20+Ci0tLQogZ3J1Yi1jb3JlL2xpYi9pMzg2
-L3JlbG9jYXRvcl9jb21tb25fYy5jIHwgOCArKysrKysrKwogMSBmaWxlIGNoYW5nZWQsIDggaW5z
-ZXJ0aW9ucygrKQoKZGlmZiAtLWdpdCBhL2dydWItY29yZS9saWIvaTM4Ni9yZWxvY2F0b3JfY29t
-bW9uX2MuYyBiL2dydWItY29yZS9saWIvaTM4Ni9yZWxvY2F0b3JfY29tbW9uX2MuYwppbmRleCBj
-OWM1ZWZhNzIuLmJlNGRhMWZhOCAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2xpYi9pMzg2L3JlbG9j
-YXRvcl9jb21tb25fYy5jCisrKyBiL2dydWItY29yZS9saWIvaTM4Ni9yZWxvY2F0b3JfY29tbW9u
-X2MuYwpAQCAtMTA5LDYgKzEwOSw3IEBAIGdydWJfY3B1X3JlbG9jYXRvcl9wcmVhbWJsZSAodm9p
-ZCAqcmVscykKICAgZ3J1Yl91aW50NjRfdCAqcHQyID0gcHQzICsgKG5wdDNwYWdlcyA8PCBQQUdF
-X0lEWF9TSVpFKTsKICAgZ3J1Yl91aW50NjRfdCAqZW5kcHJlYW1ibGUgPSBwdDIgKyAobnB0MnBh
-Z2VzIDw8IFBBR0VfSURYX1NJWkUpOwogICBncnViX3VpbnQ2NF90IGk7CisgIGdydWJfdWludDY0
-X3QgZmlybXdhcmVfY3IzOwogCiAgIC8qIG1vdmFicyAkcHQ0LCAlcmF4LiAgKi8KICAgKnArKyA9
-IDB4NDg7CkBAIC0xMjUsNiArMTI2LDEzIEBAIGdydWJfY3B1X3JlbG9jYXRvcl9wcmVhbWJsZSAo
-dm9pZCAqcmVscykKICAgKnArKyA9IDB4ZTk7CiAgICooZ3J1Yl91aW50MzJfdCAqKSBwID0gKGdy
-dWJfdWludDhfdCAqKSBlbmRwcmVhbWJsZSAtIHAgLSA0OwogCisgIC8qCisgICAqIEluaGVyaXQg
-dGhlIGZpcm13YXJlJ3MgUE1MNCBzbyB0aGF0IGhpZ2ggbWFwcGluZ3MgKEVGSSBydW50aW1lLCBN
-TUlPLCBldGMuKQorICAgKiByZW1haW4gcmVhY2hhYmxlIHdoaWxlIGFmdGVyIHN3aXRjaGluZyB0
-byBvd24gcGFnZSB0YWJsZS4KKyAgICovCisgIGFzbSB2b2xhdGlsZSAoIm1vdiAlJWNyMywgJTAi
-IDogIj1yIiAoZmlybXdhcmVfY3IzKSk7CisgIGdydWJfbWVtY3B5IChwdDQsICh2b2lkICopIChm
-aXJtd2FyZV9jcjMgJiB+MHhmZmZVTEwpLCBHUlVCX1BBR0VfU0laRSk7CisKICAgZm9yIChpID0g
-MDsgaSA8IG5wdDNwYWdlczsgaSsrKQogICAgIHB0NFtpXSA9ICgoZ3J1Yl91aW50NjRfdCkgcHQz
-ICsgKGkgPDwgR1JVQl9QQUdFX1NISUZUKSkgfCBQQUdFX1BSRVNFTlQgfCBQQUdFX1dSSVRBQkxF
-IHwgUEFHRV9VU0VSOwogCi0tIAoyLjUzLjAKCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdu
-dS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============3456224657962107283==
+Content-Type: multipart/alternative; boundary="00000000000064357b0651c9ea7f"
+
+--00000000000064357b0651c9ea7f
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Thanks for your series Jiaqing
+
+We no longer accept contributions from the mailing list; we recently
+switched to GitLab. Please create an account, verify it and propose an MR.
+Detailed instructions are at
+
+https://gitlab.freedesktop.org/gnu-grub/grub/-/blob/master/CONTRIBUTING
+
+Leo
+
+On Wed, May 13, 2026 at 10:12=E2=80=AFAM Jiaqing Zhao <Zhao.Jiaqing@amd.com=
+> wrote:
+
+> Booting Xen via multiboot2 on x86_64 EFI is currently broken in two
+> independent ways introduced by recent hardening work in the relocator
+> path. This series fixes both issues.
+>
+> The first regression comes from commit d72208423dca ("kern/dl: Use
+> correct segment in grub_dl_set_mem_attrs()"), which now correctly
+> applies read-only attributes according to ELF section flags to .text
+> sections of loaded modules. The x86 relocator stubs are, however,
+> patched in place at runtime. With the new attributes in effect the
+> runtime patch faults with #PF due to a write to a read-only page.
+> Patch 1 moves those stubs to a dedicated .text.relocator section flagged
+> "awx" (writable, executable) so the assembler emits expected ELF section
+> flags for that usage.
+>
+> Fail log:
+> kern/dl.c:grub_dl_set_mem_attrs:684:modules: setting memory attributes fo=
+r
+> section 1 at 0x7b3b7000, segement flags 0x6
+> kern/dl.c:grub_dl_set_mem_attrs:699:modules: set_attrs 0x5, clear_attrs 0=
+x2
+> kern/dl.c:grub_dl_set_mem_attrs:684:modules: setting memory attributes fo=
+r
+> section 3 at 0x7b3be000, segement flags 0x2
+> kern/dl.c:grub_dl_set_mem_attrs:699:modules: set_attrs 0x4, clear_attrs 0=
+x3
+> kern/dl.c:grub_dl_set_mem_attrs:684:modules: setting memory attributes fo=
+r
+> section 4 at 0x7b3bf000, segement flags 0x3
+> kern/dl.c:grub_dl_set_mem_attrs:699:modules: set_attrs 0x6, clear_attrs 0=
+x1
+> kern/dl.c:grub_dl_set_mem_attrs:684:modules: setting memory attributes fo=
+r
+> section 5 at 0x7b3c0000, segement flags 0x3
+> kern/dl.c:grub_dl_set_mem_attrs:699:modules: set_attrs 0x6, clear_attrs 0=
+x1
+> kern/dl.c:grub_dl_set_mem_attrs:684:modules: setting memory attributes fo=
+r
+> section 6 at 0x7b3c1000, segement flags 0x2
+> kern/dl.c:grub_dl_set_mem_attrs:699:modules: set_attrs 0x4, clear_attrs 0=
+x3
+> kern/dl.c:grub_dl_flush_cache:606:modules: flushing 0xb000 bytes at
+> 0x7b3b7000
+> kern/dl.c:grub_dl_load_core_noinit:798:modules: module name: relocator
+> kern/dl.c:grub_dl_load_core_noinit:799:modules: init function: 0x0
+>
+> !!!! X64 Exception Type - 0E(#PF - Page-Fault)  CPU Apic ID - 00000000 !!=
+!!
+> ExceptionData - 0000000000000003  I:0 R:0 U:0 W:1 P:1 PK:0 SS:0 SGX:0
+> RIP  - 000000007B3BD1C4, CS  - 0000000000000038, RFLAGS - 000000000021024=
+6
+> RAX  - 0000000036D76289, RCX - 000000007FEC7ED8, RDX - 000000007B3B7BCA
+> RBX  - 0000000000000000, RSP - 000000007FEC8290, RBP - 000000007FEC82D0
+> RSI  - 0000000000000048, RDI - 0000000000003000
+> R8   - 0000000000000000, R9  - 0000000000000020, R10 - 000000007DFC5CB0
+> R11  - 00000000003E8000, R12 - 000000007E126F98, R13 - 000000007DF0AF20
+> R14  - 000000007DF0AF28, R15 - 000000007DF0AF30
+> DS   - 0000000000000030, ES  - 0000000000000030, FS  - 0000000000000030
+> GS   - 0000000000000030, SS  - 0000000000000030
+> CR0  - 0000000080010033, CR2 - 000000007B3B7BCA, CR3 - 000000007FC01000
+> CR4  - 0000000000000668, CR8 - 0000000000000000
+> DR0  - 0000000000000000, DR1 - 0000000000000000, DR2 - 0000000000000000
+> DR3  - 0000000000000000, DR6 - 00000000FFFF0FF0, DR7 - 0000000000000400
+> GDTR - 000000007F9D4000 0000000000000057, LDTR - 0000000000000000
+> IDTR - 000000007F520018 0000000000000FFF,   TR - 0000000000000048
+> FXSAVE_STATE - 000000007F9D3460
+> !!!! Find image based on IP(0x7B3BD1C4) (No PDB)
+> (ImageBase=3D0000000078E59000, EntryPoint=3D0000000079EC3A48) !!!!
+>
+> The second regression comes from commit 6898fcf74d13 ("relocator: Switch
+> to own page table while moving chunks"), which builds a GRUB-owned page
+> table covering [0, max_ram_size) and switches CR3 to it before moving
+> chunks, to avoid clobbering firmware-owned page tables. Unfortunately,
+> payloads such as Xen continue to access memory above max_ram_size after
+> the switch, particularly for EFI runtime services and MMIO regions
+> mapped high by the firmware, and those mappings are absent from GRUB's
+> preamble page table,which again ends in #PF. Patch 2 generates the
+> preamble PML4 based on the firmware's PML4 before overwriting entries
+> for [0, max_ram_size), so high mappings remain reachable across the CR3
+> switch.
+>
+> Fail log:
+> lib/relocator.c:grub_relocator_prepare_relocs:1553:relocator: Relocs
+> allocated
+> at 0x100000
+> lib/relocator.c:grub_relocator_prepare_relocs:1566:relocator: chunk
+> 0x3000->0x3000, 0x48
+> lib/relocator.c:grub_relocator_prepare_relocs:1566:relocator: chunk
+> 0x2000->0x2000, 0x7a2
+> lib/relocator.c:grub_relocator_prepare_relocs:1566:relocator: chunk
+> 0x27fa000->0x27fa000, 0x26c2226
+> lib/relocator.c:grub_relocator_prepare_relocs:1566:relocator: chunk
+> 0x1780000->0x1780000, 0x1079988
+> lib/relocator.c:grub_relocator_prepare_relocs:1566:relocator: chunk
+> 0x1000->0x1000, 0x18
+> lib/relocator.c:grub_relocator_prepare_relocs:1566:relocator: chunk
+> 0x7da00000->0x7da00000, 0x400000
+> lib/relocator.c:grub_relocator_prepare_relocs:1613:relocator: sorted chun=
+k
+> 0x1000->0x1000, 0x18
+> lib/relocator.c:grub_relocator_prepare_relocs:1613:relocator: sorted chun=
+k
+> 0x2000->0x2000, 0x7a2
+> lib/relocator.c:grub_relocator_prepare_relocs:1613:relocator: sorted chun=
+k
+> 0x3000->0x3000, 0x48
+> lib/relocator.c:grub_relocator_prepare_relocs:1613:relocator: sorted chun=
+k
+> 0x1780000->0x1780000, 0x1079988
+> lib/relocator.c:grub_relocator_prepare_relocs:1613:relocator: sorted chun=
+k
+> 0x27fa000->0x27fa000, 0x26c2226
+> lib/relocator.c:grub_relocator_prepare_relocs:1613:relocator: sorted chun=
+k
+> 0x7da00000->0x7da00000, 0x400000
+> !!!! X64 Exception Type - 0E(#PF - Page-Fault)  CPU Apic ID - 00000000 !!=
+!!
+> ExceptionData - 0000000000000002  I:0 R:0 U:0 W:1 P:0 PK:0 SS:0 SGX:0
+> RIP  - 000000007F517A02, CS  - 0000000000000038, RFLAGS - 000000000021024=
+6
+> RAX  - 0000000000000000, RCX - 0000000000000001, RDX - 000000007F5186E0
+> RBX  - 0000387000000402, RSP - 000000007FEC7F90, RBP - 000000007FEC8010
+> RSI  - 0000000000000000, RDI - 0000000000000001
+> R8   - 000000007FEC80CC, R9  - 0000387000000402, R10 - 0000000000000000
+> R11  - 0000000000000000, R12 - 000000007FEC80CC, R13 - 0000000000000001
+> R14  - 0000000000000000, R15 - 0000000000000001
+> DS   - 0000000000000030, ES  - 0000000000000030, FS  - 0000000000000030
+> GS   - 0000000000000030, SS  - 0000000000000030
+> CR0  - 0000000080010033, CR2 - 0000387000000402, CR3 - 0000000000101000
+> CR4  - 0000000000000668, CR8 - 0000000000000000
+> DR0  - 0000000000000000, DR1 - 0000000000000000, DR2 - 0000000000000000
+> DR3  - 0000000000000000, DR6 - 00000000FFFF0FF0, DR7 - 0000000000000400
+> GDTR - 000000007F9D4000 0000000000000057, LDTR - 0000000000000000
+> IDTR - 000000007F520018 0000000000000FFF,   TR - 0000000000000048
+> FXSAVE_STATE - 000000007F9D3460
+> !!!! Find image based on IP(0x7F517A02)
+> edk2/Build/OvmfX64/DEBUG_GCC/X64/UefiCpuPkg/CpuIo2Dxe/CpuIo2Dxe/DEBUG/Cpu=
+Io2Dxe.dll
+> (ImageBase=3D000000007F516000, EntryPoint=3D000000007F517BE3) !!!!
+>
+> With both patches applied, multiboot2 Xen boot on x86_64 EFI works
+> again, and the existing low-memory chunk-move protection is preserved.
+>
+> Jiaqing Zhao (2):
+>   relocator/x86: place runtime-patched stubs in writable section
+>   relocator/x86: inherit firmware PML4 in preamble page table
+>
+>  grub-core/lib/i386/relocator16.S        | 5 ++++-
+>  grub-core/lib/i386/relocator32.S        | 3 +++
+>  grub-core/lib/i386/relocator64.S        | 3 +++
+>  grub-core/lib/i386/relocator_asm.S      | 3 +++
+>  grub-core/lib/i386/relocator_common_c.c | 8 ++++++++
+>  grub-core/lib/x86_64/relocator_asm.S    | 3 +++
+>  6 files changed, 24 insertions(+), 1 deletion(-)
+>
+> --
+> 2.53.0
+>
+>
+
+--00000000000064357b0651c9ea7f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Thanks for your series Jiaqing</div><div><br><div>We =
+no longer accept contributions from the=C2=A0mailing list; we recently swit=
+ched to GitLab. Please create an account, verify it and propose an MR. Deta=
+iled instructions are at</div><div><br></div><div><a href=3D"https://gitlab=
+.freedesktop.org/gnu-grub/grub/-/blob/master/CONTRIBUTING">https://gitlab.f=
+reedesktop.org/gnu-grub/grub/-/blob/master/CONTRIBUTING</a></div></div><div=
+><br></div><div>Leo</div></div><br><div class=3D"gmail_quote gmail_quote_co=
+ntainer"><div dir=3D"ltr" class=3D"gmail_attr">On Wed, May 13, 2026 at 10:1=
+2=E2=80=AFAM Jiaqing Zhao &lt;<a href=3D"mailto:Zhao.Jiaqing@amd.com">Zhao.=
+Jiaqing@amd.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" s=
+tyle=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);pad=
+ding-left:1ex">Booting Xen via multiboot2 on x86_64 EFI is currently broken=
+ in two<br>
+independent ways introduced by recent hardening work in the relocator<br>
+path. This series fixes both issues.<br>
+<br>
+The first regression comes from commit d72208423dca (&quot;kern/dl: Use<br>
+correct segment in grub_dl_set_mem_attrs()&quot;), which now correctly<br>
+applies read-only attributes according to ELF section flags to .text<br>
+sections of loaded modules. The x86 relocator stubs are, however,<br>
+patched in place at runtime. With the new attributes in effect the<br>
+runtime patch faults with #PF due to a write to a read-only page.<br>
+Patch 1 moves those stubs to a dedicated .text.relocator section flagged<br=
+>
+&quot;awx&quot; (writable, executable) so the assembler emits expected ELF =
+section<br>
+flags for that usage.<br>
+<br>
+Fail log:<br>
+kern/dl.c:grub_dl_set_mem_attrs:684:modules: setting memory attributes for<=
+br>
+section 1 at 0x7b3b7000, segement flags 0x6<br>
+kern/dl.c:grub_dl_set_mem_attrs:699:modules: set_attrs 0x5, clear_attrs 0x2=
+<br>
+kern/dl.c:grub_dl_set_mem_attrs:684:modules: setting memory attributes for<=
+br>
+section 3 at 0x7b3be000, segement flags 0x2<br>
+kern/dl.c:grub_dl_set_mem_attrs:699:modules: set_attrs 0x4, clear_attrs 0x3=
+<br>
+kern/dl.c:grub_dl_set_mem_attrs:684:modules: setting memory attributes for<=
+br>
+section 4 at 0x7b3bf000, segement flags 0x3<br>
+kern/dl.c:grub_dl_set_mem_attrs:699:modules: set_attrs 0x6, clear_attrs 0x1=
+<br>
+kern/dl.c:grub_dl_set_mem_attrs:684:modules: setting memory attributes for<=
+br>
+section 5 at 0x7b3c0000, segement flags 0x3<br>
+kern/dl.c:grub_dl_set_mem_attrs:699:modules: set_attrs 0x6, clear_attrs 0x1=
+<br>
+kern/dl.c:grub_dl_set_mem_attrs:684:modules: setting memory attributes for<=
+br>
+section 6 at 0x7b3c1000, segement flags 0x2<br>
+kern/dl.c:grub_dl_set_mem_attrs:699:modules: set_attrs 0x4, clear_attrs 0x3=
+<br>
+kern/dl.c:grub_dl_flush_cache:606:modules: flushing 0xb000 bytes at 0x7b3b7=
+000<br>
+kern/dl.c:grub_dl_load_core_noinit:798:modules: module name: relocator<br>
+kern/dl.c:grub_dl_load_core_noinit:799:modules: init function: 0x0<br>
+<br>
+!!!! X64 Exception Type - 0E(#PF - Page-Fault)=C2=A0 CPU Apic ID - 00000000=
+ !!!!<br>
+ExceptionData - 0000000000000003=C2=A0 I:0 R:0 U:0 W:1 P:1 PK:0 SS:0 SGX:0<=
+br>
+RIP=C2=A0 - 000000007B3BD1C4, CS=C2=A0 - 0000000000000038, RFLAGS - 0000000=
+000210246<br>
+RAX=C2=A0 - 0000000036D76289, RCX - 000000007FEC7ED8, RDX - 000000007B3B7BC=
+A<br>
+RBX=C2=A0 - 0000000000000000, RSP - 000000007FEC8290, RBP - 000000007FEC82D=
+0<br>
+RSI=C2=A0 - 0000000000000048, RDI - 0000000000003000<br>
+R8=C2=A0 =C2=A0- 0000000000000000, R9=C2=A0 - 0000000000000020, R10 - 00000=
+0007DFC5CB0<br>
+R11=C2=A0 - 00000000003E8000, R12 - 000000007E126F98, R13 - 000000007DF0AF2=
+0<br>
+R14=C2=A0 - 000000007DF0AF28, R15 - 000000007DF0AF30<br>
+DS=C2=A0 =C2=A0- 0000000000000030, ES=C2=A0 - 0000000000000030, FS=C2=A0 - =
+0000000000000030<br>
+GS=C2=A0 =C2=A0- 0000000000000030, SS=C2=A0 - 0000000000000030<br>
+CR0=C2=A0 - 0000000080010033, CR2 - 000000007B3B7BCA, CR3 - 000000007FC0100=
+0<br>
+CR4=C2=A0 - 0000000000000668, CR8 - 0000000000000000<br>
+DR0=C2=A0 - 0000000000000000, DR1 - 0000000000000000, DR2 - 000000000000000=
+0<br>
+DR3=C2=A0 - 0000000000000000, DR6 - 00000000FFFF0FF0, DR7 - 000000000000040=
+0<br>
+GDTR - 000000007F9D4000 0000000000000057, LDTR - 0000000000000000<br>
+IDTR - 000000007F520018 0000000000000FFF,=C2=A0 =C2=A0TR - 0000000000000048=
+<br>
+FXSAVE_STATE - 000000007F9D3460<br>
+!!!! Find image based on IP(0x7B3BD1C4) (No PDB)=C2=A0 (ImageBase=3D0000000=
+078E59000, EntryPoint=3D0000000079EC3A48) !!!!<br>
+<br>
+The second regression comes from commit 6898fcf74d13 (&quot;relocator: Swit=
+ch<br>
+to own page table while moving chunks&quot;), which builds a GRUB-owned pag=
+e<br>
+table covering [0, max_ram_size) and switches CR3 to it before moving<br>
+chunks, to avoid clobbering firmware-owned page tables. Unfortunately,<br>
+payloads such as Xen continue to access memory above max_ram_size after<br>
+the switch, particularly for EFI runtime services and MMIO regions<br>
+mapped high by the firmware, and those mappings are absent from GRUB&#39;s<=
+br>
+preamble page table,which again ends in #PF. Patch 2 generates the<br>
+preamble PML4 based on the firmware&#39;s PML4 before overwriting entries<b=
+r>
+for [0, max_ram_size), so high mappings remain reachable across the CR3<br>
+switch.<br>
+<br>
+Fail log:<br>
+lib/relocator.c:grub_relocator_prepare_relocs:1553:relocator: Relocs alloca=
+ted<br>
+at 0x100000<br>
+lib/relocator.c:grub_relocator_prepare_relocs:1566:relocator: chunk<br>
+0x3000-&gt;0x3000, 0x48<br>
+lib/relocator.c:grub_relocator_prepare_relocs:1566:relocator: chunk<br>
+0x2000-&gt;0x2000, 0x7a2<br>
+lib/relocator.c:grub_relocator_prepare_relocs:1566:relocator: chunk<br>
+0x27fa000-&gt;0x27fa000, 0x26c2226<br>
+lib/relocator.c:grub_relocator_prepare_relocs:1566:relocator: chunk<br>
+0x1780000-&gt;0x1780000, 0x1079988<br>
+lib/relocator.c:grub_relocator_prepare_relocs:1566:relocator: chunk<br>
+0x1000-&gt;0x1000, 0x18<br>
+lib/relocator.c:grub_relocator_prepare_relocs:1566:relocator: chunk<br>
+0x7da00000-&gt;0x7da00000, 0x400000<br>
+lib/relocator.c:grub_relocator_prepare_relocs:1613:relocator: sorted chunk<=
+br>
+0x1000-&gt;0x1000, 0x18<br>
+lib/relocator.c:grub_relocator_prepare_relocs:1613:relocator: sorted chunk<=
+br>
+0x2000-&gt;0x2000, 0x7a2<br>
+lib/relocator.c:grub_relocator_prepare_relocs:1613:relocator: sorted chunk<=
+br>
+0x3000-&gt;0x3000, 0x48<br>
+lib/relocator.c:grub_relocator_prepare_relocs:1613:relocator: sorted chunk<=
+br>
+0x1780000-&gt;0x1780000, 0x1079988<br>
+lib/relocator.c:grub_relocator_prepare_relocs:1613:relocator: sorted chunk<=
+br>
+0x27fa000-&gt;0x27fa000, 0x26c2226<br>
+lib/relocator.c:grub_relocator_prepare_relocs:1613:relocator: sorted chunk<=
+br>
+0x7da00000-&gt;0x7da00000, 0x400000<br>
+!!!! X64 Exception Type - 0E(#PF - Page-Fault)=C2=A0 CPU Apic ID - 00000000=
+ !!!!<br>
+ExceptionData - 0000000000000002=C2=A0 I:0 R:0 U:0 W:1 P:0 PK:0 SS:0 SGX:0<=
+br>
+RIP=C2=A0 - 000000007F517A02, CS=C2=A0 - 0000000000000038, RFLAGS - 0000000=
+000210246<br>
+RAX=C2=A0 - 0000000000000000, RCX - 0000000000000001, RDX - 000000007F5186E=
+0<br>
+RBX=C2=A0 - 0000387000000402, RSP - 000000007FEC7F90, RBP - 000000007FEC801=
+0<br>
+RSI=C2=A0 - 0000000000000000, RDI - 0000000000000001<br>
+R8=C2=A0 =C2=A0- 000000007FEC80CC, R9=C2=A0 - 0000387000000402, R10 - 00000=
+00000000000<br>
+R11=C2=A0 - 0000000000000000, R12 - 000000007FEC80CC, R13 - 000000000000000=
+1<br>
+R14=C2=A0 - 0000000000000000, R15 - 0000000000000001<br>
+DS=C2=A0 =C2=A0- 0000000000000030, ES=C2=A0 - 0000000000000030, FS=C2=A0 - =
+0000000000000030<br>
+GS=C2=A0 =C2=A0- 0000000000000030, SS=C2=A0 - 0000000000000030<br>
+CR0=C2=A0 - 0000000080010033, CR2 - 0000387000000402, CR3 - 000000000010100=
+0<br>
+CR4=C2=A0 - 0000000000000668, CR8 - 0000000000000000<br>
+DR0=C2=A0 - 0000000000000000, DR1 - 0000000000000000, DR2 - 000000000000000=
+0<br>
+DR3=C2=A0 - 0000000000000000, DR6 - 00000000FFFF0FF0, DR7 - 000000000000040=
+0<br>
+GDTR - 000000007F9D4000 0000000000000057, LDTR - 0000000000000000<br>
+IDTR - 000000007F520018 0000000000000FFF,=C2=A0 =C2=A0TR - 0000000000000048=
+<br>
+FXSAVE_STATE - 000000007F9D3460<br>
+!!!! Find image based on IP(0x7F517A02) edk2/Build/OvmfX64/DEBUG_GCC/X64/Ue=
+fiCpuPkg/CpuIo2Dxe/CpuIo2Dxe/DEBUG/CpuIo2Dxe.dll (ImageBase=3D000000007F516=
+000, EntryPoint=3D000000007F517BE3) !!!!<br>
+<br>
+With both patches applied, multiboot2 Xen boot on x86_64 EFI works<br>
+again, and the existing low-memory chunk-move protection is preserved.<br>
+<br>
+Jiaqing Zhao (2):<br>
+=C2=A0 relocator/x86: place runtime-patched stubs in writable section<br>
+=C2=A0 relocator/x86: inherit firmware PML4 in preamble page table<br>
+<br>
+=C2=A0grub-core/lib/i386/relocator16.S=C2=A0 =C2=A0 =C2=A0 =C2=A0 | 5 ++++-=
+<br>
+=C2=A0grub-core/lib/i386/relocator32.S=C2=A0 =C2=A0 =C2=A0 =C2=A0 | 3 +++<b=
+r>
+=C2=A0grub-core/lib/i386/relocator64.S=C2=A0 =C2=A0 =C2=A0 =C2=A0 | 3 +++<b=
+r>
+=C2=A0grub-core/lib/i386/relocator_asm.S=C2=A0 =C2=A0 =C2=A0 | 3 +++<br>
+=C2=A0grub-core/lib/i386/relocator_common_c.c | 8 ++++++++<br>
+=C2=A0grub-core/lib/x86_64/relocator_asm.S=C2=A0 =C2=A0 | 3 +++<br>
+=C2=A06 files changed, 24 insertions(+), 1 deletion(-)<br>
+<br>
+-- <br>
+2.53.0<br>
+<br>
+</blockquote></div>
+
+--00000000000064357b0651c9ea7f--
+
+
+
+--===============3456224657962107283==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============3456224657962107283==--
+
+
