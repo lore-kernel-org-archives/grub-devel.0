@@ -4,87 +4,69 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 9F6C2C55167
-	for <grub-devel@archiver.kernel.org>; Fri, 31 Jul 2026 17:39:22 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 98A11C5516F
+	for <grub-devel@archiver.kernel.org>; Fri, 31 Jul 2026 20:02:28 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1wprCL-0003Dg-8l; Fri, 31 Jul 2026 13:39:08 -0400
+	id 1wptQr-0007lC-Jq; Fri, 31 Jul 2026 16:02:13 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1wprBr-0003CW-9i
- for grub-devel@gnu.org; Fri, 31 Jul 2026 13:38:38 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1wprBp-0006hD-AI
- for grub-devel@gnu.org; Fri, 31 Jul 2026 13:38:35 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1785519511;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=JRhT3PH4bSm06mXa2mZRm1GxikGRA6/ewgzI7gnx1vY=;
- b=PcC2iXDORxb+aizG/hPZRmWN1kDbe4aMn536UcIQp85oot6KYfwawF55MEVHugNTSDMFtN
- 42MQmRfLEzUCl7BpCWefuPR8LnI6rjvEKaibUZ2upU3HIzte5xhRY5paU2Z+WN0oqnBD8o
- Fqwtn56ArBmf4cgkv3ubKHzVkFc20lE=
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-2-5kveNE3WMoCz44b038Y7EA-1; Fri, 31 Jul 2026 13:38:29 -0400
-X-MC-Unique: 5kveNE3WMoCz44b038Y7EA-1
-X-Mimecast-MFC-AGG-ID: 5kveNE3WMoCz44b038Y7EA_1785519509
-Received: by mail-qt1-f200.google.com with SMTP id
- d75a77b69052e-51ebdfceddcso12673831cf.3
- for <grub-devel@gnu.org>; Fri, 31 Jul 2026 10:38:29 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20251104; t=1785519509; x=1786124309;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=JRhT3PH4bSm06mXa2mZRm1GxikGRA6/ewgzI7gnx1vY=;
- b=dzDWa0N9KcSd5Q6md2XfQQc5t4+WD5Faonx6LUWaEb2uj++oPOyvUmz5K//g4Kh/s8
- B0T6pbYeIoR5mJ+B715FxZJd27ETApuRe8UsV5pntmOCCuYEmrwk0a4zv9i+5g6D1kYV
- 9dT1PRQXOsdmWnZWl/sV+kQaGl/Hfww29+vRCTiAFkAgFfOqX7o1sD8ZpquNlHQXoKWw
- c+jsyQuhBa8RFaXztoX7lEcZus8WmzqSSknA/2XWy1Fln50NppUrypukWx6W92+1JFcX
- iSFPjZQIh4RsvF4lj0ZMHtg4ISRfZfNdlE8GYf28vMX7WYtvE8TBbW/ArVayV0DwC0MA
- 8pyA==
-X-Gm-Message-State: AOJu0YypKjhSpKRTs23kF4rh7B9K5Gki8DzNllUWItUicW4AKbwMl8Oi
- BGbRIyItuJMmPYBJaY8pvcpAZP9Ltc9nHQ6xYXQ9b/sRsi/RpPtjRexqBS46yqvw2O8IWqwsa3y
- ZksehXay0RqISG8XV+YOBZ2wPuFYFIQB3hEFypsutrWk6KZE/3yIvRQvKeM1GuLCF1n63P5JzvZ
- BjY/F+gqFs2JScxPYSOgexJVALBxf5NRuQXBLnMA==
-X-Gm-Gg: AR+sD11CToDncTCfgzOBdjivcJVuBQeL0QPiNQmOgTSzceHcjr0a3/6SzcuRGZoNsTj
- XYC4SdRwidbc5IWzyDkUvM9R1lg1Oo9jnzXyKUCgita5eOc9p+sFR/In0fvGMRByrtKyk9KcTo5
- M5mQrCgdfO8OZBuiXNGMv/YpUZ73Vlwqlwf7gMbL5GlOkRgx8x4DO3925vxyeoZgho95ilJS8nV
- DLhMLwITJlbFqxqozYcjNTkePpmyzz6QIdeCIneskOfgnpmyghMOQuRAjI=
-X-Received: by 2002:a05:622a:1f95:b0:516:ea30:8756 with SMTP id
- d75a77b69052e-52b567d0309mr20790571cf.36.1785519508790; 
- Fri, 31 Jul 2026 10:38:28 -0700 (PDT)
-X-Received: by 2002:a05:622a:1f95:b0:516:ea30:8756 with SMTP id
- d75a77b69052e-52b567d0309mr20789951cf.36.1785519508142; Fri, 31 Jul 2026
- 10:38:28 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from
+ <0100019fb9c5006f-c6684b11-b3ee-4de7-b57d-54798b260dfe-000000@mail.guk.ca>)
+ id 1wptQo-0007l0-QO
+ for grub-devel@gnu.org; Fri, 31 Jul 2026 16:02:11 -0400
+Received: from a8-221.smtp-out.amazonses.com ([54.240.8.221])
+ by eggs.gnu.org with esmtps (TLS1.2:RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from
+ <0100019fb9c5006f-c6684b11-b3ee-4de7-b57d-54798b260dfe-000000@mail.guk.ca>)
+ id 1wptQm-0004j4-7w
+ for grub-devel@gnu.org; Fri, 31 Jul 2026 16:02:10 -0400
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+ s=hzohq5ovkuoizhsmoef2ensmwtjt76tz; d=guk.ca; t=1785528123;
+ h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:To:Cc:Content-Type;
+ bh=3Txfi0xJ/v0uD20SViX3wkLTkv114iimpwbZ+ZH+3Ps=;
+ b=BACk/xEyvVqSny1OXPRzRgKEsDvyImnKIgr9EHWhaY7+dFJdvAKC3K6RFX7HERkr
+ KkCVmVyN3JwiXeWEr3TvC28FfRbV/Dj/xPRv49CX9frKLZQKSvFnvYMIUuc1Vw7vz7Y
+ zDHpNXZ+eLr6Rh8U1+DdAgvBNXHDIpbcBpYsTS58YcsNeFEV2Rru9R5c/VJGOOC0eIR
+ 3j2zx29FVcyNE3TDQVSe34nGGX7PolNKBAL8ZUzi9KPqthYFGUNJSLaitSS1FYVjlNX
+ FFln6zpKLzvziB1iCD8iEgR36Tek8vFsbenBYMMPHYdlaUmRKTCEjdQY6CDkoiy7ok2
+ hLutd4mq4w==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+ s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1785528123;
+ h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:To:Cc:Content-Type:Feedback-ID;
+ bh=3Txfi0xJ/v0uD20SViX3wkLTkv114iimpwbZ+ZH+3Ps=;
+ b=fXcBpEHyDrZ7Jtv3LSpzDWXoH3wwDAli4zP0SlxeZKnSJaslVo7t4zE/wBmNAdbH
+ l+zDiF0H7wjF9nKL2Y9Zl0ea26TdQOp2G/uH4n+/E+flO9XNZYLxg2W11eNe93KtC+n
+ vDkp6O+egeU4UWjX4j240VFSTGHb3uYmXOwt4c+Q=
+X-Gm-Message-State: AOJu0YyNj3Qy/qojQSfAzvBmA/DN0p8UNEkpHNKLK9mkgmRinQd+O4Wi
+ gcuOmPy8XDtTUSLtPsC5ZqHBZoLsTfDHRi4Qef/F+cxkYDqZtDyHP9ZJjPa4Uc/HOpt5QADEamA
+ AUg8GtqK5CtN3WRGTFNZs1lvF7Qd9Jvw=
+X-Received: by 2002:a05:6870:3346:b0:456:b6b3:5b64 with SMTP id
+ 586e51a60fabf-459058aeee8mr2860619fac.1.1785528122846; Fri, 31 Jul 2026
+ 13:02:02 -0700 (PDT)
 MIME-Version: 1.0
 References: <0100019fb6a08161-55dcd196-4c43-48b3-965c-03a701782893-000000@email.amazonses.com>
-In-Reply-To: <0100019fb6a08161-55dcd196-4c43-48b3-965c-03a701782893-000000@email.amazonses.com>
-Date: Fri, 31 Jul 2026 11:38:16 -0600
-X-Gm-Features: AUfX_mz6Pc0SoT7qHBX9hwy_WBzre16GE8zW3U3dtSDKl0nvBmzv4SnEM7_f-kA
-Message-ID: <CACF7NTgJM0ANskbF5noeFx5vx2qVdF-w77BtcDWqsPE7iaZmeg@mail.gmail.com>
+ <CACF7NTgJM0ANskbF5noeFx5vx2qVdF-w77BtcDWqsPE7iaZmeg@mail.gmail.com>
+In-Reply-To: <CACF7NTgJM0ANskbF5noeFx5vx2qVdF-w77BtcDWqsPE7iaZmeg@mail.gmail.com>
+Date: Fri, 31 Jul 2026 20:02:03 +0000
+X-Gmail-Original-Message-ID: <CAOL6zb8_kH64e35zvq6pF67DNK-_6W4r0njgSHqgBBR4GaDVxg@mail.gmail.com>
+X-Gm-Features: AUfX_mxJ35i6SdbUUWMuVDpDVYIdI-f74JInqj5ASAHaLDSkJLCh7XuKpTYA7Ak
+Message-ID: <0100019fb9c5006f-c6684b11-b3ee-4de7-b57d-54798b260dfe-000000@email.amazonses.com>
 Subject: Re: [PATCH] fs/zfs/zfs: Mark bookmark_v2 and bookmark_written as
  supported
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 5YHSLgwaHY78ukorVlkj-wa0F0hK__OZUJ961FZI0JU_1785519509
-X-Mimecast-Originator: redhat.com
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=lsandova@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -36
-X-Spam_score: -3.7
-X-Spam_bar: ---
-X-Spam_report: (-3.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.58,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001,
- RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_PASS=-0.001,
+To: Leo Sandoval <lsandova@redhat.com>
+Feedback-ID: ::1.us-east-1.h0Fbkplxai/NZMVX6igk1QEbBZ3mG7/qpt1Zt6rzbPQ=:AmazonSES
+X-SES-Outgoing: 2026.07.31-54.240.8.221
+Received-SPF: pass client-ip=54.240.8.221;
+ envelope-from=0100019fb9c5006f-c6684b11-b3ee-4de7-b57d-54798b260dfe-000000@mail.guk.ca;
+ helo=a8-221.smtp-out.amazonses.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -98,122 +80,143 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Leo Sandoval via Grub-devel <grub-devel@gnu.org>
+From: Maximo Guk via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Leo Sandoval <lsandova@redhat.com>, Maximo Guk <maximo@guk.ca>
-Content-Type: multipart/mixed; boundary="===============6801211161485389637=="
+Cc: Maximo Guk <maximo@guk.ca>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary="===============2312213374519935169=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============6801211161485389637==
-Content-Type: multipart/alternative; boundary="00000000000005d2e40657eba8fe"
+--===============2312213374519935169==
+Content-Type: multipart/alternative; boundary="0000000000007fb4c00657eda920"
 
---00000000000005d2e40657eba8fe
+--0000000000007fb4c00657eda920
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Maximo
+Hello Theo
 
-We have moved to a GitLab MR based development workflow so please create an
-MR instead.
+Thank you. Created it here
+https://gitlab.freedesktop.org/gnu-grub/grub/-/merge_requests/202.
 
-Instructions are at:
-https://gitlab.freedesktop.org/gnu-grub/grub/-/raw/master/CONTRIBUTING
+Maximo
 
-Leo
+On Fri, Jul 31, 2026 at 12:38=E2=80=AFPM Leo Sandoval <lsandova@redhat.com>=
+ wrote:
 
-On Fri, Jul 31, 2026 at 1:11=E2=80=AFAM Maximo Guk via Grub-devel <
-grub-devel@gnu.org> wrote:
+> Hi Maximo
+>
+> We have moved to a GitLab MR based development workflow so please create
+> an MR instead.
+>
+> Instructions are at:
+> https://gitlab.freedesktop.org/gnu-grub/grub/-/raw/master/CONTRIBUTING
+>
+> Leo
+>
+> On Fri, Jul 31, 2026 at 1:11=E2=80=AFAM Maximo Guk via Grub-devel <
+> grub-devel@gnu.org> wrote:
+>
+>> We don't need any actual adjustments as we don't use the affected
+>> structures.
+>>
+>> Both features are read-incompatible - they are registered without
+>> ZFEATURE_FLAG_READONLY_COMPAT and are therefore recorded in the pool's
+>> features_for_read - so check_mos_features() refuses to mount any pool
+>> where
+>> either is active. Neither affects a structure GRUB reads:
+>> com.datto:bookmark_v2 only enlarges bookmark objects and
+>> com.delphix:bookmark_written only adds bookmark accounting fields, while
+>> GRUB
+>> never enumerates bookmarks. Note that com.delphix:bookmarks itself is
+>> READONLY_COMPAT and so never appears in features_for_read.
+>>
+>> This follows commit c464f1ec3 (fs/zfs/zfs: Mark vdev_zaps_v2 and
+>> head_errlog
+>> as supported), which added com.delphix:head_errlog - likewise recorded i=
+n
+>> features_for_read and likewise unused by GRUB.
+>>
+>> Signed-off-by: Maximo Guk <maximo@guk.ca>
+>> ---
+>> Found this when a nightly ZFS send/recv backup created a bookmark on the
+>> pool
+>> holding /boot. The machine ran fine that day and simply failed to boot o=
+n
+>> the
+>> next restart, with nothing to indicate what had changed.
+>>
+>> Reproduced on Ubuntu 26.04 (GRUB 2.14, OpenZFS 2.4.1), single-pool ZFS
+>> root:
+>> creating a bookmark makes "grub-probe --target=3Dfs /" fail (the same
+>> check_mos_features() path used at boot), and destroying it restores both
+>> the
+>> feature state and booting.
+>>
+>> This is not specific to one backup tool - zrepl, sanoid/syncoid and
+>> zfs-autobackup all create bookmarks to anchor incremental sends without
+>> retaining snapshots. zrepl carries an open issue for the same interactio=
+n:
+>> https://github.com/zrepl/zrepl/issues/501
+>>
+>> Earlier discussion of GRUB's feature allowlist, including a proposal to
+>> relax
+>> check_mos_features() wholesale (this patch is the narrower alternative):
+>> https://github.com/openzfs/zfs/discussions/15169
+>>
+>> Happy to test any alternative approach.
+>>
+>>  grub-core/fs/zfs/zfs.c | 2 ++
+>>  1 file changed, 2 insertions(+)
+>>
+>> diff --git a/grub-core/fs/zfs/zfs.c b/grub-core/fs/zfs/zfs.c
+>> index 83dfa6d52..5d0c50b69 100644
+>> --- a/grub-core/fs/zfs/zfs.c
+>> +++ b/grub-core/fs/zfs/zfs.c
+>> @@ -296,6 +296,8 @@ static const char *spa_feature_names[] =3D {
+>>    "com.klarasystems:vdev_zaps_v2",
+>>    "com.delphix:head_errlog",
+>>    "org.freebsd:zstd_compress",
+>> +  "com.datto:bookmark_v2",
+>> +  "com.delphix:bookmark_written",
+>>    NULL
+>>  };
+>>
+>> --
+>> 2.53.0
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>>
 
-> We don't need any actual adjustments as we don't use the affected
-> structures.
->
-> Both features are read-incompatible - they are registered without
-> ZFEATURE_FLAG_READONLY_COMPAT and are therefore recorded in the pool's
-> features_for_read - so check_mos_features() refuses to mount any pool whe=
-re
-> either is active. Neither affects a structure GRUB reads:
-> com.datto:bookmark_v2 only enlarges bookmark objects and
-> com.delphix:bookmark_written only adds bookmark accounting fields, while
-> GRUB
-> never enumerates bookmarks. Note that com.delphix:bookmarks itself is
-> READONLY_COMPAT and so never appears in features_for_read.
->
-> This follows commit c464f1ec3 (fs/zfs/zfs: Mark vdev_zaps_v2 and
-> head_errlog
-> as supported), which added com.delphix:head_errlog - likewise recorded in
-> features_for_read and likewise unused by GRUB.
->
-> Signed-off-by: Maximo Guk <maximo@guk.ca>
-> ---
-> Found this when a nightly ZFS send/recv backup created a bookmark on the
-> pool
-> holding /boot. The machine ran fine that day and simply failed to boot on
-> the
-> next restart, with nothing to indicate what had changed.
->
-> Reproduced on Ubuntu 26.04 (GRUB 2.14, OpenZFS 2.4.1), single-pool ZFS
-> root:
-> creating a bookmark makes "grub-probe --target=3Dfs /" fail (the same
-> check_mos_features() path used at boot), and destroying it restores both
-> the
-> feature state and booting.
->
-> This is not specific to one backup tool - zrepl, sanoid/syncoid and
-> zfs-autobackup all create bookmarks to anchor incremental sends without
-> retaining snapshots. zrepl carries an open issue for the same interaction=
-:
-> https://github.com/zrepl/zrepl/issues/501
->
-> Earlier discussion of GRUB's feature allowlist, including a proposal to
-> relax
-> check_mos_features() wholesale (this patch is the narrower alternative):
-> https://github.com/openzfs/zfs/discussions/15169
->
-> Happy to test any alternative approach.
->
->  grub-core/fs/zfs/zfs.c | 2 ++
->  1 file changed, 2 insertions(+)
->
-> diff --git a/grub-core/fs/zfs/zfs.c b/grub-core/fs/zfs/zfs.c
-> index 83dfa6d52..5d0c50b69 100644
-> --- a/grub-core/fs/zfs/zfs.c
-> +++ b/grub-core/fs/zfs/zfs.c
-> @@ -296,6 +296,8 @@ static const char *spa_feature_names[] =3D {
->    "com.klarasystems:vdev_zaps_v2",
->    "com.delphix:head_errlog",
->    "org.freebsd:zstd_compress",
-> +  "com.datto:bookmark_v2",
-> +  "com.delphix:bookmark_written",
->    NULL
->  };
->
-> --
-> 2.53.0
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
->
-
---00000000000005d2e40657eba8fe
+--0000000000007fb4c00657eda920
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">Hi Maximo<div><br></div><div>We have moved to a GitLab MR =
-based development workflow so please create an MR instead.=C2=A0</div><div>=
-<br></div><div>Instructions=C2=A0are at:=C2=A0<a href=3D"https://gitlab.fre=
-edesktop.org/gnu-grub/grub/-/raw/master/CONTRIBUTING">https://gitlab.freede=
-sktop.org/gnu-grub/grub/-/raw/master/CONTRIBUTING</a></div><div><br></div><=
-div>Leo</div></div><br><div class=3D"gmail_quote gmail_quote_container"><di=
-v dir=3D"ltr" class=3D"gmail_attr">On Fri, Jul 31, 2026 at 1:11=E2=80=AFAM =
-Maximo Guk via Grub-devel &lt;<a href=3D"mailto:grub-devel@gnu.org">grub-de=
-vel@gnu.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=
-=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding=
--left:1ex">We don&#39;t need any actual adjustments as we don&#39;t use the=
- affected structures.<br>
+<div dir=3D"ltr">Hello Theo<div><br></div><div>Thank you. Created it here <=
+a href=3D"https://gitlab.freedesktop.org/gnu-grub/grub/-/merge_requests/202=
+">https://gitlab.freedesktop.org/gnu-grub/grub/-/merge_requests/202</a>.</d=
+iv><div><br></div><div>Maximo</div></div><br><div class=3D"gmail_quote"><di=
+v dir=3D"ltr" class=3D"gmail_attr">On Fri, Jul 31, 2026 at 12:38=E2=80=AFPM=
+ Leo Sandoval &lt;<a href=3D"mailto:lsandova@redhat.com" target=3D"_blank">=
+lsandova@redhat.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quot=
+e" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204)=
+;padding-left:1ex"><div dir=3D"ltr">Hi Maximo<div><br></div><div>We have mo=
+ved to a GitLab MR based development workflow so please create an MR instea=
+d.=C2=A0</div><div><br></div><div>Instructions=C2=A0are at:=C2=A0<a href=3D=
+"https://gitlab.freedesktop.org/gnu-grub/grub/-/raw/master/CONTRIBUTING" ta=
+rget=3D"_blank">https://gitlab.freedesktop.org/gnu-grub/grub/-/raw/master/C=
+ONTRIBUTING</a></div><div><br></div><div>Leo</div></div><br><div class=3D"g=
+mail_quote"><div dir=3D"ltr" class=3D"gmail_attr">On Fri, Jul 31, 2026 at 1=
+:11=E2=80=AFAM Maximo Guk via Grub-devel &lt;<a href=3D"mailto:grub-devel@g=
+nu.org" target=3D"_blank">grub-devel@gnu.org</a>&gt; wrote:<br></div><block=
+quote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1=
+px solid rgb(204,204,204);padding-left:1ex">We don&#39;t need any actual ad=
+justments as we don&#39;t use the affected structures.<br>
 <br>
 Both features are read-incompatible - they are registered without<br>
 ZFEATURE_FLAG_READONLY_COMPAT and are therefore recorded in the pool&#39;s<=
@@ -295,12 +298,12 @@ rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
 a><br>
 <br>
 </blockquote></div>
+</blockquote></div>
 
---00000000000005d2e40657eba8fe--
+--0000000000007fb4c00657eda920--
 
 
-
---===============6801211161485389637==
+--===============2312213374519935169==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -310,6 +313,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============6801211161485389637==--
-
+--===============2312213374519935169==--
 
