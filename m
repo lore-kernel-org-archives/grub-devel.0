@@ -4,63 +4,62 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id C061CC5B56A
-	for <grub-devel@archiver.kernel.org>; Tue, 11 Aug 2026 19:57:18 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 35866C5B56A
+	for <grub-devel@archiver.kernel.org>; Tue, 11 Aug 2026 20:55:55 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1wtsat-00040s-G3; Tue, 11 Aug 2026 15:57:03 -0400
+	id 1wttVW-0004D1-01; Tue, 11 Aug 2026 16:55:34 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <steve@einval.com>) id 1wtpK1-000735-0x
- for grub-devel@gnu.org; Tue, 11 Aug 2026 12:27:25 -0400
-Received: from cheddar.halon.org.uk ([93.93.131.118])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <steve@einval.com>) id 1wtpJy-0008AN-VE
- for grub-devel@gnu.org; Tue, 11 Aug 2026 12:27:24 -0400
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=einval.com; 
- s=default;
- h=In-Reply-To:Content-Transfer-Encoding:Content-Type:MIME-Version:
- References:Message-ID:Subject:Cc:To:From:Date:From:Reply-To:Subject:
- Content-ID:Content-Description:X-Debbugs-Cc;
- bh=HjkuRkTu+lwvSbXTvULb+s97eAGTs05URQB6gRHvTeM=; b=hVyeTCIl/DSDLVV8QUoOkDPFFk
- QVZTika1X6TaJy2O3bYmro3wPne/jKemmj7kcklF9s4pLoUL+4hgpeyeR3K5kBTdZUowQnmIo5Iv0
- x1v5CiunStjAsB5Zj2s0lZjKW9tPR/W4i75w+A9s6XLzibOKpfCpGL0Zqml+5PjqRKfLJw+u3ROA7
- 1k3qhHwdZPYhIwSFNnxYA8CBZrGmeI/ISGP0iDxf77cAmy6Wo0AP9aYmfqIA976mYFlF5O93PV/SD
- BUJ5D5W2Edz1NY04N97BmweBJVBHi2VQvFDMTGPGIOKS0aRYFXEgffojDrYPE1w9uL9AOE0f+gJN5
- 8YeTNaRw==;
-Received: from bsmtp by cheddar.halon.org.uk with local-bsmtp (Exim 4.96)
- (envelope-from <steve@einval.com>) id 1wtpJm-001q3F-2H;
- Tue, 11 Aug 2026 17:27:10 +0100
-Received: from steve by tack.einval.org with local (Exim 4.98.2)
- (envelope-from <steve@einval.com>) id 1wtpJN-0000000BbGN-36Wr;
- Tue, 11 Aug 2026 17:26:45 +0100
-Date: Tue, 11 Aug 2026 17:26:45 +0100
-From: Steve McIntyre <steve@einval.com>
-To: Bastien Roucaries <rouca@debian.org>, 1144079@bugs.debian.org
-Cc: Carlos Henrique Lima Melara <charles@debian.org>,
- Debian Security Team <team@security.debian.org>,
- Gajendra Nath Soren <gajendranath025@gmail.com>, grub-devel@gnu.org
-Subject: Re: Bug#1144079: Mismerge of CVE-2025-13151
-Message-ID: <20260811162645.GF1495695@tack.einval.com>
-References: <2142111.0S5aU1g85B@debian-ei> <anqhaAq4ITWnZGRH@fw13.lan>
- <2142111.0S5aU1g85B@debian-ei> <1957669.R1toDxpfAE@debian-ei>
+ (Exim 4.90_1) (envelope-from <floppym@gentoo.org>)
+ id 1wttVU-0004CP-4L
+ for grub-devel@gnu.org; Tue, 11 Aug 2026 16:55:32 -0400
+Received: from woodpecker.gentoo.org ([140.211.166.183] helo=smtp.gentoo.org)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_CHACHA20_POLY1305:256)
+ (Exim 4.90_1) (envelope-from <floppym@gentoo.org>)
+ id 1wttVS-0000Mf-Bo
+ for grub-devel@gnu.org; Tue, 11 Aug 2026 16:55:31 -0400
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com
+ [209.85.208.43])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested) (Authenticated sender: floppym)
+ by smtp.gentoo.org (Postfix) with ESMTPSA id E196C340B29
+ for <grub-devel@gnu.org>; Tue, 11 Aug 2026 20:55:21 +0000 (UTC)
+Received: by mail-ed1-f43.google.com with SMTP id
+ 4fb4d7f45d1cf-6a17c04563fso436337a12.3
+ for <grub-devel@gnu.org>; Tue, 11 Aug 2026 13:55:21 -0700 (PDT)
+X-Gm-Message-State: AOJu0YxkRXnuU3K8nfCM7F+GZxbT+pE92UgoiLvnl/ydmSoUzIZs1+hF
+ zStCxWVhEONyjCH5urfbm5UDJEuHmLjOMXBY/JqNzmWhzGfd80eO2q8W+V3yEC5z7K9SYxL6T4f
+ iOp9UHFCXtkz9BupGRKCaOGdYHKYsnlE=
+X-Received: by 2002:a17:906:c153:b0:c1c:4a7d:c501 with SMTP id
+ a640c23a62f3a-c20f2ea5737mr11593666b.1.1786481718844; Tue, 11 Aug 2026
+ 13:55:18 -0700 (PDT)
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <1957669.R1toDxpfAE@debian-ei>
-X-attached: unknown
-User-Agent: Mutt/1.10.1 (2018-07-13)
-Received-SPF: pass client-ip=93.93.131.118; envelope-from=steve@einval.com;
- helo=cheddar.halon.org.uk
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+References: <anqhaAq4ITWnZGRH@fw13.lan> <2142111.0S5aU1g85B@debian-ei>
+ <1957669.R1toDxpfAE@debian-ei> <20260811162645.GF1495695@tack.einval.com>
+In-Reply-To: <20260811162645.GF1495695@tack.einval.com>
+From: Mike Gilbert <floppym@gentoo.org>
+Date: Tue, 11 Aug 2026 16:55:06 -0400
+X-Gmail-Original-Message-ID: <CAJ0EP41FcwerF7S=V3yzH1ymVM2S_RRY8QZYQ7KsOETJUjDYRg@mail.gmail.com>
+X-Gm-Features: AUfX_mzukn5Y9VeJemLidBZIYjJnYacsnFXmpS6VT9IBi4-tIeBuphH0vDEFsIA
+Message-ID: <CAJ0EP41FcwerF7S=V3yzH1ymVM2S_RRY8QZYQ7KsOETJUjDYRg@mail.gmail.com>
+Subject: Re: Bug#1144079: Mismerge of CVE-2025-13151
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Bastien Roucaries <rouca@debian.org>, 1144079@bugs.debian.org, 
+ Carlos Henrique Lima Melara <charles@debian.org>,
+ Debian Security Team <team@security.debian.org>, 
+ Gajendra Nath Soren <gajendranath025@gmail.com>
+Received-SPF: pass client-ip=140.211.166.183; envelope-from=floppym@gentoo.org;
+ helo=smtp.gentoo.org
+X-Spam_score_int: -25
+X-Spam_score: -2.6
+X-Spam_bar: --
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Tue, 11 Aug 2026 15:57:02 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -78,37 +77,37 @@ Content-Transfer-Encoding: base64
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
-QWRkaW5nIHRoZSBHUlVCIHVwc3RyZWFtIGRldmVsb3BtZW50IGxpc3Qgb24gdGhpcyB0b287IHRo
-ZSBpbmZvcm1hdGlvbgppcyBhbHJlYWR5IHB1YmxpYyBpbiB0aGUgRGViaWFuIEJUUyBzbyB0aGVy
-ZSdzIG5vIHBvaW50IHRyeWluZyB0byBrZWVwCnRoaWUgZW1iYXJnb2VkLgoKT24gVHVlLCBBdWcg
-MTEsIDIwMjYgYXQgMTA6MjA6MTBBTSArMDIwMCwgQmFzdGllbiBSb3VjYXJpZXMgd3JvdGU6Cj5M
-ZSBtYXJkaSAxMSBhb8O7dCAyMDI2LCAwNjoxOTowNiBoZXVyZSBk4oCZw6l0w6kgZOKAmUV1cm9w
-ZSBjZW50cmFsZSBDYXJsb3MgSGVucmlxdWUgTGltYSBNZWxhcmEgYSDDqWNyaXQgOgo+PiBDb250
-cm9sOiBmb3VuZCAtMSAyLjE0fmdpdDIwMjUwNzE4LjBlMzY3NzktMQo+PiAKPj4gSGksCj4+IAo+
-PiBPbiBNb24sIEF1ZyAxMCwgMjAyNiBhdCAwOTo1MDo1OVBNICswMjAwLCBCYXN0aWVuIFJvdWNh
-cmllcyB3cm90ZToKPj4gPiAKPj4gPiBDVkUtMjAyNS0xMzE1MSAobGlidGFzbjEgLSBvZmYtYnkt
-b25lIGluIGFzbjFfZXhwYW5kX29jdGV0X3N0cmluZywgZml4ZWQgaW4KPj4gPiA0LjIwLjApCj4+
-ID4gCj4+ID4gVGhlIGZpeCBjaGFuZ2VzOgo+PiA+ICAgY2hhciBuYW1lWzIgKiBBU04xX01BWF9O
-QU1FX1NJWkUgKyAxXQo+PiA+IAo+PiA+ICB0bzoKPj4gPiAgICBjaGFyIG5hbWVbMiAqIEFTTjFf
-TUFYX05BTUVfU0laRSArIDJdCj4+ID4gCj4+ID4gVGhpcyBhcHBsaWVzIHRvIHR3byBmdW5jdGlv
-bnM6IGFzbjFfZXhwYW5kX2FueV9kZWZpbmVkX2J5IGFuZAo+PiA+IGFzbjFfZXhwYW5kX29jdGV0
-X3N0cmluZy4KPj4gPiAKPj4gPiBHcnViMiB2ZW5kb3IgbGlidGFzbjEgaW50ZXJuYWxseSBhbmQg
-c2hvdyBhIHBhcnRpYWwgZml4IC0KPj4gPiBhc24xX2V4cGFuZF9hbnlfZGVmaW5lZF9ieSBoYXMg
-YmVlbiB1cGRhdGVkICgrIDIgcHJlc2VudCkgYnV0Cj4+ID4gYXNuMV9leHBhbmRfb2N0ZXRfc3Ry
-aW5nIHN0aWxsIGNhcnJpZXMgdGhlIHZ1bG5lcmFibGUgdmVyc2lvbiAoKyAxKToKPj4gPiAgICAt
-IGdydWIyIChncnViLWNvcmUvbGliL2xpYnRhc24xL2xpYi9kZWNvZGluZy5jKQo+PiA+ICAgICAg
-ICAgYXNuMV9leHBhbmRfYW55X2RlZmluZWRfYnk6IHBhdGNoZWQKPj4gPiAgICAgIGFzbjFfZXhw
-YW5kX29jdGV0X3N0cmluZzogVlVMTkVSQUJMRQo+PiA+ICAgICAgTm90ZTogZ3J1YjIgY2Fycmll
-cyB0d28gc2VwYXJhdGUgZW1iZWRkZWQgY29waWVzIChsaWJ0YXNuMSBhbmQKPj4gPiAgbGlidGFz
-bjEtZ3J1YikKPj4gPiAKPj4gPiBUaGFua3MgdG8gR2FqZW5kcmEgTmF0aCBTb3JlbiAKPj4gCj4+
-IFRoaXMgZW1iZWRkZWQgY29weSB3YXMgYWRkZWQgaW4gOWEyNmFiYmMzNjggKGdydWItMi4xNC1y
-YzEpLCBzbyBpdCBvbmx5Cj4+IChwb3NzaWJseSkgYWZmZWN0cyBmb3JreS9zaWQuCj4KPkNhbiB3
-ZSByZXBvcnQgdXBzdHJlYW0gPyAKPgo+cm91Y2EKPj4gCj4+IENoZWVycywKPj4gQ2hhcmxlcwo+
-PiAKPgoKCi0tIApTdGV2ZSBNY0ludHlyZSwgQ2FtYnJpZGdlLCBVSy4gICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgIHN0ZXZlQGVpbnZhbC5jb20KICBBcm1lZCB3aXRoICJWYWxvciI6ICJD
-ZW50dXJpb24iIHJlcHJlc2VudHMgcXVhbGl0eSBvZiBEaXNjaXBsaW5lLAogIEhvbm9yLCBJbnRl
-Z3JpdHkgYW5kIExveWFsdHkuIE5vdyB5b3UgZG9uJ3QgaGF2ZSB0byBiZSBhIENhZXNhciB0bwog
-IGNvbmNvcmQgdGhlIGRpZ2l0YWwgd29ybGQgd2hpbGUgZmVlbGluZyBzYWZlIGFuZCBwcm91ZC4K
-CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRl
-dmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3Jn
-L21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+T24gVHVlLCBBdWcgMTEsIDIwMjYgYXQgMTI6MjbigK9QTSBTdGV2ZSBNY0ludHlyZSA8c3RldmVA
+ZWludmFsLmNvbT4gd3JvdGU6Cj4KPiBBZGRpbmcgdGhlIEdSVUIgdXBzdHJlYW0gZGV2ZWxvcG1l
+bnQgbGlzdCBvbiB0aGlzIHRvbzsgdGhlIGluZm9ybWF0aW9uCj4gaXMgYWxyZWFkeSBwdWJsaWMg
+aW4gdGhlIERlYmlhbiBCVFMgc28gdGhlcmUncyBubyBwb2ludCB0cnlpbmcgdG8ga2VlcAo+IHRo
+aWUgZW1iYXJnb2VkLgo+Cj4gT24gVHVlLCBBdWcgMTEsIDIwMjYgYXQgMTA6MjA6MTBBTSArMDIw
+MCwgQmFzdGllbiBSb3VjYXJpZXMgd3JvdGU6Cj4gPkxlIG1hcmRpIDExIGFvw7t0IDIwMjYsIDA2
+OjE5OjA2IGhldXJlIGTigJnDqXTDqSBk4oCZRXVyb3BlIGNlbnRyYWxlIENhcmxvcyBIZW5yaXF1
+ZSBMaW1hIE1lbGFyYSBhIMOpY3JpdCA6Cj4gPj4gQ29udHJvbDogZm91bmQgLTEgMi4xNH5naXQy
+MDI1MDcxOC4wZTM2Nzc5LTEKPiA+Pgo+ID4+IEhpLAo+ID4+Cj4gPj4gT24gTW9uLCBBdWcgMTAs
+IDIwMjYgYXQgMDk6NTA6NTlQTSArMDIwMCwgQmFzdGllbiBSb3VjYXJpZXMgd3JvdGU6Cj4gPj4g
+Pgo+ID4+ID4gQ1ZFLTIwMjUtMTMxNTEgKGxpYnRhc24xIC0gb2ZmLWJ5LW9uZSBpbiBhc24xX2V4
+cGFuZF9vY3RldF9zdHJpbmcsIGZpeGVkIGluCj4gPj4gPiA0LjIwLjApCj4gPj4gPgo+ID4+ID4g
+VGhlIGZpeCBjaGFuZ2VzOgo+ID4+ID4gICBjaGFyIG5hbWVbMiAqIEFTTjFfTUFYX05BTUVfU0la
+RSArIDFdCj4gPj4gPgo+ID4+ID4gIHRvOgo+ID4+ID4gICAgY2hhciBuYW1lWzIgKiBBU04xX01B
+WF9OQU1FX1NJWkUgKyAyXQo+ID4+ID4KPiA+PiA+IFRoaXMgYXBwbGllcyB0byB0d28gZnVuY3Rp
+b25zOiBhc24xX2V4cGFuZF9hbnlfZGVmaW5lZF9ieSBhbmQKPiA+PiA+IGFzbjFfZXhwYW5kX29j
+dGV0X3N0cmluZy4KPiA+PiA+Cj4gPj4gPiBHcnViMiB2ZW5kb3IgbGlidGFzbjEgaW50ZXJuYWxs
+eSBhbmQgc2hvdyBhIHBhcnRpYWwgZml4IC0KPiA+PiA+IGFzbjFfZXhwYW5kX2FueV9kZWZpbmVk
+X2J5IGhhcyBiZWVuIHVwZGF0ZWQgKCsgMiBwcmVzZW50KSBidXQKPiA+PiA+IGFzbjFfZXhwYW5k
+X29jdGV0X3N0cmluZyBzdGlsbCBjYXJyaWVzIHRoZSB2dWxuZXJhYmxlIHZlcnNpb24gKCsgMSk6
+Cj4gPj4gPiAgICAtIGdydWIyIChncnViLWNvcmUvbGliL2xpYnRhc24xL2xpYi9kZWNvZGluZy5j
+KQo+ID4+ID4gICAgICAgICBhc24xX2V4cGFuZF9hbnlfZGVmaW5lZF9ieTogcGF0Y2hlZAo+ID4+
+ID4gICAgICBhc24xX2V4cGFuZF9vY3RldF9zdHJpbmc6IFZVTE5FUkFCTEUKPiA+PiA+ICAgICAg
+Tm90ZTogZ3J1YjIgY2FycmllcyB0d28gc2VwYXJhdGUgZW1iZWRkZWQgY29waWVzIChsaWJ0YXNu
+MSBhbmQKPiA+PiA+ICBsaWJ0YXNuMS1ncnViKQo+ID4+ID4KPiA+PiA+IFRoYW5rcyB0byBHYWpl
+bmRyYSBOYXRoIFNvcmVuCj4gPj4KPiA+PiBUaGlzIGVtYmVkZGVkIGNvcHkgd2FzIGFkZGVkIGlu
+IDlhMjZhYmJjMzY4IChncnViLTIuMTQtcmMxKSwgc28gaXQgb25seQo+ID4+IChwb3NzaWJseSkg
+YWZmZWN0cyBmb3JreS9zaWQuCj4gPgo+ID5DYW4gd2UgcmVwb3J0IHVwc3RyZWFtID8KPiA+Cj4g
+PnJvdWNhCj4gPj4KPiA+PiBDaGVlcnMsCj4gPj4gQ2hhcmxlcwo+ID4+Cj4gPgoKVGhhbmtzIGZv
+ciB0aGUgaGVhZHMtdXAuIEkgY3JlYXRlZCBhIHRhc2sgb24gdGhlIG5ldyBHUlVCIGlzc3VlIHRy
+YWNrZXIuCgpodHRwczovL2dpdGxhYi5mcmVlZGVza3RvcC5vcmcvZ251LWdydWIvZ3J1Yi8tL3dv
+cmtfaXRlbXMvNjYKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xp
+c3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
