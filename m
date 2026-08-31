@@ -4,88 +4,88 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 3E3C0C5AC67
-	for <grub-devel@archiver.kernel.org>; Tue, 11 Aug 2026 21:13:25 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 04772C61DD3
+	for <grub-devel@archiver.kernel.org>; Mon, 31 Aug 2026 18:38:39 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1wttmE-0001BK-FK; Tue, 11 Aug 2026 17:12:50 -0400
+	id 1x16tk-00048s-Lz; Mon, 31 Aug 2026 14:38:24 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1wttmD-0001At-AG
- for grub-devel@gnu.org; Tue, 11 Aug 2026 17:12:49 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ id 1x16ti-00048X-Gn
+ for grub-devel@gnu.org; Mon, 31 Aug 2026 14:38:22 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1wttmB-0002sO-8N
- for grub-devel@gnu.org; Tue, 11 Aug 2026 17:12:48 -0400
+ id 1x16tf-0003SW-M8
+ for grub-devel@gnu.org; Mon, 31 Aug 2026 14:38:22 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1786482764;
+ s=mimecast20190719; t=1788201497;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ to:to:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=Cgcj270j2+L/TPk6l89YpP0qHNbN34Z0ic44s6CQm9Q=;
- b=WQSMk1hp6HIf5+ETIHibB8chvCCMIqy8HxVeAK9fhJ8r7WPDt7YbB8s8GS/YQK1q+hcO0k
- gtYaLs4dPWf3AFN0+hGywuuyd3kdXqIqNbEyKrzYDpUzOdmuORz9PhqwBgfCd+y+m3comp
- /AV1YaYxFEBjKAzqB2+ytW5iybjXlxk=
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
- [209.85.219.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ bh=PyQhwniWPcO7sp1WSC9WZSWnOT4xX34MDfxJ3rPhZWU=;
+ b=T9R8sEegt5k4xc+PEz+sA/0c7qMVlFXcQyo4G4ht/4APWatn6LjKcKTaxa9ef2WKJJIAyQ
+ GUOg54Ses3RJFgcagF4f1sb4thHnDv9+a3Ux48VT+wUxf70P+aTZrGU1YTiRUU0B7sul+O
+ GsebxcRhnE/GP9GF4jnJ3s0IcLMvplQ=
+Received: from mail-yx1-f69.google.com (mail-yx1-f69.google.com
+ [74.125.224.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-631-uxECmvMVP2KKsvG48g_W3w-1; Tue, 11 Aug 2026 17:12:33 -0400
-X-MC-Unique: uxECmvMVP2KKsvG48g_W3w-1
-X-Mimecast-MFC-AGG-ID: uxECmvMVP2KKsvG48g_W3w_1786482753
-Received: by mail-qv1-f71.google.com with SMTP id
- 6a1803df08f44-8ef8249f871so2896076d6.0
- for <grub-devel@gnu.org>; Tue, 11 Aug 2026 14:12:33 -0700 (PDT)
+ us-mta-632-VewpE2AMMYOtiCCFBokOgQ-1; Mon, 31 Aug 2026 14:38:15 -0400
+X-MC-Unique: VewpE2AMMYOtiCCFBokOgQ-1
+X-Mimecast-MFC-AGG-ID: VewpE2AMMYOtiCCFBokOgQ_1788201495
+Received: by mail-yx1-f69.google.com with SMTP id
+ 956f58d0204a3-66e50de8143so4176839d50.2
+ for <grub-devel@gnu.org>; Mon, 31 Aug 2026 11:38:15 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20251104; t=1786482753; x=1787087553;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=Cgcj270j2+L/TPk6l89YpP0qHNbN34Z0ic44s6CQm9Q=;
- b=OeIeBKptZDQ8YIakkrORuf8V6vRrJAdKHvUu7oFybLRFrOxIIwPcnnINUd9YnGjdIC
- tI5fn2Kdio84z3s+tq8tQCeAgP51o5n5eN4yJchb/+u9FLiB1Hdi7TiqIf5nijoYo5YR
- cPig/iXzBK8tnhB6tAdcPMjBir13ZIOyRnkVqhbrTIluH61m9PJxV6CQCQpNcQuiHi3L
- 8kFSy3Pu6MlkI43MTqZeioIUPmjNRtVGZIqKSuu7qOYE7dj44uMfpI1LW+lEY2ws7XB3
- B1NfgycX2XS6jnXZTheZ+fyC7RvTvcY8lBGNwOsyl0MbYqzfepVH78wMq0ZK/wrB2yjf
- Gq8g==
-X-Gm-Message-State: AOJu0YyRjbTPQ+L6Q64Hv7vwESY/izJTgs8yQ3NgvSasbAOTLO7Qt39d
- +VCeT+Q+n/BILw40Vs5c1i4aBJDwORbkrKbDBeWT1ENDUmP8mfq3mBGORggu4h3JH6d2VECAcPu
- qFHbFDC1rilPjlEW7cDM5RCq1TedogU1G7WivBxQkl5QwLOZ/A/bjIxYLDX06pIBR5CtcTTs886
- RS0gdbVYWUPhMruPiazvluxLGO47dOHyT/KwJwUg==
-X-Gm-Gg: AR+sD105K/wfKxyAAveociEwlfgBP59nJVP2tFUnfIMeRDQws86QE/PzaDUieIAkQR1
- 6Lj4oBfET7wh1+NmOO+QGUfWdL+86HakA4+wMQYuKjmCSaqSJwmdvSyyh1qTzplVKekFYr2RhDg
- /ivOeBFk42UBdwyFgvLOJZ/FHXwEXISj9YRqvTKevhAppe5tn80raC5xM2/gF6yXwduD53xtqxf
- H9FtyX66bPKqjOq8xT3aGHGFAJED5r3++JC6Gy8+k9ILwzQyUoEAWM5Wt7n6g==
-X-Received: by 2002:a0c:f40e:0:b0:908:951f:41f with SMTP id
- 6a1803df08f44-90a6ff47f99mr226336d6.13.1786482752702; 
- Tue, 11 Aug 2026 14:12:32 -0700 (PDT)
-X-Received: by 2002:a0c:f40e:0:b0:908:951f:41f with SMTP id
- 6a1803df08f44-90a6ff47f99mr225886d6.13.1786482752258; Tue, 11 Aug 2026
- 14:12:32 -0700 (PDT)
+ d=1e100.net; s=20251104; t=1788201494; x=1788806294;
+ h=content-type:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=PyQhwniWPcO7sp1WSC9WZSWnOT4xX34MDfxJ3rPhZWU=;
+ b=Ahos79gboj+eo8CTirLBehUSNxFxEPJ7CKMX2s3aCxmwjS3/Xyp/sPFQOc+p2yY6mX
+ ioT+3XvcJIG2mZNDfq7tdTG1kNUruTmXr7Un/DNb/J4foeaCGCfqGFxQk5lFlu4IhMsj
+ PU1KouIJMtWTEYck4LKQwKenVJ/LVpghe1DnsrURIHHUHxTXnzJ2bp7d+Yak6NDOdBwm
+ FXckDx0HkbTd53JVAGY/WNFuoTWDD2aDz2KX6gvI1Z7HanZPjKdd6fePSnThxTVJFnqb
+ joND89WMzX8oNCZTwMyGZ+PTgJFDJQVk2nk3OjuebKkm9SMqnWHmQQ7uS6GqO1yaDfbB
+ fx4g==
+X-Gm-Message-State: AFuF++mKke1Ozs/f2WsDvdXHBEP+TrfN7FYCCclT+9wsuG+s0ipoa262
+ RGQwvIggu2cJMU84jn2ZswhBz1An6YE2zstM6+jWi3NF9a+ZZETXpSRB0iI+dfYEeg5H9oTpy8q
+ nbH8B6XcAW7Dsq76+34fAzj8IehRNmZNWwD9Fcec8SuhhUt1i0Jhdu19SeZpbTHtDqG8eNAzxaq
+ oBNqSH7tF1v94nnKeDN8k3aRPzEoDftXC8bY0Z3w==
+X-Gm-Gg: AYBFou0gEhHNMp1YQub/IXxGXxqEdVOw6iItE3UK48jRQp8/hKJAYDSUNBxuj4uTOsc
+ 8Sct/59qlqfDWwQyF14yTQA0zwl68qNPlkxr6bnig1hoVdxFZcvLroKuNBiNVGiZwya1aTROQ/o
+ gTpMZt2vIG8xOzo0HxQEHELl/+Babn9JE0HZEjQf9HiDhjNAD03S0lniyr05PVWRuDxQx50C/JW
+ yjFxwFJJzXF39y87QeL0EiIdgl9ViQTr5U5ucA4q5bBKLVppawGI9eiv5Xwbw==
+X-Received: by 2002:a05:690e:480b:b0:66e:5a43:7ce7 with SMTP id
+ 956f58d0204a3-66e5a437e8emr3237541d50.8.1788201494347; 
+ Mon, 31 Aug 2026 11:38:14 -0700 (PDT)
+X-Received: by 2002:a05:690e:480b:b0:66e:5a43:7ce7 with SMTP id
+ 956f58d0204a3-66e5a437e8emr3237521d50.8.1788201493608; Mon, 31 Aug 2026
+ 11:38:13 -0700 (PDT)
 MIME-Version: 1.0
-References: <anqhaAq4ITWnZGRH@fw13.lan> <2142111.0S5aU1g85B@debian-ei>
- <1957669.R1toDxpfAE@debian-ei> <20260811162645.GF1495695@tack.einval.com>
- <CAJ0EP41FcwerF7S=V3yzH1ymVM2S_RRY8QZYQ7KsOETJUjDYRg@mail.gmail.com>
-In-Reply-To: <CAJ0EP41FcwerF7S=V3yzH1ymVM2S_RRY8QZYQ7KsOETJUjDYRg@mail.gmail.com>
-Date: Tue, 11 Aug 2026 15:12:19 -0600
-X-Gm-Features: AUfX_mywwkTlMbCSSxl-9wl-ojYVleoI7QEtOjjbBDNPHOzcFwHJQ_Iy9YcQftM
-Message-ID: <CACF7NTgHa__HxaDgR_3YFhgqAVnjUNWbERqr2gTUDKz6D0ahXw@mail.gmail.com>
-Subject: Re: Bug#1144079: Mismerge of CVE-2025-13151
+References: <aWf/kBwduwWenN+7@tomti.i.net-space.pl>
+ <CAJ0EP43kEQzcPu_0HRg=Hq2aMdJWZ+QAUDvwavMaViYP0L42kQ@mail.gmail.com>
+In-Reply-To: <CAJ0EP43kEQzcPu_0HRg=Hq2aMdJWZ+QAUDvwavMaViYP0L42kQ@mail.gmail.com>
+Date: Mon, 31 Aug 2026 12:38:01 -0600
+X-Gm-Features: AcwNN1Vs-t5Ikq3B71twGAOCbJCC4vJYrmmjsxKPM-gyrVYIlPACGfMV8TgEfuM
+Message-ID: <CACF7NTgir_RRzVD7b7dRM0KXq55xCF8651YqxvZ_ASLCuPW_EQ@mail.gmail.com>
+Subject: Re: GRUB 2.14 released
 To: The development of GNU GRUB <grub-devel@gnu.org>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 9O7-NBAkow2JuZsZWPP3lJiy31t1r-794JBNgNhHpTY_1786482753
+X-Mimecast-MFC-PROC-ID: KsHqed9Ufdf-DeGaHZP9MBkWlcizcbQK1MWqvXake8E_1788201495
 X-Mimecast-Originator: redhat.com
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=lsandova@redhat.com;
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=lsandova@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -21
-X-Spam_score: -2.2
-X-Spam_bar: --
-X-Spam_report: (-2.2 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.102,
+X-Spam_score_int: -6
+X-Spam_score: -0.7
+X-Spam_bar: /
+X-Spam_report: (-0.7 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ HTML_MESSAGE=0.001, RCVD_IN_BL_SPAMCOP_NET=1.347, RCVD_IN_DNSWL_NONE=-0.0001,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, T_KAM_HTML_FONT_INVALID=0.01 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -100,186 +100,186 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 From: Leo Sandoval via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Leo Sandoval <lsandova@redhat.com>, Bastien Roucaries <rouca@debian.org>,
- 1144079@bugs.debian.org, Carlos Henrique Lima Melara <charles@debian.org>,
- Debian Security Team <team@security.debian.org>,
- Gajendra Nath Soren <gajendranath025@gmail.com>, tagrain@gmail.com
-Content-Type: multipart/mixed; boundary="===============1672367844234461754=="
+Cc: Leo Sandoval <lsandova@redhat.com>
+Content-Type: multipart/mixed; boundary="===============1243042517017722666=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============1672367844234461754==
-Content-Type: multipart/alternative; boundary="000000000000d8a52a0658cbed02"
+--===============1243042517017722666==
+Content-Type: multipart/alternative; boundary="000000000000d0c481065a5c1a5a"
 
---000000000000d8a52a0658cbed02
+--000000000000d0c481065a5c1a5a
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-+ Thomas Grainger
-
-Thanks Mike for reporting it.
-
-In resume, there is a MR which would solve this
-https://gitlab.freedesktop.org/gnu-grub/grub/-/merge_requests/177
-
-Thomas, correct me if I am wrong?
-
-
-On Tue, Aug 11, 2026 at 2:56=E2=80=AFPM Mike Gilbert <floppym@gentoo.org> w=
+On Fri, Jan 16, 2026 at 1:36=E2=80=AFPM Mike Gilbert <floppym@gentoo.org> w=
 rote:
 
-> On Tue, Aug 11, 2026 at 12:26=E2=80=AFPM Steve McIntyre <steve@einval.com=
-> wrote:
+> On Wed, Jan 14, 2026 at 3:41=E2=80=AFPM Daniel Kiper via Grub-devel
+> <grub-devel@gnu.org> wrote:
 > >
-> > Adding the GRUB upstream development list on this too; the information
-> > is already public in the Debian BTS so there's no point trying to keep
-> > thie embargoed.
+> > Hi all,
 > >
-> > On Tue, Aug 11, 2026 at 10:20:10AM +0200, Bastien Roucaries wrote:
-> > >Le mardi 11 ao=C3=BBt 2026, 06:19:06 heure d=E2=80=99=C3=A9t=C3=A9 d=
-=E2=80=99Europe centrale Carlos
-> Henrique Lima Melara a =C3=A9crit :
-> > >> Control: found -1 2.14~git20250718.0e36779-1
-> > >>
-> > >> Hi,
-> > >>
-> > >> On Mon, Aug 10, 2026 at 09:50:59PM +0200, Bastien Roucaries wrote:
-> > >> >
-> > >> > CVE-2025-13151 (libtasn1 - off-by-one in asn1_expand_octet_string,
-> fixed in
-> > >> > 4.20.0)
-> > >> >
-> > >> > The fix changes:
-> > >> >   char name[2 * ASN1_MAX_NAME_SIZE + 1]
-> > >> >
-> > >> >  to:
-> > >> >    char name[2 * ASN1_MAX_NAME_SIZE + 2]
-> > >> >
-> > >> > This applies to two functions: asn1_expand_any_defined_by and
-> > >> > asn1_expand_octet_string.
-> > >> >
-> > >> > Grub2 vendor libtasn1 internally and show a partial fix -
-> > >> > asn1_expand_any_defined_by has been updated (+ 2 present) but
-> > >> > asn1_expand_octet_string still carries the vulnerable version (+ 1=
-):
-> > >> >    - grub2 (grub-core/lib/libtasn1/lib/decoding.c)
-> > >> >         asn1_expand_any_defined_by: patched
-> > >> >      asn1_expand_octet_string: VULNERABLE
-> > >> >      Note: grub2 carries two separate embedded copies (libtasn1 an=
-d
-> > >> >  libtasn1-grub)
-> > >> >
-> > >> > Thanks to Gajendra Nath Soren
-> > >>
-> > >> This embedded copy was added in 9a26abbc368 (grub-2.14-rc1), so it
-> only
-> > >> (possibly) affects forky/sid.
-> > >
-> > >Can we report upstream ?
-> > >
-> > >rouca
-> > >>
-> > >> Cheers,
-> > >> Charles
-> > >>
-> > >
+> > GRUB maintainers are proud to announce GRUB 2.14 that has been just
+> released.
+> > You can find list of new features and major fixes since release 2.12 in
+> the
+> > NEWS file.
+> >
+> > We would like to thank all the people who have contributed to the
+> project.
+> >
+> > The tarball is available at
+> https://ftp.gnu.org/gnu/grub/grub-2.14.tar.xz
+> > and its signature at https://ftp.gnu.org/gnu/grub/grub-2.14.tar.xz.sig
+> >
+> > Release is signed with the following fingerprint:
+> >   BE5C 2320 9ACD DACE B20D  B0A2 8C81 89F1 988C 2166
+> >
+> > It's also available as a signed grub-2.14 tag in official git repositor=
+y.
+> >
+> > If you do not have xz support alternatively you may consider file
+> > https://ftp.gnu.org/gnu/grub/grub-2.14.tar.gz and its signature at
+> > https://ftp.gnu.org/gnu/grub/grub-2.14.tar.gz.sig
+> >
+> > If you want a binary version for Windows (i386-pc, i386-efi and
+> x86_64-efi
+> > flavors) it is available under
+> https://ftp.gnu.org/gnu/grub/grub-2.14-for-windows.zip
+> > and its signature at
+> https://ftp.gnu.org/gnu/grub/grub-2.14-for-windows.zip.sig
+> >
+> > The GRUB documentation has been also updated and is available at
+> > https://www.gnu.org/software/grub/grub-documentation.html
 >
-> Thanks for the heads-up. I created a task on the new GRUB issue tracker.
+> Unfortunately, grub-install fails for i386-pc with this version. This
+> issue was reported in an earlier thread on this list.
 >
-> https://gitlab.freedesktop.org/gnu-grub/grub/-/work_items/66
+
+Mike, is this issue actually fixed?
+
+If possible, can you test latest RC
+https://gitlab.freedesktop.org/gnu-grub/grub/-/releases/grub-2.16-rc2
+
+Report any issue on the new mailing list (grub-devel@lists.freedesktop.org)
+or the issue tracker on the repository itself (
+https://gitlab.freedesktop.org/gnu-grub/grub/-/work_items).
+
+Leo
+
+
+
+>
+> sudo grub-install --boot-directory=3D/mnt/gentoo /dev/loop0
+> Installing for i386-pc platform.
+> grub-install: error: `/usr/lib/grub/i386-pc/kernel.img' is
+> miscompiled: its start address is 0x9074 instead of 0x9000: ld.gold
+> bug?.
 >
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
->
 
---000000000000d8a52a0658cbed02
+--000000000000d0c481065a5c1a5a
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div>+ Thomas Grainger<br></div><div><br></div>Thanks Mike=
- for reporting it.<div><br><div>In resume, there is a MR which would solve =
-this=C2=A0<a href=3D"https://gitlab.freedesktop.org/gnu-grub/grub/-/merge_r=
-equests/177">https://gitlab.freedesktop.org/gnu-grub/grub/-/merge_requests/=
-177</a></div></div><div><br></div><div>Thomas, correct me if I am wrong?</d=
-iv><div><br></div></div><br><div class=3D"gmail_quote gmail_quote_container=
-"><div dir=3D"ltr" class=3D"gmail_attr">On Tue, Aug 11, 2026 at 2:56=E2=80=
-=AFPM Mike Gilbert &lt;<a href=3D"mailto:floppym@gentoo.org">floppym@gentoo=
-.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"mar=
-gin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1=
-ex">On Tue, Aug 11, 2026 at 12:26=E2=80=AFPM Steve McIntyre &lt;<a href=3D"=
-mailto:steve@einval.com" target=3D"_blank">steve@einval.com</a>&gt; wrote:<=
-br>
+<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
+mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Fri, Jan 16,=
+ 2026 at 1:36=E2=80=AFPM Mike Gilbert &lt;<a href=3D"mailto:floppym@gentoo.=
+org">floppym@gentoo.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_=
+quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,=
+204);padding-left:1ex">On Wed, Jan 14, 2026 at 3:41=E2=80=AFPM Daniel Kiper=
+ via Grub-devel<br>
+&lt;<a href=3D"mailto:grub-devel@gnu.org" target=3D"_blank">grub-devel@gnu.=
+org</a>&gt; wrote:<br>
 &gt;<br>
-&gt; Adding the GRUB upstream development list on this too; the information=
-<br>
-&gt; is already public in the Debian BTS so there&#39;s no point trying to =
-keep<br>
-&gt; thie embargoed.<br>
+&gt; Hi all,<br>
 &gt;<br>
-&gt; On Tue, Aug 11, 2026 at 10:20:10AM +0200, Bastien Roucaries wrote:<br>
-&gt; &gt;Le mardi 11 ao=C3=BBt 2026, 06:19:06 heure d=E2=80=99=C3=A9t=C3=A9=
- d=E2=80=99Europe centrale Carlos Henrique Lima Melara a =C3=A9crit :<br>
-&gt; &gt;&gt; Control: found -1 2.14~git20250718.0e36779-1<br>
-&gt; &gt;&gt;<br>
-&gt; &gt;&gt; Hi,<br>
-&gt; &gt;&gt;<br>
-&gt; &gt;&gt; On Mon, Aug 10, 2026 at 09:50:59PM +0200, Bastien Roucaries w=
-rote:<br>
-&gt; &gt;&gt; &gt;<br>
-&gt; &gt;&gt; &gt; CVE-2025-13151 (libtasn1 - off-by-one in asn1_expand_oct=
-et_string, fixed in<br>
-&gt; &gt;&gt; &gt; 4.20.0)<br>
-&gt; &gt;&gt; &gt;<br>
-&gt; &gt;&gt; &gt; The fix changes:<br>
-&gt; &gt;&gt; &gt;=C2=A0 =C2=A0char name[2 * ASN1_MAX_NAME_SIZE + 1]<br>
-&gt; &gt;&gt; &gt;<br>
-&gt; &gt;&gt; &gt;=C2=A0 to:<br>
-&gt; &gt;&gt; &gt;=C2=A0 =C2=A0 char name[2 * ASN1_MAX_NAME_SIZE + 2]<br>
-&gt; &gt;&gt; &gt;<br>
-&gt; &gt;&gt; &gt; This applies to two functions: asn1_expand_any_defined_b=
-y and<br>
-&gt; &gt;&gt; &gt; asn1_expand_octet_string.<br>
-&gt; &gt;&gt; &gt;<br>
-&gt; &gt;&gt; &gt; Grub2 vendor libtasn1 internally and show a partial fix =
--<br>
-&gt; &gt;&gt; &gt; asn1_expand_any_defined_by has been updated (+ 2 present=
-) but<br>
-&gt; &gt;&gt; &gt; asn1_expand_octet_string still carries the vulnerable ve=
-rsion (+ 1):<br>
-&gt; &gt;&gt; &gt;=C2=A0 =C2=A0 - grub2 (grub-core/lib/libtasn1/lib/decodin=
-g.c)<br>
-&gt; &gt;&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0asn1_expand_any_defined=
-_by: patched<br>
-&gt; &gt;&gt; &gt;=C2=A0 =C2=A0 =C2=A0 asn1_expand_octet_string: VULNERABLE=
-<br>
-&gt; &gt;&gt; &gt;=C2=A0 =C2=A0 =C2=A0 Note: grub2 carries two separate emb=
-edded copies (libtasn1 and<br>
-&gt; &gt;&gt; &gt;=C2=A0 libtasn1-grub)<br>
-&gt; &gt;&gt; &gt;<br>
-&gt; &gt;&gt; &gt; Thanks to Gajendra Nath Soren<br>
-&gt; &gt;&gt;<br>
-&gt; &gt;&gt; This embedded copy was added in 9a26abbc368 (grub-2.14-rc1), =
-so it only<br>
-&gt; &gt;&gt; (possibly) affects forky/sid.<br>
-&gt; &gt;<br>
-&gt; &gt;Can we report upstream ?<br>
-&gt; &gt;<br>
-&gt; &gt;rouca<br>
-&gt; &gt;&gt;<br>
-&gt; &gt;&gt; Cheers,<br>
-&gt; &gt;&gt; Charles<br>
-&gt; &gt;&gt;<br>
-&gt; &gt;<br>
-<br>
-Thanks for the heads-up. I created a task on the new GRUB issue tracker.<br=
+&gt; GRUB maintainers are proud to announce GRUB 2.14 that has been just re=
+leased.<br>
+&gt; You can find list of new features and major fixes since release 2.12 i=
+n the<br>
+&gt; NEWS file.<br>
+&gt;<br>
+&gt; We would like to thank all the people who have contributed to the proj=
+ect.<br>
+&gt;<br>
+&gt; The tarball is available at <a href=3D"https://ftp.gnu.org/gnu/grub/gr=
+ub-2.14.tar.xz" rel=3D"noreferrer" target=3D"_blank">https://ftp.gnu.org/gn=
+u/grub/grub-2.14.tar.xz</a><br>
+&gt; and its signature at <a href=3D"https://ftp.gnu.org/gnu/grub/grub-2.14=
+.tar.xz.sig" rel=3D"noreferrer" target=3D"_blank">https://ftp.gnu.org/gnu/g=
+rub/grub-2.14.tar.xz.sig</a><br>
+&gt;<br>
+&gt; Release is signed with the following fingerprint:<br>
+&gt;=C2=A0 =C2=A0BE5C 2320 9ACD DACE B20D=C2=A0 B0A2 8C81 89F1 988C 2166<br=
 >
+&gt;<br>
+&gt; It&#39;s also available as a signed grub-2.14 tag in official git repo=
+sitory.<br>
+&gt;<br>
+&gt; If you do not have xz support alternatively you may consider file<br>
+&gt; <a href=3D"https://ftp.gnu.org/gnu/grub/grub-2.14.tar.gz" rel=3D"noref=
+errer" target=3D"_blank">https://ftp.gnu.org/gnu/grub/grub-2.14.tar.gz</a> =
+and its signature at<br>
+&gt; <a href=3D"https://ftp.gnu.org/gnu/grub/grub-2.14.tar.gz.sig" rel=3D"n=
+oreferrer" target=3D"_blank">https://ftp.gnu.org/gnu/grub/grub-2.14.tar.gz.=
+sig</a><br>
+&gt;<br>
+&gt; If you want a binary version for Windows (i386-pc, i386-efi and x86_64=
+-efi<br>
+&gt; flavors) it is available under <a href=3D"https://ftp.gnu.org/gnu/grub=
+/grub-2.14-for-windows.zip" rel=3D"noreferrer" target=3D"_blank">https://ft=
+p.gnu.org/gnu/grub/grub-2.14-for-windows.zip</a><br>
+&gt; and its signature at <a href=3D"https://ftp.gnu.org/gnu/grub/grub-2.14=
+-for-windows.zip.sig" rel=3D"noreferrer" target=3D"_blank">https://ftp.gnu.=
+org/gnu/grub/grub-2.14-for-windows.zip.sig</a><br>
+&gt;<br>
+&gt; The GRUB documentation has been also updated and is available at<br>
+&gt; <a href=3D"https://www.gnu.org/software/grub/grub-documentation.html" =
+rel=3D"noreferrer" target=3D"_blank">https://www.gnu.org/software/grub/grub=
+-documentation.html</a><br>
 <br>
-<a href=3D"https://gitlab.freedesktop.org/gnu-grub/grub/-/work_items/66" re=
-l=3D"noreferrer" target=3D"_blank">https://gitlab.freedesktop.org/gnu-grub/=
-grub/-/work_items/66</a><br>
+Unfortunately, grub-install fails for i386-pc with this version. This<br>
+issue was reported in an earlier thread on this list.<br></blockquote><div>=
+<br></div><div>Mike, is this issue actually fixed?</div><div><br></div><div=
+>If possible, can you test latest RC=C2=A0<a href=3D"https://gitlab.freedes=
+ktop.org/gnu-grub/grub/-/releases/grub-2.16-rc2">https://gitlab.freedesktop=
+.org/gnu-grub/grub/-/releases/grub-2.16-rc2</a></div><div><br></div><div>Re=
+port any issue on the new mailing list <span style=3D"background-color:rgb(=
+255,255,255)"><font color=3D"#000000">(<span style=3D"font-family:-apple-sy=
+stem,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,&quot;Helvetica Neue&qu=
+ot;,Arial,sans-serif,&quot;Apple Color Emoji&quot;,&quot;Segoe UI Emoji&quo=
+t;,&quot;Segoe UI Symbol&quot;"><a href=3D"mailto:grub-devel@lists.freedesk=
+top.org">grub-devel@lists.freedesktop.org</a>) or the issue tracker on the =
+repository itself (</span></font></span><span style=3D"background-color:tra=
+nsparent"><a href=3D"https://gitlab.freedesktop.org/gnu-grub/grub/-/work_it=
+ems">https://gitlab.freedesktop.org/gnu-grub/grub/-/work_items</a>)</span><=
+span style=3D"font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&q=
+uot;,Roboto,&quot;Helvetica Neue&quot;,Arial,sans-serif,&quot;Apple Color E=
+moji&quot;,&quot;Segoe UI Emoji&quot;,&quot;Segoe UI Symbol&quot;;color:rgb=
+(0,0,0)">.</span></div><div><span style=3D"background-color:rgb(255,255,255=
+)"><font color=3D"#000000"><span style=3D"font-family:-apple-system,BlinkMa=
+cSystemFont,&quot;Segoe UI&quot;,Roboto,&quot;Helvetica Neue&quot;,Arial,sa=
+ns-serif,&quot;Apple Color Emoji&quot;,&quot;Segoe UI Emoji&quot;,&quot;Seg=
+oe UI Symbol&quot;"><br></span></font></span></div><div><span style=3D"back=
+ground-color:rgb(255,255,255)"><font color=3D"#000000"><span style=3D"font-=
+family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,&quot;H=
+elvetica Neue&quot;,Arial,sans-serif,&quot;Apple Color Emoji&quot;,&quot;Se=
+goe UI Emoji&quot;,&quot;Segoe UI Symbol&quot;">Leo</span></font></span></d=
+iv><div><br></div><div>=C2=A0</div><blockquote class=3D"gmail_quote" style=
+=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding=
+-left:1ex">
+<br>
+sudo grub-install --boot-directory=3D/mnt/gentoo /dev/loop0<br>
+Installing for i386-pc platform.<br>
+grub-install: error: `/usr/lib/grub/i386-pc/kernel.img&#39; is<br>
+miscompiled: its start address is 0x9074 instead of 0x9000: ld.gold<br>
+bug?.<br>
 <br>
 _______________________________________________<br>
 Grub-devel mailing list<br>
@@ -288,14 +288,13 @@ Grub-devel mailing list<br>
 <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
 rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
 a><br>
-<br>
-</blockquote></div>
+</blockquote></div></div>
 
---000000000000d8a52a0658cbed02--
-
+--000000000000d0c481065a5c1a5a--
 
 
---===============1672367844234461754==
+
+--===============1243042517017722666==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -305,6 +304,6 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============1672367844234461754==--
+--===============1243042517017722666==--
 
 
