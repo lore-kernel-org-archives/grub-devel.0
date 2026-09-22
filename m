@@ -4,90 +4,99 @@ X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 8E4D5C61DD3
-	for <grub-devel@archiver.kernel.org>; Thu,  3 Sep 2026 16:41:00 +0000 (UTC)
+	by smtp.lore.kernel.org (Postfix) with ESMTPS id 9A0FCC982FA
+	for <grub-devel@archiver.kernel.org>; Tue, 22 Sep 2026 12:20:55 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1x2AUL-0001Jb-4K; Thu, 03 Sep 2026 12:40:33 -0400
+	id 1x8zUB-0007FU-WE; Tue, 22 Sep 2026 08:20:36 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1x2AUJ-0001JE-A3
- for grub-devel@gnu.org; Thu, 03 Sep 2026 12:40:31 -0400
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
- id 1x2AUH-00033B-8M
- for grub-devel@gnu.org; Thu, 03 Sep 2026 12:40:31 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1788453627;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=VZdKwPhqQtsNQEgk5VMnGuPHhWNkfGTgpm9olq0NkLs=;
- b=do4RBLCM7nlu/Ub9qwt4YaGW2iEO1SRRXvPM+KkJGZVp1Mz8Qlk2BP+YhG8cAWYIs1PPQ4
- bJLQdavBVnwmA9A8cW69i9EkKPYjXQ27E7s8hHBa3fzqJZEwa0SWmRGrbsJzPzlkcBFJNO
- UrqlWRDPXnURsJzpOQA5KyO4TXZ7QQ0=
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
- [209.85.219.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-642-hhhEFO7mOjKcyIi1An-g9w-1; Thu, 03 Sep 2026 12:40:26 -0400
-X-MC-Unique: hhhEFO7mOjKcyIi1An-g9w-1
-X-Mimecast-MFC-AGG-ID: hhhEFO7mOjKcyIi1An-g9w_1788453625
-Received: by mail-qv1-f71.google.com with SMTP id
- 6a1803df08f44-90e96bdbbdaso974476d6.2
- for <grub-devel@gnu.org>; Thu, 03 Sep 2026 09:40:25 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <kavishoffical20@gmail.com>)
+ id 1x8x26-0003HI-3d
+ for grub-devel@gnu.org; Tue, 22 Sep 2026 05:43:26 -0400
+Received: from mail-lr2-x10.google.com ([2a00:1450:4864:38::10])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <kavishoffical20@gmail.com>)
+ id 1x8x24-0006j2-I5
+ for grub-devel@gnu.org; Tue, 22 Sep 2026 05:43:25 -0400
+Received: by mail-lr2-x10.google.com with SMTP id
+ 38308e7fff4ca-3a2ff15fadfso15433521fa.0
+ for <grub-devel@gnu.org>; Tue, 22 Sep 2026 02:43:23 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1790070202; cv=none;
+ d=google.com; s=arc-20260327;
+ b=EClZXxsi7t9S3MSiLxXdkcSDnP8uuDT3ofm+qZNgE0GNaeojko058h17kYKt2kaBt6
+ 6ZpOPkE32bBh1/5to1LV+Z8cx7fU51gzdSIPYSuZbiriVapvE14HqjDC2w6UrVQaPEnW
+ WUikbyeBQs5PwnNg5x8Pc3tSyDuTCGxPyV5H+Oz2zfi3xCG2srckip0UYdzMK5T6mLxt
+ 6sgQNOnSLPBXFpmq7k4X690mwJIto+DlObwoGYPlNKUafv3bz2IkwVl8owa/oksJeVcW
+ htzAIYnRQB5laZ2FCteR+U9we9Rk9DKeLlbWjn6QXYfNrLgTead6r1XPjDXezJU4FbLC
+ ucPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=/P3PN4FuKQCs2B3gXWSaA4ZRALjJ2yLLspWbAj/WjOY=;
+ fh=dXb8IbwJZ84KrMp9q78qpPal19eqJPUE8LRa1cYSccw=;
+ b=I5xK81DdAkj0FzKiqGGJ7WNoSRC07vSNoJmykQxoVUEBXJU/E9tjptnTq0OVFKxkDu
+ VubcGRJUg0I1YTSNG08Ss62C7CbgofBo1ryolQAbRjfLhXRVJBDP97z8nFF7iahOU1P7
+ 6A+WYGnG4ZXkXv5aELFCFjNqwAELbGAcqIvu2zSbQRNDUWnD3oKNo3wRHVb/JtgorDvV
+ X0NYN64hdymbY9HvaN+VfVzBS7AXoVmAxM6jK2UQ7YZOyUFU4t4JKHNThOC/BxLcd7Pa
+ 0SgEz9fYQpEgk1MC6kQWfLr6RmssHGWmXP+k1aDryeNQzoRfiLgGeJrVIzPs0QYD3Lau
+ xuZA==; darn=gnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20251104; t=1790070202; x=1790675002; darn=gnu.org;
+ h=content-type:to:subject:message-id:date:from:mime-version:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=/P3PN4FuKQCs2B3gXWSaA4ZRALjJ2yLLspWbAj/WjOY=;
+ b=rGA+jm9Srfpyu10OIbx3UG2XQjCdNjiNFaqdx1XW2/tFzIaMXfQejRxWUnjs2MVl7+
+ dKt6dMSLGCZL32N+NmgPCWrYN3E+fEnKnxkkyOfoBUUUvyeBBQsAvzlBND3IXinGzkYm
+ rm19OczdjnjrRTb0ESfpZ0x2jZc/vAhw1GleKXpIOyYSu6P8R3hozqhBafh1F6KdAS45
+ dfd7oqjL2/r6a58WjgA1hYwUsUZy3Xtw1iBGpP/R9T9bg7rUQxBb2FK0TOongEx4uxsJ
+ mmCIMQJUZjlfPegYL7VF719rZPluAnooqcd9iPmjm5NPntHgF/+no+8kEyYoSpxdmA0y
+ DAQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20251104; t=1788453625; x=1789058425;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=VZdKwPhqQtsNQEgk5VMnGuPHhWNkfGTgpm9olq0NkLs=;
- b=s+rB/B9SsyDQ/4E7m9kUFwFQUhgVd8ECvNgXIRUSWszBuFj5f1ajrv6d+mehJzXV9f
- t4yful6HPlyNrWrKfcc7ldNQ4dSMIlCrfyfm03OS9wOMQL4phj5WiLjejPnIUvxKadFm
- v/vEjh+B02RhN+8w5Olj1sPflkOhvmW2KAI6JPj3KvSy1PoOVVhRO7r2p+kC/x7ys20b
- MuGNjazazhUB0+hoTjq/WllJr77LlRtsWxJ4FzA9jmq0dNQjJ/ELO8qQu6I4ufg89u1u
- 15SKsX4zHTwAoi8XmhVMYqwkjj7A+Ljs61PTwEGaOuPznJgbEITDT24FY3klwBeasCFX
- gw9Q==
-X-Gm-Message-State: AFuF++k34YNFq21tJx0RYnOe2BA9t0H/d8+GKoT1XyJYCq5UyEgRqijj
- +X8CeVW/4QIhLDgMCW1AupX4pQtQxGTO+rl8vXeLhVkfb0xepESSjttudK21u8hJ/d92CVcp45Y
- G3L98Tpv2nf+6D2KIraEBWD5WwjTYfiZbrJPfH5TYc7Vm4tQ+7ZH7pRaummbn4AzQzI+kefPrFJ
- DSOVWjqPGZTaw6yG5h7GUAN0VVS89WEOdSBS9/uA==
-X-Gm-Gg: AYBFou11du9FLo2T4wtgifEIQhlP3tIyeCybTDgiSShVh8iOtHRN2G/uAREhYMJKerQ
- E995dkyJOppPGS3SyhxSu7JdllBf1Nu6oAGi5qYFVg35QCoKae83zfXeEKwG/CjEVdjFNxZvUXx
- B0ipc9qJJyxcMjV5NjAqIdjJ1Kx8EBDbMOdRAtnBthfhkRnNCUTnORtLC56PYwivDEWgBfC6Dzo
- EwhuGdkPlyNcj9RopizGQ43bTcfKIm+r+l/F6CAU3liTTQPX+algbuIBi+niA==
-X-Received: by 2002:a05:6214:8582:20b0:90c:e133:1995 with SMTP id
- 6a1803df08f44-9103efc94b3mr3429106d6.6.1788453625179; 
- Thu, 03 Sep 2026 09:40:25 -0700 (PDT)
-X-Received: by 2002:a05:6214:8582:20b0:90c:e133:1995 with SMTP id
- 6a1803df08f44-9103efc94b3mr3428496d6.6.1788453624614; Thu, 03 Sep 2026
- 09:40:24 -0700 (PDT)
+ d=1e100.net; s=20260707; t=1790070202; x=1790675002;
+ h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=/P3PN4FuKQCs2B3gXWSaA4ZRALjJ2yLLspWbAj/WjOY=;
+ b=bvVm0jBhCUXHcL03mLdz8YW9rnxmnEunhjTNKiSR8D4I+csNthd/9f2wFPi6HGTPBZ
+ SvkVENtuadRBRakIF0hbZyNHBaJgzHBI1R4vzevxQexBPFbRXlDAtNifD1mEcRmDFV+S
+ UbfqTv95LgVSU1Uvl/+IkaE21fMSYrNPPfYeZBhhOn0y7NFuMR+PYFkffsO4Fios49wv
+ EkYklOeutaYTI6djr0lg3PtS3ko/l7UcAbpntBDeCpTdy/ZWSMU+D8rt6bNK24bbZKhR
+ BRVSmQ/tCGXsL6ykZ3RcByKqJlPhF/E3omggGRi6bVq25kmpG5QI3Af+xTcBm07SvQdF
+ 1PEg==
+X-Gm-Message-State: AFuF++lPDPTWvfwU+uoN6aZjjfLKkhWCh/O0K0p0ywKlYXze0HKNPWOy
+ 3DzRqQ6edGKoGb8+M8gLJHXTfRVHtocSE+1TOhWf6wgQFcb/+0Ynik2oivSQLSkDXi3vATaxLC9
+ NKRCdSgNILKq3xZqBpJlujhpPtP7wIsirUQ==
+X-Gm-Gg: AYBFou0qTQiWLMk+9agfIJ7jskix49lC5BxMkoZaF4iUvqM6XZWMDbAQxOWNT/xLyrE
+ YjVdbn8Gco9Pst8kdy8QDY8tBvWEkVeEgNH/i0kU8tw6DQ47YT7Hv6/2HPaG9acypK5faVb+EmG
+ DNaUcQd5JcXohytiNEeku14etR0yII69dh1II18pjfHIBrWzQzPffzVHNIOkJ3YrE8N2siroSRn
+ PRQ6Y1hMauLNbZQhxBbQlL0IVHny6DHBwl3lJEOGyzOlF3T/UzQj4/0CPIWrzp6XSU1YLV/+dg3
+ s4jugwyybKPxGV0ebnqO4xm63moL659LNv6s+xhUJMU5/6HMIA5W7Mv76TE9ybSZWffuHNStsch
+ ew3yOixmoRGLPWzM=
+X-Received: by 2002:a05:651c:1474:b0:3a4:9881:8de0 with SMTP id
+ 38308e7fff4ca-3a624d01d43mr5139451fa.7.1790070201469; Tue, 22 Sep 2026
+ 02:43:21 -0700 (PDT)
 MIME-Version: 1.0
-References: <PH0PR11MB4902E6AB90F0AEDC7EC55BE6D74B2@PH0PR11MB4902.namprd11.prod.outlook.com>
- <20240222152108.2ssco2qqlirv6xuq@tomti.i.net-space.pl>
- <PH7PR11MB6401E20C3F7682AEF5682E22D7B72@PH7PR11MB6401.namprd11.prod.outlook.com>
-In-Reply-To: <PH7PR11MB6401E20C3F7682AEF5682E22D7B72@PH7PR11MB6401.namprd11.prod.outlook.com>
-Date: Thu, 3 Sep 2026 10:40:11 -0600
-X-Gm-Features: AcwNN1U3XHbcQsXtsQBjYXfglhoZJKev89vrf8Cpgg8Z5RLVGP2eYasLNnPmRwo
-Message-ID: <CACF7NTj9i7SFn8g-AnOFmkqps8wbE9VcU8ir97W3OmPB+K3=ew@mail.gmail.com>
-Subject: Re: Failed to build with "-mretpoline"
-To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: RIORRvZVr_hSHaaqxXCOpCXiF2BW8C3sCI_bkDg3r60_1788453625
-X-Mimecast-Originator: redhat.com
-Received-SPF: pass client-ip=170.10.133.124; envelope-from=lsandova@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001,
- RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_PASS=-0.001,
+From: Kavish Jain <kavishoffical20@gmail.com>
+Date: Tue, 22 Sep 2026 15:13:08 +0530
+X-Gm-Features: AcwNN1WRlHr2_iO9NzJ66qUPe-dxirp51RKn__psmqfZs-ZwqEHe4MEfyYwOKMM
+Message-ID: <CAByapDUMTtX9ccZeQtr5tyEXXuo_o+Fy1pZZUCzo=f79rgEXvA@mail.gmail.com>
+Subject: Delete GRUB 6.18. And give back GRUB 0.97!
+To: grub-devel@gnu.org
+Received-SPF: pass client-ip=2a00:1450:4864:38::10;
+ envelope-from=kavishoffical20@gmail.com; helo=mail-lr2-x10.google.com
+X-Spam_score_int: -17
+X-Spam_score: -1.8
+X-Spam_bar: -
+X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Tue, 22 Sep 2026 08:20:31 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -99,340 +108,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Leo Sandoval via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Leo Sandoval <lsandova@redhat.com>, Daniel Kiper <dkiper@net-space.pl>,
- "Oleksiy Obitotskyy -X \(oobitots - GLOBALLOGIC INC at Cisco\)"
- <oobitots@cisco.com>
-Content-Type: multipart/mixed; boundary="===============4419742585622647210=="
+Content-Type: multipart/mixed; boundary="===============1042713496493139784=="
 Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 
---===============4419742585622647210==
-Content-Type: multipart/alternative; boundary="000000000000fe1f2c065a96ce6f"
+--===============1042713496493139784==
+Content-Type: multipart/alternative; boundary="0000000000007b4ffe065c0f32fc"
 
---000000000000fe1f2c065a96ce6f
+--0000000000007b4ffe065c0f32fc
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Sep 3, 2026 at 1:50=E2=80=AFAM Oleksiy Obitotskyy -X (oobitots -
-GLOBALLOGIC INC at Cisco) via Grub-devel <grub-devel@gnu.org> wrote:
+Hello GRUB Maintainers,
 
-> Sorry for the delay.
->
+I am from Chittorgarh, Kavish Jain. Developer of InfinityOS 11.0 and 12.0.
 
-Hi Oleksiy
+GRUB 2.12 / 6.18 is 412 lines, always gives grub rescue>.
 
-Things have changed in the project, and this mailing list is no longer
-"active". In summary, we moved to GitLab for MR and issue tracking.
+We want simple like GRUB 0.97:
 
-Please create an account on gitlab (and ask it to verify it) and report
-this issue as indicated at [1]
+timeout 5
+kernel /boot/vmlinuz
+initrd /boot/initrd
 
-[1] https://gitlab.freedesktop.org/gnu-grub/grub/-/blob/master/CONTRIBUTING
+That was 50 bytes and 0% rescue. Please bring back menu.lst simplicity,
+or we are moving to SYSLINUX permanently.
 
+- No insmod
+- No search --fs-uuid
+- No DO NOT EDIT THIS FILE
 
-> I'm return back to this issue.
->
-> Here is the problem:
->
->    - clang with -mretpoline generates weak __llvm_retpoline_* symbols in
->    every GRUB unit/module
->    - dependency generator (genmoddep.awk) incorrectly treats these common
->    symbols as duplicate module-owned symbols
->
->
-> ```
-> ...
-> | mv syminfo.lst.new syminfo.lst
-> | cat syminfo.lst | sort | gawk -f ../../grub-2.12/grub-core/genmoddep.aw=
-k
-> > moddep.lst || (rm -f moddep.lst; exit 1)
-> | __llvm_retpoline_eax in adler32 is duplicated in acpi
-> | __llvm_retpoline_ecx in adler32 is duplicated in acpi
-> | __llvm_retpoline_edi in adler32 is duplicated in acpi
-> | __llvm_retpoline_edx in adler32 is duplicated in acpi
-> | __llvm_retpoline_eax in affs is duplicated in adler32
-> | __llvm_retpoline_ecx in affs is duplicated in adler32
-> | __llvm_retpoline_edi in affs is duplicated in adler32
-> | __llvm_retpoline_edx in affs is duplicated in adler32
-> | __llvm_retpoline_eax in afs is duplicated in affs
-> | __llvm_retpoline_ecx in afs is duplicated in affs
-> | __llvm_retpoline_edi in afs is duplicated in affs
-> | __llvm_retpoline_edx in afs is duplicated in affs
-> ...
-> | __llvm_retpoline_eax in zstd is duplicated in zfsinfo
-> | __llvm_retpoline_ecx in zstd is duplicated in zfsinfo
-> | __llvm_retpoline_edi in zstd is duplicated in zfsinfo
-> | __llvm_retpoline_edx in zstd is duplicated in zfsinfo
-> | make[3]: *** [Makefile:51201: moddep.lst] Error 1
-> ```
->
-> Regards,
-> Oleksiy
->
->
-> ------------------------------
-> *From:* Daniel Kiper <dkiper@net-space.pl>
-> *Sent:* Thursday, February 22, 2024 16:21
-> *To:* Oleksiy Obitotskyi -X (oobitots - GLOBALLOGIC INC at Cisco) <
-> oobitots@cisco.com>
-> *Cc:* grub-devel@gnu.org <grub-devel@gnu.org>
-> *Subject:* Re: Failed to build with "-mretpoline"
->
-> Hi,
->
-> On Fri, Feb 09, 2024 at 10:48:24AM +0000, Oleksiy Obitotskyi -X (oobitots
-> - GLOBALLOGIC INC at Cisco) via Grub-devel wrote:
-> > Hi,
-> >
-> > We are bulding grub with clang that use -mretpoline option. This leads =
-to
-> > symbols __llvm_retpoline_[eax/ecx/edx, etc.] generated into binaries. A=
-nd
-> > caused  duplicates error during moddep.lst creation.
-> > I'm not sure if this fix will be a bit project specific?
-> >
-> > diff --git a/grub-core/genmoddep.awk b/grub-core/genmoddep.awk
-> > index 2474363..f859854 100644
-> > --- a/grub-core/genmoddep.awk
-> > +++ b/grub-core/genmoddep.awk
-> > @@ -18,7 +18,7 @@ BEGIN {
-> > {
-> > if ($1 =3D=3D "defined") {
-> > - if ($3 !~ /^\.refptr\./ && $3 in symtab) {
-> > + if ($3 !~ /__llvm_retpoline_.*/ && $3 !~ /^\.refptr\./ && $3
-> in symtab) {
-> > printf "%s in %s is duplicated in %s\n", $3, $2, symtab[$3]
-> >"/dev/stderr";
-> > error++;
-> > }
->
-> Could you explain why do you use -mretpoline to compile GRUB?
-> What is your use case?
->
-> Daniel
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+Thank You,
+Kavish Jain, Official.
 
---000000000000fe1f2c065a96ce6f
+--0000000000007b4ffe065c0f32fc
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
-mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Thu, Sep 3, =
-2026 at 1:50=E2=80=AFAM Oleksiy Obitotskyy -X (oobitots - GLOBALLOGIC INC a=
-t Cisco) via Grub-devel &lt;<a href=3D"mailto:grub-devel@gnu.org">grub-deve=
-l@gnu.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=
-=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding=
--left:1ex"><div class=3D"msg-5723122498089756831">
+<div dir=3D"auto">Hello GRUB Maintainers,<div dir=3D"auto"><br></div><div d=
+ir=3D"auto">I am from Chittorgarh, Kavish Jain. Developer of InfinityOS 11.=
+0 and 12.0.</div><div dir=3D"auto"><br></div><div dir=3D"auto">GRUB 2.12 / =
+6.18 is 412 lines, always gives grub rescue&gt;.</div><div dir=3D"auto"><br=
+></div><div dir=3D"auto">We want simple like GRUB 0.97:</div><div dir=3D"au=
+to"><br></div><div dir=3D"auto">timeout 5</div><div dir=3D"auto">kernel /bo=
+ot/vmlinuz</div><div dir=3D"auto">initrd /boot/initrd</div><div dir=3D"auto=
+"><br></div><div dir=3D"auto">That was 50 bytes and 0% rescue. Please bring=
+ back menu.lst simplicity,</div><div dir=3D"auto">or we are moving to SYSLI=
+NUX permanently.</div><div dir=3D"auto"><br></div><div dir=3D"auto">- No in=
+smod</div><div dir=3D"auto">- No search --fs-uuid</div><div dir=3D"auto">- =
+No DO NOT EDIT THIS FILE</div><div dir=3D"auto"><br></div><div dir=3D"auto"=
+>Thank You,</div><div dir=3D"auto">Kavish Jain, Official.</div></div>
+
+--0000000000007b4ffe065c0f32fc--
 
 
-
-
-<div dir=3D"ltr">
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-Sorry for the delay.</div></div></div></blockquote><div><br></div><div>Hi O=
-leksiy</div><div><br></div><div>Things have changed in the project, and thi=
-s mailing list is no longer &quot;active&quot;. In summary, we moved to Git=
-Lab for MR and issue tracking.</div><div><br></div><div>Please create an ac=
-count on gitlab (and ask it to verify it) and report this issue as indicate=
-d at [1]</div><div><br></div><div>[1]=C2=A0<a href=3D"https://gitlab.freede=
-sktop.org/gnu-grub/grub/-/blob/master/CONTRIBUTING">https://gitlab.freedesk=
-top.org/gnu-grub/grub/-/blob/master/CONTRIBUTING</a></div><div><span style=
-=3D"background-color:transparent">=C2=A0</span></div><blockquote class=3D"g=
-mail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204=
-,204,204);padding-left:1ex"><div class=3D"msg-5723122498089756831"><div dir=
-=3D"ltr">
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-I&#39;m return back to this issue.</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-<br>
-</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-Here is the problem:</div>
-<ul style=3D"margin-top:0px;margin-bottom:0px">
-<li style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Calib=
-ri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0);margin-top:0px;marg=
-in-bottom:0px;list-style-type:&quot;- &quot;">
-<div role=3D"presentation">clang with -mretpoline generates weak __llvm_ret=
-poline_* symbols in every GRUB unit/module</div>
-</li><li style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,=
-Calibri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0);margin-top:0px=
-;margin-bottom:0px;list-style-type:&quot;- &quot;">
-<div role=3D"presentation">dependency generator (genmoddep.awk) incorrectly=
- treats these common symbols as duplicate module-owned symbols</div>
-</li></ul>
-<div style=3D"margin-top:0px;margin-bottom:0px;font-family:Aptos,Aptos_Embe=
-ddedFont,Aptos_MSFontService,Calibri,Helvetica,sans-serif;font-size:11pt;co=
-lor:rgb(0,0,0)">
-<br>
-</div>
-<div style=3D"margin-top:0px;margin-bottom:0px;font-family:Aptos,Aptos_Embe=
-ddedFont,Aptos_MSFontService,Calibri,Helvetica,sans-serif;font-size:11pt;co=
-lor:rgb(0,0,0)">
-```</div>
-<div style=3D"margin-top:0px;margin-bottom:0px;font-family:Aptos,Aptos_Embe=
-ddedFont,Aptos_MSFontService,Calibri,Helvetica,sans-serif;font-size:11pt;co=
-lor:rgb(0,0,0)">
-...</div>
-<div style=3D"margin-top:0px;margin-bottom:0px;font-family:Aptos,Aptos_Embe=
-ddedFont,Aptos_MSFontService,Calibri,Helvetica,sans-serif;font-size:11pt;co=
-lor:rgb(0,0,0)">
-| mv <a href=3D"http://syminfo.lst.new" target=3D"_blank">syminfo.lst.new</=
-a> syminfo.lst</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| cat syminfo.lst | sort | gawk -f ../../grub-2.12/grub-core/genmoddep.awk =
-&gt; moddep.lst || (rm -f moddep.lst; exit 1)</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_eax in adler32 is duplicated in acpi</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_ecx in adler32 is duplicated in acpi</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_edi in adler32 is duplicated in acpi</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_edx in adler32 is duplicated in acpi</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_eax in affs is duplicated in adler32</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_ecx in affs is duplicated in adler32</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_edi in affs is duplicated in adler32</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_edx in affs is duplicated in adler32</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_eax in afs is duplicated in affs</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_ecx in afs is duplicated in affs</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_edi in afs is duplicated in affs</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_edx in afs is duplicated in affs</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-...</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_eax in zstd is duplicated in zfsinfo</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_ecx in zstd is duplicated in zfsinfo</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_edi in zstd is duplicated in zfsinfo</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| __llvm_retpoline_edx in zstd is duplicated in zfsinfo</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-| make[3]: *** [Makefile:51201: moddep.lst] Error 1</div>
-<div style=3D"font-family:Aptos,Aptos_EmbeddedFont,Aptos_MSFontService,Cali=
-bri,Helvetica,sans-serif;font-size:11pt;color:rgb(0,0,0)">
-```</div>
-<div style=3D"margin-top:0px;margin-bottom:0px;font-family:Aptos,Aptos_Embe=
-ddedFont,Aptos_MSFontService,Calibri,Helvetica,sans-serif;font-size:11pt;co=
-lor:rgb(0,0,0)">
-<br>
-</div>
-<div style=3D"margin-top:0px;margin-bottom:0px;font-family:Aptos,Aptos_Embe=
-ddedFont,Aptos_MSFontService,Calibri,Helvetica,sans-serif;font-size:11pt;co=
-lor:rgb(0,0,0)">
-Regards,</div>
-<div style=3D"margin-top:0px;margin-bottom:0px;font-family:Aptos,Aptos_Embe=
-ddedFont,Aptos_MSFontService,Calibri,Helvetica,sans-serif;font-size:11pt;co=
-lor:rgb(0,0,0)">
-Oleksiy</div>
-<div><br>
-</div>
-<div style=3D"font-family:Calibri,Arial,Helvetica,sans-serif;font-size:12pt=
-;color:rgb(0,0,0)">
-<br>
-</div>
-<hr style=3D"display:inline-block;width:98%">
-<div style=3D"font-family:Calibri,Arial,Helvetica,sans-serif;font-size:12pt=
-;color:rgb(0,0,0)">
-<b>From:</b> Daniel Kiper &lt;<a href=3D"mailto:dkiper@net-space.pl" target=
-=3D"_blank">dkiper@net-space.pl</a>&gt;<br>
-<b>Sent:</b> Thursday, February 22, 2024 16:21<br>
-<b>To:</b> Oleksiy Obitotskyi -X (oobitots - GLOBALLOGIC INC at Cisco) &lt;=
-<a href=3D"mailto:oobitots@cisco.com" target=3D"_blank">oobitots@cisco.com<=
-/a>&gt;<br>
-<b>Cc:</b> <a href=3D"mailto:grub-devel@gnu.org" target=3D"_blank">grub-dev=
-el@gnu.org</a> &lt;<a href=3D"mailto:grub-devel@gnu.org" target=3D"_blank">=
-grub-devel@gnu.org</a>&gt;<br>
-<b>Subject:</b> Re: Failed to build with &quot;-mretpoline&quot;</div>
-<div style=3D"font-family:Calibri,Arial,Helvetica,sans-serif;font-size:12pt=
-;color:rgb(0,0,0)">
-<br>
-</div>
-<div style=3D"font-size:11pt">Hi,<br>
-<br>
-On Fri, Feb 09, 2024 at 10:48:24AM +0000, Oleksiy Obitotskyi -X (oobitots -=
- GLOBALLOGIC INC at Cisco) via Grub-devel wrote:<br>
-&gt; Hi,<br>
-&gt;<br>
-&gt; We are bulding grub with clang that use -mretpoline option. This leads=
- to<br>
-&gt; symbols __llvm_retpoline_[eax/ecx/edx,=C2=A0etc.] generated into=C2=A0=
-binaries. And<br>
-&gt; caused=C2=A0 duplicates error during moddep.lst creation.<br>
-&gt; I&#39;m not sure if this fix will be a bit project specific?<br>
-&gt;<br>
-&gt; diff --git a/grub-core/genmoddep.awk b/grub-core/genmoddep.awk<br>
-&gt; index 2474363..f859854 100644<br>
-&gt; ---=C2=A0a/grub-core/genmoddep.awk<br>
-&gt; +++=C2=A0b/grub-core/genmoddep.awk<br>
-&gt; @@ -18,7 +18,7 @@ BEGIN {<br>
-&gt; {<br>
-&gt; if ($1 =3D=3D &quot;defined&quot;) {<br>
-&gt; - if ($3 !~ /^\.refptr\./ &amp;&amp;=C2=A0$3 in=C2=A0symtab) {<br>
-&gt; + if ($3 !~ /__llvm_retpoline_.*/ &amp;&amp;=C2=A0$3 !~ /^\.refptr\./ =
-&amp;&amp;=C2=A0$3 in=C2=A0symtab) {<br>
-&gt; printf &quot;%s in %s is duplicated in %s\n&quot;,=C2=A0$3,=C2=A0$2,=
-=C2=A0symtab[$3] &gt;&quot;/dev/stderr&quot;;<br>
-&gt; error++;<br>
-&gt; }<br>
-<br>
-Could you explain why do you use -mretpoline to compile GRUB?<br>
-What is your use case?<br>
-<br>
-Daniel</div>
-</div>
-
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</div></blockquote></div></div>
-
---000000000000fe1f2c065a96ce6f--
-
-
-
---===============4419742585622647210==
+--===============1042713496493139784==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -442,6 +172,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============4419742585622647210==--
-
+--===============1042713496493139784==--
 
