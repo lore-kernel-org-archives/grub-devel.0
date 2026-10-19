@@ -1,86 +1,64 @@
-Return-Path: <grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org>
-X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
-	aws-us-west-2-korg-lkml-1.web.codeaurora.org
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.lore.kernel.org (Postfix) with ESMTPS id 1CCF8CCF2C4
-	for <grub-devel@archiver.kernel.org>; Sun, 18 Oct 2026 15:45:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE42606AAC0
+	for <grub-devel@archiver.kernel.org>; Mon, 19 Oct 2026 15:54:16 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1xIT4Z-0000SS-4o; Sun, 18 Oct 2026 11:45:19 -0400
+	id 1xIpgI-0007UK-CW; Mon, 19 Oct 2026 11:53:46 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <SRS0=U7TD=II=ens-lyon.org=samuel.thibault@bounce.ens-lyon.org>)
- id 1xISqU-0007U5-3j; Sun, 18 Oct 2026 11:30:46 -0400
-Received: from domu-toccata.ens-lyon.fr ([140.77.166.138]
- helo=sonata.ens-lyon.org)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <SRS0=U7TD=II=ens-lyon.org=samuel.thibault@bounce.ens-lyon.org>)
- id 1xISqS-0002Jb-6q; Sun, 18 Oct 2026 11:30:45 -0400
-Received: from localhost (localhost [127.0.0.1])
- by sonata.ens-lyon.org (Postfix) with ESMTP id 0393AA0550;
- Sun, 18 Oct 2026 17:30:40 +0200 (CEST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ens-lyon.org; s=dkim;
- t=1792337440; bh=/o1eNQZWU65LUsmMS7jNLIxpbb/j0mL4YLDgHbcKNS0=;
- h=Date:From:To:Cc:Subject:From;
- b=VCQn/5G+C8nZ2A7/2KGNun2w/tnRu0vzTSWQNz3xs9F1DHEXKkwRHGyzJDfG9d03M
- 6kqoK1ifKAF0x3+ZojmAHtDHGKreFlcNRUuUmKTdsXECu67Bk2PCANSG4wKJAdgWV6
- r6xK2CthgLk+GDReDx9gT2IETzZ+6xp6Qr16eTTCjg8uxk4dpOMN/5quol88gEQ5pn
- mKTexacySW4XLdORwl4Z6Pwg31KzRFqd1zKCAlcZn2+Ei/cSIwj0RL0+OvuAYR2Njy
- n703wNYdAMgh1+oMTdXFkdeB6iSXLWM4l8iTK7qjgpN4g6TtAlKQfdobM2FYRncd0S
- KD4J5UtxY7fBA==
-Received: from sonata.ens-lyon.org ([127.0.0.1])
- by localhost (sonata.ens-lyon.org [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id wgD_SVw1P2MA; Sun, 18 Oct 2026 17:30:39 +0200 (CEST)
-Received: from end (lfbn-bor-1-980-210.w90-120.abo.wanadoo.fr [90.120.173.210])
+ (Exim 4.90_1) (envelope-from <floppym@gentoo.org>)
+ id 1xIpgG-0007U1-8y
+ for grub-devel@gnu.org; Mon, 19 Oct 2026 11:53:44 -0400
+Received: from dev.gentoo.org ([2001:470:ea4a:1:5054:ff:fec7:86e4]
+ helo=smtp.gentoo.org)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_CHACHA20_POLY1305:256)
+ (Exim 4.90_1) (envelope-from <floppym@gentoo.org>)
+ id 1xIpgD-0006NA-6e
+ for grub-devel@gnu.org; Mon, 19 Oct 2026 11:53:44 -0400
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com
+ [209.85.218.47])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (P-256) server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by sonata.ens-lyon.org (Postfix) with ESMTPSA id CD933A008A;
- Sun, 18 Oct 2026 17:30:39 +0200 (CEST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ens-lyon.org; s=dkim;
- t=1792337439; bh=/o1eNQZWU65LUsmMS7jNLIxpbb/j0mL4YLDgHbcKNS0=;
- h=Date:From:To:Cc:Subject:From;
- b=eXztAPCeU8m84jl1C9wUGyUVS1pYvaGvI/cehy8256EM5rKkElS9FIu+Cut6lOm01
- CRQBlHa+K4vJOCbPOJV90+gcf4KBSSmqcZxl2mFBJQwzO8wPhRi8sI3bQxRo2Zdebz
- KSv+bXDAGiryibqI7sLkUoFVBFkHK1yih/UbBhyuFce0vIW6IcsxYpMBYAPIVzuZPF
- zC7i/6lB6ZbWTWRN55HrSSrVOzHy27rEwscV3UZa3p8cT/Fj1Cb66ebp+CwCt3p0gI
- hvitp4OaWqiPgpU8OWcZIDuXSPpho81t1QBd6z7iqocAcELMakEcJCFjGpzVBWJtan
- xNhVVw96OoDNA==
-Received: from samy by end with local (Exim 4.100.1)
- (envelope-from <samuel.thibault@ens-lyon.org>)
- id 1xISqN-00000001u8b-1ozK; Sun, 18 Oct 2026 17:30:39 +0200
-Date: Sun, 18 Oct 2026 17:30:39 +0200
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: grub-devel@gnu.org
-Cc: bug-hurd@gnu.org
-Subject: [PATCH] Fix getroot.c build on GNU/Hurd
-Message-ID: <atTmH9-F9k0DnvLc@end>
-Mail-Followup-To: grub-devel@gnu.org, bug-hurd@gnu.org
+ key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested) (Authenticated sender: floppym)
+ by smtp.gentoo.org (Postfix) with ESMTPSA id 14142342205
+ for <grub-devel@gnu.org>; Mon, 19 Oct 2026 15:53:28 +0000 (UTC)
+Received: by mail-ej1-f47.google.com with SMTP id
+ a640c23a62f3a-c4301e334ceso88383066b.1
+ for <grub-devel@gnu.org>; Mon, 19 Oct 2026 08:53:28 -0700 (PDT)
+X-Gm-Message-State: AFq9FYI7DlvX7hiNaGUsyILV/fPH4yYvit+roTir2L/6JLKSkFcJS2uZ
+ l7/G6ZynQXv1U2Yg89dnZkfMCT/vtM3nRBwwLLuz9U6FbTtkMk02L+M1mIlNGengrrvmBvXCnZy
+ K8arwxlrW1ws8V9b8H2CdWey37+bV4r4=
+X-Received: by 2002:a17:906:dc92:b0:c44:14d:d95d with SMTP id
+ a640c23a62f3a-c44014ddaeemr290042066b.23.1792425205164; Mon, 19 Oct 2026
+ 08:53:25 -0700 (PDT)
+X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-Organization: I am not organized
-Received-SPF: pass client-ip=140.77.166.138;
- envelope-from=SRS0=U7TD=II=ens-lyon.org=samuel.thibault@bounce.ens-lyon.org;
- helo=sonata.ens-lyon.org
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <atTmH9-F9k0DnvLc@end>
+In-Reply-To: <atTmH9-F9k0DnvLc@end>
+From: Mike Gilbert <floppym@gentoo.org>
+Date: Mon, 19 Oct 2026 11:53:13 -0400
+X-Gmail-Original-Message-ID: <CAJ0EP41+ptaCxdExs9tq290627jn0zWxL+WkXjs0P1hxedYz2A@mail.gmail.com>
+X-Gm-Features: AclHuK_aIOxImPBRLfmygcVmk7JtZ_rU5IeloLIZ4r77hjIEc32sfaT6O5uSP6k
+Message-ID: <CAJ0EP41+ptaCxdExs9tq290627jn0zWxL+WkXjs0P1hxedYz2A@mail.gmail.com>
+Subject: Re: [PATCH] Fix getroot.c build on GNU/Hurd
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ samuel.thibault@ens-lyon.org
+Cc: bug-hurd@gnu.org
+Received-SPF: pass client-ip=2001:470:ea4a:1:5054:ff:fec7:86e4;
+ envelope-from=floppym@gentoo.org; helo=smtp.gentoo.org
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Sun, 18 Oct 2026 11:45:17 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
 List-Id: The development of GNU GRUB <grub-devel.gnu.org>
-List-Unsubscribe: <https://lists.gnu.org/mailman/options/grub-devel>,
- <mailto:grub-devel-request@gnu.org?subject=unsubscribe>
 List-Archive: <https://lists.gnu.org/archive/html/grub-devel>
 List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
@@ -89,18 +67,31 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: base64
-Errors-To: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,RCVD_IN_DNSWL_BLOCKED,RCVD_IN_ZEN_BLOCKED_OPENDNS,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 
-b3NfZGV2IGlzIGEgY29uc3QgY2hhciAqLCBhbmQgd2l0aCByZWNlbnQgZ2xpYmMgdGhlIHF1YWxp
-ZmllciBnZXRzCnByb3BhZ2F0ZWQgdGhyb3VnaCBzdHJyY2hyIGJlbG93LCBzbyBwIG5lZWRzIHRv
-IGJlIHF1YWxpZmllZCBjb25zdCBhcwp3ZWxsLgoKU2lnbmVkLW9mZi1ieTogU2FtdWVsIFRoaWJh
-dWx0IDxzYW11ZWwudGhpYmF1bHRAZW5zLWx5b24ub3JnPgoKZGlmZiAtLWdpdCBhL3V0aWwvZ2V0
-cm9vdC5jIGIvdXRpbC9nZXRyb290LmMKaW5kZXggNzVhN2Q1ZjIxLi4wNWEyNDE0ZmUgMTAwNjQ0
-Ci0tLSBhL3V0aWwvZ2V0cm9vdC5jCisrKyBiL3V0aWwvZ2V0cm9vdC5jCkBAIC0zNTEsNyArMzUx
-LDcgQEAgZ3J1Yl91dGlsX2Jpb3NkaXNrX2dldF9ncnViX2RldiAoY29uc3QgY2hhciAqb3NfZGV2
-KQogICAgICAqLwogICAgIGlmIChjdHguc3RhcnQgPT0gKGdydWJfZGlza19hZGRyX3QpIC0xKQog
-ICAgICAgewotCWNoYXIgKnA7CisJY29uc3QgY2hhciAqcDsKIAljaGFyICpkcmk7CiAKIAlkcmkg
-PSBtYWtlX2RldmljZV9uYW1lIChkcml2ZSk7CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdu
-dS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+T24gU3VuLCBPY3QgMTgsIDIwMjYgYXQgMTE6MzDigK9BTSBTYW11ZWwgVGhpYmF1bHQKPHNhbXVl
+bC50aGliYXVsdEBlbnMtbHlvbi5vcmc+IHdyb3RlOgo+Cj4gb3NfZGV2IGlzIGEgY29uc3QgY2hh
+ciAqLCBhbmQgd2l0aCByZWNlbnQgZ2xpYmMgdGhlIHF1YWxpZmllciBnZXRzCj4gcHJvcGFnYXRl
+ZCB0aHJvdWdoIHN0cnJjaHIgYmVsb3csIHNvIHAgbmVlZHMgdG8gYmUgcXVhbGlmaWVkIGNvbnN0
+IGFzCj4gd2VsbC4KPgo+IFNpZ25lZC1vZmYtYnk6IFNhbXVlbCBUaGliYXVsdCA8c2FtdWVsLnRo
+aWJhdWx0QGVucy1seW9uLm9yZz4KPgo+IGRpZmYgLS1naXQgYS91dGlsL2dldHJvb3QuYyBiL3V0
+aWwvZ2V0cm9vdC5jCj4gaW5kZXggNzVhN2Q1ZjIxLi4wNWEyNDE0ZmUgMTAwNjQ0Cj4gLS0tIGEv
+dXRpbC9nZXRyb290LmMKPiArKysgYi91dGlsL2dldHJvb3QuYwo+IEBAIC0zNTEsNyArMzUxLDcg
+QEAgZ3J1Yl91dGlsX2Jpb3NkaXNrX2dldF9ncnViX2RldiAoY29uc3QgY2hhciAqb3NfZGV2KQo+
+ICAgICAgICovCj4gICAgICBpZiAoY3R4LnN0YXJ0ID09IChncnViX2Rpc2tfYWRkcl90KSAtMSkK
+PiAgICAgICAgewo+IC0gICAgICAgY2hhciAqcDsKPiArICAgICAgIGNvbnN0IGNoYXIgKnA7Cj4g
+ICAgICAgICBjaGFyICpkcmk7Cj4KPiAgICAgICAgIGRyaSA9IG1ha2VfZGV2aWNlX25hbWUgKGRy
+aXZlKTsKPgo+IF9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+Cj4gR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QKPiBHcnViLWRldmVsQGdudS5vcmcKPiBodHRwczov
+L2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCgpHUlVCIGRldmVsb3Bt
+ZW50IGhhcyBtb3ZlZCB0byBmcmVlZGVza3RvcC5vcmcuIFBsZWFzZSBzdWJtaXQgcGF0Y2hlcyB0
+aGVyZS4KCmh0dHBzOi8vZ2l0bGFiLmZyZWVkZXNrdG9wLm9yZy9nbnUtZ3J1Yi9ncnViLwoKX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZlbCBt
+YWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWls
+bWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
