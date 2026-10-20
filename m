@@ -1,92 +1,92 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01E87606A31C
-	for <grub-devel@archiver.kernel.org>; Tue, 20 Oct 2026 13:34:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83C9606A31B
+	for <grub-devel@archiver.kernel.org>; Tue, 20 Oct 2026 18:41:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=starlabs-systems.20251104.gappssmtp.com header.i=@starlabs-systems.20251104.gappssmtp.com header.a=rsa-sha256 header.s=20251104 header.b=eyAMAtL4
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RF9U03xy
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1xJ9yh-0005Ac-2V; Tue, 20 Oct 2026 09:34:07 -0400
+	id 1xJElE-0003ty-Q9; Tue, 20 Oct 2026 14:40:32 -0400
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <sean@starlabs.systems>)
- id 1xJ9HH-00043f-32
- for grub-devel@gnu.org; Tue, 20 Oct 2026 08:49:16 -0400
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <sean@starlabs.systems>)
- id 1xJ9HD-0006fd-Cm
- for grub-devel@gnu.org; Tue, 20 Oct 2026 08:49:14 -0400
-Received: by mail-wm1-x32c.google.com with SMTP id
- 5b1f17b1804b1-4a1dec056ddso18259655e9.1
- for <grub-devel@gnu.org>; Tue, 20 Oct 2026 05:49:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=starlabs-systems.20251104.gappssmtp.com; s=20251104; t=1792500549;
- x=1793105349; darn=gnu.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=0vxZfY7qu2VfjPvGYs5NJ+PAgqEWHaAKe2L1uMWxgqk=;
- b=eyAMAtL4GoT1kDrJ74F/spcoTzaN2CRaqFTWeT1MzJsmmOQyJwh15vxc2KdEITexcr
- 9pQJ/3oBeDlKtbwktGE38dFa3/pXP49+A2tqektk+J2qNi6r8+MZWA65TyzGdaXBKZL1
- /LjuZqkB6xd7FDGvLT8iEne1NDViTVwawi0sZEpUmvNBrrEuB6RTGYloQP6xT16CwCtz
- jfEcGFOuw3p+rv8cowO3mNVxmUEsZvxWZDVZE09/FQTH8zPj3wFo+B5MXxbZe7YAcNSq
- BopXFPXwXQLYvl5CYH8njjGH/vzmNX8eOqWHSTm0PGU4m21k/GpPz3Vi6m4kHM4nI2/2
- GlYw==
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1xJEl8-0003su-BL
+ for grub-devel@gnu.org; Tue, 20 Oct 2026 14:40:27 -0400
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1xJEl6-0002Fu-DE
+ for grub-devel@gnu.org; Tue, 20 Oct 2026 14:40:26 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1792521621;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=6EqYtgUslmh/usoxRlwV1uwdZjf16H16vU1aCYpKKI8=;
+ b=RF9U03xyEBNfLCzzCl18dOJnHkdqJOAvia0pwBUABXTKrSWAAYvQU3HXbwiRl13hUaIaFa
+ QUigdyqH/4A3oWNGAxVhFhoVMKxLXkSOXJYswkg5Ie+xI38eRhQzZoLXk+lB/Bta9SRHYH
+ wRL5e5tWOcPKTnCfNOICO7nDzF6csCY=
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
+ [209.85.160.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-311-BXcyR-gYMUSTZbEP_zX3HQ-1; Tue, 20 Oct 2026 18:40:12 +0000
+X-MC-Unique: BXcyR-gYMUSTZbEP_zX3HQ-1
+X-Mimecast-MFC-AGG-ID: BXcyR-gYMUSTZbEP_zX3HQ_1792521612
+Received: by mail-qt1-f197.google.com with SMTP id
+ d75a77b69052e-535252004e9so84698581cf.1
+ for <grub-devel@gnu.org>; Tue, 20 Oct 2026 11:40:12 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1792500549; x=1793105349;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=0vxZfY7qu2VfjPvGYs5NJ+PAgqEWHaAKe2L1uMWxgqk=;
- b=CTg7DlK8k21VcRHDU5HoImGPEsgB/CakJNaZU82/UcO5kKmISRgaB/QWxpdWmzVHZq
- Xpmi7BKfoH+uGQ0BY45o80ImBdonUkPFzOb4qcy0V4mNg8S/9hHP8peeTM8O6UFZtltb
- i89yJ0jFcoY1TSoJsfhv58F3pcHr0Ks7a5Xj2bXdyjd1957wZBF5IxydfN0wNyuScfBl
- GmFN6GFOdyNNhr8B2Zn6xsGTkvbV/s5BLkalV63xCWVV7I4nUiRNAZhm9EseqT+ayCOY
- 4K2lODt8Ftbu+My8bNwPeyXZWgdig6NoC+VAlTysNeqT3dAm+Wj9p2E6SEw3phgV1Za4
- VETw==
-X-Gm-Message-State: AFq9FYJdpzTVH16YMH3hPIog8TjEbGMsgzyHm3QUiBM249raHMVoNKbO
- G/I7TVBdCWHKv/C/jw2r+5ncscdAh4fiExM0kTXvU8QSpURyrUrGWcA/YMQlZsVMlJpETyqN2XE
- uW1uSnA==
-X-Gm-Gg: AYBFou2eshSG/aZHrpIa313GcxzRIbac4nT9ptV57WICF5YAadZxLt8MK8LGj8KhFWQ
- 6IqmPw+f+rbIO0876ULt2wIgcDIv8T+SnqcQUm0DtT0GMDTlzyHpso2VLwwvMUQ4S1ZXGRI76mM
- fOqrUKzfLnHFJaNgw1zux4kZ5wgsQNt6WQ+LinLjxZ+uodMbM4ziwsl2cIq6oGERbG6VGRv0NZR
- 5AJMnXmqQnDkfn0GjRyRWJ11cEorEZZqQrM8BW3dXzfuICA/QhNKcp1+ikV22HXf+XNnZVZl5GL
- jzB57PvLgWNOQkpShDaAUlKNaUtQX28hel17zziVm0pdMRir6NqyWb6cflPTtxPTR4d3mVqV6ly
- gnwl1ZBNaVZtXALc/meR4pQbkdIATHkdvRmTgsr2iDUKb468hLqvzsO/VsRfhxsWOX/YPmfTQV2
- IGDI/v9nOmZQxCMhQ3HO+S+8hz7Olh36nQdV25jg+3b+nh41u4DElC17kDk0rbk76pEYzC5mUDF
- AxgP6IDKzaQR7LL1yi4dBISB3ccc/4B8IGEsrZBrB0=
-X-Received: by 2002:a05:600c:8709:b0:4a1:83f0:7c91 with SMTP id
- 5b1f17b1804b1-4a1d76255f6mr198861215e9.18.1792500549087; 
- Tue, 20 Oct 2026 05:49:09 -0700 (PDT)
-Received: from fighter.localdomain ([216.128.28.240])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4a1f0ca36acsm57055085e9.0.2026.10.20.05.49.08
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 20 Oct 2026 05:49:08 -0700 (PDT)
-From: Sean Rhodes <sean@starlabs.systems>
-To: grub-devel@gnu.org
-Subject: [PATCH 1/2] term: Defer configfile clear per output terminal
-Date: Tue, 20 Oct 2026 13:49:05 +0100
-Message-ID: <26d3df8889be28b3c6cf9e9d5d97c445def71306.1792500545.git.sean@starlabs.systems>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1792500545.git.sean@starlabs.systems>
-References: <cover.1792500545.git.sean@starlabs.systems>
+ d=1e100.net; s=20260707; t=1792521612; x=1793126412;
+ h=content-type:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=6EqYtgUslmh/usoxRlwV1uwdZjf16H16vU1aCYpKKI8=;
+ b=S7gAH5iaQHItS0D9hR37978XQKZFn3z5EqLMFfSud1IYYOyp3y9tsvfO3Z3CYtxcbY
+ TbiMyrYS+686W0m5CuiUdrXUT8PSpGymdE+/upaeu/xVnJ0RgPKUOhoxZXkIBdREf50p
+ k0wcvMIcezrsNvChIPD9CbVIxpuNjK2Rxfsc1d9zyKYqh1DvbhbPKLKR3xU7NGlnGUAZ
+ u+5+9eeIFSzFC6GZ9CCAjvbkQfIyVO9qFCdZY88GypTgY2cyji1Evs5C+dKFS4Kf3TW/
+ nD4De+OQ3MIHwbMbRLV3suA066eMoBKl+pngmfr9sEwEqoA6xCOG+r0SGADTnwiyzbG9
+ YyLg==
+X-Gm-Message-State: AFq9FYLoFBc/098HAd0FHEJ2XzR60C0mjvhnGA+QJAQ8zF0670QKUhj5
+ 5U6VcKJmgFukni3wB11W2tptrUJNL4OGNRiIjNGS5azEK3oVP/r4xTNHrT1YBSmDkWa4j2WGp8n
+ 4TwfsUOpWAh74amrX6jz5SzX3UIDRKLZ9skPHap/EFJcq8hDi7N2YVfM/p0dN58yx3zOhHuYHaM
+ LhOG9ezH8LZoYnvINyIThjkZzEAiF/SsP++V8Rlw==
+X-Gm-Gg: AYBFou22oFhcNi+h4QeG21zc5q7nh3Oh0eu2Px6fCaqrhuuYv5tO4YScCQeKwAM/dd5
+ x/LlhKSPUYVTQ9ewa3Woyeu9tsGOK13D3VjEo5H/gXiVeI0inLZOdeV+klHS5x5ONw/OK7qQkLn
+ qhpMjoRk9XcaFZYm3jLWDQsncJQCgHsJcTWl4qlU7uarNn/UVjo5s5p/+xCjFYcPIGSyl9MZZVq
+ c2q5Pg2Am6uHdKIOpXvtmc6LoZhNK/b5RqNMouSHwMY9RrGljM1FF2wDzpoPQ==
+X-Received: by 2002:a05:622a:550a:b0:536:6ff4:6529 with SMTP id
+ d75a77b69052e-5366ff47282mr108370091cf.64.1792521611885; 
+ Tue, 20 Oct 2026 11:40:11 -0700 (PDT)
+X-Received: by 2002:a05:622a:550a:b0:536:6ff4:6529 with SMTP id
+ d75a77b69052e-5366ff47282mr108369801cf.64.1792521611367; Tue, 20 Oct 2026
+ 11:40:11 -0700 (PDT)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Received-SPF: pass client-ip=2a00:1450:4864:20::32c;
- envelope-from=sean@starlabs.systems; helo=mail-wm1-x32c.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+References: <cover.1792500545.git.sean@starlabs.systems>
+In-Reply-To: <cover.1792500545.git.sean@starlabs.systems>
+Date: Tue, 20 Oct 2026 12:40:00 -0600
+X-Gm-Features: AclHuK85GkdMtRGMUWFSCHhNkF0O9EupB2VxNKX37wVsMfBL0YwOYSJFVJOVOnM
+Message-ID: <CACF7NTjUeF4JzAUDh4gNY8_LpDem=9cRpqmtnps1ieXfrDo4qQ@mail.gmail.com>
+Subject: Re: [PATCH 0/2] term: Defer configfile clear on inactive output
+ terminals
+To: The development of GNU GRUB <grub-devel@gnu.org>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 78gYBvbym3eIrRFhq3gVz3HHet-RNtAzyNmX0K55ywc_1792521612
+X-Mimecast-Originator: redhat.com
+Received-SPF: pass client-ip=170.10.129.124; envelope-from=lsandova@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -23
+X-Spam_score: -2.4
+X-Spam_bar: --
+X-Spam_report: (-2.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.329,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001,
+ TVD_PH_BODY_ACCOUNTS_PRE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Tue, 20 Oct 2026 09:34:03 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -96,138 +96,163 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Leo Sandoval via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Cc: Leo Sandoval <lsandova@redhat.com>
+Content-Type: multipart/mixed; boundary="===============4589110797652958938=="
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
-X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HTML_MESSAGE,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,TVD_PH_BODY_ACCOUNTS_PRE autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-QSBjb25maWdmaWxlIGNhbiBydW4gYmVmb3JlIGl0cyB0YXJnZXQgc2VsZWN0cyB2aXNpYmxlIG91
-dHB1dC4gQ2xlYXJpbmcgdGhlIEVGSSBjb25zb2xlIGltbWVkaWF0ZWx5IGVyYXNlcyB0aGUgZmly
-bXdhcmUgc3BsYXNoIGV2ZW4gd2hlbiB0aGUgdGFyZ2V0IGNvbnRpbnVlcyB3aXRoIGEgaGlkZGVu
-LW1lbnUgYXV0b2Jvb3QuCgpLZWVwIGEgcGVuZGluZyBjbGVhciBvbiBlYWNoIGluYWN0aXZlIG91
-dHB1dCB0ZXJtaW5hbCBhbmQgY29uc3VtZSBpdCB3aGVuIHRoYXQgdGVybWluYWwgcHJlcGFyZXMg
-Zm9yIHZpc2libGUgb3V0cHV0LiBBY3RpdmUgdGVybWluYWxzIHJldGFpbiB0aGUgZXhpc3Rpbmcg
-aW1tZWRpYXRlIGNsZWFyIGJlaGF2aW91ci4gVGhpcyBhbHNvIHByZXBhcmVzIG91dHB1dCBiZWZv
-cmUgdmVyYm9zZSBzbGVlcCBzYXZlcyBpdHMgY3Vyc29yIHBvc2l0aW9uLgoKU2lnbmVkLW9mZi1i
-eTogU2VhbiBSaG9kZXMgPHNlYW5Ac3RhcmxhYnMuc3lzdGVtcz4KLS0tCiBncnViLWNvcmUvY29t
-bWFuZHMvY29uZmlnZmlsZS5jIHwgIDMgKystCiBncnViLWNvcmUvY29tbWFuZHMvc2xlZXAuYyAg
-ICAgIHwgIDQgKysrKwogZ3J1Yi1jb3JlL25vcm1hbC90ZXJtLmMgICAgICAgICB8IDM1ICsrKysr
-KysrKysrKysrKysrKysrKysrKysrKysrKysrKwogZ3J1Yi1jb3JlL3Rlcm0vZWZpL2NvbnNvbGUu
-YyAgICB8IDE5ICsrKysrKysrKysrKysrKysrKwogaW5jbHVkZS9ncnViL3Rlcm0uaCAgICAgICAg
-ICAgICB8IDExICsrKysrKysrKysrCiA1IGZpbGVzIGNoYW5nZWQsIDcxIGluc2VydGlvbnMoKyks
-IDEgZGVsZXRpb24oLSkKCmRpZmYgLS1naXQgYS9ncnViLWNvcmUvY29tbWFuZHMvY29uZmlnZmls
-ZS5jIGIvZ3J1Yi1jb3JlL2NvbW1hbmRzL2NvbmZpZ2ZpbGUuYwppbmRleCBmMmQyYWJiLi42N2Jm
-NWIxIDEwMDY0NAotLS0gYS9ncnViLWNvcmUvY29tbWFuZHMvY29uZmlnZmlsZS5jCisrKyBiL2dy
-dWItY29yZS9jb21tYW5kcy9jb25maWdmaWxlLmMKQEAgLTM3LDggKzM3LDkgQEAgZ3J1Yl9jbWRf
-c291cmNlIChncnViX2NvbW1hbmRfdCBjbWQsIGludCBhcmdjLCBjaGFyICoqYXJncykKICAgZXh0
-cmFjdG9yID0gKGNtZC0+bmFtZVswXSA9PSAnZScpOwogICBuZXdfZW52ID0gKGNtZC0+bmFtZVtl
-eHRyYWN0b3IgPyBzaXplb2YgKCJleHRyYWN0X2VudHJpZXNfIikgLSAxIDogMF0gPT0gJ2MnKTsK
-IAorICAvKiBBbiB1bmluaXRpYWxpemVkIHRlcm1pbmFsIG1heSBzdGlsbCBiZSBkaXNwbGF5aW5n
-IGEgZmlybXdhcmUgc3BsYXNoLiAgKi8KICAgaWYgKG5ld19lbnYpCi0gICAgZ3J1Yl9jbHMgKCk7
-CisgICAgZ3J1Yl9jbHNfZGVmZXJyZWQgKCk7CiAKICAgaWYgKG5ld19lbnYgJiYgIWV4dHJhY3Rv
-cikKICAgICBncnViX2Vudl9jb250ZXh0X29wZW4gKCk7CmRpZmYgLS1naXQgYS9ncnViLWNvcmUv
-Y29tbWFuZHMvc2xlZXAuYyBiL2dydWItY29yZS9jb21tYW5kcy9zbGVlcC5jCmluZGV4IGExMzcw
-YjcuLmJlNGYyY2UgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9jb21tYW5kcy9zbGVlcC5jCisrKyBi
-L2dydWItY29yZS9jb21tYW5kcy9zbGVlcC5jCkBAIC04MCw2ICs4MCwxMCBAQCBncnViX2NtZF9z
-bGVlcCAoZ3J1Yl9leHRjbWRfY29udGV4dF90IGN0eHQsIGludCBhcmdjLCBjaGFyICoqYXJncykK
-IAogICBncnViX3JlZnJlc2ggKCk7CiAKKyAgLyogQSBwZW5kaW5nIGNsZWFyIG11c3QgaGFwcGVu
-IGJlZm9yZSB0aGUgY291bnRkb3duIHNhdmVzIGl0cyBwb3NpdGlvbi4gICovCisgIGlmIChzdGF0
-ZVswXS5zZXQpCisgICAgZ3J1Yl90ZXJtX3ByZXBhcmVfb3V0cHV0ICgpOworCiAgIHBvcyA9IGdy
-dWJfdGVybV9zYXZlX3BvcyAoKTsKIAogICBmb3IgKDsgbjsgbi0tKQpkaWZmIC0tZ2l0IGEvZ3J1
-Yi1jb3JlL25vcm1hbC90ZXJtLmMgYi9ncnViLWNvcmUvbm9ybWFsL3Rlcm0uYwppbmRleCBjMDcz
-ZWI0Li5kYzQ3MzkwIDEwMDY0NAotLS0gYS9ncnViLWNvcmUvbm9ybWFsL3Rlcm0uYworKysgYi9n
-cnViLWNvcmUvbm9ybWFsL3Rlcm0uYwpAQCAtOTkwLDYgKzk5MCw5IEBAIGdydWJfcHJpbnRfdWNz
-NCAoY29uc3QgZ3J1Yl91aW50MzJfdCAqIHN0ciwKIAkJIGludCBtYXJnaW5fbGVmdCwgaW50IG1h
-cmdpbl9yaWdodCwKIAkJIHN0cnVjdCBncnViX3Rlcm1fb3V0cHV0ICp0ZXJtKQogeworICBpZiAo
-c3RyID09IGxhc3RfcG9zaXRpb24pCisgICAgcmV0dXJuOworCiAgIHByaW50X3VjczRfcmVhbCAo
-c3RyLCBsYXN0X3Bvc2l0aW9uLCBtYXJnaW5fbGVmdCwgbWFyZ2luX3JpZ2h0LAogCQkgICB0ZXJt
-LCAwLCAwLCAxLCAwLCAtMSwgMCwgMCwgMCk7CiB9CkBAIC0xMDExLDYgKzEwMTQsOSBAQCBncnVi
-X3hucHV0cyAoY29uc3QgY2hhciAqc3RyLCBncnViX3NpemVfdCBtc2dfbGVuKQogICBpbnQgYmFj
-a2xvZyA9IDA7CiAgIGdydWJfdGVybV9vdXRwdXRfdCB0ZXJtOwogCisgIGlmIChtc2dfbGVuID09
-IDApCisgICAgcmV0dXJuOworCiAgIGdydWJfZXJyb3JfcHVzaCAoKTsKIAogICB1bmljb2RlX3N0
-ciA9IGdydWJfY2FsbG9jIChtc2dfbGVuLCBzaXplb2YgKGdydWJfdWludDMyX3QpKTsKQEAgLTEw
-OTYsMyArMTEwMiwzMiBAQCBncnViX2NscyAodm9pZCkKICAgICAgICh0ZXJtLT5jbHMpICh0ZXJt
-KTsKICAgfQogfQorCit2b2lkCitncnViX2Nsc19kZWZlcnJlZCAodm9pZCkKK3sKKyAgc3RydWN0
-IGdydWJfdGVybV9vdXRwdXQgKnRlcm07CisKKyAgRk9SX0FDVElWRV9URVJNX09VVFBVVFModGVy
-bSkKKyAgeworICAgIGlmICh0ZXJtLT5wcmVwYXJlICYmICEodGVybS0+ZmxhZ3MgJiBHUlVCX1RF
-Uk1fT1VUUFVUX0FDVElWRSkpCisgICAgICB0ZXJtLT5mbGFncyB8PSBHUlVCX1RFUk1fQ0xFQVJf
-UEVORElORzsKKyAgICBlbHNlIGlmICgodGVybS0+ZmxhZ3MgJiBHUlVCX1RFUk1fRFVNQikgfHwg
-KGdydWJfZW52X2dldCAoImRlYnVnIikpKQorICAgICAgeworCWdydWJfcHV0Y29kZSAoJ1xuJywg
-dGVybSk7CisJZ3J1Yl90ZXJtX3JlZnJlc2ggKHRlcm0pOworICAgICAgfQorICAgIGVsc2UKKyAg
-ICAgIGdydWJfdGVybV9jbHMgKHRlcm0pOworICB9Cit9CisKK3ZvaWQKK2dydWJfdGVybV9wcmVw
-YXJlX291dHB1dCAodm9pZCkKK3sKKyAgc3RydWN0IGdydWJfdGVybV9vdXRwdXQgKnRlcm07CisK
-KyAgRk9SX0FDVElWRV9URVJNX09VVFBVVFModGVybSkKKyAgICBpZiAodGVybS0+cHJlcGFyZSkK
-KyAgICAgIHRlcm0tPnByZXBhcmUgKHRlcm0pOworfQpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL3Rl
-cm0vZWZpL2NvbnNvbGUuYyBiL2dydWItY29yZS90ZXJtL2VmaS9jb25zb2xlLmMKaW5kZXggMzdj
-NGU1MS4uNTIzMDhkZiAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL3Rlcm0vZWZpL2NvbnNvbGUuYwor
-KysgYi9ncnViLWNvcmUvdGVybS9lZmkvY29uc29sZS5jCkBAIC0xNDAsNiArMTQwLDkgQEAgZ3J1
-Yl9jb25zb2xlX3NldGN1cnNvciAoc3RydWN0IGdydWJfdGVybV9vdXRwdXQgKnRlcm0gX19hdHRy
-aWJ1dGVfXyAoKHVudXNlZCkpLAogc3RhdGljIGdydWJfZXJyX3QKIGdydWJfcHJlcGFyZV9mb3Jf
-dGV4dF9vdXRwdXQgKHN0cnVjdCBncnViX3Rlcm1fb3V0cHV0ICp0ZXJtKQogeworICBncnViX2Vm
-aV9zaW1wbGVfdGV4dF9vdXRwdXRfaW50ZXJmYWNlX3QgKm87CisgIGdydWJfZWZpX2ludDMyX3Qg
-b3JpZ19hdHRyOworCiAgIGlmIChncnViX2VmaV9pc19maW5pc2hlZCkKICAgICByZXR1cm4gR1JV
-Ql9FUlJfQkFEX0RFVklDRTsKIApAQCAtMTU5LDYgKzE2MiwxOCBAQCBncnViX3ByZXBhcmVfZm9y
-X3RleHRfb3V0cHV0IChzdHJ1Y3QgZ3J1Yl90ZXJtX291dHB1dCAqdGVybSkKICAgaWYgKHRleHRf
-Y29sb3JzdGF0ZSAhPSBHUlVCX1RFUk1fQ09MT1JfVU5ERUZJTkVEKQogICAgIGdydWJfY29uc29s
-ZV9zZXRjb2xvcnN0YXRlICh0ZXJtLCB0ZXh0X2NvbG9yc3RhdGUpOwogICB0ZXh0X21vZGUgPSBH
-UlVCX1RFWFRfTU9ERV9BVkFJTEFCTEU7CisgIHRlcm0tPmZsYWdzIHw9IEdSVUJfVEVSTV9PVVRQ
-VVRfQUNUSVZFOworCisgIGlmICh0ZXJtLT5mbGFncyAmIEdSVUJfVEVSTV9DTEVBUl9QRU5ESU5H
-KQorICAgIHsKKyAgICAgIHRlcm0tPmZsYWdzICY9IH5HUlVCX1RFUk1fQ0xFQVJfUEVORElORzsK
-KyAgICAgIG8gPSBncnViX2VmaV9zeXN0ZW1fdGFibGUtPmNvbl9vdXQ7CisgICAgICBvcmlnX2F0
-dHIgPSBvLT5tb2RlLT5hdHRyaWJ1dGU7CisgICAgICBvLT5zZXRfYXR0cmlidXRlcyAobywgR1JV
-Ql9FRklfQkFDS0dST1VORF9CTEFDSyk7CisgICAgICBvLT5jbGVhcl9zY3JlZW4gKG8pOworICAg
-ICAgby0+c2V0X2F0dHJpYnV0ZXMgKG8sIG9yaWdfYXR0cik7CisgICAgfQorCiAgIHJldHVybiBH
-UlVCX0VSUl9OT05FOwogfQogCkBAIC00MzUsNiArNDUwLDcgQEAgZ3J1Yl9jb25zb2xlX2NscyAo
-c3RydWN0IGdydWJfdGVybV9vdXRwdXQgKnRlcm0gX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpKQog
-ICBncnViX2VmaV9zaW1wbGVfdGV4dF9vdXRwdXRfaW50ZXJmYWNlX3QgKm87CiAgIGdydWJfZWZp
-X2ludDMyX3Qgb3JpZ19hdHRyOwogCisgIHRlcm0tPmZsYWdzICY9IH5HUlVCX1RFUk1fQ0xFQVJf
-UEVORElORzsKICAgaWYgKGdydWJfcHJlcGFyZV9mb3JfdGV4dF9vdXRwdXQgKHRlcm0pICE9IEdS
-VUJfRVJSX05PTkUpCiAgICAgcmV0dXJuOwogCkBAIC00NDgsNiArNDY0LDggQEAgZ3J1Yl9jb25z
-b2xlX2NscyAoc3RydWN0IGdydWJfdGVybV9vdXRwdXQgKnRlcm0gX19hdHRyaWJ1dGVfXyAoKHVu
-dXNlZCkpKQogc3RhdGljIGdydWJfZXJyX3QKIGdydWJfZWZpX2NvbnNvbGVfb3V0cHV0X2Zpbmkg
-KHN0cnVjdCBncnViX3Rlcm1fb3V0cHV0ICp0ZXJtKQogeworICB0ZXJtLT5mbGFncyAmPSB+KEdS
-VUJfVEVSTV9PVVRQVVRfQUNUSVZFIHwgR1JVQl9URVJNX0NMRUFSX1BFTkRJTkcpOworCiAgIGlm
-ICh0ZXh0X21vZGUgIT0gR1JVQl9URVhUX01PREVfQVZBSUxBQkxFKQogICAgIHJldHVybiAwOwog
-CkBAIC00NjksNiArNDg3LDcgQEAgc3RhdGljIHN0cnVjdCBncnViX3Rlcm1fb3V0cHV0IGdydWJf
-Y29uc29sZV90ZXJtX291dHB1dCA9CiAgIHsKICAgICAubmFtZSA9ICJjb25zb2xlIiwKICAgICAu
-ZmluaSA9IGdydWJfZWZpX2NvbnNvbGVfb3V0cHV0X2ZpbmksCisgICAgLnByZXBhcmUgPSBncnVi
-X3ByZXBhcmVfZm9yX3RleHRfb3V0cHV0LAogICAgIC5wdXRjaGFyID0gZ3J1Yl9jb25zb2xlX3B1
-dGNoYXIsCiAgICAgLmdldHdoID0gZ3J1Yl9jb25zb2xlX2dldHdoLAogICAgIC5nZXR4eSA9IGdy
-dWJfY29uc29sZV9nZXR4eSwKZGlmZiAtLWdpdCBhL2luY2x1ZGUvZ3J1Yi90ZXJtLmggYi9pbmNs
-dWRlL2dydWIvdGVybS5oCmluZGV4IDdmMWExNGMuLmZkMDhmNmYgMTAwNjQ0Ci0tLSBhL2luY2x1
-ZGUvZ3J1Yi90ZXJtLmgKKysrIGIvaW5jbHVkZS9ncnViL3Rlcm0uaApAQCAtMTAyLDYgKzEwMiwx
-MCBAQCBncnViX3Rlcm1fY29sb3Jfc3RhdGU7CiAjZGVmaW5lIEdSVUJfVEVSTV9OT19FRElUCSAg
-ICAgICAgKDEgPDwgMSkKIC8qIFNldCB3aGVuIHRoZSB0ZXJtaW5hbCBjYW5ub3QgZG8gZmFuY3kg
-dGhpbmdzLiAgKi8KICNkZWZpbmUgR1JVQl9URVJNX0RVTUIJCSAgICAgICAgKDEgPDwgMikKKy8q
-IFZpc2libGUgb3V0cHV0IGhhcyBpbml0aWFsaXplZCB0aGlzIHRlcm1pbmFsLiAgKi8KKyNkZWZp
-bmUgR1JVQl9URVJNX09VVFBVVF9BQ1RJVkUJCSgxIDw8IDgpCisvKiBDbGVhciB3aGVuIHRoZSB0
-ZXJtaW5hbCBpcyBwcmVwYXJlZCBmb3IgdmlzaWJsZSBvdXRwdXQuICAqLworI2RlZmluZSBHUlVC
-X1RFUk1fQ0xFQVJfUEVORElORwkJKDEgPDwgOSkKIC8qIFdoaWNoIGVuY29kaW5nIGRvZXMgdGVy
-bWluYWwgZXhwZWN0IHN0cmVhbSB0byBiZS4gICovCiAjZGVmaW5lIEdSVUJfVEVSTV9DT0RFX1RZ
-UEVfU0hJRlQgICAgICAgMwogI2RlZmluZSBHUlVCX1RFUk1fQ09ERV9UWVBFX01BU0sJICAgICAg
-ICAoNyA8PCBHUlVCX1RFUk1fQ09ERV9UWVBFX1NISUZUKQpAQCAtMTg0LDYgKzE4OCwxMSBAQCBz
-dHJ1Y3QgZ3J1Yl90ZXJtX291dHB1dAogICAvKiBDbGVhbiB1cCB0aGUgdGVybWluYWwuICAqLwog
-ICBncnViX2Vycl90ICgqZmluaSkgKHN0cnVjdCBncnViX3Rlcm1fb3V0cHV0ICp0ZXJtKTsKIAor
-ICAvKiBQcmVwYXJlIHRoZSB0ZXJtaW5hbCBmb3IgdmlzaWJsZSBvdXRwdXQuICBJbXBsZW1lbnRh
-dGlvbnMgc2V0CisgICAgIEdSVUJfVEVSTV9PVVRQVVRfQUNUSVZFIGFuZCBjb25zdW1lIEdSVUJf
-VEVSTV9DTEVBUl9QRU5ESU5HIGJlZm9yZQorICAgICByZW5kZXJpbmcuICAqLworICBncnViX2Vy
-cl90ICgqcHJlcGFyZSkgKHN0cnVjdCBncnViX3Rlcm1fb3V0cHV0ICp0ZXJtKTsKKwogICAvKiBQ
-dXQgYSBjaGFyYWN0ZXIuIEMgaXMgZW5jb2RlZCBpbiBVbmljb2RlLiAgKi8KICAgdm9pZCAoKnB1
-dGNoYXIpIChzdHJ1Y3QgZ3J1Yl90ZXJtX291dHB1dCAqdGVybSwKIAkJICAgY29uc3Qgc3RydWN0
-IGdydWJfdW5pY29kZV9nbHlwaCAqYyk7CkBAIC0zMzIsNiArMzQxLDggQEAgaW50IEVYUE9SVF9G
-VU5DKGdydWJfZ2V0a2V5X25vYmxvY2spICh2b2lkKTsKIGludCBFWFBPUlRfRlVOQyhncnViX2dl
-dGtleXN0YXR1cykgKHZvaWQpOwogaW50IEVYUE9SVF9GVU5DKGdydWJfa2V5X2lzX2ludGVycnVw
-dCkgKGludCBrZXkpOwogdm9pZCBncnViX2NscyAodm9pZCk7Cit2b2lkIGdydWJfY2xzX2RlZmVy
-cmVkICh2b2lkKTsKK3ZvaWQgZ3J1Yl90ZXJtX3ByZXBhcmVfb3V0cHV0ICh2b2lkKTsKIHZvaWQg
-RVhQT1JUX0ZVTkMoZ3J1Yl9yZWZyZXNoKSAodm9pZCk7CiB2b2lkIGdydWJfcHV0c190ZXJtaW5h
-bCAoY29uc3QgY2hhciAqc3RyLCBzdHJ1Y3QgZ3J1Yl90ZXJtX291dHB1dCAqdGVybSk7CiBzdHJ1
-Y3QgZ3J1Yl90ZXJtX2Nvb3JkaW5hdGUgKmdydWJfdGVybV9zYXZlX3BvcyAodm9pZCk7CgpfX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpHcnViLWRldmVsIG1h
-aWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcKaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxt
-YW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
+--===============4589110797652958938==
+Content-Type: multipart/alternative; boundary="000000000000e5ebaf065e49f5c9"
+
+--000000000000e5ebaf065e49f5c9
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Sean,
+
+Contributions are now handled via Merge Requests (MR):
+
+https://gitlab.freedesktop.org/gnu-grub/grub/-/blob/master/CONTRIBUTING
+
+Which is : open an account and ask for verification, fork the main repo,
+create a branch then open a MR based on it.
+
+Leo
+
+
+
+On Tue, Oct 20, 2026 at 7:34=E2=80=AFAM Sean Rhodes <sean@starlabs.systems>=
+ wrote:
+
+> A configfile can run before its target has selected visible output. On EF=
+I,
+> clearing immediately activates text mode and erases the firmware splash
+> even
+> when the target proceeds with a hidden-menu autoboot.
+>
+> Defer the clear on inactive output terminals until they prepare for visib=
+le
+> output. Active terminals retain the existing immediate-clear behaviour. T=
+he
+> second patch adds functional coverage for silent and nested configfiles,
+> subsequent output, multiple terminals, explicit clears, empty output, and
+> verbose sleep cursor ordering.
+>
+> Sean Rhodes (2):
+>   term: Defer configfile clear per output terminal
+>   tests: Exercise deferred configfile clear
+>
+> Sean Rhodes (2):
+>   term: Defer configfile clear per output terminal
+>   tests: Exercise deferred configfile clear
+>
+>  grub-core/Makefile.core.def           |   5 +
+>  grub-core/commands/configfile.c       |   3 +-
+>  grub-core/commands/sleep.c            |   4 +
+>  grub-core/normal/term.c               |  35 +++
+>  grub-core/term/efi/console.c          |  19 ++
+>  grub-core/tests/deferred_clear_test.c | 317 ++++++++++++++++++++++++++
+>  grub-core/tests/lib/functional_test.c |   1 +
+>  include/grub/term.h                   |  11 +
+>  8 files changed, 394 insertions(+), 1 deletion(-)
+>  create mode 100644 grub-core/tests/deferred_clear_test.c
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+
+--000000000000e5ebaf065e49f5c9
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hi Sean,<div><br></div><div>Contributions are now handled =
+via Merge Requests (MR):</div><div><br></div><div><a href=3D"https://gitlab=
+.freedesktop.org/gnu-grub/grub/-/blob/master/CONTRIBUTING">https://gitlab.f=
+reedesktop.org/gnu-grub/grub/-/blob/master/CONTRIBUTING</a></div><div><br><=
+/div><div>Which is : open an account and ask for verification, fork the mai=
+n repo, create a branch then open a MR based on it.</div><div><br></div><di=
+v>Leo</div><div><br></div><div><br></div></div><br><div class=3D"gmail_quot=
+e gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Tue, Oct =
+20, 2026 at 7:34=E2=80=AFAM Sean Rhodes &lt;sean@starlabs.systems&gt; wrote=
+:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.=
+8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">A configfile c=
+an run before its target has selected visible output. On EFI,<br>
+clearing immediately activates text mode and erases the firmware splash eve=
+n<br>
+when the target proceeds with a hidden-menu autoboot.<br>
+<br>
+Defer the clear on inactive output terminals until they prepare for visible=
+<br>
+output. Active terminals retain the existing immediate-clear behaviour. The=
+<br>
+second patch adds functional coverage for silent and nested configfiles,<br=
+>
+subsequent output, multiple terminals, explicit clears, empty output, and<b=
+r>
+verbose sleep cursor ordering.<br>
+<br>
+Sean Rhodes (2):<br>
+=C2=A0 term: Defer configfile clear per output terminal<br>
+=C2=A0 tests: Exercise deferred configfile clear<br>
+<br>
+Sean Rhodes (2):<br>
+=C2=A0 term: Defer configfile clear per output terminal<br>
+=C2=A0 tests: Exercise deferred configfile clear<br>
+<br>
+=C2=A0grub-core/Makefile.core.def=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=
+=C2=A0 =C2=A05 +<br>
+=C2=A0grub-core/commands/configfile.c=C2=A0 =C2=A0 =C2=A0 =C2=A0|=C2=A0 =C2=
+=A03 +-<br>
+=C2=A0grub-core/commands/sleep.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=
+=C2=A0 =C2=A04 +<br>
+=C2=A0grub-core/normal/term.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0|=C2=A0 35 +++<br>
+=C2=A0grub-core/term/efi/console.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=
+=A0 19 ++<br>
+=C2=A0grub-core/tests/deferred_clear_test.c | 317 +++++++++++++++++++++++++=
++<br>
+=C2=A0grub-core/tests/lib/functional_test.c |=C2=A0 =C2=A01 +<br>
+=C2=A0include/grub/term.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0|=C2=A0 11 +<br>
+=C2=A08 files changed, 394 insertions(+), 1 deletion(-)<br>
+=C2=A0create mode 100644 grub-core/tests/deferred_clear_test.c<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+<br>
+</blockquote></div>
+
+--000000000000e5ebaf065e49f5c9--
+
+
+
+--===============4589110797652958938==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============4589110797652958938==--
+
+
