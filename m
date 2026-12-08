@@ -1,83 +1,101 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3755E606A32C
-	for <grub-devel@archiver.kernel.org>; Thu,  3 Dec 2026 15:37:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D8B606A31D
+	for <grub-devel@archiver.kernel.org>; Tue,  8 Dec 2026 13:02:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=mCZCYtxq;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=atlassian.net header.i=@redhat.atlassian.net header.a=rsa-sha256 header.s=df4aim5kfwnommmacl2e67bsrk3kcx6g header.b=d8uVOaS6;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=WYBxlcoq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
-	s=lists1p-gnu-org; h=From:MIME-Version:Date:Subject:To:In-Reply-To:References
-	; bh=C7O3Nhc0RhzLo6vCe8UQmSz40DfumF40jxCa1SwTQ1k=; b=mCZCYtxq77SD7yUlftwz3m2l
-	s24+qPLGqj6m/GWClfERiQ6y7VRXj8zTYW9iio82l+jgkHsqjba63NIagOZewtHkcQAbGq2jX04Qw
-	qwW+UkNJs9PDvHULjPhUhaKzchIJXn4e/JkHf9li3nbHoz59ypWQ69Rh+CGRPBuZglO9VV6wtgKzB
-	ygRbw+956Ii25mvUPWOSk0WB3bcme26aP1R0k7+lcShDBYVo+EiUqHWcI6XZL/zgfRd2avnG46Kmp
-	pnrMsjVxqlXBwcmovMhW4JnSwt6W1VQm1+0tqU8tOZa9mYFJrIdF4rW9Pa5SvmIQWpy3q/bAyefJQ
-	xIRD+hp38Q==;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z7vSJWwH
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1xZ8sG-0000JX-Fb; Thu, 03 Dec 2026 10:37:32 -0500
+	id 1xaupO-00078q-Mu; Tue, 08 Dec 2026 08:01:54 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from
- <010101a23c8d9f16-6a1031ed-c341-46e2-8cba-ee5e03b4fcd7-000000@atlassian-bounces.atlassian.net>)
- id 1xZ8sD-0000J7-K2
- for grub-devel@gnu.org; Thu, 03 Dec 2026 10:37:29 -0500
-Received: from c147-196.smtp-out.us-west-2.amazonses.com ([76.223.147.196])
- by eggs.gnu.org with esmtps (TLS1.2:RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from
- <010101a23c8d9f16-6a1031ed-c341-46e2-8cba-ee5e03b4fcd7-000000@atlassian-bounces.atlassian.net>)
- id 1xZ8sB-0000y3-CO
- for grub-devel@gnu.org; Thu, 03 Dec 2026 10:37:29 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
- s=df4aim5kfwnommmacl2e67bsrk3kcx6g; d=atlassian.net; t=1796312244;
- i=@redhat.atlassian.net;
- h=References:In-Reply-To:Message-ID:From:To:Reply-To:Subject:Date:MIME-Version:Content-Type;
- bh=emMdy4BBnMFY7FKF2MzCUq7aXUm8dUwR8qQhjWOKvxQ=;
- b=d8uVOaS6vCAAM7VjN+7PE6PLF02kFr8xEmbTr3XL34g0auenb/hgNfC4bCWpc1Fg
- u+JGld/htvGdeBNiBWuWhe6N0Cu2Wk7llG5XholGurtEOlnaWkhEe12Kw+zs+Zyzn+U
- 3XvzpqRmK4/ZOB4YXYLvijrtl2kh2rNUKrQfUxqWlYmmCxKXg61m7gyp/CYSHTsdE7r
- y+p9RVx1Bw6a7HPHdThNeK/WmDBPeVdXFdw+ciEtvc9foe7GaqRQT7v+IYKNf0GY4FS
- r7c5IUbi2gSdeDVjPxbnp+DVtLBjNRV2/Y+MbX9/ypJldtKP3iolDbTU99kwIWjwgwW
- lMzpmLZewg==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
- s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796312244;
- h=References:In-Reply-To:Message-ID:Feedback-ID:From:To:Reply-To:Subject:Date:MIME-Version:Content-Type;
- bh=emMdy4BBnMFY7FKF2MzCUq7aXUm8dUwR8qQhjWOKvxQ=;
- b=WYBxlcoq1wdXY36v7vbpFsWfu/xDolPuQYVmTwiD45IEWZmHX90IbMSP6ZWRMxw0
- HxQZxSdKUS8e141BSUTSrRtI2N9GT1xFxOwjoLhs4JaiB9+78QE6fAKH7Ni22wVa3ZR
- OaGMnhgbUVpRELSlrG4emWt72c3ip2jLhrlCyPTM=
-X-Jira-Fingerprint: f4e5ceb776cad7806d559a4c95d1e63341619407d465228f3a2311ce08b41a68
-X-Atl-Ari: ari:cloud:jira-servicedesk::site/2b9e35e3-6bd3-4cec-b838-f4249ee02432
-References: <JIRA.7665791.1796273775000@Atlassian.JIRA>
- <JIRA.7665791.1796273775136@fa7fe622c83d>
-In-Reply-To: <JIRA.7665791.1796273775000@Atlassian.JIRA>
-X-Atl-Po-Triggerid: ari:cloud:post-office::trigger/jsm-cn-public-comment-added/66e3d672d6e87b2c9501269e70bf0418ce5a19479a97541372e8563c8e51e6ed
-X-Atl-Po-Messageinstanceid: 04446ffa4502d32eb5172ff08fc3b78f3adc8716e1389a0766098dac1f1b2045_prod-east
-X-Atl-Po-Team: ari:cloud:identity::team/0cf5e097-c410-4c4b-9c2b-52434d1c8919
-Message-ID: <010101a23c8d9f16-6a1031ed-c341-46e2-8cba-ee5e03b4fcd7-000000@us-west-2.amazonses.com>
-Feedback-ID: ip.0f2fa25c:la.jira.PO-jsm-cn-public-comment-added:1.us-west-2.u9hdoCrnwzQL898efjSTx45gSzOWeGOryLqifXjQ7UQ=:AmazonSES
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: =?UTF-8?Q?PSIRTSUPT-32249_=5BSECURITY=5D_Three_unr?=
- =?UTF-8?Q?eported_heap_OOB_vulnerabilities_in_nilf?=
- =?UTF-8?Q?s2/f2fs/erofs_filesystem_parsers_?=
- =?UTF-8?Q?=E2=80=94_GRUB_2=2E17_dev_=28commit_7aa2?= =?UTF-8?Q?8608=29?=
-Date: Thu, 3 Dec 2026 15:37:23 +0000
+ (Exim 4.90_1) (envelope-from <kavishoffical20@gmail.com>)
+ id 1xaupL-00077q-OJ
+ for grub-devel@gnu.org; Tue, 08 Dec 2026 08:01:51 -0500
+Received: from mail-lf1-x131.google.com ([2a00:1450:4864:20::131])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <kavishoffical20@gmail.com>)
+ id 1xaupK-0000EJ-4P
+ for grub-devel@gnu.org; Tue, 08 Dec 2026 08:01:51 -0500
+Received: by mail-lf1-x131.google.com with SMTP id
+ 2adb3069b0e04-5c39f43238fso1282289e87.3
+ for <grub-devel@gnu.org>; Tue, 08 Dec 2026 05:01:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796734907; cv=none;
+ d=google.com; s=arc-20260327;
+ b=a3sS5ZFR/dKmTZGoVuYesL1XqefshmIJpPWK0/FBoA43b4R+YP35oWHOEuWnw6C+bh
+ rSf2CADgOsIHN/uhn5F7n7ZJpJQ9zgWnFYkdRMDjSfJT3oC056jJwkCE0GCoWPy3HJNB
+ h3wrDgGt0eECFEFVL/lmAzuRGIsI+cnS5rgDlav9jiRJfurDd9DbR92+aLGZodooNEiC
+ oSUup44zw/a5/oaHiOv1Mhya+OoVAed2WJ0BJyYIB1SkPEJ20XiSaI5qbShEmQbuMJt2
+ UdAUHyoo4M9MJfIrUjKdInWgLAFXvcuhJ55R2Q+zIUd+F/YYrGRuolIPzxoJI7ln+PjR
+ Erig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=nCE/UCzPPfVRZOccl3OW8tusTRJhbJVF8m1C7gGn6nI=;
+ fh=R8wg+9AcNywpqTn/dTv/QyXRBdQsE6dZBBqR/5pVoYU=;
+ b=Cfbfk50mzj/p9X51t+CQXdtGXnkMNumZ+7GI5FAu4E8JcEEKNmSS1FlmgtsSp2/4fa
+ H6rxmZAmtcrVRKjSP+IPPVdDsQ8qPbaKMIdBKkNUwm8qE7jgVAsGb8thl9ZrDKvshsLw
+ QUcbQ+DbNMEFvKROwjdPaCB0hjn8mAkRXQ/Wtu/82xDO2Hxrg0va8Cl6j/qobLFMZN6T
+ utHeRLoIDS5JkpBcFd+564nAgN1h8BLdZGcT0zPmwOtejLgl99IaYKKca1pVtn0moSxg
+ uXPWYaR5tx9uetTS0GxS0ROBEfzgFWlE7AtzcfsFA3j/3ZRqGT8ajeVJCjBKqweADOMf
+ zqEg==; darn=gnu.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796734907; x=1797339707; darn=gnu.org;
+ h=content-type:to:subject:message-id:date:from:mime-version:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=nCE/UCzPPfVRZOccl3OW8tusTRJhbJVF8m1C7gGn6nI=;
+ b=z7vSJWwH2oiNr+NdWjBcDDCB0yv4QJAMDO3k6Qg0FvFvJPRqrUGGx05+Y8LBzSOvqU
+ F6qTf+R80nK9yybmxFrq9dPWcuMs0d3Q9WIly+LZ1h3xGnKP/pgzB2KXIUv7rlHJkWHN
+ HUGBYAfao5iS7qaqjqYZZp7YiJY0hcj7F4ylyUsplVZOT+zcfxIXiBGiYyC4gvQKYFDy
+ AOLFbwwmtVP0JtG6AbApD9xBP8FzdbfhL3eYYqkaHPRMnM7m6V4HlRXb+0v1dryzX20m
+ s5wfhdoH56gloua3qE4SX3ZpFnZl8jo+eUDgUMGcubooQBwdASPhbqAULisBgXs6I2jE
+ B5QQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796734907; x=1797339707;
+ h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=nCE/UCzPPfVRZOccl3OW8tusTRJhbJVF8m1C7gGn6nI=;
+ b=xOgkyzCWclk9nr2XP+6n2bBwaNFBYmLIVszmkXpSW6RihfgfTRiHCJRtLMmJxOT4dS
+ bjPX3t1oKkjcMz/y/W+OpV9CAzVZgxjGaeVmyVK9Ucu2Y56OOjfXn5PkZxedaTp7vpYE
+ HyGrSZup5u9TMkRO2WwD55QHkPfFGjYS8vuNQagurZjAsecEZC21Y3nMJltRHpA53cuR
+ uoKc+ulzzm85NOmLvz+kGumwI9AHfspnVxHqBBMmJiu55IOvSr1tGvEJicAyR8TGfUS9
+ pZRwPHA0UVUcUNPPt9jxC2WfPxI9vKjiNRmG5oTVHTuQ6JCJQDU+3B317jrBAOZS+07j
+ 7ZrQ==
+X-Gm-Message-State: AB4q+uGUOC9Dr82WbmiIbcDZYnU14K9HJTqEnmUo3Am/VXb49n+Jqg79
+ Rxk+dk1V4+lG8jTr+uWRUCaVlUeygMRR7FKdm26/8Rn3Z2HL/wld8O2N6Ll/EEpOt1g6BlgXu53
+ VizW5oKsgEzPCAWZ2IhdkugAohDQMgejI5w==
+X-Gm-Gg: AZFdTZe5x867Swnf31ZhFhgFXhO9SR+Me7FX2jYIFdoADDQ2CzjgB+DffoktjP3n+9L
+ vFlOF7laH5nPCKS3qhNQBQK2kkXAZBAQYCpRiLRa0Du2TkVFFPMcMR1PxDlKgfpc8OPIHgCYDhz
+ W9sEmm255qm+2Di1yAFez5yhGje3pqrtGo2j39u655IKwmH15Wd0LcuazQXT+8nUyiR8AUaAIDr
+ LjCbjd+tn6cJuGcLNxp8x54wwWz8pHHqx9igrg0p2H3E5SBGOwOkIlHfMSRfTMiiphcX2Hw0Su+
+ PRwh9WGL84A509fv06knyiyDFBHYU+Z+D6SdMXB9GKuPp8/OpYfg+Z7G7a3aFl8K2sqDmXDKXzI
+ /XCbIIQ/TuklHMjtCO9ptaToYVGDtwPOGd6UfTQvha+oEOpnQUy7QHLzjAfnWxRTWuBpRtQ==
+X-Received: by 2002:a05:6512:2355:b0:5c3:a81b:db52 with SMTP id
+ 2adb3069b0e04-5c3a81bdd1amr847174e87.28.1796734904951; Tue, 08 Dec 2026
+ 05:01:44 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-SES-Outgoing: 2026.12.03-76.223.147.196
-Received-SPF: pass client-ip=76.223.147.196;
- envelope-from=010101a23c8d9f16-6a1031ed-c341-46e2-8cba-ee5e03b4fcd7-000000@atlassian-bounces.atlassian.net;
- helo=c147-196.smtp-out.us-west-2.amazonses.com
-X-Spam_score_int: -19
-X-Spam_score: -2.0
-X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+From: Kavish Jain <kavishoffical20@gmail.com>
+Date: Tue, 8 Dec 2026 18:31:32 +0530
+X-Gm-Features: Aa3M54qggwAQjF_anRTQTJjpWgJvRHOat1fESFHcV0LYdgVq3_1cflgx3r46U_c
+Message-ID: <CAByapDUqVhe39YKAGySXtBC45V_goGo39LFbZ8FUhrW-CeULnA@mail.gmail.com>
+Subject: Thanks for fixing GRUB2
+To: grub-devel@gnu.org, 
+ "infinityos.systems@gmail.com" <infinityos.systems@gmail.com>
+Received-SPF: pass client-ip=2a00:1450:4864:20::131;
+ envelope-from=kavishoffical20@gmail.com; helo=mail-lf1-x131.google.com
+X-Spam_score_int: -5
+X-Spam_score: -0.6
+X-Spam_bar: /
+X-Spam_report: (-0.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, FREEMAIL_REPLY=1,
+ HTML_MESSAGE=0.001, HTML_OBFUSCATE_05_10=0.26, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
@@ -88,159 +106,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-From: Kanishka De Silva via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Kanishka De Silva <jira@redhat.atlassian.net>
-Content-Type: multipart/mixed; boundary="===============2706903307544614512=="
+Content-Type: multipart/mixed; boundary="===============7916878966054349655=="
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=2.2 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Level: **
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2706903307544614512==
-Content-Type: multipart/alternative;
- boundary="--_NmP-afc1b309a903e22a-Part_1"
+--===============7916878966054349655==
+Content-Type: multipart/alternative; boundary="000000000000c3e6e406621ef1fe"
 
-----_NmP-afc1b309a903e22a-Part_1
-Content-Type: text/plain; charset=utf-8
+--000000000000c3e6e406621ef1fe
+Content-Type: text/plain; charset="UTF-8"
+
+Hi GRUB team,
+I mailed you few mothes ago to return GRUB 0.97 basic features, not insmod
+etc,
+So, Thanks for fixing GRUB2, Now the rescue problem has fixed. CFG Syntex
+is now proper,
+-Kavish Jain
+Developer of InfinityOS
+@infinityos.systems@gmail.com <infinityos.systems@gmail.com>
+
+--000000000000c3e6e406621ef1fe
+Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-=E2=80=94-=E2=80=94-=E2=80=94-=E2=80=94
+<div dir=3D"auto">Hi GRUB team,<div dir=3D"auto">I mailed you few mothes ag=
+o to return GRUB 0.97 basic features, not insmod etc,=C2=A0<br>So, Thanks f=
+or fixing GRUB2, Now the rescue problem has fixed. CFG Syntex is now proper=
+,</div><div dir=3D"auto">-Kavish Jain</div><div dir=3D"auto">Developer of I=
+nfinityOS</div><div dir=3D"auto"><span class=3D"gmail_chip gmail_plusreply"=
+ dir=3D"auto"><a href=3D"mailto:infinityos.systems@gmail.com" style=3D"colo=
+r:#15c;text-decoration:underline">@infinityos.systems@gmail.com</a></span><=
+span>=C2=A0</span></div></div>
 
-Reply above this line.
-
-
-
-kpskanna1915@gmail.com commented:
-
-okey take your time
-
-
-
-View request: https://redhat.atlassian.net/servicedesk/customer/portal/68/P=
-SIRTSUPT-32249?token=3DeyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.=
-eyJ0Z3QiOiJhbm9ueW1vdXMtbGluayIsInFzaCI6ImNjN2ZmNjFmMTZmNjhkYjc2NGE3YzM1MDI=
-1OWYyOWI2YjllMjQ3MTk3ZWY2Mzg2ZWVjOTYxZjY3OGM5NjA1YzEiLCJpc3MiOiJzZXJ2aWNlZG=
-Vzay1qd3QtdG9rZW4taXNzdWVyIiwiY29udGV4dCI6eyJ1c2VyIjoiMjE0ODYyIiwiaXNzdWUiO=
-iJQU0lSVFNVUFQtMzIyNDkifSwiZXhwIjoxNzk4NzMxNDQzLCJpYXQiOjE3OTYzMTIyNDN9.=
-aYThlEbz4rsp_VPnzPV0KKTOTTI6JEdePbCeFuWJEdM&sda_source=3Dnotification-email
-
-Turn off this request's notifications: https://redhat.atlassian.=
-net/servicedesk/customer/portal/68/PSIRTSUPT-32249/unsubscribe?=
-jwt=3DeyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0Z3QiOiJhbm9ueW1vdXMtbGluayIs=
-InFzaCI6IjI4ZTI0ZWNjYzk0NGFlZmZmM2Y2MjJhMmRkMzA5ZDQ5ZGJhMmZjZjNmZGFiMGFiZDZ=
-mYzhiODE5NmNiOTRhNDEiLCJpc3MiOiJzZXJ2aWNlZGVzay1qd3QtdG9rZW4taXNzdWVyIiwiY2=
-9udGV4dCI6eyJ1c2VyIjoicW06N2FiOTU3YjEtYzJjNi00ODU0LTgzNjktZmVhYTZiOWMzNDQyO=
-mVjZjkyNzJhLTg5ZDAtNDdmOS1hNDdkLWZlZGE3NTZjOTVkOCIsImlzc3VlIjoiUFNJUlRTVVBU=
-LTMyMjQ5In0sImV4cCI6MTc5ODczMTQ0MywiaWF0IjoxNzk2MzEyMjQzfQ.=
-ksSJXKDdosigp3eDUL0sTpHsixI0QjmwPTofIJiEk2w
-
-This is shared with =
-sakithlomitha16@gmail.com, distros@vs.openwall.org, Kanishka De Silva, =
-grub-devel@gnu.org, and secalert@redhat.com
-
-------------------------------
-Powered by Jira Service Management
-https://www.atlassian.=
-com/software/jira/service-desk/powered-by?utm_medium=3Djira-in-product&utm_=
-source=3Djira_service_desk_email_footer&utm_content=3Dredhat
-
-----_NmP-afc1b309a903e22a-Part_1
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-<!DOCTYPE html>
-<div><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w=
-3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns=3D"http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8">
-  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
-1.0">
-  <base href=3D"https://redhat.atlassian.net">
- </head>
- <body style=3D"color: #333333; font-family: Arial, sans-serif; font-size: =
-14px; line-height: 1.400">
-  <script type=3D"application/ld+json">{"@context":"http://schema.org","typ=
-e":"EmailMessage","description":"View request","potentialAction":{"@type":"=
-ViewAction","target":"https://redhat.atlassian.net/servicedesk/customer/por=
-tal/68/PSIRTSUPT-32249?token=3DeyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0Z3Q=
-iOiJhbm9ueW1vdXMtbGluayIsInFzaCI6ImNjN2ZmNjFmMTZmNjhkYjc2NGE3YzM1MDI1OWYyOW=
-I2YjllMjQ3MTk3ZWY2Mzg2ZWVjOTYxZjY3OGM5NjA1YzEiLCJpc3MiOiJzZXJ2aWNlZGVzay1qd=
-3QtdG9rZW4taXNzdWVyIiwiY29udGV4dCI6eyJ1c2VyIjoiMjE0ODYyIiwiaXNzdWUiOiJQU0lS=
-VFNVUFQtMzIyNDkifSwiZXhwIjoxNzk4NzMxNDQzLCJpYXQiOjE3OTYzMTIyNDN9.aYThlEbz4r=
-sp_VPnzPV0KKTOTTI6JEdePbCeFuWJEdM&sda_source=3Dnotification-email-action","=
-name":"View request"},"publisher":{"@type":"Organization","name":"Atlassian=
-","url":"https://www.atlassian.com"}}</script>
-  <div class=3D"jsd-reply-marker" style=3D"color: #999999">=E2=80=94-=E2=80=
-=94-=E2=80=94-=E2=80=94</div>
-  <div class=3D"jsd-reply-marker-hint" style=3D"color: #999999; margin-bott=
-om: 30px">Reply above this line.</div>
-  <div class=3D"jsd-message-content" style=3D"margin-bottom: 30px">
-   <div class=3D"jsd-activity-item-content">
-    <p>kpskanna1915@gmail.com commented:</p>
-    <p>okey take your time</p>
-   </div>
-  </div>
-  <p><a class=3D"jsd-issue-link" href=3D"https://redhat.atlassian.net/servi=
-cedesk/customer/portal/68/PSIRTSUPT-32249?token=3DeyJ0eXAiOiJKV1QiLCJhbGciO=
-iJIUzI1NiJ9.eyJ0Z3QiOiJhbm9ueW1vdXMtbGluayIsInFzaCI6ImNjN2ZmNjFmMTZmNjhkYjc=
-2NGE3YzM1MDI1OWYyOWI2YjllMjQ3MTk3ZWY2Mzg2ZWVjOTYxZjY3OGM5NjA1YzEiLCJpc3MiOi=
-JzZXJ2aWNlZGVzay1qd3QtdG9rZW4taXNzdWVyIiwiY29udGV4dCI6eyJ1c2VyIjoiMjE0ODYyI=
-iwiaXNzdWUiOiJQU0lSVFNVUFQtMzIyNDkifSwiZXhwIjoxNzk4NzMxNDQzLCJpYXQiOjE3OTYz=
-MTIyNDN9.aYThlEbz4rsp_VPnzPV0KKTOTTI6JEdePbCeFuWJEdM&amp;sda_source=3Dnotif=
-ication-email" style=3D"color: #3572b0; text-decoration: none">View request=
-</a> <span class=3D"jsd-link-separator" style=3D"padding: 0 10px">=C2=B7</s=
-pan> <a class=3D"jsd-unsubscribe-link" href=3D"https://redhat.atlassian.net=
-/servicedesk/customer/portal/68/PSIRTSUPT-32249/unsubscribe?jwt=3DeyJ0eXAiO=
-iJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0Z3QiOiJhbm9ueW1vdXMtbGluayIsInFzaCI6IjI4ZTI=
-0ZWNjYzk0NGFlZmZmM2Y2MjJhMmRkMzA5ZDQ5ZGJhMmZjZjNmZGFiMGFiZDZmYzhiODE5NmNiOT=
-RhNDEiLCJpc3MiOiJzZXJ2aWNlZGVzay1qd3QtdG9rZW4taXNzdWVyIiwiY29udGV4dCI6eyJ1c=
-2VyIjoicW06N2FiOTU3YjEtYzJjNi00ODU0LTgzNjktZmVhYTZiOWMzNDQyOmVjZjkyNzJhLTg5=
-ZDAtNDdmOS1hNDdkLWZlZGE3NTZjOTVkOCIsImlzc3VlIjoiUFNJUlRTVVBULTMyMjQ5In0sImV=
-4cCI6MTc5ODczMTQ0MywiaWF0IjoxNzk2MzEyMjQzfQ.ksSJXKDdosigp3eDUL0sTpHsixI0Qjm=
-wPTofIJiEk2w" style=3D"color: #3572b0; text-decoration: none">Turn off this=
- request's notifications</a></p>
-  <p class=3D"jsd-request-sharedwith" style=3D"color: #707070; font-size: 1=
-2px">This is shared with sakithlomitha16@gmail.com, distros@vs.openwall.org=
-, Kanishka De Silva, grub-devel@gnu.org, and secalert@redhat.com.</p>
-  <!--
-<div style=3D"background-color: #fff3cd; border: 1px solid #ffeeba; border-=
-left: 4px solid #f0ad4e; color: #856404; padding: 10px 14px; margin: 14px 0=
-; border-radius: 4px; font-family: -apple-system, BlinkMacSystemFont, 'Sego=
-e UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; line-height: =
-1.5;">
-    <strong>=E2=9A=A0=EF=B8=8F SHARED REQUEST NOTICE:</strong> Replies to t=
-his email thread are added to this ticket and distributed to all participan=
-ts included on this request. Modifying email To/Cc headers does not add or =
-remove participants from the ticket. To remove, add, or restore participant=
-s, please request the assigned Product Security handler to update the ticke=
-t directly. For confidential/encrypted communication, use our <a href=3D"ht=
-tps://access.redhat.com/security/team/contact" style=3D"color: #533f03; fon=
-t-weight: bold; text-decoration: underline;">Product Security OpenPGP key</=
-a> or initiate a separate private channel.
-</div>
--->
-  <p><a class=3D"jsd-servicedesk-link" href=3D"https://www.atlassian.com/so=
-ftware/jira/service-desk/powered-by?utm_medium=3Djira-in-product&amp;utm_so=
-urce=3Djira_service_desk_email_footer&amp;utm_content=3Dredhat" style=3D"co=
-lor: #707070; font-size: 12px; text-decoration: none">Powered by Jira Servi=
-ce Management</a></p>
-  <div style=3D"visibility: hidden; opacity: 0; font-size: 1px; display: no=
-ne; width:0; max-height: 0; overflow: hidden">Sent on December 3, 2026 3:37=
-:23 PM GMT</div>
- <img alt=3D"" src=3D"https://usw2-track.atlassian.com/CI0/010101a23c8d9f16=
--6a1031ed-c341-46e2-8cba-ee5e03b4fcd7-000000/r7I49WrH79TTtaUjvKqbLetKOesnq7=
-AMopbAMnkenOg=3D452" style=3D"display: none; width: 1px; height: 1px;">
-</body>
-</html></div>
-----_NmP-afc1b309a903e22a-Part_1--
+--000000000000c3e6e406621ef1fe--
 
 
---===============2706903307544614512==
+--===============7916878966054349655==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
@@ -250,5 +158,5 @@ X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
 bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
 YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
 
---===============2706903307544614512==--
+--===============7916878966054349655==--
 
