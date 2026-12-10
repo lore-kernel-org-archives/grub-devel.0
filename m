@@ -1,105 +1,102 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95BCB606A31A
-	for <grub-devel@archiver.kernel.org>; Thu, 10 Dec 2026 13:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10589606A329
+	for <grub-devel@archiver.kernel.org>; Thu, 10 Dec 2026 15:36:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a4MuMUC2
+	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=v7EsELEo;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=a0CIfsKz
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
+	s=lists1p-gnu-org; h=From:To:Subject:Date:In-Reply-To:References:MIME-Version
+	; bh=EyGGL4bnezfAvxG8xPAqeckSlrnPPF/Vb9KLm4dYMPE=; b=v7EsELEookzoEAt3pqedq5WZ
+	qupKQ5VOVbPjnERISIACszsZOHw0pZLbO2lcAcWXehkLzUbpQCkdef9/JvBok9xhIAX1Uu9CMeYUh
+	kKpxonYXDVFt0rZ16f2+BFTpjtqHxzl8JsSZKjnKHUJ+dF9YnUhD7sxGsd7wJCqPNGcmgtxsTCDwb
+	B8Pw/phd7y+zGxmb7VSHngnol24RhfCkZajDM7ORmKq7LOhFbfW7lNcplef0R6wYCjI19CMndLnt3
+	pHuWIOPr8vZR4vBHhv6W4/LHixeMoTIUkFnFF/o4so3KQMUvMsQTYa9UMgEkODkoczLsRgQxpDLIV
+	XF1pIsJnWg==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1xbe1o-0007Ad-1B; Thu, 10 Dec 2026 08:17:44 -0500
+	id 1xbgBZ-0007eZ-DO; Thu, 10 Dec 2026 10:35:58 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anyashprasad.work@gmail.com>)
- id 1xbZly-0004m6-4y
- for grub-devel@gnu.org; Thu, 10 Dec 2026 03:45:06 -0500
-Received: from mail-ot1-x32c.google.com ([2607:f8b0:4864:20::32c])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <anyashprasad.work@gmail.com>)
- id 1xbZlw-0002JE-JM
- for grub-devel@gnu.org; Thu, 10 Dec 2026 03:45:05 -0500
-Received: by mail-ot1-x32c.google.com with SMTP id
- 46e09a7af769-862b273ed58so197787a34.2
- for <grub-devel@gnu.org>; Thu, 10 Dec 2026 00:45:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796892303; cv=none;
- d=google.com; s=arc-20260327;
- b=QSXt6IyeTrC8VZgUswyN/OuydDNeOmV1Nln83wTJnOk06q7nF//zDFV1WIt8ppepr2
- DbL131tA8QXS++peo59t+0mluGjDyPoOl5liaqddZ0ge8oyHPw3gqRQGxiCmKWuTnMg9
- eq8E2bWXqiBrBWrImAiTC/JDeg9LkBTQnTmVx6zrlcNXC8bc1wr1G82BhJ5B+JAAzNFL
- NZ0wdJcAajcuKaYZEaPjy4mIjpyyJ9T0jjAVwWuURhtmHfvd5nowRoEDJnTOWx7xla3Q
- FiDmaRJ2M3EYJIPnvna/U2eJmFXx9Kn94qI5Ydjv1hwQ/RTHrZo46xcTCTH6zq3Ttqth
- lbRw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
- bh=OvDWXp/OsbLl1ZGmPHtIMNn620VdXB1vGyUnspnGGGU=;
- fh=X249dKTdZbEvvo71tf45CgQzUx7ufgmj0YGsOlNF5HY=;
- b=nzAvkULkPmQSlSUUc80xS3mFYyXGxRGxeXfo8xvHVcezXbxe6nBCRBc0pcg9DI0Dp2
- cooEB35nGnxnDw41MmvBvgyBawgAwGLIjv0ux/Vga5rP4dSAXJT2OZuFCfERXW+xNqxk
- EOYdwBU9BWe8sBm6+CKngsp/ufm+TjcW9Z7pwqfhzrKU4hwHYqguJ5CVItiY1NqoZ/Ng
- Re96hz8YtOYyHQ3KNP0LY1Buhgq7F3MNZ6wVc7IYR35ZUoSXcy3FhN4s8I8IWuk2mzxf
- tYIqmrwwTH18uyoXc8bLkn3APF0eNrwFLNuVD69EQfOuBX7NRzQptUn0N9lAeYXlBXxt
- Tl1A==; darn=gnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796892303; x=1797497103; darn=gnu.org;
- h=content-type:cc:to:subject:message-id:date:mime-version:from:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=OvDWXp/OsbLl1ZGmPHtIMNn620VdXB1vGyUnspnGGGU=;
- b=a4MuMUC2KCBUGfLU0Y58JJ8jknr0V/h2LaAwKI0o7fOZ77wiGBsdrVW+A6y4sfEPQ3
- wdeyC8KGto3gqoRBMmS8rMSFWekUBaRq/5zJocJetk7iAaw/VUdA96vJwONzRnemL9aR
- +fIR3rcAECTFhASMdLs8oQC/HumzCFegZAgPL4a3NYkdFO2zqQsLhgq189Ej1CWrRmqQ
- Yr04exv+yC7QmuTSweLw4Tcb3eh403C5cfPKhPjSSdRKpyhT/Yg6eimxP4SKmESfRP90
- VISJJ5OzurzqZJD2UJSDXKVjFWjNbjU0F5HeKamoHKwr7yIAnjyVT2LC++XXuqzNhWL8
- +CbA==
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1xbgBT-0007cy-KN
+ for grub-devel@gnu.org; Thu, 10 Dec 2026 10:35:52 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <lsandova@redhat.com>)
+ id 1xbgBR-0000q1-Dq
+ for grub-devel@gnu.org; Thu, 10 Dec 2026 10:35:51 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796916945;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=MHN5119gf27cp/4ba75B8p5M96/ZDoKaj3novvsoTNE=;
+ b=a0CIfsKzgupzRpMWAyIyPjmRMBFv7oVM3jT69qfmgkppXF9LmQgWPg7rKxiuPavc5d1ZGA
+ y4SWcn0uS3KPCX1lryWDmVyD7cBaKDWm1tpqN3RwSAfc7QgEWjj/WSH6gB2we+kIji8U32
+ SGOlnd5joweIh9pzMIHzLoIcgdtD78I=
+X-MC-Rep: binary re
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
+ [209.85.219.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-92-dAMCjVHsPYue2A7-JnQOiA-1; Thu, 10 Dec 2026 15:35:43 +0000
+X-MC-Unique: dAMCjVHsPYue2A7-JnQOiA-1
+X-Mimecast-MFC-AGG-ID: dAMCjVHsPYue2A7-JnQOiA_1796916943
+Received: by mail-qv1-f70.google.com with SMTP id
+ 6a1803df08f44-923b512be02so30420506d6.3
+ for <grub-devel@gnu.org>; Thu, 10 Dec 2026 07:35:43 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796892303; x=1797497103;
- h=content-type:cc:to:subject:message-id:date:mime-version:from
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=OvDWXp/OsbLl1ZGmPHtIMNn620VdXB1vGyUnspnGGGU=;
- b=o3P2/XZigNSXuGIjlZIrSJvE2aj9EzP3dsbhN4WY6Sc4OgPYO8qxanYZVytFedx2Ec
- IdrBFsWB+J/BKc1wIp9dT2nR/foGAmTQ98D89HnbI54huzTVAQfEfFNDSWvICKoewg63
- G1+YJ/hMUcRBro1AHTj55usiCo9kKRtVuqF86667zDXnhfmzDN8JrYBgKXirJC1w+j+p
- MpaxjDkmO+zx8mZwKJC+pkzwZK3XqNrhxYqP4aXWiafzPjdIeROh3EbY3NpGlOd4Fpw3
- qmgD3M2d8C6v0XtMbvmgP8RuaOEcK1HOJVtlSPICH0XTVmJZMhzKWnNNCLToLDExodus
- zNZw==
-X-Gm-Message-State: APuU4Z9Iq9qGMHMiZ4A2oGlvdkrIPlPyeFsY9CFWlw7v9DcqhpldUXoA
- X6ZwrSkEGYmv0ATjJaOJL3BlWhXJHaI+YJnZuCWAeX7JKi4mguW0iR0GZi0tQOOOoybctzkadUK
- YGvr6FXY3V3vN0IwhfAL+K2bwq6af8bFtOg==
-X-Gm-Gg: AZFdTZeYlIbN4ethjeEMHftld+Ffh3eAeMlI0b2NdbQ8iD0cvxpt3DfYKJT4h7eSxH0
- kJ0H1yO+s27Hi1sgfVFceLIEC/4SQYH3wFPaRbBIqnElDvy4zG8i7gkcXmTq+oBEicTFcvqk8SS
- /6uye4wmL3e/xFLiIxTLgt0rVxc9yqPdi6Phv8UEse6HM9uYN/YOykZhlWXNY8jnmHqS/CNLeWg
- gwKqx4NxNyTwo1hWQVE5q+0MMfHKgMu/8Y1W4PZl4DCHygoRt5qqev6C4s1Qjh7CbgIYJdz/yZW
- SzGy9es0F2TKKUAm+RtuS++KMz1KyXZ8f3wfk3D8W3uhZ3eOpKlirzyxO6P95Hy2ENwvV5o4olN
- AkbwuVgRvV8qpWlVMKNHliUEE0g2Pa/YyYF61xdH/FHd92+zauysNODaK/g==
-X-Received: by 2002:a9d:6511:0:b0:862:7464:69db with SMTP id
- 46e09a7af769-8643c442cc4mr5424546a34.2.1796892302771; Thu, 10 Dec 2026
- 00:45:02 -0800 (PST)
-Received: from 511566560828 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 10 Dec 2026 00:45:02 -0800
-From: anyashprasad.work@gmail.com
+ d=1e100.net; s=20260707; t=1796916942; x=1797521742;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=MHN5119gf27cp/4ba75B8p5M96/ZDoKaj3novvsoTNE=;
+ b=xlNz9cQxsNr89MoH8orAo8/cvrK7Vvf0flQJxjpaJxeA1fHsCh2uhk94j/bb06Vscp
+ lmmxgEflXw6yFSikvE6Xs+uc7UgrhoOazzb1SpiZB5INTmoaso2ppLo+mIoHM7TZFBwd
+ pOOwRZkR2eQ5qvsdisW2PCSAm/4IqNgkCUEGGLQ7slVDGHMLt6LR21dlq/fJySCmv04K
+ FcHi39SNsY5q9gj1vWow7V+JNU8kMS4Lh15saUzt6Sqkt+ueSyFXkqaR6Ci6PeMNZ/ID
+ SYKNl2pKquHF0UF5ItfPZva/dtEhkKBGvGMgcN70aNhbd6aiMIvgw4hJlDjOHWohxhA9
+ aZgA==
+X-Gm-Message-State: AB4q+uGDqOlgD3fWPZ0GphetI8mdEiRUM9fqXm/t2hVXPYkpHfpDywY8
+ rsnHsd2v2XM8A3RscUF0bUdmY+9QjoiOKFISiBvyjV1dAeA7skI0IkBtinjoSM+zKcmLVFuTiLg
+ 7tB1A/79aDAlrgEENdokEI0aV1o1DSCJZWNl+j9oHy6IBubALL/q0OprevxEXkX/3XdkLFC8juK
+ PG1zdAEumHEsygPHzmt7Bt92fsbpfny772BB3VEw==
+X-Gm-Gg: AZFdTZe9Pi+Dbl8S48xaU9maSoHrtq6szFp+h3HqVUlYoJgXhkV8Ct42MV6ktqMK39j
+ G92LEmBYx9hCtYbaN8rnxpGoTeSz2EDObzUmdUOOk2whcFu13BLDYsCWVMnKoepsb3VAxYZ0Gug
+ NkJkF//uxy37nQ+dvMBWU6o6hszOGYDCYtsu7ZWEj/9oL4SL6YdPwmmHCTp8jeek0+26EOVujWE
+ IeuPHJ/DhXOc/PYmoQfSSxrW78XmTfdr9UxRrpJTvzA2GVoDqN0rEIDJv8yDA==
+X-Received: by 2002:a05:6214:318b:b0:921:fbb9:9290 with SMTP id
+ 6a1803df08f44-923c372a517mr89096016d6.57.1796916942413; 
+ Thu, 10 Dec 2026 07:35:42 -0800 (PST)
+X-Received: by 2002:a05:6214:318b:b0:921:fbb9:9290 with SMTP id
+ 6a1803df08f44-923c372a517mr89095576d6.57.1796916941868; Thu, 10 Dec 2026
+ 07:35:41 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 00:45:02 -0800
-X-Gm-Features: Aa3M54pwFdmOjBylD_Yw7__mGEPz-S5fo0cEPxloMLbDdra6B4KipMcUSOHf2G8
-Message-ID: <CAPbPpgOx673Wtb403THc4E2nZwx5-boG8QOMcXx8=qm=puyk=w@mail.gmail.com>
-Subject: [PATCH 0/7] fs/bfs, fs/affs, fs/f2fs: hardening fixes for
+References: <CAPbPpgOx673Wtb403THc4E2nZwx5-boG8QOMcXx8=qm=puyk=w@mail.gmail.com>
+In-Reply-To: <CAPbPpgOx673Wtb403THc4E2nZwx5-boG8QOMcXx8=qm=puyk=w@mail.gmail.com>
+Date: Thu, 10 Dec 2026 09:35:30 -0600
+X-Gm-Features: Aa3M54rdSmH7Gw2xswwh5H95sbFCLe86Ga_esM_-pFvge6R1gx7n5Rm8MdQJNyg
+Message-ID: <CACF7NTicF6cJTx5UtEyCPExgQO9FPe1tfKnRfFMd3X-F2Cadtw@mail.gmail.com>
+Subject: Re: [PATCH 0/7] fs/bfs, fs/affs, fs/f2fs: hardening fixes for
  crafted-filesystem handling
-To: grub-devel@gnu.org
-Cc: lsandova@redhat.com
-Received-SPF: pass client-ip=2607:f8b0:4864:20::32c;
- envelope-from=anyashprasad.work@gmail.com; helo=mail-ot1-x32c.google.com
-X-Spam_score_int: -10
-X-Spam_score: -1.1
-X-Spam_bar: -
-X-Spam_report: (-1.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FORGED_GMAIL_RCVD=1,
- FREEMAIL_FROM=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+To: anyashprasad.work@gmail.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: DBXfW9FYauRUmBcMOe37Pd1p7Scr214C6d7YxB6EX0I_1796916943
+X-Mimecast-Originator: redhat.com
+Received-SPF: pass client-ip=170.10.133.124; envelope-from=lsandova@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-Spam_score_int: -35
+X-Spam_score: -3.6
+X-Spam_bar: ---
+X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.839,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001,
+ RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Thu, 10 Dec 2026 08:17:41 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -109,59 +106,188 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
+From: Leo Sandoval via Grub-devel <grub-devel@gnu.org>
 Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Cc: Leo Sandoval <lsandova@redhat.com>, grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="===============8977385125596000970=="
 Sender: grub-devel-bounces+grub-devel=archiver.kernel.org@gnu.org
-X-Spam-Status: No, score=0.2 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_INVALID,DKIM_SIGNED,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGksCgpUaGlzIHNlcmllcyBmaXhlcyBzZXZlbiBtZW1vcnktc2FmZXR5IGlzc3VlcyBpbiB0aGUg
-QkZTLCBBRkZTIGFuZCBGMkZTCmZpbGVzeXN0ZW0gZHJpdmVycywgZm91bmQgYnkgZnV6emluZyBj
-cmFmdGVkIGZpbGVzeXN0ZW0gaW1hZ2VzIHVuZGVyCkFkZHJlc3NTYW5pdGl6ZXIgKGdydWItZW11
-KS4gU2l4IHdlcmUgZGlzY2xvc2VkIHByaXZhdGVseSB0byB0aGUgR1JVQgpzZWN1cml0eSB0ZWFt
-IG9uIDIwMjYtMTEtMjMsIGFuZCB0aGUgdGVhbSBjb25maXJtZWQgb24gMjAyNi0xMi0xMCB0aGF0
-CnRoZXkgYXJlIGhhcmRlbmluZ3MsIG5vdCBDVkVzIChCRlMvQUZGUyBhcmUgdW5kZXIgU2VjdXJl
-IEJvb3QgbG9ja2Rvd247CnRoZSBGMkZTIGlzc3VlcyB3ZXJlIGZvdW5kIGludGVybmFsbHkgd2l0
-aCBhIENWU1MgYmVsb3cgSElHSCksIGFuZAppbnZpdGVkIHRoZXNlIGZpeGVzIGFzIHVwc3RyZWFt
-IHBhdGNoZXMuIEEgc2V2ZW50aCBpc3N1ZSwgaW4gdGhlIEFGRlMKZGlyZWN0b3J5IGl0ZXJhdG9y
-LCB3YXMgZm91bmQgd2hpbGUgcmV2aWV3aW5nIHRoZSBmaXhlcyBhbmQgaXMKaW5jbHVkZWQgaGVy
-ZS4KClRoZSBzZXJpZXMsIGluIG9yZGVyOgoKIDEvNyAgZnMvYmZzOiBGaXggaGVhcCBvdmVyZmxv
-dyBpbiBsb25nLXN5bWxpbmsgcmVhZAogICAgICByZWFkX3N5bWxpbmsoKSBhbGxvY2F0ZXMgc3lt
-c2l6ZSArIDEgd2l0aCBzeW1zaXplIGZyb20gdGhlCiAgICAgIGlub2RlOyAweEZGRkZGRkZGRkZG
-RkZGRkYgd3JhcHMgdGhlIGFkZGl0aW9uIHRvIDAuCiAyLzcgIGZzL2JmczogRml4IGJ1ZmZlciBv
-dmVyZmxvdyBhbmQgT09CIHJlYWQgaW4gcmVhZF9iZnNfYXR0ciAoKQogICAgICBUaGUgY29weSBs
-ZW5ndGggdG9vayB0aGUgbGFyZ2VyIG9mIHRoZSBidWZmZXIgYW5kIHZhbHVlCiAgICAgIGxlbmd0
-aHMsIG92ZXJmbG93aW5nIGFuIDgtYnl0ZSBzdGFjayB2YXJpYWJsZTsgc21hbGxfZGF0YQogICAg
-ICBlbnRyaWVzIHdlcmUgYWxzbyByZWFkIHdpdGhvdXQgYm91bmRzIGNoZWNrcy4KIDMvNyAgZnMv
-YmZzOiBGaXggb2ZmLWJ5LW9uZSBpbiBkb3VibGUtaW5kaXJlY3QgZXh0ZW50IGJvdW5kcwogICAg
-ICBsMW4vbDJuIHdlcmUgYWxsb3dlZCB0byBlcXVhbCB0aGUgZW50cnkgY291bnQsIHJlYWRpbmcg
-b25lCiAgICAgIGV4dGVudCBwYXN0IHRoZSBhbGxvY2F0ZWQgYXJyYXlzLgogNC83ICBmcy9iZnM6
-IENsYW1wIGJ0cmVlIGtleSBzdGFydCBvZmZzZXRzIGFuZCBlbmZvcmNlIHN0YXJ0IDw9IGVuZAog
-ICAgICBVbmNsYW1wZWQga2V5IHN0YXJ0IG9mZnNldCBhbmQgbm9uLW1vbm90b25pYyBrZXkgbGVu
-Z3RocyByZWFkCiAgICAgIHBhc3QgdGhlIGFsbG9jYXRlZCBub2RlIGJ1ZmZlcnMuCiA1LzcgIGZz
-L2FmZnM6IEZpeCBkb3VibGUtZnJlZSBhbmQgVUFGIG9mIG9yaWdfbm9kZSBpbiBpdGVyYXRlX2Rp
-ciAoKQogICAgICBPbmUgc2hhcmVkIG5vZGUgd2FzIHBhc3NlZCB0byB0aGUgaG9vayBmb3IgYm90
-aCAiLiIgYW5kICIuLiIuCiA2LzcgIGZzL2FmZnM6IEF2b2lkIGRhbmdsaW5nIGRpci0+cGFyZW50
-IHBvaW50ZXIgaW4gaXRlcmF0ZV9kaXIgKCkKICAgICAgVGhlIGJvcnJvd2VkIHBhcmVudCBwb2lu
-dGVyIHdhcyBmcmVlZCBieSBmcmVlX3N0YWNrKCkgb24KICAgICAgZGlyZWN0b3JpZXMgdHdvIGxl
-dmVscyBkZWVwLgogNy83ICBmcy9mMmZzOiBCb3VuZCBkaXJlY3RvcnktZW50cnkgbmFtZSBjb3Bp
-ZXMgdG8gdGhlIGRlbnRyeSBibG9jawogICAgICBObyBjaGVjayB0aGF0IGEgZGVudHJ5IG5hbWUg
-Zml0cyB0aGUgZmlsZW5hbWUgYXJyYXkuCgpFYWNoIGZpeCB3YXMgdGVzdGVkIHdpdGggdGhlIFBv
-QyBpbWFnZSB0aGF0IHRyaWdnZXJlZCB0aGUgb3JpZ2luYWwKQVNhbiByZXBvcnQgcGx1cyB2YWxp
-ZC1maWxlc3lzdGVtIGNvbnRyb2xzOiBhbGwgdHJpZ2dlcnMgbm93IGV4aXQKY2xlYW4gd2l0aCBu
-byBBU2FuIHJlcG9ydCwgYW5kIHZhbGlkIEJGUy9BRkZTL0YyRlMgaW1hZ2VzIHN0aWxsIG1vdW50
-CmFuZCBsaXN0IGNvcnJlY3RseSAoMTgtY2FzZSBiYXR0ZXJ5LCBubyByZWdyZXNzaW9ucykuIFRo
-ZSBzZXJpZXMgaXMKYmFzZWQgb24gbWFzdGVyIGF0IDNmMThiOWEgKGdydWItMi4xOC1yYzEpIGFu
-ZCBhcHBsaWVzIGNsZWFubHkuCgpPbmUgbm90ZTogYSBzZXZlbnRoIGRpc2Nsb3NlZCBpc3N1ZSwg
-dGhlIEYyRlMgemVyby1sZW5ndGggZGlyZWN0b3J5CmVudHJ5IGluZmluaXRlIGxvb3AsIGlzIGFs
-cmVhZHkgZml4ZWQgdXBzdHJlYW0gKGNvbW1pdCA2ZmJjNjA1NSwKTVIgITIwNSkgYW5kIGlzIG5v
-dCBpbmNsdWRlZCBoZXJlLgoKVGhhbmtzIHRvIExlb25hcmRvIFNhbmRvdmFsIEdvbnphbGV6IGFu
-ZCB0aGUgR1JVQiBzZWN1cml0eSB0ZWFtIGZvcgp0cmlhZ2luZyB0aGUgb3JpZ2luYWwgcmVwb3J0
-cy4KCkFueWFzaCBQcmFzYWQKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRw
-czovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+--===============8977385125596000970==
+Content-Type: multipart/alternative;
+	boundary="00000000000002ed180662495443"
+
+--00000000000002ed180662495443
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Anyash,
+
+The project transitioned 'recently' to GitLab, so all contributions need to
+be as merge-requests. Sorry if I was not clear on that.
+
+Follow the contribution guide
+
+https://gitlab.freedesktop.org/gnu-grub/grub/-/blob/master/CONTRIBUTING
+
+Regards,
+
+Leo
+
+
+On Thu, Dec 10, 2026 at 2:45=E2=80=AFAM <anyashprasad.work@gmail.com> wrote=
+:
+
+> Hi,
+>
+> This series fixes seven memory-safety issues in the BFS, AFFS and F2FS
+> filesystem drivers, found by fuzzing crafted filesystem images under
+> AddressSanitizer (grub-emu). Six were disclosed privately to the GRUB
+> security team on 2026-11-23, and the team confirmed on 2026-12-10 that
+> they are hardenings, not CVEs (BFS/AFFS are under Secure Boot lockdown;
+> the F2FS issues were found internally with a CVSS below HIGH), and
+> invited these fixes as upstream patches. A seventh issue, in the AFFS
+> directory iterator, was found while reviewing the fixes and is
+> included here.
+>
+> The series, in order:
+>
+>  1/7  fs/bfs: Fix heap overflow in long-symlink read
+>       read_symlink() allocates symsize + 1 with symsize from the
+>       inode; 0xFFFFFFFFFFFFFFFF wraps the addition to 0.
+>  2/7  fs/bfs: Fix buffer overflow and OOB read in read_bfs_attr ()
+>       The copy length took the larger of the buffer and value
+>       lengths, overflowing an 8-byte stack variable; small_data
+>       entries were also read without bounds checks.
+>  3/7  fs/bfs: Fix off-by-one in double-indirect extent bounds
+>       l1n/l2n were allowed to equal the entry count, reading one
+>       extent past the allocated arrays.
+>  4/7  fs/bfs: Clamp btree key start offsets and enforce start <=3D end
+>       Unclamped key start offset and non-monotonic key lengths read
+>       past the allocated node buffers.
+>  5/7  fs/affs: Fix double-free and UAF of orig_node in iterate_dir ()
+>       One shared node was passed to the hook for both "." and "..".
+>  6/7  fs/affs: Avoid dangling dir->parent pointer in iterate_dir ()
+>       The borrowed parent pointer was freed by free_stack() on
+>       directories two levels deep.
+>  7/7  fs/f2fs: Bound directory-entry name copies to the dentry block
+>       No check that a dentry name fits the filename array.
+>
+> Each fix was tested with the PoC image that triggered the original
+> ASan report plus valid-filesystem controls: all triggers now exit
+> clean with no ASan report, and valid BFS/AFFS/F2FS images still mount
+> and list correctly (18-case battery, no regressions). The series is
+> based on master at 3f18b9a (grub-2.18-rc1) and applies cleanly.
+>
+> One note: a seventh disclosed issue, the F2FS zero-length directory
+> entry infinite loop, is already fixed upstream (commit 6fbc6055,
+> MR !205) and is not included here.
+>
+> Thanks to Leonardo Sandoval Gonzalez and the GRUB security team for
+> triaging the original reports.
+>
+> Anyash Prasad
+>
+>
+
+--00000000000002ed180662495443
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hi Anyash,<div><br></div><div>The project transitioned=C2=
+=A0&#39;recently&#39; to GitLab, so all contributions need to be as merge-r=
+equests. Sorry if I was not clear on that.=C2=A0</div><div><br></div><div>F=
+ollow=C2=A0the contribution guide=C2=A0</div><div><br></div><div><a href=3D=
+"https://gitlab.freedesktop.org/gnu-grub/grub/-/blob/master/CONTRIBUTING">h=
+ttps://gitlab.freedesktop.org/gnu-grub/grub/-/blob/master/CONTRIBUTING</a><=
+/div><div><br></div><div>Regards,</div><div><br></div><div>Leo</div><div><b=
+r></div></div><br><div class=3D"gmail_quote gmail_quote_container"><div dir=
+=3D"ltr" class=3D"gmail_attr">On Thu, Dec 10, 2026 at 2:45=E2=80=AFAM &lt;<=
+a href=3D"mailto:anyashprasad.work@gmail.com">anyashprasad.work@gmail.com</=
+a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0p=
+x 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">Hi=
+,<br>
+<br>
+This series fixes seven memory-safety issues in the BFS, AFFS and F2FS<br>
+filesystem drivers, found by fuzzing crafted filesystem images under<br>
+AddressSanitizer (grub-emu). Six were disclosed privately to the GRUB<br>
+security team on 2026-11-23, and the team confirmed on 2026-12-10 that<br>
+they are hardenings, not CVEs (BFS/AFFS are under Secure Boot lockdown;<br>
+the F2FS issues were found internally with a CVSS below HIGH), and<br>
+invited these fixes as upstream patches. A seventh issue, in the AFFS<br>
+directory iterator, was found while reviewing the fixes and is<br>
+included here.<br>
+<br>
+The series, in order:<br>
+<br>
+=C2=A01/7=C2=A0 fs/bfs: Fix heap overflow in long-symlink read<br>
+=C2=A0 =C2=A0 =C2=A0 read_symlink() allocates symsize + 1 with symsize from=
+ the<br>
+=C2=A0 =C2=A0 =C2=A0 inode; 0xFFFFFFFFFFFFFFFF wraps the addition to 0.<br>
+=C2=A02/7=C2=A0 fs/bfs: Fix buffer overflow and OOB read in read_bfs_attr (=
+)<br>
+=C2=A0 =C2=A0 =C2=A0 The copy length took the larger of the buffer and valu=
+e<br>
+=C2=A0 =C2=A0 =C2=A0 lengths, overflowing an 8-byte stack variable; small_d=
+ata<br>
+=C2=A0 =C2=A0 =C2=A0 entries were also read without bounds checks.<br>
+=C2=A03/7=C2=A0 fs/bfs: Fix off-by-one in double-indirect extent bounds<br>
+=C2=A0 =C2=A0 =C2=A0 l1n/l2n were allowed to equal the entry count, reading=
+ one<br>
+=C2=A0 =C2=A0 =C2=A0 extent past the allocated arrays.<br>
+=C2=A04/7=C2=A0 fs/bfs: Clamp btree key start offsets and enforce start &lt=
+;=3D end<br>
+=C2=A0 =C2=A0 =C2=A0 Unclamped key start offset and non-monotonic key lengt=
+hs read<br>
+=C2=A0 =C2=A0 =C2=A0 past the allocated node buffers.<br>
+=C2=A05/7=C2=A0 fs/affs: Fix double-free and UAF of orig_node in iterate_di=
+r ()<br>
+=C2=A0 =C2=A0 =C2=A0 One shared node was passed to the hook for both &quot;=
+.&quot; and &quot;..&quot;.<br>
+=C2=A06/7=C2=A0 fs/affs: Avoid dangling dir-&gt;parent pointer in iterate_d=
+ir ()<br>
+=C2=A0 =C2=A0 =C2=A0 The borrowed parent pointer was freed by free_stack() =
+on<br>
+=C2=A0 =C2=A0 =C2=A0 directories two levels deep.<br>
+=C2=A07/7=C2=A0 fs/f2fs: Bound directory-entry name copies to the dentry bl=
+ock<br>
+=C2=A0 =C2=A0 =C2=A0 No check that a dentry name fits the filename array.<b=
+r>
+<br>
+Each fix was tested with the PoC image that triggered the original<br>
+ASan report plus valid-filesystem controls: all triggers now exit<br>
+clean with no ASan report, and valid BFS/AFFS/F2FS images still mount<br>
+and list correctly (18-case battery, no regressions). The series is<br>
+based on master at 3f18b9a (grub-2.18-rc1) and applies cleanly.<br>
+<br>
+One note: a seventh disclosed issue, the F2FS zero-length directory<br>
+entry infinite loop, is already fixed upstream (commit 6fbc6055,<br>
+MR !205) and is not included here.<br>
+<br>
+Thanks to Leonardo Sandoval Gonzalez and the GRUB security team for<br>
+triaging the original reports.<br>
+<br>
+Anyash Prasad<br>
+<br>
+</blockquote></div>
+
+--00000000000002ed180662495443--
+
+
+--===============8977385125596000970==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KR3J1Yi1kZXZl
+bCBtYWlsaW5nIGxpc3QKR3J1Yi1kZXZlbEBnbnUub3JnCmh0dHBzOi8vbGlzdHMuZ251Lm9yZy9t
+YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwK
+
+--===============8977385125596000970==--
+
