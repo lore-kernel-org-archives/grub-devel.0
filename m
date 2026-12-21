@@ -1,38 +1,38 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6957606A334
-	for <grub-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:08:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D3F5606A31A
+	for <grub-devel@archiver.kernel.org>; Mon, 21 Dec 2026 15:09:07 +0000 (UTC)
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <grub-devel-bounces@gnu.org>)
-	id 1xfezs-0003Gd-M0; Mon, 21 Dec 2026 10:08:22 -0500
+	id 1xfezq-0003FT-0a; Mon, 21 Dec 2026 10:08:18 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <wangyang25@otcaix.iscas.ac.cn>)
- id 1xfc1O-0006PT-LC
- for grub-devel@gnu.org; Mon, 21 Dec 2026 06:57:42 -0500
+ id 1xfc1N-0006PD-PO
+ for grub-devel@gnu.org; Mon, 21 Dec 2026 06:57:41 -0500
 Received: from smtp81.cstnet.cn ([159.226.251.81] helo=cstnet.cn)
  by eggs.gnu.org with esmtps (TLS1.2:DHE_RSA_AES_256_CBC_SHA1:256)
  (Exim 4.90_1) (envelope-from <wangyang25@otcaix.iscas.ac.cn>)
- id 1xfc1L-0003lj-J7
- for grub-devel@gnu.org; Mon, 21 Dec 2026 06:57:42 -0500
+ id 1xfc1L-000491-7A
+ for grub-devel@gnu.org; Mon, 21 Dec 2026 06:57:41 -0500
 Received: from [127.0.1.1] (unknown [124.16.137.194])
- by APP-03 (Coremail) with SMTP id rQCowACHE18dFClrRvqSAA--.1435S7;
- Mon, 21 Dec 2026 19:57:28 +0800 (CST)
+ by APP-03 (Coremail) with SMTP id rQCowACHE18dFClrRvqSAA--.1435S8;
+ Mon, 21 Dec 2026 19:57:30 +0800 (CST)
 From: wangyang <wangyang25@otcaix.iscas.ac.cn>
 To: grub-devel@gnu.org
-Subject: [BUG] kern/riscv/dl.c and grub-mkimagexx.c: missing range checks on
- branch/jal relocations
-Date: Mon, 21 Dec 2026 19:57:28 +0800
-Message-ID: <179785424840.688048.7835551904072928458@otcaix.iscas.ac.cn>
+Subject: [BUG] kern/riscv/dl.c: R_RISCV_PCREL_LO12_{I,S} only searches
+ backwards for HI20
+Date: Mon, 21 Dec 2026 19:57:30 +0800
+Message-ID: <179785425043.688048.14148163081808261551@otcaix.iscas.ac.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: rQCowACHE18dFClrRvqSAA--.1435S7
-X-Coremail-Antispam: 1UD129KBjvdXoWrZF47CFy5Zw43XrW5ury7Awb_yoWfWwb_Wa
- 4qvr9Ygw409r1qgFn8GrWvyF4jy34akFyj9F90ga4DAryUZr1DZay2yrn3uw1xJws7X3sI
- 9FsxCw48uasFkjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
- 9fnUUIcSsGvfJTRUUUbgkYjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Xr0_Wr1l1xkIjI8I
+X-CM-TRANSID: rQCowACHE18dFClrRvqSAA--.1435S8
+X-Coremail-Antispam: 1UD129KBjvdXoWrKw15ZF13Cr48Cw1DKF4Durg_yoW3Cwb_ur
+ Z0kr1kWw4UJF40qr17Gr48XF1Yy3y5try7KrZ5ZrWkXFy3uFWq9w1UArn7W3W3G3y5Gr9x
+ WwnFkrW8t3sFqjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+ 9fnUUIcSsGvfJTRUUUbgkYjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Wr0E3s1l1xkIjI8I
  6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l82xGYIkIc2x26280x7
  IE14v26r126s0DM28IrcIa0xkI8VCY1x0267AKxVW8JVW5JwA2ocxC64kIII0Yj41l84x0
  c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2
@@ -45,7 +45,7 @@ X-Coremail-Antispam: 1UD129KBjvdXoWrZF47CFy5Zw43XrW5ury7Awb_yoWfWwb_Wa
  15MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF
  7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxV
  W8Jr0_Cr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuY
- vjxUyHqcDUUUU
+ vjxUyvPSUUUUU
 X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 Received-SPF: pass client-ip=159.226.251.81;
  envelope-from=wangyang25@otcaix.iscas.ac.cn; helo=cstnet.cn
@@ -55,7 +55,7 @@ X-Spam_bar: ----
 X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
  SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Mon, 21 Dec 2026 10:08:06 -0500
+X-Mailman-Approved-At: Mon, 21 Dec 2026 10:08:05 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -75,21 +75,19 @@ X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SW4gYm90aCBncnViLWNvcmUva2Vybi9yaXNjdi9kbC5jIChsaW5lcyAxNjQsIDE3NywgMjA3LCAy
-MjEpIGFuZAp1dGlsL2dydWItbWtpbWFnZXh4LmMgKGxpbmVzIDE0MjUsIDE0MzUsIDE0NTksIDE0
-NzApLCB0aGUgUklTQy1WIHJlbG9jYXRpb24KaGFuZGxlcnMgZm9yIFJfUklTQ1ZfQlJBTkNILCBS
-X1JJU0NWX0pBTCwgUl9SSVNDVl9SVkNfQlJBTkNILCBhbmQKUl9SSVNDVl9SVkNfSlVNUCBlbmNv
-ZGUgdGhlIFBDLXJlbGF0aXZlIG9mZnNldCBgb2ZmYCBkaXJlY3RseSB3aXRob3V0CmNoZWNraW5n
-IGFsaWdubWVudCBvciBzaWduZWQgaW1tZWRpYXRlIHJhbmdlICh1bmxpa2UgUl9SSVNDVl9DQUxM
-IC8gQ0FMTF9QTFQKcmlnaHQgYmVzaWRlIHRoZW0sIHdoaWNoIGNoZWNrIGBvZmYgIT0gKGdydWJf
-aW50MzJfdCkgb2ZmYCkuCgpJZiBgb2ZmYCBleGNlZWRzIHRoZSBzaWduZWQgcmFuZ2U6Ci0gUl9S
-SVNDVl9CUkFOQ0g6IFstNDA5NiwgNDA5NF0gKDEzLWJpdCBzaWduZWQgZXZlbikKLSBSX1JJU0NW
-X0pBTDogWy0xMDQ4NTc2LCAxMDQ4NTc0XSAoMjEtYml0IHNpZ25lZCBldmVuKQotIFJfUklTQ1Zf
-UlZDX0JSQU5DSDogWy0yNTYsIDI1NF0gKDktYml0IHNpZ25lZCBldmVuKQotIFJfUklTQ1ZfUlZD
-X0pVTVA6IFstMjA0OCwgMjA0Nl0gKDEyLWJpdCBzaWduZWQgZXZlbikKdGhlIHVwcGVyIGJpdHMg
-YXJlIHNpbGVudGx5IHRydW5jYXRlZCBhbmQgZXhlY3V0aW9uIGp1bXBzIHRvIHRoZSB3cm9uZyBQ
-Qy4KCk5vdGU6IHZlcmlmaWVkIGFnYWluc3Qgcmhib290L2dydWIyIGZlZG9yYS00NiAocGxlYXNl
-IGRpc3JlZ2FyZCBpZiBhbHJlYWR5CmFkZHJlc3NlZCBvbiBTYXZhbm5haCBtYXN0ZXIpLgoKCl9f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCkdydWItZGV2ZWwg
-bWFpbGluZyBsaXN0CkdydWItZGV2ZWxAZ251Lm9yZwpodHRwczovL2xpc3RzLmdudS5vcmcvbWFp
-bG1hbi9saXN0aW5mby9ncnViLWRldmVsCg==
+SW4gZ3J1Yi1jb3JlL2tlcm4vcmlzY3YvZGwuYyAoYXJvdW5kIGxpbmVzIDI1My0yNjIpLCBSX1JJ
+U0NWX1BDUkVMX0xPMTJfSQphbmQgUl9SSVNDVl9QQ1JFTF9MTzEyX1MgbG9jYXRlIHRoZSBtYXRj
+aGluZyBSX1JJU0NWX1BDUkVMX0hJMjAgcmVsb2NhdGlvbgpieSBzY2FubmluZyBzdHJpY3RseSBi
+YWNrd2FyZHMgZnJvbSBgcmVsIC0gcy0+c2hfZW50c2l6ZWAgdG8gdGhlIHN0YXJ0IG9mCnRoZSBy
+ZWxvY2F0aW9uIHNlY3Rpb24uCgpVbmRlciB0aGUgUklTQy1WIHBzQUJJLCB0aGUgY29tcGlsZXIv
+YXNzZW1ibGVyIGlzIHBlcm1pdHRlZCB0byBwbGFjZSBhCm1hdGNoaW5nIFJfUklTQ1ZfUENSRUxf
+SEkyMCBlbnRyeSBhZnRlciB0aGUgTE8xMiBlbnRyeSBpbiBgLnJlbGFgIChmb3IKZXhhbXBsZSBh
+ZnRlciBiYXNpYy1ibG9jayByZW9yZGVyaW5nIG9yIHNoYXJpbmcgb25lIEhJMjAgYWNyb3NzIGNv
+bGQvaG90CnBhdGhzKS4gSW4gdGhhdCBjYXNlIGEgYmFja3dhcmRzLW9ubHkgc2NhbiBmYWlscyB0
+byBmaW5kIHRoZSBwYWlyZWQgSEkyMApyZWxvY2F0aW9uLgoKU2Nhbm5pbmcgdGhlIGZ1bGwgcmVs
+b2NhdGlvbiBzZWN0aW9uIChvciBpbmRleGluZyBISTIwIGVudHJpZXMgb25jZSBwZXIKc2VjdGlv
+bikgYXZvaWRzIG9yZGVyIGRlcGVuZGVuY2UuCgpOb3RlOiB2ZXJpZmllZCBhZ2FpbnN0IHJoYm9v
+dC9ncnViMiBmZWRvcmEtNDYgKHBsZWFzZSBkaXNyZWdhcmQgaWYgYWxyZWFkeQphZGRyZXNzZWQg
+b24gU2F2YW5uYWggbWFzdGVyKS4KCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fXwpHcnViLWRldmVsIG1haWxpbmcgbGlzdApHcnViLWRldmVsQGdudS5vcmcK
+aHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbAo=
